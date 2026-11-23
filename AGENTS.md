@@ -50,7 +50,7 @@ Modules follow OCA's layout and standards so that each one can later be offered 
 ## Tests
 
 18. Every module has tests that check behaviour: `TransactionCase` for models, and `HttpCase` with a browser tour for user journeys. Read `standards/testing.md`.
-19. Run `scripts/test.sh <module>` before you open a PR. It uses the same container as CI, with a real Postgres.
+19. Run `run-tests <module>` (inside the agent container) before you open a PR. It runs the same steps as CI, on a fresh database in your own Postgres.
 20. You MUST NOT delete, weaken or skip a test to make a check pass. You MUST NOT report a check that did not run as passed. In the PR, say what ran and what didn't.
 
 ## Pull requests
