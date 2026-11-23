@@ -1,0 +1,43 @@
+# fleet launcher config (see ~/AgentFleet/README.md)
+name = "open-erp-suite"
+repo = "wan03/open-erp-suite"
+base = "19.0"
+max_parallel = 10
+model = "opus"
+effort = "high"
+timeout_hours = 10
+
+[container]
+image_dir = "odoo-oca"          # ~/AgentFleet/images/odoo-oca: OCA CI image + Claude Code + firewall
+build_args = { BASE = "ghcr.io/oca/oca-ci/py3.10-odoo19.0:latest" }
+postgres = false               # per role below
+memory = "6g"
+cpus = 2
+
+[tasks]
+label = "ready"          # issues also need the role's label (spec / impl)
+
+[roles.spec]
+label = "spec"
+web = true
+# egress is open: WebFetch runs inside the container. block_url_patterns is the guard.
+block_url_patterns = [
+  "github\\.com/odoo/enterprise",
+  "odoo/enterprise",
+  "\\benterprise\\b.*\\b(source|repo|github|gitlab|leak|mirror|download|zip|tar)",
+  "(source|repo|github|leak|mirror|download).*\\bodoo\\b.*\\benterprise\\b",
+  "apps\\.odoo\\.com/.*/download",
+  "odoo\\.com/(web|odoo)/login",
+  "\\.odoo\\.com/(web|odoo)",
+]
+prompt_file = "standards/role-spec.md"
+
+[roles.impl]
+label = "impl"
+postgres = true          # a throwaway Postgres per agent, for Odoo's tests
+web = false
+network = [
+  "pypi.org", "files.pythonhosted.org", "wheelhouse.odoo-community.org",
+  "registry.npmjs.org",
+]
+prompt_file = "standards/role-impl.md"
