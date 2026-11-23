@@ -1,6 +1,6 @@
 ---
 module: l10n_do_ecf
-status: draft
+status: ready
 spec_session: 88ed2b2c-cb9d-4748-947c-51374164f92b
 date: 2026-11-23
 ---
@@ -15,15 +15,18 @@ fiscal document (e-CF): an XML file in DGII's format, signed with the issuer's o
 digital certificate and reported to DGII through its web services (Ley 32-23, Decreto
 587-24, Norma General 01-2020). This module lets a company on Odoo Community 19.0 do
 that from its ordinary invoices, credit notes, debit notes and vendor bills: it numbers
-them with DGII-authorised e-NCF ranges, builds and signs the XML, submits it, follows
+them from DGII-authorised e-NCF ranges, builds and signs the XML, submits it, follows
 DGII's verdict, hands the document to electronic buyers, records their commercial
-approval, and prints the legally required representation with its QR code. Users are the
-company's accountants and invoicing clerks; the company's administrator configures the
-certificate, the environment and the number ranges.
+approval, and prints the representation DGII requires, with its QR code. Users are the
+company's accountants and invoicing clerks; the company's accounting manager configures
+the certificate, the environment and the number ranges.
 
-Requirements below are numbered R1…R99. "(our design)" marks behaviour that no allowed
-source prescribes and that we chose. Spanish terms are DGII's own names for protocol
-elements and are kept as-is because the implementation must emit them literally.
+Requirements are numbered R1…R103. "(our design)" marks behaviour that no allowed source
+prescribes and that we chose. Spanish terms are DGII's own names for protocol elements
+and are kept because the implementation must emit them literally. Appendix A holds the
+field-level format (which XML element each type needs, code lists, formulas and limits);
+the implementation session cannot read DGII's PDFs, so Appendix A is the reference for
+everything the XSDs do not say.
 
 ### Terms used in this spec
 
@@ -31,7 +34,7 @@ elements and are kept as-is because the implementation must emit them literally.
 | ---------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | e-CF                   | _Comprobante Fiscal Electrónico_: one signed XML fiscal document.                                                                                              |
 | e-NCF                  | The 13-character number of an e-CF: the letter `E`, two digits for the type, ten digits of sequence, e.g. `E310000000001`.                                     |
-| Type                   | The two-digit e-CF type code (31, 32, 33, 34, 41, 43, 44, 45, 46, 47).                                                                                         |
+| Type                   | The two-digit e-CF type code (31, 32, 33, 34, 41, 43, 44, 45, 46, 47). These ten are all the types DGII defines today (format v1.0 and its XSDs).              |
 | RFCE                   | _Resumen Factura de Consumo Electrónica_: the short summary that replaces a full type-32 e-CF in the submission to DGII when its total is under RD$250,000.00. |
 | ARECF                  | _Acuse de Recibo_: the signed receipt that an electronic buyer returns when it receives an e-CF.                                                               |
 | ACECF                  | _Aprobación Comercial_: the signed approval or rejection that an electronic buyer sends after reviewing an e-CF.                                               |
@@ -39,8 +42,9 @@ elements and are kept as-is because the implementation must emit them literally.
 | TrackId                | The identifier DGII returns when it receives a full e-CF; used to ask for its verdict.                                                                         |
 | Security code          | The first six characters of the `SignatureValue` of the signed e-CF.                                                                                           |
 | Environment            | One of DGII's three service environments: pre-certification (`testecf`), certification (`certecf`), production (`ecf`).                                        |
-| Printed representation | The PDF/paper version of an e-CF (DGII: _Representación Impresa_, RI).                                                                                         |
+| Printed representation | The PDF or paper version of an e-CF (DGII: _Representación Impresa_, RI).                                                                                      |
 | Electronic buyer       | A buyer that DGII lists in its directory of electronic taxpayers, with its own reception URL.                                                                  |
+| Billing indicator      | DGII's `IndicadorFacturacion` of a line: 0 not billable, 1 ITBIS 18 %, 2 ITBIS 16 %, 3 ITBIS 0 %, 4 exempt.                                                    |
 
 ## Behaviour
 
@@ -51,778 +55,1929 @@ elements and are kept as-is because the implementation must emit them literally.
   other company, posting and sending invoices behaves exactly as without the module.
 - **R2.** Switching e-CF issuing on requires, and the settings form validates: the
   company's RNC (9 digits) or cédula (11 digits) in the company tax ID; a selected
-  environment (R85); a valid signing certificate (R4); and at least the legal name.
-  Missing items are listed in one error message.
+  environment (R89); a valid signing certificate (R4); the legal name; and the street
+  address. Missing items are listed in one error message.
 - **R3.** The company settings hold, per company: environment; signing certificate; the
-  date from which the company is an electronic issuer; the issuer data DGII asks for
-  that Community does not already store — trade name (_nombre comercial_), branch name
-  (_sucursal_), municipality code and province code (DGII's territorial codes), economic
-  activity, and an optional internal seller code. Where Community already stores a value
-  (legal name, street, phone, e-mail, website) it is reused, not duplicated.
+  date from which the company is an electronic issuer (no e-CF may carry an earlier
+  issue date); and the issuer data DGII asks for that Community does not already store —
+  trade name (_nombre comercial_), branch name (_sucursal_), municipality code (DGII's
+  territorial table, Appendix A.4) and economic activity. Where Community already stores
+  a value (legal name, street, province through `state_id`, phone, e-mail, website) it
+  is reused, not duplicated.
 - **R4.** The signing certificate is stored with Community's `certificate` module
   (`certificate.certificate`, PKCS#12 content plus password). A certificate is usable
   for e-CF only if it holds a private key, is inside its validity period, and its
   subject `serialNumber` attribute is present (DGII requires the SN of the certificate
-  to carry the owner's RNC, cédula or passport). When the PKCS#12 file also carries CA
+  to carry the holder's RNC, cédula or passport). When the PKCS#12 file also carries CA
   certificates, the signing certificate is the one whose public key matches the private
   key, never simply the first one in the file. The settings form shows the subject,
   serial number and expiry date. (DGII also requires the certificate holder to be
   delegated for the company's RNC in DGII's Oficina Virtual; the module cannot check
-  that locally, but R40 reports DGII's refusal clearly.)
+  that locally, but R45 reports DGII's refusal clearly.)
 - **R5.** When the selected certificate expires within 30 days, the settings form and
-  every e-CF document in "to send" state show a warning; when it is expired or not yet
+  every e-CF document in `to_send` state show a warning; when it is expired or not yet
   valid, signing is refused with an error naming the certificate and its validity dates
   (our design for the 30-day threshold; DGII asks issuers to watch certificate validity
   proactively).
 
-### B. Choosing the e-CF type
+### B. Choosing the e-CF type and the counterparty data
 
 - **R6.** Every customer invoice, customer credit note, customer debit note, and each
   vendor bill that the company must document itself (types 41, 43, 47) carries an e-CF
   type before it can be posted. Moves of other kinds (journal entries, receipts, vendor
   bills from formal suppliers) carry none and are never sent. The e-CF types are records
   of Community's LATAM document-type model (`l10n_latam.document.type`, country
-  Dominican Republic, `code` = the two-digit type, `doc_code_prefix` = `E31`…`E47`), and
-  a move's e-CF type is its `l10n_latam_document_type_id`; journals that issue e-CF have
-  Community's "use documents" option on. (Our design, chosen because Community `l10n_do`
-  itself moves to this model in later series.)
-- **R7.** Default type for a customer invoice, from the customer's fiscal category (a
-  new partner field, R72) (our design):
+  Dominican Republic, `code` = the two-digit type, `doc_code_prefix` = `E31`…`E47`,
+  `internal_type` invoice / debit_note / credit_note), and a move's e-CF type is its
+  `l10n_latam_document_type_id`; journals that issue e-CF have Community's "use
+  documents" option on. (Our design, chosen because Community `l10n_do` itself moves to
+  this model in later series.)
+- **R7.** Default type for a customer invoice (our design): if the move's fiscal
+  position is `l10n_do`'s government position → 45; special-regime position → 44;
+  otherwise from the customer's fiscal category (R78):
 
-  | Customer fiscal category                      | Default type                                         |
-  | --------------------------------------------- | ---------------------------------------------------- |
-  | Taxpayer with RNC/cédula (business)           | 31 Factura de Crédito Fiscal Electrónica             |
-  | Final consumer (no tax ID or consumer chosen) | 32 Factura de Consumo Electrónica                    |
-  | Government body                               | 45 Comprobante Electrónico Gubernamental             |
-  | Special tax regime                            | 44 Comprobante Electrónico para Regímenes Especiales |
-  | Foreign customer, export of goods             | 46 Comprobante Electrónico para Exportaciones        |
+  | Customer fiscal category                      | Default type                                                                         |
+  | --------------------------------------------- | ------------------------------------------------------------------------------------ |
+  | Taxpayer with RNC/cédula (business)           | 31 Factura de Crédito Fiscal Electrónica                                             |
+  | Final consumer (no tax ID or consumer chosen) | 32 Factura de Consumo Electrónica                                                    |
+  | Government body                               | 45 Comprobante Electrónico Gubernamental                                             |
+  | Special tax regime                            | 44 Comprobante Electrónico para Regímenes Especiales                                 |
+  | Foreign customer                              | 46 Comprobante Electrónico para Exportaciones when the lines are goods; otherwise 32 |
 
-  The user may change the type on a draft invoice to any type allowed for that move kind
-  (R8).
+  For a vendor bill: `l10n_do`'s informal-supplier position → 41; foreign-payments
+  position → 47; otherwise no type (the bill is a received document). The user may
+  change the type on a draft move to any type allowed for that move kind (R8).
 
 - **R8.** Allowed types per move kind:
 
-  | Move                                                                                                 | Allowed types                                                                                                                                                                  |
-  | ---------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-  | Customer invoice                                                                                     | 31, 32, 44, 45, 46                                                                                                                                                             |
-  | Customer debit note (a move created with Community's debit-note action, i.e. with an origin invoice) | 33                                                                                                                                                                             |
-  | Customer credit note                                                                                 | 34                                                                                                                                                                             |
-  | Vendor bill documented by the buyer                                                                  | 41 Comprobante Electrónico de Compras (supplier not registered as taxpayer), 43 Comprobante Electrónico para Gastos Menores, 47 Comprobante Electrónico para Pagos al Exterior |
+  | Move                                                                                                                                    | Allowed types                                                                                                                                                                  |
+  | --------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+  | Customer invoice                                                                                                                        | 31, 32, 44, 45, 46                                                                                                                                                             |
+  | Customer debit note (created with Community's debit-note action, i.e. with `debit_origin_id`, or entered by hand with a reference, R11) | 33                                                                                                                                                                             |
+  | Customer credit note                                                                                                                    | 34                                                                                                                                                                             |
+  | Vendor bill documented by the buyer                                                                                                     | 41 Comprobante Electrónico de Compras (supplier not registered as taxpayer), 43 Comprobante Electrónico para Gastos Menores, 47 Comprobante Electrónico para Pagos al Exterior |
 
-  Posting a move with a type outside its row is refused.
+  Posting a move with a type outside its row is refused. Credit and debit notes on types
+  41, 43 and 47 are not supported in this version and are refused (see Q18).
 
-- **R9.** Type 31 requires a buyer with a valid RNC (9 digits) or cédula (11 digits) as
-  validated by Community `base_vat` for country DO; posting without one is refused. Type
-  32 accepts a buyer without a tax ID. A buyer whose country is not the Dominican
-  Republic is written with `IdentificadorExtranjero` (its tax ID) instead of
-  `RNCComprador`. (Field-level conditions for each type are in Appendix A.)
-- **R10.** Types 33 and 34 require a reference to the document they modify: the original
-  e-NCF (or a pre-electronic NCF of series B, 11 characters), the original's issue date,
-  and a modification code (R11). When the note is created from an invoice in Odoo, these
-  are filled from the origin; otherwise the user enters them. Posting without them is
-  refused.
-- **R11.** The modification codes are DGII's: 1 voids the referenced document; 2
-  corrects text; 3 corrects amounts; 4 replaces an NCF issued during contingency (R95).
-  A full credit note created with Community's "full refund" option defaults to code 1; a
-  partial credit note defaults to code 3; a debit note defaults to code 3 (our design
-  for the defaults).
+- **R9.** Buyer identification, per type (DGII format, Appendix A.3.1): 31 and 45
+  require a buyer RNC (9 digits) or cédula (11 digits), as validated by Community
+  `base_vat` for country DO, and the buyer's name; 44 requires the buyer's name and
+  either an RNC/cédula or, for a foreign buyer, its foreign identifier; 46 requires the
+  buyer's name and either a foreign identifier or (resident buyer) an RNC; 32 needs no
+  buyer below RD$250,000.00 and requires the buyer's name plus RNC/cédula or foreign
+  identifier at 250,000.00 or more. A buyer whose country is not the Dominican Republic
+  is written with `IdentificadorExtranjero` (its tax ID, max 20 characters) instead of
+  `RNCComprador`. Types 33 and 34 follow the rule of the document they modify. Posting a
+  move that misses required buyer data is refused with the missing items listed.
+- **R10.** For types 41 and 47, where the company is the buyer, the `Comprador` block
+  carries the **counterparty** (the informal supplier for 41, with its cédula as
+  `RNCComprador`, required; the foreign beneficiary for 47, with
+  `IdentificadorExtranjero` and name, optional) (our design: DGII's format does not say
+  whose data it is; see Q17). Type 43 has no `Comprador` block at all.
+- **R11.** Types 33 and 34 require a reference to the document they modify: the original
+  e-NCF (13 characters), or a pre-electronic NCF (11 characters, series B; or 19
+  characters, series A/P), the original's issue date, and a modification code (R12).
+  When the note is created from an invoice in Odoo (`reversed_entry_id` or
+  `debit_origin_id`), these are filled from the origin; otherwise the user enters them.
+  Posting without them is refused.
+- **R12.** The modification codes are DGII's: 1 voids the referenced document; 2
+  corrects text; 3 corrects amounts; 4 replaces an NCF issued during contingency (R99).
+  Types 33/34 accept only 1, 2 or 3; code 4 is used only by R99; code 5 (reference to a
+  consumer invoice) is not supported (Q19). Defaults (our design): a full credit note
+  made with Community's reversal → 1; a partial credit note → 3; a debit note → 3. A
+  credit note with code 2 has every `MontoItem` equal to 0.00. The sum of `MontoTotal`
+  of all accepted credit notes referencing one document, including the new one, may not
+  exceed that document's `MontoTotal`; posting a note that would exceed it is refused.
 
 ### C. e-NCF number ranges and expiry
 
-- **R12.** The company records the e-NCF ranges DGII authorised to it: type,
-  environment, first number, last number, expiry date (empty allowed only for types 32
-  and 34, which DGII issues without an expiry), and the authorisation date (our design:
-  entered by the user from DGII's Oficina Virtual; DGII publishes no web service for
-  it).
-- **R13.** A range is rejected on save if: first > last; either bound is outside
+- **R13.** The company records the e-NCF ranges DGII authorised to it: type,
+  environment, first number, last number, expiry date, and the authorisation date (our
+  design: entered by the user from DGII's Oficina Virtual; DGII publishes no web service
+  for it).
+- **R14.** A range is rejected on save if: first > last; either bound is outside
   1…9,999,999,999; it overlaps another range of the same company, type and environment;
   or it has no expiry date and its type is neither 32 nor 34. For types 32 and 34 the
-  expiry date is optional; when set, R16 applies to it, but it is never written to the
-  XML or the PDF (R19) (our design; see Q4).
-- **R14.** At the moment an e-CF number is needed (R20), the module takes the lowest
+  expiry date is optional; when set, R17 applies to it, but it is never written to the
+  XML or the PDF (R20) (our design; see Q4).
+- **R15.** At the moment an e-CF number is needed (R21), the module takes the lowest
   unused number of the oldest non-expired range of the move's type, for the company's
   current environment. Numbers are taken strictly in order without gaps, under a
   database lock, so that two users posting at once never receive the same number and no
   number is skipped.
-- **R15.** The e-NCF is written as `E` + two-digit type + ten-digit zero-padded sequence
+- **R16.** The e-NCF is written as `E` + two-digit type + ten-digit zero-padded sequence
   (13 characters). It is stored in its own field on the move and the move's displayed
   number (`name`) is the e-NCF itself, without the space that Community's LATAM document
-  numbering would otherwise insert (our design). Numbers come from the ranges (R14), not
+  numbering would otherwise insert (our design). Numbers come from the ranges (R15), not
   from Community's sequence mixin; the implementer adapts the LATAM naming hooks
-  accordingly. The format check is the module's own (one regular expression:
-  `^E(31|32|33|34|41|43|44|45|46|47)\d{10}$`), so that no new library is needed.
-- **R16.** A range is "expired" from the day after its expiry date. DGII's rule: a range
+  accordingly. The format check is the module's own regular expression
+  `^E(31|32|33|34|41|43|44|45|46|47)\d{10}$`, and the two digits after `E` must equal
+  the move's type.
+- **R17.** A range is "expired" from the day after its expiry date. DGII's rule: a range
   is valid from its authorisation until 31 December of the following year, and may not
-  be used after expiry. A number is never taken from an expired range; the issue date of
-  the move must be on or before the range's expiry date.
-- **R17.** If no usable range exists for the type and environment, the posting is
+  be used after expiry. A number is never taken from an expired range, and the issue
+  date of the move must be on or before the range's expiry date.
+- **R18.** If no usable range exists for the type and environment, the posting is
   refused with a message naming the type and environment.
-- **R18.** A warning is shown on the range list, and once per day to users of the
-  invoicing group through an activity on the range (our design), when a range has fewer
-  than a configurable number of unused numbers left (default 100) or expires within 30
-  days.
-- **R19.** The printed representation and the XML show the range's expiry date
-  (`FechaVencimientoSecuencia`, format dd-MM-yyyy) for every type except 32 and 34,
-  where it is omitted.
+- **R19.** A warning is shown on the range list, and an activity is created on the range
+  for the accounting manager once (our design), when a range has fewer than a
+  configurable number of unused numbers left (default 100) or expires within 30 days.
+- **R20.** The XML (`FechaVencimientoSecuencia`, `dd-MM-yyyy`) and the printed
+  representation show the range's expiry date for every type except 32 and 34, where it
+  is never written (absent from those XSDs).
 
 ### D. Building the e-CF XML
 
-- **R20.** When a move with an e-CF type is posted, the module, in this order: takes the
-  e-NCF (R14); builds the XML (R21–R33); signs it (R34–R39); stores the signed XML as an
-  attachment of the move named `<RNC issuer><e-NCF>.xml`, e.g.
-  `101672919E310000000001.xml`; and sets the e-CF state to "to send" (R46). If any step
-  fails, the posting is rolled back and the user sees the reason (our design: signing is
-  part of posting so that the security code exists before any PDF is printed).
-- **R21.** The XML follows DGII's format and XSD for the move's type, version 1.0, root
-  element `ECF`, with the sections in the XSD order: `Encabezado` (with `Version`,
-  `IdDoc`, `Emisor`, `Comprador`, `InformacionesAdicionales`, `Transporte`, `Totales`,
-  `OtraMoneda`), `DetallesItems`, `Subtotales`, `DescuentosORecargos`, `Paginacion`,
-  `InformacionReferencia`, `FechaHoraFirma`, then the signature. Which fields appear for
-  each type, and their formats, are in Appendix A. The generated XML (before signing,
-  with the `Signature` element removed after signing) validates against DGII's XSD for
-  that type; a validation failure stops posting and lists the XSD errors.
-- **R22.** An element that has no value is left out entirely; the XML never contains
+- **R21.** When a move with an e-CF type is posted, the module, in this order: checks
+  the move against R8–R12 and R25–R38; takes the e-NCF (R15); builds the XML (R22–R38);
+  validates it against the type's XSD; signs it (R39–R44); stores the signed XML as an
+  attachment of the e-CF document named `<RNC issuer><e-NCF>.xml`, e.g.
+  `101672919E310000000001.xml`; and sets the e-CF state to `to_send` (R54). If any step
+  fails, the posting is rolled back, no number is consumed, and the user sees the reason
+  (our design: signing is part of posting so that the security code exists before any
+  PDF is printed; validating before signing matters because DGII still counts the number
+  as used when it rejects a malformed document).
+- **R22.** The XML follows DGII's format and XSD for the move's type, version 1.0, root
+  element `ECF` without namespace, with the sections in XSD order: `Encabezado`
+  (`Version`, `IdDoc`, `Emisor`, `Comprador`, `InformacionesAdicionales`, `Transporte`,
+  `Totales`, `OtraMoneda`), `DetallesItems`, `Subtotales`, `DescuentosORecargos`,
+  `Paginacion`, `InformacionReferencia`, `FechaHoraFirma`, then the signature (Appendix
+  A.2). Validation uses copies of DGII's XSDs shipped with the module. Two published
+  XSDs do not compile as served (Appendix A.3.9 D2, D3); the module ships them with the
+  smallest patch that makes them compile, keeps the unpatched originals next to them,
+  and documents each patch (see Q3). An XSD validation failure stops posting and lists
+  the XSD errors.
+- **R23.** For each type the module writes every element Appendix A.3 marks 1
+  (mandatory), writes elements marked 2 (conditional) exactly when their condition
+  holds, writes elements marked 3 (optional) only where R28–R38 give them a source, and
+  never writes an element marked 0 for that type. Where the format PDF is stricter than
+  the XSD, the PDF wins: `TipoIngresos` is always written on 31, 32, 33, 34, 44, 45 and
+  46; `TipoPago` always on 41 (Appendix A.3.9 D4, D5). `IndicadorServicioTodoIncluido`
+  is never written (undocumented, Q14).
+- **R24.** An element that has no value is left out entirely; the XML never contains
   empty elements (DGII rejects them).
-- **R23.** Text values are UTF-8 and escaped so that `"`, `'`, `<`, `>`, `&` appear only
-  as character references or predefined entities. Text longer than the field's maximum
-  length is truncated to that length (our design; the length list is in Appendix A).
-- **R24.** Amounts are in Dominican pesos (DOP) with a dot as decimal separator, no
-  thousands separator, and at most two decimals, except unit prices and the exchange
-  rate (up to four decimals) and `Subcantidad` (up to three). Rounding is half-up at the
-  third decimal (750.5212 → 750.52; 750.5276 → 750.53).
-- **R25.** Dates are written `dd-MM-yyyy`. `FechaHoraFirma` is written
-  `dd-MM-yyyy HH:mm:ss` in Dominican local time (UTC−4) and is the time of signing
-  (R34).
-- **R26.** Each invoice line becomes one `Item` with: line number (1…1,000, or 1…10,000
-  for type 32 under the RFCE threshold); billing indicator (R27); item name (product
-  name or line label); goods/service indicator (1 goods, 2 service, from the product
-  type: `service` → 2, otherwise 1); quantity; unit of measure code when the line has
-  one mapped (R74); unit price; discount amount when the line has a discount; and the
-  line amount. Lines with `display_type` section, note or similar are not items.
-- **R27.** Each item's billing indicator (_IndicadorFacturacion_) comes from its ITBIS
-  tax: 1 = ITBIS rate 1 (18 %), 2 = ITBIS rate 2 (16 %), 3 = ITBIS rate 3 (0 %), 4 =
-  exempt, 0 = not billable. The mapping is a field on `account.tax` (R73), preset for
-  the Community `l10n_do` taxes (`tax_18_sale` → 1; `tax_0_sale` "ITBIS Exempt" → 4) and
-  editable. A line with no ITBIS tax and no other mapping is treated as exempt (4) (our
-  design). A line with two ITBIS taxes is refused.
-- **R28.** Header totals are computed from the items: `MontoGravadoI1/I2/I3` = sum of
-  line amounts per indicator 1/2/3; `MontoGravadoTotal` = their sum; `MontoExento` = sum
-  for indicator 4; `ITBIS1` = 18, `ITBIS2` = 16, `ITBIS3` = 0 when the corresponding
-  taxable amount is present; `TotalITBIS1/2/3` = rounded tax per rate; `TotalITBIS` =
-  their sum; `MontoTotal` = `MontoGravadoTotal` + `MontoExento` + `TotalITBIS` +
-  `MontoImpuestoAdicional`; `MontoNoFacturable` = sum for indicator 0. The XML totals
-  equal the move's amounts in DOP within DGII's tolerance (R29).
-- **R29.** DGII accepts, per item, a difference of up to ±1.00 between the line amount
-  and quantity × unit price (after discounts/surcharges), and on `MontoTotal` a
-  difference up to the number of items (e.g. 3 items → ±3.00). Beyond these the document
-  is only conditionally accepted. The module computes every amount from Odoo's rounded
-  line and tax amounts so that its own differences are 0.00 in the normal case, and
-  refuses to post if its computed difference exceeds DGII's tolerance (our design: never
-  knowingly send a document that will be conditionally accepted).
-- **R30.** Prices that include tax (`price_include`) are converted to tax-excluded
-  amounts for the XML; `IndicadorMontoGravado` is then omitted or 0 (amounts exclude
-  ITBIS) (our design: always send ITBIS-excluded amounts; see Q6).
-- **R31.** Invoices in a currency other than DOP: all amount fields are in DOP using the
-  move's own rate (Community's `invoice_currency_rate`), and the `OtraMoneda` section
-  carries the currency code (DGII's currency table, Appendix A), the exchange rate to
-  four decimals, and the foreign-currency totals; each item carries its foreign-currency
-  unit price and amount.
-- **R32.** Payment data: `TipoPago` is 1 (cash) when the invoice due date equals the
-  issue date, 2 (credit) otherwise, 3 (free) when the total is 0 (our design for the
-  derivation); `FechaLimitePago` is the due date for credit; `TerminoPago` is the
-  payment-term name when present.
-- **R33.** Types 33 and 34 (and any type replacing a contingency NCF, R95) carry the
-  `InformacionReferencia` section: `NCFModificado`, `FechaNCFModificado`,
-  `CodigoModificacion`, and optionally `RazonModificacion` (the reason entered by the
-  user). A credit note issued more than 30 days after the original sets
-  `IndicadorNotaCredito` to 1, else 0 (DGII: after 30 days only the price, not the
-  ITBIS, is refunded — see Appendix A).
+- **R25.** Text values are UTF-8 and escaped so that `"`, `'`, `<`, `>`, `&` appear only
+  as predefined entities or character references. Text longer than the element's maximum
+  length (Appendix A.6) is cut to that length at a character boundary, with trailing
+  spaces removed (our design for the cutting). Values that must match a pattern (phones
+  `999-999-9999`, e-mails, letters-only fields, `TerminoPago` `[\s\d\w]{1,15}`) are left
+  out when the source value does not fit after removing characters the pattern forbids
+  (our design).
+- **R26.** Amounts are in Dominican pesos (DOP), with a dot as decimal separator, no
+  thousands separator, and always exactly two decimals (`1280.00`). Exceptions:
+  `PrecioUnitarioItem` and `PrecioOtraMoneda` up to four decimals; `TipoCambio` exactly
+  four decimals; `CantidadItem` up to two decimals (an Odoo quantity with more decimals
+  is rounded half-up to two; the per-line tolerance absorbs the difference). Rounding is
+  half-up at the third decimal (750.5212 → 750.52; 750.5276 → 750.53).
+- **R27.** Dates are written `dd-MM-yyyy` with leading zeros. `FechaHoraFirma` is
+  written `dd-MM-yyyy HH:mm:ss` (24-hour clock, leading zeros) in Dominican local time
+  (UTC−4, no daylight saving) and is the time of signing (R41).
+- **R28.** Issuer data (`Emisor`): `RNCEmisor` = company tax ID with non-digits removed;
+  `RazonSocialEmisor` = company name; `NombreComercial`, `Sucursal`,
+  `ActividadEconomica` from R3 when set; `DireccionEmisor` = street and street2 joined;
+  `Provincia` = the DGII code of the company's `state_id` (Community's Dominican states
+  `base.state_DO_NN` map to DGII code `NN0000`; the module ships this mapping as data);
+  `Municipio` from R3 when set; `TelefonoEmisor` from the company phone (R25);
+  `CorreoEmisor`, `WebSite`; `CodigoVendedor` = the invoice salesperson's login (types
+  where allowed); `FechaEmision` = the move's invoice date, which may not precede the
+  issuer start date (R3).
+- **R29.** Each product line becomes one `Item` with: `NumeroLinea` (1…n);
+  `IndicadorFacturacion` (R30); `NombreItem` (product name, or the first line of the
+  label when there is no product); `IndicadorBienoServicio` (2 for products of type
+  `service`, 1 otherwise; always 2 on type 47); `DescripcionItem` (the line label when
+  it differs from the name); `CantidadItem`; `UnidadMedida` when the line's unit has a
+  DGII code (R79); `PrecioUnitarioItem` (R33); for a line discount, `DescuentoMonto`
+  plus one `SubDescuento` with `TipoSubDescuento` `%`, the percentage and its amount;
+  `OtraMonedaDetalle` for foreign-currency moves (R34); and `MontoItem` = quantity ×
+  unit price − discount. Section and note lines are not items. A move with more than
+  1,000 product lines, or with a product line whose amount is negative, is refused (our
+  design for both; DGII's XSDs cap lines at 1,000 and forbid negative amounts — see Q20,
+  Q21).
+- **R30.** Each line's billing indicator comes from its ITBIS tax through a field on
+  `account.tax` (R77): 1 = ITBIS 18 %, 2 = ITBIS 16 %, 3 = ITBIS 0 %, 4 = exempt, 0 =
+  not billable. The field is preset for the `l10n_do` taxes (`tax_18_sale` → 1,
+  `tax_0_sale` "ITBIS Exempt" → 4) and editable, because a 0 % tax cannot be told apart
+  from an exemption by its rate. A line with no ITBIS tax is exempt (4) (our design). A
+  line with two ITBIS taxes is refused. DGII forces some types: every line of 43, 44 and
+  47 must be 4 and every line of 46 must be 3; a line with another indicator on those
+  types is refused.
+- **R31.** Header totals (Appendix A.5): `MontoGravadoI1/I2/I3` = sum of `MontoItem` per
+  indicator 1/2/3; `MontoGravadoTotal` = their sum; `MontoExento` = sum for indicator 4;
+  `ITBIS1` = 18, `ITBIS2` = 16, `ITBIS3` = 0 when the corresponding taxable amount is
+  present; `TotalITBIS1/2/3` = the move's own ITBIS amounts in DOP for taxes with that
+  indicator; `TotalITBIS` = their sum; `MontoImpuestoAdicional` = sum of additional
+  taxes (R37); `MontoTotal` = `MontoGravadoTotal` + `MontoExento` + `TotalITBIS` +
+  `MontoImpuestoAdicional`; `MontoNoFacturable` = sum for indicator 0. Withholdings
+  (R38) are informative and are not subtracted. For a DOP move without withholdings,
+  `MontoTotal` equals the move's `amount_total` (our design: the XML carries Odoo's
+  rounded amounts so that it matches the accounting).
+- **R32.** DGII accepts, per item, a difference of up to ±1.00 between `MontoItem` and
+  quantity × unit price − discount, and on the header totals a difference of up to the
+  number of items in pesos (3 items → ±3.00); beyond these it only conditionally accepts
+  the document. Before signing, the module recomputes DGII's checks (line amounts;
+  `TotalITBISn` = `MontoGravadoIn` × rate) and refuses to post if any difference exceeds
+  DGII's tolerance (our design: never knowingly send a document that will be
+  conditionally accepted).
+- **R33.** Prices that include tax (`price_include`) are converted to tax-excluded unit
+  prices and amounts for the XML; `IndicadorMontoGravado` is written as 0 on every type
+  that allows it and has ITBIS-taxed lines (our design: always send ITBIS-excluded
+  amounts; see Q6).
+- **R34.** Moves in a currency other than DOP: all amount fields are in DOP, converted
+  with the move's own rate (Community's `invoice_currency_rate`); the `OtraMoneda`
+  section carries `TipoMoneda` (DGII's currency code: the ISO code of the currency,
+  except CNY → `CHY` and VES → `VEF`; Appendix A.4), `TipoCambio` = DOP per one unit of
+  the currency with four decimals, and the foreign-currency totals; each item carries
+  `PrecioOtraMoneda` and `MontoItemOtraMoneda`. A move in a currency outside DGII's
+  list, or with a rate of 1,000 DOP or more per unit (the XSD allows three integer
+  digits), is refused.
+- **R35.** Payment data: `TipoPago` is 1 (cash) when the due date equals the invoice
+  date, 2 (credit) otherwise, and 3 (free) when the total is 0.00 (our design for the
+  derivation); `FechaLimitePago` = the due date when `TipoPago` is 2; `TerminoPago` =
+  the payment-term name (R25), on types that allow it. The payment-form table
+  (`TablaFormasPago`) and bank-account fields are not written (optional everywhere; our
+  design).
+- **R36.** Types 33 and 34, and any e-CF replacing a contingency NCF (R99), carry
+  `InformacionReferencia`: `NCFModificado`, `FechaNCFModificado`, `CodigoModificacion`,
+  and on 33/34 `RazonModificacion` when the user gave a reason (max 90 characters; from
+  the reversal or debit-note wizard's reason). Type 34 always carries
+  `IndicadorNotaCredito`: 1 when the note's date is more than 30 calendar days after the
+  credited document's date, else 0 (DGII: after 30 days only the price, not the ITBIS,
+  may be returned).
+- **R37.** Additional taxes with DGII codes 001–005 (legal tip 10 %, telecommunications
+  development contribution CDT 2 %, ISC on insurance 16 %, ISC on telecommunications 10
+  %, first vehicle registration 17 %; Appendix A.4 Tabla I) are written per line in
+  `TablaImpuestoAdicional` (at most two codes per line) and in the header
+  `ImpuestosAdicionales` grouped by code, with `TipoImpuesto`, `TasaImpuestoAdicional`
+  and `OtrosImpuestosAdicionales` = the move's own tax amount in DOP for that code. A
+  tax gets its DGII code through a field on `account.tax` (R77), preset for `l10n_do`'s
+  `tax_tip_sale` → 001. Additional taxes are refused on types 41, 43, 46 and 47 (not
+  allowed by DGII), and type 44 accepts only 001–005. ISC on alcohol and tobacco (codes
+  006–039) is out of scope: a move carrying a tax mapped to those codes is refused (Q7).
+- **R38.** On types 41 and 47 every item carries a `Retencion` block with
+  `IndicadorAgenteRetencionoPercepcion` = 1 and, from the line's withholding taxes
+  (`l10n_do` withholding taxes, classified through a field on `account.tax` as ITBIS
+  withholding or ISR withholding, R77), `MontoITBISRetenido` (41 only) and
+  `MontoISRRetenido` (required on 47; on 41 for service lines with ISR withheld), as
+  positive amounts. On 31, 33 and 34 the block is written only for lines that carry a
+  withholding tax. Header `TotalITBISRetenido` and `TotalISRRetencion` are the sums.
+  Perception fields are never written (that regime is not in force).
 
 ### E. Signing
 
-- **R34.** Signing uses W3C XML Signature (xmldsig-core) with: canonicalisation
+- **R39.** Signing uses W3C XML Signature with: canonicalisation
   `http://www.w3.org/TR/2001/REC-xml-c14n-20010315` (inclusive C14N 1.0, no comments);
   signature method `http://www.w3.org/2001/04/xmldsig-more#rsa-sha256`; one `Reference`
   with `URI=""`, one transform `http://www.w3.org/2000/09/xmldsig#enveloped-signature`,
   digest `http://www.w3.org/2001/04/xmlenc#sha256`; `KeyInfo/X509Data/X509Certificate`
   holding the signing certificate in base64 DER (no `KeyValue`, no chain).
   `DigestValue`, `SignatureValue` and `X509Certificate` are single-line base64 without
-  line breaks (our design; avoids ambiguity in the security code). The `Signature`
-  element is in the namespace `http://www.w3.org/2000/09/xmldsig#` without prefix and is
-  appended as the last child of the root element.
-- **R35.** Before the digest is computed, every whitespace-only text node and every
+  line breaks (our design). The `Signature` element is in the namespace
+  `http://www.w3.org/2000/09/xmldsig#` without prefix and is appended as the last child
+  of the root element.
+- **R40.** Before the digest is computed, every whitespace-only text node and every
   comment is removed from the document, which is then serialised compactly with the
   declaration `<?xml version="1.0" encoding="utf-8"?>`; the e-CF root carries no
   namespace declarations. The signed bytes are stored and sent exactly as signed; no
   step after signing may re-serialise, re-indent or reformat the XML (DGII: sign without
   whitespace preservation; a signed XML may not be altered).
-- **R36.** `FechaHoraFirma` is set to the signing time immediately before the digest is
+- **R41.** `FechaHoraFirma` is set to the signing time immediately before the digest is
   computed, and the same value is stored on the e-CF document for the printed
-  representation (R78).
-- **R37.** The security code is the first 6 characters of the base64 text of
+  representation (R83).
+- **R42.** The security code is the first 6 characters of the base64 text of
   `SignatureValue`, kept exactly (case-sensitive) and stored on the e-CF document.
-- **R38.** A signature produced by the module verifies with an independent XML-DSig
-  verifier (for tests: `xmlsec1 --verify` or an equivalent library) against the
-  certificate in `KeyInfo`.
-- **R39.** The same signing routine signs the seed (R40), the RFCE (R54), the ANECF
-  (R67) and any ACECF the module generates in tests; only the root element differs.
+- **R43.** A signature produced by the module verifies with an independent XML-DSig
+  verifier (in tests: `xmlsec1 --verify` when available, otherwise a verifier written in
+  the test from `lxml` C14N and `cryptography`) against the certificate in `KeyInfo`.
+- **R44.** The same signing routine signs the seed (R45), the RFCE (R59), the ANECF
+  (R72) and, in tests, the ACECF and ARECF fixtures; only the root element differs.
 
 ### F. Authentication with DGII
 
-- **R40.** To obtain a token, the module: GETs
+- **R45.** To obtain a token, the module: GETs
   `https://ecf.dgii.gov.do/{env}/autenticacion/api/autenticacion/semilla` (returns
-  `SemillaModel` with `valor` and `fecha`); signs that XML (R34, R35 — the seed keeps
+  `SemillaModel` with `valor` and `fecha`); signs that XML (R39, R40 — the seed keeps
   its own `xmlns:xsi`/`xmlns:xsd` declarations); POSTs it as multipart form field `xml`
-  (filename ending `.xml`, content type `text/xml`) to
+  (file name ending `.xml`, content type `text/xml`) to
   `https://ecf.dgii.gov.do/{env}/autenticacion/api/autenticacion/validarsemilla`; and
   reads `token`, `expira`, `expedido` (UTC, `yyyy-MM-ddTHH:mm:ssZ`) from the JSON
-  response. `{env}` is `testecf`, `certecf` or `ecf` (R85). An HTTP 400 answer (DGII
+  response. `{env}` is `testecf`, `certecf` or `ecf` (R89). An HTTP 400 answer (DGII
   uses it, with a plain-text body, when the certificate holder is not delegated for the
   RNC) stops the operation and shows DGII's text with a hint to check the delegation in
   the Oficina Virtual.
-- **R41.** The token is cached per company and environment, and reused for every call
+- **R46.** The token is cached per company and environment and reused for every call
   until 5 minutes before `expira` (our design for the margin; DGII: tokens last one
   hour, reuse them, renew before expiry, never one token per operation).
-- **R42.** All DGII calls send `Authorization: Bearer <token>` and use HTTPS only. A
+- **R47.** All DGII calls send `Authorization: Bearer <token>` and use HTTPS only. A
   response 401 causes one token renewal and one retry of that call; a second 401 stops
   the operation with an authentication error (no loops).
-- **R43.** The token and the certificate password are never written to logs, chatter
+- **R48.** The token and the certificate password are never written to logs, chatter
   messages or error texts.
 
 ### G. Submitting a full e-CF and following its status
 
-- **R44.** Full e-CF (every type except 32 under the RFCE threshold, R53) are sent by
+- **R49.** Full e-CF (every type except 32 under the RFCE threshold, R58) are sent by
   POST `https://ecf.dgii.gov.do/{env}/recepcion/api/facturaselectronicas`, multipart
   field `xml`, file name `<RNC issuer><e-NCF>.xml`, content type `text/xml`, with an
   explicit `Content-Length` (DGII refuses chunked multipart bodies). The response's
   `trackId` is stored on the e-CF document with the send time. A response with
-  `error`/`mensaje(s)` and no `trackId` is stored and the document goes to "send failed"
-  (R46). DGII error bodies come in several shapes (plain text, JSON with
-  `mensaje`/`mensajes`/`error`, HTML); the raw body is always stored and the best
+  `error`/`mensaje(s)` and no `trackId` is stored and the document goes to `send_failed`
+  (R54). DGII error bodies come in several shapes (plain text, JSON with
+  `mensaje`/`mensajes`/`error`, HTML); the raw body is always stored and the most
   readable message extracted for the user.
-- **R45.** Status is asked with GET
+- **R50.** Status is asked with GET
   `https://ecf.dgii.gov.do/{env}/consultaresultado/api/consultas/estado?trackid=<trackId>`.
-  Its `codigo` (number or numeric string) maps to states: 0 not found, 1 accepted, 2
-  rejected, 3 in process, 4 conditionally accepted. The response's `mensajes` (code +
-  text pairs), `fechaRecepcion` and `secuenciaUtilizada` are stored. An unknown `codigo`
-  or an empty body is an error, never "not found".
-- **R46.** The e-CF state of a move is one of (our names):
-
-  | State                  | Meaning                                                             | Final? |
-  | ---------------------- | ------------------------------------------------------------------- | ------ |
-  | `to_send`              | Signed, waiting to be sent                                          | no     |
-  | `sent`                 | DGII returned a TrackId (or, for RFCE, is still processing)         | no     |
-  | `accepted`             | DGII code 1                                                         | yes    |
-  | `accepted_conditional` | DGII code 4: valid, with observations                               | yes    |
-  | `rejected`             | DGII code 2                                                         | yes    |
-  | `send_failed`          | A transport or configuration error stopped the send; needs a person | no     |
-  | `annulled`             | The e-NCF was voided through ANECF (R67)                            | yes    |
-
-  A move without e-CF type has no e-CF state.
-
-- **R47.** Right after an interactive send, the module waits 2 seconds and asks for the
+  Its `codigo` (number or numeric string) maps to: 0 not found, 1 accepted, 2 rejected,
+  3 in process, 4 conditionally accepted. The response's `mensajes` (code + text pairs),
+  `fechaRecepcion` and `secuenciaUtilizada` are stored. An unknown `codigo` or an empty
+  body is an error, never "not found".
+- **R51.** Right after an interactive send, the module waits 2 seconds and asks for the
   status once (DGII: validation takes about 200 ms on average). Documents still `sent`
-  are then checked by a scheduled action with a progressive back-off per document: 1, 2,
-  4, 8, 16, 32, then every 60 minutes, stopping after 72 hours without a final state;
-  such a document gets the flag "needs review" and an activity for the invoicing manager
-  (our design for the intervals; DGII requires back-off and an explicit stop condition).
-- **R48.** If a send times out or the connection drops before a response, the document
+  are then checked by a scheduled action with a progressive back-off per document: after
+  1, 2, 4, 8, 16 and 32 minutes, then every 60 minutes, stopping after 72 hours without
+  a final state; such a document gets the flag "needs review" and an activity for the
+  accounting manager (our design for the intervals; DGII requires back-off and an
+  explicit stop condition). A code-0 ("not found") answer within the first hour is
+  treated like "in process".
+- **R52.** If a send times out or the connection drops before a response, the document
   is not re-sent blindly (DGII records a second submission of the same e-NCF as a new,
   rejected TrackId): the module first asks GET
   `https://ecf.dgii.gov.do/{env}/consultatrackids/api/trackids/consulta?rncemisor=<RNC>&encf=<e-NCF>`.
   If DGII lists one or more TrackIds, the module adopts the most favourable one
-  (accepted > conditionally accepted > in process > rejected) and continues with R45.
+  (accepted > conditionally accepted > in process > rejected) and continues with R50.
   Only an explicit "not found" answer (DGII returns it as HTTP 400 with `codigo` 0 /
   "TrackId no encontrado") allows a re-send, with back-off; any other error leaves the
   document in `send_failed` with "needs review". In the certification environment, where
   DGII does not publish this query, the document goes to `send_failed` with "needs
   review" instead of being re-sent (our design).
-- **R49.** When DGII rejects (code 2), the move shows DGII's messages. If
+- **R53.** When DGII rejects (code 2), the move shows DGII's messages. If
   `secuenciaUtilizada` is false, the user may reset the move to draft, correct it, and
   post it again with the **same** e-NCF. If it is true, posting again assigns the next
   free e-NCF; the rejected number stays recorded on the old e-CF document, with its XML
   (DGII: a consumed number must not be reused).
-- **R50.** A move in `to_send`, `sent`, `accepted` or `accepted_conditional` cannot be
-  reset to draft or deleted. To undo an accepted or conditionally accepted document the
-  user issues a credit note (type 34) with modification code 1 (DGII: corrections only
-  through credit/debit notes). A move in `to_send` may be voided only through ANECF
-  (R67).
-- **R51.** Each submission attempt is kept as an e-CF document record (R70) holding the
-  signed XML, the DGII response bodies, TrackId, timestamps and the final state, so that
-  a move may have several documents (one per attempt or per e-NCF) and the full history
-  is auditable.
-- **R52.** Every send and status call is logged in the move's chatter in one line per
-  state change (our design), and errors with their DGII code and message are visible on
-  the move form.
+- **R54.** The e-CF state of a move is one of (our names):
+
+  | State                  | Meaning                                                                       | Final? |
+  | ---------------------- | ----------------------------------------------------------------------------- | ------ |
+  | `to_send`              | Signed, waiting to be sent                                                    | no     |
+  | `sent`                 | DGII returned a TrackId and has no verdict yet                                | no     |
+  | `accepted`             | DGII code 1                                                                   | yes    |
+  | `accepted_conditional` | DGII code 4: valid, with observations                                         | yes    |
+  | `rejected`             | DGII code 2                                                                   | yes    |
+  | `send_failed`          | A transport, configuration or unclear answer stopped the send; needs a person | no     |
+  | `annulled`             | The e-NCF was voided through ANECF (R72)                                      | yes    |
+
+  A move without e-CF type has no e-CF state. "Retry" on a `send_failed` document
+  applies R52 first when the failure was a timeout.
+
+- **R55.** A move in `to_send`, `sent`, `send_failed`, `accepted` or
+  `accepted_conditional` cannot be reset to draft or deleted. To undo an accepted or
+  conditionally accepted document the user issues a credit note (type 34) with
+  modification code 1 (DGII: corrections only through credit or debit notes). A move in
+  `to_send` that was never transmitted may be voided only through ANECF (R72).
+- **R56.** Each signed e-CF is kept as an e-CF document record (R75) holding the signed
+  XML, the DGII response bodies, TrackId, timestamps and the final state, so that a move
+  may have several documents (one per e-NCF or per correction) and the full history is
+  auditable.
+- **R57.** Every state change is written to the move's chatter as one line (our design),
+  and errors with their DGII code and message are visible on the move form.
 
 ### H. Type 32 under the threshold: the consumer summary (RFCE)
 
-- **R53.** A type-32 document whose `MontoTotal` in DOP is **under 250,000.00** is not
-  sent in full. The full e-CF is still built and signed (R20) and kept by the issuer;
+- **R58.** A type-32 document whose `MontoTotal` in DOP is **under 250,000.00** is not
+  sent in full. The full e-CF is still built and signed (R21) and kept by the issuer;
   DGII receives only its RFCE. At 250,000.00 or more, type 32 is sent in full like any
-  other type (R44).
-- **R54.** The RFCE has root `RFCE`, version 1.0, and carries (Appendix A.6): type 32,
-  the e-NCF, income type, payment type and payment forms, issuer RNC, legal name and
-  issue date, the buyer's RNC or foreign ID and name when known, the totals (taxable
-  total, exempt, total ITBIS, additional taxes, `MontoTotal`, non-billable, period
-  amount) and `CodigoSeguridadeCF`, which is the security code of the **full** signed
-  e-CF (R37). The RFCE is then itself signed (R34).
-- **R55.** The RFCE is sent by POST
+  other type (R49).
+- **R59.** The RFCE has root `RFCE`, version 1.0, and carries the fields of Appendix
+  A.7, copied from the full e-CF: type 32, the e-NCF, `TipoIngresos`, `TipoPago`, issuer
+  RNC, legal name and issue date, the buyer's RNC or foreign ID and name when known, the
+  totals (taxable per rate and total, exempt, ITBIS per rate and total, additional taxes
+  by code without rate, `MontoTotal`, non-billable, period amount) and
+  `CodigoSeguridadeCF`, which is the security code of the **full** signed e-CF (R42).
+  The RFCE is itself signed (R39). Amounts carry exactly two decimals.
+- **R60.** When the type-32 document has no buyer data at all, the RFCE omits the
+  `Comprador` element (our design: DGII's format marks it optional and forbids empty
+  elements, although its XSD requires it; the shipped RFCE XSD is patched accordingly
+  and the patch documented, see Q15).
+- **R61.** The RFCE is sent by POST
   `https://fc.dgii.gov.do/{env}/recepcionfc/api/recepcion/ecf`, multipart field `xml`,
-  file name `<RNC issuer><e-NCF>.xml`. DGII answers in the same call (no TrackId) with
-  `codigo`, `estado`, `mensajes`, `encf`, `secuenciaUtilizada`; the module maps the
-  answer to accepted / accepted_conditional / rejected the same way as R45, and handles
-  `secuenciaUtilizada` as in R49.
-- **R56.** When the RFCE answer is not final or the call failed, the module asks GET
+  file name `<RNC issuer><e-NCF>.xml`, with the same token as R46. DGII answers in the
+  same call (no TrackId) with `codigo`, `estado`, `mensajes`, `encf`,
+  `secuenciaUtilizada`; the module maps `estado` "Aceptado" / "Aceptado Condicional" /
+  "Rechazado" to `accepted` / `accepted_conditional` / `rejected` and handles
+  `secuenciaUtilizada` as in R53. When the call fails or times out, the module asks GET
   `https://fc.dgii.gov.do/{env}/consultarfce/api/Consultas/Consulta?RNC_Emisor=<RNC>&ENCF=<e-NCF>&Cod_Seguridad_eCF=<security code>`
-  with the back-off of R47.
-- **R57.** No document is sent to a buyer for type 32 under the threshold; the buyer
-  gets the printed representation (R76–R82).
+  before any re-send, with the back-off of R51.
+- **R62.** No document is sent to a buyer for type 32 under the threshold; the buyer
+  gets the printed representation (R80–R86).
 
 ### I. Delivery to electronic buyers and their responses
 
-- **R58.** After a full e-CF of type 31, 33, 34, 44, 45 or 46 becomes `accepted` or
-  `accepted_conditional`, the module checks whether the buyer is an electronic buyer by
-  asking DGII's directory GET
+- **R63.** After a full e-CF of type 31, 33, 34, 44, 45 or 46 becomes `accepted` or
+  `accepted_conditional` (DGII: a satisfactory verdict enables delivery), the module
+  checks whether the buyer is an electronic buyer by asking GET
   `https://ecf.dgii.gov.do/{env}/consultadirectorio/api/consultas/obtenerdirectorioporrnc?RNC=<buyer RNC>`.
   Directory answers are cached per RNC and environment for 24 hours (our design for the
   duration; DGII requires a cache and forbids a directory call per document). The answer
   may be a single object or a list; both are accepted, and an empty list or HTTP 404
-  means "not listed". (DGII retired the full-list directory query in 2026; only the
-  per-RNC query is used.)
-- **R59.** If the buyer is listed, the module sends the signed e-CF (the same bytes as
-  sent to DGII) by POST to the buyer's reception service:
-  `<urlRecepcion>/fe/recepcion/api/ecf`, multipart field `xml`, file name
-  `<RNC issuer><e-NCF>.xml`. When the directory gives an authentication URL
-  (`urlOpcional`), the module first obtains a token from the buyer's
+  means "not listed". Buyers without an RNC are never looked up. (See Q9 on the list of
+  types.)
+- **R64.** If the buyer is listed, the module sends the signed e-CF (the same bytes as
+  sent to DGII) by POST to `<urlRecepcion>/fe/recepcion/api/ecf`, multipart field `xml`,
+  file name `<RNC issuer><e-NCF>.xml`. When the directory gives an authentication URL
+  (`urlOpcional`), the module first obtains a token from
   `<urlOpcional>/fe/autenticacion/api/semilla` and
-  `/fe/autenticacion/api/validacioncertificado`, as in R40, and sends it as Bearer
-  header.
-- **R60.** The buyer's answer is a signed ARECF. The module stores it on the e-CF
-  document, verifies its signature (R34 algorithms) and that `RNCEmisor`, `RNCComprador`
-  and `eNCF` match, and sets the delivery state: `received` (`Estado` 0) or
-  `not_received` (`Estado` 1, with `CodigoMotivoNoRecibido`: 1 specification error, 2
-  signature error, 3 duplicate, 4 buyer RNC does not match). An answer that fails
-  verification sets `delivery_error`.
-- **R61.** If the buyer is not listed, delivery state is `not_electronic` and nothing is
-  sent; the buyer gets the printed representation. If the send fails for transport
-  reasons, it is retried with the back-off of R47 and then flagged "needs review".
-- **R62.** The module does not deliver to buyers in the pre-certification environment
-  unless the directory returns a URL (DGII's pre-certification directory returns DGII's
-  own simulator). Documents of types 41, 43 and 47 are never delivered (the issuer is
-  the buyer).
-- **R63.** The module exposes the issuer's commercial-approval service at
+  `<urlOpcional>/fe/autenticacion/api/validacioncertificado`, as in R45, caches it like
+  R46 per buyer, and sends it as Bearer header. URLs are joined with exactly one slash.
+- **R65.** The buyer's answer is a signed ARECF. The module stores it on the e-CF
+  document, verifies its signature (R39 algorithms, against the certificate in its
+  `KeyInfo`) and that `RNCEmisor`, `RNCComprador` and `eNCF` match, and sets the
+  delivery state: `received` (`Estado` 0) or `not_received` (`Estado` 1, showing
+  `CodigoMotivoNoRecibido`: 1 specification error, 2 signature error, 3 duplicate, 4
+  buyer RNC does not match). An answer that fails verification sets `delivery_error`.
+- **R66.** If the buyer is not listed, the delivery state is `not_electronic` and
+  nothing is sent; the buyer gets the printed representation. If the send fails for
+  transport reasons, it is retried with the back-off of R51 and then flagged "needs
+  review".
+- **R67.** Documents of types 32 (under the threshold), 41, 43 and 47 are never
+  delivered (no buyer, or the issuer is the buyer). E-CF replacing a contingency NCF are
+  never delivered (R99).
+- **R68.** The module exposes the issuer's commercial-approval service at
   `/fe/aprobacioncomercial/api/ecf` (POST, multipart field `xml`), and the optional
   authentication service at `/fe/autenticacion/api/semilla` (GET) and
-  `/fe/autenticacion/api/validacioncertificado` (POST), under a base URL the company
-  publishes in DGII's directory (R88). Paths are matched case-insensitively (DGII
-  requirement).
-- **R64.** On an incoming ACECF the module: checks the XML against DGII's ACECF XSD;
+  `/fe/autenticacion/api/validacioncertificado` (POST), under the base URL the company
+  registers with DGII (R92). Paths are matched case-insensitively (DGII requirement).
+  See Q1 on where these services live.
+- **R69.** On an incoming ACECF the module: validates it against DGII's ACECF XSD;
   verifies its signature; finds the e-CF by `RNCEmisor` (must be the company's RNC) and
   `eNCF`; checks that `RNCComprador`, `FechaEmision` and `MontoTotal` match the stored
-  e-CF. If all checks pass it answers HTTP 200, stores the ACECF on the e-CF document
-  and sets the commercial-approval state to `approved` (`Estado` 1) or `refused`
-  (`Estado` 2, with `DetalleMotivoRechazo` shown on the move). Otherwise it answers HTTP
-  400 and stores nothing.
-- **R65.** When the authentication service is enabled, the approval service requires a
-  valid Bearer token issued by R63's validation endpoint (tokens last 1 hour, our
-  design); when it is disabled, the approval service accepts unauthenticated posts (DGII
-  makes authentication optional).
-- **R66.** A `refused` approval puts an activity on the move for its salesperson
+  e-CF and that the e-CF is `accepted` or `accepted_conditional`. If all checks pass it
+  answers HTTP 200, stores the ACECF on the e-CF document and sets the
+  commercial-approval state to `approved` (`Estado` 1) or `refused` (`Estado` 2, with
+  `DetalleMotivoRechazo` shown on the move). Otherwise it answers HTTP 400 with a short
+  reason and stores nothing.
+- **R70.** When the authentication service is enabled in the settings, the approval
+  service requires a Bearer token issued by R68's validation endpoint; the validation
+  endpoint issues a token (valid 1 hour, our design) only if the posted seed is one it
+  issued in the last 5 minutes (our design), is unaltered, and carries a valid signature
+  (full XML-DSig verification, not only the digest). When the authentication service is
+  disabled, the approval service accepts unauthenticated posts (DGII makes
+  authentication optional).
+- **R71.** A `refused` approval puts an activity on the move for its salesperson
   suggesting a credit note with code 1 (DGII: an invoice refused commercially is voided
   by a credit note sent to DGII and the buyer) (our design for the activity). The module
   does not create the credit note itself.
 
 ### J. Voiding unused numbers (ANECF)
 
-- **R67.** A user with the accounting-manager role can void numbers that were never sent
+- **R72.** A user with the accounting-manager role can void numbers that were never sent
   to DGII or a buyer: a range of unused numbers of one type, or the e-NCF of a move in
   `to_send` that was never transmitted. The module builds an ANECF (root `ANECF`,
-  Appendix A.7: header with version 1.0, issuer RNC, total count and generation time
+  Appendix A.9: header with version 1.0, issuer RNC, total count and generation time
   `dd-MM-yyyy HH:mm:ss`; up to 10 detail lines, one per type, each with up to 10,000
   from–to pairs and a count), signs it, and POSTs it to
   `https://ecf.dgii.gov.do/{env}/anulacionrangos/api/operaciones/anularrango`, multipart
   field `xml`.
-- **R68.** On a successful answer the voided numbers are marked voided on their range
+- **R73.** On a successful answer the voided numbers are marked voided on their range
   and can never be assigned; a move whose number was voided goes to `annulled` and is
   cancelled (Community `button_cancel`). On a partial answer ("annulled except the
   listed numbers") only the numbers not listed are marked. On failure nothing changes
   and DGII's messages are shown.
-- **R69.** The wizard refuses numbers that are already sent, accepted, conditionally
-  accepted or rejected-with-consumed-sequence, and numbers higher than the next number
-  to be assigned unless the user ticks "void to end of range" (our design).
+- **R74.** The wizard refuses numbers that are already sent, accepted, conditionally
+  accepted, or rejected with a consumed sequence, and numbers beyond the next number to
+  be assigned unless the user ticks "void to the end of the range" (our design).
 
-### K. Data kept (see also the Data section)
+### K. Data kept
 
-- **R70.** Each e-CF document record keeps: move, company, environment, type, e-NCF,
+- **R75.** Each e-CF document record keeps: move, company, environment, type, e-NCF,
   state, signed XML attachment, file name, signature time, security code, TrackId, DGII
-  response (raw body and parsed messages), `secuenciaUtilizada`, send and last-check
-  times, next-check time, retry count, "needs review" flag, delivery state and ARECF
-  attachment, commercial-approval state and ACECF attachment, and (for type 32) whether
-  it went as RFCE plus the RFCE attachment.
-- **R71.** The signed XML and every DGII or buyer response are kept for at least 10
+  responses (raw bodies and parsed messages), `secuenciaUtilizada`, send and last-check
+  times, next-check time, retry count, "needs review" flag, "issued in contingency"
+  flag, delivery state and ARECF attachment, commercial-approval state and ACECF
+  attachment, and, for type 32, whether it went as RFCE plus the RFCE attachment.
+- **R76.** The signed XML and every DGII or buyer response are kept for at least 10
   years: the module never deletes them, and deleting a move that has e-CF documents is
   refused (DGII: issuers keep e-CF for ten years).
-- **R72.** Partners get a fiscal category (taxpayer, final consumer, government, special
-  regime, foreign) used by R7, defaulted from the tax ID: 9 or 11 digits → taxpayer;
-  empty → final consumer; non-DO country → foreign (our design).
-- **R73.** Taxes get a DGII billing indicator (R27) and, for additional taxes, DGII's
-  additional-tax code (Appendix A.5), so that ISC, CDT, legal tip and other additional
-  taxes go to `ImpuestosAdicionales` and not to ITBIS.
-- **R74.** Units of measure get an optional DGII unit code (Appendix A.5); when empty
-  the `UnidadMedida` element is left out.
-- **R75.** Vendor bills of types 41 and 47 carry the ITBIS and ISR withheld
-  (`ITBISRetenido`, `ISRRetencion`) from the withholding taxes of Community `l10n_do`
-  (`retention` taxes); see Appendix A.
+- **R77.** Taxes get: a DGII billing indicator (R30); an additional-tax code (R37); a
+  withholding kind (none / ITBIS withheld / ISR withheld) (R38). The module presets them
+  for the `l10n_do` tax templates where the template makes the meaning clear and leaves
+  the others empty.
+- **R78.** Partners get a fiscal category (taxpayer, final consumer, government, special
+  regime, foreign) used by R7, defaulted from the tax ID and country: non-DO country →
+  foreign; 9 or 11 digits → taxpayer; empty → final consumer (our design).
+- **R79.** Units of measure get an optional DGII unit code (Appendix A.4 Tabla IV); when
+  empty the `UnidadMedida` element is left out. The module presets the code for
+  Community's units whose meaning is unambiguous (unit → 43, kg → 21, g → 17, L → 24, m
+  → 26, hour → 19) (our design for the preset list).
 
 ### L. Printed representation
 
-- **R76.** The invoice PDF of a move with an e-CF state other than
-  `to_send`-before-signing shows, in the top right: the type name in words (e.g.
-  "Factura de Crédito Fiscal Electrónica"), the e-NCF, and, except for types 32 and 34,
-  "Fecha Vencimiento" with the range's expiry date; for types 33/34 also the modified
-  NCF and the modification code in words (1 "Anula el NCF modificado", 2 "Corrige Texto
-  del Comprobante Fiscal modificado", 3 "Corrige montos del NCF modificado", 4
-  "Reemplazo NCF emitido en contingencia" — DGII's own descriptions).
-- **R77.** Top left: trade name (if any), legal name, branch (if any), RNC, address,
+- **R80.** The invoice PDF of a signed move shows, in the top right: the type name in
+  words (e.g. "Factura de Crédito Fiscal Electrónica"), the e-NCF, and, except for types
+  32 and 34, "Fecha Vencimiento" with the range's expiry date; for types 33/34 also the
+  modified NCF and the modification code in words (1 "Anula el NCF modificado", 2
+  "Corrige Texto del Comprobante Fiscal modificado", 3 "Corrige montos del NCF
+  modificado", 4 "Reemplazo NCF emitido en contingencia" — DGII's descriptions).
+- **R81.** Top left: trade name (if any), legal name, branch (if any), RNC, address,
   municipality, province, issue date. Below it: buyer's legal name and RNC (RNC optional
   for type 32 under the threshold).
-- **R78.** Body columns: quantity; `E` left of the description for exempt items;
+- **R82.** Body columns: quantity; `E` left of the description for exempt items;
   description; unit of measure in words when present; unit price; ITBIS of the line;
-  value. Totals: taxable subtotal (sum of `MontoGravadoTotal`), exempt subtotal, total
-  ITBIS, total ISC, CDT and legal tip when present, total (`MontoTotal`); global
-  discounts/surcharges with description, percentage and amount when present. For
-  foreign-currency invoices the currency code is appended to amount labels.
-- **R79.** Bottom left, at least 2 cm from the page edge: a QR code of at least 22 × 22
-  mm with 3 mm quiet zone, QR version 8, encoding the verification URL of R80; below it
-  the text "Código de Seguridad: " + the security code, and "Fecha de Firma Digital: " +
-  the signature time `dd-MM-yyyy HH:mm:ss`.
-- **R80.** Verification URL for a full e-CF:
+  value. Totals: taxable subtotal (`MontoGravadoTotal`), exempt subtotal, total ITBIS,
+  legal tip and CDT when present, other additional taxes when present, total
+  (`MontoTotal`). For foreign-currency moves the currency code is appended to the amount
+  labels.
+- **R83.** Bottom left, at least 2 cm from the page edge: a QR code of at least 22 × 22
+  mm with a 3 mm quiet zone, QR version 8, encoding the verification URL of R84; below
+  it the text "Código de Seguridad: " followed by the security code, and "Fecha de Firma
+  Digital: " followed by the signature time `dd-MM-yyyy HH:mm:ss`.
+- **R84.** Verification URL for a full e-CF:
   `https://ecf.dgii.gov.do/{env}/ConsultaTimbre?RncEmisor=<RNC>&RncComprador=<buyer RNC>&ENCF=<e-NCF>&FechaEmision=<dd-MM-yyyy>&MontoTotal=<amount>&FechaFirma=<dd-MM-yyyy HH:mm:ss>&CodigoSeguridad=<code>`;
   for type 32 under the threshold:
   `https://fc.dgii.gov.do/{env}/ConsultaTimbreFC?RncEmisor=<RNC>&ENCF=<e-NCF>&MontoTotal=<amount>&CodigoSeguridad=<code>`.
-  `MontoTotal` is the exact string of the XML's `MontoTotal`; the space in `FechaFirma`
-  is written `%20` (colons may stay literal or be `%3A`; both decode the same); every
-  character of the security code other than A–Z, a–z, 0–9 is percent-encoded with
-  upper-case hex (so `+` → `%2B`, `/` → `%2F`, `=` → `%3D`) per DGII's list of reserved
-  characters — a literal `+` would be read as a space. Parameters appear in the order
-  shown. `RncComprador` is omitted when the e-CF has no `RNCComprador` and always for
-  types 43 and 47 (see Q8).
-- **R81.** Documents issued while offline (R93) carry the legend "e-CF emitido en
-  modalidad de Contingencia, el cual podrá ser consultado para su validez fiscal, a
-  partir de las setenta y dos (72) horas." Documents with `IndicadorEnvioDiferido` = 1
-  carry "e-CF emitido en modalidad Envío Diferido, podrá ser consultado para su validez
-  fiscal, a partir de las veinticuatro (24) horas." (Legends are DGII's prescribed
-  texts.)
-- **R82.** In the pre-certification and certification environments the PDF shows a
-  diagonal "NO VALID FOR TAX PURPOSES – TEST ENVIRONMENT" mark (our wording and design)
+  Parameters appear in this order. `MontoTotal` is the exact string of the XML's
+  `MontoTotal`; the space in `FechaFirma` is written `%20` (colons stay literal; `%3A`
+  would decode the same); every character of the security code other than A–Z, a–z, 0–9
+  is percent-encoded with upper-case hex (`+` → `%2B`, `/` → `%2F`, `=` → `%3D`), per
+  DGII's list of reserved characters — a literal `+` would be read as a space.
+  `RncComprador` is omitted when the e-CF has no `RNCComprador`, and always for types 43
+  and 47 (see Q8).
+- **R85.** Documents signed while DGII was unreachable (R97) carry the legend "e-CF
+  emitido en modalidad de Contingencia, el cual podrá ser consultado para su validez
+  fiscal, a partir de las setenta y dos (72) horas." until the document reaches a final
+  state (DGII's prescribed text; our design for dropping it on reprints after
+  acceptance).
+- **R86.** In the pre-certification and certification environments the PDF shows a
+  diagonal "NOT VALID FOR TAX PURPOSES – TEST ENVIRONMENT" mark (our wording and design)
   so that a test document can never be mistaken for a fiscal one.
-- **R83.** When the printed lines do not fit one page, every page repeats the header
-  (R76–R77) and the QR block (R79), and every page but the last shows the page number
-  and the page subtotals that DGII lists (taxable, exempt, ITBIS, additional taxes, page
-  total) (Appendix A, `Paginacion`). The PDF may span several pages; the XML
-  `Paginacion` section is optional and omitted (our design).
-- **R84.** Emailing the invoice through Community's send wizard attaches both the PDF
-  and the signed XML (our design).
+- **R87.** When the printed lines do not fit one page, every page repeats the header
+  (R80–R81) and the QR block (R83), and every page except the last shows its page number
+  and the page subtotals DGII lists (taxable, exempt, ITBIS, additional taxes, page
+  total; Appendix A.3.5). The XML `Paginacion` section is not written (our design; it is
+  optional when the issuer does not declare pages — see Q20).
+- **R88.** Sending the invoice by e-mail through Community's send wizard attaches both
+  the PDF and the signed XML (our design). For a type-32 document under the threshold
+  the signed full e-CF is attached, not the RFCE.
 
 ### M. Environments
 
-- **R85.** Each company has one active environment: **pre-certification** (path
+- **R89.** Each company has one active environment: **pre-certification** (path
   `testecf`), **certification** (`certecf`) or **production** (`ecf`). New companies
   start in pre-certification. The path segment is inserted into every DGII URL above.
-- **R86.** Ranges (R12), tokens (R41), directory cache (R58) and e-CF documents are all
-  tied to an environment. A number range of one environment is never used in another,
-  and a token of one environment is never sent to another. (DGII forbids crossing
-  credentials or data between environments.)
-- **R87.** Changing the environment is allowed only to the accounting manager, only when
+- **R90.** Ranges (R13), tokens (R46), the directory cache (R63) and e-CF documents are
+  all tied to an environment. A number range of one environment is never used in
+  another, and a token of one environment is never sent to another. (DGII forbids
+  crossing credentials or data between environments.)
+- **R91.** Changing the environment is allowed only to the accounting manager, only when
   the company has no e-CF document in `to_send`, `sent` or `send_failed`, and requires
   confirming a dialog that names the old and new environment. The change is logged on
   the company with user and time (our design).
-- **R88.** The settings show, for the selected environment, the three URLs the company
-  must register with DGII for its own services (authentication, reception, commercial
-  approval), built from the database's public base URL and the paths of R63, ready to
-  copy into DGII's certification portal or Oficina Virtual. The reception URL belongs to
-  the receiver module and is shown only when that module is installed.
-- **R89.** In pre-certification, DGII's own ranges are 1–10,000,000 for every type
-  (1–50,000,000 for type 32), expiring 31-12-2028 except 32 and 34 which do not expire.
-  The settings offer a button that creates exactly these ranges for the company's
-  pre-certification environment (our design).
-- **R90.** Moves posted while the company was in pre-certification or certification keep
+- **R92.** The settings show, for the selected environment, the URLs the company must
+  register with DGII for its own services (authentication and commercial approval from
+  this module; reception from the receiver module when installed), built from the
+  database's public base URL (`web.base.url`, overridable per company) and the paths of
+  R68, ready to copy into DGII's certification portal or Oficina Virtual. DGII requires
+  these services to use HTTPS on standard ports; the settings warn when the base URL is
+  not `https://` on port 443.
+- **R93.** In pre-certification, DGII gives every taxpayer the ranges 1–10,000,000 for
+  every type (1–50,000,000 for type 32), expiring 31-12-2028 except 32 and 34, which do
+  not expire. The settings offer a button that creates exactly these ranges for the
+  company's pre-certification environment, taking the values from a data file so they
+  can be updated when DGII changes them (our design).
+- **R94.** Moves posted while the company was in pre-certification or certification keep
   that environment on their e-CF documents; switching to production does not resend or
-  renumber them. They are excluded from any fiscal report the module provides (our
-  design).
+  renumber them, and they keep the R86 mark.
 
 ### N. Contingency and DGII unavailability
 
-- **R91.** If DGII cannot be reached when a move is posted (connection error, timeout,
+- **R95.** If DGII cannot be reached when a move is posted (connection error, timeout,
   HTTP 5xx), posting still succeeds: the e-CF is signed and stays `to_send`, and the
   scheduled action sends it later with back-off, oldest first, at a steady rate of at
   most a configurable number of documents per minute per company (default 30) (our
-  design for the rate; DGII: no bursts after an outage, send in chronological order).
-- **R92.** A document left in `to_send` for more than 72 hours after its signature time
+  design for the rate; DGII: no bursts after an outage, send in chronological order,
+  check the first results before continuing).
+- **R96.** A document left in `to_send` for more than 72 hours after its signature time
   is flagged "needs review" and an activity is created for the accounting manager (DGII:
   offline e-CF must reach DGII within 72 hours of reconnection).
-- **R93.** A move signed while DGII was unreachable is marked "issued in contingency";
-  its printed representation carries the contingency legend (R81) until the document
-  reaches a final state, after which reprints omit it (our design for reprints).
-- **R94.** The user can set a company-level "contingency" switch (our design) that skips
-  all DGII calls at posting, for planned outages; the scheduled action resumes sending
-  when the switch is turned off.
-- **R95.** When the company had to issue pre-electronic NCF (series B) during a declared
-  contingency, it can create the replacing e-CF from such a move: the new e-CF has the
-  type matching the B document, carries `InformacionReferencia` with the B number as
-  `NCFModificado`, its date as `FechaNCFModificado` and code 4, is sent only to DGII
-  (never delivered to the buyer, R58 does not apply), and is printed with neither QR
-  legend nor delivery. (DGII: replacement e-CF identify the B number with code 4 and go
-  only to DGII.) Recording the B number on the original move is a free-text field (our
-  design).
+- **R97.** A move signed while DGII was unreachable, or while the switch of R98 was on,
+  is marked "issued in contingency" and printed with the legend of R85.
+- **R98.** The accounting manager can set a company-level "offline" switch (our design)
+  that skips all DGII calls at posting, for planned DGII maintenance windows; the
+  scheduled action resumes sending when the switch is turned off.
+- **R99.** When the company had to issue pre-electronic NCF (series B) during a
+  contingency declared to DGII, it can create the replacing e-CF from such a move: the
+  new e-CF has the type matching the B document, carries `InformacionReferencia` with
+  the B number as `NCFModificado`, its date as `FechaNCFModificado` and
+  `CodigoModificacion` 4, and is sent only to DGII (never delivered to the buyer). The B
+  number and date on the original move are entered by the user (our design). (DGII:
+  replacement e-CF identify the B number with code 4 and go only to DGII; the B document
+  keeps its value for the buyer.)
 
 ### O. Access and safety
 
-- **R96.** Only users of Community's accounting-manager group can: edit e-CF settings,
+- **R100.** Only users of Community's accounting-manager group can: edit e-CF settings,
   upload or choose the certificate, create or edit ranges, change environment, void
-  numbers, and toggle contingency. Invoicing users can post, send, and retry.
-- **R97.** The e-CF document model and its attachments are readable by invoicing users
-  of the same company and not editable by anyone through the UI (record rules per
-  company).
-- **R98.** Outbound HTTP calls use a timeout of 30 seconds and a persistent session per
-  company and environment (our design for the value; DGII asks for keep-alive and
-  timeouts).
-- **R99.** The module makes no call to any DGII service from tests; tests use a fake
-  server implementing the request/response shapes above (`standards/testing.md`).
+  numbers, and toggle the offline switch. Invoicing users can post, send, retry and
+  print.
+- **R101.** The e-CF document model and its attachments are readable by invoicing users
+  of the same company and editable by no one through the UI (record rules per company).
+- **R102.** Outbound HTTP calls use a timeout of 30 seconds, TLS 1.2 or later with
+  certificate verification, and a persistent session per company and environment (our
+  design for the values; DGII asks for keep-alive and timeouts).
+- **R103.** No test calls a real DGII service; tests use a fake server implementing the
+  request and response shapes above (`standards/testing.md`).
 
 ## Data
 
-All names below are ours. Implementations should prefix new fields on existing models
-with `l10n_do_ecf_`.
+All names below are ours. New fields on existing models are prefixed `l10n_do_ecf_`.
 
 **New models**
 
-- _e-CF number range_ (`l10n_do_ecf.range`): company, environment, e-CF type, first
+- _e-CF number range_ (`l10n_do_ecf.range`): company, environment, document type, first
   number, last number, next number, expiry date (optional for 32/34), authorisation
-  date, voided numbers (a list of voided sub-ranges), computed: remaining count, state
-  (active / exhausted / expired). (R12–R19, R67–R69, R89)
-- _e-CF document_ (`l10n_do_ecf.document`): one per signed e-CF; fields as R70. Linked
-  to `account.move` (many documents per move). Holds attachments through `ir.attachment`
-  (`res_model` = this model).
-- _e-CF voiding request_ (`l10n_do_ecf.annulment`): company, environment, lines (type,
-  from, to, count), signed ANECF attachment, DGII response, state (draft / sent / done /
-  partly done / failed). (R67–R69)
-- _DGII token cache_: per company and environment, token and expiry, stored server-side
-  only (not exposed in views). May be a field on `res.company` with restricted groups or
-  a small model with `ir.model.access` granting no read to normal users. (R41)
+  date, voided sub-ranges (one2many), computed remaining count and state (active /
+  exhausted / expired). (R13–R20, R72–R74, R93)
+- _e-CF document_ (`l10n_do_ecf.document`): one per signed e-CF; fields as R75; many per
+  move. Attachments through `ir.attachment` with `res_model` = this model.
+- _e-NCF voiding request_ (`l10n_do_ecf.annulment`) with lines (type, from, to, count),
+  signed ANECF attachment, DGII response, state (draft / sent / done / partly done /
+  failed). (R72–R74)
+- _DGII session cache_: per company, environment (and buyer, for R64) the token and its
+  expiry; server-side only, no read access for normal users. (R46)
 - _Directory cache_: per environment and RNC: listed flag, reception URL, approval URL,
-  authentication URL, fetched at. (R58)
+  authentication URL, fetched at. (R63)
+- _Issued seeds_ for the inbound authentication service: value, issued at, used flag.
+  (R70)
 
 **Extended Community models**
 
-- `res.company`: e-CF enabled flag, environment, certificate
-  (`certificate.certificate`), issuer start date, trade name, branch, municipality code,
-  province code, economic activity, seller code, contingency switch, send rate,
-  low-range threshold, public base URL override for R88.
-- `res.partner`: fiscal category (R72). (Foreign buyers' identifier is their `vat`, R9.)
+- `res.company`: e-CF enabled, environment, certificate (`certificate.certificate`),
+  issuer start date, trade name, branch, municipality code, economic activity, offline
+  switch, send rate, low-range threshold, public base URL override,
+  inbound-authentication enabled flag, environment change log.
+- `res.country.state`: DGII province code (data for the 32 Dominican states).
+- `res.partner`: fiscal category (R78). (A foreign buyer's identifier is its `vat`, R9.)
 - `l10n_latam.document.type`: data records for the ten e-CF types (R6); no new fields.
-- `account.move`: e-CF type (= `l10n_latam_document_type_id`); e-NCF (stored, indexed,
-  unique per company and environment among non-voided values); state (R46, computed from
-  the latest document); security code and signature time (related to latest document);
-  reference fields for notes (modified NCF, its date, modification code, reason); income
-  type (`TipoIngresos`, default 01); contingency flags; "B number replaced" field (R95);
-  needs-review flag.
-- `account.tax`: DGII billing indicator (R27); additional-tax code (R73).
-- `uom.uom`: DGII unit code (R74).
-- `product.template`: none required (goods/service from `type`, R26).
+- `account.move`: e-NCF (stored, indexed, unique per company and environment among
+  non-voided values); e-CF state (computed from the latest document, stored,
+  searchable); security code and signature time (related to the latest document);
+  reference fields for notes and replacements (modified NCF, its date, modification
+  code, reason); income type (`TipoIngresos`, default `01`, Appendix A.4); "issued in
+  contingency" and "needs review" flags; delivery and commercial-approval states
+  (related to the latest document).
+- `account.tax`: billing indicator, additional-tax code, withholding kind (R77).
+- `uom.uom`: DGII unit code (R79).
 
 **Dependencies (Odoo Community 19.0, all LGPL-3):** `l10n_do` (chart, ITBIS and
-withholding taxes), `l10n_latam_invoice_document` (document types, "use documents"
-journals; brings `account_debit_note` for type 33), `base_vat` (RNC/cédula validation),
-`certificate` (PKCS#12 storage, private key, RSA-SHA256 `_sign`). Not `account_edi`
-(legacy framework): sending hooks into `account.move.send` (`_get_all_extra_edis`,
-`_call_web_service_before_invoice_pdf_render`) as Community's `l10n_es_edi_verifactu`
-does. Not `l10n_latam_base` (our design: RNC vs cédula follows from the digit count;
-foreign IDs from the partner's country).
+withholding taxes, fiscal positions), `l10n_latam_invoice_document` (document types,
+"use documents" journals; brings `account_debit_note` for type 33), `base_vat`
+(RNC/cédula validation), `certificate` (PKCS#12 storage, private key, RSA-SHA256
+`_sign`). Not `account_edi` (legacy framework): sending hooks into `account.move.send`
+(`_get_all_extra_edis`, `_call_web_service_before_invoice_pdf_render`) as Community's
+`l10n_es_edi_verifactu` does. Not `l10n_latam_base` (our design: RNC vs. cédula follows
+from the digit count; foreign IDs from the partner's country).
 
-No OCA module covers the Dominican Republic, and no open module with a clear licence
-implements direct e-CF submission for 19.0 (survey in `specs/_sources/l10n_do_ecf.md`),
-so nothing else is depended on.
+No OCA repository covers the Dominican Republic, and no open module with a clear licence
+implements direct e-CF submission for 19.0 (survey in `specs/_sources/l10n_do_ecf.md`
+§4), so nothing else is depended on.
 
-**Python libraries:** none new. `lxml` (XML, C14N, XSD validation), `cryptography` (via
-`certificate`), `requests` (HTTP) and `qrcode`/Odoo's `/report/barcode` (QR) are already
-Odoo 19.0 requirements. XML-DSig is built with `lxml` C14N + `certificate._sign()`,
-following the pattern of Community `l10n_es_edi_facturae/xml_utils.py` (LGPL-3, may be
-reused with its header). `signxml` (needs a newer `cryptography` than Odoo pins),
-`xmlsec` (native library) and `xmlsig` (ambiguous licence) are not used. `python-stdnum`
-is not imported directly (its LGPL-2.1-or-later licence is not yet on
-`standards/licences.md`); R15 needs only a regular expression.
+**Python libraries:** none new. `lxml` (XML, C14N, XSD validation), `cryptography`
+(through `certificate`), `requests` (HTTP) and `qrcode` / Odoo's `/report/barcode` (QR)
+are already Odoo 19.0 requirements. XML-DSig is built with `lxml` C14N and
+`certificate._sign()`, following the pattern of Community
+`l10n_es_edi_facturae/xml_utils.py` (LGPL-3; may be reused with its header). Not used:
+`signxml` (needs a newer `cryptography` than Odoo 19.0 pins), `xmlsec` (native library),
+`xmlsig` (ambiguous licence). `python-stdnum` is not imported directly (its
+LGPL-2.1-or-later licence is not on `standards/licences.md`; Q10); R16 needs only a
+regular expression.
+
+**Shipped data:** the 15 DGII XSDs (10 e-CF types, RFCE, ACECF, ARECF, ANECF, seed) with
+the patches of R22/R60 (Q3); the DGII province mapping; the pre-certification range
+values (R93); the ten document types; DGII unit codes for common units (R79).
 
 ## Acceptance tests
 
-All tests run against a fake DGII server (R99) and a self-signed test certificate
+All tests run against a fake DGII server (R103) and a self-signed test certificate
 generated at test time whose subject `serialNumber` is `00100000001`. Company: "Prueba
-Ficticia SRL", RNC `131000001`, environment pre-certification, e-CF enabled. Unless
-stated, ITBIS 18 % = Community tax `tax_18_sale`, exempt = `tax_0_sale`. Dates are 2026
-dates in America/Santo_Domingo.
+Ficticia SRL", RNC `131000001`, environment pre-certification, e-CF enabled, issuer
+start date 01-01-2026. Unless stated, ITBIS 18 % = `l10n_do` tax `tax_18_sale`, exempt =
+`tax_0_sale`. Dates are in America/Santo_Domingo. Every generated e-CF, RFCE and ANECF
+in these tests is also validated against the shipped XSD.
 
-1. **(R12–R17) Range assignment and expiry.** Ranges: type 31, 1–5, expiry 31-12-2026;
+1. **(R13–R18) Range assignment and expiry.** Ranges: type 31, 1–5, expiry 31-12-2026;
    type 31, 6–10, expiry 31-12-2027. Post three type-31 invoices dated 15-06-2026 →
-   names `E310000000001`, `E310000000002`, `E310000000003`. Post invoices four, five →
-   `…004`, `…005`. Sixth → `E310000000006` from the second range. Delete the second
-   range's remaining numbers by setting its last number to 6; post a seventh → error
-   naming type 31 and pre-certification. With a fresh range 1–5 expiring 31-12-2026,
-   post an invoice dated 01-01-2027 → refused because the range is expired.
-2. **(R14) No duplicates under concurrency.** Two transactions post a type-31 invoice
-   simultaneously against range 1–100 → they get `E310000000001` and `E310000000002`
-   (one waits on the lock); no gap, no duplicate.
-3. **(R7, R9) Type defaulting.** Partner A with VAT `131000002` (taxpayer) → new invoice
-   defaults to 31. Partner B with no VAT → 32. Setting type 31 on partner B's invoice
-   and posting → refused: buyer tax ID required.
-4. **(R21, R24, R27, R28) XML content of a simple 31.** Invoice to partner A, 2 lines:
-   10 × 100.00 with 18 % ITBIS; 2 × 50.00 exempt. Expected XML: `TipoeCF` 31, `eNCF`
-   E310000000001, `FechaVencimientoSecuencia` 31-12-2026, two `Item`s with
-   `IndicadorFacturacion` 1 and 4, `MontoGravadoTotal` 1000.00, `MontoGravadoI1`
-   1000.00, `MontoExento` 100.00, `ITBIS1` 18, `TotalITBIS1` 180.00, `TotalITBIS`
-   180.00, `MontoTotal` 1280.00; no empty element anywhere; validates against
-   `e-CF 31 v.1.0.xsd`.
-5. **(R24) Rounding.** A line 3 × 33.3333 (unit price with 4 decimals) at 18 % →
-   `PrecioUnitarioItem` 33.3333, `MontoItem` 100.00, ITBIS 18.00, `MontoTotal` 118.00.
-6. **(R23) Escaping.** Partner name `Ferretería "El Martillo" & Hijos` appears in
-   `RazonSocialComprador` as `Ferretería &quot;El Martillo&quot; &amp; Hijos` (or
-   equivalent character references) and the XML parses.
-7. **(R34–R38) Signature.** After posting test 4: the stored XML has exactly one
-   `Signature` as last child of `ECF`, with the algorithms of R34, verifies with
-   `xmlsec1 --verify --enabled-reference-uris empty` (or `signxml`/equivalent verifier
-   in tests), and the move's security code equals the first 6 characters of
-   `SignatureValue`. Altering one byte of `MontoTotal` in the stored file makes
+   names `E310000000001`, `E310000000002`, `E310000000003`. Post two more → `…004`,
+   `…005`. The sixth → `E310000000006` from the second range. Set the second range's
+   last number to 6 and post again → refused, naming type 31 and pre-certification. With
+   a fresh type-31 range 1–5 expiring 31-12-2026, post an invoice dated 01-01-2027 →
+   refused because the range is expired.
+2. **(R15) No duplicates under concurrency.** Two transactions post a type-31 invoice at
+   the same time against range 1–100 → they get `E310000000001` and `E310000000002` (one
+   waits on the lock); no gap, no duplicate.
+3. **(R7, R9) Type defaulting and buyer checks.** Partner A with VAT `131000002` → new
+   invoice defaults to 31. Partner B with no VAT → 32. Setting type 31 on partner B's
+   invoice and posting → refused: buyer tax ID required. Partner A with fiscal position
+   `position_gov` → 45.
+4. **(R22–R31) XML content of a simple 31.** Invoice to partner A, two lines: 10 ×
+   100.00 with 18 % ITBIS; 2 × 50.00 exempt. Expected XML: `TipoeCF` 31, `eNCF`
+   E310000000001, `FechaVencimientoSecuencia` 31-12-2026, `IndicadorMontoGravado` 0,
+   `TipoIngresos` 01, `TipoPago` 1, two `Item`s with `IndicadorFacturacion` 1 and 4,
+   `MontoGravadoTotal` 1000.00, `MontoGravadoI1` 1000.00, `MontoExento` 100.00, `ITBIS1`
+   18, `TotalITBIS1` 180.00, `TotalITBIS` 180.00, `MontoTotal` 1280.00; no empty element
+   anywhere; validates against the type-31 XSD.
+5. **(R26, R32) Rounding.** One line 3 × 33.3333 at 18 % → `PrecioUnitarioItem` 33.3333,
+   `MontoItem` 100.00, `TotalITBIS1` 18.00, `MontoTotal` 118.00.
+6. **(R25) Escaping and length.** Partner name `Ferretería "El Martillo" & Hijos`
+   appears in `RazonSocialComprador` escaped (`&quot;`, `&amp;` or character references)
+   and the XML parses. A product name of 100 characters is written as its first 80
+   characters.
+7. **(R39–R43) Signature.** After posting test 4: the stored XML has exactly one
+   `Signature`, as last child of `ECF`, with the algorithms of R39; it verifies with an
+   independent verifier; the move's security code equals the first 6 characters of
+   `SignatureValue`. Changing one byte of `MontoTotal` in the stored file makes
    verification fail.
-8. **(R40–R42) Token reuse.** Fake server issues a token with `expira` = now + 60 min.
+8. **(R45–R47) Token reuse.** Fake server issues a token with `expira` = now + 60 min.
    Send three invoices in a row → exactly one seed GET and one `validarsemilla` POST.
-   Advance the clock 56 minutes → next send triggers a new seed. Fake server answers 401
-   to one send → one renewal then one retry; a second 401 → document `send_failed` with
-   an authentication error, no third attempt.
-9. **(R44–R47) Accepted path.** Fake reception returns `{"trackId": "abc-123"}`; first
-   status call returns `codigo` 3, second returns `codigo` 1 → move state goes `to_send`
-   → `sent` → `accepted`; document stores TrackId `abc-123`; chatter shows two state
-   lines.
-10. **(R45, R46) Conditional acceptance.** Status returns `codigo` 4 with `mensajes`
-    `[{"codigo": 1, "valor": "Monto fuera de tolerancia"}]` → state
-    `accepted_conditional`, message visible on the move.
-11. **(R49) Rejection with reusable number.** Status returns `codigo` 2,
-    `secuenciaUtilizada` false → state `rejected`; reset to draft allowed; after editing
-    a line and re-posting, the move keeps `E310000000001` and a second document record
-    exists with the new XML. Same scenario with `secuenciaUtilizada` true → re-posting
-    assigns `E310000000002`; the first document still shows `E310000000001` rejected.
-12. **(R48) Timeout.** Fake reception sleeps past the timeout; `consultatrackids`
-    returns `[{"trackId": "t-9", "estado": "En Proceso"}]` → no second POST to
-    reception; document adopts TrackId `t-9`.
-13. **(R53–R56) RFCE threshold.** Type-32 invoice with `MontoTotal` 249,999.99 → RFCE
-    posted to `fc…/recepcionfc/api/recepcion/ecf`, no call to
+   Advance the clock 56 minutes → the next send obtains a new token first. Fake server
+   answers 401 to one send → one renewal, then one retry; a second 401 → document
+   `send_failed` with an authentication error, no third attempt.
+9. **(R49–R51, R57) Accepted path.** Fake reception returns `{"trackId": "abc-123"}`;
+   first status call returns `codigo` 3, second `codigo` 1 → the move goes `to_send` →
+   `sent` → `accepted`; the document stores TrackId `abc-123`; the chatter shows one
+   line per state change.
+10. **(R50) Conditional acceptance.** Status returns `codigo` 4 with `mensajes`
+    `[{"codigo": 1, "valor": "Observación de prueba"}]` → state `accepted_conditional`;
+    the message is visible on the move.
+11. **(R53) Rejection.** Status returns `codigo` 2, `secuenciaUtilizada` false →
+    `rejected`; reset to draft allowed; after editing a line and posting again, the move
+    keeps `E310000000001` and a second document record exists with the new XML. Same
+    scenario with `secuenciaUtilizada` true → posting again assigns `E310000000002`; the
+    first document still shows `E310000000001` rejected.
+12. **(R52) Timeout.** Fake reception sleeps past the timeout; `consultatrackids`
+    returns
+    `[{"trackId": "t-9", "estado": "En Proceso", "fechaRecepcion": "15/06/2026"}]` → no
+    second POST to reception; the document adopts TrackId `t-9`. Variant:
+    `consultatrackids` answers HTTP 400
+    `{"codigo": 0, "estado": "TrackId no encontrado."}` → exactly one re-send after the
+    back-off. Variant: it answers HTTP 500 → `send_failed`, "needs review", no re-send.
+13. **(R58–R61) RFCE threshold.** Type-32 invoice with `MontoTotal` 249,999.99 → one
+    POST to `fc…/recepcionfc/api/recepcion/ecf`, none to
     `recepcion/api/facturaselectronicas`; the RFCE's `CodigoSeguridadeCF` equals the
     full e-CF's security code; answer
     `{"codigo": 1, "estado": "Aceptado", "encf": "E320000000001", "secuenciaUtilizada": true}`
-    → `accepted`. Same with total 250,000.00 → full e-CF posted to
-    `recepcion/api/facturaselectronicas`, not to `fc…`.
-14. **(R80) QR URL.** Signed e-CF with RNC 131000001, buyer 131000002, e-NCF
-    E310000000001, issue date 10-10-2026, total 1280.00, signature time 10-10-2026
-    09:00:00, security code `a+B/c=` → URL
+    → `accepted`. Same with total 250,000.00 and a buyer with RNC → full e-CF posted to
+    `recepcion/api/facturaselectronicas`, nothing to `fc…`. A type-32 RFCE without buyer
+    data has no `Comprador` element.
+14. **(R84) QR URL.** Signed e-CF with RNC 131000001, buyer 131000002, e-NCF
+    E310000000001, issue date 10-10-2026, `MontoTotal` 1280.00, signature time
+    10-10-2026 09:00:00, security code `a+B/c=` (forced in the test) →
     `https://ecf.dgii.gov.do/testecf/ConsultaTimbre?RncEmisor=131000001&RncComprador=131000002&ENCF=E310000000001&FechaEmision=10-10-2026&MontoTotal=1280.00&FechaFirma=10-10-2026%2009:00:00&CodigoSeguridad=a%2BB%2Fc%3D`.
     For type-32 E320000000064, total 6225.09, code `uabnyh`, production →
     `https://fc.dgii.gov.do/ecf/ConsultaTimbreFC?RncEmisor=131000001&ENCF=E320000000064&MontoTotal=6225.09&CodigoSeguridad=uabnyh`.
-15. **(R76–R79, R82) Printed representation.** PDF of test 4 contains the strings
-    "Factura de Crédito Fiscal Electrónica", "E310000000001", "31-12-2026", "Código de
-    Seguridad:", the 6-character code, and a QR image that decodes to the URL of R80;
-    the test-environment mark is present. The PDF of a type-32 invoice does not contain
+    A type-43 document has no `RncComprador` parameter.
+15. **(R80–R83, R86) Printed representation.** The PDF of test 4 contains "Factura de
+    Crédito Fiscal Electrónica", "E310000000001", "31-12-2026", "Código de Seguridad:",
+    the 6-character code, and a QR image that decodes to the URL of R84; the
+    test-environment mark is present. The PDF of a type-32 invoice does not contain
     "Fecha Vencimiento".
-16. **(R10, R11, R33) Credit note.** Full refund of test 4's invoice → type 34 note,
-    `E340000000001`, `InformacionReferencia/NCFModificado` E310000000001,
-    `FechaNCFModificado` = original date, `CodigoModificacion` 1, no
-    `FechaVencimientoSecuencia`. A credit note created by hand without a referenced NCF
-    → posting refused.
-17. **(R58–R61) Delivery.** Directory returns
-    `{"rnc":"131000002","urlRecepcion":"https://buyer.example/test","urlAceptacion":"https://buyer.example/test","urlOpcional":""}`;
+16. **(R11, R12, R36) Credit note.** Full reversal of test 4's invoice dated 20-06-2026
+    → type 34 `E340000000001`, `IndicadorNotaCredito` 0,
+    `InformacionReferencia/NCFModificado` E310000000001, `FechaNCFModificado` = the
+    original's date, `CodigoModificacion` 1, no `FechaVencimientoSecuencia`. A credit
+    note dated 45 days after the original → `IndicadorNotaCredito` 1. A credit note
+    entered by hand without a referenced NCF → posting refused. A second credit note
+    that would bring the credited total above 1280.00 → refused.
+17. **(R63–R66) Delivery.** Directory returns
+    `{"nombre":"Comprador Ficticio","rnc":"131000002","urlRecepcion":"https://buyer.example/test","urlAceptacion":"https://buyer.example/test","urlOpcional":""}`;
     after acceptance, the module posts to
     `https://buyer.example/test/fe/recepcion/api/ecf` the exact bytes sent to DGII; the
     fake buyer returns a signed ARECF with `Estado` 0 → delivery state `received`. A
     second invoice to the same buyer within 24 h makes no new directory call. Directory
-    returns `[]` → `not_electronic`, no POST.
-18. **(R63–R65) Incoming approval.** POST to `/fe/aprobacioncomercial/api/ecf` a signed
-    ACECF for E310000000001 with matching RNCs, date and total, `Estado` 2,
-    `DetalleMotivoRechazo` "Precio incorrecto" → HTTP 200; move shows approval state
+    returns `[]` → `not_electronic`, no POST. ARECF with a broken signature →
+    `delivery_error`.
+18. **(R68–R70) Incoming approval.** POST to `/fe/aprobacioncomercial/api/ecf` a signed
+    ACECF for E310000000001 (accepted) with matching RNCs, date and total, `Estado` 2,
+    `DetalleMotivoRechazo` "Precio incorrecto" → HTTP 200; the move shows approval state
     `refused` and the reason; an activity suggests a credit note. Same ACECF with
     `MontoTotal` 1.00 different → HTTP 400; nothing stored. Same with a broken signature
-    → HTTP 400. Path `/FE/AprobacionComercial/api/ECF` behaves the same.
-19. **(R67–R69) Voiding.** Range type 31 1–100 with 1–3 used; void 10–20 → ANECF with
+    → HTTP 400. Path `/FE/AprobacionComercial/api/ECF` behaves the same. With inbound
+    authentication enabled: a POST without token → HTTP 401; a token obtained by signing
+    a seed from `/fe/autenticacion/api/semilla` → accepted; a seed whose signature does
+    not verify → no token.
+19. **(R72–R74) Voiding.** Range type 31, 1–100 with 1–3 used; void 10–20 → ANECF with
     one `Anulacion` line (type 31, from E310000000010 to E310000000020, count 11),
-    header count 11; fake DGII answers success → those numbers marked voided; posting
-    continues from 4 and, after 9, jumps to 21. Trying to void 2 (accepted) → refused.
-20. **(R87, R86) Environment switch.** With one document in `sent`, switching to
+    header count 11; fake DGII answers success → those numbers are marked voided;
+    posting continues from 4 and, after 9, jumps to 21. Trying to void 2 (accepted) →
+    refused.
+20. **(R90, R91) Environment switch.** With one document in `sent`, switching to
     production → refused. After it is accepted, switching succeeds; the next posting
-    uses production ranges and `https://ecf.dgii.gov.do/ecf/...` URLs and requests a new
+    uses production ranges and `https://ecf.dgii.gov.do/ecf/...` URLs and obtains a new
     token (the pre-certification token is not reused).
-21. **(R89) Pre-certification ranges.** The button creates 10 ranges: 32 with
-    1–50,000,000 and no expiry; 34 with 1–10,000,000 and no expiry; the others
+21. **(R93) Pre-certification ranges.** The button creates 10 ranges: 32 with
+    1–50,000,000 and no expiry; 34 with 1–10,000,000 and no expiry; the eight others
     1–10,000,000 expiring 31-12-2028.
-22. **(R91–R93) Offline posting.** Fake server refuses connections; posting an invoice
-    succeeds, state `to_send`, PDF carries the contingency legend. Server comes back;
-    the scheduled action sends the oldest first, at most the configured rate per minute.
-    A document left 73 hours in `to_send` gets "needs review".
-23. **(R95) Replacing a contingency NCF.** Move with B number `B0100000123` dated
-    01-10-2026 → replacing type-31 e-CF has `NCFModificado` B0100000123,
-    `FechaNCFModificado` 01-10-2026, `CodigoModificacion` 4, is sent to DGII and not
+22. **(R95–R97) Offline posting.** Fake server refuses connections; posting an invoice
+    succeeds, state `to_send`, and the PDF carries the contingency legend. The server
+    comes back; the scheduled action sends the oldest first, at most the configured
+    number per minute. A document left 73 hours in `to_send` gets "needs review".
+23. **(R99) Replacing a contingency NCF.** Move with B number `B0100000123` dated
+    01-10-2026 → the replacing type-31 e-CF has `NCFModificado` B0100000123,
+    `FechaNCFModificado` 01-10-2026, `CodigoModificacion` 4, is sent to DGII and is not
     delivered to the buyer even if the buyer is electronic.
-24. **(R31) Foreign currency.** USD invoice, 1 line 100.00 USD at 18 %, rate 60.5000
-    DOP/USD → `MontoGravadoTotal` 6050.00, `TotalITBIS` 1089.00, `MontoTotal` 7139.00;
-    `OtraMoneda/TipoMoneda` USD, `TipoCambio` 60.5000, `MontoTotalOtraMoneda` 118.00.
+24. **(R34) Foreign currency.** USD invoice dated 15-06-2026, one line 100.00 USD at 18
+    %, rate 60.5000 DOP per USD → `MontoGravadoTotal` 6050.00, `TotalITBIS` 1089.00,
+    `MontoTotal` 7139.00; `OtraMoneda/TipoMoneda` USD, `TipoCambio` 60.5000,
+    `MontoTotalOtraMoneda` 118.00; item `PrecioOtraMoneda` 100.00. An invoice in a
+    currency outside DGII's list → refused.
 25. **(R5) Certificate expiry.** Certificate valid until yesterday → posting a type-31
     invoice is refused with the certificate's name and end date.
-26. **(R96) Access.** An invoicing user (not manager) cannot open the range form in edit
-    mode, cannot change the environment, and can post and retry.
+26. **(R100) Access.** An invoicing user (not manager) cannot edit a range, cannot
+    change the environment, and can post and retry.
+27. **(R30, R37) Indicators and additional taxes.** Type-46 invoice with an 18 % line →
+    refused (46 needs ITBIS 0 %). Type-32 invoice, one line 1000.00 with 18 % ITBIS and
+    10 % legal tip (`tax_tip_sale`) → item with
+    `TablaImpuestoAdicional/ImpuestoAdicional/TipoImpuesto` 001; header
+    `ImpuestoAdicional` with `TipoImpuesto` 001, `TasaImpuestoAdicional` 10,
+    `OtrosImpuestosAdicionales` 100.00; `MontoImpuestoAdicional` 100.00; `MontoTotal`
+    1280.00.
+28. **(R10, R38) Purchase from an informal supplier.** Vendor bill, type 41, supplier
+    "Juan Pérez Ficticio" with cédula `00100000002`, one service line 10,000.00 exempt,
+    ISR withholding 10 % and ITBIS withholding mapped through R77 →
+    `Comprador/RNCComprador` 00100000002, every `Item` has
+    `Retencion/IndicadorAgenteRetencionoPercepcion` 1 with `MontoISRRetenido` 1000.00;
+    header `TotalISRRetencion` 1000.00; `TipoPago` present; no additional taxes.
+29. **(R22) XSD copies.** The shipped type-31 and RFCE XSDs compile with `lxml`; the
+    unpatched originals are present and their sha256 equal the values in
+    `specs/_sources/l10n_do_ecf.md`.
 
-Each of these is a `TransactionCase` except 15 (report rendering; `TransactionCase` with
-PDF text extraction) and a browser tour covering tests 4, 9 and 15 as one user journey:
-create invoice → post → see accepted state and the security code on the form → print.
+Each of these is a `TransactionCase`, except 15 (report rendering, checked by text
+extraction from the PDF) and 18 (`HttpCase`, calling the controller). One browser tour
+covers tests 4, 9 and 15 as a user journey: create an invoice → post → see the accepted
+state and the security code on the form → print.
 
 ## Integrations
 
-DGII publishes all services as REST with Swagger at each base URL (Descripción Técnica
-Servicios DGII). The module uses:
+DGII publishes all services as REST with Swagger at each base URL (_Descripción Técnica
+Servicios DGII_). The module uses:
 
 | Service               | Method and path (after `https://<host>/{env}/`)                                | Host            | Envs       | Used by |
 | --------------------- | ------------------------------------------------------------------------------ | --------------- | ---------- | ------- |
-| Seed                  | GET `autenticacion/api/autenticacion/semilla`                                  | ecf.dgii.gov.do | all        | R40     |
-| Validate seed         | POST `autenticacion/api/autenticacion/validarsemilla`                          | ecf.dgii.gov.do | all        | R40     |
-| e-CF reception        | POST `recepcion/api/facturaselectronicas`                                      | ecf.dgii.gov.do | all        | R44     |
-| Result by TrackId     | GET `consultaresultado/api/consultas/estado?trackid=`                          | ecf.dgii.gov.do | all        | R45     |
-| TrackIds by e-NCF     | GET `consultatrackids/api/trackids/consulta?rncemisor=&encf=`                  | ecf.dgii.gov.do | test, prod | R48     |
-| RFCE reception        | POST `recepcionfc/api/recepcion/ecf`                                           | fc.dgii.gov.do  | all        | R55     |
-| RFCE query            | GET `consultarfce/api/Consultas/Consulta?RNC_Emisor=&ENCF=&Cod_Seguridad_eCF=` | fc.dgii.gov.do  | all        | R56     |
-| Directory by RNC      | GET `consultadirectorio/api/consultas/obtenerdirectorioporrnc?RNC=`            | ecf.dgii.gov.do | test, prod | R58     |
-| Void ranges           | POST `anulacionrangos/api/operaciones/anularrango`                             | ecf.dgii.gov.do | test, prod | R67     |
-| QR check (printed)    | `ConsultaTimbre?…`                                                             | ecf.dgii.gov.do | all        | R80     |
-| QR check FC (printed) | `ConsultaTimbreFC?…`                                                           | fc.dgii.gov.do  | all        | R80     |
+| Seed                  | GET `autenticacion/api/autenticacion/semilla`                                  | ecf.dgii.gov.do | all        | R45     |
+| Validate seed         | POST `autenticacion/api/autenticacion/validarsemilla`                          | ecf.dgii.gov.do | all        | R45     |
+| e-CF reception        | POST `recepcion/api/facturaselectronicas`                                      | ecf.dgii.gov.do | all        | R49     |
+| Result by TrackId     | GET `consultaresultado/api/consultas/estado?trackid=`                          | ecf.dgii.gov.do | all        | R50     |
+| TrackIds by e-NCF     | GET `consultatrackids/api/trackids/consulta?rncemisor=&encf=`                  | ecf.dgii.gov.do | test, prod | R52     |
+| RFCE reception        | POST `recepcionfc/api/recepcion/ecf`                                           | fc.dgii.gov.do  | all        | R61     |
+| RFCE query            | GET `consultarfce/api/Consultas/Consulta?RNC_Emisor=&ENCF=&Cod_Seguridad_eCF=` | fc.dgii.gov.do  | all        | R61     |
+| Directory by RNC      | GET `consultadirectorio/api/consultas/obtenerdirectorioporrnc?RNC=`            | ecf.dgii.gov.do | test, prod | R63     |
+| Void ranges           | POST `anulacionrangos/api/operaciones/anularrango`                             | ecf.dgii.gov.do | test, prod | R72     |
+| QR check (printed)    | `ConsultaTimbre?…`                                                             | ecf.dgii.gov.do | all        | R84     |
+| QR check FC (printed) | `ConsultaTimbreFC?…`                                                           | fc.dgii.gov.do  | all        | R84     |
 
-DGII's status query for any e-CF (`consultaestado`), the commercial-approval reception
-at DGII (`aprobacioncomercial`, used by buyers) and the service-status portal
-(`statusecf.dgii.gov.do`, access by authorisation) are not used by the issuer side.
+Not used by the issuer: DGII's status query for any e-CF (`consultaestado`), DGII's
+commercial-approval reception (`aprobacioncomercial`, used by buyers), and the
+service-status portal (`statusecf.dgii.gov.do`, access by authorisation).
 
-Services the company itself must expose (Descripción Técnica Emisores Electrónicos):
-authentication (optional) and commercial approval — this module (R63); reception — the
-receiver module.
+Services the company itself exposes (_Descripción Técnica Emisores Electrónicos_):
+authentication (optional) and commercial approval — this module (R68); e-CF reception —
+the receiver module.
+
+Buyer services, from DGII's directory: `<urlRecepcion>/fe/recepcion/api/ecf` and, when
+given, `<urlOpcional>/fe/autenticacion/api/semilla` and `…/validacioncertificado` (R64).
 
 ## Out of scope
 
 - The receiver side: receiving e-CF from suppliers at `/fe/recepcion/api/ecf`, returning
-  ARECF, issuing ACECF to suppliers, and sending ACECF to DGII (separate issue).
+  ARECF, issuing ACECF to suppliers and sending them to DGII (separate issue).
 - 606/607 reports (separate issue).
-- Point of Sale (`point_of_sale`) receipts as type 32; a POS bridge is a separate issue.
-- Generating e-CF from DGII's certification test-set spreadsheet (see Q2).
-- The `consultaestado` query and the DGII status portal.
-- Additional-tax calculations for ISC on alcohol and cigarettes (specific and ad-valorem
-  with `GradosAlcohol`, `CantidadReferencia`, `Subcantidad`,
-  `PrecioUnitarioReferencia`): the XML fields are emitted only from values the user
-  enters; the module does not compute them (Q7).
-- The `Paginacion` XML section (optional for every type).
-- Signing with a hardware token or remote signing service.
+- Point of Sale receipts as type 32 (a POS bridge is a separate issue).
+- Generating e-CF from DGII's certification test-set spreadsheet (Q2).
+- ISC on alcohol and tobacco (codes 006–039, with `GradosAlcohol`, `CantidadReferencia`,
+  `Subcantidad`, `PrecioUnitarioReferencia`) (Q7).
+- Deferred sending (`IndicadorEnvioDiferido`) (Q16).
+- Gift vouchers under Norma General 03-08 (non-billable sale and `FormaPago` 5 at
+  redemption) (Q22).
+- Global discounts or surcharges (`DescuentosORecargos`), Norma General 10-07 and 07-07
+  treatments, informative `Subtotales`, the XML `Paginacion` section, export and
+  transport details of type 46 beyond the mandatory fields, mining fields.
+- Credit and debit notes on types 41, 43 and 47 (Q18); `CodigoModificacion` 5 (Q19).
+- The `consultaestado` query and DGII's service-status portal.
+- Signing with a hardware token or a remote signing service.
 
 ## Open questions
 
-See the list at the end of Appendix A's notes; numbered Q1… so tests and PRs can cite
-them.
+Numbered so that tests, PRs and the implementation can cite them. Each states the
+default this spec takes until the maintainer decides.
+
+- **Q1. Where do the inbound services live?** DGII requires every electronic issuer to
+  expose an authentication service (optional) and a commercial-approval service, and
+  every electronic receiver to expose a reception service; all share the same base URL
+  and authentication. Default: authentication and approval live here (R68); the receiver
+  module depends on this one and adds reception. Alternative: a small shared base
+  module.
+- **Q2. Certification test set.** DGII's certification requires generating e-CF and
+  approvals from a spreadsheet downloaded from its certification portal (after login),
+  "with the same fields and in the same order". The spreadsheet format is not public, so
+  it cannot be specified here. Default: not supported; certification simulation steps
+  use ordinary invoices. Proposal: a separate issue, with a sample spreadsheet supplied
+  by someone with portal access.
+- **Q3. Shipping DGII's XSDs.** The implementation session has no web access. Someone
+  with access must add the 15 XSDs to the module byte-identical to the hashes in
+  `specs/_sources/l10n_do_ecf.md`, plus patched copies (type-31 XSD: leading space in a
+  type name; RFCE and ACECF XSDs: `(?:` groups; RFCE: `Comprador` optional, R60). Also:
+  may DGII's XSDs be redistributed in an LGPL repository? DGII's site states no licence
+  for them.
+- **Q4. Expiry of ranges for types 32 and 34 in production.** DGII states that 32 and 34
+  have no expiry in pre-certification and the format omits `FechaVencimientoSecuencia`
+  for them, while the technical report states the general rule (valid until 31 December
+  of the next year) for all ranges. Default: expiry optional for 32/34 (R14).
+- **Q5. API version header.** DGII's integration-behaviour guide requires "the API
+  version header" on all requests, but no published document names it. Default: none
+  sent.
+- **Q6. Tax-included prices.** Default: always ITBIS-excluded amounts with
+  `IndicadorMontoGravado` 0 (R33). Retail businesses with tax-included prices may prefer
+  `IndicadorMontoGravado` 1. Acceptable?
+- **Q7. ISC on alcohol and tobacco.** Out of scope (R37). Producers and importers of
+  those goods would need product data and quarterly-indexed rates.
+- **Q8. `RncComprador` in the QR when the buyer has no RNC** (type 32 at or above the
+  threshold with a foreign buyer; 46): DGII's documents do not say. Default: omit the
+  parameter (R84).
+- **Q9. Which types are delivered to electronic buyers?** DGII does not restrict
+  delivery by type. The `dgii-ecf` library's receiver accepts only 31, 33, 34 and 44.
+  Default: deliver 31, 33, 34, 44, 45 and 46 when the buyer is listed (R63).
+- **Q10. python-stdnum.** Not used directly. If a later change wants `stdnum.do`,
+  `standards/licences.md` first needs LGPL-2.1-or-later.
+- **Q11. Laws not read directly.** The Ley 32-23 and Decreto 587-24 PDFs on DGII's site
+  are scanned images; this spec relies on DGII's technical documents that cite them
+  (contingency Arts. 40–43; issuer's own certificate; 10-year retention). A reviewer
+  with OCR or the official gazette text may want to confirm.
+- **Q12. Licence of `dgii-ecf`.** `standards/clean-room.md` lists it as MIT, but the
+  repository has no LICENSE file; MIT is declared only in `package.json`. Only facts
+  were taken, no code. Is the declaration sufficient?
+- **Q13. Idempotency identifier.** DGII's guide asks for a unique idempotency identifier
+  per document across retries but publishes no header for it. Default: the e-NCF is the
+  key, and R52's TrackId lookup prevents duplicates.
+- **Q14. `IndicadorServicioTodoIncluido`.** Present in six XSDs, described nowhere.
+  Default: never written.
+- **Q15. RFCE `Comprador` without data.** The RFCE XSD requires the element; DGII's
+  format marks it optional and forbids empty elements. Default: omit it and patch the
+  shipped XSD (R60).
+- **Q16. Deferred sending.** `IndicadorEnvioDiferido` applies to issuers DGII authorises
+  for deferred sending (printed with a 24-hour legend). The conditions of that
+  authorisation are not in the documents read. Default: not supported.
+- **Q17. Whose data is in `Comprador` on 41 and 47?** Default: the counterparty
+  (supplier or foreign beneficiary) (R10).
+- **Q18. Credit/debit notes for 41, 43, 47.** Not described for the buyer-issued types.
+  Default: refused (R8).
+- **Q19. `CodigoModificacion` 5.** The format says it is for referencing a consumer
+  invoice when issuing a tax-credit invoice, with no further rule. Default: not
+  supported.
+- **Q20. Line and page limits.** The XSDs cap lines at 1,000 (10,000 on 33/34); the
+  technical report allows 10,000 for type 32 under the threshold, but the type-32 XSD
+  allows 1,000; the format PDF says 100 in places. Default: refuse more than 1,000 lines
+  (R29); never write `Paginacion` (R87).
+- **Q21. Negative lines.** Odoo users sometimes enter discounts as negative lines; DGII
+  forbids negative amounts. Default: refuse (R29). Alternative: convert them to global
+  `DescuentosORecargos`.
+- **Q22. Gift vouchers (Norma General 03-08).** Out of scope; confirm.
+- **Q23. Module-name register.** `standards/naming.md` asks to record new module names
+  in `docs/module-names.md`; the spec role may write only the spec files, so the
+  implementation PR should add `l10n_do_ecf` there.
+
+## Appendix A. DGII e-CF format reference (v1.0)
+
+Compiled for the implementer from DGII's published documents and XSDs (sources in
+`specs/_sources/l10n_do_ecf.md` §1). Field names, codes and patterns are DGII's;
+descriptions are ours. Where a requirement above and this appendix differ, the
+requirement wins.
+
+Citation keys used below: **FMT p.N** = _Formato Comprobante Fiscal Electrónico (e-CF)
+V1.0_ (October 2025), page N of the PDF (its printed footer reads N−1); **XSD-nn** =
+DGII's XSD for type nn; **RFCE p.N** = _Formato Resumen Factura Consumo Electrónica
+v1.0_; **IT p.N** = _Informe Técnico e-CF v1.0_, PDF page N (printed page N−4); **DTE**
+= _Descripción Técnica Emisores Electrónicos_; **DTS** = _Descripción Técnica Servicios
+DGII_; **FIRMA** = _Firmado de e-CF_. Obligation codes (FMT p.5, IT p.21): **0** must
+not appear, **1** always required, **2** conditional, **3** optional.
+
+### A.1 e-CF types and their special rules
+
+Sources: FMT p.3 (list), FMT p.5 (section matrix), IT p.13–14 (definitions), XSD
+`TipoeCFType` (enumeration `31,32,33,34,41,43,44,45,46,47`, identical in all ten XSDs).
+
+| Code | DGII name (FMT p.3)                            | Purpose (own words, after IT p.13–14)                                                                                                            | Usual Odoo document               | Special rules                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
+| ---- | ---------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 31   | Factura de Crédito Fiscal Electrónica          | Sale to a taxpayer who needs the document to deduct costs or claim ITBIS credit.                                                                 | customer invoice (`out_invoice`)  | Buyer RNC and name are required.                                                                                                                                                                                                                                                                                                                                                                                                                                 |
+| 32   | Factura de Consumo Electrónica                 | Sale to a final consumer.                                                                                                                        | customer invoice / PoS            | No `FechaVencimientoSecuencia`. Buyer only required when the total is ≥ DOP 250,000.00. Below DOP 250,000 the full e-CF is not sent to DGII; a **RFCE** summary is sent instead (A.7). No `Retencion` block, no withholding totals. `FormaPago`=5 (gift voucher) is only valid on 32 (FMT p.9).                                                                                                                                                                  |
+| 33   | Nota de Débito Electrónica                     | Charges the buyer for later costs after an invoice, for example late-payment interest or freight.                                                | debit note (`account_debit_note`) | `InformacionReferencia` required (code 1, FMT p.57–58). `RazonModificacion` allowed (only on 33/34). Otherwise the same field set as 31.                                                                                                                                                                                                                                                                                                                         |
+| 34   | Nota de Crédito Electrónica                    | Changes the agreed conditions after the sale: cancellation, return, discount, error correction.                                                  | credit note (`out_refund`)        | `InformacionReferencia` required. `IndicadorNotaCredito` required (0/1, 30-day rule). No `FechaVencimientoSecuencia`. No payment-form table (`TerminoPago`, `TablaFormasPago`, `TipoCuentaPago`, `NumeroCuentaPago`, `BancoPago` are 0). `MontoTotal` (summed over all credit notes on the same document) ≤ total of the credited document (FMT p.26, footnote 30).                                                                                              |
+| 41   | Compras Electrónico                            | Issued **by the buyer** when buying goods or services from a person who is not registered as a taxpayer (informal supplier).                     | vendor bill (`in_invoice`)        | `Retencion` block **required on every line** (XSD-41 minOccurs 1) with `IndicadorAgenteRetencionoPercepcion` required. No `IndicadorEnvioDiferido`, no `TipoIngresos`, no `CodigoVendedor`/`ZonaVenta`/`RutaVenta`, no `InformacionesAdicionales`/`Transporte`, no additional taxes. `MontoISRRetenido` is conditional on withholding and `IndicadorBienoServicio`=2 (FMT p.37).                                                                                 |
+| 43   | Gastos Menores Electrónico                     | Issued by the company to support small expenses paid by its staff (consumables, fares, parking, tolls), in the country or abroad.                | vendor bill / expense             | **No `Comprador` block at all** (code 0; absent from XSD-43). Lines must use `IndicadorFacturacion`=4 (exempt) (FMT p.37 footnote 50). Totals: only `MontoExento`, `MontoTotal` (+ optional `MontoPeriodo`, `SaldoAnterior`, `MontoAvancePago`, `ValorPagar`, other currency). No discounts/surcharges (line or global). `TipoPago` optional. Amounts on a 43 cannot be used as ITBIS advance (FMT p.21 footnote 14).                                            |
+| 44   | Regímenes Especiales Electrónico               | Sale of goods/services exempt from ITBIS and/or ISC to buyers covered by special tax regimes (laws, contracts or treaties).                      | customer invoice                  | Lines must be `IndicadorFacturacion`=4 (exempt) (FMT p.37 fn 50). ITBIS totals not allowed. Additional taxes only codes 001–005 (FMT p.22 fn 16): no ISC. `RNCComprador` conditional (diplomats without RNC use `IdentificadorExtranjero`, FMT p.13 fn 5, p.14 fn 8). `RazonSocialComprador` required.                                                                                                                                                           |
+| 45   | Gubernamental Electrónico                      | Sale to central government, decentralised/autonomous bodies, social security bodies and other non-commercial public entities.                    | customer invoice                  | Same field set as 31 (buyer RNC and name required), except that line withholding (`Retencion`) and the withholding/perception totals are not allowed.                                                                                                                                                                                                                                                                                                            |
+| 46   | Comprobante para Exportaciones Electrónico     | Reports sales of goods shipped abroad by exporters, free-zone companies and commercial free zones.                                               | customer invoice                  | Lines must use `IndicadorFacturacion`=3 (ITBIS 0 %) (FMT p.37 fn 51); `MontoExento` not allowed; only rate-3 totals. Export-only fields (`PaisComprador`, FOB/CIF/freight/insurance, ports, `ViaTransporte`, carrier…) exist only in XSD-46. Buyer: RNC for resident buyers of commercial free zones, `IdentificadorExtranjero` for non-residents (FMT p.13–14 fn 6, 9). No `IndicadorMontoGravado`. The line-level `Mineria` block is allowed (as on 32/33/34). |
+| 47   | Comprobante para Pagos al Exterior Electrónico | Issued by a local payer for Dominican-source income paid to non-resident persons/companies on which the payer must withhold the full income tax. | vendor bill (`in_invoice`)        | `Comprador` optional (code 3); XSD-47 only has `IdentificadorExtranjero` and `RazonSocialComprador` in it (no `RNCComprador`). Lines must be `IndicadorFacturacion`=4 and `IndicadorBienoServicio`=2 (services) (FMT p.37 fn 50, p.38 fn 54). `Retencion` required per line with `MontoISRRetenido` required (XSD-47). `TotalISRRetencion` conditional. Only `PaisDestino` in `Transporte`.                                                                      |
+
+Notes and adjustment documents: 33 and 34 are the only types where
+`InformacionReferencia` is mandatory (FMT p.5 row "Información de Referencia":
+`2 2 1 1 2 2 2 2 2 2`). On all other types the block is conditional: it is used when the
+e-CF replaces a paper NCF issued during a contingency (`CodigoModificacion`=4) or, per
+the code list, to reference a consumer invoice (`CodigoModificacion`=5; footnote 81 on
+FMT p.58 says code 5 is only for issuing a Factura de Crédito Fiscal) (FMT p.57–58; IT
+p.20).
+
+Correction rules (IT p.18–19): an issued e-CF is corrected only through 33/34. A 34
+issued more than 30 days after the tax point can only return the price, not the ITBIS
+(hence `IndicadorNotaCredito`). A signed e-CF that was not yet sent to DGII or the
+buyer, and unused numbers, are voided with the separate ANECF format (out of scope of
+this note).
+
+---
+
+### A.2 XML structure
+
+Root element: `ECF` (all e-CF XSDs), `RFCE` for the summary (DTS p.6 table of root tags;
+XSD root elements). **The XSDs declare no target namespace**: the elements are
+unqualified. The signature is an XMLDSig `Signature` element in namespace
+`http://www.w3.org/2000/09/xmldsig#`, matched in the XSD by
+`<xs:any processContents="skip" minOccurs="1" maxOccurs="1"/>` as the last child of the
+root.
+
+Top-level order (XSD sequence, identical in all ten e-CF XSDs; FMT p.4 lists the parts
+A–H):
+
+```
+ECF
+├── Encabezado                     1..1   (FMT part A)
+│   ├── Version                    1..1   fixed "1.0"
+│   ├── IdDoc                      1..1
+│   ├── Emisor                     1..1
+│   ├── Comprador                  1..1 in 31,32,41,44,45,46 · 0..1 in 33,34,47 · absent in 43
+│   ├── InformacionesAdicionales   0..1   (absent in 41,43,47)
+│   ├── Transporte                 0..1   (absent in 41,43)
+│   ├── Totales                    1..1
+│   └── OtraMoneda                 0..1
+├── DetallesItems                  1..1   (part B)  └── Item 1..1000 (1..10000 in 33,34)
+├── Subtotales                     0..1   (part C)  └── Subtotal 1..20
+├── DescuentosORecargos            0..1   (part D, absent in 43,47)  └── DescuentoORecargo 1..20
+├── Paginacion                     0..1   (part E)  └── Pagina 1..1000 (1..10000 in 33,34)
+├── InformacionReferencia          0..1   (1..1 in 33,34) (part F)
+├── FechaHoraFirma                 1..1   (part G)
+└── ds:Signature                   1..1   (part H, xs:any)
+```
+
+Section-level obligation (FMT p.5): Encabezado 1, Detalle 1, Subtotales 3, Descuentos o
+Recargos 2 (only if a global discount/surcharge exists), Paginación 2 (only if the
+printed form has more than one page, FMT p.51 fn 77), Información de Referencia
+`2 2 1 1 2 2 2 2 2 2`, Fecha y Hora firma 1, Firma 1.
+
+Rules for the whole document:
+
+- Do **not** emit empty elements. Any tag without a value must be left out; empty tags
+  lead to rejection (DTE p.6; DTS changelog p.4). The XSDs also enforce `minLength 1` on
+  most strings.
+- Escape `" ' < > &` as entities in text (DTE p.4–5, IT p.21). DTE p.5 also lists ©, €,
+  ® as needing entity references.
+- Number format: decimal point, no thousands separator (FMT p.6; IT p.21). All
+  header/line amounts are in **DOP**, except the `…OtraMoneda` fields (IT p.21).
+- Element order inside each group is the XSD `xs:sequence` order; it is given row by row
+  in A.3.
+- File name for storage/exchange: `<RNCEmisor><eNCF>.xml`, for example 9-digit RNC +
+  13-char e-NCF (DTE p.4; DTS p.12, p.16).
+- Signing (DTE p.6; FIRMA p.3): enveloped XMLDSig over the whole document
+  (`Reference URI=""`), RSA-SHA256, SHA-256 digest, canonicalisation
+  `http://www.w3.org/TR/2001/REC-xml-c14n-20010315`, signed without preserving
+  insignificant whitespace; the XML must not be changed after signing. The certificate's
+  SN must be the RNC/cédula/passport of the holder.
+
+---
+
+### A.3 Field tables (all sections, all ten types)
+
+How to read the tables:
+
+- Columns 31…47 hold the **FMT obligation code** (0/1/2/3) for that type.
+  - `!` after a code marks a contradiction between FMT and the XSD for that type (listed
+    again in 3.9).
+  - `X` (only for `IndicadorServicioTodoIncluido`) = element exists in that XSD but is
+    not in the FMT.
+  - When FMT says 0 the element is **absent** from that type's XSD (verified for every
+    row, except the `!` cases).
+- "XSD occurs" is the union of minOccurs..maxOccurs over the ten XSDs. Where it shows
+  two ranges (for example `0..1,1..1`), the stricter one belongs to the types whose FMT
+  code is 1.
+- "XSD type / facets" summarises the simple type: base type, enumeration,
+  `len min..max`, `digits total/fraction`, bounds, regular-expression pattern. Where
+  XSDs differ, all variants are listed, separated by `;`.
+- Common types (identical in all XSDs unless noted):
+  - `Decimal18D1or2…` = up to 16 integer digits and 1–2 decimals (`MayorIgualCero` ≥ 0,
+    `MayorCero` > 0, `NegativoPositivo` may be signed);
+  - `Decimal20D1or4…` = 16 integer digits and up to 4 decimals;
+  - `Decimal19D1or3…` = 16 integer digits and up to 3 decimals;
+  - `Decimal5D1or2` = 3 integer digits and up to 2 decimals (percentages, rates);
+  - `Decimal7D1or4` = **at most 3 integer digits** and up to 4 decimals (`TipoCambio`).
+- The condition column paraphrases the FMT "description/validation" cells (FMT pages
+  given). Empty = no condition beyond the code.
+
+#### A.3.1 Encabezado (header) — format doc pp. 7–35
+
+| Tag                                                         | XSD type / facets                                                                                       | XSD occurs | 31  | 32  | 33  | 34  | 41  | 43  | 44  | 45  | 46  | 47  | PDF p. | Condition / note (own words)                                                                                                                                                                                                                                                                                                                                                                  |
+| ----------------------------------------------------------- | ------------------------------------------------------------------------------------------------------- | ---------- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | ------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `Encabezado`                                                | (group)                                                                                                 | 1..1       | 1   | 1   | 1   | 1   | 1   | 1   | 1   | 1   | 1   | 1   | 7      |                                                                                                                                                                                                                                                                                                                                                                                               |
+| · `Version`                                                 | decimal enum 1.0                                                                                        | 1..1       | 1   | 1   | 1   | 1   | 1   | 1   | 1   | 1   | 1   | 1   | 7      | Fixed value 1.0.                                                                                                                                                                                                                                                                                                                                                                              |
+| · `IdDoc`                                                   | (group)                                                                                                 | 1..1       | 1   | 1   | 1   | 1   | 1   | 1   | 1   | 1   | 1   | 1   | 7      |                                                                                                                                                                                                                                                                                                                                                                                               |
+| · · `TipoeCF`                                               | integer enum 31, 32, 33, 34, 41, 43, 44, 45, 46, 47                                                     | 1..1       | 1   | 1   | 1   | 1   | 1   | 1   | 1   | 1   | 1   | 1   | 7      | Code from the TipoeCF list.                                                                                                                                                                                                                                                                                                                                                                   |
+| · · `eNCF`                                                  | string len 13..13 pat `([a-z0-9A-Z]{13})`                                                               | 1..1       | 1   | 1   | 1   | 1   | 1   | 1   | 1   | 1   | 1   | 1   | 7      | Sequence authorised by DGII; 13 chars.                                                                                                                                                                                                                                                                                                                                                        |
+| · · `IndicadorNotaCredito`                                  | integer >=0 <=1                                                                                         | 1..1       | 0   | 0   | 0   | 1   | 0   | 0   | 0   | 0   | 0   | 0   | 8      | 0 when the credited document was issued 30 calendar days ago or less, 1 when more than 30 days ago (then ITBIS cannot be reduced).                                                                                                                                                                                                                                                            |
+| · · `FechaVencimientoSecuencia`                             | string pat `(3[01]\|[12][0-9]\|0?[1-9])\-(1[012]\|0?[1-9])\-((19\|20)\d{2})`                            | 1..1       | 1   | 0   | 1   | 0   | 1   | 1   | 1   | 1   | 1   | 1   | 7      | Expiry date of the authorised e-NCF range.                                                                                                                                                                                                                                                                                                                                                    |
+| · · `IndicadorEnvioDiferido`                                | integer enum 1                                                                                          | 0..1       | 2   | 2   | 2   | 2   | 0   | 0   | 2   | 2   | 2   | 0   | 8      | Only when the issuer is authorised by DGII for deferred (offline/handheld) sending; value 1.                                                                                                                                                                                                                                                                                                  |
+| · · `IndicadorMontoGravado`                                 | integer enum 0, 1                                                                                       | 0..1       | 2   | 2   | 2   | 2   | 2   | 0   | 0   | 2   | 0   | 0   | 8      | Present when there are ITBIS-taxed lines: 0 = line amounts exclude ITBIS, 1 = line amounts include ITBIS (other taxes are never included).                                                                                                                                                                                                                                                    |
+| · · `IndicadorServicioTodoIncluido`                         | integer enum 1                                                                                          | 0..1       | X   | X   | X   | X   | -   | -   | X   | X   | -   | -   | —      | In XSDs 31,32,33,34,44,45 only; NOT described in the format PDF (see contradictions).                                                                                                                                                                                                                                                                                                         |
+| · · `TipoIngresos`                                          | string enum 01, 02, 03, 04, 05, 06; integer enum 01, 02, 03, 04, 05, 06                                 | 0..1,1..1  | 1   | 1   | 1!  | 1!  | 0   | 0   | 1   | 1   | 1   | 0   | 8      | Income classification code 01..06.                                                                                                                                                                                                                                                                                                                                                            |
+| · · `TipoPago`                                              | integer enum 1, 2, 3                                                                                    | 0..1,1..1  | 1   | 1   | 1   | 1   | 1!  | 3   | 1   | 1   | 1   | 3   | 9      | 1 cash, 2 credit, 3 free (free invoices give no fiscal credit).                                                                                                                                                                                                                                                                                                                               |
+| · · `FechaLimitePago`                                       | string pat `(3[01]\|[12][0-9]\|0?[1-9])\-(1[012]\|0?[1-9])\-((19\|20)\d{2})`                            | 0..1       | 2   | 2   | 2   | 2   | 2   | 0   | 2   | 2   | 2   | 3   | 9      | Required when TipoPago = 2 (credit); must be >= FechaEmision.                                                                                                                                                                                                                                                                                                                                 |
+| · · `TerminoPago`                                           | string pat `[\s\d\w]{1,15}`                                                                             | 0..1       | 3   | 3   | 3   | 0   | 3   | 0   | 3   | 3   | 3   | 3   | 9      | Free text such as "30 dias".                                                                                                                                                                                                                                                                                                                                                                  |
+| · · `TablaFormasPago`                                       | (group)                                                                                                 | 0..1       | 3   | 3   | 3   | 0   | 3   | 0   | 3   | 3   | 3   | 3   | 9      | Up to 7 FormaDePago groups.                                                                                                                                                                                                                                                                                                                                                                   |
+| · · · `FormaDePago`                                         | (group)                                                                                                 | 1..7       | 3   | 3   | 3   | 0   | 3   | 0   | 3   | 3   | 3   | 3   | 9      | Wrapper for one FormaPago/MontoPago pair (footnote 2, p.9).                                                                                                                                                                                                                                                                                                                                   |
+| · · · · `FormaPago`                                         | integer enum 1, 2, 3, 4, 5, 6, 7, 8                                                                     | 1..1       | 3   | 3   | 3   | 0   | 3   | 0   | 3   | 3   | 3   | 3   | 9      | Code 1..8; code 5 (gift voucher) only valid on type 32.                                                                                                                                                                                                                                                                                                                                       |
+| · · · · `MontoPago`                                         | decimal digits 18/2 pat `[0-9]{1,16}(\.[0-9]{1,2})?`                                                    | 1..1       | 2   | 2   | 2   | 0   | 2   | 0   | 2   | 2   | 2   | 3   | 9      | Required for every FormaPago given; >= 0.                                                                                                                                                                                                                                                                                                                                                     |
+| · · `TipoCuentaPago`                                        | string enum CT, AH, OT                                                                                  | 0..1       | 3   | 3   | 3   | 0   | 3   | 0   | 3   | 3   | 3   | 3   | 10     | CT/AH/OT; give only one even when several cheque/transfer payments exist.                                                                                                                                                                                                                                                                                                                     |
+| · · `NumeroCuentaPago`                                      | string len 1..28                                                                                        | 0..1       | 3   | 3   | 3   | 0   | 3   | 0   | 3   | 3   | 3   | 3   | 10     |                                                                                                                                                                                                                                                                                                                                                                                               |
+| · · `BancoPago`                                             | string len 1..75                                                                                        | 0..1       | 3   | 3   | 3   | 0   | 3   | 0   | 3   | 3   | 3   | 3   | 10     |                                                                                                                                                                                                                                                                                                                                                                                               |
+| · · `FechaDesde`                                            | string pat `(3[01]\|[12][0-9]\|0?[1-9])\-(1[012]\|0?[1-9])\-((19\|20)\d{2})`                            | 0..1       | 3   | 3   | 3   | 3   | 0   | 0   | 3   | 3   | 3   | 3   | 10     | Start of billed period for periodic services; <= FechaHasta.                                                                                                                                                                                                                                                                                                                                  |
+| · · `FechaHasta`                                            | string pat `(3[01]\|[12][0-9]\|0?[1-9])\-(1[012]\|0?[1-9])\-((19\|20)\d{2})`                            | 0..1       | 3   | 3   | 3   | 3   | 0   | 0   | 3   | 3   | 3   | 3   | 10     | End of billed period; >= FechaDesde.                                                                                                                                                                                                                                                                                                                                                          |
+| · · `TotalPaginas`                                          | integer digits 4/0 >1 pat `[0-9]{1,4}`; integer digits 5/0 >1 pat `[0-9]{1,5}`                          | 0..1       | 2   | 2   | 2   | 2   | 2   | 2   | 2   | 2   | 2   | 2   | 11     | Only when the printed representation has more than one page; equals the number of Pagina blocks.                                                                                                                                                                                                                                                                                              |
+| · `Emisor`                                                  | (group)                                                                                                 | 1..1       | 1   | 1   | 1   | 1   | 1   | 1   | 1   | 1   | 1   | 1   | 11     |                                                                                                                                                                                                                                                                                                                                                                                               |
+| · · `RNCEmisor`                                             | string pat `[0-9]{11}\|[0-9]{9}`                                                                        | 1..1       | 1   | 1   | 1   | 1   | 1   | 1   | 1   | 1   | 1   | 1   | 11     | 9 or 11 digits; DGII checks it is an active authorised e-issuer without blocks.                                                                                                                                                                                                                                                                                                               |
+| · · `RazonSocialEmisor`                                     | string len 1..150                                                                                       | 1..1       | 1   | 1   | 1   | 1   | 1   | 1   | 1   | 1   | 1   | 1   | 11     |                                                                                                                                                                                                                                                                                                                                                                                               |
+| · · `NombreComercial`                                       | string len 1..150                                                                                       | 0..1       | 3   | 3   | 3   | 3   | 3   | 3   | 3   | 3   | 3   | 3   | 11     |                                                                                                                                                                                                                                                                                                                                                                                               |
+| · · `Sucursal`                                              | string len 1..20                                                                                        | 0..1       | 3   | 3   | 3   | 3   | 3   | 3   | 3   | 3   | 3   | 3   | 11     |                                                                                                                                                                                                                                                                                                                                                                                               |
+| · · `DireccionEmisor`                                       | string len 1..100                                                                                       | 1..1       | 1   | 1   | 1   | 1   | 1   | 1   | 1   | 1   | 1   | 1   | 11     |                                                                                                                                                                                                                                                                                                                                                                                               |
+| · · `Municipio`                                             | string enum (582 values)                                                                                | 0..1       | 3   | 3   | 3   | 3   | 3   | 3   | 3   | 3   | 3   | 3   | 12     | Code from Tabla III.                                                                                                                                                                                                                                                                                                                                                                          |
+| · · `Provincia`                                             | string enum (582 values)                                                                                | 0..1       | 3   | 3   | 3   | 3   | 3   | 3   | 3   | 3   | 3   | 3   | 12     | Code from Tabla III.                                                                                                                                                                                                                                                                                                                                                                          |
+| · · `TablaTelefonoEmisor`                                   | (group)                                                                                                 | 0..1       | 3   | 3   | 3   | 3   | 3   | 3   | 3   | 3   | 3   | 3   | 12     | Up to 3 TelefonoEmisor.                                                                                                                                                                                                                                                                                                                                                                       |
+| · · · `TelefonoEmisor`                                      | string len 0..12 pat `\d{3}-\d{3}-\d{4}`                                                                | 1..3       | 3   | 3   | 3   | 3   | 3   | 3   | 3   | 3   | 3   | 3   | 12     | Format 999-999-9999.                                                                                                                                                                                                                                                                                                                                                                          |
+| · · `CorreoEmisor`                                          | string len 0..80 pat `\w+([-+.]\w+)*@\w+([-.]\w+)*\.\w+([-.]\w+)*`                                      | 0..1       | 3   | 3   | 3   | 3   | 3   | 3   | 3   | 3   | 3   | 3   | 12     |                                                                                                                                                                                                                                                                                                                                                                                               |
+| · · `WebSite`                                               | string len 1..50                                                                                        | 0..1       | 3   | 3   | 3   | 3   | 3   | 3   | 3   | 3   | 3   | 3   | 12     |                                                                                                                                                                                                                                                                                                                                                                                               |
+| · · `ActividadEconomica`                                    | string len 1..100                                                                                       | 0..1       | 3   | 3   | 3   | 3   | 3   | 3   | 3   | 3   | 3   | 3   | 12     |                                                                                                                                                                                                                                                                                                                                                                                               |
+| · · `CodigoVendedor`                                        | string len 1..60                                                                                        | 0..1       | 3   | 3   | 3   | 3   | 0   | 0   | 3   | 3   | 3   | 0   | 12     |                                                                                                                                                                                                                                                                                                                                                                                               |
+| · · `NumeroFacturaInterna`                                  | string len 1..20                                                                                        | 0..1       | 3   | 3   | 3   | 3   | 3   | 3   | 3   | 3   | 3   | 3   | 12     |                                                                                                                                                                                                                                                                                                                                                                                               |
+| · · `NumeroPedidoInterno`                                   | integer digits 20/0 pat `[0-9]{1,20}`                                                                   | 0..1       | 3   | 3   | 3   | 3   | 3   | 3   | 3   | 3   | 3   | 3   | 12     | Digits only in the XSD.                                                                                                                                                                                                                                                                                                                                                                       |
+| · · `ZonaVenta`                                             | string len 1..20                                                                                        | 0..1       | 3   | 3   | 3   | 3   | 0   | 0   | 3   | 3   | 3   | 0   | 12     |                                                                                                                                                                                                                                                                                                                                                                                               |
+| · · `RutaVenta`                                             | string len 1..20                                                                                        | 0..1       | 3   | 3   | 3   | 3   | 0   | 0   | 3   | 3   | 3   | 0   | 13     |                                                                                                                                                                                                                                                                                                                                                                                               |
+| · · `InformacionAdicionalEmisor`                            | string len 1..250                                                                                       | 0..1       | 3   | 3   | 3   | 3   | 3   | 3   | 3   | 3   | 3   | 3   | 13     |                                                                                                                                                                                                                                                                                                                                                                                               |
+| · · `FechaEmision`                                          | string pat `(3[01]\|[12][0-9]\|0?[1-9])\-(1[012]\|0?[1-9])\-((19\|20)\d{2})`                            | 1..1       | 1   | 1   | 1   | 1   | 1   | 1   | 1   | 1   | 1   | 1   | 13     | Must not precede the date the issuer became an e-issuer.                                                                                                                                                                                                                                                                                                                                      |
+| · `Comprador`                                               | (group)                                                                                                 | 0..1,1..1  | 1   | 1   | 2   | 2   | 1   | 0   | 1   | 1   | 1   | 3   | 13     | For 33/34 the block follows the rules of the modified document (changed from 1 to 2 on 19-11-2021, page 2).                                                                                                                                                                                                                                                                                   |
+| · · `RNCComprador`                                          | string pat `[0-9]{11}\|[0-9]{9}`                                                                        | 0..1,1..1  | 1   | 2   | 2   | 2   | 1   | 0   | 2   | 1   | 2   | 0   | 13     | 32: required when MontoTotal >= DOP 250,000.00 (optional below; leave empty and use IdentificadorExtranjero for a foreign buyer). 33/34: required when modifying a 32 of >= 250,000. 44: required when the buyer has RNC/cedula (diplomats use IdentificadorExtranjero instead). 46: required when a commercial free zone transfers goods to a resident and IdentificadorExtranjero is empty. |
+| · · `IdentificadorExtranjero`                               | string len 1..20                                                                                        | 0..1       | 0   | 2   | 2   | 2   | 0   | 0   | 2   | 0   | 2   | 3   | 14     | 32 (and 33/34 referring to such a 32): buyer is foreign without RNC/cedula and amount > 250,000; RNCComprador then omitted. 44: foreign diplomat. 46: free zone transfer to a non-resident.                                                                                                                                                                                                   |
+| · · `RazonSocialComprador`                                  | string len 1..150                                                                                       | 0..1,1..1  | 1   | 2   | 2   | 2   | 1   | 0   | 1   | 1   | 1   | 3   | 14     | 32: required when MontoTotal >= 250,000 (also 33/34 on such a 32). 46: required when RNCComprador or IdentificadorExtranjero is present.                                                                                                                                                                                                                                                      |
+| · · `ContactoComprador`                                     | string len 1..80                                                                                        | 0..1       | 3   | 3   | 3   | 3   | 3   | 0   | 3   | 3   | 3   | 0   | 15     |                                                                                                                                                                                                                                                                                                                                                                                               |
+| · · `CorreoComprador`                                       | string len 0..80 pat `\w+([-+.]\w+)*@\w+([-.]\w+)*\.\w+([-.]\w+)*`                                      | 0..1       | 3   | 3   | 3   | 3   | 3   | 0   | 3   | 3   | 3   | 0   | 15     |                                                                                                                                                                                                                                                                                                                                                                                               |
+| · · `DireccionComprador`                                    | string len 1..100                                                                                       | 0..1       | 3   | 3   | 3   | 3   | 3   | 0   | 3   | 3   | 3   | 0   | 15     |                                                                                                                                                                                                                                                                                                                                                                                               |
+| · · `MunicipioComprador`                                    | string enum (582 values)                                                                                | 0..1       | 3   | 3   | 3   | 3   | 3   | 0   | 3   | 3   | 3   | 0   | 15     | Tabla III.                                                                                                                                                                                                                                                                                                                                                                                    |
+| · · `ProvinciaComprador`                                    | string enum (582 values)                                                                                | 0..1       | 3   | 3   | 3   | 3   | 3   | 0   | 3   | 3   | 3   | 0   | 15     | Tabla III.                                                                                                                                                                                                                                                                                                                                                                                    |
+| · · `PaisComprador`                                         | string len 0..60 pat `(\D[^0-9]+[a-zA-ZñÑáéíóúÁÉÍÓÚ])`                                                  | 0..1       | 0   | 0   | 0   | 0   | 0   | 0   | 0   | 0   | 3   | 0   | 15     | Country name (letters only).                                                                                                                                                                                                                                                                                                                                                                  |
+| · · `FechaEntrega`                                          | string pat `(3[01]\|[12][0-9]\|0?[1-9])\-(1[012]\|0?[1-9])\-((19\|20)\d{2})`                            | 0..1       | 3   | 3   | 3   | 3   | 0   | 0   | 3   | 3   | 3   | 0   | 15     |                                                                                                                                                                                                                                                                                                                                                                                               |
+| · · `ContactoEntrega`                                       | string len 1..100                                                                                       | 0..1       | 3   | 3   | 3   | 3   | 0   | 0   | 3   | 3   | 3   | 0   | 15     |                                                                                                                                                                                                                                                                                                                                                                                               |
+| · · `DireccionEntrega`                                      | string len 1..100                                                                                       | 0..1       | 3   | 3   | 3   | 3   | 0   | 0   | 3   | 3   | 3   | 0   | 15     |                                                                                                                                                                                                                                                                                                                                                                                               |
+| · · `TelefonoAdicional`                                     | string len 0..12 pat `\d{3}-\d{3}-\d{4}`                                                                | 0..1       | 3   | 3   | 3   | 3   | 0   | 0   | 3   | 3   | 3   | 0   | 15     |                                                                                                                                                                                                                                                                                                                                                                                               |
+| · · `FechaOrdenCompra`                                      | string pat `(3[01]\|[12][0-9]\|0?[1-9])\-(1[012]\|0?[1-9])\-((19\|20)\d{2})`                            | 0..1       | 3   | 3   | 3   | 3   | 0   | 0   | 3   | 3   | 3   | 0   | 15     |                                                                                                                                                                                                                                                                                                                                                                                               |
+| · · `NumeroOrdenCompra`                                     | string len 1..20                                                                                        | 0..1       | 3   | 3   | 3   | 3   | 0   | 0   | 3   | 3   | 3   | 0   | 15     |                                                                                                                                                                                                                                                                                                                                                                                               |
+| · · `CodigoInternoComprador`                                | string len 1..20                                                                                        | 0..1       | 3   | 3   | 3   | 3   | 3   | 0   | 3   | 3   | 3   | 0   | 16     |                                                                                                                                                                                                                                                                                                                                                                                               |
+| · · `ResponsablePago`                                       | string len 0..20 pat `[a-zA-ZñÑáéíóúÁÉÍÓÚ,\s]*`; string len 0..20 pat `^[a-zA-ZñÑáéíóúÁÉÍÓÚ,\s]*$`      | 0..1       | 3   | 3   | 3   | 3   | 3   | 0   | 3   | 3   | 3   | 0   | 16     | Letters only in XSD.                                                                                                                                                                                                                                                                                                                                                                          |
+| · · `InformacionAdicionalComprador`                         | string len 1..150                                                                                       | 0..1       | 3   | 3   | 3   | 3   | 3   | 0   | 3   | 3   | 3   | 0   | 16     | PDF spells the tag <Informacionadicionalcomprador>; XSD uses InformacionAdicionalComprador.                                                                                                                                                                                                                                                                                                   |
+| · `InformacionesAdicionales`                                | (group)                                                                                                 | 0..1       | 3   | 3   | 3   | 3   | 0   | 0   | 3   | 3   | 3   | 0   | 16     |                                                                                                                                                                                                                                                                                                                                                                                               |
+| · · `FechaEmbarque`                                         | string pat `(3[01]\|[12][0-9]\|0?[1-9])\-(1[012]\|0?[1-9])\-((19\|20)\d{2})`                            | 0..1       | 3   | 3   | 3   | 3   | 0   | 0   | 3   | 3   | 3   | 0   | 16     |                                                                                                                                                                                                                                                                                                                                                                                               |
+| · · `NumeroEmbarque`                                        | string len 1..25                                                                                        | 0..1       | 3   | 3   | 3   | 3   | 0   | 0   | 3   | 3   | 3   | 0   | 16     |                                                                                                                                                                                                                                                                                                                                                                                               |
+| · · `NumeroContenedor`                                      | string len 1..100                                                                                       | 0..1       | 3   | 3   | 3   | 3   | 0   | 0   | 3   | 3   | 3   | 0   | 16     |                                                                                                                                                                                                                                                                                                                                                                                               |
+| · · `NumeroReferencia`                                      | integer digits 20/0 pat `[0-9]{1,20}`; string len 1..20                                                 | 0..1       | 3   | 3   | 3   | 3   | 0   | 0   | 3   | 3   | 3   | 0   | 16     |                                                                                                                                                                                                                                                                                                                                                                                               |
+| · · `NombrePuertoEmbarque`                                  | string len 1..40                                                                                        | 0..1       | 0   | 0   | 0   | 0   | 0   | 0   | 0   | 0   | 3   | 0   | 16     |                                                                                                                                                                                                                                                                                                                                                                                               |
+| · · `CondicionesEntrega`                                    | string len 0..3 pat `\D[^0-9]+[a-zA-ZñÑáéíóúÁÉÍÓÚ]`                                                     | 0..1       | 0   | 0   | 0   | 0   | 0   | 0   | 0   | 0   | 3   | 0   | 16     | Incoterm-like 3-letter code (CIF, FOB...).                                                                                                                                                                                                                                                                                                                                                    |
+| · · `TotalFob`                                              | decimal digits 18/2 >0 pat `[0-9]{1,16}(\.[0-9]{1,2})?`                                                 | 0..1       | 0   | 0   | 0   | 0   | 0   | 0   | 0   | 0   | 3   | 0   | 16     |                                                                                                                                                                                                                                                                                                                                                                                               |
+| · · `Seguro`                                                | decimal digits 18/2 >0 pat `[0-9]{1,16}(\.[0-9]{1,2})?`                                                 | 0..1       | 0   | 0   | 0   | 0   | 0   | 0   | 0   | 0   | 3   | 0   | 16     |                                                                                                                                                                                                                                                                                                                                                                                               |
+| · · `Flete`                                                 | decimal digits 18/2 >0 pat `[0-9]{1,16}(\.[0-9]{1,2})?`                                                 | 0..1       | 0   | 0   | 0   | 0   | 0   | 0   | 0   | 0   | 3   | 0   | 17     |                                                                                                                                                                                                                                                                                                                                                                                               |
+| · · `OtrosGastos`                                           | decimal digits 18/2 >0 pat `[0-9]{1,16}(\.[0-9]{1,2})?`                                                 | 0..1       | 0   | 0   | 0   | 0   | 0   | 0   | 0   | 0   | 3   | 0   | 17     |                                                                                                                                                                                                                                                                                                                                                                                               |
+| · · `TotalCif`                                              | decimal digits 18/2 pat `[0-9]{1,16}(\.[0-9]{1,2})?`                                                    | 0..1       | 0   | 0   | 0   | 0   | 0   | 0   | 0   | 0   | 3   | 0   | 17     | FOB + freight + insurance + other costs.                                                                                                                                                                                                                                                                                                                                                      |
+| · · `RegimenAduanero`                                       | string len 0..35 pat `(\D[^0-9]+[a-zA-ZñÑáéíóúÁÉÍÓÚ])`                                                  | 0..1       | 0   | 0   | 0   | 0   | 0   | 0   | 0   | 0   | 3   | 0   | 17     |                                                                                                                                                                                                                                                                                                                                                                                               |
+| · · `NombrePuertoSalida`                                    | string len 1..40                                                                                        | 0..1       | 0   | 0   | 0   | 0   | 0   | 0   | 0   | 0   | 3   | 0   | 17     |                                                                                                                                                                                                                                                                                                                                                                                               |
+| · · `NombrePuertoDesembarque`                               | string len 1..40                                                                                        | 0..1       | 0   | 0   | 0   | 0   | 0   | 0   | 0   | 0   | 3   | 0   | 17     |                                                                                                                                                                                                                                                                                                                                                                                               |
+| · · `PesoBruto`                                             | decimal digits 18/2 pat `[0-9]{1,16}(\.[0-9]{1,2})?`                                                    | 0..1       | 3   | 3   | 3   | 3   | 0   | 0   | 3   | 3   | 3   | 0   | 17     |                                                                                                                                                                                                                                                                                                                                                                                               |
+| · · `PesoNeto`                                              | decimal digits 18/2 pat `[0-9]{1,16}(\.[0-9]{1,2})?`                                                    | 0..1       | 3   | 3   | 3   | 3   | 0   | 0   | 3   | 3   | 3   | 0   | 17     |                                                                                                                                                                                                                                                                                                                                                                                               |
+| · · `UnidadPesoBruto`                                       | integer enum (62 values); string enum (62 values)                                                       | 0..1       | 3   | 3   | 3   | 3   | 0   | 0   | 3   | 3   | 3   | 0   | 17     | Tabla IV.                                                                                                                                                                                                                                                                                                                                                                                     |
+| · · `UnidadPesoNeto`                                        | integer enum (62 values); string enum (62 values)                                                       | 0..1       | 3   | 3   | 3   | 3   | 0   | 0   | 3   | 3   | 3   | 0   | 17     | Tabla IV.                                                                                                                                                                                                                                                                                                                                                                                     |
+| · · `CantidadBulto`                                         | decimal digits 18/2 pat `[0-9]{1,16}(\.[0-9]{1,2})?`                                                    | 0..1       | 3   | 3   | 3   | 3   | 0   | 0   | 3   | 3   | 3   | 0   | 17     |                                                                                                                                                                                                                                                                                                                                                                                               |
+| · · `UnidadBulto`                                           | integer enum (62 values); string enum (62 values)                                                       | 0..1       | 3   | 3   | 3   | 3   | 0   | 0   | 3   | 3   | 3   | 0   | 18     | Tabla IV.                                                                                                                                                                                                                                                                                                                                                                                     |
+| · · `VolumenBulto`                                          | decimal digits 18/2 >0 pat `[0-9]{1,16}(\.[0-9]{1,2})?`                                                 | 0..1       | 3   | 3   | 3   | 3   | 0   | 0   | 3   | 3   | 3   | 0   | 18     |                                                                                                                                                                                                                                                                                                                                                                                               |
+| · · `UnidadVolumen`                                         | integer enum (62 values); string enum (62 values)                                                       | 0..1       | 3   | 3   | 3   | 3   | 0   | 0   | 3   | 3   | 3   | 0   | 18     | Tabla IV.                                                                                                                                                                                                                                                                                                                                                                                     |
+| · `Transporte`                                              | (group)                                                                                                 | 0..1       | 3   | 3   | 3   | 3   | 0   | 0   | 3   | 3   | 3   | 0!  | 18     | XSD 47 also has a Transporte block (only PaisDestino).                                                                                                                                                                                                                                                                                                                                        |
+| · · `ViaTransporte`                                         | string enum 01, 02, 03                                                                                  | 0..1       | 0   | 0   | 0   | 0   | 0   | 0   | 0   | 0   | 3   | 0   | 18     | 01 land, 02 sea, 03 air.                                                                                                                                                                                                                                                                                                                                                                      |
+| · · `PaisOrigen`                                            | string len 0..60 pat `(\D[^0-9]+[a-zA-ZñÑáéíóúÁÉÍÓÚ])`                                                  | 0..1       | 0   | 0   | 0   | 0   | 0   | 0   | 0   | 0   | 3   | 0   | 18     |                                                                                                                                                                                                                                                                                                                                                                                               |
+| · · `DireccionDestino`                                      | string len 1..100                                                                                       | 0..1       | 0   | 0   | 0   | 0   | 0   | 0   | 0   | 0   | 3   | 0   | 18     |                                                                                                                                                                                                                                                                                                                                                                                               |
+| · · `PaisDestino`                                           | string len 0..60 pat `(\D[^0-9]+[a-zA-ZñÑáéíóúÁÉÍÓÚ])`; string len 0..60 pat `[a-zA-ZñÑáéíóúÁÉÍÓÚ,\s]*` | 0..1       | 0   | 0   | 0   | 0   | 0   | 0   | 0   | 0   | 3   | 3   | 18     |                                                                                                                                                                                                                                                                                                                                                                                               |
+| · · `RNCIdentificacionCompaniaTransportista`                | string len 1..20                                                                                        | 0..1       | 0   | 0   | 0   | 0   | 0   | 0   | 0   | 0   | 3   | 0   | 18     |                                                                                                                                                                                                                                                                                                                                                                                               |
+| · · `NombreCompaniaTransportista`                           | string len 1..150                                                                                       | 0..1       | 0   | 0   | 0   | 0   | 0   | 0   | 0   | 0   | 3   | 0   | 18     |                                                                                                                                                                                                                                                                                                                                                                                               |
+| · · `NumeroViaje`                                           | string len 1..20                                                                                        | 0..1       | 0   | 0   | 0   | 0   | 0   | 0   | 0   | 0   | 3   | 0   | 18     |                                                                                                                                                                                                                                                                                                                                                                                               |
+| · · `Conductor`                                             | string len 1..20                                                                                        | 0..1       | 3   | 3   | 3   | 3   | 0   | 0   | 3   | 3   | 3   | 0   | 19     |                                                                                                                                                                                                                                                                                                                                                                                               |
+| · · `DocumentoTransporte`                                   | integer digits 20/0 pat `[0-9]{1,20}`                                                                   | 0..1       | 3   | 3   | 3   | 3   | 0   | 0   | 3   | 3   | 3   | 0   | 19     |                                                                                                                                                                                                                                                                                                                                                                                               |
+| · · `Ficha`                                                 | string len 1..10                                                                                        | 0..1       | 3   | 3   | 3   | 3   | 0   | 0   | 3   | 3   | 3   | 0   | 19     |                                                                                                                                                                                                                                                                                                                                                                                               |
+| · · `Placa`                                                 | string len 1..7                                                                                         | 0..1       | 3   | 3   | 3   | 3   | 0   | 0   | 3   | 3   | 3   | 0   | 19     |                                                                                                                                                                                                                                                                                                                                                                                               |
+| · · `RutaTransporte`                                        | string len 1..20                                                                                        | 0..1       | 3   | 3   | 3   | 3   | 0   | 0   | 3   | 3   | 3   | 0   | 19     |                                                                                                                                                                                                                                                                                                                                                                                               |
+| · · `ZonaTransporte`                                        | string len 1..20                                                                                        | 0..1       | 3   | 3   | 3   | 3   | 0   | 0   | 3   | 3   | 3   | 0   | 19     |                                                                                                                                                                                                                                                                                                                                                                                               |
+| · · `NumeroAlbaran`                                         | string len 1..20                                                                                        | 0..1       | 3   | 3   | 3   | 3   | 0   | 0   | 3   | 3   | 3   | 0   | 19     |                                                                                                                                                                                                                                                                                                                                                                                               |
+| · `Totales`                                                 | (group)                                                                                                 | 1..1       | 1   | 1   | 1   | 1   | 1   | 1   | 1   | 1   | 1   | 1   | 19     |                                                                                                                                                                                                                                                                                                                                                                                               |
+| · · `MontoGravadoTotal`                                     | decimal digits 18/2 pat `[0-9]{1,16}(\.[0-9]{1,2})?`                                                    | 0..1       | 2   | 2   | 2   | 2   | 2   | 0   | 0   | 2   | 2   | 0   | 19     | Present when any MontoGravadoI1/I2/I3 is present; equals their sum.                                                                                                                                                                                                                                                                                                                           |
+| · · `MontoGravadoI1`                                        | decimal digits 18/2 pat `[0-9]{1,16}(\.[0-9]{1,2})?`                                                    | 0..1       | 2   | 2   | 2   | 2   | 2   | 0   | 0   | 2   | 0   | 0   | 20     | Present when a line has IndicadorFacturacion=1. Sum of MontoItem of those lines minus global discounts plus global surcharges; divided by 1.18 when IndicadorMontoGravado=1 (see A.5 for Norma 10-07).                                                                                                                                                                                        |
+| · · `MontoGravadoI2`                                        | decimal digits 18/2 pat `[0-9]{1,16}(\.[0-9]{1,2})?`                                                    | 0..1       | 2   | 2   | 2   | 2   | 2   | 0   | 0   | 2   | 0   | 0   | 20     | Same as I1 for IndicadorFacturacion=2 (16%).                                                                                                                                                                                                                                                                                                                                                  |
+| · · `MontoGravadoI3`                                        | decimal digits 18/2 pat `[0-9]{1,16}(\.[0-9]{1,2})?`                                                    | 0..1       | 2   | 2   | 2   | 2   | 2   | 0   | 0   | 2   | 2   | 0   | 21     | Same for IndicadorFacturacion=3 (0%).                                                                                                                                                                                                                                                                                                                                                         |
+| · · `MontoExento`                                           | decimal digits 18/2 pat `[0-9]{1,16}(\.[0-9]{1,2})?`                                                    | 0..1       | 2   | 2   | 2   | 2   | 2   | 2   | 2   | 2   | 0   | 2   | 21     | Present when a line has IndicadorFacturacion=4; sum of those lines -/+ global discounts/surcharges.                                                                                                                                                                                                                                                                                           |
+| · · `ITBIS1`                                                | integer digits 2/0 pat `[0-9]{1,2}`                                                                     | 0..1       | 2   | 2   | 2   | 2   | 2   | 0   | 0   | 2   | 0   | 0   | 21     | Rate as integer percent (18) when a rate-1 line exists.                                                                                                                                                                                                                                                                                                                                       |
+| · · `ITBIS2`                                                | integer digits 2/0 pat `[0-9]{1,2}`                                                                     | 0..1       | 2   | 2   | 2   | 2   | 2   | 0   | 0   | 2   | 0   | 0   | 21     | 16 when a rate-2 line exists.                                                                                                                                                                                                                                                                                                                                                                 |
+| · · `ITBIS3`                                                | integer digits 2/0 pat `[0-9]{1,2}`                                                                     | 0..1       | 2   | 2   | 2   | 2   | 2   | 0   | 0   | 2   | 2   | 0   | 22     | 0 when a rate-3 line exists.                                                                                                                                                                                                                                                                                                                                                                  |
+| · · `TotalITBIS`                                            | decimal digits 18/2 pat `[0-9]{1,16}(\.[0-9]{1,2})?`                                                    | 0..1       | 2   | 2   | 2   | 2   | 2   | 0   | 0   | 2   | 2   | 0   | 22     | Sum TotalITBIS1+2+3; present when any of them is.                                                                                                                                                                                                                                                                                                                                             |
+| · · `TotalITBIS1`                                           | decimal digits 18/2 pat `[0-9]{1,16}(\.[0-9]{1,2})?`                                                    | 0..1       | 2   | 2   | 2   | 2   | 2   | 0   | 0   | 2   | 0   | 0   | 22     | (MontoGravadoI1 + ISC codes 006-039 that form part of the ITBIS base) x 18%.                                                                                                                                                                                                                                                                                                                  |
+| · · `TotalITBIS2`                                           | decimal digits 18/2 pat `[0-9]{1,16}(\.[0-9]{1,2})?`                                                    | 0..1       | 2   | 2   | 2   | 2   | 2   | 0   | 0   | 2   | 0   | 0   | 22     | MontoGravadoI2 x 16%.                                                                                                                                                                                                                                                                                                                                                                         |
+| · · `TotalITBIS3`                                           | decimal digits 18/2 pat `[0-9]{1,16}(\.[0-9]{1,2})?`                                                    | 0..1       | 2   | 2   | 2   | 2   | 2   | 0   | 0   | 2   | 2   | 0   | 22     | MontoGravadoI3 x 0% (i.e. 0.00).                                                                                                                                                                                                                                                                                                                                                              |
+| · · `MontoImpuestoAdicional`                                | decimal digits 18/2 >0 pat `[0-9]{1,16}(\.[0-9]{1,2})?`                                                 | 0..1       | 2   | 2   | 2   | 2   | 0   | 0   | 2   | 2   | 0   | 0   | 22     | Sum of all ISC specific + ISC ad valorem + other additional taxes; >0. For 44 only codes 001-005 apply.                                                                                                                                                                                                                                                                                       |
+| · · `ImpuestosAdicionales`                                  | (group)                                                                                                 | 0..1       | 2   | 2   | 2   | 2   | 0   | 0   | 2   | 2   | 0   | 0   | 23     | When any line carries a non-ITBIS tax; up to 20 ImpuestoAdicional groups.                                                                                                                                                                                                                                                                                                                     |
+| · · · `ImpuestoAdicional`                                   | (group)                                                                                                 | 1..20      | 2   | 2   | 2   | 2   | 0   | 0   | 2   | 2   | 0   | 0   | —      | Container per tax code.                                                                                                                                                                                                                                                                                                                                                                       |
+| · · · · `TipoImpuesto`                                      | string enum (39 values)                                                                                 | 0..1,1..1  | 2   | 2   | 2   | 2   | 0   | 0   | 2   | 2   | 0   | 0   | 23     | Code from Tabla I (44: only 001-005).                                                                                                                                                                                                                                                                                                                                                         |
+| · · · · `TasaImpuestoAdicional`                             | decimal digits 5/2 >0 pat `[0-9]{1,3}(.[0-9]{1,2})?`                                                    | 0..1,1..1  | 2   | 2   | 2   | 2   | 0   | 0   | 2   | 2   | 0   | 0   | 23     | Rate of that code; for ISC codes 006-022 it must equal the rate in force on FechaEmision (indexed quarterly).                                                                                                                                                                                                                                                                                 |
+| · · · · `MontoImpuestoSelectivoConsumoEspecifico`           | decimal digits 18/2 >0 pat `[0-9]{1,16}(\.[0-9]{1,2})?`                                                 | 0..1       | 2   | 2   | 2   | 2   | 0   | 0   | 0   | 2   | 0   | 0   | 23     | When code 006-022 present (and mandatory whenever 006-039 present except bulk unit 18); formula in A.5.                                                                                                                                                                                                                                                                                       |
+| · · · · `MontoImpuestoSelectivoConsumoAdvalorem`            | decimal digits 18/2 >0 pat `[0-9]{1,16}(\.[0-9]{1,2})?`                                                 | 0..1       | 2   | 2   | 2   | 2   | 0   | 0   | 0   | 2   | 0   | 0   | 24     | When code 023-039 present; formula in A.5.                                                                                                                                                                                                                                                                                                                                                    |
+| · · · · `OtrosImpuestosAdicionales`                         | decimal digits 18/2 >0 pat `[0-9]{1,16}(\.[0-9]{1,2})?`                                                 | 0..1,1..1  | 2   | 2   | 2   | 2   | 0   | 0   | 2   | 2   | 0   | 0   | 25     | When code 001-005 present; formula in A.5.                                                                                                                                                                                                                                                                                                                                                    |
+| · · `MontoTotal`                                            | decimal digits 18/2 pat `[0-9]{1,16}(\.[0-9]{1,2})?`                                                    | 1..1       | 1   | 1   | 1   | 1   | 1   | 1   | 1   | 1   | 1   | 1   | 26     | MontoGravadoTotal + MontoExento + TotalITBIS + MontoImpuestoAdicional. Equals the sum of MontoSubtotalPagina when Paginacion is used. For 34, <= total of the credited document (cumulative over all credit notes).                                                                                                                                                                           |
+| · · `MontoNoFacturable`                                     | decimal digits 18/2 pat `[+-]?[0-9]{1,16}(.[0-9]{1,2})?`                                                | 0..1       | 2   | 2   | 2   | 2   | 0   | 0   | 2   | 2   | 2   | 0   | 27     | When a line has IndicadorFacturacion=0; sum of those MontoItem; may be negative.                                                                                                                                                                                                                                                                                                              |
+| · · `MontoPeriodo`                                          | decimal digits 18/2 pat `[+-]?[0-9]{1,16}(.[0-9]{1,2})?`                                                | 0..1       | 3   | 3   | 3   | 3   | 3   | 3   | 3   | 3   | 3   | 3   | 27     | MontoTotal + MontoNoFacturable.                                                                                                                                                                                                                                                                                                                                                               |
+| · · `SaldoAnterior`                                         | decimal digits 18/2 pat `[+-]?[0-9]{1,16}(.[0-9]{1,2})?`                                                | 0..1       | 3   | 3   | 3   | 3   | 3   | 3   | 3   | 3   | 3   | 3   | 27     | Informative, may be negative.                                                                                                                                                                                                                                                                                                                                                                 |
+| · · `MontoAvancePago`                                       | decimal digits 18/2 pat `[0-9]{1,16}(\.[0-9]{1,2})?`                                                    | 0..1       | 3   | 3   | 3   | 3   | 3   | 3   | 3   | 3   | 3   | 3   | 27     | Advance already paid.                                                                                                                                                                                                                                                                                                                                                                         |
+| · · `ValorPagar`                                            | decimal digits 18/2 pat `[+-]?[0-9]{1,16}(.[0-9]{1,2})?`                                                | 0..1       | 3   | 3   | 3   | 3   | 3   | 3   | 3   | 3   | 3   | 3   | 27     | MontoTotal - MontoAvancePago +/- SaldoAnterior (minus Norma 10-07 discount when applicable).                                                                                                                                                                                                                                                                                                  |
+| · · `TotalITBISRetenido`                                    | decimal digits 18/2 pat `[0-9]{1,16}(\.[0-9]{1,2})?`                                                    | 0..1       | 2   | 0   | 2   | 2   | 2   | 0   | 0   | 0   | 0   | 0   | 28     | When any line has MontoITBISRetenido; equals their sum; >= 0.                                                                                                                                                                                                                                                                                                                                 |
+| · · `TotalISRRetencion`                                     | decimal digits 18/2 pat `[0-9]{1,16}(\.[0-9]{1,2})?`                                                    | 0..1       | 2   | 0   | 2   | 2   | 2   | 0   | 0   | 0   | 0   | 2   | 28     | When any line has MontoISRRetenido; equals their sum; >= 0.                                                                                                                                                                                                                                                                                                                                   |
+| · · `TotalITBISPercepcion`                                  | decimal digits 18/2 pat `[0-9]{1,16}(\.[0-9]{1,2})?`                                                    | 0..1       | 2   | 0   | 2   | 2   | 2   | 0   | 0   | 0   | 0   | 0   | 28     | Perception regime is not in force (footnote 32) - do not emit.                                                                                                                                                                                                                                                                                                                                |
+| · · `TotalISRPercepcion`                                    | decimal digits 18/2 pat `[0-9]{1,16}(\.[0-9]{1,2})?`                                                    | 0..1       | 2   | 0   | 2   | 2   | 2   | 0   | 0   | 0   | 0   | 0   | 28     | Perception regime not in force - do not emit.                                                                                                                                                                                                                                                                                                                                                 |
+| · `OtraMoneda`                                              | (group)                                                                                                 | 0..1       | 2   | 2   | 2   | 2   | 2   | 2   | 2   | 2   | 2   | 2   | 28     | Only when the document is invoiced in a foreign currency.                                                                                                                                                                                                                                                                                                                                     |
+| · · `TipoMoneda`                                            | string enum (17 values)                                                                                 | 0..1       | 2   | 2   | 2   | 2   | 2   | 2   | 2   | 2   | 2   | 2   | 29     | ISO code from Tabla II.                                                                                                                                                                                                                                                                                                                                                                       |
+| · · `TipoCambio`                                            | decimal digits 7/4 >0 pat `[0-9]{1,3}(.[0-9]{1,4})?`; decimal digits 7/4 pat `[0-9]{1,3}(.[0-9]{1,4})?` | 0..1       | 2   | 2   | 2   | 2   | 2   | 2   | 2   | 2   | 2   | 2   | 29     | Required with TipoMoneda; DOP per 1 unit of foreign currency, up to 4 decimals.                                                                                                                                                                                                                                                                                                               |
+| · · `MontoGravadoTotalOtraMoneda`                           | decimal digits 18/2 pat `[0-9]{1,16}(\.[0-9]{1,2})?`                                                    | 0..1       | 2   | 2   | 2   | 2   | 2   | 0   | 0   | 2   | 2   | 0   | 29     | Foreign-currency mirror of MontoGravadoTotal.                                                                                                                                                                                                                                                                                                                                                 |
+| · · `MontoGravado1OtraMoneda`                               | decimal digits 18/2 pat `[0-9]{1,16}(\.[0-9]{1,2})?`                                                    | 0..1       | 2   | 2   | 2   | 2   | 2   | 0   | 0   | 2   | 0   | 0   | 30     | Mirror of MontoGravadoI1.                                                                                                                                                                                                                                                                                                                                                                     |
+| · · `MontoGravado2OtraMoneda`                               | decimal digits 18/2 pat `[0-9]{1,16}(\.[0-9]{1,2})?`                                                    | 0..1       | 2   | 2   | 2   | 2   | 2   | 0   | 0   | 2   | 0   | 0   | 30     | Mirror of MontoGravadoI2.                                                                                                                                                                                                                                                                                                                                                                     |
+| · · `MontoGravado3OtraMoneda`                               | decimal digits 18/2 pat `[0-9]{1,16}(\.[0-9]{1,2})?`                                                    | 0..1       | 2   | 2   | 2   | 2   | 2   | 0   | 0   | 2   | 2   | 0   | 31     | Mirror of MontoGravadoI3.                                                                                                                                                                                                                                                                                                                                                                     |
+| · · `MontoExentoOtraMoneda`                                 | decimal digits 18/2 pat `[0-9]{1,16}(\.[0-9]{1,2})?`                                                    | 0..1       | 2   | 2   | 2   | 2   | 2   | 2   | 2   | 2   | 0   | 2   | 31     | Mirror of MontoExento.                                                                                                                                                                                                                                                                                                                                                                        |
+| · · `TotalITBISOtraMoneda`                                  | decimal digits 18/2 pat `[0-9]{1,16}(\.[0-9]{1,2})?`                                                    | 0..1       | 2   | 2   | 2   | 2   | 2   | 0   | 0   | 2   | 2   | 0   | 31     |                                                                                                                                                                                                                                                                                                                                                                                               |
+| · · `TotalITBIS1OtraMoneda`                                 | decimal digits 18/2 pat `[0-9]{1,16}(\.[0-9]{1,2})?`                                                    | 0..1       | 2   | 2   | 2   | 2   | 2   | 0   | 0   | 2   | 0   | 0   | 32     |                                                                                                                                                                                                                                                                                                                                                                                               |
+| · · `TotalITBIS2OtraMoneda`                                 | decimal digits 18/2 pat `[0-9]{1,16}(\.[0-9]{1,2})?`                                                    | 0..1       | 2   | 2   | 2   | 2   | 2   | 0   | 0   | 2   | 0   | 0   | 32     |                                                                                                                                                                                                                                                                                                                                                                                               |
+| · · `TotalITBIS3OtraMoneda`                                 | decimal digits 18/2 pat `[0-9]{1,16}(\.[0-9]{1,2})?`                                                    | 0..1       | 2   | 2   | 2   | 2   | 2   | 0   | 0   | 2   | 2   | 0   | 32     |                                                                                                                                                                                                                                                                                                                                                                                               |
+| · · `MontoImpuestoAdicionalOtraMoneda`                      | decimal digits 18/2 >0 pat `[0-9]{1,16}(\.[0-9]{1,2})?`                                                 | 0..1       | 2   | 2   | 2   | 2   | 0   | 0   | 2   | 2   | 0   | 0   | 32     | Compute in DOP first, then convert with TipoCambio.                                                                                                                                                                                                                                                                                                                                           |
+| · · `ImpuestosAdicionalesOtraMoneda`                        | (group)                                                                                                 | 0..1       | 2   | 2   | 2   | 2   | 0   | 0   | 2   | 2   | 0   | 0   | 33     |                                                                                                                                                                                                                                                                                                                                                                                               |
+| · · · `ImpuestoAdicionalOtraMoneda`                         | (group)                                                                                                 | 1..20      | 2   | 2   | 2   | 2   | 0   | 0   | 2   | 2   | 0   | 0   | —      |                                                                                                                                                                                                                                                                                                                                                                                               |
+| · · · · `TipoImpuestoOtraMoneda`                            | string enum (39 values)                                                                                 | 0..1,1..1  | 2   | 2   | 2   | 2   | 0   | 0   | 2   | 2   | 0   | 0   | 33     |                                                                                                                                                                                                                                                                                                                                                                                               |
+| · · · · `TasaImpuestoAdicionalOtraMoneda`                   | decimal digits 5/2 >0 pat `[0-9]{1,3}(.[0-9]{1,2})?`                                                    | 0..1,1..1  | 2   | 2   | 2   | 2   | 0   | 0   | 2   | 2   | 0   | 0   | 33     |                                                                                                                                                                                                                                                                                                                                                                                               |
+| · · · · `MontoImpuestoSelectivoConsumoEspecificoOtraMoneda` | decimal digits 18/2 >0 pat `[0-9]{1,16}(\.[0-9]{1,2})?`                                                 | 0..1       | 2   | 2   | 2   | 2   | 0   | 0   | 0   | 2   | 0   | 0   | 33     | DOP amount / TipoCambio.                                                                                                                                                                                                                                                                                                                                                                      |
+| · · · · `MontoImpuestoSelectivoConsumoAdvaloremOtraMoneda`  | decimal digits 18/2 >0 pat `[0-9]{1,16}(\.[0-9]{1,2})?`                                                 | 0..1       | 2   | 2   | 2   | 2   | 0   | 0   | 0   | 2   | 0   | 0   | 34     | DOP amount / TipoCambio.                                                                                                                                                                                                                                                                                                                                                                      |
+| · · · · `OtrosImpuestosAdicionalesOtraMoneda`               | decimal digits 18/2 >0 pat `[0-9]{1,16}(\.[0-9]{1,2})?`                                                 | 0..1       | 2   | 2   | 2   | 2   | 0   | 0   | 2   | 2   | 0   | 0   | 34     | DOP amount / TipoCambio.                                                                                                                                                                                                                                                                                                                                                                      |
+| · · `MontoTotalOtraMoneda`                                  | decimal digits 18/2 pat `[0-9]{1,16}(\.[0-9]{1,2})?`                                                    | 0..1       | 2   | 2   | 2   | 2   | 2   | 2   | 2   | 2   | 2   | 2   | 34     | Sum of the foreign-currency totals; when any foreign amount exists.                                                                                                                                                                                                                                                                                                                           |
+
+#### A.3.2 DetallesItems (lines) — pp. 36–45
+
+| Tag                                         | XSD type / facets                                                                               | XSD occurs       | 31  | 32  | 33  | 34  | 41  | 43  | 44  | 45  | 46  | 47  | PDF p. | Condition / note (own words)                                                                                                               |
+| ------------------------------------------- | ----------------------------------------------------------------------------------------------- | ---------------- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | ------ | ------------------------------------------------------------------------------------------------------------------------------------------ |
+| `DetallesItems`                             | (group)                                                                                         | 1..1             | 1   | 1   | 1   | 1   | 1   | 1   | 1   | 1   | 1   | 1   | —      |                                                                                                                                            |
+| · `Item`                                    | (group)                                                                                         | 1..1000,1..10000 | 1   | 1   | 1   | 1   | 1   | 1   | 1   | 1   | 1   | 1   | 36     | At least one line.                                                                                                                         |
+| · · `NumeroLinea`                           | integer digits 4/0 >=1 <=1000 pat `[0-9]{0,4}`; integer digits 5/0 >=1 <=10000 pat `[0-9]{1,5}` | 1..1             | 1   | 1   | 1   | 1   | 1   | 1   | 1   | 1   | 1   | 1   | 36     | Sequential from 1.                                                                                                                         |
+| · · `TablaCodigosItem`                      | (group)                                                                                         | 0..1             | 3   | 3   | 3   | 3   | 3   | 3   | 3   | 3   | 3   | 3   | 36     | Up to 5 CodigosItem pairs.                                                                                                                 |
+| · · · `CodigosItem`                         | (group)                                                                                         | 1..5             | 3   | 3   | 3   | 3   | 3   | 3   | 3   | 3   | 3   | 3   | —      |                                                                                                                                            |
+| · · · · `TipoCodigo`                        | string len 1..14                                                                                | 1..1             | 3   | 3   | 3   | 3   | 3   | 3   | 3   | 3   | 3   | 3   | 36     | Free text, e.g. EAN, PLU, DUN, Interna.                                                                                                    |
+| · · · · `CodigoItem`                        | string len 1..35                                                                                | 1..1             | 3   | 3   | 3   | 3   | 3   | 3   | 3   | 3   | 3   | 3   | 36     |                                                                                                                                            |
+| · · `IndicadorFacturacion`                  | integer enum 0, 1, 2, 3, 4                                                                      | 1..1             | 1   | 1   | 1   | 1   | 1   | 1   | 1   | 1   | 1   | 1   | 37     | 0 non-billable, 1 ITBIS 18%, 2 ITBIS 16%, 3 ITBIS 0%, 4 exempt. Types 43, 44, 47 must use 4; type 46 must use 3.                           |
+| · · `Retencion`                             | (group)                                                                                         | 0..1,1..1        | 2   | 0   | 2   | 2   | 1   | 0   | 0   | 0   | 0   | 1   | 37     | When the line has a withholding.                                                                                                           |
+| · · · `IndicadorAgenteRetencionoPercepcion` | integer enum 1, 2                                                                               | 0..1,1..1        | 2   | 0   | 2   | 2   | 1   | 0   | 0   | 0   | 0   | 1   | 37     | 1 = withholding (R), 2 = perception (P, not in force).                                                                                     |
+| · · · `MontoITBISRetenido`                  | decimal digits 18/2 pat `[0-9]{1,16}(\.[0-9]{1,2})?`                                            | 0..1             | 2   | 0   | 2   | 2   | 2   | 0   | 0   | 0   | 0   | 0   | 37     | ITBIS withheld by the buyer for this line; when line is exempt (4) and indicator = 1, send 0.                                              |
+| · · · `MontoISRRetenido`                    | decimal digits 18/2 pat `[0-9]{1,16}(\.[0-9]{1,2})?`                                            | 0..1,1..1        | 2   | 0   | 2   | 2   | 2   | 0   | 0   | 0   | 0   | 1   | 37     | Income tax withheld; for 41 only when there is a withholding and IndicadorBienoServicio=2.                                                 |
+| · · `NombreItem`                            | string len 1..80                                                                                | 1..1             | 1   | 1   | 1   | 1   | 1   | 1   | 1   | 1   | 1   | 1   | 38     |                                                                                                                                            |
+| · · `IndicadorBienoServicio`                | integer enum 1, 2                                                                               | 1..1             | 1   | 1   | 1   | 1   | 1   | 1   | 1   | 1   | 1   | 1   | 38     | 1 good, 2 service; type 47 must be 2.                                                                                                      |
+| · · `DescripcionItem`                       | string len 1..1000                                                                              | 0..1             | 3   | 3   | 3   | 3   | 3   | 3   | 3   | 3   | 3   | 3   | 38     |                                                                                                                                            |
+| · · `CantidadItem`                          | decimal digits 18/2 >0 pat `[0-9]{1,16}(\.[0-9]{1,2})?`                                         | 1..1             | 1   | 1   | 1   | 1   | 1   | 1   | 1   | 1   | 1   | 1   | 38     | > 0.                                                                                                                                       |
+| · · `UnidadMedida`                          | integer enum (62 values); string enum (62 values)                                               | 0..1             | 3   | 3   | 3   | 3   | 3   | 3   | 3   | 3   | 3   | 3   | 38     | Tabla IV.                                                                                                                                  |
+| · · `CantidadReferencia`                    | decimal digits 18/2 pat `[0-9]{1,16}(\.[0-9]{1,2})?`                                            | 0..1             | 2   | 2   | 2   | 2   | 0   | 0   | 0   | 2   | 0   | 0   | 38     | When line carries ISC code 006-022 (alcohol/tobacco presentation size).                                                                    |
+| · · `UnidadReferencia`                      | integer enum (62 values); string enum (62 values)                                               | 0..1             | 2   | 2   | 2   | 2   | 0   | 0   | 0   | 2   | 0   | 0   | 38     | When CantidadReferencia present.                                                                                                           |
+| · · `TablaSubcantidad`                      | (group)                                                                                         | 0..1             | 2   | 2   | 2   | 2   | 0   | 0   | 0   | 2   | 0   | 0   | 39     | When code 006-039 present; up to 5 pairs.                                                                                                  |
+| · · · `SubcantidadItem`                     | (group)                                                                                         | 1..5             | 2   | 2   | 2   | 2   | 0   | 0   | 0   | 2   | 0   | 0   | —      |                                                                                                                                            |
+| · · · · `Subcantidad`                       | decimal digits 19/3 pat `[0-9]{1,16}(.[0-9]{1,3})?`                                             | 0..1             | 2   | 2   | 2   | 2   | 0   | 0   | 0   | 2   | 0   | 0   | 39     | Absolute alcohol litres per unit / cigarettes per pack (codes 006-022).                                                                    |
+| · · · · `CodigoSubcantidad`                 | integer enum (62 values); string enum (62 values)                                               | 0..1             | 2   | 2   | 2   | 2   | 0   | 0   | 0   | 2   | 0   | 0   | 39     | Tabla IV.                                                                                                                                  |
+| · · `GradosAlcohol`                         | decimal digits 5/2 >0 pat `[0-9]{1,3}(.[0-9]{1,2})?`                                            | 0..1             | 2   | 2   | 2   | 2   | 0   | 0   | 0   | 2   | 0   | 0   | 40     | When code 006-018 (alcoholic drinks).                                                                                                      |
+| · · `PrecioUnitarioReferencia`              | decimal digits 18/2 >0 pat `[0-9]{1,16}(\.[0-9]{1,2})?`                                         | 0..1             | 2   | 2   | 2   | 2   | 0   | 0   | 0   | 2   | 0   | 0   | 40     | When code 023-039; the retail price (PVP) used as ad valorem base.                                                                         |
+| · · `FechaElaboracion`                      | string pat `(3[01]\|[12][0-9]\|0?[1-9])\-(1[012]\|0?[1-9])\-((19\|20)\d{2})`                    | 0..1             | 3   | 3   | 3   | 3   | 3   | 0   | 3   | 3   | 3   | 0   | 40     |                                                                                                                                            |
+| · · `FechaVencimientoItem`                  | string pat `(3[01]\|[12][0-9]\|0?[1-9])\-(1[012]\|0?[1-9])\-((19\|20)\d{2})`                    | 0..1             | 3   | 3   | 3   | 3   | 3   | 0   | 3   | 3   | 3   | 0   | 41     |                                                                                                                                            |
+| · · `Mineria`                               | (group)                                                                                         | 0..1             | 0   | 2   | 2   | 2   | 0   | 0   | 0   | 0   | 2   | 0   | 41     | Only for mineral sales (gold, silver...).                                                                                                  |
+| · · · `PesoNetoKilogramo`                   | decimal digits 19/3 pat `[0-9]{1,16}(.[0-9]{1,3})?`                                             | 0..1             | 0   | 2   | 2   | 2   | 0   | 0   | 0   | 0   | 2   | 0   | 41     |                                                                                                                                            |
+| · · · `PesoNetoMineria`                     | decimal digits 19/3 pat `[0-9]{1,16}(.[0-9]{1,3})?`                                             | 0..1             | 0   | 2   | 2   | 2   | 0   | 0   | 0   | 0   | 2   | 0   | 41     |                                                                                                                                            |
+| · · · `TipoAfiliacion`                      | integer enum 1, 2                                                                               | 0..1             | 0   | 2   | 2   | 2   | 0   | 0   | 0   | 0   | 2   | 0   | 41     | 1 affiliated, 2 not affiliated.                                                                                                            |
+| · · · `Liquidacion`                         | integer enum 1, 2                                                                               | 0..1             | 0   | 2   | 2   | 2   | 0   | 0   | 0   | 0   | 2   | 0   | 41     | 1 provisional, 2 final.                                                                                                                    |
+| · · `PrecioUnitarioItem`                    | decimal digits 20/4 pat `(\d{1,16})(\.\d{1,4})?`                                                | 1..1             | 1   | 1   | 1   | 1   | 1   | 1   | 1   | 1   | 1   | 1   | 41     | Up to 4 decimals; >= 0.                                                                                                                    |
+| · · `DescuentoMonto`                        | decimal digits 18/2 pat `[0-9]{1,16}(\.[0-9]{1,2})?`                                            | 0..1             | 2   | 2   | 2   | 2   | 2   | 0   | 2   | 2   | 2   | 0   | 42     | Sum of MontoSubDescuento; when the line has a discount.                                                                                    |
+| · · `TablaSubDescuento`                     | (group)                                                                                         | 0..1             | 2   | 2   | 2   | 2   | 2   | 0   | 2   | 2   | 2   | 0   | 42     | Up to 12 SubDescuento.                                                                                                                     |
+| · · · `SubDescuento`                        | (group)                                                                                         | 1..12            | 2   | 2   | 2   | 2   | 2   | 0   | 2   | 2   | 2   | 0   | —      |                                                                                                                                            |
+| · · · · `TipoSubDescuento`                  | string enum $, %                                                                                | 1..1             | 2   | 2   | 2   | 2   | 2   | 0   | 2   | 2   | 2   | 0   | 42     | "$" or "%".                                                                                                                                |
+| · · · · `SubDescuentoPorcentaje`            | decimal digits 5/2 >0 pat `[0-9]{1,3}(.[0-9]{1,2})?`                                            | 0..1             | 2   | 2   | 2   | 2   | 2   | 0   | 2   | 2   | 2   | 0   | 42     | When TipoSubDescuento = %.                                                                                                                 |
+| · · · · `MontoSubDescuento`                 | decimal digits 18/2 pat `[0-9]{1,16}(\.[0-9]{1,2})?`                                            | 0..1             | 2   | 2   | 2   | 2   | 2   | 0   | 2   | 2   | 2   | 0   | 42     | Always the amount; if % then PrecioUnitarioItem x % x CantidadItem.                                                                        |
+| · · `RecargoMonto`                          | decimal digits 18/2 pat `[0-9]{1,16}(\.[0-9]{1,2})?`                                            | 0..1             | 2   | 2   | 2   | 2   | 2   | 0   | 2   | 2   | 2   | 0   | 43     | Sum of MontoSubRecargo.                                                                                                                    |
+| · · `TablaSubRecargo`                       | (group)                                                                                         | 0..1             | 2   | 2   | 2   | 2   | 2   | 0   | 2   | 2   | 2   | 0   | 43     | Up to 12.                                                                                                                                  |
+| · · · `SubRecargo`                          | (group)                                                                                         | 1..12            | 2   | 2   | 2   | 2   | 2   | 0   | 2   | 2   | 2   | 0   | —      |                                                                                                                                            |
+| · · · · `TipoSubRecargo`                    | string enum $, %                                                                                | 1..1             | 2   | 2   | 2   | 2   | 2   | 0   | 2   | 2   | 2   | 0   | 43     |                                                                                                                                            |
+| · · · · `SubRecargoPorcentaje`              | decimal digits 5/2 >0 pat `[0-9]{1,3}(.[0-9]{1,2})?`                                            | 0..1             | 2   | 2   | 2   | 2   | 2   | 0   | 2   | 2   | 2   | 0   | 43     |                                                                                                                                            |
+| · · · · `MontoSubRecargo`                   | decimal digits 18/2 pat `[0-9]{1,16}(\.[0-9]{1,2})?`                                            | 0..1             | 2   | 2   | 2   | 2   | 2   | 0   | 2   | 2   | 2   | 0   | 43     |                                                                                                                                            |
+| · · `TablaImpuestoAdicional`                | (group)                                                                                         | 0..1             | 2   | 2   | 2   | 2   | 0   | 0   | 2   | 2   | 0   | 0   | 43     | When the line carries additional taxes; max 2 codes per line.                                                                              |
+| · · · `ImpuestoAdicional`                   | (group)                                                                                         | 1..2             | 2   | 2   | 2   | 2   | 0   | 0   | 2   | 2   | 0   | 0   | —      |                                                                                                                                            |
+| · · · · `TipoImpuesto`                      | string enum (39 values)                                                                         | 1..1             | 2   | 2   | 2   | 2   | 0   | 0   | 2   | 2   | 0   | 0   | 44     | Tabla I; 44 only 001-005.                                                                                                                  |
+| · · `OtraMonedaDetalle`                     | (group)                                                                                         | 0..1             | 2   | 2   | 2   | 2   | 2   | 2   | 2   | 2   | 2   | 2   | 44     | When the line is priced in foreign currency.                                                                                               |
+| · · · `PrecioOtraMoneda`                    | decimal digits 20/4 pat `(\d{1,16})(\.\d{1,4})?`                                                | 0..1             | 2   | 2   | 2   | 2   | 2   | 2   | 2   | 2   | 2   | 2   | 44     |                                                                                                                                            |
+| · · · `DescuentoOtraMoneda`                 | decimal digits 18/2 pat `[0-9]{1,16}(\.[0-9]{1,2})?`                                            | 0..1             | 3   | 3   | 3   | 3   | 3   | 3   | 3   | 3   | 3   | 3   | 44     |                                                                                                                                            |
+| · · · `RecargoOtraMoneda`                   | decimal digits 18/2 pat `[0-9]{1,16}(\.[0-9]{1,2})?`                                            | 0..1             | 3   | 3   | 3   | 3   | 3   | 3   | 3   | 3   | 3   | 3   | 44     |                                                                                                                                            |
+| · · · `MontoItemOtraMoneda`                 | decimal digits 18/2 pat `[0-9]{1,16}(\.[0-9]{1,2})?`                                            | 0..1             | 2   | 2   | 2   | 2   | 2   | 2   | 2   | 2   | 2   | 2   | 44     | PrecioOtraMoneda x Cantidad - DescuentoOtraMoneda + RecargoOtraMoneda.                                                                     |
+| · · `MontoItem`                             | decimal digits 18/2 pat `[0-9]{1,16}(\.[0-9]{1,2})?`                                            | 1..1             | 1   | 1   | 1   | 1   | 1   | 1   | 1   | 1   | 1   | 1   | 45     | PrecioUnitarioItem x CantidadItem - DescuentoMonto + RecargoMonto; must be 0 on a credit note with CodigoModificacion=2 (text correction). |
+
+#### A.3.3 Subtotales (informative) — pp. 46–48
+
+| Tag                             | XSD type / facets                                    | XSD occurs | 31  | 32  | 33  | 34  | 41  | 43  | 44  | 45  | 46  | 47  | PDF p. | Condition / note (own words)              |
+| ------------------------------- | ---------------------------------------------------- | ---------- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | ------ | ----------------------------------------- |
+| `Subtotales`                    | (group)                                              | 0..1       | 3   | 3   | 3   | 3   | 3   | 3   | 3   | 3   | 3   | 3   | 46     | Informative only; up to 20 Subtotal.      |
+| · `Subtotal`                    | (group)                                              | 1..20      | 3   | 3   | 3   | 3   | 3   | 3   | 3   | 3   | 3   | 3   | 46     |                                           |
+| · · `NumeroSubTotal`            | integer digits 2/0 pat `[0-9]{1,2}`                  | 0..1       | 3   | 3   | 3   | 3   | 3   | 3   | 3   | 3   | 3   | 3   | 46     |                                           |
+| · · `DescripcionSubtotal`       | string len 1..40                                     | 0..1       | 3   | 3   | 3   | 3   | 3   | 3   | 3   | 3   | 3   | 3   | 46     |                                           |
+| · · `Orden`                     | integer digits 2/0 pat `[0-9]{1,2}`                  | 0..1       | 3   | 3   | 3   | 3   | 3   | 3   | 3   | 3   | 3   | 3   | 46     |                                           |
+| · · `SubTotalMontoGravadoTotal` | decimal digits 18/2 pat `[0-9]{1,16}(\.[0-9]{1,2})?` | 0..1       | 3   | 3   | 3   | 3   | 3   | 0   | 0   | 3   | 3   | 0   | 46     |                                           |
+| · · `SubTotalMontoGravadoI1`    | decimal digits 18/2 pat `[0-9]{1,16}(\.[0-9]{1,2})?` | 0..1       | 3   | 3   | 3   | 3   | 3   | 0   | 0   | 3   | 0   | 0   | 46     |                                           |
+| · · `SubTotalMontoGravadoI2`    | decimal digits 18/2 pat `[0-9]{1,16}(\.[0-9]{1,2})?` | 0..1       | 3   | 3   | 3   | 3   | 3   | 0   | 0   | 3   | 0   | 0   | 46     |                                           |
+| · · `SubTotalMontoGravadoI3`    | decimal digits 18/2 pat `[0-9]{1,16}(\.[0-9]{1,2})?` | 0..1       | 3   | 3   | 3   | 3   | 3   | 0   | 0   | 3   | 3   | 0   | 47     |                                           |
+| · · `SubTotaITBIS`              | decimal digits 18/2 pat `[0-9]{1,16}(\.[0-9]{1,2})?` | 0..1       | 3   | 3   | 3   | 3   | 3   | 0   | 0   | 3   | 3   | 0   | 47     | Tag really is "SubTotaITBIS" (missing l). |
+| · · `SubTotaITBIS1`             | decimal digits 18/2 pat `[0-9]{1,16}(\.[0-9]{1,2})?` | 0..1       | 3   | 3   | 3   | 3   | 3   | 0   | 0   | 3   | 0   | 0   | 47     |                                           |
+| · · `SubTotaITBIS2`             | decimal digits 18/2 pat `[0-9]{1,16}(\.[0-9]{1,2})?` | 0..1       | 3   | 3   | 3   | 3   | 3   | 0   | 0   | 3   | 0   | 0   | 47     |                                           |
+| · · `SubTotaITBIS3`             | decimal digits 18/2 pat `[0-9]{1,16}(\.[0-9]{1,2})?` | 0..1       | 3   | 3   | 3   | 3   | 3   | 0   | 0   | 3   | 3   | 0   | 47     |                                           |
+| · · `SubTotalImpuestoAdicional` | decimal digits 18/2 pat `[0-9]{1,16}(\.[0-9]{1,2})?` | 0..1       | 3   | 3   | 3   | 3   | 3   | 0   | 3   | 3   | 0   | 0   | 47     |                                           |
+| · · `SubTotalExento`            | decimal digits 18/2 pat `[0-9]{1,16}(\.[0-9]{1,2})?` | 0..1       | 3   | 3   | 3   | 3   | 3   | 3   | 3   | 3   | 0   | 3   | 47     |                                           |
+| · · `MontoSubTotal`             | decimal digits 18/2 pat `[0-9]{1,16}(\.[0-9]{1,2})?` | 0..1       | 3   | 3   | 3   | 3   | 3   | 3   | 3   | 3   | 3   | 3   | 47     |                                           |
+| · · `Lineas`                    | integer digits 2/0 pat `[0-9]{1,2}`                  | 0..1       | 3   | 3   | 3   | 3   | 3   | 3   | 3   | 3   | 3   | 3   | 48     |                                           |
+
+#### A.3.4 DescuentosORecargos (global discounts/surcharges) — pp. 49–50
+
+| Tag                                         | XSD type / facets                                    | XSD occurs | 31  | 32  | 33  | 34  | 41  | 43  | 44  | 45  | 46  | 47  | PDF p. | Condition / note (own words)                                                                 |
+| ------------------------------------------- | ---------------------------------------------------- | ---------- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | ------ | -------------------------------------------------------------------------------------------- |
+| `DescuentosORecargos`                       | (group)                                              | 0..1       | 2   | 2   | 2   | 2   | 2   | 0   | 2   | 2   | 2   | 0   | 49     | Only when a global discount/surcharge exists; up to 20 lines.                                |
+| · `DescuentoORecargo`                       | (group)                                              | 1..20      | 2   | 2   | 2   | 2   | 2   | 0   | 2   | 2   | 2   | 0   | 49     |                                                                                              |
+| · · `NumeroLinea`                           | integer digits 2/0 pat `[0-9]{1,2}`                  | 1..1       | 2   | 2   | 2   | 2   | 2   | 0   | 2   | 2   | 2   | 0   | 49     | 1..20 sequential.                                                                            |
+| · · `TipoAjuste`                            | string enum D, R                                     | 1..1       | 2   | 2   | 2   | 2   | 2   | 0   | 2   | 2   | 2   | 0   | 49     | D discount, R surcharge.                                                                     |
+| · · `IndicadorNorma1007`                    | integer enum 0, 1                                    | 0..1       | 3   | 3   | 3   | 3   | 0   | 0   | 0   | 3   | 0   | 0   | 49     | 1 when the discount follows Norma 10-07 (then IndicadorMontoGravado must be 1).              |
+| · · `DescripcionDescuentooRecargo`          | string len 1..45                                     | 0..1       | 3   | 3   | 3   | 3   | 3   | 0   | 3   | 3   | 3   | 0   | 49     |                                                                                              |
+| · · `TipoValor`                             | string enum $, %                                     | 0..1       | 2   | 2   | 2   | 2   | 2   | 0   | 2   | 2   | 2   | 0   | 50     | "%" or "$". Must be % when lines have different tax codes.                                   |
+| · · `ValorDescuentooRecargo`                | decimal digits 5/2 >0 pat `[0-9]{1,3}(.[0-9]{1,2})?` | 0..1       | 2   | 2   | 2   | 2   | 2   | 0   | 2   | 2   | 2   | 0   | 50     | When TipoValor = %.                                                                          |
+| · · `MontoDescuentooRecargo`                | decimal digits 18/2 pat `[0-9]{1,16}(\.[0-9]{1,2})?` | 0..1       | 2   | 2   | 2   | 2   | 2   | 0   | 2   | 2   | 2   | 0   | 50     | Always the amount (also when %).                                                             |
+| · · `MontoDescuentooRecargoOtraMoneda`      | decimal digits 18/2 pat `[0-9]{1,16}(\.[0-9]{1,2})?` | 0..1       | 3   | 3   | 3   | 3   | 3   | 0   | 3   | 3   | 3   | 0   | 50     |                                                                                              |
+| · · `IndicadorFacturacionDescuentooRecargo` | integer enum 1, 2, 3, 4                              | 0..1       | 2   | 2   | 2   | 2   | 2   | 0   | 2   | 2   | 2   | 0   | 50     | Which tax bucket (1..4) the adjustment affects; one line per bucket when it affects several. |
+
+#### A.3.5 Paginacion — pp. 51–56
+
+| Tag                                                      | XSD type / facets                                                                               | XSD occurs       | 31  | 32  | 33  | 34  | 41  | 43  | 44  | 45  | 46  | 47  | PDF p. | Condition / note (own words)                                 |
+| -------------------------------------------------------- | ----------------------------------------------------------------------------------------------- | ---------------- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | ------ | ------------------------------------------------------------ |
+| `Paginacion`                                             | (group)                                                                                         | 0..1             | 2   | 2   | 2   | 2   | 2   | 2   | 2   | 2   | 2   | 2   | 51     | Only when the printed representation has more than one page. |
+| · `Pagina`                                               | (group)                                                                                         | 1..1000,1..10000 | 2   | 2   | 2   | 2   | 2   | 2   | 2   | 2   | 2   | 2   | 51     | One per page.                                                |
+| · · `PaginaNo`                                           | integer digits 4/0 >=1 <=1000 pat `[0-9]{1,4}`; integer digits 5/0 >=1 <=10000 pat `[0-9]{1,5}` | 0..1             | 2   | 2   | 2   | 2   | 2   | 2   | 2   | 2   | 2   | 2   | 51     | Sequential from 1.                                           |
+| · · `NoLineaDesde`                                       | integer digits 4/0 >=1 <=1000 pat `[0-9]{1,4}`; integer digits 5/0 >=1 <=10000 pat `[0-9]{1,5}` | 0..1             | 2   | 2   | 2   | 2   | 2   | 2   | 2   | 2   | 2   | 2   | 51     | First NumeroLinea on the page; <= NoLineaHasta.              |
+| · · `NoLineaHasta`                                       | integer digits 4/0 >=1 <=1000 pat `[0-9]{1,4}`; integer digits 5/0 >=1 <=10000 pat `[0-9]{1,5}` | 0..1             | 2   | 2   | 2   | 2   | 2   | 2   | 2   | 2   | 2   | 2   | 51     | Last NumeroLinea on the page.                                |
+| · · `SubtotalMontoGravadoPagina`                         | decimal digits 18/2 pat `[0-9]{1,16}(\.[0-9]{1,2})?`                                            | 0..1             | 2   | 2   | 2   | 2   | 2   | 0   | 0   | 2   | 2   | 0   | 52     | Sum of the three page gravado subtotals.                     |
+| · · `SubtotalMontoGravado1Pagina`                        | decimal digits 18/2 pat `[0-9]{1,16}(\.[0-9]{1,2})?`                                            | 0..1             | 2   | 2   | 2   | 2   | 2   | 0   | 0   | 2   | 0   | 0   | 52     |                                                              |
+| · · `SubtotalMontoGravado2Pagina`                        | decimal digits 18/2 pat `[0-9]{1,16}(\.[0-9]{1,2})?`                                            | 0..1             | 2   | 2   | 2   | 2   | 2   | 0   | 0   | 2   | 0   | 0   | 52     |                                                              |
+| · · `SubtotalMontoGravado3Pagina`                        | decimal digits 18/2 pat `[0-9]{1,16}(\.[0-9]{1,2})?`                                            | 0..1             | 2   | 2   | 2   | 2   | 2   | 0   | 0   | 2   | 2   | 0   | 53     |                                                              |
+| · · `SubtotalExentoPagina`                               | decimal digits 18/2 pat `[0-9]{1,16}(\.[0-9]{1,2})?`                                            | 0..1             | 2   | 2   | 2   | 2   | 2   | 2   | 2   | 2   | 0   | 2   | 53     |                                                              |
+| · · `SubtotalItbisPagina`                                | decimal digits 18/2 pat `[0-9]{1,16}(\.[0-9]{1,2})?`                                            | 0..1             | 2   | 2   | 2   | 2   | 2   | 0   | 0   | 2   | 2   | 0   | 53     |                                                              |
+| · · `SubtotalItbis1Pagina`                               | decimal digits 18/2 pat `[0-9]{1,16}(\.[0-9]{1,2})?`                                            | 0..1             | 2   | 2   | 2   | 2   | 2   | 0   | 0   | 2   | 0   | 0   | 54     |                                                              |
+| · · `SubtotalItbis2Pagina`                               | decimal digits 18/2 pat `[0-9]{1,16}(\.[0-9]{1,2})?`                                            | 0..1             | 2   | 2   | 2   | 2   | 2   | 0   | 0   | 2   | 0   | 0   | 54     |                                                              |
+| · · `SubtotalItbis3Pagina`                               | decimal digits 18/2 pat `[0-9]{1,16}(\.[0-9]{1,2})?`                                            | 0..1             | 2   | 2   | 2   | 2   | 2   | 0   | 0   | 2   | 2   | 0   | 54     |                                                              |
+| · · `SubtotalImpuestoAdicionalPagina`                    | decimal digits 18/2 >0 pat `[0-9]{1,16}(\.[0-9]{1,2})?`                                         | 0..1             | 2   | 2   | 2   | 2   | 0   | 0   | 2   | 2   | 0   | 0   | 55     |                                                              |
+| · · `SubtotalImpuestoAdicional`                          | (group)                                                                                         | 0..1             | 2   | 2   | 2   | 2   | 0   | 0   | 2   | 2   | 0   | 0   | 55     |                                                              |
+| · · · `SubtotalImpuestoSelectivoConsumoEspecificoPagina` | decimal digits 18/2 >0 pat `[0-9]{1,16}(\.[0-9]{1,2})?`                                         | 0..1             | 2   | 2   | 2   | 2   | 0   | 0   | 0   | 2   | 0   | 0   | 55     | Specific + ad valorem ISC of the page.                       |
+| · · · `SubtotalOtrosImpuesto`                            | decimal digits 18/2 >0 pat `[0-9]{1,16}(\.[0-9]{1,2})?`                                         | 0..1             | 2   | 2   | 2   | 2   | 0   | 0   | 2   | 2   | 0   | 0   | 55     |                                                              |
+| · · `MontoSubtotalPagina`                                | decimal digits 18/2 pat `[0-9]{1,16}(\.[0-9]{1,2})?`                                            | 0..1             | 2   | 2   | 2   | 2   | 2   | 2   | 2   | 2   | 2   | 2   | 56     | Gravado + exento + ITBIS + additional tax of the page.       |
+| · · `SubtotalMontoNoFacturablePagina`                    | decimal digits 18/2 pat `[0-9]{1,16}(\.[0-9]{1,2})?`                                            | 0..1             | 2   | 2   | 2   | 2   | 0   | 0   | 2   | 2   | 2   | 0   | 56     |                                                              |
+
+#### A.3.6 InformacionReferencia — pp. 57–58
+
+| Tag                      | XSD type / facets                                                            | XSD occurs | 31  | 32  | 33  | 34  | 41  | 43  | 44  | 45  | 46  | 47  | PDF p. | Condition / note (own words)                                                                                                           |
+| ------------------------ | ---------------------------------------------------------------------------- | ---------- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | ------ | -------------------------------------------------------------------------------------------------------------------------------------- |
+| `InformacionReferencia`  | (group)                                                                      | 0..1,1..1  | 2   | 2   | 1   | 1   | 2   | 2   | 2   | 2   | 2   | 2   | 57     | Mandatory on 33/34; on other types only when replacing a paper NCF issued during contingency (code 4) or code 5.                       |
+| · `NCFModificado`        | string len 11..19                                                            | 0..1,1..1  | 2   | 2   | 1   | 1   | 2   | 2   | 2   | 2   | 2   | 2   | 57     | e-NCF (13) or paper NCF (11 "B..." or 19 "A..."/"P..."); must have been reported to DGII; same issuer RNC unless RNCOtroContribuyente. |
+| · `RNCOtroContribuyente` | string pat `[0-9]{11}\|[0-9]{9}`                                             | 0..1       | 2   | 2   | 2   | 2   | 2   | 2   | 2   | 2   | 2   | 2   | 57     | When the modified document was issued under another RNC (merger, split, dissolution).                                                  |
+| · `FechaNCFModificado`   | string pat `(3[01]\|[12][0-9]\|0?[1-9])\-(1[012]\|0?[1-9])\-((19\|20)\d{2})` | 0..1,1..1  | 2   | 2   | 1   | 1   | 2   | 2   | 2   | 2   | 2   | 2   | 58     | Issue date of the modified document.                                                                                                   |
+| · `CodigoModificacion`   | integer enum 1, 2, 3, 4, 5                                                   | 0..1,1..1  | 2   | 2   | 1   | 1   | 2   | 2   | 2   | 2   | 2   | 2   | 58     | 1 cancel, 2 text fix, 3 amount fix, 4 contingency replacement, 5 reference to a consumer invoice (codes 1-3 only on 33/34).            |
+| · `RazonModificacion`    | string len 1..90                                                             | 0..1       | 0   | 0   | 3   | 3   | 0   | 0   | 0   | 0   | 0   | 0   | 58     | Free text reason.                                                                                                                      |
+
+#### A.3.7 FechaHoraFirma — p. 59
+
+| Tag              | XSD type / facets                                                                                                                   | XSD occurs | 31  | 32  | 33  | 34  | 41  | 43  | 44  | 45  | 46  | 47  | PDF p. | Condition / note (own words)                           |
+| ---------------- | ----------------------------------------------------------------------------------------------------------------------------------- | ---------- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | ------ | ------------------------------------------------------ |
+| `FechaHoraFirma` | string len 0..19 pat `(3[01]\|[12][0-9]\|0[1-9])-(1[0-2]\|0[1-9])-((19\|20)\d{2}) (2[0-3]\|[01]?[0-9]):([0-5]?[0-9]):([0-5]?[0-9])` | 1..1       | 1   | 1   | 1   | 1   | 1   | 1   | 1   | 1   | 1   | 1   | 59     | dd-MM-yyyy HH:mm:ss, GMT-4; not later than DGII clock. |
+
+#### A.3.8 Signature — p. 59
+
+| Tag         | XSD type / facets                                     | XSD occurs | 31  | 32  | 33  | 34  | 41  | 43  | 44  | 45  | 46  | 47  | PDF p. | Condition / note (own words)                 |
+| ----------- | ----------------------------------------------------- | ---------- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | ------ | -------------------------------------------- |
+| `Signature` | `ds:Signature` (XSD: `xs:any processContents="skip"`) | 1..1       | 1   | 1   | 1   | 1   | 1   | 1   | 1   | 1   | 1   | 1   | 59     | XMLDSig enveloped signature (xs:any in XSD). |
+
+#### A.3.9 Differences between the format PDF and the XSDs, and defects in the published files
+
+Implementers should **validate against the XSDs** and also apply the FMT business rules.
+Where the two differ, the safe choice is noted.
+
+| #   | Topic                           | FMT says                                                                                                                                                                                                                                                                             | XSD says                                                                                                                                                                                                                                                         | Safe choice                                                                                                                                     |
+| --- | ------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- | --- | --- | --- | --- | --- | --- | --- | --- | -------------------------------------------- |
+| D1  | `IndicadorServicioTodoIncluido` | Not described anywhere in FMT, IT, DTE or DTS.                                                                                                                                                                                                                                       | Optional element in IdDoc of XSD-31/32/33/34/44/45, enum `1`.                                                                                                                                                                                                    | Never emit it until DGII documents it (Q14).                                                                                                    |
+| D2  | XSD-31 does not compile         | —                                                                                                                                                                                                                                                                                    | `<xs:simpleType name=" IndicadorServicioTodoIncluidoType">` has a **leading space**; libxml2/lxml 6.1.3 refuses the schema ("QName … does not resolve"). Verified by compiling all XSDs with lxml.                                                               | Ship a locally patched copy (trim the space), keep the original next to it, and record the patch.                                               |
+| D3  | XSD-RFCE does not compile       | —                                                                                                                                                                                                                                                                                    | Patterns use `(?:…)` (non-capturing groups; this is not XSD regex syntax), lines 122, 178, 219, 227. `FechaType` also contains `[$0-9]` (typo that allows `$`). After replacing `(?:` with `(` it compiles. (ACECF XSD has the same `(?:` defect; out of scope.) | Patched local copy; also self-check dates because of the `$` typo.                                                                              |
+| D4  | `TipoIngresos` on 33/34         | Code 1 (FMT p.8)                                                                                                                                                                                                                                                                     | minOccurs 0 in XSD-33/34                                                                                                                                                                                                                                         | Always emit it.                                                                                                                                 |
+| D5  | `TipoPago` on 41                | Code 1 (FMT p.9)                                                                                                                                                                                                                                                                     | minOccurs 0 in XSD-41                                                                                                                                                                                                                                            | Always emit it.                                                                                                                                 |
+| D6  | `Transporte` on 47              | Area row says 0, but `PaisDestino` row says 3 for 47 (FMT p.18)                                                                                                                                                                                                                      | XSD-47 has `Transporte` with only `PaisDestino`                                                                                                                                                                                                                  | Allowed, optional.                                                                                                                              |
+| D7  | Max detail lines                | FMT p.36 says the Item group repeats "up to 100" and NumeroLinea 1..100. Footnote 48 (p.36) says 1,000 lines for a 32 ≥ DOP 250k and 10,000 for a 32 < 250k. IT p.32 says 1,000 for every e-CF except a 32 < 250k (10,000). IT p.5 changelog (17-08-2022) says the maximum is 1,000. | `Item` maxOccurs 1000 and `NumeroLineaType` 1..1000 in all XSDs **except XSD-33 and XSD-34**: 10000 and 1..10000. XSD-32 caps at 1,000.                                                                                                                          | Cap at 1,000 lines for every type; treat 32 < 250k with more than 1,000 lines as unsupported (it cannot pass XSD-32).                           |
+| D8  | Pagination limits               | `PaginaNo` 1..100, 3 digits (FMT p.51). `TotalPaginas` 3 digits (FMT p.11).                                                                                                                                                                                                          | `PaginaNo`, `NoLineaDesde/Hasta`: 1..1000 (1..10000 in 33/34). `TotalPaginas`: integer > 1, up to 4 digits (5 in 33/34).                                                                                                                                         | Respect the FMT limit (≤ 100 pages).                                                                                                            |
+| D9  | DOP 250,000 boundary            | `RNCComprador` / `RazonSocialComprador`: required when the 32 total is **≥** 250,000.00 (FMT p.13–14). `IdentificadorExtranjero`: when total **>** 250,000.00 (FMT p.14). RFCE: used for totals **<** 250,000 (RFCE p.1–2).                                                          | —                                                                                                                                                                                                                                                                | Exactly 250,000.00 = full e-CF sent to DGII with buyer identified.                                                                              |
+| D10 | Date format                     | `dd-MM-AAAA` (two-digit day and month) everywhere (e.g. FMT p.7).                                                                                                                                                                                                                    | `FechaValidationType` also accepts one-digit day/month (`0?[1-9]`). `FechaHoraFirma` (`DateTimeValidationType`) requires two digits for day and month, 1–2 for h/m/s.                                                                                            | Always zero-pad: `dd-MM-yyyy`, `dd-MM-yyyy HH:mm:ss`.                                                                                           |
+| D11 | Decimal places                  | Amounts have 2 decimals (FMT; IT p.23).                                                                                                                                                                                                                                              | e-CF patterns allow 1 or 2 decimals; **XSD-RFCE patterns require exactly 2** when a fraction is present.                                                                                                                                                         | Always print amounts with exactly 2 decimals; prices with ≤ 4; quantities with ≤ 2.                                                             |
+| D12 | Tag spelling                    | FMT writes `<Informacionadicionalcomprador>` (p.16), `< DescripcionSubtotal>`, `<NumeroContenedor >`.                                                                                                                                                                                | `InformacionAdicionalComprador`, `DescripcionSubtotal`, `NumeroContenedor`.                                                                                                                                                                                      | Use the XSD spelling. The subtotal tags really are `SubTotaITBIS`, `SubTotaITBIS1..3` (missing "l") in both FMT and XSD; keep them as they are. |
+| D13 | `NumeroReferencia` type         | NUM, 20 (FMT p.16)                                                                                                                                                                                                                                                                   | `Integer20` in all XSDs except XSD-45 (`AlfNum20`).                                                                                                                                                                                                              | Digits only.                                                                                                                                    |
+| D14 | `TipoCambio`                    | 3 integers + 4 decimals, > 0 (FMT p.29)                                                                                                                                                                                                                                              | `Decimal7D1or4`: max 3 integer digits; in XSD-41 the `> 0` bound is missing.                                                                                                                                                                                     | Rates must be < 1000 DOP per unit; reject currencies that would exceed it (not an issue for USD/EUR, but it is a hard limit).                   |
+| D15 | Additional tax group in header  | `TipoImpuesto`, `TasaImpuestoAdicional` conditional                                                                                                                                                                                                                                  | Inside `ImpuestoAdicional` they are minOccurs 1, except XSD-34 (0) for `TipoImpuesto`/`TasaImpuestoAdicional`, and XSD-44/45 (0) for `TipoImpuestoOtraMoneda`/`TasaImpuestoAdicionalOtraMoneda`. `OtrosImpuestosAdicionales` is minOccurs 1 in XSD-44.           | Always emit code and rate in every group.                                                                                                       |
+| D16 | Tabla I rates vs IT examples    | ISC specific rates in Tabla I (FMT p.61): 632.58 per code 006–018, 53.51 / 26.75 for cigarettes.                                                                                                                                                                                     | IT examples (p.24, p.26) use 617.93 and 25.86.                                                                                                                                                                                                                   | Rates are indexed quarterly (FMT p.61 fn 82, p.23 fn 20). They must be configurable data with validity dates, not constants.                    |
+| D17 | Currency codes                  | Tabla II (FMT p.63) uses DGII codes: `CHY` for Chinese yuan (ISO is CNY), `VEF` (ISO now VES), `SCP` (Scottish pound, not ISO), `XDR`.                                                                                                                                               | `TipoMonedaType` enum: `BRL CAD CHF CHY XDR DKK EUR GBP JPY NOK SCP SEK USD VEF HTG MXN COP`.                                                                                                                                                                    | Map Odoo `res.currency.name` to the DGII code; CNY→CHY, VES→VEF; refuse others.                                                                 |
+| D18 | Municipality code               | Tabla III row "030001 MUNICIPIO NEIBA" breaks the NN NN 00 pattern (expected 030100).                                                                                                                                                                                                | The XSD enumeration has the same 030001 (582 codes, identical in all XSDs and in FMT; verified).                                                                                                                                                                 | Use the published code.                                                                                                                         |
+| D19 | `UnidadMedidaType` base         | Codes 1–62 (FMT p.86–88)                                                                                                                                                                                                                                                             | Base `xs:integer` in most XSDs, `xs:string` in XSD-33/34/44; same values.                                                                                                                                                                                        | Emit plain integers without leading zeros.                                                                                                      |
+| D20 | File name example               | DTE p.4: `101672919E310000000001.xml` (13-char e-NCF).                                                                                                                                                                                                                               | DTS p.12/16 examples have an 11-char e-NCF (`E3100000001`).                                                                                                                                                                                                      | Follow DTE (13 characters).                                                                                                                     |
+| D21 | `Comprador` in RFCE             | Area code 3, optional (RFCE p.6).                                                                                                                                                                                                                                                    | XSD-RFCE: `Comprador` minOccurs **1**, all children optional. "No empty tags" rule (DTE p.6).                                                                                                                                                                    | See Q15. Schema-valid choice: always emit `Comprador`; when no buyer data exists the element would be empty, which conflicts with DTE p.6.      |
+| D22 | `CodigoModificacion`            | Codes 1–3 only on 33/34 (FMT p.58 fn 80). Code 5 "only for issuing a Factura de Crédito Fiscal" (fn 81). Also says "conditional on code = 4", which reads like an editing slip.                                                                                                      | Enum 1–5 in all XSDs.                                                                                                                                                                                                                                            | Validate in code: 33/34 → 1, 2 or 3; other types → 4 (contingency replacement) or 5 (on 31 only).                                               |
+| D23 | e-NCF letter and type           | IT p.15: `E` + 2-digit type + 10-digit sequence.                                                                                                                                                                                                                                     | Pattern only checks 13 alphanumerics.                                                                                                                                                                                                                            | Enforce `^E(31                                                                                                                                  | 32  | 33  | 34  | 41  | 43  | 44  | 45  | 46  | 47)\d{10}$`and the prefix equal to`TipoeCF`. |
+
+---
+
+### A.4 Code lists (exact XSD values)
+
+All enumerations are identical across the ten e-CF XSDs unless noted. FMT page in
+brackets.
+
+| List (XSD type)                                    | Values                                                                                                                                                                                                                                                                                                                                                                                                                                      |
+| -------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `TipoeCFType` (p.7)                                | 31 Crédito Fiscal · 32 Consumo · 33 Nota de Débito · 34 Nota de Crédito · 41 Compras · 43 Gastos Menores · 44 Regímenes Especiales · 45 Gubernamental · 46 Exportaciones · 47 Pagos al Exterior. XSD-RFCE: only `32`.                                                                                                                                                                                                                       |
+| `versionType`                                      | `1.0` (RFCE: `1.0`, also pattern `[1]{1}.[0]{1}`)                                                                                                                                                                                                                                                                                                                                                                                           |
+| `IndicadorNotaCreditoType` (XSD-34 only, p.8)      | integer 0..1: 0 = credited document ≤ 30 calendar days old; 1 = > 30 days                                                                                                                                                                                                                                                                                                                                                                   |
+| `IndicadorEnvioDiferidoType` (p.8)                 | `1` = deferred sending authorised                                                                                                                                                                                                                                                                                                                                                                                                           |
+| `IndicadorMontoGravadoType` (p.8)                  | `0` = line amounts exclude ITBIS; `1` = line amounts include ITBIS                                                                                                                                                                                                                                                                                                                                                                          |
+| `IndicadorServicioTodoIncluidoType`                | `1` (undocumented, see D1)                                                                                                                                                                                                                                                                                                                                                                                                                  |
+| `TipoIngresosValidationType` (p.8)                 | `01` operating (non-financial) income · `02` financial income · `03` extraordinary income · `04` leases · `05` sale of depreciable assets · `06` other income. Always 2 characters; some XSDs add pattern `[0]{1}[1-6]{1}`, and XSD-45/RFCE use an integer base (lexical form must still be `01`…).                                                                                                                                         |
+| `TipoPagoType` (p.9)                               | `1` cash (contado) · `2` credit · `3` free of charge (gratuito; gives no fiscal credit)                                                                                                                                                                                                                                                                                                                                                     |
+| `FormaPagoType` (p.9)                              | `1` cash · `2` cheque/transfer/deposit · `3` debit/credit card · `4` sale on credit · `5` gift bonds/certificates (only with type 32) · `6` barter (permuta) · `7` credit note · `8` other                                                                                                                                                                                                                                                  |
+| `TipoCuentaPagoType` (p.10)                        | `CT` current account · `AH` savings · `OT` other                                                                                                                                                                                                                                                                                                                                                                                            |
+| `IndicadorFacturacionType` (p.37)                  | `0` non-billable · `1` ITBIS rate 1 = **18 %** · `2` ITBIS rate 2 = **16 %** · `3` ITBIS rate 3 = **0 %** · `4` exempt. **Verified** against the request: 1=18 %, 2=16 %, 3=0 %, 4=exempt, plus 0=non-billable.                                                                                                                                                                                                                             |
+| `IndicadorFacturacionDRType` (p.50)                | `1`, `2`, `3`, `4` (same meaning; no 0)                                                                                                                                                                                                                                                                                                                                                                                                     |
+| `IndicadorAgenteRetencionoPercepcionType` (p.37)   | `1` withholding agent ("R") · `2` perception agent ("P"; perception regime not in force, p.37 fn 52)                                                                                                                                                                                                                                                                                                                                        |
+| `IndicadorBienoServicioType` (p.38)                | `1` good · `2` service                                                                                                                                                                                                                                                                                                                                                                                                                      |
+| `TipoDescuentoRecargoType` (p.42–43, 50)           | `$` amount · `%` percentage (used by `TipoSubDescuento`, `TipoSubRecargo`, `TipoValor`)                                                                                                                                                                                                                                                                                                                                                     |
+| `TipoAjusteType` (p.49)                            | `D` discount · `R` surcharge                                                                                                                                                                                                                                                                                                                                                                                                                |
+| `IndicadorNorma1007Type` (p.49)                    | `0`, `1` (1 = discount under Norma General 10-07)                                                                                                                                                                                                                                                                                                                                                                                           |
+| `CodigoModificacionType` (p.58)                    | `1` cancels the modified NCF · `2` corrects text · `3` corrects amounts · `4` replaces an NCF issued during contingency · `5` references a consumer invoice                                                                                                                                                                                                                                                                                 |
+| `TipoAfiliacionType` (XSD-32/33/34/46, p.41)       | `1` affiliated · `2` not affiliated                                                                                                                                                                                                                                                                                                                                                                                                         |
+| `LiquidacionType` (XSD-32/33/34/46, p.41)          | `1` provisional · `2` final                                                                                                                                                                                                                                                                                                                                                                                                                 |
+| `ViaTransporteType` (XSD-46, p.18)                 | `01` land · `02` sea · `03` air                                                                                                                                                                                                                                                                                                                                                                                                             |
+| `TipoMonedaType` (Tabla II, p.63)                  | `BRL CAD CHF CHY XDR DKK EUR GBP JPY NOK SCP SEK USD VEF HTG MXN COP` (17 codes; see D17)                                                                                                                                                                                                                                                                                                                                                   |
+| `UnidadMedidaType` (Tabla IV, p.86–88)             | integers `1`..`62`. Examples: 1 barrel, 6 box, 15 gallons, 17 gram, 18 bulk (granel; matters for ISC), 19 hour, 21 kilogram, 23 pound, 24 litre, 26 metre, 43 unit (UND), 44 element (EA), 58–62 hectare, millilitre, milligram, ounce, troy ounce. The full list is on FMT p.86–88 and in every XSD. Used by `UnidadMedida`, `UnidadReferencia`, `CodigoSubcantidad`, `UnidadPesoBruto`, `UnidadPesoNeto`, `UnidadBulto`, `UnidadVolumen`. |
+| `ProvinciaMunicipioType` (Tabla III, p.64–85)      | 582 six-digit codes: province = `PP0000` (32 provinces, `010000` Distrito Nacional … `320000` Santo Domingo), municipality = `PPMM00`, municipal district = `PPMMDD`. The same list serves both `Provincia` and `Municipio`.                                                                                                                                                                                                                |
+| `CodificacionTipoImpuestosType` (Tabla I, p.61–62) | `001`..`039`, see the table below                                                                                                                                                                                                                                                                                                                                                                                                           |
+
+**Tabla I — additional taxes** (FMT p.61–62; values as published October 2025; specific
+ISC rates are indexed every quarter):
+
+| Code(s) | Tax                                                        | Scope                                                                                                                                                                                                                      | Published rate                                           |
+| ------- | ---------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------- |
+| 001     | Legal tip (Propina Legal)                                  | —                                                                                                                                                                                                                          | 10 %                                                     |
+| 002     | CDT (telecom development contribution, Ley 153-98 art. 45) | —                                                                                                                                                                                                                          | 2 %                                                      |
+| 003     | ISC on services                                            | insurance in general                                                                                                                                                                                                       | 16 %                                                     |
+| 004     | ISC on services                                            | telecommunications                                                                                                                                                                                                         | 10 %                                                     |
+| 005     | First vehicle registration tax (primera placa)             | —                                                                                                                                                                                                                          | 17 %                                                     |
+| 006–018 | ISC specific (alcohol)                                     | 006 beer, 007 grape wine, 008 vermouth, 009 other fermented, 010 undenatured ethyl alcohol ≥ 80 %, 011 the same < 80 %, 012 grape brandy, 013 whisky, 014 rum, 015 gin, 016 vodka, 017 liqueurs, 018 other drinks/alcohols | 632.58 (a fixed amount; Tabla I does not state the unit) |
+| 019–022 | ISC specific (tobacco)                                     | 019 / 020 packs of 20, 021 / 022 packs of 10                                                                                                                                                                               | 019–020: 53.51; 021–022: 26.75                           |
+| 023–035 | ISC ad valorem (alcohol, same products as 006–018)         |                                                                                                                                                                                                                            | 10 %                                                     |
+| 036–039 | ISC ad valorem (cigarettes, same as 019–022)               |                                                                                                                                                                                                                            | 20 %                                                     |
+
+Groups that drive the conditional fields: 001–005 = "other additional taxes"
+(`OtrosImpuestosAdicionales`); 006–022 = ISC specific; 023–039 = ISC ad valorem; 006–039
+form part of the ITBIS base (FMT p.22).
+
+---
+
+### A.5 Number, date and identifier rules
+
+**Rounding** (IT p.23): amounts are kept to 2 decimals; round the third decimal half-up
+(third decimal < 5 → keep, ≥ 5 → add one to the second). Odoo's `float_round` default
+`HALF-UP` (`odoo/tools/float_utils.py` line 76) matches. Exceptions (IT p.23 fn 19):
+`PrecioUnitarioItem` and `PrecioOtraMoneda` up to 4 decimals; `TipoCambio` up to 4
+decimals; `Subcantidad` up to 3 decimals (also `PesoNetoKilogramo`/`PesoNetoMineria`,
+XSD `Decimal19D1or3`). `CantidadItem` allows only **2** decimals (XSD
+`Decimal18D1or2ValidationTypeMayorCero`).
+
+**Tolerance** (IT p.22): each line may differ by ±1 currency unit between `MontoItem`
+and price × quantity (± discounts/surcharges). Header totals may differ from the
+recomputed sum by at most _n_ currency units, where _n_ = number of detail lines. Beyond
+the tolerance the e-CF is not rejected; it is "Aceptado Condicional" (accepted with
+observations).
+
+**Line formulas** (FMT p.42–45):
+
+- `MontoItem` = `PrecioUnitarioItem` × `CantidadItem` − `DescuentoMonto` +
+  `RecargoMonto` (≥ 0). It must be 0 on a 34 with `CodigoModificacion`=2 (FMT p.45 fn
+  74). Negative lines are impossible: discounts go in `DescuentoMonto` (line) or
+  `DescuentosORecargos` (global).
+- `DescuentoMonto` = Σ `MontoSubDescuento`. For a `%` sub-discount: `MontoSubDescuento`
+  = `PrecioUnitarioItem` × % × `CantidadItem` (FMT p.42). Surcharges work the same way
+  (p.43).
+- `MontoItemOtraMoneda` = `PrecioOtraMoneda` × quantity − `DescuentoOtraMoneda` +
+  `RecargoOtraMoneda` (p.44).
+- With `IndicadorMontoGravado`=1, `PrecioUnitarioItem`/`MontoItem` include ITBIS, but
+  never the additional taxes (p.8).
+
+**Header totals** (FMT p.19–28):
+
+- `MontoGravadoI1` = Σ `MontoItem`(indicator 1) − global discounts(indicator 1) + global
+  surcharges(indicator 1). If `IndicadorMontoGravado`=1, divide by 1.18. Under Norma
+  10-07 (`IndicadorNorma1007`=1): divide by (1 + 0.18 + rates of codes 002 and 004 on
+  the item) and do **not** subtract the 10-07 discount (p.20). The same rule applies to
+  `MontoGravadoI2` (÷1.16) and `MontoGravadoI3` (rate 0), and to `MontoExento`
+  (indicator 4).
+- `MontoGravadoTotal` = I1 + I2 + I3.
+- `ITBIS1`=18, `ITBIS2`=16, `ITBIS3`=0 (integer percentages, `Integer2ValidationType`).
+- `TotalITBIS1` = (`MontoGravadoI1` + ISC amounts of codes 006–039 on rate-1 items) × 18
+  % (p.22). `TotalITBIS2` = I2 × 16 %. `TotalITBIS3` = I3 × 0 % = 0.00.
+- `TotalITBIS` = `TotalITBIS1` + `TotalITBIS2` + `TotalITBIS3`.
+- `MontoImpuestoAdicional` = Σ ISC specific + Σ ISC ad valorem + Σ other additional
+  taxes (> 0).
+- **`MontoTotal` = `MontoGravadoTotal` + `MontoExento` + `TotalITBIS` +
+  `MontoImpuestoAdicional`** (p.26). With pagination, `MontoTotal` = Σ
+  `MontoSubtotalPagina`. Non-billable lines (indicator 0) are **not** in `MontoTotal`;
+  they go in `MontoNoFacturable` (may be negative).
+- `MontoPeriodo` = `MontoTotal` + `MontoNoFacturable`. `ValorPagar` = `MontoTotal` −
+  `MontoAvancePago` ± `SaldoAnterior` (minus the total 10-07 discount when that
+  indicator is used) (p.27).
+- `TotalITBISRetenido` = Σ line `MontoITBISRetenido`; `TotalISRRetencion` = Σ line
+  `MontoISRRetenido` (p.28). These are informative: they are not subtracted from
+  `MontoTotal`.
+- 34: `MontoTotal` ≤ total of the credited document, cumulative over all credit notes on
+  it (p.26 fn 30).
+- Other-currency totals mirror the DOP ones. Additional taxes are computed in DOP first,
+  then divided by `TipoCambio` (p.32 fn 38; IT p.27).
+
+**Additional-tax formulas** (FMT p.23–26; IT p.23–31). Implement only if alcohol/tobacco
+is in scope:
+
+- 001–005: line amount × rate. If `IndicadorMontoGravado`=1 (codes 001–004):
+  `MontoItem`/1.18 × rate. Under Norma 10-07 (codes 002, 004): divide by (1 + 0.18 +
+  rate002 + rate004). Global discounts/surcharges are spread over lines in proportion to
+  `MontoItem`/Σ`MontoItem` and subtracted from/added to the base of each code.
+- ISC specific, alcohol (006–018): rate × `GradosAlcohol`% × `CantidadReferencia` ×
+  `Subcantidad` × `CantidadItem`; not computed when `UnidadMedida`=18 (bulk).
+- ISC specific, tobacco (019–022): `CantidadItem` × `CantidadReferencia` × rate.
+- ISC ad valorem, alcohol (023–035), non-bulk: [(`PrecioUnitarioReferencia`/1.18 − ISC
+  specific per unit) / (1 + ad valorem rate)] × `CantidadItem` × `CantidadReferencia` ×
+  ad valorem rate. ISC specific per unit = specific amount / (quantity × reference
+  quantity). For bulk (unit 18): `PrecioUnitarioItem` × 1.30 × rate × quantity.
+- ISC ad valorem, tobacco (036–039): [(`PrecioUnitarioReferencia`/1.18 − specific rate)
+  / (1 + ad valorem rate)] × quantity × reference quantity × ad valorem rate.
+
+**Global discount/surcharge rules** (FMT p.49): when lines carry different tax codes the
+global adjustment must be a percentage. Use one `DescuentoORecargo` line per affected
+`IndicadorFacturacionDescuentooRecargo` bucket. `MontoDescuentooRecargo` is always
+filled, even for `%`. With `IndicadorNorma1007`=1, `IndicadorMontoGravado` must be 1 (IT
+p.30 fn 38).
+
+**Dates and time**:
+
+- All dates `dd-MM-yyyy` (FMT p.7 and every date field).
+- `FechaHoraFirma` = `dd-MM-yyyy HH:mm:ss`, time zone GMT-4 (Dominican Republic, no
+  DST), must not be later than DGII's current time (FMT p.59). It is the moment the
+  document is signed and it is printed on the RI/QR (IT p.37).
+- `FechaLimitePago` ≥ `FechaEmision` (p.9). `FechaDesde` ≤ `FechaHasta` (p.10).
+  `FechaEmision` must not precede the date the issuer was authorised as e-issuer (p.13).
+
+**e-NCF** (IT p.15; FMT p.7; XSD `eNCFValidationType`): 13 characters = `E` (electronic
+series) + 2-digit e-CF type + 10-digit sequential, for example `E310000000001`.
+**Verified**: 13 characters. The XSD only checks `[a-zA-Z0-9]{13}`.
+
+**`FechaVencimientoSecuencia`** (FMT p.7; IT p.15, IT p.33 fn 43): the expiry date of
+the authorised e-NCF range. It is mandatory on 31, 33, 41, 43, 44, 45, 46 and 47, and
+**not allowed on 32 and 34** (absent in XSD-32/34). An authorised range is valid from
+authorisation until 31 December of the following year and cannot be used after that.
+
+**`NCFModificado`** (FMT p.57 fn 79; IT p.34 fn 44): 11 characters (paper series `B…`),
+13 characters (`E…`) or 19 characters (old series `A…`/`P…`); XSD `AlfNum11a19`.
+
+**RNC/cédula** (`RNCValidationType`): exactly 9 digits (RNC) or 11 digits (cédula),
+digits only, no dashes.
+
+**Phone** (`TelefonoValidationType`): `999-999-9999`. **E-mail**
+(`CorreoValidationType`): `\w+([-+.]\w+)*@\w+([-.]\w+)*\.\w+([-.]\w+)*`, max 80.
+**Letters-only types** `Alfa20/35/60/3Type` (e.g. `ResponsablePago`, `PaisComprador`,
+`PaisOrigen`, `PaisDestino`, `RegimenAduanero`, `CondicionesEntrega`): no digits. In
+XSD-46 they need at least 3 characters ending in a letter. `TerminoPago` allows only
+letters, digits, `_` and whitespace (`[\s\d\w]{1,15}`), so no punctuation.
+
+**Security code** (IT p.36–37; RFCE p.12; XSD-RFCE `CodigoSeguridadeCFType` = `.{6}`):
+the first 6 characters of the signature value hash of the signed e-CF. It is printed
+under the QR, used in the QR URL, and carried in the RFCE.
+
+---
+
+### A.6 Limits
+
+| Item                                                                       | Limit                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   | Source                    |
+| -------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------- |
+| Detail lines (`Item`)                                                      | 1,000 (XSD); 10,000 in XSD-33/34; FMT text inconsistent                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 | D7                        |
+| Pages (`Pagina`)                                                           | FMT: 1..100; XSD: 1..1000 (10000 in 33/34)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              | D8                        |
+| `FormaDePago`                                                              | 7                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       | FMT p.9; XSD              |
+| `TelefonoEmisor`                                                           | 3                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       | FMT p.12; XSD             |
+| `CodigosItem` per line                                                     | 5                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       | FMT p.36; XSD             |
+| `SubcantidadItem` per line                                                 | 5                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       | FMT p.39; XSD             |
+| `SubDescuento` / `SubRecargo` per line                                     | 12 each                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 | FMT p.42–43; XSD          |
+| Additional-tax codes per line (`TablaImpuestoAdicional/ImpuestoAdicional`) | 2                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       | FMT p.43; XSD             |
+| Header `ImpuestoAdicional` (and `…OtraMoneda`)                             | 20                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      | FMT p.23, p.33; XSD       |
+| `Subtotal`                                                                 | 20                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      | FMT p.46; XSD             |
+| `DescuentoORecargo`                                                        | 20                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      | FMT p.49; XSD             |
+| `InformacionReferencia`                                                    | 1 occurrence (one modified document per e-CF)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           | FMT p.57; XSD maxOccurs 1 |
+| Text lengths                                                               | `RazonSocialEmisor`/`RazonSocialComprador`/`NombreComercial`/`NombreCompaniaTransportista` 150 · `DireccionEmisor`/`DireccionComprador`/`DireccionEntrega`/`ActividadEconomica`/`ContactoEntrega`/`NumeroContenedor`/`DireccionDestino` 100 · `NombreItem` 80 · `DescripcionItem` 1000 · `InformacionAdicionalEmisor` 250 · `InformacionAdicionalComprador` 150 · `ContactoComprador`/`CorreoEmisor`/`CorreoComprador` 80 · `BancoPago` 75 · `CodigoVendedor` 60 · `WebSite` 50 · `DescripcionDescuentooRecargo` 45 · `DescripcionSubtotal`/port names 40 · `CodigoItem` 35 · `NumeroCuentaPago` 28 · `NumeroEmbarque` 25 · `Sucursal`/`NumeroFacturaInterna`/`NumeroPedidoInterno`(digits)/`ZonaVenta`/`RutaVenta`/`NumeroOrdenCompra`/`CodigoInternoComprador`/`ResponsablePago`/`IdentificadorExtranjero`/transport fields 20 · `TerminoPago` 15 · `TipoCodigo` 14 · `Ficha` 10 · `Placa` 7 · `RazonModificacion` 90 | tables in A.3             |
+| Max amount                                                                 | 16 integer digits                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       | all `Decimal18…` types    |
+| RI printing                                                                | QR at bottom left, at least 22×22 mm, 2 cm from the edge (IT p.36)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      | not XML                   |
+
+---
+
+### A.7 RFCE: summary of a consumer invoice under DOP 250,000
+
+**Threshold, exact references.** RFCE p.1 (title page): "Formato de Resumen Factura de
+Consumo Electrónica <DOP250,000 (RFCE)". RFCE p.2 §1: issuers of type-32 invoices below
+DOP 250 thousand must send DGII these sales in the XML format of that document. IT p.9
+(§4.3): the RFCE reception service takes a summary of a type-32 e-CF "con un monto
+inferior a los RD$250,000.00"; the full invoice is not sent but must be kept. DTS p.12:
+the e-CF reception service does not accept type-32 e-CF below RD$250,000.00; their
+summary goes to the RFCE service. FMT p.13 (RNCComprador validation b) and fn 4: buyer
+identification is needed from DOP 250,000.00 and optional below. **Threshold:
+`MontoTotal` < 250,000.00 DOP → RFCE; ≥ 250,000.00 → full e-CF to DGII.**
+
+**Process** (IT p.17–18): the full type-32 e-CF is still built to the e-CF format and
+**signed**, because its signature gives the security code. It is stored by the issuer
+for 10 years and must be available to the customer for lookup. Only the RFCE (separately
+signed) is sent to DGII. Possible answers: Aceptado / Rechazado (fix and resend) /
+Aceptado Condicional. The printed representation carries a QR with `RncEmisor`, `ENCF`,
+`MontoTotal`, `CodigoSeguridad` on the `fc.dgii.gov.do` domain (IT p.37). The type-32
+XSD is the same whether the invoice is above or below the threshold.
+
+**Structure** (XSD-RFCE; RFCE p.4–12). Root `RFCE`; everything sits under `Encabezado`
+(there is no detail section and no `FechaHoraFirma`), then the signature (`xs:any`):
+
+| Path                                              | XSD type                   | XSD occurs | RFCE code | RFCE p. | Note                                                                  |
+| ------------------------------------------------- | -------------------------- | ---------- | --------- | ------- | --------------------------------------------------------------------- |
+| `Encabezado`                                      | group                      | 1..1       | 1         | 4       |                                                                       |
+| · `Version`                                       | decimal `1.0`              | 1..1       | 1         | 4       |                                                                       |
+| · `IdDoc`                                         | group                      | 1..1       | 1         | 4       |                                                                       |
+| · · `TipoeCF`                                     | integer enum `32`          | 1..1       | 1         | 4       |                                                                       |
+| · · `eNCF`                                        | string 13                  | 1..1       | 1         | 4       | same e-NCF as the full invoice                                        |
+| · · `TipoIngresos`                                | `01`..`06`                 | 1..1       | 1         | 4       |                                                                       |
+| · · `TipoPago`                                    | 1/2/3                      | 1..1       | 1         | 5       |                                                                       |
+| · · `TablaFormasPago`                             | group                      | 0..1       | 3         | 5       |                                                                       |
+| · · · `FormaDePago`                               | group                      | 0..7       | —         | 5       |                                                                       |
+| · · · · `FormaPago`                               | 1..8                       | 0..1       | 3         | 5       |                                                                       |
+| · · · · `MontoPago`                               | Decimal18D2 ≥ 0            | 0..1       | 2         | 5       | when `FormaPago` given                                                |
+| · `Emisor`                                        | group                      | 1..1       | 1         | 5       |                                                                       |
+| · · `RNCEmisor`                                   | 9/11 digits (integer base) | 1..1       | 1         | 5       |                                                                       |
+| · · `RazonSocialEmisor`                           | 1..150                     | 1..1       | 1         | 6       |                                                                       |
+| · · `FechaEmision`                                | dd-MM-yyyy                 | 1..1       | 1         | 6       |                                                                       |
+| · `Comprador`                                     | group                      | **1..1**   | 3         | 6       | see D21                                                               |
+| · · `RNCComprador`                                | 9/11 digits                | 0..1       | 3         | 6       | leave out when `IdentificadorExtranjero` is used (p.6 fn 3)           |
+| · · `IdentificadorExtranjero`                     | ≤ 20                       | 0..1       | 2         | 6       | foreign buyer without RNC/cédula                                      |
+| · · `RazonSocialComprador`                        | ≤ 150                      | 0..1       | 3         | 6       |                                                                       |
+| · `Totales`                                       | group                      | 1..1       | 1         | 6       |                                                                       |
+| · · `MontoGravadoTotal`                           | Decimal18D2 ≥ 0            | 0..1       | 2         | 7       | = I1+I2+I3                                                            |
+| · · `MontoGravadoI1` / `I2` / `I3`                | Decimal18D2 ≥ 0            | 0..1       | 2         | 7–8     | when lines at that rate exist                                         |
+| · · `MontoExento`                                 | Decimal18D2 ≥ 0            | 0..1       | 2         | 8       |                                                                       |
+| · · `TotalITBIS`                                  | Decimal18D2 ≥ 0            | 0..1       | 2         | 8       | = sum of the three                                                    |
+| · · `TotalITBIS1` / `2` / `3`                     | Decimal18D2 ≥ 0            | 0..1       | 2         | 8–9     |                                                                       |
+| · · `MontoImpuestoAdicional`                      | Decimal18D2 ≥ 0.01         | 0..1       | 2         | 9       |                                                                       |
+| · · `ImpuestosAdicionales`                        | group                      | 0..1       | 2         | 9–10    |                                                                       |
+| · · · `ImpuestoAdicional`                         | group                      | 0..20      | —         | 10      | **no** `TasaImpuestoAdicional` in the RFCE                            |
+| · · · · `TipoImpuesto`                            | `001`..`039`               | 0..1       | 2         | 10      |                                                                       |
+| · · · · `MontoImpuestoSelectivoConsumoEspecifico` | ≥ 0.01                     | 0..1       | 2         | 10      |                                                                       |
+| · · · · `MontoImpuestoSelectivoConsumoAdvalorem`  | ≥ 0.01                     | 0..1       | 2         | 10–11   |                                                                       |
+| · · · · `OtrosImpuestosAdicionales`               | ≥ 0.01                     | 0..1       | 2         | 11      |                                                                       |
+| · · `MontoTotal`                                  | Decimal18D2 ≥ 0            | 1..1       | 1         | 11      | gravado + exento + ITBIS + additional                                 |
+| · · `MontoNoFacturable`                           | signed Decimal18D2         | 0..1       | 2         | 11      |                                                                       |
+| · · `MontoPeriodo`                                | signed Decimal18D2         | 0..1       | 3         | 12      | `MontoTotal` + `MontoNoFacturable`                                    |
+| · `CodigoSeguridadeCF`                            | string `.{6}`              | 1..1       | 1         | 12      | first 6 characters of the hash of the **e-CF 32's** digital signature |
+| `ds:Signature`                                    | xs:any                     | 1..1       | 1         | 12      | signature of the RFCE itself                                          |
+
+Not in the RFCE: `FechaVencimientoSecuencia` (consistent with 32), `ITBIS1..3` rate
+fields, `OtraMoneda`, discounts, retention, references, `FechaHoraFirma`. RFCE amounts
+must have exactly 2 decimals when a fraction is printed (D11). Defects in the published
+XSD: D3.
+
+---
+
+### A.8 Mapping from Odoo Community 19.0 data to e-CF fields
+
+All field names below were checked in the Odoo Community 19.0 source (paths given once).
+"NEW" means Community has no reliable source and the module adds a field (see the Data
+section for our names). Where this table and the numbered requirements differ, the
+requirements win.
+
+Verified Community sources:
+
+- `account.move` — `addons/account/models/account_move.py`: `name`, `ref`, `move_type`,
+  `company_id`, `partner_id`, `commercial_partner_id`, `partner_shipping_id`,
+  `partner_bank_id`, `fiscal_position_id`, `invoice_date`, `invoice_date_due`,
+  `delivery_date`, `invoice_payment_term_id`, `currency_id`, `company_currency_id`,
+  `invoice_currency_rate` (rate _company → document currency_), `amount_untaxed`,
+  `amount_tax`, `amount_total`, `reversed_entry_id`, `invoice_user_id`,
+  `invoice_origin`, `invoice_incoterm_id`, `narration`, `invoice_line_ids`,
+  `tax_calculation_rounding_method`.
+- `account.move.debit_origin_id` — `addons/account_debit_note/models/account_move.py`
+  (module `account_debit_note`, depends only on `account`).
+- `account.move.l10n_latam_document_type_id`, `l10n_latam_document_number` —
+  `addons/l10n_latam_invoice_document/models/account_move.py`.
+  `l10n_latam.document.type` has `code`, `doc_code_prefix`, `internal_type`
+  (`invoice`/`debit_note`/`credit_note`/`all`), `country_id`, `report_name`. **Note:**
+  `l10n_do` does _not_ depend on `l10n_latam_invoice_document`; this module does (Data
+  section).
+- `account.move.line` — `addons/account/models/account_move_line.py`: `display_type`,
+  `sequence`, `product_id`, `name`, `quantity`, `product_uom_id`, `price_unit`,
+  `discount`, `price_subtotal`, `price_total`, `tax_ids`, `balance`, `amount_currency`,
+  `currency_rate`.
+- `account.tax` — `addons/account/models/account_tax.py`: `amount`, `amount_type`,
+  `type_tax_use`, `tax_scope`, `price_include`, `price_include_override`,
+  `tax_group_id`, `invoice_label`, `children_tax_ids`.
+- `res.partner` — `odoo/addons/base/models/res_partner.py`: `name`, `vat`, `ref`,
+  `street`, `street2`, `city`, `state_id`, `country_id`, `email`, `phone`, `is_company`,
+  `commercial_partner_id`. `l10n_latam_identification_type_id` from
+  `addons/l10n_latam_base/models/res_partner.py` (generic types only: `it_vat`,
+  `it_pass`, `it_fid`; no Dominican cédula/RNC types in Community).
+- `res.company` — `odoo/addons/base/models/res_company.py`: `name`, `partner_id`, `vat`,
+  `street`, `street2`, `city`, `state_id`, `country_id`, `phone`, `email`, `website`,
+  `currency_id`.
+- `res.country.state` DO records: `base.state_DO_01` (Distrito Nacional) …
+  `base.state_DO_32` (Santo Domingo) in `odoo/addons/base/data/res.country.state.csv`.
+  **The two digits of each XML id equal the DGII province prefix** (`state_DO_NN` ↔
+  `NN0000`; checked for all 32), but the `code` field holds letter abbreviations (`DN`,
+  `AZU`…), so an explicit mapping is still needed.
+- `res.currency.name` (ISO 4217) — `odoo/addons/base/models/res_currency.py`.
+- `product.template.type` (`consu`/`service`/`combo`), `default_code`, `barcode` —
+  `addons/product/models/product_template.py`.
+- `account.payment.term.name`, `line_ids.nb_days` —
+  `addons/account/models/account_payment_term.py`.
+- `res.partner.bank.acc_number`, `bank_id`, `bank_name` —
+  `odoo/addons/base/models/res_bank.py`.
+- `account.incoterms.code` — `addons/account/models/account_incoterms.py`.
+- Reversal/debit wizards have a `reason` field
+  (`account/wizard/account_move_reversal.py`,
+  `account_debit_note/wizard/account_debit_note.py`), but it is only copied into
+  `account.move.ref` as free text, not stored on its own.
+- l10n*do chart data (`addons/l10n_do/data/template/`): sale taxes `tax_18_sale` (18 %
+  ITBIS), `tax_0_sale` ("ITBIS Exempt", 0 %), `tax_tip_sale` (10 % tip),
+  `ret_5_income_gov` (−5 % ISR, sale). Purchase taxes include `tax_16_purch` (16 %),
+  `tax_2_telco` (2 % CDT), `tax_10_telco` (10 % ISC), and many negative withholding
+  taxes
+  (`ret*\*`, groups `tax_group_itbis`, `tax_group_isr`, `tax_group_ret`). **There is no 16 % sale tax and no separate "0 % taxed" vs "exempt" sale tax.** Fiscal positions useful for picking the type: `position_gov`(→45),`position_especial`(→44),`position_nonformal`(→41),`position_exterior`
+  (→47).
+
+#### A.8.1 Document level
+
+| e-CF field                                                       | Proposed source                                                                                                                               | Notes                                                                                                                                                                                                                                                                                     |
+| ---------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `TipoeCF`                                                        | `l10n_latam_document_type_id.code` (DO document types `31`…`47` added by this module)                                                         | Defaults and allowed types: R7, R8. Fiscal positions of `l10n_do` may also suggest the type (`position_gov` → 45, `position_especial` → 44, `position_nonformal` → 41, `position_exterior` → 47) (our design: the fiscal position wins over the partner category when it maps to a type). |
+| `eNCF`                                                           | NEW e-NCF field on the move, drawn from the authorised-range model (R13–R18); the move's `name` shows the same value (R16)                    | Numbers can only come from DGII-authorised ranges.                                                                                                                                                                                                                                        |
+| `FechaVencimientoSecuencia`                                      | NEW expiry date on the authorised-range record                                                                                                | Omit on 32/34.                                                                                                                                                                                                                                                                            |
+| `IndicadorNotaCredito` (34)                                      | computed: `invoice_date` − `reversed_entry_id.invoice_date` > 30 days → 1, else 0                                                             | Needs a NEW manual reference date when the credited document is not in Odoo (paper NCF).                                                                                                                                                                                                  |
+| `IndicadorEnvioDiferido`                                         | not emitted in this version (Q16)                                                                                                             |                                                                                                                                                                                                                                                                                           |
+| `IndicadorMontoGravado`                                          | `0` on every type that allows it and has ITBIS-taxed lines (R33: amounts always exclude ITBIS)                                                | Tax-included prices are converted to tax-excluded amounts before writing.                                                                                                                                                                                                                 |
+| `TipoIngresos`                                                   | NEW field (move, defaulted from journal or company), default `01`                                                                             | No Community equivalent.                                                                                                                                                                                                                                                                  |
+| `TipoPago`                                                       | computed: `invoice_date_due` ≤ `invoice_date` (or immediate payment term) → 1, else 2; NEW flag for "free of charge" → 3                      |                                                                                                                                                                                                                                                                                           |
+| `FechaLimitePago`                                                | `invoice_date_due`                                                                                                                            | Only when `TipoPago`=2.                                                                                                                                                                                                                                                                   |
+| `TerminoPago`                                                    | `invoice_payment_term_id.name`, cleaned to `[\s\d\w]` and cut to 15 characters                                                                | Optional.                                                                                                                                                                                                                                                                                 |
+| `TablaFormasPago/FormaPago`, `MontoPago`                         | not emitted in this version (optional on every type) (our design)                                                                             | Gift-voucher payment (`FormaPago` 5) is out of scope.                                                                                                                                                                                                                                     |
+| `TipoCuentaPago`, `NumeroCuentaPago`, `BancoPago`                | `partner_bank_id.acc_number`, `partner_bank_id.bank_name`; account type NEW                                                                   | Optional.                                                                                                                                                                                                                                                                                 |
+| `FechaDesde` / `FechaHasta`                                      | NEW optional dates (service period)                                                                                                           | Optional.                                                                                                                                                                                                                                                                                 |
+| `TotalPaginas` + `Paginacion`                                    | computed by the printed-representation layout                                                                                                 | Can be left out when the RI is printed on one page.                                                                                                                                                                                                                                       |
+| `RNCEmisor`                                                      | `company_id.vat` with non-digits removed; must be 9 or 11 digits                                                                              |                                                                                                                                                                                                                                                                                           |
+| `RazonSocialEmisor`                                              | `company_id.name` (legal name, max 150)                                                                                                       | Odoo keeps one company name; if the trade name differs, see `NombreComercial`.                                                                                                                                                                                                            |
+| `NombreComercial`                                                | NEW company field (trade name)                                                                                                                | Optional.                                                                                                                                                                                                                                                                                 |
+| `Sucursal`                                                       | NEW (branch name) or journal name                                                                                                             | Optional.                                                                                                                                                                                                                                                                                 |
+| `DireccionEmisor`                                                | `company_id.street` + `street2` (max 100)                                                                                                     | Required.                                                                                                                                                                                                                                                                                 |
+| `Municipio`                                                      | NEW company/partner field: DGII municipality code (Tabla III)                                                                                 | No Community source (`city` is free text).                                                                                                                                                                                                                                                |
+| `Provincia`                                                      | `company_id.state_id` → DGII code via a NEW mapping (e.g. a NEW `res.country.state` field holding `NN0000`)                                   |                                                                                                                                                                                                                                                                                           |
+| `TelefonoEmisor`                                                 | `company_id.phone`, reformatted `999-999-9999`; omit if it does not fit                                                                       |                                                                                                                                                                                                                                                                                           |
+| `CorreoEmisor`, `WebSite`                                        | `company_id.email`, `company_id.website`                                                                                                      |                                                                                                                                                                                                                                                                                           |
+| `ActividadEconomica`                                             | NEW company field                                                                                                                             | Optional.                                                                                                                                                                                                                                                                                 |
+| `CodigoVendedor`                                                 | `invoice_user_id` (login or id)                                                                                                               | Optional; not on 41/43/47.                                                                                                                                                                                                                                                                |
+| `NumeroFacturaInterna`                                           | not emitted (the move's `name` is the e-NCF itself, R16)                                                                                      |                                                                                                                                                                                                                                                                                           |
+| `NumeroPedidoInterno`                                            | digits only: no direct source (`invoice_origin` is alphanumeric)                                                                              | Leave out.                                                                                                                                                                                                                                                                                |
+| `FechaEmision`                                                   | `invoice_date`                                                                                                                                |                                                                                                                                                                                                                                                                                           |
+| `RNCComprador`                                                   | `commercial_partner_id.vat` with non-digits removed (9/11 digits)                                                                             | Leave out for 32 under 250k when the partner has no RNC.                                                                                                                                                                                                                                  |
+| `IdentificadorExtranjero`                                        | `commercial_partner_id.vat` when the partner is foreign (`country_id` ≠ DO) or its `l10n_latam_identification_type_id` is passport/foreign ID |                                                                                                                                                                                                                                                                                           |
+| `RazonSocialComprador`                                           | `commercial_partner_id.name` (max 150)                                                                                                        |                                                                                                                                                                                                                                                                                           |
+| `ContactoComprador`                                              | `partner_id.name` + `partner_id.phone` (max 80)                                                                                               | Optional.                                                                                                                                                                                                                                                                                 |
+| `CorreoComprador`                                                | `partner_id.email`                                                                                                                            | Optional.                                                                                                                                                                                                                                                                                 |
+| `DireccionComprador`, `ProvinciaComprador`, `MunicipioComprador` | `commercial_partner_id.street`/`street2`, `state_id` (via mapping), NEW municipality code                                                     | Optional.                                                                                                                                                                                                                                                                                 |
+| `PaisComprador` (46)                                             | `commercial_partner_id.country_id.name` (letters only, ≥ 3 characters)                                                                        | Optional.                                                                                                                                                                                                                                                                                 |
+| `FechaEntrega`                                                   | `delivery_date`                                                                                                                               | Optional.                                                                                                                                                                                                                                                                                 |
+| `ContactoEntrega`, `DireccionEntrega`, `TelefonoAdicional`       | `partner_shipping_id.name`, its street, its phone                                                                                             | Optional; only if it differs from the buyer.                                                                                                                                                                                                                                              |
+| `NumeroOrdenCompra`                                              | `ref` (customer reference)                                                                                                                    | Optional.                                                                                                                                                                                                                                                                                 |
+| `FechaOrdenCompra`                                               | NEW                                                                                                                                           | Optional.                                                                                                                                                                                                                                                                                 |
+| `CodigoInternoComprador`                                         | `commercial_partner_id.ref`                                                                                                                   | Optional.                                                                                                                                                                                                                                                                                 |
+| `CondicionesEntrega` (46)                                        | `invoice_incoterm_id.code`                                                                                                                    | Optional.                                                                                                                                                                                                                                                                                 |
+| Other export/transport fields (46)                               | NEW optional fields                                                                                                                           | Not needed for an MVP.                                                                                                                                                                                                                                                                    |
+| `TipoMoneda`                                                     | `currency_id.name` mapped to Tabla II (D17); only when ≠ DOP                                                                                  |                                                                                                                                                                                                                                                                                           |
+| `TipoCambio`                                                     | 1 / `invoice_currency_rate`, rounded to 4 decimals                                                                                            | DOP per foreign unit; must be < 1000 (D14).                                                                                                                                                                                                                                               |
+| `InformacionReferencia/NCFModificado`                            | 34: e-NCF of `reversed_entry_id`; 33: e-NCF of `debit_origin_id`; NEW manual field when the original is a paper NCF or is not in Odoo         |                                                                                                                                                                                                                                                                                           |
+| `FechaNCFModificado`                                             | `invoice_date` of the origin document, or NEW manual date                                                                                     |                                                                                                                                                                                                                                                                                           |
+| `CodigoModificacion`                                             | NEW selection on the move (1–5); default 1 for a full reversal, 3 for a partial credit note                                                   | Odoo's reversal wizard does not record this.                                                                                                                                                                                                                                              |
+| `RazonModificacion`                                              | NEW char field filled from the reversal/debit wizard `reason` (max 90)                                                                        | Today the reason only ends up in `ref`.                                                                                                                                                                                                                                                   |
+| `RNCOtroContribuyente`                                           | NEW optional field                                                                                                                            | Rare.                                                                                                                                                                                                                                                                                     |
+| `FechaHoraFirma`                                                 | NEW datetime stored at signing time, printed in GMT-4                                                                                         |                                                                                                                                                                                                                                                                                           |
+| Signature / security code                                        | NEW stored fields: signed XML (attachment), first 6 characters of the signature hash                                                          | Also needed for the RFCE and the QR.                                                                                                                                                                                                                                                      |
+
+#### A.8.2 Line level (`invoice_line_ids` with `display_type == 'product'`)
+
+| e-CF field                                                                                                                                             | Proposed source                                                                                                                                                                                                                                       | Notes                                                                                                                         |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| `NumeroLinea`                                                                                                                                          | running counter 1..n over the product lines                                                                                                                                                                                                           | Section/note lines are skipped; notes could go to `DescripcionItem`.                                                          |
+| `CodigosItem`                                                                                                                                          | (`Interna`, `product_id.default_code`); (`EAN`, `product_id.barcode`)                                                                                                                                                                                 | Optional.                                                                                                                     |
+| `IndicadorFacturacion`                                                                                                                                 | NEW classification on `account.tax` ("DGII ITBIS bucket": 1/2/3/4, or 0 non-billable)                                                                                                                                                                 | Needed because `amount`=0 cannot tell 3 (0 %) from 4 (exempt). Fallback: 18 → 1, 16 → 2. Forced to 4 on 43/44/47 and 3 on 46. |
+| `Retencion/IndicadorAgenteRetencionoPercepcion`                                                                                                        | `1` when the line has a withholding tax                                                                                                                                                                                                               | Required on every line for 41/47.                                                                                             |
+| `MontoITBISRetenido`, `MontoISRRetenido`                                                                                                               | absolute value of the line's withholding tax amounts, split by the NEW tax classification ("ITBIS withholding" / "ISR withholding"); l10n_do withholding taxes are negative-percent taxes in groups `tax_group_itbis`/`tax_group_isr`/`tax_group_ret` | The tax group alone is ambiguous (negative ITBIS taxes share the ITBIS group with positive ones), so classify explicitly.     |
+| `NombreItem`                                                                                                                                           | `product_id.name` or first line of `name` (max 80)                                                                                                                                                                                                    |                                                                                                                               |
+| `IndicadorBienoServicio`                                                                                                                               | `product_id.type == 'service'` → 2, otherwise 1; lines without a product → NEW default (or `account.tax.tax_scope`)                                                                                                                                   | Forced to 2 on 47.                                                                                                            |
+| `DescripcionItem`                                                                                                                                      | `name` (max 1000)                                                                                                                                                                                                                                     | Optional.                                                                                                                     |
+| `CantidadItem`                                                                                                                                         | `quantity` rounded to 2 decimals (> 0)                                                                                                                                                                                                                | Odoo may hold more decimals: covered by the ±1 line tolerance.                                                                |
+| `UnidadMedida`                                                                                                                                         | NEW DGII code on `uom.uom` (Tabla IV) via `product_uom_id`                                                                                                                                                                                            | Optional.                                                                                                                     |
+| `PrecioUnitarioItem`                                                                                                                                   | `price_unit` without ITBIS, converted to DOP when the document is in another currency (≤ 4 decimals)                                                                                                                                                  | R33.                                                                                                                          |
+| `DescuentoMonto` / `TablaSubDescuento`                                                                                                                 | from `discount`: one `SubDescuento` with `TipoSubDescuento`=`%`, `SubDescuentoPorcentaje`=`discount`, `MontoSubDescuento` = price × quantity × discount/100                                                                                           |                                                                                                                               |
+| `RecargoMonto` / `TablaSubRecargo`                                                                                                                     | no Community concept                                                                                                                                                                                                                                  | Leave out.                                                                                                                    |
+| `TablaImpuestoAdicional/TipoImpuesto`                                                                                                                  | NEW "DGII additional tax code" on `account.tax` (Tabla I), e.g. `tax_tip_sale` → 001, CDT → 002, telecom ISC → 004                                                                                                                                    | Max 2 per line.                                                                                                               |
+| ISC alcohol/tobacco fields (`CantidadReferencia`, `UnidadReferencia`, `Subcantidad`, `CodigoSubcantidad`, `GradosAlcohol`, `PrecioUnitarioReferencia`) | NEW product fields                                                                                                                                                                                                                                    | Suggest out of scope for the first version. Producers/importers of alcohol and tobacco would need them.                       |
+| `OtraMonedaDetalle/PrecioOtraMoneda`, `MontoItemOtraMoneda`                                                                                            | `price_unit`, `price_subtotal` (document currency) when `currency_id` ≠ DOP                                                                                                                                                                           |                                                                                                                               |
+| `MontoItem`                                                                                                                                            | DOP amount of the line without ITBIS: `price_subtotal` converted with the move's rate; for DOP documents equal to `price_subtotal`                                                                                                                    | Never negative: posting a move with a negative product line is refused (R29).                                                 |
+
+#### A.8.3 Totals
+
+All totals are computed by the generator from the lines, grouped by
+`IndicadorFacturacion` and by additional-tax code, using the formulas in A.5. Odoo's own
+`amount_untaxed` / `amount_tax` / `amount_total` serve as a cross-check. Odoo may round
+tax per line (`tax_calculation_rounding_method` = `round_per_line`), while DGII rounds
+`MontoGravadoI1 × 18 %` on the aggregate, so the two can differ by a few cents. That
+stays within DGII's tolerance (A.5). Decision (R31, R32): the XML carries Odoo's own
+rounded amounts, so that `MontoTotal` equals the move's total in DOP; the module checks
+that the difference from DGII's recomputation stays within tolerance.
+
+---
+
+### A.9 ANECF, ACECF and ARECF
+
+**ANECF** (voiding unused e-NCF; _Formato Anulación de e-NCF v1.0_; XSD
+`ANECF v.1.0.xsd`). Root `ANECF`, then the signature.
+
+| Path                                                      | Type / limit           | Rule                                                            |
+| --------------------------------------------------------- | ---------------------- | --------------------------------------------------------------- |
+| `Encabezado/Version`                                      | `1.0`                  |                                                                 |
+| `Encabezado/RncEmisor`                                    | 9 or 11 digits         | Must be an authorised e-issuer with ranges of the voided types. |
+| `Encabezado/CantidadeNCFAnulados`                         | integer, max 10 digits | Sum of the counts of all detail lines.                          |
+| `Encabezado/FechaHoraAnulacioneNCF`                       | `dd-MM-yyyy HH:mm:ss`  | Time the request was generated.                                 |
+| `DetalleAnulacion/Anulacion`                              | 1–10 repetitions       | One per e-CF type.                                              |
+| `…/Anulacion/NoLinea`                                     | 1–10, sequential       |                                                                 |
+| `…/Anulacion/TipoeCF`                                     | one of the ten types   |                                                                 |
+| `…/Anulacion/TablaRangoSecuenciasAnuladaseNCF/Secuencias` | 1–10,000 repetitions   | One consecutive range each.                                     |
+| `…/Secuencias/SecuenciaeNCFDesde`                         | 13-character e-NCF     | Same type as the line; > 0; ≤ `SecuenciaeNCFHasta`.             |
+| `…/Secuencias/SecuenciaeNCFHasta`                         | 13-character e-NCF     | Same series and type as `Desde`; ≥ `Desde`.                     |
+| `…/Anulacion/CantidadeNCFAnulados`                        | integer                | Sum of the numbers in the line's ranges.                        |
+
+Example (fictional): voiding E310000000001 and E310000000005–E310000000050 of type 31,
+plus E440000000010–E440000000046 of type 44, gives line 1 (type 31, two ranges, count
+47), line 2 (type 44, one range, count 37), header count 84. DGII refuses numbers
+already used and answers with `rnc`, `codigo`, `nombre`, `mensajes`; a partial success
+lists the numbers it could not void. An invoice already sent to DGII or the buyer is
+voided with a credit note, never with ANECF.
+
+**ACECF** (commercial approval received by the issuer; _Formato Aprobación Comercial
+v1.0_). Root `ACECF`, element `DetalleAprobacionComercial` with: `Version` 1.0;
+`RNCEmisor` (must be ours); `eNCF` (13); `FechaEmision` (`dd-MM-yyyy`, must equal the
+e-CF's); `MontoTotal` (must equal the e-CF's); `RNCComprador` (must equal the e-CF's
+buyer); `Estado` 1 approved / 2 rejected; `DetalleMotivoRechazo` (max 250, only with
+`Estado` 2); `FechaHoraAprobacionComercial` (`dd-MM-yyyy HH:mm:ss`); then the signature.
+DGII accepts approvals only for e-CF it has accepted. The buyer's file name is
+`<RNC buyer><e-NCF>.xml`.
+
+**ARECF** (receipt returned by the buyer; _Formato Acuse de Recibo v1.0_). Root `ARECF`,
+element `DetalleAcusedeRecibo` with: `Version` 1.0; `RNCEmisor`; `RNCComprador`; `eNCF`;
+`Estado` 0 received / 1 not received; `CodigoMotivoNoRecibido` (only with `Estado` 1: 1
+specification error, 2 signature error, 3 duplicate submission, 4 buyer RNC does not
+match); `FechaHoraAcuseRecibo` (`dd-MM-yyyy HH:mm:ss`, 24-hour); then the signature. A
+receipt is neither approval nor rejection.
+
+**Seed** (`Semilla v.1.0.xsd`): root `SemillaModel` with `valor` (string) and `fecha`
+(date-time with offset); the issuer signs it unchanged apart from whitespace removal
+(R40).
