@@ -603,8 +603,10 @@ class L10nDoEcfDocument(models.Model):
         ):
             self._apply_rfce_answer(response)
             return False
+        # DGII does not know the RFCE: it is sent again after the back-off (R61).
         self.sudo().failure_kind = False
-        return True
+        self._schedule_resend()
+        return False
 
     # ------------------------------------------------------------------
     # Delivery to electronic buyers (R63-R67)

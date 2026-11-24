@@ -325,6 +325,20 @@ class TestDgiiFlows(EcfCommon):
             self.run_cron()
             self.assertEqual(self.fake.count("rfce"), 1)
 
+    def test_r61_rfce_unknown_resent_after_backoff(self):
+        """R61: an RFCE that DGII does not know is sent again after the back-off."""
+        with freeze_time(START) as frozen:
+            self.fake.timeouts["rfce"] = 1
+            move = self.make_invoice(partner=self.partner_b, send=True)
+            self.assertEqual(self.fake.count("rfce_query"), 1)
+            self.assertEqual(move.l10n_do_ecf_state, "to_send")
+            self.run_cron()
+            self.assertEqual(self.fake.count("rfce"), 1)
+            frozen.tick(timedelta(minutes=3))
+            self.run_cron()
+            self.assertEqual(self.fake.count("rfce"), 2)
+            self.assertEqual(move.l10n_do_ecf_state, "accepted")
+
     # ------------------------------------------------------------------
     # Acceptance 17: delivery to electronic buyers
     # ------------------------------------------------------------------
