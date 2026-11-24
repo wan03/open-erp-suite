@@ -16,6 +16,7 @@ def qr_png(text):
     when the data needs it (see the PR notes). The quiet zone is added by the
     report layout (3 mm of white padding), so the image has no border.
     """
+    # TODO: version 8 cannot hold the full URL of R84 (question 2 on issue #6).
     code = qrcode.QRCode(
         version=QR_MIN_VERSION, error_correction=ERROR_CORRECT_M, box_size=6, border=0
     )

@@ -53,6 +53,8 @@ UNDRAFTABLE_STATES = (
 class AccountMove(models.Model):
     _inherit = "account.move"
 
+    # TODO: confirm that changing these core indexes is acceptable (question 5 on
+    # issue #6).
     # EXTENDS account / l10n_latam_invoice_document: the same e-NCF may exist once
     # per environment (R90, R94), e.g. E310000000001 in pre-certification and in
     # production. For moves without e-CF the column is empty and nothing changes.
@@ -371,6 +373,8 @@ class AccountMove(models.Model):
                     missing=", ".join(errors),
                 )
             )
+        # TODO: refuse, or write zeros while the move credits amounts (question 6 on
+        # issue #6).
         if (
             type_code == "34"
             and reference["code"] == "2"

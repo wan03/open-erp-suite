@@ -96,6 +96,8 @@ class EcfInboundController(http.Controller):
     # Commercial approval (R69)
     # ------------------------------------------------------------------
 
+    # TODO: tokens are valid for every company of the database (question 7 on
+    # issue #6).
     def _token_is_valid(self, env):
         header = request.httprequest.headers.get("Authorization", "")
         if not header.lower().startswith("bearer "):

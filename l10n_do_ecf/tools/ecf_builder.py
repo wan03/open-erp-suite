@@ -365,6 +365,7 @@ class EcfBuilder:
                 if isr_withheld and is_service:
                     block["MontoISRRetenido"] = xt.fmt_amount(isr_withheld)
             else:
+                # TODO: 0.00 when no ISR is withheld (question 8 on issue #6).
                 block["MontoISRRetenido"] = xt.fmt_amount(isr_withheld)
         elif withholding and self.type in ("31", "33", "34"):
             block = {

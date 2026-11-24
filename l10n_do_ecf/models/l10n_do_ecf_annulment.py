@@ -226,6 +226,7 @@ class L10nDoEcfAnnulment(models.Model):
         spec used; the module treats every e-NCF quoted in an HTTP 200 answer as a
         number DGII did not void (see the PR's open questions).
         """
+        # TODO: confirm the shape of DGII's partial answer (question 3 on issue #6).
         try:
             data = response.json()
         except ValueError:
@@ -314,6 +315,8 @@ class L10nDoEcfAnnulmentLine(models.Model):
 
     def _check_numbers(self):
         """R74: only numbers of one range that were never transmitted."""
+        # TODO: R74 and acceptance test 19 disagree on numbers beyond the next one;
+        # this follows the acceptance test (question 1 on issue #6).
         self.ensure_one()
         if self.void_to_end and self.range_id:
             self.last_number = self.range_id.last_number

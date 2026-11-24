@@ -493,6 +493,8 @@ class L10nDoEcfDocument(models.Model):
         self.ensure_one()
         header = xmltools.element_values(xmltools.parse(signed_full).find("Encabezado"))
         buyer = header.get("Comprador") or {}
+        # TODO: a buyer name without tax ID counts as "no buyer data" (question 4 on
+        # issue #6).
         if buyer.get("RNCComprador") or buyer.get("IdentificadorExtranjero"):
             buyer = {
                 key: buyer.get(key)
