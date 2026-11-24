@@ -41,7 +41,7 @@ class L10nDoEcfSeed(models.Model):
     _name = "l10n_do_ecf.seed"
     _description = "e-CF inbound authentication seed"
 
-    company_id = fields.Many2one("res.company", required=True, ondelete="cascade")
+    company_id = fields.Many2one("res.company", ondelete="cascade")
     value = fields.Char(required=True, index=True)
     issued_at = fields.Datetime(required=True)
     xml = fields.Text()

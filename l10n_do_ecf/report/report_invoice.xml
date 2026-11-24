@@ -74,6 +74,7 @@
                     style="margin-left: 13mm;"
                 >
                     <img
+                        class="l10n_do_ecf_qr"
                         t-att-src="o._l10n_do_ecf_qr_image()"
                         alt="QR"
                         style="width: 28mm; height: 28mm; padding: 3mm; background: #ffffff;"

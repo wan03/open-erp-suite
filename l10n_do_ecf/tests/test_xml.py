@@ -1,7 +1,6 @@
 from freezegun import freeze_time
 from lxml import etree
 
-from odoo import Command
 from odoo.exceptions import UserError
 from odoo.tests import tagged
 
@@ -618,4 +617,3 @@ class TestEcfXml(EcfCommon):
         self.assertFalse(move.l10n_do_ecf_document_ids)
         self.assertFalse(move.l10n_do_ecf_state)
         self.assertNotEqual(move.name[:1], "E")
-        self.assertTrue(Command)
