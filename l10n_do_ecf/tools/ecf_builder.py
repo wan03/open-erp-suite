@@ -225,9 +225,11 @@ class EcfBuilder:
         price = float_round(self._unit_price(line, line.tax_ids), precision_digits=4)
         discount_pct = float_round(line.discount or 0.0, precision_digits=2)
         discount = self.round(price * quantity * discount_pct / 100.0) if discount_pct else 0.0
-        name = xt.clean_text(
-            xt.first_line(line.product_id.name if line.product_id else line.name), 80
-        ) or xt.clean_text(line.product_id.display_name, 80)
+        name = xt.clean_text(xt.first_line(line.product_id.name), 80) or xt.clean_text(
+            xt.first_line(line.name), 80
+        )
+        if not name:
+            self.errors.append(_("Line %s needs a product or a label.", index))
         description = xt.clean_text(line.name, 1000)
         is_service = self.type == "47" or (line.product_id.type == "service")
         item = {

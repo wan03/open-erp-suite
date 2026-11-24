@@ -299,7 +299,8 @@ class L10nDoEcfClient(models.AbstractModel):
         """Sign any DGII document with the company certificate (R44).
 
         Returns (signed bytes, SignatureValue text)."""
-        certificate = company._l10n_do_ecf_check_certificate()
+        # Invoicing users sign without reading the certificate themselves (R100).
+        certificate = company.sudo()._l10n_do_ecf_check_certificate()
         return xmldsig.sign(
             root,
             lambda message: certificate._sign(message, formatting="base64"),

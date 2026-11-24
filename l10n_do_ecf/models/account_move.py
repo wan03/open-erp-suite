@@ -323,6 +323,15 @@ class AccountMove(models.Model):
                 _("The note %(name)s needs %(missing)s.", name=self.display_name,
                   missing=", ".join(errors))
             )
+        if type_code == "34" and reference["code"] == "2" and not self.currency_id.is_zero(
+            self.amount_total
+        ):
+            raise UserError(
+                _(
+                    "A credit note that only corrects text (code 2) carries no amounts: "
+                    "set its line prices to zero."
+                )
+            )
         if type_code == "34":
             self._l10n_do_ecf_check_credited_total(reference)
 
@@ -375,7 +384,7 @@ class AccountMove(models.Model):
             ):
                 raise UserError(_("A debit note (type 33) needs the document it modifies."))
             move._l10n_do_ecf_check_reference(type_code)
-            move.company_id._l10n_do_ecf_check_certificate()
+            move.company_id.sudo()._l10n_do_ecf_check_certificate()
 
     # ------------------------------------------------------------------
     # Posting (R21)
@@ -617,7 +626,7 @@ class AccountMove(models.Model):
         type_code = B_SERIES_TYPES.get(ncf[1:3])
         if type_code not in ECF_TYPES or type_code in ("33", "34"):
             raise UserError(_("%s has no matching e-CF type.", ncf))
-        self.company_id._l10n_do_ecf_check_certificate()
+        self.company_id.sudo()._l10n_do_ecf_check_certificate()
         reference = {
             "ncf": ncf,
             "date": self.l10n_do_ecf_contingency_date,

@@ -214,6 +214,7 @@ class L10nDoEcfRange(models.Model):
             self.env.cr.execute(
                 "SELECT id FROM l10n_do_ecf_range WHERE id IN %s ORDER BY id FOR UPDATE",
                 [tuple(candidates.ids)],
+                log_exceptions=False,
             )
             candidates.invalidate_recordset(["next_number"])
         env_label = dict(self._fields["environment"]._description_selection(self.env))[
