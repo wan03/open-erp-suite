@@ -693,6 +693,25 @@ class TestEcfXml(EcfCommon):
         gov = self.make_invoice(type_code="45")
         self.assertValidates(self.xml_tree(gov), "45")
 
+    def test_r3_r28_issue_date_before_issuer_start(self):
+        """R3, R28: no e-CF may carry an issue date before the issuer start date."""
+        self.company.l10n_do_ecf_start_date = "2026-06-01"
+        with self.assertRaisesRegex(UserError, "electronic issuer"):
+            self.make_invoice(date="2026-05-31")
+        self.company.l10n_do_ecf_trade_name = "Ficticia"
+        self.company.l10n_do_ecf_branch = "Principal"
+        self.company.l10n_do_ecf_municipality_code = "010100"
+        tree = self.xml_tree(self.make_invoice())
+        self.assertXmlValues(
+            tree,
+            {
+                "Encabezado/Emisor/NombreComercial": "Ficticia",
+                "Encabezado/Emisor/Sucursal": "Principal",
+                "Encabezado/Emisor/Municipio": "010100",
+            },
+        )
+        self.assertValidates(tree, "31")
+
     def test_r55_r76_posted_ecf_locked(self):
         """R55, R76: a signed e-CF cannot be reset to draft or deleted."""
         move = self._simple_31()
