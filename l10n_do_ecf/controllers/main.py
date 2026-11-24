@@ -38,7 +38,9 @@ class EcfInboundController(http.Controller):
     # Authentication (R68, R70)
     # ------------------------------------------------------------------
 
-    @http.route(INBOUND_PATH_SEED, type="http", auth="public", methods=["GET"], csrf=False)
+    @http.route(
+        INBOUND_PATH_SEED, type="http", auth="public", methods=["GET"], csrf=False
+    )
     def ecf_seed(self, **kwargs):
         env = request.env(su=True)
         now = fields.Datetime.now()
@@ -68,7 +70,8 @@ class EcfInboundController(http.Controller):
         moment = (root.findtext("fecha") or "").strip()
         now = fields.Datetime.now()
         seed = env["l10n_do_ecf.seed"].search(
-            [("value", "=", value), ("used", "=", False), ("token", "=", False)], limit=1
+            [("value", "=", value), ("used", "=", False), ("token", "=", False)],
+            limit=1,
         )
         if (
             root.tag != "SemillaModel"
@@ -149,7 +152,9 @@ class EcfInboundController(http.Controller):
         if document.state not in ("accepted", "accepted_conditional"):
             return "The e-CF is not accepted by DGII."
         try:
-            issue_date = datetime.strptime(values.get("FechaEmision", ""), "%d-%m-%Y").date()
+            issue_date = datetime.strptime(
+                values.get("FechaEmision", ""), "%d-%m-%Y"
+            ).date()
             total = float(values.get("MontoTotal", ""))
         except ValueError:
             return "FechaEmision or MontoTotal is malformed."

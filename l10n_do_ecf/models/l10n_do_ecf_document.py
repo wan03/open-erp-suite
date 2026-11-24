@@ -5,7 +5,7 @@ from datetime import timedelta
 
 from markupsafe import Markup
 
-from odoo import _, api, fields, models
+from odoo import api, fields, models
 from odoo.exceptions import UserError
 
 from ..const import (
@@ -37,7 +37,12 @@ RFCE_STATES = {
     "aceptado condicional": "accepted_conditional",
     "rechazado": "rejected",
 }
-TRACK_PREFERENCE = {"accepted": 0, "accepted_conditional": 1, "in_process": 2, "rejected": 3}
+TRACK_PREFERENCE = {
+    "accepted": 0,
+    "accepted_conditional": 1,
+    "in_process": 2,
+    "rejected": 3,
+}
 TRACK_ESTADOS = {
     "aceptado": "accepted",
     "aceptado condicional": "accepted_conditional",
@@ -64,14 +69,20 @@ class L10nDoEcfDocument(models.Model):
     move_id = fields.Many2one(
         "account.move", required=True, readonly=True, index=True, ondelete="restrict"
     )
-    company_id = fields.Many2one("res.company", required=True, readonly=True, index=True)
+    company_id = fields.Many2one(
+        "res.company", required=True, readonly=True, index=True
+    )
     environment = fields.Selection(ENVIRONMENTS, required=True, readonly=True)
     document_type_id = fields.Many2one("l10n_latam.document.type", readonly=True)
     ecf_type = fields.Char(readonly=True)
     encf = fields.Char(string="e-NCF", required=True, readonly=True, index=True)
     range_id = fields.Many2one("l10n_do_ecf.range", readonly=True)
-    state = fields.Selection(ECF_STATES, required=True, default="to_send", readonly=True)
-    xml_attachment_id = fields.Many2one("ir.attachment", string="Signed XML", readonly=True)
+    state = fields.Selection(
+        ECF_STATES, required=True, default="to_send", readonly=True
+    )
+    xml_attachment_id = fields.Many2one(
+        "ir.attachment", string="Signed XML", readonly=True
+    )
     filename = fields.Char(readonly=True)
     signed_at = fields.Datetime(string="Signature time", readonly=True)
     signed_at_local = fields.Char(
@@ -90,8 +101,12 @@ class L10nDoEcfDocument(models.Model):
     retry_count = fields.Integer(readonly=True)
     check_count = fields.Integer(readonly=True)
     failure_kind = fields.Selection(
-        [("unreachable", "Unreachable"), ("timeout", "Timeout"), ("auth", "Auth"),
-         ("error", "Error")],
+        [
+            ("unreachable", "Unreachable"),
+            ("timeout", "Timeout"),
+            ("auth", "Auth"),
+            ("error", "Error"),
+        ],
         readonly=True,
     )
     needs_review = fields.Boolean(readonly=True)
@@ -119,12 +134,16 @@ class L10nDoEcfDocument(models.Model):
     def _compute_display_name(self):
         labels = dict(self._fields["state"]._description_selection(self.env))
         for document in self:
-            document.display_name = f"{document.encf} ({labels.get(document.state, '')})"
+            document.display_name = (
+                f"{document.encf} ({labels.get(document.state, '')})"
+            )
 
     @api.ondelete(at_uninstall=False)
     def _unlink_never(self):
         """R76: e-CF documents and their files are kept."""
-        raise UserError(_("e-CF documents are kept for ten years and cannot be deleted."))
+        raise UserError(
+            self.env._("e-CF documents are kept for ten years and cannot be deleted.")
+        )
 
     # ------------------------------------------------------------------
     # Helpers
@@ -179,7 +198,7 @@ class L10nDoEcfDocument(models.Model):
         old = self.state
         self.sudo().state = state
         labels = dict(self._fields["state"]._description_selection(self.env))
-        body = _(
+        body = self.env._(
             "e-CF %(encf)s: %(old)s → %(new)s",
             encf=self.encf,
             old=labels.get(old),
@@ -195,7 +214,7 @@ class L10nDoEcfDocument(models.Model):
             self.sudo().needs_review = True
             self.move_id.activity_schedule(
                 "mail.mail_activity_data_todo",
-                summary=_("e-CF needs review"),
+                summary=self.env._("e-CF needs review"),
                 note=reason,
                 user_id=self.company_id._l10n_do_ecf_manager().id,
             )
@@ -215,7 +234,10 @@ class L10nDoEcfDocument(models.Model):
         for document in self:
             if document.state not in ("to_send", "send_failed"):
                 continue
-            if document.failure_kind == "timeout" and not document._recover_after_timeout():
+            if (
+                document.failure_kind == "timeout"
+                and not document._recover_after_timeout()
+            ):
                 continue
             if document.state not in ("to_send", "send_failed"):
                 continue
@@ -251,8 +273,9 @@ class L10nDoEcfDocument(models.Model):
         url = self._url("recepcion/api/facturaselectronicas")
         files = {"xml": (self.filename, self._xml_bytes(), "text/xml")}
         try:
-            response = self._client()._call(self.company_id, "POST", url, files=files,
-                                            environment=self.environment)
+            response = self._client()._call(
+                self.company_id, "POST", url, files=files, environment=self.environment
+            )
         except DgiiError as error:
             self._log_exchange("send", url, error.status, error.body, error.message)
             self._handle_send_error(error, "send")
@@ -262,12 +285,14 @@ class L10nDoEcfDocument(models.Model):
             data = response.json()
         except ValueError:
             data = {}
-        track_id = isinstance(data, dict) and (data.get("trackId") or data.get("TrackId"))
+        track_id = isinstance(data, dict) and (
+            data.get("trackId") or data.get("TrackId")
+        )
         if not track_id:
-            message = extract_message(response.content) or _("No TrackId was returned.")
-            self.sudo().write(
-                {"failure_kind": "error", "dgii_messages": message}
+            message = extract_message(response.content) or self.env._(
+                "No TrackId was returned."
             )
+            self.sudo().write({"failure_kind": "error", "dgii_messages": message})
             self._set_state("send_failed", message)
             return
         self._accept_track_id(track_id)
@@ -302,14 +327,19 @@ class L10nDoEcfDocument(models.Model):
         if self.is_rfce:
             return self._recover_rfce()
         if self.environment == "certecf":
-            self._set_state("send_failed", _("The send timed out; check it manually."))
-            self._flag_review(_("The send timed out in the certification environment."))
+            self._set_state(
+                "send_failed", self.env._("The send timed out; check it manually.")
+            )
+            self._flag_review(
+                self.env._("The send timed out in the certification environment.")
+            )
             return False
         url = self._url("consultatrackids/api/trackids/consulta")
         params = {"rncemisor": self.company_id._l10n_do_ecf_rnc(), "encf": self.encf}
         try:
-            response = self._client()._call(self.company_id, "GET", url, params=params,
-                                            environment=self.environment)
+            response = self._client()._call(
+                self.company_id, "GET", url, params=params, environment=self.environment
+            )
         except DgiiError as error:
             self._log_exchange("trackids", url, error.status, error.body, error.message)
             self._set_state("send_failed", error.message)
@@ -320,9 +350,11 @@ class L10nDoEcfDocument(models.Model):
             data = response.json()
         except ValueError:
             data = None
-        if response.status_code == 400 and isinstance(data, dict) and str(
-            data.get("codigo")
-        ) == "0":
+        if (
+            response.status_code == 400
+            and isinstance(data, dict)
+            and str(data.get("codigo")) == "0"
+        ):
             # Explicit "not found": a re-send is allowed, after the back-off.
             self.sudo().failure_kind = False
             self._schedule_resend()
@@ -342,7 +374,10 @@ class L10nDoEcfDocument(models.Model):
         best = min(
             entries,
             key=lambda e: TRACK_PREFERENCE.get(
-                TRACK_ESTADOS.get(str(e.get("estado", "")).strip().lower().rstrip("."), ""), 9
+                TRACK_ESTADOS.get(
+                    str(e.get("estado", "")).strip().lower().rstrip("."), ""
+                ),
+                9,
             ),
         )
         self._accept_track_id(best["trackId"])
@@ -369,7 +404,10 @@ class L10nDoEcfDocument(models.Model):
         now = fields.Datetime.now()
         try:
             response = self._client()._call(
-                self.company_id, "GET", url, params={"trackid": self.track_id},
+                self.company_id,
+                "GET",
+                url,
+                params={"trackid": self.track_id},
                 environment=self.environment,
             )
         except DgiiError as error:
@@ -385,7 +423,7 @@ class L10nDoEcfDocument(models.Model):
         verdict = STATUS_CODES.get(code)
         if verdict is None:
             # R50: an unknown code or an empty body is an error, never "not found".
-            self.sudo().dgii_messages = _(
+            self.sudo().dgii_messages = self.env._(
                 "Unexpected status answer: %s", extract_message(response.content)
             )
             self._plan_next_check(now)
@@ -399,9 +437,18 @@ class L10nDoEcfDocument(models.Model):
                 "sequence_used": bool(data.get("secuenciaUtilizada")),
             }
         )
-        if verdict == "not_found" and self.sent_at and now - self.sent_at > timedelta(hours=1):
-            self._set_state("send_failed", _("DGII does not know TrackId %s.", self.track_id))
-            self._flag_review(_("DGII does not know TrackId %s.", self.track_id))
+        if (
+            verdict == "not_found"
+            and self.sent_at
+            and now - self.sent_at > timedelta(hours=1)
+        ):
+            self._set_state(
+                "send_failed",
+                self.env._("DGII does not know TrackId %s.", self.track_id),
+            )
+            self._flag_review(
+                self.env._("DGII does not know TrackId %s.", self.track_id)
+            )
             return
         if verdict in ("not_found", "in_process"):
             self._plan_next_check(now)
@@ -416,12 +463,13 @@ class L10nDoEcfDocument(models.Model):
             {
                 "last_check_at": now,
                 "check_count": self.check_count + 1,
-                "next_check_at": now + timedelta(minutes=backoff_minutes(self.check_count + 1)),
+                "next_check_at": now
+                + timedelta(minutes=backoff_minutes(self.check_count + 1)),
             }
         )
         if self.sent_at and now - self.sent_at > timedelta(hours=STATUS_STOP_HOURS):
             self.sudo().next_check_at = False
-            self._flag_review(_("DGII gave no final answer within 72 hours."))
+            self._flag_review(self.env._("DGII gave no final answer within 72 hours."))
 
     def _after_final_state(self):
         self.ensure_one()
@@ -448,7 +496,11 @@ class L10nDoEcfDocument(models.Model):
         if buyer.get("RNCComprador") or buyer.get("IdentificadorExtranjero"):
             buyer = {
                 key: buyer.get(key)
-                for key in ("RNCComprador", "IdentificadorExtranjero", "RazonSocialComprador")
+                for key in (
+                    "RNCComprador",
+                    "IdentificadorExtranjero",
+                    "RazonSocialComprador",
+                )
             }
         else:
             buyer = None
@@ -472,12 +524,16 @@ class L10nDoEcfDocument(models.Model):
         self.ensure_one()
         url = self._fc_url("recepcionfc/api/recepcion/ecf")
         files = {
-            "xml": (self.filename, base64.b64decode(self.rfce_attachment_id.sudo().datas),
-                    "text/xml")
+            "xml": (
+                self.filename,
+                base64.b64decode(self.rfce_attachment_id.sudo().datas),
+                "text/xml",
+            )
         }
         try:
-            response = self._client()._call(self.company_id, "POST", url, files=files,
-                                            environment=self.environment)
+            response = self._client()._call(
+                self.company_id, "POST", url, files=files, environment=self.environment
+            )
         except DgiiError as error:
             self._log_exchange("rfce", url, error.status, error.body, error.message)
             self._handle_send_error(error, "rfce")
@@ -509,7 +565,9 @@ class L10nDoEcfDocument(models.Model):
         )
         if not verdict:
             self.sudo().failure_kind = "error"
-            self._set_state("send_failed", messages or extract_message(response.content))
+            self._set_state(
+                "send_failed", messages or extract_message(response.content)
+            )
             return False
         self._set_state(verdict, messages or None)
         self._after_final_state()
@@ -524,10 +582,13 @@ class L10nDoEcfDocument(models.Model):
             "Cod_Seguridad_eCF": self.security_code,
         }
         try:
-            response = self._client()._call(self.company_id, "GET", url, params=params,
-                                            environment=self.environment)
+            response = self._client()._call(
+                self.company_id, "GET", url, params=params, environment=self.environment
+            )
         except DgiiError as error:
-            self._log_exchange("rfce_query", url, error.status, error.body, error.message)
+            self._log_exchange(
+                "rfce_query", url, error.status, error.body, error.message
+            )
             self._schedule_resend()
             return False
         self._log_exchange("rfce_query", url, response.status_code, response.content)
@@ -562,7 +623,10 @@ class L10nDoEcfDocument(models.Model):
             return cached
         url = self._url("consultadirectorio/api/consultas/obtenerdirectorioporrnc")
         response = self._client()._call(
-            self.company_id, "GET", url, params={"RNC": self.buyer_rnc},
+            self.company_id,
+            "GET",
+            url,
+            params={"RNC": self.buyer_rnc},
             environment=self.environment,
         )
         self._log_exchange("directory", url, response.status_code, response.content)
@@ -571,13 +635,19 @@ class L10nDoEcfDocument(models.Model):
             try:
                 data = response.json()
             except ValueError as error:
-                raise DgiiError(_("The directory answer is not JSON.")) from error
+                raise DgiiError(
+                    self.env._("The directory answer is not JSON.")
+                ) from error
             if isinstance(data, list):
                 data = data[0] if data else None
-            entry = data if isinstance(data, dict) and data.get("urlRecepcion") else None
+            entry = (
+                data if isinstance(data, dict) and data.get("urlRecepcion") else None
+            )
         elif response.status_code != 404:
             raise DgiiError(
-                _("The directory query failed: %s", extract_message(response.content)),
+                self.env._(
+                    "The directory query failed: %s", extract_message(response.content)
+                ),
                 status=response.status_code,
             )
         values = {
@@ -618,16 +688,26 @@ class L10nDoEcfDocument(models.Model):
         files = {"xml": (self.filename, self._xml_bytes(), "text/xml")}
         auth = client._buyer_auth(entry.url_auth)
         if auth:
-            response = client._call(self.company_id, "POST", url, files=files,
-                                    environment=self.environment, auth=auth)
+            response = client._call(
+                self.company_id,
+                "POST",
+                url,
+                files=files,
+                environment=self.environment,
+                auth=auth,
+            )
         else:
-            response = client._http(self.company_id, self.environment, "POST", url,
-                                    files=files)
+            response = client._http(
+                self.company_id, self.environment, "POST", url, files=files
+            )
         self._log_exchange("delivery", url, response.status_code, response.content)
         if response.status_code != 200:
             raise DgiiError(
-                _("The buyer answered HTTP %(status)s: %(text)s",
-                  status=response.status_code, text=extract_message(response.content)),
+                self.env._(
+                    "The buyer answered HTTP %(status)s: %(text)s",
+                    status=response.status_code,
+                    text=extract_message(response.content),
+                ),
                 status=response.status_code,
             )
         self._attach(f"ARECF-{self.filename}", response.content, "arecf_attachment_id")
@@ -638,7 +718,9 @@ class L10nDoEcfDocument(models.Model):
         try:
             root, _cert = xmldsig.verify(data)
         except xmldsig.SignatureError as error:
-            self.sudo().write({"delivery_state": "delivery_error", "delivery_reason": str(error)})
+            self.sudo().write(
+                {"delivery_state": "delivery_error", "delivery_reason": str(error)}
+            )
             return
         detail = root.find("DetalleAcusedeRecibo")
         values = {}
@@ -649,13 +731,17 @@ class L10nDoEcfDocument(models.Model):
             "RNCComprador": self.buyer_rnc,
             "eNCF": self.encf,
         }
-        mismatched = [key for key, value in expected.items() if values.get(key) != value]
+        mismatched = [
+            key for key, value in expected.items() if values.get(key) != value
+        ]
         if root.tag != "ARECF" or mismatched:
             self.sudo().write(
                 {
                     "delivery_state": "delivery_error",
-                    "delivery_reason": _("The receipt does not match: %s", ", ".join(
-                        mismatched or ["ARECF"])),
+                    "delivery_reason": self.env._(
+                        "The receipt does not match: %s",
+                        ", ".join(mismatched or ["ARECF"]),
+                    ),
                 }
             )
             return
@@ -663,16 +749,18 @@ class L10nDoEcfDocument(models.Model):
             self.sudo().write({"delivery_state": "received", "delivery_reason": False})
         else:
             reasons = {
-                "1": _("specification error"),
-                "2": _("signature error"),
-                "3": _("duplicate submission"),
-                "4": _("buyer RNC does not match"),
+                "1": self.env._("specification error"),
+                "2": self.env._("signature error"),
+                "3": self.env._("duplicate submission"),
+                "4": self.env._("buyer RNC does not match"),
             }
             code = values.get("CodigoMotivoNoRecibido")
             self.sudo().write(
                 {
                     "delivery_state": "not_received",
-                    "delivery_reason": f"{code}: {reasons.get(code, '')}" if code else False,
+                    "delivery_reason": f"{code}: {reasons.get(code, '')}"
+                    if code
+                    else False,
                 }
             )
 
@@ -684,7 +772,9 @@ class L10nDoEcfDocument(models.Model):
         values = {"delivery_count": count, "delivery_reason": error.message}
         first = self.sent_at or now
         if now - first > timedelta(hours=DELIVERY_MAX_HOURS):
-            values.update({"delivery_state": "delivery_error", "delivery_next_at": False})
+            values.update(
+                {"delivery_state": "delivery_error", "delivery_next_at": False}
+            )
             self.sudo().write(values)
             self._flag_review(error.message)
             return
@@ -702,8 +792,11 @@ class L10nDoEcfDocument(models.Model):
         for company in companies.filtered(lambda c: not c.l10n_do_ecf_offline):
             self._cron_send_company(company, now)
         due = self.search(
-            [("state", "=", "sent"), ("next_check_at", "!=", False),
-             ("next_check_at", "<=", now)],
+            [
+                ("state", "=", "sent"),
+                ("next_check_at", "!=", False),
+                ("next_check_at", "<=", now),
+            ],
             order="next_check_at, id",
         )
         due.filtered(lambda d: not d.company_id.l10n_do_ecf_offline)._check_status()
@@ -744,7 +837,9 @@ class L10nDoEcfDocument(models.Model):
         )
         for document in stale:
             document._flag_review(
-                _("The e-CF %s was not sent to DGII within 72 hours.", document.encf)
+                self.env._(
+                    "The e-CF %s was not sent to DGII within 72 hours.", document.encf
+                )
             )
 
     # ------------------------------------------------------------------
@@ -756,20 +851,26 @@ class L10nDoEcfDocument(models.Model):
         self._attach(f"ACECF-{self.filename}", data, "acecf_attachment_id")
         if values.get("Estado") == "1":
             self.sudo().write({"approval_state": "approved", "approval_reason": False})
-            self.move_id._message_log(body=_("The buyer approved e-CF %s.", self.encf))
+            self.move_id._message_log(
+                body=self.env._("The buyer approved e-CF %s.", self.encf)
+            )
             return
         reason = values.get("DetalleMotivoRechazo") or ""
         self.sudo().write({"approval_state": "refused", "approval_reason": reason})
         move = self.move_id
         move._message_log(
-            body=_("The buyer refused e-CF %(encf)s: %(reason)s", encf=self.encf,
-                   reason=reason)
+            body=self.env._(
+                "The buyer refused e-CF %(encf)s: %(reason)s",
+                encf=self.encf,
+                reason=reason,
+            )
         )
         move.activity_schedule(
             "mail.mail_activity_data_todo",
-            summary=_("e-CF refused by the buyer"),
-            note=_(
-                "The buyer refused e-CF %(encf)s (%(reason)s). Consider issuing a credit "
+            summary=self.env._("e-CF refused by the buyer"),
+            note=self.env._(
+                "The buyer refused e-CF %(encf)s (%(reason)s). Consider issuing a "
+                "credit "
                 "note with modification code 1.",
                 encf=self.encf,
                 reason=reason,
@@ -792,8 +893,12 @@ class L10nDoEcfExchange(models.Model):
     _description = "e-CF exchange with DGII or a buyer"
     _order = "id desc"
 
-    document_id = fields.Many2one("l10n_do_ecf.document", index=True, ondelete="restrict")
-    annulment_id = fields.Many2one("l10n_do_ecf.annulment", index=True, ondelete="restrict")
+    document_id = fields.Many2one(
+        "l10n_do_ecf.document", index=True, ondelete="restrict"
+    )
+    annulment_id = fields.Many2one(
+        "l10n_do_ecf.annulment", index=True, ondelete="restrict"
+    )
     operation = fields.Char(readonly=True)
     url = fields.Char(readonly=True)
     status_code = fields.Integer(readonly=True)
@@ -803,4 +908,6 @@ class L10nDoEcfExchange(models.Model):
 
     @api.ondelete(at_uninstall=False)
     def _unlink_never(self):
-        raise UserError(_("e-CF exchanges are kept for ten years and cannot be deleted."))
+        raise UserError(
+            self.env._("e-CF exchanges are kept for ten years and cannot be deleted.")
+        )

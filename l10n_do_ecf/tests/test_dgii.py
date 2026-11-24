@@ -12,6 +12,7 @@ from .certificates import make_certificate
 from .common import EcfCommon
 
 START = "2026-06-15 12:00:00"
+RANGES = "TablaRangoSecuenciasAnuladaseNCF/Secuencias"
 
 
 @tagged("post_install_l10n", "post_install", "-at_install")
@@ -20,7 +21,9 @@ class TestDgiiFlows(EcfCommon):
     def setUpClass(cls):
         super().setUpClass()
         for code in ("31", "32", "33", "34", "41", "43", "44", "45", "46", "47"):
-            cls.create_range(code, 1, 100, None if code in ("32", "34") else "2026-12-31")
+            cls.create_range(
+                code, 1, 100, None if code in ("32", "34") else "2026-12-31"
+            )
 
     def run_cron(self):
         self.env["l10n_do_ecf.document"]._cron_process()
@@ -43,12 +46,18 @@ class TestDgiiFlows(EcfCommon):
             for call in self.fake.calls:
                 if call["operation"] not in ("seed", "validate"):
                     self.assertEqual(call["headers"]["Authorization"], "Bearer token-1")
-                self.assertTrue(call["url"].startswith("https://ecf.dgii.gov.do/testecf/"))
+                self.assertTrue(
+                    call["url"].startswith("https://ecf.dgii.gov.do/testecf/")
+                )
             frozen.tick(timedelta(minutes=56))
             self.make_invoice(send=True)
             self.assertEqual(self.fake.count("validate"), 2)
-            last_reception = [c for c in self.fake.calls if c["operation"] == "reception"][-1]
-            self.assertEqual(last_reception["headers"]["Authorization"], "Bearer token-2")
+            last_reception = [
+                c for c in self.fake.calls if c["operation"] == "reception"
+            ][-1]
+            self.assertEqual(
+                last_reception["headers"]["Authorization"], "Bearer token-2"
+            )
             # One 401: one renewal, one retry.
             self.fake.unauthorized["reception"] = 1
             move = self.make_invoice(send=True)
@@ -88,8 +97,12 @@ class TestDgiiFlows(EcfCommon):
         """R49-R51, R57, acceptance 9."""
         with freeze_time(START) as frozen:
             self.fake.reception.append({"trackId": "abc-123"})
-            self.fake.status.extend([{"codigo": 3, "estado": "En Proceso"},
-                                     {"codigo": 1, "estado": "Aceptado"}])
+            self.fake.status.extend(
+                [
+                    {"codigo": 3, "estado": "En Proceso"},
+                    {"codigo": 1, "estado": "Aceptado"},
+                ]
+            )
             move = self.make_invoice(send=True)
             document = move.l10n_do_ecf_document_id
             self.assertEqual(move.l10n_do_ecf_state, "sent")
@@ -109,8 +122,11 @@ class TestDgiiFlows(EcfCommon):
         """R50, acceptance 10."""
         with freeze_time(START):
             self.fake.status.append(
-                {"codigo": 4, "estado": "Aceptado Condicional",
-                 "mensajes": [{"codigo": 1, "valor": "Observación de prueba"}]}
+                {
+                    "codigo": 4,
+                    "estado": "Aceptado Condicional",
+                    "mensajes": [{"codigo": 1, "valor": "Observación de prueba"}],
+                }
             )
             move = self.make_invoice(send=True)
             self.assertEqual(move.l10n_do_ecf_state, "accepted_conditional")
@@ -128,8 +144,12 @@ class TestDgiiFlows(EcfCommon):
         """R53, acceptance 11: same e-NCF after correcting a rejected document."""
         with freeze_time(START):
             self.fake.status.append(
-                {"codigo": 2, "estado": "Rechazado", "secuenciaUtilizada": False,
-                 "mensajes": [{"codigo": 145, "valor": "Error de prueba"}]}
+                {
+                    "codigo": 2,
+                    "estado": "Rechazado",
+                    "secuenciaUtilizada": False,
+                    "mensajes": [{"codigo": 145, "valor": "Error de prueba"}],
+                }
             )
             move = self.make_invoice(send=True)
             self.assertEqual(move.l10n_do_ecf_state, "rejected")
@@ -165,12 +185,20 @@ class TestDgiiFlows(EcfCommon):
             self.fake.timeouts["reception"] = 1
             self.fake.trackids = (
                 200,
-                [{"trackId": "t-9", "estado": "En Proceso", "fechaRecepcion": "15/06/2026"}],
+                [
+                    {
+                        "trackId": "t-9",
+                        "estado": "En Proceso",
+                        "fechaRecepcion": "15/06/2026",
+                    }
+                ],
             )
             move = self.make_invoice(send=True)
             self.assertEqual(self.fake.count("reception"), 1)
             self.assertEqual(move.l10n_do_ecf_document_id.track_id, "t-9")
-            trackids_call = next(c for c in self.fake.calls if c["operation"] == "trackids")
+            trackids_call = next(
+                c for c in self.fake.calls if c["operation"] == "trackids"
+            )
             self.assertEqual(trackids_call["query"]["encf"], ["E310000000001"])
             self.assertEqual(trackids_call["query"]["rncemisor"], ["131000001"])
 
@@ -178,7 +206,10 @@ class TestDgiiFlows(EcfCommon):
         """R52, acceptance 12: an explicit "not found" allows one re-send."""
         with freeze_time(START) as frozen:
             self.fake.timeouts["reception"] = 1
-            self.fake.trackids = (400, {"codigo": 0, "estado": "TrackId no encontrado."})
+            self.fake.trackids = (
+                400,
+                {"codigo": 0, "estado": "TrackId no encontrado."},
+            )
             move = self.make_invoice(send=True)
             self.assertEqual(move.l10n_do_ecf_state, "to_send")
             self.run_cron()
@@ -222,7 +253,9 @@ class TestDgiiFlows(EcfCommon):
         with freeze_time(START):
             move = self.make_invoice(
                 partner=self.partner_b,
-                lines=[{"price_unit": 211864.40, "quantity": 1, "tax_ids": self.tax_18}],
+                lines=[
+                    {"price_unit": 211864.40, "quantity": 1, "tax_ids": self.tax_18}
+                ],
                 send=True,
             )
             self.assertEqual(move.amount_total, 249999.99)
@@ -240,7 +273,9 @@ class TestDgiiFlows(EcfCommon):
                 tree.findtext("Encabezado/CodigoSeguridadeCF"), document.security_code
             )
             self.assertIsNone(tree.find("Encabezado/Comprador"))
-            self.assertEqual(tree.findtext("Encabezado/Totales/MontoTotal"), "249999.99")
+            self.assertEqual(
+                tree.findtext("Encabezado/Totales/MontoTotal"), "249999.99"
+            )
             self.assertEqual(xmltools.validate(tree, "RFCE"), [])
             self.assertSignatureValid(rfce)
             self.assertEqual(document.delivery_state, "not_applicable")
@@ -250,13 +285,17 @@ class TestDgiiFlows(EcfCommon):
         with freeze_time(START):
             move = self.make_invoice(
                 type_code="32",
-                lines=[{"price_unit": 250000.0, "quantity": 1, "tax_ids": self.tax_exempt}],
+                lines=[
+                    {"price_unit": 250000.0, "quantity": 1, "tax_ids": self.tax_exempt}
+                ],
                 send=True,
             )
             self.assertEqual(self.fake.count("reception"), 1)
             self.assertEqual(self.fake.count("rfce"), 0)
             tree = self.xml_tree(move)
-            self.assertEqual(tree.findtext("Encabezado/Comprador/RNCComprador"), "131000002")
+            self.assertEqual(
+                tree.findtext("Encabezado/Comprador/RNCComprador"), "131000002"
+            )
             self.assertFalse(move.l10n_do_ecf_document_id.is_rfce)
 
     def test_r9_32_at_threshold_needs_buyer(self):
@@ -264,7 +303,9 @@ class TestDgiiFlows(EcfCommon):
         with freeze_time(START), self.assertRaisesRegex(UserError, "foreign tax ID"):
             self.make_invoice(
                 partner=self.partner_b,
-                lines=[{"price_unit": 250000.0, "quantity": 1, "tax_ids": self.tax_exempt}],
+                lines=[
+                    {"price_unit": 250000.0, "quantity": 1, "tax_ids": self.tax_exempt}
+                ],
             )
 
     def test_r61_rfce_timeout_queries_before_resend(self):
@@ -293,9 +334,13 @@ class TestDgiiFlows(EcfCommon):
         self.fake.buyer_key, self.fake.buyer_certificate = key, cert
         self.fake.directory[rnc] = (
             200,
-            {"nombre": "Comprador Ficticio", "rnc": rnc,
-             "urlRecepcion": "https://buyer.example/test",
-             "urlAceptacion": "https://buyer.example/test", "urlOpcional": ""},
+            {
+                "nombre": "Comprador Ficticio",
+                "rnc": rnc,
+                "urlRecepcion": "https://buyer.example/test",
+                "urlAceptacion": "https://buyer.example/test",
+                "urlOpcional": "",
+            },
         )
 
     def test_r63_r65_delivery(self):
@@ -305,10 +350,16 @@ class TestDgiiFlows(EcfCommon):
             move = self.make_invoice(send=True)
             self.assertEqual(move.l10n_do_ecf_state, "accepted")
             self.assertEqual(move.l10n_do_ecf_delivery_state, "received")
-            buyer_call = next(c for c in self.fake.calls if c["operation"] == "buyer_reception")
-            self.assertEqual(buyer_call["url"], "https://buyer.example/test/fe/recepcion/api/ecf")
+            buyer_call = next(
+                c for c in self.fake.calls if c["operation"] == "buyer_reception"
+            )
+            self.assertEqual(
+                buyer_call["url"], "https://buyer.example/test/fe/recepcion/api/ecf"
+            )
             self.assertEqual(self.fake.buyer_received[0][1], self.fake.received[0][1])
-            self.assertEqual(self.fake.buyer_received[0][0], "131000001E310000000001.xml")
+            self.assertEqual(
+                self.fake.buyer_received[0][0], "131000001E310000000001.xml"
+            )
             self.assertTrue(move.l10n_do_ecf_document_id.arecf_attachment_id)
             self.make_invoice(send=True)
             self.assertEqual(self.fake.count("directory"), 1, "R63: 24-hour cache")
@@ -342,8 +393,11 @@ class TestDgiiFlows(EcfCommon):
         """R67: types 41, 43, 47 are never delivered."""
         with freeze_time(START):
             bill = self.make_invoice(
-                move_type="in_invoice", journal=self.purchase_journal, type_code="43",
-                lines=[{"price_unit": 300, "tax_ids": self.tax_0_purchase}], send=True,
+                move_type="in_invoice",
+                journal=self.purchase_journal,
+                type_code="43",
+                lines=[{"price_unit": 300, "tax_ids": self.tax_0_purchase}],
+                send=True,
             )
             self.assertEqual(bill.l10n_do_ecf_state, "accepted")
             self.assertEqual(bill.l10n_do_ecf_delivery_state, "not_applicable")
@@ -357,8 +411,15 @@ class TestDgiiFlows(EcfCommon):
         return self.env["l10n_do_ecf.annulment"].create(
             {
                 "line_ids": [
-                    (0, 0, {"document_type_id": self.doc_types[type_code].id,
-                            "first_number": first, "last_number": last})
+                    (
+                        0,
+                        0,
+                        {
+                            "document_type_id": self.doc_types[type_code].id,
+                            "first_number": first,
+                            "last_number": last,
+                        },
+                    )
                 ]
             }
         )
@@ -384,10 +445,8 @@ class TestDgiiFlows(EcfCommon):
                 lines[0],
                 {
                     "TipoeCF": "31",
-                    "TablaRangoSecuenciasAnuladaseNCF/Secuencias/SecuenciaeNCFDesde":
-                        "E310000000010",
-                    "TablaRangoSecuenciasAnuladaseNCF/Secuencias/SecuenciaeNCFHasta":
-                        "E310000000020",
+                    f"{RANGES}/SecuenciaeNCFDesde": "E310000000010",
+                    f"{RANGES}/SecuenciaeNCFHasta": "E310000000020",
                     "CantidadeNCFAnulados": "11",
                 },
             )
@@ -422,7 +481,9 @@ class TestDgiiFlows(EcfCommon):
             voids = self.env["l10n_do_ecf.range.void"].search(
                 [("annulment_id", "=", annulment.id)]
             )
-            self.assertEqual([(v.first_number, v.last_number) for v in voids], [(10, 11)])
+            self.assertEqual(
+                [(v.first_number, v.last_number) for v in voids], [(10, 11)]
+            )
 
     def test_r73_failure_changes_nothing(self):
         """R73: on failure nothing is voided and DGII's message is kept."""
@@ -458,7 +519,9 @@ class TestDgiiFlows(EcfCommon):
             self._switch("ecf")
             self.assertEqual(self.company.l10n_do_ecf_environment, "ecf")
             log = self.company.l10n_do_ecf_environment_log_ids
-            self.assertEqual((log.old_environment, log.new_environment), ("testecf", "ecf"))
+            self.assertEqual(
+                (log.old_environment, log.new_environment), ("testecf", "ecf")
+            )
             with self.assertRaisesRegex(UserError, "Production"):
                 self.make_invoice()
             self.create_range("31", 1, 100, "2026-12-31", environment="ecf")
@@ -527,13 +590,19 @@ class TestDgiiFlows(EcfCommon):
         with freeze_time("2026-10-02 12:00:00"):
             self._list_buyer()
             plain = self.company_data["default_journal_sale"].copy(
-                {"name": "Contingencia", "code": "CNT", "l10n_latam_use_documents": False}
+                {
+                    "name": "Contingencia",
+                    "code": "CNT",
+                    "l10n_latam_use_documents": False,
+                }
             )
             move = self.make_invoice(date="2026-10-01", journal=plain)
             self.assertFalse(move.l10n_do_ecf_document_ids)
             move.write(
-                {"l10n_do_ecf_contingency_ncf": "B0100000123",
-                 "l10n_do_ecf_contingency_date": "2026-10-01"}
+                {
+                    "l10n_do_ecf_contingency_ncf": "B0100000123",
+                    "l10n_do_ecf_contingency_date": "2026-10-01",
+                }
             )
             move.action_l10n_do_ecf_replace_contingency()
             document = move.l10n_do_ecf_document_ids
@@ -564,8 +633,9 @@ class TestDgiiFlows(EcfCommon):
             short.name = "Certificado corto"
             self.company.l10n_do_ecf_certificate_id = short
             self.assertIn("expires", self.company.l10n_do_ecf_certificate_warning)
-        with freeze_time(START), self.assertRaisesRegex(
-            UserError, r"Certificado corto.*2026-06-14"
+        with (
+            freeze_time(START),
+            self.assertRaisesRegex(UserError, r"Certificado corto.*2026-06-14"),
         ):
             self.make_invoice()
 
@@ -575,7 +645,9 @@ class TestDgiiFlows(EcfCommon):
 
         with freeze_time(START):
             self.assertEqual(self.company.l10n_do_ecf_certificate_serial, "00100000001")
-            self.assertIn("Prueba Ficticia", self.company.l10n_do_ecf_certificate_subject)
+            self.assertIn(
+                "Prueba Ficticia", self.company.l10n_do_ecf_certificate_subject
+            )
             self.assertTrue(self.company.l10n_do_ecf_certificate_expiry)
             no_sn = self._create_certificate(with_serial=False)
             with self.assertRaisesRegex(ValidationError, "serialNumber"):
@@ -586,15 +658,20 @@ class TestDgiiFlows(EcfCommon):
         from odoo.exceptions import ValidationError
 
         self.company.l10n_do_ecf_enabled = False
-        self.company.with_context(no_vat_validation=True).write({"vat": False, "street": False})
+        self.company.with_context(no_vat_validation=True).write(
+            {"vat": False, "street": False}
+        )
         with self.assertRaisesRegex(ValidationError, "RNC.*street"):
             self.company.l10n_do_ecf_enabled = True
 
     def test_r100_access(self):
         """R100, acceptance 26."""
         clerk = new_test_user(
-            self.env, login="clerk", groups="account.group_account_invoice",
-            company_id=self.company.id, company_ids=[(6, 0, self.company.ids)],
+            self.env,
+            login="clerk",
+            groups="account.group_account_invoice",
+            company_id=self.company.id,
+            company_ids=[(6, 0, self.company.ids)],
         )
         number_range = self.env["l10n_do_ecf.range"].search([("ecf_type", "=", "31")])
         with self.assertRaises(AccessError):
@@ -614,4 +691,6 @@ class TestDgiiFlows(EcfCommon):
             documents = self.env["l10n_do_ecf.document"].with_user(clerk).search([])
             self.assertIn(move.l10n_do_ecf_document_id, documents)
             with self.assertRaises(AccessError):
-                move.l10n_do_ecf_document_id.with_user(clerk).write({"state": "rejected"})
+                move.l10n_do_ecf_document_id.with_user(clerk).write(
+                    {"state": "rejected"}
+                )

@@ -10,7 +10,7 @@ from datetime import datetime, timedelta
 import requests
 from requests.adapters import HTTPAdapter
 
-from odoo import _, api, fields, models
+from odoo import api, fields, models
 
 from ..const import INBOUND_PATH_SEED, INBOUND_PATH_VALIDATE
 from ..tools import xmldsig, xmltools
@@ -130,10 +130,12 @@ class L10nDoEcfClient(models.AbstractModel):
         return session
 
     @api.model
-    def _http(self, company, environment, method, url, token=None, files=None, params=None):
+    def _http(
+        self, company, environment, method, url, token=None, files=None, params=None
+    ):
         """Send one request; raise DgiiError for transport problems and HTTP 5xx."""
         if not url.lower().startswith("https://"):
-            raise DgiiError(_("Only HTTPS URLs are allowed: %s", url))
+            raise DgiiError(self.env._("Only HTTPS URLs are allowed: %s", url))
         headers = {"Accept": "application/json"}
         if token:
             headers["Authorization"] = f"Bearer {token}"
@@ -149,25 +151,41 @@ class L10nDoEcfClient(models.AbstractModel):
                 allow_redirects=False,
             )
         except requests.exceptions.ConnectTimeout as error:
-            raise DgiiError(_("DGII cannot be reached: %s", url), "unreachable") from error
+            raise DgiiError(
+                self.env._("DGII cannot be reached: %s", url), "unreachable"
+            ) from error
         except requests.exceptions.Timeout as error:
-            raise DgiiError(_("No answer from %s before the timeout.", url), "timeout") from error
+            raise DgiiError(
+                self.env._("No answer from %s before the timeout.", url), "timeout"
+            ) from error
         except requests.exceptions.ConnectionError as error:
             text = str(error)
             unreachable = any(
                 marker in text
-                for marker in ("NewConnectionError", "Failed to establish", "Name or service")
+                for marker in (
+                    "NewConnectionError",
+                    "Failed to establish",
+                    "Name or service",
+                )
             )
             if unreachable:
-                raise DgiiError(_("DGII cannot be reached: %s", url), "unreachable") from error
+                raise DgiiError(
+                    self.env._("DGII cannot be reached: %s", url), "unreachable"
+                ) from error
             raise DgiiError(
-                _("The connection to %s dropped before an answer.", url), "timeout"
+                self.env._("The connection to %s dropped before an answer.", url),
+                "timeout",
             ) from error
         except requests.exceptions.RequestException as error:
-            raise DgiiError(_("The call to %s failed: %s", url, error), "unreachable") from error
+            raise DgiiError(
+                self.env._(
+                    "The call to %(url)s failed: %(error)s", url=url, error=error
+                ),
+                "unreachable",
+            ) from error
         if response.status_code >= 500:
             raise DgiiError(
-                _(
+                self.env._(
                     "The service at %(url)s answered HTTP %(status)s: %(text)s",
                     url=url,
                     status=response.status_code,
@@ -192,10 +210,12 @@ class L10nDoEcfClient(models.AbstractModel):
         response = self._http(company, environment, method, url, token, files, params)
         if response.status_code == 401:
             token = self._get_token(company, environment, auth=auth, force=True)
-            response = self._http(company, environment, method, url, token, files, params)
+            response = self._http(
+                company, environment, method, url, token, files, params
+            )
             if response.status_code == 401:
                 raise DgiiError(
-                    _("The service refused the authentication twice: %s", url),
+                    self.env._("The service refused the authentication twice: %s", url),
                     "auth",
                     401,
                     response.content,
@@ -215,7 +235,8 @@ class L10nDoEcfClient(models.AbstractModel):
                 "autenticacion/api/autenticacion/semilla", environment=environment
             ),
             company._l10n_do_ecf_dgii_url(
-                "autenticacion/api/autenticacion/validarsemilla", environment=environment
+                "autenticacion/api/autenticacion/validarsemilla",
+                environment=environment,
             ),
         )
 
@@ -255,7 +276,10 @@ class L10nDoEcfClient(models.AbstractModel):
         response = self._http(company, environment, "GET", seed_url)
         if response.status_code != 200:
             raise DgiiError(
-                _("The seed could not be obtained: %s", extract_message(response.content)),
+                self.env._(
+                    "The seed could not be obtained: %s",
+                    extract_message(response.content),
+                ),
                 "auth",
                 response.status_code,
                 response.content,
@@ -263,13 +287,15 @@ class L10nDoEcfClient(models.AbstractModel):
         try:
             seed = xmltools.parse(response.content)
         except Exception as error:
-            raise DgiiError(_("The seed is not valid XML."), "error") from error
+            raise DgiiError(
+                self.env._("The seed is not valid XML."), "error"
+            ) from error
         signed, _value = self._sign_xml(company, seed)
         files = {"xml": ("semilla.xml", signed, "text/xml")}
         response = self._http(company, environment, "POST", validate_url, files=files)
         if response.status_code == 400:
             raise DgiiError(
-                _(
+                self.env._(
                     "DGII refused the signed seed: %s\nCheck in DGII's Oficina Virtual "
                     "that the certificate holder is delegated for this RNC.",
                     extract_message(response.content),
@@ -284,7 +310,9 @@ class L10nDoEcfClient(models.AbstractModel):
             data = {}
         if response.status_code != 200 or not data.get("token"):
             raise DgiiError(
-                _("No token was issued: %s", extract_message(response.content)),
+                self.env._(
+                    "No token was issued: %s", extract_message(response.content)
+                ),
                 "auth",
                 response.status_code,
                 response.content,

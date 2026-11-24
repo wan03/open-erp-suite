@@ -6,7 +6,7 @@ from urllib.parse import urlsplit
 from cryptography import x509
 from cryptography.x509.oid import NameOID
 
-from odoo import _, api, fields, models
+from odoo import api, fields, models
 from odoo.exceptions import UserError, ValidationError
 from odoo.tools import file_open
 
@@ -115,9 +115,11 @@ class ResCompany(models.Model):
         for company in self:
             cert = company._l10n_do_ecf_x509()
             certificate = company.l10n_do_ecf_certificate_id
-            company.l10n_do_ecf_certificate_subject = cert and cert.subject.rfc4514_string()
-            company.l10n_do_ecf_certificate_serial = cert and company._l10n_do_ecf_subject_sn(
-                cert
+            company.l10n_do_ecf_certificate_subject = (
+                cert and cert.subject.rfc4514_string()
+            )
+            company.l10n_do_ecf_certificate_serial = (
+                cert and company._l10n_do_ecf_subject_sn(cert)
             )
             company.l10n_do_ecf_certificate_expiry = certificate.date_end
             company.l10n_do_ecf_certificate_warning = (
@@ -129,16 +131,20 @@ class ResCompany(models.Model):
         for company in self:
             base = company._l10n_do_ecf_public_url()
             lines = [
-                _("Authentication (seed): %s", base + INBOUND_PATH_SEED),
-                _("Authentication (validation): %s", base + INBOUND_PATH_VALIDATE),
-                _("Commercial approval: %s", base + INBOUND_PATH_APPROVAL),
+                self.env._("Authentication (seed): %s", base + INBOUND_PATH_SEED),
+                self.env._(
+                    "Authentication (validation): %s", base + INBOUND_PATH_VALIDATE
+                ),
+                self.env._("Commercial approval: %s", base + INBOUND_PATH_APPROVAL),
             ]
             if "l10n_do_ecf_receiver" in self.env.registry._init_modules:
-                lines.append(_("Reception: %s", base + INBOUND_PATH_RECEPTION))
+                lines.append(self.env._("Reception: %s", base + INBOUND_PATH_RECEPTION))
             company.l10n_do_ecf_service_urls = "\n".join(lines)
             parts = urlsplit(base)
             company.l10n_do_ecf_service_url_warning = (
-                _("DGII requires HTTPS on the standard port (443) for these services.")
+                self.env._(
+                    "DGII requires HTTPS on the standard port (443) for these services."
+                )
                 if parts.scheme != "https" or parts.port not in (None, 443)
                 else False
             )
@@ -182,11 +188,15 @@ class ResCompany(models.Model):
         return f"{host}/{environment}/{path.lstrip('/')}"
 
     def _l10n_do_ecf_fc_url(self, path, environment=None):
-        return self._l10n_do_ecf_dgii_url(path, host=DGII_FC_HOST, environment=environment)
+        return self._l10n_do_ecf_dgii_url(
+            path, host=DGII_FC_HOST, environment=environment
+        )
 
     def _l10n_do_ecf_x509(self):
         self.ensure_one()
-        pem = self.l10n_do_ecf_certificate_id.with_context(bin_size=False).pem_certificate
+        pem = self.l10n_do_ecf_certificate_id.with_context(
+            bin_size=False
+        ).pem_certificate
         if not pem:
             return None
         try:
@@ -204,11 +214,11 @@ class ResCompany(models.Model):
         self.ensure_one()
         certificate = self.l10n_do_ecf_certificate_id
         if not certificate:
-            return [_("No signing certificate is selected.")]
+            return [self.env._("No signing certificate is selected.")]
         cert = self._l10n_do_ecf_x509()
         if not cert or certificate.loading_error:
             return [
-                _(
+                self.env._(
                     "The certificate %(name)s cannot be loaded.",
                     name=certificate.display_name,
                 )
@@ -216,22 +226,28 @@ class ResCompany(models.Model):
         problems = []
         if not certificate.private_key_id:
             problems.append(
-                _("The certificate %(name)s has no private key.", name=certificate.display_name)
+                self.env._(
+                    "The certificate %(name)s has no private key.",
+                    name=certificate.display_name,
+                )
             )
         if not self._l10n_do_ecf_subject_sn(cert):
             problems.append(
-                _(
+                self.env._(
                     "The certificate %(name)s has no serialNumber attribute in its "
-                    "subject (DGII requires the holder's RNC, cédula or passport there).",
+                    "subject (DGII requires the holder's RNC, cédula or passport "
+                    "there).",
                     name=certificate.display_name,
                 )
             )
         now = at or fields.Datetime.now()
-        if not certificate.date_start or not certificate.date_end or not (
-            certificate.date_start <= now <= certificate.date_end
+        if (
+            not certificate.date_start
+            or not certificate.date_end
+            or not (certificate.date_start <= now <= certificate.date_end)
         ):
             problems.append(
-                _(
+                self.env._(
                     "The certificate %(name)s is not valid now: it is valid from "
                     "%(start)s to %(end)s.",
                     name=certificate.display_name,
@@ -249,9 +265,13 @@ class ResCompany(models.Model):
             return False
         now = fields.Datetime.now()
         if certificate.date_end < now:
-            return _("The signing certificate expired on %s.", certificate.date_end)
+            return self.env._(
+                "The signing certificate expired on %s.", certificate.date_end
+            )
         if certificate.date_end < now + timedelta(days=CERTIFICATE_WARNING_DAYS):
-            return _("The signing certificate expires on %s.", certificate.date_end)
+            return self.env._(
+                "The signing certificate expires on %s.", certificate.date_end
+            )
         return False
 
     def _l10n_do_ecf_check_certificate(self):
@@ -270,16 +290,20 @@ class ResCompany(models.Model):
         missing = []
         rnc = self._l10n_do_ecf_rnc()
         if len(rnc) not in (9, 11):
-            missing.append(_("the company's RNC (9 digits) or cédula (11 digits)"))
+            missing.append(
+                self.env._("the company's RNC (9 digits) or cédula (11 digits)")
+            )
         if not self.l10n_do_ecf_environment:
-            missing.append(_("a DGII environment"))
+            missing.append(self.env._("a DGII environment"))
         problems = self._l10n_do_ecf_certificate_problems()
         if problems:
-            missing.append(_("a valid signing certificate (%s)", " ".join(problems)))
+            missing.append(
+                self.env._("a valid signing certificate (%s)", " ".join(problems))
+            )
         if not self.name:
-            missing.append(_("the legal name"))
+            missing.append(self.env._("the legal name"))
         if not self.street:
-            missing.append(_("the street address"))
+            missing.append(self.env._("the street address"))
         return missing
 
     @api.constrains(
@@ -294,12 +318,17 @@ class ResCompany(models.Model):
         for company in self.filtered("l10n_do_ecf_enabled"):
             if company.country_code != "DO":
                 raise ValidationError(
-                    _("e-CF issuing is only available for Dominican companies.")
+                    self.env._(
+                        "e-CF issuing is only available for Dominican companies."
+                    )
                 )
             missing = company._l10n_do_ecf_missing_requirements()
             if missing:
                 raise ValidationError(
-                    _("e-CF issuing cannot be switched on. Missing: %s", "; ".join(missing))
+                    self.env._(
+                        "e-CF issuing cannot be switched on. Missing: %s",
+                        "; ".join(missing),
+                    )
                 )
 
     @api.constrains("l10n_do_ecf_municipality_code")
@@ -308,7 +337,7 @@ class ResCompany(models.Model):
         for company in self.filtered("l10n_do_ecf_municipality_code"):
             if company.l10n_do_ecf_municipality_code not in codes:
                 raise ValidationError(
-                    _(
+                    self.env._(
                         "%s is not a code of DGII's territorial table.",
                         company.l10n_do_ecf_municipality_code,
                     )
@@ -321,11 +350,15 @@ class ResCompany(models.Model):
             for company in self:
                 if (
                     company.l10n_do_ecf_environment
-                    and company.l10n_do_ecf_environment != vals["l10n_do_ecf_environment"]
+                    and company.l10n_do_ecf_environment
+                    != vals["l10n_do_ecf_environment"]
                     and company._l10n_do_ecf_has_documents()
                 ):
                     raise UserError(
-                        _("Use the 'Change environment' button to change the DGII environment.")
+                        self.env._(
+                            "Use the 'Change environment' button to change the DGII "
+                            "environment."
+                        )
                     )
         res = super().write(vals)
         if vals.get("l10n_do_ecf_enabled"):
@@ -409,7 +442,7 @@ class ResCompany(models.Model):
         self.ensure_one()
         return {
             "type": "ir.actions.act_window",
-            "name": _("Change DGII environment"),
+            "name": self.env._("Change DGII environment"),
             "res_model": "l10n_do_ecf.environment.wizard",
             "view_mode": "form",
             "target": "new",

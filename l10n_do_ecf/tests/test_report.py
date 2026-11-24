@@ -1,9 +1,8 @@
 import base64
 from datetime import date
 
-from lxml import html as lxml_html
-
 from freezegun import freeze_time
+from lxml import html as lxml_html
 
 from odoo.tests import tagged
 
@@ -18,14 +17,23 @@ class TestPrintedRepresentation(EcfCommon):
     def setUpClass(cls):
         super().setUpClass()
         for code in ("31", "32", "34", "43"):
-            cls.create_range(code, 1, 100, None if code in ("32", "34") else "2026-12-31")
+            cls.create_range(
+                code, 1, 100, None if code in ("32", "34") else "2026-12-31"
+            )
 
     def test_r84_qr_urls(self):
         """R84, acceptance 14: parameter order, encoding and the RFCE variant."""
         Move = self.env["account.move"]
         url = Move._l10n_do_ecf_qr_url_from_values(
-            "testecf", "131000001", "131000002", "E310000000001", date(2026, 10, 10),
-            "1280.00", "10-10-2026 09:00:00", "a+B/c=", False,
+            "testecf",
+            "131000001",
+            "131000002",
+            "E310000000001",
+            date(2026, 10, 10),
+            "1280.00",
+            "10-10-2026 09:00:00",
+            "a+B/c=",
+            False,
         )
         self.assertEqual(
             url,
@@ -35,8 +43,15 @@ class TestPrintedRepresentation(EcfCommon):
             "&CodigoSeguridad=a%2BB%2Fc%3D",
         )
         url = Move._l10n_do_ecf_qr_url_from_values(
-            "ecf", "131000001", False, "E320000000064", date(2026, 10, 10),
-            "6225.09", "10-10-2026 09:00:00", "uabnyh", True,
+            "ecf",
+            "131000001",
+            False,
+            "E320000000064",
+            date(2026, 10, 10),
+            "6225.09",
+            "10-10-2026 09:00:00",
+            "uabnyh",
+            True,
         )
         self.assertEqual(
             url,
@@ -44,8 +59,15 @@ class TestPrintedRepresentation(EcfCommon):
             "&ENCF=E320000000064&MontoTotal=6225.09&CodigoSeguridad=uabnyh",
         )
         url = Move._l10n_do_ecf_qr_url_from_values(
-            "testecf", "131000001", "131000002", "E430000000001", date(2026, 10, 10),
-            "10.00", "10-10-2026 09:00:00", "abcdef", False,
+            "testecf",
+            "131000001",
+            "131000002",
+            "E430000000001",
+            date(2026, 10, 10),
+            "10.00",
+            "10-10-2026 09:00:00",
+            "abcdef",
+            False,
         )
         self.assertNotIn("RncComprador", url)
 
@@ -86,7 +108,7 @@ class TestPrintedRepresentation(EcfCommon):
         expected_url = move._l10n_do_ecf_qr_url(document)
         self.assertIn(f"CodigoSeguridad={document.security_code[:1]}", expected_url)
         # The image is the QR code of exactly this URL (same encoder settings).
-        self.assertEqual(base64.b64decode(source[len(prefix):]), qr_png(expected_url))
+        self.assertEqual(base64.b64decode(source[len(prefix) :]), qr_png(expected_url))
         self.assertNotIn("Contingencia", html)
 
     def test_r80_type_32_has_no_expiry(self):

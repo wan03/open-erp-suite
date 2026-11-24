@@ -1,4 +1,4 @@
-from odoo import _, models
+from odoo import models
 from odoo.exceptions import UserError
 
 from ..const import ECF_TYPES, ENCF_RE
@@ -19,7 +19,7 @@ class L10nLatamDocumentType(models.Model):
         number = document_number.strip().upper()
         if not ENCF_RE.match(number) or number[1:3] != self.code:
             raise UserError(
-                _(
+                self.env._(
                     "%(number)s is not a valid e-NCF of type %(type)s.",
                     number=document_number,
                     type=self.code,

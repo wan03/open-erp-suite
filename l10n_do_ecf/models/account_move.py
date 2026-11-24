@@ -5,7 +5,7 @@ from urllib.parse import quote
 
 from lxml import etree
 
-from odoo import _, api, fields, models
+from odoo import api, fields, models
 from odoo.exceptions import UserError
 from odoo.tools import float_compare
 
@@ -41,7 +41,13 @@ POSITION_TYPES = {
     "position_nonformal": "41",
     "position_exterior": "47",
 }
-UNDRAFTABLE_STATES = ("to_send", "sent", "send_failed", "accepted", "accepted_conditional")
+UNDRAFTABLE_STATES = (
+    "to_send",
+    "sent",
+    "send_failed",
+    "accepted",
+    "accepted_conditional",
+)
 
 
 class AccountMove(models.Model):
@@ -154,8 +160,12 @@ class AccountMove(models.Model):
         INCOME_TYPES, string="Income type (DGII)", default="01"
     )
     # R99: a pre-electronic NCF issued during a declared contingency.
-    l10n_do_ecf_contingency_ncf = fields.Char(string="Contingency NCF (series B)", copy=False)
-    l10n_do_ecf_contingency_date = fields.Date(string="Contingency NCF date", copy=False)
+    l10n_do_ecf_contingency_ncf = fields.Char(
+        string="Contingency NCF (series B)", copy=False
+    )
+    l10n_do_ecf_contingency_date = fields.Date(
+        string="Contingency NCF date", copy=False
+    )
 
     # ------------------------------------------------------------------
     # Computes
@@ -164,7 +174,9 @@ class AccountMove(models.Model):
     @api.depends("l10n_do_ecf_document_ids")
     def _compute_l10n_do_ecf_document_id(self):
         for move in self:
-            move.l10n_do_ecf_document_id = move.l10n_do_ecf_document_ids.sorted("id")[-1:]
+            move.l10n_do_ecf_document_id = move.l10n_do_ecf_document_ids.sorted("id")[
+                -1:
+            ]
 
     @api.depends("l10n_do_ecf_document_ids.state")
     def _compute_l10n_do_ecf_state(self):
@@ -276,7 +288,9 @@ class AccountMove(models.Model):
         if category == "foreign":
             goods = any(
                 line.product_id.type != "service"
-                for line in self.invoice_line_ids.filtered(lambda l: l.display_type == "product")
+                for line in self.invoice_line_ids.filtered(
+                    lambda line: line.display_type == "product"
+                )
             )
             return "46" if goods else "32"
         return CATEGORY_DEFAULT_TYPE.get(category, "32")
@@ -285,15 +299,18 @@ class AccountMove(models.Model):
     def _compute_l10n_latam_document_type(self):
         # EXTENDS l10n_latam_invoice_document (R7)
         ecf_moves = self.filtered(
-            lambda m: m._l10n_do_ecf_applies() and m.state == "draft" and not m.posted_before
+            lambda m: m._l10n_do_ecf_applies()
+            and m.state == "draft"
+            and not m.posted_before
         )
-        super(AccountMove, self - ecf_moves)._compute_l10n_latam_document_type()
+        res = super(AccountMove, self - ecf_moves)._compute_l10n_latam_document_type()
         for move in ecf_moves:
             available = move.l10n_latam_available_document_type_ids._origin
             code = move._l10n_do_ecf_default_type()
             move.l10n_latam_document_type_id = available.filtered(
                 lambda d, code=code: d.code == code
             )[:1]
+        return res
 
     def _is_manual_document_number(self):
         # EXTENDS l10n_latam_invoice_document: e-NCF come from the ranges (R15).
@@ -306,7 +323,7 @@ class AccountMove(models.Model):
         ecf_moves = self.filtered(lambda m: m._l10n_do_ecf_is_required())
         for move in ecf_moves:
             move.name = move.l10n_do_ecf_encf or "/"
-        super(AccountMove, self - ecf_moves)._compute_name()
+        return super(AccountMove, self - ecf_moves)._compute_name()
 
     # ------------------------------------------------------------------
     # Checks before posting (R8-R12)
@@ -341,22 +358,28 @@ class AccountMove(models.Model):
         reference = self._l10n_do_ecf_reference()
         if type_code in ("33", "34"):
             if not reference["ncf"] or not MODIFIED_NCF_RE.match(reference["ncf"]):
-                errors.append(_("the e-NCF or NCF of the modified document"))
+                errors.append(self.env._("the e-NCF or NCF of the modified document"))
             if not reference["date"]:
-                errors.append(_("the date of the modified document"))
+                errors.append(self.env._("the date of the modified document"))
             if reference["code"] not in NOTE_MODIFICATION_CODES:
-                errors.append(_("a modification code 1, 2 or 3"))
+                errors.append(self.env._("a modification code 1, 2 or 3"))
         if errors:
             raise UserError(
-                _("The note %(name)s needs %(missing)s.", name=self.display_name,
-                  missing=", ".join(errors))
+                self.env._(
+                    "The note %(name)s needs %(missing)s.",
+                    name=self.display_name,
+                    missing=", ".join(errors),
+                )
             )
-        if type_code == "34" and reference["code"] == "2" and not self.currency_id.is_zero(
-            self.amount_total
+        if (
+            type_code == "34"
+            and reference["code"] == "2"
+            and not self.currency_id.is_zero(self.amount_total)
         ):
             raise UserError(
-                _(
-                    "A credit note that only corrects text (code 2) carries no amounts: "
+                self.env._(
+                    "A credit note that only corrects text (code 2) carries no "
+                    "amounts: "
                     "set its line prices to zero."
                 )
             )
@@ -381,8 +404,9 @@ class AccountMove(models.Model):
         )
         if float_compare(credited, reference["total"] or 0.0, precision_digits=2) > 0:
             raise UserError(
-                _(
-                    "The credit notes on %(origin)s would total %(credited).2f, more than "
+                self.env._(
+                    "The credit notes on %(origin)s would total %(credited).2f, more "
+                    "than "
                     "the credited document (%(total).2f).",
                     origin=origin.display_name,
                     credited=credited,
@@ -394,23 +418,29 @@ class AccountMove(models.Model):
         for move in self:
             if move.move_type == "in_refund" and move._l10n_do_ecf_applies():
                 raise UserError(
-                    _("Credit notes on e-CF types 41, 43 and 47 are not supported.")
+                    self.env._(
+                        "Credit notes on e-CF types 41, 43 and 47 are not supported."
+                    )
                 )
             if not move._l10n_do_ecf_is_required():
                 continue
             type_code = move.l10n_do_ecf_type_code
             if type_code not in move._l10n_do_ecf_allowed_types():
                 raise UserError(
-                    _(
+                    self.env._(
                         "The e-CF type %(type)s cannot be used on %(move)s.",
                         type=type_code,
                         move=move.display_name,
                     )
                 )
-            if move.move_type == "out_invoice" and type_code == "33" and not (
-                move.debit_origin_id or move.l10n_do_ecf_modified_ncf
+            if (
+                move.move_type == "out_invoice"
+                and type_code == "33"
+                and not (move.debit_origin_id or move.l10n_do_ecf_modified_ncf)
             ):
-                raise UserError(_("A debit note (type 33) needs the document it modifies."))
+                raise UserError(
+                    self.env._("A debit note (type 33) needs the document it modifies.")
+                )
             move._l10n_do_ecf_check_reference(type_code)
             move.company_id.sudo()._l10n_do_ecf_check_certificate()
 
@@ -469,14 +499,18 @@ class AccountMove(models.Model):
                 company, type_code, environment, self.invoice_date
             )
         if not ENCF_RE.match(encf) or encf[1:3] != type_code:
-            raise UserError(_("%s is not a valid e-NCF for this document.", encf))
+            raise UserError(
+                self.env._("%s is not a valid e-NCF for this document.", encf)
+            )
         values = {"l10n_do_ecf_encf": encf, "l10n_do_ecf_environment": environment}
         if self.l10n_do_ecf_type_code == type_code:
             values["name"] = encf
         self.write(values)
-        reference = reference if reference is not None else self._l10n_do_ecf_reference()
+        reference = (
+            reference if reference is not None else self._l10n_do_ecf_reference()
+        )
         if reference.get("ncf") and reference["ncf"] == encf:
-            raise UserError(_("A document cannot reference itself."))
+            raise UserError(self.env._("A document cannot reference itself."))
         builder = EcfBuilder(
             self,
             type_code,
@@ -489,8 +523,14 @@ class AccountMove(models.Model):
         self._l10n_do_ecf_validate(root, type_code)
         signed, signature_value, signed_at = self._l10n_do_ecf_sign(root)
         document = self._l10n_do_ecf_create_document(
-            type_code, encf, number_range, signed, signature_value, signed_at,
-            builder, replacement,
+            type_code,
+            encf,
+            number_range,
+            signed,
+            signature_value,
+            signed_at,
+            builder,
+            replacement,
         )
         if builder.type == "32" and builder.total < RFCE_THRESHOLD:
             document._l10n_do_ecf_build_rfce(signed)
@@ -504,7 +544,9 @@ class AccountMove(models.Model):
         errors = xmltools.validate(candidate, key)
         if errors:
             raise UserError(
-                _("The e-CF does not match DGII's schema:\n%s", "\n".join(errors[:20]))
+                self.env._(
+                    "The e-CF does not match DGII's schema:\n%s", "\n".join(errors[:20])
+                )
             )
 
     def _l10n_do_ecf_sign(self, root):
@@ -527,39 +569,56 @@ class AccountMove(models.Model):
         return signed, signature_value, moment
 
     def _l10n_do_ecf_create_document(
-        self, type_code, encf, number_range, signed, signature_value, signed_at, builder,
+        self,
+        type_code,
+        encf,
+        number_range,
+        signed,
+        signature_value,
+        signed_at,
+        builder,
         replacement,
     ):
         company = self.company_id
         _partner, rnc, _foreign = builder._buyer_identity()
-        document = self.env["l10n_do_ecf.document"].sudo().create(
-            {
-                "move_id": self.id,
-                "company_id": company.id,
-                "environment": company.l10n_do_ecf_environment,
-                "document_type_id": self.env["l10n_latam.document.type"].search(
-                    [("country_id.code", "=", "DO"), ("code", "=", type_code)], limit=1
-                ).id,
-                "ecf_type": type_code,
-                "encf": encf,
-                "range_id": number_range.id,
-                "state": "to_send",
-                "filename": f"{company._l10n_do_ecf_rnc()}{encf}.xml",
-                "signed_at": signed_at["utc"],
-                "signed_at_local": signed_at["local"],
-                "security_code": xmldsig.security_code(signature_value),
-                "total_text": xmltools.fmt_amount(builder.total),
-                "buyer_rnc": rnc if type_code not in ("43", "47") else False,
-                "issue_date": self.invoice_date,
-                "is_contingency": company.l10n_do_ecf_offline,
-                "is_replacement": replacement,
-                "is_rfce": type_code == "32" and builder.total < RFCE_THRESHOLD,
-            }
+        document = (
+            self.env["l10n_do_ecf.document"]
+            .sudo()
+            .create(
+                {
+                    "move_id": self.id,
+                    "company_id": company.id,
+                    "environment": company.l10n_do_ecf_environment,
+                    "document_type_id": self.env["l10n_latam.document.type"]
+                    .search(
+                        [("country_id.code", "=", "DO"), ("code", "=", type_code)],
+                        limit=1,
+                    )
+                    .id,
+                    "ecf_type": type_code,
+                    "encf": encf,
+                    "range_id": number_range.id,
+                    "state": "to_send",
+                    "filename": f"{company._l10n_do_ecf_rnc()}{encf}.xml",
+                    "signed_at": signed_at["utc"],
+                    "signed_at_local": signed_at["local"],
+                    "security_code": xmldsig.security_code(signature_value),
+                    "total_text": xmltools.fmt_amount(builder.total),
+                    "buyer_rnc": rnc if type_code not in ("43", "47") else False,
+                    "issue_date": self.invoice_date,
+                    "is_contingency": company.l10n_do_ecf_offline,
+                    "is_replacement": replacement,
+                    "is_rfce": type_code == "32" and builder.total < RFCE_THRESHOLD,
+                }
+            )
         )
         document._attach(document.filename, signed, "xml_attachment_id")
         self._message_log(
-            body=_("e-CF %(encf)s signed (security code %(code)s).", encf=encf,
-                   code=document.security_code)
+            body=self.env._(
+                "e-CF %(encf)s signed (security code %(code)s).",
+                encf=encf,
+                code=document.security_code,
+            )
         )
         return document
 
@@ -573,14 +632,15 @@ class AccountMove(models.Model):
             for move in self:
                 if move.l10n_do_ecf_state in UNDRAFTABLE_STATES:
                     raise UserError(
-                        _(
-                            "%(move)s is %(state)s with DGII and cannot be reset to draft. "
-                            "Issue a credit note, or void an unsent number through ANECF.",
+                        self.env._(
+                            "%(move)s is %(state)s with DGII and cannot be reset "
+                            "to draft. Issue a credit note, or void an unsent "
+                            "number through ANECF.",
                             move=move.display_name,
                             state=dict(
-                                self._fields["l10n_do_ecf_state"]._description_selection(
-                                    self.env
-                                )
+                                self._fields[
+                                    "l10n_do_ecf_state"
+                                ]._description_selection(self.env)
                             )[move.l10n_do_ecf_state],
                         )
                     )
@@ -590,7 +650,7 @@ class AccountMove(models.Model):
     def _unlink_except_ecf(self):
         """R76: a move with e-CF documents is kept."""
         if any(move.l10n_do_ecf_document_ids for move in self):
-            raise UserError(_("A move with e-CF documents cannot be deleted."))
+            raise UserError(self.env._("A move with e-CF documents cannot be deleted."))
 
     # ------------------------------------------------------------------
     # Actions
@@ -602,7 +662,7 @@ class AccountMove(models.Model):
             lambda d: d.state in ("to_send", "send_failed")
         )
         if any(d.company_id.l10n_do_ecf_offline for d in documents):
-            raise UserError(_("The company is in DGII offline mode."))
+            raise UserError(self.env._("The company is in DGII offline mode."))
         documents.sudo().write({"next_check_at": False, "needs_review": False})
         for document in documents:
             if document.state == "send_failed" and document.failure_kind != "timeout":
@@ -610,14 +670,18 @@ class AccountMove(models.Model):
         documents._send(interactive=True)
 
     def action_l10n_do_ecf_check_status(self):
-        self.l10n_do_ecf_document_ids.filtered(lambda d: d.state == "sent")._check_status()
+        self.l10n_do_ecf_document_ids.filtered(
+            lambda d: d.state == "sent"
+        )._check_status()
 
     def action_l10n_do_ecf_void(self):
         """R72: void the e-NCF of a signed move that was never transmitted."""
         self.ensure_one()
         document = self.l10n_do_ecf_document_id
         if document.state != "to_send" or document.sent_at or document.track_id:
-            raise UserError(_("Only an e-CF that was never sent can be voided."))
+            raise UserError(
+                self.env._("Only an e-CF that was never sent can be voided.")
+            )
         number = int(document.encf[3:])
         annulment = self.env["l10n_do_ecf.annulment"].create(
             {
@@ -645,16 +709,20 @@ class AccountMove(models.Model):
         self.ensure_one()
         ncf = (self.l10n_do_ecf_contingency_ncf or "").strip().upper()
         if self.state != "posted" or not self.company_id._l10n_do_ecf_is_active():
-            raise UserError(_("Only posted moves of an e-CF company can be replaced."))
+            raise UserError(
+                self.env._("Only posted moves of an e-CF company can be replaced.")
+            )
         if not MODIFIED_NCF_RE.match(ncf) or not ncf.startswith("B"):
-            raise UserError(_("Enter the series-B NCF (11 characters) that is replaced."))
+            raise UserError(
+                self.env._("Enter the series-B NCF (11 characters) that is replaced.")
+            )
         if not self.l10n_do_ecf_contingency_date:
-            raise UserError(_("Enter the date of the replaced NCF."))
+            raise UserError(self.env._("Enter the date of the replaced NCF."))
         if self.l10n_do_ecf_document_ids.filtered(lambda d: d.state != "rejected"):
-            raise UserError(_("This move already has an e-CF."))
+            raise UserError(self.env._("This move already has an e-CF."))
         type_code = B_SERIES_TYPES.get(ncf[1:3])
         if type_code not in ECF_TYPES or type_code in ("33", "34"):
-            raise UserError(_("%s has no matching e-CF type.", ncf))
+            raise UserError(self.env._("%s has no matching e-CF type.", ncf))
         self.company_id.sudo()._l10n_do_ecf_check_certificate()
         reference = {
             "ncf": ncf,
@@ -691,7 +759,8 @@ class AccountMove(models.Model):
             "signed_at": document.signed_at_local,
             "qr_url": self._l10n_do_ecf_qr_url(document),
             "test_mark": document.environment != "ecf",
-            "contingency": document.is_contingency and document.state not in FINAL_STATES,
+            "contingency": document.is_contingency
+            and document.state not in FINAL_STATES,
             "contingency_legend": CONTINGENCY_LEGEND,
             "modified_ncf": False,
             "modification": False,
@@ -704,8 +773,18 @@ class AccountMove(models.Model):
         return values
 
     @api.model
-    def _l10n_do_ecf_qr_url_from_values(self, environment, rnc, buyer_rnc, encf, issue_date,
-                                         total_text, signed_at_local, security_code, rfce):
+    def _l10n_do_ecf_qr_url_from_values(
+        self,
+        environment,
+        rnc,
+        buyer_rnc,
+        encf,
+        issue_date,
+        total_text,
+        signed_at_local,
+        security_code,
+        rfce,
+    ):
         """R84: the verification URL encoded in the QR code."""
 
         def encode(value):
@@ -727,7 +806,9 @@ class AccountMove(models.Model):
             "FechaFirma={}".format((signed_at_local or "").replace(" ", "%20")),
             f"CodigoSeguridad={code}",
         ]
-        return f"https://ecf.dgii.gov.do/{environment}/ConsultaTimbre?" + "&".join(parts)
+        return f"https://ecf.dgii.gov.do/{environment}/ConsultaTimbre?" + "&".join(
+            parts
+        )
 
     def _l10n_do_ecf_qr_url(self, document):
         return self._l10n_do_ecf_qr_url_from_values(
@@ -762,4 +843,8 @@ class AccountMove(models.Model):
     def _l10n_do_ecf_signed_xml(self):
         self.ensure_one()
         document = self.l10n_do_ecf_document_id
-        return base64.b64decode(document.xml_attachment_id.sudo().datas) if document else b""
+        return (
+            base64.b64decode(document.xml_attachment_id.sudo().datas)
+            if document
+            else b""
+        )

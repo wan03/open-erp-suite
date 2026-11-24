@@ -7,7 +7,9 @@ class ResConfigSettings(models.TransientModel):
     l10n_do_ecf_enabled = fields.Boolean(
         related="company_id.l10n_do_ecf_enabled", readonly=False
     )
-    l10n_do_ecf_environment = fields.Selection(related="company_id.l10n_do_ecf_environment")
+    l10n_do_ecf_environment = fields.Selection(
+        related="company_id.l10n_do_ecf_environment"
+    )
     l10n_do_ecf_certificate_id = fields.Many2one(
         related="company_id.l10n_do_ecf_certificate_id", readonly=False
     )
@@ -17,7 +19,9 @@ class ResConfigSettings(models.TransientModel):
     l10n_do_ecf_trade_name = fields.Char(
         related="company_id.l10n_do_ecf_trade_name", readonly=False
     )
-    l10n_do_ecf_branch = fields.Char(related="company_id.l10n_do_ecf_branch", readonly=False)
+    l10n_do_ecf_branch = fields.Char(
+        related="company_id.l10n_do_ecf_branch", readonly=False
+    )
     l10n_do_ecf_municipality_code = fields.Char(
         related="company_id.l10n_do_ecf_municipality_code", readonly=False
     )
@@ -51,7 +55,9 @@ class ResConfigSettings(models.TransientModel):
     l10n_do_ecf_certificate_warning = fields.Char(
         related="company_id.l10n_do_ecf_certificate_warning"
     )
-    l10n_do_ecf_service_urls = fields.Text(related="company_id.l10n_do_ecf_service_urls")
+    l10n_do_ecf_service_urls = fields.Text(
+        related="company_id.l10n_do_ecf_service_urls"
+    )
     l10n_do_ecf_service_url_warning = fields.Char(
         related="company_id.l10n_do_ecf_service_url_warning"
     )

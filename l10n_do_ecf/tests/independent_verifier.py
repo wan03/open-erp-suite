@@ -27,7 +27,9 @@ def verify_enveloped(data):
     if digest != signed_info.findtext(f"{DS}Reference/{DS}DigestValue"):
         return False
     cert = x509.load_der_x509_certificate(
-        base64.b64decode(signature.findtext(f"{DS}KeyInfo/{DS}X509Data/{DS}X509Certificate"))
+        base64.b64decode(
+            signature.findtext(f"{DS}KeyInfo/{DS}X509Data/{DS}X509Certificate")
+        )
     )
     try:
         cert.public_key().verify(
@@ -44,7 +46,9 @@ def verify_enveloped(data):
 def sign_with_key(root, key, certificate):
     """Sign a document as a third party would (fake buyers in the tests)."""
     ns = "http://www.w3.org/2000/09/xmldsig#"
-    digest = base64.b64encode(hashlib.sha256(etree.tostring(root, method="c14n")).digest())
+    digest = base64.b64encode(
+        hashlib.sha256(etree.tostring(root, method="c14n")).digest()
+    )
     signature = etree.SubElement(root, f"{{{ns}}}Signature", nsmap={None: ns})
     signed_info = etree.SubElement(signature, f"{{{ns}}}SignedInfo")
     etree.SubElement(

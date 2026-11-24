@@ -30,7 +30,9 @@ class TestInboundServices(EcfCommon, HttpCase):
         self.assertEqual(self.move.l10n_do_ecf_state, "accepted")
         self.document = self.move.l10n_do_ecf_document_id
 
-    def _acecf(self, total="1280.00", estado="2", reason="Precio incorrecto", broken=False):
+    def _acecf(
+        self, total="1280.00", estado="2", reason="Precio incorrecto", broken=False
+    ):
         root = etree.Element("ACECF")
         detail = etree.SubElement(root, "DetalleAprobacionComercial")
         values = [
@@ -55,7 +57,8 @@ class TestInboundServices(EcfCommon, HttpCase):
     def _post(self, data, path=APPROVAL, token=None):
         headers = {"Authorization": f"Bearer {token}"} if token else None
         return self.url_open(
-            path, files={"xml": ("131000002E310000000001.xml", data, "text/xml")},
+            path,
+            files={"xml": ("131000002E310000000001.xml", data, "text/xml")},
             headers=headers,
         )
 

@@ -114,7 +114,8 @@ class FakeDgii:
         )
         if self.refuse_connections:
             raise requests.exceptions.ConnectionError(
-                "HTTPSConnectionPool: Max retries exceeded (Caused by NewConnectionError: "
+                "HTTPSConnectionPool: Max retries exceeded (Caused by "
+                "NewConnectionError: "
                 "Failed to establish a new connection: [Errno 111] Connection refused)"
             )
         if self.timeouts[operation]:
@@ -181,7 +182,9 @@ class FakeDgii:
         root = etree.fromstring(data)
         value = root.findtext("valor")
         if value not in self.seeds or not verify_enveloped(data):
-            return make_response(request, 400, "El certificado no es valido", "text/plain")
+            return make_response(
+                request, 400, "El certificado no es valido", "text/plain"
+            )
         self.token_counter += 1
         token = f"token-{self.token_counter}"
         now = fields.Datetime.now()
@@ -208,8 +211,10 @@ class FakeDgii:
         self.received.append((filename, data))
         if self.reception:
             answer = self.reception.popleft()
-            return make_response(request, *answer) if isinstance(answer, tuple) else (
-                make_response(request, 200, answer)
+            return (
+                make_response(request, *answer)
+                if isinstance(answer, tuple)
+                else (make_response(request, 200, answer))
             )
         self.track_counter += 1
         return make_response(request, 200, {"trackId": f"track-{self.track_counter}"})

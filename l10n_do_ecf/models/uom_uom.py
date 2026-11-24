@@ -1,4 +1,4 @@
-from odoo import _, api, fields, models
+from odoo import api, fields, models
 from odoo.exceptions import ValidationError
 
 
@@ -14,4 +14,4 @@ class UomUom(models.Model):
     def _check_l10n_do_ecf_unit_code(self):
         for uom in self:
             if uom.l10n_do_ecf_unit_code and not 1 <= uom.l10n_do_ecf_unit_code <= 62:
-                raise ValidationError(_("DGII unit codes go from 1 to 62."))
+                raise ValidationError(self.env._("DGII unit codes go from 1 to 62."))

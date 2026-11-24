@@ -1,4 +1,5 @@
 from odoo import models
+
 from odoo.addons.account.models.chart_template import template
 
 # R77: presets for l10n_do taxes whose meaning is clear from the template.

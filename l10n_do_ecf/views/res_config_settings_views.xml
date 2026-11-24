@@ -88,7 +88,10 @@
                         >
                             <field name="l10n_do_ecf_certificate_warning" />
                         </div>
-                        <div class="content-group" invisible="not l10n_do_ecf_certificate_id">
+                        <div
+                            class="content-group"
+                            invisible="not l10n_do_ecf_certificate_id"
+                        >
                             <div class="row">
                                 <label
                                     for="l10n_do_ecf_certificate_subject"

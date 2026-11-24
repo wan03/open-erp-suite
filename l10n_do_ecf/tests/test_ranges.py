@@ -1,11 +1,10 @@
 import hashlib
 import threading
-
-from psycopg2 import errors
 from datetime import date
 
 from freezegun import freeze_time
 from lxml import etree
+from psycopg2 import errors
 
 from odoo import api, fields
 from odoo.exceptions import UserError, ValidationError
@@ -108,7 +107,9 @@ class TestRanges(EcfCommon):
             self.assertEqual(by_type[code].expiry_date, date(2028, 12, 31))
             self.assertEqual(by_type[code].environment, "testecf")
         # Running it again creates nothing new.
-        self.assertFalse(self.company.l10n_do_ecf_action_create_precertification_ranges())
+        self.assertFalse(
+            self.company.l10n_do_ecf_action_create_precertification_ranges()
+        )
 
     def test_r6_document_types(self):
         """R6: the ten e-CF types are LATAM document types of the Dominican Republic."""
@@ -143,7 +144,9 @@ class TestXsdCopies(TransactionCase):
         for digest, name in lines:
             path = file_path(f"l10n_do_ecf/data/xsd/dgii/{name}")
             with open(path, "rb") as original:
-                self.assertEqual(hashlib.sha256(original.read()).hexdigest(), digest, name)
+                self.assertEqual(
+                    hashlib.sha256(original.read()).hexdigest(), digest, name
+                )
         for key in xmltools.XSD_FILES:
             xmltools.get_schema(key)
 
@@ -161,17 +164,21 @@ class TestNumberingConcurrency(TransactionCase):
         with db_connect(dbname).cursor() as cr:
             cr.transaction = Transaction(registry)
             env = api.Environment(cr, api.SUPERUSER_ID, {})
-            range_id = env["l10n_do_ecf.range"].create(
-                {
-                    "company_id": company_id,
-                    "environment": "certecf",
-                    "document_type_id": doc_type_id,
-                    "first_number": 1,
-                    "last_number": 100,
-                    "expiry_date": "2099-12-31",
-                }
-            ).id
-            cr.commit()
+            range_id = (
+                env["l10n_do_ecf.range"]
+                .create(
+                    {
+                        "company_id": company_id,
+                        "environment": "certecf",
+                        "document_type_id": doc_type_id,
+                        "first_number": 1,
+                        "last_number": 100,
+                        "expiry_date": "2099-12-31",
+                    }
+                )
+                .id
+            )
+            # Leaving the block commits, so that the other connections see the range.
         results = {}
         retries = []
         first_has_lock = threading.Event()
@@ -206,8 +213,8 @@ class TestNumberingConcurrency(TransactionCase):
                 if hold:
                     first_has_lock.set()
                     threading.Event().wait(0.5)
-                cr.commit()
-                results[name] = encf
+                # Leaving the block commits this connection's transaction.
+            results[name] = encf
 
         threads = [
             threading.Thread(target=take, args=("first", True)),
@@ -224,4 +231,3 @@ class TestNumberingConcurrency(TransactionCase):
         finally:
             with db_connect(dbname).cursor() as cr:
                 cr.execute("DELETE FROM l10n_do_ecf_range WHERE id = %s", [range_id])
-                cr.commit()

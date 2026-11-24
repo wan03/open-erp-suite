@@ -87,7 +87,9 @@ ADDITIONAL_TAX_CODES = [
     ("003", "003 - ISC on insurance services"),
     ("004", "004 - ISC on telecommunications services"),
     ("005", "005 - First vehicle registration"),
-] + [(f"{code:03d}", f"{code:03d} - ISC on alcohol or tobacco") for code in range(6, 40)]
+] + [
+    (f"{code:03d}", f"{code:03d} - ISC on alcohol or tobacco") for code in range(6, 40)
+]
 
 WITHHOLDING_KINDS = [
     ("itbis", "ITBIS withheld"),

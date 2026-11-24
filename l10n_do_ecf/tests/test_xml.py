@@ -8,6 +8,9 @@ from ..tools import xmltools
 from .common import EcfCommon
 
 DS = "{http://www.w3.org/2000/09/xmldsig#}"
+SUB_DISCOUNT = "DetallesItems/Item/TablaSubDescuento/SubDescuento"
+LINE_TAXES = "DetallesItems/Item/TablaImpuestoAdicional/ImpuestoAdicional"
+HEADER_TAXES = "Encabezado/Totales/ImpuestosAdicionales/ImpuestoAdicional"
 
 
 @tagged("post_install_l10n", "post_install", "-at_install")
@@ -17,7 +20,9 @@ class TestEcfXml(EcfCommon):
     def setUpClass(cls):
         super().setUpClass()
         for code in ("31", "32", "33", "34", "41", "43", "44", "45", "46", "47"):
-            cls.create_range(code, 1, 1000, None if code in ("32", "34") else "2026-12-31")
+            cls.create_range(
+                code, 1, 1000, None if code in ("32", "34") else "2026-12-31"
+            )
 
     def _simple_31(self):
         return self.make_invoice(
@@ -71,11 +76,14 @@ class TestEcfXml(EcfCommon):
             },
         )
         items = tree.findall("DetallesItems/Item")
-        self.assertEqual([i.findtext("IndicadorFacturacion") for i in items], ["1", "4"])
+        self.assertEqual(
+            [i.findtext("IndicadorFacturacion") for i in items], ["1", "4"]
+        )
         self.assertEqual([i.findtext("NumeroLinea") for i in items], ["1", "2"])
         self.assertEqual(items[0].findtext("UnidadMedida"), "43")
         self.assertEqual(
-            [child.tag for child in tree][:3], ["Encabezado", "DetallesItems", "FechaHoraFirma"]
+            [child.tag for child in tree][:3],
+            ["Encabezado", "DetallesItems", "FechaHoraFirma"],
         )
         self.assertRegex(
             tree.findtext("FechaHoraFirma"), r"^\d{2}-\d{2}-\d{4} \d{2}:\d{2}:\d{2}$"
@@ -115,7 +123,13 @@ class TestEcfXml(EcfCommon):
         long_product = self.env["product.product"].create({"name": "P" * 60 + "Q" * 40})
         move = self.make_invoice(
             partner=partner,
-            lines=[{"product_id": long_product.id, "price_unit": 10, "tax_ids": self.tax_18}],
+            lines=[
+                {
+                    "product_id": long_product.id,
+                    "price_unit": 10,
+                    "tax_ids": self.tax_18,
+                }
+            ],
         )
         data = self.signed_xml(move)
         self.assertIn("Ferretería &quot;El Martillo&quot; &amp; Hijos".encode(), data)
@@ -124,7 +138,9 @@ class TestEcfXml(EcfCommon):
             tree.findtext("Encabezado/Comprador/RazonSocialComprador"),
             'Ferretería "El Martillo" & Hijos',
         )
-        self.assertEqual(tree.findtext("DetallesItems/Item/NombreItem"), "P" * 60 + "Q" * 20)
+        self.assertEqual(
+            tree.findtext("DetallesItems/Item/NombreItem"), "P" * 60 + "Q" * 20
+        )
         for text in (t for t in tree.itertext()):
             self.assertNotIn("\n", text)
 
@@ -135,7 +151,10 @@ class TestEcfXml(EcfCommon):
         tree = self.xml_tree(self._simple_31())
         self.assertXmlValues(
             tree,
-            {"Encabezado/Emisor/TablaTelefonoEmisor": None, "Encabezado/Emisor/CorreoEmisor": None},
+            {
+                "Encabezado/Emisor/TablaTelefonoEmisor": None,
+                "Encabezado/Emisor/CorreoEmisor": None,
+            },
         )
 
     # ------------------------------------------------------------------
@@ -159,7 +178,9 @@ class TestEcfXml(EcfCommon):
             "http://www.w3.org/TR/2001/REC-xml-c14n-20010315",
         )
         self.assertEqual(
-            tree.find(f"{DS}Signature/{DS}SignedInfo/{DS}SignatureMethod").get("Algorithm"),
+            tree.find(f"{DS}Signature/{DS}SignedInfo/{DS}SignatureMethod").get(
+                "Algorithm"
+            ),
             "http://www.w3.org/2001/04/xmldsig-more#rsa-sha256",
         )
         reference = tree.find(f"{DS}Signature/{DS}SignedInfo/{DS}Reference")
@@ -196,7 +217,8 @@ class TestEcfXml(EcfCommon):
             b'<?xml version="1.0" encoding="utf-8"?>\n<SemillaModel '
             b'xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" '
             b'xmlns:xsd="http://www.w3.org/2001/XMLSchema">\n  <valor>abc</valor>\n'
-            b"  <!-- comment -->\n  <fecha>2026-06-15T08:00:00-04:00</fecha>\n</SemillaModel>"
+            b"  <!-- comment -->\n  <fecha>2026-06-15T08:00:00-04:00</fecha>\n"
+            b"</SemillaModel>"
         )
         signed, _value = self.env["l10n_do_ecf.client"]._sign_xml(
             self.company, xmltools.parse(seed)
@@ -220,25 +242,42 @@ class TestEcfXml(EcfCommon):
         draft_b.l10n_latam_document_type_id = self.doc_types["31"]
         with self.assertRaisesRegex(UserError, "RNC or cédula"):
             draft_b.with_context(l10n_do_ecf_no_send=True).action_post()
-        gov = self.env["account.chart.template"].with_company(self.company).ref("position_gov")
+        gov = (
+            self.env["account.chart.template"]
+            .with_company(self.company)
+            .ref("position_gov")
+        )
         draft_gov = self.make_invoice(post=False, fiscal_position_id=gov.id)
         self.assertEqual(draft_gov.l10n_latam_document_type_id.code, "45")
         foreign = self.env["res.partner"].create(
-            {"name": "Foreign Buyer Inc", "vat": "US123456",
-             "country_id": self.env.ref("base.us").id}
+            {
+                "name": "Foreign Buyer Inc",
+                "vat": "US123456",
+                "country_id": self.env.ref("base.us").id,
+            }
         )
         self.assertEqual(foreign.l10n_do_ecf_fiscal_category, "foreign")
-        self.assertEqual(self.make_invoice(partner=foreign, post=False)
-                         .l10n_latam_document_type_id.code, "46")
+        self.assertEqual(
+            self.make_invoice(
+                partner=foreign, post=False
+            ).l10n_latam_document_type_id.code,
+            "46",
+        )
 
     def test_r8_allowed_types(self):
         """R8: a type outside the move kind's row is refused."""
         refund = self.make_invoice(move_type="out_refund", post=False)
         self.assertEqual(refund.l10n_latam_document_type_id.code, "34")
-        self.assertNotIn(self.doc_types["31"], refund.l10n_latam_available_document_type_ids)
+        self.assertNotIn(
+            self.doc_types["31"], refund.l10n_latam_available_document_type_ids
+        )
         invoice = self.make_invoice(post=False)
-        self.assertNotIn(self.doc_types["41"], invoice.l10n_latam_available_document_type_ids)
-        self.assertNotIn(self.doc_types["34"], invoice.l10n_latam_available_document_type_ids)
+        self.assertNotIn(
+            self.doc_types["41"], invoice.l10n_latam_available_document_type_ids
+        )
+        self.assertNotIn(
+            self.doc_types["34"], invoice.l10n_latam_available_document_type_ids
+        )
         bill_refund = self.make_invoice(
             move_type="in_refund", journal=self.purchase_journal, post=False
         )
@@ -259,21 +298,30 @@ class TestEcfXml(EcfCommon):
         """R30: a line with two ITBIS taxes is refused."""
         other = self.tax_18.copy({"name": "ITBIS 18 bis"})
         with self.assertRaisesRegex(UserError, "two ITBIS"):
-            self.make_invoice(lines=[{"price_unit": 10, "tax_ids": self.tax_18 | other}])
+            self.make_invoice(
+                lines=[{"price_unit": 10, "tax_ids": self.tax_18 | other}]
+            )
 
     def test_r29_discount(self):
         """R29: a line discount gives DescuentoMonto and one % SubDescuento."""
         move = self.make_invoice(
-            lines=[{"price_unit": 200.0, "quantity": 2, "discount": 10, "tax_ids": self.tax_18}]
+            lines=[
+                {
+                    "price_unit": 200.0,
+                    "quantity": 2,
+                    "discount": 10,
+                    "tax_ids": self.tax_18,
+                }
+            ]
         )
         tree = self.xml_tree(move)
         self.assertXmlValues(
             tree,
             {
                 "DetallesItems/Item/DescuentoMonto": "40.00",
-                "DetallesItems/Item/TablaSubDescuento/SubDescuento/TipoSubDescuento": "%",
-                "DetallesItems/Item/TablaSubDescuento/SubDescuento/SubDescuentoPorcentaje": "10",
-                "DetallesItems/Item/TablaSubDescuento/SubDescuento/MontoSubDescuento": "40.00",
+                f"{SUB_DISCOUNT}/TipoSubDescuento": "%",
+                f"{SUB_DISCOUNT}/SubDescuentoPorcentaje": "10",
+                f"{SUB_DISCOUNT}/MontoSubDescuento": "40.00",
                 "DetallesItems/Item/MontoItem": "360.00",
             },
         )
@@ -281,8 +329,12 @@ class TestEcfXml(EcfCommon):
 
     def test_r33_price_included(self):
         """R33: tax-included prices are written without ITBIS."""
-        included = self.tax_18.copy({"name": "ITBIS 18 incl", "price_include_override": "tax_included"})
-        move = self.make_invoice(lines=[{"price_unit": 118.0, "quantity": 2, "tax_ids": included}])
+        included = self.tax_18.copy(
+            {"name": "ITBIS 18 incl", "price_include_override": "tax_included"}
+        )
+        move = self.make_invoice(
+            lines=[{"price_unit": 118.0, "quantity": 2, "tax_ids": included}]
+        )
         tree = self.xml_tree(move)
         self.assertXmlValues(
             tree,
@@ -315,7 +367,9 @@ class TestEcfXml(EcfCommon):
         wizard = (
             self.env["account.move.reversal"]
             .with_context(active_model="account.move", active_ids=move.ids)
-            .create({"date": date, "reason": "Devolución", "journal_id": move.journal_id.id})
+            .create(
+                {"date": date, "reason": "Devolución", "journal_id": move.journal_id.id}
+            )
         )
         action = wizard.refund_moves()
         return self.env["account.move"].browse(action["res_id"])
@@ -428,7 +482,8 @@ class TestEcfXml(EcfCommon):
         """R34, acceptance 24: amounts in DOP plus OtraMoneda."""
         usd = self.setup_other_currency("USD", rates=[("2026-01-01", 1 / 60.5)])
         move = self.make_invoice(
-            currency=usd, lines=[{"price_unit": 100.0, "quantity": 1, "tax_ids": self.tax_18}]
+            currency=usd,
+            lines=[{"price_unit": 100.0, "quantity": 1, "tax_ids": self.tax_18}],
         )
         tree = self.xml_tree(move)
         self.assertXmlValues(
@@ -457,8 +512,11 @@ class TestEcfXml(EcfCommon):
     def test_r30_type_46_needs_itbis_0(self):
         """R30, acceptance 27: type 46 with an 18 % line is refused."""
         foreign = self.env["res.partner"].create(
-            {"name": "Foreign Buyer Inc", "vat": "US123456",
-             "country_id": self.env.ref("base.us").id}
+            {
+                "name": "Foreign Buyer Inc",
+                "vat": "US123456",
+                "country_id": self.env.ref("base.us").id,
+            }
         )
         with self.assertRaisesRegex(UserError, "billing indicator 3"):
             self.make_invoice(partner=foreign, type_code="46")
@@ -466,7 +524,8 @@ class TestEcfXml(EcfCommon):
             {"name": "ITBIS 0%", "amount": 0.0, "l10n_do_ecf_billing_indicator": "3"}
         )
         move = self.make_invoice(
-            partner=foreign, type_code="46",
+            partner=foreign,
+            type_code="46",
             lines=[{"price_unit": 500, "quantity": 2, "tax_ids": zero}],
         )
         tree = self.xml_tree(move)
@@ -487,16 +546,21 @@ class TestEcfXml(EcfCommon):
         """R37, acceptance 27: the legal tip as additional tax 001."""
         move = self.make_invoice(
             partner=self.partner_b,
-            lines=[{"price_unit": 1000.0, "quantity": 1,
-                    "tax_ids": self.tax_18 | self.tax_tip}],
+            lines=[
+                {
+                    "price_unit": 1000.0,
+                    "quantity": 1,
+                    "tax_ids": self.tax_18 | self.tax_tip,
+                }
+            ],
         )
         self.assertEqual(move.l10n_latam_document_type_id.code, "32")
         tree = self.xml_tree(move)
         self.assertXmlValues(
             tree,
             {
-                "DetallesItems/Item/TablaImpuestoAdicional/ImpuestoAdicional/TipoImpuesto": "001",
-                "Encabezado/Totales/ImpuestosAdicionales/ImpuestoAdicional/TipoImpuesto": "001",
+                f"{LINE_TAXES}/TipoImpuesto": "001",
+                f"{HEADER_TAXES}/TipoImpuesto": "001",
                 "Encabezado/Totales/ImpuestosAdicionales/ImpuestoAdicional/"
                 "TasaImpuestoAdicional": "10",
                 "Encabezado/Totales/ImpuestosAdicionales/ImpuestoAdicional/"
@@ -510,15 +574,24 @@ class TestEcfXml(EcfCommon):
 
     def test_r37_alcohol_isc_refused(self):
         """R37, Q7: taxes mapped to codes 006-039 are refused."""
-        isc = self.tax_tip.copy({"name": "ISC ron", "l10n_do_ecf_additional_tax_code": "014"})
+        isc = self.tax_tip.copy(
+            {"name": "ISC ron", "l10n_do_ecf_additional_tax_code": "014"}
+        )
         with self.assertRaisesRegex(UserError, "not supported"):
             self.make_invoice(lines=[{"price_unit": 10, "tax_ids": self.tax_18 | isc}])
 
     def test_r10_r38_informal_supplier(self):
         """R10, R38, acceptance 28: type 41 with ISR withheld."""
-        supplier = self.env["res.partner"].with_context(no_vat_validation=True).create(
-            {"name": "Juan Pérez Ficticio", "vat": "00100000002",
-             "country_id": self.env.ref("base.do").id}
+        supplier = (
+            self.env["res.partner"]
+            .with_context(no_vat_validation=True)
+            .create(
+                {
+                    "name": "Juan Pérez Ficticio",
+                    "vat": "00100000002",
+                    "country_id": self.env.ref("base.do").id,
+                }
+            )
         )
         ref = self.env["account.chart.template"].with_company(self.company).ref
         isr = ref("ret_10_income_dividend")
@@ -527,8 +600,14 @@ class TestEcfXml(EcfCommon):
             move_type="in_invoice",
             journal=self.purchase_journal,
             type_code="41",
-            lines=[{"product_id": self.service.id, "price_unit": 10000.0, "quantity": 1,
-                    "tax_ids": self.tax_0_purchase | isr}],
+            lines=[
+                {
+                    "product_id": self.service.id,
+                    "price_unit": 10000.0,
+                    "quantity": 1,
+                    "tax_ids": self.tax_0_purchase | isr,
+                }
+            ],
         )
         self.assertEqual(bill.name, "E410000000001")
         tree = self.xml_tree(bill)
@@ -552,12 +631,16 @@ class TestEcfXml(EcfCommon):
         """R7: informal-supplier position -> 41; foreign payments -> 47."""
         ref = self.env["account.chart.template"].with_company(self.company).ref
         bill = self.make_invoice(
-            move_type="in_invoice", journal=self.purchase_journal, post=False,
+            move_type="in_invoice",
+            journal=self.purchase_journal,
+            post=False,
             fiscal_position_id=ref("position_nonformal").id,
         )
         self.assertEqual(bill.l10n_latam_document_type_id.code, "41")
         bill = self.make_invoice(
-            move_type="in_invoice", journal=self.purchase_journal, post=False,
+            move_type="in_invoice",
+            journal=self.purchase_journal,
+            post=False,
             fiscal_position_id=ref("position_exterior").id,
         )
         self.assertEqual(bill.l10n_latam_document_type_id.code, "47")
@@ -565,21 +648,33 @@ class TestEcfXml(EcfCommon):
     def test_r23_types_43_47_44_45(self):
         """R23, R30: other types validate against their XSDs."""
         foreign = self.env["res.partner"].create(
-            {"name": "Beneficiario Exterior", "vat": "US999",
-             "country_id": self.env.ref("base.us").id}
+            {
+                "name": "Beneficiario Exterior",
+                "vat": "US999",
+                "country_id": self.env.ref("base.us").id,
+            }
         )
         expense = self.make_invoice(
-            move_type="in_invoice", journal=self.purchase_journal, type_code="43",
+            move_type="in_invoice",
+            journal=self.purchase_journal,
+            type_code="43",
             lines=[{"price_unit": 300, "tax_ids": self.tax_0_purchase}],
         )
         tree = self.xml_tree(expense)
         self.assertXmlValues(tree, {"Encabezado/Comprador": None})
         self.assertValidates(tree, "43")
         payment = self.make_invoice(
-            partner=foreign, move_type="in_invoice", journal=self.purchase_journal,
+            partner=foreign,
+            move_type="in_invoice",
+            journal=self.purchase_journal,
             type_code="47",
-            lines=[{"product_id": self.service.id, "price_unit": 300,
-                    "tax_ids": self.tax_0_purchase}],
+            lines=[
+                {
+                    "product_id": self.service.id,
+                    "price_unit": 300,
+                    "tax_ids": self.tax_0_purchase,
+                }
+            ],
         )
         tree = self.xml_tree(payment)
         self.assertXmlValues(

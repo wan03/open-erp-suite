@@ -1,6 +1,6 @@
 from datetime import timedelta
 
-from odoo import _, api, fields, models
+from odoo import api, fields, models
 from odoo.exceptions import UserError, ValidationError
 
 from ..const import ECF_TYPES, ENVIRONMENTS, MAX_SEQUENCE, NO_EXPIRY_TYPES
@@ -47,7 +47,9 @@ class L10nDoEcfRange(models.Model):
     )
     expiry_date = fields.Date(tracking=True)
     authorization_date = fields.Date(default=fields.Date.context_today)
-    void_ids = fields.One2many("l10n_do_ecf.range.void", "range_id", string="Voided numbers")
+    void_ids = fields.One2many(
+        "l10n_do_ecf.range.void", "range_id", string="Voided numbers"
+    )
     remaining_count = fields.Float(
         digits=NUMBER_DIGITS, compute="_compute_remaining_count", string="Numbers left"
     )
@@ -72,11 +74,16 @@ class L10nDoEcfRange(models.Model):
     @api.depends("first_number", "last_number", "next_number", "void_ids")
     def _compute_remaining_count(self):
         for record in self:
-            start = int(max(record.next_number or record.first_number, record.first_number))
+            start = int(
+                max(record.next_number or record.first_number, record.first_number)
+            )
             last = int(record.last_number)
             remaining = max(last - start + 1, 0)
             for void in record.void_ids:
-                low, high = max(int(void.first_number), start), min(int(void.last_number), last)
+                low, high = (
+                    max(int(void.first_number), start),
+                    min(int(void.last_number), last),
+                )
                 if high >= low:
                     remaining -= high - low + 1
             record.remaining_count = max(remaining, 0)
@@ -101,9 +108,11 @@ class L10nDoEcfRange(models.Model):
         threshold = self.company_id.l10n_do_ecf_low_range_threshold or 100
         messages = []
         if self.remaining_count < threshold:
-            messages.append(_("%s numbers left", int(self.remaining_count)))
-        if self.expiry_date and self.expiry_date <= today + timedelta(days=RANGE_WARNING_DAYS):
-            messages.append(_("expires on %s", self.expiry_date))
+            messages.append(self.env._("%s numbers left", int(self.remaining_count)))
+        if self.expiry_date and self.expiry_date <= today + timedelta(
+            days=RANGE_WARNING_DAYS
+        ):
+            messages.append(self.env._("expires on %s", self.expiry_date))
         return ", ".join(messages) or False
 
     # ------------------------------------------------------------------
@@ -117,14 +126,20 @@ class L10nDoEcfRange(models.Model):
         for record in self:
             first, last = int(record.first_number), int(record.last_number)
             if first > last:
-                raise ValidationError(_("The first number must not exceed the last number."))
+                raise ValidationError(
+                    self.env._("The first number must not exceed the last number.")
+                )
             if first < 1 or last > MAX_SEQUENCE:
-                raise ValidationError(_("Range bounds must be between 1 and 9,999,999,999."))
+                raise ValidationError(
+                    self.env._("Range bounds must be between 1 and 9,999,999,999.")
+                )
             if record.first_number != first or record.last_number != last:
-                raise ValidationError(_("Range bounds must be whole numbers."))
+                raise ValidationError(self.env._("Range bounds must be whole numbers."))
             if not record.expiry_date and record.ecf_type not in NO_EXPIRY_TYPES:
                 raise ValidationError(
-                    _("A range of type %s needs an expiry date.", record.ecf_type)
+                    self.env._(
+                        "A range of type %s needs an expiry date.", record.ecf_type
+                    )
                 )
             overlapping = self.search(
                 [
@@ -139,8 +154,9 @@ class L10nDoEcfRange(models.Model):
             )
             if overlapping:
                 raise ValidationError(
-                    _(
-                        "The range overlaps %(other)s of the same type and environment.",
+                    self.env._(
+                        "The range overlaps %(other)s of the same type and "
+                        "environment.",
                         other=overlapping.display_name,
                     )
                 )
@@ -152,7 +168,9 @@ class L10nDoEcfRange(models.Model):
                 used_last = int(record.next_number) - 1
                 if used_last > record.last_number:
                     raise ValidationError(
-                        _("The range cannot end before its last assigned number.")
+                        self.env._(
+                            "The range cannot end before its last assigned number."
+                        )
                     )
 
     @api.model_create_multi
@@ -166,7 +184,10 @@ class L10nDoEcfRange(models.Model):
             for record in self:
                 if record.next_number and record.next_number > record.first_number:
                     raise UserError(
-                        _("The first number of a range that has been used cannot change.")
+                        self.env._(
+                            "The first number of a range that has been used cannot "
+                            "change."
+                        )
                     )
         res = super().write(vals)
         if "first_number" in vals:
@@ -178,7 +199,9 @@ class L10nDoEcfRange(models.Model):
     def _unlink_except_used(self):
         for record in self:
             if record.next_number and record.next_number > record.first_number:
-                raise UserError(_("A range with assigned numbers cannot be deleted."))
+                raise UserError(
+                    self.env._("A range with assigned numbers cannot be deleted.")
+                )
 
     # ------------------------------------------------------------------
     # Numbering (R15, R17, R18)
@@ -212,7 +235,8 @@ class L10nDoEcfRange(models.Model):
         candidates = self.sudo().search(domain)
         if candidates:
             self.env.cr.execute(
-                "SELECT id FROM l10n_do_ecf_range WHERE id IN %s ORDER BY id FOR UPDATE",
+                "SELECT id FROM l10n_do_ecf_range WHERE id IN %s "
+                "ORDER BY id FOR UPDATE",
                 [tuple(candidates.ids)],
                 log_exceptions=False,
             )
@@ -221,7 +245,9 @@ class L10nDoEcfRange(models.Model):
             environment
         ]
         limit_date = max(today, issue_date or today)
-        expired = candidates.filtered(lambda r: r.expiry_date and r.expiry_date < limit_date)
+        expired = candidates.filtered(
+            lambda r: r.expiry_date and r.expiry_date < limit_date
+        )
         usable = (candidates - expired).sorted(
             lambda r: (
                 r.expiry_date or fields.Date.to_date("9999-12-31"),
@@ -237,8 +263,9 @@ class L10nDoEcfRange(models.Model):
                 return record, format_encf(type_code, number)
         if expired:
             raise UserError(
-                _(
-                    "The e-NCF range of type %(type)s in the %(env)s environment expired "
+                self.env._(
+                    "The e-NCF range of type %(type)s in the %(env)s environment "
+                    "expired "
                     "on %(date)s; it cannot number a document dated %(issue)s.",
                     type=type_code,
                     env=env_label,
@@ -247,7 +274,7 @@ class L10nDoEcfRange(models.Model):
                 )
             )
         raise UserError(
-            _(
+            self.env._(
                 "There is no usable e-NCF range of type %(type)s for the %(env)s "
                 "environment. Record the range DGII authorised before posting.",
                 type=type_code,
@@ -270,7 +297,7 @@ class L10nDoEcfRange(models.Model):
                 continue
             record.activity_schedule(
                 "mail.mail_activity_data_todo",
-                summary=_("e-NCF range running out"),
+                summary=self.env._("e-NCF range running out"),
                 note=record.warning,
                 user_id=record.company_id._l10n_do_ecf_manager().id,
             )

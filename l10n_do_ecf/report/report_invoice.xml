@@ -9,7 +9,11 @@
             <t t-set="ecf" t-value="o._l10n_do_ecf_print_values()" />
         </xpath>
         <xpath expr="//div[@id='informations']" position="before">
-            <div t-if="ecf" class="row mb-3 l10n_do_ecf_header" name="l10n_do_ecf_header">
+            <div
+                t-if="ecf"
+                class="row mb-3 l10n_do_ecf_header"
+                name="l10n_do_ecf_header"
+            >
                 <div class="col-7" name="l10n_do_ecf_issuer">
                     <div t-if="o.company_id.l10n_do_ecf_trade_name">
                         <strong t-out="o.company_id.l10n_do_ecf_trade_name" />
@@ -21,7 +25,10 @@
                     <div>RNC: <span t-out="o.company_id.vat" /></div>
                     <div>
                         <span t-out="o.company_id.street" />
-                        <span t-if="o.company_id.street2" t-out="o.company_id.street2" />
+                        <span
+                            t-if="o.company_id.street2"
+                            t-out="o.company_id.street2"
+                        />
                     </div>
                     <div>
                         <span t-out="o.company_id.city" />
@@ -30,26 +37,28 @@
                         </span>
                     </div>
                     <div>Fecha Emisión: <span
-                            t-out="o.invoice_date and o.invoice_date.strftime('%d-%m-%Y')"
-                        /></div>
+                        t-out="o.invoice_date and o.invoice_date.strftime('%d-%m-%Y')"
+                    /></div>
                     <div class="mt-2" name="l10n_do_ecf_buyer">
                         <div>Razón Social Cliente: <span
-                                t-out="o.commercial_partner_id.name"
-                            /></div>
+                            t-out="o.commercial_partner_id.name"
+                        /></div>
                         <div t-if="o.commercial_partner_id.vat">RNC Cliente: <span
-                                t-out="o.commercial_partner_id.vat"
-                            /></div>
+                            t-out="o.commercial_partner_id.vat"
+                        /></div>
                     </div>
                 </div>
                 <div class="col-5 text-end" name="l10n_do_ecf_document">
-                    <div><strong t-out="ecf['type_name']" /></div>
+                    <div>
+                        <strong t-out="ecf['type_name']" />
+                    </div>
                     <div>e-NCF: <strong t-out="ecf['encf']" /></div>
                     <div t-if="ecf['expiry']">Fecha Vencimiento: <span
-                            t-out="ecf['expiry'].strftime('%d-%m-%Y')"
-                        /></div>
+                        t-out="ecf['expiry'].strftime('%d-%m-%Y')"
+                    /></div>
                     <div t-if="ecf['modified_ncf']">NCF modificado: <span
-                            t-out="ecf['modified_ncf']"
-                        /></div>
+                        t-out="ecf['modified_ncf']"
+                    /></div>
                     <div t-if="ecf['modification']" t-out="ecf['modification']" />
                 </div>
             </div>
@@ -67,7 +76,11 @@
             </t>
         </xpath>
         <xpath expr="//div[@id='total']" position="after">
-            <div t-if="ecf" class="row mt-3 l10n_do_ecf_footer" name="l10n_do_ecf_footer">
+            <div
+                t-if="ecf"
+                class="row mt-3 l10n_do_ecf_footer"
+                name="l10n_do_ecf_footer"
+            >
                 <div
                     class="col-6 avoid-page-break-inside"
                     name="l10n_do_ecf_qr"
@@ -79,7 +92,9 @@
                         alt="QR"
                         style="width: 28mm; height: 28mm; padding: 3mm; background: #ffffff;"
                     />
-                    <div>Código de Seguridad: <span t-out="ecf['security_code']" /></div>
+                    <div>Código de Seguridad: <span
+                        t-out="ecf['security_code']"
+                    /></div>
                     <div>Fecha de Firma Digital: <span t-out="ecf['signed_at']" /></div>
                     <div
                         t-if="ecf['contingency']"

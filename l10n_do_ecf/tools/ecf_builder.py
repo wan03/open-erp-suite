@@ -8,7 +8,6 @@ there (R23). This module also runs the checks that must refuse posting.
 from collections import defaultdict
 from datetime import timedelta
 
-from odoo import _
 from odoo.exceptions import UserError
 from odoo.tools import float_compare, float_is_zero, float_round
 
@@ -92,7 +91,10 @@ class EcfBuilder:
         self._check_tolerances(totals)
         if self.errors:
             raise UserError(
-                _("The e-CF cannot be issued:\n%s", "\n".join(f"- {e}" for e in self.errors))
+                self.env._(
+                    "The e-CF cannot be issued:\n%s",
+                    "\n".join(f"- {e}" for e in self.errors),
+                )
             )
         return values
 
@@ -114,14 +116,16 @@ class EcfBuilder:
             return
         if self.currency.name not in DGII_CURRENCY_CODES:
             self.errors.append(
-                _(
+                self.env._(
                     "The currency %s is not in DGII's currency list.",
                     self.currency.name,
                 )
             )
         if self.rate and 1.0 / self.rate >= 1000:
             self.errors.append(
-                _("The exchange rate must be below 1,000 DOP per unit of currency.")
+                self.env._(
+                    "The exchange rate must be below 1,000 DOP per unit of currency."
+                )
             )
 
     # ------------------------------------------------------------------
@@ -129,7 +133,9 @@ class EcfBuilder:
     # ------------------------------------------------------------------
 
     def _product_lines(self):
-        return self.move.invoice_line_ids.filtered(lambda l: l.display_type == "product")
+        return self.move.invoice_line_ids.filtered(
+            lambda line: line.display_type == "product"
+        )
 
     def _tax_details_by_line(self):
         base_lines, _tax_lines = self.move._get_rounded_base_and_tax_lines()
@@ -144,11 +150,13 @@ class EcfBuilder:
         taxes = line.tax_ids.flatten_taxes_hierarchy()
         withholding = taxes.filtered("l10n_do_ecf_withholding_kind")
         additional = (taxes - withholding).filtered("l10n_do_ecf_additional_tax_code")
-        itbis = (taxes - withholding - additional).filtered("l10n_do_ecf_billing_indicator")
+        itbis = (taxes - withholding - additional).filtered(
+            "l10n_do_ecf_billing_indicator"
+        )
         unknown = taxes - withholding - additional - itbis
         for tax in unknown:
             self.errors.append(
-                _(
+                self.env._(
                     "Line %(line)s: the tax %(tax)s has no e-CF classification "
                     "(billing indicator, additional-tax code or withholding).",
                     line=line.name or "",
@@ -160,19 +168,22 @@ class EcfBuilder:
     def _indicator(self, line, itbis):
         if len(itbis) > 1:
             self.errors.append(
-                _("Line %s carries two ITBIS taxes.", xt.first_line(line.name))
+                self.env._("Line %s carries two ITBIS taxes.", xt.first_line(line.name))
             )
         indicator = itbis[:1].l10n_do_ecf_billing_indicator or "4"
         forced = FORCED_INDICATOR.get(self.type)
         if forced and indicator != forced:
             self.errors.append(
-                _(
-                    "Line %(line)s: type %(type)s requires billing indicator %(forced)s "
+                self.env._(
+                    "Line %(line)s: type %(type)s requires billing indicator "
+                    "%(forced)s "
                     "(%(meaning)s).",
                     line=xt.first_line(line.name),
                     type=self.type,
                     forced=forced,
-                    meaning=_("exempt") if forced == "4" else _("ITBIS 0%"),
+                    meaning=self.env._("exempt")
+                    if forced == "4"
+                    else self.env._("ITBIS 0%"),
                 )
             )
         return indicator
@@ -180,7 +191,9 @@ class EcfBuilder:
     def _unit_price(self, line, taxes):
         price_unit = line.price_unit
         if any(tax.price_include for tax in taxes):
-            gross = line.price_unit * line.quantity * (1 - (line.discount or 0.0) / 100.0)
+            gross = (
+                line.price_unit * line.quantity * (1 - (line.discount or 0.0) / 100.0)
+            )
             if gross:
                 price_unit = price_unit * line.price_subtotal / gross
         return self.to_dop(price_unit)
@@ -197,9 +210,9 @@ class EcfBuilder:
     def _build_items(self):
         lines = self._product_lines()
         if not lines:
-            self.errors.append(_("An e-CF needs at least one product line."))
+            self.errors.append(self.env._("An e-CF needs at least one product line."))
         if len(lines) > MAX_LINES:
-            self.errors.append(_("An e-CF cannot have more than 1,000 lines."))
+            self.errors.append(self.env._("An e-CF cannot have more than 1,000 lines."))
         details = self._tax_details_by_line()
         for index, line in enumerate(lines, start=1):
             self.items.append(self._item(index, line, details.get(line)))
@@ -208,12 +221,14 @@ class EcfBuilder:
         precision = self.currency.rounding
         if float_compare(line.price_subtotal, 0.0, precision_rounding=precision) < 0:
             self.errors.append(
-                _("Line %s has a negative amount.", xt.first_line(line.name))
+                self.env._("Line %s has a negative amount.", xt.first_line(line.name))
             )
         quantity = float_round(line.quantity, precision_digits=2)
         if quantity <= 0:
             self.errors.append(
-                _("Line %s needs a quantity above zero.", xt.first_line(line.name))
+                self.env._(
+                    "Line %s needs a quantity above zero.", xt.first_line(line.name)
+                )
             )
         itbis, additional, withholding = self._classify_taxes(line)
         indicator = self._indicator(line, itbis)
@@ -224,12 +239,14 @@ class EcfBuilder:
             amount = amount_currency = 0.0
         price = float_round(self._unit_price(line, line.tax_ids), precision_digits=4)
         discount_pct = float_round(line.discount or 0.0, precision_digits=2)
-        discount = self.round(price * quantity * discount_pct / 100.0) if discount_pct else 0.0
+        discount = (
+            self.round(price * quantity * discount_pct / 100.0) if discount_pct else 0.0
+        )
         name = xt.clean_text(xt.first_line(line.product_id.name), 80) or xt.clean_text(
             xt.first_line(line.name), 80
         )
         if not name:
-            self.errors.append(_("Line %s needs a product or a label.", index))
+            self.errors.append(self.env._("Line %s needs a product or a label.", index))
         description = xt.clean_text(line.name, 1000)
         is_service = self.type == "47" or (line.product_id.type == "service")
         item = {
@@ -238,7 +255,9 @@ class EcfBuilder:
             "Retencion": self._withholding(line, withholding, tax_amounts, is_service),
             "NombreItem": name,
             "IndicadorBienoServicio": "2" if is_service else "1",
-            "DescripcionItem": description if description and description != name else None,
+            "DescripcionItem": description
+            if description and description != name
+            else None,
             "CantidadItem": xt.fmt_quantity(quantity),
             "UnidadMedida": str(line.product_uom_id.l10n_do_ecf_unit_code)
             if line.product_uom_id.l10n_do_ecf_unit_code
@@ -299,7 +318,7 @@ class EcfBuilder:
             code = tax.l10n_do_ecf_additional_tax_code
             if code not in SUPPORTED_ADDITIONAL_TAX_CODES:
                 self.errors.append(
-                    _(
+                    self.env._(
                         "The tax %(tax)s uses additional-tax code %(code)s; ISC on "
                         "alcohol and tobacco is not supported.",
                         tax=tax.name,
@@ -308,7 +327,7 @@ class EcfBuilder:
                 )
             elif self.type in NO_ADDITIONAL_TAX_TYPES:
                 self.errors.append(
-                    _(
+                    self.env._(
                         "Type %(type)s does not allow additional taxes (%(tax)s).",
                         type=self.type,
                         tax=tax.name,
@@ -318,7 +337,7 @@ class EcfBuilder:
                 codes.append(code)
         if len(codes) > 2:
             self.errors.append(
-                _(
+                self.env._(
                     "Line %s carries more than two additional taxes.",
                     xt.first_line(line.name),
                 )
@@ -333,7 +352,9 @@ class EcfBuilder:
             if tax.l10n_do_ecf_withholding_kind == "itbis"
         )
         isr_withheld = sum(
-            tax_amounts[tax] for tax in withholding if tax.l10n_do_ecf_withholding_kind == "isr"
+            tax_amounts[tax]
+            for tax in withholding
+            if tax.l10n_do_ecf_withholding_kind == "isr"
         )
         itbis_withheld = self.round(itbis_withheld)
         isr_withheld = self.round(isr_withheld)
@@ -445,8 +466,12 @@ class EcfBuilder:
             if f"MontoGravadoI{indicator}" in totals:
                 taxed_total += self.round(taxed[indicator])
                 itbis_total += self.round(itbis[indicator])
-                values[f"MontoGravado{indicator}OtraMoneda"] = xt.fmt_amount(taxed[indicator])
-                values[f"TotalITBIS{indicator}OtraMoneda"] = xt.fmt_amount(itbis[indicator])
+                values[f"MontoGravado{indicator}OtraMoneda"] = xt.fmt_amount(
+                    taxed[indicator]
+                )
+                values[f"TotalITBIS{indicator}OtraMoneda"] = xt.fmt_amount(
+                    itbis[indicator]
+                )
         if "MontoGravadoTotal" in totals:
             values["MontoGravadoTotalOtraMoneda"] = xt.fmt_amount(taxed_total)
             values["TotalITBISOtraMoneda"] = xt.fmt_amount(itbis_total)
@@ -462,12 +487,16 @@ class EcfBuilder:
                 groups.append(
                     {
                         "TipoImpuestoOtraMoneda": code,
-                        "TasaImpuestoAdicionalOtraMoneda": xt.fmt_percent(entry["rate"]),
+                        "TasaImpuestoAdicionalOtraMoneda": xt.fmt_percent(
+                            entry["rate"]
+                        ),
                         "OtrosImpuestosAdicionalesOtraMoneda": xt.fmt_amount(amount),
                     }
                 )
             values["MontoImpuestoAdicionalOtraMoneda"] = xt.fmt_amount(additional_total)
-            values["ImpuestosAdicionalesOtraMoneda"] = {"ImpuestoAdicionalOtraMoneda": groups}
+            values["ImpuestosAdicionalesOtraMoneda"] = {
+                "ImpuestoAdicionalOtraMoneda": groups
+            }
         values["MontoTotalOtraMoneda"] = xt.fmt_amount(
             taxed_total + exempt + itbis_total + additional_total
         )
@@ -482,7 +511,7 @@ class EcfBuilder:
                 continue
             if abs(expected - info["amount"]) > 1.0:
                 self.errors.append(
-                    _(
+                    self.env._(
                         "Line %(line)s: %(amount)s differs by more than 1.00 from "
                         "quantity x unit price - discount.",
                         line=xt.first_line(info["line"].name),
@@ -498,7 +527,7 @@ class EcfBuilder:
             actual = float(totals[f"TotalITBIS{indicator}"])
             if abs(expected - actual) > tolerance:
                 self.errors.append(
-                    _(
+                    self.env._(
                         "TotalITBIS%(n)s %(actual)s differs from DGII's computation "
                         "%(expected)s by more than the tolerance.",
                         n=indicator,
@@ -558,11 +587,13 @@ class EcfBuilder:
         partner = company.partner_id
         street = ", ".join(p for p in (company.street, company.street2) if p)
         phone = xt.clean_phone(company.phone)
-        if self.move.invoice_date and company.l10n_do_ecf_start_date and (
-            self.move.invoice_date < company.l10n_do_ecf_start_date
+        if (
+            self.move.invoice_date
+            and company.l10n_do_ecf_start_date
+            and (self.move.invoice_date < company.l10n_do_ecf_start_date)
         ):
             self.errors.append(
-                _(
+                self.env._(
                     "The issue date %(date)s is before the date the company became an "
                     "electronic issuer (%(start)s).",
                     date=self.move.invoice_date,
@@ -580,7 +611,9 @@ class EcfBuilder:
             "TablaTelefonoEmisor": {"TelefonoEmisor": [phone]} if phone else None,
             "CorreoEmisor": xt.clean_email(company.email or partner.email),
             "WebSite": xt.clean_text(company.website, 50),
-            "ActividadEconomica": xt.clean_text(company.l10n_do_ecf_economic_activity, 100),
+            "ActividadEconomica": xt.clean_text(
+                company.l10n_do_ecf_economic_activity, 100
+            ),
             "CodigoVendedor": xt.clean_text(self.move.invoice_user_id.login, 60),
             "FechaEmision": xt.fmt_date(self.move.invoice_date),
         }
@@ -614,18 +647,23 @@ class EcfBuilder:
         missing = []
         if rule in ("31", "45", "41"):
             if not rnc:
-                missing.append(_("the buyer's RNC or cédula"))
+                missing.append(self.env._("the buyer's RNC or cédula"))
             elif rule in ("31", "45") and not partner._check_vat_number("DO", rnc):
-                missing.append(_("a valid RNC or cédula for the buyer (%s)", rnc))
+                missing.append(
+                    self.env._("a valid RNC or cédula for the buyer (%s)", rnc)
+                )
         elif rule in ("44", "46") or (rule == "32" and total >= RFCE_THRESHOLD):
             if not rnc and not foreign_id:
-                missing.append(_("the buyer's RNC, cédula or foreign tax ID"))
+                missing.append(self.env._("the buyer's RNC, cédula or foreign tax ID"))
         if rule != "47" and not name:
-            missing.append(_("the buyer's name"))
+            missing.append(self.env._("the buyer's name"))
         if missing:
             self.errors.append(
-                _("Missing buyer data for type %(type)s: %(missing)s", type=self.type,
-                  missing=", ".join(missing))
+                self.env._(
+                    "Missing buyer data for type %(type)s: %(missing)s",
+                    type=self.type,
+                    missing=", ".join(missing),
+                )
             )
         if self.type == "47":
             return {"IdentificadorExtranjero": foreign_id, "RazonSocialComprador": name}
@@ -640,7 +678,9 @@ class EcfBuilder:
             "CodigoInternoComprador": xt.clean_text(partner.ref, 20),
         }
         if self.type == "46" and partner.country_id:
-            country = xt.clean_pattern_text(partner.country_id.name, 60, r"[^A-Za-zñÑáéíóúÁÉÍÓÚ ]")
+            country = xt.clean_pattern_text(
+                partner.country_id.name, 60, r"[^A-Za-zñÑáéíóúÁÉÍÓÚ ]"
+            )
             buyer["PaisComprador"] = country if country and len(country) >= 3 else None
         return buyer
 

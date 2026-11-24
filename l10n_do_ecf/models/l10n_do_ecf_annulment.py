@@ -1,7 +1,7 @@
 import re
 from datetime import timezone
 
-from odoo import _, api, fields, models
+from odoo import api, fields, models
 from odoo.exceptions import UserError
 
 from ..const import ECF_TYPES, ENVIRONMENTS
@@ -25,7 +25,9 @@ class L10nDoEcfAnnulment(models.Model):
 
     name = fields.Char(compute="_compute_name", store=True)
     company_id = fields.Many2one(
-        "res.company", required=True, default=lambda self: self.env.company,
+        "res.company",
+        required=True,
+        default=lambda self: self.env.company,
         readonly=True,
     )
     environment = fields.Selection(
@@ -49,17 +51,21 @@ class L10nDoEcfAnnulment(models.Model):
     )
     line_ids = fields.One2many("l10n_do_ecf.annulment.line", "annulment_id")
     total_count = fields.Integer(compute="_compute_total_count", string="Numbers")
-    attachment_id = fields.Many2one("ir.attachment", string="Signed ANECF", readonly=True)
+    attachment_id = fields.Many2one(
+        "ir.attachment", string="Signed ANECF", readonly=True
+    )
     generated_at = fields.Char(string="Generated at (DGII time)", readonly=True)
     response_body = fields.Text(readonly=True)
     messages = fields.Text(string="DGII messages", readonly=True)
     excluded_numbers = fields.Text(string="Numbers DGII did not void", readonly=True)
-    exchange_ids = fields.One2many("l10n_do_ecf.exchange", "annulment_id", readonly=True)
+    exchange_ids = fields.One2many(
+        "l10n_do_ecf.exchange", "annulment_id", readonly=True
+    )
 
     @api.depends("line_ids")
     def _compute_name(self):
         for record in self:
-            record.name = _("ANECF %s", record.id or "")
+            record.name = self.env._("ANECF %s", record.id or "")
 
     @api.depends("line_ids.count")
     def _compute_total_count(self):
@@ -69,7 +75,7 @@ class L10nDoEcfAnnulment(models.Model):
     @api.ondelete(at_uninstall=False)
     def _unlink_except_sent(self):
         if any(record.state != "draft" for record in self):
-            raise UserError(_("Only draft voiding requests can be deleted."))
+            raise UserError(self.env._("Only draft voiding requests can be deleted."))
 
     # ------------------------------------------------------------------
     # Checks (R74)
@@ -78,12 +84,14 @@ class L10nDoEcfAnnulment(models.Model):
     def _check_lines(self):
         self.ensure_one()
         if not self.env.user.has_group("account.group_account_manager"):
-            raise UserError(_("Only accounting managers can void e-NCF numbers."))
+            raise UserError(
+                self.env._("Only accounting managers can void e-NCF numbers.")
+            )
         if not self.line_ids:
-            raise UserError(_("Add the numbers to void."))
+            raise UserError(self.env._("Add the numbers to void."))
         types = set(self.line_ids.mapped("ecf_type"))
         if len(types) > 10:
-            raise UserError(_("An ANECF holds at most ten types."))
+            raise UserError(self.env._("An ANECF holds at most ten types."))
         for line in self.line_ids:
             line._check_numbers()
 
@@ -94,12 +102,13 @@ class L10nDoEcfAnnulment(models.Model):
     def _build_values(self):
         self.ensure_one()
         groups = {}
-        for line in self.line_ids.sorted(lambda l: (l.ecf_type, l.first_number)):
+        lines = self.line_ids.sorted(lambda line: (line.ecf_type, line.first_number))
+        for line in lines:
             groups.setdefault(line.ecf_type, []).append(line)
         details = []
         for index, (type_code, lines) in enumerate(sorted(groups.items()), start=1):
             if len(lines) > 10000:
-                raise UserError(_("At most 10,000 ranges per type."))
+                raise UserError(self.env._("At most 10,000 ranges per type."))
             details.append(
                 {
                     "NoLinea": str(index),
@@ -107,8 +116,12 @@ class L10nDoEcfAnnulment(models.Model):
                     "TablaRangoSecuenciasAnuladaseNCF": {
                         "Secuencias": [
                             {
-                                "SecuenciaeNCFDesde": format_encf(type_code, line.first_number),
-                                "SecuenciaeNCFHasta": format_encf(type_code, line.last_number),
+                                "SecuenciaeNCFDesde": format_encf(
+                                    type_code, line.first_number
+                                ),
+                                "SecuenciaeNCFHasta": format_encf(
+                                    type_code, line.last_number
+                                ),
                             }
                             for line in lines
                         ]
@@ -142,7 +155,7 @@ class L10nDoEcfAnnulment(models.Model):
     def action_send(self):
         for record in self:
             if record.state not in ("draft", "failed"):
-                raise UserError(_("This request was already sent."))
+                raise UserError(self.env._("This request was already sent."))
             record._check_lines()
             record._send()
         return True
@@ -154,15 +167,19 @@ class L10nDoEcfAnnulment(models.Model):
         filename = "ANECF-{}-{}.xml".format(
             company._l10n_do_ecf_rnc(), re.sub(r"\D", "", self.generated_at)
         )
-        attachment = self.env["ir.attachment"].sudo().create(
-            {
-                "name": filename,
-                "raw": signed,
-                "mimetype": "application/xml",
-                "res_model": self._name,
-                "res_id": self.id,
-                "company_id": company.id,
-            }
+        attachment = (
+            self.env["ir.attachment"]
+            .sudo()
+            .create(
+                {
+                    "name": filename,
+                    "raw": signed,
+                    "mimetype": "application/xml",
+                    "res_model": self._name,
+                    "res_id": self.id,
+                    "company_id": company.id,
+                }
+            )
         )
         self.attachment_id = attachment
         url = company._l10n_do_ecf_dgii_url(
@@ -179,15 +196,25 @@ class L10nDoEcfAnnulment(models.Model):
             )
         except DgiiError as error:
             Exchange.create(
-                {"annulment_id": self.id, "operation": "anecf", "url": url,
-                 "status_code": error.status, "error": error.message}
+                {
+                    "annulment_id": self.id,
+                    "operation": "anecf",
+                    "url": url,
+                    "status_code": error.status,
+                    "error": error.message,
+                }
             )
             self.write({"state": "failed", "messages": error.message})
             return
         body = response.content.decode("utf-8", "replace")
         Exchange.create(
-            {"annulment_id": self.id, "operation": "anecf", "url": url,
-             "status_code": response.status_code, "body": body}
+            {
+                "annulment_id": self.id,
+                "operation": "anecf",
+                "url": url,
+                "status_code": response.status_code,
+                "body": body,
+            }
         )
         self.response_body = body
         self._apply_answer(response)
@@ -207,9 +234,13 @@ class L10nDoEcfAnnulment(models.Model):
         self.messages = "\n".join(m for m in messages if m)
         if response.status_code != 200:
             self.state = "failed"
-            self.message_post(body=_("DGII refused the voiding request: %s", self.messages))
+            self.message_post(
+                body=self.env._("DGII refused the voiding request: %s", self.messages)
+            )
             return
-        excluded = set(ENCF_TOKEN_RE.findall(response.content.decode("utf-8", "replace")))
+        excluded = set(
+            ENCF_TOKEN_RE.findall(response.content.decode("utf-8", "replace"))
+        )
         requested = {
             format_encf(line.ecf_type, number)
             for line in self.line_ids
@@ -221,7 +252,7 @@ class L10nDoEcfAnnulment(models.Model):
             line._apply_void(excluded)
         self.state = "partial" if excluded else "done"
         self.message_post(
-            body=_("DGII voided %s numbers.", self.total_count - len(excluded))
+            body=self.env._("DGII voided %s numbers.", self.total_count - len(excluded))
         )
 
 
@@ -291,11 +322,14 @@ class L10nDoEcfAnnulmentLine(models.Model):
         first, last = self._encf_range()
         number_range = self.range_id
         if first > last:
-            raise UserError(_("The first number must not exceed the last one."))
+            raise UserError(
+                self.env._("The first number must not exceed the last one.")
+            )
         if not number_range or last > number_range.last_number:
             raise UserError(
-                _(
-                    "%(first)s-%(last)s is not inside one e-NCF range of type %(type)s.",
+                self.env._(
+                    "%(first)s-%(last)s is not inside one e-NCF range of type "
+                    "%(type)s.",
                     first=format_encf(self.ecf_type, first),
                     last=format_encf(self.ecf_type, last),
                     type=self.ecf_type,
@@ -303,15 +337,19 @@ class L10nDoEcfAnnulmentLine(models.Model):
             )
         for void in number_range.void_ids:
             if void.first_number <= last and void.last_number >= first:
-                raise UserError(_("Some of these numbers are already voided."))
-        documents = self.env["l10n_do_ecf.document"].sudo().search(
-            [
-                ("company_id", "=", self.annulment_id.company_id.id),
-                ("environment", "=", self.annulment_id.environment),
-                ("ecf_type", "=", self.ecf_type),
-                ("encf", ">=", format_encf(self.ecf_type, first)),
-                ("encf", "<=", format_encf(self.ecf_type, last)),
-            ]
+                raise UserError(self.env._("Some of these numbers are already voided."))
+        documents = (
+            self.env["l10n_do_ecf.document"]
+            .sudo()
+            .search(
+                [
+                    ("company_id", "=", self.annulment_id.company_id.id),
+                    ("environment", "=", self.annulment_id.environment),
+                    ("ecf_type", "=", self.ecf_type),
+                    ("encf", ">=", format_encf(self.ecf_type, first)),
+                    ("encf", "<=", format_encf(self.ecf_type, last)),
+                ]
+            )
         )
         blocked = documents.filtered(
             lambda d: d.state in BLOCKING_STATES
@@ -322,7 +360,7 @@ class L10nDoEcfAnnulmentLine(models.Model):
         )
         if blocked:
             raise UserError(
-                _(
+                self.env._(
                     "These numbers were already sent to DGII and cannot be voided: %s",
                     ", ".join(blocked.mapped("encf")),
                 )
@@ -335,7 +373,9 @@ class L10nDoEcfAnnulmentLine(models.Model):
         Void = self.env["l10n_do_ecf.range.void"].sudo()
         start = None
         for number in range(first, last + 2):
-            voided = number <= last and format_encf(self.ecf_type, number) not in excluded
+            voided = (
+                number <= last and format_encf(self.ecf_type, number) not in excluded
+            )
             if voided and start is None:
                 start = number
             elif not voided and start is not None:
@@ -348,18 +388,22 @@ class L10nDoEcfAnnulmentLine(models.Model):
                     }
                 )
                 start = None
-        documents = self.env["l10n_do_ecf.document"].sudo().search(
-            [
-                ("company_id", "=", self.annulment_id.company_id.id),
-                ("environment", "=", self.annulment_id.environment),
-                ("ecf_type", "=", self.ecf_type),
-                ("encf", ">=", format_encf(self.ecf_type, first)),
-                ("encf", "<=", format_encf(self.ecf_type, last)),
-                ("state", "=", "to_send"),
-            ]
+        documents = (
+            self.env["l10n_do_ecf.document"]
+            .sudo()
+            .search(
+                [
+                    ("company_id", "=", self.annulment_id.company_id.id),
+                    ("environment", "=", self.annulment_id.environment),
+                    ("ecf_type", "=", self.ecf_type),
+                    ("encf", ">=", format_encf(self.ecf_type, first)),
+                    ("encf", "<=", format_encf(self.ecf_type, last)),
+                    ("state", "=", "to_send"),
+                ]
+            )
         )
         for document in documents.filtered(lambda d: d.encf not in excluded):
-            document._set_state("annulled", _("Voided through ANECF."))
+            document._set_state("annulled", self.env._("Voided through ANECF."))
             move = document.move_id.with_context(l10n_do_ecf_annulment=True)
             if move.state == "posted":
                 move.button_cancel()

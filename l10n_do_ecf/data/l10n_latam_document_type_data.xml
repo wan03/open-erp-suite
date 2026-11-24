@@ -59,7 +59,9 @@
         <field name="country_id" ref="base.do" />
         <field name="code">44</field>
         <field name="name">Comprobante Electrónico para Regímenes Especiales</field>
-        <field name="report_name">Comprobante Electrónico para Regímenes Especiales</field>
+        <field
+            name="report_name"
+        >Comprobante Electrónico para Regímenes Especiales</field>
         <field name="doc_code_prefix">E44</field>
         <field name="internal_type">invoice</field>
     </record>

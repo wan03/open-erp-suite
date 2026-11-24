@@ -29,6 +29,8 @@
         "views/misc_views.xml",
         "report/report_invoice.xml",
     ],
+    # R93: read by l10n_do_ecf_action_create_precertification_ranges().
+    "oca_data_manual": ["data/precertification_ranges.csv"],
     "post_init_hook": "_post_init_hook",
     "installable": True,
 }

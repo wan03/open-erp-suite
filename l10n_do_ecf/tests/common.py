@@ -65,13 +65,21 @@ class EcfCommon(AccountTestInvoicingCommon):
         cls.tax_tip = ref("tax_tip_sale")
         cls.tax_0_purchase = ref("tax_0_purch")
         cls.partner_a = cls.env["res.partner"].create(
-            {"name": "Comprador Ficticio SRL", "vat": "131000002",
-             "country_id": cls.env.ref("base.do").id, "is_company": True}
+            {
+                "name": "Comprador Ficticio SRL",
+                "vat": "131000002",
+                "country_id": cls.env.ref("base.do").id,
+                "is_company": True,
+            }
         )
         cls.partner_b = cls.env["res.partner"].create({"name": "Consumidor Ficticio"})
         cls.product = cls.env["product.product"].create(
-            {"name": "Producto ficticio", "type": "consu", "lst_price": 100.0,
-             "uom_id": cls.env.ref("uom.product_uom_unit").id}
+            {
+                "name": "Producto ficticio",
+                "type": "consu",
+                "lst_price": 100.0,
+                "uom_id": cls.env.ref("uom.product_uom_unit").id,
+            }
         )
         cls.service = cls.env["product.product"].create(
             {"name": "Servicio ficticio", "type": "service", "lst_price": 100.0}
@@ -102,8 +110,15 @@ class EcfCommon(AccountTestInvoicingCommon):
     # ------------------------------------------------------------------
 
     @classmethod
-    def create_range(cls, type_code, first=1, last=100, expiry="2026-12-31",
-                     environment="testecf", company=None):
+    def create_range(
+        cls,
+        type_code,
+        first=1,
+        last=100,
+        expiry="2026-12-31",
+        environment="testecf",
+        company=None,
+    ):
         return cls.env["l10n_do_ecf.range"].create(
             {
                 "company_id": (company or cls.company).id,
@@ -116,9 +131,19 @@ class EcfCommon(AccountTestInvoicingCommon):
             }
         )
 
-    def make_invoice(self, partner=None, lines=None, date="2026-06-15", type_code=None,
-                     move_type="out_invoice", journal=None, post=True, currency=None,
-                     send=False, **values):
+    def make_invoice(
+        self,
+        partner=None,
+        lines=None,
+        date="2026-06-15",
+        type_code=None,
+        move_type="out_invoice",
+        journal=None,
+        post=True,
+        currency=None,
+        send=False,
+        **values,
+    ):
         lines = lines or [{"price_unit": 100.0, "quantity": 1, "tax_ids": self.tax_18}]
         line_commands = []
         for line in lines:

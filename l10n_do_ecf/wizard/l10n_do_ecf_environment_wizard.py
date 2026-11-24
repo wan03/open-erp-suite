@@ -1,4 +1,4 @@
-from odoo import _, api, fields, models
+from odoo import api, fields, models
 from odoo.exceptions import UserError
 
 from ..const import ENVIRONMENTS
@@ -23,7 +23,7 @@ class L10nDoEcfEnvironmentWizard(models.TransientModel):
     def _compute_confirmation(self):
         labels = dict(ENVIRONMENTS)
         for wizard in self:
-            wizard.confirmation = _(
+            wizard.confirmation = self.env._(
                 "The company will move from %(old)s to %(new)s. Number ranges, tokens "
                 "and documents of one environment are never used in another.",
                 old=labels.get(wizard.old_environment, ""),
@@ -33,19 +33,25 @@ class L10nDoEcfEnvironmentWizard(models.TransientModel):
     def action_confirm(self):
         self.ensure_one()
         if not self.env.user.has_group("account.group_account_manager"):
-            raise UserError(_("Only accounting managers can change the DGII environment."))
+            raise UserError(
+                self.env._("Only accounting managers can change the DGII environment.")
+            )
         company = self.company_id
         if self.new_environment == company.l10n_do_ecf_environment:
             return {"type": "ir.actions.act_window_close"}
-        pending = self.env["l10n_do_ecf.document"].sudo().search_count(
-            [
-                ("company_id", "=", company.id),
-                ("state", "in", ("to_send", "sent", "send_failed")),
-            ]
+        pending = (
+            self.env["l10n_do_ecf.document"]
+            .sudo()
+            .search_count(
+                [
+                    ("company_id", "=", company.id),
+                    ("state", "in", ("to_send", "sent", "send_failed")),
+                ]
+            )
         )
         if pending:
             raise UserError(
-                _(
+                self.env._(
                     "%s e-CF documents are still waiting for DGII. Wait until they "
                     "reach a final state before changing environment.",
                     pending,
