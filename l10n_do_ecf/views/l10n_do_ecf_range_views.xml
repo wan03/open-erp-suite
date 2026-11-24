@@ -1,0 +1,292 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="view_l10n_do_ecf_range_list" model="ir.ui.view">
+        <field name="name">l10n_do_ecf.range.list</field>
+        <field name="model">l10n_do_ecf.range</field>
+        <field name="arch" type="xml">
+            <list decoration-warning="warning" decoration-muted="state != 'active'">
+                <field name="company_id" groups="base.group_multi_company" />
+                <field name="environment" />
+                <field name="document_type_id" />
+                <field name="first_number" />
+                <field name="last_number" />
+                <field name="next_number" />
+                <field name="remaining_count" />
+                <field name="expiry_date" />
+                <field name="state" />
+                <field name="warning" />
+            </list>
+        </field>
+    </record>
+    <record id="view_l10n_do_ecf_range_form" model="ir.ui.view">
+        <field name="name">l10n_do_ecf.range.form</field>
+        <field name="model">l10n_do_ecf.range</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <div
+                        class="alert alert-warning"
+                        role="alert"
+                        invisible="not warning"
+                    >
+                        <field name="warning" />
+                    </div>
+                    <group>
+                        <group>
+                            <field
+                                name="company_id"
+                                groups="base.group_multi_company"
+                            />
+                            <field name="environment" />
+                            <field name="document_type_id" />
+                            <field name="authorization_date" />
+                            <field name="expiry_date" />
+                        </group>
+                        <group>
+                            <field name="first_number" />
+                            <field name="last_number" />
+                            <field name="next_number" />
+                            <field name="remaining_count" />
+                            <field name="state" />
+                        </group>
+                    </group>
+                    <field name="void_ids" readonly="1">
+                        <list>
+                            <field name="first_number" />
+                            <field name="last_number" />
+                            <field name="annulment_id" />
+                        </list>
+                    </field>
+                </sheet>
+                <chatter />
+            </form>
+        </field>
+    </record>
+    <record id="action_l10n_do_ecf_range" model="ir.actions.act_window">
+        <field name="name">e-NCF ranges</field>
+        <field name="res_model">l10n_do_ecf.range</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <record id="view_l10n_do_ecf_document_list" model="ir.ui.view">
+        <field name="name">l10n_do_ecf.document.list</field>
+        <field name="model">l10n_do_ecf.document</field>
+        <field name="arch" type="xml">
+            <list create="0" edit="0" delete="0">
+                <field name="encf" />
+                <field name="move_id" />
+                <field name="company_id" groups="base.group_multi_company" />
+                <field name="environment" />
+                <field name="state" />
+                <field name="signed_at" />
+                <field name="track_id" />
+                <field name="needs_review" />
+            </list>
+        </field>
+    </record>
+    <record id="view_l10n_do_ecf_document_form" model="ir.ui.view">
+        <field name="name">l10n_do_ecf.document.form</field>
+        <field name="model">l10n_do_ecf.document</field>
+        <field name="arch" type="xml">
+            <form create="0" edit="0" delete="0">
+                <header>
+                    <field name="state" widget="statusbar" />
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="encf" />
+                            <field name="move_id" />
+                            <field name="company_id" />
+                            <field name="environment" />
+                            <field name="ecf_type" />
+                            <field name="range_id" />
+                            <field name="xml_attachment_id" />
+                            <field name="rfce_attachment_id" invisible="not is_rfce" />
+                            <field name="is_rfce" />
+                        </group>
+                        <group>
+                            <field name="signed_at" />
+                            <field name="signed_at_local" />
+                            <field name="security_code" />
+                            <field name="total_text" />
+                            <field name="track_id" />
+                            <field name="sent_at" />
+                            <field name="last_check_at" />
+                            <field name="next_check_at" />
+                            <field name="retry_count" />
+                            <field name="needs_review" />
+                            <field name="is_contingency" />
+                            <field name="is_replacement" />
+                        </group>
+                        <group string="DGII">
+                            <field name="dgii_code" />
+                            <field name="dgii_messages" />
+                            <field name="received_at_dgii" />
+                            <field name="sequence_used" />
+                        </group>
+                        <group string="Buyer">
+                            <field name="buyer_rnc" />
+                            <field name="delivery_state" />
+                            <field name="delivery_reason" />
+                            <field name="arecf_attachment_id" />
+                            <field name="approval_state" />
+                            <field name="approval_reason" />
+                            <field name="acecf_attachment_id" />
+                        </group>
+                    </group>
+                    <field name="exchange_ids">
+                        <list>
+                            <field name="exchange_date" />
+                            <field name="operation" />
+                            <field name="url" />
+                            <field name="status_code" />
+                            <field name="error" />
+                        </list>
+                    </field>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="view_l10n_do_ecf_document_search" model="ir.ui.view">
+        <field name="name">l10n_do_ecf.document.search</field>
+        <field name="model">l10n_do_ecf.document</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="encf" />
+                <field name="move_id" />
+                <field name="track_id" />
+                <filter
+                    name="needs_review"
+                    string="Needs review"
+                    domain="[('needs_review', '=', True)]"
+                />
+                <filter
+                    name="pending"
+                    string="Waiting for DGII"
+                    domain="[('state', 'in', ('to_send', 'sent', 'send_failed'))]"
+                />
+            </search>
+        </field>
+    </record>
+    <record id="action_l10n_do_ecf_document" model="ir.actions.act_window">
+        <field name="name">e-CF documents</field>
+        <field name="res_model">l10n_do_ecf.document</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <record id="view_l10n_do_ecf_annulment_list" model="ir.ui.view">
+        <field name="name">l10n_do_ecf.annulment.list</field>
+        <field name="model">l10n_do_ecf.annulment</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name" />
+                <field name="company_id" groups="base.group_multi_company" />
+                <field name="environment" />
+                <field name="total_count" />
+                <field name="state" />
+            </list>
+        </field>
+    </record>
+    <record id="view_l10n_do_ecf_annulment_form" model="ir.ui.view">
+        <field name="name">l10n_do_ecf.annulment.form</field>
+        <field name="model">l10n_do_ecf.annulment</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button
+                        name="action_send"
+                        string="Send to DGII"
+                        type="object"
+                        class="oe_highlight"
+                        invisible="state not in ('draft', 'failed')"
+                        groups="account.group_account_manager"
+                    />
+                    <field name="state" widget="statusbar" />
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="company_id" />
+                            <field name="environment" />
+                            <field name="total_count" />
+                        </group>
+                        <group>
+                            <field name="generated_at" />
+                            <field name="attachment_id" />
+                            <field name="messages" />
+                            <field name="excluded_numbers" />
+                        </group>
+                    </group>
+                    <field name="line_ids" readonly="state not in ('draft', 'failed')">
+                        <list editable="bottom">
+                            <field name="document_type_id" />
+                            <field name="first_number" />
+                            <field name="last_number" />
+                            <field name="void_to_end" />
+                            <field name="count" />
+                        </list>
+                    </field>
+                </sheet>
+                <chatter />
+            </form>
+        </field>
+    </record>
+    <record id="action_l10n_do_ecf_annulment" model="ir.actions.act_window">
+        <field name="name">e-NCF voiding (ANECF)</field>
+        <field name="res_model">l10n_do_ecf.annulment</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <record id="view_l10n_do_ecf_environment_wizard_form" model="ir.ui.view">
+        <field name="name">l10n_do_ecf.environment.wizard.form</field>
+        <field name="model">l10n_do_ecf.environment.wizard</field>
+        <field name="arch" type="xml">
+            <form>
+                <group>
+                    <field name="company_id" readonly="1" />
+                    <field name="old_environment" />
+                    <field name="new_environment" />
+                </group>
+                <div class="alert alert-warning" role="alert">
+                    <field name="confirmation" />
+                </div>
+                <footer>
+                    <button
+                        name="action_confirm"
+                        string="Confirm the change"
+                        type="object"
+                        class="oe_highlight"
+                    />
+                    <button string="Cancel" special="cancel" class="btn-secondary" />
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <menuitem
+        id="menu_l10n_do_ecf_root"
+        name="Dominican e-CF"
+        parent="account.menu_finance_configuration"
+        sequence="50"
+        groups="account.group_account_invoice"
+    />
+    <menuitem
+        id="menu_l10n_do_ecf_range"
+        action="action_l10n_do_ecf_range"
+        parent="menu_l10n_do_ecf_root"
+        sequence="10"
+    />
+    <menuitem
+        id="menu_l10n_do_ecf_document"
+        action="action_l10n_do_ecf_document"
+        parent="menu_l10n_do_ecf_root"
+        sequence="20"
+    />
+    <menuitem
+        id="menu_l10n_do_ecf_annulment"
+        action="action_l10n_do_ecf_annulment"
+        parent="menu_l10n_do_ecf_root"
+        sequence="30"
+    />
+</odoo>

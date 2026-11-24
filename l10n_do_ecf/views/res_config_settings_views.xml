@@ -1,0 +1,184 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="res_config_settings_view_form" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.l10n_do_ecf</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="account.res_config_settings_view_form" />
+        <field name="arch" type="xml">
+            <xpath
+                expr="//block[@name='default_taxes_setting_container']"
+                position="before"
+            >
+                <block
+                    title="Dominican e-CF (DGII)"
+                    name="l10n_do_ecf"
+                    invisible="country_code != 'DO'"
+                >
+                    <setting
+                        id="l10n_do_ecf_enabled"
+                        string="Issue e-CF"
+                        help="Number, sign and send invoices, notes and bills to DGII."
+                        company_dependent="1"
+                    >
+                        <field name="l10n_do_ecf_enabled" />
+                        <div class="content-group" invisible="not l10n_do_ecf_enabled">
+                            <div class="row mt8">
+                                <label
+                                    for="l10n_do_ecf_environment"
+                                    class="col-lg-5 o_light_label"
+                                />
+                                <field name="l10n_do_ecf_environment" />
+                                <button
+                                    name="l10n_do_ecf_action_change_environment"
+                                    type="object"
+                                    string="Change environment"
+                                    class="btn-link"
+                                    icon="oi-arrow-right"
+                                />
+                            </div>
+                            <div class="row">
+                                <label
+                                    for="l10n_do_ecf_start_date"
+                                    class="col-lg-5 o_light_label"
+                                />
+                                <field name="l10n_do_ecf_start_date" />
+                            </div>
+                            <div class="row">
+                                <label
+                                    for="l10n_do_ecf_offline"
+                                    class="col-lg-5 o_light_label"
+                                />
+                                <field name="l10n_do_ecf_offline" />
+                            </div>
+                            <div class="row">
+                                <label
+                                    for="l10n_do_ecf_send_rate"
+                                    class="col-lg-5 o_light_label"
+                                />
+                                <field name="l10n_do_ecf_send_rate" />
+                            </div>
+                            <div class="row">
+                                <label
+                                    for="l10n_do_ecf_low_range_threshold"
+                                    class="col-lg-5 o_light_label"
+                                />
+                                <field name="l10n_do_ecf_low_range_threshold" />
+                            </div>
+                            <div class="mt8">
+                                <button
+                                    name="l10n_do_ecf_action_create_precertification_ranges"
+                                    type="object"
+                                    string="Create pre-certification ranges"
+                                    class="btn-link"
+                                    icon="oi-arrow-right"
+                                    invisible="l10n_do_ecf_environment != 'testecf'"
+                                />
+                            </div>
+                        </div>
+                    </setting>
+                    <setting
+                        id="l10n_do_ecf_certificate"
+                        string="Signing certificate"
+                        company_dependent="1"
+                    >
+                        <field name="l10n_do_ecf_certificate_id" />
+                        <div
+                            class="text-warning"
+                            invisible="not l10n_do_ecf_certificate_warning"
+                        >
+                            <field name="l10n_do_ecf_certificate_warning" />
+                        </div>
+                        <div class="content-group" invisible="not l10n_do_ecf_certificate_id">
+                            <div class="row">
+                                <label
+                                    for="l10n_do_ecf_certificate_subject"
+                                    class="col-lg-5 o_light_label"
+                                />
+                                <field name="l10n_do_ecf_certificate_subject" />
+                            </div>
+                            <div class="row">
+                                <label
+                                    for="l10n_do_ecf_certificate_serial"
+                                    class="col-lg-5 o_light_label"
+                                />
+                                <field name="l10n_do_ecf_certificate_serial" />
+                            </div>
+                            <div class="row">
+                                <label
+                                    for="l10n_do_ecf_certificate_expiry"
+                                    class="col-lg-5 o_light_label"
+                                />
+                                <field name="l10n_do_ecf_certificate_expiry" />
+                            </div>
+                        </div>
+                    </setting>
+                    <setting
+                        id="l10n_do_ecf_issuer"
+                        string="Issuer data for DGII"
+                        company_dependent="1"
+                    >
+                        <div class="content-group">
+                            <div class="row">
+                                <label
+                                    for="l10n_do_ecf_trade_name"
+                                    class="col-lg-5 o_light_label"
+                                />
+                                <field name="l10n_do_ecf_trade_name" />
+                            </div>
+                            <div class="row">
+                                <label
+                                    for="l10n_do_ecf_branch"
+                                    class="col-lg-5 o_light_label"
+                                />
+                                <field name="l10n_do_ecf_branch" />
+                            </div>
+                            <div class="row">
+                                <label
+                                    for="l10n_do_ecf_municipality_code"
+                                    class="col-lg-5 o_light_label"
+                                />
+                                <field name="l10n_do_ecf_municipality_code" />
+                            </div>
+                            <div class="row">
+                                <label
+                                    for="l10n_do_ecf_economic_activity"
+                                    class="col-lg-5 o_light_label"
+                                />
+                                <field name="l10n_do_ecf_economic_activity" />
+                            </div>
+                        </div>
+                    </setting>
+                    <setting
+                        id="l10n_do_ecf_services"
+                        string="Services to register with DGII"
+                        company_dependent="1"
+                    >
+                        <div class="content-group">
+                            <div class="row">
+                                <label
+                                    for="l10n_do_ecf_public_base_url"
+                                    class="col-lg-5 o_light_label"
+                                />
+                                <field name="l10n_do_ecf_public_base_url" />
+                            </div>
+                            <div class="row">
+                                <label
+                                    for="l10n_do_ecf_inbound_auth"
+                                    class="col-lg-5 o_light_label"
+                                />
+                                <field name="l10n_do_ecf_inbound_auth" />
+                            </div>
+                            <field name="l10n_do_ecf_service_urls" />
+                            <div
+                                class="text-warning"
+                                invisible="not l10n_do_ecf_service_url_warning"
+                            >
+                                <field name="l10n_do_ecf_service_url_warning" />
+                            </div>
+                        </div>
+                    </setting>
+                </block>
+            </xpath>
+        </field>
+    </record>
+</odoo>

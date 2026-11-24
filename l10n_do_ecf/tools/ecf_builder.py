@@ -1,0 +1,657 @@
+"""Build the e-CF values of a move (spec R22-R38, Appendix A.3, A.5, A.8).
+
+The result is a nested dict that `xmltools.build_document` turns into XML in the
+order of the type's XSD; elements that the type's XSD does not have are dropped
+there (R23). This module also runs the checks that must refuse posting.
+"""
+
+from collections import defaultdict
+from datetime import timedelta
+
+from odoo import _
+from odoo.exceptions import UserError
+from odoo.tools import float_compare, float_is_zero, float_round
+
+from ..const import (
+    DGII_CURRENCY_CODES,
+    ITBIS_RATES,
+    MAX_LINES,
+    RFCE_THRESHOLD,
+    SUPPORTED_ADDITIONAL_TAX_CODES,
+)
+from . import xmltools as xt
+
+FORCED_INDICATOR = {"43": "4", "44": "4", "47": "4", "46": "3"}
+NO_ADDITIONAL_TAX_TYPES = ("41", "43", "46", "47")
+# B-series prefixes (pre-electronic NCF) -> matching e-CF type (R99).
+B_SERIES_TYPES = {
+    "01": "31",
+    "02": "32",
+    "03": "33",
+    "04": "34",
+    "11": "41",
+    "13": "43",
+    "14": "44",
+    "15": "45",
+    "16": "46",
+    "17": "47",
+}
+
+
+def referenced_type(ncf):
+    """e-CF type of a referenced document number (e-NCF or series B)."""
+    if not ncf:
+        return None
+    if ncf.startswith("E") and len(ncf) == 13:
+        return ncf[1:3]
+    if ncf.startswith("B") and len(ncf) == 11:
+        return B_SERIES_TYPES.get(ncf[1:3])
+    return None
+
+
+class EcfBuilder:
+    """Collect the values of one e-CF for `move`."""
+
+    def __init__(self, move, type_code, encf, expiry_date=None, reference=None):
+        self.move = move
+        self.env = move.env
+        self.company = move.company_id
+        self.type = type_code
+        self.encf = encf
+        self.expiry_date = expiry_date
+        self.reference = reference or {}
+        self.errors = []
+        self.company_currency = self.company.currency_id
+        self.currency = move.currency_id
+        self.foreign = self.currency != self.company_currency
+        self.rate = (move.invoice_currency_rate or 1.0) if self.foreign else 1.0
+        self.items = []
+        self.line_info = []
+
+    # ------------------------------------------------------------------
+    # Entry point
+    # ------------------------------------------------------------------
+
+    def build(self):
+        self._check_currency()
+        self._build_items()
+        totals = self._build_totals()
+        values = {
+            "Encabezado": {
+                "Version": "1.0",
+                "IdDoc": self._id_doc(totals),
+                "Emisor": self._issuer(),
+                "Comprador": self._buyer(totals),
+                "Totales": totals,
+                "OtraMoneda": self._other_currency(totals),
+            },
+            "DetallesItems": {"Item": self.items},
+            "InformacionReferencia": self._reference(),
+            "FechaHoraFirma": "01-01-2000 00:00:00",
+        }
+        self._check_tolerances(totals)
+        if self.errors:
+            raise UserError(
+                _("The e-CF cannot be issued:\n%s", "\n".join(f"- {e}" for e in self.errors))
+            )
+        return values
+
+    # ------------------------------------------------------------------
+    # Amount helpers
+    # ------------------------------------------------------------------
+
+    def to_dop(self, amount_currency):
+        if not self.foreign:
+            return amount_currency
+        return amount_currency / self.rate if self.rate else 0.0
+
+    def round(self, amount):
+        return float_round(amount, precision_digits=2)
+
+    def _check_currency(self):
+        """R34: DGII's currency list and the three-integer-digit exchange rate."""
+        if not self.foreign:
+            return
+        if self.currency.name not in DGII_CURRENCY_CODES:
+            self.errors.append(
+                _(
+                    "The currency %s is not in DGII's currency list.",
+                    self.currency.name,
+                )
+            )
+        if self.rate and 1.0 / self.rate >= 1000:
+            self.errors.append(
+                _("The exchange rate must be below 1,000 DOP per unit of currency.")
+            )
+
+    # ------------------------------------------------------------------
+    # Lines (R29, R30, R33, R37, R38)
+    # ------------------------------------------------------------------
+
+    def _product_lines(self):
+        return self.move.invoice_line_ids.filtered(lambda l: l.display_type == "product")
+
+    def _tax_details_by_line(self):
+        base_lines, _tax_lines = self.move._get_rounded_base_and_tax_lines()
+        details = {}
+        for base_line in base_lines:
+            record = base_line.get("record")
+            if record is not None and record._name == "account.move.line":
+                details[record] = base_line["tax_details"]["taxes_data"]
+        return details
+
+    def _classify_taxes(self, line):
+        taxes = line.tax_ids.flatten_taxes_hierarchy()
+        withholding = taxes.filtered("l10n_do_ecf_withholding_kind")
+        additional = (taxes - withholding).filtered("l10n_do_ecf_additional_tax_code")
+        itbis = (taxes - withholding - additional).filtered("l10n_do_ecf_billing_indicator")
+        unknown = taxes - withholding - additional - itbis
+        for tax in unknown:
+            self.errors.append(
+                _(
+                    "Line %(line)s: the tax %(tax)s has no e-CF classification "
+                    "(billing indicator, additional-tax code or withholding).",
+                    line=line.name or "",
+                    tax=tax.name,
+                )
+            )
+        return itbis, additional, withholding
+
+    def _indicator(self, line, itbis):
+        if len(itbis) > 1:
+            self.errors.append(
+                _("Line %s carries two ITBIS taxes.", xt.first_line(line.name))
+            )
+        indicator = itbis[:1].l10n_do_ecf_billing_indicator or "4"
+        forced = FORCED_INDICATOR.get(self.type)
+        if forced and indicator != forced:
+            self.errors.append(
+                _(
+                    "Line %(line)s: type %(type)s requires billing indicator %(forced)s "
+                    "(%(meaning)s).",
+                    line=xt.first_line(line.name),
+                    type=self.type,
+                    forced=forced,
+                    meaning=_("exempt") if forced == "4" else _("ITBIS 0%"),
+                )
+            )
+        return indicator
+
+    def _unit_price(self, line, taxes):
+        price_unit = line.price_unit
+        if any(tax.price_include for tax in taxes):
+            gross = line.price_unit * line.quantity * (1 - (line.discount or 0.0) / 100.0)
+            if gross:
+                price_unit = price_unit * line.price_subtotal / gross
+        return self.to_dop(price_unit)
+
+    def _line_tax_amounts(self, taxes_data):
+        """Per-tax amounts of one line: (DOP, document currency)."""
+        amounts = defaultdict(float)
+        amounts_currency = defaultdict(float)
+        for tax_data in taxes_data or []:
+            amounts[tax_data["tax"]] += abs(tax_data["tax_amount"])
+            amounts_currency[tax_data["tax"]] += abs(tax_data["tax_amount_currency"])
+        return amounts, amounts_currency
+
+    def _build_items(self):
+        lines = self._product_lines()
+        if not lines:
+            self.errors.append(_("An e-CF needs at least one product line."))
+        if len(lines) > MAX_LINES:
+            self.errors.append(_("An e-CF cannot have more than 1,000 lines."))
+        details = self._tax_details_by_line()
+        for index, line in enumerate(lines, start=1):
+            self.items.append(self._item(index, line, details.get(line)))
+
+    def _item(self, index, line, taxes_data):
+        precision = self.currency.rounding
+        if float_compare(line.price_subtotal, 0.0, precision_rounding=precision) < 0:
+            self.errors.append(
+                _("Line %s has a negative amount.", xt.first_line(line.name))
+            )
+        quantity = float_round(line.quantity, precision_digits=2)
+        if quantity <= 0:
+            self.errors.append(
+                _("Line %s needs a quantity above zero.", xt.first_line(line.name))
+            )
+        itbis, additional, withholding = self._classify_taxes(line)
+        indicator = self._indicator(line, itbis)
+        tax_amounts, tax_amounts_currency = self._line_tax_amounts(taxes_data)
+        amount = abs(line.balance) if self.foreign else line.price_subtotal
+        amount_currency = line.price_subtotal
+        if self._text_correction():
+            amount = amount_currency = 0.0
+        price = float_round(self._unit_price(line, line.tax_ids), precision_digits=4)
+        discount_pct = float_round(line.discount or 0.0, precision_digits=2)
+        discount = self.round(price * quantity * discount_pct / 100.0) if discount_pct else 0.0
+        name = xt.clean_text(
+            xt.first_line(line.product_id.name if line.product_id else line.name), 80
+        ) or xt.clean_text(line.product_id.display_name, 80)
+        description = xt.clean_text(line.name, 1000)
+        is_service = self.type == "47" or (line.product_id.type == "service")
+        item = {
+            "NumeroLinea": str(index),
+            "IndicadorFacturacion": indicator,
+            "Retencion": self._withholding(line, withholding, tax_amounts, is_service),
+            "NombreItem": name,
+            "IndicadorBienoServicio": "2" if is_service else "1",
+            "DescripcionItem": description if description and description != name else None,
+            "CantidadItem": xt.fmt_quantity(quantity),
+            "UnidadMedida": str(line.product_uom_id.l10n_do_ecf_unit_code)
+            if line.product_uom_id.l10n_do_ecf_unit_code
+            else None,
+            "PrecioUnitarioItem": xt.fmt_price(price),
+            "MontoItem": xt.fmt_amount(amount),
+        }
+        if discount:
+            item["DescuentoMonto"] = xt.fmt_amount(discount)
+            item["TablaSubDescuento"] = {
+                "SubDescuento": [
+                    {
+                        "TipoSubDescuento": "%",
+                        "SubDescuentoPorcentaje": xt.fmt_percent(discount_pct),
+                        "MontoSubDescuento": xt.fmt_amount(discount),
+                    }
+                ]
+            }
+        codes = self._line_additional_codes(line, additional)
+        if codes:
+            item["TablaImpuestoAdicional"] = {
+                "ImpuestoAdicional": [{"TipoImpuesto": code} for code in codes]
+            }
+        if self.foreign:
+            item["OtraMonedaDetalle"] = {
+                "PrecioOtraMoneda": xt.fmt_price(
+                    self._unit_price(line, line.tax_ids) * self.rate
+                ),
+                "DescuentoOtraMoneda": xt.fmt_amount(
+                    line.price_unit * line.quantity * discount_pct / 100.0
+                )
+                if discount_pct
+                else None,
+                "MontoItemOtraMoneda": xt.fmt_amount(amount_currency),
+            }
+        self.line_info.append(
+            {
+                "line": line,
+                "indicator": indicator,
+                "amount": self.round(amount),
+                "price": price,
+                "quantity": quantity,
+                "discount": discount,
+                "itbis": sum(tax_amounts[tax] for tax in itbis),
+                "itbis_currency": sum(tax_amounts_currency[tax] for tax in itbis),
+                "additional": {tax: tax_amounts[tax] for tax in additional},
+                "amount_currency": amount_currency,
+            }
+        )
+        return item
+
+    def _text_correction(self):
+        return self.type == "34" and self.reference.get("code") == "2"
+
+    def _line_additional_codes(self, line, additional):
+        codes = []
+        for tax in additional:
+            code = tax.l10n_do_ecf_additional_tax_code
+            if code not in SUPPORTED_ADDITIONAL_TAX_CODES:
+                self.errors.append(
+                    _(
+                        "The tax %(tax)s uses additional-tax code %(code)s; ISC on "
+                        "alcohol and tobacco is not supported.",
+                        tax=tax.name,
+                        code=code,
+                    )
+                )
+            elif self.type in NO_ADDITIONAL_TAX_TYPES:
+                self.errors.append(
+                    _(
+                        "Type %(type)s does not allow additional taxes (%(tax)s).",
+                        type=self.type,
+                        tax=tax.name,
+                    )
+                )
+            if code not in codes:
+                codes.append(code)
+        if len(codes) > 2:
+            self.errors.append(
+                _(
+                    "Line %s carries more than two additional taxes.",
+                    xt.first_line(line.name),
+                )
+            )
+        return codes
+
+    def _withholding(self, line, withholding, tax_amounts, is_service):
+        """R38: the Retencion block."""
+        itbis_withheld = sum(
+            tax_amounts[tax]
+            for tax in withholding
+            if tax.l10n_do_ecf_withholding_kind == "itbis"
+        )
+        isr_withheld = sum(
+            tax_amounts[tax] for tax in withholding if tax.l10n_do_ecf_withholding_kind == "isr"
+        )
+        itbis_withheld = self.round(itbis_withheld)
+        isr_withheld = self.round(isr_withheld)
+        if self.type in ("41", "47"):
+            block = {"IndicadorAgenteRetencionoPercepcion": "1"}
+            if self.type == "41":
+                block["MontoITBISRetenido"] = xt.fmt_amount(itbis_withheld)
+                if isr_withheld and is_service:
+                    block["MontoISRRetenido"] = xt.fmt_amount(isr_withheld)
+            else:
+                block["MontoISRRetenido"] = xt.fmt_amount(isr_withheld)
+        elif withholding and self.type in ("31", "33", "34"):
+            block = {
+                "IndicadorAgenteRetencionoPercepcion": "1",
+                "MontoITBISRetenido": xt.fmt_amount(itbis_withheld),
+                "MontoISRRetenido": xt.fmt_amount(isr_withheld),
+            }
+        else:
+            return None
+        self.line_withholdings = getattr(self, "line_withholdings", [])
+        self.line_withholdings.append(
+            (
+                itbis_withheld if "MontoITBISRetenido" in block else None,
+                isr_withheld if "MontoISRRetenido" in block else None,
+            )
+        )
+        return block
+
+    # ------------------------------------------------------------------
+    # Totals (R31, R37, R38)
+    # ------------------------------------------------------------------
+
+    def _build_totals(self):
+        by_indicator = defaultdict(float)
+        itbis_by_indicator = defaultdict(float)
+        additional = {}
+        for info in self.line_info:
+            by_indicator[info["indicator"]] += info["amount"]
+            itbis_by_indicator[info["indicator"]] += info["itbis"]
+            for tax, amount in info["additional"].items():
+                code = tax.l10n_do_ecf_additional_tax_code
+                entry = additional.setdefault(code, {"rate": tax.amount, "amount": 0.0})
+                entry["amount"] += amount
+        totals = {}
+        taxed_total = 0.0
+        for indicator in ("1", "2", "3"):
+            if indicator in by_indicator:
+                taxed = self.round(by_indicator[indicator])
+                taxed_total += taxed
+                totals[f"MontoGravadoI{indicator}"] = xt.fmt_amount(taxed)
+                totals[f"ITBIS{indicator}"] = str(ITBIS_RATES[indicator])
+                totals[f"TotalITBIS{indicator}"] = xt.fmt_amount(
+                    itbis_by_indicator[indicator]
+                )
+        total_itbis = self.round(sum(itbis_by_indicator[i] for i in ("1", "2", "3")))
+        exempt = self.round(by_indicator.get("4", 0.0))
+        additional_total = self.round(sum(e["amount"] for e in additional.values()))
+        if any(i in by_indicator for i in ("1", "2", "3")):
+            totals["MontoGravadoTotal"] = xt.fmt_amount(taxed_total)
+            totals["TotalITBIS"] = xt.fmt_amount(total_itbis)
+        if "4" in by_indicator:
+            totals["MontoExento"] = xt.fmt_amount(exempt)
+        if additional:
+            totals["MontoImpuestoAdicional"] = xt.fmt_amount(additional_total)
+            totals["ImpuestosAdicionales"] = {
+                "ImpuestoAdicional": [
+                    {
+                        "TipoImpuesto": code,
+                        "TasaImpuestoAdicional": xt.fmt_percent(entry["rate"]),
+                        "OtrosImpuestosAdicionales": xt.fmt_amount(entry["amount"]),
+                    }
+                    for code, entry in sorted(additional.items())
+                ]
+            }
+        total = self.round(taxed_total + exempt + total_itbis + additional_total)
+        totals["MontoTotal"] = xt.fmt_amount(total)
+        if "0" in by_indicator:
+            totals["MontoNoFacturable"] = xt.fmt_amount(by_indicator["0"])
+        withholdings = getattr(self, "line_withholdings", [])
+        itbis_values = [w[0] for w in withholdings if w[0] is not None]
+        isr_values = [w[1] for w in withholdings if w[1] is not None]
+        if itbis_values:
+            totals["TotalITBISRetenido"] = xt.fmt_amount(sum(itbis_values))
+        if isr_values:
+            totals["TotalISRRetencion"] = xt.fmt_amount(sum(isr_values))
+        self.total = total
+        self.additional = additional
+        self.by_indicator = by_indicator
+        self.itbis_by_indicator = itbis_by_indicator
+        return totals
+
+    def _other_currency(self, totals):
+        """R34: OtraMoneda, from the document-currency amounts of the lines;
+        additional taxes are computed in DOP and converted (Appendix A.5)."""
+        if not self.foreign:
+            return None
+        rate = self.rate
+        taxed = defaultdict(float)
+        itbis = defaultdict(float)
+        for info in self.line_info:
+            taxed[info["indicator"]] += info["amount_currency"]
+            itbis[info["indicator"]] += info["itbis_currency"]
+        values = {
+            "TipoMoneda": DGII_CURRENCY_CODES.get(self.currency.name),
+            "TipoCambio": xt.fmt_rate(1.0 / rate) if rate else None,
+        }
+        taxed_total = itbis_total = 0.0
+        for indicator in ("1", "2", "3"):
+            if f"MontoGravadoI{indicator}" in totals:
+                taxed_total += self.round(taxed[indicator])
+                itbis_total += self.round(itbis[indicator])
+                values[f"MontoGravado{indicator}OtraMoneda"] = xt.fmt_amount(taxed[indicator])
+                values[f"TotalITBIS{indicator}OtraMoneda"] = xt.fmt_amount(itbis[indicator])
+        if "MontoGravadoTotal" in totals:
+            values["MontoGravadoTotalOtraMoneda"] = xt.fmt_amount(taxed_total)
+            values["TotalITBISOtraMoneda"] = xt.fmt_amount(itbis_total)
+        exempt = self.round(taxed["4"]) if "MontoExento" in totals else 0.0
+        if "MontoExento" in totals:
+            values["MontoExentoOtraMoneda"] = xt.fmt_amount(exempt)
+        additional_total = 0.0
+        if self.additional:
+            groups = []
+            for code, entry in sorted(self.additional.items()):
+                amount = self.round(entry["amount"] * rate)
+                additional_total += amount
+                groups.append(
+                    {
+                        "TipoImpuestoOtraMoneda": code,
+                        "TasaImpuestoAdicionalOtraMoneda": xt.fmt_percent(entry["rate"]),
+                        "OtrosImpuestosAdicionalesOtraMoneda": xt.fmt_amount(amount),
+                    }
+                )
+            values["MontoImpuestoAdicionalOtraMoneda"] = xt.fmt_amount(additional_total)
+            values["ImpuestosAdicionalesOtraMoneda"] = {"ImpuestoAdicionalOtraMoneda": groups}
+        values["MontoTotalOtraMoneda"] = xt.fmt_amount(
+            taxed_total + exempt + itbis_total + additional_total
+        )
+        return values
+
+    def _check_tolerances(self, totals):
+        """R32: recompute DGII's checks and refuse what DGII would only accept
+        conditionally."""
+        for info in self.line_info:
+            expected = info["price"] * info["quantity"] - info["discount"]
+            if self._text_correction():
+                continue
+            if abs(expected - info["amount"]) > 1.0:
+                self.errors.append(
+                    _(
+                        "Line %(line)s: %(amount)s differs by more than 1.00 from "
+                        "quantity x unit price - discount.",
+                        line=xt.first_line(info["line"].name),
+                        amount=xt.fmt_amount(info["amount"]),
+                    )
+                )
+        tolerance = max(len(self.line_info), 1)
+        for indicator in ("1", "2"):
+            taxed = totals.get(f"MontoGravadoI{indicator}")
+            if taxed is None:
+                continue
+            expected = float(taxed) * ITBIS_RATES[indicator] / 100.0
+            actual = float(totals[f"TotalITBIS{indicator}"])
+            if abs(expected - actual) > tolerance:
+                self.errors.append(
+                    _(
+                        "TotalITBIS%(n)s %(actual)s differs from DGII's computation "
+                        "%(expected)s by more than the tolerance.",
+                        n=indicator,
+                        actual=xt.fmt_amount(actual),
+                        expected=xt.fmt_amount(expected),
+                    )
+                )
+
+    # ------------------------------------------------------------------
+    # Header sections
+    # ------------------------------------------------------------------
+
+    def _payment(self):
+        """R35: TipoPago, FechaLimitePago and TerminoPago."""
+        move = self.move
+        if float_is_zero(self.total, precision_digits=2):
+            return {"TipoPago": "3"}
+        due = move.invoice_date_due
+        if not due or due <= move.invoice_date:
+            return {"TipoPago": "1"}
+        return {
+            "TipoPago": "2",
+            "FechaLimitePago": xt.fmt_date(due),
+            "TerminoPago": xt.clean_pattern_text(move.invoice_payment_term_id.name, 15),
+        }
+
+    def _id_doc(self, totals):
+        move = self.move
+        id_doc = {
+            "TipoeCF": self.type,
+            "eNCF": self.encf,
+            "FechaVencimientoSecuencia": xt.fmt_date(self.expiry_date)
+            if self.type not in ("32", "34")
+            else None,
+            "IndicadorMontoGravado": "0"
+            if any(i in self.by_indicator for i in ("1", "2", "3"))
+            else None,
+            "TipoIngresos": move.l10n_do_ecf_income_type or "01",
+        }
+        if self.type == "34":
+            id_doc["IndicadorNotaCredito"] = self._credit_note_indicator()
+        id_doc.update(self._payment())
+        return id_doc
+
+    def _credit_note_indicator(self):
+        """R36: 1 when the note is dated more than 30 days after the credited
+        document, else 0."""
+        origin_date = self.reference.get("date")
+        note_date = self.move.invoice_date
+        if origin_date and note_date and note_date - origin_date > timedelta(days=30):
+            return "1"
+        return "0"
+
+    def _issuer(self):
+        """R28: Emisor."""
+        company = self.company
+        partner = company.partner_id
+        street = ", ".join(p for p in (company.street, company.street2) if p)
+        phone = xt.clean_phone(company.phone)
+        if self.move.invoice_date and company.l10n_do_ecf_start_date and (
+            self.move.invoice_date < company.l10n_do_ecf_start_date
+        ):
+            self.errors.append(
+                _(
+                    "The issue date %(date)s is before the date the company became an "
+                    "electronic issuer (%(start)s).",
+                    date=self.move.invoice_date,
+                    start=company.l10n_do_ecf_start_date,
+                )
+            )
+        return {
+            "RNCEmisor": company._l10n_do_ecf_rnc(),
+            "RazonSocialEmisor": xt.clean_text(company.name, 150),
+            "NombreComercial": xt.clean_text(company.l10n_do_ecf_trade_name, 150),
+            "Sucursal": xt.clean_text(company.l10n_do_ecf_branch, 20),
+            "DireccionEmisor": xt.clean_text(street, 100),
+            "Municipio": company.l10n_do_ecf_municipality_code or None,
+            "Provincia": company.state_id.l10n_do_ecf_dgii_code or None,
+            "TablaTelefonoEmisor": {"TelefonoEmisor": [phone]} if phone else None,
+            "CorreoEmisor": xt.clean_email(company.email or partner.email),
+            "WebSite": xt.clean_text(company.website, 50),
+            "ActividadEconomica": xt.clean_text(company.l10n_do_ecf_economic_activity, 100),
+            "CodigoVendedor": xt.clean_text(self.move.invoice_user_id.login, 60),
+            "FechaEmision": xt.fmt_date(self.move.invoice_date),
+        }
+
+    def _buyer_identity(self):
+        partner = self.move.commercial_partner_id
+        rnc = foreign_id = None
+        if partner._l10n_do_ecf_is_foreign():
+            foreign_id = xt.clean_text((partner.vat or "").replace(" ", ""), 20)
+        else:
+            digits = xt.only_digits(partner.vat)
+            if len(digits) in (9, 11):
+                rnc = digits
+        return partner, rnc, foreign_id
+
+    def _rule_type(self):
+        """R9: types 33 and 34 follow the rule of the document they modify."""
+        if self.type in ("33", "34"):
+            return referenced_type(self.reference.get("ncf")) or "31"
+        return self.type
+
+    def _buyer(self, totals):
+        """R9, R10: Comprador."""
+        if self.type == "43":
+            return None
+        partner, rnc, foreign_id = self._buyer_identity()
+        name = xt.clean_text(partner.name, 150)
+        rule = self._rule_type()
+        reference_total = self.reference.get("total")
+        total = reference_total if reference_total is not None else self.total
+        missing = []
+        if rule in ("31", "45", "41"):
+            if not rnc:
+                missing.append(_("the buyer's RNC or cédula"))
+            elif rule in ("31", "45") and not partner._check_vat_number("DO", rnc):
+                missing.append(_("a valid RNC or cédula for the buyer (%s)", rnc))
+        elif rule in ("44", "46") or (rule == "32" and total >= RFCE_THRESHOLD):
+            if not rnc and not foreign_id:
+                missing.append(_("the buyer's RNC, cédula or foreign tax ID"))
+        if rule != "47" and not name:
+            missing.append(_("the buyer's name"))
+        if missing:
+            self.errors.append(
+                _("Missing buyer data for type %(type)s: %(missing)s", type=self.type,
+                  missing=", ".join(missing))
+            )
+        if self.type == "47":
+            return {"IdentificadorExtranjero": foreign_id, "RazonSocialComprador": name}
+        street = ", ".join(p for p in (partner.street, partner.street2) if p)
+        buyer = {
+            "RNCComprador": rnc,
+            "IdentificadorExtranjero": None if rnc else foreign_id,
+            "RazonSocialComprador": name,
+            "CorreoComprador": xt.clean_email(partner.email),
+            "DireccionComprador": xt.clean_text(street, 100),
+            "ProvinciaComprador": partner.state_id.l10n_do_ecf_dgii_code or None,
+            "CodigoInternoComprador": xt.clean_text(partner.ref, 20),
+        }
+        if self.type == "46" and partner.country_id:
+            country = xt.clean_pattern_text(partner.country_id.name, 60, r"[^A-Za-zñÑáéíóúÁÉÍÓÚ ]")
+            buyer["PaisComprador"] = country if country and len(country) >= 3 else None
+        return buyer
+
+    def _reference(self):
+        """R36: InformacionReferencia."""
+        reference = self.reference
+        if not reference.get("ncf"):
+            return None
+        return {
+            "NCFModificado": reference["ncf"],
+            "FechaNCFModificado": xt.fmt_date(reference.get("date")),
+            "CodigoModificacion": reference.get("code"),
+            "RazonModificacion": xt.clean_text(reference.get("reason"), 90)
+            if self.type in ("33", "34")
+            else None,
+        }
