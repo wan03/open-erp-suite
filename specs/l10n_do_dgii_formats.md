@@ -102,7 +102,7 @@ restate.
 - **R11.** A partner's identification is its `vat` with every non-digit character
   removed when the partner's country is the Dominican Republic or empty; 9 digits give
   identification type `1` (RNC), 11 digits give type `2` (cédula). Any other length is
-  an error on the row (R61).
+  an error on the row (R57).
 - **R12.** _606:_ the identification is the supplier's (R11), except that rows whose NCF
   type is `13` (minor expenses) or `17` (payments abroad), whether `B`, legacy or `E`
   series, carry the **company's own** RNC/cédula and its type (DGII's 606 instructions
