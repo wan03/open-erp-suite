@@ -18,6 +18,7 @@ from ..const import (
     ECF_STATES,
     ECF_TYPES,
     ENCF_RE,
+    ENVIRONMENTS,
     FINAL_STATES,
     INCOME_TYPES,
     MODIFICATION_CODES,
@@ -46,6 +47,33 @@ UNDRAFTABLE_STATES = ("to_send", "sent", "send_failed", "accepted", "accepted_co
 class AccountMove(models.Model):
     _inherit = "account.move"
 
+    # EXTENDS account / l10n_latam_invoice_document: the same e-NCF may exist once
+    # per environment (R90, R94), e.g. E310000000001 in pre-certification and in
+    # production. For moves without e-CF the column is empty and nothing changes.
+    _unique_name = models.UniqueIndex(
+        "(name, journal_id, COALESCE(l10n_do_ecf_environment, ''))"
+        " WHERE (state = 'posted' AND name != '/'"
+        " AND (l10n_latam_document_type_id IS NULL"
+        " OR move_type NOT IN ('in_invoice', 'in_refund', 'in_receipt')))",
+        "Another entry with the same name already exists.",
+    )
+    _unique_name_latam = models.UniqueIndex(
+        "(name, commercial_partner_id, l10n_latam_document_type_id, company_id,"
+        " COALESCE(l10n_do_ecf_environment, ''))"
+        " WHERE (state = 'posted' AND name != '/'"
+        " AND (l10n_latam_document_type_id IS NOT NULL"
+        " AND move_type IN ('in_invoice', 'in_refund', 'in_receipt')))",
+        "Another entry with the same name already exists.",
+    )
+    _unique_l10n_do_ecf_encf = models.UniqueIndex(
+        "(company_id, l10n_do_ecf_environment, l10n_do_ecf_encf)"
+        " WHERE l10n_do_ecf_encf IS NOT NULL AND state != 'cancel'",
+        "This e-NCF is already used by another move.",
+    )
+
+    l10n_do_ecf_environment = fields.Selection(
+        ENVIRONMENTS, string="e-CF environment", copy=False, readonly=True
+    )
     l10n_do_ecf_encf = fields.Char(
         string="e-NCF", copy=False, readonly=True, index="btree_not_null", tracking=True
     )
@@ -442,9 +470,10 @@ class AccountMove(models.Model):
             )
         if not ENCF_RE.match(encf) or encf[1:3] != type_code:
             raise UserError(_("%s is not a valid e-NCF for this document.", encf))
-        self.write({"l10n_do_ecf_encf": encf})
+        values = {"l10n_do_ecf_encf": encf, "l10n_do_ecf_environment": environment}
         if self.l10n_do_ecf_type_code == type_code:
-            self.name = encf
+            values["name"] = encf
+        self.write(values)
         reference = reference if reference is not None else self._l10n_do_ecf_reference()
         if reference.get("ncf") and reference["ncf"] == encf:
             raise UserError(_("A document cannot reference itself."))
