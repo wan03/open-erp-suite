@@ -97,6 +97,13 @@ class TestPrintedRepresentation(EcfCommon):
             "15-06-2026 08:00:00",
             "NOT VALID FOR TAX PURPOSES",
             "(E)",
+            "Subtotal gravado",
+            "1000.00",
+            "Subtotal exento",
+            "100.00",
+            "Total ITBIS",
+            "180.00",
+            "1280.00",
         ):
             self.assertIn(text, html)
         images = lxml_html.fromstring(html).xpath("//img[hasclass('l10n_do_ecf_qr')]")

@@ -83,6 +83,9 @@ class FakeDgii:
         self.buyer_certificate = None
         self.buyer_estado = "0"
         self.buyer_broken_signature = False
+        self.buyer_requires_auth = False
+        self.buyer_tokens = set()
+        self.buyer_down = 0  # number of transport failures of the buyer
         self.track_counter = 0
 
     # ------------------------------------------------------------------
@@ -121,7 +124,12 @@ class FakeDgii:
         if self.timeouts[operation]:
             self.timeouts[operation] -= 1
             raise requests.exceptions.ReadTimeout("Read timed out. (read timeout=30)")
-        if operation in ("seed", "validate", "buyer_reception"):
+        if operation.startswith("buyer_") and self.buyer_down:
+            self.buyer_down -= 1
+            raise requests.exceptions.ConnectionError(
+                "Caused by NewConnectionError: Failed to establish a new connection"
+            )
+        if operation in ("seed", "validate") or operation.startswith("buyer_"):
             return getattr(self, f"_{operation}")(request)
         if self.unauthorized[operation]:
             self.unauthorized[operation] -= 1
@@ -132,6 +140,10 @@ class FakeDgii:
 
     def _operation(self, host, path):
         if host == BUYER_HOST:
+            if path.endswith("/fe/autenticacion/api/semilla"):
+                return "buyer_seed"
+            if path.endswith("/fe/autenticacion/api/validacioncertificado"):
+                return "buyer_validate"
             return "buyer_reception"
         routes = (
             ("/autenticacion/api/autenticacion/semilla", "seed"),
@@ -270,7 +282,31 @@ class FakeDgii:
         status, body = self.directory.get(rnc, (200, []))
         return make_response(request, status, body)
 
+    def _buyer_seed(self, request):
+        return self._seed(request)
+
+    def _buyer_validate(self, request):
+        _filename, _content_type, data = parse_multipart(request)["xml"]
+        if not verify_enveloped(data):
+            return make_response(request, 400, "Firma invalida", "text/plain")
+        token = f"buyer-token-{len(self.buyer_tokens) + 1}"
+        self.buyer_tokens.add(token)
+        now = fields.Datetime.now()
+        return make_response(
+            request,
+            200,
+            {
+                "token": token,
+                "expira": (now + timedelta(hours=1)).strftime("%Y-%m-%dT%H:%M:%SZ"),
+                "expedido": now.strftime("%Y-%m-%dT%H:%M:%SZ"),
+            },
+        )
+
     def _buyer_reception(self, request):
+        if self.buyer_requires_auth:
+            header = request.headers.get("Authorization", "")
+            if header[7:] not in self.buyer_tokens:
+                return make_response(request, 401, b"", "text/plain")
         filename, _content_type, data = parse_multipart(request)["xml"]
         self.buyer_received.append((filename, data))
         ecf = etree.fromstring(data)

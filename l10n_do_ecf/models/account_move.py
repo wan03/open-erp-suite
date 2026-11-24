@@ -765,12 +765,41 @@ class AccountMove(models.Model):
             "modified_ncf": False,
             "modification": False,
         }
+        values["totals"] = self._l10n_do_ecf_print_totals(document)
         if type_code in ("33", "34"):
             values["modified_ncf"] = self.l10n_do_ecf_modified_ncf
             values["modification"] = dict(MODIFICATION_CODES).get(
                 self.l10n_do_ecf_modification_code
             )
         return values
+
+    def _l10n_do_ecf_print_totals(self, document):
+        """R82: the totals DGII lists, read from the signed XML (amounts in DOP)."""
+        try:
+            root = xmltools.parse(
+                base64.b64decode(document.xml_attachment_id.sudo().datas)
+            )
+        except Exception:  # pylint: disable=broad-except
+            return []
+        totals = root.find("Encabezado/Totales")
+        if totals is None:
+            return []
+        suffix = " (DOP)" if self.currency_id != self.company_id.currency_id else ""
+        labels = {"001": "Propina legal", "002": "CDT"}
+        rows = []
+        for tag, label in (
+            ("MontoGravadoTotal", "Subtotal gravado"),
+            ("MontoExento", "Subtotal exento"),
+            ("TotalITBIS", "Total ITBIS"),
+        ):
+            if totals.findtext(tag):
+                rows.append((label + suffix, totals.findtext(tag)))
+        for tax in totals.findall("ImpuestosAdicionales/ImpuestoAdicional"):
+            code = tax.findtext("TipoImpuesto")
+            label = labels.get(code, f"Otros impuestos ({code})")
+            rows.append((label + suffix, tax.findtext("OtrosImpuestosAdicionales")))
+        rows.append(("Total" + suffix, totals.findtext("MontoTotal")))
+        return rows
 
     @api.model
     def _l10n_do_ecf_qr_url_from_values(
