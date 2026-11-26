@@ -166,9 +166,13 @@ class L10nDoEcfResponse(models.Model):
                 "reviewed_at": fields.Datetime.now(),
             }
         )
-        self.move_id.activity_ids.filtered(
-            lambda a: a.res_model == "account.move"
-            and a.summary == self.env._("Buyer response to review")
+        moves = self.move_id.filtered(
+            lambda move: not move.l10n_do_ecf_response_ids.filtered(
+                lambda r: r.state == "pending_review"
+            )
+        )
+        moves.activity_ids.filtered(
+            lambda a: a.summary == self.env._("Buyer response to review")
         ).action_feedback(
             feedback=self.env._(
                 "Reviewed: %s",
