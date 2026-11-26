@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <!-- Printed representation of an e-CF (spec R80-R86). -->
+    <template
+        id="report_invoice_document_l10n_do_ecf"
+        inherit_id="account.report_invoice_document"
+    >
+        <xpath expr="//div[hasclass('page')]" position="before">
+            <t t-set="ecf" t-value="o._l10n_do_ecf_print_values()" />
+        </xpath>
+        <xpath expr="//div[@id='informations']" position="before">
+            <div
+                t-if="ecf"
+                class="row mb-3 l10n_do_ecf_header"
+                name="l10n_do_ecf_header"
+            >
+                <div class="col-7" name="l10n_do_ecf_issuer">
+                    <div t-if="o.company_id.l10n_do_ecf_trade_name">
+                        <strong t-out="o.company_id.l10n_do_ecf_trade_name" />
+                    </div>
+                    <div t-out="o.company_id.name" />
+                    <div t-if="o.company_id.l10n_do_ecf_branch">
+                        <span t-out="o.company_id.l10n_do_ecf_branch" />
+                    </div>
+                    <div>RNC: <span t-out="o.company_id.vat" /></div>
+                    <div>
+                        <span t-out="o.company_id.street" />
+                        <span
+                            t-if="o.company_id.street2"
+                            t-out="o.company_id.street2"
+                        />
+                    </div>
+                    <div>
+                        <span t-out="o.company_id.city" />
+                        <span t-if="o.company_id.state_id">,
+                            <span t-out="o.company_id.state_id.name" />
+                        </span>
+                    </div>
+                    <div>Fecha Emisión: <span
+                        t-out="o.invoice_date and o.invoice_date.strftime('%d-%m-%Y')"
+                    /></div>
+                    <div class="mt-2" name="l10n_do_ecf_buyer">
+                        <div>Razón Social Cliente: <span
+                            t-out="o.commercial_partner_id.name"
+                        /></div>
+                        <div t-if="o.commercial_partner_id.vat">RNC Cliente: <span
+                            t-out="o.commercial_partner_id.vat"
+                        /></div>
+                    </div>
+                </div>
+                <div class="col-5 text-end" name="l10n_do_ecf_document">
+                    <div>
+                        <strong t-out="ecf['type_name']" />
+                    </div>
+                    <div>e-NCF: <strong t-out="ecf['encf']" /></div>
+                    <div t-if="ecf['expiry']">Fecha Vencimiento: <span
+                        t-out="ecf['expiry'].strftime('%d-%m-%Y')"
+                    /></div>
+                    <div t-if="ecf['modified_ncf']">NCF modificado: <span
+                        t-out="ecf['modified_ncf']"
+                    /></div>
+                    <div t-if="ecf['modification']" t-out="ecf['modification']" />
+                </div>
+            </div>
+            <div
+                t-if="ecf and ecf['test_mark']"
+                class="l10n_do_ecf_test_mark"
+                style="position: absolute; top: 40%; left: 5%; width: 90%; text-align: center; transform: rotate(-30deg); font-size: 28px; color: rgba(200, 0, 0, 0.35); z-index: 1000;"
+            >NOT VALID FOR TAX PURPOSES – TEST ENVIRONMENT</div>
+        </xpath>
+        <xpath expr="//td[@name='account_invoice_line_name']" position="inside">
+            <t
+                t-if="ecf and not any(t.l10n_do_ecf_billing_indicator in ('1', '2', '3') for t in line.tax_ids.flatten_taxes_hierarchy())"
+            >
+                <span class="l10n_do_ecf_exempt"> (E)</span>
+            </t>
+        </xpath>
+        <xpath expr="//div[@id='total']" position="after">
+            <div
+                t-if="ecf"
+                class="row mt-3 l10n_do_ecf_footer"
+                name="l10n_do_ecf_footer"
+            >
+                <div
+                    class="col-6 avoid-page-break-inside"
+                    name="l10n_do_ecf_qr"
+                    style="margin-left: 13mm;"
+                >
+                    <img
+                        class="l10n_do_ecf_qr"
+                        t-att-src="o._l10n_do_ecf_qr_image()"
+                        alt="QR"
+                        style="width: 28mm; height: 28mm; padding: 3mm; background: #ffffff;"
+                    />
+                    <div>Código de Seguridad: <span
+                        t-out="ecf['security_code']"
+                    /></div>
+                    <div>Fecha de Firma Digital: <span t-out="ecf['signed_at']" /></div>
+                    <div
+                        t-if="ecf['contingency']"
+                        class="small"
+                        t-out="ecf['contingency_legend']"
+                    />
+                </div>
+                <div class="col-5 avoid-page-break-inside" name="l10n_do_ecf_totals">
+                    <table class="table table-sm table-borderless">
+                        <tr t-foreach="ecf['totals']" t-as="row">
+                            <td t-out="row[0]" />
+                            <td class="text-end" t-out="row[1]" />
+                        </tr>
+                    </table>
+                </div>
+            </div>
+        </xpath>
+    </template>
+</odoo>

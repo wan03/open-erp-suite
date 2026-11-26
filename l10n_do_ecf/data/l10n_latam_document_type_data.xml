@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="document_type_31" model="l10n_latam.document.type">
+        <field name="sequence">10</field>
+        <field name="country_id" ref="base.do" />
+        <field name="code">31</field>
+        <field name="name">Factura de Crédito Fiscal Electrónica</field>
+        <field name="report_name">Factura de Crédito Fiscal Electrónica</field>
+        <field name="doc_code_prefix">E31</field>
+        <field name="internal_type">invoice</field>
+    </record>
+    <record id="document_type_32" model="l10n_latam.document.type">
+        <field name="sequence">20</field>
+        <field name="country_id" ref="base.do" />
+        <field name="code">32</field>
+        <field name="name">Factura de Consumo Electrónica</field>
+        <field name="report_name">Factura de Consumo Electrónica</field>
+        <field name="doc_code_prefix">E32</field>
+        <field name="internal_type">invoice</field>
+    </record>
+    <record id="document_type_33" model="l10n_latam.document.type">
+        <field name="sequence">30</field>
+        <field name="country_id" ref="base.do" />
+        <field name="code">33</field>
+        <field name="name">Nota de Débito Electrónica</field>
+        <field name="report_name">Nota de Débito Electrónica</field>
+        <field name="doc_code_prefix">E33</field>
+        <field name="internal_type">debit_note</field>
+    </record>
+    <record id="document_type_34" model="l10n_latam.document.type">
+        <field name="sequence">40</field>
+        <field name="country_id" ref="base.do" />
+        <field name="code">34</field>
+        <field name="name">Nota de Crédito Electrónica</field>
+        <field name="report_name">Nota de Crédito Electrónica</field>
+        <field name="doc_code_prefix">E34</field>
+        <field name="internal_type">credit_note</field>
+    </record>
+    <record id="document_type_41" model="l10n_latam.document.type">
+        <field name="sequence">50</field>
+        <field name="country_id" ref="base.do" />
+        <field name="code">41</field>
+        <field name="name">Comprobante Electrónico de Compras</field>
+        <field name="report_name">Comprobante Electrónico de Compras</field>
+        <field name="doc_code_prefix">E41</field>
+        <field name="internal_type">invoice</field>
+    </record>
+    <record id="document_type_43" model="l10n_latam.document.type">
+        <field name="sequence">60</field>
+        <field name="country_id" ref="base.do" />
+        <field name="code">43</field>
+        <field name="name">Comprobante Electrónico para Gastos Menores</field>
+        <field name="report_name">Comprobante Electrónico para Gastos Menores</field>
+        <field name="doc_code_prefix">E43</field>
+        <field name="internal_type">invoice</field>
+    </record>
+    <record id="document_type_44" model="l10n_latam.document.type">
+        <field name="sequence">70</field>
+        <field name="country_id" ref="base.do" />
+        <field name="code">44</field>
+        <field name="name">Comprobante Electrónico para Regímenes Especiales</field>
+        <field
+            name="report_name"
+        >Comprobante Electrónico para Regímenes Especiales</field>
+        <field name="doc_code_prefix">E44</field>
+        <field name="internal_type">invoice</field>
+    </record>
+    <record id="document_type_45" model="l10n_latam.document.type">
+        <field name="sequence">80</field>
+        <field name="country_id" ref="base.do" />
+        <field name="code">45</field>
+        <field name="name">Comprobante Electrónico Gubernamental</field>
+        <field name="report_name">Comprobante Electrónico Gubernamental</field>
+        <field name="doc_code_prefix">E45</field>
+        <field name="internal_type">invoice</field>
+    </record>
+    <record id="document_type_46" model="l10n_latam.document.type">
+        <field name="sequence">90</field>
+        <field name="country_id" ref="base.do" />
+        <field name="code">46</field>
+        <field name="name">Comprobante Electrónico para Exportaciones</field>
+        <field name="report_name">Comprobante Electrónico para Exportaciones</field>
+        <field name="doc_code_prefix">E46</field>
+        <field name="internal_type">invoice</field>
+    </record>
+    <record id="document_type_47" model="l10n_latam.document.type">
+        <field name="sequence">100</field>
+        <field name="country_id" ref="base.do" />
+        <field name="code">47</field>
+        <field name="name">Comprobante Electrónico para Pagos al Exterior</field>
+        <field name="report_name">Comprobante Electrónico para Pagos al Exterior</field>
+        <field name="doc_code_prefix">E47</field>
+        <field name="internal_type">invoice</field>
+    </record>
+</odoo>

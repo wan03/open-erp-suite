@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <!-- R79: DGII unit codes (Tabla IV) for unambiguous units -->
+    <record id="uom.product_uom_unit" model="uom.uom">
+        <field name="l10n_do_ecf_unit_code">43</field>
+    </record>
+    <record id="uom.product_uom_kgm" model="uom.uom">
+        <field name="l10n_do_ecf_unit_code">21</field>
+    </record>
+    <record id="uom.product_uom_gram" model="uom.uom">
+        <field name="l10n_do_ecf_unit_code">17</field>
+    </record>
+    <record id="uom.product_uom_litre" model="uom.uom">
+        <field name="l10n_do_ecf_unit_code">24</field>
+    </record>
+    <record id="uom.product_uom_meter" model="uom.uom">
+        <field name="l10n_do_ecf_unit_code">26</field>
+    </record>
+    <record id="uom.product_uom_hour" model="uom.uom">
+        <field name="l10n_do_ecf_unit_code">19</field>
+    </record>
+</odoo>

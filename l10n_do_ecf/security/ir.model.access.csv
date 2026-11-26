@@ -1,0 +1,15 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_range_user,e-CF range user,model_l10n_do_ecf_range,account.group_account_invoice,1,0,0,0
+access_range_manager,e-CF range manager,model_l10n_do_ecf_range,account.group_account_manager,1,1,1,1
+access_range_void_user,e-CF range void user,model_l10n_do_ecf_range_void,account.group_account_invoice,1,0,0,0
+access_document_user,e-CF document user,model_l10n_do_ecf_document,account.group_account_invoice,1,0,0,0
+access_exchange_user,e-CF exchange user,model_l10n_do_ecf_exchange,account.group_account_invoice,1,0,0,0
+access_annulment_user,ANECF user,model_l10n_do_ecf_annulment,account.group_account_invoice,1,0,0,0
+access_annulment_manager,ANECF manager,model_l10n_do_ecf_annulment,account.group_account_manager,1,1,1,1
+access_annulment_line_user,ANECF line user,model_l10n_do_ecf_annulment_line,account.group_account_invoice,1,0,0,0
+access_annulment_line_manager,ANECF line manager,model_l10n_do_ecf_annulment_line,account.group_account_manager,1,1,1,1
+access_environment_log_manager,e-CF environment log,model_l10n_do_ecf_environment_log,account.group_account_manager,1,0,0,0
+access_environment_wizard_manager,e-CF environment wizard,model_l10n_do_ecf_environment_wizard,account.group_account_manager,1,1,1,0
+access_token_system,e-CF token,model_l10n_do_ecf_token,base.group_system,1,0,0,0
+access_directory_system,e-CF directory,model_l10n_do_ecf_directory,base.group_system,1,0,0,0
+access_seed_system,e-CF seed,model_l10n_do_ecf_seed,base.group_system,1,0,0,0
