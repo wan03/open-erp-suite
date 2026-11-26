@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="product_template_form_view_inherit_l10n_do_dgii" model="ir.ui.view">
+        <field name="name">product.template.form.l10n_do_dgii</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="account.product_template_form_view" />
+        <field name="arch" type="xml">
+            <field name="property_account_expense_id" position="after">
+                <field
+                    name="l10n_do_dgii_expense_type"
+                    groups="account.group_account_manager"
+                />
+            </field>
+        </field>
+    </record>
+    <record id="view_category_property_form_inherit_l10n_do_dgii" model="ir.ui.view">
+        <field name="name">product.category.form.l10n_do_dgii</field>
+        <field name="model">product.category</field>
+        <field name="inherit_id" ref="account.view_category_property_form" />
+        <field name="arch" type="xml">
+            <field name="property_account_expense_categ_id" position="after">
+                <field
+                    name="l10n_do_dgii_expense_type"
+                    groups="account.group_account_manager"
+                />
+            </field>
+        </field>
+    </record>
+</odoo>

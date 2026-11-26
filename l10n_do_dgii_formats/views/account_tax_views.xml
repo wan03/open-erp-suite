@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="view_tax_form_inherit_l10n_do_dgii" model="ir.ui.view">
+        <field name="name">account.tax.form.l10n_do_dgii</field>
+        <field name="model">account.tax</field>
+        <field name="inherit_id" ref="account.view_tax_form" />
+        <field name="arch" type="xml">
+            <field name="tax_group_id" position="after">
+                <field name="country_code" invisible="1" />
+                <field
+                    name="l10n_do_dgii_category"
+                    invisible="country_code != 'DO' or amount_type == 'group'"
+                />
+                <field
+                    name="l10n_do_dgii_itbis_treatment"
+                    invisible="country_code != 'DO' or l10n_do_dgii_category != 'itbis'"
+                />
+                <field
+                    name="l10n_do_dgii_isr_type"
+                    invisible="country_code != 'DO' or l10n_do_dgii_category != 'isr_withholding'"
+                />
+            </field>
+        </field>
+    </record>
+</odoo>

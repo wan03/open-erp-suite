@@ -1,0 +1,37 @@
+{
+    "name": "Dominican Republic - DGII data-sending formats (606, 607, 608, 609)",
+    "summary": "Build DGII's 606, 607, 608 and 609 files from posted accounting data",
+    "version": "19.0.1.0.0",
+    "category": "Accounting/Localizations/Reporting",
+    "website": "https://github.com/wan03/open-erp-suite",
+    "author": "open-erp-suite contributors",
+    "license": "LGPL-3",
+    "development_status": "Alpha",
+    "countries": ["do"],
+    "depends": [
+        "account",
+        "account_debit_note",
+        "base_vat",
+        "l10n_do",
+        "l10n_do_ecf",
+    ],
+    "data": [
+        "security/ir.model.access.csv",
+        "security/l10n_do_dgii_security.xml",
+        "views/l10n_do_dgii_report_views.xml",
+        "views/account_move_views.xml",
+        "views/account_tax_views.xml",
+        "views/account_journal_views.xml",
+        "views/account_account_views.xml",
+        "views/product_views.xml",
+        "views/res_partner_views.xml",
+        "views/res_config_settings_views.xml",
+    ],
+    "post_init_hook": "_post_init_hook",
+    "assets": {
+        "web.assets_tests": [
+            "l10n_do_dgii_formats/static/src/js/tours/l10n_do_dgii_formats_tour.esm.js",
+        ],
+    },
+    "installable": True,
+}

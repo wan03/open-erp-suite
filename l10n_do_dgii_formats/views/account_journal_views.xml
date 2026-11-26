@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="view_account_journal_form_inherit_l10n_do_dgii" model="ir.ui.view">
+        <field name="name">account.journal.form.l10n_do_dgii</field>
+        <field name="model">account.journal</field>
+        <field name="inherit_id" ref="account.view_account_journal_form" />
+        <field name="arch" type="xml">
+            <field name="code" position="after">
+                <field
+                    name="l10n_do_dgii_payment_method"
+                    invisible="country_code != 'DO' or type not in ('cash', 'bank', 'credit')"
+                />
+            </field>
+        </field>
+    </record>
+</odoo>

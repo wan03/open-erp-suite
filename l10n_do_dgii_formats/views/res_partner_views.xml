@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="view_partner_property_form_inherit_l10n_do_dgii" model="ir.ui.view">
+        <field name="name">res.partner.form.l10n_do_dgii</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="account.view_partner_property_form" />
+        <field name="arch" type="xml">
+            <group name="credit_limits" position="after">
+                <group
+                    string="DGII formats"
+                    name="l10n_do_dgii"
+                    groups="account.group_account_manager"
+                >
+                    <field name="l10n_do_dgii_expense_type" />
+                    <field name="l10n_do_dgii_electronic_since" />
+                    <field name="l10n_do_dgii_related_party" />
+                    <field name="l10n_do_dgii_service_type" />
+                    <field name="l10n_do_dgii_service_detail" />
+                </group>
+            </group>
+        </field>
+    </record>
+</odoo>
