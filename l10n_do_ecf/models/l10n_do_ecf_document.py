@@ -261,6 +261,7 @@ class L10nDoEcfDocument(models.Model):
                     # The posting is committed; the cron retries what is left.
                     _logger.exception("e-CF document %s: sending failed", document_id)
 
+        send.l10n_do_ecf_send = True  # lets the tests find this callback
         self.env.cr.postcommit.add(send)
 
     def _try_lock(self, states=None):

@@ -229,12 +229,16 @@ class TestDgiiFlows(EcfCommon):
             first = self.make_invoice()
             second = self.make_invoice()
             self.fake.errors["reception"].append(RuntimeError("fallo inesperado"))
-            self.run_cron()
+            with self.assertLogs(
+                "odoo.addons.l10n_do_ecf.models.l10n_do_ecf_document", "ERROR"
+            ) as logs:
+                self.run_cron()
+            self.assertIn("E310000000001", logs.output[0])
             self.assertEqual(self.fake.count("reception"), 2)
             self.assertEqual(first.l10n_do_ecf_state, "send_failed")
             self.assertTrue(first.l10n_do_ecf_needs_review)
             self.assertEqual(first.l10n_do_ecf_document_id.failure_kind, "timeout")
-            self.assertEqual(second.l10n_do_ecf_state, "accepted")
+            self.assertEqual(second.l10n_do_ecf_state, "sent")
             self.fake.trackids = (200, [{"trackId": "t-1", "estado": "Aceptado"}])
             first.action_l10n_do_ecf_send()
             self.run_postcommit()

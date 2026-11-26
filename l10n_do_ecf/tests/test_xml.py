@@ -686,8 +686,8 @@ class TestEcfXml(EcfCommon):
         self.assertValidates(tree, "31")
 
     def test_r31_r32_cash_rounding_biggest_tax(self):
-        """R31, R32, issue #11 §5: the biggest_tax strategy gives the same
-        MontoTotal as the move's total."""
+        """R31, R32, issue #11 §5: with the biggest_tax strategy the rounding is
+        in TotalITBIS1, as in Odoo's books, and MontoTotal is the move's total."""
         move = self.make_invoice(
             lines=[
                 {"price_unit": 33.33, "quantity": 10, "tax_ids": self.tax_18},
@@ -697,7 +697,16 @@ class TestEcfXml(EcfCommon):
         )
         self.assertEqual(move.amount_total, 403.0)
         tree = self.xml_tree(move)
-        self.assertXmlValues(tree, {"Encabezado/Totales/MontoTotal": "403.00"})
+        # Odoo books the rounding (-0.49) on the ITBIS; so does the XML.
+        self.assertXmlValues(
+            tree,
+            {
+                "Encabezado/Totales/MontoGravadoI1": "333.30",
+                "Encabezado/Totales/TotalITBIS1": "59.50",
+                "Encabezado/Totales/MontoExento": "10.20",
+                "Encabezado/Totales/MontoTotal": "403.00",
+            },
+        )
         self.assertValidates(tree, "31")
 
     def test_r31_r34_foreign_currency_total_matches_move(self):

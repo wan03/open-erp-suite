@@ -211,7 +211,7 @@ class TestInboundServices(EcfCommon, HttpCase):
     def _seed_record(self, signed):
         self.env.invalidate_all()
         value = etree.fromstring(signed).findtext("valor")
-        return self.env["l10n_do_ecf.seed"].search([("value", "=", value)])
+        return self.env["l10n_do_ecf.seed"].sudo().search([("value", "=", value)])
 
     def test_r70_inbound_authentication(self):
         """R70, acceptance 18: with authentication on, a token is required."""
@@ -248,7 +248,7 @@ class TestInboundServices(EcfCommon, HttpCase):
         refused."""
         self.company.l10n_do_ecf_inbound_auth = True
         expired = self._signed_seed()
-        seed = self._seed_record(expired)
+        seed = self._seed_record(expired).sudo()
         seed.issued_at = fields.Datetime.now() - timedelta(minutes=6)
         response = self._validate(expired)
         self.assertEqual((response.status_code, response.text), (400, REFUSED))
@@ -256,10 +256,10 @@ class TestInboundServices(EcfCommon, HttpCase):
         self.assertEqual(self._validate(signed).status_code, 200)
         reused = self._validate(signed)
         self.assertEqual((reused.status_code, reused.text), (400, REFUSED))
-        token = self._seed_record(signed).token
+        token = self._seed_record(signed).sudo().token
         data = self._acecf(total=self.document.total_text, estado="1")
-        self._seed_record(signed).token_expires_at = fields.Datetime.now() - timedelta(
-            seconds=1
+        self._seed_record(signed).sudo().token_expires_at = (
+            fields.Datetime.now() - timedelta(seconds=1)
         )
         self.assertEqual(self._post(data, token=token).status_code, 401)
         self.assertFalse(self.move.l10n_do_ecf_approval_state)
@@ -269,7 +269,7 @@ class TestInboundServices(EcfCommon, HttpCase):
         has inbound authentication on."""
         self.assertFalse(self.company.l10n_do_ecf_inbound_auth)
         self.assertEqual(self.url_open(SEED).status_code, 404)
-        self.assertFalse(self.env["l10n_do_ecf.seed"].search([]))
+        self.assertFalse(self.env["l10n_do_ecf.seed"].sudo().search([]))
         response = self.url_open(
             VALIDATE, files={"xml": ("s.xml", b"<a/>", "text/xml")}
         )
@@ -280,7 +280,7 @@ class TestInboundServices(EcfCommon, HttpCase):
         self.company.l10n_do_ecf_inbound_auth = True
         statuses = [self.url_open(SEED).status_code for _i in range(11)]
         self.assertEqual(statuses, [200] * 10 + [429])
-        self.env["l10n_do_ecf.seed"].search([]).issued_at = (
+        self.env["l10n_do_ecf.seed"].sudo().search([]).issued_at = (
             fields.Datetime.now() - timedelta(minutes=2)
         )
         self.assertEqual(self.url_open(SEED).status_code, 200)
@@ -288,7 +288,7 @@ class TestInboundServices(EcfCommon, HttpCase):
     def test_r70_cron_deletes_expired_seeds_and_tokens(self):
         """Issue #11: the scheduled action deletes seeds that can no longer be
         validated and tokens past their expiry, and keeps the others."""
-        Seed = self.env["l10n_do_ecf.seed"]
+        Seed = self.env["l10n_do_ecf.seed"].sudo()
         now = fields.Datetime.now()
         old_seed, fresh_seed, old_token, live_token = Seed.create(
             [

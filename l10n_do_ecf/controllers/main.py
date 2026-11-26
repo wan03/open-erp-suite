@@ -78,7 +78,7 @@ class EcfInboundController(http.Controller):
         env = request.env(su=True)
         if not _inbound_auth_companies(env):
             # Issue #11: no company offers inbound authentication.
-            return request.not_found()
+            raise request.not_found()
         now = fields.Datetime.now()
         client_ip = request.httprequest.remote_addr or ""
         Seed = env["l10n_do_ecf.seed"]
@@ -115,7 +115,7 @@ class EcfInboundController(http.Controller):
     def ecf_validate_seed(self, **kwargs):
         env = request.env(su=True)
         if not _inbound_auth_companies(env):
-            return request.not_found()
+            raise request.not_found()
         data = _uploaded_xml()
         if data is None:
             return _refuse(f"seed larger than {MAX_INBOUND_BYTES} bytes")
@@ -205,7 +205,11 @@ class EcfInboundController(http.Controller):
             token_seed = self._token_seed(env)
             if not token_seed:
                 return _text(401, "Authentication required.")
-        result = self._check_acecf(env, root, data, values, company)
+        try:
+            result = self._check_acecf(env, root, data, values, company)
+        except Exception as error:
+            # R70b: whatever fails while checking is a refusal, never a 500.
+            result = f"check failed: {type(error).__name__}"
         if isinstance(result, str):
             return _refuse(f"{result} (e-NCF {values.get('eNCF')})")
         document, certificate = result

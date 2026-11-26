@@ -114,7 +114,10 @@ class L10nDoEcfResponse(models.Model):
         for response in self:
             response.partner_id = response.move_id.commercial_partner_id
 
-    @api.depends("signer_fingerprint", "partner_id")
+    @api.depends(
+        "signer_fingerprint",
+        "partner_id.l10n_do_ecf_trusted_certificate_ids.fingerprint",
+    )
     def _compute_signer_trusted(self):
         for response in self:
             response.signer_trusted = bool(

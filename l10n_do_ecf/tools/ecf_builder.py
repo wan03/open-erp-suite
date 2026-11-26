@@ -140,16 +140,20 @@ class EcfBuilder:
         )
 
     def _collect_cash_rounding(self):
-        """Cash rounding (issue #11 §5, our design, see .fleet question): Odoo adds
-        it as a line with display_type 'rounding', either on its own account
-        ('add_invoice_line') or on the biggest tax ('biggest_tax'). DGII's format
-        has no element for it and forbids negative items, so it is not an Item;
-        its amount is added to MontoTotal (and MontoTotalOtraMoneda), so that
-        MontoTotal is what the buyer pays and what Odoo books. DGII's header
-        tolerance (one peso per item, R32) absorbs it in DGII's recomputation."""
+        """Cash rounding (issue #11 §5; our design, see the PR's open question).
+
+        Odoo books it as a line with display_type 'rounding'. With the
+        'biggest_tax' strategy that line belongs to the biggest tax, and Odoo's
+        tax details (used for TotalITBISn) already include it. With
+        'add_invoice_line' it is a line of its own; DGII's format has no element
+        for it and forbids negative items, so it is not an Item: its amount is
+        added to MontoTotal (and MontoTotalOtraMoneda), so that MontoTotal is what
+        Odoo books and the buyer pays. DGII's header tolerance (one peso per item,
+        R32) absorbs it in DGII's recomputation."""
         sign = self.move.direction_sign
         for line in self.move.line_ids.filtered(
             lambda line: line.display_type == "rounding"
+            and not line.tax_repartition_line_id
         ):
             self.rounding += line.balance * sign
             self.rounding_currency += line.amount_currency * sign

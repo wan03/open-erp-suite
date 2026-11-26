@@ -41,12 +41,16 @@ class TestInvoiceJourney(EcfCommon, HttpCase):
     def setUp(self):
         super().setUp()
         # A real commit runs the post-commit callbacks, where the module sends
-        # the e-CF it just posted (issue #11 §3); TestCursor drops them.
+        # the e-CF it just posted (issue #11 §3); TestCursor drops them. Run the
+        # module's own callbacks after the simulated commit, as a commit would.
         commit = TestCursor.commit
 
         def commit_and_run_postcommit(cursor):
-            callbacks = list(cursor.postcommit._funcs)
-            cursor.postcommit.clear()
+            callbacks = [
+                callback
+                for callback in cursor.postcommit._funcs
+                if getattr(callback, "l10n_do_ecf_send", False)
+            ]
             commit(cursor)
             for callback in callbacks:
                 callback()
