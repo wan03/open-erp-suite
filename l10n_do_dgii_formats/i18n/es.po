@@ -1644,12 +1644,6 @@ msgid "Journal entry"
 msgstr "Asiento contable"
 
 #. module: l10n_do_dgii_formats
-#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_account_bank_statement_line__l10n_do_dgii_ecf_numbered
-#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_account_move__l10n_do_dgii_ecf_numbered
-msgid "L10N Do Dgii Ecf Numbered"
-msgstr "L10N Do DGII e-CF numerado"
-
-#. module: l10n_do_dgii_formats
 #: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_l10n_do_dgii_report__write_uid
 #: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_l10n_do_dgii_report_difference__write_uid
 #: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_l10n_do_dgii_report_ecf__write_uid
@@ -1921,6 +1915,12 @@ msgstr "Número de mensajes que requieren acción"
 #: model:ir.model.fields,help:l10n_do_dgii_formats.field_l10n_do_dgii_report__message_has_error_counter
 msgid "Number of messages with delivery error"
 msgstr "Número de mensajes con error de entrega"
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_account_bank_statement_line__l10n_do_dgii_ecf_numbered
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_account_move__l10n_do_dgii_ecf_numbered
+msgid "Numbered as e-CF"
+msgstr "Numerado como e-CF"
 
 #. module: l10n_do_dgii_formats
 #: model_terms:ir.ui.view,arch_db:l10n_do_dgii_formats.report_line_list_607

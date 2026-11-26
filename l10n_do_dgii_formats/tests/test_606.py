@@ -132,7 +132,7 @@ class Test606(DgiiCommon):
         self.assertTrue(report.attachment_id)
 
     def test_at05_classification_precedence(self):
-        """AT-5 (R23, R24, R30): account before partner, manual value kept after
+        """AT-5 (R9, R23, R24, R30): account before partner, manual value kept after
         posting, tie to the lowest code, ITBIS carried to cost."""
         expense_account = self.company_data["default_account_expense"].copy(
             {"l10n_do_dgii_expense_type": "07"}
@@ -190,6 +190,9 @@ class Test606(DgiiCommon):
                 "1440.00|0.00||||||||04"
             ],
         )
+        # R9: the draft bill is not reported.
+        self.assertEqual(tie.state, "draft")
+        self.assertFalse(self.rows(report, tie))
 
     def test_at06_missing_rnc_and_classification(self):
         """AT-6 (R57, R60, R61): errors block the file until fixed."""

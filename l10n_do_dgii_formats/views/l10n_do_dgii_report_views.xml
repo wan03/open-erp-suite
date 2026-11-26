@@ -598,7 +598,9 @@
         <field name="name">DGII formats</field>
         <field name="res_model">l10n_do_dgii.report</field>
         <field name="view_mode">list,form</field>
-        <field name="domain">[('company_id.partner_id.country_id.code', '=', 'DO')]</field>
+        <field
+            name="domain"
+        >[('company_id.partner_id.country_id.code', '=', 'DO')]</field>
         <field name="help" type="html">
             <p class="o_view_nocontent_smiling_face">Create a DGII period report</p>
             <p>

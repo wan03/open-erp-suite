@@ -258,7 +258,7 @@ class L10nDoDgiiReport(models.Model):
         rows = builder.rows
         field_names = [name for name, _es, _en in FORMAT_FIELDS[self.format]]
         Line = self.env["l10n_do_dgii.report.line"]
-        lines = Line
+        new_rows, new_values = [], []
         for sequence, row in enumerate(rows, start=1):
             texts = row["texts"]
             values = {
@@ -271,7 +271,7 @@ class L10nDoDgiiReport(models.Model):
             }
             if row["line"]:
                 row["line"].write(values)
-                line = row["line"]
+                row["record"] = row["line"]
             else:
                 values.update(
                     {
@@ -280,9 +280,12 @@ class L10nDoDgiiReport(models.Model):
                         "move_id": row["move"].id if row["move"] else False,
                     }
                 )
-                line = Line.create(values)
-            lines |= line
+                new_rows.append(row)
+                new_values.append(values)
+        # R94: one batch for all new rows.
+        for row, line in zip(new_rows, Line.create(new_values), strict=True):
             row["record"] = line
+        lines = Line.browse([row["record"].id for row in rows])
 
         # Report-level checks (R56, R80).
         limit = ROW_LIMITS[self.format]

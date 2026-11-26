@@ -239,7 +239,8 @@ class TestReport(DgiiCommon):
         editor = new_test_user(
             self.env,
             login="editor_ficticio",
-            groups="account.group_account_user,base.group_partner_manager",
+            groups="account.group_account_user,base.group_partner_manager,"
+            "product.group_product_manager",
             company_id=self.company.id,
             company_ids=[Command.set(self.company.ids)],
         )
@@ -249,6 +250,11 @@ class TestReport(DgiiCommon):
         self.suplidor.with_user(editor).write(
             {"phone": "809-555-0101", "l10n_do_dgii_related_party": False}
         )
+        with self.assertRaises(AccessError):
+            self.paper.with_user(editor).l10n_do_dgii_expense_type = "05"
+        with self.assertRaises(AccessError):
+            self.office.with_user(editor).l10n_do_dgii_expense_type = "05"
+        self.paper.with_user(editor).name = "Paper A4"
         move = self.bill_at1()
         move.with_user(self.accountant).l10n_do_dgii_expense_type = "05"
         self.assertEqual(move.l10n_do_dgii_expense_type, "05")

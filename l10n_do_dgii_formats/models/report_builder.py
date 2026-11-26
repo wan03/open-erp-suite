@@ -319,6 +319,16 @@ class ReportBuilder:
         total = self._payment_totals[payment]
         return reconciled / total if total else 0.0
 
+    def prefetch(self, moves):
+        """R94: read lines and reconciliations of all documents in batches."""
+        lines = moves.line_ids
+        partials = lines.matched_debit_ids | lines.matched_credit_ids
+        counterparts = partials.debit_move_id | partials.credit_move_id
+        counterparts.move_id.line_ids.tax_line_id.mapped("l10n_do_dgii_category")
+        counterparts.move_id.journal_id.mapped("l10n_do_dgii_payment_method")
+        lines.tax_line_id.mapped("l10n_do_dgii_isr_type")
+        lines.product_id.mapped("type")
+
     def document(self, move):
         if move not in self.documents:
             self.documents[move] = Document(self, move)
@@ -596,6 +606,7 @@ class ReportBuilder:
         moves = self.period_moves(
             VENDOR_TYPES
         ) | self.earlier_moves_reconciled_in_period(VENDOR_TYPES)
+        self.prefetch(moves)
         for move in moves:
             if not move._l10n_do_dgii_reported_ncf():
                 continue
@@ -812,6 +823,7 @@ class ReportBuilder:
         moves = self.period_moves(
             CUSTOMER_TYPES
         ) | self.earlier_moves_reconciled_in_period(CUSTOMER_TYPES)
+        self.prefetch(moves)
         for move in moves:
             ncf = move._l10n_do_dgii_reported_ncf()
             if not ncf:
@@ -1070,6 +1082,7 @@ class ReportBuilder:
         moves = self.period_moves(
             ("in_invoice",)
         ) | self.earlier_moves_reconciled_in_period(("in_invoice",))
+        self.prefetch(moves)
         for move in moves:
             ncf = move._l10n_do_dgii_reported_ncf()
             if not ncf or not self.is_abroad_ncf(ncf):
