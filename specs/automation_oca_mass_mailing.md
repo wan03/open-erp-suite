@@ -165,7 +165,8 @@ The only new XML id is the privilege of B1.
   covers it.
 - **R9.** The CLA check MUST pass before merge. It is not a code change: OCA and the
   authors the bot lists have to sort it out, through the maintainer. Anyone from our
-  side who adds a commit MUST have signed OCA's CLA first.
+  side who adds a commit MUST have signed OCA's CLA first. Check: the "CLA Signing"
+  status on the PR head is green.
 
 ### 1.5 Optional follow-up upstream (not part of the migration)
 
@@ -671,7 +672,7 @@ demand:
 14. **(R30)** A3 with L2, with the outgoing server failing (`MockEmail` SMTP error
     simulation). Process the mail queue. Expected: L2's trace is `error` and has a
     failure type.
-15. **(R35, R36, R37)** After tests 4 to 10 on the same data, A1 has these traces.
+15. **(R35, R36, R37, R38)** After tests 4 to 10 on the same data, A1 has these traces.
     Email: L1 opened and clicked, L2 replied, L3 bounced, all three sent. SMS: L1
     clicked, L2 bounced, L3 delivered, all three sent. The mail queue is not processed
     after test 9, so S4's email to L2 has a trace with no sent time and is not in Sent.
@@ -683,6 +684,7 @@ demand:
     S1's step form shows the email figures above. S2's shows the SMS figures. The Email
     Marketing trace analysis, grouped by campaign, shows A1's campaign with 3 email
     traces. As an Email Marketing user, the Opened button lists L1's and L2's traces.
+    The campaign button opens A1's campaign form.
 
 16. **(R11)** Continue 4. Set another campaign on A1. Expected: user error. On a new
     automation with no traces, change the campaign. Expected: its step mailings follow.
