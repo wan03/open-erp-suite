@@ -527,10 +527,14 @@ everything the XSDs do not say.
   that _some_ key signed. The certificate in `KeyInfo` may be self-signed, and the
   fields R69 compares are printed on the invoice's QR code. So a signed ACECF changes
   the commercial-approval state only when its certificate is **trusted for the buyer**:
-  its subject `serialNumber` equals the e-CF's `RNCComprador`, or its SHA-256
-  fingerprint is on the buyer partner's list of trusted e-CF certificates. A user adds a
-  fingerprint to that list from the review screen (our design). Any other validly signed
-  ACECF is stored with the state `pending_review` and its signer's subject and
+  its SHA-256 fingerprint is on the buyer partner's list of trusted e-CF certificates,
+  or its subject `serialNumber` equals the e-CF's `RNCComprador` **and** the certificate
+  chains, valid at the signing time, to a root on the database's list of trusted
+  certification authorities. That list is empty by default; an administrator adds the
+  roots of the Dominican accredited CAs (maintainer decision, 2026-11-26: a self-signed
+  certificate can carry any `serialNumber`, so the subject alone proves nothing). A user
+  adds a fingerprint to that list from the review screen (our design). Any other validly
+  signed ACECF is stored with the state `pending_review` and its signer's subject and
   fingerprint. The module answers HTTP 200, so the buyer is not told about the review,
   and puts an activity on the move. A user then accepts it, which applies `Estado` and
   may trust the certificate, or rejects it. Until then the move's approval state does
