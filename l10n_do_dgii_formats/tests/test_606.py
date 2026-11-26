@@ -21,7 +21,10 @@ class Test606(DgiiCommon):
             self.suplidor,
             "B0100000123",
             "2026-03-10",
-            [(self.consulting, 10000.0, self.t_serv), (self.paper, 5000.0, self.t_goods)],
+            [
+                (self.consulting, 10000.0, self.t_serv),
+                (self.paper, 5000.0, self.t_goods),
+            ],
         )
 
     def test_at01_basic_row(self):
@@ -91,14 +94,19 @@ class Test606(DgiiCommon):
         """AT-4 (R18, R19, R42, R48, R64): a credit note created by reversal, its
         modified NCF pre-filled, both rows, totals with the note subtracted."""
         bill = self.bill(
-            self.suplidor, "B0100000200", "2026-03-02", [(self.paper, 10000.0, self.t_goods)]
+            self.suplidor,
+            "B0100000200",
+            "2026-03-02",
+            [(self.paper, 10000.0, self.t_goods)],
         )
         self.assertAlmostEqual(bill.amount_total, 11800.0)
         note = self.reverse(bill, "2026-03-25")
         self.assertEqual(note.move_type, "in_refund")
         self.assertEqual(note.l10n_do_dgii_modified_fiscal_number, "B0100000200")
         self.set_lines(note, [(self.paper, 1000.0, self.t_goods)])
-        note.write({"invoice_date": "2026-03-25", "l10n_do_dgii_fiscal_number": "B0400000007"})
+        note.write(
+            {"invoice_date": "2026-03-25", "l10n_do_dgii_fiscal_number": "B0400000007"}
+        )
         note.action_post()
         self.reconcile(bill, note)
         report = self.report("606", "202603")
@@ -160,7 +168,10 @@ class Test606(DgiiCommon):
             self.suplidor,
             "B0100000402",
             "2026-03-06",
-            [(self.consulting, 1000.0, self.t_serv), (self.paper, 1000.0, self.t_goods)],
+            [
+                (self.consulting, 1000.0, self.t_serv),
+                (self.paper, 1000.0, self.t_goods),
+            ],
             post=False,
         )
         self.assertEqual(tie.l10n_do_dgii_expense_type, "02")
@@ -184,7 +195,9 @@ class Test606(DgiiCommon):
         """AT-6 (R57, R60, R61): errors block the file until fixed."""
         Partner = self.env["res.partner"].with_context(no_vat_validation=True)
         nobody = Partner.create({"name": "Suplidor Sin RNC"})
-        first = self.bill(nobody, "B0100000999", "2026-03-12", [(self.paper, 100.0, False)])
+        first = self.bill(
+            nobody, "B0100000999", "2026-03-12", [(self.paper, 100.0, False)]
+        )
         product = self.env["product.product"].create({"name": "Thing", "type": "consu"})
         second = self.bill(
             self.suplidor, "B0100000998", "2026-03-12", [(product, 100.0, False)]
@@ -301,7 +314,10 @@ class Test606(DgiiCommon):
         """AT-9 (R37.2): ISR withheld on the payment entry, shared among the bills
         it pays in proportion to the reconciled amounts."""
         bill = self.bill(
-            self.pedro, "B0100000060", "2026-03-15", [(self.consulting, 10000.0, self.t_serv)]
+            self.pedro,
+            "B0100000060",
+            "2026-03-15",
+            [(self.consulting, 10000.0, self.t_serv)],
         )
         entry = self.payment_entry(self.pedro, "2026-04-02", 11800.0, 1500.0, 10000.0)
         entry.action_post()
@@ -314,10 +330,16 @@ class Test606(DgiiCommon):
         self.assertEqual(line.f606_18, "1500.00")
 
         first = self.bill(
-            self.pedro, "B0100000062", "2026-03-16", [(self.consulting, 10000.0, self.t_serv)]
+            self.pedro,
+            "B0100000062",
+            "2026-03-16",
+            [(self.consulting, 10000.0, self.t_serv)],
         )
         second = self.bill(
-            self.pedro, "B0100000063", "2026-03-16", [(self.consulting, 5000.0, self.t_serv)]
+            self.pedro,
+            "B0100000063",
+            "2026-03-16",
+            [(self.consulting, 5000.0, self.t_serv)],
         )
         entry = self.payment_entry(self.pedro, "2026-04-03", 17700.0, 2250.0, 15000.0)
         entry.action_post()
@@ -341,7 +363,9 @@ class Test606(DgiiCommon):
             }
         )
         self.assertFalse(tax.l10n_do_dgii_category)
-        move = self.bill(self.suplidor, "B0100000700", "2026-03-10", [(self.consulting, 1000.0, tax)])
+        move = self.bill(
+            self.suplidor, "B0100000700", "2026-03-10", [(self.consulting, 1000.0, tax)]
+        )
         report = self.report("606", "202603")
         messages = self.messages(report, move, "error")
         self.assertIn("tax Test fee 3 % has no DGII category", messages)

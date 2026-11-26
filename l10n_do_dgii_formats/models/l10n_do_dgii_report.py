@@ -1,4 +1,3 @@
-import base64
 import re
 from datetime import date
 
@@ -46,7 +45,7 @@ class L10nDoDgiiReport(models.Model):
         "res.company",
         required=True,
         default=lambda self: self.env.company,
-        domain=[("country_id.code", "=", "DO")],
+        domain=[("partner_id.country_id.code", "=", "DO")],
         index=True,
     )
     company_vat = fields.Char(
@@ -57,7 +56,7 @@ class L10nDoDgiiReport(models.Model):
     period = fields.Char(
         required=True,
         size=6,
-        default=_default_period,
+        default=lambda self: _default_period(),
         help="Year and month, AAAAMM, for example 202603.",
     )
     version = fields.Integer(default=1, required=True, readonly=True)
@@ -292,7 +291,8 @@ class L10nDoDgiiReport(models.Model):
                 builder.findings,
                 "error",
                 self.env._(
-                    "%(count)s rows: DGII accepts at most %(limit)s in format %(format)s",
+                    "%(count)s rows: DGII accepts at most %(limit)s in format "
+                    "%(format)s",
                     count=len(rows),
                     limit=limit,
                     format=self.format,
@@ -316,7 +316,8 @@ class L10nDoDgiiReport(models.Model):
         finding_vals = []
         for row in rows:
             finding_vals += [
-                self._finding_vals(finding, row["record"]) for finding in row["findings"]
+                self._finding_vals(finding, row["record"])
+                for finding in row["findings"]
             ]
         finding_vals += [self._finding_vals(f) for f in builder.findings]
         self.env["l10n_do_dgii.report.finding"].create(finding_vals)
@@ -401,9 +402,7 @@ class L10nDoDgiiReport(models.Model):
             total = 0.0
             for line in lines:
                 sign = (
-                    -1
-                    if line.move_id.move_type in ("in_refund", "out_refund")
-                    else 1
+                    -1 if line.move_id.move_type in ("in_refund", "out_refund") else 1
                 )
                 total += sign * line[amount_field]
             values.append(
@@ -529,9 +528,7 @@ class L10nDoDgiiReport(models.Model):
         self._check_manager()
         self.ensure_one()
         if self.state != "sent":
-            raise UserError(
-                self.env._("Only a sent report can get a new version.")
-            )
+            raise UserError(self.env._("Only a sent report can get a new version."))
         latest = self.search(
             [
                 ("company_id", "=", self.company_id.id),

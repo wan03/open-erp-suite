@@ -15,7 +15,9 @@ class Test608(DgiiCommon):
         move.button_cancel()
         self.assertEqual(move.state, "cancel")
         self.assertTrue(move.l10n_do_dgii_void_date)
-        move.write({"l10n_do_dgii_void_date": "2026-03-15", "l10n_do_dgii_void_reason": "04"})
+        move.write(
+            {"l10n_do_dgii_void_date": "2026-03-15", "l10n_do_dgii_void_reason": "04"}
+        )
         report = self.report("608", "202603", generate=False)
         report.write(
             {
@@ -82,9 +84,7 @@ class Test608(DgiiCommon):
         messages = report.finding_ids.mapped("message")
         self.assertIn("void date 20260401 is outside the period", messages)
         self.assertIn("void reason missing", messages)
-        self.assertEqual(
-            len([m for m in messages if m.startswith("NCF repeated")]), 2
-        )
+        self.assertEqual(len([m for m in messages if m.startswith("NCF repeated")]), 2)
 
     def test_r81_void_date_on_cancel(self):
         """R81: cancelling a sale with a pre-electronic NCF records the void date;
@@ -93,7 +93,10 @@ class Test608(DgiiCommon):
             self.cliente, "B0100000008", "2026-03-10", [(self.consulting, 100.0, False)]
         )
         bill = self.bill(
-            self.suplidor, "B0100000008", "2026-03-10", [(self.consulting, 100.0, False)]
+            self.suplidor,
+            "B0100000008",
+            "2026-03-10",
+            [(self.consulting, 100.0, False)],
         )
         (sale | bill).button_cancel()
         self.assertTrue(sale.l10n_do_dgii_void_date)
@@ -105,7 +108,9 @@ class Test609(DgiiCommon):
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
-        cls.foreign.write({"l10n_do_dgii_service_type": "8", "l10n_do_dgii_service_detail": "84"})
+        cls.foreign.write(
+            {"l10n_do_dgii_service_type": "8", "l10n_do_dgii_service_detail": "84"}
+        )
 
     def bill_at16(self):
         move = self.bill(

@@ -2,7 +2,7 @@ from unittest.mock import patch
 
 from odoo import Command
 from odoo.exceptions import AccessError, UserError, ValidationError
-from odoo.tests import new_test_user, tagged
+from odoo.tests import Form, new_test_user, tagged
 
 from odoo.addons.account.models.account_move import AccountMove
 
@@ -36,7 +36,10 @@ class TestReport(DgiiCommon):
             partner or self.suplidor,
             "B0100000123",
             when,
-            [(self.consulting, 10000.0, self.t_serv), (self.paper, 5000.0, self.t_goods)],
+            [
+                (self.consulting, 10000.0, self.t_serv),
+                (self.paper, 5000.0, self.t_goods),
+            ],
         )
 
     def test_at18_sent_locked_new_version(self):
@@ -87,11 +90,23 @@ class TestReport(DgiiCommon):
         self.company.with_context(no_vat_validation=True).vat = "131-00000-1"
         report = self.report("606", "202603")
         self.assertEqual(report.company_vat, "131000001")
-        other = self.env["res.company"].create({"name": "Otra Ficticia", "country_id": self.env.ref("base.us").id})
+        other = self.env["res.company"].create(
+            {"name": "Otra Ficticia", "country_id": self.env.ref("base.us").id}
+        )
         with self.assertRaisesRegex(UserError, "Dominican Republic"):
             self.env["l10n_do_dgii.report"].create(
                 {"company_id": other.id, "format": "606", "period": "202603"}
             )
+
+    def test_form_defaults(self):
+        """R45, R47: the check view creates a report with the previous month as
+        default period."""
+        with Form(self.env["l10n_do_dgii.report"]) as form:
+            self.assertEqual(form.format, "606")
+            self.assertRegex(form.period, r"^\d{6}$")
+            form.period = "202603"
+        report = form.record
+        self.assertEqual((report.company_id, report.state), (self.company, "draft"))
 
     def test_period_format(self):
         """Data: the period is AAAAMM."""
@@ -120,7 +135,8 @@ class TestReport(DgiiCommon):
         self.assertEqual(itbis.move_ids, unnumbered)
         self.assertTrue(
             any(
-                f.message.startswith("ledger comparison") and unnumbered.name in f.message
+                f.message.startswith("ledger comparison")
+                and unnumbered.name in f.message
                 for f in warnings
             )
         )
@@ -128,7 +144,9 @@ class TestReport(DgiiCommon):
         report.action_mark_sent()
 
         # Same NCF, another supplier: fine. Same supplier: refused (R17).
-        self.bill(self.pedro, "B0100000123", "2026-04-02", [(self.consulting, 10.0, False)])
+        self.bill(
+            self.pedro, "B0100000123", "2026-04-02", [(self.consulting, 10.0, False)]
+        )
         with self.assertRaises(UserError):
             self.bill_at1(when="2026-04-03")
         # R54: once the first bill is cancelled, re-entering it is allowed and is
@@ -206,7 +224,9 @@ class TestReport(DgiiCommon):
         own = (
             self.env["l10n_do_dgii.report"]
             .with_user(self.accountant)
-            .create({"company_id": self.company.id, "format": "607", "period": "202603"})
+            .create(
+                {"company_id": self.company.id, "format": "607", "period": "202603"}
+            )
         )
         own.action_generate()
         self.assertEqual(own.state, "generated")

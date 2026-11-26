@@ -19,23 +19,24 @@ class L10nDoDgiiReportLine(models.Model):
     report_state = fields.Selection(related="report_id.state", string="Report state")
     currency_id = fields.Many2one(related="company_id.currency_id", string="Currency")
     sequence = fields.Integer(default=10)
-    kind = fields.Selection(ROW_KINDS, string="Row kind", required=True, default="manual")
+    kind = fields.Selection(
+        ROW_KINDS, string="Row kind", required=True, default="manual"
+    )
     move_id = fields.Many2one(
         "account.move", string="Document", readonly=True, index="btree_not_null"
     )
     ncf = fields.Char(string="Reported NCF", readonly=True, index=True)
-    identification = fields.Char(string="Identification", readonly=True)
+    identification = fields.Char(readonly=True)
     line_text = fields.Char(string="Line in the file", readonly=True)
     finding_ids = fields.One2many(
         "l10n_do_dgii.report.finding", "line_id", string="Findings"
     )
     severity = fields.Selection(
         SEVERITIES,
-        string="Severity",
         compute="_compute_severity",
         store=True,
     )
-    messages = fields.Text(string="Messages", compute="_compute_severity", store=True)
+    messages = fields.Text(compute="_compute_severity", store=True)
     # R82: manual 608 entries
     manual_ncf = fields.Char(string="Voided fiscal number")
     manual_date = fields.Date(string="Void date")
@@ -70,31 +71,39 @@ class L10nDoDgiiReportLine(models.Model):
         string="RNC o Cédula (606)", help="Supplier's RNC or cédula", readonly=True
     )
     f606_02 = fields.Char(
-        string="Tipo Id (606)", help="Identification type: 1 RNC, 2 cédula", readonly=True
+        string="Tipo Id (606)",
+        help="Identification type: 1 RNC, 2 cédula",
+        readonly=True,
     )
     f606_03 = fields.Char(
-        string="Tipo Bienes y Servicios Comprados (606)", help="Expense type", readonly=True
+        string="Tipo Bienes y Servicios Comprados (606)",
+        help="Expense type",
+        readonly=True,
     )
-    f606_04 = fields.Char(
-        string="NCF (606)", help="Fiscal number", readonly=True
-    )
+    f606_04 = fields.Char(string="NCF (606)", help="Fiscal number", readonly=True)
     f606_05 = fields.Char(
-        string="NCF o Documento Modificado (606)", help="Modified fiscal number", readonly=True
+        string="NCF o Documento Modificado (606)",
+        help="Modified fiscal number",
+        readonly=True,
     )
     f606_06 = fields.Char(
         string="Fecha Comprobante (606)", help="Document date", readonly=True
     )
-    f606_07 = fields.Char(
-        string="Fecha Pago (606)", help="Payment date", readonly=True
-    )
+    f606_07 = fields.Char(string="Fecha Pago (606)", help="Payment date", readonly=True)
     f606_08 = fields.Char(
-        string="Monto Facturado en Servicios (606)", help="Invoiced amount, services", readonly=True
+        string="Monto Facturado en Servicios (606)",
+        help="Invoiced amount, services",
+        readonly=True,
     )
     f606_09 = fields.Char(
-        string="Monto Facturado en Bienes (606)", help="Invoiced amount, goods", readonly=True
+        string="Monto Facturado en Bienes (606)",
+        help="Invoiced amount, goods",
+        readonly=True,
     )
     f606_10 = fields.Char(
-        string="Total Monto Facturado (606)", help="Total invoiced amount", readonly=True
+        string="Total Monto Facturado (606)",
+        help="Total invoiced amount",
+        readonly=True,
     )
     f606_11 = fields.Char(
         string="ITBIS Facturado (606)", help="ITBIS invoiced", readonly=True
@@ -103,28 +112,40 @@ class L10nDoDgiiReportLine(models.Model):
         string="ITBIS Retenido (606)", help="ITBIS withheld", readonly=True
     )
     f606_13 = fields.Char(
-        string="ITBIS sujeto a Proporcionalidad (Art. 349) (606)", help="ITBIS subject to proportionality", readonly=True
+        string="ITBIS sujeto a Proporcionalidad (Art. 349) (606)",
+        help="ITBIS subject to proportionality",
+        readonly=True,
     )
     f606_14 = fields.Char(
-        string="ITBIS llevado al Costo (606)", help="ITBIS carried to cost", readonly=True
+        string="ITBIS llevado al Costo (606)",
+        help="ITBIS carried to cost",
+        readonly=True,
     )
     f606_15 = fields.Char(
         string="ITBIS por Adelantar (606)", help="ITBIS to credit", readonly=True
     )
     f606_16 = fields.Char(
-        string="ITBIS percibido en compras (606)", help="ITBIS perceived (always empty)", readonly=True
+        string="ITBIS percibido en compras (606)",
+        help="ITBIS perceived (always empty)",
+        readonly=True,
     )
     f606_17 = fields.Char(
-        string="Tipo de Retención en ISR (606)", help="ISR withholding type", readonly=True
+        string="Tipo de Retención en ISR (606)",
+        help="ISR withholding type",
+        readonly=True,
     )
     f606_18 = fields.Char(
         string="Monto Retención Renta (606)", help="ISR withheld", readonly=True
     )
     f606_19 = fields.Char(
-        string="ISR Percibido en compras (606)", help="ISR perceived (always empty)", readonly=True
+        string="ISR Percibido en compras (606)",
+        help="ISR perceived (always empty)",
+        readonly=True,
     )
     f606_20 = fields.Char(
-        string="Impuesto Selectivo al Consumo (606)", help="Selective consumption tax", readonly=True
+        string="Impuesto Selectivo al Consumo (606)",
+        help="Selective consumption tax",
+        readonly=True,
     )
     f606_21 = fields.Char(
         string="Otros Impuestos/Tasas (606)", help="Other taxes and fees", readonly=True
@@ -137,16 +158,22 @@ class L10nDoDgiiReportLine(models.Model):
     )
     # Appendix A, format 607
     f607_01 = fields.Char(
-        string="RNC, Cédula o Pasaporte (607)", help="Customer's identification", readonly=True
+        string="RNC, Cédula o Pasaporte (607)",
+        help="Customer's identification",
+        readonly=True,
     )
     f607_02 = fields.Char(
-        string="Tipo Identificación (607)", help="Identification type: 1 RNC, 2 cédula, 3 foreign", readonly=True
+        string="Tipo Identificación (607)",
+        help="Identification type: 1 RNC, 2 cédula, 3 foreign",
+        readonly=True,
     )
     f607_03 = fields.Char(
         string="Número Comprobante Fiscal (607)", help="Fiscal number", readonly=True
     )
     f607_04 = fields.Char(
-        string="Número Comprobante Fiscal Modificado (607)", help="Modified fiscal number", readonly=True
+        string="Número Comprobante Fiscal Modificado (607)",
+        help="Modified fiscal number",
+        readonly=True,
     )
     f607_05 = fields.Char(
         string="Tipo de Ingreso (607)", help="Income type", readonly=True
@@ -164,19 +191,27 @@ class L10nDoDgiiReportLine(models.Model):
         string="ITBIS Facturado (607)", help="ITBIS invoiced", readonly=True
     )
     f607_10 = fields.Char(
-        string="ITBIS Retenido por Terceros (607)", help="ITBIS withheld by the customer", readonly=True
+        string="ITBIS Retenido por Terceros (607)",
+        help="ITBIS withheld by the customer",
+        readonly=True,
     )
     f607_11 = fields.Char(
-        string="ITBIS Percibido (607)", help="ITBIS perceived (always empty)", readonly=True
+        string="ITBIS Percibido (607)",
+        help="ITBIS perceived (always empty)",
+        readonly=True,
     )
     f607_12 = fields.Char(
-        string="Retención Renta por Terceros (607)", help="ISR withheld by the customer", readonly=True
+        string="Retención Renta por Terceros (607)",
+        help="ISR withheld by the customer",
+        readonly=True,
     )
     f607_13 = fields.Char(
         string="ISR Percibido (607)", help="ISR perceived (always empty)", readonly=True
     )
     f607_14 = fields.Char(
-        string="Impuesto Selectivo al Consumo (607)", help="Selective consumption tax", readonly=True
+        string="Impuesto Selectivo al Consumo (607)",
+        help="Selective consumption tax",
+        readonly=True,
     )
     f607_15 = fields.Char(
         string="Otros Impuestos/Tasas (607)", help="Other taxes and fees", readonly=True
@@ -184,11 +219,11 @@ class L10nDoDgiiReportLine(models.Model):
     f607_16 = fields.Char(
         string="Monto Propina Legal (607)", help="Legal tip", readonly=True
     )
-    f607_17 = fields.Char(
-        string="Efectivo (607)", help="Paid in cash", readonly=True
-    )
+    f607_17 = fields.Char(string="Efectivo (607)", help="Paid in cash", readonly=True)
     f607_18 = fields.Char(
-        string="Cheque/Transferencia/Depósito (607)", help="Paid by cheque, transfer", readonly=True
+        string="Cheque/Transferencia/Depósito (607)",
+        help="Paid by cheque, transfer",
+        readonly=True,
     )
     f607_19 = fields.Char(
         string="Tarjeta Débito/Crédito (607)", help="Paid by card", readonly=True
@@ -197,17 +232,19 @@ class L10nDoDgiiReportLine(models.Model):
         string="Venta a Crédito (607)", help="Sale on credit", readonly=True
     )
     f607_21 = fields.Char(
-        string="Bonos o Certificados de Regalo (607)", help="Gift certificates", readonly=True
+        string="Bonos o Certificados de Regalo (607)",
+        help="Gift certificates",
+        readonly=True,
     )
-    f607_22 = fields.Char(
-        string="Permuta (607)", help="Barter", readonly=True
-    )
+    f607_22 = fields.Char(string="Permuta (607)", help="Barter", readonly=True)
     f607_23 = fields.Char(
         string="Otras Formas de Ventas (607)", help="Other forms of sale", readonly=True
     )
     # Appendix A, format 608
     f608_01 = fields.Char(
-        string="Número Comprobante Fiscal (608)", help="Voided fiscal number", readonly=True
+        string="Número Comprobante Fiscal (608)",
+        help="Voided fiscal number",
+        readonly=True,
     )
     f608_02 = fields.Char(
         string="Fecha Comprobante (608)", help="Void date", readonly=True
@@ -220,22 +257,28 @@ class L10nDoDgiiReportLine(models.Model):
         string="Razón Social (609)", help="Supplier name", readonly=True
     )
     f609_02 = fields.Char(
-        string="Tipo Id Tributaria (609)", help="Tax ID type: 1 individual, 2 company", readonly=True
+        string="Tipo Id Tributaria (609)",
+        help="Tax ID type: 1 individual, 2 company",
+        readonly=True,
     )
-    f609_03 = fields.Char(
-        string="Id Tributaria (609)", help="Tax ID", readonly=True
-    )
+    f609_03 = fields.Char(string="Id Tributaria (609)", help="Tax ID", readonly=True)
     f609_04 = fields.Char(
-        string="País Destino (609)", help="Destination country (ISO 3166-1 numeric)", readonly=True
+        string="País Destino (609)",
+        help="Destination country (ISO 3166-1 numeric)",
+        readonly=True,
     )
     f609_05 = fields.Char(
         string="Tipo Servicio Adquirido (609)", help="Service type", readonly=True
     )
     f609_06 = fields.Char(
-        string="Detalle del Servicio Adquirido (609)", help="Service detail", readonly=True
+        string="Detalle del Servicio Adquirido (609)",
+        help="Service detail",
+        readonly=True,
     )
     f609_07 = fields.Char(
-        string="Parte Relacionada (609)", help="Related party: 0 no, 1 yes", readonly=True
+        string="Parte Relacionada (609)",
+        help="Related party: 0 no, 1 yes",
+        readonly=True,
     )
     f609_08 = fields.Char(
         string="Número de Documento (609)", help="Document number", readonly=True

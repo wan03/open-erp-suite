@@ -61,7 +61,7 @@ class AccountMove(models.Model):
     )
     # R16
     l10n_do_dgii_ecf_numbered = fields.Boolean(
-        compute="_compute_l10n_do_dgii_ecf_numbered"
+        string="Numbered as e-CF", compute="_compute_l10n_do_dgii_ecf_numbered"
     )
     # R22-R24
     l10n_do_dgii_expense_type = fields.Selection(
@@ -255,7 +255,11 @@ class AccountMove(models.Model):
             return
         candidates = self.search(
             [
-                ("l10n_do_dgii_fiscal_number", "in", moves.mapped("l10n_do_dgii_fiscal_number")),
+                (
+                    "l10n_do_dgii_fiscal_number",
+                    "in",
+                    moves.mapped("l10n_do_dgii_fiscal_number"),
+                ),
                 ("state", "=", "posted"),
                 ("company_id", "in", moves.company_id.ids),
                 ("move_type", "in", VENDOR_TYPES + CUSTOMER_TYPES),
@@ -304,7 +308,8 @@ class AccountMove(models.Model):
                 and not move._l10n_do_dgii_reported_modified_ncf()
                 and not (move.move_type in CUSTOMER_TYPES and is_electronic(ncf))
             ):
-                # TODO: question 2 on the issue, notes without any fiscal number.
+                # TODO: question 2 on the issue: notes without any fiscal number
+                # are not asked for the modified one.
                 raise UserError(
                     self.env._(
                         "The note %(move)s needs the fiscal number of the document "
@@ -339,6 +344,8 @@ class AccountMove(models.Model):
         )
         res = super().button_cancel()
         today = datetime.now(DO_TZ).date()
+        # TODO: question 7 on the issue: the void reason is not required here; a
+        # missing reason is a 608 row error.
         for move in voided.filtered(lambda m: not m.l10n_do_dgii_void_date):
             move.l10n_do_dgii_void_date = today
         return res

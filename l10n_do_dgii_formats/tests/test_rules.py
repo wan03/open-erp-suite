@@ -78,10 +78,14 @@ class TestRules(DgiiCommon):
 
     def test_r57_zero_cedula(self):
         """R57: cédula 00000000000 is refused."""
-        partner = self.env["res.partner"].with_context(no_vat_validation=True).create(
-            {"name": "Ceros", "vat": "000-0000000-0", "country_id": self.do.id}
+        partner = (
+            self.env["res.partner"]
+            .with_context(no_vat_validation=True)
+            .create({"name": "Ceros", "vat": "000-0000000-0", "country_id": self.do.id})
         )
-        move = self.bill(partner, "B0100000804", "2026-03-10", [(self.paper, 1.0, False)])
+        move = self.bill(
+            partner, "B0100000804", "2026-03-10", [(self.paper, 1.0, False)]
+        )
         report = self.report("606", "202603")
         self.assertIn(
             "cédula 00000000000 is not accepted", self.messages(report, move, "error")
@@ -111,7 +115,9 @@ class TestRules(DgiiCommon):
         debit = self.env["account.move"].browse(wizard.create_debit()["res_id"])
         self.assertEqual(debit.debit_origin_id, origin)
         self.assertEqual(debit.l10n_do_dgii_modified_fiscal_number, "B0100000805")
-        debit.write({"invoice_date": "2026-03-12", "l10n_do_dgii_fiscal_number": "B0300000001"})
+        debit.write(
+            {"invoice_date": "2026-03-12", "l10n_do_dgii_fiscal_number": "B0300000001"}
+        )
         debit.action_post()
         report = self.report("606", "202603")
         line = report.line_ids.filtered(lambda r: r.move_id == debit)
@@ -165,7 +171,10 @@ class TestRules(DgiiCommon):
             "tax_18_purch_serv", "tax_10_telco", "tax_2_telco", "tax_tip_purch"
         )
         move = self.bill(
-            self.suplidor, "B0100000809", "2026-03-10", [(self.consulting, 1000.0, taxes)]
+            self.suplidor,
+            "B0100000809",
+            "2026-03-10",
+            [(self.consulting, 1000.0, taxes)],
         )
         report = self.report("606", "202603")
         line = report.line_ids
@@ -238,7 +247,9 @@ class TestRules(DgiiCommon):
         self.pay(move, move.amount_total, "2026-03-12", self.bank)
         report = self.report("606", "202603")
         line = report.line_ids
-        self.assertEqual((line.f606_11, line.f606_12, line.f606_15), ("180.00", False, "180.00"))
+        self.assertEqual(
+            (line.f606_11, line.f606_12, line.f606_15), ("180.00", False, "180.00")
+        )
         self.assertTrue(
             any("payments abroad" in m for m in self.messages(report, move, "warning"))
         )
@@ -248,7 +259,12 @@ class TestRules(DgiiCommon):
         self.assertEqual(self.cash.l10n_do_dgii_payment_method, "cash")
         self.assertEqual(self.bank.l10n_do_dgii_payment_method, "bank")
         card = self.env["account.journal"].create(
-            {"name": "Tarjeta", "code": "TCF", "type": "credit", "company_id": self.company.id}
+            {
+                "name": "Tarjeta",
+                "code": "TCF",
+                "type": "credit",
+                "company_id": self.company.id,
+            }
         )
         self.assertEqual(card.l10n_do_dgii_payment_method, "card")
 
@@ -258,7 +274,9 @@ class TestRules(DgiiCommon):
         move = self.bill(
             self.suplidor, "B0100000813", "2026-03-10", [(self.paper, 100.0, False)]
         )
-        payable = move.line_ids.filtered(lambda l: l.account_type == "liability_payable")
+        payable = move.line_ids.filtered(
+            lambda line: line.account_type == "liability_payable"
+        )
         misc = self.env["account.move"].create(
             {
                 "move_type": "entry",
@@ -275,7 +293,9 @@ class TestRules(DgiiCommon):
                     ),
                     Command.create(
                         {
-                            "account_id": self.company_data["default_account_revenue"].id,
+                            "account_id": self.company_data[
+                                "default_account_revenue"
+                            ].id,
                             "credit": 100.0,
                             "name": "Offset",
                         }
@@ -346,7 +366,9 @@ class TestRules(DgiiCommon):
                 "l10n_do_dgii_service_detail": "21",
             }
         )
-        self.bill(self.foreign, "B1700000004", "2026-03-10", [(self.cloud, 10.0, False)])
+        self.bill(
+            self.foreign, "B1700000004", "2026-03-10", [(self.cloud, 10.0, False)]
+        )
         report = self.report("609", "202603")
         self.assertEqual(report.line_ids.f609_07, "1")
         self.assertEqual(report.line_ids.f609_05, "2")

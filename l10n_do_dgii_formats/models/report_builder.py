@@ -127,7 +127,9 @@ class Document:
         self.modified = move._l10n_do_dgii_reported_modified_ncf()
         self.is_credit_note = move.move_type in ("in_refund", "out_refund")
         self.is_note = bool(self.is_credit_note or move.debit_origin_id)
-        self.sign = 1 if move.move_type in ("in_invoice", "in_receipt", "out_refund") else -1
+        self.sign = (
+            1 if move.move_type in ("in_invoice", "in_receipt", "out_refund") else -1
+        )
         self.services = 0.0
         self.goods = 0.0
         self.taxes = defaultdict(float)
@@ -208,7 +210,9 @@ class Document:
                 result.append(Withholding(category, amount, settled, tax, base))
         by_payment = defaultdict(float)
         for partial, counterpart in self.partials:
-            if partial.max_date > as_of or counterpart.is_invoice(include_receipts=True):
+            if partial.max_date > as_of or counterpart.is_invoice(
+                include_receipts=True
+            ):
                 continue
             by_payment[counterpart] += partial.amount
         for payment, reconciled in by_payment.items():
@@ -453,7 +457,9 @@ class ReportBuilder:
         findings = row["findings"]
         record = self.company if own else partner
         if not ident:
-            self.finding(findings, "error", self._("identification missing"), field, record)
+            self.finding(
+                findings, "error", self._("identification missing"), field, record
+            )
             return
         if id_type != "3":
             if not ident.isdigit():
@@ -544,10 +550,9 @@ class ReportBuilder:
         """R39, R63"""
         texts = row["texts"]
         date_name, amount_names = WITHHOLDING_DATE_FIELDS[self.format]
-        if (
-            any(texts.get(name) not in (None, "", "0.00") for name in amount_names)
-            and not texts.get(date_name)
-        ):
+        if any(
+            texts.get(name) not in (None, "", "0.00") for name in amount_names
+        ) and not texts.get(date_name):
             self.finding(
                 row["findings"],
                 "error",
@@ -564,7 +569,9 @@ class ReportBuilder:
             self.finding(
                 row["findings"],
                 "error",
-                self._("document date %s is after the end of the period", fmt_date(when)),
+                self._(
+                    "document date %s is after the end of the period", fmt_date(when)
+                ),
                 date_field,
                 row["move"],
             )
@@ -586,19 +593,39 @@ class ReportBuilder:
     # ------------------------------------------------------------------
 
     def build_606(self):
-        moves = self.period_moves(VENDOR_TYPES) | self.earlier_moves_reconciled_in_period(
+        moves = self.period_moves(
             VENDOR_TYPES
-        )
+        ) | self.earlier_moves_reconciled_in_period(VENDOR_TYPES)
         for move in moves:
             if not move._l10n_do_dgii_reported_ncf():
                 continue
             doc = self.document(move)
             for kind, withholdings in self.rows_of(doc):
+                # TODO: question 5 on the issue.
                 if kind == "withholding" and doc.ncf_type in ABROAD_TYPES:
                     # R40: such a row would carry no withholding field.
                     continue
                 self.rows.append(self.row_606(doc, kind, withholdings))
         self.not_reported(VENDOR_TYPES)
+
+    def payment_code_606(self, doc, findings):
+        """R42: the override, else the code of the reconciliations."""
+        move = doc.move
+        if move.l10n_do_dgii_payment_method_override:
+            return move.l10n_do_dgii_payment_method_override
+        codes = doc.payment_codes_606(self.last)
+        if len(codes) == 1:
+            return codes.pop()
+        if codes:
+            return "07"
+        self.finding(
+            findings,
+            "warning",
+            self._("payment method undetermined; written as 04"),
+            "f606_23",
+            move,
+        )
+        return "04"
 
     def row_606(self, doc, kind, withholdings):
         move = doc.move
@@ -672,24 +699,7 @@ class ReportBuilder:
                     isr[0].tax if isr else move,
                 )
 
-        override = move.l10n_do_dgii_payment_method_override
-        if override:
-            pay_code = override
-        else:
-            codes = doc.payment_codes_606(self.last)
-            if len(codes) == 1:
-                pay_code = codes.pop()
-            elif codes:
-                pay_code = "07"
-            else:
-                pay_code = "04"
-                self.finding(
-                    findings,
-                    "warning",
-                    self._("payment method undetermined; written as 04"),
-                    "f606_23",
-                    move,
-                )
+        pay_code = self.payment_code_606(doc, findings)
 
         itbis = taxes["itbis"]
         texts = {
@@ -741,7 +751,9 @@ class ReportBuilder:
             )
         self.check_ncf(row, "f606_04", "f606_05")
         if not move.l10n_do_dgii_expense_type:
-            self.finding(findings, "error", self._("expense type missing"), "f606_03", move)
+            self.finding(
+                findings, "error", self._("expense type missing"), "f606_03", move
+            )
         for field in ("f606_08", "f606_09"):
             if texts[field].startswith("-"):
                 self.finding(
@@ -795,13 +807,11 @@ class ReportBuilder:
 
     def build_607(self):
         threshold = self.company.l10n_do_dgii_consumer_threshold
-        self.consumer = {
-            key: defaultdict(float) for key in ("below", "all")
-        }
+        self.consumer = {key: defaultdict(float) for key in ("below", "all")}
         self.ecf_summary = defaultdict(lambda: defaultdict(float))
-        moves = self.period_moves(CUSTOMER_TYPES) | self.earlier_moves_reconciled_in_period(
+        moves = self.period_moves(
             CUSTOMER_TYPES
-        )
+        ) | self.earlier_moves_reconciled_in_period(CUSTOMER_TYPES)
         for move in moves:
             ncf = move._l10n_do_dgii_reported_ncf()
             if not ncf:
@@ -828,14 +838,13 @@ class ReportBuilder:
                         summary["count"] += 1
                         summary["invoiced"] += doc.invoiced
                         summary["itbis"] += doc.taxes["itbis"]
+                        # TODO: question 8 on the issue (ISC counted as other).
                         summary["other"] += doc.taxes["other"] + doc.taxes["isc"]
                         summary["tip"] += doc.taxes["legal_tip"]
                         summary["total"] += doc.gross
                 if below:
                     continue
-            optional_id = bool(
-                doc.is_note and ncf_type(doc.modified) == "02" and below
-            )
+            optional_id = bool(doc.is_note and ncf_type(doc.modified) == "02" and below)
             for kind, withholdings in self.rows_of(doc):
                 self.rows.append(self.row_607(doc, kind, withholdings, optional_id))
         self.not_reported(CUSTOMER_TYPES)
@@ -947,7 +956,9 @@ class ReportBuilder:
             )
         self.check_ncf(row, "f607_03", "f607_04")
         if not texts["f607_05"]:
-            self.finding(findings, "error", self._("income type missing"), "f607_05", move)
+            self.finding(
+                findings, "error", self._("income type missing"), "f607_05", move
+            )
         if float_compare(doc.invoiced, taxes["itbis"], precision_digits=2) < 0:
             self.finding(
                 findings,
@@ -1028,7 +1039,9 @@ class ReportBuilder:
                 move,
             )
         if not when:
-            self.finding(findings, "error", self._("void date missing"), "f608_02", move)
+            self.finding(
+                findings, "error", self._("void date missing"), "f608_02", move
+            )
         elif not self.first <= when <= self.last:
             self.finding(
                 findings,
@@ -1038,7 +1051,9 @@ class ReportBuilder:
                 move,
             )
         if not reason:
-            self.finding(findings, "error", self._("void reason missing"), "f608_03", move)
+            self.finding(
+                findings, "error", self._("void reason missing"), "f608_03", move
+            )
         self.rows.append(row)
 
     # ------------------------------------------------------------------
@@ -1052,9 +1067,9 @@ class ReportBuilder:
         )
 
     def build_609(self):
-        moves = self.period_moves(("in_invoice",)) | self.earlier_moves_reconciled_in_period(
+        moves = self.period_moves(
             ("in_invoice",)
-        )
+        ) | self.earlier_moves_reconciled_in_period(("in_invoice",))
         for move in moves:
             ncf = move._l10n_do_dgii_reported_ncf()
             if not ncf or not self.is_abroad_ncf(ncf):
@@ -1122,6 +1137,7 @@ class ReportBuilder:
             "f609_09": fmt_date(move.invoice_date),
             "f609_10": fmt_amount(doc.invoiced, True),
             "f609_11": fmt_date(isr_date),
+            # TODO: question 3 on the issue (0.00, not empty, without ISR).
             "f609_12": fmt_amount(presumed, True),
             "f609_13": fmt_amount(isr, True),
         }
@@ -1132,6 +1148,7 @@ class ReportBuilder:
             self.finding(
                 findings, "error", self._("identification missing"), "f609_03", partner
             )
+        # TODO: question 9 on the issue (too long is an error, not truncated).
         elif len(tax_id) > 50:
             self.finding(
                 findings,
@@ -1204,7 +1221,9 @@ class ReportBuilder:
             if not row["ncf"] or self.format == "609":
                 continue
             key = (
-                (row["identification"], row["ncf"]) if self.format == "606" else row["ncf"]
+                (row["identification"], row["ncf"])
+                if self.format == "606"
+                else row["ncf"]
             )
             seen[key].append(row)
         for rows in seen.values():
@@ -1289,7 +1308,12 @@ class ReportBuilder:
                 )
 
     def ledger_comparison(self):
-        """R48: tax categories of first-report rows against the ledger."""
+        """R48: tax categories of first-report rows against the ledger.
+
+        TODO: question 4 on the issue. Both sides use the tax lines of the
+        documents, so withholdings not yet reported because the document is not
+        settled do not count as a difference.
+        """
         move_types = FORMAT_MOVE_TYPES[self.format]
         lines = self.env["account.move.line"].search(
             [
@@ -1337,8 +1361,9 @@ class ReportBuilder:
                     self.findings,
                     "warning",
                     self._(
-                        "ledger comparison, %(category)s: the rows hold %(reported)s and "
-                        "the ledger %(ledger)s; documents without a row: %(moves)s",
+                        "ledger comparison, %(category)s: the rows hold %(reported)s "
+                        "and the ledger %(ledger)s; documents without a row: "
+                        "%(moves)s",
                         category=label,
                         reported=fmt_money(reported[category]),
                         ledger=fmt_money(ledger[category]),

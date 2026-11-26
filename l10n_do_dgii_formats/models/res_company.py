@@ -25,11 +25,15 @@ class ResCompany(models.Model):
         self.ensure_one()
         missing = []
         if self.country_id.code != "DO":
-            missing.append(self.env._("the company's country is not Dominican Republic"))
+            missing.append(
+                self.env._("the company's country is not Dominican Republic")
+            )
         if self.currency_id.name != "DOP":
             missing.append(self.env._("the company's currency is not DOP"))
         if len(self._l10n_do_dgii_vat()) not in (9, 11):
             missing.append(
-                self.env._("the company's tax ID is not a 9-digit RNC or 11-digit cédula")
+                self.env._(
+                    "the company's tax ID is not a 9-digit RNC or 11-digit cédula"
+                )
             )
         return missing

@@ -14,7 +14,12 @@
                 decoration-warning="severity == 'warning'"
             >
                 <field name="sequence" string="#" />
-                <field name="severity" widget="badge" decoration-danger="severity == 'error'" decoration-warning="severity == 'warning'" />
+                <field
+                    name="severity"
+                    widget="badge"
+                    decoration-danger="severity == 'error'"
+                    decoration-warning="severity == 'warning'"
+                />
                 <field name="kind" />
                 <field name="f606_01" string="RNC o Cédula" />
                 <field name="f606_02" string="Tipo Id" />
@@ -28,7 +33,10 @@
                 <field name="f606_10" string="Total Monto Facturado" />
                 <field name="f606_11" string="ITBIS Facturado" />
                 <field name="f606_12" string="ITBIS Retenido" />
-                <field name="f606_13" string="ITBIS sujeto a Proporcionalidad (Art. 349)" />
+                <field
+                    name="f606_13"
+                    string="ITBIS sujeto a Proporcionalidad (Art. 349)"
+                />
                 <field name="f606_14" string="ITBIS llevado al Costo" />
                 <field name="f606_15" string="ITBIS por Adelantar" />
                 <field name="f606_16" string="ITBIS percibido en compras" />
@@ -64,7 +72,12 @@
                 decoration-warning="severity == 'warning'"
             >
                 <field name="sequence" string="#" />
-                <field name="severity" widget="badge" decoration-danger="severity == 'error'" decoration-warning="severity == 'warning'" />
+                <field
+                    name="severity"
+                    widget="badge"
+                    decoration-danger="severity == 'error'"
+                    decoration-warning="severity == 'warning'"
+                />
                 <field name="kind" />
                 <field name="f607_01" string="RNC, Cédula o Pasaporte" />
                 <field name="f607_02" string="Tipo Identificación" />
@@ -114,7 +127,12 @@
                 decoration-warning="severity == 'warning'"
             >
                 <field name="sequence" string="#" />
-                <field name="severity" widget="badge" decoration-danger="severity == 'error'" decoration-warning="severity == 'warning'" />
+                <field
+                    name="severity"
+                    widget="badge"
+                    decoration-danger="severity == 'error'"
+                    decoration-warning="severity == 'warning'"
+                />
                 <field name="kind" />
                 <field name="f608_01" string="Número Comprobante Fiscal" />
                 <field name="f608_02" string="Fecha Comprobante" />
@@ -144,7 +162,12 @@
                 decoration-warning="severity == 'warning'"
             >
                 <field name="sequence" string="#" />
-                <field name="severity" widget="badge" decoration-danger="severity == 'error'" decoration-warning="severity == 'warning'" />
+                <field
+                    name="severity"
+                    widget="badge"
+                    decoration-danger="severity == 'error'"
+                    decoration-warning="severity == 'warning'"
+                />
                 <field name="kind" />
                 <field name="f609_01" string="Razón Social" />
                 <field name="f609_02" string="Tipo Id Tributaria" />
@@ -275,7 +298,11 @@
                 <field name="period" />
                 <field name="format" />
                 <field name="company_id" groups="base.group_multi_company" />
-                <filter string="Not sent" name="not_sent" domain="[('state', '!=', 'sent')]" />
+                <filter
+                    string="Not sent"
+                    name="not_sent"
+                    domain="[('state', '!=', 'sent')]"
+                />
                 <filter string="Sent" name="sent" domain="[('state', '=', 'sent')]" />
                 <separator />
                 <filter string="606" name="f606" domain="[('format', '=', '606')]" />
@@ -367,7 +394,10 @@
                             <field name="format" readonly="id" />
                             <field name="period" readonly="id" placeholder="AAAAMM" />
                             <field name="version" />
-                            <field name="previous_version_id" invisible="not previous_version_id" />
+                            <field
+                                name="previous_version_id"
+                                invisible="not previous_version_id"
+                            />
                         </group>
                         <group>
                             <field name="error_count" />
@@ -485,18 +515,39 @@
                         >
                             <group>
                                 <group string="Below the threshold">
-                                    <field name="consumer_below_count" string="Documents" />
-                                    <field name="consumer_below_invoiced" string="Invoiced amount" />
+                                    <field
+                                        name="consumer_below_count"
+                                        string="Documents"
+                                    />
+                                    <field
+                                        name="consumer_below_invoiced"
+                                        string="Invoiced amount"
+                                    />
                                     <field name="consumer_below_itbis" string="ITBIS" />
-                                    <field name="consumer_below_other" string="Other taxes" />
-                                    <field name="consumer_below_tip" string="Legal tip" />
+                                    <field
+                                        name="consumer_below_other"
+                                        string="Other taxes"
+                                    />
+                                    <field
+                                        name="consumer_below_tip"
+                                        string="Legal tip"
+                                    />
                                     <field name="consumer_below_total" string="Total" />
                                 </group>
                                 <group string="All consumer invoices">
-                                    <field name="consumer_all_count" string="Documents" />
-                                    <field name="consumer_all_invoiced" string="Invoiced amount" />
+                                    <field
+                                        name="consumer_all_count"
+                                        string="Documents"
+                                    />
+                                    <field
+                                        name="consumer_all_invoiced"
+                                        string="Invoiced amount"
+                                    />
                                     <field name="consumer_all_itbis" string="ITBIS" />
-                                    <field name="consumer_all_other" string="Other taxes" />
+                                    <field
+                                        name="consumer_all_other"
+                                        string="Other taxes"
+                                    />
                                     <field name="consumer_all_tip" string="Legal tip" />
                                     <field name="consumer_all_total" string="Total" />
                                 </group>
@@ -547,7 +598,7 @@
         <field name="name">DGII formats</field>
         <field name="res_model">l10n_do_dgii.report</field>
         <field name="view_mode">list,form</field>
-        <field name="domain">[('company_id.country_id.code', '=', 'DO')]</field>
+        <field name="domain">[('company_id.partner_id.country_id.code', '=', 'DO')]</field>
         <field name="help" type="html">
             <p class="o_view_nocontent_smiling_face">Create a DGII period report</p>
             <p>

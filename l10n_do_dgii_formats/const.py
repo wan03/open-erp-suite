@@ -37,9 +37,11 @@ FORMAT_RE = {
         r"^(?:[APQ]\d{8}(?:0[1-4]|1[1-5])\d{8}|B(?:0[1-4]|1[1-5]|17)\d{8}"
         r"|E(?:3[1-4]|4[1345]|47)\d{10})$"
     ),
-    "607": re.compile(r"^(?:[APQ]\d{8}(?:0[1-4]|1[1-5])\d{8}|B(?:0[1-4]|1[1-6])\d{8})$"),
-    # R83 says 11 or 19 characters; Appendix B.3 prints [AP]\d{17} (18), which no
-    # number accepted by R15 can match. We follow R83 (question 1 in the PR).
+    "607": re.compile(
+        r"^(?:[APQ]\d{8}(?:0[1-4]|1[1-5])\d{8}|B(?:0[1-4]|1[1-6])\d{8})$"
+    ),
+    # TODO: question 1 on the issue. R83 says 11 or 19 characters; Appendix B.3
+    # prints [AP]\d{17} (18), which no number accepted by R15 can match.
     "608": re.compile(r"^(?:[AP]\d{18}|B\d{10})$"),
 }
 # Pattern of a modified NCF: any number the field pattern accepts.
@@ -390,6 +392,7 @@ def field_shape_ok(ncf):
 def is_note_type(ncf):
     kind = ncf_type(ncf)
     return kind in (NOTE_TYPES_E if is_electronic(ncf) else NOTE_TYPES_B)
+
 
 # Amount fields of each format: file field -> monetary field of the row (R48).
 AMOUNT_COLUMNS = {
