@@ -1,0 +1,8 @@
+#!/bin/bash
+# prevalidate <format> <rnc> <period AAAAMM> <file> [itbis_facturado] [itbis_retenido] [monto_facturado]
+# Exit 0: DGII's tool accepted the file. Exit 1: it reported errors (printed). Exit 2+: harness problem.
+Xvfb :9 -screen 0 1024x768x16 >/dev/null 2>&1 &
+export DISPLAY=:9
+sleep 1
+cd /opt/dgii && timeout 600 mono Prevalidate.exe /opt/dgii/DGII.PreValidado.exe "$@" 2>&1 | grep -vE "runtime version|default runtime|Gtk not found"
+exit "${PIPESTATUS[0]}"
