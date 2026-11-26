@@ -23,4 +23,9 @@
             name="domain_force"
         >['|', ('document_id.company_id', 'in', company_ids), ('annulment_id.company_id', 'in', company_ids)]</field>
     </record>
+    <record id="rule_response_company" model="ir.rule">
+        <field name="name">e-CF buyer response: own companies</field>
+        <field name="model_id" ref="model_l10n_do_ecf_response" />
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
 </odoo>

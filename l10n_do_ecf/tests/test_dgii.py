@@ -1,6 +1,7 @@
 from datetime import datetime, timedelta
 from unittest.mock import patch
 
+import requests
 from freezegun import freeze_time
 from lxml import etree
 
@@ -10,6 +11,7 @@ from odoo.tests import new_test_user, tagged
 from ..tools import xmltools
 from .certificates import make_certificate
 from .common import EcfCommon
+from .fake_dgii import connection_refused
 
 START = "2026-06-15 12:00:00"
 RANGES = "TablaRangoSecuenciasAnuladaseNCF/Secuencias"
@@ -157,6 +159,7 @@ class TestDgiiFlows(EcfCommon):
             move.button_draft()
             move.invoice_line_ids[0].price_unit = 120.0
             move.action_post()
+            self.run_postcommit()
             self.assertEqual(move.name, "E310000000001")
             self.assertEqual(len(move.l10n_do_ecf_document_ids), 2)
             self.assertEqual(move.l10n_do_ecf_state, "accepted")
@@ -171,9 +174,154 @@ class TestDgiiFlows(EcfCommon):
             first = move.l10n_do_ecf_document_id
             move.button_draft()
             move.action_post()
+            self.run_postcommit()
             self.assertEqual(move.name, "E310000000002")
             self.assertEqual(first.encf, "E310000000001")
             self.assertEqual(first.state, "rejected")
+
+    # ------------------------------------------------------------------
+    # Issue #11 §3: no DGII call inside the posting transaction
+    # ------------------------------------------------------------------
+
+    def test_r21_r95_posting_commits_before_any_dgii_call(self):
+        """R21, R95, issue #11 §3: posting makes no network call; the number, the
+        signed XML and the document (to_send) are committed first, and the
+        document is sent right after the commit."""
+        with freeze_time(START):
+            move = self.make_invoice(post=False)
+            move.action_post()
+            self.assertEqual(self.fake.calls, [], "no DGII call while posting")
+            document = move.l10n_do_ecf_document_id
+            self.assertEqual(document.state, "to_send")
+            self.assertTrue(document.xml_attachment_id)
+            self.assertEqual(move.name, "E310000000001")
+            self.run_postcommit()
+            self.assertEqual(self.fake.count("reception"), 1)
+            self.assertEqual(move.l10n_do_ecf_state, "accepted")
+
+    def test_r21_failed_post_keeps_next_number(self):
+        """R21: when posting fails after the number was taken, nothing is kept:
+        the range's next number is unchanged and the move stays a draft."""
+        number_range = self.env["l10n_do_ecf.range"].search([("ecf_type", "=", "31")])
+        self.assertEqual(number_range.next_number, 1)
+        with freeze_time(START):
+            move = self.make_invoice(post=False)
+            with (
+                patch.object(
+                    type(self.env["l10n_do_ecf.client"]),
+                    "_sign_xml",
+                    side_effect=UserError("Firma imposible"),
+                ),
+                self.assertRaises(UserError),
+            ):
+                move.action_post()
+            self.assertEqual(number_range.next_number, 1)
+            self.assertEqual(move.state, "draft")
+            self.assertFalse(move.l10n_do_ecf_document_ids)
+            move.with_context(l10n_do_ecf_no_send=True).action_post()
+            self.assertEqual(move.name, "E310000000001")
+
+    def test_r95_cron_failure_of_one_document_keeps_the_others(self):
+        """R95, issue #11 §3: an unexpected error on one document in the cron does
+        not undo or stop the others; that document waits for a person and its
+        retry asks DGII first (R52)."""
+        with freeze_time(START):
+            first = self.make_invoice()
+            second = self.make_invoice()
+            self.fake.errors["reception"].append(RuntimeError("fallo inesperado"))
+            self.run_cron()
+            self.assertEqual(self.fake.count("reception"), 2)
+            self.assertEqual(first.l10n_do_ecf_state, "send_failed")
+            self.assertTrue(first.l10n_do_ecf_needs_review)
+            self.assertEqual(first.l10n_do_ecf_document_id.failure_kind, "timeout")
+            self.assertEqual(second.l10n_do_ecf_state, "accepted")
+            self.fake.trackids = (200, [{"trackId": "t-1", "estado": "Aceptado"}])
+            first.action_l10n_do_ecf_send()
+            self.run_postcommit()
+            self.assertEqual(self.fake.count("trackids"), 1)
+            self.assertEqual(self.fake.count("reception"), 2, "R52: no blind re-send")
+            self.assertEqual(first.l10n_do_ecf_document_id.track_id, "t-1")
+            self.assertEqual(first.l10n_do_ecf_state, "accepted")
+
+    # ------------------------------------------------------------------
+    # Issue #11 §4: only a failure to connect means "never reached DGII"
+    # ------------------------------------------------------------------
+
+    def test_r52_http_5xx_looks_up_track_ids(self):
+        """R52, issue #11 §4: an HTTP 5xx after the e-CF was posted means the
+        outcome is unknown: DGII is asked for TrackIds before any re-send."""
+        with freeze_time(START) as frozen:
+            self.fake.reception.append((500, "Error interno"))
+            self.fake.trackids = (200, [{"trackId": "t-5", "estado": "Aceptado"}])
+            move = self.make_invoice(send=True)
+            self.assertEqual(self.fake.count("trackids"), 1)
+            self.assertEqual(move.l10n_do_ecf_document_id.track_id, "t-5")
+            self.assertEqual(move.l10n_do_ecf_state, "accepted")
+            frozen.tick(timedelta(hours=1))
+            self.run_cron()
+            self.assertEqual(self.fake.count("reception"), 1)
+
+    def test_r52_error_after_the_request_went_out(self):
+        """R52, issue #11 §4: a transport error after connecting (here a broken
+        chunked answer) is not "unreachable": the TrackId lookup runs first, and
+        only DGII's explicit "not found" allows one re-send after the back-off."""
+        with freeze_time(START) as frozen:
+            self.fake.errors["reception"].append(
+                requests.exceptions.ChunkedEncodingError("Connection broken")
+            )
+            self.fake.trackids = (
+                400,
+                {"codigo": 0, "estado": "TrackId no encontrado."},
+            )
+            move = self.make_invoice(send=True)
+            self.assertEqual(self.fake.count("trackids"), 1)
+            self.assertEqual(self.fake.count("reception"), 1)
+            self.assertFalse(move.l10n_do_ecf_contingency)
+            frozen.tick(timedelta(minutes=3))
+            self.run_cron()
+            self.assertEqual(self.fake.count("reception"), 2)
+            self.assertEqual(move.l10n_do_ecf_state, "sent")
+
+    def test_r95_connection_refused_is_unreachable(self):
+        """R95, issue #11 §4: a refused connection never reached DGII: the
+        document stays to_send, without a TrackId lookup, and is sent later."""
+        with freeze_time(START) as frozen:
+            self.fake.errors["reception"].append(connection_refused())
+            move = self.make_invoice(send=True)
+            self.assertEqual(move.l10n_do_ecf_state, "to_send")
+            self.assertEqual(move.l10n_do_ecf_document_id.failure_kind, "unreachable")
+            self.assertEqual(self.fake.count("trackids"), 0)
+            frozen.tick(timedelta(minutes=2))
+            self.run_cron()
+            self.assertEqual(self.fake.count("reception"), 2)
+            self.assertEqual(move.l10n_do_ecf_state, "sent")
+
+    def test_r52_authentication_failure_is_not_a_send(self):
+        """R52, issue #11 §4: when the token cannot be obtained, the e-CF itself
+        was not sent, so no TrackId lookup is needed."""
+        with freeze_time(START):
+            self.fake.errors["seed"].append(
+                requests.exceptions.ReadTimeout("Read timed out.")
+            )
+            move = self.make_invoice(send=True)
+            self.assertEqual(self.fake.count("reception"), 0)
+            self.assertEqual(self.fake.count("trackids"), 0)
+            self.assertEqual(move.l10n_do_ecf_state, "to_send")
+
+    def test_r102_connect_failure_classification(self):
+        """Issue #11 §4: only errors raised while opening the connection count
+        as a connect failure."""
+        from ..models.l10n_do_ecf_client import is_connect_failure
+
+        self.assertTrue(is_connect_failure(connection_refused()))
+        self.assertTrue(is_connect_failure(requests.exceptions.ConnectTimeout()))
+        for error in (
+            requests.exceptions.ReadTimeout("Read timed out."),
+            requests.exceptions.ChunkedEncodingError("Connection broken"),
+            requests.exceptions.ConnectionError("Connection aborted."),
+            requests.exceptions.SSLError("bad record mac"),
+        ):
+            self.assertFalse(is_connect_failure(error), error)
 
     # ------------------------------------------------------------------
     # Acceptance 12: timeouts
@@ -393,6 +541,63 @@ class TestDgiiFlows(EcfCommon):
             self.fake.buyer_broken_signature = True
             move = self.make_invoice(send=True)
             self.assertEqual(move.l10n_do_ecf_delivery_state, "delivery_error")
+
+    def test_r70a_untrusted_receipt(self):
+        """R65, R70a: a validly signed ARECF from a certificate that is not the
+        buyer's gives received_unverified and a response to review; accepting it
+        applies its Estado and may trust the certificate."""
+        with freeze_time(START):
+            self._list_buyer()
+            _data, key, cert = make_certificate(
+                serial_number="99999999999", common_name="Otro firmante"
+            )
+            self.fake.buyer_key, self.fake.buyer_certificate = key, cert
+            move = self.make_invoice(send=True)
+            document = move.l10n_do_ecf_document_id
+            self.assertEqual(document.delivery_state, "received_unverified")
+            response = document.response_ids
+            self.assertEqual(response.state, "pending_review")
+            self.assertEqual(response.kind, "arecf")
+            self.assertEqual(response.signer_serial, "99999999999")
+            self.assertEqual(len(response.signer_fingerprint), 64)
+            self.assertTrue(
+                move.activity_ids.filtered(
+                    lambda a: a.summary == "Buyer response to review"
+                )
+            )
+            response.action_accept_and_trust()
+            self.assertEqual(response.state, "accepted")
+            self.assertEqual(document.delivery_state, "received")
+            self.assertTrue(response.signer_trusted)
+            # The same certificate is now trusted for this buyer.
+            second = self.make_invoice(send=True)
+            self.assertEqual(second.l10n_do_ecf_delivery_state, "received")
+            self.assertFalse(second.l10n_do_ecf_document_id.response_ids)
+
+    def test_r70a_rejected_receipt(self):
+        """R70a: rejecting an unverified receipt makes it a delivery error."""
+        with freeze_time(START):
+            self._list_buyer()
+            _data, key, cert = make_certificate(serial_number="99999999999")
+            self.fake.buyer_key, self.fake.buyer_certificate = key, cert
+            move = self.make_invoice(send=True)
+            response = move.l10n_do_ecf_document_id.response_ids
+            clerk = new_test_user(
+                self.env,
+                login="clerk_review",
+                groups="account.group_account_invoice",
+                company_id=self.company.id,
+                company_ids=[(6, 0, self.company.ids)],
+            )
+            with self.assertRaises(AccessError):
+                response.with_user(clerk).action_accept()
+            response.action_reject()
+            self.assertEqual(response.state, "rejected")
+            self.assertEqual(move.l10n_do_ecf_delivery_state, "delivery_error")
+            self.assertFalse(
+                self.partner_a.l10n_do_ecf_trusted_certificate_ids,
+                "rejecting trusts nothing",
+            )
 
     def test_r65_not_received(self):
         """R65: Estado 1 with its reason code."""
@@ -619,6 +824,7 @@ class TestDgiiFlows(EcfCommon):
                 }
             )
             move.action_l10n_do_ecf_replace_contingency()
+            self.run_postcommit()
             document = move.l10n_do_ecf_document_ids
             self.assertEqual(document.ecf_type, "31")
             self.assertTrue(document.is_replacement)
@@ -698,9 +904,11 @@ class TestDgiiFlows(EcfCommon):
             self.fake.refuse_connections = True
             move = self.make_invoice(post=False)
             move.with_user(clerk).action_post()
+            self.run_postcommit()
             self.assertEqual(move.l10n_do_ecf_state, "to_send")
             self.fake.refuse_connections = False
             move.with_user(clerk).action_l10n_do_ecf_send()
+            self.run_postcommit()
             self.assertEqual(move.l10n_do_ecf_state, "accepted")
             documents = self.env["l10n_do_ecf.document"].with_user(clerk).search([])
             self.assertIn(move.l10n_do_ecf_document_id, documents)

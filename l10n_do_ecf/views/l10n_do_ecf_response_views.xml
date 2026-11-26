@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <!-- R70a: buyer responses whose signer is not trusted, and their review. -->
+    <record id="view_l10n_do_ecf_response_list" model="ir.ui.view">
+        <field name="name">l10n_do_ecf.response.list</field>
+        <field name="model">l10n_do_ecf.response</field>
+        <field name="arch" type="xml">
+            <list create="0" delete="0" decoration-warning="state == 'pending_review'">
+                <field name="received_at" />
+                <field name="kind" />
+                <field name="encf" />
+                <field name="partner_id" />
+                <field name="signer_subject" />
+                <field name="estado" />
+                <field name="state" widget="badge" />
+            </list>
+        </field>
+    </record>
+    <record id="view_l10n_do_ecf_response_form" model="ir.ui.view">
+        <field name="name">l10n_do_ecf.response.form</field>
+        <field name="model">l10n_do_ecf.response</field>
+        <field name="arch" type="xml">
+            <form create="0" delete="0" edit="0">
+                <header>
+                    <button
+                        name="action_accept"
+                        string="Accept"
+                        type="object"
+                        class="oe_highlight"
+                        groups="account.group_account_manager"
+                        invisible="state != 'pending_review'"
+                    />
+                    <button
+                        name="action_accept_and_trust"
+                        string="Accept and trust this certificate"
+                        type="object"
+                        groups="account.group_account_manager"
+                        invisible="state != 'pending_review'"
+                    />
+                    <button
+                        name="action_reject"
+                        string="Reject"
+                        type="object"
+                        groups="account.group_account_manager"
+                        invisible="state != 'pending_review'"
+                    />
+                    <field name="state" widget="statusbar" />
+                </header>
+                <sheet>
+                    <div
+                        class="alert alert-warning"
+                        role="alert"
+                        invisible="state != 'pending_review'"
+                    >
+                        The signature of this response is valid, but its certificate
+                        is not known to belong to the buyer. Check with the buyer
+                        before you accept it.
+                    </div>
+                    <group>
+                        <group string="Response">
+                            <field name="kind" />
+                            <field name="document_id" />
+                            <field name="move_id" />
+                            <field name="partner_id" />
+                            <field name="estado" />
+                            <field name="reason" />
+                            <field name="received_at" />
+                            <field name="attachment_id" />
+                        </group>
+                        <group string="Signer">
+                            <field name="signer_subject" />
+                            <field name="signer_serial" />
+                            <field name="signer_fingerprint" />
+                            <field name="signer_trusted" />
+                            <field name="reviewed_by_id" />
+                            <field name="reviewed_at" />
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="action_l10n_do_ecf_response" model="ir.actions.act_window">
+        <field name="name">Buyer responses to review</field>
+        <field name="res_model">l10n_do_ecf.response</field>
+        <field name="view_mode">list,form</field>
+        <field name="context">{'search_default_pending': 1}</field>
+    </record>
+    <record id="view_l10n_do_ecf_response_search" model="ir.ui.view">
+        <field name="name">l10n_do_ecf.response.search</field>
+        <field name="model">l10n_do_ecf.response</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="encf" />
+                <field name="partner_id" />
+                <filter
+                    name="pending"
+                    string="Waiting for review"
+                    domain="[('state', '=', 'pending_review')]"
+                />
+            </search>
+        </field>
+    </record>
+    <menuitem
+        id="menu_l10n_do_ecf_response"
+        action="action_l10n_do_ecf_response"
+        parent="menu_l10n_do_ecf_root"
+        sequence="25"
+    />
+    <record id="view_l10n_do_ecf_trusted_certificate_list" model="ir.ui.view">
+        <field name="name">l10n_do_ecf.trusted.certificate.list</field>
+        <field name="model">l10n_do_ecf.trusted.certificate</field>
+        <field name="arch" type="xml">
+            <list editable="bottom">
+                <field name="fingerprint" />
+                <field name="subject" />
+                <field name="serial_number" />
+                <field name="create_date" readonly="1" />
+            </list>
+        </field>
+    </record>
+</odoo>

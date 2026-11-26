@@ -13,3 +13,7 @@ access_environment_wizard_manager,e-CF environment wizard,model_l10n_do_ecf_envi
 access_token_system,e-CF token,model_l10n_do_ecf_token,base.group_system,1,0,0,0
 access_directory_system,e-CF directory,model_l10n_do_ecf_directory,base.group_system,1,0,0,0
 access_seed_system,e-CF seed,model_l10n_do_ecf_seed,base.group_system,1,0,0,0
+access_response_user,e-CF buyer response user,model_l10n_do_ecf_response,account.group_account_invoice,1,0,0,0
+access_response_manager,e-CF buyer response manager,model_l10n_do_ecf_response,account.group_account_manager,1,1,0,0
+access_trusted_certificate_user,e-CF trusted certificate user,model_l10n_do_ecf_trusted_certificate,account.group_account_invoice,1,0,0,0
+access_trusted_certificate_manager,e-CF trusted certificate manager,model_l10n_do_ecf_trusted_certificate,account.group_account_manager,1,1,1,1

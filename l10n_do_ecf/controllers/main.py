@@ -1,5 +1,10 @@
-"""Inbound services of the issuer (spec R68-R70): optional authentication and the
-commercial-approval reception (ACECF)."""
+"""Inbound services of the issuer (spec R68-R70b): optional authentication and the
+commercial-approval reception (ACECF).
+
+R70b: callers learn nothing from a refusal. Every refusal of an ACECF is the same
+HTTP 400 with the same text; the reason is only logged. Parser, signature and XSD
+error texts are never sent back.
+"""
 
 import json
 import logging
@@ -9,13 +14,21 @@ from datetime import datetime, timedelta, timezone
 from odoo import fields, http
 from odoo.http import request
 
-from ..const import INBOUND_PATH_APPROVAL, INBOUND_PATH_SEED, INBOUND_PATH_VALIDATE
+from ..const import (
+    INBOUND_PATH_APPROVAL,
+    INBOUND_PATH_SEED,
+    INBOUND_PATH_VALIDATE,
+    INBOUND_SEED_MINUTES,
+    MAX_INBOUND_BYTES,
+)
 from ..tools import xmldsig, xmltools
 
 _logger = logging.getLogger(__name__)
 
-SEED_VALIDITY = timedelta(minutes=5)  # R70 (our design)
+SEED_VALIDITY = timedelta(minutes=INBOUND_SEED_MINUTES)  # R70 (our design)
 TOKEN_VALIDITY = timedelta(hours=1)  # R70 (our design)
+SEEDS_PER_IP_PER_MINUTE = 10  # issue #11 (our design)
+REFUSED = "documento no aceptado"  # R70b: the only text a refusal carries
 XSI = "http://www.w3.org/2001/XMLSchema-instance"
 XSD = "http://www.w3.org/2001/XMLSchema"
 
@@ -26,11 +39,31 @@ def _text(status, message):
     )
 
 
+def _refuse(reason):
+    """R70b: log the reason, answer the fixed text."""
+    _logger.info("Inbound e-CF document refused: %s", reason)
+    return _text(400, REFUSED)
+
+
 def _uploaded_xml():
+    """The uploaded XML, or None when it is larger than MAX_INBOUND_BYTES.
+
+    The routes also set `max_content_length`, so the server refuses larger bodies
+    (HTTP 413) before parsing the multipart form; this check covers the rest."""
     upload = request.httprequest.files.get("xml")
     if upload is not None:
-        return upload.read()
-    return request.httprequest.get_data() or b""
+        data = upload.read(MAX_INBOUND_BYTES + 1)
+    else:
+        data = request.httprequest.get_data() or b""
+    if len(data) > MAX_INBOUND_BYTES:
+        return None
+    return data
+
+
+def _inbound_auth_companies(env):
+    return env["res.company"].search(
+        [("l10n_do_ecf_enabled", "=", True), ("l10n_do_ecf_inbound_auth", "=", True)]
+    )
 
 
 class EcfInboundController(http.Controller):
@@ -43,7 +76,20 @@ class EcfInboundController(http.Controller):
     )
     def ecf_seed(self, **kwargs):
         env = request.env(su=True)
+        if not _inbound_auth_companies(env):
+            # Issue #11: no company offers inbound authentication.
+            return request.not_found()
         now = fields.Datetime.now()
+        client_ip = request.httprequest.remote_addr or ""
+        Seed = env["l10n_do_ecf.seed"]
+        recent = Seed.search_count(
+            [
+                ("client_ip", "=", client_ip),
+                ("issued_at", ">", now - timedelta(minutes=1)),
+            ]
+        )
+        if recent >= SEEDS_PER_IP_PER_MINUTE:
+            return _text(429, "Too many requests")
         value = secrets.token_urlsafe(48)
         moment = now.replace(tzinfo=timezone.utc).isoformat()
         xml = (
@@ -51,21 +97,32 @@ class EcfInboundController(http.Controller):
             f'xmlns:xsd="{XSD}"><valor>{value}</valor><fecha>{moment}</fecha>'
             "</SemillaModel>"
         )
-        env["l10n_do_ecf.seed"].create({"value": value, "issued_at": now, "xml": xml})
+        Seed.create(
+            {"value": value, "issued_at": now, "xml": xml, "client_ip": client_ip}
+        )
         return request.make_response(
             xml, headers=[("Content-Type", "application/xml; charset=utf-8")]
         )
 
     @http.route(
-        INBOUND_PATH_VALIDATE, type="http", auth="public", methods=["POST"], csrf=False
+        INBOUND_PATH_VALIDATE,
+        type="http",
+        auth="public",
+        methods=["POST"],
+        csrf=False,
+        max_content_length=MAX_INBOUND_BYTES,
     )
     def ecf_validate_seed(self, **kwargs):
         env = request.env(su=True)
+        if not _inbound_auth_companies(env):
+            return request.not_found()
         data = _uploaded_xml()
+        if data is None:
+            return _refuse(f"seed larger than {MAX_INBOUND_BYTES} bytes")
         try:
-            root, _certificate = xmldsig.verify(data)
+            root, certificate = xmldsig.verify(data)
         except xmldsig.SignatureError as error:
-            return _text(400, f"Invalid signature: {error}")
+            return _refuse(f"seed signature: {error}")
         value = (root.findtext("valor") or "").strip()
         moment = (root.findtext("fecha") or "").strip()
         now = fields.Datetime.now()
@@ -79,10 +136,18 @@ class EcfInboundController(http.Controller):
             or now - seed.issued_at > SEED_VALIDITY
             or xmltools.parse(seed.xml.encode()).findtext("fecha") != moment
         ):
-            return _text(400, "Unknown, expired or altered seed.")
+            return _refuse("unknown, used, expired or altered seed")
         token = secrets.token_urlsafe(48)
         expires = now + TOKEN_VALIDITY
-        seed.write({"used": True, "token": token, "token_expires_at": expires})
+        # R70a: the token is tied to the certificate that signed the seed.
+        seed.write(
+            {
+                "used": True,
+                "token": token,
+                "token_expires_at": expires,
+                "certificate_fingerprint": xmldsig.certificate_fingerprint(certificate),
+            }
+        )
         body = {
             "token": token,
             "expira": expires.strftime("%Y-%m-%dT%H:%M:%SZ"),
@@ -93,29 +158,41 @@ class EcfInboundController(http.Controller):
         )
 
     # ------------------------------------------------------------------
-    # Commercial approval (R69)
+    # Commercial approval (R69, R70a, R70b)
     # ------------------------------------------------------------------
 
     # TODO: tokens are valid for every company of the database (question 7 on
     # issue #6).
-    def _token_is_valid(self, env):
+    def _token_seed(self, env):
+        """The seed record of a valid Bearer token, or an empty recordset."""
         header = request.httprequest.headers.get("Authorization", "")
         if not header.lower().startswith("bearer "):
-            return False
+            return env["l10n_do_ecf.seed"]
         token = header[7:].strip()
+        if not token:
+            return env["l10n_do_ecf.seed"]
         seed = env["l10n_do_ecf.seed"].search([("token", "=", token)], limit=1)
-        return bool(seed and seed.token_expires_at > fields.Datetime.now())
+        if not seed or seed.token_expires_at <= fields.Datetime.now():
+            return env["l10n_do_ecf.seed"]
+        return seed
 
     @http.route(
-        INBOUND_PATH_APPROVAL, type="http", auth="public", methods=["POST"], csrf=False
+        INBOUND_PATH_APPROVAL,
+        type="http",
+        auth="public",
+        methods=["POST"],
+        csrf=False,
+        max_content_length=MAX_INBOUND_BYTES,
     )
     def ecf_commercial_approval(self, **kwargs):
         env = request.env(su=True)
         data = _uploaded_xml()
+        if data is None:
+            return _refuse(f"ACECF larger than {MAX_INBOUND_BYTES} bytes")
         try:
             root = xmltools.parse(data)
-        except Exception:  # pylint: disable=broad-except
-            return _text(400, "The XML cannot be parsed.")
+        except Exception as error:
+            return _refuse(f"ACECF cannot be parsed: {error}")
         detail = root.find("DetalleAprobacionComercial")
         values = {}
         if detail is not None:
@@ -123,49 +200,62 @@ class EcfInboundController(http.Controller):
         rnc = values.get("RNCEmisor", "")
         companies = env["res.company"].search([("l10n_do_ecf_enabled", "=", True)])
         company = companies.filtered(lambda c: c._l10n_do_ecf_rnc() == rnc)[:1]
-        if company.l10n_do_ecf_inbound_auth and not self._token_is_valid(env):
-            return _text(401, "Authentication required.")
-        error = self._check_acecf(env, root, data, values, company)
-        if isinstance(error, str):
-            return _text(400, error)
-        error._apply_acecf(data, values)
+        token_seed = env["l10n_do_ecf.seed"]
+        if company.l10n_do_ecf_inbound_auth:
+            token_seed = self._token_seed(env)
+            if not token_seed:
+                return _text(401, "Authentication required.")
+        result = self._check_acecf(env, root, data, values, company)
+        if isinstance(result, str):
+            return _refuse(f"{result} (e-NCF {values.get('eNCF')})")
+        document, certificate = result
+        if token_seed and token_seed.certificate_fingerprint != (
+            xmldsig.certificate_fingerprint(certificate)
+        ):
+            # R70a: a token only posts documents signed by its own certificate.
+            return _refuse(
+                "signed by another certificate than the token's "
+                f"(e-NCF {values.get('eNCF')})"
+            )
+        document._receive_acecf(data, values, certificate)
         return _text(200, "OK")
 
     def _check_acecf(self, env, root, data, values, company):
-        """R69: return the e-CF document, or a short reason for HTTP 400."""
+        """R69: return (e-CF document, signing certificate), or the reason of the
+        refusal (logged only, R70b)."""
         if root.tag != "ACECF":
-            return "The root element must be ACECF."
+            return "the root element is not ACECF"
         errors = xmltools.validate(root, "ACECF")
         if errors:
-            return "The ACECF does not match DGII's schema: " + errors[0]
+            return "XSD: " + errors[0]
         try:
-            xmldsig.verify(data)
+            _root, certificate = xmldsig.verify(data)
         except xmldsig.SignatureError as error:
-            return f"Invalid signature: {error}"
+            return f"signature: {error}"
         if not company:
-            return "RNCEmisor is not an issuer of this service."
+            return "RNCEmisor is not an issuer of this service"
         document = env["l10n_do_ecf.document"].search(
             [("company_id", "=", company.id), ("encf", "=", values.get("eNCF"))],
             order="id desc",
             limit=1,
         )
         if not document:
-            return "Unknown e-NCF."
+            return "unknown e-NCF"
         if document.state not in ("accepted", "accepted_conditional"):
-            return "The e-CF is not accepted by DGII."
+            return "the e-CF is not accepted by DGII"
         try:
             issue_date = datetime.strptime(
                 values.get("FechaEmision", ""), "%d-%m-%Y"
             ).date()
             total = float(values.get("MontoTotal", ""))
         except ValueError:
-            return "FechaEmision or MontoTotal is malformed."
+            return "FechaEmision or MontoTotal is malformed"
         if values.get("RNCComprador") != (document.buyer_rnc or ""):
-            return "RNCComprador does not match the e-CF."
+            return "RNCComprador does not match"
         if issue_date != document.issue_date:
-            return "FechaEmision does not match the e-CF."
+            return "FechaEmision does not match"
         if abs(total - float(document.total_text or 0)) > 0.001:
-            return "MontoTotal does not match the e-CF."
+            return "MontoTotal does not match"
         if values.get("Estado") not in ("1", "2"):
-            return "Estado must be 1 or 2."
-        return document
+            return "Estado is not 1 or 2"
+        return document, certificate

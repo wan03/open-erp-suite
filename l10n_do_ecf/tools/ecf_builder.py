@@ -66,6 +66,8 @@ class EcfBuilder:
         self.rate = (move.invoice_currency_rate or 1.0) if self.foreign else 1.0
         self.items = []
         self.line_info = []
+        self.rounding = 0.0
+        self.rounding_currency = 0.0
 
     # ------------------------------------------------------------------
     # Entry point
@@ -136,6 +138,23 @@ class EcfBuilder:
         return self.move.invoice_line_ids.filtered(
             lambda line: line.display_type == "product"
         )
+
+    def _collect_cash_rounding(self):
+        """Cash rounding (issue #11 §5, our design, see .fleet question): Odoo adds
+        it as a line with display_type 'rounding', either on its own account
+        ('add_invoice_line') or on the biggest tax ('biggest_tax'). DGII's format
+        has no element for it and forbids negative items, so it is not an Item;
+        its amount is added to MontoTotal (and MontoTotalOtraMoneda), so that
+        MontoTotal is what the buyer pays and what Odoo books. DGII's header
+        tolerance (one peso per item, R32) absorbs it in DGII's recomputation."""
+        sign = self.move.direction_sign
+        for line in self.move.line_ids.filtered(
+            lambda line: line.display_type == "rounding"
+        ):
+            self.rounding += line.balance * sign
+            self.rounding_currency += line.amount_currency * sign
+        self.rounding = self.round(self.rounding)
+        self.rounding_currency = self.round(self.rounding_currency)
 
     def _tax_details_by_line(self):
         base_lines, _tax_lines = self.move._get_rounded_base_and_tax_lines()
@@ -216,6 +235,7 @@ class EcfBuilder:
         details = self._tax_details_by_line()
         for index, line in enumerate(lines, start=1):
             self.items.append(self._item(index, line, details.get(line)))
+        self._collect_cash_rounding()
 
     def _item(self, index, line, taxes_data):
         precision = self.currency.rounding
@@ -304,6 +324,7 @@ class EcfBuilder:
                 "itbis": sum(tax_amounts[tax] for tax in itbis),
                 "itbis_currency": sum(tax_amounts_currency[tax] for tax in itbis),
                 "additional": {tax: tax_amounts[tax] for tax in additional},
+                "withheld": sum(tax_amounts[tax] for tax in withholding),
                 "amount_currency": amount_currency,
             }
         )
@@ -430,7 +451,10 @@ class EcfBuilder:
                     for code, entry in sorted(additional.items())
                 ]
             }
-        total = self.round(taxed_total + exempt + total_itbis + additional_total)
+        self.components_total = self.round(
+            taxed_total + exempt + total_itbis + additional_total
+        )
+        total = self.round(self.components_total + self.rounding)
         totals["MontoTotal"] = xt.fmt_amount(total)
         if "0" in by_indicator:
             totals["MontoNoFacturable"] = xt.fmt_amount(by_indicator["0"])
@@ -499,9 +523,24 @@ class EcfBuilder:
                 "ImpuestoAdicionalOtraMoneda": groups
             }
         values["MontoTotalOtraMoneda"] = xt.fmt_amount(
-            taxed_total + exempt + itbis_total + additional_total
+            taxed_total
+            + exempt
+            + itbis_total
+            + additional_total
+            + self.rounding_currency
         )
         return values
+
+    def _expected_total(self):
+        """The move's total in DOP, as MontoTotal must carry it (R31, R34): Odoo's
+        total plus the withholdings, which MontoTotal does not subtract (R38), minus
+        the non-billable lines, which go to MontoNoFacturable instead."""
+        total = abs(self.move.amount_total_signed)
+        for info in self.line_info:
+            total += info["withheld"]
+            if info["indicator"] == "0":
+                total -= info["amount"] + info["itbis"]
+        return self.round(total)
 
     def _check_tolerances(self, totals):
         """R32: recompute DGII's checks and refuse what DGII would only accept
@@ -520,6 +559,27 @@ class EcfBuilder:
                     )
                 )
         tolerance = max(len(self.line_info), 1)
+        if abs(self.total - self.components_total) > tolerance:
+            self.errors.append(
+                self.env._(
+                    "MontoTotal %(total)s differs from the sum of its parts "
+                    "%(parts)s by more than the tolerance.",
+                    total=xt.fmt_amount(self.total),
+                    parts=xt.fmt_amount(self.components_total),
+                )
+            )
+        # Issue #11 §5: the signed total must be the move's own total in DOP.
+        expected = self._expected_total()
+        if not self._text_correction() and abs(self.total - expected) > tolerance:
+            self.errors.append(
+                self.env._(
+                    "MontoTotal %(total)s differs from the move's total in DOP "
+                    "%(expected)s by more than DGII's tolerance (%(tolerance)s).",
+                    total=xt.fmt_amount(self.total),
+                    expected=xt.fmt_amount(expected),
+                    tolerance=xt.fmt_amount(tolerance),
+                )
+            )
         for indicator in ("1", "2"):
             taxed = totals.get(f"MontoGravadoI{indicator}")
             if taxed is None:

@@ -148,6 +148,19 @@
                             />
                         </group>
                     </group>
+                    <field
+                        name="l10n_do_ecf_response_ids"
+                        readonly="1"
+                        invisible="not l10n_do_ecf_response_ids"
+                    >
+                        <list decoration-warning="state == 'pending_review'">
+                            <field name="received_at" />
+                            <field name="kind" />
+                            <field name="signer_subject" />
+                            <field name="estado" />
+                            <field name="state" widget="badge" />
+                        </list>
+                    </field>
                     <field name="l10n_do_ecf_document_ids" readonly="1">
                         <list>
                             <field name="encf" />

@@ -1,4 +1,5 @@
 import base64
+import json
 import logging
 import time
 from datetime import timedelta
@@ -7,6 +8,7 @@ from markupsafe import Markup
 
 from odoo import api, fields, models
 from odoo.exceptions import UserError
+from odoo.tools import SQL
 
 from ..const import (
     ACCEPTED_STATES,
@@ -103,7 +105,7 @@ class L10nDoEcfDocument(models.Model):
     failure_kind = fields.Selection(
         [
             ("unreachable", "Unreachable"),
-            ("timeout", "Timeout"),
+            ("timeout", "No answer (outcome unknown)"),
             ("auth", "Auth"),
             ("error", "Error"),
         ],
@@ -129,6 +131,9 @@ class L10nDoEcfDocument(models.Model):
     approval_reason = fields.Char(readonly=True)
     acecf_attachment_id = fields.Many2one("ir.attachment", readonly=True)
     exchange_ids = fields.One2many("l10n_do_ecf.exchange", "document_id", readonly=True)
+    response_ids = fields.One2many(
+        "l10n_do_ecf.response", "document_id", string="Responses to review"
+    )
 
     @api.depends("encf", "state")
     def _compute_display_name(self):
@@ -226,11 +231,101 @@ class L10nDoEcfDocument(models.Model):
         return self.company_id._l10n_do_ecf_fc_url(path, environment=self.environment)
 
     # ------------------------------------------------------------------
+    # Transactions around sending (issue #11 §3)
+    # ------------------------------------------------------------------
+
+    def _send_after_commit(self, interactive=True):
+        """R95 and issue #11 §3: send once the current transaction has committed.
+
+        Posting commits the e-NCF, the signed XML and the document (to_send)
+        before any network call, so a rollback can never follow a send that DGII
+        received, and the range's row lock is not held during HTTP calls. Each
+        document is then sent in a transaction of its own.
+        """
+        if not self:
+            return
+        document_ids = tuple(self.ids)
+        registry = self.env.registry
+        uid, context = self.env.uid, dict(self.env.context)
+        model = self._name
+
+        def send():
+            for document_id in document_ids:
+                try:
+                    with registry.cursor() as cr:
+                        env = api.Environment(cr, uid, context)
+                        env[model].browse(document_id).exists()._send_isolated(
+                            interactive=interactive
+                        )
+                except Exception:
+                    # The posting is committed; the cron retries what is left.
+                    _logger.exception("e-CF document %s: sending failed", document_id)
+
+        self.env.cr.postcommit.add(send)
+
+    def _try_lock(self, states=None):
+        """Lock the row of the document, or return False when another transaction
+        holds it or its state is no longer one of `states`. The cron and a
+        post-commit send must never process the same document at once (a second
+        send of an e-NCF is a new, rejected TrackId at DGII, R52)."""
+        self.ensure_one()
+        self.flush_recordset()
+        query = SQL("SELECT id FROM l10n_do_ecf_document WHERE id = %s", self.id)
+        if states:
+            query = SQL("%s AND state IN %s", query, tuple(states))
+        self.env.cr.execute(SQL("%s FOR UPDATE SKIP LOCKED", query))
+        if not self.env.cr.fetchone():
+            return False
+        self.invalidate_recordset()
+        return True
+
+    def _each_isolated(self, method, states=None, **kwargs):
+        """Run `method` on each document, locked and in a savepoint of its own, so
+        that one failing document never undoes the others (issue #11 §3). In a
+        cron run, commit after each document."""
+        in_cron = bool(self.env.context.get("ir_cron_progress_id"))
+        for document in self:
+            if not document._try_lock(states):
+                continue
+            try:
+                with self.env.cr.savepoint():
+                    getattr(document, method)(**kwargs)
+            except Exception as error:
+                _logger.exception("e-CF %s: %s failed", document.encf, method)
+                with self.env.cr.savepoint():
+                    document._processing_crashed(method, error)
+            if in_cron:
+                self.env["ir.cron"]._commit_progress(1)
+
+    def _send_isolated(self, interactive=False):
+        self._each_isolated(
+            "_send", states=("to_send", "send_failed"), interactive=interactive
+        )
+
+    def _processing_crashed(self, method, error):
+        """An unexpected error stopped the processing of one document. For a send,
+        DGII may have received the document, so it waits for a person, and Retry
+        asks DGII first (R52)."""
+        self.ensure_one()
+        message = self.env._(
+            "Processing stopped on an unexpected error (%s).", type(error).__name__
+        )
+        if method == "_send":
+            self.sudo().write(
+                {"failure_kind": "timeout", "retry_count": self.retry_count + 1}
+            )
+            self._set_state("send_failed", message)
+        self._flag_review(message)
+
+    # ------------------------------------------------------------------
     # Sending (R49, R52, R58-R61, R95)
     # ------------------------------------------------------------------
 
     def _send(self, interactive=False):
-        """Send each document to DGII. Never raises for DGII-side problems."""
+        """Send each document to DGII. Never raises for DGII-side problems.
+
+        Call it through `_send_after_commit` or `_send_isolated`, never inside a
+        transaction that also numbers or posts moves."""
         for document in self:
             if document.state not in ("to_send", "send_failed"):
                 continue
@@ -720,7 +815,7 @@ class L10nDoEcfDocument(models.Model):
     def _apply_arecf(self, data):
         self.ensure_one()
         try:
-            root, _cert = xmldsig.verify(data)
+            root, certificate = xmldsig.verify(data)
         except xmldsig.SignatureError as error:
             self.sudo().write(
                 {"delivery_state": "delivery_error", "delivery_reason": str(error)}
@@ -749,6 +844,18 @@ class L10nDoEcfDocument(models.Model):
                 }
             )
             return
+        if not self._signer_is_trusted(certificate):
+            # R70a: a valid signature by a key not trusted for the buyer.
+            self.sudo().write(
+                {"delivery_state": "received_unverified", "delivery_reason": False}
+            )
+            self._create_review("arecf", data, values, certificate)
+            return
+        self._apply_arecf_values(values)
+
+    def _apply_arecf_values(self, values):
+        """R65: the delivery state from the ARECF's Estado."""
+        self.ensure_one()
         if values.get("Estado") == "0":
             self.sudo().write({"delivery_state": "received", "delivery_reason": False})
         else:
@@ -803,12 +910,14 @@ class L10nDoEcfDocument(models.Model):
             ],
             order="next_check_at, id",
         )
-        due.filtered(lambda d: not d.company_id.l10n_do_ecf_offline)._check_status()
+        due.filtered(lambda d: not d.company_id.l10n_do_ecf_offline)._each_isolated(
+            "_check_status", states=("sent",)
+        )
         pending = self.search(
             [("delivery_state", "=", "pending"), ("delivery_next_at", "<=", now)],
             order="id",
         )
-        pending._deliver()
+        pending._each_isolated("_deliver")
         self._cron_flag_stale(now)
 
     @api.model
@@ -827,7 +936,7 @@ class L10nDoEcfDocument(models.Model):
             order="signed_at, id",
             limit=limit,
         )
-        documents._send()
+        documents._send_isolated()
 
     @api.model
     def _cron_flag_stale(self, now):
@@ -849,6 +958,83 @@ class L10nDoEcfDocument(models.Model):
     # ------------------------------------------------------------------
     # Inbound commercial approval (R69, R71)
     # ------------------------------------------------------------------
+
+    # ------------------------------------------------------------------
+    # Who signed a buyer response (R70a)
+    # ------------------------------------------------------------------
+
+    def _signer_is_trusted(self, certificate):
+        """R70a: the certificate's subject serialNumber is the e-CF's
+        RNCComprador, or its SHA-256 fingerprint is on the buyer's list."""
+        self.ensure_one()
+        serial = xmldsig.certificate_serial(certificate)
+        if serial and self.buyer_rnc and serial == self.buyer_rnc:
+            return True
+        fingerprint = xmldsig.certificate_fingerprint(certificate)
+        partner = self.move_id.commercial_partner_id.sudo()
+        return fingerprint in partner.l10n_do_ecf_trusted_certificate_ids.mapped(
+            "fingerprint"
+        )
+
+    def _create_review(self, kind, data, values, certificate):
+        """R70a: keep a validly signed response of an untrusted signer for review,
+        with an activity on the move; the e-CF's states do not change."""
+        self.ensure_one()
+        response = (
+            self.env["l10n_do_ecf.response"]
+            .sudo()
+            .create(
+                {
+                    "document_id": self.id,
+                    "kind": kind,
+                    "signer_subject": xmldsig.certificate_subject(certificate),
+                    "signer_serial": xmldsig.certificate_serial(certificate),
+                    "signer_fingerprint": xmldsig.certificate_fingerprint(certificate),
+                    "estado": values.get("Estado"),
+                    "reason": values.get("DetalleMotivoRechazo")
+                    or values.get("CodigoMotivoNoRecibido"),
+                    "values_json": json.dumps(values),
+                }
+            )
+        )
+        response.attachment_id = (
+            self.env["ir.attachment"]
+            .sudo()
+            .create(
+                {
+                    "name": f"{kind.upper()}-{self.filename}",
+                    "raw": data,
+                    "mimetype": "application/xml",
+                    "res_model": response._name,
+                    "res_id": response.id,
+                    "company_id": self.company_id.id,
+                }
+            )
+        )
+        self.move_id.activity_schedule(
+            "mail.mail_activity_data_todo",
+            summary=self.env._("Buyer response to review"),
+            note=self.env._(
+                "A signed %(kind)s for e-CF %(encf)s came from a certificate that is "
+                "not trusted for this buyer (%(subject)s, SHA-256 %(fingerprint)s). "
+                "Accept or reject it in the e-CF responses.",
+                kind=kind.upper(),
+                encf=self.encf,
+                subject=response.signer_subject,
+                fingerprint=response.signer_fingerprint,
+            ),
+            user_id=self.company_id._l10n_do_ecf_manager().id,
+        )
+        return response
+
+    def _receive_acecf(self, data, values, certificate):
+        """R69, R70a: apply a checked ACECF, or keep it for review."""
+        self.ensure_one()
+        if self._signer_is_trusted(certificate):
+            self._apply_acecf(data, values)
+            return True
+        self._create_review("acecf", data, values, certificate)
+        return False
 
     def _apply_acecf(self, data, values):
         self.ensure_one()

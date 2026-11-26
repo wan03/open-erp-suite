@@ -15,6 +15,12 @@ class ResPartner(models.Model):
         readonly=False,
         help="Used to propose the e-CF type of a new invoice.",
     )
+    # R70a: certificates trusted to sign this buyer's ACECF and ARECF.
+    l10n_do_ecf_trusted_certificate_ids = fields.One2many(
+        "l10n_do_ecf.trusted.certificate",
+        "partner_id",
+        string="Trusted e-CF certificates",
+    )
 
     @api.depends("vat", "country_id")
     def _compute_l10n_do_ecf_fiscal_category(self):

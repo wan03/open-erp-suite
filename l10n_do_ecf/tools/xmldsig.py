@@ -5,6 +5,11 @@ Reference with URI="" and the enveloped-signature transform, and the signing
 certificate in KeyInfo/X509Data/X509Certificate. The approach (lxml C14N plus the
 `certificate` module's `_sign`) follows the pattern of Odoo Community's
 l10n_es_edi_facturae; the code is our own.
+
+`SignedInfo` is canonicalised as a standalone copy that carries every namespace in
+scope (`c14n_subtree`). lxml's own C14N of an element inside a larger document writes
+stray `xmlns=""` on some descendants, which standard verifiers (libxmlsec1) do not do,
+so a signature computed over it does not verify anywhere else (issue #11).
 """
 
 import base64
@@ -15,6 +20,7 @@ from cryptography import x509
 from cryptography.exceptions import InvalidSignature
 from cryptography.hazmat.primitives import hashes
 from cryptography.hazmat.primitives.asymmetric import padding
+from cryptography.x509.oid import NameOID
 from lxml import etree
 
 from . import xmltools
@@ -34,15 +40,48 @@ def _ds(tag):
     return f"{{{DS_NS}}}{tag}"
 
 
+XML_NS = "http://www.w3.org/XML/1998/namespace"
+
+
 def c14n(element):
+    """Inclusive C14N 1.0 without comments of a whole document (its root element)."""
     return etree.tostring(element, method="c14n", exclusive=False, with_comments=False)
+
+
+def c14n_subtree(element):
+    """Inclusive C14N 1.0 without comments of the subtree rooted at `element`.
+
+    As C14N 1.0 requires for a document subset, the apex element carries every
+    namespace in scope and the `xml:*` attributes it inherits from its ancestors.
+    The subtree is copied into a document of its own, so that lxml canonicalises a
+    whole document, which it does correctly.
+    """
+    attributes = {}
+    for ancestor in reversed(list(element.iterancestors())):
+        for key, value in ancestor.attrib.items():
+            if etree.QName(key).namespace == XML_NS:
+                attributes[key] = value
+    attributes.update(element.attrib)
+    apex = etree.Element(element.tag, attrib=attributes, nsmap=dict(element.nsmap))
+    apex.text = element.text
+    for child in element:
+        apex.append(copy.deepcopy(child))
+    return c14n(apex)
 
 
 def _document_digest(root):
     """Digest of the whole document without its Signature (enveloped transform)."""
     document = copy.deepcopy(root)
     for signature in document.findall(_ds("Signature")):
+        # The enveloped transform removes the element only, not the text after it.
+        tail = signature.tail
+        previous = signature.getprevious()
         document.remove(signature)
+        if tail:
+            if previous is not None:
+                previous.tail = (previous.tail or "") + tail
+            else:
+                document.text = (document.text or "") + tail
     return base64.b64encode(hashlib.sha256(c14n(document)).digest()).decode()
 
 
@@ -80,7 +119,7 @@ def sign(root, sign_function, certificate_der_b64, before_digest=None):
     _sub(reference, "DigestMethod", Algorithm=DIGEST_ALGORITHM)
     _sub(reference, "DigestValue", digest)
 
-    signature_value = sign_function(c14n(signed_info))
+    signature_value = sign_function(c14n_subtree(signed_info))
     if isinstance(signature_value, bytes):
         signature_value = signature_value.decode()
     signature_value = "".join(signature_value.split())
@@ -143,11 +182,29 @@ def verify(data):
             "".join((signature.findtext(_ds("SignatureValue")) or "").split())
         )
         certificate.public_key().verify(
-            signature_value, c14n(signed_info), padding.PKCS1v15(), hashes.SHA256()
+            signature_value,
+            c14n_subtree(signed_info),
+            padding.PKCS1v15(),
+            hashes.SHA256(),
         )
     except (InvalidSignature, ValueError, TypeError) as error:
         raise SignatureError("The signature value does not verify") from error
     return root, certificate
+
+
+def certificate_fingerprint(certificate):
+    """R70a: upper-case hexadecimal SHA-256 of the certificate (DER)."""
+    return certificate.fingerprint(hashes.SHA256()).hex().upper()
+
+
+def certificate_serial(certificate):
+    """R4, R70a: the subject serialNumber attribute, or an empty string."""
+    attributes = certificate.subject.get_attributes_for_oid(NameOID.SERIAL_NUMBER)
+    return attributes[0].value.strip() if attributes else ""
+
+
+def certificate_subject(certificate):
+    return certificate.subject.rfc4514_string()
 
 
 def security_code(signature_value):
