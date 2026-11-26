@@ -523,6 +523,24 @@ everything the XSDs do not say.
   (full XML-DSig verification, not only the digest). When the authentication service is
   disabled, the approval service accepts unauthenticated posts (DGII makes
   authentication optional).
+- **R70a. Who signed (maintainer decision, 2026-11-25).** A valid signature only proves
+  that _some_ key signed. The certificate in `KeyInfo` may be self-signed, and the
+  fields R69 compares are printed on the invoice's QR code. So a signed ACECF changes
+  the commercial-approval state only when its certificate is **trusted for the buyer**:
+  its subject `serialNumber` equals the e-CF's `RNCComprador`, or its SHA-256
+  fingerprint is on the buyer partner's list of trusted e-CF certificates. A user adds a
+  fingerprint to that list from the review screen (our design). Any other validly signed
+  ACECF is stored with the state `pending_review` and its signer's subject and
+  fingerprint. The module answers HTTP 200, so the buyer is not told about the review,
+  and puts an activity on the move. A user then accepts it, which applies `Estado` and
+  may trust the certificate, or rejects it. Until then the move's approval state does
+  not change. The same rule applies to ARECF (R65): an untrusted signer gives
+  `received_unverified` instead of `received` or `not_received`. Inbound tokens (R70)
+  are tied to the certificate that obtained them, and a token can only post documents
+  signed by that same certificate.
+- **R70b. Answers reveal nothing (our design).** To callers, every refusal under R69 is
+  the same HTTP 400 with the fixed text "documento no aceptado". The specific reason is
+  only logged. Parser and XSD error texts are never sent back.
 - **R71.** A `refused` approval puts an activity on the move for its salesperson
   suggesting a credit note with code 1 (DGII: an invoice refused commercially is voided
   by a credit note sent to DGII and the buyer) (our design for the activity). The module
