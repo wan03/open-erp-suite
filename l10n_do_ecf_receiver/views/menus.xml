@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <!-- R59 -->
+    <menuitem
+        id="menu_l10n_do_ecf_received"
+        name="Received e-CF"
+        parent="account.menu_finance_payables"
+        action="action_l10n_do_ecf_received"
+        groups="account.group_account_invoice"
+        sequence="5"
+    />
+    <menuitem
+        id="menu_l10n_do_ecf_received_tax_map"
+        name="Taxes of received e-CF"
+        parent="account.menu_finance_configuration"
+        action="action_l10n_do_ecf_received_tax_map"
+        groups="account.group_account_manager"
+        sequence="40"
+    />
+    <menuitem
+        id="menu_l10n_do_ecf_inbound_log"
+        name="e-CF inbound requests"
+        parent="account.menu_finance_configuration"
+        action="action_l10n_do_ecf_inbound_log"
+        groups="account.group_account_manager"
+        sequence="41"
+    />
+</odoo>

@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="res_config_settings_view_form" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.l10n_do_ecf_receiver</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="l10n_do_ecf.res_config_settings_view_form" />
+        <field name="arch" type="xml">
+            <xpath expr="//setting[@id='l10n_do_ecf_services']" position="after">
+                <!-- R1-R3, R24 -->
+                <setting
+                    id="l10n_do_ecf_rcv_enabled"
+                    string="Receive e-CF from suppliers"
+                    help="Publish the reception service, answer each delivery with a signed receipt and build draft bills. Needs e-CF issuing: DGII only lets authorised issuers act as electronic receivers."
+                    company_dependent="1"
+                    groups="account.group_account_manager"
+                >
+                    <field name="l10n_do_ecf_rcv_enabled" />
+                    <div
+                        class="text-warning"
+                        invisible="not l10n_do_ecf_rcv_proxy_warning"
+                    >
+                        <field name="l10n_do_ecf_rcv_proxy_warning" />
+                    </div>
+                    <div class="content-group" invisible="not l10n_do_ecf_rcv_enabled">
+                        <div class="row mt8">
+                            <label
+                                for="l10n_do_ecf_rcv_journal_id"
+                                class="col-lg-5 o_light_label"
+                            />
+                            <field name="l10n_do_ecf_rcv_journal_id" />
+                        </div>
+                        <div class="row">
+                            <label
+                                for="l10n_do_ecf_rcv_responsible_id"
+                                class="col-lg-5 o_light_label"
+                            />
+                            <field name="l10n_do_ecf_rcv_responsible_id" />
+                        </div>
+                        <div class="mt8">
+                            <button
+                                name="%(l10n_do_ecf_receiver.action_l10n_do_ecf_received_tax_map)d"
+                                type="action"
+                                string="Taxes of received e-CF"
+                                class="btn-link"
+                                icon="oi-arrow-right"
+                            />
+                        </div>
+                    </div>
+                </setting>
+                <setting
+                    id="l10n_do_ecf_rcv_limits"
+                    string="Limits of the inbound services"
+                    help="Requests over a limit are answered HTTP 429."
+                    groups="account.group_account_manager"
+                >
+                    <div class="content-group">
+                            <div class="row">
+                                <label for="l10n_do_ecf_rcv_limit_seed_minute" class="col-lg-7 o_light_label" />
+                                <field name="l10n_do_ecf_rcv_limit_seed_minute" />
+                            </div>
+                            <div class="row">
+                                <label for="l10n_do_ecf_rcv_limit_seed_hour" class="col-lg-7 o_light_label" />
+                                <field name="l10n_do_ecf_rcv_limit_seed_hour" />
+                            </div>
+                            <div class="row">
+                                <label for="l10n_do_ecf_rcv_limit_validate_minute" class="col-lg-7 o_light_label" />
+                                <field name="l10n_do_ecf_rcv_limit_validate_minute" />
+                            </div>
+                            <div class="row">
+                                <label for="l10n_do_ecf_rcv_limit_validate_hour" class="col-lg-7 o_light_label" />
+                                <field name="l10n_do_ecf_rcv_limit_validate_hour" />
+                            </div>
+                            <div class="row">
+                                <label for="l10n_do_ecf_rcv_limit_reception_minute" class="col-lg-7 o_light_label" />
+                                <field name="l10n_do_ecf_rcv_limit_reception_minute" />
+                            </div>
+                            <div class="row">
+                                <label for="l10n_do_ecf_rcv_limit_reception_hour" class="col-lg-7 o_light_label" />
+                                <field name="l10n_do_ecf_rcv_limit_reception_hour" />
+                            </div>
+                            <div class="row">
+                                <label for="l10n_do_ecf_rcv_limit_approval_minute" class="col-lg-7 o_light_label" />
+                                <field name="l10n_do_ecf_rcv_limit_approval_minute" />
+                            </div>
+                            <div class="row">
+                                <label for="l10n_do_ecf_rcv_limit_approval_hour" class="col-lg-7 o_light_label" />
+                                <field name="l10n_do_ecf_rcv_limit_approval_hour" />
+                            </div>
+                            <div class="row">
+                                <label for="l10n_do_ecf_rcv_limit_all_minute" class="col-lg-7 o_light_label" />
+                                <field name="l10n_do_ecf_rcv_limit_all_minute" />
+                            </div>
+                            <div class="row">
+                                <label for="l10n_do_ecf_rcv_limit_failures" class="col-lg-7 o_light_label" />
+                                <field name="l10n_do_ecf_rcv_limit_failures" />
+                            </div>
+                    </div>
+                </setting>
+            </xpath>
+        </field>
+    </record>
+</odoo>

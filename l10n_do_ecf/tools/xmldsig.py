@@ -138,11 +138,16 @@ def _expect_algorithm(parent, tag, expected):
         raise SignatureError(f"Unexpected or missing {tag}")
 
 
-def verify(data):
+def verify(data, allow_c14n_transform=False):
     """Verify an enveloped signature; return (root, x509 certificate).
 
     Checks the algorithms of R39, the digest of the document and the signature
     value against the certificate carried in KeyInfo. Raises SignatureError.
+
+    :param allow_c14n_transform: also accept an explicit inclusive C14N transform
+        after the enveloped-signature transform (received e-CF, receiver spec R12).
+        Its output is the same octets as the default canonicalisation, so the
+        digest is computed the same way.
     """
     try:
         root = data if isinstance(data, etree._Element) else xmltools.parse(data)
@@ -162,7 +167,10 @@ def verify(data):
         raise SignatureError('Exactly one Reference with URI="" is expected')
     reference = references[0]
     transforms = reference.findall(f"{_ds('Transforms')}/{_ds('Transform')}")
-    if [t.get("Algorithm") for t in transforms] != [ENVELOPED_TRANSFORM]:
+    allowed = [[ENVELOPED_TRANSFORM]]
+    if allow_c14n_transform:
+        allowed.append([ENVELOPED_TRANSFORM, C14N_ALGORITHM])
+    if [t.get("Algorithm") for t in transforms] not in allowed:
         raise SignatureError("Only the enveloped-signature transform is accepted")
     _expect_algorithm(reference, "DigestMethod", DIGEST_ALGORITHM)
     digest_value = (reference.findtext(_ds("DigestValue")) or "").strip()

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <!-- R58: per-company visibility -->
+    <record id="rule_received_company" model="ir.rule">
+        <field name="name">Received e-CF: own companies</field>
+        <field name="model_id" ref="model_l10n_do_ecf_received" />
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_received_reason_company" model="ir.rule">
+        <field name="name">Received e-CF reason: own companies</field>
+        <field name="model_id" ref="model_l10n_do_ecf_received_reason" />
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_received_tax_map_company" model="ir.rule">
+        <field name="name">Received e-CF tax mapping: own companies</field>
+        <field name="model_id" ref="model_l10n_do_ecf_received_tax_map" />
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_inbound_log_company" model="ir.rule">
+        <field name="name">e-CF inbound log: own companies</field>
+        <field name="model_id" ref="model_l10n_do_ecf_inbound_log" />
+        <field
+            name="domain_force"
+        >['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+    </record>
+</odoo>

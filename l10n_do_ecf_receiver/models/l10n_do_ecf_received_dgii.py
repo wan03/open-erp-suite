@@ -1,0 +1,187 @@
+"""DGII's status of a received e-CF (spec R30-R32, R49, R50)."""
+
+from datetime import datetime, timedelta
+
+from odoo import fields, models
+from odoo.tools import float_compare
+
+from odoo.addons.l10n_do_ecf.models.l10n_do_ecf_client import (
+    DgiiError,
+    extract_message,
+)
+
+from ..const import DGII_CHECK_DELAYS, DGII_CHECK_LATER, DGII_CHECK_STOP_DAYS
+
+STATUS_PATH = "consultaestado/api/consultas/estado"
+CODE_STATES = {0: "not_found", 1: "accepted", 2: "rejected"}
+DATE_FORMATS = ("%d-%m-%Y", "%Y-%m-%d", "%d/%m/%Y")
+
+
+def _dgii_date(value):
+    """DGII's fechaEmision, in any of its usual formats (time part ignored)."""
+    text = str(value or "").strip()
+    for pattern in DATE_FORMATS:
+        try:
+            return datetime.strptime(text[:10], pattern).date()
+        except ValueError:
+            continue
+    return None
+
+
+class L10nDoEcfReceived(models.Model):
+    _inherit = "l10n_do_ecf.received"
+
+    def _check_dgii_status(self, manual=False):
+        """R30: ask DGII's consultaestado about the document."""
+        self.ensure_one()
+        if self.receipt_state != "received":
+            return
+        if self.environment == "certecf":
+            # R32: DGII does not publish this service in certification.
+            self.write({"dgii_state": "not_checkable", "dgii_next_check_at": False})
+            return
+        company = self.company_id
+        url = company._l10n_do_ecf_dgii_url(STATUS_PATH, environment=self.environment)
+        params = {
+            "rncemisor": self.supplier_rnc,
+            "ncfelectronico": self.encf,
+            "rnccomprador": self.buyer_rnc,
+            "codigoseguridad": self.security_code,
+        }
+        now = fields.Datetime.now()
+        try:
+            response = self.env["l10n_do_ecf.client"]._call(
+                company, "GET", url, params=params, environment=self.environment
+            )
+        except DgiiError as error:
+            self.write({"dgii_answer": error.message})
+            self._plan_next_dgii_check(now, manual)
+            return
+        body = response.content.decode("utf-8", "replace")
+        verdict, data = self._dgii_verdict(response)
+        self.write({"dgii_answer": body[:4000]})
+        if verdict in (None, "not_found"):
+            # Unknown answers are retried like a transport failure (R30).
+            if verdict is None:
+                self.write(
+                    {
+                        "dgii_answer": self.env._(
+                            "Unexpected answer: %s", extract_message(response.content)
+                        )
+                    }
+                )
+            self._plan_next_dgii_check(now, manual)
+            return
+        self.write(
+            {
+                "dgii_state": verdict,
+                "dgii_last_check_at": now,
+                "dgii_check_count": self.dgii_check_count + 1,
+                "dgii_next_check_at": False,
+            }
+        )
+        if verdict in ("accepted", "accepted_conditional"):
+            self._compare_dgii_data(data)
+        elif verdict == "rejected":
+            self._on_dgii_rejected()
+
+    def _dgii_verdict(self, response):
+        """R30: codigo 0 not found, 1 accepted, 2 rejected; the estado text
+        "Aceptado Condicional" is conditionally accepted. Anything else: None."""
+        if response.status_code != 200:
+            return None, None
+        try:
+            data = response.json()
+        except ValueError:
+            return None, None
+        if not isinstance(data, dict):
+            return None, None
+        estado = str(data.get("estado") or "").strip().lower()
+        if estado == "aceptado condicional":
+            return "accepted_conditional", data
+        try:
+            code = int(str(data.get("codigo")).strip())
+        except (TypeError, ValueError):
+            return None, data
+        return CODE_STATES.get(code), data
+
+    def _plan_next_dgii_check(self, now, manual=False):
+        """R32: 1, 5, 15 and 60 minutes, then every 6 hours; stop after 10 days."""
+        count = self.dgii_check_count + 1
+        values = {"dgii_last_check_at": now, "dgii_check_count": count}
+        received = self.received_at or now
+        if not manual and now - received >= timedelta(days=DGII_CHECK_STOP_DAYS):
+            values.update({"dgii_state": "unconfirmed", "dgii_next_check_at": False})
+            self.write(values)
+            message = self.env._(
+                "DGII gave no final answer about e-CF %s within 10 days.", self.encf
+            )
+            self._add_reason("dgii_unconfirmed", message)
+            self._schedule_review(message)
+            return
+        index = count - 1
+        delay = (
+            DGII_CHECK_DELAYS[index]
+            if index < len(DGII_CHECK_DELAYS)
+            else DGII_CHECK_LATER
+        )
+        if not (manual and self.dgii_state != "pending"):
+            values["dgii_next_check_at"] = now + timedelta(minutes=delay)
+        self.write(values)
+
+    def _compare_dgii_data(self, data):
+        """R31: DGII's montoTotal, fechaEmision and codigoSeguridad against the
+        received XML."""
+        dgii_total = data.get("montoTotal")
+        dgii_date = data.get("fechaEmision")
+        dgii_code = data.get("codigoSeguridad")
+        self.write(
+            {
+                "dgii_total": "" if dgii_total is None else str(dgii_total),
+                "dgii_issue_date": "" if dgii_date is None else str(dgii_date),
+                "dgii_security_code": "" if dgii_code is None else str(dgii_code),
+            }
+        )
+        differences = []
+        if dgii_total is not None:
+            try:
+                total = float(dgii_total)
+            except (TypeError, ValueError):
+                total = None
+            if total is None or float_compare(
+                total, self.total_amount, precision_digits=2
+            ):
+                differences.append(
+                    self.env._(
+                        "total %(dgii)s (document: %(document)s)",
+                        dgii=dgii_total,
+                        document=self.total_text,
+                    )
+                )
+        if dgii_date is not None and _dgii_date(dgii_date) != self.issue_date:
+            differences.append(
+                self.env._(
+                    "issue date %(dgii)s (document: %(document)s)",
+                    dgii=dgii_date,
+                    document=self.issue_date_text,
+                )
+            )
+        if dgii_code is not None and str(dgii_code).strip() != self.security_code:
+            differences.append(
+                self.env._(
+                    "security code %(dgii)s (document: %(document)s)",
+                    dgii=dgii_code,
+                    document=self.security_code,
+                )
+            )
+        if differences:
+            self._add_reason(
+                "dgii_data_mismatch",
+                self.env._("DGII's data differ: %s", "; ".join(differences)),
+            )
+
+    def _on_dgii_rejected(self):
+        """R49, R50: reason dgii_rejected and an activity for the responsible."""
+        message = self.env._("DGII rejected e-CF %s.", self.encf)
+        self._add_reason("dgii_rejected", message)
+        self._schedule_review(message)

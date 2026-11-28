@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="view_l10n_do_ecf_received_tax_map_list" model="ir.ui.view">
+        <field name="name">l10n_do_ecf.received.tax_map.list</field>
+        <field name="model">l10n_do_ecf.received.tax_map</field>
+        <field name="arch" type="xml">
+            <list editable="bottom">
+                <field name="company_id" groups="base.group_multi_company" />
+                <field name="indicator" />
+                <field name="goods_services" />
+                <field name="tax_id" />
+            </list>
+        </field>
+    </record>
+
+    <record id="action_l10n_do_ecf_received_tax_map" model="ir.actions.act_window">
+        <field name="name">Taxes of received e-CF</field>
+        <field name="res_model">l10n_do_ecf.received.tax_map</field>
+        <field name="view_mode">list</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Map billing indicators to taxes</p>
+            <p>
+                Each line of a received e-CF gets the purchase tax of the most specific
+                row for its billing indicator and kind (goods or services).
+            </p>
+        </field>
+    </record>
+</odoo>

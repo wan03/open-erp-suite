@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="view_move_form_inherit_l10n_do_ecf_receiver" model="ir.ui.view">
+        <field name="name">account.move.form.l10n_do_ecf_receiver</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_move_form" />
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <field name="l10n_do_ecf_rcv_received_id" invisible="1" />
+                <field name="l10n_do_ecf_rcv_can_decide" invisible="1" />
+                <field name="l10n_do_ecf_rcv_needs_review" invisible="1" />
+                <button
+                    name="action_l10n_do_ecf_rcv_mark_reviewed"
+                    string="Mark as reviewed"
+                    type="object"
+                    class="oe_highlight"
+                    groups="account.group_account_invoice"
+                    invisible="not l10n_do_ecf_rcv_needs_review"
+                />
+                <button
+                    name="action_l10n_do_ecf_rcv_approve"
+                    string="Approve commercially"
+                    type="object"
+                    groups="account.group_account_invoice"
+                    invisible="not l10n_do_ecf_rcv_can_decide"
+                />
+                <button
+                    name="action_l10n_do_ecf_rcv_reject"
+                    string="Reject commercially"
+                    type="object"
+                    groups="account.group_account_invoice"
+                    invisible="not l10n_do_ecf_rcv_can_decide"
+                />
+                <button
+                    name="action_l10n_do_ecf_rcv_create_supplier"
+                    string="Create supplier from document"
+                    type="object"
+                    groups="account.group_account_invoice"
+                    invisible="not l10n_do_ecf_rcv_received_id or partner_id or state != 'draft'"
+                />
+                <button
+                    name="action_l10n_do_ecf_rcv_check_status"
+                    string="Check DGII status"
+                    type="object"
+                    groups="account.group_account_invoice"
+                    invisible="not l10n_do_ecf_rcv_received_id or l10n_do_ecf_rcv_dgii_state != 'pending'"
+                />
+            </xpath>
+            <xpath expr="//form/sheet" position="before">
+                <div
+                    class="alert alert-danger mb-0"
+                    role="alert"
+                    invisible="not l10n_do_ecf_rcv_test_environment"
+                    name="l10n_do_ecf_rcv_test_banner"
+                >
+                    Test environment: this bill comes from a DGII test environment and
+                    can never be posted.
+                </div>
+                <div
+                    class="alert alert-warning mb-0"
+                    role="alert"
+                    invisible="not l10n_do_ecf_rcv_needs_review"
+                    name="l10n_do_ecf_rcv_review_banner"
+                >
+                    <strong>This bill needs review:</strong>
+                    <field name="l10n_do_ecf_rcv_reasons_text" />
+                </div>
+                <div
+                    class="alert alert-danger mb-0"
+                    role="alert"
+                    invisible="l10n_do_ecf_rcv_decision != 'rejected'"
+                >
+                    Commercially rejected: posting is refused. The supplier is expected
+                    to cancel this e-CF with a credit note.
+                </div>
+                <div
+                    class="alert alert-info mb-0"
+                    role="status"
+                    invisible="not l10n_do_ecf_rcv_received_id"
+                    name="l10n_do_ecf_rcv_status_banner"
+                >
+                    Received e-CF:
+                    <field name="l10n_do_ecf_rcv_receipt_state" class="d-inline" />
+                    · DGII:
+                    <field name="l10n_do_ecf_rcv_dgii_state" class="d-inline" />
+                    <span invisible="not l10n_do_ecf_rcv_decision">
+                        · Decision:
+                        <field name="l10n_do_ecf_rcv_decision" class="d-inline" />
+                        (supplier:
+                        <field
+                            name="l10n_do_ecf_rcv_supplier_state"
+                            class="d-inline"
+                        />, DGII:
+                        <field
+                            name="l10n_do_ecf_rcv_dgii_approval_state"
+                            class="d-inline"
+                        />)
+                    </span>
+                </div>
+            </xpath>
+            <xpath expr="//page[@id='other_tab']" position="after">
+                <page
+                    id="l10n_do_ecf_rcv_tab"
+                    string="Received e-CF"
+                    name="l10n_do_ecf_rcv"
+                    invisible="not l10n_do_ecf_rcv_received_id"
+                >
+                    <group>
+                        <group>
+                            <field name="l10n_do_ecf_rcv_received_id" readonly="1" />
+                            <field name="l10n_do_ecf_rcv_withholding_itbis" />
+                            <field name="l10n_do_ecf_rcv_withholding_isr" />
+                        </group>
+                        <group>
+                            <field name="l10n_do_ecf_rcv_modified_ncf" />
+                            <field name="l10n_do_ecf_rcv_modification_code" />
+                            <field name="l10n_do_ecf_rcv_modification_reason" />
+                        </group>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_account_invoice_filter_inherit_l10n_do_ecf_receiver" model="ir.ui.view">
+        <field name="name">account.move.search.l10n_do_ecf_receiver</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_account_invoice_filter" />
+        <field name="arch" type="xml">
+            <xpath expr="//filter[@name='to_check']" position="after">
+                <!-- R50 -->
+                <filter
+                    name="l10n_do_ecf_rcv_needs_review"
+                    string="Needs review"
+                    domain="[('l10n_do_ecf_rcv_needs_review', '=', True)]"
+                />
+            </xpath>
+        </field>
+    </record>
+</odoo>

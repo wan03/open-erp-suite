@@ -29,6 +29,7 @@ SEED_VALIDITY = timedelta(minutes=INBOUND_SEED_MINUTES)  # R70 (our design)
 TOKEN_VALIDITY = timedelta(hours=1)  # R70 (our design)
 SEEDS_PER_IP_PER_MINUTE = 10  # issue #11 (our design)
 REFUSED = "documento no aceptado"  # R70b: the only text a refusal carries
+REFUSAL_REASON_KEY = "l10n_do_ecf.refusal_reason"
 XSI = "http://www.w3.org/2001/XMLSchema-instance"
 XSD = "http://www.w3.org/2001/XMLSchema"
 
@@ -42,6 +43,8 @@ def _text(status, message):
 def _refuse(reason):
     """R70b: log the reason, answer the fixed text."""
     _logger.info("Inbound e-CF document refused: %s", reason)
+    # Kept on the request for an inbound request log (l10n_do_ecf_receiver R29).
+    request.httprequest.environ[REFUSAL_REASON_KEY] = reason
     return _text(400, REFUSED)
 
 
