@@ -442,17 +442,14 @@ class L10nDoEcfReceived(models.Model):
             certificate, indentation_removed = xmlcheck.verify_signature(root)
         except CheckError as error:
             return "2", str(error)
+        valid_from, valid_to = xmlcheck.certificate_validity(certificate)
         self.write(
             {
                 "indentation_removed": indentation_removed,
                 "signer_subject": xmldsig.certificate_subject(certificate),
                 "signer_serial": xmldsig.certificate_serial(certificate),
-                "signer_valid_from": certificate.not_valid_before_utc.replace(
-                    tzinfo=None
-                ),
-                "signer_valid_to": certificate.not_valid_after_utc.replace(
-                    tzinfo=None
-                ),
+                "signer_valid_from": valid_from,
+                "signer_valid_to": valid_to,
             }
         )
         return None, None

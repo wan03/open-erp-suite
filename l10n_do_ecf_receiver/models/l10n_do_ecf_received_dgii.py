@@ -119,10 +119,10 @@ class L10nDoEcfReceived(models.Model):
             self._add_reason("dgii_unconfirmed", message)
             self._schedule_review(message)
             return
-        index = count - 1
+        # The first check is one minute after reception; then 5, 15 and 60.
         delay = (
-            DGII_CHECK_DELAYS[index]
-            if index < len(DGII_CHECK_DELAYS)
+            DGII_CHECK_DELAYS[count]
+            if count < len(DGII_CHECK_DELAYS)
             else DGII_CHECK_LATER
         )
         if not (manual and self.dgii_state != "pending"):

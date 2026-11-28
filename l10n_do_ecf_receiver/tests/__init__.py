@@ -1,0 +1,5 @@
+from . import test_reception
+from . import test_bill
+from . import test_dgii
+from . import test_review_approval
+from . import test_tour

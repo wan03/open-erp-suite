@@ -75,6 +75,16 @@ def keyinfo_certificate(root):
         return None
 
 
+def certificate_validity(certificate):
+    """(not before, not after) as naive UTC, whatever the cryptography version."""
+    if hasattr(certificate, "not_valid_before_utc"):
+        return (
+            certificate.not_valid_before_utc.replace(tzinfo=None),
+            certificate.not_valid_after_utc.replace(tzinfo=None),
+        )
+    return certificate.not_valid_before, certificate.not_valid_after
+
+
 def parse_signing_time(value):
     """FechaHoraFirma (dd-MM-yyyy HH:mm:ss, Dominican time) as naive UTC."""
     return datetime.strptime(value, SIGNING_TIME_FORMAT) + DO_UTC_OFFSET
@@ -148,8 +158,7 @@ def verify_signature(root):
     if public_key.key_size < MIN_RSA_BITS:
         raise CheckError(f"the RSA key has only {public_key.key_size} bits")
     signed_at = parse_signing_time(text(root, "FechaHoraFirma"))
-    valid_from = certificate.not_valid_before_utc.replace(tzinfo=None)
-    valid_to = certificate.not_valid_after_utc.replace(tzinfo=None)
+    valid_from, valid_to = certificate_validity(certificate)
     if not valid_from <= signed_at <= valid_to:
         raise CheckError(
             "FechaHoraFirma is outside the certificate's validity "

@@ -1,0 +1,291 @@
+from datetime import timedelta
+
+from lxml import etree
+
+from odoo import Command
+from odoo.exceptions import AccessError, UserError, ValidationError
+from odoo.tests import tagged
+
+from odoo.addons.l10n_do_ecf.tests.xmlsec_tools import verify
+from odoo.addons.l10n_do_ecf.tools import xmltools
+
+from . import fixtures
+from .common import ReceiverCommon
+from .fake_services import SUPPLIER_HOST
+
+SUPPLIER_URL = f"https://{SUPPLIER_HOST}"
+
+
+@tagged("post_install_l10n", "post_install", "-at_install")
+class TestReviewAndApproval(ReceiverCommon):
+    """Acceptance tests 24-28."""
+
+    def setUp(self):
+        super().setUp()
+        self.fake.directory[fixtures.SUPPLIER_RNC] = (
+            200,
+            [
+                {
+                    "nombre": "Suministros Ficticios SRL",
+                    "urlRecepcion": SUPPLIER_URL,
+                    "urlAceptacion": SUPPLIER_URL,
+                    "urlOpcional": None,
+                }
+            ],
+        )
+
+    def accepted_record(self, values=None):
+        record = self.bill_of(self.signed(values))
+        record.sudo().write({"dgii_state": "accepted", "dgii_next_check_at": False})
+        return record
+
+    def assertAcecf(self, data, estado):
+        """R54, R64: valid against the patched ACECF XSD, verified by xmlsec."""
+        root = etree.fromstring(data)
+        self.assertEqual(root.tag, "ACECF")
+        self.assertEqual(xmltools.validate(root, "ACECF"), [])
+        self.assertTrue(verify(data, self.company_cert()), "R64: xmlsec verifies")
+        detail = root.find("DetalleAprobacionComercial")
+        self.assertEqual(
+            [child.tag for child in detail][:7],
+            [
+                "Version",
+                "RNCEmisor",
+                "eNCF",
+                "FechaEmision",
+                "MontoTotal",
+                "RNCComprador",
+                "Estado",
+            ],
+        )
+        expected = {
+            "RNCEmisor": fixtures.SUPPLIER_RNC,
+            "eNCF": fixtures.F31_ENCF,
+            "FechaEmision": "10-11-2026",
+            "MontoTotal": "3950.00",
+            "RNCComprador": fixtures.COMPANY_RNC,
+            "Estado": estado,
+        }
+        for tag, value in expected.items():
+            self.assertEqual(detail.findtext(tag), value, tag)
+        return detail
+
+    def test_24_review_flow(self):
+        """R48: an invoicing user marks the bill as reviewed; then it posts."""
+        values = fixtures.f31()
+        values["Encabezado"]["Totales"]["TotalITBISRetenido"] = "135.00"
+        record = self.accepted_record(values)
+        bill = record.bill_id
+        self.assertTrue(bill.l10n_do_ecf_rcv_needs_review)
+        with self.assertRaisesRegex(UserError, "needs review"):
+            bill.action_post()
+        bill.with_user(self.ana).action_l10n_do_ecf_rcv_mark_reviewed()
+        reason = record.reason_ids
+        self.assertFalse(reason.is_open)
+        self.assertEqual(reason.closed_by_id, self.ana)
+        self.assertTrue(reason.closed_at)
+        self.assertIn("Marked as reviewed by Ana Ficticia", bill.message_ids[0].body)
+        bill.action_post()
+        self.assertEqual(bill.state, "posted")
+
+    def test_25_approve(self):
+        """R53-R56: one ACECF, to the supplier and to DGII."""
+        record = self.accepted_record()
+        self.assertTrue(record.can_decide)
+        self.assertTrue(record.bill_id.l10n_do_ecf_rcv_can_decide)
+        record.bill_id.with_user(self.ana).action_l10n_do_ecf_rcv_approve()
+        self.run_postcommit()
+        detail = self.assertAcecf(self.attachment_bytes(record.acecf_attachment_id), "1")
+        self.assertIsNone(detail.find("DetalleMotivoRechazo"))
+        self.assertEqual(record.acecf_attachment_id.name, "131000012E310000000101.xml")
+        [(filename, data, _headers)] = self.fake.supplier_approvals
+        self.assertEqual(filename, "131000012E310000000101.xml")
+        self.assertEqual(data, self.attachment_bytes(record.acecf_attachment_id))
+        call = next(c for c in self.fake.calls if c["operation"] == "buyer_approval")
+        self.assertTrue(call["url"].endswith("/fe/aprobacioncomercial/api/ecf"))
+        [(_filename, dgii_data, headers)] = self.fake.dgii_approvals
+        self.assertEqual(dgii_data, data)
+        self.assertTrue(headers["Authorization"].startswith("Bearer "))
+        call = next(c for c in self.fake.calls if c["operation"] == "dgii_approval")
+        self.assertTrue(
+            call["url"].endswith("/ecf/aprobacioncomercial/api/aprobacioncomercial")
+        )
+        self.assertEqual(record.supplier_state, "sent")
+        self.assertEqual(record.dgii_approval_state, "registered")
+        self.assertEqual(record.approval_decided_by_id, self.ana)
+        self.assertFalse(record.can_decide)
+        with self.assertRaises(UserError):
+            record.action_approve()
+        with self.assertRaises(UserError):
+            record.action_reset_decision()
+
+    def test_26_reject(self):
+        """R53-R56: a rejection with its reason escaped; refusals are kept; the
+        bill is commercially rejected."""
+        record = self.accepted_record()
+        self.fake.supplier_answer = (400, "Documento ya rechazado")
+        self.fake.dgii_approval_answers.append(
+            {"mensaje": ["El e-CF no requiere aprobación"], "estado": "", "codigo": "02"}
+        )
+        Wizard = self.env["l10n_do_ecf.received.reject"]
+        with self.assertRaises(ValidationError):
+            Wizard.create({"received_id": record.id, "reason": " "})
+        with self.assertRaises(ValidationError):
+            Wizard.create({"received_id": record.id, "reason": "x" * 251})
+        action = record.action_reject()
+        self.assertEqual(action["res_model"], "l10n_do_ecf.received.reject")
+        reason = 'Precio "incorrecto" & tarde'
+        Wizard.with_user(self.ana).create(
+            {"received_id": record.id, "reason": reason}
+        ).action_confirm()
+        self.run_postcommit()
+        data = self.attachment_bytes(record.acecf_attachment_id)
+        self.assertIn(b"Precio &quot;incorrecto&quot; &amp; tarde", data)
+        detail = self.assertAcecf(data, "2")
+        self.assertEqual(detail.findtext("DetalleMotivoRechazo"), reason)
+        self.assertEqual(record.supplier_state, "refused")
+        self.assertIn("Documento ya rechazado", record.supplier_answer)
+        self.assertEqual(record.dgii_approval_state, "refused")
+        self.assertIn("no requiere", record.dgii_approval_answer)
+        bill = record.bill_id
+        self.assertEqual(bill.l10n_do_ecf_rcv_decision, "rejected")
+        with self.assertRaisesRegex(UserError, "rejected commercially"):
+            bill.action_post()
+
+    def test_26b_hidden_before_dgii(self):
+        """R53: no decision before DGII accepts the e-CF."""
+        record = self.bill_of(self.signed())
+        self.assertEqual(record.dgii_state, "pending")
+        self.assertFalse(record.can_decide)
+        self.assertFalse(record.bill_id.l10n_do_ecf_rcv_can_decide)
+        with self.assertRaises(UserError):
+            record.action_approve()
+
+    def test_27_supplier_authentication(self):
+        """R55: authentication through urlOpcional before the send."""
+        self.fake.directory[fixtures.SUPPLIER_RNC][1][0]["urlOpcional"] = SUPPLIER_URL
+        self.fake.buyer_requires_auth = True
+        record = self.accepted_record()
+        record.action_approve()
+        self.run_postcommit()
+        self.assertEqual(
+            [op for op in self.fake.operations() if op.startswith("buyer_")],
+            ["buyer_seed", "buyer_validate", "buyer_approval"],
+        )
+        [(_filename, _data, headers)] = self.fake.supplier_approvals
+        self.assertTrue(headers["Authorization"].startswith("Bearer buyer-token-"))
+        self.assertEqual(record.supplier_state, "sent")
+
+    def test_27b_supplier_down(self):
+        """R55: transport errors are retried with issuer R51's back-off, then
+        flagged after 72 hours."""
+        record = self.accepted_record()
+        self.fake.buyer_down = 1000
+        start = self.now()
+        with self.frozen(start):
+            record.action_approve()
+            self.run_postcommit()
+        self.assertEqual(record.supplier_state, "to_send")
+        self.assertEqual(record.supplier_count, 1)
+        self.assertEqual(record.supplier_next_at, start + timedelta(minutes=1))
+        self.assertEqual(record.dgii_approval_state, "registered")
+        with self.frozen(start + timedelta(minutes=1)):
+            self.run_cron()
+        self.assertEqual(record.supplier_count, 2)
+        self.assertEqual(record.supplier_next_at, start + timedelta(minutes=3))
+        record.sudo().supplier_next_at = start + timedelta(hours=72)
+        with self.frozen(start + timedelta(hours=72)):
+            self.run_cron()
+        self.assertEqual(record.supplier_state, "failed")
+        self.assertTrue(record.approval_needs_review)
+        self.assertIn(self.ana, record.bill_id.activity_ids.user_id)
+
+    def test_27c_supplier_not_listed(self):
+        """R55: a supplier missing from the directory gets no send."""
+        self.fake.directory.pop(fixtures.SUPPLIER_RNC)
+        record = self.accepted_record()
+        record.action_approve()
+        self.run_postcommit()
+        self.assertEqual(record.supplier_state, "not_listed")
+        self.assertFalse(self.fake.supplier_approvals)
+        self.assertEqual(record.dgii_approval_state, "registered")
+
+    def test_28_retention_and_access(self):
+        """R57, R58: records are never deleted; per-company access; the log and
+        the tax mapping are the manager's."""
+        record = self.bill_of(self.signed())
+        with self.assertRaises(UserError):
+            record.unlink()
+        with self.assertRaises(UserError):
+            record.sudo().unlink()
+        reason = record._add_reason("withholding_declared", "Prueba")
+        with self.assertRaises(UserError):
+            reason.sudo().unlink()
+
+        other = self.setup_second_company()["company"]
+        clerk = self.env["res.users"].create(
+            {
+                "name": "Empleado Ficticio",
+                "login": "empleado.ficticio",
+                "company_id": other.id,
+                "company_ids": [Command.set(other.ids)],
+                "group_ids": [
+                    Command.set([self.env.ref("account.group_account_invoice").id])
+                ],
+            }
+        )
+        self.assertFalse(
+            self.env["l10n_do_ecf.received"].with_user(clerk).search([])
+        )
+        with self.assertRaises(AccessError):
+            record.with_user(clerk).read(["encf"])
+        self.assertTrue(record.with_user(self.ana).read(["encf"]))
+        with self.assertRaises(AccessError):
+            record.with_user(self.ana).write({"encf": "E310000000999"})
+        with self.assertRaises(AccessError):
+            self.env["l10n_do_ecf.inbound_log"].with_user(self.ana).search([])
+        tax_map = self.env["l10n_do_ecf.received.tax_map"].search(
+            [("company_id", "=", self.company.id)], limit=1
+        )
+        self.assertTrue(tax_map)
+        with self.assertRaises(AccessError):
+            tax_map.with_user(self.ana).write({"goods_services": "any"})
+
+    def test_36_default_tax_mapping(self):
+        """R36: the defaults come from the l10n_do purchase taxes."""
+        rows = self.env["l10n_do_ecf.received.tax_map"].search(
+            [("company_id", "=", self.company.id)]
+        )
+        self.assertEqual(
+            {(r.indicator, r.goods_services, r.tax_id) for r in rows},
+            {
+                ("1", "1", self.tax_18_purch),
+                ("1", "2", self.tax_18_purch_serv),
+                (
+                    "2",
+                    "any",
+                    self.env["account.chart.template"]
+                    .with_company(self.company)
+                    .ref("tax_16_purch"),
+                ),
+                ("4", "any", self.tax_0_purch),
+            },
+        )
+
+    def test_01_settings(self):
+        """R1: reception needs issuing, a certificate and a journal."""
+        self.company.l10n_do_ecf_rcv_enabled = False
+        self.company.l10n_do_ecf_rcv_journal_id = False
+        self.company.l10n_do_ecf_rcv_enabled = True
+        self.assertEqual(
+            self.company.l10n_do_ecf_rcv_journal_id,
+            self.company._l10n_do_ecf_rcv_default_journal(),
+        )
+        self.company.l10n_do_ecf_rcv_enabled = False
+        with self.assertRaisesRegex(ValidationError, "issuing"):
+            self.company.write(
+                {"l10n_do_ecf_enabled": False, "l10n_do_ecf_rcv_enabled": True}
+            )
+        self.assertIn(
+            "/fe/recepcion/api/ecf", self.company.l10n_do_ecf_service_urls
+        )
