@@ -1,5 +1,5 @@
 import base64
-from contextlib import contextmanager
+from contextlib import ExitStack, contextmanager
 from unittest.mock import patch
 from urllib.parse import urlsplit
 
@@ -9,9 +9,9 @@ from odoo import Command, fields
 
 from odoo.addons.account.tests.common import AccountTestInvoicingCommon
 
+from . import xmlsec_tools
 from .certificates import PASSWORD, make_certificate
 from .fake_dgii import BUYER_HOST, DGII_HOSTS, FakeDgii
-from .independent_verifier import verify_enveloped
 
 FAKE = FakeDgii()
 
@@ -41,6 +41,8 @@ class EcfCommon(AccountTestInvoicingCommon):
             )
         )
         cls.company = cls.company_data["company"]
+        # certificate.certificate id -> (private key, x509 certificate)
+        cls.test_certificates = {}
         cls.certificate = cls._create_certificate()
         cls.company.with_context(no_vat_validation=True).write(
             {
@@ -96,7 +98,7 @@ class EcfCommon(AccountTestInvoicingCommon):
     @classmethod
     def _create_certificate(cls, **kwargs):
         data, key, cert = make_certificate(**kwargs)
-        return cls.env["certificate.certificate"].create(
+        record = cls.env["certificate.certificate"].create(
             {
                 "name": "Certificado de prueba",
                 "content": base64.b64encode(data),
@@ -104,6 +106,10 @@ class EcfCommon(AccountTestInvoicingCommon):
                 "company_id": cls.company_data["company"].id,
             }
         )
+        cls.test_certificates[record.id] = (key, cert)
+        # The fake DGII verifies seeds with the issuer certificates it knows (R45).
+        cls.fake.issuer_certificates.append(cert)
+        return record
 
     # ------------------------------------------------------------------
     # Helpers
@@ -169,12 +175,28 @@ class EcfCommon(AccountTestInvoicingCommon):
         move = self.env["account.move"].create(move_values)
         if post:
             move.with_context(l10n_do_ecf_no_send=not send).action_post()
+            if send:
+                self.run_postcommit()
         return move
 
-    @staticmethod
-    def signed_xml(move):
+    def run_postcommit(self):
+        """Run what the module left for after the commit (issue #11 §3: sending
+        happens after the posting transaction commits), as a real commit would."""
+        self.env.flush_all()
+        with ExitStack() as stack:
+            if not type(self)._registry_patched:
+                # New cursors must see the test's uncommitted data.
+                stack.enter_context(self.enter_registry_test_mode())
+            self.env.cr.postcommit.run()
+        self.env.invalidate_all()
+
+    def signed_xml(self, move):
+        """The stored signed e-CF of `move`; every one a test reads must verify
+        with libxmlsec1 (R43, issue #11)."""
         document = move.l10n_do_ecf_document_ids.sorted("id")[-1]
-        return base64.b64decode(document.xml_attachment_id.datas)
+        data = base64.b64decode(document.xml_attachment_id.datas)
+        self.assertSignatureValid(data, any_test_certificate=True)
+        return data
 
     def xml_tree(self, move):
         return etree.fromstring(self.signed_xml(move))
@@ -197,8 +219,22 @@ class EcfCommon(AccountTestInvoicingCommon):
                 f"R24: empty element {element.tag}",
             )
 
-    def assertSignatureValid(self, data):
-        self.assertTrue(verify_enveloped(data), "R43: the signature must verify")
+    def company_x509(self):
+        """The x509 certificate of the company's current signing certificate."""
+        return self.test_certificates[self.company.l10n_do_ecf_certificate_id.id][1]
+
+    def assertSignatureValid(self, data, certificate=None, any_test_certificate=False):
+        """R43: libxmlsec1 verifies the signature with the key of a test
+        certificate (never with the one in the document's KeyInfo): `certificate`,
+        else the company's current one, or any certificate the test created."""
+        if any_test_certificate:
+            certificates = [cert for _key, cert in self.test_certificates.values()]
+        else:
+            certificates = [certificate or self.company_x509()]
+        self.assertTrue(
+            xmlsec_tools.verify_any(data, certificates),
+            "R43: the signature must verify with xmlsec",
+        )
 
     @contextmanager
     def frozen(self, moment="2026-06-15 12:00:00"):

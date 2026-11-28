@@ -328,10 +328,16 @@ def element_values(element):
 
 
 def parse(data):
-    """Parse bytes from a third party without resolving entities or the network."""
+    """Parse bytes from a third party without resolving entities or the network.
+
+    DGII's documents never carry a DOCTYPE; one is refused (issue #11: an entity
+    declaration made the XSD validation crash instead of refusing the document)."""
     parser = etree.XMLParser(
         resolve_entities=False, no_network=True, remove_comments=False, huge_tree=False
     )
     if isinstance(data, str):
         data = data.encode("utf-8")
-    return etree.fromstring(data, parser=parser)
+    root = etree.fromstring(data, parser=parser)
+    if root.getroottree().docinfo.doctype:
+        raise etree.XMLSyntaxError("A DOCTYPE is not accepted", 0, 1, 1)
+    return root

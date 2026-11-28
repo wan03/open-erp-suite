@@ -1,10 +1,17 @@
+import base64
+from unittest.mock import patch
+
+from cryptography.hazmat.primitives import hashes
+from cryptography.hazmat.primitives.asymmetric import padding
 from freezegun import freeze_time
 from lxml import etree
 
 from odoo.exceptions import UserError
 from odoo.tests import tagged
 
-from ..tools import xmltools
+from ..tools import xmldsig, xmltools
+from . import xmlsec_tools
+from .certificates import make_certificate
 from .common import EcfCommon
 
 DS = "{http://www.w3.org/2000/09/xmldsig#}"
@@ -205,10 +212,144 @@ class TestEcfXml(EcfCommon):
         self.assertNotEqual(tampered, data)
         self.assertFalse(self._verify(tampered))
 
-    def _verify(self, data):
-        from .independent_verifier import verify_enveloped
+    def _verify(self, data, certificate=None):
+        return xmlsec_tools.verify(data, certificate or self.company_x509())
 
-        return verify_enveloped(data)
+    def test_r43_xmlsec_uses_the_test_key(self):
+        """R43, issue #11: the verifier takes the key from the test certificate,
+        not from KeyInfo: another certificate's key does not verify the e-CF."""
+        data = self.signed_xml(self._simple_31())
+        self.assertTrue(self._verify(data))
+        _data, _key, other = make_certificate()
+        self.assertFalse(self._verify(data, other))
+
+    def test_r43_r44_every_type_verifies_with_xmlsec(self):
+        """R43, R44, issue #11: the e-CF of every type verifies with libxmlsec1
+        (the RFCE, ANECF and seed are checked in test_dgii and below)."""
+        foreign = self.env["res.partner"].create(
+            {
+                "name": "Foreign Buyer Inc",
+                "vat": "US123456",
+                "country_id": self.env.ref("base.us").id,
+            }
+        )
+        zero = self.tax_18.copy(
+            {"name": "ITBIS 0%", "amount": 0.0, "l10n_do_ecf_billing_indicator": "3"}
+        )
+        invoice = self._simple_31()
+        service_line = {
+            "product_id": self.service.id,
+            "price_unit": 300,
+            "tax_ids": self.tax_0_purchase,
+        }
+        purchase = {"move_type": "in_invoice", "journal": self.purchase_journal}
+        moves = [
+            invoice,
+            self.make_invoice(partner=self.partner_b),
+            self.make_invoice(
+                type_code="44", lines=[{"price_unit": 50, "tax_ids": self.tax_exempt}]
+            ),
+            self.make_invoice(type_code="45"),
+            self.make_invoice(
+                partner=foreign,
+                type_code="46",
+                lines=[{"price_unit": 500, "quantity": 2, "tax_ids": zero}],
+            ),
+            self._informal_bill(),
+            self.make_invoice(type_code="43", lines=[service_line], **purchase),
+            self.make_invoice(
+                partner=foreign, type_code="47", lines=[service_line], **purchase
+            ),
+        ]
+        note = self._reverse(invoice, "2026-06-15")
+        note.with_context(l10n_do_ecf_no_send=True).action_post()
+        moves.append(note)
+        wizard = (
+            self.env["account.debit.note"]
+            .with_context(active_model="account.move", active_ids=invoice.ids)
+            .create({"reason": "Intereses", "copy_lines": True})
+        )
+        debit = self.env["account.move"].browse(wizard.create_debit()["res_id"])
+        debit.with_context(l10n_do_ecf_no_send=True).action_post()
+        moves.append(debit)
+        types = set()
+        for move in moves:
+            data = self.signed_xml(move)
+            self.assertTrue(self._verify(data), move.l10n_do_ecf_encf)
+            types.add(move.l10n_do_ecf_type_code)
+        self.assertEqual(
+            types, {"31", "32", "33", "34", "41", "43", "44", "45", "46", "47"}
+        )
+
+    def _informal_bill(self):
+        supplier = (
+            self.env["res.partner"]
+            .with_context(no_vat_validation=True)
+            .create(
+                {
+                    "name": "Suplidor Informal Ficticio",
+                    "vat": "00100000002",
+                    "country_id": self.env.ref("base.do").id,
+                }
+            )
+        )
+        return self.make_invoice(
+            partner=supplier,
+            move_type="in_invoice",
+            journal=self.purchase_journal,
+            type_code="41",
+            lines=[
+                {
+                    "product_id": self.service.id,
+                    "price_unit": 300,
+                    "tax_ids": self.tax_0_purchase,
+                }
+            ],
+        )
+
+    def test_r43_valid_digest_wrong_signature_value(self):
+        """R43, R65, issue #11: a correct DigestValue with a wrong SignatureValue
+        is refused by the module's verifier and by libxmlsec1."""
+        data = self.signed_xml(self._simple_31())
+        tree = etree.fromstring(data)
+        signature = tree.find(f"{DS}Signature")
+        digest = signature.findtext(f"{DS}SignedInfo/{DS}Reference/{DS}DigestValue")
+        self.assertEqual(digest, xmldsig._document_digest(tree), "digest is valid")
+        key = self.test_certificates[self.company.l10n_do_ecf_certificate_id.id][0]
+        wrong = base64.b64encode(
+            key.sign(b"something else", padding.PKCS1v15(), hashes.SHA256())
+        ).decode()
+        signature.find(f"{DS}SignatureValue").text = wrong
+        forged = xmltools.serialize(tree)
+        with self.assertRaisesRegex(xmldsig.SignatureError, "signature value"):
+            xmldsig.verify(forged)
+        self.assertFalse(self._verify(forged))
+
+    def test_r65_r69_r70_module_verifies_xmlsec_signatures(self):
+        """R65, R69, R70, issue #11: the module's verifier accepts what libxmlsec1
+        signs with its own template (default namespace or `ds:` prefix, with
+        xmlsec's line breaks), so signatures interoperate both ways."""
+        _data, key, certificate = make_certificate(serial_number="131000002")
+        sources = (
+            b"<ARECF><DetalleAcusedeRecibo><Version>1.0</Version>"
+            b"<eNCF>E310000000001</eNCF></DetalleAcusedeRecibo></ARECF>",
+            b'<SemillaModel xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" '
+            b'xmlns:xsd="http://www.w3.org/2001/XMLSchema">\n  <valor>abc</valor>\n'
+            b"  <fecha>2026-06-15T08:00:00-04:00</fecha>\n</SemillaModel>",
+        )
+        for source in sources:
+            for prefix in (None, "ds"):
+                signed = xmlsec_tools.sign(
+                    etree.fromstring(source), key, certificate, prefix=prefix
+                )
+                self.assertTrue(xmlsec_tools.verify(signed, certificate))
+                _root, signer = xmldsig.verify(signed)
+                self.assertEqual(xmldsig.certificate_serial(signer), "131000002")
+                tampered = signed.replace(b"1.0</Version>", b"1.1</Version>").replace(
+                    b"<valor>abc", b"<valor>abd"
+                )
+                with self.assertRaises(xmldsig.SignatureError):
+                    xmldsig.verify(tampered)
 
     def test_r40_signing_keeps_seed_namespaces(self):
         """R40, R44, R45: the same routine signs a seed, which keeps its namespace
@@ -502,6 +643,121 @@ class TestEcfXml(EcfCommon):
             },
         )
         self.assertValidates(tree, "31")
+
+    # ------------------------------------------------------------------
+    # Issue #11 §5: MontoTotal is the move's own total
+    # ------------------------------------------------------------------
+
+    def _cash_rounding(self, strategy):
+        account = self.company_data["default_account_revenue"]
+        return self.env["account.cash.rounding"].create(
+            {
+                "name": f"Redondeo a 1 peso ({strategy})",
+                "rounding": 1.0,
+                "strategy": strategy,
+                "rounding_method": "HALF-UP",
+                "profit_account_id": account.id,
+                "loss_account_id": account.id,
+            }
+        )
+
+    def test_r31_r32_cash_rounding_line(self):
+        """R31, R32, issue #11 §5: a cash-rounding line (add_invoice_line) is in
+        MontoTotal, which equals the move's total; it is not an Item."""
+        move = self.make_invoice(
+            lines=[{"price_unit": 33.33, "quantity": 10, "tax_ids": self.tax_18}],
+            invoice_cash_rounding_id=self._cash_rounding("add_invoice_line").id,
+        )
+        self.assertTrue(
+            move.line_ids.filtered(lambda line: line.display_type == "rounding")
+        )
+        self.assertEqual(move.amount_total, 393.0)
+        tree = self.xml_tree(move)
+        self.assertXmlValues(
+            tree,
+            {
+                "Encabezado/Totales/MontoGravadoTotal": "333.30",
+                "Encabezado/Totales/TotalITBIS": "59.99",
+                "Encabezado/Totales/MontoTotal": "393.00",
+            },
+        )
+        self.assertEqual(len(tree.findall("DetallesItems/Item")), 1)
+        self.assertEqual(move.l10n_do_ecf_document_id.total_text, "393.00")
+        self.assertValidates(tree, "31")
+
+    def test_r31_r32_cash_rounding_biggest_tax(self):
+        """R31, R32, issue #11 §5: with the biggest_tax strategy the rounding is
+        in TotalITBIS1, as in Odoo's books, and MontoTotal is the move's total."""
+        move = self.make_invoice(
+            lines=[
+                {"price_unit": 33.33, "quantity": 10, "tax_ids": self.tax_18},
+                {"price_unit": 10.20, "quantity": 1, "tax_ids": self.tax_exempt},
+            ],
+            invoice_cash_rounding_id=self._cash_rounding("biggest_tax").id,
+        )
+        self.assertEqual(move.amount_total, 403.0)
+        tree = self.xml_tree(move)
+        # Odoo books the rounding (-0.49) on the ITBIS; so does the XML.
+        self.assertXmlValues(
+            tree,
+            {
+                "Encabezado/Totales/MontoGravadoI1": "333.30",
+                "Encabezado/Totales/TotalITBIS1": "59.50",
+                "Encabezado/Totales/MontoExento": "10.20",
+                "Encabezado/Totales/MontoTotal": "403.00",
+            },
+        )
+        self.assertValidates(tree, "31")
+
+    def test_r31_r34_foreign_currency_total_matches_move(self):
+        """R31, R34, issue #11 §5: with a rate whose conversion rounds on every
+        line, MontoTotal is still the move's total in DOP."""
+        usd = self.setup_other_currency("USD", rates=[("2026-01-01", 1 / 58.7313)])
+        move = self.make_invoice(
+            currency=usd,
+            lines=[
+                {"price_unit": 19.99, "quantity": 3, "tax_ids": self.tax_18},
+                {"price_unit": 7.77, "quantity": 7, "tax_ids": self.tax_18},
+                {"price_unit": 0.33, "quantity": 1, "tax_ids": self.tax_exempt},
+            ],
+        )
+        tree = self.xml_tree(move)
+        self.assertEqual(
+            tree.findtext("Encabezado/Totales/MontoTotal"),
+            xmltools.fmt_amount(abs(move.amount_total_signed)),
+        )
+        self.assertEqual(
+            tree.findtext("Encabezado/OtraMoneda/MontoTotalOtraMoneda"),
+            xmltools.fmt_amount(move.amount_total),
+        )
+        self.assertValidates(tree, "31")
+
+    def test_r32_total_must_match_the_move(self):
+        """R32, issue #11 §5: when the XML total and the move's total in DOP differ
+        by more than DGII's tolerance, posting is refused and no number is used."""
+        from ..tools.ecf_builder import EcfBuilder
+
+        number_range = self.env["l10n_do_ecf.range"].search(
+            [("ecf_type", "=", "31"), ("company_id", "=", self.company.id)]
+        )
+        next_number = number_range.next_number
+        original = EcfBuilder._expected_total
+        with (
+            patch.object(
+                EcfBuilder,
+                "_expected_total",
+                lambda builder: original(builder) + 1.01,
+            ),
+            self.assertRaises(UserError) as caught,
+        ):
+            self.make_invoice()
+        self.assertIn("move's total in DOP", str(caught.exception))
+        self.assertEqual(number_range.next_number, next_number)
+        # Within the tolerance (one peso for one item) it is accepted.
+        with patch.object(
+            EcfBuilder, "_expected_total", lambda builder: original(builder) + 0.99
+        ):
+            self.assertTrue(self.make_invoice().l10n_do_ecf_document_id)
 
     def test_r34_currency_outside_list_refused(self):
         """R34, acceptance 24: a currency outside DGII's list is refused."""

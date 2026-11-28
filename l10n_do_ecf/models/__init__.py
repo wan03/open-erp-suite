@@ -10,6 +10,7 @@ from . import l10n_do_ecf_environment_log
 from . import l10n_do_ecf_cache
 from . import l10n_do_ecf_range
 from . import l10n_do_ecf_document
+from . import l10n_do_ecf_response
 from . import account_move
 from . import l10n_do_ecf_annulment
 from . import account_move_send

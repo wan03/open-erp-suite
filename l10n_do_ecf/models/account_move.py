@@ -88,6 +88,10 @@ class AccountMove(models.Model):
     l10n_do_ecf_document_ids = fields.One2many(
         "l10n_do_ecf.document", "move_id", string="e-CF documents", readonly=True
     )
+    # R70a: buyer responses whose signer is not trusted for the buyer.
+    l10n_do_ecf_response_ids = fields.One2many(
+        "l10n_do_ecf.response", "move_id", string="e-CF buyer responses", readonly=True
+    )
     l10n_do_ecf_document_id = fields.Many2one(
         "l10n_do_ecf.document",
         compute="_compute_l10n_do_ecf_document_id",
@@ -463,13 +467,14 @@ class AccountMove(models.Model):
 
     def action_post(self):
         # EXTENDS account: send right away, unless DGII is offline (R95, R98).
+        # Never inside the posting transaction (issue #11 §3): the number, the
+        # signed XML and the document are committed first, then each document is
+        # sent in a transaction of its own.
         res = super().action_post()
-        to_send = self.l10n_do_ecf_document_ids.filtered(
-            lambda d: d.state == "to_send"
-            and not d.company_id.l10n_do_ecf_offline
-            and not self.env.context.get("l10n_do_ecf_no_send")
-        )
-        to_send._send(interactive=True)
+        if not self.env.context.get("l10n_do_ecf_no_send"):
+            self.l10n_do_ecf_document_ids.filtered(
+                lambda d: d.state == "to_send" and not d.company_id.l10n_do_ecf_offline
+            )._send_after_commit()
         return res
 
     def _l10n_do_ecf_reusable_encf(self, type_code):
@@ -671,7 +676,7 @@ class AccountMove(models.Model):
         for document in documents:
             if document.state == "send_failed" and document.failure_kind != "timeout":
                 document._set_state("to_send")
-        documents._send(interactive=True)
+        documents._send_after_commit()
 
     def action_l10n_do_ecf_check_status(self):
         self.l10n_do_ecf_document_ids.filtered(
@@ -737,7 +742,7 @@ class AccountMove(models.Model):
         }
         document = self._l10n_do_ecf_issue(type_code, reference, replacement=True)
         if not self.company_id.l10n_do_ecf_offline:
-            document._send(interactive=True)
+            document._send_after_commit()
         return True
 
     # ------------------------------------------------------------------

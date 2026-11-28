@@ -1,9 +1,11 @@
 import io
 from datetime import datetime, timedelta
+from unittest.mock import patch
 
 from PyPDF2 import PdfFileReader
 
 from odoo.tests import HttpCase, tagged
+from odoo.tests.test_cursor import TestCursor
 
 from .common import EcfCommon
 
@@ -35,6 +37,25 @@ class TestInvoiceJourney(EcfCommon, HttpCase):
                 "taxes_id": [(6, 0, cls.tax_18.ids)],
             }
         )
+
+    def setUp(self):
+        super().setUp()
+        # A real commit runs the post-commit callbacks, where the module sends
+        # the e-CF it just posted (issue #11 §3); TestCursor drops them. Run the
+        # module's own callbacks after the simulated commit, as a commit would.
+        commit = TestCursor.commit
+
+        def commit_and_run_postcommit(cursor):
+            callbacks = [
+                callback
+                for callback in cursor.postcommit._funcs
+                if getattr(callback, "l10n_do_ecf_send", False)
+            ]
+            commit(cursor)
+            for callback in callbacks:
+                callback()
+
+        self.startPatcher(patch.object(TestCursor, "commit", commit_and_run_postcommit))
 
     def test_invoice_journey(self):
         """R21, R49-R51, R54, R80-R83: create, confirm, accepted, print."""

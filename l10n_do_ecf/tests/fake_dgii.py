@@ -14,10 +14,11 @@ from urllib.parse import parse_qs, urlsplit
 
 import requests
 from lxml import etree
+from urllib3.exceptions import MaxRetryError, NewConnectionError, ProtocolError
 
 from odoo import fields
 
-from .independent_verifier import sign_with_key, verify_enveloped
+from . import xmlsec_tools
 
 DGII_HOSTS = ("ecf.dgii.gov.do", "fc.dgii.gov.do")
 BUYER_HOST = "buyer.example"
@@ -36,6 +37,31 @@ def make_response(request, status=200, body=b"", content_type="application/json"
     response.url = request.url
     response.request = request
     return response
+
+
+def connection_refused(url="https://ecf.dgii.gov.do/"):
+    """What requests raises when the TCP connection cannot be opened."""
+    return requests.exceptions.ConnectionError(
+        MaxRetryError(
+            None,
+            url,
+            NewConnectionError(
+                None,
+                "Failed to establish a new connection: [Errno 111] Connection refused",
+            ),
+        )
+    )
+
+
+def connection_dropped():
+    """What requests raises when the server drops the connection after the request
+    was sent (the outcome is unknown, R52)."""
+    return requests.exceptions.ConnectionError(
+        ProtocolError(
+            "Connection aborted.",
+            ConnectionResetError(104, "Connection reset by peer"),
+        )
+    )
 
 
 def parse_multipart(request):
@@ -60,6 +86,8 @@ class FakeDgii:
     """State and behaviour of the fake services; tests tweak the attributes."""
 
     def __init__(self):
+        # Certificates whose holders may sign seeds (kept across resets).
+        self.issuer_certificates = []
         self.reset()
 
     def reset(self):
@@ -69,6 +97,7 @@ class FakeDgii:
         self.token_counter = 0
         self.refuse_connections = False
         self.timeouts = defaultdict(int)  # operation -> number of timeouts to raise
+        self.errors = defaultdict(deque)  # operation -> exceptions to raise, in order
         self.unauthorized = defaultdict(int)  # operation -> number of 401 to answer
         self.reception = deque()  # queued answers of the e-CF reception
         self.status = deque()  # queued status answers
@@ -116,19 +145,15 @@ class FakeDgii:
             }
         )
         if self.refuse_connections:
-            raise requests.exceptions.ConnectionError(
-                "HTTPSConnectionPool: Max retries exceeded (Caused by "
-                "NewConnectionError: "
-                "Failed to establish a new connection: [Errno 111] Connection refused)"
-            )
+            raise connection_refused(request.url)
+        if self.errors[operation]:
+            raise self.errors[operation].popleft()
         if self.timeouts[operation]:
             self.timeouts[operation] -= 1
             raise requests.exceptions.ReadTimeout("Read timed out. (read timeout=30)")
         if operation.startswith("buyer_") and self.buyer_down:
             self.buyer_down -= 1
-            raise requests.exceptions.ConnectionError(
-                "Caused by NewConnectionError: Failed to establish a new connection"
-            )
+            raise connection_refused(request.url)
         if operation in ("seed", "validate") or operation.startswith("buyer_"):
             return getattr(self, f"_{operation}")(request)
         if self.unauthorized[operation]:
@@ -193,7 +218,9 @@ class FakeDgii:
         assert filename.endswith(".xml") and content_type == "text/xml"
         root = etree.fromstring(data)
         value = root.findtext("valor")
-        if value not in self.seeds or not verify_enveloped(data):
+        if value not in self.seeds or not xmlsec_tools.verify_any(
+            data, self.issuer_certificates
+        ):
             return make_response(
                 request, 400, "El certificado no es valido", "text/plain"
             )
@@ -287,7 +314,7 @@ class FakeDgii:
 
     def _buyer_validate(self, request):
         _filename, _content_type, data = parse_multipart(request)["xml"]
-        if not verify_enveloped(data):
+        if not xmlsec_tools.verify_any(data, self.issuer_certificates):
             return make_response(request, 400, "Firma invalida", "text/plain")
         token = f"buyer-token-{len(self.buyer_tokens) + 1}"
         self.buyer_tokens.add(token)
@@ -323,7 +350,7 @@ class FakeDgii:
         if self.buyer_estado == "1":
             etree.SubElement(detail, "CodigoMotivoNoRecibido").text = "3"
         etree.SubElement(detail, "FechaHoraAcuseRecibo").text = "15-06-2026 09:00:00"
-        body = sign_with_key(root, self.buyer_key, self.buyer_certificate)
+        body = xmlsec_tools.sign(root, self.buyer_key, self.buyer_certificate)
         if self.buyer_broken_signature:
             body = body.replace(b"<Version>1.0</Version>", b"<Version>1.1</Version>")
         return make_response(request, 200, body, "text/xml")

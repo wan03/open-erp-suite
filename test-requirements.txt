@@ -1,0 +1,4 @@
+# Tests of l10n_do_ecf: XML-DSig verification through libxmlsec1 (issue #11).
+# The wheel bundles libxml2; it must be the same version as lxml's (2.14.6 for
+# lxml 6.1.3 in the CI image), or xmlsec refuses to load.
+xmlsec==1.3.18

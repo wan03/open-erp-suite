@@ -40,6 +40,8 @@ ACCEPTED_STATES = ("accepted", "accepted_conditional")
 DELIVERY_STATES = [
     ("pending", "Pending"),
     ("received", "Received by the buyer"),
+    # R70a: a valid receipt whose signer is not trusted for the buyer.
+    ("received_unverified", "Received, signer not verified"),
     ("not_received", "Not received by the buyer"),
     ("not_electronic", "Buyer is not an electronic receiver"),
     ("delivery_error", "Delivery error"),
@@ -153,6 +155,10 @@ INBOUND_PATH_SEED = "/fe/autenticacion/api/semilla"
 INBOUND_PATH_VALIDATE = "/fe/autenticacion/api/validacioncertificado"
 INBOUND_PATH_APPROVAL = "/fe/aprobacioncomercial/api/ecf"
 INBOUND_PATH_RECEPTION = "/fe/recepcion/api/ecf"
+# R70 (our design): an inbound seed may be validated for 5 minutes.
+INBOUND_SEED_MINUTES = 5
+# Issue #11: inbound uploads larger than this are refused before parsing.
+MAX_INBOUND_BYTES = 1024 * 1024
 
 # Root element -> XSD file name (Appendix A, shipped data).
 XSD_FILES = {

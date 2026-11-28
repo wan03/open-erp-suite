@@ -1,6 +1,8 @@
-from odoo import fields, models
+from datetime import timedelta
 
-from ..const import ENVIRONMENTS
+from odoo import api, fields, models
+
+from ..const import ENVIRONMENTS, INBOUND_SEED_MINUTES
 
 
 class L10nDoEcfToken(models.Model):
@@ -43,8 +45,29 @@ class L10nDoEcfSeed(models.Model):
 
     company_id = fields.Many2one("res.company", ondelete="cascade")
     value = fields.Char(required=True, index=True)
-    issued_at = fields.Datetime(required=True)
+    issued_at = fields.Datetime(required=True, index=True)
     xml = fields.Text()
     used = fields.Boolean()
     token = fields.Char(index=True)
     token_expires_at = fields.Datetime()
+    # Issue #11: seeds per client IP and minute are capped.
+    client_ip = fields.Char(index=True)
+    # R70a: the token only posts documents signed by this certificate.
+    certificate_fingerprint = fields.Char(string="Certificate SHA-256")
+
+    @api.model
+    def _cron_delete_expired(self):
+        """Issue #11: delete seeds that can no longer be validated (older than
+        R70's 5 minutes, no token) and tokens past their expiry."""
+        now = fields.Datetime.now()
+        self.search(
+            [
+                "|",
+                "&",
+                ("token", "=", False),
+                ("issued_at", "<", now - timedelta(minutes=INBOUND_SEED_MINUTES)),
+                "&",
+                ("token", "!=", False),
+                ("token_expires_at", "<", now),
+            ]
+        ).unlink()

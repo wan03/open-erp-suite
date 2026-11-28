@@ -3,12 +3,14 @@ R72, R102). No test may reach DGII (R103): tests replace the transport."""
 
 import json
 import logging
+import socket
 import ssl
 import threading
 from datetime import datetime, timedelta
 
 import requests
 from requests.adapters import HTTPAdapter
+from urllib3.exceptions import ConnectTimeoutError, MaxRetryError, NewConnectionError
 
 from odoo import api, fields, models
 
@@ -27,8 +29,10 @@ _SESSIONS_LOCK = threading.Lock()
 class DgiiError(Exception):
     """A DGII or buyer call that did not produce a usable answer.
 
-    kind: 'unreachable' (could not connect, HTTP 5xx), 'timeout' (sent, no answer;
-    the outcome is unknown), 'auth' (authentication refused) or 'error'.
+    kind: 'unreachable' (the connection could not be opened, so nothing was sent),
+    'timeout' (the request may have reached the service and the outcome is unknown:
+    read timeout, dropped connection, HTTP 5xx, any other transport error after
+    connecting; R52 applies), 'auth' (authentication refused) or 'error'.
     """
 
     def __init__(self, message, kind="error", status=None, body=None):
@@ -47,6 +51,44 @@ class _Tls12Adapter(HTTPAdapter):
         context.minimum_version = ssl.TLSVersion.TLSv1_2
         kwargs["ssl_context"] = context
         return super().init_poolmanager(*args, **kwargs)
+
+
+# Errors requests raises before anything is sent (bad URL or headers).
+_NOT_SENT_ERRORS = (
+    requests.exceptions.InvalidURL,
+    requests.exceptions.InvalidSchema,
+    requests.exceptions.MissingSchema,
+    requests.exceptions.InvalidHeader,
+    requests.exceptions.URLRequired,
+)
+
+
+def is_connect_failure(error):
+    """True only when the TCP connection could not be opened (issue #11 §4): name
+    resolution, refused connection, or a timeout while connecting. Everything
+    else may have happened after the request went out."""
+    if isinstance(error, requests.exceptions.ConnectTimeout):
+        return True
+    seen = set()
+    stack = [error]
+    while stack:
+        current = stack.pop()
+        if current is None or id(current) in seen:
+            continue
+        seen.add(id(current))
+        if isinstance(
+            current,
+            NewConnectionError
+            | ConnectTimeoutError
+            | socket.gaierror
+            | ConnectionRefusedError,
+        ):
+            return True
+        if isinstance(current, MaxRetryError):
+            stack.append(current.reason)
+        stack.extend(arg for arg in current.args if isinstance(arg, BaseException))
+        stack.extend((current.__cause__, current.__context__))
+    return False
 
 
 def extract_message(body):
@@ -133,7 +175,12 @@ class L10nDoEcfClient(models.AbstractModel):
     def _http(
         self, company, environment, method, url, token=None, files=None, params=None
     ):
-        """Send one request; raise DgiiError for transport problems and HTTP 5xx."""
+        """Send one request; raise DgiiError for transport problems and HTTP 5xx.
+
+        Only a failure to connect is 'unreachable' (nothing was sent). A timeout
+        after connecting, a dropped connection, an HTTP 5xx or any other transport
+        error is 'timeout': the service may have processed the request (R52).
+        """
         if not url.lower().startswith("https://"):
             raise DgiiError(self.env._("Only HTTPS URLs are allowed: %s", url))
         headers = {"Accept": "application/json"}
@@ -150,40 +197,35 @@ class L10nDoEcfClient(models.AbstractModel):
                 timeout=TIMEOUT,
                 allow_redirects=False,
             )
-        except requests.exceptions.ConnectTimeout as error:
+        except _NOT_SENT_ERRORS as error:
             raise DgiiError(
-                self.env._("DGII cannot be reached: %s", url), "unreachable"
+                self.env._(
+                    "The call to %(url)s could not be made: %(error)s",
+                    url=url,
+                    error=error,
+                ),
+                "error",
             ) from error
-        except requests.exceptions.Timeout as error:
-            raise DgiiError(
-                self.env._("No answer from %s before the timeout.", url), "timeout"
-            ) from error
-        except requests.exceptions.ConnectionError as error:
-            text = str(error)
-            unreachable = any(
-                marker in text
-                for marker in (
-                    "NewConnectionError",
-                    "Failed to establish",
-                    "Name or service",
-                )
-            )
-            if unreachable:
+        except requests.exceptions.RequestException as error:
+            if is_connect_failure(error):
                 raise DgiiError(
                     self.env._("DGII cannot be reached: %s", url), "unreachable"
                 ) from error
-            raise DgiiError(
-                self.env._("The connection to %s dropped before an answer.", url),
-                "timeout",
-            ) from error
-        except requests.exceptions.RequestException as error:
-            raise DgiiError(
-                self.env._(
-                    "The call to %(url)s failed: %(error)s", url=url, error=error
-                ),
-                "unreachable",
-            ) from error
+            if isinstance(error, requests.exceptions.Timeout):
+                message = self.env._("No answer from %s before the timeout.", url)
+            elif isinstance(error, requests.exceptions.ConnectionError):
+                message = self.env._(
+                    "The connection to %s dropped before an answer.", url
+                )
+            else:
+                message = self.env._(
+                    "The call to %(url)s failed after it was sent: %(error)s",
+                    url=url,
+                    error=type(error).__name__,
+                )
+            raise DgiiError(message, "timeout") from error
         if response.status_code >= 500:
+            # The service received the request; whether it processed it is unknown.
             raise DgiiError(
                 self.env._(
                     "The service at %(url)s answered HTTP %(status)s: %(text)s",
@@ -191,7 +233,7 @@ class L10nDoEcfClient(models.AbstractModel):
                     status=response.status_code,
                     text=extract_message(response.content),
                 ),
-                "unreachable",
+                "timeout",
                 response.status_code,
                 response.content,
             )
@@ -206,10 +248,13 @@ class L10nDoEcfClient(models.AbstractModel):
         :param auth: None for DGII, or (seed URL, validation URL) of a buyer.
         """
         environment = environment or company.l10n_do_ecf_environment
-        token = self._get_token(company, environment, auth=auth)
+        token = self._get_token_before_call(company, environment, auth=auth)
         response = self._http(company, environment, method, url, token, files, params)
         if response.status_code == 401:
-            token = self._get_token(company, environment, auth=auth, force=True)
+            # The call was refused, not processed: renewing the token is safe.
+            token = self._get_token_before_call(
+                company, environment, auth=auth, force=True
+            )
             response = self._http(
                 company, environment, method, url, token, files, params
             )
@@ -239,6 +284,20 @@ class L10nDoEcfClient(models.AbstractModel):
                 environment=environment,
             ),
         )
+
+    @api.model
+    def _get_token_before_call(self, company, environment, auth=None, force=False):
+        """A token for a call that has not been made yet.
+
+        Whatever goes wrong while authenticating, the call itself was not sent,
+        so a transport problem here is 'unreachable' for the caller (no R52
+        lookup is needed: DGII cannot have the document)."""
+        try:
+            return self._get_token(company, environment, auth=auth, force=force)
+        except DgiiError as error:
+            if error.kind == "timeout":
+                error.kind = "unreachable"
+            raise
 
     @api.model
     def _get_token(self, company, environment, auth=None, force=False):

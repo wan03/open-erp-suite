@@ -20,6 +20,20 @@
             <field name="vat" position="after">
                 <field name="l10n_do_ecf_fiscal_category" />
             </field>
+            <xpath expr="//notebook" position="inside">
+                <page
+                    name="l10n_do_ecf_trusted_certificates"
+                    string="Trusted e-CF certificates"
+                    groups="account.group_account_manager"
+                >
+                    <p class="text-muted">
+                        Certificates allowed to sign this buyer's e-CF receipts and
+                        commercial approvals, besides those whose serialNumber is the
+                        buyer's RNC.
+                    </p>
+                    <field name="l10n_do_ecf_trusted_certificate_ids" />
+                </page>
+            </xpath>
         </field>
     </record>
     <record id="view_uom_form_inherit_l10n_do_ecf" model="ir.ui.view">
