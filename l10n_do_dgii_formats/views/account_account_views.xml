@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="view_account_form_inherit_l10n_do_dgii" model="ir.ui.view">
+        <field name="name">account.account.form.l10n_do_dgii</field>
+        <field name="model">account.account</field>
+        <field name="inherit_id" ref="account.view_account_form" />
+        <field name="arch" type="xml">
+            <field name="tax_ids" position="after">
+                <field
+                    name="l10n_do_dgii_expense_type"
+                    invisible="account_type not in ('expense', 'expense_depreciation', 'expense_direct_cost', 'asset_fixed', 'asset_current', 'asset_non_current')"
+                />
+            </field>
+        </field>
+    </record>
+</odoo>

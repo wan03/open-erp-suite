@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <!-- R91: per-company visibility -->
+    <record id="rule_report_company" model="ir.rule">
+        <field name="name">DGII report: own companies</field>
+        <field name="model_id" ref="model_l10n_do_dgii_report" />
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_report_line_company" model="ir.rule">
+        <field name="name">DGII report line: own companies</field>
+        <field name="model_id" ref="model_l10n_do_dgii_report_line" />
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_report_finding_company" model="ir.rule">
+        <field name="name">DGII report finding: own companies</field>
+        <field name="model_id" ref="model_l10n_do_dgii_report_finding" />
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_report_total_company" model="ir.rule">
+        <field name="name">DGII report total: own companies</field>
+        <field name="model_id" ref="model_l10n_do_dgii_report_total" />
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_report_ledger_company" model="ir.rule">
+        <field name="name">DGII report ledger: own companies</field>
+        <field name="model_id" ref="model_l10n_do_dgii_report_ledger" />
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_report_ecf_company" model="ir.rule">
+        <field name="name">DGII report ecf: own companies</field>
+        <field name="model_id" ref="model_l10n_do_dgii_report_ecf" />
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_report_difference_company" model="ir.rule">
+        <field name="name">DGII report difference: own companies</field>
+        <field name="model_id" ref="model_l10n_do_dgii_report_difference" />
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+</odoo>

@@ -1,0 +1,621 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <!-- Rows (R47): one list per format, DGII's field names as columns. -->
+    <record id="report_line_list_606" model="ir.ui.view">
+        <field name="name">l10n_do_dgii.report.line.list.606</field>
+        <field name="model">l10n_do_dgii.report.line</field>
+        <field name="priority">20</field>
+        <field name="arch" type="xml">
+            <list
+                create="0"
+                edit="0"
+                delete="0"
+                decoration-danger="severity == 'error'"
+                decoration-warning="severity == 'warning'"
+            >
+                <field name="sequence" string="#" />
+                <field
+                    name="severity"
+                    widget="badge"
+                    decoration-danger="severity == 'error'"
+                    decoration-warning="severity == 'warning'"
+                />
+                <field name="kind" />
+                <field name="f606_01" string="RNC o Cédula" />
+                <field name="f606_02" string="Tipo Id" />
+                <field name="f606_03" string="Tipo Bienes y Servicios Comprados" />
+                <field name="f606_04" string="NCF" />
+                <field name="f606_05" string="NCF o Documento Modificado" />
+                <field name="f606_06" string="Fecha Comprobante" />
+                <field name="f606_07" string="Fecha Pago" />
+                <field name="f606_08" string="Monto Facturado en Servicios" />
+                <field name="f606_09" string="Monto Facturado en Bienes" />
+                <field name="f606_10" string="Total Monto Facturado" />
+                <field name="f606_11" string="ITBIS Facturado" />
+                <field name="f606_12" string="ITBIS Retenido" />
+                <field
+                    name="f606_13"
+                    string="ITBIS sujeto a Proporcionalidad (Art. 349)"
+                />
+                <field name="f606_14" string="ITBIS llevado al Costo" />
+                <field name="f606_15" string="ITBIS por Adelantar" />
+                <field name="f606_16" string="ITBIS percibido en compras" />
+                <field name="f606_17" string="Tipo de Retención en ISR" />
+                <field name="f606_18" string="Monto Retención Renta" />
+                <field name="f606_19" string="ISR Percibido en compras" />
+                <field name="f606_20" string="Impuesto Selectivo al Consumo" />
+                <field name="f606_21" string="Otros Impuestos/Tasas" />
+                <field name="f606_22" string="Monto Propina Legal" />
+                <field name="f606_23" string="Forma de Pago" />
+                <field name="messages" />
+                <field name="move_id" optional="show" />
+                <button
+                    name="action_open_move"
+                    type="object"
+                    string="Open document"
+                    icon="fa-external-link"
+                    invisible="not move_id"
+                />
+            </list>
+        </field>
+    </record>
+    <record id="report_line_list_607" model="ir.ui.view">
+        <field name="name">l10n_do_dgii.report.line.list.607</field>
+        <field name="model">l10n_do_dgii.report.line</field>
+        <field name="priority">20</field>
+        <field name="arch" type="xml">
+            <list
+                create="0"
+                edit="0"
+                delete="0"
+                decoration-danger="severity == 'error'"
+                decoration-warning="severity == 'warning'"
+            >
+                <field name="sequence" string="#" />
+                <field
+                    name="severity"
+                    widget="badge"
+                    decoration-danger="severity == 'error'"
+                    decoration-warning="severity == 'warning'"
+                />
+                <field name="kind" />
+                <field name="f607_01" string="RNC, Cédula o Pasaporte" />
+                <field name="f607_02" string="Tipo Identificación" />
+                <field name="f607_03" string="Número Comprobante Fiscal" />
+                <field name="f607_04" string="Número Comprobante Fiscal Modificado" />
+                <field name="f607_05" string="Tipo de Ingreso" />
+                <field name="f607_06" string="Fecha Comprobante" />
+                <field name="f607_07" string="Fecha de Retención" />
+                <field name="f607_08" string="Monto Facturado" />
+                <field name="f607_09" string="ITBIS Facturado" />
+                <field name="f607_10" string="ITBIS Retenido por Terceros" />
+                <field name="f607_11" string="ITBIS Percibido" />
+                <field name="f607_12" string="Retención Renta por Terceros" />
+                <field name="f607_13" string="ISR Percibido" />
+                <field name="f607_14" string="Impuesto Selectivo al Consumo" />
+                <field name="f607_15" string="Otros Impuestos/Tasas" />
+                <field name="f607_16" string="Monto Propina Legal" />
+                <field name="f607_17" string="Efectivo" />
+                <field name="f607_18" string="Cheque/Transferencia/Depósito" />
+                <field name="f607_19" string="Tarjeta Débito/Crédito" />
+                <field name="f607_20" string="Venta a Crédito" />
+                <field name="f607_21" string="Bonos o Certificados de Regalo" />
+                <field name="f607_22" string="Permuta" />
+                <field name="f607_23" string="Otras Formas de Ventas" />
+                <field name="messages" />
+                <field name="move_id" optional="show" />
+                <button
+                    name="action_open_move"
+                    type="object"
+                    string="Open document"
+                    icon="fa-external-link"
+                    invisible="not move_id"
+                />
+            </list>
+        </field>
+    </record>
+    <record id="report_line_list_608" model="ir.ui.view">
+        <field name="name">l10n_do_dgii.report.line.list.608</field>
+        <field name="model">l10n_do_dgii.report.line</field>
+        <field name="priority">20</field>
+        <field name="arch" type="xml">
+            <list
+                create="0"
+                edit="0"
+                delete="0"
+                decoration-danger="severity == 'error'"
+                decoration-warning="severity == 'warning'"
+            >
+                <field name="sequence" string="#" />
+                <field
+                    name="severity"
+                    widget="badge"
+                    decoration-danger="severity == 'error'"
+                    decoration-warning="severity == 'warning'"
+                />
+                <field name="kind" />
+                <field name="f608_01" string="Número Comprobante Fiscal" />
+                <field name="f608_02" string="Fecha Comprobante" />
+                <field name="f608_03" string="Tipo Anulación" />
+                <field name="messages" />
+                <field name="move_id" optional="show" />
+                <button
+                    name="action_open_move"
+                    type="object"
+                    string="Open document"
+                    icon="fa-external-link"
+                    invisible="not move_id"
+                />
+            </list>
+        </field>
+    </record>
+    <record id="report_line_list_609" model="ir.ui.view">
+        <field name="name">l10n_do_dgii.report.line.list.609</field>
+        <field name="model">l10n_do_dgii.report.line</field>
+        <field name="priority">20</field>
+        <field name="arch" type="xml">
+            <list
+                create="0"
+                edit="0"
+                delete="0"
+                decoration-danger="severity == 'error'"
+                decoration-warning="severity == 'warning'"
+            >
+                <field name="sequence" string="#" />
+                <field
+                    name="severity"
+                    widget="badge"
+                    decoration-danger="severity == 'error'"
+                    decoration-warning="severity == 'warning'"
+                />
+                <field name="kind" />
+                <field name="f609_01" string="Razón Social" />
+                <field name="f609_02" string="Tipo Id Tributaria" />
+                <field name="f609_03" string="Id Tributaria" />
+                <field name="f609_04" string="País Destino" />
+                <field name="f609_05" string="Tipo Servicio Adquirido" />
+                <field name="f609_06" string="Detalle del Servicio Adquirido" />
+                <field name="f609_07" string="Parte Relacionada" />
+                <field name="f609_08" string="Número de Documento" />
+                <field name="f609_09" string="Fecha Documento" />
+                <field name="f609_10" string="Monto Facturado" />
+                <field name="f609_11" string="Fecha Retención ISR" />
+                <field name="f609_12" string="Renta Presunta" />
+                <field name="f609_13" string="ISR Retenido" />
+                <field name="messages" />
+                <field name="move_id" optional="show" />
+                <button
+                    name="action_open_move"
+                    type="object"
+                    string="Open document"
+                    icon="fa-external-link"
+                    invisible="not move_id"
+                />
+            </list>
+        </field>
+    </record>
+    <record id="report_line_view_form" model="ir.ui.view">
+        <field name="name">l10n_do_dgii.report.line.form</field>
+        <field name="model">l10n_do_dgii.report.line</field>
+        <field name="arch" type="xml">
+            <form create="0" edit="0" delete="0">
+                <header>
+                    <button
+                        name="action_open_move"
+                        type="object"
+                        string="Open document"
+                        invisible="not move_id"
+                    />
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="report_id" />
+                            <field name="sequence" string="Row" />
+                            <field name="kind" />
+                            <field name="move_id" />
+                        </group>
+                        <group>
+                            <field name="severity" />
+                            <field name="ncf" />
+                            <field name="identification" />
+                        </group>
+                    </group>
+                    <label for="line_text" />
+                    <field name="line_text" class="font-monospace" />
+                    <field name="finding_ids">
+                        <list>
+                            <field name="severity" />
+                            <field name="field_label" />
+                            <field name="message" />
+                            <field name="record_ref" />
+                            <button
+                                name="action_open_record"
+                                type="object"
+                                string="Open"
+                                icon="fa-external-link"
+                            />
+                        </list>
+                    </field>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="report_line_view_search" model="ir.ui.view">
+        <field name="name">l10n_do_dgii.report.line.search</field>
+        <field name="model">l10n_do_dgii.report.line</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="ncf" />
+                <field name="identification" />
+                <field name="move_id" />
+                <field name="messages" />
+                <filter
+                    string="Errors"
+                    name="errors"
+                    domain="[('severity', '=', 'error')]"
+                />
+                <filter
+                    string="Warnings"
+                    name="warnings"
+                    domain="[('severity', '=', 'warning')]"
+                />
+                <filter
+                    string="Withholding rows"
+                    name="withholding_rows"
+                    domain="[('kind', '=', 'withholding')]"
+                />
+            </search>
+        </field>
+    </record>
+
+    <!-- Period reports (R45-R53) -->
+    <record id="report_view_list" model="ir.ui.view">
+        <field name="name">l10n_do_dgii.report.list</field>
+        <field name="model">l10n_do_dgii.report</field>
+        <field name="arch" type="xml">
+            <list decoration-muted="state == 'sent'">
+                <field name="company_id" groups="base.group_multi_company" />
+                <field name="format" />
+                <field name="period" />
+                <field name="version" />
+                <field name="state" widget="badge" />
+                <field name="row_count" />
+                <field name="error_count" />
+                <field name="warning_count" />
+                <field name="generated_at" optional="show" />
+                <field name="sent_at" optional="hide" />
+            </list>
+        </field>
+    </record>
+
+    <record id="report_view_search" model="ir.ui.view">
+        <field name="name">l10n_do_dgii.report.search</field>
+        <field name="model">l10n_do_dgii.report</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="period" />
+                <field name="format" />
+                <field name="company_id" groups="base.group_multi_company" />
+                <filter
+                    string="Not sent"
+                    name="not_sent"
+                    domain="[('state', '!=', 'sent')]"
+                />
+                <filter string="Sent" name="sent" domain="[('state', '=', 'sent')]" />
+                <separator />
+                <filter string="606" name="f606" domain="[('format', '=', '606')]" />
+                <filter string="607" name="f607" domain="[('format', '=', '607')]" />
+                <filter string="608" name="f608" domain="[('format', '=', '608')]" />
+                <filter string="609" name="f609" domain="[('format', '=', '609')]" />
+            </search>
+        </field>
+    </record>
+
+    <record id="report_view_form" model="ir.ui.view">
+        <field name="name">l10n_do_dgii.report.form</field>
+        <field name="model">l10n_do_dgii.report</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button
+                        name="action_generate"
+                        type="object"
+                        string="Generate"
+                        class="oe_highlight"
+                        invisible="state == 'sent'"
+                        groups="account.group_account_user,account.group_account_manager"
+                    />
+                    <button
+                        name="action_download"
+                        type="object"
+                        string="Download file"
+                        invisible="not attachment_id"
+                    />
+                    <button
+                        name="action_mark_sent"
+                        type="object"
+                        string="Mark as sent"
+                        invisible="state != 'generated' or error_count"
+                        groups="account.group_account_manager"
+                    />
+                    <button
+                        name="action_new_version"
+                        type="object"
+                        string="New version"
+                        invisible="state != 'sent'"
+                        groups="account.group_account_manager"
+                    />
+                    <field name="state" widget="statusbar" />
+                </header>
+                <div
+                    class="alert alert-info mb-0"
+                    role="status"
+                    invisible="not zero_filing or state == 'draft'"
+                >
+                    This period has no rows, so no file is built. DGII expects a zero
+                    filing ("Declaraciones en cero") for this format through its
+                    Oficina Virtual.
+                </div>
+                <div
+                    class="alert alert-danger mb-0"
+                    role="alert"
+                    invisible="not error_count"
+                >
+                    The report has errors: fix them and generate again to get the file.
+                </div>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button
+                            name="action_open_rows"
+                            type="object"
+                            class="oe_stat_button"
+                            icon="fa-list"
+                            invisible="state == 'draft'"
+                        >
+                            <field name="row_count" widget="statinfo" string="Rows" />
+                        </button>
+                    </div>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" readonly="1" />
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field
+                                name="company_id"
+                                readonly="id"
+                                groups="base.group_multi_company"
+                                options="{'no_create': True}"
+                            />
+                            <field name="company_vat" />
+                            <field name="format" readonly="id" />
+                            <field name="period" readonly="id" placeholder="AAAAMM" />
+                            <field name="version" />
+                            <field
+                                name="previous_version_id"
+                                invisible="not previous_version_id"
+                            />
+                        </group>
+                        <group>
+                            <field name="error_count" />
+                            <field name="warning_count" />
+                            <field name="attachment_id" invisible="1" />
+                            <field
+                                name="file_data"
+                                filename="file_name"
+                                invisible="not attachment_id"
+                            />
+                            <field name="file_name" invisible="1" />
+                            <field name="generated_at" />
+                            <field name="sent_at" invisible="state != 'sent'" />
+                            <field name="sent_by_id" invisible="state != 'sent'" />
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Problems" name="problems">
+                            <field name="finding_ids" readonly="1">
+                                <list
+                                    decoration-danger="severity == 'error'"
+                                    decoration-warning="severity == 'warning'"
+                                >
+                                    <field name="line_sequence" string="Row" />
+                                    <field name="severity" />
+                                    <field name="field_label" />
+                                    <field name="message" />
+                                    <field name="record_ref" />
+                                    <button
+                                        name="action_open_record"
+                                        type="object"
+                                        string="Open"
+                                        icon="fa-external-link"
+                                    />
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Rows" name="rows" invisible="state == 'draft'">
+                            <field name="line_ids" readonly="1">
+                                <list
+                                    decoration-danger="severity == 'error'"
+                                    decoration-warning="severity == 'warning'"
+                                >
+                                    <field name="sequence" string="#" />
+                                    <field name="severity" />
+                                    <field name="kind" />
+                                    <field name="ncf" />
+                                    <field name="identification" />
+                                    <field name="line_text" />
+                                    <field name="messages" />
+                                    <field name="move_id" column_invisible="1" />
+                                    <button
+                                        name="action_open_move"
+                                        type="object"
+                                        string="Open document"
+                                        icon="fa-external-link"
+                                        invisible="not move_id"
+                                    />
+                                </list>
+                            </field>
+                        </page>
+                        <page
+                            string="Manual entries"
+                            name="manual"
+                            invisible="format != '608'"
+                        >
+                            <field
+                                name="manual_line_ids"
+                                readonly="state == 'sent'"
+                                context="{'default_kind': 'manual'}"
+                            >
+                                <list editable="bottom">
+                                    <field name="kind" column_invisible="1" />
+                                    <field name="manual_ncf" required="1" />
+                                    <field name="manual_date" required="1" />
+                                    <field name="manual_reason" required="1" />
+                                </list>
+                            </field>
+                        </page>
+                        <page
+                            string="Totals"
+                            name="totals"
+                            invisible="state == 'draft' or format == '608'"
+                        >
+                            <field name="total_ids" readonly="1">
+                                <list>
+                                    <field name="name" />
+                                    <field name="currency_id" column_invisible="1" />
+                                    <field name="amount" />
+                                </list>
+                            </field>
+                            <separator
+                                string="Ledger comparison"
+                                invisible="format not in ('606', '607')"
+                            />
+                            <field
+                                name="ledger_ids"
+                                readonly="1"
+                                invisible="format not in ('606', '607')"
+                            >
+                                <list>
+                                    <field name="category" />
+                                    <field name="currency_id" column_invisible="1" />
+                                    <field name="reported_amount" />
+                                    <field name="ledger_amount" />
+                                    <field name="difference" />
+                                    <field name="move_ids" widget="many2many_tags" />
+                                </list>
+                            </field>
+                        </page>
+                        <page
+                            string="Consumer summary"
+                            name="consumer"
+                            invisible="format != '607' or state == 'draft'"
+                        >
+                            <group>
+                                <group string="Below the threshold">
+                                    <field
+                                        name="consumer_below_count"
+                                        string="Documents"
+                                    />
+                                    <field
+                                        name="consumer_below_invoiced"
+                                        string="Invoiced amount"
+                                    />
+                                    <field name="consumer_below_itbis" string="ITBIS" />
+                                    <field
+                                        name="consumer_below_other"
+                                        string="Other taxes"
+                                    />
+                                    <field
+                                        name="consumer_below_tip"
+                                        string="Legal tip"
+                                    />
+                                    <field name="consumer_below_total" string="Total" />
+                                </group>
+                                <group string="All consumer invoices">
+                                    <field
+                                        name="consumer_all_count"
+                                        string="Documents"
+                                    />
+                                    <field
+                                        name="consumer_all_invoiced"
+                                        string="Invoiced amount"
+                                    />
+                                    <field name="consumer_all_itbis" string="ITBIS" />
+                                    <field
+                                        name="consumer_all_other"
+                                        string="Other taxes"
+                                    />
+                                    <field name="consumer_all_tip" string="Legal tip" />
+                                    <field name="consumer_all_total" string="Total" />
+                                </group>
+                            </group>
+                        </page>
+                        <page
+                            string="e-CF sales"
+                            name="ecf"
+                            invisible="format != '607' or state == 'draft'"
+                        >
+                            <p class="text-muted">
+                                Sales numbered with an e-NCF are not written in 607. Their
+                                totals by e-CF type are shown here for the ITBIS return.
+                            </p>
+                            <field name="ecf_ids" readonly="1">
+                                <list>
+                                    <field name="ecf_type" />
+                                    <field name="currency_id" column_invisible="1" />
+                                    <field name="document_count" />
+                                    <field name="amount_invoiced" />
+                                    <field name="amount_itbis" />
+                                </list>
+                            </field>
+                        </page>
+                        <page
+                            string="Differences"
+                            name="differences"
+                            invisible="not previous_version_id"
+                        >
+                            <field name="difference_ids" readonly="1">
+                                <list>
+                                    <field name="change" />
+                                    <field name="ncf" />
+                                    <field name="move_id" />
+                                    <field name="previous_text" />
+                                    <field name="new_text" />
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter />
+            </form>
+        </field>
+    </record>
+
+    <record id="action_report" model="ir.actions.act_window">
+        <field name="name">DGII formats</field>
+        <field name="res_model">l10n_do_dgii.report</field>
+        <field name="view_mode">list,form</field>
+        <field
+            name="domain"
+        >[('company_id.partner_id.country_id.code', '=', 'DO')]</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Create a DGII period report</p>
+            <p>
+                Pick a format (606, 607, 608 or 609) and a period, then generate it to
+                check every row before downloading the file for DGII.
+            </p>
+        </field>
+    </record>
+
+    <menuitem
+        id="menu_report"
+        name="DGII formats"
+        parent="account.menu_finance_reports"
+        action="action_report"
+        sequence="50"
+        groups="account.group_account_readonly,account.group_account_user,account.group_account_manager"
+    />
+</odoo>

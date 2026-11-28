@@ -1,0 +1,2947 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* l10n_do_dgii_formats
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-26 06:09+0000\n"
+"PO-Revision-Date: 2026-11-26 06:09+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: l10n_do_dgii_formats
+#. odoo-python
+#: code:addons/l10n_do_dgii_formats/models/l10n_do_dgii_report.py:0
+msgid "%(count)s rows: DGII accepts at most %(limit)s in format %(format)s"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#. odoo-python
+#: code:addons/l10n_do_dgii_formats/models/account_move.py:0
+msgid ""
+"%(field)s: %(value)s is not a valid fiscal number. Expected B + 2-digit type"
+" + 8 digits (11 characters), E + 2-digit e-CF type + 10 digits (13 "
+"characters), or A, P or Q + 18 digits (19 characters)."
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#. odoo-python
+#: code:addons/l10n_do_dgii_formats/models/report_builder.py:0
+msgid "%(ncf)s does not match the NCF pattern of %(format)s"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#. odoo-python
+#: code:addons/l10n_do_dgii_formats/models/report_builder.py:0
+msgid ""
+"%s buys services from abroad but has no fiscal number of type 17 or 47; it "
+"is not in 609"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#. odoo-python
+#: code:addons/l10n_do_dgii_formats/models/report_builder.py:0
+msgid ""
+"%s is not a pre-electronic NCF (series B with 11 characters, or A or P with "
+"19)"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields.selection,name:l10n_do_dgii_formats.selection__account_move__l10n_do_dgii_payment_method_override__01
+msgid "01 - Cash"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields.selection,name:l10n_do_dgii_formats.selection__account_move__l10n_do_dgii_void_reason__01
+#: model:ir.model.fields.selection,name:l10n_do_dgii_formats.selection__l10n_do_dgii_report_line__manual_reason__01
+msgid "01 - Damaged pre-printed invoice"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields.selection,name:l10n_do_dgii_formats.selection__account_account__l10n_do_dgii_expense_type__01
+#: model:ir.model.fields.selection,name:l10n_do_dgii_formats.selection__account_move__l10n_do_dgii_expense_type__01
+#: model:ir.model.fields.selection,name:l10n_do_dgii_formats.selection__product_category__l10n_do_dgii_expense_type__01
+#: model:ir.model.fields.selection,name:l10n_do_dgii_formats.selection__product_template__l10n_do_dgii_expense_type__01
+#: model:ir.model.fields.selection,name:l10n_do_dgii_formats.selection__res_partner__l10n_do_dgii_expense_type__01
+msgid "01 - Personnel expenses"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields.selection,name:l10n_do_dgii_formats.selection__account_tax__l10n_do_dgii_isr_type__01
+msgid "01 - Rent"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields.selection,name:l10n_do_dgii_formats.selection__account_move__l10n_do_dgii_payment_method_override__02
+msgid "02 - Cheque, transfer or deposit"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields.selection,name:l10n_do_dgii_formats.selection__account_tax__l10n_do_dgii_isr_type__02
+msgid "02 - Fees for services"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields.selection,name:l10n_do_dgii_formats.selection__account_move__l10n_do_dgii_void_reason__02
+#: model:ir.model.fields.selection,name:l10n_do_dgii_formats.selection__l10n_do_dgii_report_line__manual_reason__02
+msgid "02 - Printing errors (pre-printed invoice)"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields.selection,name:l10n_do_dgii_formats.selection__account_account__l10n_do_dgii_expense_type__02
+#: model:ir.model.fields.selection,name:l10n_do_dgii_formats.selection__account_move__l10n_do_dgii_expense_type__02
+#: model:ir.model.fields.selection,name:l10n_do_dgii_formats.selection__product_category__l10n_do_dgii_expense_type__02
+#: model:ir.model.fields.selection,name:l10n_do_dgii_formats.selection__product_template__l10n_do_dgii_expense_type__02
+#: model:ir.model.fields.selection,name:l10n_do_dgii_formats.selection__res_partner__l10n_do_dgii_expense_type__02
+msgid "02 - Work, supplies and services"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields.selection,name:l10n_do_dgii_formats.selection__account_move__l10n_do_dgii_payment_method_override__03
+msgid "03 - Credit or debit card"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields.selection,name:l10n_do_dgii_formats.selection__account_move__l10n_do_dgii_void_reason__03
+#: model:ir.model.fields.selection,name:l10n_do_dgii_formats.selection__l10n_do_dgii_report_line__manual_reason__03
+msgid "03 - Defective printing"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields.selection,name:l10n_do_dgii_formats.selection__account_account__l10n_do_dgii_expense_type__03
+#: model:ir.model.fields.selection,name:l10n_do_dgii_formats.selection__account_move__l10n_do_dgii_expense_type__03
+#: model:ir.model.fields.selection,name:l10n_do_dgii_formats.selection__product_category__l10n_do_dgii_expense_type__03
+#: model:ir.model.fields.selection,name:l10n_do_dgii_formats.selection__product_template__l10n_do_dgii_expense_type__03
+#: model:ir.model.fields.selection,name:l10n_do_dgii_formats.selection__res_partner__l10n_do_dgii_expense_type__03
+msgid "03 - Leases"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields.selection,name:l10n_do_dgii_formats.selection__account_tax__l10n_do_dgii_isr_type__03
+msgid "03 - Other income"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields.selection,name:l10n_do_dgii_formats.selection__account_move__l10n_do_dgii_void_reason__04
+#: model:ir.model.fields.selection,name:l10n_do_dgii_formats.selection__l10n_do_dgii_report_line__manual_reason__04
+msgid "04 - Correction of information"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields.selection,name:l10n_do_dgii_formats.selection__account_account__l10n_do_dgii_expense_type__04
+#: model:ir.model.fields.selection,name:l10n_do_dgii_formats.selection__account_move__l10n_do_dgii_expense_type__04
+#: model:ir.model.fields.selection,name:l10n_do_dgii_formats.selection__product_category__l10n_do_dgii_expense_type__04
+#: model:ir.model.fields.selection,name:l10n_do_dgii_formats.selection__product_template__l10n_do_dgii_expense_type__04
+#: model:ir.model.fields.selection,name:l10n_do_dgii_formats.selection__res_partner__l10n_do_dgii_expense_type__04
+msgid "04 - Fixed-asset expenses"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields.selection,name:l10n_do_dgii_formats.selection__account_tax__l10n_do_dgii_isr_type__04
+msgid "04 - Other income (presumed)"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields.selection,name:l10n_do_dgii_formats.selection__account_move__l10n_do_dgii_payment_method_override__04
+msgid "04 - Purchase on credit"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields.selection,name:l10n_do_dgii_formats.selection__account_move__l10n_do_dgii_payment_method_override__05
+msgid "05 - Barter"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields.selection,name:l10n_do_dgii_formats.selection__account_move__l10n_do_dgii_void_reason__05
+#: model:ir.model.fields.selection,name:l10n_do_dgii_formats.selection__l10n_do_dgii_report_line__manual_reason__05
+msgid "05 - Change of products"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields.selection,name:l10n_do_dgii_formats.selection__account_tax__l10n_do_dgii_isr_type__05
+msgid "05 - Interest paid to resident companies"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields.selection,name:l10n_do_dgii_formats.selection__account_account__l10n_do_dgii_expense_type__05
+#: model:ir.model.fields.selection,name:l10n_do_dgii_formats.selection__account_move__l10n_do_dgii_expense_type__05
+#: model:ir.model.fields.selection,name:l10n_do_dgii_formats.selection__product_category__l10n_do_dgii_expense_type__05
+#: model:ir.model.fields.selection,name:l10n_do_dgii_formats.selection__product_template__l10n_do_dgii_expense_type__05
+#: model:ir.model.fields.selection,name:l10n_do_dgii_formats.selection__res_partner__l10n_do_dgii_expense_type__05
+msgid "05 - Representation expenses"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields.selection,name:l10n_do_dgii_formats.selection__account_move__l10n_do_dgii_payment_method_override__06
+msgid "06 - Credit notes"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields.selection,name:l10n_do_dgii_formats.selection__account_tax__l10n_do_dgii_isr_type__06
+msgid "06 - Interest paid to resident individuals"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields.selection,name:l10n_do_dgii_formats.selection__account_account__l10n_do_dgii_expense_type__06
+#: model:ir.model.fields.selection,name:l10n_do_dgii_formats.selection__account_move__l10n_do_dgii_expense_type__06
+#: model:ir.model.fields.selection,name:l10n_do_dgii_formats.selection__product_category__l10n_do_dgii_expense_type__06
+#: model:ir.model.fields.selection,name:l10n_do_dgii_formats.selection__product_template__l10n_do_dgii_expense_type__06
+#: model:ir.model.fields.selection,name:l10n_do_dgii_formats.selection__res_partner__l10n_do_dgii_expense_type__06
+msgid "06 - Other allowed deductions"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields.selection,name:l10n_do_dgii_formats.selection__account_move__l10n_do_dgii_void_reason__06
+#: model:ir.model.fields.selection,name:l10n_do_dgii_formats.selection__l10n_do_dgii_report_line__manual_reason__06
+msgid "06 - Return of products"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields.selection,name:l10n_do_dgii_formats.selection__account_account__l10n_do_dgii_expense_type__07
+#: model:ir.model.fields.selection,name:l10n_do_dgii_formats.selection__account_move__l10n_do_dgii_expense_type__07
+#: model:ir.model.fields.selection,name:l10n_do_dgii_formats.selection__product_category__l10n_do_dgii_expense_type__07
+#: model:ir.model.fields.selection,name:l10n_do_dgii_formats.selection__product_template__l10n_do_dgii_expense_type__07
+#: model:ir.model.fields.selection,name:l10n_do_dgii_formats.selection__res_partner__l10n_do_dgii_expense_type__07
+msgid "07 - Financial expenses"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields.selection,name:l10n_do_dgii_formats.selection__account_move__l10n_do_dgii_payment_method_override__07
+msgid "07 - Mixed"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields.selection,name:l10n_do_dgii_formats.selection__account_move__l10n_do_dgii_void_reason__07
+#: model:ir.model.fields.selection,name:l10n_do_dgii_formats.selection__l10n_do_dgii_report_line__manual_reason__07
+msgid "07 - Omission of products"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields.selection,name:l10n_do_dgii_formats.selection__account_tax__l10n_do_dgii_isr_type__07
+msgid "07 - Withholding by suppliers of the State"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields.selection,name:l10n_do_dgii_formats.selection__account_account__l10n_do_dgii_expense_type__08
+#: model:ir.model.fields.selection,name:l10n_do_dgii_formats.selection__account_move__l10n_do_dgii_expense_type__08
+#: model:ir.model.fields.selection,name:l10n_do_dgii_formats.selection__product_category__l10n_do_dgii_expense_type__08
+#: model:ir.model.fields.selection,name:l10n_do_dgii_formats.selection__product_template__l10n_do_dgii_expense_type__08
+#: model:ir.model.fields.selection,name:l10n_do_dgii_formats.selection__res_partner__l10n_do_dgii_expense_type__08
+msgid "08 - Extraordinary expenses"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields.selection,name:l10n_do_dgii_formats.selection__account_move__l10n_do_dgii_void_reason__08
+#: model:ir.model.fields.selection,name:l10n_do_dgii_formats.selection__l10n_do_dgii_report_line__manual_reason__08
+msgid "08 - NCF sequence errors"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields.selection,name:l10n_do_dgii_formats.selection__account_tax__l10n_do_dgii_isr_type__08
+msgid "08 - Telephone games"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields.selection,name:l10n_do_dgii_formats.selection__account_tax__l10n_do_dgii_isr_type__09
+msgid "09 - Beef-cattle subsector"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields.selection,name:l10n_do_dgii_formats.selection__account_move__l10n_do_dgii_void_reason__09
+#: model:ir.model.fields.selection,name:l10n_do_dgii_formats.selection__l10n_do_dgii_report_line__manual_reason__09
+msgid "09 - Cessation of operations"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields.selection,name:l10n_do_dgii_formats.selection__account_account__l10n_do_dgii_expense_type__09
+#: model:ir.model.fields.selection,name:l10n_do_dgii_formats.selection__account_move__l10n_do_dgii_expense_type__09
+#: model:ir.model.fields.selection,name:l10n_do_dgii_formats.selection__product_category__l10n_do_dgii_expense_type__09
+#: model:ir.model.fields.selection,name:l10n_do_dgii_formats.selection__product_template__l10n_do_dgii_expense_type__09
+#: model:ir.model.fields.selection,name:l10n_do_dgii_formats.selection__res_partner__l10n_do_dgii_expense_type__09
+msgid "09 - Purchases and costs of goods sold"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields.selection,name:l10n_do_dgii_formats.selection__account_move__l10n_do_dgii_service_type__1
+#: model:ir.model.fields.selection,name:l10n_do_dgii_formats.selection__res_partner__l10n_do_dgii_service_type__1
+msgid "1 - Personnel expenses"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields.selection,name:l10n_do_dgii_formats.selection__account_account__l10n_do_dgii_expense_type__10
+#: model:ir.model.fields.selection,name:l10n_do_dgii_formats.selection__account_move__l10n_do_dgii_expense_type__10
+#: model:ir.model.fields.selection,name:l10n_do_dgii_formats.selection__product_category__l10n_do_dgii_expense_type__10
+#: model:ir.model.fields.selection,name:l10n_do_dgii_formats.selection__product_template__l10n_do_dgii_expense_type__10
+#: model:ir.model.fields.selection,name:l10n_do_dgii_formats.selection__res_partner__l10n_do_dgii_expense_type__10
+msgid "10 - Asset acquisitions"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields.selection,name:l10n_do_dgii_formats.selection__account_move__l10n_do_dgii_void_reason__10
+#: model:ir.model.fields.selection,name:l10n_do_dgii_formats.selection__l10n_do_dgii_report_line__manual_reason__10
+msgid "10 - Loss or theft of invoice books"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields.selection,name:l10n_do_dgii_formats.selection__account_account__l10n_do_dgii_expense_type__11
+#: model:ir.model.fields.selection,name:l10n_do_dgii_formats.selection__account_move__l10n_do_dgii_expense_type__11
+#: model:ir.model.fields.selection,name:l10n_do_dgii_formats.selection__product_category__l10n_do_dgii_expense_type__11
+#: model:ir.model.fields.selection,name:l10n_do_dgii_formats.selection__product_template__l10n_do_dgii_expense_type__11
+#: model:ir.model.fields.selection,name:l10n_do_dgii_formats.selection__res_partner__l10n_do_dgii_expense_type__11
+msgid "11 - Insurance expenses"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields.selection,name:l10n_do_dgii_formats.selection__account_move__l10n_do_dgii_service_detail__11
+#: model:ir.model.fields.selection,name:l10n_do_dgii_formats.selection__res_partner__l10n_do_dgii_service_detail__11
+msgid "11 - Salaries and wages"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields.selection,name:l10n_do_dgii_formats.selection__account_move__l10n_do_dgii_service_detail__12
+#: model:ir.model.fields.selection,name:l10n_do_dgii_formats.selection__res_partner__l10n_do_dgii_service_detail__12
+msgid "12 - Other personnel expenses"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields.selection,name:l10n_do_dgii_formats.selection__account_move__l10n_do_dgii_service_type__2
+#: model:ir.model.fields.selection,name:l10n_do_dgii_formats.selection__res_partner__l10n_do_dgii_service_type__2
+msgid "2 - Work, supplies and services"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields.selection,name:l10n_do_dgii_formats.selection__account_move__l10n_do_dgii_service_detail__21
+#: model:ir.model.fields.selection,name:l10n_do_dgii_formats.selection__res_partner__l10n_do_dgii_service_detail__21
+msgid "21 - Professional fees (companies)"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields.selection,name:l10n_do_dgii_formats.selection__account_move__l10n_do_dgii_service_detail__22
+#: model:ir.model.fields.selection,name:l10n_do_dgii_formats.selection__res_partner__l10n_do_dgii_service_detail__22
+msgid "22 - Professional fees (individuals)"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields.selection,name:l10n_do_dgii_formats.selection__account_move__l10n_do_dgii_service_detail__23
+#: model:ir.model.fields.selection,name:l10n_do_dgii_formats.selection__res_partner__l10n_do_dgii_service_detail__23
+msgid "23 - Security, courier, transport and other services (individuals)"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields.selection,name:l10n_do_dgii_formats.selection__account_move__l10n_do_dgii_service_detail__24
+#: model:ir.model.fields.selection,name:l10n_do_dgii_formats.selection__res_partner__l10n_do_dgii_service_detail__24
+msgid "24 - Security, courier, transport and other services (companies)"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields.selection,name:l10n_do_dgii_formats.selection__account_move__l10n_do_dgii_service_type__3
+#: model:ir.model.fields.selection,name:l10n_do_dgii_formats.selection__res_partner__l10n_do_dgii_service_type__3
+msgid "3 - Leases"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields.selection,name:l10n_do_dgii_formats.selection__account_move__l10n_do_dgii_service_detail__31
+#: model:ir.model.fields.selection,name:l10n_do_dgii_formats.selection__res_partner__l10n_do_dgii_service_detail__31
+msgid "31 - Real estate leases (individuals)"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields.selection,name:l10n_do_dgii_formats.selection__account_move__l10n_do_dgii_service_detail__32
+#: model:ir.model.fields.selection,name:l10n_do_dgii_formats.selection__res_partner__l10n_do_dgii_service_detail__32
+msgid "32 - Real estate leases (companies)"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields.selection,name:l10n_do_dgii_formats.selection__account_move__l10n_do_dgii_service_detail__33
+#: model:ir.model.fields.selection,name:l10n_do_dgii_formats.selection__res_partner__l10n_do_dgii_service_detail__33
+msgid "33 - Other leases"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields.selection,name:l10n_do_dgii_formats.selection__account_move__l10n_do_dgii_service_type__4
+#: model:ir.model.fields.selection,name:l10n_do_dgii_formats.selection__res_partner__l10n_do_dgii_service_type__4
+msgid "4 - Fixed-asset expenses"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields.selection,name:l10n_do_dgii_formats.selection__account_move__l10n_do_dgii_service_detail__41
+#: model:ir.model.fields.selection,name:l10n_do_dgii_formats.selection__res_partner__l10n_do_dgii_service_detail__41
+msgid "41 - Repair"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields.selection,name:l10n_do_dgii_formats.selection__account_move__l10n_do_dgii_service_detail__42
+#: model:ir.model.fields.selection,name:l10n_do_dgii_formats.selection__res_partner__l10n_do_dgii_service_detail__42
+msgid "42 - Maintenance"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields.selection,name:l10n_do_dgii_formats.selection__account_move__l10n_do_dgii_service_type__5
+#: model:ir.model.fields.selection,name:l10n_do_dgii_formats.selection__res_partner__l10n_do_dgii_service_type__5
+msgid "5 - Representation expenses"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields.selection,name:l10n_do_dgii_formats.selection__account_move__l10n_do_dgii_service_detail__51
+#: model:ir.model.fields.selection,name:l10n_do_dgii_formats.selection__res_partner__l10n_do_dgii_service_detail__51
+msgid "51 - Public relations"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields.selection,name:l10n_do_dgii_formats.selection__account_move__l10n_do_dgii_service_detail__52
+#: model:ir.model.fields.selection,name:l10n_do_dgii_formats.selection__res_partner__l10n_do_dgii_service_detail__52
+msgid "52 - Advertising"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields.selection,name:l10n_do_dgii_formats.selection__account_move__l10n_do_dgii_service_detail__53
+#: model:ir.model.fields.selection,name:l10n_do_dgii_formats.selection__res_partner__l10n_do_dgii_service_detail__53
+msgid "53 - Promotions"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields.selection,name:l10n_do_dgii_formats.selection__account_move__l10n_do_dgii_service_detail__54
+#: model:ir.model.fields.selection,name:l10n_do_dgii_formats.selection__res_partner__l10n_do_dgii_service_detail__54
+msgid "54 - Other representation expenses"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields.selection,name:l10n_do_dgii_formats.selection__account_move__l10n_do_dgii_service_type__6
+#: model:ir.model.fields.selection,name:l10n_do_dgii_formats.selection__res_partner__l10n_do_dgii_service_type__6
+msgid "6 - Financial expenses"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields.selection,name:l10n_do_dgii_formats.selection__l10n_do_dgii_report__format__606
+msgid "606 - Purchases"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model_terms:ir.ui.view,arch_db:l10n_do_dgii_formats.view_move_form_inherit_l10n_do_dgii
+msgid "606 and 609"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields.selection,name:l10n_do_dgii_formats.selection__l10n_do_dgii_report__format__607
+msgid "607 - Sales"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields.selection,name:l10n_do_dgii_formats.selection__l10n_do_dgii_report__format__608
+msgid "608 - Voided fiscal numbers"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields.selection,name:l10n_do_dgii_formats.selection__l10n_do_dgii_report__format__609
+msgid "609 - Payments abroad"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields.selection,name:l10n_do_dgii_formats.selection__account_move__l10n_do_dgii_service_detail__61
+#: model:ir.model.fields.selection,name:l10n_do_dgii_formats.selection__res_partner__l10n_do_dgii_service_detail__61
+msgid "61 - Loans from banks"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields.selection,name:l10n_do_dgii_formats.selection__account_move__l10n_do_dgii_service_detail__62
+#: model:ir.model.fields.selection,name:l10n_do_dgii_formats.selection__res_partner__l10n_do_dgii_service_detail__62
+msgid "62 - Loans from finance companies"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields.selection,name:l10n_do_dgii_formats.selection__account_move__l10n_do_dgii_service_detail__63
+#: model:ir.model.fields.selection,name:l10n_do_dgii_formats.selection__res_partner__l10n_do_dgii_service_detail__63
+msgid "63 - Loans from individuals"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields.selection,name:l10n_do_dgii_formats.selection__account_move__l10n_do_dgii_service_detail__64
+#: model:ir.model.fields.selection,name:l10n_do_dgii_formats.selection__res_partner__l10n_do_dgii_service_detail__64
+msgid "64 - Loans from international bodies"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields.selection,name:l10n_do_dgii_formats.selection__account_move__l10n_do_dgii_service_detail__65
+#: model:ir.model.fields.selection,name:l10n_do_dgii_formats.selection__res_partner__l10n_do_dgii_service_detail__65
+msgid "65 - Other financial expenses"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields.selection,name:l10n_do_dgii_formats.selection__account_move__l10n_do_dgii_service_type__7
+#: model:ir.model.fields.selection,name:l10n_do_dgii_formats.selection__res_partner__l10n_do_dgii_service_type__7
+msgid "7 - Insurance expenses"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields.selection,name:l10n_do_dgii_formats.selection__account_move__l10n_do_dgii_service_detail__71
+#: model:ir.model.fields.selection,name:l10n_do_dgii_formats.selection__res_partner__l10n_do_dgii_service_detail__71
+msgid "71 - Insurance"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields.selection,name:l10n_do_dgii_formats.selection__account_move__l10n_do_dgii_service_type__8
+#: model:ir.model.fields.selection,name:l10n_do_dgii_formats.selection__res_partner__l10n_do_dgii_service_type__8
+msgid "8 - Royalties and other intangibles"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields.selection,name:l10n_do_dgii_formats.selection__account_move__l10n_do_dgii_service_detail__81
+#: model:ir.model.fields.selection,name:l10n_do_dgii_formats.selection__res_partner__l10n_do_dgii_service_detail__81
+msgid "81 - Assignment or use of trademarks"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields.selection,name:l10n_do_dgii_formats.selection__account_move__l10n_do_dgii_service_detail__82
+#: model:ir.model.fields.selection,name:l10n_do_dgii_formats.selection__res_partner__l10n_do_dgii_service_detail__82
+msgid "82 - Know-how transfer"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields.selection,name:l10n_do_dgii_formats.selection__account_move__l10n_do_dgii_service_detail__83
+#: model:ir.model.fields.selection,name:l10n_do_dgii_formats.selection__res_partner__l10n_do_dgii_service_detail__83
+msgid "83 - Assignment or use of patents"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields.selection,name:l10n_do_dgii_formats.selection__account_move__l10n_do_dgii_service_detail__84
+#: model:ir.model.fields.selection,name:l10n_do_dgii_formats.selection__res_partner__l10n_do_dgii_service_detail__84
+msgid "84 - Other royalties"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#. odoo-python
+#: code:addons/l10n_do_dgii_formats/models/l10n_do_dgii_report.py:0
+msgid ""
+"A %(format)s report for %(period)s that is not yet sent already exists."
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#. odoo-python
+#: code:addons/l10n_do_dgii_formats/models/l10n_do_dgii_report.py:0
+msgid "A report with errors cannot be marked as sent."
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#. odoo-python
+#: code:addons/l10n_do_dgii_formats/models/l10n_do_dgii_report.py:0
+#: code:addons/l10n_do_dgii_formats/models/l10n_do_dgii_report_line.py:0
+msgid "A sent DGII report cannot be changed."
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#. odoo-python
+#: code:addons/l10n_do_dgii_formats/models/l10n_do_dgii_report.py:0
+msgid "A sent DGII report cannot be deleted."
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#. odoo-python
+#: code:addons/l10n_do_dgii_formats/models/l10n_do_dgii_report.py:0
+msgid "A sent DGII report cannot be generated again."
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model_terms:ir.ui.view,arch_db:l10n_do_dgii_formats.report_view_form
+msgid "AAAAMM"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model,name:l10n_do_dgii_formats.model_account_account
+msgid "Account"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model,name:l10n_do_dgii_formats.model_account_chart_template
+msgid "Account Chart Template"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_l10n_do_dgii_report__message_needaction
+msgid "Action Needed"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields.selection,name:l10n_do_dgii_formats.selection__l10n_do_dgii_report_difference__change__added
+msgid "Added"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_l10n_do_dgii_report__consumer_all_count
+#: model_terms:ir.ui.view,arch_db:l10n_do_dgii_formats.report_view_form
+msgid "All consumer invoices"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_l10n_do_dgii_report__finding_ids
+msgid "All findings"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_l10n_do_dgii_report__message_attachment_count
+msgid "Attachment Count"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_l10n_do_dgii_report_line__pay_barter
+#: model:ir.model.fields,help:l10n_do_dgii_formats.field_l10n_do_dgii_report_line__f607_22
+#: model:ir.model.fields.selection,name:l10n_do_dgii_formats.selection__account_journal__l10n_do_dgii_payment_method__barter
+msgid "Barter"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model_terms:ir.ui.view,arch_db:l10n_do_dgii_formats.report_view_form
+msgid "Below the threshold"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model_terms:ir.ui.view,arch_db:l10n_do_dgii_formats.report_line_list_607
+msgid "Bonos o Certificados de Regalo"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_l10n_do_dgii_report_line__f607_21
+msgid "Bonos o Certificados de Regalo (607)"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_l10n_do_dgii_report_line__pay_card
+#: model:ir.model.fields.selection,name:l10n_do_dgii_formats.selection__account_journal__l10n_do_dgii_payment_method__card
+msgid "Card"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields.selection,name:l10n_do_dgii_formats.selection__account_tax__l10n_do_dgii_itbis_treatment__cost
+msgid "Carried to cost"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_l10n_do_dgii_report_line__pay_cash
+#: model:ir.model.fields.selection,name:l10n_do_dgii_formats.selection__account_journal__l10n_do_dgii_payment_method__cash
+msgid "Cash"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_l10n_do_dgii_report_difference__change
+msgid "Change"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields.selection,name:l10n_do_dgii_formats.selection__l10n_do_dgii_report_difference__change__changed
+msgid "Changed"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_l10n_do_dgii_report_line__pay_bank
+#: model:ir.model.fields.selection,name:l10n_do_dgii_formats.selection__account_journal__l10n_do_dgii_payment_method__bank
+msgid "Cheque, transfer or deposit"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model_terms:ir.ui.view,arch_db:l10n_do_dgii_formats.report_line_list_607
+msgid "Cheque/Transferencia/Depósito"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_l10n_do_dgii_report_line__f607_18
+msgid "Cheque/Transferencia/Depósito (607)"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_l10n_do_dgii_report_total__name
+msgid "Column"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model,name:l10n_do_dgii_formats.model_res_company
+msgid "Companies"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_l10n_do_dgii_report__company_id
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_l10n_do_dgii_report_difference__company_id
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_l10n_do_dgii_report_ecf__company_id
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_l10n_do_dgii_report_finding__company_id
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_l10n_do_dgii_report_ledger__company_id
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_l10n_do_dgii_report_line__company_id
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_l10n_do_dgii_report_total__company_id
+#: model:ir.model.fields.selection,name:l10n_do_dgii_formats.selection__l10n_do_dgii_report_finding__record_ref__res_company
+msgid "Company"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_l10n_do_dgii_report__company_vat
+msgid "Company RNC"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#. odoo-python
+#: code:addons/l10n_do_dgii_formats/models/l10n_do_dgii_report.py:0
+msgid ""
+"Company, format, period and version cannot be changed; create a new report "
+"instead."
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model,name:l10n_do_dgii_formats.model_res_config_settings
+msgid "Config Settings"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model_terms:ir.ui.view,arch_db:l10n_do_dgii_formats.res_config_settings_view_form_l10n_do_dgii
+msgid "Consumer invoice threshold"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_res_company__l10n_do_dgii_consumer_threshold
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_res_config_settings__l10n_do_dgii_consumer_threshold
+msgid "Consumer invoice threshold (607)"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model_terms:ir.ui.view,arch_db:l10n_do_dgii_formats.res_config_settings_view_form_l10n_do_dgii
+msgid ""
+"Consumer invoices (type 02) invoiced at or above this amount are written one"
+" by one in 607."
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields,help:l10n_do_dgii_formats.field_res_company__l10n_do_dgii_consumer_threshold
+#: model:ir.model.fields,help:l10n_do_dgii_formats.field_res_config_settings__l10n_do_dgii_consumer_threshold
+msgid ""
+"Consumer invoices (type 02) with an invoiced amount at least this high are "
+"written in 607; smaller ones go to the consumer summary."
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_l10n_do_dgii_report__consumer_below_count
+msgid "Consumer invoices below threshold"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model_terms:ir.ui.view,arch_db:l10n_do_dgii_formats.report_view_form
+msgid "Consumer summary"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model,name:l10n_do_dgii_formats.model_res_partner
+msgid "Contact"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model_terms:ir.actions.act_window,help:l10n_do_dgii_formats.action_report
+msgid "Create a DGII period report"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_l10n_do_dgii_report__create_uid
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_l10n_do_dgii_report_difference__create_uid
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_l10n_do_dgii_report_ecf__create_uid
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_l10n_do_dgii_report_finding__create_uid
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_l10n_do_dgii_report_ledger__create_uid
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_l10n_do_dgii_report_line__create_uid
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_l10n_do_dgii_report_total__create_uid
+msgid "Created by"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_l10n_do_dgii_report__create_date
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_l10n_do_dgii_report_difference__create_date
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_l10n_do_dgii_report_ecf__create_date
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_l10n_do_dgii_report_finding__create_date
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_l10n_do_dgii_report_ledger__create_date
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_l10n_do_dgii_report_line__create_date
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_l10n_do_dgii_report_total__create_date
+msgid "Created on"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_l10n_do_dgii_report__currency_id
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_l10n_do_dgii_report_ecf__currency_id
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_l10n_do_dgii_report_ledger__currency_id
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_l10n_do_dgii_report_line__currency_id
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_l10n_do_dgii_report_total__currency_id
+msgid "Currency"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields,help:l10n_do_dgii_formats.field_l10n_do_dgii_report_line__f607_01
+msgid "Customer's identification"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model_terms:ir.ui.view,arch_db:l10n_do_dgii_formats.view_move_form_inherit_l10n_do_dgii
+msgid "DGII"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_account_tax__l10n_do_dgii_category
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_l10n_do_dgii_report_ledger__category
+msgid "DGII category"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_account_account__l10n_do_dgii_expense_type
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_account_bank_statement_line__l10n_do_dgii_expense_type
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_account_move__l10n_do_dgii_expense_type
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_product_category__l10n_do_dgii_expense_type
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_product_product__l10n_do_dgii_expense_type
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_product_template__l10n_do_dgii_expense_type
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_res_partner__l10n_do_dgii_expense_type
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_res_users__l10n_do_dgii_expense_type
+msgid "DGII expense type"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_l10n_do_dgii_report_finding__field_label
+msgid "DGII field"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.actions.act_window,name:l10n_do_dgii_formats.action_report
+#: model:ir.ui.menu,name:l10n_do_dgii_formats.menu_report
+#: model_terms:ir.ui.view,arch_db:l10n_do_dgii_formats.view_partner_property_form_inherit_l10n_do_dgii
+msgid "DGII formats"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model_terms:ir.ui.view,arch_db:l10n_do_dgii_formats.res_config_settings_view_form_l10n_do_dgii
+msgid "DGII formats 606 to 609"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_account_bank_statement_line__l10n_do_dgii_payment_method_override
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_account_journal__l10n_do_dgii_payment_method
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_account_move__l10n_do_dgii_payment_method_override
+msgid "DGII payment method"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model,name:l10n_do_dgii_formats.model_l10n_do_dgii_report
+msgid "DGII period report"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model,name:l10n_do_dgii_formats.model_l10n_do_dgii_report_total
+msgid "DGII report column total"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model,name:l10n_do_dgii_formats.model_l10n_do_dgii_report_difference
+msgid "DGII report difference with the previous version"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model,name:l10n_do_dgii_formats.model_l10n_do_dgii_report_ecf
+msgid "DGII report e-CF sales summary"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model,name:l10n_do_dgii_formats.model_l10n_do_dgii_report_finding
+msgid "DGII report finding"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model,name:l10n_do_dgii_formats.model_l10n_do_dgii_report_ledger
+msgid "DGII report ledger comparison"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model,name:l10n_do_dgii_formats.model_l10n_do_dgii_report_line
+msgid "DGII report row"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#. odoo-python
+#: code:addons/l10n_do_dgii_formats/models/l10n_do_dgii_report.py:0
+msgid "DGII reports cannot be created for %(company)s: %(missing)s."
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields,help:l10n_do_dgii_formats.field_account_tax__l10n_do_dgii_isr_type
+msgid "DGII's code for this ISR withholding in the 606 format."
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields,help:l10n_do_dgii_formats.field_res_partner__l10n_do_dgii_electronic_since
+#: model:ir.model.fields,help:l10n_do_dgii_formats.field_res_users__l10n_do_dgii_electronic_since
+msgid ""
+"Day from which this supplier issues electronic fiscal documents (e-CF). "
+"Bills with a series B fiscal number from this day on get a warning in 606."
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields.selection,name:l10n_do_dgii_formats.selection__account_tax__l10n_do_dgii_itbis_treatment__deductible
+msgid "Deductible"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields,help:l10n_do_dgii_formats.field_account_account__l10n_do_dgii_expense_type
+msgid "Default 606 expense type of bill lines on this account."
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields,help:l10n_do_dgii_formats.field_product_category__l10n_do_dgii_expense_type
+msgid ""
+"Default 606 expense type of bill lines with products of this category or of "
+"its subcategories."
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields,help:l10n_do_dgii_formats.field_product_product__l10n_do_dgii_expense_type
+#: model:ir.model.fields,help:l10n_do_dgii_formats.field_product_template__l10n_do_dgii_expense_type
+msgid "Default 606 expense type of bill lines with this product."
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields,help:l10n_do_dgii_formats.field_res_partner__l10n_do_dgii_expense_type
+#: model:ir.model.fields,help:l10n_do_dgii_formats.field_res_users__l10n_do_dgii_expense_type
+msgid "Default 606 expense type of this supplier's bills."
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields,help:l10n_do_dgii_formats.field_res_partner__l10n_do_dgii_service_detail
+#: model:ir.model.fields,help:l10n_do_dgii_formats.field_res_users__l10n_do_dgii_service_detail
+msgid "Default detail of the service bought from this supplier abroad."
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields,help:l10n_do_dgii_formats.field_res_partner__l10n_do_dgii_service_type
+#: model:ir.model.fields,help:l10n_do_dgii_formats.field_res_users__l10n_do_dgii_service_type
+msgid "Default type of service bought from this supplier abroad."
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields,help:l10n_do_dgii_formats.field_l10n_do_dgii_report_line__f609_04
+msgid "Destination country (ISO 3166-1 numeric)"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model_terms:ir.ui.view,arch_db:l10n_do_dgii_formats.report_line_list_609
+msgid "Detalle del Servicio Adquirido"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_l10n_do_dgii_report_line__f609_06
+msgid "Detalle del Servicio Adquirido (609)"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_l10n_do_dgii_report_ledger__difference
+msgid "Difference"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_l10n_do_dgii_report__difference_ids
+#: model_terms:ir.ui.view,arch_db:l10n_do_dgii_formats.report_view_form
+msgid "Differences"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_account_account__display_name
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_account_chart_template__display_name
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_account_journal__display_name
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_account_move__display_name
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_account_move_line__display_name
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_account_tax__display_name
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_l10n_do_dgii_report__display_name
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_l10n_do_dgii_report_difference__display_name
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_l10n_do_dgii_report_ecf__display_name
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_l10n_do_dgii_report_finding__display_name
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_l10n_do_dgii_report_ledger__display_name
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_l10n_do_dgii_report_line__display_name
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_l10n_do_dgii_report_total__display_name
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_product_category__display_name
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_product_template__display_name
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_res_company__display_name
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_res_config_settings__display_name
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_res_partner__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_l10n_do_dgii_report_difference__move_id
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_l10n_do_dgii_report_line__move_id
+msgid "Document"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields,help:l10n_do_dgii_formats.field_l10n_do_dgii_report_line__f606_06
+#: model:ir.model.fields,help:l10n_do_dgii_formats.field_l10n_do_dgii_report_line__f607_06
+#: model:ir.model.fields,help:l10n_do_dgii_formats.field_l10n_do_dgii_report_line__f609_09
+msgid "Document date"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields,help:l10n_do_dgii_formats.field_l10n_do_dgii_report_line__f609_08
+msgid "Document number"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_l10n_do_dgii_report_ecf__document_count
+#: model_terms:ir.ui.view,arch_db:l10n_do_dgii_formats.report_view_form
+msgid "Documents"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_l10n_do_dgii_report_ledger__move_ids
+msgid "Documents without a row"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model_terms:ir.ui.view,arch_db:l10n_do_dgii_formats.report_view_form
+msgid "Download file"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields.selection,name:l10n_do_dgii_formats.selection__l10n_do_dgii_report__state__draft
+msgid "Draft"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model_terms:ir.ui.view,arch_db:l10n_do_dgii_formats.report_line_list_607
+msgid "Efectivo"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_l10n_do_dgii_report_line__f607_17
+msgid "Efectivo (607)"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_res_partner__l10n_do_dgii_electronic_since
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_res_users__l10n_do_dgii_electronic_since
+msgid "Electronic issuer since"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields.selection,name:l10n_do_dgii_formats.selection__l10n_do_dgii_report_finding__severity__error
+#: model:ir.model.fields.selection,name:l10n_do_dgii_formats.selection__l10n_do_dgii_report_line__severity__error
+msgid "Error"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_l10n_do_dgii_report__error_count
+#: model_terms:ir.ui.view,arch_db:l10n_do_dgii_formats.report_line_view_search
+msgid "Errors"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields,help:l10n_do_dgii_formats.field_l10n_do_dgii_report_line__f606_03
+msgid "Expense type"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model_terms:ir.ui.view,arch_db:l10n_do_dgii_formats.report_line_list_606
+#: model_terms:ir.ui.view,arch_db:l10n_do_dgii_formats.report_line_list_607
+#: model_terms:ir.ui.view,arch_db:l10n_do_dgii_formats.report_line_list_608
+msgid "Fecha Comprobante"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_l10n_do_dgii_report_line__f606_06
+msgid "Fecha Comprobante (606)"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_l10n_do_dgii_report_line__f607_06
+msgid "Fecha Comprobante (607)"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_l10n_do_dgii_report_line__f608_02
+msgid "Fecha Comprobante (608)"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model_terms:ir.ui.view,arch_db:l10n_do_dgii_formats.report_line_list_609
+msgid "Fecha Documento"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_l10n_do_dgii_report_line__f609_09
+msgid "Fecha Documento (609)"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model_terms:ir.ui.view,arch_db:l10n_do_dgii_formats.report_line_list_606
+msgid "Fecha Pago"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_l10n_do_dgii_report_line__f606_07
+msgid "Fecha Pago (606)"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model_terms:ir.ui.view,arch_db:l10n_do_dgii_formats.report_line_list_609
+msgid "Fecha Retención ISR"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_l10n_do_dgii_report_line__f609_11
+msgid "Fecha Retención ISR (609)"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model_terms:ir.ui.view,arch_db:l10n_do_dgii_formats.report_line_list_607
+msgid "Fecha de Retención"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_l10n_do_dgii_report_line__f607_07
+msgid "Fecha de Retención (607)"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_l10n_do_dgii_report_finding__field_name
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_l10n_do_dgii_report_total__field_name
+msgid "Field"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields,help:l10n_do_dgii_formats.field_account_tax__l10n_do_dgii_category
+msgid "Field of DGII's 606 and 607 formats that receives this tax's amounts."
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_l10n_do_dgii_report__attachment_id
+msgid "File"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_l10n_do_dgii_report__file_name
+msgid "File Name"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_l10n_do_dgii_report_line__finding_ids
+msgid "Findings"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields.selection,name:l10n_do_dgii_formats.selection__l10n_do_dgii_report_line__kind__first
+msgid "First report"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields,help:l10n_do_dgii_formats.field_l10n_do_dgii_report_line__f606_04
+#: model:ir.model.fields,help:l10n_do_dgii_formats.field_l10n_do_dgii_report_line__f607_03
+msgid "Fiscal number"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_account_bank_statement_line__l10n_do_dgii_fiscal_number
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_account_move__l10n_do_dgii_fiscal_number
+msgid "Fiscal number (NCF)"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_l10n_do_dgii_report__message_follower_ids
+msgid "Followers"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_l10n_do_dgii_report__message_partner_ids
+msgid "Followers (Partners)"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields,help:l10n_do_dgii_formats.field_account_bank_statement_line__l10n_do_dgii_modified_fiscal_number
+#: model:ir.model.fields,help:l10n_do_dgii_formats.field_account_move__l10n_do_dgii_modified_fiscal_number
+msgid "For credit and debit notes: the NCF of the document the note modifies."
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model_terms:ir.ui.view,arch_db:l10n_do_dgii_formats.report_line_list_606
+msgid "Forma de Pago"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_l10n_do_dgii_report_line__f606_23
+msgid "Forma de Pago (606)"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_l10n_do_dgii_report__format
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_l10n_do_dgii_report_line__format
+msgid "Format"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model_terms:ir.ui.view,arch_db:l10n_do_dgii_formats.report_view_form
+msgid "Generate"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#. odoo-python
+#: code:addons/l10n_do_dgii_formats/models/l10n_do_dgii_report.py:0
+msgid "Generate the report before marking it as sent."
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields.selection,name:l10n_do_dgii_formats.selection__l10n_do_dgii_report__state__generated
+msgid "Generated"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_l10n_do_dgii_report__generated_at
+msgid "Generated At"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_l10n_do_dgii_report__file_data
+msgid "Generated file"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_l10n_do_dgii_report_line__pay_gift
+#: model:ir.model.fields,help:l10n_do_dgii_formats.field_l10n_do_dgii_report_line__f607_21
+msgid "Gift certificates"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_l10n_do_dgii_report__has_message
+msgid "Has Message"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields,help:l10n_do_dgii_formats.field_account_journal__l10n_do_dgii_payment_method
+msgid "How payments through this journal are reported in DGII's 606 and 607."
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields,help:l10n_do_dgii_formats.field_account_tax__l10n_do_dgii_itbis_treatment
+msgid "How the company takes this ITBIS in the 606 format."
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_account_account__id
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_account_chart_template__id
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_account_journal__id
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_account_move__id
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_account_move_line__id
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_account_tax__id
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_l10n_do_dgii_report__id
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_l10n_do_dgii_report_difference__id
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_l10n_do_dgii_report_ecf__id
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_l10n_do_dgii_report_finding__id
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_l10n_do_dgii_report_ledger__id
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_l10n_do_dgii_report_line__id
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_l10n_do_dgii_report_total__id
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_product_category__id
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_product_template__id
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_res_company__id
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_res_config_settings__id
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_res_partner__id
+msgid "ID"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model_terms:ir.ui.view,arch_db:l10n_do_dgii_formats.report_line_list_607
+msgid "ISR Percibido"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_l10n_do_dgii_report_line__f607_13
+msgid "ISR Percibido (607)"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model_terms:ir.ui.view,arch_db:l10n_do_dgii_formats.report_line_list_606
+msgid "ISR Percibido en compras"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_l10n_do_dgii_report_line__f606_19
+msgid "ISR Percibido en compras (606)"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model_terms:ir.ui.view,arch_db:l10n_do_dgii_formats.report_line_list_609
+msgid "ISR Retenido"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_l10n_do_dgii_report_line__f609_13
+msgid "ISR Retenido (609)"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields,help:l10n_do_dgii_formats.field_l10n_do_dgii_report_line__f606_19
+#: model:ir.model.fields,help:l10n_do_dgii_formats.field_l10n_do_dgii_report_line__f607_13
+msgid "ISR perceived (always empty)"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_l10n_do_dgii_report_line__amount_isr_withheld
+#: model:ir.model.fields,help:l10n_do_dgii_formats.field_l10n_do_dgii_report_line__f606_18
+#: model:ir.model.fields,help:l10n_do_dgii_formats.field_l10n_do_dgii_report_line__f609_13
+#: model:ir.model.fields.selection,name:l10n_do_dgii_formats.selection__account_tax__l10n_do_dgii_category__isr_withholding
+#: model:ir.model.fields.selection,name:l10n_do_dgii_formats.selection__l10n_do_dgii_report_ledger__category__isr_withholding
+msgid "ISR withheld"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields,help:l10n_do_dgii_formats.field_l10n_do_dgii_report_line__f607_12
+msgid "ISR withheld by the customer"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields,help:l10n_do_dgii_formats.field_l10n_do_dgii_report_line__f609_11
+msgid "ISR withholding date"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_account_tax__l10n_do_dgii_isr_type
+#: model:ir.model.fields,help:l10n_do_dgii_formats.field_l10n_do_dgii_report_line__f606_17
+msgid "ISR withholding type"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#. odoo-python
+#: code:addons/l10n_do_dgii_formats/models/report_builder.py:0
+msgid "ISR withholding type missing or ambiguous (taxes: %s)"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_l10n_do_dgii_report_ecf__amount_itbis
+#: model:ir.model.fields.selection,name:l10n_do_dgii_formats.selection__account_tax__l10n_do_dgii_category__itbis
+#: model:ir.model.fields.selection,name:l10n_do_dgii_formats.selection__l10n_do_dgii_report_ledger__category__itbis
+#: model_terms:ir.ui.view,arch_db:l10n_do_dgii_formats.report_view_form
+msgid "ITBIS"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_l10n_do_dgii_report__consumer_all_itbis
+msgid "ITBIS (all consumer)"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_l10n_do_dgii_report__consumer_below_itbis
+msgid "ITBIS (below threshold)"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model_terms:ir.ui.view,arch_db:l10n_do_dgii_formats.report_line_list_606
+#: model_terms:ir.ui.view,arch_db:l10n_do_dgii_formats.report_line_list_607
+msgid "ITBIS Facturado"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_l10n_do_dgii_report_line__f606_11
+msgid "ITBIS Facturado (606)"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_l10n_do_dgii_report_line__f607_09
+msgid "ITBIS Facturado (607)"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model_terms:ir.ui.view,arch_db:l10n_do_dgii_formats.report_line_list_607
+msgid "ITBIS Percibido"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_l10n_do_dgii_report_line__f607_11
+msgid "ITBIS Percibido (607)"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model_terms:ir.ui.view,arch_db:l10n_do_dgii_formats.report_line_list_606
+msgid "ITBIS Retenido"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_l10n_do_dgii_report_line__f606_12
+msgid "ITBIS Retenido (606)"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model_terms:ir.ui.view,arch_db:l10n_do_dgii_formats.report_line_list_607
+msgid "ITBIS Retenido por Terceros"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_l10n_do_dgii_report_line__f607_10
+msgid "ITBIS Retenido por Terceros (607)"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_l10n_do_dgii_report_line__amount_itbis_cost
+#: model:ir.model.fields,help:l10n_do_dgii_formats.field_l10n_do_dgii_report_line__f606_14
+msgid "ITBIS carried to cost"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#. odoo-python
+#: code:addons/l10n_do_dgii_formats/models/report_builder.py:0
+msgid ""
+"ITBIS carried to cost or subject to proportionality is greater than ITBIS "
+"invoiced"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_l10n_do_dgii_report_line__amount_itbis
+#: model:ir.model.fields,help:l10n_do_dgii_formats.field_l10n_do_dgii_report_line__f606_11
+#: model:ir.model.fields,help:l10n_do_dgii_formats.field_l10n_do_dgii_report_line__f607_09
+msgid "ITBIS invoiced"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model_terms:ir.ui.view,arch_db:l10n_do_dgii_formats.report_line_list_606
+msgid "ITBIS llevado al Costo"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_l10n_do_dgii_report_line__f606_14
+msgid "ITBIS llevado al Costo (606)"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields,help:l10n_do_dgii_formats.field_l10n_do_dgii_report_line__f606_16
+#: model:ir.model.fields,help:l10n_do_dgii_formats.field_l10n_do_dgii_report_line__f607_11
+msgid "ITBIS perceived (always empty)"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model_terms:ir.ui.view,arch_db:l10n_do_dgii_formats.report_line_list_606
+msgid "ITBIS percibido en compras"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_l10n_do_dgii_report_line__f606_16
+msgid "ITBIS percibido en compras (606)"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model_terms:ir.ui.view,arch_db:l10n_do_dgii_formats.report_line_list_606
+msgid "ITBIS por Adelantar"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_l10n_do_dgii_report_line__f606_15
+msgid "ITBIS por Adelantar (606)"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_l10n_do_dgii_report_line__amount_itbis_proportional
+#: model:ir.model.fields,help:l10n_do_dgii_formats.field_l10n_do_dgii_report_line__f606_13
+msgid "ITBIS subject to proportionality"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model_terms:ir.ui.view,arch_db:l10n_do_dgii_formats.report_line_list_606
+msgid "ITBIS sujeto a Proporcionalidad (Art. 349)"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_l10n_do_dgii_report_line__f606_13
+msgid "ITBIS sujeto a Proporcionalidad (Art. 349) (606)"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_l10n_do_dgii_report_line__amount_itbis_advance
+#: model:ir.model.fields,help:l10n_do_dgii_formats.field_l10n_do_dgii_report_line__f606_15
+msgid "ITBIS to credit"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_account_tax__l10n_do_dgii_itbis_treatment
+msgid "ITBIS treatment"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_l10n_do_dgii_report_line__amount_itbis_withheld
+#: model:ir.model.fields,help:l10n_do_dgii_formats.field_l10n_do_dgii_report_line__f606_12
+#: model:ir.model.fields.selection,name:l10n_do_dgii_formats.selection__account_tax__l10n_do_dgii_category__itbis_withholding
+#: model:ir.model.fields.selection,name:l10n_do_dgii_formats.selection__l10n_do_dgii_report_ledger__category__itbis_withholding
+msgid "ITBIS withheld"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields,help:l10n_do_dgii_formats.field_l10n_do_dgii_report_line__f607_10
+msgid "ITBIS withheld by the customer"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model_terms:ir.ui.view,arch_db:l10n_do_dgii_formats.report_line_list_609
+msgid "Id Tributaria"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_l10n_do_dgii_report_line__f609_03
+msgid "Id Tributaria (609)"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_l10n_do_dgii_report_line__identification
+msgid "Identification"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields,help:l10n_do_dgii_formats.field_l10n_do_dgii_report_line__f606_02
+msgid "Identification type: 1 RNC, 2 cédula"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields,help:l10n_do_dgii_formats.field_l10n_do_dgii_report_line__f607_02
+msgid "Identification type: 1 RNC, 2 cédula, 3 foreign"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields,help:l10n_do_dgii_formats.field_l10n_do_dgii_report__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields,help:l10n_do_dgii_formats.field_l10n_do_dgii_report__message_has_error
+#: model:ir.model.fields,help:l10n_do_dgii_formats.field_l10n_do_dgii_report__message_has_sms_error
+msgid "If checked, some messages have a delivery error."
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model_terms:ir.ui.view,arch_db:l10n_do_dgii_formats.report_line_list_606
+#: model_terms:ir.ui.view,arch_db:l10n_do_dgii_formats.report_line_list_607
+msgid "Impuesto Selectivo al Consumo"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_l10n_do_dgii_report_line__f606_20
+msgid "Impuesto Selectivo al Consumo (606)"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_l10n_do_dgii_report_line__f607_14
+msgid "Impuesto Selectivo al Consumo (607)"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_l10n_do_dgii_report_ledger__reported_amount
+msgid "In first-report rows"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_l10n_do_dgii_report_ledger__ledger_amount
+msgid "In the ledger"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields,help:l10n_do_dgii_formats.field_l10n_do_dgii_report_line__f607_05
+msgid "Income type"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_l10n_do_dgii_report__consumer_all_invoiced
+msgid "Invoiced (all consumer)"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_l10n_do_dgii_report__consumer_below_invoiced
+msgid "Invoiced (below threshold)"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_l10n_do_dgii_report_ecf__amount_invoiced
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_l10n_do_dgii_report_line__amount_invoiced
+#: model:ir.model.fields,help:l10n_do_dgii_formats.field_l10n_do_dgii_report_line__f607_08
+#: model:ir.model.fields,help:l10n_do_dgii_formats.field_l10n_do_dgii_report_line__f609_10
+#: model_terms:ir.ui.view,arch_db:l10n_do_dgii_formats.report_view_form
+msgid "Invoiced amount"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields,help:l10n_do_dgii_formats.field_l10n_do_dgii_report_line__f606_09
+msgid "Invoiced amount, goods"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields,help:l10n_do_dgii_formats.field_l10n_do_dgii_report_line__f606_08
+msgid "Invoiced amount, services"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_l10n_do_dgii_report_line__amount_goods
+msgid "Invoiced in goods"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_l10n_do_dgii_report_line__amount_services
+msgid "Invoiced in services"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_l10n_do_dgii_report__message_is_follower
+msgid "Is Follower"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model,name:l10n_do_dgii_formats.model_account_journal
+msgid "Journal"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model,name:l10n_do_dgii_formats.model_account_move
+msgid "Journal Entry"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model,name:l10n_do_dgii_formats.model_account_move_line
+msgid "Journal Item"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields.selection,name:l10n_do_dgii_formats.selection__l10n_do_dgii_report_finding__record_ref__account_move
+msgid "Journal entry"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_l10n_do_dgii_report__write_uid
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_l10n_do_dgii_report_difference__write_uid
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_l10n_do_dgii_report_ecf__write_uid
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_l10n_do_dgii_report_finding__write_uid
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_l10n_do_dgii_report_ledger__write_uid
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_l10n_do_dgii_report_line__write_uid
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_l10n_do_dgii_report_total__write_uid
+msgid "Last Updated by"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_l10n_do_dgii_report__write_date
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_l10n_do_dgii_report_difference__write_date
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_l10n_do_dgii_report_ecf__write_date
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_l10n_do_dgii_report_finding__write_date
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_l10n_do_dgii_report_ledger__write_date
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_l10n_do_dgii_report_line__write_date
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_l10n_do_dgii_report_total__write_date
+msgid "Last Updated on"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields,help:l10n_do_dgii_formats.field_account_bank_statement_line__l10n_do_dgii_payment_method_override
+#: model:ir.model.fields,help:l10n_do_dgii_formats.field_account_move__l10n_do_dgii_payment_method_override
+msgid "Leave empty to compute the 606 payment method from the payments."
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_l10n_do_dgii_report__ledger_ids
+#: model_terms:ir.ui.view,arch_db:l10n_do_dgii_formats.report_view_form
+msgid "Ledger comparison"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_l10n_do_dgii_report_line__amount_tip
+#: model:ir.model.fields,help:l10n_do_dgii_formats.field_l10n_do_dgii_report_line__f606_22
+#: model:ir.model.fields,help:l10n_do_dgii_formats.field_l10n_do_dgii_report_line__f607_16
+#: model:ir.model.fields.selection,name:l10n_do_dgii_formats.selection__account_tax__l10n_do_dgii_category__legal_tip
+#: model:ir.model.fields.selection,name:l10n_do_dgii_formats.selection__l10n_do_dgii_report_ledger__category__legal_tip
+#: model_terms:ir.ui.view,arch_db:l10n_do_dgii_formats.report_view_form
+msgid "Legal tip"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_l10n_do_dgii_report__consumer_all_tip
+msgid "Legal tip (all consumer)"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_l10n_do_dgii_report__consumer_below_tip
+msgid "Legal tip (below threshold)"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_l10n_do_dgii_report_line__line_text
+msgid "Line in the file"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_l10n_do_dgii_report__manual_line_ids
+#: model_terms:ir.ui.view,arch_db:l10n_do_dgii_formats.report_view_form
+msgid "Manual entries"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields.selection,name:l10n_do_dgii_formats.selection__l10n_do_dgii_report_line__kind__manual
+msgid "Manual entry"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model_terms:ir.ui.view,arch_db:l10n_do_dgii_formats.report_view_form
+msgid "Mark as sent"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_l10n_do_dgii_report_finding__message
+msgid "Message"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_l10n_do_dgii_report__message_has_error
+msgid "Message Delivery error"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_l10n_do_dgii_report__message_ids
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_l10n_do_dgii_report_line__messages
+msgid "Messages"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_account_bank_statement_line__l10n_do_dgii_modified_fiscal_number
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_account_move__l10n_do_dgii_modified_fiscal_number
+#: model:ir.model.fields,help:l10n_do_dgii_formats.field_l10n_do_dgii_report_line__f606_05
+#: model:ir.model.fields,help:l10n_do_dgii_formats.field_l10n_do_dgii_report_line__f607_04
+msgid "Modified fiscal number"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model_terms:ir.ui.view,arch_db:l10n_do_dgii_formats.report_line_list_607
+#: model_terms:ir.ui.view,arch_db:l10n_do_dgii_formats.report_line_list_609
+msgid "Monto Facturado"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_l10n_do_dgii_report_line__f607_08
+msgid "Monto Facturado (607)"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_l10n_do_dgii_report_line__f609_10
+msgid "Monto Facturado (609)"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model_terms:ir.ui.view,arch_db:l10n_do_dgii_formats.report_line_list_606
+msgid "Monto Facturado en Bienes"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_l10n_do_dgii_report_line__f606_09
+msgid "Monto Facturado en Bienes (606)"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model_terms:ir.ui.view,arch_db:l10n_do_dgii_formats.report_line_list_606
+msgid "Monto Facturado en Servicios"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_l10n_do_dgii_report_line__f606_08
+msgid "Monto Facturado en Servicios (606)"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model_terms:ir.ui.view,arch_db:l10n_do_dgii_formats.report_line_list_606
+#: model_terms:ir.ui.view,arch_db:l10n_do_dgii_formats.report_line_list_607
+msgid "Monto Propina Legal"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_l10n_do_dgii_report_line__f606_22
+msgid "Monto Propina Legal (606)"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_l10n_do_dgii_report_line__f607_16
+msgid "Monto Propina Legal (607)"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model_terms:ir.ui.view,arch_db:l10n_do_dgii_formats.report_line_list_606
+msgid "Monto Retención Renta"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_l10n_do_dgii_report_line__f606_18
+msgid "Monto Retención Renta (606)"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_l10n_do_dgii_report_difference__ncf
+#: model_terms:ir.ui.view,arch_db:l10n_do_dgii_formats.report_line_list_606
+msgid "NCF"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_l10n_do_dgii_report_line__f606_04
+msgid "NCF (606)"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#. odoo-python
+#: code:addons/l10n_do_dgii_formats/models/report_builder.py:0
+msgid "NCF already reported in period %s"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model_terms:ir.ui.view,arch_db:l10n_do_dgii_formats.report_line_list_606
+msgid "NCF o Documento Modificado"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_l10n_do_dgii_report_line__f606_05
+msgid "NCF o Documento Modificado (606)"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#. odoo-python
+#: code:addons/l10n_do_dgii_formats/models/report_builder.py:0
+msgid "NCF repeated: %s appears more than once"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#. odoo-python
+#: code:addons/l10n_do_dgii_formats/models/report_builder.py:0
+msgid ""
+"NCF type %(type)s is a note type, but the document is not a credit or debit "
+"note"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#. odoo-python
+#: code:addons/l10n_do_dgii_formats/models/report_builder.py:0
+msgid "NCF type %(type)s not accepted by %(format)s"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#. odoo-python
+#: code:addons/l10n_do_dgii_formats/models/report_builder.py:0
+msgid "NCF type %s must carry the company's own RNC"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#. odoo-python
+#: code:addons/l10n_do_dgii_formats/models/report_builder.py:0
+msgid "NCF type 12 must carry the company's own RNC"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_l10n_do_dgii_report__name
+msgid "Name"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_l10n_do_dgii_report_difference__new_text
+msgid "New line"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model_terms:ir.ui.view,arch_db:l10n_do_dgii_formats.report_view_form
+msgid "New version"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_l10n_do_dgii_report__zero_filing
+msgid "No rows"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields.selection,name:l10n_do_dgii_formats.selection__l10n_do_dgii_report_line__severity__none
+msgid "None"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model_terms:ir.ui.view,arch_db:l10n_do_dgii_formats.report_view_search
+msgid "Not sent"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_l10n_do_dgii_report__message_needaction_counter
+msgid "Number of Actions"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_l10n_do_dgii_report__message_has_error_counter
+msgid "Number of errors"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields,help:l10n_do_dgii_formats.field_l10n_do_dgii_report__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields,help:l10n_do_dgii_formats.field_l10n_do_dgii_report__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_account_bank_statement_line__l10n_do_dgii_ecf_numbered
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_account_move__l10n_do_dgii_ecf_numbered
+msgid "Numbered as e-CF"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model_terms:ir.ui.view,arch_db:l10n_do_dgii_formats.report_line_list_607
+#: model_terms:ir.ui.view,arch_db:l10n_do_dgii_formats.report_line_list_608
+msgid "Número Comprobante Fiscal"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_l10n_do_dgii_report_line__f607_03
+msgid "Número Comprobante Fiscal (607)"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_l10n_do_dgii_report_line__f608_01
+msgid "Número Comprobante Fiscal (608)"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model_terms:ir.ui.view,arch_db:l10n_do_dgii_formats.report_line_list_607
+msgid "Número Comprobante Fiscal Modificado"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_l10n_do_dgii_report_line__f607_04
+msgid "Número Comprobante Fiscal Modificado (607)"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model_terms:ir.ui.view,arch_db:l10n_do_dgii_formats.report_line_list_609
+msgid "Número de Documento"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_l10n_do_dgii_report_line__f609_08
+msgid "Número de Documento (609)"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#. odoo-python
+#: code:addons/l10n_do_dgii_formats/models/l10n_do_dgii_report.py:0
+msgid "Only a sent report can get a new version."
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#. odoo-python
+#: code:addons/l10n_do_dgii_formats/models/res_partner.py:0
+msgid "Only accounting managers may change the DGII default settings."
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#. odoo-python
+#: code:addons/l10n_do_dgii_formats/models/l10n_do_dgii_report.py:0
+msgid "Only accounting managers may do this with DGII reports."
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#. odoo-python
+#: code:addons/l10n_do_dgii_formats/models/l10n_do_dgii_report_line.py:0
+msgid "Only manual entries of a 608 report can be edited."
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model_terms:ir.ui.view,arch_db:l10n_do_dgii_formats.report_line_view_form
+#: model_terms:ir.ui.view,arch_db:l10n_do_dgii_formats.report_view_form
+msgid "Open"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model_terms:ir.ui.view,arch_db:l10n_do_dgii_formats.report_line_list_606
+#: model_terms:ir.ui.view,arch_db:l10n_do_dgii_formats.report_line_list_607
+#: model_terms:ir.ui.view,arch_db:l10n_do_dgii_formats.report_line_list_608
+#: model_terms:ir.ui.view,arch_db:l10n_do_dgii_formats.report_line_list_609
+#: model_terms:ir.ui.view,arch_db:l10n_do_dgii_formats.report_line_view_form
+#: model_terms:ir.ui.view,arch_db:l10n_do_dgii_formats.report_view_form
+msgid "Open document"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields.selection,name:l10n_do_dgii_formats.selection__account_journal__l10n_do_dgii_payment_method__other
+msgid "Other"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_l10n_do_dgii_report_line__pay_other
+#: model:ir.model.fields,help:l10n_do_dgii_formats.field_l10n_do_dgii_report_line__f607_23
+msgid "Other forms of sale"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model_terms:ir.ui.view,arch_db:l10n_do_dgii_formats.report_view_form
+msgid "Other taxes"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_l10n_do_dgii_report__consumer_all_other
+msgid "Other taxes (all consumer)"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_l10n_do_dgii_report__consumer_below_other
+msgid "Other taxes (below threshold)"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_l10n_do_dgii_report_line__amount_other
+#: model:ir.model.fields,help:l10n_do_dgii_formats.field_l10n_do_dgii_report_line__f606_21
+#: model:ir.model.fields,help:l10n_do_dgii_formats.field_l10n_do_dgii_report_line__f607_15
+#: model:ir.model.fields.selection,name:l10n_do_dgii_formats.selection__account_tax__l10n_do_dgii_category__other
+#: model:ir.model.fields.selection,name:l10n_do_dgii_formats.selection__l10n_do_dgii_report_ledger__category__other
+msgid "Other taxes and fees"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model_terms:ir.ui.view,arch_db:l10n_do_dgii_formats.report_line_list_607
+msgid "Otras Formas de Ventas"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_l10n_do_dgii_report_line__f607_23
+msgid "Otras Formas de Ventas (607)"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model_terms:ir.ui.view,arch_db:l10n_do_dgii_formats.report_line_list_606
+#: model_terms:ir.ui.view,arch_db:l10n_do_dgii_formats.report_line_list_607
+msgid "Otros Impuestos/Tasas"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_l10n_do_dgii_report_line__f606_21
+msgid "Otros Impuestos/Tasas (606)"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_l10n_do_dgii_report_line__f607_15
+msgid "Otros Impuestos/Tasas (607)"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields,help:l10n_do_dgii_formats.field_l10n_do_dgii_report_line__f607_19
+msgid "Paid by card"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields,help:l10n_do_dgii_formats.field_l10n_do_dgii_report_line__f607_18
+msgid "Paid by cheque, transfer"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields,help:l10n_do_dgii_formats.field_l10n_do_dgii_report_line__f607_17
+msgid "Paid in cash"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model_terms:ir.ui.view,arch_db:l10n_do_dgii_formats.report_line_list_609
+msgid "Parte Relacionada"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_l10n_do_dgii_report_line__f609_07
+msgid "Parte Relacionada (609)"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields.selection,name:l10n_do_dgii_formats.selection__l10n_do_dgii_report_finding__record_ref__res_partner
+msgid "Partner"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields,help:l10n_do_dgii_formats.field_l10n_do_dgii_report_line__f606_07
+msgid "Payment date"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields,help:l10n_do_dgii_formats.field_l10n_do_dgii_report_line__f606_23
+msgid "Payment method"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model_terms:ir.ui.view,arch_db:l10n_do_dgii_formats.report_line_list_609
+msgid "País Destino"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_l10n_do_dgii_report_line__f609_04
+msgid "País Destino (609)"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_l10n_do_dgii_report__period
+msgid "Period"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model_terms:ir.ui.view,arch_db:l10n_do_dgii_formats.report_line_list_607
+msgid "Permuta"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_l10n_do_dgii_report_line__f607_22
+msgid "Permuta (607)"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model_terms:ir.actions.act_window,help:l10n_do_dgii_formats.action_report
+msgid ""
+"Pick a format (606, 607, 608 or 609) and a period, then generate it to\n"
+"                check every row before downloading the file for DGII."
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_l10n_do_dgii_report_line__amount_presumed
+#: model:ir.model.fields,help:l10n_do_dgii_formats.field_l10n_do_dgii_report_line__f609_12
+msgid "Presumed income"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_l10n_do_dgii_report_difference__previous_text
+msgid "Previous line"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_l10n_do_dgii_report__previous_version_id
+msgid "Previous version"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model_terms:ir.ui.view,arch_db:l10n_do_dgii_formats.report_view_form
+msgid "Problems"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model,name:l10n_do_dgii_formats.model_product_template
+msgid "Product"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model,name:l10n_do_dgii_formats.model_product_category
+msgid "Product Category"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model_terms:ir.ui.view,arch_db:l10n_do_dgii_formats.report_line_list_606
+msgid "RNC o Cédula"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_l10n_do_dgii_report_line__f606_01
+msgid "RNC o Cédula (606)"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model_terms:ir.ui.view,arch_db:l10n_do_dgii_formats.report_line_list_607
+msgid "RNC, Cédula o Pasaporte"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_l10n_do_dgii_report_line__f607_01
+msgid "RNC, Cédula o Pasaporte (607)"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model_terms:ir.ui.view,arch_db:l10n_do_dgii_formats.report_line_list_609
+msgid "Razón Social"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_l10n_do_dgii_report_line__f609_01
+msgid "Razón Social (609)"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_l10n_do_dgii_report_finding__record_ref
+msgid "Record to fix"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_res_partner__l10n_do_dgii_related_party
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_res_users__l10n_do_dgii_related_party
+msgid "Related party (DGII)"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields,help:l10n_do_dgii_formats.field_res_partner__l10n_do_dgii_related_party
+#: model:ir.model.fields,help:l10n_do_dgii_formats.field_res_users__l10n_do_dgii_related_party
+msgid "Related party in the sense of the Tax Code, Art. 281; reported in 609."
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields,help:l10n_do_dgii_formats.field_l10n_do_dgii_report_line__f609_07
+msgid "Related party: 0 no, 1 yes"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields.selection,name:l10n_do_dgii_formats.selection__l10n_do_dgii_report_difference__change__removed
+msgid "Removed"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model_terms:ir.ui.view,arch_db:l10n_do_dgii_formats.report_line_list_609
+msgid "Renta Presunta"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_l10n_do_dgii_report_line__f609_12
+msgid "Renta Presunta (609)"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_l10n_do_dgii_report_difference__report_id
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_l10n_do_dgii_report_ecf__report_id
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_l10n_do_dgii_report_finding__report_id
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_l10n_do_dgii_report_ledger__report_id
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_l10n_do_dgii_report_line__report_id
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_l10n_do_dgii_report_total__report_id
+msgid "Report"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_l10n_do_dgii_report__report_finding_ids
+msgid "Report messages"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_l10n_do_dgii_report_line__report_state
+msgid "Report state"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_l10n_do_dgii_report_line__ncf
+msgid "Reported NCF"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model_terms:ir.ui.view,arch_db:l10n_do_dgii_formats.report_line_list_607
+msgid "Retención Renta por Terceros"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_l10n_do_dgii_report_line__f607_12
+msgid "Retención Renta por Terceros (607)"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_l10n_do_dgii_report_finding__line_id
+#: model_terms:ir.ui.view,arch_db:l10n_do_dgii_formats.report_line_view_form
+#: model_terms:ir.ui.view,arch_db:l10n_do_dgii_formats.report_view_form
+msgid "Row"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_l10n_do_dgii_report_line__kind
+msgid "Row kind"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_l10n_do_dgii_report_finding__line_sequence
+msgid "Row number"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_l10n_do_dgii_report__line_ids
+#: model_terms:ir.ui.view,arch_db:l10n_do_dgii_formats.report_view_form
+msgid "Rows"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_l10n_do_dgii_report__row_count
+msgid "Rows in the file"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#. odoo-python
+#: code:addons/l10n_do_dgii_formats/models/l10n_do_dgii_report.py:0
+msgid "Rows of %s"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_l10n_do_dgii_report__message_has_sms_error
+msgid "SMS Delivery error"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_l10n_do_dgii_report_line__pay_credit
+#: model:ir.model.fields,help:l10n_do_dgii_formats.field_l10n_do_dgii_report_line__f607_20
+msgid "Sale on credit"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model_terms:ir.ui.view,arch_db:l10n_do_dgii_formats.report_view_form
+msgid ""
+"Sales numbered with an e-NCF are not written in 607. Their\n"
+"                                totals by e-CF type are shown here for the ITBIS return."
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_l10n_do_dgii_report_line__amount_isc
+#: model:ir.model.fields,help:l10n_do_dgii_formats.field_l10n_do_dgii_report_line__f606_20
+#: model:ir.model.fields,help:l10n_do_dgii_formats.field_l10n_do_dgii_report_line__f607_14
+msgid "Selective consumption tax"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields.selection,name:l10n_do_dgii_formats.selection__account_tax__l10n_do_dgii_category__isc
+#: model:ir.model.fields.selection,name:l10n_do_dgii_formats.selection__l10n_do_dgii_report_ledger__category__isc
+msgid "Selective consumption tax (ISC)"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields.selection,name:l10n_do_dgii_formats.selection__l10n_do_dgii_report__state__sent
+#: model_terms:ir.ui.view,arch_db:l10n_do_dgii_formats.report_view_search
+msgid "Sent"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_l10n_do_dgii_report__sent_at
+msgid "Sent At"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_l10n_do_dgii_report__sent_by_id
+msgid "Sent by"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_l10n_do_dgii_report_line__sequence
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_l10n_do_dgii_report_total__sequence
+msgid "Sequence"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields,help:l10n_do_dgii_formats.field_l10n_do_dgii_report_line__f609_06
+msgid "Service detail"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_account_bank_statement_line__l10n_do_dgii_service_detail
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_account_move__l10n_do_dgii_service_detail
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_res_partner__l10n_do_dgii_service_detail
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_res_users__l10n_do_dgii_service_detail
+msgid "Service detail (609)"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields,help:l10n_do_dgii_formats.field_l10n_do_dgii_report_line__f609_05
+msgid "Service type"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_account_bank_statement_line__l10n_do_dgii_service_type
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_account_move__l10n_do_dgii_service_type
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_res_partner__l10n_do_dgii_service_type
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_res_users__l10n_do_dgii_service_type
+msgid "Service type (609)"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_l10n_do_dgii_report_finding__severity
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_l10n_do_dgii_report_line__severity
+msgid "Severity"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_l10n_do_dgii_report__state
+msgid "State"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields.selection,name:l10n_do_dgii_formats.selection__account_tax__l10n_do_dgii_itbis_treatment__proportional
+msgid "Subject to proportionality"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields,help:l10n_do_dgii_formats.field_l10n_do_dgii_report_line__f609_01
+msgid "Supplier name"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields,help:l10n_do_dgii_formats.field_l10n_do_dgii_report_line__f606_01
+msgid "Supplier's RNC or cédula"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model_terms:ir.ui.view,arch_db:l10n_do_dgii_formats.report_line_list_607
+msgid "Tarjeta Débito/Crédito"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_l10n_do_dgii_report_line__f607_19
+msgid "Tarjeta Débito/Crédito (607)"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model,name:l10n_do_dgii_formats.model_account_tax
+#: model:ir.model.fields.selection,name:l10n_do_dgii_formats.selection__l10n_do_dgii_report_finding__record_ref__account_tax
+msgid "Tax"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields,help:l10n_do_dgii_formats.field_l10n_do_dgii_report_line__f609_03
+msgid "Tax ID"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields,help:l10n_do_dgii_formats.field_l10n_do_dgii_report_line__f609_02
+msgid "Tax ID type: 1 individual, 2 company"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields,help:l10n_do_dgii_formats.field_account_bank_statement_line__l10n_do_dgii_fiscal_number
+#: model:ir.model.fields,help:l10n_do_dgii_formats.field_account_move__l10n_do_dgii_fiscal_number
+msgid ""
+"The NCF or e-NCF printed on the supplier's document, or the pre-electronic "
+"NCF of a sale that is not issued as e-CF."
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#. odoo-python
+#: code:addons/l10n_do_dgii_formats/models/account_move.py:0
+msgid "The fiscal number %(ncf)s is already used by %(other)s."
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#. odoo-python
+#: code:addons/l10n_do_dgii_formats/models/account_move.py:0
+msgid "The note %(move)s needs the fiscal number of the document it modifies."
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields,help:l10n_do_dgii_formats.field_l10n_do_dgii_report__zero_filing
+msgid ""
+"The period has no rows: DGII expects a zero filing through its Oficina "
+"Virtual instead of a file."
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#. odoo-python
+#: code:addons/l10n_do_dgii_formats/models/l10n_do_dgii_report.py:0
+msgid ""
+"The period must be written AAAAMM (year and month), for example 202603."
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model_terms:ir.ui.view,arch_db:l10n_do_dgii_formats.report_view_form
+msgid "The report has errors: fix them and generate again to get the file."
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.constraint,message:l10n_do_dgii_formats.constraint_l10n_do_dgii_report_unique_version
+msgid "This company already has this version of the report for this period."
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model_terms:ir.ui.view,arch_db:l10n_do_dgii_formats.report_view_form
+msgid ""
+"This period has no rows, so no file is built. DGII expects a zero\n"
+"                    filing (\"Declaraciones en cero\") for this format through its\n"
+"                    Oficina Virtual."
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#. odoo-python
+#: code:addons/l10n_do_dgii_formats/models/l10n_do_dgii_report.py:0
+msgid "This report has no file."
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model_terms:ir.ui.view,arch_db:l10n_do_dgii_formats.report_line_list_608
+msgid "Tipo Anulación"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_l10n_do_dgii_report_line__f608_03
+msgid "Tipo Anulación (608)"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model_terms:ir.ui.view,arch_db:l10n_do_dgii_formats.report_line_list_606
+msgid "Tipo Bienes y Servicios Comprados"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_l10n_do_dgii_report_line__f606_03
+msgid "Tipo Bienes y Servicios Comprados (606)"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model_terms:ir.ui.view,arch_db:l10n_do_dgii_formats.report_line_list_606
+msgid "Tipo Id"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_l10n_do_dgii_report_line__f606_02
+msgid "Tipo Id (606)"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model_terms:ir.ui.view,arch_db:l10n_do_dgii_formats.report_line_list_609
+msgid "Tipo Id Tributaria"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_l10n_do_dgii_report_line__f609_02
+msgid "Tipo Id Tributaria (609)"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model_terms:ir.ui.view,arch_db:l10n_do_dgii_formats.report_line_list_607
+msgid "Tipo Identificación"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_l10n_do_dgii_report_line__f607_02
+msgid "Tipo Identificación (607)"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model_terms:ir.ui.view,arch_db:l10n_do_dgii_formats.report_line_list_609
+msgid "Tipo Servicio Adquirido"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_l10n_do_dgii_report_line__f609_05
+msgid "Tipo Servicio Adquirido (609)"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model_terms:ir.ui.view,arch_db:l10n_do_dgii_formats.report_line_list_607
+msgid "Tipo de Ingreso"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_l10n_do_dgii_report_line__f607_05
+msgid "Tipo de Ingreso (607)"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model_terms:ir.ui.view,arch_db:l10n_do_dgii_formats.report_line_list_606
+msgid "Tipo de Retención en ISR"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_l10n_do_dgii_report_line__f606_17
+msgid "Tipo de Retención en ISR (606)"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_l10n_do_dgii_report_total__amount
+#: model_terms:ir.ui.view,arch_db:l10n_do_dgii_formats.report_view_form
+msgid "Total"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_l10n_do_dgii_report__consumer_all_total
+msgid "Total (all consumer)"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_l10n_do_dgii_report__consumer_below_total
+msgid "Total (below threshold)"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model_terms:ir.ui.view,arch_db:l10n_do_dgii_formats.report_line_list_606
+msgid "Total Monto Facturado"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_l10n_do_dgii_report_line__f606_10
+msgid "Total Monto Facturado (606)"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields,help:l10n_do_dgii_formats.field_l10n_do_dgii_report_line__f606_10
+msgid "Total invoiced amount"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_l10n_do_dgii_report__total_ids
+#: model_terms:ir.ui.view,arch_db:l10n_do_dgii_formats.report_view_form
+msgid "Totals"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields,help:l10n_do_dgii_formats.field_account_bank_statement_line__l10n_do_dgii_expense_type
+#: model:ir.model.fields,help:l10n_do_dgii_formats.field_account_move__l10n_do_dgii_expense_type
+msgid "Type of goods and services bought, reported in 606."
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model_terms:ir.ui.view,arch_db:l10n_do_dgii_formats.report_line_list_607
+msgid "Venta a Crédito"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_l10n_do_dgii_report_line__f607_20
+msgid "Venta a Crédito (607)"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_l10n_do_dgii_report__version
+msgid "Version"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_l10n_do_dgii_report_line__manual_date
+#: model:ir.model.fields,help:l10n_do_dgii_formats.field_l10n_do_dgii_report_line__f608_02
+msgid "Void date"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_account_bank_statement_line__l10n_do_dgii_void_date
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_account_move__l10n_do_dgii_void_date
+msgid "Void date (608)"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_l10n_do_dgii_report_line__manual_reason
+#: model:ir.model.fields,help:l10n_do_dgii_formats.field_l10n_do_dgii_report_line__f608_03
+msgid "Void reason"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_account_bank_statement_line__l10n_do_dgii_void_reason
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_account_move__l10n_do_dgii_void_reason
+msgid "Void reason (608)"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_l10n_do_dgii_report_line__manual_ncf
+#: model:ir.model.fields,help:l10n_do_dgii_formats.field_l10n_do_dgii_report_line__f608_01
+msgid "Voided fiscal number"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields.selection,name:l10n_do_dgii_formats.selection__l10n_do_dgii_report_finding__severity__warning
+#: model:ir.model.fields.selection,name:l10n_do_dgii_formats.selection__l10n_do_dgii_report_line__severity__warning
+msgid "Warning"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_l10n_do_dgii_report__warning_count
+#: model_terms:ir.ui.view,arch_db:l10n_do_dgii_formats.report_line_view_search
+msgid "Warnings"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_l10n_do_dgii_report__website_message_ids
+msgid "Website Messages"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields,help:l10n_do_dgii_formats.field_l10n_do_dgii_report__website_message_ids
+msgid "Website communication history"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields,help:l10n_do_dgii_formats.field_l10n_do_dgii_report_line__f607_07
+msgid "Withholding date"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields.selection,name:l10n_do_dgii_formats.selection__l10n_do_dgii_report_line__kind__withholding
+msgid "Withholding row"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model_terms:ir.ui.view,arch_db:l10n_do_dgii_formats.report_line_view_search
+msgid "Withholding rows"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields,help:l10n_do_dgii_formats.field_l10n_do_dgii_report__period
+msgid "Year and month, AAAAMM, for example 202603."
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#. odoo-python
+#: code:addons/l10n_do_dgii_formats/models/report_builder.py:0
+msgid "a credit note needs a note NCF type (03, 04, 33 or 34)"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#. odoo-python
+#: code:addons/l10n_do_dgii_formats/models/report_builder.py:0
+msgid "a withholding is reported without its date"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#. odoo-python
+#: code:addons/l10n_do_dgii_formats/models/report_builder.py:0
+msgid "amount %s is longer than 12 characters"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#. odoo-python
+#: code:addons/l10n_do_dgii_formats/models/report_builder.py:0
+msgid ""
+"amounts by kind do not add up to the document total: %(expected)s expected, "
+"%(found)s found"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#. odoo-python
+#: code:addons/l10n_do_dgii_formats/models/report_builder.py:0
+msgid "at least one payment column must be non-zero"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#. odoo-python
+#: code:addons/l10n_do_dgii_formats/models/report_builder.py:0
+msgid "country %s has no code in DGII's 609 list"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#. odoo-python
+#: code:addons/l10n_do_dgii_formats/models/report_builder.py:0
+msgid "cédula 00000000000 is not accepted"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#. odoo-python
+#: code:addons/l10n_do_dgii_formats/models/report_builder.py:0
+msgid "document date %s is after the end of the period"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#. odoo-python
+#: code:addons/l10n_do_dgii_formats/models/report_builder.py:0
+msgid "document date missing"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#. odoo-python
+#: code:addons/l10n_do_dgii_formats/models/report_builder.py:0
+msgid "document number is longer than 30 characters"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model_terms:ir.ui.view,arch_db:l10n_do_dgii_formats.report_view_form
+msgid "e-CF sales"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_l10n_do_dgii_report__ecf_ids
+msgid "e-CF sales not in 607"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_l10n_do_dgii_report_ecf__ecf_type
+msgid "e-CF type"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#: model_terms:ir.ui.view,arch_db:l10n_do_dgii_formats.view_move_form_inherit_l10n_do_dgii
+msgid "e.g. B0100000001"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#. odoo-python
+#: code:addons/l10n_do_dgii_formats/models/report_builder.py:0
+msgid "expense type missing"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#. odoo-python
+#: code:addons/l10n_do_dgii_formats/models/report_builder.py:0
+msgid "fiscal number missing"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#. odoo-python
+#: code:addons/l10n_do_dgii_formats/models/report_builder.py:0
+msgid "foreign identification %s is longer than 11 characters"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#. odoo-python
+#: code:addons/l10n_do_dgii_formats/models/report_builder.py:0
+msgid "identification %s fails the DGII check digit"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#. odoo-python
+#: code:addons/l10n_do_dgii_formats/models/report_builder.py:0
+msgid "identification %s has a wrong length: an RNC has 9 digits, a cédula 11"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#. odoo-python
+#: code:addons/l10n_do_dgii_formats/models/report_builder.py:0
+msgid "identification %s must contain only digits"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#. odoo-python
+#: code:addons/l10n_do_dgii_formats/models/report_builder.py:0
+msgid "identification missing"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#. odoo-python
+#: code:addons/l10n_do_dgii_formats/models/report_builder.py:0
+msgid "income type missing"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#. odoo-python
+#: code:addons/l10n_do_dgii_formats/models/report_builder.py:0
+msgid "invoiced amount is smaller than ITBIS invoiced"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#. odoo-python
+#: code:addons/l10n_do_dgii_formats/models/report_builder.py:0
+msgid ""
+"ledger comparison, %(category)s: the rows hold %(reported)s and the ledger "
+"%(ledger)s; documents without a row: %(moves)s"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#. odoo-python
+#: code:addons/l10n_do_dgii_formats/models/report_builder.py:0
+msgid ""
+"modified fiscal number %(ncf)s does not match the NCF pattern of %(format)s"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#. odoo-python
+#: code:addons/l10n_do_dgii_formats/models/report_builder.py:0
+msgid "modified fiscal number missing on a note"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#. odoo-python
+#: code:addons/l10n_do_dgii_formats/models/report_builder.py:0
+msgid "negative amount %s"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#. odoo-python
+#: code:addons/l10n_do_dgii_formats/models/report_builder.py:0
+msgid "no fiscal number: %s is not reported"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#. odoo-python
+#: code:addons/l10n_do_dgii_formats/models/report_builder.py:0
+msgid "payment columns add up to %(sum)s, not to the gross amount %(gross)s"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#. odoo-python
+#: code:addons/l10n_do_dgii_formats/models/report_builder.py:0
+msgid "payment method undetermined; written as 04"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#. odoo-python
+#: code:addons/l10n_do_dgii_formats/models/report_builder.py:0
+msgid ""
+"payments abroad (NCF type %s) do not report ITBIS withheld, proportional or "
+"carried-to-cost ITBIS, ISC, other taxes or legal tip in 606; those amounts "
+"are left out"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#. odoo-python
+#: code:addons/l10n_do_dgii_formats/models/report_builder.py:0
+msgid ""
+"purchases from non-registered persons (type %s) expect the supplier's cédula"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#. odoo-python
+#: code:addons/l10n_do_dgii_formats/models/l10n_do_dgii_report.py:0
+msgid "row %s has characters that Windows-1252 cannot encode"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#. odoo-python
+#: code:addons/l10n_do_dgii_formats/models/report_builder.py:0
+msgid "service detail %(detail)s does not belong to service type %(type)s"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#. odoo-python
+#: code:addons/l10n_do_dgii_formats/models/report_builder.py:0
+msgid "service type or detail missing"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#. odoo-python
+#: code:addons/l10n_do_dgii_formats/models/report_builder.py:0
+msgid "supplier name missing"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#. odoo-python
+#: code:addons/l10n_do_dgii_formats/models/report_builder.py:0
+msgid "supplier name truncated to 50 characters"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#. odoo-python
+#: code:addons/l10n_do_dgii_formats/models/report_builder.py:0
+msgid "tax %s has no DGII category"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#. odoo-python
+#: code:addons/l10n_do_dgii_formats/models/report_builder.py:0
+msgid "tax ID is longer than 50 characters"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#. odoo-python
+#: code:addons/l10n_do_dgii_formats/models/res_company.py:0
+msgid "the company's country is not Dominican Republic"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#. odoo-python
+#: code:addons/l10n_do_dgii_formats/models/res_company.py:0
+msgid "the company's currency is not DOP"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#. odoo-python
+#: code:addons/l10n_do_dgii_formats/models/res_company.py:0
+msgid "the company's tax ID is not a 9-digit RNC or 11-digit cédula"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#. odoo-python
+#: code:addons/l10n_do_dgii_formats/models/report_builder.py:0
+msgid "the modified NCF %s has not been reported in 606"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#. odoo-python
+#: code:addons/l10n_do_dgii_formats/models/report_builder.py:0
+msgid "the split between services and goods is negative"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#. odoo-python
+#: code:addons/l10n_do_dgii_formats/models/report_builder.py:0
+msgid ""
+"the supplier issues e-CF since %s; a series B fiscal number is not expected"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#. odoo-python
+#: code:addons/l10n_do_dgii_formats/models/report_builder.py:0
+msgid "void date %s is outside the period"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#. odoo-python
+#: code:addons/l10n_do_dgii_formats/models/report_builder.py:0
+msgid "void date missing"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#. odoo-python
+#: code:addons/l10n_do_dgii_formats/models/report_builder.py:0
+msgid "void reason missing"
+msgstr ""
