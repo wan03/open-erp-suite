@@ -202,6 +202,147 @@ class TestRules(DgiiCommon):
             )
         )
 
+    # ------------------------------------------------------------------
+    # ISR checks from DGII's pre-validator (issue #19)
+    # ------------------------------------------------------------------
+
+    def isr_tax(self, rate, isr_type):
+        """A purchase ISR withholding of `rate` percent with the given type."""
+        return self.tax_ref("ret_15_income_person").copy(
+            {
+                "name": f"-{rate:g}% ISR type {isr_type} (test)",
+                "amount": -rate,
+                "l10n_do_dgii_category": "isr_withholding",
+                "l10n_do_dgii_isr_type": isr_type,
+            }
+        )
+
+    def paid_bill(self, partner, ncf, lines):
+        move = self.bill(partner, ncf, "2026-03-10", lines)
+        self.pay(move, move.amount_total, "2026-03-12", self.bank)
+        return move
+
+    def test_prevalidator_itbis_withheld_without_isr(self):
+        """From DGII's pre-validator (issue #19, item 1): ITBIS withheld on
+        services from an individual (identification type 2) without ISR blocks
+        the file."""
+        message = (
+            "ITBIS is withheld on services from an individual but no ISR is "
+            "withheld; DGII's pre-validator requires an ISR withholding type and "
+            "amount on such a row"
+        )
+        itbis_withheld = self.taxes("tax_18_purch_serv", "ret_100_tax_person")
+        person = self.paid_bill(
+            self.pedro, "B0100000830", [(self.consulting, 1000.0, itbis_withheld)]
+        )
+        itbis_30 = self.taxes("tax_18_purch_serv", "ret_30_tax_moral")
+        company = self.paid_bill(
+            self.suplidor, "B0100000831", [(self.consulting, 1000.0, itbis_30)]
+        )
+        report = self.report("606", "202603")
+        person_line = report.line_ids.filtered(lambda r: r.move_id == person)
+        self.assertEqual(
+            (person_line.f606_02, person_line.f606_12, person_line.f606_18),
+            ("2", "180.00", False),
+        )
+        self.assertIn(message, self.messages(report, person, "error"))
+        self.assertNotIn(message, self.messages(report, company))
+        self.assertFalse(report.attachment_id)
+        # The same bill with ISR withheld at an accepted rate passes.
+        with_isr = self.paid_bill(
+            self.pedro,
+            "B0100000832",
+            [(self.consulting, 1000.0, itbis_withheld | self.isr_tax(10, "02"))],
+        )
+        report.action_generate()
+        self.assertFalse(self.messages(report, with_isr, "error"))
+
+    def test_prevalidator_isr_rate_limits(self):
+        """From DGII's pre-validator (issue #19, item 2): the ISR withheld may not
+        exceed 10 % (types 01, 02, 03, 06), 5 % (07, 08) or 2 % (04) of the
+        invoiced amount; a row above its limit blocks the file."""
+        limits = {
+            "01": 10,
+            "02": 10,
+            "03": 10,
+            "06": 10,
+            "07": 5,
+            "08": 5,
+            "04": 2,
+        }
+        within, above = {}, {}
+        number = 840
+        for isr_type, rate in limits.items():
+            for target, percent in ((within, rate), (above, rate + 1)):
+                number += 1
+                target[isr_type] = self.paid_bill(
+                    self.suplidor,
+                    f"B01{number:08d}",
+                    [
+                        (
+                            self.consulting,
+                            1000.0,
+                            self.t_serv | self.isr_tax(percent, isr_type),
+                        )
+                    ],
+                )
+        report = self.report("606", "202603")
+        for isr_type, rate in limits.items():
+            with self.subTest(isr_type=isr_type):
+                line = report.line_ids.filtered(
+                    lambda r, t=isr_type: r.move_id == within[t]
+                )
+                self.assertEqual(
+                    (line.f606_17, line.f606_18), (isr_type, f"{rate * 10:.2f}")
+                )
+                self.assertFalse(self.messages(report, within[isr_type]))
+                self.assertIn(
+                    f"ISR withheld ({(rate + 1) * 10:,.2f}) is more than {rate} % of "
+                    f"the invoiced amount (1,000.00), the most DGII's pre-validator "
+                    f"accepts for ISR type {isr_type}",
+                    self.messages(report, above[isr_type], "error"),
+                )
+        self.assertFalse(report.attachment_id)
+
+    def test_prevalidator_community_15_percent_fee(self):
+        """From DGII's pre-validator (issue #19, item 2): Community's
+        ret_15_income_person (15 %, preset type 02) is above every accepted rate."""
+        taxes = self.taxes(
+            "tax_18_purch_serv", "ret_100_tax_person", "ret_15_income_person"
+        )
+        move = self.paid_bill(
+            self.pedro, "B0100000860", [(self.consulting, 20000.0, taxes)]
+        )
+        report = self.report("606", "202603")
+        self.assertEqual(report.line_ids.f606_18, "3000.00")
+        self.assertIn(
+            "ISR withheld (3,000.00) is more than 10 % of the invoiced amount "
+            "(20,000.00), the most DGII's pre-validator accepts for ISR type 02",
+            self.messages(report, move, "error"),
+        )
+        self.assertFalse(report.attachment_id)
+
+    def test_prevalidator_isr_types_05_09_warn(self):
+        """From DGII's pre-validator (issue #19, item 2): no rate tried was accepted
+        for types 05 and 09, so they get a warning and the file is still built."""
+        moves = {
+            isr_type: self.paid_bill(
+                self.suplidor,
+                ncf,
+                [(self.consulting, 1000.0, self.t_serv | self.isr_tax(1, isr_type))],
+            )
+            for isr_type, ncf in (("05", "B0100000870"), ("09", "B0100000871"))
+        }
+        report = self.report("606", "202603")
+        for isr_type, move in moves.items():
+            self.assertIn(
+                f"DGII's pre-validator rejected every ISR rate tried for ISR type "
+                f"{isr_type}; check this row with DGII's tool before sending",
+                self.messages(report, move, "warning"),
+            )
+            self.assertFalse(self.messages(report, move, "error"))
+        self.assertTrue(report.attachment_id)
+
     def test_r34_amount_too_long(self):
         """R34: amounts of 1,000,000,000.00 or more do not fit."""
         move = self.bill(
@@ -333,6 +474,7 @@ class TestRules(DgiiCommon):
                 "180.00||||180.00||||||||07"
             ],
         )
+        self.assert_dgii_file(report, "at15_606")
         move.l10n_do_dgii_payment_method_override = "05"
         report.action_generate()
         self.assertEqual(report.line_ids.f606_23, "05")

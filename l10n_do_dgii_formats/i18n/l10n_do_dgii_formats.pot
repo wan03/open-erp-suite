@@ -1310,6 +1310,31 @@ msgid "ISR withholding type missing or ambiguous (taxes: %s)"
 msgstr ""
 
 #. module: l10n_do_dgii_formats
+#. odoo-python
+#: code:addons/l10n_do_dgii_formats/models/report_builder.py:0
+msgid ""
+"DGII's pre-validator rejected every ISR rate tried for ISR type %s; check "
+"this row with DGII's tool before sending"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#. odoo-python
+#: code:addons/l10n_do_dgii_formats/models/report_builder.py:0
+msgid ""
+"ISR withheld (%(isr)s) is more than %(rate)s of the invoiced amount "
+"(%(total)s), the most DGII's pre-validator accepts for ISR type %(code)s"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#. odoo-python
+#: code:addons/l10n_do_dgii_formats/models/report_builder.py:0
+msgid ""
+"ITBIS is withheld on services from an individual but no ISR is withheld; "
+"DGII's pre-validator requires an ISR withholding type and amount on such a "
+"row"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
 #: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_l10n_do_dgii_report_ecf__amount_itbis
 #: model:ir.model.fields.selection,name:l10n_do_dgii_formats.selection__account_tax__l10n_do_dgii_category__itbis
 #: model:ir.model.fields.selection,name:l10n_do_dgii_formats.selection__l10n_do_dgii_report_ledger__category__itbis

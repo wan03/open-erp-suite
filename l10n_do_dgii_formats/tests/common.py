@@ -1,6 +1,15 @@
+import os
+
 from odoo import Command
+from odoo.tools.misc import file_open, file_path
 
 from odoo.addons.account.tests.common import AccountTestInvoicingCommon
+
+
+FILES_DIR = "l10n_do_dgii_formats/tests/files"
+# Set this variable to rewrite tests/files/ from the module's output instead of
+# comparing with it (after a deliberate change of the expected rows).
+WRITE_FILES_ENV = "L10N_DO_DGII_WRITE_FILES"
 
 
 class DgiiCommon(AccountTestInvoicingCommon):
@@ -196,3 +205,18 @@ class DgiiCommon(AccountTestInvoicingCommon):
         if severity:
             findings = findings.filtered(lambda f: f.severity == severity)
         return findings.mapped("message")
+
+    def assert_dgii_file(self, report, test_id):
+        """The report built a file, byte for byte the one kept in
+        tests/files/<test_id>/ under DGII's file name, so that the maintainer can
+        feed the committed files to DGII's pre-validator (issue #19)."""
+        self.assertTrue(report.attachment_id, f"{test_id}: no file was built")
+        self.assertEqual(report.attachment_id.name, report.file_name)
+        relative = f"{FILES_DIR}/{test_id}/{report.file_name}"
+        if os.environ.get(WRITE_FILES_ENV):
+            folder = os.path.join(file_path(FILES_DIR), test_id)
+            os.makedirs(folder, exist_ok=True)
+            with open(os.path.join(folder, report.file_name), "wb") as stream:
+                stream.write(report.attachment_id.raw)
+        with file_open(relative, "rb") as stream:
+            self.assertEqual(report.attachment_id.raw, stream.read(), relative)

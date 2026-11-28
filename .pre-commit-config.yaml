@@ -10,6 +10,8 @@ exclude: |
   ^README\.md$|
   # Published third-party standards (e.g. DGII's XSDs), kept byte-identical
   /xsd/dgii/|/xsd/patched/|
+  # Files the module generates, kept byte-identical for DGII's pre-validator
+  /tests/files/|
   # Library files can have extraneous formatting (even minimized)
   /static/(src/)?lib/|
   # Repos using Sphinx to generate docs don't need prettying
