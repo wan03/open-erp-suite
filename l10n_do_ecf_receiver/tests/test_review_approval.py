@@ -291,3 +291,13 @@ class TestReviewAndApproval(ReceiverCommon):
                 {"l10n_do_ecf_enabled": False, "l10n_do_ecf_rcv_enabled": True}
             )
         self.assertIn("/fe/recepcion/api/ecf", self.company.l10n_do_ecf_service_urls)
+
+    def test_29_log_purge(self):
+        """R29: log lines older than 90 days are deleted by a scheduled action."""
+        Log = self.env["l10n_do_ecf.inbound_log"].sudo()
+        values = {"service": "reception", "client_ip": "192.0.2.1", "http_status": 200}
+        old = Log.create({**values, "request_time": self.now() - timedelta(days=91)})
+        recent = Log.create({**values, "request_time": self.now() - timedelta(days=89)})
+        Log._cron_purge()
+        self.assertFalse(old.exists())
+        self.assertTrue(recent.exists())
