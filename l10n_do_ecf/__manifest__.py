@@ -25,6 +25,7 @@
         "data/ir_cron.xml",
         "views/l10n_do_ecf_range_views.xml",
         "views/l10n_do_ecf_response_views.xml",
+        "views/l10n_do_ecf_trusted_root_views.xml",
         "views/account_move_views.xml",
         "views/res_config_settings_views.xml",
         "views/misc_views.xml",

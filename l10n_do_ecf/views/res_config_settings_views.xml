@@ -180,6 +180,20 @@
                             </div>
                         </div>
                     </setting>
+                    <setting
+                        id="l10n_do_ecf_trusted_roots"
+                        string="Trusted certification authorities"
+                        help="Roots under which a buyer's certificate with the buyer's RNC as serialNumber is trusted for receipts and commercial approvals. Empty by default; shared by every company."
+                        groups="base.group_system"
+                    >
+                        <button
+                            name="%(l10n_do_ecf.action_l10n_do_ecf_trusted_root)d"
+                            type="action"
+                            string="Trusted certification authorities"
+                            class="btn-link"
+                            icon="oi-arrow-right"
+                        />
+                    </setting>
                 </block>
             </xpath>
         </field>

@@ -1,6 +1,6 @@
 import base64
 import copy
-from datetime import timedelta, timezone
+from datetime import timezone
 from urllib.parse import quote
 
 from lxml import etree
@@ -15,6 +15,7 @@ from ..const import (
     CONTINGENCY_LEGEND,
     CREDIT_NOTE_TYPES,
     DEBIT_NOTE_TYPES,
+    DO_TZ,
     ECF_STATES,
     ECF_TYPES,
     ENCF_RE,
@@ -32,7 +33,6 @@ from ..const import (
 from ..tools import xmldsig, xmltools
 from ..tools.ecf_builder import B_SERIES_TYPES, EcfBuilder
 
-DO_TZ = timezone(timedelta(hours=-4))  # R27: Dominican time, no daylight saving
 NOTE_MODIFICATION_CODES = ("1", "2", "3")
 # R7: l10n_do fiscal positions that decide the type.
 POSITION_TYPES = {

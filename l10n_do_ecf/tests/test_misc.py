@@ -6,7 +6,6 @@ from freezegun import freeze_time
 from odoo.tests import tagged
 
 from ..models.l10n_do_ecf_client import _SESSIONS, _Tls12Adapter
-from .certificates import make_certificate
 from .common import EcfCommon
 
 START = "2026-06-15 12:00:00"
@@ -20,7 +19,9 @@ class TestEcfMisc(EcfCommon):
         cls.create_range("31", 1, 100, "2026-12-31")
 
     def _list_buyer(self, url_auth=""):
-        _data, key, cert = make_certificate(serial_number="131000002")
+        # R70a: the buyer's certificate is issued under a trusted CA.
+        self.trust_ca()
+        key, cert = self.make_buyer_certificate()
         self.fake.buyer_key, self.fake.buyer_certificate = key, cert
         self.fake.directory["131000002"] = (
             200,

@@ -1,6 +1,9 @@
 """Constants of DGII's e-CF format v1.0 (spec specs/l10n_do_ecf.md, Appendix A)."""
 
 import re
+from datetime import timedelta, timezone
+
+DO_TZ = timezone(timedelta(hours=-4))  # R27: Dominican time, no daylight saving
 
 ECF_TYPES = ("31", "32", "33", "34", "41", "43", "44", "45", "46", "47")
 

@@ -2,9 +2,10 @@
 
 A valid XML signature only proves that some key signed. An ACECF or ARECF changes the
 e-CF's approval or delivery state at once only when its certificate is trusted for the
-buyer: the subject serialNumber is the buyer's RNC, or the certificate's SHA-256
-fingerprint is on the buyer partner's list. Any other validly signed response waits
-here, in `pending_review`, until a user accepts or rejects it.
+buyer: the certificate's SHA-256 fingerprint is on the buyer partner's list, or its
+subject serialNumber is the buyer's RNC and it chains, valid at the signing time, to a
+trusted certification-authority root (`l10n_do_ecf.trusted.root`). Any other validly
+signed response waits here, in `pending_review`, until a user accepts or rejects it.
 """
 
 import base64

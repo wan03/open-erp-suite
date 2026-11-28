@@ -142,7 +142,9 @@ def verify(data):
     """Verify an enveloped signature; return (root, x509 certificate).
 
     Checks the algorithms of R39, the digest of the document and the signature
-    value against the certificate carried in KeyInfo. Raises SignatureError.
+    value against the certificates carried in KeyInfo; the one whose key verifies
+    is returned (R70a: the others may be its CA certificates). Raises
+    SignatureError.
     """
     try:
         root = data if isinstance(data, etree._Element) else xmltools.parse(data)
@@ -169,27 +171,59 @@ def verify(data):
     if digest_value != _document_digest(root):
         raise SignatureError("The digest does not match the document")
 
-    certificate_text = signature.findtext(
-        f"{_ds('KeyInfo')}/{_ds('X509Data')}/{_ds('X509Certificate')}"
-    )
-    if not certificate_text:
-        raise SignatureError("The signing certificate is missing")
+    certificates = _key_info_certificates(signature)
     try:
-        certificate = x509.load_der_x509_certificate(
-            base64.b64decode("".join(certificate_text.split()))
-        )
         signature_value = base64.b64decode(
             "".join((signature.findtext(_ds("SignatureValue")) or "").split())
         )
-        certificate.public_key().verify(
-            signature_value,
-            c14n_subtree(signed_info),
-            padding.PKCS1v15(),
-            hashes.SHA256(),
-        )
-    except (InvalidSignature, ValueError, TypeError) as error:
+    except (ValueError, TypeError) as error:
         raise SignatureError("The signature value does not verify") from error
-    return root, certificate
+    signed_info_c14n = c14n_subtree(signed_info)
+    # R70a: KeyInfo may also carry the signer's CA certificates; the signer is the
+    # certificate whose key verifies the signature.
+    for certificate in certificates:
+        try:
+            certificate.public_key().verify(
+                signature_value,
+                signed_info_c14n,
+                padding.PKCS1v15(),
+                hashes.SHA256(),
+            )
+        except (InvalidSignature, ValueError, TypeError, AttributeError):
+            continue
+        return root, certificate
+    raise SignatureError("The signature value does not verify")
+
+
+def _key_info_certificates(signature):
+    """Every certificate of KeyInfo/X509Data, in document order."""
+    texts = signature.findall(
+        f"{_ds('KeyInfo')}/{_ds('X509Data')}/{_ds('X509Certificate')}"
+    )
+    if not texts or not all((node.text or "").strip() for node in texts):
+        raise SignatureError("The signing certificate is missing")
+    try:
+        return [
+            x509.load_der_x509_certificate(
+                base64.b64decode("".join(node.text.split()))
+            )
+            for node in texts
+        ]
+    except (ValueError, TypeError) as error:
+        raise SignatureError("A KeyInfo certificate cannot be read") from error
+
+
+def chain_certificates(root, signer):
+    """R70a: the certificates of the signature's KeyInfo other than `signer` (the
+    untrusted intermediates offered to build the signer's certification path)."""
+    signature = root.find(_ds("Signature"))
+    if signature is None:
+        return []
+    try:
+        certificates = _key_info_certificates(signature)
+    except SignatureError:
+        return []
+    return [c for c in certificates if c != signer]
 
 
 def certificate_fingerprint(certificate):

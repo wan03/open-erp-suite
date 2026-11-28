@@ -29,7 +29,8 @@
                     <p class="text-muted">
                         Certificates allowed to sign this buyer's e-CF receipts and
                         commercial approvals, besides those whose serialNumber is the
-                        buyer's RNC.
+                        buyer's RNC and that were issued under a trusted certification
+                        authority.
                     </p>
                     <field name="l10n_do_ecf_trusted_certificate_ids" />
                 </page>
