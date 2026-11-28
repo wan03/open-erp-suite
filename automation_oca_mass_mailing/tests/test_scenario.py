@@ -11,7 +11,6 @@ import re
 
 from odoo.exceptions import UserError
 from odoo.tests import tagged
-from odoo.tools import mute_logger
 
 from .common import DAY, HOUR, REPLY_TEMPLATE, T0, AutomationMassMailingCase
 
@@ -561,7 +560,6 @@ class TestScenario(AutomationMassMailingCase):
             indicators(self.lead_3), {"Sent": True, "Clicked": False, "Bounced": False}
         )
 
-    @mute_logger("odoo.addons.mail.models.mail_thread")
     def test_at06_reply_creates_lead(self):
         """AT-6 variant (R33): a reply that Community's gateway turns into a new
         lead (an automation on contacts, a reply to the sales team alias) gets

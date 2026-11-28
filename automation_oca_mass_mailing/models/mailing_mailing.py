@@ -58,11 +58,13 @@ class MailingMailing(models.Model):
     # ------------------------------------------------------------
 
     def write(self, vals):
-        step_mailings = self.filtered(lambda m: m._is_automation_step_mailing())
         locked_keys = ("state" in vals and vals["state"] != "done") or vals.get(
             "kpi_mail_required"
         )
-        if not step_mailings or not locked_keys:
+        if not locked_keys:
+            return super().write(vals)
+        step_mailings = self.filtered(lambda m: m._is_automation_step_mailing())
+        if not step_mailings:
             return super().write(vals)
         step_vals = dict(vals)
         if step_vals.get("state", "done") != "done":
