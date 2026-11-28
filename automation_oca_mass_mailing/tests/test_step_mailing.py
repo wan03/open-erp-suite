@@ -56,7 +56,7 @@ class TestStepMailing(AutomationMassMailingCase):
     def test_at03_step_mailings_are_never_sent(self):
         """AT-3 (R14, R15): Community's send actions refuse step mailings, the
         queue job ignores them and the default mailing views hide them."""
-        a1, s1, s2, _s3, s4, _s5 = self._create_a1()
+        _a1, s1, s2, _s3, s4, _s5 = self._create_a1()
         with self.assertRaises(UserError):
             s1.mailing_id.action_put_in_queue()
         with self.assertRaises(UserError):
@@ -104,8 +104,7 @@ class TestStepMailing(AutomationMassMailingCase):
                 # The module's search filter shows them.
                 search_filter = [("automation_configuration_id", "!=", False)]
                 self.assertEqual(
-                    mailings.search(action_domain + search_filter)
-                    & all_step_mailings,
+                    mailings.search(action_domain + search_filter) & all_step_mailings,
                     expected,
                 )
         # Outside those views, step mailings are found as usual.
@@ -137,8 +136,12 @@ class TestStepMailing(AutomationMassMailingCase):
         self.assertFalse(mailing.exists())
         self.assertEqual(e1.mailing_id.mailing_type, "sms")
         self.assertEqual(e1.mailing_id.subject, "Reach out")
-        e1.write({"step_type": "activity", "activity_type_id": self.env.ref(
-            "mail.mail_activity_data_todo").id})
+        e1.write(
+            {
+                "step_type": "activity",
+                "activity_type_id": self.env.ref("mail.mail_activity_data_todo").id,
+            }
+        )
         self.assertFalse(e1.mailing_id)
 
     def test_at23_install_hook(self):

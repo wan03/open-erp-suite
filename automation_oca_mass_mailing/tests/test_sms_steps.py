@@ -224,8 +224,9 @@ class TestSmsSteps(AutomationMassMailingCase):
         # A second import reuses the template of the same external id.
         again = self.env["automation.configuration"]._create_document_from_data(data)
         self.assertEqual(
-            again.automation_step_ids.filtered(lambda s: s.step_type == "sms")
-            .sms_template_id,
+            again.automation_step_ids.filtered(
+                lambda s: s.step_type == "sms"
+            ).sms_template_id,
             sms_step.sms_template_id,
         )
 
@@ -237,9 +238,13 @@ class TestSmsSteps(AutomationMassMailingCase):
             "Email only", domain=f"[('id', '=', {self.lead_2.id})]"
         )
         email_step = self._create_step(a3, "Welcome", "mail")
-        with self.mock_mail_gateway(), self.mock_send_email_delivery_exception(
-            ['"ben@example.com" <ben@example.com>'], error="Mailbox unavailable"
-        ), self.at(T0):
+        with (
+            self.mock_mail_gateway(),
+            self.mock_send_email_delivery_exception(
+                ['"ben@example.com" <ben@example.com>'], error="Mailbox unavailable"
+            ),
+            self.at(T0),
+        ):
             a3.start_automation()
             a3.run_automation()
             self.run_steps()

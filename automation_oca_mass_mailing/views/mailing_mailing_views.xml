@@ -23,7 +23,10 @@
         <field name="inherit_id" ref="mass_mailing.view_mail_mass_mailing_form" />
         <field name="arch" type="xml">
             <!-- R14: step mailings are never sent, tested or duplicated. -->
-            <xpath expr="//header/button[@name='action_duplicate']" position="attributes">
+            <xpath
+                expr="//header/button[@name='action_duplicate']"
+                position="attributes"
+            >
                 <attribute
                     name="invisible"
                     add="automation_configuration_id"
@@ -47,7 +50,10 @@
                     separator=" or "
                 />
             </xpath>
-            <xpath expr="//div[hasclass('o_mass_mailing_alert_message')]" position="before">
+            <xpath
+                expr="//div[hasclass('o_mass_mailing_alert_message')]"
+                position="before"
+            >
                 <div
                     class="alert alert-info"
                     role="alert"
@@ -57,16 +63,16 @@
                     This mailing records the messages of an automation step and is
                     never sent itself. Automation:
                     <field
-                        name="automation_configuration_id"
-                        class="oe_inline"
-                        readonly="1"
-                    />
+                    name="automation_configuration_id"
+                    class="oe_inline"
+                    readonly="1"
+                />
                     <span invisible="not automation_step_id">
                         , step: <field
-                            name="automation_step_id"
-                            class="oe_inline"
-                            readonly="1"
-                        />
+                    name="automation_step_id"
+                    class="oe_inline"
+                    readonly="1"
+                />
                     </span>
                 </div>
             </xpath>

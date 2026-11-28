@@ -41,15 +41,9 @@ class AutomationConfigurationStep(models.Model):
     mail_replied_count = fields.Integer(compute="_compute_mailing_figures")
     mail_bounced_count = fields.Integer(compute="_compute_mailing_figures")
     mail_opened_rate = fields.Float(compute="_compute_mailing_figures", digits=(16, 2))
-    mail_clicked_rate = fields.Float(
-        compute="_compute_mailing_figures", digits=(16, 2)
-    )
-    mail_replied_rate = fields.Float(
-        compute="_compute_mailing_figures", digits=(16, 2)
-    )
-    mail_bounced_rate = fields.Float(
-        compute="_compute_mailing_figures", digits=(16, 2)
-    )
+    mail_clicked_rate = fields.Float(compute="_compute_mailing_figures", digits=(16, 2))
+    mail_replied_rate = fields.Float(compute="_compute_mailing_figures", digits=(16, 2))
+    mail_bounced_rate = fields.Float(compute="_compute_mailing_figures", digits=(16, 2))
     sms_sent_count = fields.Integer(compute="_compute_mailing_figures")
     sms_clicked_count = fields.Integer(compute="_compute_mailing_figures")
     sms_bounced_count = fields.Integer(compute="_compute_mailing_figures")
@@ -113,9 +107,11 @@ class AutomationConfigurationStep(models.Model):
     def _drop_disallowed_expiry(self):
         """R18: ``sms_not_clicked`` allows no expiry, so it does not keep one."""
         self.filtered(
-            lambda step: step.expiry
-            and step.trigger_type in SMS_TRIGGERS
-            and not step.allow_expiry
+            lambda step: (
+                step.expiry
+                and step.trigger_type in SMS_TRIGGERS
+                and not step.allow_expiry
+            )
         ).write({"expiry": False})
 
     # ------------------------------------------------------------
@@ -162,8 +158,10 @@ class AutomationConfigurationStep(models.Model):
         if not mailings:
             return
         self.sudo().mailing_id = False
-        traced = self.env["mailing.trace"].sudo()._read_group(
-            [("mass_mailing_id", "in", mailings.ids)], ["mass_mailing_id"]
+        traced = (
+            self.env["mailing.trace"]
+            .sudo()
+            ._read_group([("mass_mailing_id", "in", mailings.ids)], ["mass_mailing_id"])
         )
         traced = self.env["mailing.mailing"].sudo().browse(m.id for (m,) in traced)
         (mailings - traced).unlink()
@@ -276,15 +274,10 @@ class AutomationConfigurationStep(models.Model):
 
     def _export_sms_template_values(self, sms_template):
         return {
-            "name": sms_template._fields["name"]._get_stored_translations(
-                sms_template
-            ),
-            "body": sms_template._fields["body"]._get_stored_translations(
-                sms_template
-            ),
+            "name": sms_template._fields["name"]._get_stored_translations(sms_template),
+            "body": sms_template._fields["body"]._get_stored_translations(sms_template),
             "model_id": self.configuration_id._get_external_xmlid(
                 sms_template.model_id
             ),
             "lang": sms_template.lang,
         }
-

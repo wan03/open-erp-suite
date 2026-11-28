@@ -198,7 +198,9 @@ class AutomationMassMailingCase(MassSMSCommon):
     def process_mail_queue(self):
         """Community's mail queue (``mail.mail.process_email_queue``), run as
         its cron."""
-        self.env.ref("mail.ir_cron_mail_scheduler_action").sudo().method_direct_trigger()
+        self.env.ref(
+            "mail.ir_cron_mail_scheduler_action"
+        ).sudo().method_direct_trigger()
 
     def send_sms_queue(self):
         """Community's SMS queue (``sms.sms._process_queue``), run as its cron."""
@@ -233,7 +235,8 @@ class AutomationMassMailingCase(MassSMSCommon):
 
     def links(self, body):
         return [
-            url for _href, url, _dummy, _label in re.findall(
+            url
+            for _href, url, _dummy, _label in re.findall(
                 mail_tools.HTML_TAG_URL_REGEX, body
             )
         ]

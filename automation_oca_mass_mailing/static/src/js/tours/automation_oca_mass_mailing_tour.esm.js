@@ -73,32 +73,35 @@ registry.category("web_tour.tours").add("automation_oca_mass_mailing_sms_step_to
     ],
 });
 
-registry.category("web_tour.tours").add("automation_oca_mass_mailing_step_mailing_tour", {
-    steps: () => [
-        {
-            content: "Open the SMS step",
-            trigger:
-                "div[name='automation_step_ids'] .o_kanban_record:contains('Text welcome') .o_automation_kanban_header_title div:contains(SMS)",
-            run: "click",
-        },
-        {
-            content: "Open its step mailing",
-            trigger: ".modal button[name='action_open_step_mailing']",
-            run: "click",
-        },
-        {
-            content: "The step mailing form is an SMS mailing",
-            trigger:
-                ".o_action_manager .o_form_view div[name='sms_subject']:contains('Text welcome')",
-        },
-        {
-            content: "It says it belongs to an automation step",
-            trigger: ".o_form_view div[name='automation_step_mailing']:contains('Spring texts')",
-        },
-        {
-            content: "It offers no way to send, test or duplicate it",
-            trigger:
-                ".o_form_view .o_form_statusbar:not(:has(button[name='action_duplicate'])):not(:has(button[name='action_test'])):not(:has(button[name='action_put_in_queue']))",
-        },
-    ],
-});
+registry
+    .category("web_tour.tours")
+    .add("automation_oca_mass_mailing_step_mailing_tour", {
+        steps: () => [
+            {
+                content: "Open the SMS step",
+                trigger:
+                    "div[name='automation_step_ids'] .o_kanban_record:contains('Text welcome') .o_automation_kanban_header_title div:contains(SMS)",
+                run: "click",
+            },
+            {
+                content: "Open its step mailing",
+                trigger: ".modal button[name='action_open_step_mailing']",
+                run: "click",
+            },
+            {
+                content: "The step mailing form is an SMS mailing",
+                trigger:
+                    ".o_action_manager .o_form_view div[name='sms_subject']:contains('Text welcome')",
+            },
+            {
+                content: "It says it belongs to an automation step",
+                trigger:
+                    ".o_form_view div[name='automation_step_mailing']:contains('Spring texts')",
+            },
+            {
+                content: "It offers no way to send, test or duplicate it",
+                trigger:
+                    ".o_form_view .o_form_statusbar:not(:has(button[name='action_duplicate'])):not(:has(button[name='action_test'])):not(:has(button[name='action_put_in_queue']))",
+            },
+        ],
+    });

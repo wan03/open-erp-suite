@@ -110,7 +110,9 @@ class TestScenario(AutomationMassMailingCase):
             trace = self.traces(self.s1, lead)
             self.assertEqual(len(trace), 1)
             self.assertEqual(trace.message_id, mail.message_id)
-            self.assertEqual(trace.automation_record_step_id, self.record_step(self.s1, lead))
+            self.assertEqual(
+                trace.automation_record_step_id, self.record_step(self.s1, lead)
+            )
             self.assertEqual(trace.email, lead.email_from)
             self.assertEqual(trace.model, "crm.lead")
             self.assertEqual(trace.campaign_id, self.campaign)
@@ -266,9 +268,7 @@ class TestScenario(AutomationMassMailingCase):
         """AT-8 (R24): L1 clicks its SMS link."""
         moment = T0 + DAY + HOUR
         with self.at(moment):
-            self._http_request(
-                self.gateway_sms_click, self.s2.mailing_id, self.lead_1
-            )
+            self._http_request(self.gateway_sms_click, self.s2.mailing_id, self.lead_1)
         s3_l1 = self.record_step(self.s3, self.lead_1)
         s4_l1 = self.record_step(self.s4, self.lead_1)
         self.assertEqual(s3_l1.state, "scheduled")
@@ -280,18 +280,20 @@ class TestScenario(AutomationMassMailingCase):
         self.assertEqual(self.lead_1.priority, "3")
         # A second click changes no participant step.
         with self.at(moment + HOUR):
-            self._http_request(
-                self.gateway_sms_click, self.s2.mailing_id, self.lead_1
-            )
+            self._http_request(self.gateway_sms_click, self.s2.mailing_id, self.lead_1)
             self.run_steps()
         self.assertEqual(s3_l1.state, "done")
         self.assertEqual(s3_l1.scheduled_date, moment)
         self.assertEqual(s4_l1.state, "rejected")
         self.assertEqual(
-            len(self.env["automation.record.step"].search(
-                [("configuration_step_id", "=", self.s3.id),
-                 ("record_id.res_id", "=", self.lead_1.id)]
-            )),
+            len(
+                self.env["automation.record.step"].search(
+                    [
+                        ("configuration_step_id", "=", self.s3.id),
+                        ("record_id.res_id", "=", self.lead_1.id),
+                    ]
+                )
+            ),
             1,
         )
 
@@ -437,11 +439,14 @@ class TestScenario(AutomationMassMailingCase):
             automation_figure="mail_opened"
         ).action_view_traces()
         self.assertEqual(action["res_model"], "mailing.trace")
-        opened = self.env["mailing.trace"].with_user(self.user_marketing).search(
-            action["domain"]
+        opened = (
+            self.env["mailing.trace"]
+            .with_user(self.user_marketing)
+            .search(action["domain"])
         )
         self.assertEqual(
-            opened, self.traces(self.s1, self.lead_1) | self.traces(self.s1, self.lead_2)
+            opened,
+            self.traces(self.s1, self.lead_1) | self.traces(self.s1, self.lead_2),
         )
         action = a1_marketing.with_context(
             automation_figure="sms_bounced"
@@ -451,9 +456,11 @@ class TestScenario(AutomationMassMailingCase):
             self.traces(self.s2, self.lead_2),
         )
         # R36: the step's own buttons.
-        action = self.s2.with_user(self.user_marketing).with_context(
-            automation_figure="sms_clicked"
-        ).action_view_traces()
+        action = (
+            self.s2.with_user(self.user_marketing)
+            .with_context(automation_figure="sms_clicked")
+            .action_view_traces()
+        )
         self.assertEqual(
             self.env["mailing.trace"].search(action["domain"]),
             self.traces(self.s2, self.lead_1),

@@ -12,6 +12,6 @@
   Odoo Community's `mass_mailing`, `mass_mailing_sms`, `mass_mailing_crm`, `sms`, `utm`
   and `link_tracker` (LGPL-3) through their public methods. No code was copied from
   either.
-- Licence: AGPL-3, because the module depends on and extends `automation_oca` (spec
-  2.1, issue #20).
+- Licence: AGPL-3, because the module depends on and extends `automation_oca` (spec 2.1,
+  issue #20).
 - Encountered forbidden material: none

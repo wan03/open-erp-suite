@@ -57,9 +57,11 @@ class AutomationRecordStep(models.Model):
 
     def _get_waiting_children(self, trigger_type):
         return self.child_ids.filtered(
-            lambda r: r.trigger_type == trigger_type
-            and not r.scheduled_date
-            and r.state == "scheduled"
+            lambda r: (
+                r.trigger_type == trigger_type
+                and not r.scheduled_date
+                and r.state == "scheduled"
+            )
         )
 
     def _set_sms_clicked(self):

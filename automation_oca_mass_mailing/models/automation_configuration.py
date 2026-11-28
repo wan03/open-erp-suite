@@ -11,7 +11,10 @@ from odoo.tools import float_round
 # Section D: each figure is a condition on the traces of step mailings.
 MAILING_FIGURES = {
     "mail_sent": [("trace_type", "=", "mail"), ("sent_datetime", "!=", False)],
-    "mail_opened": [("trace_type", "=", "mail"), ("trace_status", "in", ["open", "reply"])],
+    "mail_opened": [
+        ("trace_type", "=", "mail"),
+        ("trace_status", "in", ["open", "reply"]),
+    ],
     "mail_clicked": [
         ("trace_type", "=", "mail"),
         ("links_click_datetime", "!=", False),
@@ -36,7 +39,6 @@ class AutomationConfiguration(models.Model):
 
     campaign_id = fields.Many2one(
         "utm.campaign",
-        string="Campaign",
         required=True,
         copy=False,
         ondelete="restrict",
@@ -51,15 +53,9 @@ class AutomationConfiguration(models.Model):
     mail_replied_count = fields.Integer(compute="_compute_mailing_figures")
     mail_bounced_count = fields.Integer(compute="_compute_mailing_figures")
     mail_opened_rate = fields.Float(compute="_compute_mailing_figures", digits=(16, 2))
-    mail_clicked_rate = fields.Float(
-        compute="_compute_mailing_figures", digits=(16, 2)
-    )
-    mail_replied_rate = fields.Float(
-        compute="_compute_mailing_figures", digits=(16, 2)
-    )
-    mail_bounced_rate = fields.Float(
-        compute="_compute_mailing_figures", digits=(16, 2)
-    )
+    mail_clicked_rate = fields.Float(compute="_compute_mailing_figures", digits=(16, 2))
+    mail_replied_rate = fields.Float(compute="_compute_mailing_figures", digits=(16, 2))
+    mail_bounced_rate = fields.Float(compute="_compute_mailing_figures", digits=(16, 2))
     sms_sent_count = fields.Integer(compute="_compute_mailing_figures")
     sms_clicked_count = fields.Integer(compute="_compute_mailing_figures")
     sms_bounced_count = fields.Integer(compute="_compute_mailing_figures")
@@ -196,9 +192,7 @@ class AutomationConfiguration(models.Model):
             traces = self.env["mailing.trace"].sudo()
             for figure, domain in MAILING_FIGURES.items():
                 groups = traces._read_group(
-                    Domain.AND(
-                        [domain, [("mass_mailing_id", "in", all_mailings.ids)]]
-                    ),
+                    Domain.AND([domain, [("mass_mailing_id", "in", all_mailings.ids)]]),
                     ["mass_mailing_id"],
                     ["__count"],
                 )
@@ -255,8 +249,14 @@ class AutomationConfiguration(models.Model):
         )
         if figure.startswith("sms_"):
             action["views"] = [
-                (self.env.ref("mass_mailing_sms.mailing_trace_view_tree_sms").id, "list"),
-                (self.env.ref("mass_mailing_sms.mailing_trace_view_form_sms").id, "form"),
+                (
+                    self.env.ref("mass_mailing_sms.mailing_trace_view_tree_sms").id,
+                    "list",
+                ),
+                (
+                    self.env.ref("mass_mailing_sms.mailing_trace_view_form_sms").id,
+                    "form",
+                ),
                 (False, "graph"),
                 (False, "pivot"),
             ]

@@ -15,7 +15,6 @@ class MailingMailing(models.Model):
 
     automation_step_id = fields.Many2one(
         "automation.configuration.step",
-        string="Automation Step",
         index="btree_not_null",
         ondelete="set null",
         readonly=True,
@@ -60,9 +59,9 @@ class MailingMailing(models.Model):
 
     def write(self, vals):
         step_mailings = self.filtered(lambda m: m._is_automation_step_mailing())
-        locked_keys = (
-            "state" in vals and vals["state"] != "done"
-        ) or vals.get("kpi_mail_required")
+        locked_keys = ("state" in vals and vals["state"] != "done") or vals.get(
+            "kpi_mail_required"
+        )
         if not step_mailings or not locked_keys:
             return super().write(vals)
         step_vals = dict(vals)

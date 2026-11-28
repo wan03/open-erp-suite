@@ -80,10 +80,7 @@
                                     context="{'automation_figure': 'mail_opened'}"
                                     groups="mass_mailing.group_mass_mailing_user"
                                 >
-                                    <field
-                                        name="mail_opened_count"
-                                        class="oe_inline"
-                                    />
+                                    <field name="mail_opened_count" class="oe_inline" />
                                 </button>
                                 <field
                                     name="mail_opened_count"
@@ -91,9 +88,9 @@
                                     groups="!mass_mailing.group_mass_mailing_user"
                                 />
                                 <span class="ms-2">(<field
-                                        name="mail_opened_rate"
-                                        class="oe_inline"
-                                    /> %)</span>
+                                    name="mail_opened_rate"
+                                    class="oe_inline"
+                                /> %)</span>
                             </div>
                             <label for="mail_clicked_count" string="Clicked" />
                             <div name="mail_clicked">
@@ -115,9 +112,9 @@
                                     groups="!mass_mailing.group_mass_mailing_user"
                                 />
                                 <span class="ms-2">(<field
-                                        name="mail_clicked_rate"
-                                        class="oe_inline"
-                                    /> %)</span>
+                                    name="mail_clicked_rate"
+                                    class="oe_inline"
+                                /> %)</span>
                             </div>
                             <label for="mail_replied_count" string="Replied" />
                             <div name="mail_replied">
@@ -139,9 +136,9 @@
                                     groups="!mass_mailing.group_mass_mailing_user"
                                 />
                                 <span class="ms-2">(<field
-                                        name="mail_replied_rate"
-                                        class="oe_inline"
-                                    /> %)</span>
+                                    name="mail_replied_rate"
+                                    class="oe_inline"
+                                /> %)</span>
                             </div>
                             <label for="mail_bounced_count" string="Bounced" />
                             <div name="mail_bounced">
@@ -163,9 +160,9 @@
                                     groups="!mass_mailing.group_mass_mailing_user"
                                 />
                                 <span class="ms-2">(<field
-                                        name="mail_bounced_rate"
-                                        class="oe_inline"
-                                    /> %)</span>
+                                    name="mail_bounced_rate"
+                                    class="oe_inline"
+                                /> %)</span>
                             </div>
                         </group>
                         <group
@@ -199,10 +196,7 @@
                                     context="{'automation_figure': 'sms_clicked'}"
                                     groups="mass_mailing.group_mass_mailing_user"
                                 >
-                                    <field
-                                        name="sms_clicked_count"
-                                        class="oe_inline"
-                                    />
+                                    <field name="sms_clicked_count" class="oe_inline" />
                                 </button>
                                 <field
                                     name="sms_clicked_count"
@@ -210,9 +204,9 @@
                                     groups="!mass_mailing.group_mass_mailing_user"
                                 />
                                 <span class="ms-2">(<field
-                                        name="sms_clicked_rate"
-                                        class="oe_inline"
-                                    /> %)</span>
+                                    name="sms_clicked_rate"
+                                    class="oe_inline"
+                                /> %)</span>
                             </div>
                             <label for="sms_bounced_count" string="Bounced" />
                             <div name="sms_bounced">
@@ -223,10 +217,7 @@
                                     context="{'automation_figure': 'sms_bounced'}"
                                     groups="mass_mailing.group_mass_mailing_user"
                                 >
-                                    <field
-                                        name="sms_bounced_count"
-                                        class="oe_inline"
-                                    />
+                                    <field name="sms_bounced_count" class="oe_inline" />
                                 </button>
                                 <field
                                     name="sms_bounced_count"
@@ -234,9 +225,9 @@
                                     groups="!mass_mailing.group_mass_mailing_user"
                                 />
                                 <span class="ms-2">(<field
-                                        name="sms_bounced_rate"
-                                        class="oe_inline"
-                                    /> %)</span>
+                                    name="sms_bounced_rate"
+                                    class="oe_inline"
+                                /> %)</span>
                             </div>
                         </group>
                         <group
