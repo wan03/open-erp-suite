@@ -40,7 +40,9 @@ class TestReceivedJourney(ReceiverCommon, HttpCase):
         values = fixtures.f31()
         values["Encabezado"]["Totales"]["TotalITBISRetenido"] = "135.00"
         self.record = self.bill_of(self.signed(values))
-        self.record.sudo().write({"dgii_state": "accepted", "dgii_next_check_at": False})
+        self.record.sudo().write(
+            {"dgii_state": "accepted", "dgii_next_check_at": False}
+        )
 
     def test_received_journey(self):
         """R33, R48, R53-R56 through the user interface."""

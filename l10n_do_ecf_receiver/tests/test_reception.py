@@ -9,6 +9,7 @@ from lxml import etree
 
 from odoo import fields
 from odoo.tests import HttpCase, tagged
+from odoo.tools import mute_logger
 
 from odoo.addons.l10n_do_ecf.tests.certificates import make_certificate
 from odoo.addons.l10n_do_ecf.tests.xmlsec_tools import sign as xmlsec_sign
@@ -121,7 +122,10 @@ class TestReception(ReceiverCommon, HttpCase):
             self.assertEqual(
                 response.content.decode(),
                 json.dumps(
-                    {"mensaje": "Solicitud no válida.", "referencia": body["referencia"]},
+                    {
+                        "mensaje": "Solicitud no válida.",
+                        "referencia": body["referencia"],
+                    },
                     ensure_ascii=False,
                 ),
             )
@@ -188,9 +192,7 @@ class TestReception(ReceiverCommon, HttpCase):
         self.assertArecf(response.content, "1", "1")
 
         values = fixtures.f31()
-        values["Encabezado"]["IdDoc"].update(
-            {"TipoeCF": "41", "eNCF": "E410000000101"}
-        )
+        values["Encabezado"]["IdDoc"].update({"TipoeCF": "41", "eNCF": "E410000000101"})
         response = self.post(self.signed(values, check_xsd=False))
         self.assertArecf(response.content, "1", "1")
 
@@ -337,7 +339,9 @@ class TestReception(ReceiverCommon, HttpCase):
         answer = etree.fromstring(response.content)
         self.assertEqual(answer.tag, "RespuestaAutenticacion")
         token = answer.findtext("token")
-        self.assertTrue(token and answer.findtext("expira") and answer.findtext("expedido"))
+        self.assertTrue(
+            token and answer.findtext("expira") and answer.findtext("expedido")
+        )
         again = self.url_open(
             VALIDATE, files={"xml": ("semilla.xml", signed_seed, "text/xml")}
         )
@@ -363,7 +367,9 @@ class TestReception(ReceiverCommon, HttpCase):
         self.company.l10n_do_ecf_inbound_auth = True
         response, _seed = self._token(accept="application/json")
         self.assertEqual(response.status_code, 200)
-        self.assertEqual(set(json.loads(response.content)), {"token", "expira", "expedido"})
+        self.assertEqual(
+            set(json.loads(response.content)), {"token", "expira", "expedido"}
+        )
 
     # ------------------------------------------------------------------
     # 9: the company cannot sign
@@ -481,15 +487,24 @@ class TestReception(ReceiverCommon, HttpCase):
         started = time.monotonic()
         self.assertGenericError(self.post(laughs), 400)
         self.assertLess(time.monotonic() - started, 2)
-        with patch(
-            "odoo.addons.l10n_do_ecf_receiver.models.l10n_do_ecf_received."
-            "L10nDoEcfReceived._receive_inbound",
-            side_effect=RuntimeError("boom in /opt/odoo"),
+        with (
+            patch(
+                "odoo.addons.l10n_do_ecf_receiver.models.l10n_do_ecf_received."
+                "L10nDoEcfReceived._receive_inbound",
+                side_effect=RuntimeError("boom in /opt/odoo"),
+            ),
+            mute_logger("odoo.addons.l10n_do_ecf_receiver.controllers.main"),
         ):
             response = self.post(self.signed())
         self.assertGenericError(response, 503)
         text = response.content.decode()
-        for leak in ("Traceback", "odoo", self.env.cr.dbname, self.company.name, "boom"):
+        for leak in (
+            "Traceback",
+            "odoo",
+            self.env.cr.dbname,
+            self.company.name,
+            "boom",
+        ):
             self.assertNotIn(leak, text)
 
     # ------------------------------------------------------------------
@@ -515,4 +530,3 @@ class TestReception(ReceiverCommon, HttpCase):
             dumped = json.dumps(log.read()[0], default=str)
             self.assertNotIn("secreto-que-no-existe", dumped)
             self.assertNotIn("Resma de papel", dumped)
-

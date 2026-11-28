@@ -54,46 +54,76 @@
                     groups="account.group_account_manager"
                 >
                     <div class="content-group">
-                            <div class="row">
-                                <label for="l10n_do_ecf_rcv_limit_seed_minute" class="col-lg-7 o_light_label" />
-                                <field name="l10n_do_ecf_rcv_limit_seed_minute" />
-                            </div>
-                            <div class="row">
-                                <label for="l10n_do_ecf_rcv_limit_seed_hour" class="col-lg-7 o_light_label" />
-                                <field name="l10n_do_ecf_rcv_limit_seed_hour" />
-                            </div>
-                            <div class="row">
-                                <label for="l10n_do_ecf_rcv_limit_validate_minute" class="col-lg-7 o_light_label" />
-                                <field name="l10n_do_ecf_rcv_limit_validate_minute" />
-                            </div>
-                            <div class="row">
-                                <label for="l10n_do_ecf_rcv_limit_validate_hour" class="col-lg-7 o_light_label" />
-                                <field name="l10n_do_ecf_rcv_limit_validate_hour" />
-                            </div>
-                            <div class="row">
-                                <label for="l10n_do_ecf_rcv_limit_reception_minute" class="col-lg-7 o_light_label" />
-                                <field name="l10n_do_ecf_rcv_limit_reception_minute" />
-                            </div>
-                            <div class="row">
-                                <label for="l10n_do_ecf_rcv_limit_reception_hour" class="col-lg-7 o_light_label" />
-                                <field name="l10n_do_ecf_rcv_limit_reception_hour" />
-                            </div>
-                            <div class="row">
-                                <label for="l10n_do_ecf_rcv_limit_approval_minute" class="col-lg-7 o_light_label" />
-                                <field name="l10n_do_ecf_rcv_limit_approval_minute" />
-                            </div>
-                            <div class="row">
-                                <label for="l10n_do_ecf_rcv_limit_approval_hour" class="col-lg-7 o_light_label" />
-                                <field name="l10n_do_ecf_rcv_limit_approval_hour" />
-                            </div>
-                            <div class="row">
-                                <label for="l10n_do_ecf_rcv_limit_all_minute" class="col-lg-7 o_light_label" />
-                                <field name="l10n_do_ecf_rcv_limit_all_minute" />
-                            </div>
-                            <div class="row">
-                                <label for="l10n_do_ecf_rcv_limit_failures" class="col-lg-7 o_light_label" />
-                                <field name="l10n_do_ecf_rcv_limit_failures" />
-                            </div>
+                        <div class="row">
+                            <label
+                                for="l10n_do_ecf_rcv_limit_seed_minute"
+                                class="col-lg-7 o_light_label"
+                            />
+                            <field name="l10n_do_ecf_rcv_limit_seed_minute" />
+                        </div>
+                        <div class="row">
+                            <label
+                                for="l10n_do_ecf_rcv_limit_seed_hour"
+                                class="col-lg-7 o_light_label"
+                            />
+                            <field name="l10n_do_ecf_rcv_limit_seed_hour" />
+                        </div>
+                        <div class="row">
+                            <label
+                                for="l10n_do_ecf_rcv_limit_validate_minute"
+                                class="col-lg-7 o_light_label"
+                            />
+                            <field name="l10n_do_ecf_rcv_limit_validate_minute" />
+                        </div>
+                        <div class="row">
+                            <label
+                                for="l10n_do_ecf_rcv_limit_validate_hour"
+                                class="col-lg-7 o_light_label"
+                            />
+                            <field name="l10n_do_ecf_rcv_limit_validate_hour" />
+                        </div>
+                        <div class="row">
+                            <label
+                                for="l10n_do_ecf_rcv_limit_reception_minute"
+                                class="col-lg-7 o_light_label"
+                            />
+                            <field name="l10n_do_ecf_rcv_limit_reception_minute" />
+                        </div>
+                        <div class="row">
+                            <label
+                                for="l10n_do_ecf_rcv_limit_reception_hour"
+                                class="col-lg-7 o_light_label"
+                            />
+                            <field name="l10n_do_ecf_rcv_limit_reception_hour" />
+                        </div>
+                        <div class="row">
+                            <label
+                                for="l10n_do_ecf_rcv_limit_approval_minute"
+                                class="col-lg-7 o_light_label"
+                            />
+                            <field name="l10n_do_ecf_rcv_limit_approval_minute" />
+                        </div>
+                        <div class="row">
+                            <label
+                                for="l10n_do_ecf_rcv_limit_approval_hour"
+                                class="col-lg-7 o_light_label"
+                            />
+                            <field name="l10n_do_ecf_rcv_limit_approval_hour" />
+                        </div>
+                        <div class="row">
+                            <label
+                                for="l10n_do_ecf_rcv_limit_all_minute"
+                                class="col-lg-7 o_light_label"
+                            />
+                            <field name="l10n_do_ecf_rcv_limit_all_minute" />
+                        </div>
+                        <div class="row">
+                            <label
+                                for="l10n_do_ecf_rcv_limit_failures"
+                                class="col-lg-7 o_light_label"
+                            />
+                            <field name="l10n_do_ecf_rcv_limit_failures" />
+                        </div>
                     </div>
                 </setting>
             </xpath>

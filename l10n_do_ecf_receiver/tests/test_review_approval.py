@@ -95,7 +95,9 @@ class TestReviewAndApproval(ReceiverCommon):
         self.assertTrue(record.bill_id.l10n_do_ecf_rcv_can_decide)
         record.bill_id.with_user(self.ana).action_l10n_do_ecf_rcv_approve()
         self.run_postcommit()
-        detail = self.assertAcecf(self.attachment_bytes(record.acecf_attachment_id), "1")
+        detail = self.assertAcecf(
+            self.attachment_bytes(record.acecf_attachment_id), "1"
+        )
         self.assertIsNone(detail.find("DetalleMotivoRechazo"))
         self.assertEqual(record.acecf_attachment_id.name, "131000012E310000000101.xml")
         [(filename, data, _headers)] = self.fake.supplier_approvals
@@ -125,7 +127,11 @@ class TestReviewAndApproval(ReceiverCommon):
         record = self.accepted_record()
         self.fake.supplier_answer = (400, "Documento ya rechazado")
         self.fake.dgii_approval_answers.append(
-            {"mensaje": ["El e-CF no requiere aprobación"], "estado": "", "codigo": "02"}
+            {
+                "mensaje": ["El e-CF no requiere aprobación"],
+                "estado": "",
+                "codigo": "02",
+            }
         )
         Wizard = self.env["l10n_do_ecf.received.reject"]
         with self.assertRaises(ValidationError):
@@ -234,9 +240,7 @@ class TestReviewAndApproval(ReceiverCommon):
                 ],
             }
         )
-        self.assertFalse(
-            self.env["l10n_do_ecf.received"].with_user(clerk).search([])
-        )
+        self.assertFalse(self.env["l10n_do_ecf.received"].with_user(clerk).search([]))
         with self.assertRaises(AccessError):
             record.with_user(clerk).read(["encf"])
         self.assertTrue(record.with_user(self.ana).read(["encf"]))
@@ -286,6 +290,4 @@ class TestReviewAndApproval(ReceiverCommon):
             self.company.write(
                 {"l10n_do_ecf_enabled": False, "l10n_do_ecf_rcv_enabled": True}
             )
-        self.assertIn(
-            "/fe/recepcion/api/ecf", self.company.l10n_do_ecf_service_urls
-        )
+        self.assertIn("/fe/recepcion/api/ecf", self.company.l10n_do_ecf_service_urls)

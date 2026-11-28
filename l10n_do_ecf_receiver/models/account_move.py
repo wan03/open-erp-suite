@@ -252,9 +252,7 @@ class AccountMove(models.Model):
     # ------------------------------------------------------------------
 
     def unlink(self):
-        records = self.l10n_do_ecf_rcv_received_id.filtered(
-            lambda r: r.bill_id & self
-        )
+        records = self.l10n_do_ecf_rcv_received_id.filtered(lambda r: r.bill_id & self)
         res = super().unlink()
         records.sudo().write({"bill_state": "none", "bill_id": False})
         return res

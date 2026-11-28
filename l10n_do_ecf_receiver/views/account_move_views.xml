@@ -88,13 +88,13 @@
                         <field name="l10n_do_ecf_rcv_decision" class="d-inline" />
                         (supplier:
                         <field
-                            name="l10n_do_ecf_rcv_supplier_state"
-                            class="d-inline"
-                        />, DGII:
+                    name="l10n_do_ecf_rcv_supplier_state"
+                    class="d-inline"
+                />, DGII:
                         <field
-                            name="l10n_do_ecf_rcv_dgii_approval_state"
-                            class="d-inline"
-                        />)
+                    name="l10n_do_ecf_rcv_dgii_approval_state"
+                    class="d-inline"
+                />)
                     </span>
                 </div>
             </xpath>
@@ -122,7 +122,10 @@
         </field>
     </record>
 
-    <record id="view_account_invoice_filter_inherit_l10n_do_ecf_receiver" model="ir.ui.view">
+    <record
+        id="view_account_invoice_filter_inherit_l10n_do_ecf_receiver"
+        model="ir.ui.view"
+    >
         <field name="name">account.move.search.l10n_do_ecf_receiver</field>
         <field name="model">account.move</field>
         <field name="inherit_id" ref="account.view_account_invoice_filter" />

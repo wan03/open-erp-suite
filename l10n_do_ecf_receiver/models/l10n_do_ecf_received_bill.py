@@ -230,8 +230,9 @@ class BillBuilder:
                 )
                 products = self._company_products(
                     infos.product_id
-                    | infos.filtered(lambda i: not i.product_id)
-                    .product_tmpl_id.product_variant_ids
+                    | infos.filtered(
+                        lambda i: not i.product_id
+                    ).product_tmpl_id.product_variant_ids
                 )
                 if len(products) == 1:
                     return products
@@ -282,7 +283,9 @@ class BillBuilder:
                 "l10n_do_ecf_rcv_line_key": line_key,
             }
         quantity = _float(item, "CantidadItem") or 0.0
-        price = self.amount(item, "PrecioUnitarioItem", "OtraMonedaDetalle/PrecioOtraMoneda")
+        price = self.amount(
+            item, "PrecioUnitarioItem", "OtraMonedaDetalle/PrecioOtraMoneda"
+        )
         price = price or 0.0
         values = {
             "name": label,
@@ -439,8 +442,11 @@ class BillBuilder:
         return values
 
 
-class L10nDoEcfReceived(models.Model):
-    _inherit = "l10n_do_ecf.received"
+class L10nDoEcfReceivedBill(models.AbstractModel):
+    """Methods of the received e-CF for draft bills."""
+
+    _name = "l10n_do_ecf.received.bill.mixin"
+    _description = "Received e-CF: draft bills"
 
     def _create_bill_isolated(self):
         """R33: the scheduled action makes one attempt; Retry and Create bill
@@ -537,8 +543,7 @@ class L10nDoEcfReceived(models.Model):
 
     def _reference_fields(self, root):
         return {
-            "modified_ncf": text(root, "InformacionReferencia/NCFModificado")
-            or False,
+            "modified_ncf": text(root, "InformacionReferencia/NCFModificado") or False,
             "modification_code": text(root, "InformacionReferencia/CodigoModificacion")
             or False,
             "modification_reason": text(root, "InformacionReferencia/RazonModificacion")

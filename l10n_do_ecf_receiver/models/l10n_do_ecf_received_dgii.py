@@ -28,8 +28,11 @@ def _dgii_date(value):
     return None
 
 
-class L10nDoEcfReceived(models.Model):
-    _inherit = "l10n_do_ecf.received"
+class L10nDoEcfReceivedDgii(models.AbstractModel):
+    """Methods of the received e-CF for DGII status."""
+
+    _name = "l10n_do_ecf.received.dgii.mixin"
+    _description = "Received e-CF: DGII status"
 
     def _check_dgii_status(self, manual=False):
         """R30: ask DGII's consultaestado about the document."""

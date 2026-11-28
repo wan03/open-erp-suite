@@ -113,8 +113,10 @@ class ReceiverCommon(EcfCommon):
     def receive(self, data, client_ip="127.0.0.1"):
         """The reception's processing (R8 steps 4-11) without HTTP, as the
         controller runs it (superuser)."""
-        return self.env["l10n_do_ecf.received"].sudo()._receive_inbound(
-            data, client_ip, lambda env, fingerprint: True
+        return (
+            self.env["l10n_do_ecf.received"]
+            .sudo()
+            ._receive_inbound(data, client_ip, lambda env, fingerprint: True)
         )
 
     def run_cron(self):

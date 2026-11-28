@@ -14,12 +14,15 @@ from odoo.addons.l10n_do_ecf.models.account_move import DO_TZ
 from odoo.addons.l10n_do_ecf.tools import xmldsig, xmltools
 
 from ..const import (
+    APPROVAL_DECISIONS,
     BILL_STATES,
     DGII_ACCEPTED,
+    DGII_APPROVAL_STATES,
     DGII_STATES,
     NOT_RECEIVED_CODES,
     REASON_CODES,
     RECEIPT_STATES,
+    SUPPLIER_STATES,
 )
 from ..tools import xmlcheck
 from ..tools.xmlcheck import CheckError, text
@@ -44,7 +47,13 @@ def _parse_float(value):
 class L10nDoEcfReceived(models.Model):
     _name = "l10n_do_ecf.received"
     _description = "Received e-CF"
-    _inherit = ["mail.thread", "mail.activity.mixin"]
+    _inherit = [
+        "mail.thread",
+        "mail.activity.mixin",
+        "l10n_do_ecf.received.dgii.mixin",
+        "l10n_do_ecf.received.bill.mixin",
+        "l10n_do_ecf.received.approval.mixin",
+    ]
     _order = "id desc"
     _rec_name = "encf"
     _check_company_auto = True
@@ -133,9 +142,11 @@ class L10nDoEcfReceived(models.Model):
 
     # R33, R52
     bill_id = fields.Many2one(
-        "account.move", string="Bill", readonly=True, ondelete="set null", index=True
+        "account.move", readonly=True, ondelete="set null", index=True
     )
-    bill_partner_id = fields.Many2one(related="bill_id.partner_id", string="Bill partner")
+    bill_partner_id = fields.Many2one(
+        related="bill_id.partner_id", string="Bill partner"
+    )
     bill_state = fields.Selection(BILL_STATES, default="none", readonly=True)
     bill_error = fields.Text(readonly=True, groups="account.group_account_user")
     bill_note = fields.Char(readonly=True)
@@ -151,6 +162,75 @@ class L10nDoEcfReceived(models.Model):
     open_reasons_text = fields.Text(
         string="Open review reasons", compute="_compute_open_reasons_text"
     )
+
+    # R53-R56
+    approval_decision = fields.Selection(
+        APPROVAL_DECISIONS, string="Commercial decision", readonly=True
+    )
+    approval_reason = fields.Char(string="Rejection reason", readonly=True)
+    approval_decided_at = fields.Datetime(string="Decided at", readonly=True)
+    approval_decided_by_id = fields.Many2one(
+        "res.users", string="Decided by", readonly=True
+    )
+    acecf_attachment_id = fields.Many2one(
+        "ir.attachment", string="Commercial approval (ACECF)", readonly=True
+    )
+    supplier_state = fields.Selection(
+        SUPPLIER_STATES, string="Delivery to the supplier", readonly=True
+    )
+    supplier_answer = fields.Text(string="Supplier's answer", readonly=True)
+    supplier_count = fields.Integer(string="Delivery attempts", readonly=True)
+    supplier_first_at = fields.Datetime(readonly=True)
+    supplier_next_at = fields.Datetime(readonly=True, index=True)
+    dgii_approval_state = fields.Selection(
+        DGII_APPROVAL_STATES, string="Copy to DGII", readonly=True
+    )
+    dgii_approval_answer = fields.Text(string="DGII's answer", readonly=True)
+    dgii_approval_count = fields.Integer(readonly=True)
+    dgii_approval_first_at = fields.Datetime(readonly=True)
+    dgii_approval_next_at = fields.Datetime(readonly=True, index=True)
+    approval_needs_review = fields.Boolean(
+        string="Approval needs review",
+        readonly=True,
+        help="An ACECF could not be delivered within 72 hours.",
+    )
+    can_decide = fields.Boolean(compute="_compute_can_decide")
+    approval_pending = fields.Boolean(
+        compute="_compute_can_decide", search="_search_approval_pending"
+    )
+
+    @api.depends(
+        "receipt_state",
+        "dgii_state",
+        "environment",
+        "company_id.l10n_do_ecf_environment",
+        "approval_decision",
+    )
+    def _compute_can_decide(self):
+        """R53: received, accepted by DGII, in the company's current
+        environment, and no decision yet."""
+        for record in self:
+            pending = (
+                record.receipt_state == "received"
+                and record.dgii_state in DGII_ACCEPTED
+                and not record.approval_decision
+            )
+            record.approval_pending = pending
+            record.can_decide = pending and (
+                record.environment == record.company_id.l10n_do_ecf_environment
+            )
+
+    def _search_approval_pending(self, operator, value):
+        if operator not in ("=", "!=") or not isinstance(value, bool):
+            return NotImplemented
+        domain = [
+            ("receipt_state", "=", "received"),
+            ("dgii_state", "in", list(DGII_ACCEPTED)),
+            ("approval_decision", "=", False),
+        ]
+        if (operator == "=") == value:
+            return domain
+        return ["!", *domain]
 
     @api.depends("environment")
     def _compute_is_test_environment(self):
@@ -517,9 +597,7 @@ class L10nDoEcfReceived(models.Model):
         errors = xmltools.validate(root, "ARECF")
         if errors:
             raise UserError(self.env._("The receipt is not valid: %s", errors[0]))
-        signed, _value = self.env["l10n_do_ecf.client"]._sign_xml(
-            self.company_id, root
-        )
+        signed, _value = self.env["l10n_do_ecf.client"]._sign_xml(self.company_id, root)
         return signed
 
     def _initial_dgii_values(self):
@@ -589,9 +667,9 @@ class L10nDoEcfReceived(models.Model):
             ],
             order="dgii_next_check_at, id",
         )
-        due.filtered(
-            lambda r: not r.company_id.l10n_do_ecf_offline
-        )._each_isolated("_check_dgii_status")
+        due.filtered(lambda r: not r.company_id.l10n_do_ecf_offline)._each_isolated(
+            "_check_dgii_status"
+        )
         self._cron_send_approvals(now)
 
     # ------------------------------------------------------------------

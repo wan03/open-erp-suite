@@ -21,7 +21,7 @@ class L10nDoEcfReceivedReason(models.Model):
     )
     company_id = fields.Many2one(related="received_id.company_id", store=True)
     bill_id = fields.Many2one(
-        "account.move", string="Bill", index=True, ondelete="set null", readonly=True
+        "account.move", index=True, ondelete="set null", readonly=True
     )
     code = fields.Selection(REASON_CODES, required=True, readonly=True)
     line_number = fields.Integer(readonly=True)

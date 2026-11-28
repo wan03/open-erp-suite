@@ -131,7 +131,9 @@ class L10nDoEcfInboundLog(models.Model):
                 self._window_wait(
                     now, timedelta(minutes=1), per_minute, client_ip, service
                 ),
-                self._window_wait(now, timedelta(hours=1), per_hour, client_ip, service),
+                self._window_wait(
+                    now, timedelta(hours=1), per_hour, client_ip, service
+                ),
                 self._window_wait(
                     now,
                     timedelta(minutes=1),

@@ -46,8 +46,9 @@ def _route(service, route=None, **routing):
 
 
 def _refusal_reason(response):
-    return request.httprequest.environ.get(REFUSAL_REASON_KEY) or (
-        response.get_data(as_text=True)[:200]
+    return (
+        request.httprequest.environ.get(REFUSAL_REASON_KEY)
+        or (response.get_data(as_text=True)[:200])
     )
 
 
@@ -86,9 +87,7 @@ class EcfReceiverController(EcfInboundController):
         except NotFound:
             return inbound.answer(info, 404, internal_reason="no inbound auth")
         if response.status_code != 200:
-            return inbound.answer(
-                info, 400, internal_reason=_refusal_reason(response)
-            )
+            return inbound.answer(info, 400, internal_reason=_refusal_reason(response))
         values = json.loads(response.get_data())
         if self._wants_xml():
             return inbound.answer(
@@ -117,9 +116,7 @@ class EcfReceiverController(EcfInboundController):
                 internal_reason="missing, unknown or expired token",
             )
         if status != 200:
-            return inbound.answer(
-                info, 400, internal_reason=_refusal_reason(response)
-            )
+            return inbound.answer(info, 400, internal_reason=_refusal_reason(response))
         return inbound.answer(info, 200, body=response.get_data())
 
     @staticmethod

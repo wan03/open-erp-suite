@@ -1,9 +1,9 @@
 Receive the electronic fiscal documents (e-CF) that suppliers issue to a Dominican
 company, as DGII requires of every electronic issuer.
 
-- Publishes the reception service (`/fe/recepcion/api/ecf`), checks every delivered
-  e-CF (buyer, DGII's XSD, digital signature, duplicates) and answers at once with a
-  signed receipt (ARECF).
+- Publishes the reception service (`/fe/recepcion/api/ecf`), checks every delivered e-CF
+  (buyer, DGII's XSD, digital signature, duplicates) and answers at once with a signed
+  receipt (ARECF).
 - Protects the four public services (reception, and the authentication and
   commercial-approval services of `l10n_do_ecf`) with rate and size limits, fixed error
   answers that reveal nothing, and a request log.

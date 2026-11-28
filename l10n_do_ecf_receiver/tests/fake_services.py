@@ -21,13 +21,14 @@ SUPPLIER_HOST = BUYER_HOST  # the issuer fake's "other taxpayer"
 
 class FakeReceiverServices(FakeDgii):
     def reset(self):
-        super().reset()
+        result = super().reset()
         self.status_answers = deque()  # consultaestado answers, in order
         self.status_default = {"codigo": 1, "estado": "Aceptado"}
         self.dgii_approval_answers = deque()
         self.dgii_approvals = []  # (filename, bytes, headers)
         self.supplier_approvals = []  # (filename, bytes, headers)
         self.supplier_answer = (200, "OK")
+        return result
 
     def _operation(self, host, path):
         if host == SUPPLIER_HOST and path.endswith("/fe/aprobacioncomercial/api/ecf"):
@@ -54,7 +55,11 @@ class FakeReceiverServices(FakeDgii):
         answer = (
             self.dgii_approval_answers.popleft()
             if self.dgii_approval_answers
-            else {"mensaje": [], "estado": "Aprobacion comercial registrada", "codigo": "01"}
+            else {
+                "mensaje": [],
+                "estado": "Aprobacion comercial registrada",
+                "codigo": "01",
+            }
         )
         if isinstance(answer, tuple):
             return make_response(request, *answer)

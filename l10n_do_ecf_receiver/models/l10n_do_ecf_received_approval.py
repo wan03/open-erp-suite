@@ -15,13 +15,7 @@ from odoo.addons.l10n_do_ecf.models.l10n_do_ecf_client import (
 from odoo.addons.l10n_do_ecf.models.l10n_do_ecf_document import backoff_minutes
 from odoo.addons.l10n_do_ecf.tools import xmltools
 
-from ..const import (
-    APPROVAL_DECISIONS,
-    APPROVAL_RETRY_HOURS,
-    DGII_ACCEPTED,
-    DGII_APPROVAL_STATES,
-    SUPPLIER_STATES,
-)
+from ..const import APPROVAL_RETRY_HOURS
 
 _logger = logging.getLogger(__name__)
 
@@ -29,76 +23,12 @@ DGII_APPROVAL_PATH = "aprobacioncomercial/api/aprobacioncomercial"
 MAX_REASON = 250
 
 
-class L10nDoEcfReceived(models.Model):
-    _inherit = "l10n_do_ecf.received"
+class L10nDoEcfReceivedApproval(models.AbstractModel):
+    """Methods of the received e-CF for the commercial decision; the fields are
+    on l10n_do_ecf.received."""
 
-    approval_decision = fields.Selection(
-        APPROVAL_DECISIONS, string="Commercial decision", readonly=True
-    )
-    approval_reason = fields.Char(string="Rejection reason", readonly=True)
-    approval_decided_at = fields.Datetime(string="Decided at", readonly=True)
-    approval_decided_by_id = fields.Many2one(
-        "res.users", string="Decided by", readonly=True
-    )
-    acecf_attachment_id = fields.Many2one(
-        "ir.attachment", string="Commercial approval (ACECF)", readonly=True
-    )
-    supplier_state = fields.Selection(
-        SUPPLIER_STATES, string="Delivery to the supplier", readonly=True
-    )
-    supplier_answer = fields.Text(string="Supplier's answer", readonly=True)
-    supplier_count = fields.Integer(string="Delivery attempts", readonly=True)
-    supplier_first_at = fields.Datetime(readonly=True)
-    supplier_next_at = fields.Datetime(readonly=True, index=True)
-    dgii_approval_state = fields.Selection(
-        DGII_APPROVAL_STATES, string="Copy to DGII", readonly=True
-    )
-    dgii_approval_answer = fields.Text(string="DGII's answer", readonly=True)
-    dgii_approval_count = fields.Integer(readonly=True)
-    dgii_approval_first_at = fields.Datetime(readonly=True)
-    dgii_approval_next_at = fields.Datetime(readonly=True, index=True)
-    approval_needs_review = fields.Boolean(
-        string="Approval needs review",
-        readonly=True,
-        help="An ACECF could not be delivered within 72 hours.",
-    )
-    can_decide = fields.Boolean(compute="_compute_can_decide")
-    approval_pending = fields.Boolean(
-        compute="_compute_can_decide", search="_search_approval_pending"
-    )
-
-    @api.depends(
-        "receipt_state",
-        "dgii_state",
-        "environment",
-        "company_id.l10n_do_ecf_environment",
-        "approval_decision",
-    )
-    def _compute_can_decide(self):
-        """R53: received, accepted by DGII, in the company's current
-        environment, and no decision yet."""
-        for record in self:
-            pending = (
-                record.receipt_state == "received"
-                and record.dgii_state in DGII_ACCEPTED
-                and not record.approval_decision
-            )
-            record.approval_pending = pending
-            record.can_decide = pending and (
-                record.environment == record.company_id.l10n_do_ecf_environment
-            )
-
-    def _search_approval_pending(self, operator, value):
-        if operator not in ("=", "!=") or not isinstance(value, bool):
-            return NotImplemented
-        domain = [
-            ("receipt_state", "=", "received"),
-            ("dgii_state", "in", list(DGII_ACCEPTED)),
-            ("approval_decision", "=", False),
-        ]
-        if (operator == "=") == value:
-            return domain
-        return ["!", *domain]
+    _name = "l10n_do_ecf.received.approval.mixin"
+    _description = "Received e-CF: commercial approval (ACECF)"
 
     # ------------------------------------------------------------------
     # Decision (R53, R54, R56)
@@ -188,9 +118,7 @@ class L10nDoEcfReceived(models.Model):
         errors = xmltools.validate(root, "ACECF")
         if errors:
             raise UserError(self.env._("The ACECF is not valid: %s", errors[0]))
-        signed, _value = self.env["l10n_do_ecf.client"]._sign_xml(
-            self.company_id, root
-        )
+        signed, _value = self.env["l10n_do_ecf.client"]._sign_xml(self.company_id, root)
         return signed
 
     def action_reset_decision(self):
@@ -237,7 +165,9 @@ class L10nDoEcfReceived(models.Model):
                         "_send_approval"
                     )
             except Exception:
-                _logger.exception("ACECF of received e-CF %s: sending failed", record_ids)
+                _logger.exception(
+                    "ACECF of received e-CF %s: sending failed", record_ids
+                )
 
         send.l10n_do_ecf_send = True  # lets the tests find this callback
         self.env.cr.postcommit.add(send)
@@ -261,9 +191,9 @@ class L10nDoEcfReceived(models.Model):
             ],
             order="id",
         )
-        due.filtered(
-            lambda r: not r.company_id.l10n_do_ecf_offline
-        )._each_isolated("_send_approval")
+        due.filtered(lambda r: not r.company_id.l10n_do_ecf_offline)._each_isolated(
+            "_send_approval"
+        )
 
     def _send_approval(self):
         self.ensure_one()
@@ -358,10 +288,14 @@ class L10nDoEcfReceived(models.Model):
             else ""
         )
         if code == "1":
-            self.write({"dgii_approval_state": "registered", "dgii_approval_answer": body})
+            self.write(
+                {"dgii_approval_state": "registered", "dgii_approval_answer": body}
+            )
         elif code == "2":
             messages = "\n".join(parse_messages(data)) or body
-            self.write({"dgii_approval_state": "refused", "dgii_approval_answer": messages})
+            self.write(
+                {"dgii_approval_state": "refused", "dgii_approval_answer": messages}
+            )
         else:
             self._approval_retry(
                 "dgii",

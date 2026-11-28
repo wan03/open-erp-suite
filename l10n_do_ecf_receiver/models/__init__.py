@@ -2,10 +2,10 @@ from . import res_company
 from . import res_config_settings
 from . import l10n_do_ecf_inbound_log
 from . import l10n_do_ecf_received_tax_map
-from . import l10n_do_ecf_received
 from . import l10n_do_ecf_received_dgii
 from . import l10n_do_ecf_received_bill
 from . import l10n_do_ecf_received_approval
+from . import l10n_do_ecf_received
 from . import l10n_do_ecf_received_reason
 from . import account_move
 from . import ir_http

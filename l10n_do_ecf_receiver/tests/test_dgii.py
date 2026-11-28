@@ -70,7 +70,8 @@ class TestDgiiStatus(ReceiverCommon):
         self.cron_at(10 * 24 * 60 + 1)
         self.assertEqual(self.record.dgii_state, "unconfirmed")
         self.assertIn(
-            "dgii_unconfirmed", self.record.reason_ids.filtered("is_open").mapped("code")
+            "dgii_unconfirmed",
+            self.record.reason_ids.filtered("is_open").mapped("code"),
         )
         self.assertIn(self.ana, self.bill.activity_ids.user_id)
         # R32: one more check on request.
@@ -89,7 +90,9 @@ class TestDgiiStatus(ReceiverCommon):
         }
         self.cron_at(1)
         self.assertEqual(self.record.dgii_state, "accepted")
-        reason = self.record.reason_ids.filtered(lambda r: r.code == "dgii_data_mismatch")
+        reason = self.record.reason_ids.filtered(
+            lambda r: r.code == "dgii_data_mismatch"
+        )
         self.assertIn("3960", reason.message)
         self.assertNotIn("issue date", reason.message)
         self.assertEqual(self.record.dgii_total, "3960")

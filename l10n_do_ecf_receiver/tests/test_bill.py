@@ -17,7 +17,9 @@ class TestBill(ReceiverCommon):
         return set(record.reason_ids.filtered("is_open").mapped("code"))
 
     def product_lines(self, bill):
-        return bill.invoice_line_ids.filtered(lambda line: line.display_type == "product")
+        return bill.invoice_line_ids.filtered(
+            lambda line: line.display_type == "product"
+        )
 
     def test_13_bill_from_f31(self):
         """R33-R38, R51: one draft bill with the document's data and XML."""
@@ -79,9 +81,7 @@ class TestBill(ReceiverCommon):
         self.assertEqual(bill.partner_id.vat, fixtures.SUPPLIER_RNC)
         self.assertEqual(bill.partner_id.country_id.code, "DO")
         self.assertEqual(bill.partner_id.street, "Calle Ficticia 2, Santo Domingo")
-        self.assertEqual(
-            bill.partner_id.email, "ventas@suministros-ficticios.example"
-        )
+        self.assertEqual(bill.partner_id.email, "ventas@suministros-ficticios.example")
         self.assertNotIn("supplier_not_found", self.open_codes(record))
         self.assertFalse(bill.l10n_do_ecf_rcv_needs_review)
 
@@ -146,7 +146,11 @@ class TestBill(ReceiverCommon):
             {"company_id": self.company.id, "indicator": "3", "tax_id": zero.id}
         )
         bill.write(
-            {"invoice_line_ids": [Command.update(line.id, {"tax_ids": [Command.set(zero.ids)]})]}
+            {
+                "invoice_line_ids": [
+                    Command.update(line.id, {"tax_ids": [Command.set(zero.ids)]})
+                ]
+            }
         )
         self.assertFalse(reason.is_open)
         self.assertTrue(reason.closed_at)
@@ -355,7 +359,9 @@ class TestBill(ReceiverCommon):
                 ],
             }
         )
-        self.env["product.product"].create({"name": "Mantenimiento", "purchase_ok": True})
+        self.env["product.product"].create(
+            {"name": "Mantenimiento", "purchase_ok": True}
+        )
         values = fixtures.f31()
         values["DetallesItems"]["Item"][0]["TablaCodigosItem"] = {
             "CodigosItem": [{"TipoCodigo": "Interna", "CodigoItem": "PAP-01"}]
@@ -413,7 +419,9 @@ class TestBill(ReceiverCommon):
                 "ref": "B0100000123",
                 "invoice_date": "2026-11-01",
                 "journal_id": self.bills_journal.id,
-                "invoice_line_ids": [Command.create({"name": "Papel", "price_unit": 1})],
+                "invoice_line_ids": [
+                    Command.create({"name": "Papel", "price_unit": 1})
+                ],
             }
         )
         values = fixtures.f31()

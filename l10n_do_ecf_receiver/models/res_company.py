@@ -19,8 +19,7 @@ class ResCompany(models.Model):
         comodel_name="account.journal",
         string="Journal for received e-CF",
         domain="[('company_id', '=', id), ('type', '=', 'purchase')]",
-        help="Purchase journal in which the draft bills of received e-CF are "
-        "created.",
+        help="Purchase journal in which the draft bills of received e-CF are created.",
     )
     l10n_do_ecf_rcv_responsible_id = fields.Many2one(
         comodel_name="res.users",
