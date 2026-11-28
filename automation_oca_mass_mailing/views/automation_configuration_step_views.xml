@@ -9,17 +9,22 @@
             ref="automation_oca.automation_configuration_step_form_view"
         />
         <field name="arch" type="xml">
-            <header position="inside">
+            <xpath expr="//div[hasclass('oe_title')]" position="after">
                 <!-- R15 -->
-                <button
-                    name="action_open_step_mailing"
-                    type="object"
-                    string="Open step mailing"
-                    class="btn-secondary"
+                <div
+                    name="step_mailing"
                     invisible="not mailing_id"
                     groups="mass_mailing.group_mass_mailing_user"
-                />
-            </header>
+                >
+                    <button
+                        name="action_open_step_mailing"
+                        type="object"
+                        string="Open step mailing"
+                        icon="fa-envelope-o"
+                        class="btn btn-link ps-0"
+                    />
+                </div>
+            </xpath>
             <xpath expr="//field[@name='mail_template_id']/.." position="after">
                 <!-- R16 -->
                 <group name="sms_step" invisible="step_type != 'sms'">

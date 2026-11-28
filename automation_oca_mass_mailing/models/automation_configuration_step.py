@@ -217,6 +217,17 @@ class AutomationConfigurationStep(models.Model):
         for step in self:
             step.update(figures[step])
 
+    def _compute_total_graph_data(self):
+        # automation_oca searches with the step's id, which a step being added
+        # in the automation form does not have yet: Odoo would log a warning
+        # for a NewId in a domain. Such a step has no participant step.
+        new_steps = self.filtered(lambda step: not step._origin)
+        new_steps.graph_done = 0
+        new_steps.graph_error = 0
+        return super(
+            AutomationConfigurationStep, self - new_steps
+        )._compute_total_graph_data()
+
     @api.depends("mailing_id")
     def _compute_mailing_crm_lead_count(self):
         for step in self:

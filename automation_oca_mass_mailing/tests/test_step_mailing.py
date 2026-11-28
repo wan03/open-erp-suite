@@ -6,7 +6,7 @@ from odoo.tests import tagged
 from odoo.tools.safe_eval import safe_eval
 
 from ..hooks import post_init_hook
-from .common import T0, AutomationMassMailingCase
+from .common import AutomationMassMailingCase
 
 
 @tagged("post_install", "-at_install")
@@ -113,3 +113,62 @@ class TestStepMailing(AutomationMassMailingCase):
             self.env["mailing.mailing"].search([("id", "in", all_step_mailings.ids)]),
             all_step_mailings,
         )
+
+    def test_at17_rename_and_delete(self):
+        """AT-17 (R13), first part: renaming a step renames its step mailing;
+        deleting a step that never sent deletes its step mailing."""
+        a5 = self._create_configuration("Hello automation")
+        e1 = self._create_step(a5, "First email", "mail")
+        child = self._create_step(a5, "Child SMS", "sms", parent=e1)
+        mailing, child_mailing = e1.mailing_id, child.mailing_id
+        e1.name = "Hello"
+        self.assertEqual(mailing.subject, "Hello")
+        e1.unlink()
+        self.assertFalse(mailing.exists())
+        self.assertFalse(child_mailing.exists(), "children's mailings go too")
+
+    def test_at17_kind_change_without_trace(self):
+        """R13: an untraced step mailing is deleted when the kind changes, and
+        a new one is created for the new kind."""
+        a5 = self._create_configuration("Kind change")
+        e1 = self._create_step(a5, "Reach out", "mail")
+        mailing = e1.mailing_id
+        e1.write({"step_type": "sms", "sms_template_id": self.sms_template.id})
+        self.assertFalse(mailing.exists())
+        self.assertEqual(e1.mailing_id.mailing_type, "sms")
+        self.assertEqual(e1.mailing_id.subject, "Reach out")
+        e1.write({"step_type": "activity", "activity_type_id": self.env.ref(
+            "mail.mail_activity_data_todo").id})
+        self.assertFalse(e1.mailing_id)
+
+    def test_at23_install_hook(self):
+        """AT-23 (R43): the install hook gives older automations a campaign and
+        their email steps a step mailing."""
+        old = self._create_configuration("Older automation")
+        step = self._create_step(old, "Old email", "mail")
+        mailing = step.mailing_id
+        self.env.flush_all()
+        # Simulate data from before installation.
+        self.env.cr.execute(
+            "ALTER TABLE automation_configuration ALTER COLUMN campaign_id "
+            "DROP NOT NULL"
+        )
+        self.env.cr.execute(
+            "UPDATE automation_configuration SET campaign_id = NULL WHERE id = %s",
+            [old.id],
+        )
+        self.env.cr.execute(
+            "UPDATE automation_configuration_step SET mailing_id = NULL WHERE id = %s",
+            [step.id],
+        )
+        self.env.cr.execute("DELETE FROM mailing_mailing WHERE id = %s", [mailing.id])
+        self.env.invalidate_all()
+        self.assertFalse(old.campaign_id)
+        self.assertFalse(step.mailing_id)
+
+        post_init_hook(self.env)
+        self.env.invalidate_all()
+        self.assertEqual(old.campaign_id.title, "Older automation")
+        self.assertEqual(step.mailing_id.mailing_type, "mail")
+        self.assertEqual(step.mailing_id.campaign_id, old.campaign_id)
+        self.assertEqual(step.mailing_id.automation_configuration_id, old)
