@@ -740,3 +740,7 @@ licence = "LGPL-3"
 [module.l10n_do_rnc_registry_dgii_formats]
 source = "suite"
 licence = "LGPL-3"
+
+[module.resource_booking_policy]
+source = "suite"
+licence = "AGPL-3"
