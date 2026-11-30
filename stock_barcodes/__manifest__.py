@@ -55,6 +55,6 @@
             "/stock_barcodes/static/src/**/*.scss",
         ],
     },
-    "installable": False,
+    "installable": True,
     "pre_init_hook": "pre_init_hook",
 }
