@@ -338,6 +338,81 @@ No Odoo documentation was consulted for this revision. No Odoo Enterprise source
 instance or documentation of Enterprise-only features was used. No forbidden material
 was encountered.
 
+## 5d. Down payments and the balance invoice (issue #160), 2026-11-30
+
+Spec session `6aab5cfe-39fc-4014-9731-8bc4a32da0d3`, 2026-11-30. This revision adds
+section D3 (R131–R138), acceptance tests 51–55 and Q38–Q42. It changes the introduction,
+R29, R104, the Data section, the note under the acceptance tests, Out of scope, Q30 and
+Appendix A.8.4. Everything was read on 2026-11-30 (UTC).
+
+No document of `dgii.gov.do` was fetched in this session. Facts from DGII's format come
+from this spec's Appendix A (compiled by session `88ed2b2c…` from the documents hashed
+in §1).
+
+### DGII's help community (allowed source §1.4)
+
+The help forum is described in §5c, and the same rules apply: only answers DGII marks as
+its official solution were used, and other users' replies were read for context only.
+Hashes are sha256 of the HTML as fetched with `curl`. The pages embed dynamic content,
+so the hashes will not reproduce. Nothing was copied into the spec except the regulation
+numbers DGII cites and the word _anticipo_.
+
+| Page (date of the question)                                                                                                                                                                                                                                                                      | sha256                                                             | What was taken                                                                                                                                                                                            |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| "Factura sin Mercancia desaduanizada" — <https://ayuda.dgii.gov.do/conversations/discusiones/factura-sin-mercancia-desaduanizada/69fc8cd9db1cca1013672cbc> (2026-05-07)                                                                                                                          | `263b51446d5ff695762d3eb1092003bcccf976a15cb7587e5714564897d0e574` | ITBIS falls due at the first of invoicing, partial or full collection, or delivery of the service (Reglamento 293-11 Art. 7), so a collected deposit needs a fiscal document (D3 introduction, Q38, Q39). |
+| "Anticipo Cliente." — <https://ayuda.dgii.gov.do/conversations/discusiones/anticipo-cliente/5f3c17ce8cd858ce87abd522> (2019-09-18)                                                                                                                                                               | `ebf01e8807f64709299a0c3d902da19444cb59db96036c94baef8bd05719e3a5` | A deposit for a service not yet given must be backed by a fiscal document (D3 introduction).                                                                                                              |
+| "Anticipos de clientes - Consulta sobre facturación de anticipos según Reglamento 254-06, Artículo 2" — <https://ayuda.dgii.gov.do/conversations/discusiones/anticipos-de-clientes-consulta-sobre-facturacin-de-anticipos-segn-reglamento-25406-artculo-2/67a3ab0a3caa102e75011086> (2025-02-05) | `4573061b84f0ee5f9171afb3616a68a72b6b70ad6890bd56f5c7f31b16800dfa` | The opposite view (invoice when the service is given), and no withholding on an advance (D3 introduction, Q38, Q41).                                                                                      |
+| "Avances a suplidores del Estado" — <https://ayuda.dgii.gov.do/conversations/discusiones/avances-a-suplidores-del-estado/69c560660a82483551a6eff2> (2026-03-26)                                                                                                                                  | `6cecf14294dad0ed44bda401a728c6c9bb061dcc85bb1bf97f5a8c64b7a83ebf` | Another practice: one invoice for the whole amount, with withholdings at each payment (Q38, Q41).                                                                                                         |
+| "Facturación adelantada." — <https://ayuda.dgii.gov.do/conversations/discusiones/facturacin-adelantada/5f3c17e18cd858ce87aee9c2> (2020-08-05)                                                                                                                                                    | `b95d696bfd6fdb0ea1f0810a37c6fb6264b9d1885163f9586e5a476fa69b5e95` | A pro-forma without NCF is acceptable only before the service is given and before any payment (context for Q39).                                                                                          |
+| CA4267, how discounts and surcharges are recorded in e-CF — <https://ayuda.dgii.gov.do/conversations/facturacin-electrnica/ca4267-cmo-se-registran-los-descuentos-y-recargos-de-las-operaciones-en-los-comprobantes-electrnicos-ecf/5f3c17c98cd858ce87aaa970> (2020-01-23)                       | `eb440a55b11344144aa8ce09530e72e837631b9f17c66db20bdee0d23982e6b8` | Amounts that apply to the whole e-CF go only in `DescuentosORecargos`; an e-CF cannot carry negative amounts, though the printed representation may show a minus sign (D3 decision, R132, R137).          |
+
+One more result of the searches below was opened: a forum thread about the e-invoicing
+tax incentive, found with the first query. It was off topic and nothing was taken. Its
+question gives a real company's RNC, which is not recorded here.
+
+Searches (the session's search engine): "anticipo factura electrónica e-CF ITBIS factura
+final descontar anticipo" and "factura de anticipo nota de crédito factura final saldo
+comprobante fiscal DGII" (restricted to `ayuda.dgii.gov.do`); "DGII anticipo comprobante
+fiscal ITBIS avance de pago factura" (restricted to `ayuda.dgii.gov.do` and
+`dgii.gov.do`); `"MontoAvancePago" e-CF` (unrestricted; no relevant result, nothing
+opened). The search engine's own summaries were not used. Only the pages above, read in
+full, were used.
+
+### Other sources
+
+| Source                                                                                                                                             | sha256                                                             | What was taken                                                                                                                                                                                                                               |
+| -------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Odoo Community 19.0 `addons/sale/wizard/sale_make_invoice_advance.py` (local checkout, §3)                                                         | `b051c36df811283304d2a2fdab7c31acd062a6fded1809a66ed5568f574840af` | Percentage and fixed down payments; `computation_key` `down_payment,<wizard id>`; one deposit-invoice line per down-payment order line (D3 introduction).                                                                                    |
+| `addons/sale/models/sale_order.py`                                                                                                                 | `4d1c9e44783418de24eec30990854cb72fc324111e1e67e97378b48b5c7b81c0` | Hidden down-payment order lines; deductions with quantity −1 and reversed `extra_tax_data` after a section on the final invoice; negative final invoices switched to credit notes (D3 introduction, R136); `_generate_downpayment_invoices`. |
+| `addons/sale/models/sale_order_line.py`                                                                                                            | `f4508ed86bfdaf80f1d6aa125c135c356409bff9759bfe49226f93c2f9ff398d` | `_prepare_invoice_line` copies `is_downpayment` and `extra_tax_data`; down-payment order lines have no product; how Community finds a line's deposit invoice (R134).                                                                         |
+| `addons/sale/models/payment_transaction.py`                                                                                                        | `b2f1790ed7f27273badb0f79aa947245bf412153c921f3447194e16d2fbe0955` | Partly paid online orders get a deposit invoice automatically; fully paid ones a final invoice (D3 introduction).                                                                                                                            |
+| `addons/sale/models/account_move_line.py`                                                                                                          | `da434e0137e4591f5d4d16e7f72c73477adc5a96ed8448f87f20b3c7b2a033ec` | `is_downpayment` is a plain copied field of invoice lines; `sale_line_ids` is copied to reversals (R131, R134, R135).                                                                                                                        |
+| `addons/account/models/account_tax.py`                                                                                                             | `3279ad2921662017a7c3980db8d9901a5eec39c6a1b7fc4df09ad4abc05f6fbf` | `_prepare_down_payment_lines` and `_reduce_base_lines_to_target_amount` (split by tax, proportional); `_can_be_discounted` keeps every tax but fixed and coded ones (Q41); `_reverse_quantity_base_line_extra_tax_data` keeps the key.       |
+| `addons/account/models/account_move.py`                                                                                                            | `6f5911d9c1d9683fafd69bcd169a5206b6d47810ac991095b056e508b303518b` | `down_payment` keys are a special type in tax computation; `action_switch_move_type` negates quantities (R131, R136).                                                                                                                        |
+| DGII XSDs in `specs/l10n_do_ecf/xsd/` (§1)                                                                                                         | as in §1                                                           | `CantidadItem` > 0 and `MontoItem` ≥ 0 (negative items impossible); `MontoAvancePago` and `ValorPagar` in `Totales` (D3 decision).                                                                                                           |
+| This spec, Appendix A.3.1 and A.5 (from DGII's format, §1)                                                                                         | —                                                                  | `ValorPagar` = `MontoTotal` − `MontoAvancePago` ± `SaldoAnterior`; neither changes the taxable totals (D3 decision, Q39).                                                                                                                    |
+| Repository: `l10n_do_ecf/models/account_move_line.py` and `l10n_do_ecf/tests/test_adjustments.py` at `963c548` (this repository's own LGPL-3 code) | —                                                                  | Read only to see how R104's exclusion of down-payment lines was implemented and tested (`test_r104_down_payment_is_never_an_adjustment`), which R131 replaces.                                                                               |
+
+**Checked by the spec writer.** The e-CF of tests 51.1–51.5, 53.1, 53.2 and 54.4 (types
+31, 32, 34 and 44) and the RFCE of 51.5 were written by hand with the values of the
+tests and validated with `lxml` against `specs/l10n_do_ecf/xsd`. Patched copies were
+used for type 31 and the RFCE, and DGII's files otherwise, with a placeholder
+`Signature`. All nine are valid. A control with the deduction written as an `Item` of
+quantity −1 was rejected by the type-31 XSD. The script was scratch work and is not
+committed.
+
+**Our design in this revision** (no source): writing deductions as discount entries
+rather than as a credit note or `MontoAvancePago`; telling deposits from deductions by
+sign; ignoring the product's adjustment kind on down-payment lines; grouping by
+`computation_key`; the description `Anticipo` plus the deposit's NCF; the checks on the
+deposit invoice (posted, same acquirer, not rejected or annulled); refusing deductions
+larger than the rest and Community's switched final invoices; not comparing the deposit
+and balance types; placing the test through `sale` in this module.
+
+No Odoo documentation was consulted for this revision. No Odoo Enterprise source,
+instance or documentation of Enterprise-only features was used. No forbidden material
+was encountered.
+
 ## 6. Forbidden material
 
 None encountered. No Odoo Enterprise source was searched for or opened; no Odoo
