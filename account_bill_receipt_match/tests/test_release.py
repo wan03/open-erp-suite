@@ -53,10 +53,9 @@ class TestRelease(ReceiptMatchCommon):
             line.write({"receipt_released_qty": 10.0})
 
         # As Marta: the button is there; a blank reason is refused.
-        arch = (
-            bill.with_user(self.marta)
-            .get_views([(False, "form")])["views"]["form"]["arch"]
-        )
+        arch = bill.with_user(self.marta).get_views([(False, "form")])["views"]["form"][
+            "arch"
+        ]
         self.assertIn("action_receipt_release_open", arch)
         with self.assertRaises(UserError):
             self._release(bill, reason=" ")

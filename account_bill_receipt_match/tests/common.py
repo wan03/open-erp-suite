@@ -172,7 +172,10 @@ class ReceiptMatchCommon(AccountTestInvoicingCommon):
             move.quantity = po_uom._compute_quantity(qty, move.product_uom)
         picking.move_ids.picked = True
         res = picking.button_validate()
-        if isinstance(res, dict) and res.get("res_model") == "stock.backorder.confirmation":
+        if (
+            isinstance(res, dict)
+            and res.get("res_model") == "stock.backorder.confirmation"
+        ):
             Form.from_action(picking.env, res).save().process()
         return picking
 
@@ -194,7 +197,9 @@ class ReceiptMatchCommon(AccountTestInvoicingCommon):
         env = self.env(user=user) if user else self.env
         wizard = Form(
             env["stock.return.picking"].with_context(
-                active_ids=receipt.ids, active_id=receipt.id, active_model="stock.picking"
+                active_ids=receipt.ids,
+                active_id=receipt.id,
+                active_model="stock.picking",
             )
         ).save()
         wizard.product_return_moves.write({"quantity": qty, "to_refund": True})
@@ -203,7 +208,9 @@ class ReceiptMatchCommon(AccountTestInvoicingCommon):
         self._validate(return_picking, qty)
         return return_picking
 
-    def _create_bill(self, po, qty=None, invoice_date="2026-11-02", post=True, user=None):
+    def _create_bill(
+        self, po, qty=None, invoice_date="2026-11-02", post=True, user=None
+    ):
         """Create the bill with the order's Create Bill, set ``qty`` on its lines."""
         action = po.action_create_invoice()
         bill = self.env["account.move"].browse(action["res_id"])

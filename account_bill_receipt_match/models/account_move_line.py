@@ -246,7 +246,8 @@ class AccountMoveLine(models.Model):
         ) + sum(
             -qty
             for qty in (
-                line._receipt_qty_in_po_uom(po_line) for line in bill_lines | preview_lines
+                line._receipt_qty_in_po_uom(po_line)
+                for line in bill_lines | preview_lines
             )
             if qty < 0
         )

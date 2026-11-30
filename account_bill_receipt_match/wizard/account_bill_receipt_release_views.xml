@@ -9,10 +9,7 @@
             <form string="Release hold">
                 <group>
                     <field name="move_id" />
-                    <field
-                        name="reason"
-                        placeholder="Why may this bill be paid now?"
-                    />
+                    <field name="reason" placeholder="Why may this bill be paid now?" />
                 </group>
                 <footer>
                     <button

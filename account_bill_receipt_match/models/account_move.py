@@ -1,7 +1,7 @@
 # Copyright 2026 open-erp-suite contributors
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
 
-from markupsafe import Markup, escape
+from markupsafe import Markup
 
 from odoo import api, fields, models
 from odoo.exceptions import AccessError, UserError
@@ -213,7 +213,9 @@ class AccountMove(models.Model):
             intro = False
             if old == "released":
                 if hint == "hold_again":
-                    intro = self.env._("The hold was put back by %s.", self.env.user.name)
+                    intro = self.env._(
+                        "The hold was put back by %s.", self.env.user.name
+                    )
                 else:
                     intro = self.env._(
                         "The release of this hold was withdrawn because the excess "
@@ -270,8 +272,7 @@ class AccountMove(models.Model):
         digits = self.env["decimal.precision"].precision_get("Product Unit")
         return self.line_ids.filtered(
             lambda line: line.receipt_checked
-            and float_compare(line.receipt_excess_qty, 0.0, precision_digits=digits)
-            > 0
+            and float_compare(line.receipt_excess_qty, 0.0, precision_digits=digits) > 0
         ).sorted(lambda line: (line.sequence, line.id))
 
     def _receipt_post_hold_note(self, intro=False):
@@ -408,9 +409,7 @@ class AccountMove(models.Model):
         self.ensure_one()
         self._receipt_check_releaser()
         if self.receipt_check_state != "hold":
-            raise UserError(
-                self.env._("%s is not on receipt hold.", self.display_name)
-            )
+            raise UserError(self.env._("%s is not on receipt hold.", self.display_name))
         return {
             "type": "ir.actions.act_window",
             "name": self.env._("Release hold"),
@@ -428,9 +427,7 @@ class AccountMove(models.Model):
         if not reason:
             raise UserError(self.env._("Please give a reason to release the hold."))
         if self.receipt_check_state != "hold":
-            raise UserError(
-                self.env._("%s is not on receipt hold.", self.display_name)
-            )
+            raise UserError(self.env._("%s is not on receipt hold.", self.display_name))
         for line in self._receipt_release_env(
             self.line_ids.filtered("receipt_checked")
         ):

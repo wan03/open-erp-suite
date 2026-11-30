@@ -207,9 +207,7 @@ class TestReceiptCheck(ReceiptMatchCommon):
             .with_context(active_model="account.move", active_ids=bill.ids)
             .create({"journal_id": bill.journal_id.id, "date": bill.date})
         )
-        credit = self.env["account.move"].browse(
-            reversal.refund_moves()["res_id"]
-        )
+        credit = self.env["account.move"].browse(reversal.refund_moves()["res_id"])
         credit_line = credit.invoice_line_ids.filtered("purchase_line_id")
         self.assertEqual(credit_line.purchase_line_id, line.purchase_line_id)
         credit.write(
@@ -500,9 +498,7 @@ class TestReceiptCheck(ReceiptMatchCommon):
 
     def test_19_multi_company(self):
         """Test 19 (R42): each bill uses its own company's tolerance."""
-        company_2 = self.setup_other_company(name="Sucursal Demo Norte SRL")[
-            "company"
-        ]
+        company_2 = self.setup_other_company(name="Sucursal Demo Norte SRL")["company"]
         company_2.write({"vat": "199900032", "receipt_match_tolerance": 5.0})
         self.env.user.company_ids |= company_2
         self.ana.company_ids |= company_2
@@ -514,7 +510,9 @@ class TestReceiptCheck(ReceiptMatchCommon):
             ],
             limit=1,
         )
-        env_2 = self.env(context=dict(self.env.context, allowed_company_ids=company_2.ids))
+        env_2 = self.env(
+            context=dict(self.env.context, allowed_company_ids=company_2.ids)
+        )
         self.env = env_2
         po_2 = self._create_po([(self.p1, 100, 410.0)], company=company_2)
         self._receive(po_2, 100)
