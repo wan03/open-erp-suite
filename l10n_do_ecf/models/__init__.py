@@ -13,6 +13,7 @@ from . import l10n_do_ecf_range
 from . import l10n_do_ecf_document
 from . import l10n_do_ecf_response
 from . import l10n_do_ecf_trusted_root
+from . import l10n_do_ecf_revocation
 from . import account_move
 from . import account_move_line
 from . import l10n_do_ecf_annulment

@@ -8,7 +8,9 @@
 - Spec session: 9f963bec-4fb8-4b18-befd-5d9e7a4afa33, 2026-11-24; revision:
   e06fa8a4-03f0-4740-ad16-3564b340307f, 2026-11-30
 - Implementation session(s): 43707db6-b680-485a-8a01-4f72718d3567, 2026-11-28;
-  edc5d62f-a011-4443-9a23-e3c7c2577250, 2026-11-30 (fixes of issue #31)
+  edc5d62f-a011-4443-9a23-e3c7c2577250, 2026-11-30 (fixes of issue #31);
+  ae108fc0-4783-468e-a5c2-bb395b22ec3d, 2026-11-30 (fixes of issue #99, which records
+  two maintainer decisions on R40/R43 that the spec does not yet state)
 - Reused code: none copied. Signing, XML-DSig verification, XML parsing, DGII
   authentication and tokens, the directory lookup, the inbound authentication and
   approval services and the XSDs are called from this repository's `l10n_do_ecf`

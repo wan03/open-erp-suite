@@ -74,7 +74,37 @@
                             <field name="signer_trusted" />
                             <field name="reviewed_by_id" />
                             <field name="reviewed_at" />
+                            <field name="auto_accepted" invisible="not auto_accepted" />
+                            <field
+                                name="auto_accepted_at"
+                                invisible="not auto_accepted"
+                            />
                         </group>
+                    </group>
+                    <div
+                        class="alert alert-info"
+                        role="status"
+                        invisible="not revocation_note"
+                    >
+                        <field name="revocation_note" />
+                    </div>
+                    <group
+                        string="Revocation check"
+                        invisible="not revocation_result_ids"
+                    >
+                        <field name="revocation_result_ids" nolabel="1" colspan="2">
+                            <list>
+                                <field name="certificate_subject" />
+                                <field name="certificate_serial" />
+                                <field name="issuer_subject" />
+                                <field name="result" />
+                                <field name="revocation_date" optional="show" />
+                                <field name="revocation_reason" optional="show" />
+                                <field name="next_update" optional="show" />
+                                <field name="source_urls" optional="hide" />
+                                <field name="last_error" optional="show" />
+                            </list>
+                        </field>
                     </group>
                 </sheet>
             </form>

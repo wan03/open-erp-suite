@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 open-erp-suite contributors
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
+     R64: demo templates, written by us, in draft (not offered until exported
+     to Meta and approved). -->
+<odoo>
+    <record id="mail_gateway_demo_whatsapp" model="mail.gateway">
+        <field name="name">WhatsApp (demo)</field>
+        <field name="gateway_type">whatsapp</field>
+        <field name="token">demo-whatsapp-token-change-me</field>
+        <field name="webhook_key">demo-whatsapp</field>
+        <field name="company_id" eval="False" />
+    </record>
+
+    <record id="mail_whatsapp_template_demo_lead" model="mail.whatsapp.template">
+        <field name="name">Seguimiento de oportunidad</field>
+        <field name="category">utility</field>
+        <field name="language">es</field>
+        <field name="gateway_id" ref="mail_gateway_demo_whatsapp" />
+        <field name="model_id" ref="crm.model_crm_lead" />
+        <field
+            name="body"
+        >Hola {{1}}, gracias por su interés. ¿Le podemos llamar hoy?</field>
+        <field
+            name="variable_ids"
+            eval="[Command.create({'name': '{{1}}', 'line_type': 'body', 'field_name': 'partner_id.name', 'sample_value': 'Ana'})]"
+        />
+    </record>
+
+    <record id="mail_whatsapp_template_demo_sale_order" model="mail.whatsapp.template">
+        <field name="name">Cotización lista</field>
+        <field name="category">utility</field>
+        <field name="language">es</field>
+        <field name="gateway_id" ref="mail_gateway_demo_whatsapp" />
+        <field name="model_id" ref="sale.model_sale_order" />
+        <field name="body">Hola {{1}}, su cotización {{2}} está lista: {{3}}</field>
+        <field
+            name="variable_ids"
+            eval="[
+                Command.create({'name': '{{1}}', 'line_type': 'body', 'field_name': 'partner_id.name', 'sample_value': 'Ana'}),
+                Command.create({'name': '{{2}}', 'line_type': 'body', 'field_name': 'name', 'sample_value': 'S00001'}),
+                Command.create({'name': '{{3}}', 'line_type': 'body', 'value_kind': 'document_link', 'sample_value': 'https://example.com/my/orders/1'}),
+            ]"
+        />
+    </record>
+
+    <record id="mail_whatsapp_template_demo_invoice" model="mail.whatsapp.template">
+        <field name="name">Factura enviada</field>
+        <field name="category">utility</field>
+        <field name="language">es</field>
+        <field name="gateway_id" ref="mail_gateway_demo_whatsapp" />
+        <field name="model_id" ref="account.model_account_move" />
+        <field
+            name="body"
+        >Hola {{1}}, le enviamos la factura {{2}} por {{3}}: {{4}}</field>
+        <field
+            name="variable_ids"
+            eval="[
+                Command.create({'name': '{{1}}', 'line_type': 'body', 'field_name': 'partner_id.name', 'sample_value': 'Ana'}),
+                Command.create({'name': '{{2}}', 'line_type': 'body', 'field_name': 'name', 'sample_value': 'INV/2026/00001'}),
+                Command.create({'name': '{{3}}', 'line_type': 'body', 'field_name': 'amount_total', 'sample_value': '1000.00'}),
+                Command.create({'name': '{{4}}', 'line_type': 'body', 'value_kind': 'document_link', 'sample_value': 'https://example.com/my/invoices/1'}),
+            ]"
+        />
+    </record>
+</odoo>
