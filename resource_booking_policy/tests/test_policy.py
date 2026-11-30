@@ -62,6 +62,22 @@ class TestPolicy(PolicyCase):
                 }
             )
 
+    def test_02b_notice_on_calendar_move(self):
+        """R2: moving a booking's meeting in the calendar respects the notice
+        too, outside manager context."""
+        # No change deadline, so that only the minimum notice can refuse.
+        self.demo.modifications_deadline = 0
+        booking = self._book(self.demo, local(2027, 3, 9, 10), user=self.ana)
+        meeting = booking.meeting_id.with_user(self.ana)
+        with self.assertRaises(ValidationError):
+            meeting.write(
+                {"start": local(2027, 3, 8, 9), "stop": local(2027, 3, 8, 9, 30)}
+            )
+        meeting.with_user(self.marta).write(
+            {"start": local(2027, 3, 8, 9), "stop": local(2027, 3, 8, 9, 30)}
+        )
+        self.assertEqual(booking.start, local(2027, 3, 8, 9))
+
     def test_03_horizon(self):
         """R3, R4 (test 3): no slot after the horizon; writing a start after it
         is refused outside manager context."""

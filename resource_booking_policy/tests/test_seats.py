@@ -73,6 +73,17 @@ class TestSeats(PolicyCase):
         with self.assertRaises(ValidationError):
             self._book_seats(self.diego, 9, user=self.marta)
 
+    def test_08c_calendar_move_onto_full_session(self):
+        """R10: a meeting moved in the calendar onto a session must find a seat
+        there."""
+        self._full_session()
+        other = self._book_seats(self.diego, 1, start=local(2027, 3, 16, 14))
+        with self.assertRaises(ValidationError) as error:
+            other.meeting_id.write(
+                {"start": WORKSHOP_START, "stop": local(2027, 3, 9, 16)}
+            )
+        self.assertIn("only 0 seats are left", str(error.exception))
+
     def test_09_session_blocks_other_types(self):
         """R10 (test 9): a session uses its resources for other types."""
         self._full_session()
