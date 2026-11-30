@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <!-- R14: our own layout, not DGII's form design. -->
+    <record id="action_report_return" model="ir.actions.report">
+        <field name="name">DGII return</field>
+        <field name="model">l10n_do_dgii.return</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">l10n_do_dgii_returns.report_return</field>
+        <field name="report_file">l10n_do_dgii_returns.report_return</field>
+        <field name="print_report_name">object.name.replace(' ', '_')</field>
+        <field name="binding_model_id" ref="model_l10n_do_dgii_return" />
+        <field name="binding_type">report</field>
+    </record>
+
+    <template id="report_return">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="ret">
+                <t t-call="web.external_layout">
+                    <t t-set="o" t-value="ret" />
+                    <div class="page">
+                        <h2 t-out="ret.name" />
+                        <table class="table table-sm table-borderless">
+                            <tr>
+                                <td><strong>Company RNC</strong></td>
+                                <td t-out="ret.company_vat" />
+                                <td><strong>Layout</strong></td>
+                                <td t-out="ret.layout" />
+                            </tr>
+                            <tr>
+                                <td><strong>Period</strong></td>
+                                <td t-out="ret.period" />
+                                <td><strong>Version</strong></td>
+                                <td>
+                                    <span t-out="ret.version" />
+                                    (<span t-field="ret.declaration_type" />)
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><strong>Due date</strong></td>
+                                <td t-field="ret.due_date" />
+                                <td><strong>State</strong></td>
+                                <td t-field="ret.state" />
+                            </tr>
+                            <tr>
+                                <td><strong>Errors / warnings</strong></td>
+                                <td>
+                                    <span t-out="ret.error_count" /> / <span
+                                        t-out="ret.warning_count"
+                                    />
+                                </td>
+                                <td><strong>OFV receipt number</strong></td>
+                                <td t-out="ret.ofv_receipt_number or ''" />
+                            </tr>
+                        </table>
+                        <p t-if="ret.zero_message" t-out="ret.zero_message" />
+                        <t t-foreach="ret._report_sections()" t-as="group">
+                            <h5 class="mt-3" t-out="group[0]" />
+                            <table class="table table-sm">
+                                <thead>
+                                    <tr>
+                                        <th>Box</th>
+                                        <th>Label</th>
+                                        <th>DGII name</th>
+                                        <th class="text-end">Quantity</th>
+                                        <th class="text-end">Amount</th>
+                                        <th class="text-end">Second amount</th>
+                                        <th class="text-end">Rate</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr t-foreach="group[1]" t-as="box">
+                                        <td>
+                                            <span t-out="box.number" />
+                                            <span
+                                                t-if="box.column"
+                                                t-field="box.column"
+                                            />
+                                        </td>
+                                        <td t-out="box.label_en" />
+                                        <td t-out="box.label_es" />
+                                        <td class="text-end">
+                                            <span
+                                                t-if="box.has_quantity"
+                                                t-out="box.quantity"
+                                            />
+                                        </td>
+                                        <td class="text-end">
+                                            <span
+                                                t-if="not box.value_hidden"
+                                                t-out="'{:,.2f}'.format(box.amount)"
+                                            />
+                                        </td>
+                                        <td class="text-end">
+                                            <span
+                                                t-if="box.has_second"
+                                                t-out="'{:,.2f}'.format(box.second_amount)"
+                                            />
+                                        </td>
+                                        <td class="text-end">
+                                            <span
+                                                t-if="box.has_rate"
+                                                t-out="'{:,.2f}'.format(box.rate)"
+                                            />
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </t>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>
