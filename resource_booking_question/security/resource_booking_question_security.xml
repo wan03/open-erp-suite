@@ -1,8 +1,7 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <!-- Copyright 2026 open-erp-suite contributors
      License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
-<odoo>
-    <data noupdate="1">
+<odoo noupdate="1">
         <!-- R79: answers, questions and options follow the company of their type. -->
         <record id="rule_resource_booking_answer_company" model="ir.rule">
             <field name="name">Booking answers: multi-company</field>
@@ -43,5 +42,4 @@
             <field name="groups" eval="[(4, ref('resource_booking.group_manager'))]" />
             <field name="domain_force">[(1, '=', 1)]</field>
         </record>
-    </data>
 </odoo>
