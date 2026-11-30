@@ -1313,25 +1313,70 @@ msgstr ""
 #. odoo-python
 #: code:addons/l10n_do_dgii_formats/models/report_builder.py:0
 msgid ""
-"DGII's pre-validator rejected every ISR rate tried for ISR type %s; check "
-"this row with DGII's tool before sending"
+"ISR of type %(code)s may only be withheld on goods, and field %(number)s "
+"%(field)s is zero"
 msgstr ""
 
 #. module: l10n_do_dgii_formats
 #. odoo-python
 #: code:addons/l10n_do_dgii_formats/models/report_builder.py:0
 msgid ""
-"ISR withheld (%(isr)s) is more than %(rate)s of the invoiced amount "
-"(%(total)s), the most DGII's pre-validator accepts for ISR type %(code)s"
+"ISR of type %(code)s may only be withheld on services, and field %(number)s "
+"%(field)s is zero"
 msgstr ""
 
 #. module: l10n_do_dgii_formats
 #. odoo-python
 #: code:addons/l10n_do_dgii_formats/models/report_builder.py:0
 msgid ""
-"ITBIS is withheld on services from an individual but no ISR is withheld; "
-"DGII's pre-validator requires an ISR withholding type and amount on such a "
-"row"
+"ISR withheld %(isr)s is above the limit %(limit)s for ISR type %(code)s in "
+"period %(period)s: %(rate)s of field %(number)s %(field)s (%(base)s)"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#. odoo-python
+#: code:addons/l10n_do_dgii_formats/models/report_builder.py:0
+msgid ""
+"this row carries the company's own cédula, so no ISR is required; DGII may "
+"still ask for ISR on services paid to an individual"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#. odoo-python
+#: code:addons/l10n_do_dgii_formats/models/report_builder.py:0
+msgid ""
+"DGII requires ISR on services paid to an individual: this row has services "
+"(field 8) and a payment date (field 7) but no ISR withholding type (field "
+"17)"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#. odoo-python
+#: code:addons/l10n_do_dgii_formats/models/report_builder.py:0
+msgid "ISR type %(code)s requires expense type %(expense)s"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#. odoo-python
+#: code:addons/l10n_do_dgii_formats/models/report_builder.py:0
+msgid ""
+"ISR type %s requires an NCF of type 11 in series B (B11) or of type 41 in "
+"series E (E41)"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#. odoo-python
+#: code:addons/l10n_do_dgii_formats/models/report_builder.py:0
+msgid ""
+"ISR type %s requires a supplier identified by cédula (identification type 2)"
+msgstr ""
+
+#. module: l10n_do_dgii_formats
+#. odoo-python
+#: code:addons/l10n_do_dgii_formats/models/report_builder.py:0
+msgid ""
+"ITBIS withheld (field 12) is reported without a payment date (field 7); DGII"
+" rejects such a row"
 msgstr ""
 
 #. module: l10n_do_dgii_formats

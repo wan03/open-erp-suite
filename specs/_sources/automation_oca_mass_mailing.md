@@ -2,15 +2,16 @@
 
 Spec: `specs/automation_oca_mass_mailing.md`, revised for option (b) of #3 (issue #13).
 Spec session `177efea8-4dd3-4e2c-a294-224c2976ed3c`, 2026-11-26, revised by spec session
-`36c5cd8f-d866-42c3-acae-4efef59b9e6b` on 2026-11-30 for issue #28 (section 6). This
-file replaces `specs/_sources/marketing_journey.md` (spec session
+`36c5cd8f-d866-42c3-acae-4efef59b9e6b` on 2026-11-30 for issue #28 (section 6), and by
+spec session `4d9da605-f5b2-48be-9caa-40fcaae3296f` on 2026-11-30 for issue #34 (section
+7). This file replaces `specs/_sources/marketing_journey.md` (spec session
 `74a9ea57-4ee4-4d21-a738-a56b612c57c1`, 2026-11-24); section 5 keeps that earlier
 record.
 
-Sections 1 to 5 were read on 2026-11-26 (UTC), section 6 on 2026-11-30. Hashes are
-sha256 of the bytes fetched: the file as stored in git for repository files, the file as
-installed for local Community files, and the raw JSON response for API calls. Git
-commits are given by full SHA, which identifies their content. Nothing was copied
+Sections 1 to 5 were read on 2026-11-26 (UTC), sections 6 and 7 on 2026-11-30. Hashes
+are sha256 of the bytes fetched: the file as stored in git for repository files, the
+file as installed for local Community files, and the raw JSON response for API calls.
+Git commits are given by full SHA, which identifies their content. Nothing was copied
 verbatim apart from technical identifiers (model, field, method, route, group and XML id
 names, commit SHAs) that the spec must name.
 
@@ -223,10 +224,74 @@ only to name the slow method of R46 and the test-19 set-up that #28 corrects:
 `automation_oca_mass_mailing/tests/test_crm.py` (test 19 deleted L2 and L3 instead of
 archiving them). No behaviour was taken from them.
 
-## 7. Forbidden material
+## 7. Revision of 2026-11-30 (issue #34)
+
+Spec session `4d9da605-f5b2-48be-9caa-40fcaae3296f`, 2026-11-30 (UTC). Everything in
+this section was read on that date. Same hashing rules as above. No Odoo documentation
+page and no video was used: section G and tests 28 to 33 and I1 to I4 come from
+Community and OCA source, the maintainer's measurement, and our own design.
+
+### 7.1 Maintainer's measurement
+
+| Source                                              | What was taken                                                                                                                                                                                                                                                     |
+| --------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Issue #34, as given to this session by the operator | 2,000 participants took about 64 minutes in one run (~1.9 s per email); the 120 s default limit; one duplicate after `kill -9` and a rerun (trace saved, step still `scheduled`); the three requirements (queue, no duplicate on rerun, the two acceptance tests). |
+
+### 7.2 Odoo Community 19.0 source (allowed source §1.3, LGPL-3)
+
+Read locally from `/opt/odoo`, as in section 4.
+
+| File                                          | sha256                                                             | What was taken                                                                                                                                                                                                                                                          |
+| --------------------------------------------- | ------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `addons/mail/wizard/mail_compose_message.py`  | `639145d3deb83406b99250bcdfdd8a731511ac80a7e7c413ab5cb99d97636204` | `_compute_force_send` (single record forces sending); `_action_send_mail_mass_mail`: batches of `mail.batch_size`, `send(auto_commit=...)` when force-sending, otherwise `ir.cron._commit_progress` when auto-commit is on (section G background, R47, R49).            |
+| `addons/mail/models/mail_mail.py`             | `db8810368662cbe8c21836b07d83452f7776e8ff5d7c0ebda2081b0217f11a5a` | `process_email_queue`: only committed `outgoing` emails, `mail.mail.queue.batch.size` (1,000), progress per email; `_send` commits after each email; creating an email does not wake the queue (R48, R55, R56).                                                         |
+| `addons/mail/data/ir_cron_data.xml`           | `af949b05efb23632a8dc599329a92044325c10a3bf8b6879738e32f28b3fde28` | The mail queue job `mail.ir_cron_mail_scheduler_action`, hourly, `process_email_queue(batch_size=1000)` (Terms, R48).                                                                                                                                                   |
+| `addons/mail/tests/common.py`                 | `6b042ad096fa5b1edde0f892a1537d6bdd266a4cf359d1890d53f3815ab90cf8` | `mock_mail_gateway` records created and sent emails separately; `mock_send_email_delivery_exception` matches the `To` header (tests 4, 14, 28 to 33).                                                                                                                   |
+| `addons/mass_mailing/models/mail_mail.py`     | `81fcc93e12eeca5f0dc5017fa9fe25518a1782d1921c077e592d434e9c063759` | Traces become sent or failed when the email leaves the queue (R30).                                                                                                                                                                                                     |
+| `addons/mass_mailing/models/mailing_trace.py` | `75173cf473fb3bdd3dd5165ae45f4ef8a4e616847d4bf5f8452aac8e29ca2b35` | Trace status `outgoing` is the default (R30, R47).                                                                                                                                                                                                                      |
+| `addons/sms/models/sms_sms.py`                | `cc113c8351327a0dd4ac497112c503713b0a0c768fb0dff15e2c1896986dabfb` | Creating an SMS triggers the SMS queue job: the model for R48.                                                                                                                                                                                                          |
+| `addons/sms/wizard/sms_composer.py`           | `434123b9aafb66a95058be908b267f961b7333d88fd566160a006da9e2c1c4d1` | Mass SMS without force-send does not commit, so SMS steps already meet R49.                                                                                                                                                                                             |
+| `odoo/addons/base/models/ir_cron.py`          | `ee4b0a79704e1dc9ff914ff44347ff62f8de99555434398725e24c494fea783c` | `_commit_progress`, the runner loop (ten calls and ten seconds), `CONSECUTIVE_TIMEOUT_FOR_FAILURE` with the latest progress's `done`, `_clear_schedule`, `_trigger`, status strings ("fully done"), one pass runs all ready jobs of a database (R51, R52, R56, I1).     |
+| `odoo/service/server.py`                      | `b3c89a17019119723ba80eec062491b92758bee3a6b6859b901b2af5a9d54cca` | The master SIGKILLs a worker after its watchdog timeout (cron workers: `limit_time_real_cron`, −1 meaning `limit_time_real`); "timeout after" log line; per-unit-of-work CPU limit with an exception on SIGXCPU, also for cron workers (section G background, R52, I3). |
+| `odoo/tools/config.py`                        | `5b73759219600f12ee96e15a1629779c45293985f1af5ca41d1d3768ba31febe` | Defaults: `limit_time_real` 120, `limit_time_real_cron` −1, `limit_time_cpu` 60 (R52).                                                                                                                                                                                  |
+| `odoo/orm/models.py`                          | `6ab1737680d60c2b06f573777f0144e756fedab9e0192605afa346ddee07709b` | `lock_for_update` (raises `LockError`) and `try_lock_for_update` (skips locked rows), both with `allow_referencing` (R53).                                                                                                                                              |
+| `odoo/exceptions.py`                          | not hashed                                                         | `LockError` is a user error with HTTP status 409 (R53).                                                                                                                                                                                                                 |
+| `odoo/tests/common.py`                        | `ca7965b86bda1cdc2d7a4dcee7476f26f2561b71fa6234308c8ea545b7405103` | Commits and rollbacks are forbidden inside tests (R51's test mode, tests 30 and 32, why I1 to I4 run outside Odoo's test runner).                                                                                                                                       |
+
+### 7.3 OCA `automation_oca` (allowed source §1.3, AGPL-3)
+
+Read from the installed copy pinned in `test-requirements-unreleased.txt` (#58 at
+`050bdd1`).
+
+| File (under `automation_oca/`)            | sha256                                                             | What was taken                                                                                                                                                                                                                                   |
+| ----------------------------------------- | ------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `models/automation_record_step.py`        | `0ec2bab361f924c3a789231b5aa4c16a697e46a1cd506b8cc566b38ac9d1faf9` | `_run_mail` (one-record composer, auto-commit outside tests), `run` (state written after the composer returns; exceptions caught without rollback), `_cron_automation_steps`, `_trigger_activities`, `retry` (section G background, R47 to R53). |
+| `models/automation_configuration_step.py` | `49be63c5e745180767e12cd1b2eaa0ee553d5b90dfb792c396cf652c4ab0d76d` | `do_not_wait` for negative delays at creation (test 28).                                                                                                                                                                                         |
+| `models/automation_configuration.py`      | `6feaf40716f6fc00b5abc7fdfad0db46ad4ce745dfa42cd567344e017d0b9678` | Enrolment runs `_trigger_activities` on the new steps, so negative delays run during enrolment (test 28).                                                                                                                                        |
+| `models/mail_mail.py`                     | `2c01f3e6970f7cd6a0ad1c0fac3e66c3d3d8b06735faf2c67d2fee582476b470` | The pixel and `/au/` suffix are added when the email is sent, so they work from the queue (R47).                                                                                                                                                 |
+| `wizards/mail_compose_message.py`         | `f16f880d7515dec2a7f9315005dff0100ac83ec87b64fc8948bb7674e264653a` | One `automation_record_step_id` per composer, copied to every email (R54, Data).                                                                                                                                                                 |
+| `data/cron.xml`                           | `693301e7af79d2a567660b4392489d763e2f0bbb609ba326f4f396eb3fc8ecb0` | The step job `cron_step_execute`, hourly (Terms).                                                                                                                                                                                                |
+
+### 7.4 Libraries (allowed source §1.5)
+
+| URL                                   | sha256                                                             | What was taken                                                                           |
+| ------------------------------------- | ------------------------------------------------------------------ | ---------------------------------------------------------------------------------------- |
+| <https://pypi.org/pypi/aiosmtpd/json> | `d1542d2ca58f84fde171e8452ad0e0150be917a127868710bfb7071e675406a9` | Latest version 1.4.6 (2024-05-18), licence Apache-2.0, Python 3.10 supported (I1 to I4). |
+
+### 7.5 This repository (context, not a behaviour source)
+
+Read at `772c7c2`: `automation_oca_mass_mailing/models/automation_record_step.py`,
+`models/mail_mail.py` and `wizards/mail_compose_message.py`, only to see where the
+module hooks the composer and the sent-email post-processing (Data). No behaviour was
+taken from them.
+
+No measurement was run: the agent container had no reachable Postgres during this
+session, so the 50 s bound of R54 comes from the limits above, not from a timing.
+
+## 8. Forbidden material
 
 None encountered. No Odoo Enterprise source, package, instance or screenshot was
-searched for, opened or used, and no Odoo documentation page was opened in either
-session (2026-11-26 and 2026-11-30). No proprietary module was read. The three SMS
+searched for, opened or used, and no Odoo documentation page was opened in any session
+(2026-11-26 and two on 2026-11-30). No proprietary module was read. The three SMS
 trigger kinds (click, no click, bounce) come from what Community's SMS traces can record
 (click time and bounce status), not from any Enterprise product.

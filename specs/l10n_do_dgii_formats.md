@@ -292,7 +292,9 @@ requirements do not restate.
 - **R39.** In 606, when a row carries an ITBIS or ISR withholding, field 7 must be
   filled (DGII's 606 instructions); in 607, field 7 must be filled when field 10 or 12
   is (DGII's 607 instructions). R38 guarantees it; a row that breaks it anyway is an
-  error.
+  error. DGII's tool rejects a 606 row with ITBIS withheld and an empty field 7 with "Si
+  tiene ITBIS Retenido debe Especificar la Fecha de Pago" (measured 2026-11-30 with
+  DGII's pre-validator, PR #38 comment 7269108491).
 - **R40.** 606 rows of NCF type `17` (payments abroad) never carry ITBIS withheld, ITBIS
   subject to proportionality, ITBIS carried to cost, ISC, other taxes, legal tip or ISR
   withheld: those fields are written empty, and any non-zero amount the document has for
@@ -578,13 +580,14 @@ warnings that PR #21 gives for ISR types 05 and 09.
 
   A row whose ISR withheld is above its limit has a **blocking error** (R60) on field 18
   that names the ISR type, the rate, the base field and its value, the limit and the
-  period. For type 04 from `202607`, DGII's tool accepted 3 % and rejected 4 %; the edge
-  between was not measured. The spec uses 3 % (our design: it is the rate DGII states,
-  15 % applied to a presumed income of 20 % of the amount, help answers of July 2026,
-  sources §8; see Q16). Periods after `202611` could not be measured (the tool hangs on
-  future periods); they use the "from `202607`" column (our design; Q17). So a bill
-  dated in June 2026 and paid with 15 % ISR in July 2026 passes in its July withholding
-  row (R38), and the same 15 % in a June report is an error.
+  period. For type 04 from `202607`, DGII's tool accepted 3 % and rejected 3.01 %, 3.5 %
+  and 4 % (measured 2026-11-30 with DGII's pre-validator, PR #38 comment 7269108491).
+  The spec uses 3 % (it is also the rate DGII states, 15 % applied to a presumed income
+  of 20 % of the amount, help answers of July 2026, sources §8; see Q16). Periods after
+  `202611` could not be measured (the tool hangs on future periods); they use the "from
+  `202607`" column (our design; Q17). So a bill dated in June 2026 and paid with 15 %
+  ISR in July 2026 passes in its July withholding row (R38), and the same 15 % in a June
+  report is an error.
 
 - **R97.** _Rounding of the limit_ (from DGII's pre-validator). The limit is computed in
   IEEE 754 double precision (Python `float`), the way DGII's tool computes it, and
@@ -616,8 +619,9 @@ warnings that PR #21 gives for ISR types 05 and 09.
   is `09` must also have expense type `02` (field 3), an NCF of type 11 in series `B`
   (`B11…`) or of type 41 in series `E` (`E41…`), and identification type `2` (field 2).
   Each condition that fails is a blocking error naming it. Legacy 19-character NCF with
-  type 11 were not measured and are refused (our design; Q22). The 1 % limit of R96
-  applies as well.
+  type 11 are refused: DGII's tool rejects them for the period ("NCF NO válido para este
+  periodo") (measured 2026-11-30 with DGII's pre-validator, PR #38 comment 7269108491).
+  The 1 % limit of R96 applies as well.
 - **R100.** _Services from an individual need ISR_ (from DGII's pre-validator; DGII help
   answer CA3901). A 606 row with identification type `2` (field 2), a non-zero field 8
   (services) and a filled field 7 (`Fecha Pago`) must carry an ISR withholding type in
@@ -635,14 +639,17 @@ warnings that PR #21 gives for ISR types 05 and 09.
     because the company does not withhold from itself (and R40 leaves ISR out of type-17
     rows) (our design; Q19);
   - rows covered by R101.
-- **R101.** _Government e-CF from `202607`_ (from DGII's help answer CA3901; not
-  measured). DGII states that from period `202607` the ISR amount may be empty or zero
-  on a row whose NCF is a governmental e-CF (`E45…`), when field 7 is filled and field
-  17 holds `07` (withholding by suppliers of the State). So for reports of period
-  `202607` or later, a row with an `E45` NCF, a filled field 7, a non-zero field 8 and
-  no ISR withheld is written with field 17 `07` and field 18 empty, and R100 does not
-  apply to it (our design: the module fills field 17 so that the row meets DGII's
-  condition; Q20). In earlier periods, R100 applies to such rows as written.
+- **R101.** _Government e-CF from `202607`_ (from DGII's help answer CA3901; measured:
+  DGII's tool accepts such rows from `202607` and rejects them in `202606`, for
+  identification types 1 and 2, and rejects the same row on an `E31` NCF (measured
+  2026-11-30 with DGII's pre-validator, PR #38 comment 7269108491)). DGII states that
+  from period `202607` the ISR amount may be empty or zero on a row whose NCF is a
+  governmental e-CF (`E45…`), when field 7 is filled and field 17 holds `07`
+  (withholding by suppliers of the State). So for reports of period `202607` or later, a
+  row with an `E45` NCF, a filled field 7, a non-zero field 8 and no ISR withheld is
+  written with field 17 `07` and field 18 empty, and R100 does not apply to it (our
+  design: the module fills field 17 so that the row meets DGII's condition; Q20). In
+  earlier periods, R100 applies to such rows as written.
 
 ## Data
 
@@ -704,8 +711,10 @@ with Community's `no_vat_validation` context key where `base_vat` would refuse t
 fictional numbers:
 
 - suppliers "Suplidor Uno SRL" (`131000002`, company), "Pedro Abogado" (cédula
-  `00100000004`, individual), "Foreign Cloud Inc." (country United States, company,
-  `vat` `US987654321`);
+  `00100000004`, individual; this fictional number fails the cédula check digit, so
+  R58's check-digit warning on his rows is expected in AT-22 to AT-29. New fixtures use
+  `00100000009`, which passes Odoo's check and DGII's tool), "Foreign Cloud Inc."
+  (country United States, company, `vat` `US987654321`);
 - customers "Cliente Dos SRL" (`131000003`), "Consumidor Grande" (cédula `00100000003`),
   "Sin Documento" (no `vat`);
 - journals Cash (type cash), Bank (type bank);
@@ -1042,29 +1051,17 @@ Each states the default this spec takes until the maintainer decides.
   Derechos Reservados DGII" / "Herramienta de Distribución Gratuita". This spec takes
   only facts (field order, codes, patterns) from them, and nothing from them is shipped.
   Confirm this is acceptable.
-- **Q16. Type 04 from `202607`.** DGII's tool accepted 3 % and rejected 4 %. Default
-  (R96): 3 %, the rate DGII states. Request: measure 3.01 % and 3.5 % to find the edge.
-- **Q17. Periods after `202611`.** DGII's tool hangs on future periods, so no period
-  after `202611` was measured. Default (R96): the "from `202607`" rates for every later
-  period. Request: measure again when those periods can be run (for example `202612` in
-  January 2027).
-- **Q18. Does R100 apply to unpaid rows?** DGII's alert list (CA3901) names the payment
-  date as a condition, and the measurements do not say whether field 7 was filled.
-  Default (R100): only rows with field 7. Request: run a row from an individual with
-  services, no ISR and an empty field 7. If DGII's tool rejects it, every unpaid bill
-  from an individual fails at DGII, and R38 (withholdings reported only once paid) needs
-  a decision.
-- **Q19. Own-number rows (NCF types 13/17, 43/47) of a company with a cédula.** Default
-  (R100): a warning instead of an error. Request: measure a type-13 row with
-  identification type 2 and services.
-- **Q20. Government e-CF (`E45`) from `202607`.** Taken from DGII's text (CA3901), not
-  measured. Default (R101): field 17 `07`, field 18 empty. Request: measure it.
-- **Q21. The bases of the rounding examples.** The issue gives the base only for
-  12,345.65 at 10 %. R97 assumes the others (12,345.45, 12,345.85, 12,345.75 at 10 %;
-  12,345.10, 12,345.30 at 15 %); the recipe reproduces all six results with them. Please
-  confirm the bases, or give the real ones.
-- **Q22. Type 09 with a legacy NCF.** Only `B11` and `E41` were measured. Default (R99):
-  a 19-character NCF of type 11 is refused for type 09.
+- **Q16–Q22: settled by measurement (2026-11-30)** with DGII's pre-validator, 47 cases
+  at periods `202606` and `202607` (PR #38 comment 7269108491):
+  - Q16: type 04 from `202607` is 3 % (3.01 % rejected).
+  - Q17: still open; the tool hangs on periods after `202611`, so the `202607` rates
+    apply until it can be measured.
+  - Q18: R100 does not apply to unpaid rows (accepted), but withheld ITBIS needs field 7
+    (R39).
+  - Q19: own-number rows with identification type 2 are accepted; the warning stands.
+  - Q20: R101 is measured.
+  - Q21: R97's assumed bases give exactly DGII's results.
+  - Q22: legacy NCF type 11 is rejected.
 
 ## Appendix A. Field reference
 

@@ -21,12 +21,13 @@ approval, and prints the representation DGII requires, with its QR code. Users a
 company's accountants and invoicing clerks; the company's accounting manager configures
 the certificate, the environment and the number ranges.
 
-Requirements are numbered R1…R103. "(our design)" marks behaviour that no allowed source
-prescribes and that we chose. Spanish terms are DGII's own names for protocol elements
-and are kept because the implementation must emit them literally. Appendix A holds the
-field-level format (which XML element each type needs, code lists, formulas and limits);
-the implementation session cannot read DGII's PDFs, so Appendix A is the reference for
-everything the XSDs do not say.
+Requirements are numbered R1…R114 (R104–R114, section D1, cover global discounts and
+surcharges). "(our design)" marks behaviour that no allowed source prescribes and that
+we chose. Spanish terms are DGII's own names for protocol elements and are kept because
+the implementation must emit them literally. Appendix A holds the field-level format
+(which XML element each type needs, code lists, formulas and limits); the implementation
+session cannot read DGII's PDFs, so Appendix A is the reference for everything the XSDs
+do not say.
 
 ### Terms used in this spec
 
@@ -190,9 +191,9 @@ everything the XSDs do not say.
 ### D. Building the e-CF XML
 
 - **R21.** When a move with an e-CF type is posted, the module, in this order: checks
-  the move against R8–R12 and R25–R38; takes the e-NCF (R15); builds the XML (R22–R38);
-  validates it against the type's XSD; signs it (R39–R44); stores the signed XML as an
-  attachment of the e-CF document named `<RNC issuer><e-NCF>.xml`, e.g.
+  the move against R8–R12, R25–R38 and R104–R114; takes the e-NCF (R15); builds the XML
+  (R22–R38); validates it against the type's XSD; signs it (R39–R44); stores the signed
+  XML as an attachment of the e-CF document named `<RNC issuer><e-NCF>.xml`, e.g.
   `101672919E310000000001.xml`; and sets the e-CF state to `to_send` (R54). If any step
   fails, the posting is rolled back, no number is consumed, and the user sees the reason
   (our design: signing is part of posting so that the security code exists before any
@@ -248,12 +249,16 @@ everything the XSDs do not say.
   `service`, 1 otherwise; always 2 on type 47); `DescripcionItem` (the line label when
   it differs from the name); `CantidadItem`; `UnidadMedida` when the line's unit has a
   DGII code (R79); `PrecioUnitarioItem` (R33); for a line discount, `DescuentoMonto`
-  plus one `SubDescuento` with `TipoSubDescuento` `%`, the percentage and its amount;
-  `OtraMonedaDetalle` for foreign-currency moves (R34); and `MontoItem` = quantity ×
-  unit price − discount. Section and note lines are not items. A move with more than
-  1,000 product lines, or with a product line whose amount is negative, is refused (our
+  plus one `SubDescuento` with `TipoSubDescuento` `%`, the percentage and its amount (a
+  negative line discount is a line surcharge, R114); `OtraMonedaDetalle` for
+  foreign-currency moves (R34); and `MontoItem` = quantity × unit price − discount +
+  surcharge. Section and note lines are not items, and neither are global adjustment
+  lines (R104), which go to `DescuentosORecargos`. Items are numbered without gaps,
+  skipping adjustment lines. A move with more than 1,000 items, or with a product line
+  whose amount is negative and that is not a discount line under R104, is refused (our
   design for both; DGII's XSDs cap lines at 1,000 and forbid negative amounts — see Q20,
-  Q21).
+  Q21). The refusal names the line and says that a discount must use a product marked as
+  an e-CF discount (R104), a line discount, or a credit note.
 - **R30.** Each line's billing indicator comes from its ITBIS tax through a field on
   `account.tax` (R77): 1 = ITBIS 18 %, 2 = ITBIS 16 %, 3 = ITBIS 0 %, 4 = exempt, 0 =
   not billable. The field is preset for the `l10n_do` taxes (`tax_18_sale` → 1,
@@ -263,15 +268,16 @@ everything the XSDs do not say.
   47 must be 4 and every line of 46 must be 3; a line with another indicator on those
   types is refused.
 - **R31.** Header totals (Appendix A.5): `MontoGravadoI1/I2/I3` = sum of `MontoItem` per
-  indicator 1/2/3; `MontoGravadoTotal` = their sum; `MontoExento` = sum for indicator 4;
-  `ITBIS1` = 18, `ITBIS2` = 16, `ITBIS3` = 0 when the corresponding taxable amount is
-  present; `TotalITBIS1/2/3` = the move's own ITBIS amounts in DOP for taxes with that
-  indicator; `TotalITBIS` = their sum; `MontoImpuestoAdicional` = sum of additional
-  taxes (R37); `MontoTotal` = `MontoGravadoTotal` + `MontoExento` + `TotalITBIS` +
-  `MontoImpuestoAdicional`; `MontoNoFacturable` = sum for indicator 0. Withholdings
-  (R38) are informative and are not subtracted. For a DOP move without withholdings,
-  `MontoTotal` equals the move's `amount_total` (our design: the XML carries Odoo's
-  rounded amounts so that it matches the accounting).
+  indicator 1/2/3, minus the global discounts and plus the global surcharges of that
+  indicator (R109); `MontoGravadoTotal` = their sum; `MontoExento` = the same for
+  indicator 4; `ITBIS1` = 18, `ITBIS2` = 16, `ITBIS3` = 0 when the corresponding taxable
+  amount is present; `TotalITBIS1/2/3` = the move's own ITBIS amounts in DOP for taxes
+  with that indicator; `TotalITBIS` = their sum; `MontoImpuestoAdicional` = sum of
+  additional taxes (R37); `MontoTotal` = `MontoGravadoTotal` + `MontoExento` +
+  `TotalITBIS` + `MontoImpuestoAdicional`; `MontoNoFacturable` = sum for indicator 0.
+  Withholdings (R38) are informative and are not subtracted. For a DOP move without
+  withholdings, `MontoTotal` equals the move's `amount_total` (our design: the XML
+  carries Odoo's rounded amounts so that it matches the accounting).
 - **R32.** DGII accepts, per item, a difference of up to ±1.00 between `MontoItem` and
   quantity × unit price − discount, and on the header totals a difference of up to the
   number of items in pesos (3 items → ±3.00); beyond these it only conditionally accepts
@@ -322,6 +328,147 @@ everything the XSDs do not say.
   positive amounts. On 31, 33 and 34 the block is written only for lines that carry a
   withholding tax. Header `TotalITBISRetenido` and `TotalISRRetencion` are the sums.
   Perception fields are never written (that regime is not in force).
+
+### D1. Global discounts and surcharges (`DescuentosORecargos`)
+
+A _global adjustment_ is a discount or surcharge on the document as a whole rather than
+on one item. DGII carries it in the section `DescuentosORecargos` (Appendix A.3.4), one
+entry per billing indicator it affects. Each entry lowers or raises that indicator's
+taxable or exempt total (Appendix A.5). Community 19.0 has no separate global-adjustment
+object on an invoice. A global discount is an ordinary product line with a negative
+amount: the sales-order _Discount_ button (`sale` module, wizard `sale.order.discount`),
+in its "global discount" and "fixed amount" modes, adds one such line per tax
+combination. Each line is tagged in `extra_tax_data` with a `computation_key` starting
+`global_discount`. The tag travels to the invoice line when the order is invoiced
+(`sale.order.line._prepare_invoice_line`) and survives credit-note reversal. The
+wizard's third mode, "on all order lines", only sets each line's `discount` and is
+handled by R29. Users without `sale` type such lines by hand. Surcharges have no
+Community marker.
+
+- **R104. Which lines are global adjustments.** A product line (`display_type`
+  `product`) of a move with an e-CF type is a global adjustment line when:
+  - (a) its `extra_tax_data` has a `computation_key` that starts with `global_discount`
+    (Community's marker). It is a **discount**. Or:
+  - (b) its product has the e-CF adjustment kind "discount" or "surcharge" (a new field
+    on the product, R77a). It is a discount or a surcharge accordingly.
+
+  (Our design: (a) follows Community's own marker, so orders discounted with the wizard
+  need no setup. (b) lets a user mark a "Descuento" or "Cargo por entrega" product once.
+  A loyalty or coupon reward product can be marked the same way.) Any other product line
+  is an item (R29). A line that matches (a) and whose product has the kind "surcharge"
+  is refused as contradictory. Down-payment deduction lines (`computation_key` starting
+  `down_payment`, or `is_downpayment` set) are never adjustment lines. When negative
+  they are refused under R29 (Q30).
+
+- **R105. Sign and amount.** An adjustment line's DOP amount is the absolute value of
+  its balance in company currency (for a DOP move, of its `price_subtotal`). It never
+  includes ITBIS (R33, R109). A discount line must have a negative subtotal, and a
+  surcharge line a positive one. Otherwise posting is refused, naming the line. It does
+  not matter whether the sign comes from the price or from the quantity. A line whose
+  subtotal is 0.00 is ignored and produces no entry (our design, as receiver R43.5). On
+  a credit note with modification code 2 (R12) every adjustment line must be 0.00.
+
+- **R106. Billing indicator of an adjustment.** Each adjustment line gets its billing
+  indicator from its taxes exactly as an item does (R30: no ITBIS tax → 4; two ITBIS
+  taxes → refused). Posting is refused, naming the line, when:
+  1. the indicator is 0 (not billable): DGII's indicator for adjustments only takes 1–4
+     (XSD `IndicadorFacturacionDRType`);
+  2. the type forces an indicator and the line has another: 4 on 44, 3 on 46 (R30);
+  3. the move has no item with the same indicator (our design: a global adjustment
+     adjusts items; a charge that stands alone is an item);
+  4. the line carries a withholding tax, that is a tax whose withholding kind (R77) is
+     not "none" (our design, see Q29).
+
+  Additional taxes (R37) on an adjustment line are allowed. They change the move's own
+  amount for that code, which R37 writes in the header.
+
+- **R107. Types.** Global adjustments are allowed on 31, 32, 33, 34, 41, 44, 45 and 46.
+  They are refused on 43 and 47, whose XSDs have no `DescuentosORecargos` (Appendix
+  A.2); the refusal names the type.
+
+- **R108. Entries.** Adjustment lines are grouped into _adjustments_. All lines that
+  share one `global_discount…` `computation_key` form one adjustment (one use of the
+  wizard). Every other adjustment line is an adjustment of its own. Each adjustment
+  gives one `DescuentoORecargo` per billing indicator among its lines. Lines of one
+  adjustment with the same indicator are summed into one entry. Entries are ordered by
+  the adjustment's first line (lowest `sequence`, then lowest id), then by indicator
+  ascending. More than 20 entries are refused (XSD maximum, Appendix A.6). Each entry
+  has, in XSD order:
+  - `NumeroLinea`: 1…n in that order.
+  - `TipoAjuste`: `D` for a discount, `R` for a surcharge.
+  - `IndicadorNorma1007`: never written (Q26).
+  - `DescripcionDescuentooRecargo`: the first line of the label of the entry's first
+    Odoo line, cut to 45 characters under R25; left out when empty.
+  - `TipoValor` and `ValorDescuentooRecargo`: when the items with the entry's indicator
+    carry different sets of additional-tax codes (`TipoImpuesto` in
+    `TablaImpuestoAdicional`, Tabla I's "Código de Impuesto"), `TipoValor` is `%` and
+    `ValorDescuentooRecargo` = 100 × the entry's amount ÷ the sum of `MontoItem` of the
+    items with the entry's indicator, rounded half-up to two decimals. Otherwise
+    `TipoValor` is `$` and `ValorDescuentooRecargo` is left out. Mixed ITBIS rates and
+    exempt items never need `%`: they are handled by one entry per indicator. (DGII,
+    Formato e-CF v1.0 p.48 §D: "códigos de impuesto" there means the additional-tax
+    code, and the Informe Técnico pp.24–25 spreads a global discount across items with
+    and without code 002; its tolerance, pp.18–19, is ±1 per item line and the number of
+    item lines overall, and exceeding it gives _aceptado condicional_, not a rejection.
+    Q28, settled 2026-11-30.) A percentage that rounds to 0.00 or exceeds 999.99 (XSD
+    `Decimal5D1or2ValidationTypeMayorCero`) is refused, naming the line.
+  - `MontoDescuentooRecargo`: the entry's DOP amount (R105), two decimals. It is always
+    written, also with `%` (Appendix A.3.4).
+  - `MontoDescuentooRecargoOtraMoneda`: on a move in another currency (R34), the sum of
+    the absolute `price_subtotal` of the entry's lines in the move's currency. Left out
+    on DOP moves (our design: DGII marks it optional, and receiver R43 uses it).
+  - `IndicadorFacturacionDescuentooRecargo`: the entry's indicator, always written.
+
+- **R109. Totals and `IndicadorMontoGravado`.** For each billing indicator k, the header
+  total (`MontoGravadoI1`, `MontoGravadoI2`, `MontoGravadoI3`, `MontoExento`) = Σ
+  `MontoItem` of the items of indicator k − Σ `MontoDescuentooRecargo` of the `D`
+  entries of k + Σ `MontoDescuentooRecargo` of the `R` entries of k. A result below 0.00
+  is refused (the XSD forbids it). The `OtraMoneda` totals follow the same formula with
+  the foreign-currency amounts. `TotalITBIS1/2/3`, the additional-tax totals and
+  `MontoTotal` stay as R31 and R37 define them. They are the move's own amounts, which
+  already include the taxes of the adjustment lines (negative or positive), so
+  `MontoTotal` still equals the move's total in DOP. R33 always writes
+  `IndicadorMontoGravado` 0, so every item amount and every `MontoDescuentooRecargo`
+  excludes ITBIS. DGII's format also defines the other case (FMT p.20, Appendix A.5).
+  With `IndicadorMontoGravado` 1, adjustment amounts include ITBIS like the items, and
+  `MontoGravadoIk` = (Σ `MontoItem` − D + R) ÷ (1 + rate). The receiver reads both cases
+  that way (receiver R39, maintainer decision). If Q6 is ever decided for 1, adjustment
+  amounts must then be written tax-included too.
+
+- **R110. Checks before signing.** R32's recomputation includes the adjustments. Each
+  `TotalITBISk` is compared with the adjusted `MontoGravadoIk` × rate. Each
+  additional-tax code's header amount is compared with its rate × (Σ `MontoItem` of the
+  items carrying that code − their share of the `D` entries + their share of the `R`
+  entries of the same indicator). An item's share is in proportion to its `MontoItem`
+  among the items of that indicator (Appendix A.5). The header tolerance stays the
+  number of items; adjustment entries do not add to it (our design).
+
+- **R111. Without adjustments.** A move without adjustment lines, or whose adjustment
+  lines are all 0.00, has no `DescuentosORecargos` element (R24).
+
+- **R112. Consistency with the receiver.** Whatever this module sends, the receiver
+  module (`specs/l10n_do_ecf_receiver.md`) must turn into a bill without
+  `totals_mismatch` (receiver R43, R45). That holds by construction. Each entry carries
+  exactly one indicator, which receiver R43 spreads over the items of that indicator.
+  `MontoGravadoIk` and `MontoExento` equal Σ `MontoItem` − D + R exactly. Amounts are
+  tax-excluded, so receiver R39 divides nothing. No entry points to an indicator without
+  items, so receiver R43.4 never applies. Acceptance test 40 checks the round trip.
+
+- **R113. Printed representation.** Between the item lines and the totals (R82), the PDF
+  lists each entry with: its description, or "Descuento" / "Recargo" when it has none;
+  the billing indicator in words ("ITBIS 18 %", "ITBIS 16 %", "ITBIS 0 %", "Exento");
+  the percentage when `TipoValor` is `%`; and the amount, shown negative for discounts
+  (our design and wording). The taxable and exempt subtotals of R82 are the adjusted
+  totals of R109.
+
+- **R114. Line surcharges.** Community accepts a negative line discount, which raises
+  the line's price. Such a line is written with `RecargoMonto` and one `SubRecargo`:
+  `TipoSubRecargo` `%`, `SubRecargoPorcentaje` = the absolute value of the discount, and
+  `MontoSubRecargo` = price × quantity × that percentage ÷ 100. The line has no
+  `DescuentoMonto`, and `MontoItem` = price × quantity + surcharge (Appendix A.5). Types
+  43 and 47 do not allow line surcharges (Appendix A.3.2), so on them a negative line
+  discount is refused (our design). The receiver already reads a line surcharge as a
+  negative discount (receiver R38).
 
 ### E. Signing
 
@@ -661,6 +808,8 @@ everything the XSDs do not say.
   withholding kind (none / ITBIS withheld / ISR withheld) (R38). The module presets them
   for the `l10n_do` tax templates where the template makes the meaning clear and leaves
   the others empty.
+- **R77a.** Products get an optional e-CF adjustment kind: none (default), discount or
+  surcharge (R104). Whoever may edit the product may set it (our design).
 - **R78.** Partners get a fiscal category (taxpayer, final consumer, government, special
   regime, foreign) used by R7, defaulted from the tax ID and country: non-DO country →
   foreign; 9 or 11 digits → taxpayer; empty → final consumer (our design).
@@ -831,6 +980,9 @@ All names below are ours. New fields on existing models are prefixed `l10n_do_ec
   (related to the latest document).
 - `account.tax`: billing indicator, additional-tax code, withholding kind (R77).
 - `uom.uom`: DGII unit code (R79).
+- `product.template`: e-CF adjustment kind (none / discount / surcharge; R77a, R104).
+  The global adjustments themselves are not stored: they are computed from the move's
+  lines when the XML is built (R104–R108).
 
 **Dependencies (Odoo Community 19.0, all LGPL-3):** `l10n_do` (chart, ITBIS and
 withholding taxes, fiscal positions), `l10n_latam_invoice_document` (document types,
@@ -1080,11 +1232,163 @@ in these tests is also validated against the shipped XSD.
         a second ACECF signed by `L10` for the same buyer → approved. Leaf `L11` with
         `serialNumber` `RNC131000002` (letters) → review.
 
-Each of these is a `TransactionCase`, except 15 (report rendering, checked by text
-extraction from the PDF), 18 (`HttpCase`, calling the controller) and the ACECF cases of
-30 (`HttpCase`, posting to the controller with the clock frozen). One browser tour
-covers tests 4, 9 and 15 as a user journey: create an invoice → post → see the accepted
-state and the security code on the form → print.
+31. **(R29, R104–R109, R111, R112) Global adjustments on every customer type, with XSD
+    validation.** Common setup for tests 31–40: `T18` = `tax_18_sale` (indicator 1),
+    `EX` = `tax_0_sale` (indicator 4), and `T16` = a sale tax the test creates, "ITBIS
+    16 % prueba", 16 %, percent, billing indicator 2. Partners: A = "Comprador Ficticio
+    SRL", RNC `131000002`; C = "Consumidor Ficticio", no tax ID; G = "Ministerio
+    Ficticio", RNC `131000005`, fiscal position `position_gov`; E = "Embajada Ficticia",
+    RNC `131000006`, the special-regime fiscal position. Products: `DESC` "Descuento",
+    service, adjustment kind discount; `CARGO` "Cargo por empaque", service, adjustment
+    kind surcharge. A line "with the wizard marker" is created directly with
+    `extra_tax_data` = `{"computation_key": "global_discount,1"}`, exactly as
+    Community's sales-order wizard leaves it on the invoice (the test does not install
+    `sale`). Issue date 15-06-2026, DOP, unless stated. Line set **M**, in sequence
+    order:
+
+    | #   | Label                  | Qty | Unit price | Tax | Marker / product |
+    | --- | ---------------------- | --- | ---------- | --- | ---------------- |
+    | 1   | Resma de papel         | 10  | 100.00     | T18 | (goods)          |
+    | 2   | Calculadora            | 2   | 250.00     | T16 | (goods)          |
+    | 3   | Libro escolar          | 4   | 50.00      | EX  | (goods)          |
+    | 4   | Descuento de temporada | 1   | −100.00    | T18 | wizard marker    |
+    | 5   | Descuento de temporada | 1   | −50.00     | T16 | wizard marker    |
+    | 6   | Descuento de temporada | 1   | −20.00     | EX  | wizard marker    |
+    | 7   | Cargo por empaque      | 1   | 60.00      | T18 | `CARGO`          |
+
+    Post M as: a type-31 invoice to A; a type-32 invoice to C; a type-33 debit note to A
+    with `debit_origin_id` = that type-31 invoice; a type-34 full reversal of that
+    type-31 invoice (Community's reversal wizard, which copies lines 4–6 with their
+    marker); and a type-45 invoice to G. Each of the five XMLs has: three `Item`s
+    (`NumeroLinea` 1–3, lines 1–3 only); `IndicadorMontoGravado` 0; and this
+    `DescuentosORecargos`:
+
+    | `NumeroLinea` | `TipoAjuste` | `DescripcionDescuentooRecargo` | `TipoValor` | `ValorDescuentooRecargo` | `MontoDescuentooRecargo` | `IndicadorFacturacionDescuentooRecargo` |
+    | ------------- | ------------ | ------------------------------ | ----------- | ------------------------ | ------------------------ | --------------------------------------- |
+    | 1             | D            | Descuento de temporada         | $           | (none)                   | 100.00                   | 1                                       |
+    | 2             | D            | Descuento de temporada         | $           | (none)                   | 50.00                    | 2                                       |
+    | 3             | D            | Descuento de temporada         | $           | (none)                   | 20.00                    | 4                                       |
+    | 4             | R            | Cargo por empaque              | $           | (none)                   | 60.00                    | 1                                       |
+
+    No entry has `IndicadorNorma1007` or `MontoDescuentooRecargoOtraMoneda`. Totals:
+    `MontoGravadoTotal` 1410.00, `MontoGravadoI1` 960.00, `MontoGravadoI2` 450.00,
+    `MontoExento` 180.00, `ITBIS1` 18, `ITBIS2` 16, `TotalITBIS` 244.80, `TotalITBIS1`
+    172.80, `TotalITBIS2` 72.00, `MontoTotal` 1834.80, which equals the move's
+    `amount_total`. The 33 and 34 also carry `InformacionReferencia` with
+    `NCFModificado` = the 31's e-NCF and `CodigoModificacion` 3 (33) or 1 (34); the 34
+    has `IndicadorNotaCredito` 0. The 32 is under the threshold, so its RFCE is built.
+    The RFCE has `MontoGravadoTotal` 1410.00, `MontoGravadoI1` 960.00, `MontoGravadoI2`
+    450.00, `MontoExento` 180.00, `TotalITBIS` 244.80 and `MontoTotal` 1834.80, and no
+    adjustment section (its XSD has none).
+
+    Type 44 (E) uses line set **M44**: lines 1–3 of M with tax `EX`, a line "Descuento
+    de temporada" 1 × −170.00 `EX` with the wizard marker, and line 7 with tax `EX`.
+    Expected: entries (1, D, `$`, 170.00, indicator 4) and (2, R, `$`, 60.00, indicator
+    4), neither with `ValorDescuentooRecargo`; `MontoExento` 1590.00, `MontoTotal`
+    1590.00; no `IndicadorMontoGravado` and no ITBIS totals.
+
+    All six e-CF validate against their shipped XSDs, and the RFCE against the RFCE XSD.
+    The spec writer built these six documents by hand, with the values above, and
+    validated them against `specs/l10n_do_ecf/xsd` with `lxml` (dummy signature).
+
+32. **(R108, R113) One indicator: amount, not percentage.** Type 31 to A: "Silla" 4 ×
+    250.00 `T18`; "Mesa" 1 × 500.00 `T18`; "Descuento 10%" 1 × −150.00 `T18` with the
+    wizard marker. Expected: one entry with `TipoAjuste` D,
+    `DescripcionDescuentooRecargo` "Descuento 10%", `TipoValor` `$`, no
+    `ValorDescuentooRecargo`, `MontoDescuentooRecargo` 150.00 and indicator 1;
+    `MontoGravadoTotal` and `MontoGravadoI1` 1350.00, `TotalITBIS1` 243.00, `MontoTotal`
+    1593.00. The PDF text contains "Descuento 10%", "ITBIS 18 %" and "-150.00". The XML
+    validates.
+33. **(R104, R105, R109) Surcharge on a consumer invoice.** Type 32 to C: "Almuerzo
+    ejecutivo" 2 × 400.00 `T18`; product "Cargo por entrega" (kind surcharge), label
+    "Cargo por entrega a domicilio", 1 × 50.00 `T18`. Expected: one entry R, `$`, 50.00,
+    indicator 1, description "Cargo por entrega a domicilio"; `MontoGravadoI1` 850.00,
+    `TotalITBIS1` 153.00, `MontoTotal` 1003.00. The RFCE carries `MontoGravadoTotal`
+    850.00, `MontoGravadoI1` 850.00, `TotalITBIS1` 153.00, `MontoTotal` 1003.00. Both
+    validate.
+34. **(R108, R109, R113) Government invoice: two adjustments, amounts only.** Type 45 to
+    G: "Computadora portátil" 2 × 30,000.00 `T18` (goods); "Capacitación" 1 × 5,000.00
+    `EX` (service); "Descuento institucional" −3,000.00 `T18` and −250.00 `EX`, both
+    with marker `global_discount,9`, sequence 20; `CARGO` labelled "Cargo por
+    instalación", 1 × 1,000.00 `T18`, sequence 30. Expected entries: (1, D, `$`,
+    3000.00, indicator 1), (2, D, `$`, 250.00, indicator 4), (3, R, `$`, 1000.00,
+    indicator 1), none with `ValorDescuentooRecargo` (no item carries an additional-tax
+    code). Totals: `MontoGravadoTotal` and `MontoGravadoI1` 58000.00, `MontoExento`
+    4750.00, `TotalITBIS1` 10440.00, `MontoTotal` 73190.00. The PDF lists the three
+    entries with their amounts, discounts shown negative (R113). The XML validates.
+35. **(R108, R109, R34) Foreign currency.** USD invoice to A, rate 60.5000 DOP per USD:
+    "Licencia anual" 1 × 100.00 USD `T18` (service); "Descuento 10%" 1 × −10.00 USD
+    `T18` with the wizard marker. Expected: `MontoItem` 6050.00; entry D, `$`,
+    `MontoDescuentooRecargo` 605.00, `MontoDescuentooRecargoOtraMoneda` 10.00, indicator
+    1; `MontoGravadoI1` 5445.00, `TotalITBIS1` 980.10, `MontoTotal` 6425.10;
+    `OtraMoneda`: `MontoGravadoTotalOtraMoneda` and `MontoGravado1OtraMoneda` 90.00,
+    `TotalITBISOtraMoneda` and `TotalITBIS1OtraMoneda` 16.20, `MontoTotalOtraMoneda`
+    106.20. The XML validates.
+36. **(R33, R109) Tax-included prices.** A copy of `tax_18_sale` with "included in
+    price", billing indicator 1. Type 31 to A: "Abanico" 1 × 1,180.00 with that tax;
+    `DESC` 1 × −118.00 with that tax. Expected: `IndicadorMontoGravado` 0,
+    `PrecioUnitarioItem` 1000.00, `MontoItem` 1000.00; entry D, `$`, 100.00, indicator
+    1; `MontoGravadoI1` 900.00, `TotalITBIS1` 162.00, `MontoTotal` 1062.00. These are
+    the same figures as receiver test 17(e), here sent tax-excluded. The XML validates.
+37. **(R114) Line surcharge.** Type 31 to A: "Servicio urgente" 5 × 200.00 `T18`, line
+    discount −10 %. Expected: no `DescuentoMonto`; `RecargoMonto` 100.00; one
+    `SubRecargo` with `TipoSubRecargo` `%`, `SubRecargoPorcentaje` 10.00,
+    `MontoSubRecargo` 100.00; `MontoItem` 1100.00; `TotalITBIS1` 198.00; `MontoTotal`
+    1298.00. The XML validates. A type-43 bill with a line 1 × 500.00 `EX` and line
+    discount −10 % → posting refused.
+38. **(R29, R104–R109) Refusals.** Base: type 31 to A with "Resma de papel" 10 × 100.00
+    `T18`. Each variant is posted on its own. "Refused" means posting fails with a
+    message naming the offending line (or type), no e-NCF is consumed, and no XML is
+    stored.
+    1. Plain line "Devolución" 1 × −50.00 `T18`, product without adjustment kind, no
+       marker → refused; the message mentions a discount product, a line discount and a
+       credit note.
+    2. `DESC` 1 × +50.00 `T18` → refused (a discount must be negative). `CARGO` 1 ×
+       −50.00 `T18` → refused.
+    3. `DESC` 1 × −50.00 `EX` → refused: no exempt item.
+    4. `DESC` 1 × −1,200.00 `T18` → refused: `MontoGravadoI1` would be −200.00.
+    5. `DESC` 1 × −50.00 with taxes `T18` and an ITBIS withholding tax (withholding kind
+       "ITBIS withheld") → refused.
+    6. 21 `DESC` lines of 1 × −1.00 `T18` each → refused (21 entries). With 20 such
+       lines → posted; 20 entries numbered 1–20, each D, `$`, 1.00, indicator 1;
+       `MontoGravadoI1` 980.00; the XML validates.
+    7. Type-43 bill with a line 1 × 500.00 `EX` and `DESC` 1 × −50.00 `EX` → refused,
+       naming type 43. The same on a type-47 bill → refused, naming type 47.
+    8. Type-44 invoice to E with a line 1 × 1,000.00 `EX` and `DESC` 1 × −50.00 `T18` →
+       refused (44 requires indicator 4).
+    9. A line with the wizard marker whose product is `CARGO` → refused as
+       contradictory.
+    10. Items 1 × 1,000.00 `T18` and 1 × 1.00 `EX`, plus `CARGO` 1 × 20.00 `EX` →
+        refused (2000.00 % exceeds 999.99). Items 1 × 1,000.00 `T18` and 1 × 100.00
+        `EX`, plus `DESC` 1 × −0.04 `T18` → refused (0.004 % rounds to 0.00).
+    11. A type-34 credit note with modification code 2 that has a `DESC` line −10.00
+        `T18` → refused.
+    12. `DESC` 1 × 0.00 `T18` → posted; the XML has no `DescuentosORecargos` element.
+39. **(R108, R25) Order and description.** Type 31 to A: "Resma de papel" 10 × 100.00
+    `T18`, sequence 1; `DESC` labelled "Descuento por pronto pago acordado con el
+    cliente en junio" (58 characters), 1 × −10.00 `T18`, sequence 10; `CARGO` labelled
+    "Flete", 1 × 30.00 `T18`, sequence 5. Expected: entry 1 is R "Flete" 30.00; entry 2
+    is D with description "Descuento por pronto pago acordado con el cli" (45
+    characters) and 10.00; `MontoGravadoI1` 1020.00, `TotalITBIS1` 183.60, `MontoTotal`
+    1203.60.
+40. **(R112) Round trip through the receiver.** In a database where
+    `l10n_do_ecf_receiver` is also installed, the signed XML of the type-31 document of
+    test 31 and of tests 34, 35 and 36 is given to the receiver's bill builder (receiver
+    R33–R45) as a document received by a company whose RNC is the document's
+    `RNCComprador`, with the default purchase-tax mapping (receiver R36). Expected: no
+    review reason `totals_mismatch`. For test 31's 31, the bill has discount lines
+    −100.00 "18% ITBIS", −50.00 "16% ITBIS", −20.00 "ITBIS Exempt" and +60.00 "18%
+    ITBIS"; untaxed 1590.00, tax 244.80, total 1834.80. For test 34, discount and
+    surcharge lines −3,000.00 and +1,000.00 "18% ITBIS" and −250.00 "ITBIS Exempt";
+    untaxed 62750.00, tax 10440.00, total 73190.00. When the receiver is not installed,
+    the test is skipped with a message saying so. The PR then reports it as not run (see
+    Q31).
+
+Each of these is a `TransactionCase`, except 15, 32 and 34 (report rendering, checked by
+text extraction from the PDF), 18 (`HttpCase`, calling the controller) and the ACECF
+cases of 30 (`HttpCase`, posting to the controller with the clock frozen). One browser
+tour covers tests 4, 9 and 15 as a user journey: create an invoice → post → see the
+accepted state and the security code on the form → print.
 
 ## Integrations
 
@@ -1128,9 +1432,11 @@ given, `<urlOpcional>/fe/autenticacion/api/semilla` and `…/validacioncertifica
 - Deferred sending (`IndicadorEnvioDiferido`) (Q16).
 - Gift vouchers under Norma General 03-08 (non-billable sale and `FormaPago` 5 at
   redemption) (Q22).
-- Global discounts or surcharges (`DescuentosORecargos`), Norma General 10-07 and 07-07
-  treatments, informative `Subtotales`, the XML `Paginacion` section, export and
-  transport details of type 46 beyond the mandatory fields, mining fields.
+- The special treatments of Norma General 10-07 (`IndicadorNorma1007`, Q26) and Norma
+  General 07-07 (Q27); informative `Subtotales`; the XML `Paginacion` section; export
+  and transport details of type 46 beyond the mandatory fields; mining fields.
+- Down-payment deductions on final invoices (`MontoAvancePago`, Q30); early-payment
+  discounts and cash-rounding lines as e-CF fields.
 - Credit and debit notes on types 41, 43 and 47 (Q18); `CodigoModificacion` 5 (Q19).
 - The `consultaestado` query and DGII's service-status portal.
 - Signing with a hardware token or a remote signing service.
@@ -1169,7 +1475,8 @@ default this spec takes until the maintainer decides.
   sent.
 - **Q6. Tax-included prices.** Default: always ITBIS-excluded amounts with
   `IndicadorMontoGravado` 0 (R33). Retail businesses with tax-included prices may prefer
-  `IndicadorMontoGravado` 1. Acceptable?
+  `IndicadorMontoGravado` 1. Acceptable? If 1 is chosen, global adjustments must then be
+  written tax-included too (R109; receiver R39 already reads them so).
 - **Q7. ISC on alcohol and tobacco.** Out of scope (R37). Producers and importers of
   those goods would need product data and quarterly-indexed rates.
 - **Q8. `RncComprador` in the QR when the buyer has no RNC** (type 32 at or above the
@@ -1210,8 +1517,11 @@ default this spec takes until the maintainer decides.
   allows 1,000; the format PDF says 100 in places. Default: refuse more than 1,000 lines
   (R29); never write `Paginacion` (R87).
 - **Q21. Negative lines.** Odoo users sometimes enter discounts as negative lines; DGII
-  forbids negative amounts. Default: refuse (R29). Alternative: convert them to global
-  `DescuentosORecargos`.
+  forbids negative amounts. Since R104, a negative line is a global discount when it
+  carries Community's global-discount marker or its product is marked as a discount.
+  Default: any other negative line is refused (R29), because a negative line can also be
+  a return or a correction, which DGII handles with credit notes. Alternative: treat
+  every negative line as a global discount.
 - **Q22. Gift vouchers (Norma General 03-08).** Out of scope; confirm.
 - **Q23. Module-name register.** `standards/naming.md` asks to record new module names
   in `docs/module-names.md`; the spec role may write only the spec files, so the
@@ -1226,6 +1536,42 @@ default this spec takes until the maintainer decides.
   not in the past: an ACECF or ARECF may state a time before the e-CF itself was signed
   (`FechaHoraFirma`). Default: no extra check; the certificate must still be valid at
   receipt. Should such a response go to review?
+- **Q26. Norma General 10-07 (`IndicadorNorma1007`).** Appendix A.5 records DGII's
+  formulas: with the indicator at 1, `IndicadorMontoGravado` must be 1, the discount is
+  not subtracted from the taxable totals, and it only lowers `ValorPagar`. A search
+  summary of DGII's text describes the norm as letting distributors show a commission as
+  a discount on the same document, when the buyer is not a final consumer. DGII's site
+  refused our download (HTTP 403), so the norm itself was not read. Default: the
+  indicator is never written and no move can claim this treatment (R108). Should the
+  module support it, and which users or products qualify?
+- **Q27. Norma General 07-07.** The issue names it next to 10-07, but no DGII document
+  in our sources ties it to `DescuentosORecargos`. A search summary describes it as the
+  rules for the construction sector. The norm's text could not be downloaded (HTTP 403).
+  Community `l10n_do` ships a sale tax "18% of 10%" (`tax_18_of_10`: ITBIS on a tenth of
+  the amount), which may be this treatment. Default: nothing special. A line with that
+  tax follows R30 like any tax, and the tax has no preset billing indicator (R77). What
+  should the e-CF carry for it?
+- **Q28. Percentage entries. Settled (2026-11-30, from DGII's documents).** `%` is
+  required only when the items of the entry's indicator carry different additional-tax
+  codes; mixed ITBIS rates and exempt items use one `$` entry per indicator (R108, with
+  sources). Rounding of a `%` value is half-up; DGII's tolerance makes a small drift
+  _aceptado condicional_, not a rejection.
+- **Q29. Withholding taxes on adjustment lines.** Withholdings are per item in DGII's
+  format (`Retencion`); global adjustments have no withholding field. Default: an
+  adjustment line with a withholding tax is refused (R106.4). Alternative: spread its
+  withheld amount over the items of the same indicator, in proportion to `MontoItem`,
+  and lower each item's `MontoITBISRetenido` / `MontoISRRetenido`.
+- **Q30. Down-payment deductions.** A final invoice after a down payment deducts it with
+  a negative line (`is_downpayment`). DGII's `MontoAvancePago` and `ValorPagar`
+  (Appendix A.5) look like the place for it, but a down payment is not a discount: the
+  first invoice already declared its ITBIS. Default: such lines are refused (R29, R104),
+  as before this revision. A separate issue could specify them.
+- **Q31. Where the round trip runs.** Test 40 needs both modules. The issuer's tests
+  cannot depend on the receiver (it depends on the issuer). Default: the test lives in
+  the issuer and is skipped, with a message, when the receiver is absent. Repository CI
+  installs every addon in one database, so it runs there; `run-tests l10n_do_ecf` alone
+  skips it, and `run-tests l10n_do_ecf,l10n_do_ecf_receiver` runs it. Alternative: put
+  the test in the receiver's suite in a separate issue.
 
 ## Appendix A. DGII e-CF format reference (v1.0)
 
@@ -1610,7 +1956,7 @@ How to read the tables:
 | · · `TipoAjuste`                            | string enum D, R                                     | 1..1       | 2   | 2   | 2   | 2   | 2   | 0   | 2   | 2   | 2   | 0   | 49     | D discount, R surcharge.                                                                     |
 | · · `IndicadorNorma1007`                    | integer enum 0, 1                                    | 0..1       | 3   | 3   | 3   | 3   | 0   | 0   | 0   | 3   | 0   | 0   | 49     | 1 when the discount follows Norma 10-07 (then IndicadorMontoGravado must be 1).              |
 | · · `DescripcionDescuentooRecargo`          | string len 1..45                                     | 0..1       | 3   | 3   | 3   | 3   | 3   | 0   | 3   | 3   | 3   | 0   | 49     |                                                                                              |
-| · · `TipoValor`                             | string enum $, %                                     | 0..1       | 2   | 2   | 2   | 2   | 2   | 0   | 2   | 2   | 2   | 0   | 50     | "%" or "$". Must be % when lines have different tax codes.                                   |
+| · · `TipoValor`                             | string enum $, %                                     | 0..1       | 2   | 2   | 2   | 2   | 2   | 0   | 2   | 2   | 2   | 0   | 50     | "%" or "$". Must be % when items have different additional-tax codes (TipoImpuesto).         |
 | · · `ValorDescuentooRecargo`                | decimal digits 5/2 >0 pat `[0-9]{1,3}(.[0-9]{1,2})?` | 0..1       | 2   | 2   | 2   | 2   | 2   | 0   | 2   | 2   | 2   | 0   | 50     | When TipoValor = %.                                                                          |
 | · · `MontoDescuentooRecargo`                | decimal digits 18/2 pat `[0-9]{1,16}(\.[0-9]{1,2})?` | 0..1       | 2   | 2   | 2   | 2   | 2   | 0   | 2   | 2   | 2   | 0   | 50     | Always the amount (also when %).                                                             |
 | · · `MontoDescuentooRecargoOtraMoneda`      | decimal digits 18/2 pat `[0-9]{1,16}(\.[0-9]{1,2})?` | 0..1       | 3   | 3   | 3   | 3   | 3   | 0   | 3   | 3   | 3   | 0   | 50     |                                                                                              |
@@ -2100,11 +2446,11 @@ Verified Community sources:
 | `UnidadMedida`                                                                                                                                         | NEW DGII code on `uom.uom` (Tabla IV) via `product_uom_id`                                                                                                                                                                                            | Optional.                                                                                                                     |
 | `PrecioUnitarioItem`                                                                                                                                   | `price_unit` without ITBIS, converted to DOP when the document is in another currency (≤ 4 decimals)                                                                                                                                                  | R33.                                                                                                                          |
 | `DescuentoMonto` / `TablaSubDescuento`                                                                                                                 | from `discount`: one `SubDescuento` with `TipoSubDescuento`=`%`, `SubDescuentoPorcentaje`=`discount`, `MontoSubDescuento` = price × quantity × discount/100                                                                                           |                                                                                                                               |
-| `RecargoMonto` / `TablaSubRecargo`                                                                                                                     | no Community concept                                                                                                                                                                                                                                  | Leave out.                                                                                                                    |
+| `RecargoMonto` / `TablaSubRecargo`                                                                                                                     | from a negative `discount`: one `SubRecargo` with `TipoSubRecargo`=`%`, `SubRecargoPorcentaje` = −`discount`, `MontoSubRecargo` = price × quantity × −`discount`/100 (R114)                                                                           | Refused on 43 and 47.                                                                                                         |
 | `TablaImpuestoAdicional/TipoImpuesto`                                                                                                                  | NEW "DGII additional tax code" on `account.tax` (Tabla I), e.g. `tax_tip_sale` → 001, CDT → 002, telecom ISC → 004                                                                                                                                    | Max 2 per line.                                                                                                               |
 | ISC alcohol/tobacco fields (`CantidadReferencia`, `UnidadReferencia`, `Subcantidad`, `CodigoSubcantidad`, `GradosAlcohol`, `PrecioUnitarioReferencia`) | NEW product fields                                                                                                                                                                                                                                    | Suggest out of scope for the first version. Producers/importers of alcohol and tobacco would need them.                       |
 | `OtraMonedaDetalle/PrecioOtraMoneda`, `MontoItemOtraMoneda`                                                                                            | `price_unit`, `price_subtotal` (document currency) when `currency_id` ≠ DOP                                                                                                                                                                           |                                                                                                                               |
-| `MontoItem`                                                                                                                                            | DOP amount of the line without ITBIS: `price_subtotal` converted with the move's rate; for DOP documents equal to `price_subtotal`                                                                                                                    | Never negative: posting a move with a negative product line is refused (R29).                                                 |
+| `MontoItem`                                                                                                                                            | DOP amount of the line without ITBIS: `price_subtotal` converted with the move's rate; for DOP documents equal to `price_subtotal`                                                                                                                    | Never negative: a negative product line is either a global discount (R104) or refused (R29).                                  |
 
 #### A.8.3 Totals
 
@@ -2116,6 +2462,26 @@ tax per line (`tax_calculation_rounding_method` = `round_per_line`), while DGII 
 stays within DGII's tolerance (A.5). Decision (R31, R32): the XML carries Odoo's own
 rounded amounts, so that `MontoTotal` equals the move's total in DOP; the module checks
 that the difference from DGII's recomputation stays within tolerance.
+
+#### A.8.4 Global adjustments (`DescuentosORecargos`, R104–R113)
+
+| e-CF field                              | Odoo Community 19.0 source                                                                                                                                                                        | Notes                                  |
+| --------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------- |
+| (which lines)                           | product lines with `extra_tax_data['computation_key']` starting `global_discount` (set by `sale.order.discount`, copied by `_prepare_invoice_line`), or whose product has the NEW adjustment kind | R104; not items, not numbered as items |
+| `TipoAjuste`                            | `D` for discount lines (negative `price_subtotal`), `R` for surcharge lines (positive)                                                                                                            | R105                                   |
+| `IndicadorFacturacionDescuentooRecargo` | the NEW billing indicator of the line's ITBIS tax (R30), 4 when none                                                                                                                              | R106; 0 is refused                     |
+| `DescripcionDescuentooRecargo`          | first line of `name` of the entry's first line, max 45                                                                                                                                            | R108                                   |
+| `TipoValor` / `ValorDescuentooRecargo`  | `%` with 100 × amount ÷ Σ `MontoItem` of the indicator when those items carry different additional-tax codes; else `$` without value                                                              | R108, Q28                              |
+| `MontoDescuentooRecargo`                | sum of the absolute `balance` of the entry's lines (DOP)                                                                                                                                          | Tax-excluded (R109)                    |
+| `MontoDescuentooRecargoOtraMoneda`      | sum of the absolute `price_subtotal` of the entry's lines in the move's currency                                                                                                                  | Only on non-DOP moves                  |
+| `IndicadorNorma1007`                    | none                                                                                                                                                                                              | Never written (Q26)                    |
+
+Community's helpers `account.tax._prepare_global_discount_lines` and
+`_dispatch_global_discount_lines` (`addons/account/models/account_tax.py`) show how
+Community builds these lines (one per tax combination, proportional to each group's
+tax-excluded base) and how it spreads them back over the other lines. The implementation
+may reuse them (LGPL-3) for R110's shares, but the XML amounts come from the lines as
+posted.
 
 ---
 

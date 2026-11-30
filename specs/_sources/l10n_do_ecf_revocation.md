@@ -189,3 +189,20 @@ personal data was sent. Results are in Appendix B.5. Responders queried:
   certificates).
 - `l10n_do_ecf/tests/common.py` and `certificates.py` at `6e3ca21`: the fictional RNCs
   131000001 and 131000002, reused in the acceptance tests.
+
+## 9. Revision of 2026-11-30 (issue #40)
+
+Spec session `c3a42eb5-15f3-4aa8-ab60-e1fc6b606228`, 2026-11-30. This revision opened no
+web page and fetched nothing. Sections 1–7 are unchanged and still back Appendix B.
+**Encountered forbidden material: none.**
+
+| Source                                            | Reference                                                                                        | What was taken                                                                                                                                                                                                                                                                                                                                                                            |
+| ------------------------------------------------- | ------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `specs/l10n_do_ecf.md` (this repository)          | commit `772c7c2`, blob sha256 `b1cd395293a7dbf6272af7a66c7e9c06c66417aeaac41f5ee0607ab8252e5887` | R70a.1 (two ways to be trusted), R70a.2 (per-company roots; administrators manage, accounting managers read), R70a.3 (only self-issued anchors; paths only from `KeyInfo`; intermediates never kept), R70a.4 (signing time and receipt time), R70a.5, R70a.6 (same root once per company), R70a.9 (buyer RNC in the certificate), R69, R100, and acceptance test 30's companies and RNCs. |
+| Issue #40 (maintainer's decisions)                | <https://github.com/wan03/open-erp-suite/issues/40>, text as given to the session                | The alignment points (access, no stored intermediates, per company, R70a.4 times) and the decisions of 2026-11-30: QV1 settled by R70a.9; QV2 = A; QV3 = A (conditions for automatic application and the chatter note); QV4 = A; QV5 default kept as an open question. The issue was read as the task given by the operator, not fetched from the web.                                    |
+| `specs/l10n_do_ecf_revocation.md` (first version) | commit `ce97324` (#39)                                                                           | The text being revised.                                                                                                                                                                                                                                                                                                                                                                   |
+
+The new design choices of this revision are marked "(our design)" in the spec or listed
+as open questions: the CRL signer's key on a source (QV8), `no_source` not being
+eligible for automatic application (QV9), new sources going on the company's root record
+when a root certificate is on two records (RV13), and who receives alerts (RV21).
