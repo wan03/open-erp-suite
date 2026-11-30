@@ -52,6 +52,21 @@
                         <field name="date_start" />
                         <field name="date_end" />
                     </group>
+                    <notebook>
+                        <page string="Revocation lists" name="revocation">
+                            <p class="text-muted">
+                                A buyer response whose signer chains to this root
+                                counts only when every certificate below the root
+                                is checked against a current revocation list of its
+                                issuer and is not on it. Lists are downloaded every
+                                hour, at least daily and before they expire.
+                            </p>
+                            <field
+                                name="revocation_source_ids"
+                                context="{'default_root_id': id}"
+                            />
+                        </page>
+                    </notebook>
                 </sheet>
             </form>
         </field>
