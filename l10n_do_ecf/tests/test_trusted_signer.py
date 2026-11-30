@@ -238,9 +238,7 @@ class TestTrustedSigner(EcfCommon, HttpCase):
         self.assertEqual(
             reviews.signer_fingerprint, xmldsig.certificate_fingerprint(signer[1])
         )
-        self.assertEqual(
-            reviews.signer_subject, xmldsig.certificate_subject(signer[1])
-        )
+        self.assertEqual(reviews.signer_subject, xmldsig.certificate_subject(signer[1]))
         self.assertTrue(
             move.activity_ids.filtered(
                 lambda a: a.summary == "Buyer response to review"
@@ -284,15 +282,11 @@ class TestTrustedSigner(EcfCommon, HttpCase):
         company."""
         self.trust_ca(self.ra[1])
         self.assertOutcome("approved", self.l1)
-        self.assertOutcome(
-            "approved", self.l1, document=self.document(self.company_b)
-        )
+        self.assertOutcome("approved", self.l1, document=self.document(self.company_b))
 
     def test_r70a2_no_root(self):
         """R70a.2, acceptance 30.2: with no root at all, review."""
-        self.assertFalse(
-            self.env["l10n_do_ecf.trusted.root"].search_count([], limit=1)
-        )
+        self.assertFalse(self.env["l10n_do_ecf.trusted.root"].search_count([], limit=1))
         self.assertOutcome("review", self.l1)
 
     def test_r70a2_access(self):

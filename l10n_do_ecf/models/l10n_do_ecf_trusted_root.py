@@ -162,8 +162,7 @@ class L10nDoEcfTrustedRoot(models.Model):
             if self.env.cr.fetchone():
                 raise ValidationError(
                     self.env._(
-                        "The certificate %(subject)s is already trusted for "
-                        "%(scope)s.",
+                        "The certificate %(subject)s is already trusted for %(scope)s.",
                         subject=root.subject,
                         scope=root.company_id.name or self.env._("every company"),
                     )
