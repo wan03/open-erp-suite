@@ -17,6 +17,14 @@
                     groups="account.group_account_invoice"
                     invisible="not l10n_do_ecf_rcv_needs_review"
                 />
+                <field name="l10n_do_ecf_rcv_mismatch_open" invisible="1" />
+                <button
+                    name="action_l10n_do_ecf_rcv_clear_mismatch"
+                    string="Clear DGII mismatch"
+                    type="object"
+                    groups="account.group_account_manager"
+                    invisible="not l10n_do_ecf_rcv_mismatch_open"
+                />
                 <button
                     name="action_l10n_do_ecf_rcv_approve"
                     string="Approve commercially"
@@ -83,6 +91,17 @@
                     <field name="l10n_do_ecf_rcv_receipt_state" class="d-inline" />
                     · DGII:
                     <field name="l10n_do_ecf_rcv_dgii_state" class="d-inline" />
+                    <span invisible="not l10n_do_ecf_rcv_dgii_answer_at">
+                        (last answer:
+                        <field
+                    name="l10n_do_ecf_rcv_dgii_last_answer"
+                    class="d-inline"
+                />,
+                        <field
+                    name="l10n_do_ecf_rcv_dgii_answer_at"
+                    class="d-inline"
+                />)
+                    </span>
                     <span invisible="not l10n_do_ecf_rcv_decision">
                         · Decision:
                         <field name="l10n_do_ecf_rcv_decision" class="d-inline" />
@@ -138,6 +157,23 @@
                     domain="[('l10n_do_ecf_rcv_needs_review', '=', True)]"
                 />
             </xpath>
+        </field>
+    </record>
+    <!-- R65.1: on a bill of a received e-CF the fiscal number is the e-NCF of
+         the signed document. -->
+    <record id="view_move_form_inherit_l10n_do_dgii_receiver" model="ir.ui.view">
+        <field name="name">account.move.form.l10n_do_dgii.l10n_do_ecf_receiver</field>
+        <field name="model">account.move</field>
+        <field
+            name="inherit_id"
+            ref="l10n_do_dgii_formats.view_move_form_inherit_l10n_do_dgii"
+        />
+        <field name="arch" type="xml">
+            <field name="l10n_do_dgii_fiscal_number" position="attributes">
+                <attribute
+                    name="readonly"
+                >l10n_do_dgii_ecf_numbered or l10n_do_ecf_rcv_received_id</attribute>
+            </field>
         </field>
     </record>
 </odoo>

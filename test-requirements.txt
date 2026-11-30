@@ -2,6 +2,10 @@
 # The wheel bundles libxml2; it must be the same version as lxml's (2.14.6 for
 # lxml 6.1.3 in the CI image), or xmlsec refuses to load.
 xmlsec==1.3.18
+# automation_oca_mass_mailing (specs/automation_oca_mass_mailing.md, 2.1, R20): Community's
+# phone_validation normalises numbers with it, so that blocklisted numbers match whatever way
+# they are written. 8.12.57 is the version Ubuntu 24.04 ships (python3-phonenumbers).
+phonenumbers==8.12.57
 # automation_oca 19.0 is not released yet (OCA/automation PR #58). Its pin lives in
 # test-requirements-unreleased.txt so that CI's "Detect unreleased dependencies" job stays a
 # real guard for everything else. Remove that file and pin the released package here when OCA

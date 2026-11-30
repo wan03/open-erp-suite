@@ -46,6 +46,7 @@ class AutomationMassMailingCase(MassSMSCommon):
             groups="base.group_user,automation_oca.group_automation_manager",
         )
         cls.model_lead = cls.env["ir.model"]._get("crm.lead")
+        cls.country_us = cls.env.ref("base.us")
         # Fixture F1
         cls.lead_1, cls.lead_2, cls.lead_3 = cls.env["crm.lead"].create(
             [
@@ -54,18 +55,21 @@ class AutomationMassMailingCase(MassSMSCommon):
                     "type": "lead",
                     "email_from": "ana@example.com",
                     "phone": "+1 201 555 0101",
+                    "country_id": cls.country_us.id,
                 },
                 {
                     "name": "Ben Ortiz",
                     "type": "lead",
                     "email_from": "ben@example.com",
                     "phone": "+1 201 555 0102",
+                    "country_id": cls.country_us.id,
                 },
                 {
                     "name": "Cleo Marte",
                     "type": "lead",
                     "email_from": "cleo@example.com",
                     "phone": "+1 201 555 0103",
+                    "country_id": cls.country_us.id,
                 },
             ]
         )
@@ -191,6 +195,13 @@ class AutomationMassMailingCase(MassSMSCommon):
         """Freeze the clock (and the cursor's clock) at the given moment."""
         with self.mock_datetime_and_now(moment):
             yield
+
+    def _http_request(self, method, *args, **kwargs):
+        """Let the test server see pending writes, then reload what it did."""
+        self.env.flush_all()
+        response = method(*args, **kwargs)
+        self.env.invalidate_all()
+        return response
 
     def run_steps(self):
         self.env["automation.record.step"]._cron_automation_steps()

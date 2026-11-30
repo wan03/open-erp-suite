@@ -5,3 +5,4 @@ access_received_tax_map_user,received e-CF tax mapping user,model_l10n_do_ecf_re
 access_received_tax_map_manager,received e-CF tax mapping manager,model_l10n_do_ecf_received_tax_map,account.group_account_manager,1,1,1,1
 access_inbound_log_manager,e-CF inbound log manager,model_l10n_do_ecf_inbound_log,account.group_account_manager,1,0,0,0
 access_received_reject_user,received e-CF rejection user,model_l10n_do_ecf_received_reject,account.group_account_invoice,1,1,1,0
+access_received_mismatch_clear_manager,received e-CF mismatch clearing manager,model_l10n_do_ecf_received_mismatch_clear,account.group_account_manager,1,1,1,0

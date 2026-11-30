@@ -1,4 +1,4 @@
-This module adds three things to OCA's `automation_oca`:
+This module adds four things to OCA's `automation_oca`:
 
 - **SMS steps.** An automation step can send an SMS from an SMS template, through
   Community's SMS and SMS Marketing apps. Three new triggers follow an SMS step: a link
@@ -12,3 +12,6 @@ This module adds three things to OCA's `automation_oca`:
 - **CRM figures.** The automation form shows the leads attributed to the automation
   campaign and, for automations on leads, how many participants were converted to an
   opportunity or won after they entered the automation.
+- **Unsubscribe.** Every automation email lets its recipient opt out, through a one-click
+  header and a link in its body, with Email Marketing's unsubscribe pages and email
+  blocklist.

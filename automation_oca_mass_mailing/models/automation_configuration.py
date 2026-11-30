@@ -6,7 +6,7 @@ from collections import defaultdict
 from odoo import api, fields, models
 from odoo.exceptions import UserError
 from odoo.fields import Domain
-from odoo.tools import float_round
+from odoo.tools import SQL, float_round
 
 # Section D: each figure is a condition on the traces of step mailings.
 MAILING_FIGURES = {
@@ -25,6 +25,11 @@ MAILING_FIGURES = {
     "sms_clicked": [("trace_type", "=", "sms"), ("links_click_datetime", "!=", False)],
     "sms_bounced": [("trace_type", "=", "sms"), ("trace_status", "=", "bounce")],
 }
+
+# R40: a participant's lead was converted, or won, after it entered the
+# automation.
+CRM_CONVERTED = SQL("lead.date_conversion >= participant.create_date")
+CRM_WON = SQL("lead.won_status = 'won' AND lead.date_closed >= participant.create_date")
 
 
 def _rate(numerator, denominator):
@@ -273,23 +278,34 @@ class AutomationConfiguration(models.Model):
     # CRM figures (section E, R39, R40, R42)
     # ------------------------------------------------------------
 
+    def _get_crm_company_domain(self):
+        """R42: leads with no company or of one of the active companies, the
+        set Community's lead multi-company rule uses."""
+        return Domain("company_id", "in", [*self.env.companies.ids, False])
+
     def _get_attributed_leads_domain(self, won=False):
-        domain = [("campaign_id", "in", self.campaign_id.ids)]
+        domain = Domain("campaign_id", "in", self.campaign_id.ids)
         if won:
-            domain.append(("won_status", "=", "won"))
+            domain &= Domain("won_status", "=", "won")
         return domain
 
     @api.depends("campaign_id")
+    @api.depends_context("uid", "allowed_company_ids")
     def _compute_crm_attributed_figures(self):
+        """R39, R42: two grouped reads. They ignore per-salesperson lead rules
+        (sudo), but keep the company rule, given explicitly."""
+        company_domain = self._get_crm_company_domain()
         leads = self.env["crm.lead"].sudo().with_context(active_test=False)
         all_counts = dict(
             leads._read_group(
-                self._get_attributed_leads_domain(), ["campaign_id"], ["__count"]
+                self._get_attributed_leads_domain() & company_domain,
+                ["campaign_id"],
+                ["__count"],
             )
         )
         won_counts = dict(
             leads._read_group(
-                self._get_attributed_leads_domain(won=True),
+                self._get_attributed_leads_domain(won=True) & company_domain,
                 ["campaign_id"],
                 ["__count"],
             )
@@ -299,53 +315,79 @@ class AutomationConfiguration(models.Model):
             configuration.crm_lead_count = all_counts.get(campaign, 0)
             configuration.crm_lead_won_count = won_counts.get(campaign, 0)
 
-    def _get_crm_participant_leads(self):
-        """Classify the non-test participants of an automation on leads.
+    def _crm_participant_sql(self, select, extra_where=None, group_by=None):
+        """The non-test participants of the automations, joined to their lead.
 
-        :return: (enrolled count, converted leads, won leads)
-        """
-        self.ensure_one()
-        participants = (
-            self.env["automation.record"]
-            .sudo()
-            .search(
-                [
-                    ("configuration_id", "=", self.id),
-                    ("is_test", "=", False),
-                ]
-            )
+        A participant whose lead is in a company outside the active ones is
+        left out (R42); one whose lead was deleted is kept, with no lead. One
+        query whatever the number of participants (R46)."""
+        self.env["automation.record"].flush_model(
+            ["configuration_id", "model", "res_id", "is_test", "create_date"]
         )
-        leads = self.env["crm.lead"].sudo().with_context(active_test=False)
-        converted = leads.browse()
-        won = leads.browse()
-        existing = leads.browse(participants.mapped("res_id")).exists()
-        for participant in participants:
-            lead = existing.filtered(lambda r, p=participant: r.id == p.res_id)
-            if not lead:
-                # A deleted lead counts in Enrolled only.
-                continue
-            enrolled_on = participant.create_date
-            if lead.date_conversion and lead.date_conversion >= enrolled_on:
-                converted |= lead
-            if (
-                lead.won_status == "won"
-                and lead.date_closed
-                and lead.date_closed >= enrolled_on
-            ):
-                won |= lead
-        return len(participants), converted, won
+        self.env["crm.lead"].flush_model(
+            ["company_id", "date_conversion", "won_status", "date_closed"]
+        )
+        query = SQL(
+            """
+            SELECT %(select)s
+              FROM automation_record participant
+         LEFT JOIN crm_lead lead ON lead.id = participant.res_id
+             WHERE participant.configuration_id IN %(configurations)s
+               AND participant.model = 'crm.lead'
+               AND participant.is_test IS NOT TRUE
+               AND (lead.id IS NULL
+                    OR lead.company_id IS NULL
+                    OR lead.company_id IN %(companies)s)
+               AND %(extra_where)s
+            """,
+            select=select,
+            configurations=tuple(self.ids),
+            companies=tuple(self.env.companies.ids),
+            extra_where=extra_where or SQL("TRUE"),
+        )
+        if group_by:
+            query = SQL("%s GROUP BY %s", query, group_by)
+        self.env.cr.execute(query)
+        return self.env.cr.fetchall()
 
     @api.depends("model_id")
+    @api.depends_context("uid", "allowed_company_ids")
     def _compute_crm_participant_figures(self):
+        """R40, R42, R46: one grouped query for all the automations."""
+        on_leads = self.filtered(lambda c: c.model == "crm.lead" and c.id)
+        counts = {}
+        if on_leads:
+            rows = on_leads._crm_participant_sql(
+                SQL(
+                    "participant.configuration_id, COUNT(participant.id), "
+                    "COUNT(DISTINCT lead.id) FILTER (WHERE %s), "
+                    "COUNT(DISTINCT lead.id) FILTER (WHERE %s)",
+                    CRM_CONVERTED,
+                    CRM_WON,
+                ),
+                group_by=SQL("participant.configuration_id"),
+            )
+            counts = {row[0]: row[1:] for row in rows}
         for configuration in self:
-            enrolled, converted, won = 0, [], []
-            if configuration.model == "crm.lead" and configuration.id:
-                enrolled, converted, won = configuration._get_crm_participant_leads()
+            enrolled, converted, won = counts.get(configuration.id, (0, 0, 0))
             configuration.crm_enrolled_count = enrolled
-            configuration.crm_converted_count = len(converted)
-            configuration.crm_won_count = len(won)
-            configuration.crm_conversion_rate = _rate(len(converted), enrolled)
-            configuration.crm_win_rate = _rate(len(won), enrolled)
+            configuration.crm_converted_count = converted
+            configuration.crm_won_count = won
+            configuration.crm_conversion_rate = _rate(converted, enrolled)
+            configuration.crm_win_rate = _rate(won, enrolled)
+
+    def _get_crm_participant_lead_ids(self, figure):
+        """Ids of the leads behind one figure of R40, for one automation."""
+        self.ensure_one()
+        conditions = {
+            "enrolled": SQL("lead.id IS NOT NULL"),
+            "converted": CRM_CONVERTED,
+            "won": CRM_WON,
+        }
+        rows = self._crm_participant_sql(
+            SQL("DISTINCT lead.id"), extra_where=conditions[figure]
+        )
+        return [row[0] for row in rows]
 
     def _action_view_leads(self, domain, name):
         return {
@@ -368,24 +410,20 @@ class AutomationConfiguration(models.Model):
         )
 
     def action_view_crm_participants(self):
-        """R40: the leads behind the participant conversion figures."""
+        """R40: the leads behind the participant conversion figures. The list
+        applies the user's own rights (R42)."""
         self.ensure_one()
         figure = self.env.context.get("automation_figure")
-        participants = self.env["automation.record"].search(
-            [("configuration_id", "=", self.id), ("is_test", "=", False)]
-        )
-        if figure in ("converted", "won"):
-            _enrolled, converted, won = self._get_crm_participant_leads()
-            leads = converted if figure == "converted" else won
-            ids = leads.ids
-        else:
-            ids = participants.mapped("res_id")
+        if figure not in ("converted", "won"):
+            figure = "enrolled"
         names = {
+            "enrolled": self.env._("Enrolled Leads"),
             "converted": self.env._("Converted Leads"),
             "won": self.env._("Won Leads"),
         }
         return self._action_view_leads(
-            [("id", "in", ids)], names.get(figure, self.env._("Enrolled Leads"))
+            [("id", "in", self._get_crm_participant_lead_ids(figure))],
+            names[figure],
         )
 
     # ------------------------------------------------------------
