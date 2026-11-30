@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo noupdate="1">
+    <!-- R23 (our design): default rate limits of the inbound services. -->
+    <record id="rate_limit_seed_minute" model="ir.config_parameter">
+        <field name="key">l10n_do_ecf_receiver.rate_limit_seed_minute</field>
+        <field name="value">30</field>
+    </record>
+    <record id="rate_limit_seed_hour" model="ir.config_parameter">
+        <field name="key">l10n_do_ecf_receiver.rate_limit_seed_hour</field>
+        <field name="value">300</field>
+    </record>
+    <record id="rate_limit_validate_minute" model="ir.config_parameter">
+        <field name="key">l10n_do_ecf_receiver.rate_limit_validate_minute</field>
+        <field name="value">10</field>
+    </record>
+    <record id="rate_limit_validate_hour" model="ir.config_parameter">
+        <field name="key">l10n_do_ecf_receiver.rate_limit_validate_hour</field>
+        <field name="value">60</field>
+    </record>
+    <record id="rate_limit_reception_minute" model="ir.config_parameter">
+        <field name="key">l10n_do_ecf_receiver.rate_limit_reception_minute</field>
+        <field name="value">120</field>
+    </record>
+    <record id="rate_limit_reception_hour" model="ir.config_parameter">
+        <field name="key">l10n_do_ecf_receiver.rate_limit_reception_hour</field>
+        <field name="value">3000</field>
+    </record>
+    <record id="rate_limit_approval_minute" model="ir.config_parameter">
+        <field name="key">l10n_do_ecf_receiver.rate_limit_approval_minute</field>
+        <field name="value">60</field>
+    </record>
+    <record id="rate_limit_approval_hour" model="ir.config_parameter">
+        <field name="key">l10n_do_ecf_receiver.rate_limit_approval_hour</field>
+        <field name="value">1000</field>
+    </record>
+    <record id="rate_limit_all_minute" model="ir.config_parameter">
+        <field name="key">l10n_do_ecf_receiver.rate_limit_all_minute</field>
+        <field name="value">1200</field>
+    </record>
+    <record id="rate_limit_failures" model="ir.config_parameter">
+        <field name="key">l10n_do_ecf_receiver.rate_limit_failures</field>
+        <field name="value">20</field>
+    </record>
+</odoo>

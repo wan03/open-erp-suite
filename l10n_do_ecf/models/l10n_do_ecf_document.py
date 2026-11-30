@@ -52,7 +52,6 @@ TRACK_ESTADOS = {
     "en proceso": "in_process",
     "rechazado": "rejected",
 }
-DIRECTORY_CACHE_HOURS = 24
 DELIVERY_MAX_HOURS = 72
 
 
@@ -714,56 +713,8 @@ class L10nDoEcfDocument(models.Model):
     def _directory_entry(self):
         """R63: DGII's directory, cached 24 hours per RNC and environment."""
         self.ensure_one()
-        Directory = self.env["l10n_do_ecf.directory"].sudo()
-        now = fields.Datetime.now()
-        cached = Directory.search(
-            [("environment", "=", self.environment), ("rnc", "=", self.buyer_rnc)],
-            limit=1,
-        )
-        if cached and now - cached.fetched_at < timedelta(hours=DIRECTORY_CACHE_HOURS):
-            return cached
-        url = self._url("consultadirectorio/api/consultas/obtenerdirectorioporrnc")
-        response = self._client()._call(
-            self.company_id,
-            "GET",
-            url,
-            params={"RNC": self.buyer_rnc},
-            environment=self.environment,
-        )
-        self._log_exchange("directory", url, response.status_code, response.content)
-        entry = None
-        if response.status_code == 200:
-            try:
-                data = response.json()
-            except ValueError as error:
-                raise DgiiError(
-                    self.env._("The directory answer is not JSON.")
-                ) from error
-            if isinstance(data, list):
-                data = data[0] if data else None
-            entry = (
-                data if isinstance(data, dict) and data.get("urlRecepcion") else None
-            )
-        elif response.status_code != 404:
-            raise DgiiError(
-                self.env._(
-                    "The directory query failed: %s", extract_message(response.content)
-                ),
-                status=response.status_code,
-            )
-        values = {
-            "listed": bool(entry),
-            "name": entry and entry.get("nombre"),
-            "url_reception": entry and entry.get("urlRecepcion"),
-            "url_approval": entry and entry.get("urlAceptacion"),
-            "url_auth": entry and entry.get("urlOpcional"),
-            "fetched_at": now,
-        }
-        if cached:
-            cached.write(values)
-            return cached
-        return Directory.create(
-            {**values, "environment": self.environment, "rnc": self.buyer_rnc}
+        return self.env["l10n_do_ecf.directory"]._lookup(
+            self.company_id, self.environment, self.buyer_rnc, log=self._log_exchange
         )
 
     def _deliver(self):

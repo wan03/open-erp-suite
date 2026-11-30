@@ -3,6 +3,9 @@ from datetime import timedelta
 from odoo import api, fields, models
 
 from ..const import ENVIRONMENTS, INBOUND_SEED_MINUTES
+from .l10n_do_ecf_client import DgiiError, extract_message
+
+DIRECTORY_CACHE_HOURS = 24
 
 
 class L10nDoEcfToken(models.Model):
@@ -35,6 +38,64 @@ class L10nDoEcfDirectory(models.Model):
     url_approval = fields.Char()
     url_auth = fields.Char()
     fetched_at = fields.Datetime(required=True)
+
+    @api.model
+    def _lookup(self, company, environment, rnc, log=None):
+        """R63: the directory entry of `rnc`, from the cache when it is younger
+        than 24 hours, else from DGII with the company's token.
+
+        :param log: optional callable(operation, url, status, body) that records
+            the exchange (the e-CF document's exchange log, for instance).
+        :raises DgiiError: for transport problems and unexpected answers.
+        """
+        Directory = self.sudo()
+        now = fields.Datetime.now()
+        cached = Directory.search(
+            [("environment", "=", environment), ("rnc", "=", rnc)], limit=1
+        )
+        if cached and now - cached.fetched_at < timedelta(hours=DIRECTORY_CACHE_HOURS):
+            return cached
+        url = company._l10n_do_ecf_dgii_url(
+            "consultadirectorio/api/consultas/obtenerdirectorioporrnc",
+            environment=environment,
+        )
+        response = self.env["l10n_do_ecf.client"]._call(
+            company, "GET", url, params={"RNC": rnc}, environment=environment
+        )
+        if log:
+            log("directory", url, response.status_code, response.content)
+        entry = None
+        if response.status_code == 200:
+            try:
+                data = response.json()
+            except ValueError as error:
+                raise DgiiError(
+                    self.env._("The directory answer is not JSON.")
+                ) from error
+            if isinstance(data, list):
+                data = data[0] if data else None
+            entry = (
+                data if isinstance(data, dict) and data.get("urlRecepcion") else None
+            )
+        elif response.status_code != 404:
+            raise DgiiError(
+                self.env._(
+                    "The directory query failed: %s", extract_message(response.content)
+                ),
+                status=response.status_code,
+            )
+        values = {
+            "listed": bool(entry),
+            "name": entry and entry.get("nombre"),
+            "url_reception": entry and entry.get("urlRecepcion"),
+            "url_approval": entry and entry.get("urlAceptacion"),
+            "url_auth": entry and entry.get("urlOpcional"),
+            "fetched_at": now,
+        }
+        if cached:
+            cached.write(values)
+            return cached
+        return Directory.create({**values, "environment": environment, "rnc": rnc})
 
 
 class L10nDoEcfSeed(models.Model):

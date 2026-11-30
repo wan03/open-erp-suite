@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo noupdate="1">
+    <!-- R18, R32, R55: bills, DGII status checks and approval sends. -->
+    <record id="ir_cron_process_received" model="ir.cron">
+        <field name="name">Received e-CF: bills, DGII status, approvals</field>
+        <field name="model_id" ref="model_l10n_do_ecf_received" />
+        <field name="state">code</field>
+        <field name="code">model._cron_process()</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">minutes</field>
+        <field name="active" eval="True" />
+    </record>
+    <!-- R29: the inbound log keeps 90 days. -->
+    <record id="ir_cron_purge_inbound_log" model="ir.cron">
+        <field name="name">e-CF inbound log: delete lines older than 90 days</field>
+        <field name="model_id" ref="model_l10n_do_ecf_inbound_log" />
+        <field name="state">code</field>
+        <field name="code">model._cron_purge()</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
+        <field name="active" eval="True" />
+    </record>
+</odoo>

@@ -79,6 +79,21 @@ class TestInboundServices(EcfCommon, HttpCase):
             data = data.replace(b"Precio incorrecto", b"Precio incorrectO")
         return data
 
+    def assertRefused(self, response, label=None):
+        """R70b: every refusal is the same HTTP 400 with the same fixed text.
+
+        With l10n_do_ecf_receiver installed, that module wraps these services and
+        its R26 replaces the text by its fixed JSON body for every HTTP 400 (only
+        the random reference differs between answers)."""
+        self.assertEqual(response.status_code, 400, label)
+        if "l10n_do_ecf_receiver" not in self.env.registry._init_modules:
+            self.assertEqual(response.text, REFUSED, label)
+            return
+        body = json.loads(response.text)
+        self.assertEqual(set(body), {"mensaje", "referencia"}, label)
+        self.assertEqual(body["mensaje"], "Solicitud no válida.", label)
+        self.assertEqual(len(body["referencia"]), 12, label)
+
     def _post(self, data, path=APPROVAL, token=None):
         headers = {"Authorization": f"Bearer {token}"} if token else None
         self.env.flush_all()
@@ -105,12 +120,10 @@ class TestInboundServices(EcfCommon, HttpCase):
         """R69, R70b: a different total or a broken signature -> HTTP 400 with the
         fixed text, nothing stored."""
         wrong_total = f"{float(self.document.total_text) + 1:.2f}"
-        response = self._post(self._acecf(total=wrong_total))
-        self.assertEqual(response.status_code, 400)
-        self.assertEqual(response.text, REFUSED)
-        response = self._post(self._acecf(total=self.document.total_text, broken=True))
-        self.assertEqual(response.status_code, 400)
-        self.assertEqual(response.text, REFUSED)
+        self.assertRefused(self._post(self._acecf(total=wrong_total)))
+        self.assertRefused(
+            self._post(self._acecf(total=self.document.total_text, broken=True))
+        )
         self.assertFalse(self.document.acecf_attachment_id)
         self.assertFalse(self.move.l10n_do_ecf_approval_state)
         self.assertFalse(self.document.response_ids)
@@ -133,9 +146,7 @@ class TestInboundServices(EcfCommon, HttpCase):
             "e-NCF": self._acecf(total=total, encf="E310000009999"),
         }
         for label, body in bodies.items():
-            response = self._post(body)
-            self.assertEqual(response.status_code, 400, label)
-            self.assertEqual(response.text, REFUSED, label)
+            self.assertRefused(self._post(body), label)
         self.assertFalse(self.document.acecf_attachment_id)
 
     def test_r70a_untrusted_signer_waits_for_review(self):
@@ -387,9 +398,7 @@ class TestInboundServices(EcfCommon, HttpCase):
         other_key, other_cert = self.make_buyer_certificate()
         token = json.loads(self._token(key=other_key, cert=other_cert).text)["token"]
         data = self._acecf(total=self.document.total_text, estado="1")
-        response = self._post(data, token=token)
-        self.assertEqual(response.status_code, 400)
-        self.assertEqual(response.text, REFUSED)
+        self.assertRefused(self._post(data, token=token))
         self.assertFalse(self.move.l10n_do_ecf_approval_state)
         data = self._acecf(
             total=self.document.total_text, estado="1", key=other_key, cert=other_cert
@@ -404,12 +413,10 @@ class TestInboundServices(EcfCommon, HttpCase):
         expired = self._signed_seed()
         seed = self._seed_record(expired).sudo()
         seed.issued_at = fields.Datetime.now() - timedelta(minutes=6)
-        response = self._validate(expired)
-        self.assertEqual((response.status_code, response.text), (400, REFUSED))
+        self.assertRefused(self._validate(expired))
         signed = self._signed_seed()
         self.assertEqual(self._validate(signed).status_code, 200)
-        reused = self._validate(signed)
-        self.assertEqual((reused.status_code, reused.text), (400, REFUSED))
+        self.assertRefused(self._validate(signed))
         token = self._seed_record(signed).sudo().token
         data = self._acecf(total=self.document.total_text, estado="1")
         self._seed_record(signed).sudo().token_expires_at = (
