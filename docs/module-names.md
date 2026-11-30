@@ -11,5 +11,7 @@ Every module of this repository, with a one-line purpose (see `standards/naming.
 | `website_seo_structured_data`    | Describe the business (type, contact, address, hours, returns) to search engines with JSON-LD on the home page.             |
 | `mail_gateway_whatsapp_document` | WhatsApp templates and replies from any document, with the 24-hour window, consent, statuses and retries.                   |
 | `mail_gateway_whatsapp_crm`      | WhatsApp buttons on leads, quotations and invoices; contacts from leads; leads from new conversations.                      |
+| `website_crm_lead_capture`       | Website lead forms with tags, source and campaign, landing-page UTM without cookies, marketing consent and a honeypot.      |
+| `resource_booking_policy`        | Minimum notice, horizon, buffers, seats per slot and a slot lock for OCA `resource_booking` types.                          |
 | `voip_oca_call_log`              | Calls of the OCA softphone linked to their records: number matching, caller identification, outcome, wrap-up, chatter note. |
 | `voip_oca_crm`                   | Leads in the OCA softphone: caller identification, lead pop-up, lead from an unknown caller, call counts.                   |

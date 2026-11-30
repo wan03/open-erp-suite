@@ -86,3 +86,10 @@ docs/_build/
 
 # OCA rules
 !static/lib/
+
+# Deployment of distribution/ (specs/distribution.md R57): secrets, settings and
+# backups stay on the server.
+/distribution/secrets/*
+!/distribution/secrets/README
+/distribution/.env
+/distribution/backups/
