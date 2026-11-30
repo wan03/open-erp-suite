@@ -6,6 +6,7 @@ mutually exclusive groups of specs/oca-replacements.md R9. No network, no Docker
 
 import json
 import re
+import textwrap
 import urllib.error
 import urllib.request
 from pathlib import Path
@@ -601,7 +602,16 @@ def readme_profiles(dist):
     lines = []
     for name in sorted(dist.profiles):
         profile = dist.profiles[name]
-        lines.append(f"- **`{name}`** ({profile.title}): {profile.description}")
+        # Wrapped as prettier wraps Markdown (printWidth 88, proseWrap always).
+        lines.append(
+            textwrap.fill(
+                f"- **`{name}`** ({profile.title}): {profile.description}",
+                width=88,
+                subsequent_indent="  ",
+                break_long_words=False,
+                break_on_hyphens=False,
+            )
+        )
     return "\n".join(lines)
 
 

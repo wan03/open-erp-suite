@@ -12,15 +12,16 @@
 - Implementation session(s): e4079a86-a336-4152-8613-c77feb61baef, 2026-11-30
 - Reused code: none copied. `distribution/Dockerfile` uses the runtime package list, the
   wkhtmltopdf 0.12.6.1-3 jammy build with its sha1 values and the PostgreSQL apt key
-  fingerprint that the spec (R31) took from Odoo's official 19.0 Dockerfile (odoo/docker,
-  LGPL-3); the official Dockerfile itself was not read by this session. `suitectl` calls
-  Odoo Community 19.0 (LGPL-3) only through its command line (`db init`, `db load`,
-  `module install`, `shell`, `neutralize`, `server`) and its `/web/health` and
-  `/websocket/health` routes, read in the Community source of the CI image
-  (`odoo/cli/db.py`, `odoo/cli/module.py`, `odoo/cli/shell.py`, `odoo/service/db.py`,
-  `addons/web/controllers/home.py`, `addons/bus/controllers/websocket.py`). It runs
-  `click-odoo-update` from click-odoo-contrib 1.24 (LGPL-3), whose options and log line
-  were read in its released wheel.
+  fingerprint that the spec (R31) took from Odoo's official 19.0 Dockerfile
+  (odoo/docker, LGPL-3); the official Dockerfile itself was not read by this session.
+  `suitectl` calls Odoo Community 19.0 (LGPL-3) only through its command line
+  (`db init`, `db load`, `module install`, `shell`, `neutralize`, `server`) and its
+  `/web/health` and `/websocket/health` routes, read in the Community source of the CI
+  image (`odoo/cli/db.py`, `odoo/cli/module.py`, `odoo/cli/shell.py`,
+  `odoo/service/db.py`, `addons/web/controllers/home.py`,
+  `addons/bus/controllers/websocket.py`). It runs `click-odoo-update` from
+  click-odoo-contrib 1.24 (LGPL-3), whose options and log line were read in its released
+  wheel.
 - OCA material: the released `odoo-addon-*` wheels of the catalogue, downloaded from
   PyPI on 2026-11-30, were read for each addon's licence, repository and dependencies
   (catalogue, R20) and scanned by `scripts/check-profiles` (oca-replacements R12, R13).

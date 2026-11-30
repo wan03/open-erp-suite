@@ -22,12 +22,22 @@ You choose what to install with **profiles**. You can combine them, and add one 
 
 <!-- profiles:start (generated from distribution/profiles; R120) -->
 
-- **`base`** (Base): The core every instance has: the web client, discussion and contacts.
-- **`crm-marketing`** (CRM and marketing): Leads and opportunities, email and SMS marketing, and marketing journeys that act on contacts over time.
-- **`do-accounting`** (Dominican accounting): Accounting for a company in the Dominican Republic: e-CF issuing and receiving, DGII 606-609 files, and the OCA reports, reconciliation, assets, budgets and follow-ups that fill the gaps of Community's Invoicing.
-- **`inventory`** (Inventory): Warehouses and transfers, with OCA quality checks, links between receipts and bills, product barcodes and grouped counts. It does not install Manufacturing.
-- **`sales`** (Sales): Quotations and orders, with OCA recurring contracts, commissions and sales reports.
-- **`website`** (Website and shop): The website builder, with the OCA additions a business-to-business shop commonly needs: hidden prices, prices with and without tax, a required tax number at checkout, brands and stock shown.
+- **`base`** (Base): The core every instance has: the web client, discussion and
+  contacts.
+- **`crm-marketing`** (CRM and marketing): Leads and opportunities, email and SMS
+  marketing, and marketing journeys that act on contacts over time.
+- **`do-accounting`** (Dominican accounting): Accounting for a company in the Dominican
+  Republic: e-CF issuing and receiving, DGII 606-609 files, and the OCA reports,
+  reconciliation, assets, budgets and follow-ups that fill the gaps of Community's
+  Invoicing.
+- **`inventory`** (Inventory): Warehouses and transfers, with OCA quality checks, links
+  between receipts and bills, product barcodes and grouped counts. It does not install
+  Manufacturing.
+- **`sales`** (Sales): Quotations and orders, with OCA recurring contracts, commissions
+  and sales reports.
+- **`website`** (Website and shop): The website builder, with the OCA additions a
+  business-to-business shop commonly needs: hidden prices, prices with and without tax,
+  a required tax number at checkout, brands and stock shown.
 
 <!-- profiles:end -->
 
@@ -127,8 +137,8 @@ Set at least:
 - `SUITE_DB_NAME`: a short name for the database, for example `erp`;
 - `SUITE_ADMIN_LOGIN`: the login of the first user, usually an email address.
 
-Every other setting is explained in `.env.example`. Then create the backup directory; the
-suite writes it as uid 1001:
+Every other setting is explained in `.env.example`. Then create the backup directory;
+the suite writes it as uid 1001:
 
 ```sh
 mkdir -p backups
@@ -241,11 +251,11 @@ sudo docker compose up -d
 sudo docker compose logs -f odoo
 ```
 
-On start, the server compares the files of every installed module with what the
-database has seen. If anything changed, it first writes a backup tagged `pre-upgrade`,
-then updates the changed modules, then installs modules that your profiles gained. Follow
-it in the logs; press Ctrl+C to stop following. Set `SUITE_AUTO_UPGRADE=false` in `.env`
-to do it by hand instead with `sudo docker compose run --rm odoo upgrade`.
+On start, the server compares the files of every installed module with what the database
+has seen. If anything changed, it first writes a backup tagged `pre-upgrade`, then
+updates the changed modules, then installs modules that your profiles gained. Follow it
+in the logs; press Ctrl+C to stop following. Set `SUITE_AUTO_UPGRADE=false` in `.env` to
+do it by hand instead with `sudo docker compose run --rm odoo upgrade`.
 
 ## 12. Adding a profile later
 
@@ -262,8 +272,8 @@ warning.
 ## 13. Rolling back a failed update
 
 If an update fails, the server does not start, and the log ends with
-`upgrade failed; the pre-upgrade backup is /backups/<database>/<time>-pre-upgrade`.
-Go back to the previous version and restore that backup with it. Replace
+`upgrade failed; the pre-upgrade backup is /backups/<database>/<time>-pre-upgrade`. Go
+back to the previous version and restore that backup with it. Replace
 `<previous-commit-or-tag>` and `<time>`:
 
 ```sh
@@ -289,7 +299,8 @@ later) needs a dump and restore, and is never done automatically:
    to a new, empty one (rename `pgdata` to, for example, `pgdata18` in both places, and
    follow the new image's documentation for where it keeps its data);
 4. start it: `sudo docker compose up -d db`;
-5. restore: `sudo docker compose run --rm odoo restore /backups/<database>/<backup-dir>`;
+5. restore:
+   `sudo docker compose run --rm odoo restore /backups/<database>/<backup-dir>`;
 6. start the rest and check: `sudo docker compose up -d`, then the health check of
    section 8.
 
@@ -302,30 +313,30 @@ The old volume stays until you remove it with `sudo docker volume rm <volume>`.
 - No demo data on a server that faces the internet.
 - Database listing and the database manager are off in the suite, and the proxy also
   answers 404 for `/web/database/`.
-- The suite connects to PostgreSQL as `odoo`, which is not a superuser, and PostgreSQL is
-  not reachable from outside the server.
-- Keep the host updated (`sudo apt update && sudo apt upgrade`, or unattended
-  upgrades), and the suite updated (section 11).
+- The suite connects to PostgreSQL as `odoo`, which is not a superuser, and PostgreSQL
+  is not reachable from outside the server.
+- Keep the host updated (`sudo apt update && sudo apt upgrade`, or unattended upgrades),
+  and the suite updated (section 11).
 - Allow SSH with keys only, and from as few places as you can.
-- Keep copies of the backups off the server (section 10), and keep `secrets/` and
-  `.env` out of anything you share.
+- Keep copies of the backups off the server (section 10), and keep `secrets/` and `.env`
+  out of anything you share.
 
 ## 16. Troubleshooting
 
 `suitectl` ends with one of these exit codes:
 
-| Code | Meaning                                                                    |
-| ---- | -------------------------------------------------------------------------- |
-| 0    | Success.                                                                   |
-| 1    | Odoo or PostgreSQL reported an error; read the log above the message.      |
-| 2    | Bad usage or configuration: an unknown option or profile, a bad setting.   |
-| 3    | A module that should be installed is not; the message names it.            |
-| 4    | A backup is damaged: a file is missing or its checksum does not match.     |
-| 5    | The backup comes from another major version of Odoo.                       |
-| 6    | The backup needs modules this version of the suite does not have.          |
-| 7    | The database already exists; `restore` needs `--force` to replace it.      |
-| 8    | The database does not exist yet; run `install` first.                      |
-| 9    | PostgreSQL did not answer within `SUITE_DB_WAIT` seconds.                  |
+| Code | Meaning                                                                  |
+| ---- | ------------------------------------------------------------------------ |
+| 0    | Success.                                                                 |
+| 1    | Odoo or PostgreSQL reported an error; read the log above the message.    |
+| 2    | Bad usage or configuration: an unknown option or profile, a bad setting. |
+| 3    | A module that should be installed is not; the message names it.          |
+| 4    | A backup is damaged: a file is missing or its checksum does not match.   |
+| 5    | The backup comes from another major version of Odoo.                     |
+| 6    | The backup needs modules this version of the suite does not have.        |
+| 7    | The database already exists; `restore` needs `--force` to replace it.    |
+| 8    | The database does not exist yet; run `install` first.                    |
+| 9    | PostgreSQL did not answer within `SUITE_DB_WAIT` seconds.                |
 
 Logs:
 
