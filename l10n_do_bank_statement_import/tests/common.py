@@ -147,9 +147,12 @@ class DoStatementImportCommon(TransactionCase):
             self.assertAlmostEqual(statement.balance_end, end, places=2)
 
     def assertResultOfTest2(self, statements):
-        """The result of acceptance test 2 (R13, R14, R15, R16, R19)."""
+        """The result of acceptance test 2 (R12, R13, R14, R15, R16, R19)."""
         self.assertEqual(len(statements), 1)
         self.assertEqual(statements.journal_id, self.journal)
+        # R12: every line is in the journal's currency (DOP); none is foreign.
+        self.assertEqual(statements.line_ids.currency_id, self.dop)
+        self.assertFalse(statements.line_ids.foreign_currency_id)
         self.assertEqual(len(statements.line_ids), 4)
         self.assertEqual(self._lines(statements).mapped("sequence"), [1, 2, 3, 4])
         self.assertLines(statements, EXPECTED_A)
