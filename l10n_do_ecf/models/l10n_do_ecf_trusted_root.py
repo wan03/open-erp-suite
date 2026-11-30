@@ -46,6 +46,13 @@ class L10nDoEcfTrustedRoot(models.Model):
     date_end = fields.Datetime(
         string="Valid until", compute="_compute_certificate", store=True
     )
+    # specs/l10n_do_ecf_revocation.md RV19: the root's revocation lists.
+    revocation_source_ids = fields.One2many(
+        "l10n_do_ecf.revocation.source",
+        "root_id",
+        string="Revocation lists",
+        context={"active_test": False},
+    )
 
     # R70a.6: the same fingerprint once per company, and once without a company
     # (a plain UNIQUE treats every empty company as different).
@@ -167,6 +174,72 @@ class L10nDoEcfTrustedRoot(models.Model):
                         scope=root.company_id.name or self.env._("every company"),
                     )
                 )
+
+    # ------------------------------------------------------------------
+    # Revocation sources (specs/l10n_do_ecf_revocation.md RV5.1, RV19, RV27)
+    # ------------------------------------------------------------------
+
+    @api.model_create_multi
+    def create(self, vals_list):
+        roots = super().create(vals_list)
+        roots._l10n_do_ecf_create_root_sources()
+        return roots
+
+    def write(self, vals):
+        result = super().write(vals)
+        if "content" in vals:
+            self._l10n_do_ecf_create_root_sources()
+        return result
+
+    def unlink(self):
+        """RV19: deleting a root deletes its sources and their cached lists."""
+        self.env["l10n_do_ecf.revocation.source"].sudo().with_context(
+            active_test=False
+        ).search([("root_id", "in", self.ids)]).unlink()
+        return super().unlink()
+
+    def _l10n_do_ecf_create_root_sources(self):
+        """RV5.1: one source per usable distribution point of the root's own
+        certificate, signed by the root itself, with a download requested at
+        once (RV19). Points that a source of the root already has are skipped,
+        so this can run again (RV27)."""
+        Sources = (
+            self.env["l10n_do_ecf.revocation.source"]
+            .sudo()
+            .with_context(active_test=False)
+        )
+        created = Sources.browse()
+        for root in self:
+            try:
+                certificate = root._load(root.with_context(bin_size=False).content)
+            except pki.CertificateLoadError:
+                continue
+            signer = Sources._signer_values(certificate)
+            existing = Sources.search(
+                [
+                    ("root_id", "=", root.id),
+                    ("signer_key_hash", "=", signer["signer_key_hash"]),
+                ]
+            )
+            for urls, ignored in pki.distribution_points(certificate):
+                if not urls or existing.filtered(
+                    lambda s, u=urls: set(u) & set(s._urls())
+                ):
+                    continue
+                source = Sources.create(
+                    {
+                        "root_id": root.id,
+                        "origin": "root",
+                        "urls": "\n".join(urls + ignored),
+                        "refresh_requested": True,
+                        **signer,
+                    }
+                )
+                existing |= source
+                created |= source
+        if created:
+            Sources._wake_cron()
+        return created
 
     @api.model
     def _l10n_do_ecf_certificates(self, company):
