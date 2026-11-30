@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 open-erp-suite contributors
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <record id="mail_gateway_form_view" model="ir.ui.view">
+        <field name="name">mail.gateway.form (in mail_gateway_whatsapp_document)</field>
+        <field name="model">mail.gateway</field>
+        <field name="inherit_id" ref="mail_gateway_whatsapp.mail_gateway_form_view" />
+        <field name="arch" type="xml">
+            <xpath expr="//sheet" position="before">
+                <div
+                    class="alert alert-warning mb-0"
+                    role="alert"
+                    invisible="not whatsapp_version_warning"
+                >
+                    <field name="whatsapp_version_warning" />
+                </div>
+            </xpath>
+            <xpath expr="//page[@name='whatsapp']" position="before">
+                <page
+                    name="whatsapp_document"
+                    string="WhatsApp"
+                    invisible="gateway_type != 'whatsapp'"
+                >
+                    <group name="whatsapp_consent" string="Consent">
+                        <field name="whatsapp_consent_policy" />
+                        <field name="whatsapp_optout_keywords" />
+                        <field name="whatsapp_optin_keywords" />
+                        <field name="whatsapp_optout_reply" />
+                    </group>
+                    <group name="whatsapp_documents" string="Documents">
+                        <field name="whatsapp_document_link_days" />
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>
