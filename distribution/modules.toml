@@ -700,3 +700,35 @@ source = "oca"
 repo = "OCA/web"
 licence = "LGPL-3"
 dependency_only = true
+
+[module.mail_gateway_whatsapp_document]
+source = "suite"
+licence = "AGPL-3"
+covers = "WhatsApp templates and replies from any document (Cloud API)"
+
+[module.mail_gateway_whatsapp_crm]
+source = "suite"
+licence = "AGPL-3"
+covers = "WhatsApp on leads, quotations and invoices"
+
+[module.website_seo_structured_data]
+source = "suite"
+licence = "LGPL-3"
+covers = "Business data for search engines (JSON-LD)"
+
+[module.website_crm_lead_capture]
+source = "suite"
+licence = "LGPL-3"
+covers = "Website lead forms with tags, source, consent and a honeypot"
+
+[module.mail_gateway]
+source = "oca"
+repo = "OCA/social"
+licence = "AGPL-3"
+dependency_only = true
+
+[module.mail_gateway_whatsapp]
+source = "oca"
+repo = "OCA/social"
+licence = "AGPL-3"
+dependency_only = true
