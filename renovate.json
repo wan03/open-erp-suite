@@ -2,5 +2,59 @@
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": ["config:recommended", ":disableDependencyDashboard"],
   "baseBranchPatterns": ["20.0", "19.0", "18.0", "17.0", "16.0"],
-  "enabledManagers": ["copier"]
+  "enabledManagers": [
+    "copier",
+    "pip-compile",
+    "dockerfile",
+    "docker-compose",
+    "github-actions",
+    "custom.regex"
+  ],
+  "pip-compile": {
+    "managerFilePatterns": ["/^distribution/requirements\\.txt$/"],
+    "lockFileMaintenance": {
+      "enabled": true,
+      "schedule": ["before 6am on monday"]
+    }
+  },
+  "dockerfile": {
+    "managerFilePatterns": ["/^distribution/Dockerfile$/"],
+    "pinDigests": true
+  },
+  "docker-compose": {
+    "managerFilePatterns": ["/^distribution/compose\\.yaml$/"],
+    "pinDigests": true
+  },
+  "customManagers": [
+    {
+      "customType": "regex",
+      "description": "Odoo Community commit of branch 19.0 (specs/distribution.md R1, R12)",
+      "managerFilePatterns": ["/^distribution/Dockerfile$/"],
+      "matchStrings": ["ARG ODOO_COMMIT=(?<currentDigest>[0-9a-f]{40})"],
+      "currentValueTemplate": "19.0",
+      "datasourceTemplate": "git-refs",
+      "packageNameTemplate": "https://github.com/odoo/odoo",
+      "depNameTemplate": "odoo/odoo",
+      "schedule": ["before 6am on monday"]
+    }
+  ],
+  "packageRules": [
+    {
+      "description": "OCA addons: 19.0 releases only (R6)",
+      "matchPackageNames": ["/^odoo-addon-/"],
+      "allowedVersions": "/^19\\.0\\./"
+    },
+    {
+      "description": "PostgreSQL: minor versions only; a major upgrade needs dump and restore (R92)",
+      "matchDatasources": ["docker"],
+      "matchPackageNames": ["postgres"],
+      "allowedVersions": "/^17\\./"
+    },
+    {
+      "description": "One weekly pull request for the OCA addons and the Odoo commit (R12)",
+      "matchPackageNames": ["/^odoo-addon-/", "odoo/odoo"],
+      "groupName": "distribution pins",
+      "schedule": ["before 6am on monday"]
+    }
+  ]
 }

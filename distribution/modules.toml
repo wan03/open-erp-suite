@@ -1,23 +1,749 @@
-# Catalogue of the addons the suite ships beyond Community's own (specs/distribution.md,
-# R20). This file was started by issue #81 with the entries that
-# account_cutoff_start_end_dates needs; the distribution's implementation fills in the
-# rest (specs/oca-replacements.md, R1).
+# The catalogue of the suite (specs/distribution.md R20): every addon it ships beyond
+# Community's own, with its source and licence, and the Community addons that profiles
+# name. OCA entries come from specs/oca-replacements.md section 5; the comment above
+# each one names the feature codes it replaces there (oca-replacements R1). Versions
+# live in the lock, distribution/requirements.txt. Licences and repositories were
+# read from each wheel's manifest on 2026-11-30.
 
-# A9: deferred revenue and expense.
-[module.account_cutoff_start_end_dates]
+# Community addons named in profiles ------------------------------------------
+
+[module.base]
+source = "community"
+licence = "LGPL-3"
+covers = "The framework"
+
+[module.web]
+source = "community"
+licence = "LGPL-3"
+covers = "The web client"
+
+[module.mail]
+source = "community"
+licence = "LGPL-3"
+covers = "Discussion, chatter and email"
+
+[module.contacts]
+source = "community"
+licence = "LGPL-3"
+covers = "Contacts"
+
+[module.account]
+source = "community"
+licence = "LGPL-3"
+covers = "Invoicing and accounting"
+
+[module.l10n_do]
+source = "community"
+licence = "LGPL-3"
+covers = "Dominican chart of accounts and taxes"
+
+[module.crm]
+source = "community"
+licence = "LGPL-3"
+covers = "Leads and opportunities"
+
+[module.mass_mailing]
+source = "community"
+licence = "LGPL-3"
+covers = "Email marketing"
+
+[module.mass_mailing_sms]
+source = "community"
+licence = "LGPL-3"
+covers = "SMS marketing"
+
+[module.mass_mailing_crm]
+source = "community"
+licence = "LGPL-3"
+covers = "Leads from mailings"
+
+[module.stock]
+source = "community"
+licence = "LGPL-3"
+covers = "Inventory"
+
+[module.sale_management]
+source = "community"
+licence = "LGPL-3"
+covers = "Sales"
+
+[module.website]
+source = "community"
+licence = "LGPL-3"
+covers = "Website builder"
+python = ["geoip2"]
+
+# Suite modules (this repository) ----------------------------------------------
+
+[module.l10n_do_ecf]
+source = "suite"
+licence = "LGPL-3"
+covers = "Issue Dominican e-CF to DGII"
+
+[module.l10n_do_ecf_receiver]
+source = "suite"
+licence = "LGPL-3"
+covers = "Receive suppliers' e-CF and answer DGII"
+
+[module.l10n_do_dgii_formats]
+source = "suite"
+licence = "LGPL-3"
+covers = "DGII 606, 607, 608 and 609 files"
+
+[module.automation_oca_mass_mailing]
 source = "suite"
 licence = "AGPL-3"
-covers = "Prepaid and accrued revenue and expense entries at a cut-off date, from the start and end dates of invoice lines."
+covers = "SMS steps, mailing traces and CRM figures for marketing journeys"
+
+# OCA modules of profile do-accounting (oca-replacements 5.1) ------------------------
+
+# A1
+[module.account_financial_report]
+source = "oca"
+repo = "OCA/account-financial-reporting"
+licence = "AGPL-3"
+covers = "Ledger reports: general ledger, trial balance, aged balances, journal ledger, open items"
+
+# A2, A3
+[module.mis_builder]
+source = "oca"
+repo = "OCA/mis-builder"
+licence = "AGPL-3"
+covers = "Financial statements and custom report lines built from account KPIs"
+
+# A2
+[module.mis_builder_cash_flow]
+source = "oca"
+repo = "OCA/account-financial-reporting"
+licence = "AGPL-3"
+covers = "Cash flow forecast as a financial report"
+
+# A4
+[module.account_tax_balance]
+source = "oca"
+repo = "OCA/account-financial-reporting"
+licence = "AGPL-3"
+covers = "Tax balances by tax and period"
+
+# A5
+[module.account_reconcile_oca]
+source = "oca"
+repo = "OCA/account-reconcile"
+licence = "AGPL-3"
+covers = "Bank reconciliation screen"
+
+# A5, A6
+[module.account_statement_import_file_reconcile_oca]
+source = "oca"
+repo = "OCA/bank-statement-import"
+licence = "AGPL-3"
+covers = "Go from an imported statement file straight to reconciliation"
+
+# A6
+[module.account_statement_import_sheet_file]
+source = "oca"
+repo = "OCA/bank-statement-import"
+licence = "AGPL-3"
+covers = "Import bank statements from CSV or spreadsheet files with a column mapping"
+
+# A6
+[module.account_statement_import_sheet_file_xlsx]
+source = "oca"
+repo = "OCA/bank-statement-import"
+licence = "AGPL-3"
+covers = "XLSX support for spreadsheet statement imports"
+
+# A8
+[module.account_asset_management]
+source = "oca"
+repo = "OCA/account-financial-tools"
+licence = "AGPL-3"
+covers = "Fixed asset register with depreciation boards"
+python = ["python-dateutil"]
 
 # A9 (dates only)
 [module.account_invoice_start_end_dates]
 source = "oca"
 repo = "OCA/account-closing"
 licence = "LGPL-3"
-covers = "Service start and end dates on invoice lines."
+covers = "Service start and end dates on invoice lines"
 
-# Needed by account_cutoff_start_end_dates. Unreleased: OCA/account-closing PR #381,
-# pinned in test-requirements-unreleased.txt.
+# A10
+[module.account_budget_oca]
+source = "oca"
+repo = "OCA/account-budgeting"
+licence = "LGPL-3"
+covers = "Analytic budgets"
+
+# A10
+[module.mis_builder_budget]
+source = "oca"
+repo = "OCA/mis-builder"
+licence = "AGPL-3"
+covers = "Budgets on financial reports, with budget against actual"
+
+# A11
+[module.account_credit_control]
+source = "oca"
+repo = "OCA/credit-control"
+licence = "AGPL-3"
+covers = "Payment follow-up levels, letters and emails"
+
+# A12
+[module.partner_statement]
+source = "oca"
+repo = "OCA/account-financial-reporting"
+licence = "AGPL-3"
+covers = "Customer and vendor statements with aging"
+
+# A13
+[module.account_payment_batch_oca]
+source = "oca"
+repo = "OCA/bank-payment-alternative"
+licence = "AGPL-3"
+covers = "Batches of outgoing and incoming payments"
+
+# A13
+[module.account_check_deposit]
+source = "oca"
+repo = "OCA/account-financial-tools"
+licence = "AGPL-3"
+covers = "Group received checks into bank deposits"
+
+# A16
+[module.currency_rate_update]
+source = "oca"
+repo = "OCA/currency"
+licence = "AGPL-3"
+covers = "Automatic currency rate updates"
+
+# A17
+[module.account_fiscal_year]
+source = "oca"
+repo = "OCA/account-financial-tools"
+licence = "AGPL-3"
+covers = "Fiscal years as date ranges"
+
+# A4, A17
+[module.account_lock_date_update]
+source = "oca"
+repo = "OCA/account-financial-tools"
+licence = "AGPL-3"
+covers = "Update lock dates from a wizard"
+
+# A17
+[module.account_journal_lock_date]
+source = "oca"
+repo = "OCA/account-financial-tools"
+licence = "AGPL-3"
+covers = "Lock dates per journal"
+
+# A21
+[module.spreadsheet_oca]
+source = "oca"
+repo = "OCA/spreadsheet"
+licence = "AGPL-3"
+covers = "Editable spreadsheets"
+
+# A21
+[module.spreadsheet_dashboard_oca]
+source = "oca"
+repo = "OCA/spreadsheet"
+licence = "AGPL-3"
+covers = "Custom dashboards built from spreadsheets"
+
+# A22
+[module.account_usability]
+source = "oca"
+repo = "OCA/account-financial-tools"
+licence = "AGPL-3"
+covers = "Complete accounting menus and views"
+python = ["openupgradelib"]
+
+# (no feature code; common need)
+[module.account_move_template]
+source = "oca"
+repo = "OCA/account-financial-tools"
+licence = "AGPL-3"
+covers = "Templates for recurring journal entries"
+
+# (no feature code; common need)
+[module.account_netting]
+source = "oca"
+repo = "OCA/account-financial-tools"
+licence = "AGPL-3"
+covers = "Net receivables against payables of the same partner"
+
+# (no feature code; common need)
+[module.account_invoice_constraint_chronology]
+source = "oca"
+repo = "OCA/account-financial-tools"
+licence = "AGPL-3"
+covers = "Keep invoice numbers in date order"
+
+# (no feature code; common need)
+[module.account_financial_risk]
+source = "oca"
+repo = "OCA/credit-control"
+licence = "AGPL-3"
+covers = "Credit limits and financial risk per customer"
+
+# OCA modules of profile inventory (oca-replacements 5.2) ----------------------------
+
+# I2
+[module.quality_control_oca]
+source = "oca"
+repo = "OCA/manufacture"
+licence = "AGPL-3"
+covers = "Quality tests and inspections"
+
+# I2
+[module.quality_control_stock_oca]
+source = "oca"
+repo = "OCA/manufacture"
+licence = "AGPL-3"
+covers = "Quality inspections triggered by transfers"
+
+# I5
+[module.purchase_reception_status]
+source = "oca"
+repo = "OCA/purchase-workflow"
+licence = "AGPL-3"
+covers = "Reception status on purchase orders"
+
+# I5
+[module.purchase_stock_picking_invoice_link]
+source = "oca"
+repo = "OCA/stock-logistics-workflow"
+licence = "AGPL-3"
+covers = "Links between purchase receipts and vendor bills"
+
+# I5
+[module.stock_picking_invoice_link]
+source = "oca"
+repo = "OCA/stock-logistics-workflow"
+licence = "AGPL-3"
+covers = "Links between transfers and invoices"
+
+# I1 (data only)
+[module.product_multi_barcode]
+source = "oca"
+repo = "OCA/stock-logistics-barcode"
+licence = "AGPL-3"
+covers = "Several barcodes per product"
+
+# I1 (data only)
+[module.barcodes_generator_product]
+source = "oca"
+repo = "OCA/stock-logistics-barcode"
+licence = "AGPL-3"
+covers = "Generate barcodes for products"
+
+# I7
+[module.stock_inventory]
+source = "oca"
+repo = "OCA/stock-logistics-warehouse"
+licence = "LGPL-3"
+covers = "Grouped inventory counts"
+
+# (no feature code; common need)
+[module.stock_inventory_discrepancy]
+source = "oca"
+repo = "OCA/stock-logistics-warehouse"
+licence = "AGPL-3"
+covers = "Discrepancy thresholds on inventory counts"
+
+# (no feature code; common need)
+[module.stock_picking_batch_extended]
+source = "oca"
+repo = "OCA/stock-logistics-workflow"
+licence = "AGPL-3"
+covers = "More options for batch transfers"
+
+# (no feature code; common need)
+[module.stock_move_location]
+source = "oca"
+repo = "OCA/stock-logistics-warehouse"
+licence = "AGPL-3"
+covers = "Move all stock from one location to another"
+
+# (no feature code; common need)
+[module.stock_picking_report_valued]
+source = "oca"
+repo = "OCA/stock-logistics-reporting"
+licence = "AGPL-3"
+covers = "Delivery slips with prices"
+
+# (no feature code; common need)
+[module.stock_landed_costs_purchase_auto]
+source = "oca"
+repo = "OCA/stock-logistics-workflow"
+licence = "AGPL-3"
+covers = "Landed costs created from purchases"
+
+# (no feature code; common need)
+[module.stock_location_lockdown]
+source = "oca"
+repo = "OCA/stock-logistics-warehouse"
+licence = "AGPL-3"
+covers = "Block stock moves in a location"
+
+# (no feature code; common need)
+[module.stock_analytic]
+source = "oca"
+repo = "OCA/account-analytic"
+licence = "AGPL-3"
+covers = "Analytic accounts on stock moves"
+
+# OCA modules of profile sales (oca-replacements 5.3) --------------------------------
+
+# S1
+[module.contract]
+source = "oca"
+repo = "OCA/contract"
+licence = "AGPL-3"
+covers = "Recurring contracts and recurring invoices"
+
+# S1
+[module.product_contract]
+source = "oca"
+repo = "OCA/contract"
+licence = "AGPL-3"
+covers = "Products that create contracts when sold"
+python = ["python-dateutil"]
+
+# S1
+[module.contract_sale]
+source = "oca"
+repo = "OCA/contract"
+licence = "AGPL-3"
+covers = "Contracts started from sale orders"
+
+# S1
+[module.contract_termination]
+source = "oca"
+repo = "OCA/contract"
+licence = "AGPL-3"
+covers = "Contract termination with reasons"
+
+# S3
+[module.commission_oca]
+source = "oca"
+repo = "OCA/commission"
+licence = "AGPL-3"
+covers = "Commission rules and settlements"
+
+# S3
+[module.sale_commission_oca]
+source = "oca"
+repo = "OCA/commission"
+licence = "AGPL-3"
+covers = "Commissions on sale orders"
+
+# S3
+[module.account_commission_oca]
+source = "oca"
+repo = "OCA/commission"
+licence = "AGPL-3"
+covers = "Commissions on invoices"
+
+# S5
+[module.sales_team_invoiced_target_report]
+source = "oca"
+repo = "OCA/sale-reporting"
+licence = "AGPL-3"
+covers = "Invoiced amounts against sales team targets"
+
+# S5
+[module.sale_report_salesman]
+source = "oca"
+repo = "OCA/sale-reporting"
+licence = "AGPL-3"
+covers = "Sales analysis by salesperson"
+
+# (no feature code; common need)
+[module.sale_financial_risk]
+source = "oca"
+repo = "OCA/credit-control"
+licence = "AGPL-3"
+covers = "Credit risk checks on sale orders"
+
+# (no feature code; common need)
+[module.sale_order_report_product_image]
+source = "oca"
+repo = "OCA/sale-reporting"
+licence = "AGPL-3"
+covers = "Product images on quotations"
+
+# OCA modules of profile website (oca-replacements 5.4) ------------------------------
+
+# (no feature code; B2B shop)
+[module.website_sale_hide_price]
+source = "oca"
+repo = "OCA/e-commerce"
+licence = "AGPL-3"
+covers = "Hide shop prices"
+
+# (no feature code; B2B shop)
+[module.website_sale_b2x_alt_price]
+source = "oca"
+repo = "OCA/e-commerce"
+licence = "LGPL-3"
+covers = "Show prices with and without tax"
+
+# (no feature code; B2B shop)
+[module.website_sale_vat_required]
+source = "oca"
+repo = "OCA/e-commerce"
+licence = "AGPL-3"
+covers = "Require a tax number at checkout"
+
+# (no feature code; B2B shop)
+[module.website_sale_product_brand]
+source = "oca"
+repo = "OCA/e-commerce"
+licence = "AGPL-3"
+covers = "Product brands in the shop"
+
+# (no feature code; B2B shop)
+[module.website_sale_stock_available]
+source = "oca"
+repo = "OCA/e-commerce"
+licence = "AGPL-3"
+covers = "Show available stock in the shop"
+
+# (no feature code; B2B shop)
+[module.website_sale_require_legal]
+source = "oca"
+repo = "OCA/e-commerce"
+licence = "AGPL-3"
+covers = "Accept legal terms at checkout"
+
+# (no feature code; B2B shop)
+[module.website_sale_cart_expire]
+source = "oca"
+repo = "OCA/e-commerce"
+licence = "AGPL-3"
+covers = "Expire abandoned carts"
+
+# (no feature code; B2B shop)
+[module.website_sale_product_minimal_price]
+source = "oca"
+repo = "OCA/e-commerce"
+licence = "AGPL-3"
+covers = "Show the lowest price of a product's variants"
+
+# (no feature code; B2B shop)
+[module.website_sale_wishlist_keep]
+source = "oca"
+repo = "OCA/e-commerce"
+licence = "LGPL-3"
+covers = "Keep wishlist items after adding them to the cart"
+
+# (no feature code; B2B shop)
+[module.website_google_tag_manager]
+source = "oca"
+repo = "OCA/website"
+licence = "AGPL-3"
+covers = "Tag manager for the website"
+
+# OCA modules of profile crm-marketing (distribution seed, R25) -----------------
+
+# crm-marketing seed
+[module.mass_mailing_partner]
+source = "oca"
+repo = "OCA/mass-mailing"
+licence = "AGPL-3"
+covers = "Link mailing contacts to partners"
+
+# crm-marketing seed; OCA/automation PR #58, see requirements-unreleased.txt
+[module.automation_oca]
+source = "oca-unreleased"
+repo = "OCA/automation"
+licence = "AGPL-3"
+covers = "Marketing journeys (activities on records over time)"
+
+# Optional add-on for companies that manufacture (oca-replacements 5.2): in the catalogue, in no profile (oca-replacements R4)
+
+# I4
+[module.mrp_multi_level]
+source = "oca"
+repo = "OCA/manufacture"
+licence = "LGPL-3"
+covers = "Multi-level material requirements planning"
+
+# I4
+[module.mrp_multi_level_estimate]
+source = "oca"
+repo = "OCA/manufacture"
+licence = "LGPL-3"
+covers = "Demand estimates as input to multi-level planning"
+
+# Optional add-on for online booking (oca-replacements 5.4): in the catalogue, in no profile (oca-replacements R4)
+
+# W4
+[module.resource_booking]
+source = "oca"
+repo = "OCA/calendar"
+licence = "AGPL-3"
+covers = "Bookings of people and resources"
+python = ["cssselect"]
+
+# W4
+[module.sale_resource_booking]
+source = "oca"
+repo = "OCA/sale-workflow"
+licence = "AGPL-3"
+covers = "Bookings sold through sale orders"
+
+# Dependencies of the modules above, named by no profile ------------------------
+
+[module.account_payment_base_oca]
+source = "oca"
+repo = "OCA/bank-payment-alternative"
+licence = "AGPL-3"
+dependency_only = true
+
+[module.account_payment_method_base]
+source = "oca"
+repo = "OCA/account-payment"
+licence = "AGPL-3"
+dependency_only = true
+
+[module.account_statement_base]
+source = "oca"
+repo = "OCA/account-reconcile"
+licence = "LGPL-3"
+dependency_only = true
+
+[module.account_statement_import_base]
+source = "oca"
+repo = "OCA/bank-statement-import"
+licence = "LGPL-3"
+dependency_only = true
+
+[module.account_statement_import_file]
+source = "oca"
+repo = "OCA/bank-statement-import"
+licence = "LGPL-3"
+dependency_only = true
+
+[module.barcodes_generator_abstract]
+source = "oca"
+repo = "OCA/stock-logistics-barcode"
+licence = "AGPL-3"
+python = ["python-barcode"]
+dependency_only = true
+
+[module.contract_line_successor]
+source = "oca"
+repo = "OCA/contract"
+licence = "AGPL-3"
+dependency_only = true
+
+[module.date_range]
+source = "oca"
+repo = "OCA/server-ux"
+licence = "LGPL-3"
+dependency_only = true
+
+[module.mrp_warehouse_calendar]
+source = "oca"
+repo = "OCA/manufacture"
+licence = "LGPL-3"
+dependency_only = true
+
+[module.product_brand]
+source = "oca"
+repo = "OCA/brand"
+licence = "AGPL-3"
+dependency_only = true
+
+[module.report_xlsx]
+source = "oca"
+repo = "OCA/reporting-engine"
+licence = "AGPL-3"
+dependency_only = true
+
+[module.report_xlsx_helper]
+source = "oca"
+repo = "OCA/reporting-engine"
+licence = "AGPL-3"
+dependency_only = true
+
+[module.stock_available]
+source = "oca"
+repo = "OCA/stock-logistics-availability"
+licence = "AGPL-3"
+dependency_only = true
+
+[module.stock_demand_estimate]
+source = "oca"
+repo = "OCA/stock-logistics-warehouse"
+licence = "LGPL-3"
+dependency_only = true
+
+[module.stock_warehouse_calendar]
+source = "oca"
+repo = "OCA/stock-logistics-warehouse"
+licence = "LGPL-3"
+dependency_only = true
+
+[module.web_calendar_slot_duration]
+source = "oca"
+repo = "OCA/web"
+licence = "LGPL-3"
+dependency_only = true
+
+[module.web_ir_actions_act_multi]
+source = "oca"
+repo = "OCA/web"
+licence = "LGPL-3"
+dependency_only = true
+
+[module.mail_gateway_whatsapp_document]
+source = "suite"
+licence = "AGPL-3"
+covers = "WhatsApp templates and replies from any document (Cloud API)"
+
+[module.mail_gateway_whatsapp_crm]
+source = "suite"
+licence = "AGPL-3"
+covers = "WhatsApp on leads, quotations and invoices"
+
+[module.website_seo_structured_data]
+source = "suite"
+licence = "LGPL-3"
+covers = "Business data for search engines (JSON-LD)"
+
+[module.website_crm_lead_capture]
+source = "suite"
+licence = "LGPL-3"
+covers = "Website lead forms with tags, source, consent and a honeypot"
+
+[module.mail_gateway]
+source = "oca"
+repo = "OCA/social"
+licence = "AGPL-3"
+dependency_only = true
+
+[module.mail_gateway_whatsapp]
+source = "oca"
+repo = "OCA/social"
+licence = "AGPL-3"
+dependency_only = true
+
+[module.resource_booking_policy]
+source = "suite"
+licence = "AGPL-3"
+covers = "Booking rules: buffers, notice, horizon, seats and a slot lock"
+
+[module.account_cutoff_start_end_dates]
+source = "suite"
+licence = "AGPL-3"
+covers = "Prepaid and accrued revenue and expense entries at a cut-off date, from the start and end dates of invoice lines."
+
+# A9 (dates only)
 [module.account_cutoff_base]
 source = "oca-unreleased"
 repo = "OCA/account-closing"
