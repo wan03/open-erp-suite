@@ -450,7 +450,10 @@ Community marker.
   items carrying that code − their share of the `D` entries + their share of the `R`
   entries of the same indicator). An item's share is in proportion to its `MontoItem`
   among the items of that indicator (Appendix A.5). The header tolerance stays the
-  number of items; adjustment entries do not add to it (our design).
+  number of items; adjustment entries do not add to it (our design). Additional taxes
+  charged as a fixed amount per unit (rather than a rate) are not adjusted by global
+  entries; such a tax would need its own rule before this module supports it
+  (verification of PR #103).
 
 - **R111. Without adjustments.** A move without adjustment lines, or whose adjustment
   lines are all 0.00, has no `DescuentosORecargos` element (R24).
@@ -1619,9 +1622,14 @@ in these tests is also validated against the shipped XSD.
        refused (44 requires indicator 4).
     9. A line with the wizard marker whose product is `CARGO` → refused as
        contradictory.
-    10. Items 1 × 1,000.00 `T18` and 1 × 1.00 `EX`, plus `CARGO` 1 × 20.00 `EX` →
-        refused (2000.00 % exceeds 999.99). Items 1 × 1,000.00 `T18` and 1 × 100.00
-        `EX`, plus `DESC` 1 × −0.04 `T18` → refused (0.004 % rounds to 0.00).
+    10. (R108 as settled in Q28: a percentage exists only when the indicator's items
+        carry different additional-tax codes.) Items "Item con propina" 1 × 1.00 `T18`
+        with the legal tip (code 001) and "Item sin propina" 1 × 1.00 `T18`, plus
+        `CARGO` "Cargo enorme" 1 × 20.00 `T18` → refused (1000.00 % exceeds 999.99). The
+        same two items at 1,000.00 and 100.00, plus `DESC` "Descuento minimo" 1 × −0.04
+        `T18` → refused (0.0036 % rounds to 0.00). Control: items 1 × 1,000.00 `T18` and
+        1 × 1.00 `EX` plus `CARGO` 1 × 20.00 `EX` carry no additional-tax code, so the
+        entry is an amount (R, `$`, 20.00, indicator 4) and nothing is refused.
     11. A type-34 credit note with modification code 2 that has a `DESC` line −10.00
         `T18` → refused.
     12. `DESC` 1 × 0.00 `T18` → posted; the XML has no `DescuentosORecargos` element.

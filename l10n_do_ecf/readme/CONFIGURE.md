@@ -25,3 +25,27 @@
    roots are added every commercial approval or receipt from a buyer waits for review
    unless its certificate is trusted on the buyer. System administrators and
    accounting managers see this menu item; only system administrators change the list.
+10. Revocation lists. A certificate that chains to a trusted root still counts only if
+    its certification authority has not revoked it. Each trusted root has a
+    *Revocation lists* tab. When a root is added, the module creates an entry for each
+    revocation-list address the root certificate itself publishes. It learns the
+    addresses of the issuing CAs from the certificates that buyers send with their
+    responses. The scheduled action *Refresh e-CF revocation lists* runs every hour.
+    It downloads each list at least once a day, again in the two hours before the
+    list expires, and on every run after that until a newer list arrives.
+    - The first response under an issuing CA that the module has not seen waits for
+      review until that CA's list is downloaded, and is then applied automatically.
+      To avoid that wait, a system administrator can pre-load the CA's list: use
+      *Add a line* on the tab, upload the issuing CA's certificate (PEM or DER; it
+      must be the root itself or a CA the root signs directly, and allowed to sign
+      revocation lists), and type the list's addresses, one per line.
+    - *Download now* fetches a list at once. Archiving a list makes the module ignore
+      it. Certificates that only an archived list covers then wait for review.
+    - When a list cannot be downloaded and none is usable, the module assigns one
+      activity to the administrator who added the root, or else to the first system
+      administrator of the root's company. The activity is closed after the next
+      successful download.
+    - The server must reach the authorities' list addresses over HTTP (port 80) and
+      HTTPS (port 443), following redirects to other hosts.
+    - Accounting managers can read the lists of the roots they can see under
+      *Dominican e-CF > Revocation lists*. Only system administrators change them.
