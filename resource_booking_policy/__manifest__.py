@@ -15,5 +15,6 @@
         "views/resource_booking_type_views.xml",
         "views/resource_booking_views.xml",
     ],
+    "post_init_hook": "post_init_hook",
     "installable": True,
 }

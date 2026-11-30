@@ -50,8 +50,9 @@ class TestSeats(PolicyCase):
         self.assertEqual(self._seats(self.workshop, WORKSHOP_DAY), {"14:00": 5})
         b2 = self._book_seats(self.bob, 3)
         self.assertEqual(self._seats(self.workshop, WORKSHOP_DAY), {"14:00": 2})
-        with self.assertRaisesRegex(ValidationError, r"only 2 seats are left"):
+        with self.assertRaises(ValidationError) as error:
             self._book_seats(self.carla, 3)
+        self.assertIn("only 2 seats are left", str(error.exception))
         b3 = self._book_seats(self.carla, 2)
         self.assertEqual(self._seats(self.workshop, WORKSHOP_DAY), {})
         self.assertNotIn("14:00", self._slot_times(self.workshop, WORKSHOP_DAY))
@@ -95,9 +96,14 @@ class TestSeats(PolicyCase):
         c_room2 = self.env["resource.booking.combination"].create(
             {"resource_ids": [Command.set(room2.ids)]}
         )
-        self.workshop.combination_rel_ids = [
-            Command.create({"sequence": 0, "combination_id": c_room2.id})
-        ]
+        self.workshop.write(
+            {
+                "combination_assignment": "sorted",
+                "combination_rel_ids": [
+                    Command.create({"sequence": 0, "combination_id": c_room2.id})
+                ],
+            }
+        )
         self.assertEqual(self.workshop._get_combinations_priorized()[0], c_room2)
         self._book_seats(
             self.alice,
