@@ -204,9 +204,7 @@ def _key_info_certificates(signature):
         raise SignatureError("The signing certificate is missing")
     try:
         return [
-            x509.load_der_x509_certificate(
-                base64.b64decode("".join(node.text.split()))
-            )
+            x509.load_der_x509_certificate(base64.b64decode("".join(node.text.split())))
             for node in texts
         ]
     except (ValueError, TypeError) as error:
