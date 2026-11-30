@@ -41,7 +41,8 @@ class ProductProduct(models.Model):
     def _website_sale_seo_price_valid_until(self, website):
         """End date (YYYY-MM-DD) of the pricelist rule giving the price, if any.
 
-        The date is the UTC date of the rule's end (see .fleet/questions.md, Q-B3-2).
+        TODO(issue #72, question 2): the spec does not say in which time zone the
+        rule's end is read; this uses its UTC date, as R54 does for sitemap dates.
         """
         pricelist = request.pricelist if request else None
         if not pricelist:
