@@ -4,6 +4,9 @@ Spec: specs/l10n_do_dgii_returns.md, Appendices A, B and D. Box numbers, DGII's
 Spanish names (shortened), formulas and rates come from the spec; English labels are
 our own words. A new DGII form adds a layout here (R3).
 """
+# The labels below are module-level constants translated lazily with _lt; there is no
+# environment at import time, so pylint-odoo's prefer-env-translation does not apply.
+# pylint: disable=prefer-env-translation
 
 from decimal import Decimal
 

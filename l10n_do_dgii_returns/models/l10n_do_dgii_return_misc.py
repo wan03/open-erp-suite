@@ -103,9 +103,7 @@ class L10nDoDgiiReturnFinding(models.Model):
     company_id = fields.Many2one(
         related="return_id.company_id", store=True, string="Company"
     )
-    box_id = fields.Many2one(
-        "l10n_do_dgii.return.box", string="Box", ondelete="set null"
-    )
+    box_id = fields.Many2one("l10n_do_dgii.return.box", ondelete="set null")
     box_number = fields.Integer(related="box_id.number", string="Box number")
     box_form = fields.Selection(related="box_id.form", string="Form")
     severity = fields.Selection(SEVERITIES, required=True, default="error")
