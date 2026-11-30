@@ -17,3 +17,5 @@ access_response_user,e-CF buyer response user,model_l10n_do_ecf_response,account
 access_response_manager,e-CF buyer response manager,model_l10n_do_ecf_response,account.group_account_manager,1,1,0,0
 access_trusted_certificate_user,e-CF trusted certificate user,model_l10n_do_ecf_trusted_certificate,account.group_account_invoice,1,0,0,0
 access_trusted_certificate_manager,e-CF trusted certificate manager,model_l10n_do_ecf_trusted_certificate,account.group_account_manager,1,1,1,1
+access_trusted_root_manager,e-CF trusted CA root manager,model_l10n_do_ecf_trusted_root,account.group_account_manager,1,0,0,0
+access_trusted_root_system,e-CF trusted CA root system,model_l10n_do_ecf_trusted_root,base.group_system,1,1,1,1

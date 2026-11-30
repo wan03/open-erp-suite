@@ -35,6 +35,7 @@ class Test607(DgiiCommon):
             b"131000003|1|B0100000001||1|20260305|20260328|50000.00|9000.00|||"
             b"2500.00||||||59000.00|||||",
         )
+        self.assert_dgii_file(report, "at11")
 
     def test_at12_ecf_sales_left_out(self):
         """AT-12 (R5, R50): e-CF sales are listed apart, not written in 607."""
@@ -124,6 +125,7 @@ class Test607(DgiiCommon):
             ["||B0400000003|B0200000010|1|20260330||1000.00|0.00||||||||||||||"],
         )
         self.assertFalse(self.messages(report, small, "error"))
+        self.assert_dgii_file(report, "at14")
 
     def test_at15_payment_methods_607(self):
         """AT-15 (R41, R43): part paid in cash, the rest on credit."""
@@ -139,6 +141,7 @@ class Test607(DgiiCommon):
         self.assertEqual(line.f607_17, "5000.00")
         self.assertEqual(line.f607_20, "6800.00")
         self.assertFalse(line.f607_18)
+        self.assert_dgii_file(report, "at15_607")
 
     def test_r13_foreign_customer(self):
         """R13, R66: a foreign customer is type 3; a long tax ID is a warning."""

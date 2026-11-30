@@ -110,6 +110,8 @@ class FakeDgii:
         self.buyer_received = []
         self.buyer_key = None
         self.buyer_certificate = None
+        self.buyer_chain = ()  # R70a: CA certificates the buyer adds to KeyInfo
+        self.buyer_signed_at = "15-06-2026 09:00:00"  # FechaHoraAcuseRecibo
         self.buyer_estado = "0"
         self.buyer_broken_signature = False
         self.buyer_requires_auth = False
@@ -349,8 +351,10 @@ class FakeDgii:
             etree.SubElement(detail, tag).text = text
         if self.buyer_estado == "1":
             etree.SubElement(detail, "CodigoMotivoNoRecibido").text = "3"
-        etree.SubElement(detail, "FechaHoraAcuseRecibo").text = "15-06-2026 09:00:00"
-        body = xmlsec_tools.sign(root, self.buyer_key, self.buyer_certificate)
+        etree.SubElement(detail, "FechaHoraAcuseRecibo").text = self.buyer_signed_at
+        body = xmlsec_tools.sign(
+            root, self.buyer_key, self.buyer_certificate, chain=self.buyer_chain
+        )
         if self.buyer_broken_signature:
             body = body.replace(b"<Version>1.0</Version>", b"<Version>1.1</Version>")
         return make_response(request, 200, body, "text/xml")

@@ -51,6 +51,7 @@ class TestReport(DgiiCommon):
             report.with_user(self.accountant).action_mark_sent()
         report.action_mark_sent()
         self.assertEqual(report.state, "sent")
+        self.assert_dgii_file(report, "at18_v1")
         self.assertEqual(report.sent_by_id, self.env.user)
         self.assertTrue(report.sent_at)
         file_before = report.attachment_id.raw
@@ -71,6 +72,7 @@ class TestReport(DgiiCommon):
             self.pedro, "B0100000124", "2026-03-15", [(self.consulting, 500.0, False)]
         )
         second.action_generate()
+        self.assert_dgii_file(second, "at18_v2")
         self.assertEqual(second.difference_ids.mapped("change"), ["added"])
         self.assertEqual(second.difference_ids.move_id, added)
 
@@ -140,7 +142,7 @@ class TestReport(DgiiCommon):
                 for f in warnings
             )
         )
-        self.assertTrue(report.attachment_id)
+        self.assert_dgii_file(report, "at20_202603")
         report.action_mark_sent()
 
         # Same NCF, another supplier: fine. Same supplier: refused (R17).
@@ -158,6 +160,7 @@ class TestReport(DgiiCommon):
             "NCF already reported in period 202603",
             self.messages(april, again, "warning"),
         )
+        self.assert_dgii_file(april, "at20_202604")
 
         empty = self.report("608", "202604")
         self.assertTrue(empty.zero_filing)

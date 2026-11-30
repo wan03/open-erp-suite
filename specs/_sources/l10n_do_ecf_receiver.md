@@ -102,8 +102,42 @@ Dominican RNC rule (computed with python-stdnum `stdnum.do.rnc`, from the Odoo
 virtualenv, run locally only). They were not looked up anywhere, and no real company's
 data was used.
 
-## 5. Forbidden material
+## 5. Revision of 2026-11-30 (issue #27)
+
+Spec session `e06fa8a4-03f0-4740-ad16-3564b340307f`, 2026-11-30. No web page was opened
+for this revision: every fact comes from the maintainer's decisions or from files
+already in this repository. Hashes are sha256 of the file at commit `6e3ca21` (the
+commit this revision starts from); "Commit" is the last commit that changed the file.
+
+**Maintainer decisions.** Issue #27 (wan03/open-erp-suite), decisions of 2026-11-28/29
+and the results of the maintainer's own check of PR #24, as given to this session in the
+issue text: tax-included global discounts (R39, R43), spreading global discounts over
+goods and services (R43), the totals check per rate (R45), no "not found" status (R30,
+R49), clearing `dgii_data_mismatch` (R31, R48, R49, R60), the 606 data (R65, R66),
+several certificates in `KeyInfo` (R12), the size limit for requests without a length
+(R25), tokens tied to a certificate (R7, R8, R20) and the first check time (R32). The
+worked figures in R39 (1,180.00 item, 118.00 discount → 900.00 / 162.00 / 1,062.00) are
+the maintainer's; this session recomputed them.
+
+| Path                                            | Commit    | sha256                                                             | What was taken                                                                                                                                                                                                                                                                                |
+| ----------------------------------------------- | --------- | ------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `specs/l10n_do_ecf.md`                          | `495d09b` | `7d8333d71a3e438279e12e1635850da9ecdec73d32b26387f530807efdf64f39` | Appendix A.5 header-total formulas (FMT p.19–28: `MontoGravadoI1` = (Σ `MontoItem` − discounts + surcharges) ÷ 1.18, same rule for I2, I3 and `MontoExento`) (R39, R43, R45); `OtraMoneda` mirror names (R45); R70a tokens tied to a certificate (R20); R77 billing indicator on taxes (R45). |
+| `specs/_sources/l10n_do_ecf.md`                 | `09374db` | `85c7e7bdfe9d750b7ea6b9c40587106c0885760d1b650c6e021fea96280be8ed` | Provenance of FMT (Formato e-CF v1.0, sha256 `c811c91a9e6a61a65d0637920cea51ef474160d7cd7bc7087fbf895597e17d5a`, read by the issuer spec session), which the maintainer cites as FMT p.20.                                                                                                    |
+| `specs/l10n_do_ecf/xsd/dgii/e-CF 31 v.1.0.xsd`  | `09374db` | `6f2909a93d84919518d2ae3c77fead4b35c3e8c95996b8af67b0040c2e2be298` | `DescuentoORecargo` children and their optionality (indicator and amount are optional; indicator values 1–4) (R43).                                                                                                                                                                           |
+| `specs/l10n_do_dgii_formats.md`                 | `ad6bbaf` | `d4e0d82d6f804724152c32c4e821602932d6515bdac8265101aa82e4ef32b8fc` | Fiscal number and modified fiscal number (R14, R15, R18, R21), 606 documents (R4), expense type computation and editing (R22–R24), goods/services split by product type (R27), field order and zero rules for the expected rows (R35, R38, R42, Appendix B.4) (R65, R66, test 30).            |
+| `l10n_do_dgii_formats/__manifest__.py`          | `c6f11e4` | `4708fbf6b13b5a6675f14fbf1c1d6a961d8f59c01338c5ceabdd9055895a0a4b` | Licence LGPL-3 and dependencies (`l10n_do_ecf`, `account_debit_note`), so the new dependency adds no licence (Data).                                                                                                                                                                          |
+| `l10n_do_dgii_formats/models/report_builder.py` | `c6f11e4` | `495a9e8d36f79338eef0193a2326585ed279ac095a8bbe72df5d5924bd1936b7` | Read to confirm what the 606 reads: goods when the line's product type is `consu` or `combo`, services otherwise (R66, Q14). Our own code; nothing copied.                                                                                                                                    |
+| `l10n_do_dgii_formats/models/account_move.py`   | `c6f11e4` | `51d87a331c99d9e1b874236071fdd705e8b477bd8276b2c7a5c7c0be6e318872` | Read to confirm that the expense type is recomputed on drafts and falls back to empty, so R65's fallback must be part of the computation. Our own code; nothing copied.                                                                                                                       |
+
+**Computed in this session.** The figures of acceptance tests 17, 21 and 30 were
+computed by hand from the formulas above and the 606 spec's row rules; they are
+fictional. No new RNC was introduced.
+
+## 6. Forbidden material
 
 None encountered. No Odoo Enterprise source was searched for or opened, no Odoo
 Enterprise or Online database was used, and no Odoo documentation page was needed for
 this spec.
+
+Revision of 2026-11-30: none encountered either. No web page, Odoo documentation,
+Enterprise source or Enterprise/Online database was used.

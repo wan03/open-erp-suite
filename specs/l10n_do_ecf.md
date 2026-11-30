@@ -523,26 +523,80 @@ everything the XSDs do not say.
   (full XML-DSig verification, not only the digest). When the authentication service is
   disabled, the approval service accepts unauthenticated posts (DGII makes
   authentication optional).
-- **R70a. Who signed (maintainer decision, 2026-11-25).** A valid signature only proves
-  that _some_ key signed. The certificate in `KeyInfo` may be self-signed, and the
-  fields R69 compares are printed on the invoice's QR code. So a signed ACECF changes
-  the commercial-approval state only when its certificate is **trusted for the buyer**:
-  its SHA-256 fingerprint is on the buyer partner's list of trusted e-CF certificates,
-  or its subject `serialNumber` equals the e-CF's `RNCComprador` **and** the certificate
-  chains, valid at the signing time, to a root on the database's list of trusted
-  certification authorities. That list is empty by default; an administrator adds the
-  roots of the Dominican accredited CAs (maintainer decision, 2026-11-26: a self-signed
-  certificate can carry any `serialNumber`, so the subject alone proves nothing). A user
-  adds a fingerprint to that list from the review screen (our design). Any other validly
-  signed ACECF is stored with the state `pending_review` and its signer's subject and
-  fingerprint. The module answers HTTP 200, so the buyer is not told about the review,
-  and puts an activity on the move. A user then accepts it, which applies `Estado` and
-  may trust the certificate, or rejects it. Until then the move's approval state does
-  not change. The same rule applies to ARECF (R65): an untrusted signer gives
-  `received_unverified` instead of `received` or `not_received`. Inbound tokens (R70)
-  are tied to the certificate that obtained them, and a token can only post documents
-  signed by that same certificate. Revocation checks (CRLs) for the CA-chain branch are
-  specified in `specs/l10n_do_ecf_revocation.md` (RV1–RV27).
+- **R70a. Who signed (maintainer decisions, 2026-11-25, 2026-11-26, 2026-11-28/29).** A
+  valid signature only proves that _some_ key signed. The certificate in `KeyInfo` may
+  be self-signed, and the fields R69 compares are printed on the invoice's QR code. So a
+  signed ACECF changes the commercial-approval state only when its signing certificate
+  is **trusted for the buyer** under R70a.1–R70a.7. Any other validly signed ACECF is
+  stored with the state `pending_review` and its signer's subject and fingerprint. The
+  module answers HTTP 200, so the buyer is not told about the review, and puts an
+  activity on the move. A user then accepts it, which applies `Estado` and may trust the
+  certificate (adds its fingerprint to the buyer's pins, R70a.1; our design), or rejects
+  it. Until then the move's approval state does not change. The same rule applies to
+  ARECF (R65): an untrusted signer gives `received_unverified` instead of `received` or
+  `not_received`. Inbound tokens (R70) are tied to the certificate that obtained them,
+  and a token can only post documents signed by that same certificate.
+  - **R70a.1. Two ways to be trusted.** The signing certificate (the _leaf_) is trusted
+    when **(a)** its SHA-256 fingerprint is on the buyer partner's list of trusted e-CF
+    certificates (a _pin_), or **(b)** its subject `serialNumber` equals the response's
+    `RNCComprador` **and** it chains to a trusted root that applies to the e-CF's
+    company (R70a.2, R70a.3). In both cases the time rules (R70a.4) and the key-usage
+    rule (R70a.5) must also hold. A self-signed certificate can carry any
+    `serialNumber`, so the subject alone proves nothing (decision of 2026-11-26).
+  - **R70a.2. Trusted roots, per company.** The database keeps a list of trusted
+    certification authorities (roots). Each root has an optional company: empty means
+    the root applies to every company in the database; set means it applies to that
+    company only. A response is checked against the roots of the e-CF document's company
+    plus the roots without a company, and never against roots of another company. The
+    list is empty by default. Only system administrators (`base.group_system`) create,
+    edit or delete roots; accounting managers (`account.group_account_manager`) can read
+    them. Readers see the roots of the companies they are allowed in plus the roots
+    without a company (our design: the usual multi-company record rule).
+  - **R70a.3. Anchors and intermediates.** Only self-issued CA certificates are anchors:
+    issuer name equals subject name, and `basicConstraints` has `cA` true. A root's own
+    validity period still applies (R70a.4). Intermediate certificates are never kept on
+    the root list; a path from the leaf to a root is built only from the certificates
+    the response carries in its `KeyInfo`. Every certificate in the path above the leaf
+    must be a CA (`basicConstraints` `cA` true and, when it has a keyUsage extension,
+    `keyCertSign` set), and each certificate's signature must verify with the key of the
+    next one up (RFC 5280 §6.1). A certificate already on the root list that is not a
+    self-issued CA (stored before this rule) is ignored as an anchor (our design). When
+    a buyer's response does not carry its intermediates, the only way to trust it is a
+    pin on the buyer (R70a.1 (a); see Q24).
+  - **R70a.4. Time.** Let _signing time_ be the time stated in the response
+    (`FechaHoraAprobacionComercial` for ACECF, `FechaHoraAcuseRecibo` for ARECF), read
+    as `dd-MM-yyyy HH:mm:ss` in GMT-4 (UTC−04:00, no daylight saving), and _receipt
+    time_ be the server clock when the module received the response (for ACECF, the
+    arrival of the POST; for ARECF, the arrival of the buyer's HTTP answer). Every
+    certificate used for trust, the leaf, each intermediate and the root under (b), or
+    the pinned leaf under (a), must be valid (notBefore ≤ t ≤ notAfter) **both** at the
+    signing time **and** at the receipt time. A signing time more than 5 minutes after
+    the receipt time is not trusted (exactly 5 minutes is still accepted). An ARECF
+    whose signing time is missing or cannot be read is not trusted (our design; an ACECF
+    without it already fails the XSD check of R69). A response that fails any of these
+    checks is handled as an untrusted signer: `pending_review` (ACECF) or
+    `received_unverified` (ARECF), never an HTTP 400.
+  - **R70a.5. Key usage.** If the leaf has a keyUsage extension, it must assert
+    `digitalSignature` or `nonRepudiation` (also called `contentCommitment`); otherwise
+    the leaf is not trusted. A leaf without a keyUsage extension passes this check. The
+    rule applies to pinned leaves too.
+  - **R70a.6. Adding a root.** A root is added by uploading a certificate file (PEM or
+    DER, our design). The upload is refused with a message that names the certificate's
+    subject and the reason when the certificate is expired at upload time (the message
+    also gives its end date), when it is not self-issued, or when it is not a CA
+    (R70a.3). A certificate that is not yet valid may be added (our design; it takes
+    effect at its start date). The same fingerprint cannot be added twice for the same
+    company, or twice without a company (our design). Each root shows its subject,
+    fingerprint, validity period and company.
+  - **R70a.7. Revocation** of the certificates used under R70a.1 is checked with the
+    certification authorities' CRLs, as specified in `specs/l10n_do_ecf_revocation.md`
+    (RV1–RV27).
+  - **R70a.8. Setup instructions.** The module's `readme/CONFIGURE.md` gains a step 9,
+    in our own words: an administrator adds the root certificates of the Dominican
+    accredited certification authorities in _Invoicing > Configuration > Dominican
+    e-CF > Trusted certification authorities_; a root can be limited to one company, and
+    roots without a company apply to every company; the list is empty by default. That
+    menu item is visible to system administrators and accounting managers (R70a.2).
 - **R70b. Answers reveal nothing (our design).** To callers, every refusal under R69 is
   the same HTTP 400 with the fixed text "documento no aceptado". The specific reason is
   only logged. Parser and XSD error texts are never sent back.
@@ -701,7 +755,8 @@ everything the XSDs do not say.
 - **R100.** Only users of Community's accounting-manager group can: edit e-CF settings,
   upload or choose the certificate, create or edit ranges, change environment, void
   numbers, and toggle the offline switch. Invoicing users can post, send, retry and
-  print.
+  print. Trusted roots are the exception: only system administrators manage them, and
+  accounting managers read them (R70a.2).
 - **R101.** The e-CF document model and its attachments are readable by invoicing users
   of the same company and editable by no one through the UI (record rules per company).
 - **R102.** Outbound HTTP calls use a timeout of 30 seconds, TLS 1.2 or later with
@@ -731,6 +786,9 @@ All names below are ours. New fields on existing models are prefixed `l10n_do_ec
   authentication URL, fetched at. (R63)
 - _Issued seeds_ for the inbound authentication service: value, issued at, used flag.
   (R70)
+- _Trusted certification authority_ (root): certificate (DER), subject, SHA-256
+  fingerprint, validity start and end (read from the certificate), optional company
+  (empty = every company). Unique per fingerprint and company. (R70a.2, R70a.6)
 
 **Extended Community models**
 
@@ -739,7 +797,8 @@ All names below are ours. New fields on existing models are prefixed `l10n_do_ec
   switch, send rate, low-range threshold, public base URL override,
   inbound-authentication enabled flag, environment change log.
 - `res.country.state`: DGII province code (data for the 32 Dominican states).
-- `res.partner`: fiscal category (R78). (A foreign buyer's identifier is its `vat`, R9.)
+- `res.partner`: fiscal category (R78); list of trusted e-CF certificate fingerprints
+  (pins, R70a.1). (A foreign buyer's identifier is its `vat`, R9.)
 - `l10n_latam.document.type`: data records for the ten e-CF types (R6); no new fields.
 - `account.move`: e-NCF (stored, indexed, unique per company and environment among
   non-voided values); e-CF state (computed from the latest document, stored,
@@ -932,9 +991,69 @@ in these tests is also validated against the shipped XSD.
 29. **(R22) XSD copies.** The shipped type-31 and RFCE XSDs compile with `lxml`; the
     unpatched originals are present and their sha256 equal the values in
     `specs/_sources/l10n_do_ecf.md`.
+30. **(R70a) Trusted signer of ACECF and ARECF.** Common setup. Company A is the usual
+    test company (RNC `131000001`); company B is "Segunda Ficticia SRL", RNC
+    `131000003`, configured the same way. Each has an accepted type-31 e-CF
+    E310000000001 to partner "Comprador Ficticio", RNC `131000002`, `MontoTotal`
+    1280.00, issue date 01-10-2026. All certificates are generated at test time:
+    - root `RA`: self-signed, subject CN "Raiz Ficticia A", `basicConstraints` `cA`
+      true, keyUsage `keyCertSign`, valid 01-01-2020 to 31-12-2035;
+    - leaf `L1`: issued by `RA`, subject `serialNumber` `131000002`, keyUsage
+      `digitalSignature` and `nonRepudiation`, valid 01-01-2026 to 31-12-2027.
+
+    Unless a case says otherwise: the clock (receipt time) is 15-11-2026 14:00:00 UTC,
+    that is 10:00:00 GMT-4; the response is signed by `L1` with only `L1` in `KeyInfo`;
+    the ACECF has `Estado` 1 and `FechaHoraAprobacionComercial` `15-11-2026 09:59:00`;
+    the buyer has no pins; and every other R69 check passes. Each ACECF case answers
+    HTTP 200. "Approved" means the move's approval state becomes `approved`. "Review"
+    means the response is stored with state `pending_review`, the signer's subject and
+    fingerprint, an activity is put on the move, and the move's approval state is
+    unchanged.
+    1. _Per-company root._ `RA` is added with company A. ACECF for company A's e-CF →
+       approved. The same ACECF for company B's e-CF (`RNCEmisor` `131000003`) → review.
+    2. _Shared root._ `RA` is added with no company. ACECF for A → approved; ACECF for B
+       → approved. With no root at all, ACECF for A → review.
+    3. _Access._ An accounting manager who is not a system administrator sees `RA` (a
+       shared root) and a root of company A when allowed in A. They cannot create, edit
+       or delete a root (access error). A root of company B is not visible to them when
+       they are allowed only in A. A system administrator creates a root.
+    4. _Expired leaf, backdated signing time._ `RA` is shared. Leaf `L2` is like `L1`
+       but valid 01-01-2025 to 31-10-2026. ACECF signed by `L2` with
+       `FechaHoraAprobacionComercial` `30-10-2026 12:00:00` → review (the leaf is valid
+       at the signing time, expired at receipt). Control: the same ACECF received with
+       the clock at 30-10-2026 16:01:00 UTC → approved.
+    5. _Future signing time._ `RA` is shared. `FechaHoraAprobacionComercial`
+       `15-11-2026 10:05:00` (exactly 5 minutes after receipt) → approved.
+       `15-11-2026 10:05:01` → review. `15-11-2026 13:00:00` (3 hours ahead in GMT-4; it
+       would be in the past if read as UTC) → review. ARECF from the buyer in answer to
+       delivery (R64), `Estado` 0, `FechaHoraAcuseRecibo` `15-11-2026 11:00:00` →
+       delivery state `received_unverified`, not `received`. The same ARECF with
+       `15-11-2026 09:58:00` → `received`.
+    6. _Expired pinned certificate._ No roots. Leaf `P1`: self-signed, subject
+       `serialNumber` `131000002`, valid 01-01-2025 to 31-10-2026; its fingerprint is
+       pinned on the buyer. ACECF signed by `P1` with `FechaHoraAprobacionComercial`
+       `30-10-2026 12:00:00` → review. Leaf `P2`, like `P1` but valid to 31-12-2027 and
+       pinned → approved. `P2` with the buyer's pin removed → review.
+    7. _Key usage._ `RA` is shared. Leaf `L3` like `L1` with keyUsage `keyEncipherment`
+       only → review. Leaf `L4` with keyUsage `nonRepudiation` only → approved. Leaf
+       `L5` with `digitalSignature` only → approved. Leaf `L6` without a keyUsage
+       extension → approved. `L3`'s fingerprint pinned on the buyer → still review.
+    8. _Intermediates._ `RA` is shared. Intermediate `IA`: issued by `RA`, `cA` true,
+       keyUsage `keyCertSign`, valid 01-01-2024 to 31-12-2030. Leaf `L7` issued by `IA`,
+       otherwise like `L1`. `KeyInfo` with `L7` and `IA` → approved. `KeyInfo` with `L7`
+       only → review. `IA` valid only to 31-10-2026, `KeyInfo` with both → review. Leaf
+       `L8` issued by intermediate `IB` (like `IA` but `cA` false), `KeyInfo` with `L8`
+       and `IB` → review.
+    9. _Uploading roots._ Clock 15-11-2026. Uploading a self-signed CA valid 01-01-2015
+       to 31-12-2025 → refused; the message names its subject and the end date
+       31-12-2025; nothing is stored. Uploading `IA` (not self-issued) → refused.
+       Uploading `P2` (self-signed, not a CA) → refused. Uploading `RA` twice without a
+       company → the second is refused; `RA` once with company A and once with no
+       company → both stored.
 
 Each of these is a `TransactionCase`, except 15 (report rendering, checked by text
-extraction from the PDF) and 18 (`HttpCase`, calling the controller). One browser tour
+extraction from the PDF), 18 (`HttpCase`, calling the controller) and the ACECF cases of
+30 (`HttpCase`, posting to the controller with the clock frozen). One browser tour
 covers tests 4, 9 and 15 as a user journey: create an invoice → post → see the accepted
 state and the security code on the form → print.
 
@@ -986,6 +1105,8 @@ given, `<urlOpcional>/fe/autenticacion/api/semilla` and `…/validacioncertifica
 - Credit and debit notes on types 41, 43 and 47 (Q18); `CodigoModificacion` 5 (Q19).
 - The `consultaestado` query and DGII's service-status portal.
 - Signing with a hardware token or a remote signing service.
+- Revocation checks (CRL, OCSP) for the certificates of ACECF and ARECF signers (R70a.7;
+  separate follow-up).
 
 ## Open questions
 
@@ -1066,6 +1187,16 @@ default this spec takes until the maintainer decides.
 - **Q23. Module-name register.** `standards/naming.md` asks to record new module names
   in `docs/module-names.md`; the spec role may write only the spec files, so the
   implementation PR should add `l10n_do_ecf` there.
+- **Q24. Pinned intermediates.** The decision of 2026-11-28/29 says intermediates come
+  "in `KeyInfo` or as a per-buyer pin". This spec reads that narrowly: a pin trusts the
+  leaf whose fingerprint it is (R70a.1 (a)), and a path to a root is built only from
+  `KeyInfo` (R70a.3). Alternative: a pin that matches a CA certificate in `KeyInfo`
+  makes that CA an anchor for that buyer only, still subject to the `serialNumber` match
+  and the time and key-usage rules. Default: the narrow reading.
+- **Q25. Signing time before the e-CF.** R70a.4 limits signing times in the future, but
+  not in the past: an ACECF or ARECF may state a time before the e-CF itself was signed
+  (`FechaHoraFirma`). Default: no extra check; the certificate must still be valid at
+  receipt. Should such a response go to review?
 
 ## Appendix A. DGII e-CF format reference (v1.0)
 

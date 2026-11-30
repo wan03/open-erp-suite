@@ -1,8 +1,10 @@
 ---
 module: l10n_do_dgii_formats
 status: ready
-spec_session: 0a084dbc-9b1e-459d-b13d-99e80c705c6f
-date: 2026-11-24
+spec_session:
+  "0a084dbc-9b1e-459d-b13d-99e80c705c6f (R1–R95, 2026-11-24);
+  52265172-ee57-4a3c-9418-848d608faa5c (section O, R96–R101, issue #25, 2026-11-30)"
+date: 2026-11-30
 ---
 
 # DGII data-sending formats 606, 607, 608 and 609 from accounting data
@@ -22,12 +24,13 @@ and payments in Odoo Community 19.0, shows every row and every problem on screen
 export, and keeps what was sent. Users are the company's accountants; the accounting
 manager marks a period as sent.
 
-Requirements are numbered R1…R95. "(our design)" marks behaviour that no allowed source
-prescribes and that we chose. Spanish names in `code` style are DGII's names for fields
-and codes and are kept because the implementation must match them. Appendix A is the
-field-by-field format reference; the implementation session cannot read DGII's
-documents, so Appendix A is the reference for everything the requirements do not
-restate.
+Requirements are numbered R1…R101. "(our design)" marks behaviour that no allowed source
+prescribes and that we chose. "(from DGII's pre-validator)" marks behaviour measured by
+the maintainer with DGII's pre-validation program (section O). Spanish names in `code`
+style are DGII's names for fields and codes and are kept because the implementation must
+match them. Appendix A is the field-by-field format reference; the implementation
+session cannot read DGII's documents, so Appendix A is the reference for everything the
+requirements do not restate.
 
 ### Terms used in this spec
 
@@ -228,8 +231,10 @@ restate.
   field 17, codes `01`–`09`, Appendix B.6). A 606 row whose field 18 is written takes
   the type of its ISR withholding tax; if that row's document has ISR withholding taxes
   of two different types, or one without a type, the row has an error. Rows that do not
-  write field 18 (for example type-17 rows, R40) are not checked. Presets are in
-  Appendix C (our design: only where the template's name states the concept).
+  write field 18 (for example type-17 rows, R40) are not checked, and field 17 stays
+  empty on them, except for the `E45` rows of R101. Presets are in Appendix C (our
+  design: only where the template's name states the concept). The ISR amount of a row is
+  also checked against its type's limit (section O, R96–R101).
 - **R32.** Perception fields (606 fields 16 and 19, 607 fields 11 and 13) are always
   written empty: DGII states they stay disabled until a perception regime exists.
 - **R33.** _Document total check:_ for each reported document, invoiced amount + ITBIS +
@@ -403,12 +408,14 @@ restate.
 - **R60.** Errors stop the file from being built; warnings do not.
 - **R61.** _Classification errors:_ no expense type (606); no income type (607); no ISR
   withholding type when ISR is withheld, or two types (R31); no service type or detail,
-  or a detail that does not belong to the type (609, R87).
+  or a detail that does not belong to the type (609, R87); services from an individual
+  paid without ISR (606, R100); the conditions of ISR type 09 (606, R99).
 - **R62.** _Amount errors:_ negative value in any amount field; value longer than 12
   characters (R34); document total mismatch (R33); ITBIS carried to cost or subject to
   proportionality greater than ITBIS invoiced (606; our design); 607 invoiced amount
   smaller than ITBIS invoiced (DGII's 607 tool); 607 payment columns not adding up to G
-  (R43); unclassified tax (R29).
+  (R43); unclassified tax (R29); ISR withheld above its type's limit, or ISR without a
+  base (606, R96–R98).
 - **R63.** _Date errors:_ a document date after the last day of the period; a
   withholding without its date (R39); a date not a real calendar date.
 - **R64.** _Note warnings (606):_ a credit or debit note whose modified NCF is not
@@ -537,6 +544,106 @@ restate.
   and `es_DO` if Community ships it) translation file; DGII's Spanish field names are
   shown as-is in the check view columns (R47).
 
+### O. ISR withholding checks on 606 rows (issue #25)
+
+The requirements in this section come from the maintainer's runs of DGII's
+pre-validation program ("Herramienta de Pre-Validación de Envío de Datos" v5, run
+headless with `tools/dgii-prevalidator`), one row per file, on 2026-11-28/29. They are
+marked "(from DGII's pre-validator)". DGII describes the same checks, without figures,
+in its list of 606 alerts (help answer CA3901): one alert for ISR above the value
+expected for the withholding type, and one for ISR missing on services paid to a cédula.
+The rates that changed for periods from `202607` are those of Ley 30-26, Art. 17, which
+amended Art. 309 of the Código Tributario; DGII's Aviso 10-26 gives 1 July 2026 as the
+date the new rates apply (sources §8). The implementation of issue #19 (PR #21) cites
+"issue #19, item 1" for what is now R100 and "issue #19, item 2" for what is now
+R96–R98; those citations should become these R-numbers. R96–R101 also replace the
+warnings that PR #21 gives for ISR types 05 and 09.
+
+- **R96.** _ISR limit by type and period_ (from DGII's pre-validator). On every 606 row
+  that writes field 18 (`Monto Retención Renta`), first-report rows and withholding rows
+  alike, the ISR withheld must not be more than the row's **ISR limit**: the rate of the
+  table below, chosen by the row's ISR withholding type (field 17) and by the **period
+  of the report** (not the document date or the payment date), applied to the base field
+  of the row as written, rounded as R97 says.
+
+  | ISR type   | Periods up to `202606` | Periods from `202607` | Base                                   |
+  | ---------- | ---------------------- | --------------------- | -------------------------------------- |
+  | 01, 02, 03 | 10 %                   | 15 %                  | field 8 `Monto Facturado en Servicios` |
+  | 04         | 2 %                    | 3 % (see below)       | field 8                                |
+  | 05         | 1 %                    | 1 %                   | field 8                                |
+  | 06         | 10 %                   | 10 %                  | field 8                                |
+  | 07         | 5 %                    | 5 %                   | field 10 `Total Monto Facturado`       |
+  | 08         | 5 %                    | 5 %                   | field 8                                |
+  | 09         | 1 %                    | 1 %                   | field 9 `Monto Facturado en Bienes`    |
+
+  A row whose ISR withheld is above its limit has a **blocking error** (R60) on field 18
+  that names the ISR type, the rate, the base field and its value, the limit and the
+  period. For type 04 from `202607`, DGII's tool accepted 3 % and rejected 4 %; the edge
+  between was not measured. The spec uses 3 % (our design: it is the rate DGII states,
+  15 % applied to a presumed income of 20 % of the amount, help answers of July 2026,
+  sources §8; see Q16). Periods after `202611` could not be measured (the tool hangs on
+  future periods); they use the "from `202607`" column (our design; Q17). So a bill
+  dated in June 2026 and paid with 15 % ISR in July 2026 passes in its July withholding
+  row (R38), and the same 15 % in a June report is an error.
+
+- **R97.** _Rounding of the limit_ (from DGII's pre-validator). The limit is computed in
+  IEEE 754 double precision (Python `float`), the way DGII's tool computes it, and
+  rounded half-even at two decimals in this exact order:
+  1. `b` = the base field's text read as a float (`float("12345.65")`);
+  2. `r` = the rate as a float fraction (`0.10`, `0.15`, `0.03`, `0.02`, `0.01`, `0.05`;
+     the same float as `percent / 100.0`);
+  3. `p` = `b * r`;
+  4. limit = `round(p * 100.0) / 100.0`, where `round` is Python's built-in on a float
+     (ties to even on the binary value).
+
+  Field 18 is compared with the limit in cents: equal to the limit passes, one cent more
+  fails. Neither decimal half-even rounding of the exact product nor Python's
+  `round(p, 2)` gives DGII's results; step 4 does. Measured: base 12,345.65 at 10 % →
+  limit 1,234.56 (1,234.57 is rejected). The maintainer also measured products ending in
+  .545 → .54, .585 → .58, .575 → .58, and 1,851.765 → 1,851.76, 1,851.795 → 1,851.79.
+  The issue does not give the bases of these five. The recipe reproduces all of them if
+  the bases were 12,345.45, 12,345.85 and 12,345.75 at 10 %, and 12,345.10 and 12,345.30
+  at 15 % (Q21). Decimal half-even would give 1,851.80 for the last one.
+
+- **R98.** _ISR without a base_ (from DGII's pre-validator). Under ISR types 01–06 and
+  08, a row that writes field 18 but whose field 8 is zero (a goods-only purchase) is
+  rejected by DGII's tool. Under type 09 the same applies when field 9 is zero. R96
+  already gives such a row the limit 0.00. The error message says instead that ISR of
+  this type may only be withheld on services (or, for 09, on goods), so the user knows
+  to fix the classification and not the amount (our design for the wording). Type 07 has
+  no such rule, because its base is the total.
+- **R99.** _Conditions of ISR type 09_ (from DGII's pre-validator). A row whose field 17
+  is `09` must also have expense type `02` (field 3), an NCF of type 11 in series `B`
+  (`B11…`) or of type 41 in series `E` (`E41…`), and identification type `2` (field 2).
+  Each condition that fails is a blocking error naming it. Legacy 19-character NCF with
+  type 11 were not measured and are refused (our design; Q22). The 1 % limit of R96
+  applies as well.
+- **R100.** _Services from an individual need ISR_ (from DGII's pre-validator; DGII help
+  answer CA3901). A 606 row with identification type `2` (field 2), a non-zero field 8
+  (services) and a filled field 7 (`Fecha Pago`) must carry an ISR withholding type in
+  field 17 (and so an amount in field 18, R31). Otherwise it has a blocking error on
+  field 17 saying that DGII requires ISR on services paid to an individual. It does not
+  matter whether ITBIS is withheld (field 12), or whether there is any ITBIS at all:
+  both cases were rejected in the measurements. Not covered:
+  - rows whose field 8 is zero. A goods-only row from an individual, with ITBIS withheld
+    and no ISR, was accepted;
+  - rows without field 7: unpaid first reports and vendor credit notes (R38). DGII's
+    alert list gives the payment date as one of the conditions. The measurements do not
+    say whether the tool checks unpaid rows (our design; Q18);
+  - rows of NCF type 13 or 17 (and 43, 47), which carry the company's own number (R12).
+    When the company itself has a cédula, these rows get a **warning** and not an error,
+    because the company does not withhold from itself (and R40 leaves ISR out of type-17
+    rows) (our design; Q19);
+  - rows covered by R101.
+- **R101.** _Government e-CF from `202607`_ (from DGII's help answer CA3901; not
+  measured). DGII states that from period `202607` the ISR amount may be empty or zero
+  on a row whose NCF is a governmental e-CF (`E45…`), when field 7 is filled and field
+  17 holds `07` (withholding by suppliers of the State). So for reports of period
+  `202607` or later, a row with an `E45` NCF, a filled field 7, a non-zero field 8 and
+  no ISR withheld is written with field 17 `07` and field 18 empty, and R100 does not
+  apply to it (our design: the module fills field 17 so that the row meets DGII's
+  condition; Q20). In earlier periods, R100 applies to such rows as written.
+
 ## Data
 
 All names are ours. New fields on existing models are prefixed `l10n_do_dgii_`.
@@ -573,7 +680,9 @@ All names are ours. New fields on existing models are prefixed `l10n_do_dgii_`.
 - `res.company` (+ settings): consumer threshold (R89).
 
 **Code lists** (Appendix B) are selection fields, not models: they are fixed by DGII
-norms and change only with a new norm (our design).
+norms and change only with a new norm (our design). The ISR limits of R96 are a constant
+table in the code, keyed by ISR type and by the first period each rate applies from
+(`201805`, `202607`), so that a later change adds a row (our design).
 
 **Dependencies (all LGPL-3, Odoo Community 19.0 or this repository):** `l10n_do_ecf`
 (this repository; brings `l10n_do`, `l10n_latam_invoice_document`, `base_vat`,
@@ -604,8 +713,9 @@ fictional numbers:
   with expense type `09`), "Cloud licence" (service, expense type `02`).
 
 Unless stated, accounting date = invoice date. "606 for 202603" means: create the period
-report, Generate, read the rows and the file. Tests 1–20 are `TransactionCase`; test 21
-is an `HttpCase` tour.
+report, Generate, read the rows and the file. Tests 1–20 and 22–30 are
+`TransactionCase`; test 21 is an `HttpCase` tour. Tests 2, 3 and 9 use periods from
+`202607` because they withhold 15 % ISR, which R96 allows only from then.
 
 1. **(R4, R8, R11, R22–R23, R26–R28, R34–R35, R42, R71–R75) Basic 606 row.** Bill from
    Suplidor Uno, fiscal number `B0100000123`, 2026-03-10: Consulting 10,000.00 with
@@ -614,19 +724,20 @@ is an `HttpCase` tour.
    `606|131000001|202603|1` CR LF
    `131000002|1|02|B0100000123||20260310||10000.00|5000.00|15000.00|2700.00||||2700.00||||||||04`
    with no trailing CR LF. (Expense type `02` wins: 10,000 > 5,000.)
-2. **(R37.1, R38, R39) Bill paid in a later month with withholdings.** Bill from Pedro
-   Abogado, `B0100000050`, 2026-03-20: Consulting 20,000.00 with `tax_18_purch_serv`,
-   `ret_100_tax_person`, `ret_15_income_person` (total 17,000.00 after −3,600.00 ITBIS
-   and −3,000.00 ISR withheld). Payment 17,000.00 from Bank dated 2026-04-05,
-   reconciled. 606 for 202603 → row
-   `00100000004|2|02|B0100000050||20260320||20000.00||20000.00|3600.00||||3600.00||||||||04`.
-   606 for 202604 → one withholding row
-   `00100000004|2|02|B0100000050||20260320|20260405|20000.00||20000.00|3600.00|3600.00|||3600.00||02|3000.00|||||02`.
-   606 for 202605 → no row for this bill.
-3. **(R38, R42) Paid in the same month.** As test 2 but `B0100000051`, dated 2026-03-10,
-   paid 17,000.00 from Cash on 2026-03-25. 606 for 202603 →
-   `00100000004|2|02|B0100000051||20260310|20260325|20000.00||20000.00|3600.00|3600.00|||3600.00||02|3000.00|||||01`;
-   606 for 202604 → no row for it.
+2. **(R37.1, R38, R39, R96, R100) Bill paid in a later month with withholdings.** Bill
+   from Pedro Abogado, `B0100000050`, 2026-07-20: Consulting 20,000.00 with
+   `tax_18_purch_serv`, `ret_100_tax_person`, `ret_15_income_person` (total 17,000.00
+   after −3,600.00 ITBIS and −3,000.00 ISR withheld). Payment 17,000.00 from Bank dated
+   2026-08-05, reconciled. 606 for 202607 → row
+   `00100000004|2|02|B0100000050||20260720||20000.00||20000.00|3600.00||||3600.00||||||||04`,
+   no finding (unpaid, so R100 does not apply). 606 for 202608 → one withholding row
+   `00100000004|2|02|B0100000050||20260720|20260805|20000.00||20000.00|3600.00|3600.00|||3600.00||02|3000.00|||||02`,
+   no finding (3,000.00 is exactly the limit: 15 % of 20,000.00). 606 for 202609 → no
+   row for this bill.
+3. **(R38, R42, R96) Paid in the same month.** As test 2 but `B0100000051`, dated
+   2026-07-10, paid 17,000.00 from Cash on 2026-07-25. 606 for 202607 →
+   `00100000004|2|02|B0100000051||20260710|20260725|20000.00||20000.00|3600.00|3600.00|||3600.00||02|3000.00|||||01`,
+   no finding; 606 for 202608 → no row for it.
 4. **(R18, R19, R42, R64) Supplier credit note.** Bill `B0100000200` from Suplidor Uno,
    2026-03-02, Paper 10,000.00 + 18 % (11,800.00). Credit note created from it with
    Community's reversal, dated 2026-03-25, Paper 1,000.00 + 18 % → its modified fiscal
@@ -660,16 +771,16 @@ is an `HttpCase` tour.
    A bill from Pedro Abogado with `B0100000123` → allowed, and both rows are valid
    in 606. Writing a duplicate directly in the database (bypassing the constraint) and
    generating → error "NCF repeated" on both rows.
-9. **(R37.2) Withholding at payment time.** With Community
+9. **(R37.2, R96) Withholding at payment time.** With Community
    `l10n_account_withholding_tax` installed and `ret_15_income_person` marked as
-   withholding on payment: bill `B0100000060` from Pedro Abogado, 2026-03-15, Consulting
-   10,000.00 + 18 %; payment dated 2026-04-02 from Bank with a 1,500.00 ISR withholding
-   line. 606 for 202604 → withholding row with field 7 `20260402`, field 17 `02`, field
-   18 `1500.00`. Variant: bills `B0100000062` (10,000.00 + 18 %, 11,800.00) and
-   `B0100000063` (5,000.00 + 18 %, 5,900.00), both dated 2026-03-16, paid together by
-   one payment entry dated 2026-04-03 that withholds 2,250.00 ISR (15 % of 15,000.00)
-   and reconciles 11,800.00 and 5,900.00 → 606 for 202604 has withholding rows with
-   field 18 `1500.00` and `750.00` respectively.
+   withholding on payment: bill `B0100000060` from Pedro Abogado, 2026-07-15, Consulting
+   10,000.00 + 18 %; payment dated 2026-08-02 from Bank with a 1,500.00 ISR withholding
+   line. 606 for 202608 → withholding row with field 7 `20260802`, field 17 `02`, field
+   18 `1500.00`, no finding. Variant: bills `B0100000062` (10,000.00 + 18 %, 11,800.00)
+   and `B0100000063` (5,000.00 + 18 %, 5,900.00), both dated 2026-07-16, paid together
+   by one payment entry dated 2026-08-03 that withholds 2,250.00 ISR (15 % of 15,000.00)
+   and reconciles 11,800.00 and 5,900.00 → 606 for 202608 has withholding rows with
+   field 18 `1500.00` and `750.00` respectively, both within their limits.
 10. **(R29, R33, R62) Mismatched totals and unclassified tax.** Create tax "Test fee 3
     %" (purchase, no DGII category, no `l10n_do_ecf` attributes) and use it on a bill →
     row error "tax Test fee 3 % has no DGII category" and "amounts by kind do not add up
@@ -746,6 +857,91 @@ is an `HttpCase` tour.
     then with test 6's bill present, regenerate, see the error row, follow its link to
     the bill.
 
+Tests 22–30 cover section O. Besides the common setup, they create these purchase taxes
+(amount type percent, category `isr_withholding`, fictional): "ISR 10 % fees" (−10 %,
+ISR type `02`), "ISR 5 % State" (−5 %, type `07`), "ISR 6 % State" (−6 %, type `07`),
+"ISR 1 % cattle" (−1 %, type `09`). "No finding" means the row has neither an error nor
+a warning. Each test checks the error's field and that no file is attached when an error
+is expected.
+
+22. **(R96) 15 % before `202607` is blocked; the report's period decides.** (a) Bill
+    from Pedro Abogado, `B0100000070`, 2026-06-10: Consulting 20,000.00 with
+    `tax_18_purch_serv`, `ret_100_tax_person`, `ret_15_income_person` (17,000.00), paid
+    17,000.00 from Bank on 2026-06-20. 606 for 202606 → error on field 18: ISR 3,000.00
+    above the limit 2,000.00 (type 02, 10 % of field 8 20,000.00, period 202606); no
+    file. (b) The same bill with "ISR 10 % fees" instead of `ret_15_income_person`
+    (18,000.00, paid 18,000.00) → no finding, row
+    `00100000004|2|02|B0100000070||20260610|20260620|20000.00||20000.00|3600.00|3600.00|||3600.00||02|2000.00|||||02`.
+    (c) Bill `B0100000076` as in (a) but dated 2026-06-25 and paid 17,000.00 from Bank
+    on 2026-07-03. 606 for 202606 → row
+    `00100000004|2|02|B0100000076||20260625||20000.00||20000.00|3600.00||||3600.00||||||||04`,
+    no finding. 606 for 202607 → withholding row
+    `00100000004|2|02|B0100000076||20260625|20260703|20000.00||20000.00|3600.00|3600.00|||3600.00||02|3000.00|||||02`,
+    no finding (a June document in a July report takes July's limit).
+23. **(R27, R96) Mixed goods and services: the limit is on services only.** (a) Bill
+    from Pedro Abogado, `B0100000071`, 2026-07-08: Consulting 10,000.00 and Paper
+    5,000.00, no ITBIS, `ret_15_income_person` on both lines (2,250.00), paid 12,750.00
+    from Cash on 2026-07-20. 606 for 202607 → error on field 18: 2,250.00 above the
+    limit 1,500.00 (15 % of field 8 10,000.00). (b) `ret_15_income_person` on the
+    Consulting line only (1,500.00), paid 13,500.00 → no finding, row
+    `00100000004|2|02|B0100000071||20260708|20260720|10000.00|5000.00|15000.00|0.00||||0.00||02|1500.00|||||01`.
+24. **(R98) ISR on a goods-only row.** Bill from Pedro Abogado, `B0100000072`,
+    2026-07-09: Paper 5,000.00 with `ret_15_income_person` (750.00), paid 4,250.00 from
+    Cash the same day. 606 for 202607 → error on field 18 saying that ISR type 02 may
+    only be withheld on services; no file.
+25. **(R100) Services from an individual without ISR.** (a) Bill from Pedro Abogado,
+    `B0100000073`, 2026-07-10: Consulting 1,000.00, no taxes, paid 1,000.00 from Cash on
+    2026-07-15. 606 for 202607 → error on field 17 (ISR required on services paid to an
+    individual); no file. (b) The same bill left unpaid → row
+    `00100000004|2|02|B0100000073||20260710||1000.00||1000.00|0.00||||0.00||||||||04`,
+    no finding. (c) Bill `B0100000077`, 2026-07-10: Consulting 1,000.00 with
+    `tax_18_purch_serv` and `ret_100_tax_person` (ITBIS 180.00 withheld), paid 1,000.00
+    from Cash on 2026-07-15 → the same error as (a). (d) Bill `B0100000074`, 2026-07-10:
+    Paper 1,000.00 with `tax_18_purch` and `ret_100_tax_person`, paid 1,000.00 from Cash
+    on 2026-07-15 → no finding, row
+    `00100000004|2|09|B0100000074||20260710|20260715||1000.00|1000.00|180.00|180.00|||180.00||||||||01`.
+26. **(R97) Half-even boundary.** (a) The limit function alone, per R97: base 12,345.65
+    at 10 % → 1,234.56; 12,345.45 at 10 % → 1,234.54; 12,345.85 at 10 % → 1,234.58;
+    12,345.75 at 10 % → 1,234.58; 12,345.10 at 15 % → 1,851.76; 12,345.30 at 15 % →
+    1,851.79. (b) Bill from Pedro Abogado, `B0100000075`, 2026-05-12: Consulting
+    12,345.65 with "ISR 10 % fees". Odoo rounds the tax line half-up to 1,234.57, so the
+    total is 11,111.08; paid 11,111.08 from Cash on 2026-05-20. 606 for 202605 → error
+    on field 18: 1,234.57 above the limit 1,234.56. (c) The same bill with its ISR tax
+    line set to 1,234.56 in draft (the total becomes 11,111.09, paid in full) → no
+    finding on field 18.
+27. **(R96, R98) Type 07 is limited on the total.** (a) Bill from Suplidor Uno,
+    `B0100000080`, 2026-07-14: Consulting 6,000.00 and Paper 4,000.00, no ITBIS tax,
+    "ISR 5 % State" on both lines (500.00), paid 9,500.00 from Bank on 2026-07-20. 606
+    for 202607 → no finding, row
+    `131000002|1|02|B0100000080||20260714|20260720|6000.00|4000.00|10000.00|0.00||||0.00||07|500.00|||||02`
+    (500.00 would be over a limit on field 8, 300.00). (b) "ISR 6 % State" instead
+    (600.00) → error on field 18: 600.00 above the limit 500.00 (5 % of field 10). (c)
+    Bill `B0100000081`, same date: Paper 10,000.00 only, with "ISR 5 % State", paid → no
+    finding (R98 does not apply to type 07).
+28. **(R96, R99) Type 09.** (a) Bill from Pedro Abogado with fiscal number
+    `B1100000090`, 2026-07-16: Paper 50,000.00 with "ISR 1 % cattle" (500.00), expense
+    type set to `02` by hand, paid 49,500.00 from Cash the same day. 606 for 202607 → no
+    finding, row
+    `00100000004|2|02|B1100000090||20260716|20260716||50000.00|50000.00|0.00||||0.00||09|500.00|||||01`.
+    Each of these changes, made alone, gives one error: (b) expense type `09` → error on
+    field 3; (c) fiscal number `B0100000091` → error on field 4 (type 09 needs `B11` or
+    `E41`); (d) supplier Suplidor Uno, fiscal number `B1100000092` → error on field 2
+    (identification type 2 required), besides R12's warning; (e) ISR line 600.00 → error
+    on field 18, limit 500.00 (1 % of field 9); (f) a Consulting line instead of Paper
+    (field 9 zero) → error on field 18 (R98: type 09 only on goods).
+29. **(R100, R101) Government e-CF.** (a) Bill from Pedro Abogado with fiscal number
+    `E450000000001`, 2026-07-10: Consulting 1,000.00, no taxes, paid 1,000.00 from Cash
+    on 2026-07-15. 606 for 202607 → no finding, row
+    `00100000004|2|02|E450000000001||20260710|20260715|1000.00||1000.00|0.00||||0.00||07||||||01`.
+    (b) The same with fiscal number `E450000000002`, dated 2026-06-10 and paid on
+    2026-06-15 → 606 for 202606: error on field 17 (R100), field 17 left empty.
+30. **(R96) The limit table.** The limit function, given a row with field 8 10,000.00,
+    field 9 20,000.00 and field 10 30,000.00, returns these limits for periods `202606`
+    / `202607`: types 01, 02, 03 → 1,000.00 / 1,500.00; 04 → 200.00 / 300.00; 05 →
+    100.00 / 100.00; 06 → 1,000.00 / 1,000.00; 07 → 1,500.00 / 1,500.00; 08 → 500.00 /
+    500.00; 09 → 200.00 / 200.00. Periods `201805` and `202601` give the first column;
+    `202612` and `202701` give the second (R96, Q17).
+
 ## Integrations
 
 - DGII "Formatos de Envío de Datos" and their Excel tools, Norma General 07-2018
@@ -756,9 +952,9 @@ is an `HttpCase` tour.
   `specs/_sources/l10n_do_dgii_formats.md`.
 - DGII's Oficina Virtual: manual upload only (R78). No web service exists for these
   formats in the documents read.
-- DGII's pre-validation program ("Herramienta de Pre-validación de Envío de Datos") runs
-  on Windows with .NET; it cannot run in CI. It is the best available oracle for the
-  files (Q10).
+- DGII's pre-validation program ("Herramienta de Pre-validación de Envío de Datos") is a
+  Windows .NET program. `tools/dgii-prevalidator` runs it headless under Mono. It is the
+  best available oracle for the files, and section O comes from it (Q10).
 
 ## Out of scope
 
@@ -820,15 +1016,19 @@ Each states the default this spec takes until the maintainer decides.
   accepts larger files or several files per period. Default: R56 refuses more rows (609:
   10,000).
 - **Q10. Oracle for the files.** DGII's pre-validation program is the closest thing to a
-  conformance test, but it is a Windows .NET installer. Default: tests compare against
-  the exact rows in the acceptance tests, built from DGII's macro logic. Request:
-  someone with Windows runs the files of AT-1, 2, 11, 13, 16 and 17 through DGII's
-  pre-validator and records the result in the implementation PR.
+  conformance test. It is a Windows .NET program, and the maintainer now runs it
+  headless under Mono with `tools/dgii-prevalidator`; section O comes from those runs.
+  Default: tests compare against the exact rows in the acceptance tests, built from
+  DGII's macro logic. Request: the files of AT-1, 2, 11, 13, 16, 17 and 22–29 are run
+  through `tools/dgii-prevalidator`, with the results recorded in the implementation PR.
 - **Q11. ISR withholding-type presets.** Only `ret_15_income_rent` → `01` and
   `ret_15_income_person` → `02` are preset; the others (`ret_10_income_dividend`,
   `ret_3_income_person`, `ret_2_income_transfer`, `ret_3_income_article_70`) need a
   Dominican tax adviser's mapping to DGII's codes `03`–`09`. Default: empty, so a row
-  using them errors until the user sets the type.
+  using them errors until the user sets the type. DGII's answers of July 2026 (sources
+  §8) say that ISR withheld on technical services by individuals rose from 2 % to 3 %.
+  That matches type 04's limits (R96) and suggests `ret_3_income_person` → `04` from
+  `202607`, but this spec does not preset it without an adviser.
 - **Q12. Gift certificates in 607.** Norma General 03-08 treatment is out of scope for
   e-CF too (`l10n_do_ecf` Q22). Default: the column stays empty.
 - **Q13. Field names from `l10n_do_ecf`.** This spec relies on that module's e-NCF
@@ -842,6 +1042,29 @@ Each states the default this spec takes until the maintainer decides.
   Derechos Reservados DGII" / "Herramienta de Distribución Gratuita". This spec takes
   only facts (field order, codes, patterns) from them, and nothing from them is shipped.
   Confirm this is acceptable.
+- **Q16. Type 04 from `202607`.** DGII's tool accepted 3 % and rejected 4 %. Default
+  (R96): 3 %, the rate DGII states. Request: measure 3.01 % and 3.5 % to find the edge.
+- **Q17. Periods after `202611`.** DGII's tool hangs on future periods, so no period
+  after `202611` was measured. Default (R96): the "from `202607`" rates for every later
+  period. Request: measure again when those periods can be run (for example `202612` in
+  January 2027).
+- **Q18. Does R100 apply to unpaid rows?** DGII's alert list (CA3901) names the payment
+  date as a condition, and the measurements do not say whether field 7 was filled.
+  Default (R100): only rows with field 7. Request: run a row from an individual with
+  services, no ISR and an empty field 7. If DGII's tool rejects it, every unpaid bill
+  from an individual fails at DGII, and R38 (withholdings reported only once paid) needs
+  a decision.
+- **Q19. Own-number rows (NCF types 13/17, 43/47) of a company with a cédula.** Default
+  (R100): a warning instead of an error. Request: measure a type-13 row with
+  identification type 2 and services.
+- **Q20. Government e-CF (`E45`) from `202607`.** Taken from DGII's text (CA3901), not
+  measured. Default (R101): field 17 `07`, field 18 empty. Request: measure it.
+- **Q21. The bases of the rounding examples.** The issue gives the base only for
+  12,345.65 at 10 %. R97 assumes the others (12,345.45, 12,345.85, 12,345.75 at 10 %;
+  12,345.10, 12,345.30 at 15 %); the recipe reproduces all six results with them. Please
+  confirm the bases, or give the real ones.
+- **Q22. Type 09 with a legacy NCF.** Only `B11` and `E41` were measured. Default (R99):
+  a 19-character NCF of type 11 is refused for type 09.
 
 ## Appendix A. Field reference
 
@@ -871,8 +1094,8 @@ Header: `606|<RNC>|<AAAAMM>|<rows>`.
 | 14  | ITBIS llevado al Costo                     | N 12         | R30                                         | yes           |
 | 15  | ITBIS por Adelantar                        | N 12         | 11 − 14; always written                     | no            |
 | 16  | ITBIS percibido en compras                 | N 12         | always empty (R32)                          | yes           |
-| 17  | Tipo de Retención en ISR                   | N 2          | `01`–`09` when 18 is non-empty (R31)        | yes           |
-| 18  | Monto Retención Renta                      | N 12         | category `isr_withholding`, R37–R38         | yes           |
+| 17  | Tipo de Retención en ISR                   | N 2          | `01`–`09` when 18 is non-empty (R31); R101  | yes           |
+| 18  | Monto Retención Renta                      | N 12         | category `isr_withholding`, R37–R38, R96    | yes           |
 | 19  | ISR Percibido en compras                   | N 12         | always empty (R32)                          | yes           |
 | 20  | Impuesto Selectivo al Consumo              | N 12         | category `isc`                              | yes           |
 | 21  | Otros Impuestos/Tasas                      | N 12         | category `other`                            | yes           |
@@ -1067,6 +1290,14 @@ lines.
 | `ret_15_income_rent`                                                                                                                                                                              | `isr_withholding`   | ISR type `01`             |
 | `ret_15_income_person`                                                                                                                                                                            | `isr_withholding`   | ISR type `02`             |
 | `ret_10_income_dividend`, `ret_3_income_person`, `ret_2_income_transfer`, `ret_3_income_article_70`, `ret_27_income_remittance`, `ret_15_income_foreign_royalties_technology`, `ret_5_income_gov` | `isr_withholding`   | no ISR type (Q11)         |
+
+The two 15 % presets stay as they are: `ret_15_income_rent` → `01` and
+`ret_15_income_person` → `02`. 15 % is the rate for those types in reports of period
+`202607` or later (R96; Ley 30-26, Art. 17). On a report of period `202606` or earlier,
+a row that withholds 15 % with either of them is above the 10 % limit and has an error
+(R96, AT-22). Community ships no 10 % tax for those concepts. A user who still has to
+file or correct such periods creates one and gives it the ISR type (our design; nothing
+is shipped for it).
 
 ## Appendix D. 609 country codes
 

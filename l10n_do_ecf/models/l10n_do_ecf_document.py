@@ -2,7 +2,7 @@ import base64
 import json
 import logging
 import time
-from datetime import timedelta
+from datetime import datetime, timedelta, timezone
 
 from markupsafe import Markup
 
@@ -15,6 +15,7 @@ from ..const import (
     APPROVAL_STATES,
     DELIVERED_TYPES,
     DELIVERY_STATES,
+    DO_TZ,
     ECF_STATES,
     ENVIRONMENTS,
     FINAL_STATES,
@@ -22,7 +23,7 @@ from ..const import (
     STATUS_BACKOFF_MINUTES,
     STATUS_STOP_HOURS,
 )
-from ..tools import xmldsig, xmltools
+from ..tools import pki, xmldsig, xmltools
 from .l10n_do_ecf_client import DgiiError, extract_message, parse_messages
 
 _logger = logging.getLogger(__name__)
@@ -845,7 +846,11 @@ class L10nDoEcfDocument(models.Model):
                 }
             )
             return
-        if not self._signer_is_trusted(certificate):
+        if not self._signer_is_trusted(
+            certificate,
+            xmldsig.chain_certificates(root, certificate),
+            self._response_signed_at(values.get("FechaHoraAcuseRecibo")),
+        ):
             # R70a: a valid signature by a key not trusted for the buyer.
             self.sudo().write(
                 {"delivery_state": "received_unverified", "delivery_reason": False}
@@ -964,18 +969,46 @@ class L10nDoEcfDocument(models.Model):
     # Who signed a buyer response (R70a)
     # ------------------------------------------------------------------
 
-    def _signer_is_trusted(self, certificate):
-        """R70a: the certificate's subject serialNumber is the e-CF's
-        RNCComprador, or its SHA-256 fingerprint is on the buyer's list."""
+    def _signer_is_trusted(self, certificate, intermediates=(), signed_at=None):
+        """R70a: the certificate's SHA-256 fingerprint is on the buyer's list, or
+        its subject serialNumber is the e-CF's RNCComprador and it chains, valid at
+        the signing time, to a root on the database's list of trusted
+        certification authorities.
+
+        :param intermediates: the other certificates of the response's KeyInfo.
+        :param signed_at: the response's signing time, naive UTC (or None).
+        """
         self.ensure_one()
-        serial = xmldsig.certificate_serial(certificate)
-        if serial and self.buyer_rnc and serial == self.buyer_rnc:
-            return True
         fingerprint = xmldsig.certificate_fingerprint(certificate)
         partner = self.move_id.commercial_partner_id.sudo()
-        return fingerprint in partner.l10n_do_ecf_trusted_certificate_ids.mapped(
+        if fingerprint in partner.l10n_do_ecf_trusted_certificate_ids.mapped(
             "fingerprint"
-        )
+        ):
+            return True
+        serial = xmldsig.certificate_serial(certificate)
+        if not (serial and self.buyer_rnc and serial == self.buyer_rnc):
+            return False
+        roots = self.env["l10n_do_ecf.trusted.root"]._l10n_do_ecf_certificates()
+        error = pki.chain_error(certificate, list(intermediates), roots, signed_at)
+        if error:
+            _logger.info(
+                "e-CF %s: the response's signer has the buyer's serialNumber but no "
+                "trusted certification path (%s)",
+                self.encf,
+                error,
+            )
+            return False
+        return True
+
+    @api.model
+    def _response_signed_at(self, text):
+        """R70a: a response's dd-MM-yyyy HH:mm:ss Dominican time as naive UTC, or
+        None when it is missing or malformed."""
+        try:
+            local = datetime.strptime((text or "").strip(), "%d-%m-%Y %H:%M:%S")
+        except ValueError:
+            return None
+        return local.replace(tzinfo=DO_TZ).astimezone(timezone.utc).replace(tzinfo=None)
 
     def _create_review(self, kind, data, values, certificate):
         """R70a: keep a validly signed response of an untrusted signer for review,
@@ -1031,7 +1064,11 @@ class L10nDoEcfDocument(models.Model):
     def _receive_acecf(self, data, values, certificate):
         """R69, R70a: apply a checked ACECF, or keep it for review."""
         self.ensure_one()
-        if self._signer_is_trusted(certificate):
+        if self._signer_is_trusted(
+            certificate,
+            xmldsig.chain_certificates(xmltools.parse(data), certificate),
+            self._response_signed_at(values.get("FechaHoraAprobacionComercial")),
+        ):
             self._apply_acecf(data, values)
             return True
         self._create_review("acecf", data, values, certificate)
