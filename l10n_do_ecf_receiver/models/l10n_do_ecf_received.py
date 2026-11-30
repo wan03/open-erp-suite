@@ -6,7 +6,7 @@ import logging
 from datetime import datetime, timedelta, timezone
 
 from odoo import api, fields, models
-from odoo.exceptions import UserError
+from odoo.exceptions import AccessError, UserError, ValidationError
 from odoo.tools import SQL
 
 from odoo.addons.l10n_do_ecf.const import ENVIRONMENTS
@@ -19,6 +19,7 @@ from ..const import (
     DGII_ACCEPTED,
     DGII_APPROVAL_STATES,
     DGII_STATES,
+    MISMATCH_REASON_MAX,
     NOT_RECEIVED_CODES,
     REASON_CODES,
     RECEIPT_STATES,
@@ -114,6 +115,7 @@ class L10nDoEcfReceived(models.Model):
     signer_serial = fields.Char(string="Signer certificate serial", readonly=True)
     signer_valid_from = fields.Datetime(readonly=True)
     signer_valid_to = fields.Datetime(readonly=True)
+    signer_fingerprint = fields.Char(string="Signer certificate SHA-256", readonly=True)
 
     # R30-R32
     dgii_state = fields.Selection(
@@ -124,7 +126,20 @@ class L10nDoEcfReceived(models.Model):
         string="Next DGII check", readonly=True, index=True
     )
     dgii_check_count = fields.Integer(string="DGII checks", readonly=True)
-    dgii_answer = fields.Text(string="DGII answer", readonly=True)
+    # R30, R61: DGII's last answer (codigo 0, 1 or 2), its texts and its time.
+    # Errors and unexpected answers never replace it.
+    dgii_answer = fields.Text(string="DGII's last answer", readonly=True)
+    dgii_answer_at = fields.Datetime(string="DGII's last answer at", readonly=True)
+    dgii_last_answer = fields.Char(
+        string="DGII says",
+        readonly=True,
+        help="The estado and mensaje of DGII's last answer about the document.",
+    )
+    dgii_error = fields.Text(
+        string="Last DGII check error",
+        readonly=True,
+        help="Transport errors and unexpected answers of the last check.",
+    )
     dgii_total = fields.Char(string="Total according to DGII", readonly=True)
     dgii_issue_date = fields.Char(string="Issue date according to DGII", readonly=True)
     dgii_security_code = fields.Char(
@@ -161,6 +176,9 @@ class L10nDoEcfReceived(models.Model):
     )
     open_reasons_text = fields.Text(
         string="Open review reasons", compute="_compute_open_reasons_text"
+    )
+    mismatch_open = fields.Boolean(
+        string="DGII data mismatch open", compute="_compute_open_reasons_text"
     )
 
     # R53-R56
@@ -247,6 +265,7 @@ class L10nDoEcfReceived(models.Model):
         for record in self:
             open_reasons = record.reason_ids.filtered("is_open")
             record.open_reasons_text = "\n".join(open_reasons.mapped("display_name"))
+            record.mismatch_open = "dgii_data_mismatch" in open_reasons.mapped("code")
 
     @api.depends("supplier_rnc", "encf")
     def _compute_display_name(self):
@@ -418,7 +437,9 @@ class L10nDoEcfReceived(models.Model):
             }
         log = {"company_id": company.id, "encf": encf}
         if company.l10n_do_ecf_inbound_auth:
-            certificate = xmlcheck.keyinfo_certificate(root)
+            # R8 step 6, R20: the signer, found among the certificates of
+            # KeyInfo (the signer and, often, its chain).
+            certificate = xmlcheck.authentication_signer(root)
             fingerprint = (
                 xmldsig.certificate_fingerprint(certificate) if certificate else ""
             )
@@ -530,6 +551,7 @@ class L10nDoEcfReceived(models.Model):
                 "signer_serial": xmldsig.certificate_serial(certificate),
                 "signer_valid_from": valid_from,
                 "signer_valid_to": valid_to,
+                "signer_fingerprint": xmldsig.certificate_fingerprint(certificate),
             }
         )
         return None, None
@@ -716,6 +738,66 @@ class L10nDoEcfReceived(models.Model):
             "res_id": partner.id,
             "view_mode": "form",
         }
+
+    def _check_mismatch_manager(self):
+        if not self.env.user.has_group("account.group_account_manager"):
+            raise AccessError(
+                self.env._("Only an accounting manager can clear a DGII mismatch.")
+            )
+
+    def action_clear_dgii_mismatch(self):
+        """R31: the "Clear DGII mismatch" form (accounting managers only)."""
+        self.ensure_one()
+        self._check_mismatch_manager()
+        return {
+            "type": "ir.actions.act_window",
+            "name": self.env._("Clear DGII mismatch"),
+            "res_model": "l10n_do_ecf.received.mismatch.clear",
+            "view_mode": "form",
+            "target": "new",
+            "context": {"default_received_id": self.id},
+        }
+
+    def _clear_dgii_mismatch(self, reason):
+        """R31, R60: an accounting manager closes the open DGII data mismatch
+        with a written reason (1-500 characters); the reason, the user, the time
+        and the mismatched values go to the bill's chatter and stay on the
+        reason line."""
+        self.ensure_one()
+        self._check_mismatch_manager()
+        reason = (reason or "").strip()
+        if not 1 <= len(reason) <= MISMATCH_REASON_MAX:
+            raise ValidationError(
+                self.env._(
+                    "Clearing a DGII mismatch needs a reason of 1 to %s characters.",
+                    MISMATCH_REASON_MAX,
+                )
+            )
+        mismatches = self.reason_ids.filtered(
+            lambda r: r.is_open and r.code == "dgii_data_mismatch"
+        )
+        if not mismatches:
+            raise UserError(self.env._("This e-CF has no open DGII mismatch."))
+        now = fields.Datetime.now()
+        mismatches.sudo().write(
+            {
+                "is_open": False,
+                "closed_by_id": self.env.user.id,
+                "closed_at": now,
+                "clear_reason": reason,
+            }
+        )
+        body = self.env._(
+            "DGII mismatch cleared by %(user)s on %(time)s. Reason: %(reason)s. "
+            "Values: %(values)s",
+            user=self.env.user.name,
+            time=fields.Datetime.to_string(now),
+            reason=reason,
+            values=" ".join(mismatches.mapped("message")),
+        )
+        for target in self.bill_id or self:
+            target.sudo()._message_log(body=body)
+        return True
 
     def action_open_bill(self):
         self.ensure_one()

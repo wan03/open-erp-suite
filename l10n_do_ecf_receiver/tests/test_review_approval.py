@@ -88,6 +88,91 @@ class TestReviewAndApproval(ReceiverCommon):
         bill.action_post()
         self.assertEqual(bill.state, "posted")
 
+    def test_31_clear_dgii_mismatch(self):
+        """R31, R48, R49, R60 (test 31): "Mark as reviewed" leaves a DGII data
+        mismatch open; only an accounting manager clears it, with a reason that
+        goes to the chatter; saving does not reopen it."""
+        manager = self.env["res.users"].create(
+            {
+                "name": "Marta Ficticia",
+                "login": "marta.ficticia",
+                "company_id": self.company.id,
+                "company_ids": [Command.set(self.company.ids)],
+                "group_ids": [
+                    Command.set(
+                        [
+                            self.env.ref("account.group_account_manager").id,
+                            self.env.ref("base.group_user").id,
+                        ]
+                    )
+                ],
+            }
+        )
+        values = fixtures.f31()
+        values["Encabezado"]["Totales"]["TotalITBISRetenido"] = "135.00"
+        record = self.bill_of(self.signed(values))
+        bill = record.bill_id
+        self.fake.status_default = {
+            "codigo": 1,
+            "estado": "Aceptado",
+            "montoTotal": 3960.00,
+            "fechaEmision": "10-11-2026",
+            "codigoSeguridad": record.security_code,
+        }
+        record.action_check_dgii_status()
+        self.assertEqual(record.dgii_state, "accepted")
+        mismatch = record.reason_ids.filtered(lambda r: r.code == "dgii_data_mismatch")
+        self.assertTrue(mismatch.is_open)
+        self.assertIn("3950.00", mismatch.message)
+        self.assertIn("3960.00", mismatch.message)
+
+        bill.with_user(self.ana).action_l10n_do_ecf_rcv_mark_reviewed()
+        self.assertEqual(
+            record.reason_ids.filtered("is_open"), mismatch, "R48: only it stays"
+        )
+        with self.assertRaisesRegex(UserError, "3960.00"):
+            bill.action_post()
+
+        # The invoicing user neither sees nor can call the action.
+        arch = bill.with_user(self.ana).get_views([(False, "form")])["views"]["form"][
+            "arch"
+        ]
+        self.assertNotIn("action_l10n_do_ecf_rcv_clear_mismatch", arch)
+        with self.assertRaises(AccessError):
+            bill.with_user(self.ana).action_l10n_do_ecf_rcv_clear_mismatch()
+        with self.assertRaises(AccessError):
+            record.with_user(self.ana)._clear_dgii_mismatch("Lo digo yo")
+        self.assertTrue(mismatch.is_open)
+
+        action = bill.with_user(manager).action_l10n_do_ecf_rcv_clear_mismatch()
+        Wizard = self.env[action["res_model"]].with_user(manager)
+        context = action["context"]
+        for reason in ("", "   ", "x" * 501):
+            with self.assertRaises(ValidationError):
+                Wizard.with_context(**context).create({"reason": reason}).action_clear()
+        self.assertTrue(mismatch.is_open)
+        Wizard.with_context(**context).create(
+            {"reason": "Supplier confirmed the amount by phone"}
+        ).action_clear()
+        self.assertFalse(mismatch.is_open)
+        self.assertEqual(mismatch.closed_by_id, manager)
+        self.assertTrue(mismatch.closed_at)
+        self.assertEqual(
+            mismatch.clear_reason, "Supplier confirmed the amount by phone"
+        )
+        messages = bill.message_ids.filtered(
+            lambda m: "Supplier confirmed the amount by phone" in (m.body or "")
+        )
+        self.assertEqual(len(messages), 1)
+        for text in ("Marta Ficticia", "3950.00", "3960.00"):
+            self.assertIn(text, messages.body)
+        # Saving the bill does not re-evaluate it.
+        bill.narration = "Revisado"
+        self.assertFalse(mismatch.is_open)
+        self.assertFalse(bill.l10n_do_ecf_rcv_needs_review)
+        bill.action_post()
+        self.assertEqual(bill.state, "posted")
+
     def test_25_approve(self):
         """R53-R56: one ACECF, to the supplier and to DGII."""
         record = self.accepted_record()

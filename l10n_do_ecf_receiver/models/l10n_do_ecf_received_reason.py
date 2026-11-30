@@ -31,6 +31,8 @@ class L10nDoEcfReceivedReason(models.Model):
     is_open = fields.Boolean(string="Open", default=True, readonly=True, index=True)
     closed_by_id = fields.Many2one("res.users", string="Closed by", readonly=True)
     closed_at = fields.Datetime(string="Closed at", readonly=True)
+    # R31, R60: why an accounting manager cleared a DGII data mismatch.
+    clear_reason = fields.Text(string="Reason for clearing", readonly=True)
 
     @api.depends("code", "line_number", "message")
     def _compute_display_name(self):
