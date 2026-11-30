@@ -13,6 +13,7 @@ from odoo.tools import file_path
 
 from ..const import XSD_FILES
 from ..tools import xmltools
+from .certificates import PASSWORD, make_certificate
 from .common import EcfCommon
 
 ENTRY = "DescuentosORecargos/DescuentoORecargo"
@@ -1085,9 +1086,29 @@ class TestEcfAdjustmentsRoundTrip(AdjustmentCommon):
             return
         data = cls.setup_other_company(name="Comprador Ficticio SRL")
         cls.buyer_company = data["company"]
-        cls.buyer_company.with_context(no_vat_validation=True).write(
-            {"vat": "131000002", "l10n_do_ecf_environment": "testecf"}
+        # Receiver R1: only an e-CF issuer with a certificate may receive.
+        key_data, key, cert = make_certificate(
+            serial_number="131000002", common_name="Comprador Ficticio SRL"
         )
+        certificate = cls.env["certificate.certificate"].create(
+            {
+                "name": "Certificado de prueba del comprador",
+                "content": base64.b64encode(key_data),
+                "pkcs12_password": PASSWORD,
+                "company_id": cls.buyer_company.id,
+            }
+        )
+        cls.test_certificates[certificate.id] = (key, cert)
+        cls.buyer_company.with_context(no_vat_validation=True).write(
+            {
+                "vat": "131000002",
+                "street": "Calle Ficticia 2",
+                "l10n_do_ecf_certificate_id": certificate.id,
+                "l10n_do_ecf_start_date": "2026-01-01",
+                "l10n_do_ecf_environment": "testecf",
+            }
+        )
+        cls.buyer_company.l10n_do_ecf_enabled = True
         cls.buyer_company.write(
             {
                 "l10n_do_ecf_rcv_enabled": True,
