@@ -289,9 +289,7 @@ class TestEcfNotes(EcfCommon):
         self.assertEqual(note.move_type, "in_refund")
         self.assertEqual(note.l10n_latam_document_type_id.code, "34")
         self.assertEqual(note.partner_id, self.partner_s)
-        self.assertEqual(
-            note.invoice_line_ids.tax_ids, self.p18 | self.rit | self.risr
-        )
+        self.assertEqual(note.invoice_line_ids.tax_ids, self.p18 | self.rit | self.risr)
         self.assertEqual(note.l10n_do_ecf_modification_code, "1")
         self.post(note, send=True)
         self.assertEqual(note.name, "E340000000001")
@@ -540,7 +538,9 @@ class TestEcfNotes(EcfCommon):
         self.assertNotIn("RncComprador", url)
         # 44.2: debit note.
         debit = self.debit(bill, "2026-08-20", "Horas adicionales")
-        self.add_line(debit, self.line("Consultoría remota", 1, 5000.0, self.pex | self.r27))
+        self.add_line(
+            debit, self.line("Consultoría remota", 1, 5000.0, self.pex | self.r27)
+        )
         self.post(debit)
         self.assertEqual(debit.name, "E330000000001")
         tree = self.xml_tree(debit)
@@ -565,7 +565,11 @@ class TestEcfNotes(EcfCommon):
         # 44.3: base 47 needs ISR withheld on every line.
         third = self.reverse(bill, "2026-08-21")
         third.invoice_line_ids.write(
-            {"quantity": 1, "price_unit": 1000.0, "tax_ids": [Command.set(self.pex.ids)]}
+            {
+                "quantity": 1,
+                "price_unit": 1000.0,
+                "tax_ids": [Command.set(self.pex.ids)],
+            }
         )
         self.assertRefused(third, "Consultoría remota", "47", "ISR")
 
@@ -923,7 +927,9 @@ class TestEcfNotes(EcfCommon):
         with self.assertRaises(UserError), self.env.cr.savepoint():
             wizard.refund_moves()
         wizard.modify_moves()
-        note = self.env["account.move"].search([("reversed_entry_id", "=", consumer.id)])
+        note = self.env["account.move"].search(
+            [("reversed_entry_id", "=", consumer.id)]
+        )
         copy = wizard.new_move_ids
         # 49.1: the credit note is posted at once.
         self.assertEqual(note.state, "posted")
@@ -947,9 +953,7 @@ class TestEcfNotes(EcfCommon):
         self.assertEqual(copy.move_type, "out_invoice")
         self.assertEqual(copy.partner_id, self.partner_a)
         self.assertEqual(copy.l10n_latam_document_type_id.code, "31")
-        self.assertEqual(
-            copy.invoice_line_ids.mapped("name"), ["Almuerzo ejecutivo"]
-        )
+        self.assertEqual(copy.invoice_line_ids.mapped("name"), ["Almuerzo ejecutivo"])
         self.assertEqual(
             (
                 copy.l10n_do_ecf_modified_ncf,
@@ -1063,3 +1067,33 @@ class TestEcfNotes(EcfCommon):
         move.l10n_do_ecf_modified_ncf = "B0100000123"
         move.l10n_do_ecf_modified_date = "2026-08-05"
         self.assertRefused(move, "B0100000123", "32")
+
+    # ------------------------------------------------------------------
+    # R80, R128: printed representation of notes
+    # ------------------------------------------------------------------
+
+    def test_r128_printed_notes(self):
+        """R80, R128: a note on a 43 has no buyer block; a note on a 47 shows the
+        beneficiary's name and foreign tax ID and, after 30 days, the 30-day text;
+        a note shows the modified NCF and its code in words."""
+        b43 = self.b43()
+        note_43 = self.reverse(b43, "2026-08-10")
+        self.post(note_43)
+        html = self._html(note_43)
+        self.assertIn("E430000000001", html)
+        self.assertIn("Anula el NCF modificado", html)
+        # R128: the buyer block of R81 (Community's own address block stays).
+        self.assertNotIn('name="l10n_do_ecf_buyer"', html)
+        b47 = self.b47()
+        note_47 = self.reverse(b47, "2026-09-15")
+        note_47.invoice_line_ids.write({"quantity": 1, "price_unit": 10000.0})
+        self.post(note_47)
+        html = self._html(note_47)
+        self.assertIn('name="l10n_do_ecf_buyer"', html)
+        self.assertIn("Foreign Consulting LLC", html)
+        self.assertIn("Identificador extranjero: <span>US123456789</span>", html)
+        self.assertIn("US123456789", html)
+        self.assertIn(
+            "Nota de crédito emitida después de 30 días: no reduce el ITBIS", html
+        )
+        self.assertIn("Corrige montos del NCF modificado", html)

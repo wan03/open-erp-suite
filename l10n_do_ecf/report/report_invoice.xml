@@ -40,20 +40,16 @@
                         t-out="o.invoice_date and o.invoice_date.strftime('%d-%m-%Y')"
                     /></div>
                     <!-- R128: no buyer block on a note on a type 43. -->
-                    <div
-                        t-if="ecf['show_buyer']"
-                        class="mt-2"
-                        name="l10n_do_ecf_buyer"
-                    >
+                    <div t-if="ecf['show_buyer']" class="mt-2" name="l10n_do_ecf_buyer">
                         <div>Razón Social Cliente: <span
                             t-out="o.commercial_partner_id.name"
                         /></div>
-                        <div t-if="ecf['foreign_buyer_id']">Identificador extranjero: <span
-                                t-out="ecf['foreign_buyer_id']"
-                            /></div>
-                        <div
-                            t-elif="o.commercial_partner_id.vat"
-                        >RNC Cliente: <span t-out="o.commercial_partner_id.vat" /></div>
+                        <div t-if="ecf['foreign_id']">Identificador extranjero: <span
+                            t-out="ecf['foreign_id']"
+                        /></div>
+                        <div t-elif="o.commercial_partner_id.vat">RNC Cliente: <span
+                            t-out="o.commercial_partner_id.vat"
+                        /></div>
                     </div>
                 </div>
                 <div class="col-5 text-end" name="l10n_do_ecf_document">

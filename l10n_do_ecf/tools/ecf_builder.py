@@ -315,9 +315,8 @@ class EcfBuilder:
         surcharge_pct = -discount_pct if discount_pct < 0 else 0.0
         discount_pct = max(discount_pct, 0.0)
         rule = self._rule_type()
-        if (discount_pct or surcharge_pct) and self._purchase_base() in (
-            NO_LINE_DISCOUNT_TYPES
-        ):
+        adjusted = discount_pct or surcharge_pct
+        if adjusted and self._purchase_base() in NO_LINE_DISCOUNT_TYPES:
             # R118.2: the XSDs of 43 and 47 have neither.
             self.errors.append(
                 self.env._(
@@ -1038,6 +1037,12 @@ class EcfBuilder:
                     start=company.l10n_do_ecf_start_date,
                 )
             )
+        # R118.4: types 41, 43 and 47 have no seller code, nor do notes on them.
+        seller = (
+            None
+            if self._purchase_base()
+            else xt.clean_text(self.move.invoice_user_id.login, 60)
+        )
         return {
             "RNCEmisor": company._l10n_do_ecf_rnc(),
             "RazonSocialEmisor": xt.clean_text(company.name, 150),
@@ -1052,10 +1057,7 @@ class EcfBuilder:
             "ActividadEconomica": xt.clean_text(
                 company.l10n_do_ecf_economic_activity, 100
             ),
-            # R118.4: types 41, 43 and 47 have none, nor do notes on them.
-            "CodigoVendedor": None
-            if self._purchase_base()
-            else xt.clean_text(self.move.invoice_user_id.login, 60),
+            "CodigoVendedor": seller,
             "FechaEmision": xt.fmt_date(self.move.invoice_date),
         }
 

@@ -95,14 +95,16 @@ class AccountMoveReversal(models.TransientModel):
             document_type = self.env["l10n_latam.document.type"].search(
                 [("country_id.code", "=", "DO"), ("code", "=", "31")], limit=1
             )
+            position = (
+                self.env["account.fiscal.position"]
+                .with_company(origin_move.company_id)
+                ._get_fiscal_position(buyer)
+            )
             data.update(
                 {
                     "partner_id": buyer.id,
                     "partner_shipping_id": buyer.id,
-                    "fiscal_position_id": self.env["account.fiscal.position"]
-                    .with_company(origin_move.company_id)
-                    ._get_fiscal_position(buyer)
-                    .id,
+                    "fiscal_position_id": position.id,
                     "l10n_latam_document_type_id": document_type.id,
                     "l10n_do_ecf_modified_ncf": origin_move.l10n_do_ecf_encf,
                     "l10n_do_ecf_modified_date": origin_move.invoice_date,

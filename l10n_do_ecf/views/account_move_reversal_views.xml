@@ -19,9 +19,7 @@
                 />
             </field>
             <button name="refund_moves" position="attributes">
-                <attribute
-                    name="invisible"
-                >l10n_do_ecf_tax_credit_invoice</attribute>
+                <attribute name="invisible">l10n_do_ecf_tax_credit_invoice</attribute>
             </button>
         </field>
     </record>

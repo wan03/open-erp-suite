@@ -880,11 +880,12 @@ class AccountMove(models.Model):
         ]
         if code:
             domain.append(("l10n_do_ecf_modification_code", "=", code))
-        return self.search(domain).filtered(
-            lambda move: (document := move.l10n_do_ecf_document_ids.sorted("id")[-1:])
-            and document.ecf_type == type_code
-            and document.state not in VOID_STATES
-        )
+        moves = self.browse()
+        for move in self.search(domain):
+            document = move.l10n_do_ecf_document_ids.sorted("id")[-1:]
+            if document.ecf_type == type_code and document.state not in VOID_STATES:
+                moves |= move
+        return moves
 
     def _l10n_do_ecf_check_note_amounts(self, type_code, total, reference):
         """R12, R120, R125: a note's MontoTotal against its code and the modified
@@ -1420,7 +1421,7 @@ class AccountMove(models.Model):
         # ID on a note on a 47.
         base = document.base_type if type_code in NOTE_TYPES else type_code
         values["show_buyer"] = base != "43"
-        values["foreign_buyer_id"] = (
+        values["foreign_id"] = (
             root.findtext("Encabezado/Comprador/IdentificadorExtranjero")
             if root is not None and type_code in NOTE_TYPES and base == "47"
             else False
