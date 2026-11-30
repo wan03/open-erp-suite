@@ -46,8 +46,8 @@
   R70a); 0f3a3f5a-4511-4400-96da-bc6cec7ccd30, 2026-11-30 (issue #30: R70a revised,
   R70a.9); 610969ce-9164-4bf8-bb32-3ae8a2488d41, 2026-11-30 (issue #52: CRL revocation
   checks) R70a.9); 06753713-c926-4a5e-af2e-c72cb0a9d7bd, 2026-11-30 (issue #66: global
-  discounts and surcharges, R104-R114); c2ddfb56-1445-4d6b-9a4c-1d9bd16e19af,
-  2026-11-30 (issue #68: R70a.5 extendedKeyUsage)
+  discounts and surcharges, R104-R114); c2ddfb56-1445-4d6b-9a4c-1d9bd16e19af, 2026-11-30
+  (issue #68: R70a.5 extendedKeyUsage)
 - Reused code: none. The signing approach (lxml C14N plus the `certificate` module's
   `_sign`) follows the pattern of Odoo Community's `l10n_es_edi_facturae/xml_utils.py`,
   and the chart-template presets and post-init hook follow `l10n_es_edi_verifactu` (both
