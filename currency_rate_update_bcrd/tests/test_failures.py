@@ -62,7 +62,7 @@ class TestFailures(BcrdCommon):
         messages.unlink()
 
     def run_and_fail(self, *fragments):
-        self.run_wizard(date(2026, 11, 1), date(2026, 11, 11))
+        self.run_wizard_failing(date(2026, 11, 1), date(2026, 11, 11))
         self.assertFailure(*fragments)
 
     # -- test 13: downloads ------------------------------------------------------

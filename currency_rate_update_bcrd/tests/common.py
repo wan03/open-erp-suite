@@ -20,6 +20,8 @@ from odoo import Command
 from odoo.tests import TransactionCase
 
 _logger = logging.getLogger(__name__)
+# OCA logs a failed run at WARNING (R33, R55).
+OCA_LOGGER = "odoo.addons.currency_rate_update.models.res_currency_rate_provider"
 
 USD_HEADER = ["Año", "Mes", "Día", "Compra", "Venta"]
 # Acceptance data U1 (spec, "Acceptance tests"): sheet rows 4 to 9.
@@ -263,6 +265,12 @@ class BcrdCommon(TransactionCase):
             }
         )
         wizard.action_update()
+
+    def run_wizard_failing(self, date_from, date_to, providers=None):
+        """Run the wizard for a run that fails: OCA logs it at WARNING."""
+        with self.assertLogs(OCA_LOGGER, "WARNING") as logs:
+            self.run_wizard(date_from, date_to, providers)
+        self.assertIn("failed to obtain data", logs.output[0])
 
     def rates(self, currency, company=None):
         """{date: inverse_company_rate} of a company's records for a currency."""

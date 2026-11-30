@@ -175,7 +175,7 @@ class TestReading(BcrdCommon):
             }
         )
         self.server.log.clear()
-        self.run_wizard(date(2026, 11, 5), date(2026, 11, 6), provider)
+        self.run_wizard_failing(date(2026, 11, 5), date(2026, 11, 6), provider)
         self.assertFalse(self.Rate.search([("company_id", "=", company.id)]))
         message = self.failure_messages(provider)
         self.assertEqual(len(message), 1)
