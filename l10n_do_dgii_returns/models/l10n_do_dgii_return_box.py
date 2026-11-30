@@ -91,7 +91,8 @@ class L10nDoDgiiReturnBox(models.Model):
         for box in self:
             ret = box.return_id
             definition = definitions(ret.kind, ret.layout).get(box.code)
-            box.label_en = self.env._(definition["label_en"]) if definition else ""
+            label = definition["label_en"] if definition else ""
+            box.label_en = self.env._(label) if label else ""
 
     @api.depends("source_ids")
     def _compute_source_count(self):

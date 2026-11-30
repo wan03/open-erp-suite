@@ -187,3 +187,83 @@ class TestZeroAndLayouts(ReturnsCommon):
     def test_r27_concept_default(self):
         """R27: the concept follows the 606 ISR type by default."""
         self.assertEqual(self.tax_isr_fees.l10n_do_dgii_ir17_concept, "fees")
+
+
+@tagged("post_install_l10n", "post_install", "-at_install")
+class TestManualValues(ReturnsCommon):
+    def test_r28_tax_attributes_for_managers(self):
+        """R28: only accounting managers change the attributes of the returns."""
+        accountant = new_test_user(
+            self.env,
+            login="contable_taxes",
+            groups="account.group_account_user",
+            company_id=self.company.id,
+            company_ids=[Command.set(self.company.ids)],
+        )
+        tax = self.tax_ref("tax_18_sale").with_user(accountant)
+        with self.assertRaises(AccessError):
+            tax.l10n_do_dgii_it1_sales_class = "16"
+
+    def test_r8_r42_previous_credit_override(self):
+        """R8, R42: a typed previous credit updates the formulas at once, asks for
+        Compute before filing, and gets a warning."""
+        ret = self.new_return("it1", "202611")
+        box = self.box(ret, "it1_29")
+        box.manual_amount = 100.0
+        self.assertTrue(box.overridden)
+        self.assertAlmostEqual(box.amount, 100.0, 2)
+        self.assertAlmostEqual(self.box(ret, "it1_34").amount, 100.0, 2)
+        self.assertTrue(ret.needs_compute)
+        with self.assertRaises(UserError):
+            ret.action_mark_filed()
+        ret.action_compute()
+        self.assertFalse(ret.needs_compute)
+        self.assertAlmostEqual(self.box(ret, "it1_29").amount, 100.0, 2)
+        self.assertTrue(
+            any("previous credit" in w for w in self.messages(ret, "warning"))
+        )
+
+    def test_r30_negative_entry(self):
+        """R29, R30, R40: a negative manual entry goes to Anexo 10 and is
+        subtracted from its IT-1 class."""
+        ret = self.new_return("it1", "202611")
+        self.env["l10n_do_dgii.return.entry"].create(
+            {
+                "return_id": ret.id,
+                "name": "First-plate tax collected for the State",
+                "sign": "negative",
+                "it1_class": "11",
+                "amount": 500.0,
+            }
+        )
+        self.assert_values(
+            ret,
+            {
+                "anexo_10": (1, 500.0),
+                "anexo_11": -500.0,
+                "it1_1": -500.0,
+                "it1_10": -500.0,
+                "it1_11": -500.0,
+            },
+        )
+        ret.action_compute()
+        self.assertFalse(self.messages(ret, "error"))
+
+    def test_r71_spanish(self):
+        """R71: English in the source, with a Spanish translation; DGII's names
+        are shown as they are."""
+        self.env["res.lang"]._activate_lang("es_ES")
+        self.env["ir.module.module"]._load_module_terms(
+            ["l10n_do_dgii_returns"], ["es_ES"], overwrite=True
+        )
+        ret = self.new_return("it1", "202611")
+        box = self.box(ret, "anexo_11")
+        self.assertEqual(box.label_en, "Total operations")
+        self.assertEqual(box.label_es, "Total operaciones")
+        spanish = self.box(ret.with_context(lang="es_ES"), "it1_34")
+        self.assertEqual(spanish.label_en, "Nuevo saldo a favor")
+        self.assertEqual(spanish.label_es, "Nuevo saldo a favor")
+        self.assertIn(
+            "Declaraciones en Cero", ret.with_context(lang="es_ES").zero_message
+        )
+        self.assertIn("casillas", ret.with_context(lang="es_ES").zero_message)

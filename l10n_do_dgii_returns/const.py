@@ -302,8 +302,33 @@ IR17_LINES = [
         "30",
     ),
 ]
-IR17_CONCEPTS = [(concept, f"{line} - {concept}") for line, concept, *_r in IR17_LINES]
-IR17_CONCEPTS.append(("treaty", "Treaty withholding (R9C)"))
+IR17_CONCEPTS = [
+    ("rent", "1 - Rent"),
+    ("fees", "2 - Fees for independent services"),
+    ("prizes", "3 - Prizes"),
+    ("property_transfer", "4 - Transfer of titles and property"),
+    ("dividends", "5 - Dividends"),
+    ("interest_nr_company", "6 - Interest to non-resident companies"),
+    ("interest_nr_company_57", "7 - Interest to non-resident companies (57-2007)"),
+    ("interest_nr_person", "8 - Interest to non-resident individuals"),
+    ("interest_nr_person_57", "9 - Interest to non-resident individuals (57-2007)"),
+    ("remittances", "10 - Remittances abroad"),
+    ("interest_nonfin_person", "11 - Interest from non-financial entities"),
+    ("state_suppliers", "12 - Payments to suppliers of the State"),
+    ("phone_games", "13 - Telephone games"),
+    ("capital_gain", "14 - Capital gains"),
+    ("internet_games", "15 - Internet games"),
+    ("other_income", "16 - Other income (Art. 309 f)"),
+    ("other_income_art70", "17 - Other income (Decreto 139-98 Art. 70)"),
+    ("other_withholdings", "18 - Other withholdings (Norma 07-2007)"),
+    ("interest_fin_company", "19 - Interest from financial entities to companies"),
+    ("interest_fin_person", "20 - Interest from financial entities to individuals"),
+    ("cattle", "21 - Beef cattle from informal suppliers"),
+    ("royalties_nr", "22 - Royalties to non-residents (from 202607)"),
+    ("software_nr", "23 - Software, online advertising, data (from 202607)"),
+    ("remittances_large", "24 - Large remittances abroad (from 202607)"),
+    ("treaty", "Treaty withholding (R9C)"),
+]
 CONCEPT_LINE = {concept: line for line, concept, *_r in IR17_LINES}
 # R27: default concept from the 606 ISR withholding type.
 CONCEPT_BY_ISR_TYPE = {
