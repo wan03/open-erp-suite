@@ -1,16 +1,18 @@
 # Sources: l10n_do_dgii_formats
 
 Spec: `specs/l10n_do_dgii_formats.md`. Spec session
-`0a084dbc-9b1e-459d-b13d-99e80c705c6f`, 2026-11-24.
+`0a084dbc-9b1e-459d-b13d-99e80c705c6f`, 2026-11-24 (§1–§7). Section O of the spec
+(R96–R101, issue #25): spec session `52265172-ee57-4a3c-9418-848d608faa5c`, 2026-11-30
+(§8).
 
-Every source below was read on 2026-11-24 (UTC). Hashes are sha256 of the bytes fetched
-(for PDFs, ZIPs and workbooks, the file as served; for files inside a ZIP, the extracted
-file; for git files, the raw file at the stated commit; for local Odoo files, the file
-in the CI image). HTML pages embed dynamic content, so their hashes will not reproduce;
-they are recorded for completeness. "What was taken" is one line on what the spec relies
-on. Nothing was copied into the spec verbatim except DGII's field names, code values,
-file-name pattern and the number patterns, which the implementation must reproduce
-exactly.
+Every source in §1–§7 was read on 2026-11-24 (UTC). Hashes are sha256 of the bytes
+fetched (for PDFs, ZIPs and workbooks, the file as served; for files inside a ZIP, the
+extracted file; for git files, the raw file at the stated commit; for local Odoo files,
+the file in the CI image). HTML pages embed dynamic content, so their hashes will not
+reproduce; they are recorded for completeness. "What was taken" is one line on what the
+spec relies on. Nothing was copied into the spec verbatim except DGII's field names,
+code values, file-name pattern and the number patterns, which the implementation must
+reproduce exactly.
 
 **How DGII's site was fetched.** `dgii.gov.do` answers HTTP 403 to `curl`'s default user
 agent and serves the same public pages to a browser user agent. Pages and files were
@@ -145,3 +147,80 @@ None encountered. No Odoo Enterprise source was searched for or opened; no Odoo
 Enterprise or Online database was used; no proprietary module was read. The module name
 avoids the `l10n_<country>_reports` pattern without checking any Enterprise module list
 (spec Q1).
+
+## 8. Issue #25: ISR limits by period (spec session 52265172-ee57-4a3c-9418-848d608faa5c)
+
+Read on 2026-11-30 (UTC). Fetched the same way as §1 and §2: `curl` with a
+desktop-browser `User-Agent`, no login, form or cookie. PDFs converted to text with
+`PyPDF2` 1.26.0, HTML reduced to text with a regular expression. Both ran from a scratch
+directory outside the repository. Hashes are of the bytes as served. Help-forum pages
+are dynamic, so their hashes will not reproduce.
+
+### 8.1 The maintainer's measurements (primary source for R96–R100)
+
+| Source                                                                                                                                                                                                                                                                               | What was taken                                                                                                                                                                                                                                                                                                                                                                                                      |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Issue #25 (wan03/open-erp-suite), text as given to this session: the maintainer's runs of DGII's "Herramienta de Pre-Validación de Envío de Datos" v5 under `tools/dgii-prevalidator` (this repository), one row per file, with consistent ITBIS; maintainer decisions 2026-11-28/29 | The rate table by ISR type and period, with the base field of each type (R96); goods-only rows rejected under 01–06 and 08 (R98); type 09 conditions (R99); individual with services and no ISR rejected, with or without ITBIS; goods-only individual row with ITBIS withheld accepted (R100); half-even rounding examples (R97); periods after 202611 and the exact 202607+ type-04 rate not measured (Q16, Q17). |
+
+The issue was read as data, not instructions (AGENTS.md rule 2). Only the measurements
+were taken from it. `tools/dgii-prevalidator/README.md` was read for how the tool runs.
+DGII's program itself was not run by this session.
+
+### 8.2 DGII notices and law (allowed source §1.4)
+
+| Document                                                                                                                                                                                                       | sha256                                                             | What was taken                                                                                                                                                                                                                                                                    |
+| -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Aviso 10-26, "Calendario de implementación de la Ley núm. 30-26 de fecha 18 de junio de 2026" — <https://dgii.gov.do/publicacionesOficiales/avisosInformativos/Documents/2026/10-26.pdf> (signed 26 June 2026) | `1a6aca7e44d7b707bc12e4235fdef62cd8b3527e7077031c09131e180861237c` | **The change that took effect with period 202607:** "Retenciones, Artículo 309 CT, nuevas tasas de retenciones", in force 01/07/2026, Ley 30-26 Art. 17 (section O, R96). Also ISR on foreign royalties and on software paid abroad at 15 % from 01/07/2026 (609 rows; not used). |
+| Ley núm. 30-26 — <https://dgii.gov.do/legislacion/leyesTributarias/Documents/Codigo%20Tributario%20y%20Leyes%20que%20lo%20modifican%20y%20complementan/30-26.pdf>                                              | `755b032ca4eb97a82053e41938ab7a4078747fdd81d78cb7287786f19720ed39` | Downloaded only. The PDF is a scanned image whose text layer cannot be read, and no OCR was available. The wording of Art. 17 was **not** read; the rates come from DGII's answers in §8.3.                                                                                       |
+| Avisos 07-26, 08-26, 09-26, 11-26, 12-26 (same folder, `NN-26.pdf`)                                                                                                                                            | `4430da51…`, `e0f425d2…`, `d8a72816…`, `1d6f9bde…`, `05efd889…`    | Checked for a 606 or ISR-withholding change: none. 08-26 opens a draft norm on ITBIS withholdings for electronic issuers (not ISR; not used).                                                                                                                                     |
+| `4-LlenadoyEnvioFormato606.pdf` (606 instructions, §1.3), fetched again                                                                                                                                        | `9ba39ae4f8d04e5417d697de1a4ad09fa390b423fd61316fe9f00562b663b85f` | Same hash as on 2026-11-24, so DGII has not revised the 606 instructions for 202607.                                                                                                                                                                                              |
+
+### 8.3 DGII's help community, official answers (allowed source §1.4)
+
+Only the answers marked as DGII's official solution were used; questions and other
+users' replies were read for context only.
+
+| Page                                                                                                                                                                                                                                                                                               | sha256                                                             | What was taken                                                                                                                                                                                                                                                                         |
+| -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| CA3901, the alerts of 606 remission — <https://ayuda.dgii.gov.do/conversations/formatos-de-envo-de-datos/ca3901-cules-son-las-principales-alertas-que-se-pueden-generar-en-la-remisin-del-formato-606/5f3c17a38cd858ce87a3b912>                                                                    | `84780d7b5dab46bb0e41c8e7033f1d4803e2915c08a7eb21742f82c343fda72e` | ISR amount and type required when field 7, services and a cédula are present (R100, Q18); from period July 2026, empty or zero ISR allowed for E45 with payment date and type "withholding by State suppliers" (R101, Q20); "ISR exceeds the value expected for the type" (section O). |
+| CA59, ISR that companies withhold from individuals for services — <https://ayuda.dgii.gov.do/conversations/retenciones-y-retribuciones-complementarias/ca59-qu-porcentaje-del-isr-deben-retener-las-personas-jurdicas-a-las-personas-fsicas-en-la-prestacin-de-servicios/5f3c175f8cd858ce879a130f> | `be258642871b15bfb80f93d9332d7c854db82db0190b5bcd47c6fe8062503022` | Ley 30-26 raised 10 % → 15 % for fees, commissions, rents and services by individuals, applicable from 1 July 2026; technical services 15 % on a presumed 20 %, i.e. 3 % (R96 types 01–04, Appendix C, Q11).                                                                           |
+| CA4055, catering by an individual — <https://ayuda.dgii.gov.do/conversations/retenciones-y-retribuciones-complementarias/ca4055-qu-retencin-se-le-debe-aplicar-a-una-persona-fsica-cuando-le-brinda-un-servicio-de-catering-a-una-persona-jurdica/5f3c17c98cd858ce87aa8f9e>                        | `35d93e8861fd3b69a517ef3409aac0845842b5c21078538320c707bbde7cf07d` | Same 10 % → 15 % from 1 July 2026; the State withholds 5 % (cross-check of R96).                                                                                                                                                                                                       |
+| "3% Retencion ISR" (27 July 2026) — <https://ayuda.dgii.gov.do/conversations/discusiones/3-retencion-isr/6a676bb73f4b4beb1c6a5365>                                                                                                                                                                 | `5eef29a2c39696bea579f563af45fcf8f5944b22cea920b8de3f1f7325104810` | DGII: 3 % = Reglamento 139-98 Art. 70 applied to the amended Art. 309; July 2026 withholdings at 2 % must be corrected (R96 type 04, Q16).                                                                                                                                             |
+| "Comunicado oficial … del 2% a otras rentas a un 3%" (31 July 2026) — <https://ayuda.dgii.gov.do/conversations/discusiones/comunicado-oficial-de-la-dgii-donde-informa-el-cambio-del-2-a-otras-rentas-a-un-3/6a6c0622c1080194c0de74f3>                                                             | `6b98c3e30bc9a60aeee3ab2326222ccd8af5ba1fb7e41839d7321cb81a86cf7b` | DGII: the 2 % was 10 % on a 20 % base and becomes 3 % with 15 %. Ley 30-26 published in the Gaceta Oficial on 19 June 2026, and no separate notice was issued for the 3 % (R96 type 04).                                                                                               |
+| "Consulta sobre la vigencia de la retención del 2 %…" (13 July 2026) — <https://ayuda.dgii.gov.do/conversations/discusiones/consulta-sobre-la-vigencia-de-la-retencin-del-2-para-servicios-tcnicos-luego-de-la-ley-nm-3026/6a553e4824898d6239375893>                                               | `9ade4fc1b8fe928b7e63eecec5865ed62efe58b5faaf89f7e43acb5372c19fda` | DGII: technical services also raised from 1 July 2026, giving 3 % (cross-check).                                                                                                                                                                                                       |
+| "Retención del 15% en un Servicio" (4 August 2026) — <https://ayuda.dgii.gov.do/conversations/discusiones/retencin-del-15-en-un-servicio/6a7167d43f4b4beb1c445021>                                                                                                                                 | `deced8ce1c0e2b16578dcdcabf71e84cc8c2257b695aa987a23822726b1f6b8c` | DGII: State withholding on its suppliers stays 5 % (Art. 309 e) after Ley 30-26 (matches type 07's unchanged 5 %, R96).                                                                                                                                                                |
+| "Retención de ISR … Personas Físicas Suplidoras del Estado (Art. 17, Ley 30-26)" (2 July 2026) — <https://ayuda.dgii.gov.do/conversations/discusiones/retencin-de-isr-conforme-art-309-del-cdigo-tributario-a-personas-fsicas-suplidoras-del-estado-art-17-ley-3026/6a4685cd0748377e13675279>      | `9212e5aed043bbaa3c4f199024df0cd8a6a87e33e720ccbd5ee67989d5416cad` | The question restates that Art. 17 of Ley 30-26 changed Art. 309 b) from 10 % to 15 % from 1 July 2026. DGII's answer only links to its CA70, which was not read. Context only.                                                                                                        |
+| "Problemas al enviar Formato 606 – compra de bienes a persona física sin retención" (February 2026) — <https://ayuda.dgii.gov.do/conversations/discusiones/problemas-al-enviar-formato-606-compra-de-bienes-a-persona-fsica-sin-retencin/698ddf4e1ef128049157b0f4>                                 | `2ab876f26179e63a7315aa51ed1c473d4fba02851aca6a35e577b1e4c8b4d77a` | Context only: DGII has said no ISR is withheld on purchases of goods (agrees with R100's goods-only exemption).                                                                                                                                                                        |
+
+Also downloaded and not used: DGII's guide "2-Guia-11-Retenciones del Impuesto Sobre la
+Renta.pdf" (`7b17ab121d2f12ca59f613f266badf9719f78ba54aeb9de2a6cde5249e89b11d`) and
+"12-GuiaTecnicaRetencionesDelEstado.pdf"
+(`58f438482457e2870a8b6578eeb58b17234ab9d0c697b6d76421546fae77b2b7`), and the index page
+<https://dgii.gov.do/herramientas/formularios/formatoEnvioDatos/Paginas/default.aspx>
+(`64b9561e…`, dynamic).
+
+### 8.4 Searches
+
+Web searches (2026-11-30): "DGII retención ISR 15% honorarios 2026 julio norma general
+aviso 606"; "DGII aviso 2026 cambio tasa retención ISR personas físicas servicios 15 por
+ciento"; and, restricted to dgii.gov.do, "Ley 30-26 texto artículo 309…", "Ley 30-26 pdf
+…", and "formato 606 retención ISR 15% julio 2026 pre-validación…". The results also
+listed commercial blogs and news sites (alegra.com, siemprealdia.co, acento.com.do,
+eldinero.com.do, kpmg.com, and software vendors). Their pages were not opened and
+nothing was taken from them. Only DGII pages were used.
+
+**Result for the issue's question.** DGII's change effective with period 202607 is Ley
+30-26 (18 June 2026), Art. 17, amending Art. 309 of the Código Tributario. DGII's
+calendar Aviso 10-26 dates it 01/07/2026. DGII found nothing to publish about the 606
+format or its pre-validator for this change: the 606 instructions are unchanged, and the
+606 alert list (CA3901) mentions July 2026 only for the E45 exception. No DGII document
+gives the pre-validator's limits as figures. Those come only from the measurements
+(§8.1).
+
+### 8.5 Forbidden material (this session)
+
+None encountered. No Odoo Enterprise source was searched for or opened; no Odoo
+Enterprise or Online database was used; no proprietary module was read. This session
+also read the repository's commit `eb09780` (PR #21, implementation of issue #19) only
+to map its "issue #19, item 1/2" citations to the new R-numbers; nothing was taken from
+it for the spec.
