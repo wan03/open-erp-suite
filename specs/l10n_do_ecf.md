@@ -399,14 +399,18 @@ Community marker.
   - `IndicadorNorma1007`: never written (Q26).
   - `DescripcionDescuentooRecargo`: the first line of the label of the entry's first
     Odoo line, cut to 45 characters under R25; left out when empty.
-  - `TipoValor` and `ValorDescuentooRecargo`: when the move's items carry more than one
-    billing indicator, `TipoValor` is `%` and `ValorDescuentooRecargo` = 100 × the
-    entry's amount ÷ the sum of `MontoItem` of the items with the entry's indicator,
-    rounded half-up to two decimals. Otherwise `TipoValor` is `$` and
-    `ValorDescuentooRecargo` is left out. (DGII: with lines of different tax codes, a
-    global adjustment must be a percentage, Appendix A.5. Our design: the base of the
-    percentage, and `$` whenever a single indicator makes the amount unambiguous; see
-    Q28.) A percentage that rounds to 0.00 or exceeds 999.99 (XSD
+  - `TipoValor` and `ValorDescuentooRecargo`: when the items with the entry's indicator
+    carry different sets of additional-tax codes (`TipoImpuesto` in
+    `TablaImpuestoAdicional`, Tabla I's "Código de Impuesto"), `TipoValor` is `%` and
+    `ValorDescuentooRecargo` = 100 × the entry's amount ÷ the sum of `MontoItem` of the
+    items with the entry's indicator, rounded half-up to two decimals. Otherwise
+    `TipoValor` is `$` and `ValorDescuentooRecargo` is left out. Mixed ITBIS rates and
+    exempt items never need `%`: they are handled by one entry per indicator. (DGII,
+    Formato e-CF v1.0 p.48 §D: "códigos de impuesto" there means the additional-tax
+    code, and the Informe Técnico pp.24–25 spreads a global discount across items with
+    and without code 002; its tolerance, pp.18–19, is ±1 per item line and the number of
+    item lines overall, and exceeding it gives _aceptado condicional_, not a rejection.
+    Q28, settled 2026-11-30.) A percentage that rounds to 0.00 or exceeds 999.99 (XSD
     `Decimal5D1or2ValidationTypeMayorCero`) is refused, naming the line.
   - `MontoDescuentooRecargo`: the entry's DOP amount (R105), two decimals. It is always
     written, also with `%` (Appendix A.3.4).
@@ -1261,10 +1265,10 @@ in these tests is also validated against the shipped XSD.
 
     | `NumeroLinea` | `TipoAjuste` | `DescripcionDescuentooRecargo` | `TipoValor` | `ValorDescuentooRecargo` | `MontoDescuentooRecargo` | `IndicadorFacturacionDescuentooRecargo` |
     | ------------- | ------------ | ------------------------------ | ----------- | ------------------------ | ------------------------ | --------------------------------------- |
-    | 1             | D            | Descuento de temporada         | %           | 10.00                    | 100.00                   | 1                                       |
-    | 2             | D            | Descuento de temporada         | %           | 10.00                    | 50.00                    | 2                                       |
-    | 3             | D            | Descuento de temporada         | %           | 10.00                    | 20.00                    | 4                                       |
-    | 4             | R            | Cargo por empaque              | %           | 6.00                     | 60.00                    | 1                                       |
+    | 1             | D            | Descuento de temporada         | $           | (none)                   | 100.00                   | 1                                       |
+    | 2             | D            | Descuento de temporada         | $           | (none)                   | 50.00                    | 2                                       |
+    | 3             | D            | Descuento de temporada         | $           | (none)                   | 20.00                    | 4                                       |
+    | 4             | R            | Cargo por empaque              | $           | (none)                   | 60.00                    | 1                                       |
 
     No entry has `IndicadorNorma1007` or `MontoDescuentooRecargoOtraMoneda`. Totals:
     `MontoGravadoTotal` 1410.00, `MontoGravadoI1` 960.00, `MontoGravadoI2` 450.00,
@@ -1302,16 +1306,16 @@ in these tests is also validated against the shipped XSD.
     `TotalITBIS1` 153.00, `MontoTotal` 1003.00. The RFCE carries `MontoGravadoTotal`
     850.00, `MontoGravadoI1` 850.00, `TotalITBIS1` 153.00, `MontoTotal` 1003.00. Both
     validate.
-34. **(R108, R109, R113) Government invoice: percentage rounding and two adjustments.**
-    Type 45 to G: "Computadora portátil" 2 × 30,000.00 `T18` (goods); "Capacitación" 1 ×
-    5,000.00 `EX` (service); "Descuento institucional" −3,000.00 `T18` and −250.00 `EX`,
-    both with marker `global_discount,9`, sequence 20; `CARGO` labelled "Cargo por
-    instalación", 1 × 1,000.00 `T18`, sequence 30. Expected entries: (1, D, `%`, 5.00,
-    3000.00, indicator 1), (2, D, `%`, 5.00, 250.00, indicator 4), (3, R, `%`, 1.67,
-    1000.00, indicator 1), where 1.67 = 100 × 1,000 ÷ 60,000 rounded half-up. Totals:
-    `MontoGravadoTotal` and `MontoGravadoI1` 58000.00, `MontoExento` 4750.00,
-    `TotalITBIS1` 10440.00, `MontoTotal` 73190.00. The PDF lists the three entries with
-    "5.00 %", "5.00 %" and "1.67 %". The XML validates.
+34. **(R108, R109, R113) Government invoice: two adjustments, amounts only.** Type 45 to
+    G: "Computadora portátil" 2 × 30,000.00 `T18` (goods); "Capacitación" 1 × 5,000.00
+    `EX` (service); "Descuento institucional" −3,000.00 `T18` and −250.00 `EX`, both
+    with marker `global_discount,9`, sequence 20; `CARGO` labelled "Cargo por
+    instalación", 1 × 1,000.00 `T18`, sequence 30. Expected entries: (1, D, `$`,
+    3000.00, indicator 1), (2, D, `$`, 250.00, indicator 4), (3, R, `$`, 1000.00,
+    indicator 1), none with `ValorDescuentooRecargo` (no item carries an additional-tax
+    code). Totals: `MontoGravadoTotal` and `MontoGravadoI1` 58000.00, `MontoExento`
+    4750.00, `TotalITBIS1` 10440.00, `MontoTotal` 73190.00. The PDF lists the three
+    entries with their amounts, discounts shown negative (R113). The XML validates.
 35. **(R108, R109, R34) Foreign currency.** USD invoice to A, rate 60.5000 DOP per USD:
     "Licencia anual" 1 × 100.00 USD `T18` (service); "Descuento 10%" 1 × −10.00 USD
     `T18` with the wizard marker. Expected: `MontoItem` 6050.00; entry D, `$`,
@@ -1547,15 +1551,11 @@ default this spec takes until the maintainer decides.
   the amount), which may be this treatment. Default: nothing special. A line with that
   tax follows R30 like any tax, and the tax has no preset billing indicator (R77). What
   should the e-CF carry for it?
-- **Q28. Percentage entries.** The format requires `%` when lines carry different tax
-  codes, without saying whether "lines" means the document's items or the adjustment's
-  own lines, nor the base of the percentage. Default (R108): `%` whenever the items
-  carry more than one billing indicator; base = Σ `MontoItem` of the entry's indicator;
-  rounded half-up to two decimals; `MontoDescuentooRecargo` holds the exact amount. The
-  rounded percentage times the base can differ from the amount (test 34: 1.67 % of
-  60,000.00 is 1,002.00, not 1,000.00). DGII's documents do not say whether it checks
-  that product. If it does, large surcharges could be accepted only conditionally.
-  Alternative: always `%`, or always `$` with one entry per indicator.
+- **Q28. Percentage entries. Settled (2026-11-30, from DGII's documents).** `%` is
+  required only when the items of the entry's indicator carry different additional-tax
+  codes; mixed ITBIS rates and exempt items use one `$` entry per indicator (R108, with
+  sources). Rounding of a `%` value is half-up; DGII's tolerance makes a small drift
+  _aceptado condicional_, not a rejection.
 - **Q29. Withholding taxes on adjustment lines.** Withholdings are per item in DGII's
   format (`Retencion`); global adjustments have no withholding field. Default: an
   adjustment line with a withholding tax is refused (R106.4). Alternative: spread its
@@ -1956,7 +1956,7 @@ How to read the tables:
 | · · `TipoAjuste`                            | string enum D, R                                     | 1..1       | 2   | 2   | 2   | 2   | 2   | 0   | 2   | 2   | 2   | 0   | 49     | D discount, R surcharge.                                                                     |
 | · · `IndicadorNorma1007`                    | integer enum 0, 1                                    | 0..1       | 3   | 3   | 3   | 3   | 0   | 0   | 0   | 3   | 0   | 0   | 49     | 1 when the discount follows Norma 10-07 (then IndicadorMontoGravado must be 1).              |
 | · · `DescripcionDescuentooRecargo`          | string len 1..45                                     | 0..1       | 3   | 3   | 3   | 3   | 3   | 0   | 3   | 3   | 3   | 0   | 49     |                                                                                              |
-| · · `TipoValor`                             | string enum $, %                                     | 0..1       | 2   | 2   | 2   | 2   | 2   | 0   | 2   | 2   | 2   | 0   | 50     | "%" or "$". Must be % when lines have different tax codes.                                   |
+| · · `TipoValor`                             | string enum $, %                                     | 0..1       | 2   | 2   | 2   | 2   | 2   | 0   | 2   | 2   | 2   | 0   | 50     | "%" or "$". Must be % when items have different additional-tax codes (TipoImpuesto).         |
 | · · `ValorDescuentooRecargo`                | decimal digits 5/2 >0 pat `[0-9]{1,3}(.[0-9]{1,2})?` | 0..1       | 2   | 2   | 2   | 2   | 2   | 0   | 2   | 2   | 2   | 0   | 50     | When TipoValor = %.                                                                          |
 | · · `MontoDescuentooRecargo`                | decimal digits 18/2 pat `[0-9]{1,16}(\.[0-9]{1,2})?` | 0..1       | 2   | 2   | 2   | 2   | 2   | 0   | 2   | 2   | 2   | 0   | 50     | Always the amount (also when %).                                                             |
 | · · `MontoDescuentooRecargoOtraMoneda`      | decimal digits 18/2 pat `[0-9]{1,16}(\.[0-9]{1,2})?` | 0..1       | 3   | 3   | 3   | 3   | 3   | 0   | 3   | 3   | 3   | 0   | 50     |                                                                                              |
@@ -2471,7 +2471,7 @@ that the difference from DGII's recomputation stays within tolerance.
 | `TipoAjuste`                            | `D` for discount lines (negative `price_subtotal`), `R` for surcharge lines (positive)                                                                                                            | R105                                   |
 | `IndicadorFacturacionDescuentooRecargo` | the NEW billing indicator of the line's ITBIS tax (R30), 4 when none                                                                                                                              | R106; 0 is refused                     |
 | `DescripcionDescuentooRecargo`          | first line of `name` of the entry's first line, max 45                                                                                                                                            | R108                                   |
-| `TipoValor` / `ValorDescuentooRecargo`  | `%` with 100 × amount ÷ Σ `MontoItem` of the indicator when the items have several indicators; else `$` without value                                                                             | R108, Q28                              |
+| `TipoValor` / `ValorDescuentooRecargo`  | `%` with 100 × amount ÷ Σ `MontoItem` of the indicator when those items carry different additional-tax codes; else `$` without value                                                              | R108, Q28                              |
 | `MontoDescuentooRecargo`                | sum of the absolute `balance` of the entry's lines (DOP)                                                                                                                                          | Tax-excluded (R109)                    |
 | `MontoDescuentooRecargoOtraMoneda`      | sum of the absolute `price_subtotal` of the entry's lines in the move's currency                                                                                                                  | Only on non-DOP moves                  |
 | `IndicadorNorma1007`                    | none                                                                                                                                                                                              | Never written (Q26)                    |
