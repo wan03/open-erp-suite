@@ -27,4 +27,14 @@
         <field name="interval_type">hours</field>
         <field name="active" eval="True" />
     </record>
+    <!-- specs/l10n_do_ecf_revocation.md RV8 -->
+    <record id="ir_cron_refresh_revocation" model="ir.cron">
+        <field name="name">Refresh e-CF revocation lists</field>
+        <field name="model_id" ref="model_l10n_do_ecf_revocation_source" />
+        <field name="state">code</field>
+        <field name="code">model._cron_refresh()</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">hours</field>
+        <field name="active" eval="True" />
+    </record>
 </odoo>
