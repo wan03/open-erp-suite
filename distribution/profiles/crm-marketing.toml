@@ -1,0 +1,14 @@
+name = "crm-marketing"
+title = "CRM and marketing"
+description = "Leads and opportunities, email and SMS marketing, and marketing journeys that act on contacts over time."
+modules = [
+    # Community and suite modules (specs/distribution.md R25)
+    "crm",
+    "mass_mailing",
+    "mass_mailing_sms",
+    "mass_mailing_crm",
+    "automation_oca_mass_mailing",
+    # OCA modules (specs/distribution.md R25 (seed))
+    "mass_mailing_partner",
+    "automation_oca",
+]

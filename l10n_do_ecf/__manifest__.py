@@ -14,6 +14,7 @@
         "certificate",
         "l10n_do",
         "l10n_latam_invoice_document",
+        "mail",
         "uom",
     ],
     "data": [
@@ -25,6 +26,7 @@
         "data/ir_cron.xml",
         "views/l10n_do_ecf_range_views.xml",
         "views/l10n_do_ecf_response_views.xml",
+        "views/l10n_do_ecf_revocation_views.xml",
         "views/l10n_do_ecf_trusted_root_views.xml",
         "views/account_move_views.xml",
         "views/res_config_settings_views.xml",
@@ -37,6 +39,7 @@
     "assets": {
         "web.assets_tests": [
             "l10n_do_ecf/static/src/js/tours/l10n_do_ecf_tour.esm.js",
+            "l10n_do_ecf/static/src/js/tours/l10n_do_ecf_revocation_tour.esm.js",
         ],
     },
     "installable": True,

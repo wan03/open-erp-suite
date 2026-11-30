@@ -1,0 +1,4 @@
+name = "inventory"
+title = "Inventory"
+description = "Fixture inventory profile."
+modules = ["stock"]
