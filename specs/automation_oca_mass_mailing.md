@@ -1,7 +1,7 @@
 ---
 module: automation_oca_mass_mailing
 status: ready
-spec_session: 36c5cd8f-d866-42c3-acae-4efef59b9e6b
+spec_session: 4d9da605-f5b2-48be-9caa-40fcaae3296f
 date: 2026-11-30
 ---
 
@@ -27,7 +27,9 @@ This spec has two parts:
   2. records every automation email and SMS as a Community `mailing.trace`, under a UTM
      campaign, so Email Marketing, SMS Marketing and UTM reporting include them;
   3. shows CRM conversion figures for each automation;
-  4. gives every automation email Community's unsubscribe header and opt-out link (R44).
+  4. gives every automation email Community's unsubscribe header and opt-out link (R44);
+  5. puts automation emails on Community's outgoing mail queue, in batches that survive
+     a cut-off without duplicates (section G, R47 to R56).
 
 Users are the people who already use `automation_oca`: its managers build automations,
 and its users read them. Email Marketing users read the statistics, and CRM users read
@@ -50,7 +52,7 @@ implementation (PR #23: Mailpit, replies through the real mail gateway):
 
 - replies and lead creation depend on the email's Reply-To (R33, R33a; tests 6, 18);
 - single-record emails are sent at once, which changes the expected figures (R30; tests
-  4, 14, 15);
+  4, 14, 15). Reversed by #34 (next note);
 - archived documents are not enrolled (R45; test 19);
 - phone numbers are normalised with `phonenumbers` 8.12.57 (2.1, R20; test 11);
 - every email carries a one-click unsubscribe header and an opt-out link (R44; test 25);
@@ -58,6 +60,25 @@ implementation (PR #23: Mailpit, replies through the real mail gateway):
 
 Earlier requirement numbers are unchanged. New requirements are numbered after R43 (R33a
 sits next to R33).
+
+**Revision of 2026-11-30 (issue #34).** Spec session
+`4d9da605-f5b2-48be-9caa-40fcaae3296f` revised the spec after the maintainer measured
+the implementation at volume (PR #23): 2,000 participants in one run of the step job
+took about 64 minutes, and a run killed with `kill -9` and run again delivered 2,000
+emails plus one duplicate. The issue reverses the #28 decision recorded in R30: email
+steps no longer send at once, they queue. This revision:
+
+- rewrites R30 (emails are queued, the trace is `outgoing` until the mail queue sends
+  it);
+- adds section G, R47 to R56: queued sending, no commit inside a step, a failed step
+  leaves nothing behind, batches with a commit after each, a time budget per run, one
+  runner per participant step, throughput, and documentation;
+- changes the meaning of "run the steps" in the acceptance tests (the mail queue is now
+  processed as part of it), revises tests 4, 9, 14 and 15, and adds tests 28 to 33 and
+  four integration tests I1 to I4 that run a real server.
+
+The revision of 2026-11-30 for #28 was written by spec session
+`36c5cd8f-d866-42c3-acae-4efef59b9e6b`.
 
 "(our design)" marks behaviour that no source prescribes and that this spec chose.
 **"Provided by automation_oca"** marks behaviour that `automation_oca` already has and
@@ -76,6 +97,9 @@ that our module must not re-implement.
 | Trace                    | Community's `mailing.trace`: one record per email or SMS sent. It holds status, sent, open, click and reply times, and failure type.                                                                                   |
 | Automation campaign      | The `utm.campaign` our module attaches to each automation.                                                                                                                                                             |
 | Event trigger            | A trigger whose participant step waits for an event: `mail_open`, `mail_reply`, `mail_click`, `mail_bounce`, `activity_done`, `activity_cancel` (provided by automation_oca); `sms_click`, `sms_bounce` (this module). |
+| Step job                 | automation_oca's scheduled action `automation_oca.cron_step_execute` ("execute scheduled activities"), which calls `automation.record.step._cron_automation_steps()`. It runs hourly and on cron triggers.             |
+| Mail queue job           | Community's scheduled action `mail.ir_cron_mail_scheduler_action`, which calls `mail.mail.process_email_queue()`. It runs hourly and on cron triggers, and hands `outgoing` emails to the mail server.                 |
+| Batch                    | A group of due participant steps that the step job runs and commits together (R51).                                                                                                                                    |
 
 ---
 
@@ -224,8 +248,9 @@ below changes it:
 - participants and participant steps; an execution job every hour, plus cron triggers at
   each scheduled time; reject, expire, error with traceback, cancel and retry; orphan
   handling when the document is deleted;
-- email steps sent from a `mail.template` through the mass-mail composer. The automation
-  adds its own open pixel (`/automation_oca/track/...`) and click redirect
+- email steps sent from a `mail.template` through the mass-mail composer (automation_oca
+  sends each one at once; this module queues them instead, R47). The automation adds its
+  own open pixel (`/automation_oca/track/...`) and click redirect
   (`/r/<code>/au/<id>/<token>`), detects replies and bounces by Message-ID, and records
   `mail_status` and the open, click and reply times on the participant step;
 - the test wizard (test participants send no email), JSON export and import, tags, saved
@@ -404,16 +429,16 @@ below changes it:
 
   The participant step's own state is still decided by automation_oca.
 
-- **R30.** When the email leaves the outgoing queue, the trace becomes `sent` with
-  `sent_datetime`. If the outgoing mail server refuses it, the trace becomes `error`
-  with Community's failure type.
+- **R30.** (Revised for #34.) An email participant step puts its email on Community's
+  outgoing queue (R47), so its trace is `outgoing`, with no sent time, when the step job
+  returns. When the mail queue job hands the email to the mail server, the trace becomes
+  `sent` with `sent_datetime`. If the outgoing mail server refuses it, the trace becomes
+  `error` with Community's failure type.
 
-  automation_oca sends each participant's email through Community's mass-mail composer
-  for one record, and Community's composer force-sends single-record emails. So the
-  email is normally handed to the mail server while the participant step runs, and the
-  trace is already `sent` (or `error`) when "run the steps" returns. The mail queue only
-  matters when that immediate send did not happen. The module MUST NOT change this
-  (confirmed by the maintainer, #28).
+  This replaces the #28 text, which kept automation_oca's immediate sending (Community's
+  composer force-sends single-record emails). The maintainer reversed that decision in
+  #34 after measuring about 1.9 s per email with immediate sending: at that rate the
+  step job cannot finish 2,000 emails within Odoo's default time limit (R52).
 
 - **R31.** **Opens.** When automation_oca records an open (its pixel, a click or a
   reply), the trace becomes `open` with `open_datetime`, the first time only. A replied
@@ -582,6 +607,129 @@ Test participants create no trace, so nothing has to be excluded:
   R12 for each email step. Emails sent before installation get no trace (no backfill)
   (our design).
 
+### G. Sending at volume (issue #34)
+
+Background, from Community 19.0 and automation_oca (see the sources file, section 7):
+
+- automation_oca runs each email participant step through a mass-mail composer for one
+  document. Community's composer force-sends when it has a single record, and with
+  auto-commit on it commits after each email it hands to the mail server. The
+  participant step is marked `done` only after the composer returns. A cut-off between
+  those two points leaves an email sent and committed, and its step still `scheduled`;
+  the next run sends it again. That is the duplicate the maintainer measured.
+- In multi-worker mode, Odoo's master process kills (SIGKILL) a cron worker whose pass
+  over a database's ready jobs lasts longer than `limit_time_real_cron`. The default of
+  that option, -1, means "use `limit_time_real`", whose default is 120 s. Each worker
+  also has a CPU limit, `limit_time_cpu`, 60 s by default, after which the running code
+  gets an exception. One pass runs every job that is ready on that database, one after
+  the other, so the step job shares the 120 s with the jobs that follow it.
+- Community's mail queue job only sends emails that are committed and `outgoing`.
+
+Requirements:
+
+- **R47.** **Queued sending.** Running an email participant step of a real participant
+  creates its email as a Community `mail.mail` in state `outgoing` (or born cancelled or
+  in exception, R29), and does not hand it to the mail server. The composer runs with
+  force-send off and auto-commit off. Everything else about the run is unchanged: one
+  trace (R28), born `outgoing`; the participant step becomes `done` with
+  automation_oca's `mail_status` "sent"; its children are created. This holds however
+  the step runs: the step job, the participant step's run button, and steps run at once
+  (negative delays, activated event triggers). Test participants still create no email
+  (provided by automation_oca).
+- **R48.** **Waking the mail queue.** Whenever the step job's batch (R51), or any other
+  transaction that runs participant steps, has queued at least one email, it calls
+  Community's `ir.cron._trigger()` on the mail queue job for the current time, once per
+  batch or transaction. The emails therefore leave at the queue job's next poll, not at
+  its hourly run (our design).
+- **R49.** **No commit inside a step.** Nothing commits the database between the start
+  of a participant step's run and the write that gives the step its new state (`done`,
+  `rejected` or `error`) together with its children. The email, its trace, the step's
+  new state and its children are committed together, or not at all. A cut-off at any
+  point therefore leaves each step either `scheduled` with no email and no trace from
+  that run, or `done` with exactly one of each.
+- **R50.** **A failing step leaves nothing behind.** Each participant step runs inside a
+  database savepoint. If running it raises an `Exception`, everything the run created
+  (email, trace, message, SMS, activity, children) is rolled back to that savepoint, and
+  then the step becomes `error` with the traceback, as automation_oca records it. A
+  later retry (provided by automation_oca) sends exactly one email. Only `Exception` is
+  handled; an exception that is not an `Exception` (a `BaseException` such as
+  `KeyboardInterrupt`) ends the run, as a kill would (our design; automation_oca writes
+  the error but keeps what the step created before it failed).
+- **R51.** **Batches.** The step job takes the participant steps that are due when it
+  starts (state `scheduled`, scheduled date at or before now), in automation_oca's order
+  (scheduled date, then id), and runs them in batches of at most N steps. N is the
+  system parameter `automation_oca_mass_mailing.step_batch_size`, default 100; a
+  missing, non-integer or non-positive value means 100. Within a batch, each step runs
+  as in R49 and R50, and the children the batch creates get their cron triggers or run
+  at once, as automation_oca's `_trigger_activities` does. After each batch the job
+  commits through Community's
+  `ir.cron._commit_progress(processed=<steps in the batch>)`. That call also records the
+  progress on the cron run, so Odoo's cron runner does not count a run that was cut off
+  after some batches as a failed run (in Community, after three cut-offs in a row with
+  no recorded progress, the next run is skipped and counted as a failure). Children
+  created by a batch are not run by the same call of the job unless they run at once;
+  the next call takes them, as in automation_oca. Expiry of waiting steps (provided by
+  automation_oca) runs once, after the last batch.
+
+  In test mode (`odoo.modules.module.current_test` set) the job does not commit, as
+  Community's composer and mail queue do. Every batch boundary goes through one method
+  of the module, so a test can patch it to observe or interrupt the job at that point
+  (Data).
+
+- **R52.** **Time budget per call.** The job stops starting new batches once it has run
+  for T seconds since the call began, measured with `time.monotonic()`. T is the system
+  parameter `automation_oca_mass_mailing.step_time_budget`, default 50; 0 means no
+  budget, and a missing or invalid value means 50. A call always runs at least one
+  batch. If due steps remain when it stops, the job calls `ir.cron._trigger()` on the
+  step job for the current time and returns, so the next poll continues with the steps
+  still due. With the defaults, one call stays under the CPU limit (60 s) and leaves
+  part of the 120 s pass to the jobs after it (our design).
+- **R53.** **One runner per participant step.** A participant step is run by at most one
+  transaction at a time:
+  - before running a batch, the job locks the batch's participant steps with Community's
+    `try_lock_for_update(allow_referencing=True)` (row lock, skipping rows another
+    transaction holds) and keeps only the steps it locked that are still `scheduled`.
+    The others are left for a later call;
+  - if the database reports a concurrent update while the job locks or runs a batch
+    (PostgreSQL serialization failure, which Odoo's repeatable-read transactions can
+    raise), the batch is rolled back to a savepoint taken at its start, nothing of it is
+    kept, the job triggers itself for the current time (R52) and the call ends;
+  - the run button of a participant step locks the step with `lock_for_update()`. If
+    another transaction holds it, the user gets Community's lock error (HTTP 409) and
+    the step is not run. A step run at once from an event handler, or as a child of
+    another step, is skipped silently when it is locked, and stays `scheduled` for the
+    job.
+- **R54.** **Throughput.** With the default batch size and budget, one call of the step
+  job queues the emails of 2,000 due participant steps of one email step (template like
+  MT1, 2,000 leads) in under 50 s on the CI runner, so no due step is left after that
+  call. The module MAY render the emails of a batch's participant steps of the same
+  email step with one composer for all their documents (Community's mass-mail composer
+  renders many records at once), provided that:
+  - each email is still linked to its own participant step (automation_oca's
+    `automation_record_step_id` on the email) and has its own trace (R28);
+  - test participants, and two participant steps on the same document, are never
+    rendered in the same composer;
+  - if rendering a group raises an `Exception`, the group's steps run again one by one,
+    so that R50 applies to each and only the failing step becomes `error` (our design).
+- **R55.** **Rerun after a cut-off.** If the process running the step job dies at any
+  point (SIGKILL, or Odoo's time limit), then once the job has run again until no step
+  is due and the mail queue holds no `outgoing` email, each participant step that sends
+  has sent exactly one email: none twice and none missing. This follows from R47, R49
+  and R51, and is what tests 32, I2 and I3 measure. Community's mail queue commits after
+  each email it sends, so a kill of the mail queue job between the mail server accepting
+  an email and that commit can send that one email again. That is Community's behaviour
+  and outside this module; the tests cut only the step job.
+- **R56.** **Documentation.** `readme/USAGE.md` says, in our own words:
+  - that automation emails go through the outgoing mail queue, which the module wakes
+    after each batch, so they leave within about a minute of their step running, and the
+    participant form shows the step as done before the email has left;
+  - what the two system parameters of R51 and R52 do, and their defaults;
+  - that Community's mail queue job sends up to `mail.mail.queue.batch.size` emails
+    (1,000 by default) per call, and that Odoo's cron runner, in one pass, calls again a
+    job that reports remaining work until it has made ten calls and ten seconds have
+    passed; with a slow mail server, an administrator should lower that parameter so
+    that ten calls stay well within the cron time limit.
+
 ## Data
 
 All new names are proposals (our design). The implementer may rename them within
@@ -614,7 +762,18 @@ All new names are proposals (our design). The implementer may rename them within
 - `_run_sms` (R19 to R22), an extended `_check_to_execute` (R23), an extended
   `_get_step_actions` (R26), event handlers for SMS click and bounce (R24, R25), and
   extensions of `_set_mail_open` and `_set_mail_clicked` that update the linked traces
-  (R31, R32).
+  (R31, R32);
+- sending at volume (section G): an override of `_cron_automation_steps` (due steps
+  taken at the start, batches, row locks, time budget, self-trigger, expiry after the
+  last batch; R51 to R53); an override of `run` (row lock, savepoint, rollback before
+  `error`; R50, R53); a method for the run buttons of the participant step views, for
+  example `action_run`, which locks the step with `lock_for_update()` before running it,
+  so that the button raises the lock error while `run` called from code skips a locked
+  step (R53); an override of `_run_mail` that queues instead of force-sending and never
+  auto-commits (R47, R49), with optional grouped rendering (R54); and one batch-boundary
+  method, for example `_commit_step_batch(processed)`, which calls
+  `ir.cron._commit_progress` outside test mode and triggers the mail queue job when the
+  batch queued an email (R48, R51). Tests patch that method.
 
 **Extensions of Community models:**
 
@@ -628,7 +787,10 @@ All new names are proposals (our design). The implementer may rename them within
 - `mail.compose.message`: in `_prepare_mail_values`, for composers that carry
   automation_oca's `automation_record_step_id`, add the trace values to each email
   (`mailing_trace_ids`, as Community does in mass-mailing mode) and shorten links with
-  the step mailing's UTM values (R28, R29, R34).
+  the step mailing's UTM values (R28, R29, R34). For grouped rendering (R54), a mapping
+  from document id to participant step (for example in the context) replaces the single
+  `automation_record_step_id`, for automation_oca's value on each email and for the
+  trace.
 - `mail.mail`: in `_postprocess_sent_message`, set the traces of automation emails to
   sent or failed (R30). Community does this only for emails that have a `mailing_id`. In
   `_prepare_outgoing_list` (after automation_oca's body processing), add the unsubscribe
@@ -646,8 +808,13 @@ All new names are proposals (our design). The implementer may rename them within
 
 **Manifest:** `external_dependencies` `{"python": ["phonenumbers"]}` (2.1, R20).
 
+**System parameters** (`ir.config_parameter`, our design; not created by the module,
+read with their defaults when missing): `automation_oca_mass_mailing.step_batch_size`
+(100, R51) and `automation_oca_mass_mailing.step_time_budget` (seconds, 50, R52).
+
 No new scheduled action. SMS leave through Community's SMS queue. Emails leave through
-Community's mail queue. Participant steps run through automation_oca's jobs.
+Community's mail queue, woken by a cron trigger (R48). Participant steps run through
+automation_oca's step job, in batches (R51).
 
 ## Acceptance tests
 
@@ -677,11 +844,13 @@ All tests freeze time; T0 is 2026-03-02 09:00:00 UTC. Data is fictional: `exampl
 addresses, and US numbers in the `555-01xx` range kept for fiction. Use Community's
 mocks and helpers: `mail.tests.common.MockEmail`, `MassMailCase` / `MassSMSCase`
 (`gateway_sms_click`, `gateway_sms_bounce`), `sms.tests.common.MockSMS` and
-`link_tracker.tests.common.MockLinkTracker`. "Run the steps" means
-`env["automation.record.step"]._cron_automation_steps()`. "Enrol" means
-`configuration.run_automation()` (both provided by automation_oca). "Process the mail
-queue" means `env["mail.mail"].process_email_queue()` under the mock. Emails of email
-steps are sent while the steps run (R30), so most tests need no queue processing.
+`link_tracker.tests.common.MockLinkTracker`. "Run the step job" means
+`env["automation.record.step"]._cron_automation_steps()`. "Process the mail queue" means
+calling `env["mail.mail"].process_email_queue()` under the mock until no `outgoing`
+email is due. **"Run the steps"** means: run the step job, then process the mail queue
+(revised for #34: emails are queued, R30, R47). Tests that check the state in between
+say "run the step job" and "process the mail queue" separately. "Enrol" means
+`configuration.run_automation()` (provided by automation_oca, like the step job).
 "Through the gateway" means Community's incoming mail gateway,
 `env["mail.thread"].message_process()` on a raw RFC 5322 message (for example with
 `MailCase.format_and_process`), not a direct call to a trace or participant method.
@@ -748,8 +917,8 @@ demand:
      `kpi_mail_required` false.
    - Search mailings with the Email Marketing default filters. Expected: S1's and S4's
      step mailings are not listed. With the module's search filter on, they are.
-4. **(R28, R30, R34)** Start A1 and enrol at T0 (L1, L2, L3). Run the steps at T0.
-   Expected:
+4. **(R28, R30, R34, R47, R48)** Start A1 and enrol at T0 (L1, L2, L3). Run the step job
+   at T0, check the "between" bullet below, then process the mail queue. Expected:
    - three emails, one per lead, and three traces of type `mail` on S1's step mailing;
    - each trace's `message_id` equals its email's Message-ID and is linked to its
      participant step;
@@ -760,8 +929,13 @@ demand:
    - the `link.tracker` for `https://example.com/offer` has A1's campaign, medium Email
      and S1's step mailing source. Its redirect URL contains `utm_campaign`,
      `utm_medium` and `utm_source`;
-   - the three emails were handed to the (mock) mail server while the steps ran, and the
-     three traces are already `sent`, with sent time T0, before any queue processing.
+   - (R30, R47, R48) between the step job and the mail queue: three `mail.mail` records
+     in state `outgoing`, one per lead; no email was handed to the (mock) mail server;
+     the three traces are `outgoing`, with no sent time; the three S1 participant steps
+     are `done`, each with its S2 child; and an `ir.cron.trigger` exists for
+     `mail.ir_cron_mail_scheduler_action` with `call_at` T0;
+   - after the mail queue: the three emails were handed to the mock server, and the
+     three traces are `sent`, with sent time T0.
 
 5. **(R31, R32)** Continue 4. Open L1's tracking pixel URL (`url_open`) at T0 + 1 h.
    Expected: L1's trace is `open`, opened at T0 + 1 h. Open L1's offer short link at
@@ -810,8 +984,9 @@ demand:
    - L2's S4 participant step is scheduled at T0 + 1 day 2 h, and its S3 participant
      step is `rejected`.
 
-   Run the steps. Expected: one email "Welcome" (MT1) to `ben@example.com`, sent at
-   once: its trace (on S4's step mailing) is `sent`.
+   Run the step job. Expected: one queued email "Welcome" (MT1) to `ben@example.com`,
+   whose trace (on S4's step mailing) is `outgoing`. Process the mail queue. Expected:
+   the email was handed to the mock server and its trace is `sent`.
 
 10. **(R23)** Continue 8 and 9. Run the steps at T0 + 3 days. Expected:
     - L1's S5 is `rejected` (clicked);
@@ -841,15 +1016,16 @@ demand:
     Expected: one more SMS to L1, with a second trace that is not cancelled.
 13. **(R22)** Use automation_oca's test wizard on A2 with L1, then run the steps.
     Expected: no SMS, no trace, and the SMS participant step is `done`.
-14. **(R30)** A3 with L2, with the outgoing server failing (`MockEmail` SMTP error
-    simulation). Run the steps (the email is sent at once). Expected: L2's trace is
-    `error` and has a failure type, with no queue processing.
+14. **(R30)** A3 with L2. Run the step job. Expected: L2's email is `outgoing` and its
+    trace is `outgoing`. Process the mail queue with the outgoing server failing for
+    L2's email (`MailCase.mock_send_email_delivery_exception`, which matches the email's
+    `To` header). Expected: L2's trace is `error` and has a failure type.
 15. **(R35, R36, R37, R38)** After tests 4 to 10 on the same data, A1 has these traces
     (A6 and A7 of test 6 have their own campaigns and do not count). Email, S1: L1
     opened and clicked, L2 replied, L3 bounced, all three sent. Email, S4: L2's
-    "Welcome" of test 9, sent at once (R30), not opened. SMS: L1 clicked, L2 bounced, L3
-    delivered, all three sent. Expected figures on A1 (confirmed by the maintainer,
-    #28):
+    "Welcome" of test 9, sent when the mail queue ran, not opened. SMS: L1 clicked, L2
+    bounced, L3 delivered, all three sent. Expected figures on A1 (confirmed by the
+    maintainer, #28):
     - email: Sent 4, Opened 2 (66.67 % of Sent − Bounced = 3), Clicked 1 (33.33 %),
       Replied 1 (33.33 %), Bounced 1 (25.00 % of Sent);
     - SMS: Sent 3, Clicked 1 (50.00 %), Bounced 1 (33.33 %).
@@ -967,11 +1143,148 @@ demand:
     - as U1 with C1 and C2 active: Leads 2, Won 1; Enrolled 2, Converted 0, Won 1;
     - the leads list opened from Leads, with only C1 active, lists only "XC One".
 
+### Sending at volume (section G, issue #34)
+
+**Fixture F3.** n leads (`crm.lead`, type lead, country United States, no company),
+created in one `create` call: "Vol 0001", "Vol 0002" and so on (four digits), with
+`vol0001@example.com` and so on. **Automation A13** "Volume" on `crm.lead`, filter
+`[("name", "=like", "Vol %")]`, on demand: V1 email "Volume note", root, `start`, 0
+hours, template MT1; V2 server action "Mark reached", child of V1, `after_step`, 1 day,
+which sets `priority` to "2". Start A13 and enrol at T0 unless the test says otherwise.
+
+28. **(R47, R48)** Other ways a step runs. Automation A14 "Run now" on `crm.lead`,
+    filter `[("email", "=", "ben@example.com")]`, on demand, one root email step W1
+    "Now", `start`, 0 hours, template MT1. On a fresh F1, start A14 and enrol L2 at T0.
+    As an automation manager, call the run-button method (Data) on L2's W1 participant
+    step. Expected: one `mail.mail` to `ben@example.com` in state `outgoing`; no email
+    handed to the mock server; the trace is `outgoing`; the step is `done`; a trigger
+    exists for the mail queue job at T0. Process the mail queue. Expected: one email
+    sent, trace `sent`.
+
+    Automation A15 "At once": as A14 with filter `[("email", "=", "cleo@example.com")]`
+    and step W2 with a delay of −1 hour. Start A15 and enrol at T0. Expected: L3's W2
+    step is `done` when enrolment returns (it ran at once), its email is `outgoing`, and
+    no email was handed to the mock server.
+
+29. **(R50, R54)** A16 "Partial failure" on `crm.lead`, filter `[("type", "=", "lead")]`
+    over a fresh F1: E1 email, root, `start`, 0 hours, template MT1; E2 server action,
+    child of E1, `after_step`, 1 day. Make the rendering of emails raise `ValueError`
+    for L2 only (for example by patching `mail.compose.message._prepare_mail_values` to
+    raise when L2's id is in its `res_ids`). Run the steps at T0. Expected:
+    - L1 and L3 each received one email, and their traces are `sent`;
+    - L2's E1 step is `error`, and its traceback mentions `ValueError`;
+    - L2 has no `mail.mail`, no trace on E1's step mailing, and no E2 participant step.
+
+    Remove the patch, call `retry()` on L2's E1 step and run the steps. Expected: one
+    email to `ben@example.com`, and L2 has exactly one trace on E1's step mailing.
+
+30. **(R49, R51, R48)** F3 with n = 300; default parameters. Patch the batch-boundary
+    method so that, before doing its normal work, it records: the number of V1 steps
+    `done`, the number of traces on V1's step mailing, the number of `mail.mail` linked
+    to V1 steps, and the number of V1 steps still `scheduled` that have a trace. Run the
+    step job. Expected:
+    - the method was called three times, each time for 100 steps;
+    - the records are (100, 100, 100, 0), (200, 200, 200, 0), (300, 300, 300, 0);
+    - no email was handed to the mock server during the job;
+    - each V1 step has one V2 child scheduled at T0 + 1 day;
+    - a trigger exists for the mail queue job at T0.
+
+    With `automation_oca_mass_mailing.step_batch_size` set to `"abc"`, then to `"0"`, on
+    a fresh F3 of 300: the method is again called for 100 steps each time.
+
+31. **(R52)** Outside any frozen-time block, F3 with n = 300, enrolled at the current
+    time. Set `step_batch_size` to `50` and `step_time_budget` to `0.001`. Run the step
+    job once. Expected: exactly 50 V1 steps `done`, 250 `scheduled`, and a trigger for
+    `automation_oca.cron_step_execute` with `call_at` at or before now. Run it once
+    more. Expected: 100 `done`. Set `step_time_budget` to `0` and run it once more.
+    Expected: 300 `done`, and that call created no trigger for the step job at or before
+    now (the V2 children's triggers, one day later, do not count).
+
+32. **(R49, R50, R55)** Emulated cut-off, in CI. F3 with n = 300; default parameters.
+    Patch the batch-boundary method so that, after its normal work, it takes a savepoint
+    and keeps the latest one (this stands for the commit). Patch the rendering so that
+    it raises `SimulatedKill`, a subclass of `BaseException` defined in the test, when
+    it renders "Vol 0150"'s email (in the second batch). Run the step job and catch
+    `SimulatedKill`; roll back to the latest savepoint and invalidate the cache.
+    Expected, at that point:
+    - 100 V1 steps `done`, with 100 traces and 100 `mail.mail`;
+    - 200 V1 steps `scheduled`, none with a trace or an email;
+    - no step in `error`.
+
+    Remove the patches and run the steps. Expected: 300 V1 steps `done`; the mock server
+    received exactly 300 emails, one for each of `vol0001@example.com` to
+    `vol0300@example.com`; 300 traces, all `sent`.
+
+33. **(R54)** F3 with n = 2,000; default parameters; under the mail mock. Outside any
+    frozen-time block (the real time is after T0), after `env.invalidate_all()`, time
+    one call of the step job. Expected:
+    - it takes less than 50 s;
+    - no V1 step is `scheduled` after it, and it created no trigger for the step job at
+      or before now (the V2 children's triggers, one day later, do not count);
+    - 2,000 `mail.mail` in state `outgoing` and 2,000 traces `outgoing` on V1's step
+      mailing; no email handed to the mock server.
+
+    Process the mail queue. Expected: 2,000 emails, one for each address, and 2,000
+    traces `sent`.
+
+### Integration tests on a real server (I1 to I4)
+
+These need commits, a separate server process and a kill, so they cannot run inside
+Odoo's test transaction. They are a script committed with the module (our design; for
+example `automation_oca_mass_mailing/tests/volume/run_volume_checks.py`, not imported by
+`tests/__init__.py`, so Odoo's test runner does not load it). Each test:
+
+- creates a fresh database with the module installed, F3 with n = 2,000 and A13 started
+  and enrolled, all committed (A13 enrolled at the current time);
+- points the outgoing mail server at a local SMTP catcher on `127.0.0.1` that records
+  every message it accepts with its `To` address: `aiosmtpd` 1.4.6 (Apache-2.0) or
+  Mailpit, which the maintainer used on PR #23;
+- starts Odoo with `--workers=2 --max-cron-threads=1` and the default time limits,
+  unless the test says otherwise, and starts the step job with `ir.cron._trigger()` on
+  `automation_oca.cron_step_execute`, committed from a separate shell;
+- reads the state through SQL from a separate connection.
+
+"The queue drains" means: no participant step of A13 is due and no `mail.mail` is
+`outgoing`, waited for up to 15 minutes.
+
+- **I1. (R52, R54; issue #34, item 3, first part)** Default limits, mail queue job
+  active. Expected: the server log has exactly one "starting" line and one "fully done"
+  line for the step job ("Automation: Execute scheduled activities") between the trigger
+  and the moment no V1 step is `scheduled`, and the "fully done" line gives a duration
+  under 120 s; the log has no "timeout after", "virtual real time limit" or "CPU time
+  limit" line. After the queue drains, the catcher holds exactly 2,000 messages, one for
+  each of `vol0001@example.com` to `vol2000@example.com`.
+- **I2. (R49, R51, R55; issue #34, item 3, second part)** Default limits. Deactivate the
+  mail queue job before triggering the step job. While the step job runs, poll the
+  number of V1 steps `done`; when it is between 500 and 1,500, send SIGKILL to every
+  Odoo process (master and workers). Expected, right after the kill: the number of V1
+  steps `done` equals the number of traces on V1's step mailing and the number of
+  `mail.mail` linked to V1 steps; no `scheduled` V1 step has a trace; the catcher holds
+  no message. Restart Odoo, reactivate the mail queue job, trigger the step job and the
+  mail queue job, and wait until the queue drains. Expected: the catcher holds exactly
+  2,000 messages, one for each address; 2,000 V1 steps `done`; 2,000 traces, all `sent`.
+- **I3. (R51, R52, R55)** A cut by Odoo's own limit: start Odoo with
+  `--limit-time-real-cron=20`, mail queue job deactivated, `step_time_budget` left at 50
+  (longer than the limit, on purpose) and `step_batch_size` at 100. Expected: the log
+  shows the master killing the cron worker ("WorkerCron (<pid>) timeout after 20s") at
+  least once; the job keeps progressing on later polls until no V1 step is due. Then set
+  the limit back to the default, restart, reactivate the mail queue job and wait until
+  the queue drains. Expected: exactly 2,000 messages, one for each address.
+- **I4. (R53)** Mail queue job deactivated. From a separate connection, lock the V1 step
+  of "Vol 0007" (`SELECT ... FOR UPDATE`) and keep that transaction open. Trigger the
+  step job and wait until it is fully done. Expected: 1,999 V1 steps `done`, "Vol
+  0007"'s step `scheduled` with no trace and no email. While the lock is held, call that
+  step's run-button method (Data) from an Odoo shell. Expected: a lock error, and the
+  step unchanged. Release the lock, trigger the step job again. Expected: "Vol 0007"'s
+  step `done` with one trace. Reactivate the mail queue job and wait until the queue
+  drains. Expected: exactly 2,000 messages, one for each address.
+
 ## Integrations
 
-- **Email:** Community's outgoing mail queue and incoming gateway. Replies count only
-  when they reach this database (References / In-Reply-To matching, RFC 5322). Opens
-  depend on images loading and are approximate.
+- **Email:** Community's outgoing mail queue (the mail queue job, woken by a cron
+  trigger, R48) and incoming gateway. Replies count only when they reach this database
+  (References / In-Reply-To matching, RFC 5322). Opens depend on images loading and are
+  approximate.
 - **SMS:** Community's `sms` provider (IAP, or another provider module). Delivery
   reports and bounces depend on the provider's status callbacks. Clicks use Community's
   `/r/<code>/s/<sms id>` short links.
@@ -983,6 +1296,12 @@ demand:
   covering both headers; that is the outgoing mail server's job, not this module's.
 - **Phone numbers:** the `phonenumbers` library 8.12.57 (a Python port of Google's
   libphonenumber), through Community's `phone_validation`.
+- **Odoo's server limits:** `limit_time_real_cron` (default −1, meaning
+  `limit_time_real`, 120 s) and `limit_time_cpu` (60 s) for cron workers in multi-worker
+  mode, and Community's cron runner (`ir.cron._commit_progress`, cron triggers). Section
+  G is designed around them.
+- **Tests only:** a local SMTP catcher (`aiosmtpd` 1.4.6, Apache-2.0, or Mailpit) for I1
+  to I4.
 - No new external protocol.
 
 ## Out of scope
@@ -996,6 +1315,14 @@ demand:
 - A/B testing, send-time optimisation, templates of automations, and a visual editor
   beyond automation_oca's.
 - Back-filling traces for messages sent before installation (R43).
+- Community's mail queue job: its speed, its batch size, and the one email it can send
+  twice when it is itself killed between the mail server's answer and its commit (R55).
+  R56 only documents the setting.
+- automation_oca's timing of negative triggers. A `mail_not_open` or `mail_not_reply`
+  child still counts its delay from the moment its parent step ran, not from the moment
+  the email left the queue; with R48 the difference is normally under a minute.
+- Repairing data left by the earlier, immediate-sending version (a `scheduled` email
+  step that already has a trace from a cut-off run). See Open question 14.
 - Features in the migration PR (Part 1). The optional improvement of section 1.5 is a
   separate upstream proposal.
 
@@ -1045,3 +1372,32 @@ demand:
     query-count check is stable; the timing check may be flaky on a busy runner. Should
     the timing bound stay in the test suite, or move to a separate benchmark, with the
     query-count check kept in CI?
+12. **The "Sent" indicator of email steps (#34).** automation_oca sets `mail_status` to
+    "sent" when the step runs, so with queued sending the participant form shows "Sent"
+    while the email is still in the queue, or even if the mail server later refuses it.
+    R26 already takes SMS indicators from the trace. Should email steps' "Sent"
+    indicator also follow the trace's sent time? The spec leaves automation_oca's
+    indicator unchanged, as the issue asks for nothing more.
+13. **Where I1 to I4 run.** They need a real multi-worker server, a kill and up to ~15
+    minutes each. Should CI run them (for example nightly, or on a label), or should the
+    implementer run them by hand and report the results in the PR? Test 32 covers the
+    same rule (R55) inside CI, by emulation. The timing bound of test 33 has the same
+    caveat as Open question 11.
+14. **Idempotency check on the trace, and old data.** The issue allows either one
+    transaction or an idempotency check. This spec chooses the transaction (R49, R51),
+    which needs no new field. It does not add a check on the trace as a second guard,
+    because a retried step legitimately sends again (R28) and telling a retry from a
+    cut-off would need a new per-attempt counter. A database that ran the earlier
+    version may already hold a `scheduled` email step with a trace from a cut-off run,
+    which the new version would send once more. The module is Alpha and not deployed; is
+    it right to leave such data alone, or should an upgrade step reject those steps?
+15. **Upstream.** R47 to R53 change how automation_oca's own step job works (queued
+    email, batches, savepoints, locks). They would serve every automation_oca user, not
+    only ours. Should they also be proposed to OCA as an `[IMP]` after the 19.0
+    migration merges (like section 1.5)? Our module keeps them until then.
+16. **Batched commits for all step kinds.** R51 commits after each batch whatever the
+    steps' kinds. Before, a run without email steps committed once, at its end, so a
+    crash rolled back every server action and activity of that run. With batches, a
+    crash keeps the batches already committed (those steps are `done` and are not run
+    again). That is what makes reruns safe, but a server action written to rely on "all
+    or nothing" per run would see a change. Is that acceptable?
