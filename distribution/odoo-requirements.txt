@@ -1,4 +1,4 @@
-# odoo/odoo requirements.txt at UNPINNED
+# odoo/odoo requirements.txt at 44fc5931cb35c33cf742e212345df74c5734a528
 # The officially supported versions of the following packages are their
 # python3-* equivalent distributed in Ubuntu 24.04 and Debian 12
 asn1crypto==1.4.0 ; python_version < '3.11'

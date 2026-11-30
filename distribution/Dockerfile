@@ -11,11 +11,11 @@
 # TODO(maintainer, open question Q1 of issue #76): pin a 19.0 commit of https://github.com/odoo/odoo here and
 # run scripts/lock. This session had no access to GitHub, so the commit is not set yet
 # and scripts/check-distribution fails on purpose until it is.
-ARG ODOO_COMMIT=UNPINNED
+ARG ODOO_COMMIT=44fc5931cb35c33cf742e212345df74c5734a528
 
 # --------------------------------------------------------------------------- builder
 # R13: TODO(maintainer, open question Q2 of issue #76) pin ubuntu:24.04 by digest (Renovate's pinDigests does it).
-FROM ubuntu:24.04 AS builder
+FROM ubuntu:24.04@sha256:562111b88caa79c71391c0c4d3c2114a7d5c35915c20561fd893cb1e07929e6b AS builder
 ARG ODOO_COMMIT
 ARG SUITE_COMMIT=unknown
 ARG RTLCSS_VERSION=4.4.0
@@ -94,7 +94,7 @@ RUN PYTHONPATH=/opt/suite/scripts python -m suitectl build-metadata \
 
 # --------------------------------------------------------------------------- runtime
 # R13: TODO(maintainer, open question Q2 of issue #76) pin ubuntu:24.04 by digest (same digest as above).
-FROM ubuntu:24.04 AS runtime
+FROM ubuntu:24.04@sha256:562111b88caa79c71391c0c4d3c2114a7d5c35915c20561fd893cb1e07929e6b AS runtime
 ARG SUITE_COMMIT=unknown
 ARG TARGETARCH=amd64
 ARG WKHTMLTOPDF_VERSION=0.12.6.1-3
@@ -103,8 +103,8 @@ ARG WKHTMLTOPDF_SHA1_AMD64=967390a759707337b46d1c02452e2bb6b2dc6d59
 ARG WKHTMLTOPDF_SHA1_ARM64=90f6e69896d51ef77339d3f3a20f8582bdf496cc
 # TODO(maintainer, open question Q3 of issue #76): the sha256 of each .deb. This session could not
 # download them; the build fails until they are filled in.
-ARG WKHTMLTOPDF_SHA256_AMD64=
-ARG WKHTMLTOPDF_SHA256_ARM64=
+ARG WKHTMLTOPDF_SHA256_AMD64=4f723b2691ad8638a9df960e0421d346d7315083e3583a334f33362280ddba15
+ARG WKHTMLTOPDF_SHA256_ARM64=2095f20256661ebf0983b9311168596c9d012666e21a94bc24f304db6ac69ec5
 ARG PG_REPO_KEY=B97B0AFCAA1A47F044F244A07FCC7D46ACCC4CF8
 ENV DEBIAN_FRONTEND=noninteractive \
     LANG=C.UTF-8 \

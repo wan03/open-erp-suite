@@ -14,7 +14,7 @@ x-suite-environment: &suite-environment
 services:
   db:
     # TODO(maintainer, open question Q2 of issue #76): pin by digest (R13).
-    image: postgres:17.6-bookworm
+    image: postgres:17.6-bookworm@sha256:f3bd19c606e442c3d7bdfa8002e03fe260a1023351e0ea4598032022b68dd6e3
     environment:
       POSTGRES_USER: postgres
       POSTGRES_PASSWORD_FILE: /run/secrets/pg_superuser_password
@@ -68,7 +68,7 @@ services:
 
   proxy:
     # TODO(maintainer, open question Q2 of issue #76): pin by digest (R13).
-    image: caddy:2.10
+    image: caddy:2.10@sha256:c3d7ee5d2b11f9dc54f947f68a734c84e9c9666c92c88a7f30b9cba5da182adb
     ports:
       - "80:80"
       - "443:443"
