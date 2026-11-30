@@ -200,7 +200,7 @@ class DgiiCommon(AccountTestInvoicingCommon):
     def messages(report, move=None, severity=None):
         findings = report.finding_ids
         if move:
-            findings = findings.filtered(lambda f: f.line_id.move_id == move)
+            findings = findings.filtered(lambda f: f.line_id.move_id in move)
         if severity:
             findings = findings.filtered(lambda f: f.severity == severity)
         return findings.mapped("message")

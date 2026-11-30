@@ -12,18 +12,10 @@ class Test606(DgiiCommon):
         super().setUpClass()
         cls.t_serv = cls.taxes("tax_18_purch_serv")
         cls.t_goods = cls.taxes("tax_18_purch")
-        # AT-2, AT-3 (issue #19): ISR on fees at 10 %, the most DGII's pre-validator
-        # accepts for type 02; Community's ret_15_income_person (15 %) is refused.
-        cls.isr_10_fees = cls.tax_ref("ret_15_income_person").copy(
-            {
-                "name": "-10% ISR Fee (test)",
-                "amount": -10.0,
-                "l10n_do_dgii_category": "isr_withholding",
-                "l10n_do_dgii_isr_type": "02",
-            }
-        )
-        cls.t_withheld = (
-            cls.taxes("tax_18_purch_serv", "ret_100_tax_person") | cls.isr_10_fees
+        # AT-2, AT-3: Community's ISR on fees (15 %, type 02), which R96 allows from
+        # period 202607.
+        cls.t_withheld = cls.taxes(
+            "tax_18_purch_serv", "ret_100_tax_person", "ret_15_income_person"
         )
 
     def bill_at1(self):
@@ -55,58 +47,60 @@ class Test606(DgiiCommon):
         )
         self.assert_dgii_file(report, "at01")
 
-    def make_at2(self, ncf="B0100000050", when="2026-03-20"):
+    def make_at2(self, ncf="B0100000050", when="2026-07-20"):
         return self.bill(
             self.pedro, ncf, when, [(self.consulting, 20000.0, self.t_withheld)]
         )
 
     def test_at02_paid_next_month_with_withholdings(self):
-        """AT-2 (R37.1, R38, R39): withholdings appear in the month of payment, in a
-        withholding row that keeps the original document date. ISR at 10 % under
-        type 02 (issue #19: DGII's pre-validator refuses 15 %)."""
+        """AT-2 (R37.1, R38, R39, R96, R100): withholdings appear in the month of
+        payment, in a withholding row that keeps the original document date. 15 %
+        ISR under type 02 is exactly the limit from 202607."""
         move = self.make_at2()
-        self.assertAlmostEqual(move.amount_total, 18000.0)
-        self.pay(move, 18000.0, "2026-04-05", self.bank)
-        march = self.report("606", "202603")
+        self.assertAlmostEqual(move.amount_total, 17000.0)
+        self.pay(move, 17000.0, "2026-08-05", self.bank)
+        july = self.report("606", "202607")
         self.assertEqual(
-            self.rows(march, move),
+            self.rows(july, move),
             [
-                "00100000004|2|02|B0100000050||20260320||20000.00||20000.00|"
+                "00100000004|2|02|B0100000050||20260720||20000.00||20000.00|"
                 "3600.00||||3600.00||||||||04"
             ],
         )
-        self.assert_dgii_file(march, "at02_202603")
-        april = self.report("606", "202604")
+        # R100 (Q18): unpaid, so no ISR is required yet.
+        self.assertFalse(self.messages(july, move, "error"))
+        self.assert_dgii_file(july, "at02_202607")
+        august = self.report("606", "202608")
         self.assertEqual(
-            self.rows(april, move),
+            self.rows(august, move),
             [
-                "00100000004|2|02|B0100000050||20260320|20260405|20000.00||20000.00|"
-                "3600.00|3600.00|||3600.00||02|2000.00|||||02"
+                "00100000004|2|02|B0100000050||20260720|20260805|20000.00||20000.00|"
+                "3600.00|3600.00|||3600.00||02|3000.00|||||02"
             ],
         )
-        self.assertEqual(april.line_ids.kind, "withholding")
-        self.assertFalse(self.messages(april, move, "error"))
-        self.assert_dgii_file(april, "at02_202604")
-        may = self.report("606", "202605")
-        self.assertFalse(self.rows(may, move))
+        self.assertEqual(august.line_ids.kind, "withholding")
+        self.assertFalse(self.messages(august, move, "error"))
+        self.assert_dgii_file(august, "at02_202608")
+        september = self.report("606", "202609")
+        self.assertFalse(self.rows(september, move))
 
     def test_at03_paid_same_month(self):
-        """AT-3 (R38, R42): paid in cash in the same month. ISR at 10 % under type
-        02 (issue #19)."""
-        move = self.make_at2("B0100000051", "2026-03-10")
-        self.pay(move, 18000.0, "2026-03-25", self.cash)
-        march = self.report("606", "202603")
+        """AT-3 (R38, R42, R96): paid in cash in the same month, 15 % ISR in a
+        202607 report."""
+        move = self.make_at2("B0100000051", "2026-07-10")
+        self.pay(move, 17000.0, "2026-07-25", self.cash)
+        july = self.report("606", "202607")
         self.assertEqual(
-            self.rows(march, move),
+            self.rows(july, move),
             [
-                "00100000004|2|02|B0100000051||20260310|20260325|20000.00||20000.00|"
-                "3600.00|3600.00|||3600.00||02|2000.00|||||01"
+                "00100000004|2|02|B0100000051||20260710|20260725|20000.00||20000.00|"
+                "3600.00|3600.00|||3600.00||02|3000.00|||||01"
             ],
         )
-        self.assertFalse(self.messages(march, move, "error"))
-        self.assert_dgii_file(march, "at03")
-        april = self.report("606", "202604")
-        self.assertFalse(self.rows(april, move))
+        self.assertFalse(self.messages(july, move, "error"))
+        self.assert_dgii_file(july, "at03")
+        august = self.report("606", "202608")
+        self.assertFalse(self.rows(august, move))
 
     def test_at04_supplier_credit_note(self):
         """AT-4 (R18, R19, R42, R48, R64): a credit note created by reversal, its
@@ -334,44 +328,47 @@ class Test606(DgiiCommon):
         )
 
     def test_at09_withholding_at_payment_time(self):
-        """AT-9 (R37.2): ISR withheld on the payment entry, shared among the bills
-        it pays in proportion to the reconciled amounts."""
+        """AT-9 (R37.2, R96): ISR withheld on the payment entry, shared among the
+        bills it pays in proportion to the reconciled amounts; each share is within
+        its row's limit (15 % of field 8 from 202607)."""
         bill = self.bill(
             self.pedro,
             "B0100000060",
-            "2026-03-15",
+            "2026-07-15",
             [(self.consulting, 10000.0, self.t_serv)],
         )
-        entry = self.payment_entry(self.pedro, "2026-04-02", 11800.0, 1500.0, 10000.0)
+        entry = self.payment_entry(self.pedro, "2026-08-02", 11800.0, 1500.0, 10000.0)
         entry.action_post()
         self.reconcile(bill, entry)
-        april = self.report("606", "202604")
-        line = april.line_ids.filtered(lambda r: r.move_id == bill)
+        august = self.report("606", "202608")
+        line = august.line_ids.filtered(lambda r: r.move_id == bill)
         self.assertEqual(line.kind, "withholding")
-        self.assertEqual(line.f606_07, "20260402")
+        self.assertEqual(line.f606_07, "20260802")
         self.assertEqual(line.f606_17, "02")
         self.assertEqual(line.f606_18, "1500.00")
+        self.assertFalse(self.messages(august, bill, "error"))
 
         first = self.bill(
             self.pedro,
             "B0100000062",
-            "2026-03-16",
+            "2026-07-16",
             [(self.consulting, 10000.0, self.t_serv)],
         )
         second = self.bill(
             self.pedro,
             "B0100000063",
-            "2026-03-16",
+            "2026-07-16",
             [(self.consulting, 5000.0, self.t_serv)],
         )
-        entry = self.payment_entry(self.pedro, "2026-04-03", 17700.0, 2250.0, 15000.0)
+        entry = self.payment_entry(self.pedro, "2026-08-03", 17700.0, 2250.0, 15000.0)
         entry.action_post()
         self.reconcile(first, second, entry)
-        april.action_generate()
-        by_move = {line.move_id: line for line in april.line_ids}
+        august.action_generate()
+        by_move = {line.move_id: line for line in august.line_ids}
         self.assertEqual(by_move[first].f606_18, "1500.00")
         self.assertEqual(by_move[second].f606_18, "750.00")
         self.assertEqual(by_move[first].kind, "withholding")
+        self.assertFalse(self.messages(august, first | second, "error"))
 
     def test_at10_mismatched_totals_and_unclassified_tax(self):
         """AT-10 (R29, R33, R62)."""
