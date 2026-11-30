@@ -543,6 +543,8 @@ class AccountMove(models.Model):
         )
         if builder.type == "32" and builder.total < RFCE_THRESHOLD:
             document._l10n_do_ecf_build_rfce(signed)
+        for note in builder.notes:
+            self.message_post(body=note)
         return document
 
     @api.model
