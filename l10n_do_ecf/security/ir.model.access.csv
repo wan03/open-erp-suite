@@ -19,3 +19,9 @@ access_trusted_certificate_user,e-CF trusted certificate user,model_l10n_do_ecf_
 access_trusted_certificate_manager,e-CF trusted certificate manager,model_l10n_do_ecf_trusted_certificate,account.group_account_manager,1,1,1,1
 access_trusted_root_manager,e-CF trusted CA root manager,model_l10n_do_ecf_trusted_root,account.group_account_manager,1,0,0,0
 access_trusted_root_system,e-CF trusted CA root system,model_l10n_do_ecf_trusted_root,base.group_system,1,1,1,1
+access_revocation_source_manager,e-CF revocation list manager,model_l10n_do_ecf_revocation_source,account.group_account_manager,1,0,0,0
+access_revocation_source_system,e-CF revocation list system,model_l10n_do_ecf_revocation_source,base.group_system,1,1,1,1
+access_revocation_entry_manager,e-CF revoked certificate manager,model_l10n_do_ecf_revocation_entry,account.group_account_manager,1,0,0,0
+access_revocation_entry_system,e-CF revoked certificate system,model_l10n_do_ecf_revocation_entry,base.group_system,1,1,1,1
+access_revocation_result_user,e-CF revocation result user,model_l10n_do_ecf_revocation_result,account.group_account_invoice,1,0,0,0
+access_revocation_result_system,e-CF revocation result system,model_l10n_do_ecf_revocation_result,base.group_system,1,1,1,1

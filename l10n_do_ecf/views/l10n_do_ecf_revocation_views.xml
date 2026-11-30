@@ -1,0 +1,182 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <!-- Revocation spec RV12, RV19: the revocation lists of trusted roots. -->
+    <record id="view_l10n_do_ecf_revocation_source_list" model="ir.ui.view">
+        <field name="name">l10n_do_ecf.revocation.source.list</field>
+        <field name="model">l10n_do_ecf.revocation.source</field>
+        <field name="arch" type="xml">
+            <list
+                decoration-danger="last_attempt_failed and state != 'current'"
+                decoration-warning="state == 'stale'"
+                decoration-muted="not active"
+            >
+                <field name="root_id" optional="show" />
+                <field
+                    name="company_id"
+                    groups="base.group_multi_company"
+                    optional="hide"
+                />
+                <field name="signer_subject" />
+                <field name="first_url" string="URL" />
+                <field name="origin" optional="show" />
+                <field
+                    name="state"
+                    widget="badge"
+                    decoration-success="state == 'current'"
+                    decoration-warning="state == 'stale'"
+                    decoration-danger="state == 'missing'"
+                />
+                <field name="this_update" optional="show" />
+                <field name="next_update" />
+                <field name="crl_number" optional="hide" />
+                <field name="entry_count" optional="show" />
+                <field name="downloaded_at" optional="show" />
+                <field name="last_attempt_failed" optional="hide" />
+                <field name="last_error_kind" optional="show" />
+                <field name="consecutive_failures" optional="hide" />
+                <field name="active" column_invisible="True" />
+                <button
+                    name="action_download_now"
+                    string="Download now"
+                    type="object"
+                    icon="fa-download"
+                    groups="base.group_system"
+                />
+            </list>
+        </field>
+    </record>
+    <record id="view_l10n_do_ecf_revocation_source_form" model="ir.ui.view">
+        <field name="name">l10n_do_ecf.revocation.source.form</field>
+        <field name="model">l10n_do_ecf.revocation.source</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button
+                        name="action_download_now"
+                        string="Download now"
+                        type="object"
+                        class="oe_highlight"
+                        groups="base.group_system"
+                        invisible="not id"
+                    />
+                    <field name="state" widget="statusbar" />
+                </header>
+                <sheet>
+                    <widget
+                        name="web_ribbon"
+                        title="Archived"
+                        bg_color="text-bg-danger"
+                        invisible="active"
+                    />
+                    <p class="text-muted" invisible="id">
+                        Upload the certificate of the certification authority that
+                        signs the list (this root, or a CA it signs directly), and
+                        the addresses where the authority publishes the list, one per
+                        line. Only the certificate's subject and public key are kept.
+                    </p>
+                    <group>
+                        <group string="List">
+                            <field name="root_id" readonly="id" />
+                            <field
+                                name="company_id"
+                                groups="base.group_multi_company"
+                            />
+                            <field
+                                name="signer_certificate"
+                                invisible="id"
+                                required="not id"
+                            />
+                            <field name="signer_subject" invisible="not id" />
+                            <field name="signer_key_hash" invisible="not id" />
+                            <field name="signer_may_sign_crl" invisible="not id" />
+                            <field name="urls" />
+                            <field name="ignored_urls" invisible="not ignored_urls" />
+                            <field name="origin" invisible="not id" />
+                            <field
+                                name="first_seen_at"
+                                invisible="origin != 'response'"
+                            />
+                            <field
+                                name="first_seen_response_id"
+                                invisible="origin != 'response'"
+                            />
+                            <field name="active" invisible="1" />
+                        </group>
+                        <group string="Cached list" invisible="not id">
+                            <field name="this_update" />
+                            <field name="next_update" />
+                            <field name="crl_number" />
+                            <field name="entry_count" />
+                            <field name="downloaded_at" />
+                            <field name="crl_url" />
+                            <field name="crl_sha256" />
+                            <field name="crl_size" />
+                            <field name="crl_attachment_id" />
+                            <field name="refresh_requested" />
+                        </group>
+                    </group>
+                    <group string="Last attempt" invisible="not last_attempt_at">
+                        <field name="last_attempt_at" />
+                        <field name="last_attempt_failed" />
+                        <field name="last_error_kind" />
+                        <field name="last_error" />
+                        <field name="consecutive_failures" />
+                    </group>
+                    <notebook invisible="not id">
+                        <page string="Revoked certificates" name="entries">
+                            <field name="entry_ids">
+                                <list>
+                                    <field name="serial" />
+                                    <field name="revocation_date" />
+                                    <field name="reason" />
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter />
+            </form>
+        </field>
+    </record>
+    <record id="view_l10n_do_ecf_revocation_source_search" model="ir.ui.view">
+        <field name="name">l10n_do_ecf.revocation.source.search</field>
+        <field name="model">l10n_do_ecf.revocation.source</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="signer_subject" />
+                <field name="urls" />
+                <field name="root_id" />
+                <filter
+                    name="failing"
+                    string="Last download failed"
+                    domain="[('last_attempt_failed', '=', True)]"
+                />
+                <separator />
+                <filter
+                    name="inactive"
+                    string="Archived"
+                    domain="[('active', '=', False)]"
+                />
+                <group>
+                    <filter
+                        name="group_root"
+                        string="Trusted root"
+                        context="{'group_by': 'root_id'}"
+                    />
+                </group>
+            </search>
+        </field>
+    </record>
+    <record id="action_l10n_do_ecf_revocation_source" model="ir.actions.act_window">
+        <field name="name">Revocation lists</field>
+        <field name="res_model">l10n_do_ecf.revocation.source</field>
+        <field name="view_mode">list,form</field>
+    </record>
+    <menuitem
+        id="menu_l10n_do_ecf_revocation_source"
+        action="action_l10n_do_ecf_revocation_source"
+        parent="menu_l10n_do_ecf_root"
+        groups="base.group_system,account.group_account_manager"
+        sequence="41"
+    />
+</odoo>
