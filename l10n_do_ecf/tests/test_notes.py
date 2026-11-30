@@ -877,9 +877,7 @@ class TestEcfNotes(EcfCommon):
         self.assertAlmostEqual(first.amount_total, 5100.0)
         self.assertEqual(first.l10n_do_ecf_modification_code, "3")
         self.post(first)
-        self.assertXmlValues(
-            self.xml_tree(first), {f"{TOTALS}/MontoTotal": "7080.00"}
-        )
+        self.assertXmlValues(self.xml_tree(first), {f"{TOTALS}/MontoTotal": "7080.00"})
         second = self.reverse(bill, "2026-08-21")
         second.invoice_line_ids.price_unit = 5000.0
         self.assertAlmostEqual(second.amount_total, 4250.0)
@@ -992,9 +990,7 @@ class TestEcfNotes(EcfCommon):
             "l10n_do_ecf_modification_code": "5",
         }
         line = [self.line("Almuerzo ejecutivo", 2, 400.0, self.t18)]
-        second = self.make_invoice(
-            date="2026-08-13", lines=line, post=False, **values
-        )
+        second = self.make_invoice(date="2026-08-13", lines=line, post=False, **values)
         self.assertRefused(second, "E320000000001", "E310000000001")
         consumer_code_5 = self.make_invoice(
             partner=self.partner_c,

@@ -14,7 +14,6 @@ from odoo.addons.account.models.account_move import AccountMove as AccountMoveBa
 from odoo.addons.account.models.sequence_mixin import SequenceMixin
 
 from ..const import (
-    ACCEPTED_STATES,
     CATEGORY_DEFAULT_TYPE,
     CONTINGENCY_LEGEND,
     CREDIT_NOTE_ITBIS_DAYS,
@@ -478,9 +477,7 @@ class AccountMove(models.Model):
             for line in self.line_ids
             if line.tax_line_id.l10n_do_ecf_withholding_kind
         )
-        return float_round(
-            abs(self.amount_total_signed) + withheld, precision_digits=2
-        )
+        return float_round(abs(self.amount_total_signed) + withheld, precision_digits=2)
 
     def _l10n_do_ecf_total_dop(self):
         """R125: MontoTotal of the move's latest e-CF document that is not

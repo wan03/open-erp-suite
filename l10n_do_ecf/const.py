@@ -78,9 +78,7 @@ MODIFICATION_CODES = [
 # by a tax-credit invoice (our wording).
 TAX_CREDIT_REASON = "Sustituida por factura de crédito fiscal"
 # R80: printed on a type 34 with IndicadorNotaCredito 1 (our wording).
-LATE_CREDIT_NOTE_TEXT = (
-    "Nota de crédito emitida después de 30 días: no reduce el ITBIS"
-)
+LATE_CREDIT_NOTE_TEXT = "Nota de crédito emitida después de 30 días: no reduce el ITBIS"
 
 # Appendix A.4, TipoIngresosValidationType.
 INCOME_TYPES = [
