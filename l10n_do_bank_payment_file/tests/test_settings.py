@@ -70,8 +70,10 @@ class TestSettings(BanescoCommon):
         arch = self.env["account.payment.order"].get_view(view_type="form")["arch"]
         self.assertIn('name="l10n_do_channel"', arch)
         self.assertIn('name="l10n_do_banesco_reminder"', arch)
-        with Form(self.env["account.payment.order"]) as form:
-            form.payment_type = "outbound"
+        Order = self.env["account.payment.order"].with_context(
+            default_payment_type="outbound"
+        )
+        with Form(Order) as form:
             form.payment_method_line_id = self.method_line
             self.assertEqual(form.l10n_do_channel, "ach")
             form.date_scheduled = "2026-12-15"

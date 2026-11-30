@@ -58,7 +58,7 @@ class TestNormalize(TransactionCase):
         self.assertEqual(normalize_email("Pagos <pagos@suplidora.example>"), "")
         self.assertEqual(normalize_email("a+b@suplidora.example"), "")
         self.assertEqual(normalize_email(False), "")
-        long_email = "a" * 39 + "@x.example"  # 50 characters
+        long_email = "a" * 40 + "@x.example"  # 50 characters
         self.assertEqual(normalize_email(long_email), long_email)
         self.assertEqual(normalize_email("a" + long_email), "")
 

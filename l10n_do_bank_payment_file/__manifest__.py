@@ -14,6 +14,18 @@
     "depends": [
         "account_payment_batch_oca",
     ],
-    "data": [],
+    "data": [
+        "data/account_payment_method.xml",
+        "data/res_bank_data.xml",
+        "views/res_bank_views.xml",
+        "views/res_partner_bank_views.xml",
+        "views/account_payment_method_line_views.xml",
+        "views/account_payment_order_views.xml",
+    ],
+    "assets": {
+        "web.assets_tests": [
+            "l10n_do_bank_payment_file/static/tests/tours/*.esm.js",
+        ],
+    },
     "installable": True,
 }

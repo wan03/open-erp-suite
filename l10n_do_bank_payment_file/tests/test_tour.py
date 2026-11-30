@@ -20,7 +20,7 @@ class TestTour(BanescoCommon, HttpCase):
         cls.accountant = new_test_user(
             cls.env,
             login="contable_banesco",
-            groups="account.group_account_user,"
+            groups="account.group_account_user,base.group_partner_manager,"
             "account_payment_batch_oca.group_account_payment",
             company_id=cls.company.id,
             company_ids=[Command.set(cls.company.ids)],

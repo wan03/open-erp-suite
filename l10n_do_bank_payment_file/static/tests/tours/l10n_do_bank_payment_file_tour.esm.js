@@ -39,11 +39,11 @@ registry.category("web_tour.tours").add("l10n_do_bank_payment_file_tour", {
         },
         {
             content: "The order uses the Banesco file, by ACH",
-            trigger: ".o_form_view div[name='l10n_do_channel']:contains('ACH')",
+            trigger: ".o_form_view div[name='l10n_do_channel'] input:value('ACH')",
         },
         {
             content: "Fixed execution date by default",
-            trigger: "div[name='date_prefered']:contains('Fixed')",
+            trigger: "div[name='date_prefered'] input:value('Fixed Date')",
         },
         {
             // The spec's date is 2026-12-15 with the clock frozen at 2026-12-10;
@@ -51,7 +51,7 @@ registry.category("web_tour.tours").add("l10n_do_bank_payment_file_tour", {
             // future (an execution date in the past is refused).
             content: "Set the execution date",
             trigger: "div[name='date_scheduled'] input",
-            run: `edit ${DateTime.now().plus({days: 5}).toFormat("MM/dd/yyyy")}`,
+            run: `edit ${DateTime.now().plus({days: 5}).toFormat("MM/dd/yyyy")} && press Enter`,
         },
         ...stepUtils.saveForm(),
         {

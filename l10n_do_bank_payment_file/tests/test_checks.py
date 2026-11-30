@@ -50,7 +50,7 @@ class TestChecks(BanescoCommon):
 
     def test_at07b_debit_account_too_long(self):
         """AT-7 (b) (R21): the journal's account has at most 12 digits."""
-        self.company_account.acc_number = "1234-567890-123"
+        self.company_account.sudo().acc_number = "1234-567890-123"
         order = self._order(self.b1 | self.b3)
         self._assert_confirm_fails(order, "1234567890123", "12 digits")
 

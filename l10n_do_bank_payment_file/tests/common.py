@@ -190,9 +190,14 @@ class BanescoCommon(AccountTestInvoicingCommon):
             {
                 "payment_type": "outbound",
                 "payment_method_line_id": (method_line or self.method_line).id,
+                **vals,
+            }
+        )
+        # OCA computes the date type from the method line at creation.
+        order.write(
+            {
                 "date_prefered": date_prefered,
                 "date_scheduled": date_scheduled if date_prefered == "fixed" else False,
-                **vals,
             }
         )
         for bill in bills:
