@@ -1,0 +1,505 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* account_bill_receipt_match
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-30 11:18+0000\n"
+"PO-Revision-Date: 2026-11-30 11:18+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: account_bill_receipt_match
+#. odoo-python
+#: code:addons/account_bill_receipt_match/models/account_move.py:0
+msgid ""
+"%(product)s, %(order)s: received %(received)s, allowed %(allowed)s, billed "
+"to date %(billed)s, excess %(excess)s"
+msgstr ""
+"%(product)s, %(order)s: recibido %(received)s, permitido %(allowed)s, "
+"facturado a la fecha %(billed)s, exceso %(excess)s"
+
+#. module: account_bill_receipt_match
+#. odoo-python
+#: code:addons/account_bill_receipt_match/models/account_move.py:0
+msgid "%s has no released receipt hold."
+msgstr "%s no tiene una detención por recepción liberada."
+
+#. module: account_bill_receipt_match
+#. odoo-python
+#: code:addons/account_bill_receipt_match/models/account_move.py:0
+msgid "%s is not on receipt hold."
+msgstr "%s no está detenida por recepción."
+
+#. module: account_bill_receipt_match
+#: model:ir.model.fields,field_description:account_bill_receipt_match.field_account_move_line__receipt_allowed_qty
+msgid "Allowed"
+msgstr "Permitido"
+
+#. module: account_bill_receipt_match
+#: model:ir.model.fields,help:account_bill_receipt_match.field_res_company__receipt_match_check_service
+#: model:ir.model.fields,help:account_bill_receipt_match.field_res_config_settings__receipt_match_check_service
+msgid ""
+"Also compare billed services with the received quantity typed on the "
+"purchase order line."
+msgstr ""
+"Comparar también los servicios facturados con la cantidad recibida escrita "
+"en la línea de la orden de compra."
+
+#. module: account_bill_receipt_match
+#: model:ir.model.fields,field_description:account_bill_receipt_match.field_account_bill_receipt_release__move_id
+msgid "Bill"
+msgstr "Factura"
+
+#. module: account_bill_receipt_match
+#: model:mail.activity.type,summary:account_bill_receipt_match.mail_activity_receipt_mismatch
+msgid "Bill charges more than was received"
+msgstr "La factura cobra más de lo recibido"
+
+#. module: account_bill_receipt_match
+#: model:ir.model.fields,field_description:account_bill_receipt_match.field_account_move_line__receipt_billed_to_date_qty
+msgid "Billed to date"
+msgstr "Facturado a la fecha"
+
+#. module: account_bill_receipt_match
+#: model_terms:ir.ui.view,arch_db:account_bill_receipt_match.account_bill_receipt_release_view_form
+msgid "Cancel"
+msgstr "Cancelar"
+
+#. module: account_bill_receipt_match
+#: model:ir.model.fields,field_description:account_bill_receipt_match.field_res_company__receipt_match_check_service
+#: model:ir.model.fields,field_description:account_bill_receipt_match.field_res_config_settings__receipt_match_check_service
+msgid "Check service lines"
+msgstr "Controlar líneas de servicio"
+
+#. module: account_bill_receipt_match
+#: model:ir.model.fields,field_description:account_bill_receipt_match.field_account_move_line__receipt_checked
+msgid "Checked against receipts"
+msgstr "Controlada contra recepciones"
+
+#. module: account_bill_receipt_match
+#: model:ir.model,name:account_bill_receipt_match.model_res_company
+msgid "Companies"
+msgstr "Empresas"
+
+#. module: account_bill_receipt_match
+#: model:ir.model.fields,help:account_bill_receipt_match.field_account_bank_statement_line__receipt_check_state
+#: model:ir.model.fields,help:account_bill_receipt_match.field_account_move__receipt_check_state
+msgid ""
+"Comparison of the billed quantities with what was received on the purchase "
+"order lines. A bill on hold cannot be paid until the goods arrive, a credit "
+"is posted or the hold is released."
+msgstr ""
+"Comparación de las cantidades facturadas con lo recibido en las líneas de la"
+" orden de compra. Una factura con pago detenido no se puede pagar hasta que "
+"llegue la mercancía, se registre una nota de crédito o se libere la "
+"detención."
+
+#. module: account_bill_receipt_match
+#: model:ir.model,name:account_bill_receipt_match.model_res_config_settings
+msgid "Config Settings"
+msgstr "Ajustes de configuración"
+
+#. module: account_bill_receipt_match
+#: model:ir.model.fields,field_description:account_bill_receipt_match.field_account_bill_receipt_release__create_uid
+msgid "Created by"
+msgstr "Creado por"
+
+#. module: account_bill_receipt_match
+#: model:ir.model.fields,field_description:account_bill_receipt_match.field_account_bill_receipt_release__create_date
+msgid "Created on"
+msgstr "Creado el"
+
+#. module: account_bill_receipt_match
+#: model:ir.model.fields,field_description:account_bill_receipt_match.field_account_move_line__receipt_credited_qty
+msgid "Credited"
+msgstr "Acreditado"
+
+#. module: account_bill_receipt_match
+#: model:ir.model.fields,field_description:account_bill_receipt_match.field_account_bill_receipt_release__display_name
+#: model:ir.model.fields,field_description:account_bill_receipt_match.field_account_move__display_name
+#: model:ir.model.fields,field_description:account_bill_receipt_match.field_account_move_line__display_name
+#: model:ir.model.fields,field_description:account_bill_receipt_match.field_account_payment_register__display_name
+#: model:ir.model.fields,field_description:account_bill_receipt_match.field_res_company__display_name
+#: model:ir.model.fields,field_description:account_bill_receipt_match.field_res_config_settings__display_name
+msgid "Display Name"
+msgstr "Nombre mostrado"
+
+#. module: account_bill_receipt_match
+#: model:ir.model.fields,field_description:account_bill_receipt_match.field_account_move_line__receipt_excess_qty
+msgid "Excess"
+msgstr "Exceso"
+
+#. module: account_bill_receipt_match
+#: model_terms:ir.ui.view,arch_db:account_bill_receipt_match.view_move_form
+msgid "Hold again"
+msgstr "Detener de nuevo"
+
+#. module: account_bill_receipt_match
+#: model_terms:ir.ui.view,arch_db:account_bill_receipt_match.res_config_settings_view_form
+msgid "Hold bills that exceed receipts"
+msgstr "Detener facturas que exceden lo recibido"
+
+#. module: account_bill_receipt_match
+#: model:ir.model.fields,field_description:account_bill_receipt_match.field_account_bank_statement_line__receipt_release_reason
+#: model:ir.model.fields,field_description:account_bill_receipt_match.field_account_move__receipt_release_reason
+msgid "Hold release reason"
+msgstr "Motivo de la liberación"
+
+#. module: account_bill_receipt_match
+#: model:ir.model.fields,field_description:account_bill_receipt_match.field_account_bank_statement_line__receipt_release_user_id
+#: model:ir.model.fields,field_description:account_bill_receipt_match.field_account_move__receipt_release_user_id
+msgid "Hold released by"
+msgstr "Detención liberada por"
+
+#. module: account_bill_receipt_match
+#. odoo-python
+#: code:addons/account_bill_receipt_match/models/account_move.py:0
+msgid "Hold released by %(user)s on %(date)s: %(reason)s"
+msgstr "Detención liberada por %(user)s el %(date)s: %(reason)s"
+
+#. module: account_bill_receipt_match
+#: model:ir.model.fields,field_description:account_bill_receipt_match.field_account_bank_statement_line__receipt_release_date
+#: model:ir.model.fields,field_description:account_bill_receipt_match.field_account_move__receipt_release_date
+msgid "Hold released on"
+msgstr "Detención liberada el"
+
+#. module: account_bill_receipt_match
+#: model:ir.model.fields,help:account_bill_receipt_match.field_account_move_line__receipt_order_status
+msgid "How much of the purchase order has been received."
+msgstr "Cuánto se ha recibido de la orden de compra."
+
+#. module: account_bill_receipt_match
+#: model:ir.model.fields,field_description:account_bill_receipt_match.field_account_bill_receipt_release__id
+#: model:ir.model.fields,field_description:account_bill_receipt_match.field_account_move__id
+#: model:ir.model.fields,field_description:account_bill_receipt_match.field_account_move_line__id
+#: model:ir.model.fields,field_description:account_bill_receipt_match.field_account_payment_register__id
+#: model:ir.model.fields,field_description:account_bill_receipt_match.field_res_company__id
+#: model:ir.model.fields,field_description:account_bill_receipt_match.field_res_config_settings__id
+msgid "ID"
+msgstr "ID"
+
+#. module: account_bill_receipt_match
+#: model:ir.model,name:account_bill_receipt_match.model_account_move
+msgid "Journal Entry"
+msgstr "Asiento contable"
+
+#. module: account_bill_receipt_match
+#: model:ir.model,name:account_bill_receipt_match.model_account_move_line
+msgid "Journal Item"
+msgstr "Apunte contable"
+
+#. module: account_bill_receipt_match
+#: model:ir.model.fields,field_description:account_bill_receipt_match.field_account_bill_receipt_release__write_uid
+msgid "Last Updated by"
+msgstr "Última actualización por"
+
+#. module: account_bill_receipt_match
+#: model:ir.model.fields,field_description:account_bill_receipt_match.field_account_bill_receipt_release__write_date
+msgid "Last Updated on"
+msgstr "Última actualización el"
+
+#. module: account_bill_receipt_match
+#: model:ir.model.fields.selection,name:account_bill_receipt_match.selection__account_move__receipt_check_state__matched
+msgid "Matched"
+msgstr "Conforme"
+
+#. module: account_bill_receipt_match
+#: model:ir.model.fields.selection,name:account_bill_receipt_match.selection__account_move__receipt_check_state__none
+msgid "Not checked"
+msgstr "Sin control"
+
+#. module: account_bill_receipt_match
+#: model:ir.model.fields.selection,name:account_bill_receipt_match.selection__account_move__receipt_check_state__hold
+msgid "On hold"
+msgstr "Pago detenido"
+
+#. module: account_bill_receipt_match
+#: model_terms:ir.ui.view,arch_db:account_bill_receipt_match.view_account_bill_filter
+msgid "On receipt hold"
+msgstr "Detenidas por recepción"
+
+#. module: account_bill_receipt_match
+#. odoo-python
+#: code:addons/account_bill_receipt_match/models/account_move.py:0
+msgid "Only accounting administrators can recheck receipts."
+msgstr "Solo los administradores contables pueden revisar recepciones."
+
+#. module: account_bill_receipt_match
+#. odoo-python
+#: code:addons/account_bill_receipt_match/models/account_move.py:0
+msgid ""
+"Only members of the group “Release receipt holds” can release a receipt hold"
+" or put it back."
+msgstr ""
+"Solo los miembros del grupo «Liberar pagos detenidos por recepción» pueden "
+"liberar una detención o volver a aplicarla."
+
+#. module: account_bill_receipt_match
+#: model:ir.model.fields,field_description:account_bill_receipt_match.field_account_move_line__receipt_order_status
+msgid "Order Receipt Status"
+msgstr "Estado de recepción de la orden"
+
+#. module: account_bill_receipt_match
+#: model:ir.model.fields,field_description:account_bill_receipt_match.field_account_move_line__receipt_ordered_qty
+msgid "Ordered"
+msgstr "Pedido"
+
+#. module: account_bill_receipt_match
+#: model:ir.model.fields,field_description:account_bill_receipt_match.field_res_company__receipt_match_tolerance
+#: model:ir.model.fields,field_description:account_bill_receipt_match.field_res_config_settings__receipt_match_tolerance
+msgid "Over-billing tolerance (%)"
+msgstr "Tolerancia de sobrefacturación (%)"
+
+#. module: account_bill_receipt_match
+#: model:ir.model,name:account_bill_receipt_match.model_account_payment_register
+msgid "Pay"
+msgstr "Pagar"
+
+#. module: account_bill_receipt_match
+#. odoo-python
+#: code:addons/account_bill_receipt_match/models/account_move.py:0
+msgid "Payment hold released by %(user)s. Reason: %(reason)s"
+msgstr "Detención liberada por %(user)s. Motivo: %(reason)s"
+
+#. module: account_bill_receipt_match
+#. odoo-python
+#: code:addons/account_bill_receipt_match/models/account_move.py:0
+msgid "Payment on hold: this bill charges more than has been received."
+msgstr "Pago detenido: esta factura cobra más de lo recibido."
+
+#. module: account_bill_receipt_match
+#: model_terms:ir.ui.view,arch_db:account_bill_receipt_match.view_move_form
+msgid ""
+"Payment on hold: this bill charges more than has been received. See the "
+"Receipt check tab."
+msgstr ""
+"Pago detenido: esta factura cobra más de lo recibido. Vea la pestaña Control"
+" de recepción."
+
+#. module: account_bill_receipt_match
+#: model:ir.model.fields,help:account_bill_receipt_match.field_res_company__receipt_match_tolerance
+#: model:ir.model.fields,help:account_bill_receipt_match.field_res_config_settings__receipt_match_tolerance
+msgid ""
+"Percentage of the received quantity that a vendor may bill on top of what "
+"was received before the bill is put on hold."
+msgstr ""
+"Porcentaje de la cantidad recibida que un proveedor puede facturar por "
+"encima de lo recibido antes de que se detenga el pago de la factura."
+
+#. module: account_bill_receipt_match
+#. odoo-python
+#: code:addons/account_bill_receipt_match/models/account_move.py:0
+msgid "Please give a reason to release the hold."
+msgstr "Indique un motivo para liberar la detención."
+
+#. module: account_bill_receipt_match
+#: model_terms:ir.ui.view,arch_db:account_bill_receipt_match.view_move_form
+msgid "Put this bill back on payment hold?"
+msgstr "¿Volver a detener el pago de esta factura?"
+
+#. module: account_bill_receipt_match
+#: model:ir.model.fields,field_description:account_bill_receipt_match.field_account_bill_receipt_release__reason
+msgid "Reason"
+msgstr "Motivo"
+
+#. module: account_bill_receipt_match
+#: model:ir.model.fields,field_description:account_bill_receipt_match.field_account_bank_statement_line__receipt_release_banner
+#: model:ir.model.fields,field_description:account_bill_receipt_match.field_account_move__receipt_release_banner
+msgid "Receipt Release Banner"
+msgstr "Aviso de liberación"
+
+#. module: account_bill_receipt_match
+#: model:ir.model.fields,field_description:account_bill_receipt_match.field_account_move_line__receipt_uom_id
+msgid "Receipt Unit"
+msgstr "Unidad de recepción"
+
+#. module: account_bill_receipt_match
+#: model:ir.model.fields,field_description:account_bill_receipt_match.field_account_bank_statement_line__receipt_check_state
+#: model:ir.model.fields,field_description:account_bill_receipt_match.field_account_move__receipt_check_state
+#: model_terms:ir.ui.view,arch_db:account_bill_receipt_match.view_account_bill_filter
+#: model_terms:ir.ui.view,arch_db:account_bill_receipt_match.view_move_form
+msgid "Receipt check"
+msgstr "Control de recepción"
+
+#. module: account_bill_receipt_match
+#. odoo-python
+#: code:addons/account_bill_receipt_match/models/account_move.py:0
+msgid "Receipt check is now: %s."
+msgstr "El control de recepción ahora es: %s."
+
+#. module: account_bill_receipt_match
+#: model:ir.model.fields,field_description:account_bill_receipt_match.field_account_bank_statement_line__receipt_check_line_ids
+#: model:ir.model.fields,field_description:account_bill_receipt_match.field_account_move__receipt_check_line_ids
+msgid "Receipt check lines"
+msgstr "Líneas del control de recepción"
+
+#. module: account_bill_receipt_match
+#: model_terms:ir.ui.view,arch_db:account_bill_receipt_match.view_account_bill_filter
+msgid "Receipt hold released"
+msgstr "Detenciones liberadas"
+
+#. module: account_bill_receipt_match
+#: model:res.groups.privilege,name:account_bill_receipt_match.res_groups_privilege_receipt_hold
+msgid "Receipt holds"
+msgstr "Detenciones por recepción"
+
+#. module: account_bill_receipt_match
+#: model:mail.activity.type,name:account_bill_receipt_match.mail_activity_receipt_mismatch
+msgid "Receipt mismatch"
+msgstr "Recepción no conforme"
+
+#. module: account_bill_receipt_match
+#: model:ir.model.fields,field_description:account_bill_receipt_match.field_account_move_line__receipt_received_qty
+msgid "Received"
+msgstr "Recibido"
+
+#. module: account_bill_receipt_match
+#: model:ir.actions.server,name:account_bill_receipt_match.action_recheck_receipts
+msgid "Recheck receipts"
+msgstr "Revisar recepciones"
+
+#. module: account_bill_receipt_match
+#: model:ir.model,name:account_bill_receipt_match.model_account_bill_receipt_release
+msgid "Release a receipt hold on a vendor bill"
+msgstr "Liberar la detención por recepción de una factura de proveedor"
+
+#. module: account_bill_receipt_match
+#: model:res.groups,comment:account_bill_receipt_match.group_receipt_hold_release
+msgid ""
+"Release a vendor bill held because it charges more than was received, or put"
+" it back on hold."
+msgstr ""
+"Liberar una factura de proveedor detenida porque cobra más de lo recibido, o"
+" volver a detenerla."
+
+#. module: account_bill_receipt_match
+#. odoo-python
+#: code:addons/account_bill_receipt_match/models/account_move.py:0
+#: model_terms:ir.ui.view,arch_db:account_bill_receipt_match.account_bill_receipt_release_view_form
+#: model_terms:ir.ui.view,arch_db:account_bill_receipt_match.view_move_form
+msgid "Release hold"
+msgstr "Liberar pago"
+
+#. module: account_bill_receipt_match
+#: model:res.groups,name:account_bill_receipt_match.group_receipt_hold_release
+msgid "Release receipt holds"
+msgstr "Liberar pagos detenidos por recepción"
+
+#. module: account_bill_receipt_match
+#: model:ir.model.fields,field_description:account_bill_receipt_match.field_account_move_line__receipt_released_qty
+#: model:ir.model.fields.selection,name:account_bill_receipt_match.selection__account_move__receipt_check_state__released
+msgid "Released"
+msgstr "Detención liberada"
+
+#. module: account_bill_receipt_match
+#. odoo-python
+#: code:addons/account_bill_receipt_match/models/account_move.py:0
+msgid "The hold was put back by %(user)s. Receipt check: %(state)s."
+msgstr "%(user)s volvió a detener el pago. Control de recepción: %(state)s."
+
+#. module: account_bill_receipt_match
+#. odoo-python
+#: code:addons/account_bill_receipt_match/models/account_move.py:0
+msgid "The hold was put back by %s."
+msgstr "%s volvió a detener el pago."
+
+#. module: account_bill_receipt_match
+#. odoo-python
+#: code:addons/account_bill_receipt_match/models/res_company.py:0
+msgid ""
+"The over-billing tolerance must be between 0 and 100 %%. %(company)s has "
+"%(value)s."
+msgstr ""
+"La tolerancia de sobrefacturación debe estar entre 0 y 100 %%. %(company)s "
+"tiene %(value)s."
+
+#. module: account_bill_receipt_match
+#. odoo-python
+#: code:addons/account_bill_receipt_match/models/account_move_line.py:0
+msgid ""
+"The release of a receipt hold can only be changed with the Release hold and "
+"Hold again buttons."
+msgstr ""
+"La liberación de una detención por recepción solo se puede cambiar con los "
+"botones Liberar pago y Detener de nuevo."
+
+#. module: account_bill_receipt_match
+#. odoo-python
+#: code:addons/account_bill_receipt_match/models/account_move.py:0
+msgid ""
+"The release of this hold was withdrawn because the excess grew beyond the "
+"released quantity."
+msgstr ""
+"Se anuló la liberación de esta detención porque el exceso superó la cantidad"
+" liberada."
+
+#. module: account_bill_receipt_match
+#. odoo-python
+#: code:addons/account_bill_receipt_match/models/account_move.py:0
+msgid ""
+"These vendor bills charge more than has been received and are on payment "
+"hold: %s. Wait for the goods or a credit note, or ask an accounting manager "
+"to release the hold."
+msgstr ""
+"Estas facturas de proveedor cobran más de lo recibido y tienen el pago "
+"detenido: %s. Espere la mercancía o una nota de crédito, o pida a un "
+"administrador contable que libere la detención."
+
+#. module: account_bill_receipt_match
+#. odoo-python
+#: code:addons/account_bill_receipt_match/models/account_move.py:0
+msgid ""
+"This bill charges more than has been received. Ask the vendor to deliver the"
+" rest or to send a credit note."
+msgstr ""
+"Esta factura cobra más de lo recibido. Pida al proveedor que entregue el "
+"resto o que envíe una nota de crédito."
+
+#. module: account_bill_receipt_match
+#. odoo-python
+#: code:addons/account_bill_receipt_match/models/account_move.py:0
+msgid "This bill is no longer on payment hold. Receipt check: %(state)s."
+msgstr ""
+"Esta factura ya no tiene el pago detenido. Control de recepción: %(state)s."
+
+#. module: account_bill_receipt_match
+#: model:ir.model.fields,help:account_bill_receipt_match.field_account_move_line__receipt_checked
+msgid ""
+"This bill line is compared with what was received on its purchase order "
+"line."
+msgstr ""
+"Esta línea de factura se compara con lo recibido en su línea de orden de "
+"compra."
+
+#. module: account_bill_receipt_match
+#: model_terms:ir.ui.view,arch_db:account_bill_receipt_match.res_config_settings_view_form
+msgid ""
+"Vendor bills that charge more than was received on their purchase orders "
+"cannot be paid until the goods arrive, a credit is posted or the hold is "
+"released."
+msgstr ""
+"Las facturas de proveedor que cobran más de lo recibido en sus órdenes de "
+"compra no se pueden pagar hasta que llegue la mercancía, se registre una "
+"nota de crédito o se libere la detención."
+
+#. module: account_bill_receipt_match
+#: model_terms:ir.ui.view,arch_db:account_bill_receipt_match.account_bill_receipt_release_view_form
+msgid "Why may this bill be paid now?"
+msgstr "¿Por qué se puede pagar esta factura ahora?"
+
+#. module: account_bill_receipt_match
+#: model:ir.model.fields,help:account_bill_receipt_match.field_account_bill_receipt_release__reason
+msgid ""
+"Why this bill may be paid although it charges more than was received. Kept "
+"on the bill and posted in its chatter."
+msgstr ""
+"Por qué se puede pagar esta factura aunque cobre más de lo recibido. Se "
+"guarda en la factura y se publica en su historial."

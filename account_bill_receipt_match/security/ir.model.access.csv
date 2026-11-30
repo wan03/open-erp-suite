@@ -1,0 +1,2 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_account_bill_receipt_release,account.bill.receipt.release,model_account_bill_receipt_release,group_receipt_hold_release,1,1,1,1

@@ -1,0 +1,469 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* account_bill_receipt_match
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-30 11:18+0000\n"
+"PO-Revision-Date: 2026-11-30 11:18+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: account_bill_receipt_match
+#. odoo-python
+#: code:addons/account_bill_receipt_match/models/account_move.py:0
+msgid ""
+"%(product)s, %(order)s: received %(received)s, allowed %(allowed)s, billed "
+"to date %(billed)s, excess %(excess)s"
+msgstr ""
+
+#. module: account_bill_receipt_match
+#. odoo-python
+#: code:addons/account_bill_receipt_match/models/account_move.py:0
+msgid "%s has no released receipt hold."
+msgstr ""
+
+#. module: account_bill_receipt_match
+#. odoo-python
+#: code:addons/account_bill_receipt_match/models/account_move.py:0
+msgid "%s is not on receipt hold."
+msgstr ""
+
+#. module: account_bill_receipt_match
+#: model:ir.model.fields,field_description:account_bill_receipt_match.field_account_move_line__receipt_allowed_qty
+msgid "Allowed"
+msgstr ""
+
+#. module: account_bill_receipt_match
+#: model:ir.model.fields,help:account_bill_receipt_match.field_res_company__receipt_match_check_service
+#: model:ir.model.fields,help:account_bill_receipt_match.field_res_config_settings__receipt_match_check_service
+msgid ""
+"Also compare billed services with the received quantity typed on the "
+"purchase order line."
+msgstr ""
+
+#. module: account_bill_receipt_match
+#: model:ir.model.fields,field_description:account_bill_receipt_match.field_account_bill_receipt_release__move_id
+msgid "Bill"
+msgstr ""
+
+#. module: account_bill_receipt_match
+#: model:mail.activity.type,summary:account_bill_receipt_match.mail_activity_receipt_mismatch
+msgid "Bill charges more than was received"
+msgstr ""
+
+#. module: account_bill_receipt_match
+#: model:ir.model.fields,field_description:account_bill_receipt_match.field_account_move_line__receipt_billed_to_date_qty
+msgid "Billed to date"
+msgstr ""
+
+#. module: account_bill_receipt_match
+#: model_terms:ir.ui.view,arch_db:account_bill_receipt_match.account_bill_receipt_release_view_form
+msgid "Cancel"
+msgstr ""
+
+#. module: account_bill_receipt_match
+#: model:ir.model.fields,field_description:account_bill_receipt_match.field_res_company__receipt_match_check_service
+#: model:ir.model.fields,field_description:account_bill_receipt_match.field_res_config_settings__receipt_match_check_service
+msgid "Check service lines"
+msgstr ""
+
+#. module: account_bill_receipt_match
+#: model:ir.model.fields,field_description:account_bill_receipt_match.field_account_move_line__receipt_checked
+msgid "Checked against receipts"
+msgstr ""
+
+#. module: account_bill_receipt_match
+#: model:ir.model,name:account_bill_receipt_match.model_res_company
+msgid "Companies"
+msgstr ""
+
+#. module: account_bill_receipt_match
+#: model:ir.model.fields,help:account_bill_receipt_match.field_account_bank_statement_line__receipt_check_state
+#: model:ir.model.fields,help:account_bill_receipt_match.field_account_move__receipt_check_state
+msgid ""
+"Comparison of the billed quantities with what was received on the purchase "
+"order lines. A bill on hold cannot be paid until the goods arrive, a credit "
+"is posted or the hold is released."
+msgstr ""
+
+#. module: account_bill_receipt_match
+#: model:ir.model,name:account_bill_receipt_match.model_res_config_settings
+msgid "Config Settings"
+msgstr ""
+
+#. module: account_bill_receipt_match
+#: model:ir.model.fields,field_description:account_bill_receipt_match.field_account_bill_receipt_release__create_uid
+msgid "Created by"
+msgstr ""
+
+#. module: account_bill_receipt_match
+#: model:ir.model.fields,field_description:account_bill_receipt_match.field_account_bill_receipt_release__create_date
+msgid "Created on"
+msgstr ""
+
+#. module: account_bill_receipt_match
+#: model:ir.model.fields,field_description:account_bill_receipt_match.field_account_move_line__receipt_credited_qty
+msgid "Credited"
+msgstr ""
+
+#. module: account_bill_receipt_match
+#: model:ir.model.fields,field_description:account_bill_receipt_match.field_account_bill_receipt_release__display_name
+#: model:ir.model.fields,field_description:account_bill_receipt_match.field_account_move__display_name
+#: model:ir.model.fields,field_description:account_bill_receipt_match.field_account_move_line__display_name
+#: model:ir.model.fields,field_description:account_bill_receipt_match.field_account_payment_register__display_name
+#: model:ir.model.fields,field_description:account_bill_receipt_match.field_res_company__display_name
+#: model:ir.model.fields,field_description:account_bill_receipt_match.field_res_config_settings__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: account_bill_receipt_match
+#: model:ir.model.fields,field_description:account_bill_receipt_match.field_account_move_line__receipt_excess_qty
+msgid "Excess"
+msgstr ""
+
+#. module: account_bill_receipt_match
+#: model_terms:ir.ui.view,arch_db:account_bill_receipt_match.view_move_form
+msgid "Hold again"
+msgstr ""
+
+#. module: account_bill_receipt_match
+#: model_terms:ir.ui.view,arch_db:account_bill_receipt_match.res_config_settings_view_form
+msgid "Hold bills that exceed receipts"
+msgstr ""
+
+#. module: account_bill_receipt_match
+#: model:ir.model.fields,field_description:account_bill_receipt_match.field_account_bank_statement_line__receipt_release_reason
+#: model:ir.model.fields,field_description:account_bill_receipt_match.field_account_move__receipt_release_reason
+msgid "Hold release reason"
+msgstr ""
+
+#. module: account_bill_receipt_match
+#: model:ir.model.fields,field_description:account_bill_receipt_match.field_account_bank_statement_line__receipt_release_user_id
+#: model:ir.model.fields,field_description:account_bill_receipt_match.field_account_move__receipt_release_user_id
+msgid "Hold released by"
+msgstr ""
+
+#. module: account_bill_receipt_match
+#. odoo-python
+#: code:addons/account_bill_receipt_match/models/account_move.py:0
+msgid "Hold released by %(user)s on %(date)s: %(reason)s"
+msgstr ""
+
+#. module: account_bill_receipt_match
+#: model:ir.model.fields,field_description:account_bill_receipt_match.field_account_bank_statement_line__receipt_release_date
+#: model:ir.model.fields,field_description:account_bill_receipt_match.field_account_move__receipt_release_date
+msgid "Hold released on"
+msgstr ""
+
+#. module: account_bill_receipt_match
+#: model:ir.model.fields,help:account_bill_receipt_match.field_account_move_line__receipt_order_status
+msgid "How much of the purchase order has been received."
+msgstr ""
+
+#. module: account_bill_receipt_match
+#: model:ir.model.fields,field_description:account_bill_receipt_match.field_account_bill_receipt_release__id
+#: model:ir.model.fields,field_description:account_bill_receipt_match.field_account_move__id
+#: model:ir.model.fields,field_description:account_bill_receipt_match.field_account_move_line__id
+#: model:ir.model.fields,field_description:account_bill_receipt_match.field_account_payment_register__id
+#: model:ir.model.fields,field_description:account_bill_receipt_match.field_res_company__id
+#: model:ir.model.fields,field_description:account_bill_receipt_match.field_res_config_settings__id
+msgid "ID"
+msgstr ""
+
+#. module: account_bill_receipt_match
+#: model:ir.model,name:account_bill_receipt_match.model_account_move
+msgid "Journal Entry"
+msgstr ""
+
+#. module: account_bill_receipt_match
+#: model:ir.model,name:account_bill_receipt_match.model_account_move_line
+msgid "Journal Item"
+msgstr ""
+
+#. module: account_bill_receipt_match
+#: model:ir.model.fields,field_description:account_bill_receipt_match.field_account_bill_receipt_release__write_uid
+msgid "Last Updated by"
+msgstr ""
+
+#. module: account_bill_receipt_match
+#: model:ir.model.fields,field_description:account_bill_receipt_match.field_account_bill_receipt_release__write_date
+msgid "Last Updated on"
+msgstr ""
+
+#. module: account_bill_receipt_match
+#: model:ir.model.fields.selection,name:account_bill_receipt_match.selection__account_move__receipt_check_state__matched
+msgid "Matched"
+msgstr ""
+
+#. module: account_bill_receipt_match
+#: model:ir.model.fields.selection,name:account_bill_receipt_match.selection__account_move__receipt_check_state__none
+msgid "Not checked"
+msgstr ""
+
+#. module: account_bill_receipt_match
+#: model:ir.model.fields.selection,name:account_bill_receipt_match.selection__account_move__receipt_check_state__hold
+msgid "On hold"
+msgstr ""
+
+#. module: account_bill_receipt_match
+#: model_terms:ir.ui.view,arch_db:account_bill_receipt_match.view_account_bill_filter
+msgid "On receipt hold"
+msgstr ""
+
+#. module: account_bill_receipt_match
+#. odoo-python
+#: code:addons/account_bill_receipt_match/models/account_move.py:0
+msgid "Only accounting administrators can recheck receipts."
+msgstr ""
+
+#. module: account_bill_receipt_match
+#. odoo-python
+#: code:addons/account_bill_receipt_match/models/account_move.py:0
+msgid ""
+"Only members of the group “Release receipt holds” can release a receipt hold"
+" or put it back."
+msgstr ""
+
+#. module: account_bill_receipt_match
+#: model:ir.model.fields,field_description:account_bill_receipt_match.field_account_move_line__receipt_order_status
+msgid "Order Receipt Status"
+msgstr ""
+
+#. module: account_bill_receipt_match
+#: model:ir.model.fields,field_description:account_bill_receipt_match.field_account_move_line__receipt_ordered_qty
+msgid "Ordered"
+msgstr ""
+
+#. module: account_bill_receipt_match
+#: model:ir.model.fields,field_description:account_bill_receipt_match.field_res_company__receipt_match_tolerance
+#: model:ir.model.fields,field_description:account_bill_receipt_match.field_res_config_settings__receipt_match_tolerance
+msgid "Over-billing tolerance (%)"
+msgstr ""
+
+#. module: account_bill_receipt_match
+#: model:ir.model,name:account_bill_receipt_match.model_account_payment_register
+msgid "Pay"
+msgstr ""
+
+#. module: account_bill_receipt_match
+#. odoo-python
+#: code:addons/account_bill_receipt_match/models/account_move.py:0
+msgid "Payment hold released by %(user)s. Reason: %(reason)s"
+msgstr ""
+
+#. module: account_bill_receipt_match
+#. odoo-python
+#: code:addons/account_bill_receipt_match/models/account_move.py:0
+msgid "Payment on hold: this bill charges more than has been received."
+msgstr ""
+
+#. module: account_bill_receipt_match
+#: model_terms:ir.ui.view,arch_db:account_bill_receipt_match.view_move_form
+msgid ""
+"Payment on hold: this bill charges more than has been received. See the "
+"Receipt check tab."
+msgstr ""
+
+#. module: account_bill_receipt_match
+#: model:ir.model.fields,help:account_bill_receipt_match.field_res_company__receipt_match_tolerance
+#: model:ir.model.fields,help:account_bill_receipt_match.field_res_config_settings__receipt_match_tolerance
+msgid ""
+"Percentage of the received quantity that a vendor may bill on top of what "
+"was received before the bill is put on hold."
+msgstr ""
+
+#. module: account_bill_receipt_match
+#. odoo-python
+#: code:addons/account_bill_receipt_match/models/account_move.py:0
+msgid "Please give a reason to release the hold."
+msgstr ""
+
+#. module: account_bill_receipt_match
+#: model_terms:ir.ui.view,arch_db:account_bill_receipt_match.view_move_form
+msgid "Put this bill back on payment hold?"
+msgstr ""
+
+#. module: account_bill_receipt_match
+#: model:ir.model.fields,field_description:account_bill_receipt_match.field_account_bill_receipt_release__reason
+msgid "Reason"
+msgstr ""
+
+#. module: account_bill_receipt_match
+#: model:ir.model.fields,field_description:account_bill_receipt_match.field_account_bank_statement_line__receipt_release_banner
+#: model:ir.model.fields,field_description:account_bill_receipt_match.field_account_move__receipt_release_banner
+msgid "Receipt Release Banner"
+msgstr ""
+
+#. module: account_bill_receipt_match
+#: model:ir.model.fields,field_description:account_bill_receipt_match.field_account_move_line__receipt_uom_id
+msgid "Receipt Unit"
+msgstr ""
+
+#. module: account_bill_receipt_match
+#: model:ir.model.fields,field_description:account_bill_receipt_match.field_account_bank_statement_line__receipt_check_state
+#: model:ir.model.fields,field_description:account_bill_receipt_match.field_account_move__receipt_check_state
+#: model_terms:ir.ui.view,arch_db:account_bill_receipt_match.view_account_bill_filter
+#: model_terms:ir.ui.view,arch_db:account_bill_receipt_match.view_move_form
+msgid "Receipt check"
+msgstr ""
+
+#. module: account_bill_receipt_match
+#. odoo-python
+#: code:addons/account_bill_receipt_match/models/account_move.py:0
+msgid "Receipt check is now: %s."
+msgstr ""
+
+#. module: account_bill_receipt_match
+#: model:ir.model.fields,field_description:account_bill_receipt_match.field_account_bank_statement_line__receipt_check_line_ids
+#: model:ir.model.fields,field_description:account_bill_receipt_match.field_account_move__receipt_check_line_ids
+msgid "Receipt check lines"
+msgstr ""
+
+#. module: account_bill_receipt_match
+#: model_terms:ir.ui.view,arch_db:account_bill_receipt_match.view_account_bill_filter
+msgid "Receipt hold released"
+msgstr ""
+
+#. module: account_bill_receipt_match
+#: model:res.groups.privilege,name:account_bill_receipt_match.res_groups_privilege_receipt_hold
+msgid "Receipt holds"
+msgstr ""
+
+#. module: account_bill_receipt_match
+#: model:mail.activity.type,name:account_bill_receipt_match.mail_activity_receipt_mismatch
+msgid "Receipt mismatch"
+msgstr ""
+
+#. module: account_bill_receipt_match
+#: model:ir.model.fields,field_description:account_bill_receipt_match.field_account_move_line__receipt_received_qty
+msgid "Received"
+msgstr ""
+
+#. module: account_bill_receipt_match
+#: model:ir.actions.server,name:account_bill_receipt_match.action_recheck_receipts
+msgid "Recheck receipts"
+msgstr ""
+
+#. module: account_bill_receipt_match
+#: model:ir.model,name:account_bill_receipt_match.model_account_bill_receipt_release
+msgid "Release a receipt hold on a vendor bill"
+msgstr ""
+
+#. module: account_bill_receipt_match
+#: model:res.groups,comment:account_bill_receipt_match.group_receipt_hold_release
+msgid ""
+"Release a vendor bill held because it charges more than was received, or put"
+" it back on hold."
+msgstr ""
+
+#. module: account_bill_receipt_match
+#. odoo-python
+#: code:addons/account_bill_receipt_match/models/account_move.py:0
+#: model_terms:ir.ui.view,arch_db:account_bill_receipt_match.account_bill_receipt_release_view_form
+#: model_terms:ir.ui.view,arch_db:account_bill_receipt_match.view_move_form
+msgid "Release hold"
+msgstr ""
+
+#. module: account_bill_receipt_match
+#: model:res.groups,name:account_bill_receipt_match.group_receipt_hold_release
+msgid "Release receipt holds"
+msgstr ""
+
+#. module: account_bill_receipt_match
+#: model:ir.model.fields,field_description:account_bill_receipt_match.field_account_move_line__receipt_released_qty
+#: model:ir.model.fields.selection,name:account_bill_receipt_match.selection__account_move__receipt_check_state__released
+msgid "Released"
+msgstr ""
+
+#. module: account_bill_receipt_match
+#. odoo-python
+#: code:addons/account_bill_receipt_match/models/account_move.py:0
+msgid "The hold was put back by %(user)s. Receipt check: %(state)s."
+msgstr ""
+
+#. module: account_bill_receipt_match
+#. odoo-python
+#: code:addons/account_bill_receipt_match/models/account_move.py:0
+msgid "The hold was put back by %s."
+msgstr ""
+
+#. module: account_bill_receipt_match
+#. odoo-python
+#: code:addons/account_bill_receipt_match/models/res_company.py:0
+msgid ""
+"The over-billing tolerance must be between 0 and 100 %%. %(company)s has "
+"%(value)s."
+msgstr ""
+
+#. module: account_bill_receipt_match
+#. odoo-python
+#: code:addons/account_bill_receipt_match/models/account_move_line.py:0
+msgid ""
+"The release of a receipt hold can only be changed with the Release hold and "
+"Hold again buttons."
+msgstr ""
+
+#. module: account_bill_receipt_match
+#. odoo-python
+#: code:addons/account_bill_receipt_match/models/account_move.py:0
+msgid ""
+"The release of this hold was withdrawn because the excess grew beyond the "
+"released quantity."
+msgstr ""
+
+#. module: account_bill_receipt_match
+#. odoo-python
+#: code:addons/account_bill_receipt_match/models/account_move.py:0
+msgid ""
+"These vendor bills charge more than has been received and are on payment "
+"hold: %s. Wait for the goods or a credit note, or ask an accounting manager "
+"to release the hold."
+msgstr ""
+
+#. module: account_bill_receipt_match
+#. odoo-python
+#: code:addons/account_bill_receipt_match/models/account_move.py:0
+msgid ""
+"This bill charges more than has been received. Ask the vendor to deliver the"
+" rest or to send a credit note."
+msgstr ""
+
+#. module: account_bill_receipt_match
+#. odoo-python
+#: code:addons/account_bill_receipt_match/models/account_move.py:0
+msgid "This bill is no longer on payment hold. Receipt check: %(state)s."
+msgstr ""
+
+#. module: account_bill_receipt_match
+#: model:ir.model.fields,help:account_bill_receipt_match.field_account_move_line__receipt_checked
+msgid ""
+"This bill line is compared with what was received on its purchase order "
+"line."
+msgstr ""
+
+#. module: account_bill_receipt_match
+#: model_terms:ir.ui.view,arch_db:account_bill_receipt_match.res_config_settings_view_form
+msgid ""
+"Vendor bills that charge more than was received on their purchase orders "
+"cannot be paid until the goods arrive, a credit is posted or the hold is "
+"released."
+msgstr ""
+
+#. module: account_bill_receipt_match
+#: model_terms:ir.ui.view,arch_db:account_bill_receipt_match.account_bill_receipt_release_view_form
+msgid "Why may this bill be paid now?"
+msgstr ""
+
+#. module: account_bill_receipt_match
+#: model:ir.model.fields,help:account_bill_receipt_match.field_account_bill_receipt_release__reason
+msgid ""
+"Why this bill may be paid although it charges more than was received. Kept "
+"on the bill and posted in its chatter."
+msgstr ""
