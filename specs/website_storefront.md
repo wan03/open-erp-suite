@@ -480,8 +480,9 @@ LocalBusiness and merchant return policy (descriptions of the expected propertie
 - **R45.** Each block is serialised with Community's `json_scriptsafe` (as
   `website_sale` does). A company name such as
   `Tienda "Ñ" & Co </script><script>x()</script>` therefore appears in the page with
-  `<`, `>` and `&` escaped as `<`, `>` and `&`, and the page has exactly as many
-  `<script` tags as without the block plus one per block.
+  `<`, `>` and `&` escaped as `\u003c`, `\u003e` and `\u0026` (what Community's
+  `json_scriptsafe` writes), and the page has exactly as many `<script` tags as without
+  the block plus one per block.
 - **R46.** Every website uses its own settings and its own company's data.
 - **R47.** Blocks are rendered in the `<head>` and are present in the HTML sent by the
   server, not added by JavaScript.
@@ -884,8 +885,9 @@ generated for these tests; the RNC 130000001 and the cédula 40299999991 pass
     prefix.
 29. **(R43)** `/contactus` has no block from this module.
 30. **(R45)** Company name `Tienda "Ñ" & Co </script><script>x()</script>`: the HTML of
-    the home page contains `</script>`, the block parses as JSON with the exact name,
-    and the number of `<script` tags in the page is the same as with a plain name.
+    the home page contains `\u003c/script\u003e` and not the raw `x()</script>`, the
+    block parses as JSON with the exact name, and the number of `<script` tags in the
+    page is the same as with a plain name.
 31. **(R46)** W2 (Company US, type Organization, no hours) shows Example Inc's data
     only.
 

@@ -31,7 +31,7 @@ from ..const import (
     TYPE_PRINT_NAMES,
 )
 from ..tools import xmldsig, xmltools
-from ..tools.ecf_builder import B_SERIES_TYPES, EcfBuilder
+from ..tools.ecf_builder import B_SERIES_TYPES, INDICATOR_WORDS, EcfBuilder
 
 NOTE_MODIFICATION_CODES = ("1", "2", "3")
 # R7: l10n_do fiscal positions that decide the type.
@@ -774,7 +774,9 @@ class AccountMove(models.Model):
             "modified_ncf": False,
             "modification": False,
         }
-        values["totals"] = self._l10n_do_ecf_print_totals(document)
+        root = self._l10n_do_ecf_print_root(document)
+        values["totals"] = self._l10n_do_ecf_print_totals(document, root)
+        values["adjustments"] = self._l10n_do_ecf_print_adjustments(root)
         if type_code in ("33", "34"):
             values["modified_ncf"] = self.l10n_do_ecf_modified_ncf
             values["modification"] = dict(MODIFICATION_CODES).get(
@@ -782,13 +784,53 @@ class AccountMove(models.Model):
             )
         return values
 
-    def _l10n_do_ecf_print_totals(self, document):
-        """R82: the totals DGII lists, read from the signed XML (amounts in DOP)."""
+    def _l10n_do_ecf_print_root(self, document):
+        """The signed XML of `document`, parsed; None when it cannot be read."""
         try:
-            root = xmltools.parse(
+            return xmltools.parse(
                 base64.b64decode(document.xml_attachment_id.sudo().datas)
             )
         except Exception:  # pylint: disable=broad-except
+            return None
+
+    def _l10n_do_ecf_print_adjustments(self, root):
+        """R113: (description, indicator in words, percentage or False, signed
+        amount) of each global discount or surcharge of the signed XML."""
+        if root is None:
+            return []
+        rows = []
+        for entry in root.iterfind("DescuentosORecargos/DescuentoORecargo"):
+            discount = entry.findtext("TipoAjuste") == "D"
+            amount = entry.findtext("MontoDescuentooRecargo") or "0.00"
+            percentage = entry.findtext("ValorDescuentooRecargo")
+            rows.append(
+                (
+                    entry.findtext("DescripcionDescuentooRecargo")
+                    or ("Descuento" if discount else "Recargo"),
+                    INDICATOR_WORDS.get(
+                        entry.findtext("IndicadorFacturacionDescuentooRecargo"), ""
+                    ),
+                    f"{percentage} %"
+                    if entry.findtext("TipoValor") == "%" and percentage
+                    else False,
+                    f"-{amount}" if discount else amount,
+                )
+            )
+        return rows
+
+    def _get_move_lines_to_report(self):
+        # EXTENDS account: R113, the global adjustment lines of a signed e-CF
+        # are printed as its DescuentosORecargos entries, not as lines.
+        lines = super()._get_move_lines_to_report()
+        if not self.l10n_do_ecf_document_ids.filtered(lambda d: d.state != "annulled"):
+            return lines
+        return lines.filtered(lambda line: not line._l10n_do_ecf_adjustment_kind())
+
+    def _l10n_do_ecf_print_totals(self, document, root=None):
+        """R82: the totals DGII lists, read from the signed XML (amounts in DOP)."""
+        if root is None:
+            root = self._l10n_do_ecf_print_root(document)
+        if root is None:
             return []
         totals = root.find("Encabezado/Totales")
         if totals is None:
