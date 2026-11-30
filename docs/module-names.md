@@ -8,4 +8,4 @@ Every module of this repository, with a one-line purpose (see `standards/naming.
 | `l10n_do_dgii_formats`        | Build DGII's data-sending formats 606, 607, 608 and 609 from posted accounting data.                               |
 | `l10n_do_ecf_receiver`        | Receive suppliers' e-CF: answer with ARECF, check DGII's status, build draft bills, approve or reject (ACECF).     |
 | `automation_oca_mass_mailing` | SMS steps, mailing traces with UTM reporting, and CRM figures for OCA `automation_oca`.                            |
-| `l10n_do_ecf_website_sale`    | Dominican web shop checkout: prices with ITBIS, e-CF 31 or 32 fiscal receipt step, terms checkbox.                  |
+| `l10n_do_ecf_website_sale`    | Dominican web shop checkout: prices with ITBIS, e-CF 31 or 32 fiscal receipt step, terms checkbox.                 |

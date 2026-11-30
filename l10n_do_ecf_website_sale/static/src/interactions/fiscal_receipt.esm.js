@@ -9,7 +9,8 @@ export class FiscalReceiptForm extends Interaction {
 
     dynamicSelectors = {
         ...this.dynamicSelectors,
-        _mainButtons: () => document.querySelectorAll('[name="website_sale_main_button"]'),
+        _mainButtons: () =>
+            document.querySelectorAll('[name="website_sale_main_button"]'),
     };
 
     dynamicContent = {

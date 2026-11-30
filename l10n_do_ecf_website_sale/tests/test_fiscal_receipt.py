@@ -5,7 +5,7 @@ from lxml import html
 from odoo import Command, fields, http
 from odoo.tests import tagged
 
-from .common import STEP_URL, SUBMIT_URL, WebsiteSaleDoCommon
+from .common import STEP_URL, SUBMIT_URL, WebsiteSaleDoCommon, css
 
 INVALID_ID = "Enter a valid RNC (9 digits) or cédula (11 digits)."
 RECONFIRM = "Please confirm your fiscal receipt details again."
@@ -27,13 +27,13 @@ class TestFiscalReceiptStep(WebsiteSaleDoCommon):
         return html.fromstring(response.text)
 
     def _checked_kind(self, tree):
-        checked = tree.cssselect("input[name=receipt_kind][checked]")
+        checked = css(tree, "input[name=receipt_kind][checked]")
         self.assertEqual(len(checked), 1)
         return checked[0].get("value")
 
     def _main_button_href(self, url="/shop/checkout"):
         tree = html.fromstring(self._get(url).text)
-        buttons = tree.cssselect("a[name=website_sale_main_button]")
+        buttons = css(tree, "a[name=website_sale_main_button]")
         self.assertTrue(buttons)
         return urlsplit(buttons[0].get("href")).path
 
@@ -61,7 +61,7 @@ class TestFiscalReceiptStep(WebsiteSaleDoCommon):
             text,
         )
         # The progress bar lists the step.
-        self.assertIn("Fiscal receipt", tree.cssselect(".o_wizard")[0].text_content())
+        self.assertIn("Fiscal receipt", css(tree, ".o_wizard")[0].text_content())
 
     def test_r31_step_needs_cart_and_address(self):
         """R31, acceptance test 6: an empty cart goes back to the cart, a cart
@@ -112,9 +112,7 @@ class TestFiscalReceiptStep(WebsiteSaleDoCommon):
         self.assertEqual(self._submit(receipt_kind="32").status_code, 404)
         self.assertEqual(self._main_button_href(), "/shop/payment")
         tree = html.fromstring(self._get("/shop/checkout").text)
-        self.assertNotIn(
-            "Fiscal receipt", tree.cssselect(".o_wizard")[0].text_content()
-        )
+        self.assertNotIn("Fiscal receipt", css(tree, ".o_wizard")[0].text_content())
         self.assertEqual(self._get("/shop/payment").status_code, 200)
 
     # ------------------------------------------------------------------
@@ -186,7 +184,7 @@ class TestFiscalReceiptStep(WebsiteSaleDoCommon):
         order = self._create_cart(self.ana, [(self.product_chair, 1)])
         self._open_session(order)
         tree = self._step_tree()
-        name_input = tree.cssselect("input[name=credit_name]")[0]
+        name_input = css(tree, "input[name=credit_name]")[0]
         self.assertEqual(name_input.get("value"), "Ferretería Ejemplo SRL")
         self.assertIsNone(name_input.get("readonly"))
 
@@ -225,7 +223,7 @@ class TestFiscalReceiptStep(WebsiteSaleDoCommon):
         tree = self._step_tree()
         self.assertEqual(self._checked_kind(tree), "31")
         self.assertEqual(
-            tree.cssselect("input[name=credit_vat]")[0].get("value"), "130000001"
+            css(tree, "input[name=credit_vat]")[0].get("value"), "130000001"
         )
 
     def test_r19_buyer_with_posted_invoices_keeps_parent(self):
@@ -281,9 +279,9 @@ class TestFiscalReceiptStep(WebsiteSaleDoCommon):
         tree = self._step_tree()
         self.assertEqual(self._checked_kind(tree), "31")
         self.assertEqual(
-            tree.cssselect("input[name=credit_vat]")[0].get("value"), "130000001"
+            css(tree, "input[name=credit_vat]")[0].get("value"), "130000001"
         )
-        name_input = tree.cssselect("input[name=credit_name]")[0]
+        name_input = css(tree, "input[name=credit_name]")[0]
         self.assertEqual(name_input.get("value"), "Cliente Fijo SRL")
         self.assertIsNotNone(name_input.get("readonly"))
         self.assertIn("To change it, contact us.", tree.text_content())
@@ -339,8 +337,8 @@ class TestFiscalReceiptStep(WebsiteSaleDoCommon):
         self._open_session(order)
         tree = self._step_tree()
         self.assertEqual(self._checked_kind(tree), "32")
-        self.assertTrue(tree.cssselect("input[name=consumer_vat][required]"))
-        self.assertTrue(tree.cssselect("input[name=consumer_name][required]"))
+        self.assertTrue(css(tree, "input[name=consumer_vat][required]"))
+        self.assertTrue(css(tree, "input[name=consumer_name][required]"))
         self.assertIn(THRESHOLD_NOTE, tree.text_content())
 
         response = self._submit(receipt_kind="32", consumer_vat="", consumer_name="")
@@ -380,10 +378,10 @@ class TestFiscalReceiptStep(WebsiteSaleDoCommon):
         order = self._create_cart(luis, [(self.product_table, 1)])
         self._open_session(order)
         tree = self._step_tree()
-        vat_input = tree.cssselect("input[name=consumer_vat]")[0]
+        vat_input = css(tree, "input[name=consumer_vat]")[0]
         self.assertEqual(vat_input.get("value"), "40299999991")
         self.assertIsNotNone(vat_input.get("readonly"))
-        name_input = tree.cssselect("input[name=consumer_name]")[0]
+        name_input = css(tree, "input[name=consumer_name]")[0]
         self.assertEqual(name_input.get("value"), "Luis Prueba")
         self.assertIsNotNone(name_input.get("readonly"))
         self.assertRedirectsTo(
@@ -413,7 +411,7 @@ class TestFiscalReceiptStep(WebsiteSaleDoCommon):
         order = self._create_cart(self.ana, [(self.product_chair, 1)])
         self._open_session(order)
         tree = self._step_tree()
-        self.assertFalse(tree.cssselect("input[name=consumer_vat]"))
+        self.assertFalse(css(tree, "input[name=consumer_vat]"))
         self.assertNotIn(THRESHOLD_NOTE, tree.text_content())
         self.assertRedirectsTo(self._submit(receipt_kind="32"), "/shop/payment")
         self.assertEqual(order.l10n_do_ecf_receipt_kind, "32")
@@ -518,7 +516,7 @@ class TestFiscalReceiptStep(WebsiteSaleDoCommon):
         response = self._get("/shop/payment")
         self.assertRedirectsTo(response, STEP_URL)
         tree = html.fromstring(self.url_open(response.headers["Location"]).text)
-        self.assertTrue(tree.cssselect("input[name=consumer_vat][required]"))
+        self.assertTrue(css(tree, "input[name=consumer_vat][required]"))
         self.assertIn(RECONFIRM, tree.text_content())
 
     def test_r22_valid_order_creates_transaction(self):

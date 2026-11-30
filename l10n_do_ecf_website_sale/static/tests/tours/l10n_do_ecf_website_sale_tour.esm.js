@@ -1,8 +1,8 @@
 /* Spec specs/website_storefront.md, acceptance test 24: acceptance test 10 through the
  * browser on W1 in es_DO. A guest buys P1, asks for a tax credit invoice for a new
- * company and reaches the payment step with the terms checkbox (R15-R17, R19, R27). */
-import {registry} from "@web/core/registry";
+ * company, accepts the terms and pays by wire transfer (R15-R17, R19, R25, R27). */
 import * as tourUtils from "@website_sale/js/tours/tour_utils";
+import {registry} from "@web/core/registry";
 
 registry.category("web_tour.tours").add("l10n_do_ecf_website_sale_tour", {
     steps: () => [
@@ -12,7 +12,12 @@ registry.category("web_tour.tours").add("l10n_do_ecf_website_sale_tour", {
             run: "click",
         },
         tourUtils.goToCart(),
-        tourUtils.goToCheckout(),
+        {
+            content: "Check out (links carry the /es_DO prefix)",
+            trigger: 'a[name="website_sale_main_button"][href*="/shop/checkout"]',
+            run: "click",
+            expectUnloadPage: true,
+        },
         {
             content: "Choose the Dominican Republic",
             trigger: "#o_country_id",
@@ -85,6 +90,29 @@ registry.category("web_tour.tours").add("l10n_do_ecf_website_sale_tour", {
         {
             content: "The payment step has the terms checkbox (R27)",
             trigger: "#website_sale_tc_checkbox",
+            run: "click",
+        },
+        {
+            content: "Choose the wire transfer",
+            trigger:
+                'input[name="o_payment_radio"][data-payment-method-code="wire_transfer"]',
+            run: "click",
+        },
+        ...tourUtils.pay({expectUnloadPage: true, waitFinalizeYourPayment: true}),
+        {
+            content: "The confirmation page names the fiscal receipt, in Spanish (R25)",
+            trigger:
+                ".o_l10n_do_ecf_receipt_line:contains('Comprobante fiscal: factura de crédito fiscal (e-CF 31) para RNC 130000001, Ferretería Ejemplo SRL')",
+            timeout: 30000,
+            run() {
+                // Leave the page, which polls the payment status.
+                window.location.href = "/contactus";
+            },
+            expectUnloadPage: true,
+        },
+        {
+            content: "Left the confirmation page",
+            trigger: "#wrap",
         },
     ],
 });

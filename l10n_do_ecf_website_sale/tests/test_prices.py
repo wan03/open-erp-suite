@@ -6,7 +6,7 @@ from odoo.tests import tagged
 from odoo.tools import file_open
 
 from ..hooks import post_init_hook
-from .common import WebsiteSaleDoCommon
+from .common import WebsiteSaleDoCommon, css
 
 NOTICE = "Prices do not include ITBIS."
 
@@ -18,12 +18,12 @@ class TestPrices(WebsiteSaleDoCommon):
     def _summary_rows(self, page, selector="div.o_cart_total"):
         """(name, amount) of each visible row of the first order summary."""
         tree = html.fromstring(page)
-        table = tree.cssselect(selector)[0]
+        table = css(tree, selector)[0]
         rows = []
-        for row in table.cssselect("tr"):
+        for row in css(table, "tr"):
             if "d-none" in (row.get("class") or "").split():
                 continue
-            cells = [" ".join(td.text_content().split()) for td in row.cssselect("td")]
+            cells = [" ".join(td.text_content().split()) for td in css(row, "td")]
             if len(cells) >= 2:
                 rows.append((cells[0], cells[-1]))
         return rows
@@ -75,7 +75,7 @@ class TestPrices(WebsiteSaleDoCommon):
         response = self._get(self.product_chair.website_url)
         self.assertEqual(response.status_code, 200)
         tree = html.fromstring(response.text)
-        prices = tree.cssselect("div[name=product_price] .oe_price")
+        prices = css(tree, "div[name=product_price] .oe_price")
         self.assertTrue(prices)
         self.assertIn("1,180.00", prices[0].text_content())
 
@@ -95,23 +95,21 @@ class TestPrices(WebsiteSaleDoCommon):
         self.assertEqual(product_page.count(NOTICE), 1)
         tree = html.fromstring(product_page)
         self.assertEqual(
-            len(tree.cssselect("div[name=product_price] .o_l10n_do_ecf_itbis_notice")),
+            len(css(tree, "div[name=product_price] .o_l10n_do_ecf_itbis_notice")),
             1,
         )
         shop_page = self._get("/shop").text
         self.assertEqual(shop_page.count(NOTICE), 1)
         tree = html.fromstring(shop_page)
-        grid = tree.cssselect(".o_wsale_products_grid_table_wrapper")[0]
-        notice = tree.cssselect(".o_l10n_do_ecf_itbis_notice")[0]
+        grid = css(tree, ".o_wsale_products_grid_table_wrapper")[0]
+        notice = css(tree, ".o_l10n_do_ecf_itbis_notice")[0]
         self.assertLess(notice.sourceline, grid.sourceline, "above the grid")
         cart_page = self._get("/shop/cart").text
         self.assertEqual(cart_page.count(NOTICE), 1)
         tree = html.fromstring(cart_page)
         self.assertEqual(
             len(
-                tree.cssselect(
-                    "tr[name=o_order_total_untaxed] .o_l10n_do_ecf_itbis_notice"
-                )
+                css(tree, "tr[name=o_order_total_untaxed] .o_l10n_do_ecf_itbis_notice")
             ),
             1,
         )
@@ -121,9 +119,11 @@ class TestPrices(WebsiteSaleDoCommon):
             self.assertNotIn(NOTICE, self._get(url).text, url)
 
         # Websites that are not DO websites never show it.
-        self.website.company_id = self.company_us
-        self.website.show_line_subtotals_tax_selection = "tax_excluded"
-        self.assertFalse(self.website._l10n_do_ecf_ws_show_itbis_notice())
+        self.assertEqual(
+            self.website_us.show_line_subtotals_tax_selection, "tax_excluded"
+        )
+        self.assertFalse(self.website_us._l10n_do_ecf_ws_show_itbis_notice())
+        self._use_website(self.website_us)
         self.assertNotIn(NOTICE, self._get("/shop").text)
 
     # ------------------------------------------------------------------
@@ -152,7 +152,7 @@ class TestPrices(WebsiteSaleDoCommon):
             self.assertNotIn("Taxes", [label for label, _value in rows], url)
             # The Community row stays in the page, hidden, for the delivery script.
             tree = html.fromstring(response.text)
-            hidden = tree.cssselect("div.o_cart_total tr[name=o_order_total_taxes]")
+            hidden = css(tree, "div.o_cart_total tr[name=o_order_total_taxes]")
             self.assertTrue(hidden)
             self.assertIn("d-none", hidden[0].get("class"))
 
@@ -204,7 +204,7 @@ class TestPrices(WebsiteSaleDoCommon):
         )
         self.assertEqual(portal.status_code, 200)
         tree = html.fromstring(portal.text)
-        table = tree.cssselect("table[name=sale_order_totals_table]")[0]
+        table = css(tree, "table[name=sale_order_totals_table]")[0]
         self.assertIn("ITBIS", table.text_content())
         self.assertIn("0.00", table.text_content())
 
@@ -221,9 +221,7 @@ class TestPrices(WebsiteSaleDoCommon):
         )
         tree = html.fromstring(portal.text)
         text = " ".join(
-            tree.cssselect("table[name=sale_order_totals_table]")[0]
-            .text_content()
-            .split()
+            css(tree, "table[name=sale_order_totals_table]")[0].text_content().split()
         )
         self.assertIn("ITBIS", text)
         self.assertIn("360.00", text)
@@ -233,14 +231,25 @@ class TestPrices(WebsiteSaleDoCommon):
 
     def test_r12_other_websites_unchanged(self):
         """R12: websites that are not DO websites keep Community's "Taxes" row."""
-        self.website.company_id = self.company_us
+        self._use_website(self.website_us)
         customer = self._create_customer(
-            "John Example", "john@example.test", country=self.country_us
+            "John Example",
+            "john@example.test",
+            country=self.country_us,
+            company_id=self.company_us.id,
         )
-        order = self._create_cart(customer, [(self.product_chair, 1)], carrier=False)
+        order = self._create_cart(
+            customer, [(self.product_chair, 1)], website=self.website_us, carrier=False
+        )
         self._open_session(order)
         rows = self._summary_rows(self._get("/shop/cart").text)
         self.assertIn("Taxes", [label for label, _value in rows])
+        self.assertFalse(
+            css(
+                html.fromstring(self._get("/shop/cart").text),
+                "tbody[name=l10n_do_ecf_tax_groups]",
+            )
+        )
 
     # ------------------------------------------------------------------
     # R13, R14
@@ -292,7 +301,7 @@ class TestPrices(WebsiteSaleDoCommon):
         """R13, R33: USAGE.md explains tax included prices, wire transfers to
         Dominican accounts and the optional alternative-price module."""
         with file_open("l10n_do_ecf_website_sale/readme/USAGE.md") as usage:
-            text = usage.read()
+            text = " ".join(usage.read().split())
         self.assertIn("website_sale_b2x_alt_price", text)
         self.assertIn("payment_custom", text)
         self.assertIn("Tax Included", text)

@@ -13,12 +13,16 @@ class TestCheckoutTour(WebsiteSaleDoCommon):
         cls.env["ir.module.module"]._load_module_terms(
             ["l10n_do_ecf_website_sale"], ["es_DO"], overwrite=True
         )
-        cls.website.default_lang_id = cls.lang_es_do
+        # Community's wire transfer stands in for the demo provider of acceptance
+        # test 10: payment_demo is not a dependency of this module.
+        cls._create_test_provider()
 
     def test_tour_tax_credit_checkout(self):
         """R15-R17, R19 case 2, R21, R27, R32 through the UI."""
         self.start_tour(
-            self.product_chair.website_url, "l10n_do_ecf_website_sale_tour", login=None
+            f"/{self.lang_es_do.url_code}{self.product_chair.website_url}",
+            "l10n_do_ecf_website_sale_tour",
+            login=None,
         )
         order = self.env["sale.order"].search(
             [
@@ -34,3 +38,16 @@ class TestCheckoutTour(WebsiteSaleDoCommon):
         self.assertEqual(company.vat, "130000001")
         self.assertEqual(company.l10n_do_ecf_fiscal_category, "taxpayer")
         self.assertEqual(order.partner_id.parent_id, company)
+        # R27: OCA website_sale_require_legal recorded the acceptance.
+        self.assertTrue(
+            any(
+                "Website legal terms acceptance metadata" in (message.body or "")
+                for message in order.message_ids
+            )
+        )
+        self.assertTrue(order.transaction_ids)
+        # R23: its invoice is an E31 for the new company.
+        order.action_confirm()
+        invoice = order._create_invoices()
+        self.assertEqual(invoice.l10n_latam_document_type_id.doc_code_prefix, "E31")
+        self.assertEqual(invoice.commercial_partner_id.vat, "130000001")

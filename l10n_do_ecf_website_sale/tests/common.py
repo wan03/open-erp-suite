@@ -1,3 +1,4 @@
+import re
 from datetime import datetime, timedelta
 from urllib.parse import urlsplit
 
@@ -8,6 +9,36 @@ from odoo.tests import HttpCase
 from odoo.addons.l10n_do_ecf.tests.common import EcfCommon
 
 STEP_URL = "/shop/fiscal_receipt"
+_COMPOUND = re.compile(r"([a-z0-9]*)((?:[.#][\w-]+|\[[^\]]+\])*)")
+_PART = re.compile(r"([.#])([\w-]+)|\[([\w-]+)(?:=([^\]]+))?\]")
+
+
+def css(tree, selector):
+    """Elements of `tree` matching a simple CSS selector: descendant
+    combinators of tag, .class, #id, [attr] and [attr=value] (the CI image has
+    no cssselect package)."""
+    steps = []
+    for compound in selector.split():
+        tag, rest = _COMPOUND.fullmatch(compound).groups()
+        conditions = []
+        for dot, name, attr, value in _PART.findall(rest):
+            if dot == ".":
+                conditions.append(
+                    f"contains(concat(' ', normalize-space(@class), ' '), ' {name} ')"
+                )
+            elif dot == "#":
+                conditions.append(f"@id='{name}'")
+            elif value:
+                conditions.append(f"@{attr}='{value.strip(chr(39) + chr(34))}'")
+            else:
+                conditions.append(f"@{attr}")
+        step = tag or "*"
+        if conditions:
+            step += "[" + " and ".join(conditions) + "]"
+        steps.append(step)
+    return tree.xpath(".//" + "//".join(steps))
+
+
 SUBMIT_URL = "/shop/fiscal_receipt/submit"
 
 
@@ -124,6 +155,7 @@ class WebsiteSaleDoCommon(EcfCommon, HttpCase):
             "phone": "+1 809 555 0199",
             "street": "Calle Prueba 5",
             "city": "Santo Domingo",
+            "zip": "10101",
             "country_id": country.id,
             "company_id": cls.company.id,
         }
@@ -186,29 +218,29 @@ class WebsiteSaleDoCommon(EcfCommon, HttpCase):
 
     @classmethod
     def _create_test_provider(cls):
-        """A provider without a real gateway: the transaction route only needs one
-        to create a draft transaction (no network call; standards/testing.md)."""
-        redirect_form = cls.env["ir.ui.view"].create(
-            {
-                "name": "Formulario ficticio",
-                "type": "qweb",
-                "arch": '<form action="/shop" method="post"/>',
-            }
+        """Community's wire transfer (payment_custom, a dependency of website_sale)
+        for Company DO: no gateway, no network call (standards/testing.md)."""
+        provider = cls.env.ref("payment.payment_provider_transfer").copy(
+            {"company_id": cls.company.id}
         )
-        method = cls.env.ref("payment.payment_method_unknown")
-        method.write({"active": True})
-        return cls.env["payment.provider"].create(
+        provider.write(
             {
-                "name": "Proveedor ficticio",
-                "code": "none",
-                "state": "test",
+                "state": "enabled",
                 "is_published": True,
-                "company_id": cls.company.id,
-                "payment_method_ids": [Command.set(method.ids)],
-                "redirect_form_view_id": redirect_form.id,
-                "available_currency_ids": [Command.set(cls.dop.ids)],
+                "payment_method_ids": [
+                    Command.set(
+                        cls.env.ref("payment_custom.payment_method_wire_transfer").ids
+                    )
+                ],
             }
         )
+        provider._transfer_ensure_pending_msg_is_set()
+        return provider
+
+    def _use_website(self, website):
+        """Serve the test server's host name from `website`."""
+        (self.env["website"].search([]) - website).write({"domain": False})
+        website.domain = self.base_url()
 
     def _transaction_route(self, order, provider):
         return self.make_jsonrpc_request(

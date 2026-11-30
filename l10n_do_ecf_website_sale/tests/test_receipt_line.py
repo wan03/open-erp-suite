@@ -4,7 +4,7 @@ from odoo.http import root
 from odoo.tests import tagged
 
 from ..hooks import post_init_hook
-from .common import WebsiteSaleDoCommon
+from .common import WebsiteSaleDoCommon, css
 
 LINE_31 = (
     "Fiscal receipt: tax credit invoice (e-CF 31) for RNC 130000001, "
@@ -164,7 +164,7 @@ class TestReceiptLine(WebsiteSaleDoCommon):
         order = self._create_cart(self.ana, [(self.product_chair, 1)])
         self._confirm_tax_credit(order, "130000001", "Ferretería Ejemplo SRL")
         tree = html.fromstring(self._get("/shop/payment").text)
-        self.assertTrue(tree.cssselect("#website_sale_tc_checkbox"))
+        self.assertTrue(css(tree, "#website_sale_tc_checkbox"))
         self._transaction_route(order, provider)
         self.assertTrue(order.transaction_ids)
         self.assertTrue(
