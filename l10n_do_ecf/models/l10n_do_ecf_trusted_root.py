@@ -105,7 +105,7 @@ class L10nDoEcfTrustedRoot(models.Model):
     def _l10n_do_ecf_certificates(self):
         """R70a: the x509 certificates of the active trusted roots."""
         certificates = []
-        for root in self.sudo().search([]):
+        for root in self.sudo().search([("active", "=", True)]):
             try:
                 certificates.append(
                     root._load(root.with_context(bin_size=False).content)
