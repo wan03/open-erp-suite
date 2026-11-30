@@ -178,6 +178,25 @@ proprietary licence were not read beyond LICENSE, manifest metadata and README.
 | <https://www.odoo.com/documentation/19.0/applications/finance/fiscal_localizations.html>                    | `35d1c9ab68a2a9c4938ba99a56347aa0aa81629208e3e87004435cba362043fe` | 19.0 has no Dominican Republic page.                                                                                                                                                                                                                 |
 | <https://www.odoo.com/documentation/20.0/applications/finance/fiscal_localizations/dominican_republic.html> | `4d996ac0f8f574dfd78024f6b420dacb79fbd489186aa0408bdfbe9469030a66` | Read by the survey helper. It describes an e-CF flow for types 31–34 that delegates signing and submission to a paid provider. **Nothing was taken from it**: every behaviour in the spec comes from DGII's documents. Recorded because it was read. |
 
+## 5a. Revision of R70a (issue #26), 2026-11-30
+
+Spec session `54ce8421-6fce-4104-a6f9-452216b05529`, 2026-11-30. This revision changes
+R70a (split into R70a.1–R70a.8), R100, the Data section, acceptance test 30, Out of
+scope, and adds Q24–Q25. Earlier R70a text (2026-11-25/26) came from maintainer
+decisions in the review of #10 and #16 and had no web source.
+
+| Source                                                                       | Read       | sha256                                                             | What was taken                                                                                                                                                                                                                                                     |
+| ---------------------------------------------------------------------------- | ---------- | ------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Maintainer decisions of 2026-11-28/29, as stated in issue #26                | 2026-11-30 | —                                                                  | Roots per company and their access groups; validity at both signing and receipt time, 5-minute future limit, `pending_review` on failure; only self-issued CAs as anchors; key-usage rule; refusal of expired roots; revocation out of scope; CONFIGURE.md step 9. |
+| RFC 5280, <https://www.rfc-editor.org/rfc/rfc5280.txt> (allowed source §1.4) | 2026-11-30 | `a2f2628c0a83b873fc4786abd921f9b2c02395954b655d190bf16b831633345d` | §3.2 and §4.1.2.4: definition of self-issued and self-signed CA certificates (R70a.3); §4.1.2.5: validity period (R70a.4); §4.2.1.3: `digitalSignature` and `nonRepudiation` / `contentCommitment` bits, `keyCertSign` (R70a.3, R70a.5); §6.1: path validation.    |
+| This spec, Appendix A.9 (from DGII's ACECF and ARECF formats, §1 above)      | 2026-11-30 | —                                                                  | `FechaHoraAprobacionComercial` and `FechaHoraAcuseRecibo` and their `dd-MM-yyyy HH:mm:ss` format; GMT-4 as used for DGII times (A.5).                                                                                                                              |
+
+Our design in this revision (not from any source): the multi-company record rule for
+readers, PEM or DER upload, accepting not-yet-valid roots, uniqueness per fingerprint
+and company, ignoring stored non-anchor roots, the handling of an ARECF without a
+readable signing time, and the reading of "per-buyer pin" in Q24. No Odoo documentation
+was consulted for this revision.
+
 ## 6. Forbidden material
 
 None encountered. No Odoo Enterprise source was searched for or opened; no Odoo

@@ -10,6 +10,8 @@ template, which keeps xmlsec's line breaks, so that the module's verifier (R65, 
 R70) is tested against a document it did not produce.
 """
 
+import base64
+
 import xmlsec
 from cryptography.hazmat.primitives import serialization
 from lxml import etree
@@ -45,10 +47,14 @@ def verify_any(data, certificates):
     return any(verify(data, certificate) for certificate in certificates)
 
 
-def sign(root, key, certificate, prefix=None):
+def sign(root, key, certificate, prefix=None, chain=(), chain_first=False):
     """Sign `root` with xmlsec's template (R39 algorithms) and return the bytes.
 
     :param prefix: namespace prefix of the Signature (None: default namespace).
+    :param chain: CA certificates to add to KeyInfo/X509Data besides the signer's
+        (R70a). KeyInfo is outside the signed Reference, so they are added after
+        signing, as any sender can.
+    :param chain_first: put them before the signer's certificate.
     """
     signature = xmlsec.template.create(
         root, xmlsec.Transform.C14N, xmlsec.Transform.RSA_SHA256, ns=prefix
@@ -71,6 +77,18 @@ def sign(root, key, certificate, prefix=None):
     context = xmlsec.SignatureContext()
     context.key = signing_key
     context.sign(signature)
+    if chain:
+        x509_data = xmlsec.tree.find_node(signature, xmlsec.constants.NodeX509Data)
+        signer_node = x509_data[0]
+        for extra in chain:
+            node = etree.Element(signer_node.tag)
+            node.text = base64.b64encode(
+                extra.public_bytes(serialization.Encoding.DER)
+            ).decode()
+            if chain_first:
+                signer_node.addprevious(node)
+            else:
+                x509_data.append(node)
     return XML_DECLARATION + etree.tostring(
         root, encoding="utf-8", xml_declaration=False
     )

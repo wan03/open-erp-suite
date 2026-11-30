@@ -84,6 +84,22 @@ ISR_TYPES = [
     ("08", "08 - Telephone games"),
     ("09", "09 - Beef-cattle subsector"),
 ]
+# Issue #19, item 2 (from DGII's pre-validator): highest ISR withheld, in percent
+# of 606 field 10 (Total Monto Facturado), that DGII's tool accepted for each ISR
+# withholding type in the maintainer's runs. A row above its limit is an error.
+ISR_MAX_RATES = {
+    "01": 10.0,
+    "02": 10.0,
+    "03": 10.0,
+    "04": 2.0,
+    "06": 10.0,
+    "07": 5.0,
+    "08": 5.0,
+}
+# Issue #19, item 2 (from DGII's pre-validator): for these types DGII's tool
+# accepted none of 15, 10, 5 and 2 % on the maintainer's test figures. The limit is
+# unknown, so a row with ISR under these types gets a warning.
+ISR_RATES_UNKNOWN = ("05", "09")
 
 # Appendix B.7
 PAYMENT_CODES = [

@@ -1,3 +1,4 @@
+import base64
 from datetime import datetime, timedelta
 from unittest.mock import patch
 
@@ -8,8 +9,8 @@ from lxml import etree
 from odoo.exceptions import AccessError, UserError
 from odoo.tests import new_test_user, tagged
 
-from ..tools import xmltools
-from .certificates import make_certificate
+from ..tools import xmldsig, xmltools
+from .certificates import make_ca, make_certificate
 from .common import EcfCommon
 from .fake_dgii import connection_refused
 
@@ -496,7 +497,10 @@ class TestDgiiFlows(EcfCommon):
     # ------------------------------------------------------------------
 
     def _list_buyer(self, rnc="131000002"):
-        _data, key, cert = make_certificate(serial_number=rnc, common_name="Comprador")
+        # R70a: the buyer's certificate carries its RNC and is issued under the
+        # test CA, which is on the list of trusted roots.
+        self.trusted_root = self.trust_ca()
+        key, cert = self.make_buyer_certificate(serial_number=rnc)
         self.fake.buyer_key, self.fake.buyer_certificate = key, cert
         self.fake.directory[rnc] = (
             200,
@@ -577,6 +581,80 @@ class TestDgiiFlows(EcfCommon):
             second = self.make_invoice(send=True)
             self.assertEqual(second.l10n_do_ecf_delivery_state, "received")
             self.assertFalse(second.l10n_do_ecf_document_id.response_ids)
+
+    def _receipt_by(self, key, cert, chain=()):
+        """Deliver an invoice whose ARECF (Estado 0) the buyer signs with `key`;
+        libxmlsec1, not the module, confirms that the ARECF's signature is valid
+        for `cert`. Return the e-CF document."""
+        self.fake.buyer_key, self.fake.buyer_certificate = key, cert
+        self.fake.buyer_chain = chain
+        move = self.make_invoice(send=True)
+        document = move.l10n_do_ecf_document_id
+        arecf = base64.b64decode(document.arecf_attachment_id.datas)
+        self.assertIn(b"<ARECF>", arecf)
+        self.assertSignatureValid(arecf, cert)
+        return document
+
+    def assertReceiptUnverified(self, document, cert):
+        self.assertEqual(document.delivery_state, "received_unverified")
+        self.assertEqual(document.response_ids.state, "pending_review")
+        self.assertEqual(document.response_ids.kind, "arecf")
+        self.assertEqual(
+            document.response_ids.signer_fingerprint,
+            xmldsig.certificate_fingerprint(cert),
+        )
+
+    def test_r70a_receipt_signer_trust(self):
+        """R65, R70a, issue #18 tests 1-5 for ARECF: the buyer's RNC as
+        serialNumber counts only with a chain to a trusted root, valid at
+        FechaHoraAcuseRecibo; a pinned fingerprint needs no chain."""
+        with freeze_time(START):
+            self._list_buyer()
+            # 1. Self-signed, serialNumber = buyer RNC -> received_unverified.
+            _data, key, cert = make_certificate(serial_number="131000002")
+            self.assertReceiptUnverified(self._receipt_by(key, cert), cert)
+            # 2. Issued under the trusted CA -> received.
+            key, cert = self.make_buyer_certificate()
+            document = self._receipt_by(key, cert)
+            self.assertEqual(document.delivery_state, "received")
+            self.assertFalse(document.response_ids)
+            # 5. Issued under the trusted CA, expired before signing.
+            expired_key, expired = self.make_buyer_certificate(
+                not_before=datetime(2025, 1, 1), not_after=datetime(2026, 1, 1)
+            )
+            document = self._receipt_by(expired_key, expired)
+            self.assertReceiptUnverified(document, expired)
+            # An intermediate CA in KeyInfo completes the path.
+            intermediate = make_ca(
+                "CA Intermedia Ficticia", issuer=(self.test_ca_key, self.test_ca)
+            )
+            leaf_key, leaf = self.make_buyer_certificate(issuer=intermediate)
+            document = self._receipt_by(leaf_key, leaf, chain=[intermediate[1]])
+            self.assertEqual(document.delivery_state, "received")
+            # 3. The CA is not configured -> received_unverified.
+            self.trusted_root.unlink()
+            document = self._receipt_by(key, cert)
+            self.assertReceiptUnverified(document, cert)
+            # 4. A pinned fingerprint on a self-signed certificate, no CA at all.
+            _data, pinned_key, pinned = make_certificate(serial_number="00100000009")
+            self.env["l10n_do_ecf.trusted.certificate"].create(
+                {
+                    "partner_id": self.partner_a.id,
+                    "fingerprint": xmldsig.certificate_fingerprint(pinned),
+                }
+            )
+            document = self._receipt_by(pinned_key, pinned)
+            self.assertEqual(document.delivery_state, "received")
+            self.assertFalse(document.response_ids)
+
+    def test_r70a_receipt_without_signing_time(self):
+        """R70a: without a readable FechaHoraAcuseRecibo there is no signing time
+        to check the chain at -> received_unverified."""
+        with freeze_time(START):
+            self._list_buyer()
+            self.fake.buyer_signed_at = "15/06/2026"
+            key, cert = self.make_buyer_certificate()
+            self.assertReceiptUnverified(self._receipt_by(key, cert), cert)
 
     def test_r70a_rejected_receipt(self):
         """R70a: rejecting an unverified receipt makes it a delivery error."""

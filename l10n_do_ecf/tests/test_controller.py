@@ -1,15 +1,17 @@
+import base64
 import json
-from datetime import timedelta
+from datetime import datetime, timedelta
 from unittest.mock import patch
 
 from lxml import etree
 
 from odoo import fields
+from odoo.exceptions import ValidationError
 from odoo.tests import HttpCase, tagged
 
 from ..tools import xmldsig, xmltools
 from . import xmlsec_tools
-from .certificates import make_certificate
+from .certificates import make_ca, make_certificate
 from .common import EcfCommon
 
 APPROVAL = "/fe/aprobacioncomercial/api/ecf"
@@ -26,9 +28,10 @@ class TestInboundServices(EcfCommon, HttpCase):
     def setUpClass(cls):
         super().setUpClass()
         cls.create_range("31", 1, 100, "2099-12-31")
-        _data, cls.buyer_key, cls.buyer_cert = make_certificate(
-            serial_number="131000002", common_name="Comprador Ficticio"
-        )
+        # R70a: the buyer's certificate carries its RNC and is issued under the
+        # test CA, which is on the list of trusted roots.
+        cls.trusted_root = cls.trust_ca()
+        cls.buyer_key, cls.buyer_cert = cls.make_buyer_certificate()
 
     def setUp(self):
         super().setUp()
@@ -45,6 +48,9 @@ class TestInboundServices(EcfCommon, HttpCase):
         key=None,
         cert=None,
         encf=None,
+        chain=(),
+        chain_first=False,
+        signed_at="15-06-2026 10:00:00",
     ):
         root = etree.Element("ACECF")
         detail = etree.SubElement(root, "DetalleAprobacionComercial")
@@ -59,10 +65,16 @@ class TestInboundServices(EcfCommon, HttpCase):
         ]
         if estado == "2":
             values.append(("DetalleMotivoRechazo", reason))
-        values.append(("FechaHoraAprobacionComercial", "15-06-2026 10:00:00"))
+        values.append(("FechaHoraAprobacionComercial", signed_at))
         for tag, text in values:
             etree.SubElement(detail, tag).text = text
-        data = xmlsec_tools.sign(root, key or self.buyer_key, cert or self.buyer_cert)
+        data = xmlsec_tools.sign(
+            root,
+            key or self.buyer_key,
+            cert or self.buyer_cert,
+            chain=chain,
+            chain_first=chain_first,
+        )
         if broken:
             data = data.replace(b"Precio incorrecto", b"Precio incorrectO")
         return data
@@ -188,6 +200,148 @@ class TestInboundServices(EcfCommon, HttpCase):
         self.assertFalse(self.move.l10n_do_ecf_approval_state)
         self.assertFalse(self.partner_a.l10n_do_ecf_trusted_certificate_ids)
 
+    # ------------------------------------------------------------------
+    # R70a: an RNC match counts only with a trusted CA chain (issue #18)
+    # ------------------------------------------------------------------
+
+    def _post_acecf_by(self, key, cert, **kwargs):
+        """POST an ACECF (Estado 2) signed by `key`; libxmlsec1, not the module,
+        confirms that its signature is valid for `cert`."""
+        data = self._acecf(total=self.document.total_text, key=key, cert=cert, **kwargs)
+        self.assertSignatureValid(data, cert)
+        response = self._post(data)
+        self.assertEqual(response.status_code, 200, response.text)
+        return response
+
+    def assertApplied(self):
+        self.assertEqual(self.move.l10n_do_ecf_approval_state, "refused")
+        self.assertTrue(self.document.acecf_attachment_id)
+        self.assertFalse(self.document.response_ids)
+
+    def assertPendingReview(self, cert):
+        self.assertFalse(self.move.l10n_do_ecf_approval_state)
+        self.assertFalse(self.document.acecf_attachment_id)
+        review = self.document.response_ids
+        self.assertEqual(review.state, "pending_review")
+        self.assertEqual(review.kind, "acecf")
+        self.assertEqual(
+            review.signer_fingerprint, xmldsig.certificate_fingerprint(cert)
+        )
+
+    def test_r70a_self_signed_buyer_serial_waits_for_review(self):
+        """R70a, issue #18 test 1: a self-signed certificate whose serialNumber is
+        the buyer's RNC is not trusted, even with a trusted CA configured."""
+        _data, key, cert = make_certificate(
+            serial_number="131000002", common_name="Comprador Ficticio"
+        )
+        self._post_acecf_by(key, cert)
+        self.assertPendingReview(cert)
+
+    def test_r70a_trusted_ca_chain_applies(self):
+        """R70a, issue #18 test 2: issued under a trusted CA, with the buyer's RNC
+        as serialNumber -> applied at once."""
+        self._post_acecf_by(self.buyer_key, self.buyer_cert)
+        self.assertApplied()
+        self.assertEqual(self.move.l10n_do_ecf_approval_reason, "Precio incorrecto")
+
+    def test_r70a_ca_not_configured_waits_for_review(self):
+        """R70a, issue #18 test 3: the same certificate, but its CA is not on the
+        list (the default: empty) -> pending_review."""
+        self.trusted_root.unlink()
+        self.assertFalse(self.env["l10n_do_ecf.trusted.root"].search([]))
+        self._post_acecf_by(self.buyer_key, self.buyer_cert)
+        self.assertPendingReview(self.buyer_cert)
+
+    def test_r70a_archived_root_is_not_trusted(self):
+        """R70a: an archived root is off the list."""
+        self.trusted_root.active = False
+        self._post_acecf_by(self.buyer_key, self.buyer_cert)
+        self.assertPendingReview(self.buyer_cert)
+
+    def test_r70a_pinned_fingerprint_needs_no_chain(self):
+        """R70a, issue #18 test 4: a fingerprint on the buyer's list is trusted
+        without any chain: self-signed, another serialNumber, no CA configured."""
+        self.trusted_root.unlink()
+        _data, key, cert = make_certificate(
+            serial_number="00100000009", common_name="Firmante Fijado"
+        )
+        self.env["l10n_do_ecf.trusted.certificate"].create(
+            {
+                "partner_id": self.partner_a.id,
+                "fingerprint": xmldsig.certificate_fingerprint(cert).lower(),
+            }
+        )
+        self._post_acecf_by(key, cert)
+        self.assertApplied()
+
+    def test_r70a_expired_certificate_waits_for_review(self):
+        """R70a, issue #18 test 5: issued under the trusted CA but expired before
+        the signing time -> pending_review."""
+        key, cert = self.make_buyer_certificate(
+            not_before=datetime(2025, 1, 1), not_after=datetime(2026, 1, 1)
+        )
+        self._post_acecf_by(key, cert)
+        self.assertPendingReview(cert)
+
+    def test_r70a_validity_at_the_signing_time(self):
+        """R70a: validity is checked at FechaHoraAprobacionComercial, the
+        response's signing time (GMT-4): not yet valid then -> pending_review."""
+        key, cert = self.make_buyer_certificate(
+            not_before=datetime(2026, 6, 15, 14, 30), not_after=datetime(2030, 1, 1)
+        )
+        # 10:00 GMT-4 is 14:00 UTC, before the certificate's validity.
+        self._post_acecf_by(key, cert, signed_at="15-06-2026 10:00:00")
+        self.assertPendingReview(cert)
+        # 11:00 GMT-4 is 15:00 UTC: valid.
+        self._post_acecf_by(key, cert, signed_at="15-06-2026 11:00:00")
+        self.assertEqual(self.move.l10n_do_ecf_approval_state, "refused")
+
+    def test_r70a_intermediate_ca_from_key_info(self):
+        """R70a: the path is built from the certificates in KeyInfo plus the
+        configured roots: an intermediate CA sent in KeyInfo (after or before the
+        signer's certificate) completes the chain; without it there is none."""
+        intermediate = make_ca(
+            "CA Intermedia Ficticia", issuer=(self.test_ca_key, self.test_ca)
+        )
+        key, cert = self.make_buyer_certificate(issuer=intermediate)
+        self._post_acecf_by(key, cert)
+        self.assertPendingReview(cert)
+        self._post_acecf_by(key, cert, chain=[intermediate[1]], chain_first=True)
+        self.assertEqual(self.move.l10n_do_ecf_approval_state, "refused")
+        self.assertEqual(len(self.document.response_ids), 1)
+
+    def test_r70a_end_entity_cannot_issue(self):
+        """R70a: a certificate issued by an end-entity certificate of the trusted
+        CA (not a CA) does not chain, even with its issuer in KeyInfo."""
+        rogue_issuer = self.make_buyer_certificate(
+            serial_number="00100000009", common_name="Firmante Final"
+        )
+        key, cert = self.make_buyer_certificate(issuer=rogue_issuer)
+        self._post_acecf_by(key, cert, chain=[rogue_issuer[1]])
+        self.assertPendingReview(cert)
+
+    def test_r70a_trusted_chain_other_rnc_waits_for_review(self):
+        """R70a: a trusted chain proves the serialNumber; another RNC than the
+        e-CF's RNCComprador is still not the buyer."""
+        key, cert = self.make_buyer_certificate(serial_number="131000003")
+        self._post_acecf_by(key, cert)
+        self.assertPendingReview(cert)
+
+    def test_r70a_trusted_root_must_be_a_ca_root(self):
+        """R70a: only self-issued CA certificates are accepted as roots."""
+        _data, _key, leaf = make_certificate(serial_number="131000002")
+        intermediate = make_ca("CA Intermedia", issuer=(self.test_ca_key, self.test_ca))
+        for certificate in (leaf, intermediate[1]):
+            with self.assertRaises(ValidationError), self.cr.savepoint():
+                self.trust_ca(certificate, name="No es raíz")
+        with self.assertRaises(ValidationError), self.cr.savepoint():
+            self.env["l10n_do_ecf.trusted.root"].create(
+                {"name": "Basura", "content": base64.b64encode(b"no es un certificado")}
+            )
+        self.assertEqual(
+            self.trusted_root.fingerprint, xmldsig.certificate_fingerprint(self.test_ca)
+        )
+
     def test_r68_paths_are_case_insensitive(self):
         """R68: /FE/AprobacionComercial/api/ECF behaves the same."""
         response = self._post(
@@ -241,7 +395,7 @@ class TestInboundServices(EcfCommon, HttpCase):
         """R70a: a token only posts documents signed by the certificate that
         obtained it; otherwise the refusal is the fixed HTTP 400 (R70b)."""
         self.company.l10n_do_ecf_inbound_auth = True
-        _data, other_key, other_cert = make_certificate(serial_number="131000002")
+        other_key, other_cert = self.make_buyer_certificate()
         token = json.loads(self._token(key=other_key, cert=other_cert).text)["token"]
         data = self._acecf(total=self.document.total_text, estado="1")
         self.assertRefused(self._post(data, token=token))

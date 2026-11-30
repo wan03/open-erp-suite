@@ -21,6 +21,8 @@ from ..const import (
     DGII_COUNTRY_CODES,
     FORMAT_FIELDS,
     FORMAT_RE,
+    ISR_MAX_RATES,
+    ISR_RATES_UNKNOWN,
     JOURNAL_METHOD_606,
     NON_REGISTERED_TYPES,
     NOTE_TYPES_B,
@@ -531,6 +533,80 @@ class ReportBuilder:
                     row["move"],
                 )
 
+    def check_isr_606(self, row):
+        """ISR checks from DGII's pre-validator (issue #19), on the row as written."""
+        texts = row["texts"]
+        findings = row["findings"]
+
+        def amount(name):
+            try:
+                return float(texts.get(name) or 0.0)
+            except ValueError:
+                return 0.0
+
+        isr = amount("f606_18")
+        isr_code = texts.get("f606_17") or ""
+        # Issue #19, item 1 (from DGII's pre-validator): ITBIS withheld on services
+        # from an individual (identification type 2) requires an ISR withholding
+        # type and amount.
+        if (
+            texts.get("f606_02") == "2"
+            and amount("f606_12") > 0
+            # TODO: question 5 on issue #19 (goods-only rows).
+            and amount("f606_08") > 0
+            and float_is_zero(isr, precision_digits=2)
+        ):
+            self.finding(
+                findings,
+                "error",
+                self._(
+                    "ITBIS is withheld on services from an individual but no ISR is "
+                    "withheld; DGII's pre-validator requires an ISR withholding type "
+                    "and amount on such a row"
+                ),
+                "f606_17",
+                row["move"],
+            )
+        if not isr_code or float_is_zero(isr, precision_digits=2):
+            return
+        # Issue #19, item 2 (from DGII's pre-validator): the ISR withheld may not
+        # exceed the rate DGII accepts for the row's ISR type, applied to field 10.
+        # TODO: questions 4 and 6 on issue #19 (base of the rate; types 05, 09).
+        if isr_code in ISR_RATES_UNKNOWN:
+            self.finding(
+                findings,
+                "warning",
+                self._(
+                    "DGII's pre-validator rejected every ISR rate tried for ISR type "
+                    "%s; check this row with DGII's tool before sending",
+                    isr_code,
+                ),
+                "f606_17",
+                row["move"],
+            )
+            return
+        rate = ISR_MAX_RATES.get(isr_code)
+        if rate is None:
+            return
+        total = amount("f606_10")
+        limit = round2(total * rate / 100.0)
+        if float_compare(isr, limit, precision_digits=2) > 0:
+            self.finding(
+                findings,
+                "error",
+                self._(
+                    "ISR withheld (%(isr)s) is more than %(rate)s of the invoiced "
+                    "amount (%(total)s), the most DGII's pre-validator accepts for ISR "
+                    "type %(code)s",
+                    isr=fmt_money(isr),
+                    rate=f"{rate:g} %",
+                    total=fmt_money(total),
+                    code=isr_code,
+                ),
+                "f606_18",
+                row["move"],
+            )
+
     def check_document(self, row, total_field):
         """R29, R33, R63"""
         doc = row["doc"]
@@ -788,6 +864,7 @@ class ReportBuilder:
                 "f606_14",
                 move,
             )
+        self.check_isr_606(row)
         self.check_amounts(row)
         self.check_document(row, "f606_10")
         self.check_dates(row, "f606_06")

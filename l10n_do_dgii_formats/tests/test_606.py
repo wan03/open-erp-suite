@@ -12,8 +12,18 @@ class Test606(DgiiCommon):
         super().setUpClass()
         cls.t_serv = cls.taxes("tax_18_purch_serv")
         cls.t_goods = cls.taxes("tax_18_purch")
-        cls.t_withheld = cls.taxes(
-            "tax_18_purch_serv", "ret_100_tax_person", "ret_15_income_person"
+        # AT-2, AT-3 (issue #19): ISR on fees at 10 %, the most DGII's pre-validator
+        # accepts for type 02; Community's ret_15_income_person (15 %) is refused.
+        cls.isr_10_fees = cls.tax_ref("ret_15_income_person").copy(
+            {
+                "name": "-10% ISR Fee (test)",
+                "amount": -10.0,
+                "l10n_do_dgii_category": "isr_withholding",
+                "l10n_do_dgii_isr_type": "02",
+            }
+        )
+        cls.t_withheld = (
+            cls.taxes("tax_18_purch_serv", "ret_100_tax_person") | cls.isr_10_fees
         )
 
     def bill_at1(self):
@@ -43,6 +53,7 @@ class Test606(DgiiCommon):
             b"131000002|1|02|B0100000123||20260310||10000.00|5000.00|15000.00|"
             b"2700.00||||2700.00||||||||04",
         )
+        self.assert_dgii_file(report, "at01")
 
     def make_at2(self, ncf="B0100000050", when="2026-03-20"):
         return self.bill(
@@ -51,10 +62,11 @@ class Test606(DgiiCommon):
 
     def test_at02_paid_next_month_with_withholdings(self):
         """AT-2 (R37.1, R38, R39): withholdings appear in the month of payment, in a
-        withholding row that keeps the original document date."""
+        withholding row that keeps the original document date. ISR at 10 % under
+        type 02 (issue #19: DGII's pre-validator refuses 15 %)."""
         move = self.make_at2()
-        self.assertAlmostEqual(move.amount_total, 17000.0)
-        self.pay(move, 17000.0, "2026-04-05", self.bank)
+        self.assertAlmostEqual(move.amount_total, 18000.0)
+        self.pay(move, 18000.0, "2026-04-05", self.bank)
         march = self.report("606", "202603")
         self.assertEqual(
             self.rows(march, move),
@@ -63,30 +75,36 @@ class Test606(DgiiCommon):
                 "3600.00||||3600.00||||||||04"
             ],
         )
+        self.assert_dgii_file(march, "at02_202603")
         april = self.report("606", "202604")
         self.assertEqual(
             self.rows(april, move),
             [
                 "00100000004|2|02|B0100000050||20260320|20260405|20000.00||20000.00|"
-                "3600.00|3600.00|||3600.00||02|3000.00|||||02"
+                "3600.00|3600.00|||3600.00||02|2000.00|||||02"
             ],
         )
         self.assertEqual(april.line_ids.kind, "withholding")
+        self.assertFalse(self.messages(april, move, "error"))
+        self.assert_dgii_file(april, "at02_202604")
         may = self.report("606", "202605")
         self.assertFalse(self.rows(may, move))
 
     def test_at03_paid_same_month(self):
-        """AT-3 (R38, R42): paid in cash in the same month."""
+        """AT-3 (R38, R42): paid in cash in the same month. ISR at 10 % under type
+        02 (issue #19)."""
         move = self.make_at2("B0100000051", "2026-03-10")
-        self.pay(move, 17000.0, "2026-03-25", self.cash)
+        self.pay(move, 18000.0, "2026-03-25", self.cash)
         march = self.report("606", "202603")
         self.assertEqual(
             self.rows(march, move),
             [
                 "00100000004|2|02|B0100000051||20260310|20260325|20000.00||20000.00|"
-                "3600.00|3600.00|||3600.00||02|3000.00|||||01"
+                "3600.00|3600.00|||3600.00||02|2000.00|||||01"
             ],
         )
+        self.assertFalse(self.messages(march, move, "error"))
+        self.assert_dgii_file(march, "at03")
         april = self.report("606", "202604")
         self.assertFalse(self.rows(april, move))
 
@@ -121,7 +139,7 @@ class Test606(DgiiCommon):
         )
         total = report.total_ids.filtered(lambda t: t.field_name == "f606_10")
         self.assertAlmostEqual(total.amount, 9000.0)
-        self.assertTrue(report.attachment_id)
+        self.assert_dgii_file(report, "at04")
         # R64: the modified NCF was never reported.
         note.l10n_do_dgii_modified_fiscal_number = "B0100000999"
         report.action_generate()
@@ -190,6 +208,7 @@ class Test606(DgiiCommon):
                 "1440.00|0.00||||||||04"
             ],
         )
+        self.assert_dgii_file(report, "at05")
         # R9: the draft bill is not reported.
         self.assertEqual(tie.state, "draft")
         self.assertFalse(self.rows(report, tie))
@@ -222,7 +241,7 @@ class Test606(DgiiCommon):
         second.l10n_do_dgii_expense_type = "09"
         report.action_generate()
         self.assertFalse(report.finding_ids.filtered(lambda f: f.severity == "error"))
-        self.assertTrue(report.attachment_id)
+        self.assert_dgii_file(report, "at06")
 
     def test_at07_fiscal_number_format(self):
         """AT-7 (R15, R59): normalisation, refused shapes, type not accepted."""
@@ -253,6 +272,7 @@ class Test606(DgiiCommon):
         )
         report = self.report("606", "202603")
         self.assertFalse(report.finding_ids.filtered(lambda f: f.severity == "error"))
+        self.assert_dgii_file(report, "at08")
         third = self.bill(
             self.suplidor, "B0100000124", "2026-03-12", [(self.paper, 10.0, False)]
         )
@@ -382,3 +402,4 @@ class Test606(DgiiCommon):
         report.action_generate()
         self.assertFalse(self.messages(report, move, "error"))
         self.assertEqual(report.line_ids.f606_21, "30.00")
+        self.assert_dgii_file(report, "at10")
