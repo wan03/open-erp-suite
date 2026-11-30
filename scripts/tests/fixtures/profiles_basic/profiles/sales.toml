@@ -1,0 +1,5 @@
+name = "sales"
+title = "Sales"
+description = "Fixture sales profile."
+requires = ["inventory"]
+modules = ["sale_management"]

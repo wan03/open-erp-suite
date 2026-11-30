@@ -1,0 +1,40 @@
+name = "do-accounting"
+title = "Dominican accounting"
+description = "Accounting for a company in the Dominican Republic: e-CF issuing and receiving, DGII 606-609 files, and the OCA reports, reconciliation, assets, budgets and follow-ups that fill the gaps of Community's Invoicing."
+country = "DO"
+modules = [
+    # Community and suite modules (specs/distribution.md R25)
+    "account",
+    "l10n_do",
+    "l10n_do_ecf",
+    "l10n_do_ecf_receiver",
+    "l10n_do_dgii_formats",
+    # OCA modules (specs/oca-replacements.md section 5)
+    "account_financial_report",
+    "mis_builder",
+    "mis_builder_cash_flow",
+    "account_tax_balance",
+    "account_reconcile_oca",
+    "account_statement_import_file_reconcile_oca",
+    "account_statement_import_sheet_file",
+    "account_statement_import_sheet_file_xlsx",
+    "account_asset_management",
+    "account_invoice_start_end_dates",
+    "account_budget_oca",
+    "mis_builder_budget",
+    "account_credit_control",
+    "partner_statement",
+    "account_payment_batch_oca",
+    "account_check_deposit",
+    "currency_rate_update",
+    "account_fiscal_year",
+    "account_lock_date_update",
+    "account_journal_lock_date",
+    "spreadsheet_oca",
+    "spreadsheet_dashboard_oca",
+    "account_usability",
+    "account_move_template",
+    "account_netting",
+    "account_invoice_constraint_chronology",
+    "account_financial_risk",
+]
