@@ -923,9 +923,9 @@ demand:
     Then:
     - **Body link (L1).** Open L1's body link (GET) as a public visitor. Expected: HTTP
       200 and a page with a confirmation form; `ana@example.com` is not yet blocklisted.
-      Submit that form as a browser would (POST its action with its fields). Expected:
-      `ana@example.com` is in `mail.blacklist`, active. L1's U1 trace has no click time
-      and is still `sent`.
+      Submit that form as a browser would: POST its action with its fields, in the same
+      session (the form carries a CSRF token). Expected: `ana@example.com` is in
+      `mail.blacklist`, active. L1's U1 trace has no click time and is still `sent`.
     - **One-click (L2).** POST to L2's header URL with body `List-Unsubscribe=One-Click`
       and no session cookie. Expected: HTTP 200; `ben@example.com` is in
       `mail.blacklist`, active.
