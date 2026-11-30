@@ -10,7 +10,9 @@ from odoo.tests import HttpCase, new_test_user, tagged
 class TestTour(HttpCase):
     def test_23_tour(self):
         """Test 23 (R30, R39, R40): Marta creates and confirms a plan."""
-        payout = self.env.ref("sale_commission_oca_target.commission_target_plan_payout")
+        payout = self.env.ref(
+            "sale_commission_oca_target.commission_target_plan_payout"
+        )
         marta = new_test_user(
             self.env,
             login="marta_tour",
@@ -28,7 +30,9 @@ class TestTour(HttpCase):
             {"agent": True, "agent_type": "agent", "commission_id": payout.id}
         )
         marta.company_ids = [Command.set(self.env.company.ids)]
-        self.start_tour("/odoo", "sale_commission_oca_target_plan_tour", login="marta_tour")
+        self.start_tour(
+            "/odoo", "sale_commission_oca_target_plan_tour", login="marta_tour"
+        )
         plan = self.env["commission.target.plan"].search([("name", "=", "Tour plan")])
         self.assertEqual(plan.state, "confirmed")
         self.assertEqual(plan.result_ids.mapped("payee_id"), ana.partner_id)

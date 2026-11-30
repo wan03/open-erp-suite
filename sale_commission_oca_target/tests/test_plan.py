@@ -109,6 +109,10 @@ class TestPlan(TargetPlanCommon):
         self.assertEqual(plan.state, "draft")
         self.assertEqual(plan.company_id, self.company)
         self.assertEqual(plan.settlement_commission_id, self.payout_commission)
+        # Records created in this transaction are only tracked once the pending
+        # tracking data is flushed, as mail's own tests do (flush_tracking).
+        self.env.flush_all()
+        self.env.cr.precommit.run()
         with freeze_time("2027-02-15"):
             plan.action_confirm()
             self.env.flush_all()
@@ -116,8 +120,16 @@ class TestPlan(TargetPlanCommon):
         self.assertEqual(plan.state, "confirmed")
         self.assertEqual(plan.result_count, 8)
         self.assertEqual(set(plan.result_ids.mapped("state")), {"in_progress"})
-        tracking = plan.message_ids.tracking_value_ids.filtered(
-            lambda t: t.field_id.name == "state"
+        tracking = (
+            self.env["mail.tracking.value"]
+            .sudo()
+            .search(
+                [
+                    ("mail_message_id.model", "=", plan._name),
+                    ("mail_message_id.res_id", "=", plan.id),
+                    ("field_id.name", "=", "state"),
+                ]
+            )
         )
         self.assertEqual(len(tracking), 1)
         self.assertEqual(tracking.old_value_char, "Draft")
@@ -185,9 +197,7 @@ class TestPlan(TargetPlanCommon):
         )
         self.assertEqual(len(copy.measure_ids), 1)
         self.assertEqual(len(copy.level_ids), 4)
-        self.assertEqual(
-            copy.participant_ids.mapped("agent_id"), self.ana | self.luis
-        )
+        self.assertEqual(copy.participant_ids.mapped("agent_id"), self.ana | self.luis)
         self.assertFalse(copy.result_ids)
         self.assertEqual(len(self.plan_pq.period_ids), 4)
 

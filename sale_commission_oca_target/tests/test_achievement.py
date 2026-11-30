@@ -76,9 +76,7 @@ class TestAchievement(TargetPlanCommon):
             state="in_progress",
         )
         luis_q1 = self.result(self.plan_pq, self.luis, "2027 Q1")
-        self.assertResult(
-            luis_q1, achieved=0.0, payout_amount=0.0, state="nothing_due"
-        )
+        self.assertResult(luis_q1, achieved=0.0, payout_amount=0.0, state="nothing_due")
         # R25: periods that have not started show 0
         ana_q3 = self.result(self.plan_pq, self.ana, "2027 Q3")
         self.assertResult(ana_q3, achieved=0.0, payout_amount=0.0)
@@ -205,9 +203,7 @@ class TestAchievement(TargetPlanCommon):
             (plan | plan2).action_confirm()
         self.assertResult(self.result(plan, self.agencia, "2027 Q1"), achieved=10000.0)
         self.assertResult(self.result(plan2, self.ana, "2027 Q1"), achieved=12000.0)
-        self.assertResult(
-            self.result(plan2, self.agencia, "2027 Q1"), achieved=10000.0
-        )
+        self.assertResult(self.result(plan2, self.agencia, "2027 Q1"), achieved=10000.0)
 
     def test_11_team(self):
         """Test 11 (R14, R18): team credit, payee from the team leader."""
@@ -331,9 +327,12 @@ class TestAchievement(TargetPlanCommon):
             self.assertEqual(cron.model_id.model, "commission.target.plan")
             self.env["commission.target.plan"]._cron_update_results()
         self.assertEqual(ana_q1.achieved, 100000.0)
-        others = self.plan_pq.result_ids.filtered(
-            lambda r: r.participant_id.agent_id == self.ana
-        ) - ana_q1
+        others = (
+            self.plan_pq.result_ids.filtered(
+                lambda r: r.participant_id.agent_id == self.ana
+            )
+            - ana_q1
+        )
         self.assertEqual(set(others.mapped("achieved")), {0.0})
 
     def test_21_show_documents(self):

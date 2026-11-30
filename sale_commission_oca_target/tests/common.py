@@ -18,6 +18,15 @@ class TargetPlanCommon(AccountTestInvoicingCommon):
         return super().setup_independent_company(currency_id=dop.id, **kwargs)
 
     @classmethod
+    def get_default_groups(cls):
+        return (
+            super().get_default_groups()
+            | cls.env.ref("sales_team.group_sale_manager")
+            | cls.env.ref("commission_oca.group_commission_manager")
+            | cls.env.ref("account_commission_oca.group_invoicing_commission")
+        )
+
+    @classmethod
     def setUpClass(cls):
         super().setUpClass()
         cls.dop = cls.env.ref("base.DOP")
@@ -28,9 +37,7 @@ class TargetPlanCommon(AccountTestInvoicingCommon):
             name="Otra Empresa SA", currency_id=cls.dop.id
         )
         cls.other_company = cls.other_company_data["company"]
-        cls.usd = cls.setup_other_currency(
-            "USD", rates=[("2027-01-01", 1.0 / 60.0)]
-        )
+        cls.usd = cls.setup_other_currency("USD", rates=[("2027-01-01", 1.0 / 60.0)])
         cls.tax_18 = cls.env["account.tax"].create(
             {
                 "name": "Impuesto ventas 18%",
@@ -174,7 +181,9 @@ class TargetPlanCommon(AccountTestInvoicingCommon):
 
     @classmethod
     def set_targets(cls, plan, targets):
-        for period, target in zip(plan.period_ids.sorted("date_start"), targets):
+        for period, target in zip(
+            plan.period_ids.sorted("date_start"), targets, strict=False
+        ):
             period.target = target
 
     @classmethod
@@ -224,16 +233,6 @@ class TargetPlanCommon(AccountTestInvoicingCommon):
                 if company == cls.company
                 else [Command.clear()],
             }
-            if len(line) > 4:
-                vals["agent_ids"] = [
-                    Command.create(
-                        {
-                            "agent_id": agent.id,
-                            "commission_id": cls.payout_commission.id,
-                        }
-                    )
-                    for agent in line[4]
-                ]
             line_cmds.append(Command.create(vals))
         move = (
             cls.env["account.move"]
@@ -252,6 +251,19 @@ class TargetPlanCommon(AccountTestInvoicingCommon):
             )
         )
         move.team_id = team
+        # Agents are set once the move exists: OCA recomputes the agents of
+        # the lines from the customer while the move is being created.
+        for move_line, line in zip(move.invoice_line_ids, lines, strict=True):
+            if len(line) > 4:
+                move_line.agent_ids = [Command.clear()] + [
+                    Command.create(
+                        {
+                            "agent_id": agent.id,
+                            "commission_id": cls.payout_commission.id,
+                        }
+                    )
+                    for agent in line[4]
+                ]
         if post:
             move.action_post()
         return move
