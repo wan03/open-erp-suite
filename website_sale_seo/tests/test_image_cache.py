@@ -1,0 +1,144 @@
+# Copyright 2026 open-erp-suite contributors
+# License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl).
+import re
+
+from odoo.tests import new_test_user, tagged
+
+from .common import WebsiteSaleSeoCase, make_png
+
+PUBLIC = "public, max-age=31536000, immutable"
+
+
+@tagged("post_install", "-at_install")
+class TestImageCache(WebsiteSaleSeoCase):
+    @classmethod
+    def setUpClass(cls):
+        super().setUpClass()
+        cls.env.ref("website_sale.products_list_view").active = False
+        cls.portal_user = new_test_user(
+            cls.env,
+            login="cliente_portal",
+            password="cliente_portal",
+            groups="base.group_portal",
+            name="Cliente Portal",
+        )
+        cls.other_website = cls.env["website"].create(
+            {"name": "Otra Tienda", "company_id": cls.company.id}
+        )
+
+    def unique(self, record, field="image_1920"):
+        src = self.env["website"].image_url(record, field)
+        return re.search(r"unique=([^&]+)", src).group(1)
+
+    def image_url(self, record, field):
+        return f"/web/image/{record._name}/{record.id}/{field}?unique={self.unique(record)}"
+
+    def cache_control(self, url):
+        response = self.url_open(url)
+        self.assertEqual(response.status_code, 200, url)
+        return response.headers.get("Cache-Control", "")
+
+    def assert_public(self, url):
+        cache = self.cache_control(url)
+        for directive in ("public", "max-age=31536000", "immutable"):
+            self.assertIn(directive, cache, url)
+        self.assertNotIn("private", cache, url)
+
+    def assert_not_public(self, url):
+        cache = self.cache_control(url)
+        self.assertNotIn("public", cache, url)
+        return cache
+
+    def test_r60_grid_image_and_logo(self):
+        """R60, test 41: the grid image URL and the logo URL are public."""
+        slug = self.env["ir.http"]._slug(self.category)
+        tree = self.get_tree(f"/shop/category/{slug}")
+        srcs = [
+            img.get("src")
+            for img in tree.xpath('//img[contains(@class, "oe_product_image_img")]')
+            if f"/product.template/{self.p1.id}/" in img.get("src")
+        ]
+        self.assertEqual(len(srcs), 1)
+        self.assertIn("/image_512/", srcs[0])
+        self.assertEqual(self.cache_control(srcs[0]), PUBLIC)
+        logo = tree.xpath('//header//a[contains(@class, "navbar-brand")]//img')[0]
+        self.assertIn("unique=", logo.get("src"))
+        self.assertEqual(self.cache_control(logo.get("src")), PUBLIC)
+
+    def test_r60_records_and_fields(self):
+        """R60: every listed image field of every listed model can be public."""
+        variant = self.p1.product_variant_id
+        extra = self.env["product.image"].create(
+            {
+                "name": "Vista lateral",
+                "image_1920": make_png((7, 8, 9)),
+                "product_tmpl_id": self.p1.id,
+            }
+        )
+        variant_image = self.env["product.image"].create(
+            {
+                "name": "Vista de la variante",
+                "image_1920": make_png((9, 8, 7)),
+                "product_variant_id": variant.id,
+            }
+        )
+        self.category.image_1920 = make_png((3, 3, 3))
+        self.website.favicon = make_png((5, 5, 5), size=(32, 32))
+        for field in ("image_1920", "image_1024", "image_512", "image_256", "image_128"):
+            for record in (self.p1, variant, extra, variant_image, self.category):
+                self.assert_public(self.image_url(record, field))
+        for field in ("logo", "favicon"):
+            self.assert_public(self.image_url(self.website, field))
+        # A URL with a size suffix and a filename is still the same field.
+        unique = self.unique(self.p1)
+        self.assert_public(
+            f"/web/image/product.template/{self.p1.id}/image_512/300x300/silla?unique={unique}"
+        )
+
+    def test_r61_unpublished(self):
+        """R61, test 42: an unpublished product's URL is not public."""
+        url = self.image_url(self.p1, "image_512")
+        self.assert_public(url)
+        self.p1.is_published = False
+        self.assert_not_public(url)
+        self.assert_not_public(self.image_url(self.p1.product_variant_id, "image_512"))
+        extra = self.env["product.image"].create(
+            {
+                "name": "Vista lateral",
+                "image_1920": make_png((7, 8, 9)),
+                "product_tmpl_id": self.p1.id,
+            }
+        )
+        self.assert_not_public(self.image_url(extra, "image_512"))
+
+    def test_r61_logged_in(self):
+        """R61, test 42: a logged-in portal user gets private responses."""
+        url = self.image_url(self.p1, "image_512")
+        self.authenticate("cliente_portal", "cliente_portal")
+        cache = self.assert_not_public(url)
+        self.assertIn("private", cache)
+
+    def test_r61_no_unique(self):
+        """R61, test 42: without unique, Community's headers are kept."""
+        cache = self.assert_not_public(f"/web/image/product.template/{self.p1.id}/image_512")
+        self.assertNotIn("immutable", cache)
+
+    def test_r61_other_website(self):
+        """R61: a record of another website, or that website's logo, stays private."""
+        self.p2.website_id = self.other_website
+        self.assert_not_public(self.image_url(self.p2, "image_512"))
+        self.other_website.logo = make_png((1, 1, 1))
+        self.assert_not_public(self.image_url(self.other_website, "logo"))
+        self.category.website_id = self.other_website
+        self.category.image_1920 = make_png((3, 3, 3))
+        self.assert_not_public(self.image_url(self.category, "image_512"))
+
+    def test_r61_other_fields(self):
+        """R60, R61: fields outside the list keep Community's headers."""
+        partner = self.company.partner_id
+        partner.image_1920 = make_png((2, 2, 2))
+        self.assert_not_public(self.image_url(partner, "image_512"))
+        self.p1.product_variant_id.write({"image_variant_1920": make_png((2, 4, 6))})
+        self.assert_not_public(
+            self.image_url(self.p1.product_variant_id, "image_variant_1920")
+        )
