@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 open-erp-suite contributors
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <!-- R15: a search filter shows the step mailings that the default views hide. -->
+    <record id="view_mail_mass_mailing_search" model="ir.ui.view">
+        <field name="model">mailing.mailing</field>
+        <field name="inherit_id" ref="mass_mailing.view_mail_mass_mailing_search" />
+        <field name="arch" type="xml">
+            <filter name="inactive" position="before">
+                <filter
+                    string="Automation mailings"
+                    name="filter_automation_mailings"
+                    domain="[('automation_configuration_id', '!=', False)]"
+                />
+                <separator />
+            </filter>
+        </field>
+    </record>
+
+    <record id="view_mail_mass_mailing_form" model="ir.ui.view">
+        <field name="model">mailing.mailing</field>
+        <field name="inherit_id" ref="mass_mailing.view_mail_mass_mailing_form" />
+        <field name="arch" type="xml">
+            <!-- R14: step mailings are never sent, tested or duplicated. -->
+            <xpath
+                expr="//header/button[@name='action_duplicate']"
+                position="attributes"
+            >
+                <attribute
+                    name="invisible"
+                    add="automation_configuration_id"
+                    separator=" or "
+                />
+            </xpath>
+            <xpath expr="//header/button[@name='action_test']" position="attributes">
+                <attribute
+                    name="invisible"
+                    add="automation_configuration_id"
+                    separator=" or "
+                />
+            </xpath>
+            <xpath
+                expr="//header/button[@name='action_retry_failed']"
+                position="attributes"
+            >
+                <attribute
+                    name="invisible"
+                    add="automation_configuration_id"
+                    separator=" or "
+                />
+            </xpath>
+            <xpath
+                expr="//div[hasclass('o_mass_mailing_alert_message')]"
+                position="before"
+            >
+                <div
+                    class="alert alert-info"
+                    role="alert"
+                    name="automation_step_mailing"
+                    invisible="not automation_configuration_id"
+                >
+                    This mailing records the messages of an automation step and is
+                    never sent itself. Automation:
+                    <field
+                    name="automation_configuration_id"
+                    class="oe_inline"
+                    readonly="1"
+                />
+                    <span invisible="not automation_step_id">
+                        , step: <field
+                    name="automation_step_id"
+                    class="oe_inline"
+                    readonly="1"
+                />
+                    </span>
+                </div>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- R15: the menu actions of Email Marketing and SMS Marketing hide step mailings. -->
+    <record id="mass_mailing.mailing_mailing_action_mail" model="ir.actions.act_window">
+        <field name="context">{
+                'search_default_assigned_to_me': 1,
+                'default_user_id': uid,
+                'default_mailing_type': 'mail',
+                'automation_hide_step_mailings': True,
+        }</field>
+    </record>
+    <record
+        id="mass_mailing_sms.mailing_mailing_action_sms"
+        model="ir.actions.act_window"
+    >
+        <field name="context">{
+                'search_default_assigned_to_me': 1,
+                'default_user_id': uid,
+                'default_mailing_type': 'sms',
+                'mailing_sms': True,
+                'automation_hide_step_mailings': True,
+        }</field>
+    </record>
+</odoo>
