@@ -662,6 +662,12 @@ OCA offers public self-booking for 17.0, 18.0 or 19.0.
   public page take campaign, source and medium from the request's UTM cookies through
   `utm.mixin.default_get` (which skips salespeople); none are set otherwise unless
   given.
+- **R75a. No marketing consent (review of PR #75).** A lead created from a booking
+  carries no marketing consent: booking does not add the booker to any mailing list, and
+  nothing on the booking page asks for consent in phase 1. Campaigns of
+  `automation_oca_mass_mailing` that target leads reach booking leads only through their
+  own filters, as for any lead. Asking for consent on the booking page, with the
+  storefront's consent rules (`specs/website_storefront.md` R74–R75), is phase 2.
 - **R76. Failure.** Lead creation runs in a savepoint. If it raises, the booking and its
   meeting are kept, a note on the booking says the lead could not be created and why
   (the exception message), and a warning is logged. The visitor sees the normal
