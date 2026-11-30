@@ -6,6 +6,8 @@ All data is fictional: numbers are in the 555-01xx range and the companies,
 people and PBX do not exist.
 """
 
+import re
+
 from odoo.tests import TransactionCase, new_test_user
 
 
@@ -13,7 +15,7 @@ class VoipCallLogCommon(TransactionCase):
     # Groups of the two salespeople and of the manager. voip_oca_crm's tests use
     # the sales groups named by the spec; without CRM, plain internal users and
     # our "Calls: All" group play those roles.
-    seller_groups = "base.group_user"
+    seller_groups = "base.group_user,base.group_partner_manager"
     manager_groups = "base.group_user,voip_oca_call_log.group_call_all"
 
     @classmethod
@@ -100,10 +102,23 @@ class VoipCallLogCommon(TransactionCase):
             )
         return user
 
-    def _call(self, user, values):
-        """Create a call through the softphone's RPC as `user`; return it."""
-        data = self.env["voip.call"].with_user(user).create_call(dict(values))
+    def _call(self, user, values, companies=None):
+        """Create a call through the softphone's RPC as `user` (with
+        `companies` active, if given); return it and the RPC's answer."""
+        Call = self.env["voip.call"].with_user(user)
+        if companies:
+            Call = Call.with_context(allowed_company_ids=companies.ids)
+        data = Call.create_call(dict(values))
         return self.env["voip.call"].browse(data["id"]), data
+
+    def _note_body(self, message):
+        """Body of a call note, without Community's "edited" marker that
+        `_message_update_content` adds when the wrap-up replaces it (R19)."""
+        return re.sub(
+            r"\s*<span class=['\"]o-mail-Message-edited['\"]\s*(/>|></span>)",
+            "",
+            str(message.body),
+        )
 
     def _notes(self, record):
         """Internal notes logged by calls on `record`."""

@@ -134,7 +134,6 @@
             <pivot sample="1">
                 <field name="user_id" type="row" />
                 <field name="outcome" type="col" />
-                <field name="__count" type="measure" />
                 <field name="duration" type="measure" />
             </pivot>
         </field>

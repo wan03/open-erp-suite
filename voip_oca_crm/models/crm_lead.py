@@ -8,6 +8,7 @@ class CrmLead(models.Model):
 
     call_count = fields.Integer(string="Calls", compute="_compute_call_count")
 
+    @api.depends_context("uid", "allowed_company_ids")
     def _compute_call_count(self):
         """R37: calls linked to the lead, as the user sees them."""
         Call = self.env["voip.call"]

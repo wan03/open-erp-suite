@@ -91,9 +91,7 @@ class TestAccess(VoipCallLogCommon):
             {"company_id": self.c2.id},
             {"sip_status_code": 486},
         ):
-            with self.subTest(values=values), self.assertRaises(
-                (AccessError, UserError)
-            ):
+            with self.subTest(values=values), self.assertRaises(UserError):
                 call.write(values)
 
     def test_at15_other_users_call(self):
@@ -123,7 +121,7 @@ class TestAccess(VoipCallLogCommon):
         call = self.sam_calls[0].with_user(self.mia)
         call.write({"outcome": "busy", "note": "Corregido"})
         self.assertEqual(call.outcome, "busy")
-        with self.assertRaises((AccessError, UserError)):
+        with self.assertRaises(UserError):
             call.write({"phone_number": "123"})
 
     def test_r29_link_through_write(self):

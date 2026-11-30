@@ -74,8 +74,9 @@ class TestCallFlow(VoipCallLogCommon):
         """R15: a call belongs to the user's current company."""
         call = self._outgoing()
         self.assertEqual(call.company_id, self.c1)
-        mia = self.mia.with_context(allowed_company_ids=[self.c2.id, self.c1.id])
-        call, _data = self._call(mia, {"phone_number": "100"})
+        call, _data = self._call(
+            self.mia, {"phone_number": "100"}, companies=self.c2 | self.c1
+        )
         self.assertEqual(call.company_id, self.c2)
 
     def test_at11_final_states(self):
@@ -208,9 +209,7 @@ class TestCallFlow(VoipCallLogCommon):
 
     def _activity(self, record, summary="Llamar a Ana"):
         return (
-            self.env["mail.activity"]
-            .with_user(self.sam)
-            .create(
+            self.env["mail.activity"].create(
                 {
                     "res_model_id": self.env["ir.model"]._get_id(record._name),
                     "res_id": record.id,
@@ -250,11 +249,9 @@ class TestCallFlow(VoipCallLogCommon):
         notes = self._notes(self.ana)
         self.assertEqual(len(notes), 1)
         self.assertEqual(
-            notes.body,
-            Markup(
-                "<p>Outgoing call to +1 809-555-0100 by Sam Seller, 0:40, Talked.</p>"
-                "<p>Quiere cotización el lunes</p>"
-            ),
+            self._note_body(notes),
+            "<p>Outgoing call to +1 809-555-0100 by Sam Seller, 0:40, Talked.</p>"
+            "<p>Quiere cotización el lunes</p>",
         )
         activity = activity.with_context(active_test=False).exists()
         self.assertTrue(activity, "Community 19.0 archives done activities")
@@ -324,11 +321,9 @@ class TestCallFlow(VoipCallLogCommon):
         call.with_user(self.sam).terminate_call()
         call.with_user(self.sam).write({"outcome": "voicemail", "note": "Dejé mensaje"})
         self.assertEqual(
-            self._notes(self.ana).body,
-            Markup(
-                "<p>Outgoing call to +1 809-555-0100 by Sam Seller, 0:00, "
-                "Left a voicemail.</p><p>Dejé mensaje</p>"
-            ),
+            self._note_body(self._notes(self.ana)),
+            "<p>Outgoing call to +1 809-555-0100 by Sam Seller, 0:00, "
+            "Left a voicemail.</p><p>Dejé mensaje</p>",
         )
 
     def test_r29_link_after_end_logs_note(self):

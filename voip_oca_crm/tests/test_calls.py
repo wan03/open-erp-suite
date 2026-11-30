@@ -109,9 +109,7 @@ class TestCrmCalls(VoipCrmCommon):
 
     def _l1_activity(self):
         return (
-            self.env["mail.activity"]
-            .with_user(self.sam)
-            .create(
+            self.env["mail.activity"].create(
                 {
                     "res_model_id": self.env["ir.model"]._get_id("crm.lead"),
                     "res_id": self.l1.id,
@@ -154,11 +152,9 @@ class TestCrmCalls(VoipCrmCommon):
             len(self._notes(self.l1).filtered(lambda m: "call to" in m.body)), 1
         )
         self.assertEqual(
-            notes.body,
-            Markup(
-                "<p>Outgoing call to +1 809-555-0101 by Sam Seller, 0:40, Talked.</p>"
-                "<p>Quiere cotización el lunes</p>"
-            ),
+            self._note_body(notes),
+            "<p>Outgoing call to +1 809-555-0101 by Sam Seller, 0:40, Talked.</p>"
+            "<p>Quiere cotización el lunes</p>",
         )
         activity = activity.with_context(active_test=False)
         self.assertTrue(activity.exists())

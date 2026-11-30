@@ -544,7 +544,11 @@ class VoipCall(models.Model):
                 )
             ],
             "activityActive": bool(activity and activity.active),
-            "followupAllowed": bool(record and hasattr(record, "activity_schedule")),
+            "followupAllowed": bool(
+                record
+                and hasattr(record, "activity_schedule")
+                and self.env[record._name].browse(record.id)._filtered_access("write")
+            ),
             "followupDate": fields.Date.to_string(followup_date),
             "followupSummary": self.env._("Follow-up call"),
         }

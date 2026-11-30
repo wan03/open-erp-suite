@@ -82,9 +82,16 @@ class TestIdentification(VoipCallLogCommon):
         call, data = self._incoming(self.sam, "+34 600 00 01 02")
         self.assertFalse(data["identification"]["partners"])
         self.assertFalse(call.partner_id)
-        mia = self.mia.with_context(allowed_company_ids=[self.c1.id, self.c2.id])
         call, data = self._call(
-            mia, {"phone_number": "+34 600 00 01 02", "type_call": "incoming"}
+            self.mia,
+            {"phone_number": "+34 600 00 01 02", "type_call": "incoming"},
+            companies=self.c1,
+        )
+        self.assertFalse(data["identification"]["partners"])
+        call, data = self._call(
+            self.mia,
+            {"phone_number": "+34 600 00 01 02", "type_call": "incoming"},
+            companies=self.c1 | self.c2,
         )
         self.assertEqual(
             [p["id"] for p in data["identification"]["partners"]], [self.diego.id]
