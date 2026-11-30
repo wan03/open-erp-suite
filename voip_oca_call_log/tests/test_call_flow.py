@@ -313,7 +313,7 @@ class TestCallFlow(VoipCallLogCommon):
         self.assertEqual(wrap["followupSummary"], "Follow-up call")
         self.assertTrue(wrap["followupAllowed"])
         self.assertFalse(wrap["activityActive"])
-        self.assertEqual(data["record"]["name"], "Ana Pérez")
+        self.assertEqual(data["linkedRecord"]["name"], "Ana Pérez")
 
     def test_r22_later_edit_updates_note(self):
         """R22: changing outcome or note later updates the chatter note."""

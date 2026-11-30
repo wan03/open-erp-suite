@@ -16,6 +16,17 @@
         "views/crm_lead_views.xml",
         "views/voip_call_views.xml",
     ],
+    "assets": {
+        "web.assets_backend": [
+            "voip_oca_crm/static/src/**/*",
+        ],
+        "web.assets_unit_tests": [
+            "voip_oca_crm/static/tests/*.esm.test.js",
+        ],
+        "web.assets_tests": [
+            "voip_oca_crm/static/tests/tours/*",
+        ],
+    },
     "auto_install": True,
     "installable": True,
 }

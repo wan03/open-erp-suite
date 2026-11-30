@@ -74,7 +74,7 @@ class TestIdentification(VoipCallLogCommon):
         self.assertEqual(call.partner_id, self.bruno)
         self.assertEqual((call.res_model, call.res_id), ("res.partner", self.bruno.id))
         self.assertFalse(call.candidate_partner_ids)
-        self.assertEqual(data["record"]["name"], "Bruno Díaz")
+        self.assertEqual(data["linkedRecord"]["name"], "Bruno Díaz")
 
     def test_at08_companies(self):
         """AT-8 (R9, R28): identification only finds records of the user's

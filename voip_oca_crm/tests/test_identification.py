@@ -30,7 +30,7 @@ class TestCrmIdentification(VoipCrmCommon):
         self.assertEqual((call.res_model, call.res_id), ("crm.lead", self.l2.id))
         self.assertEqual(call.lead_id, self.l2)
         self.assertEqual(call.phone_e164, "+18095550100")
-        self.assertEqual(data["record"]["name"], "Mesa de reuniones")
+        self.assertEqual(data["linkedRecord"]["name"], "Mesa de reuniones")
 
     def test_at04_lead_without_partner(self):
         """AT-4 (R9, R11): a lead's own number; lost leads are not listed."""

@@ -20,6 +20,19 @@
         "views/res_partner_views.xml",
         "views/res_config_settings_views.xml",
     ],
+    "assets": {
+        "web.assets_backend": [
+            "voip_oca_call_log/static/src/**/*",
+        ],
+        "web.assets_unit_tests": [
+            "voip_oca_call_log/static/tests/fake_sip/*",
+            "voip_oca_call_log/static/tests/*.js",
+        ],
+        "web.assets_tests": [
+            "voip_oca_call_log/static/tests/fake_sip/*",
+            "voip_oca_call_log/static/tests/tours/*",
+        ],
+    },
     "uninstall_hook": "uninstall_hook",
     "installable": True,
 }
