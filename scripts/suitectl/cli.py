@@ -131,6 +131,7 @@ def dispatch(args):
         return _build_metadata(args)
 
     cfg = settings.load(for_install=command == "install")
+    settings.apply_environment(cfg)
     if command == "config":
         settings.write_config(cfg)
         sys.stdout.write(settings.render(cfg, masked=True))

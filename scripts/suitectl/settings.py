@@ -366,6 +366,22 @@ def _write_private(path, text):
     os.chmod(path, 0o600)
 
 
+def apply_environment(cfg):
+    """Odoo 19 reads PGHOST, PGPORT, PGUSER, PGPASSWORD, PGSSLMODE and PGDATABASE
+    before its configuration file (and the *_REPLICA variables). Give every Odoo
+    that suitectl starts the same values as the file."""
+    os.environ.update(
+        PGHOST=cfg.pghost,
+        PGPORT=str(cfg.pgport),
+        PGUSER=cfg.pguser,
+        PGPASSWORD=cfg.pgpassword,
+        PGSSLMODE=cfg.pgsslmode,
+        PGDATABASE=cfg.db_name,
+    )
+    for name in ("PGHOST_REPLICA", "PGPORT_REPLICA"):
+        os.environ.pop(name, None)
+
+
 def write_config(cfg):
     """R41: render the server's file, mode 0600, and point ODOO_RC at it."""
     path = paths.config_path()

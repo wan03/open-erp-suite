@@ -42,9 +42,13 @@ def clean_env(monkeypatch):
     """Remove every setting of R44 from the environment."""
     from suitectl import settings
 
-    for name in settings.ALL_VARIABLES:
-        monkeypatch.delenv(name, raising=False)
-        monkeypatch.delenv(name + "_FILE", raising=False)
+    extra = ("PGDATABASE", "PGHOST_REPLICA", "PGPORT_REPLICA", "ODOO_RC")
+    names = [*settings.ALL_VARIABLES, *(n + "_FILE" for n in settings.ALL_VARIABLES)]
+    for name in names + list(extra):
+        # Set, then delete: monkeypatch then restores the original state, even
+        # after suitectl itself changed os.environ.
+        monkeypatch.setenv(name, "x")
+        monkeypatch.delenv(name)
     return monkeypatch
 
 

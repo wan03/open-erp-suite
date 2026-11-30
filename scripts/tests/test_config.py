@@ -199,3 +199,21 @@ def test_install_admin_password_rules(env):
         assert caught.value.code == 2
     env.setenv("SUITE_ADMIN_PASSWORD", "a-long-enough-pass")
     assert settings.load(for_install=True).admin_password == "a-long-enough-pass"
+
+
+def test_environment_matches_file(env, suitectl, monkeypatch):
+    """R44: Odoo 19 lets PGHOST, PGPORT, PGUSER, PGPASSWORD, PGSSLMODE and
+    PGDATABASE override its configuration file, so every Odoo that suitectl starts
+    sees the same values as the file: a stray PGDATABASE cannot pick another
+    database."""
+    import os
+
+    monkeypatch.setenv("PGDATABASE", "some_other_db")
+    monkeypatch.setenv("PGHOST_REPLICA", "elsewhere")
+    assert suitectl("config")[0] == 0
+    assert os.environ["PGDATABASE"] == "acme.prod"
+    assert os.environ["PGHOST"] == "db"
+    assert os.environ["PGUSER"] == "odoo"
+    assert os.environ["PGPASSWORD"] == "pg-secret-1"
+    assert os.environ["PGSSLMODE"] == "prefer"
+    assert "PGHOST_REPLICA" not in os.environ
