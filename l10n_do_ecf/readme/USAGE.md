@@ -15,3 +15,10 @@
   from *Dominican e-CF > e-NCF voiding (ANECF)* or the invoice's *Void e-NCF* button.
 - To replace a series-B NCF issued during a declared contingency, enter the B number
   and its date in the invoice's e-CF tab and use *Issue replacing e-CF*.
+- Global discounts and surcharges: a line added by the sales order's *Discount*
+  button, or a line whose product has *e-CF adjustment* set to "Global discount" or
+  "Global surcharge", is written in the e-CF as a discount or surcharge on the whole
+  document (one entry per ITBIS rate or exempt), not as an item. A discount line has
+  a negative amount and a surcharge line a positive one. Any other negative line is
+  refused: use a discount product, a line discount or a credit note. A negative line
+  discount is sent as a line surcharge.

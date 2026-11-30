@@ -37,6 +37,20 @@
             </xpath>
         </field>
     </record>
+    <record id="product_template_form_view_inherit_l10n_do_ecf" model="ir.ui.view">
+        <field name="name">product.template.form.l10n_do_ecf</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="account.product_template_form_view" />
+        <field name="arch" type="xml">
+            <!-- R77a: anyone who may edit the product may set it. -->
+            <xpath expr="//div[@name='taxes_div']" position="after">
+                <field
+                    name="l10n_do_ecf_adjustment_kind"
+                    invisible="type == 'combo' or 'DO' not in (fiscal_country_codes or '')"
+                />
+            </xpath>
+        </field>
+    </record>
     <record id="view_uom_form_inherit_l10n_do_ecf" model="ir.ui.view">
         <field name="name">uom.uom.form.l10n_do_ecf</field>
         <field name="model">uom.uom</field>
