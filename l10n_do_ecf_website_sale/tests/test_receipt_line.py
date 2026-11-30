@@ -141,7 +141,7 @@ class TestReceiptLine(WebsiteSaleDoCommon):
         session = self._open_session(order)
         session["sale_last_order_id"] = order.id
         root.session_store.save(session)
-        page = _text(self._get("/es_DO/shop/confirmation").text)
+        page = _text(self._get(f"/{self.lang_es_do.url_code}/shop/confirmation").text)
         self.assertIn(LINE_31_ES, page)
         consumer = self._consumer_order()
         consumer.action_confirm()

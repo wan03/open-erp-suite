@@ -220,8 +220,10 @@ class WebsiteSaleDoCommon(EcfCommon, HttpCase):
     def _create_test_provider(cls):
         """Community's wire transfer (payment_custom, a dependency of website_sale)
         for Company DO: no gateway, no network call (standards/testing.md)."""
-        provider = cls.env.ref("payment.payment_provider_transfer").copy(
-            {"company_id": cls.company.id}
+        provider = (
+            cls.env.ref("payment.payment_provider_transfer")
+            .sudo()
+            .copy({"company_id": cls.company.id})
         )
         provider.write(
             {

@@ -247,6 +247,7 @@ class TestFiscalReceiptStep(WebsiteSaleDoCommon):
                 "street": "Avenida Ficticia 20",
                 "city": "Santiago",
                 "state_id": self.env.ref("base.state_DO_01").id,
+                "zip": "51000",
                 "email": "compras@clientefijo.test",
                 "phone": "+1 809 555 0123",
             }
@@ -267,6 +268,7 @@ class TestFiscalReceiptStep(WebsiteSaleDoCommon):
                 "parent_id": client.id,
                 "street": "Avenida Ficticia 20",
                 "city": "Santiago",
+                "zip": "51000",
                 "state_id": self.env.ref("base.state_DO_01").id,
                 "country_id": self.country_do.id,
                 "phone": "+1 809 555 0124",
@@ -463,9 +465,9 @@ class TestFiscalReceiptStep(WebsiteSaleDoCommon):
         self.assertAlmostEqual(below._l10n_do_ecf_ws_total_dop(), 246000.0)
         self.assertFalse(below._l10n_do_ecf_ws_needs_buyer_id())
         self._open_session(above)
-        self.assertTrue(self._step_tree().cssselect("input[name=consumer_vat]"))
+        self.assertTrue(css(self._step_tree(), "input[name=consumer_vat]"))
         self._open_session(below)
-        self.assertFalse(self._step_tree().cssselect("input[name=consumer_vat]"))
+        self.assertFalse(css(self._step_tree(), "input[name=consumer_vat]"))
 
     # ------------------------------------------------------------------
     # R22

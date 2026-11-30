@@ -73,20 +73,26 @@ class TestInvoiceType(WebsiteSaleDoCommon):
         )
         self.assertEqual(invoice.l10n_latam_document_type_id.code, "32")
 
-    def test_r23_down_payment_and_credit_note(self):
-        """R23, acceptance test 18: a 10 % down payment is an E31; reversing the
-        final invoice gives a type 34 credit note."""
+    def test_r23_down_payment(self):
+        """R23, acceptance test 18: a 10 % down payment is an E31, and so is the
+        final invoice."""
         order = self._tax_credit_order()
         down_payment = self._down_payment(order, 10)
         self.assertEqual(down_payment.l10n_latam_document_type_id.code, "31")
         self._post(down_payment)
         final = order._create_invoices(final=True)
         self.assertEqual(final.l10n_latam_document_type_id.code, "31")
-        self._post(final)
+
+    def test_r23_credit_note(self):
+        """R23, acceptance test 18: reversing an invoice of the order gives a type
+        34 credit note (l10n_do_ecf R8)."""
+        order = self._tax_credit_order()
+        invoice = order._create_invoices()
+        self._post(invoice)
         reversal = (
             self.env["account.move.reversal"]
-            .with_context(active_model="account.move", active_ids=final.ids)
-            .create({"reason": "Devolución", "journal_id": final.journal_id.id})
+            .with_context(active_model="account.move", active_ids=invoice.ids)
+            .create({"reason": "Devolución", "journal_id": invoice.journal_id.id})
         )
         action = reversal.refund_moves()
         credit_note = self.env["account.move"].browse(action["res_id"])

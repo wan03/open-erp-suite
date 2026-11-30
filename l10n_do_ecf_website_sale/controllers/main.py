@@ -122,10 +122,18 @@ class WebsiteSaleFiscalReceipt(WebsiteSale):
             "legal_name_max": LEGAL_NAME_MAX,
             "post_url": FISCAL_RECEIPT_SUBMIT_ROUTE,
         }
-        # The checkout step values are computed from the request path.
-        request.httprequest.path = FISCAL_RECEIPT_ROUTE
-        values.update(request.website._get_checkout_step_values())
+        values.update(self._l10n_do_ecf_ws_step_values())
         return request.render("l10n_do_ecf_website_sale.fiscal_receipt", values)
+
+    def _l10n_do_ecf_ws_step_values(self):
+        """Community's checkout step values, which it reads from the request path
+        (also right after the form is posted to the submit URL)."""
+        path = request.httprequest.path
+        request.httprequest.path = FISCAL_RECEIPT_ROUTE
+        try:
+            return request.website._get_checkout_step_values()
+        finally:
+            request.httprequest.path = path
 
     @route(
         FISCAL_RECEIPT_ROUTE,
@@ -222,11 +230,8 @@ class WebsiteSaleFiscalReceipt(WebsiteSale):
             if kind in ("31", "32"):
                 form["receipt_kind"] = kind
             return self._l10n_do_ecf_ws_render(order_sudo, form, errors=errors)
-        request.httprequest.path = FISCAL_RECEIPT_ROUTE
         return request.redirect(
-            request.website._get_checkout_step_values()[
-                "next_website_checkout_step_href"
-            ]
+            self._l10n_do_ecf_ws_step_values()["next_website_checkout_step_href"]
             or "/shop/payment"
         )
 
