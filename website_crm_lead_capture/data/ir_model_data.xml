@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <!-- R70: the lead options of a form are saved as hidden fields of these names. -->
+    <function model="ir.model.fields" name="formbuilder_whitelist">
+        <value>crm.lead</value>
+        <value eval="['tag_ids', 'source_id', 'campaign_id']" />
+    </function>
+</odoo>
