@@ -10,6 +10,7 @@ import re
 from contextlib import contextmanager
 from datetime import datetime, timedelta
 
+from odoo import fields
 from odoo.tools import mail as mail_tools
 
 from odoo.addons.mail.tests.common import mail_new_test_user
@@ -18,6 +19,8 @@ from odoo.addons.mass_mailing_sms.tests.common import MassSMSCommon
 T0 = datetime(2026, 3, 2, 9, 0, 0)
 HOUR = timedelta(hours=1)
 DAY = timedelta(days=1)
+MAIL_QUEUE_CRON = "mail.ir_cron_mail_scheduler_action"
+STEP_JOB_CRON = "automation_oca.cron_step_execute"
 
 REPLY_TEMPLATE = """Return-Path: <{email_from}>
 To: {to}
@@ -203,15 +206,38 @@ class AutomationMassMailingCase(MassSMSCommon):
         self.env.invalidate_all()
         return response
 
-    def run_steps(self):
+    def run_step_job(self):
+        """"Run the step job": automation_oca's scheduled action."""
         self.env["automation.record.step"]._cron_automation_steps()
 
+    def run_steps(self):
+        """"Run the steps": the step job, then the mail queue (revised for
+        #34: emails are queued, R30, R47)."""
+        self.run_step_job()
+        self.process_mail_queue()
+
     def process_mail_queue(self):
-        """Community's mail queue (``mail.mail.process_email_queue``), run as
-        its cron."""
-        self.env.ref(
-            "mail.ir_cron_mail_scheduler_action"
-        ).sudo().method_direct_trigger()
+        """Community's mail queue (``mail.mail.process_email_queue``), called
+        until no ``outgoing`` email is due."""
+        Mail = self.env["mail.mail"].sudo()
+        due = [
+            ("state", "=", "outgoing"),
+            "|",
+            ("scheduled_date", "=", False),
+            ("scheduled_date", "<=", fields.Datetime.now()),
+        ]
+        for _call in range(100):
+            if not Mail.search_count(due, limit=1):
+                break
+            Mail.process_email_queue()
+            self.env.invalidate_all()
+
+    def mail_queue_triggers(self, call_at=None):
+        """The cron triggers of Community's mail queue job."""
+        domain = [("cron_id", "=", self.env.ref(MAIL_QUEUE_CRON).id)]
+        if call_at:
+            domain.append(("call_at", "=", call_at))
+        return self.env["ir.cron.trigger"].sudo().search(domain)
 
     def send_sms_queue(self):
         """Community's SMS queue (``sms.sms._process_queue``), run as its cron."""
