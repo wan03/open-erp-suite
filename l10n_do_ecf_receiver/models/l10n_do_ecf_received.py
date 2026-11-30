@@ -607,7 +607,10 @@ class L10nDoEcfReceived(models.Model):
             return {"dgii_state": "not_checkable", "dgii_next_check_at": False}
         return {
             "dgii_state": "pending",
-            "dgii_next_check_at": fields.Datetime.now() + timedelta(minutes=1),
+            # One minute after receipt, not after signing the ARECF: a second
+            # read of the clock can land in the next second.
+            "dgii_next_check_at": (self.received_at or fields.Datetime.now())
+            + timedelta(minutes=1),
         }
 
     # ------------------------------------------------------------------
