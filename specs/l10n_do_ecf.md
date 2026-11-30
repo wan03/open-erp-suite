@@ -541,7 +541,8 @@ everything the XSDs do not say.
   not change. The same rule applies to ARECF (R65): an untrusted signer gives
   `received_unverified` instead of `received` or `not_received`. Inbound tokens (R70)
   are tied to the certificate that obtained them, and a token can only post documents
-  signed by that same certificate.
+  signed by that same certificate. Revocation checks (CRLs) for the CA-chain branch are
+  specified in `specs/l10n_do_ecf_revocation.md` (RV1–RV27).
 - **R70b. Answers reveal nothing (our design).** To callers, every refusal under R69 is
   the same HTTP 400 with the fixed text "documento no aceptado". The specific reason is
   only logged. Parser and XSD error texts are never sent back.
