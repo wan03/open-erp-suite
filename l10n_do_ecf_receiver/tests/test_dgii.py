@@ -73,7 +73,9 @@ class TestDgiiStatus(ReceiverCommon):
                 self.record.dgii_answer_at, self.start + timedelta(minutes=elapsed)
             )
             self.assertIn("No encontrado", self.record.dgii_last_answer)
-            self.assertIn("Documento ficticio no localizado", self.record.dgii_last_answer)
+            self.assertIn(
+                "Documento ficticio no localizado", self.record.dgii_last_answer
+            )
             self.assertIn("No encontrado", self.bill.l10n_do_ecf_rcv_dgii_last_answer)
         self.cron_at(elapsed + 60)
         self.assertEqual(self.fake.count("received_status"), 4)

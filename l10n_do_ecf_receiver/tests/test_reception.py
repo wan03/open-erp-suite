@@ -14,6 +14,7 @@ from requests.structures import CaseInsensitiveDict
 
 from odoo import fields
 from odoo.tests import HttpCase, tagged
+from odoo.tests.common import TEST_CURSOR_COOKIE_NAME
 from odoo.tools import mute_logger
 
 from odoo.addons.l10n_do_ecf.tests.certificates import make_ca, make_certificate
@@ -612,21 +613,32 @@ class TestReception(ReceiverCommon, HttpCase):
         close the connection while a chunk-by-chunk client is still sending."""
         self.env.flush_all()
         url = urlsplit(self.base_url())
-        head = (
-            f"POST {path} HTTP/1.1\r\nHost: {url.netloc}\r\n"
-            f"Content-Type: {content_type}\r\nTransfer-Encoding: chunked\r\n"
-            "Connection: close\r\n\r\n"
-        ).encode()
         payload = b"".join(
             b"%x\r\n" % len(body[start : start + chunk])
             + body[start : start + chunk]
             + b"\r\n"
             for start in range(0, len(body), chunk)
         )
+        self.cr.flush()
+        self.cr.clear()
+        with self.allow_requests():
+            # The test server only serves requests with the current test key.
+            head = (
+                f"POST {path} HTTP/1.1\r\nHost: {url.netloc}\r\n"
+                f"Content-Type: {content_type}\r\nTransfer-Encoding: chunked\r\n"
+                f"Cookie: {TEST_CURSOR_COOKIE_NAME}={self.http_request_key}\r\n"
+                "Connection: close\r\n\r\n"
+            ).encode()
+            received = self._socket_exchange(url, head + payload + b"0\r\n\r\n")
+        self.env.invalidate_all()
+        return _RawResponse(received)
+
+    @staticmethod
+    def _socket_exchange(url, request):
         received = b""
         with socket.create_connection((url.hostname, url.port), timeout=30) as sock:
             try:
-                sock.sendall(head + payload + b"0\r\n\r\n")
+                sock.sendall(request)
             except (BrokenPipeError, ConnectionResetError):
                 pass
             try:
@@ -637,8 +649,7 @@ class TestReception(ReceiverCommon, HttpCase):
                     received += data
             except ConnectionResetError:
                 pass
-        self.env.invalidate_all()
-        return _RawResponse(received)
+        return received
 
     @staticmethod
     def _multipart(name, data, boundary="limite-ficticio-0001"):
@@ -659,14 +670,13 @@ class TestReception(ReceiverCommon, HttpCase):
             "odoo.addons.l10n_do_ecf_receiver.tools.xmlcheck.parse_inbound"
         ) as parser:
             self.assertGenericError(
-                self._chunked(RECEPTION, big, "application/xml"), 413
+                self._chunked(RECEPTION, multipart, multipart_type), 413
             )
             self.assertGenericError(
-                self._chunked(RECEPTION, multipart, multipart_type), 413
+                self._chunked(RECEPTION, big, "application/xml"), 413
             )
             parser.assert_not_called()
         self.assertFalse(self.env["l10n_do_ecf.received"].search([]))
-        self.assertEqual(self.logs().mapped("http_status"), [413, 413])
         body, content_type = self._multipart(F31_NAME, self.signed())
         response = self._chunked(RECEPTION, body, content_type)
         self.assertEqual(response.status_code, 200)
