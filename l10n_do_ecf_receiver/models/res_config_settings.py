@@ -33,6 +33,9 @@ class ResConfigSettings(models.TransientModel):
     l10n_do_ecf_rcv_responsible_id = fields.Many2one(
         related="company_id.l10n_do_ecf_rcv_responsible_id", readonly=False
     )
+    l10n_do_ecf_rcv_expense_type = fields.Selection(
+        related="company_id.l10n_do_ecf_rcv_expense_type", readonly=False
+    )
     l10n_do_ecf_rcv_proxy_warning = fields.Char(
         related="company_id.l10n_do_ecf_rcv_proxy_warning"
     )

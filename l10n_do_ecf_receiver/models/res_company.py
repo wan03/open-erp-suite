@@ -5,6 +5,10 @@ from odoo import api, fields, models
 from odoo.exceptions import ValidationError
 from odoo.tools import config
 
+from odoo.addons.l10n_do_dgii_formats.const import EXPENSE_TYPES
+
+from ..const import DEFAULT_EXPENSE_TYPE
+
 
 class ResCompany(models.Model):
     _inherit = "res.company"
@@ -25,6 +29,15 @@ class ResCompany(models.Model):
         comodel_name="res.users",
         string="Responsible for received e-CF",
         help="Gets the review activities of received e-CF bills.",
+    )
+    # R2, R65.2 (our design): the expense type a bill of a received e-CF
+    # proposes when the 606 computation gives none.
+    l10n_do_ecf_rcv_expense_type = fields.Selection(
+        EXPENSE_TYPES,
+        string="Default expense type for received e-CF",
+        default=DEFAULT_EXPENSE_TYPE,
+        help="Proposed on bills of received e-CF when no product, product "
+        "category, account or supplier gives an expense type for the 606.",
     )
     l10n_do_ecf_rcv_tax_map_ids = fields.One2many(
         "l10n_do_ecf.received.tax_map", "company_id", string="Received e-CF taxes"

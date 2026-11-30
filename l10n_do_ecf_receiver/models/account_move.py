@@ -1,5 +1,5 @@
 from odoo import api, fields, models
-from odoo.exceptions import UserError
+from odoo.exceptions import AccessError, UserError
 
 from ..const import DGII_ACCEPTED, RECHECKED_REASONS
 
@@ -34,6 +34,18 @@ class AccountMove(models.Model):
     l10n_do_ecf_rcv_dgii_state = fields.Selection(
         string="DGII status of the received e-CF",
         related="l10n_do_ecf_rcv_received_id.dgii_state",
+    )
+    l10n_do_ecf_rcv_dgii_last_answer = fields.Char(
+        string="DGII's last answer",
+        related="l10n_do_ecf_rcv_received_id.dgii_last_answer",
+    )
+    l10n_do_ecf_rcv_dgii_answer_at = fields.Datetime(
+        string="DGII's last answer at",
+        related="l10n_do_ecf_rcv_received_id.dgii_answer_at",
+    )
+    l10n_do_ecf_rcv_mismatch_open = fields.Boolean(
+        string="DGII data mismatch open",
+        compute="_compute_l10n_do_ecf_rcv_reasons_text",
     )
     l10n_do_ecf_rcv_test_environment = fields.Boolean(
         string="Test environment",
@@ -90,6 +102,46 @@ class AccountMove(models.Model):
             move.l10n_do_ecf_rcv_reasons_text = "\n".join(
                 reasons.mapped("display_name")
             )
+            move.l10n_do_ecf_rcv_mismatch_open = "dgii_data_mismatch" in reasons.mapped(
+                "code"
+            )
+
+    # ------------------------------------------------------------------
+    # 606 data (R65)
+    # ------------------------------------------------------------------
+
+    @api.depends("l10n_do_ecf_rcv_received_id")
+    def _compute_l10n_do_dgii_expense_type(self):
+        # EXTENDS l10n_do_dgii_formats (R65.2): the dependency on the received
+        # e-CF, so that the fallback below is part of the computation.
+        return super()._compute_l10n_do_dgii_expense_type()
+
+    def _l10n_do_dgii_default_expense_type(self):
+        # EXTENDS l10n_do_dgii_formats (R65.2): when the 606 computation (606 spec
+        # R23) gives nothing, a bill of a received e-CF proposes the company's
+        # default expense type for received e-CF.
+        code = super()._l10n_do_dgii_default_expense_type()
+        if code or not self.l10n_do_ecf_rcv_received_id:
+            return code
+        return self.company_id.l10n_do_ecf_rcv_expense_type or False
+
+    def _l10n_do_ecf_rcv_check_fiscal_number(self, vals):
+        """R65.1 (our design): on a bill of a received e-CF the fiscal number is
+        the number of the signed document and cannot be changed."""
+        if "l10n_do_dgii_fiscal_number" not in vals:
+            return
+        for move in self.filtered("l10n_do_ecf_rcv_received_id"):
+            if vals["l10n_do_dgii_fiscal_number"] != (
+                move.l10n_do_ecf_rcv_received_id.encf
+            ):
+                raise UserError(
+                    self.env._(
+                        "The fiscal number of %(bill)s is the e-NCF %(encf)s of the "
+                        "received e-CF and cannot be changed.",
+                        bill=move.display_name,
+                        encf=move.l10n_do_ecf_rcv_received_id.encf,
+                    )
+                )
 
     # ------------------------------------------------------------------
     # Outside the issuer's flow (R34, issuer R6)
@@ -160,6 +212,7 @@ class AccountMove(models.Model):
     # ------------------------------------------------------------------
 
     def write(self, vals):
+        self._l10n_do_ecf_rcv_check_fiscal_number(vals)
         res = super().write(vals)
         if not self.env.context.get("l10n_do_ecf_rcv_no_recheck"):
             self.filtered(
@@ -203,9 +256,12 @@ class AccountMove(models.Model):
         return True
 
     def action_l10n_do_ecf_rcv_mark_reviewed(self):
-        """R48: close every open reason, with user and time in the chatter."""
+        """R48: close every open reason except a DGII data mismatch (closed only
+        under R31), with user and time in the chatter."""
         for move in self:
-            reasons = move.l10n_do_ecf_rcv_reason_ids.filtered("is_open")
+            reasons = move.l10n_do_ecf_rcv_reason_ids.filtered(
+                lambda r: r.is_open and r.code != "dgii_data_mismatch"
+            )
             if not reasons:
                 continue
             reasons._close()
@@ -237,6 +293,15 @@ class AccountMove(models.Model):
     def action_l10n_do_ecf_rcv_check_status(self):
         self.ensure_one()
         return self.l10n_do_ecf_rcv_received_id.action_check_dgii_status()
+
+    def action_l10n_do_ecf_rcv_clear_mismatch(self):
+        """R31: the "Clear DGII mismatch" form, for accounting managers only."""
+        self.ensure_one()
+        if not self.env.user.has_group("account.group_account_manager"):
+            raise AccessError(
+                self.env._("Only an accounting manager can clear a DGII mismatch.")
+            )
+        return self.l10n_do_ecf_rcv_received_id.action_clear_dgii_mismatch()
 
     def action_l10n_do_ecf_rcv_open_received(self):
         self.ensure_one()

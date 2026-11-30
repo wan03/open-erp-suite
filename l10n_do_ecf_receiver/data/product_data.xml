@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo noupdate="1">
+    <!-- R66: goods lines of received e-CF that match no product carry this
+         product, so that DGII's 606 counts them as goods. It changes nothing
+         else on the line. -->
+    <record id="product_goods_received" model="product.product">
+        <field name="name">Goods received by e-CF</field>
+        <field name="type">consu</field>
+        <field name="purchase_ok" eval="True" />
+        <field name="sale_ok" eval="False" />
+        <field name="company_id" eval="False" />
+        <field name="taxes_id" eval="[Command.clear()]" />
+        <field name="supplier_taxes_id" eval="[Command.clear()]" />
+        <field
+            name="description_purchase"
+            >Goods line of a received e-CF that matched no product of the company.</field>
+    </record>
+</odoo>
