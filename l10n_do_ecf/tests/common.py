@@ -10,7 +10,7 @@ from odoo import Command, fields
 
 from odoo.addons.account.tests.common import AccountTestInvoicingCommon
 
-from ..tools import xmldsig
+from ..tools import pki, xmldsig
 from . import xmlsec_tools
 from .certificates import PASSWORD, make_ca, make_certificate
 from .fake_dgii import BUYER_HOST, DGII_HOSTS, FakeDgii
@@ -18,9 +18,38 @@ from .fake_dgii import BUYER_HOST, DGII_HOSTS, FakeDgii
 FAKE = FakeDgii()
 
 
+def _all_lists_clear(self, company, path, at, received_after=None):
+    """Revocation fixture: every certificate of `path` below the root is on a
+    current revocation list that does not list it (specs/l10n_do_ecf_revocation.md
+    RV13 `clear`)."""
+    results = [
+        {
+            "sequence": index,
+            "is_leaf": index == 0,
+            "certificate_subject": pki.subject_text(certificate.subject),
+            "certificate_serial": pki.serial_hex(certificate),
+            "issuer_subject": pki.subject_text(path[index + 1].subject),
+            "result": "clear",
+            "source_ids": [],
+        }
+        for index, certificate in enumerate(path[:-1])
+    ]
+    return results, self.browse()
+
+
 class EcfCommon(AccountTestInvoicingCommon):
     """Company "Prueba Ficticia SRL", RNC 131000001, pre-certification, e-CF on,
-    issuer since 01-01-2026 (spec, Acceptance tests). Every value is fictional."""
+    issuer since 01-01-2026 (spec, Acceptance tests). Every value is fictional.
+
+    The tests written before the revocation checks (R70a, delivery, inbound
+    services) use test CAs that publish no revocation list. Under
+    specs/l10n_do_ecf_revocation.md RV1 a CA-chain signer needs every list of its
+    path current and clear, so those tests run with `revocation_lists = "clear"`:
+    the revocation check reports `clear` for every certificate. The revocation
+    tests set it to None and use real lists from a fake CA server.
+    """
+
+    revocation_lists = "clear"
 
     @classmethod
     def _request_handler(cls, s, r, **kw):
@@ -42,6 +71,14 @@ class EcfCommon(AccountTestInvoicingCommon):
                 lambda self, seconds: None,
             )
         )
+        if cls.revocation_lists == "clear":
+            cls.startClassPatcher(
+                patch.object(
+                    type(cls.env["l10n_do_ecf.revocation.source"]),
+                    "_check_path",
+                    _all_lists_clear,
+                )
+            )
         cls.company = cls.company_data["company"]
         # certificate.certificate id -> (private key, x509 certificate)
         cls.test_certificates = {}
