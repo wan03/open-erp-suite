@@ -34,6 +34,34 @@ class TestSecurity(WhatsAppCommon):
         self.assertNotIn(g2, composer.available_gateway_ids)
         self.assertFalse(composer.find_gateway)
 
+    def test_r70_agent_can_pick_a_gateway(self):
+        """R70: an agent, who cannot read gateways, gets the gateways of their
+        companies to choose from in the composer."""
+        g3 = self.g1.copy(
+            {
+                "name": "Otra",
+                "token": "TEST-TOKEN-3",
+                "webhook_key": "wa-test-key-3",
+                "whatsapp_from_phone": "100000000000003",
+            }
+        )
+        g2 = g3.copy(
+            {
+                "name": "Second",
+                "token": "TEST-TOKEN-2",
+                "webhook_key": "wa-test-key-2",
+                "company_id": self.c2.id,
+            }
+        )
+        Gateway = self.env["mail.gateway"].with_user(self.agent)
+        result = Gateway.with_context(whatsapp_composer=True).web_name_search(
+            "", {"display_name": {}}
+        )
+        ids = {item["id"] for item in result}
+        self.assertEqual(ids, {self.g1.id, g3.id})
+        self.assertNotIn(g2.id, ids)
+        self.assertTrue(self.composer(self.p1).find_gateway)
+
     def test_39_tour_record_opt_in(self):
         """Test 39 (R33, R35): record an opt-in from the composer."""
         self.start_tour(

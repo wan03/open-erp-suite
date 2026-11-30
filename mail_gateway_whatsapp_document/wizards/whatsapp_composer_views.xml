@@ -53,6 +53,12 @@
                     </div>
                 </div>
             </xpath>
+            <xpath expr="//field[@name='gateway_id']" position="attributes">
+                <attribute name="context">{'whatsapp_composer': True}</attribute>
+                <attribute
+                    name="options"
+                >{'no_create': True, 'no_open': True}</attribute>
+            </xpath>
             <xpath expr="//field[@name='body']" position="after">
                 <field
                     name="attachment_ids"

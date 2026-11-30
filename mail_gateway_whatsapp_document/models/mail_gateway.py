@@ -2,6 +2,7 @@
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
 from odoo import api, fields, models
 from odoo.exceptions import ValidationError
+from odoo.fields import Domain
 
 from ..tools.text import normalize_keyword
 
@@ -98,6 +99,30 @@ class MailGateway(models.Model):
         return {
             normalize_keyword(word) for word in (raw or "").split(",") if word.strip()
         } - {""}
+
+    @api.model
+    @api.readonly
+    def web_name_search(
+        self, name, specification, domain=None, operator="ilike", limit=100
+    ):
+        """R70: WhatsApp agents cannot read gateways (OCA: administrators only)
+        but choose one in the composer, among those of their companies."""
+        if not (
+            self.env.context.get("whatsapp_composer")
+            and self.env.user.has_group("mail_gateway.gateway_user")
+            and not self.has_access("read")
+        ):
+            return super().web_name_search(
+                name, specification, domain=domain, operator=operator, limit=limit
+            )
+        allowed = self._whatsapp_gateways_for_user()
+        domain = Domain.AND([domain or [], [("id", "in", allowed.ids)]])
+        # sudo: only the names of the gateways the user may send with
+        pairs = self.sudo().name_search(name, domain, operator, limit)
+        return [
+            {"id": gateway_id, "display_name": label, "__formatted_display_name": label}
+            for gateway_id, label in pairs
+        ]
 
     @api.model
     def _whatsapp_gateways_for_user(self):
