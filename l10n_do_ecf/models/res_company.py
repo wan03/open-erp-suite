@@ -1,5 +1,6 @@
 import base64
 import csv
+import logging
 from datetime import timedelta
 from urllib.parse import urlsplit
 
@@ -20,6 +21,8 @@ from ..const import (
     INBOUND_PATH_VALIDATE,
 )
 from ..tools import xmltools
+
+_logger = logging.getLogger(__name__)
 
 CERTIFICATE_WARNING_DAYS = 30
 
@@ -158,13 +161,36 @@ class ResCompany(models.Model):
         return xmltools.only_digits(self.vat)
 
     def _l10n_do_ecf_manager(self):
-        """An accounting manager of the company, for activities (R19, R51, R96)."""
+        """The user who gets the company's e-CF activities (R19, R51, R96).
+
+        An accounting manager of the company; failing that, the first system
+        administrator allowed in the company, then any internal user of it
+        (issue #124). Only active internal users count: never a public or portal
+        user, so never the caller of a buyer's HTTP post (ACECF/ARECF). With no
+        such user, a warning is logged and the result is empty, which leaves the
+        activity unassigned.
+        """
         self.ensure_one()
-        group = self.env.ref("account.group_account_manager")
-        managers = group.sudo().all_user_ids.filtered(
-            lambda user: not user.share and self in user.company_ids
+        users = self.env["res.users"].sudo()
+        domain = [
+            ("active", "=", True),
+            ("share", "=", False),
+            ("company_ids", "in", self.ids),
+        ]
+        for xmlid in ("account.group_account_manager", "base.group_system", None):
+            extra = []
+            if xmlid:
+                extra = [("all_group_ids", "in", self.env.ref(xmlid).ids)]
+            user = users.search(domain + extra, order="id", limit=1)
+            if user:
+                return user.sudo(False)
+        _logger.warning(
+            "Company %s (id %s) has no active internal user; its e-CF activity is "
+            "left unassigned.",
+            self.name,
+            self.id,
         )
-        return managers[:1] or self.env.user
+        return users.sudo(False)
 
     def _l10n_do_ecf_is_active(self):
         """R1: the module applies only to Dominican companies with e-CF switched on."""

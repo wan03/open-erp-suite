@@ -5,7 +5,7 @@ from unittest.mock import patch
 
 from lxml import etree
 
-from odoo import fields
+from odoo import Command, fields
 from odoo.exceptions import ValidationError
 from odoo.tests import HttpCase, tagged
 
@@ -199,6 +199,96 @@ class TestInboundServices(EcfCommon, HttpCase):
         self.assertEqual(review.state, "rejected")
         self.assertFalse(self.move.l10n_do_ecf_approval_state)
         self.assertFalse(self.partner_a.l10n_do_ecf_trusted_certificate_ids)
+
+    # ------------------------------------------------------------------
+    # Issue #124: who gets the review activity of a buyer's post when the
+    # company has no accounting manager (R96, via _l10n_do_ecf_manager)
+    # ------------------------------------------------------------------
+
+    def _company_users(self, *xmlids):
+        """Active internal users allowed in the company, in `xmlids` groups."""
+        domain = [("share", "=", False), ("company_ids", "in", self.company.ids)]
+        for xmlid in xmlids:
+            domain.append(("all_group_ids", "in", self.env.ref(xmlid).ids))
+        return self.env["res.users"].sudo().search(domain, order="id")
+
+    def _drop_group(self, xmlid):
+        """Take group `xmlid` away from every user allowed in the company."""
+        users = self._company_users(xmlid)
+        self.env.ref(xmlid).sudo().write(
+            {"user_ids": [Command.unlink(user.id) for user in users]}
+        )
+        self.assertFalse(self._company_users(xmlid), "test setup")
+
+    def _untrusted_acecf(self):
+        """An ACECF from a signer not trusted for the buyer (R70a)."""
+        _data, key, cert = make_certificate(serial_number="00100000009")
+        return self._acecf(total=self.document.total_text, key=key, cert=cert)
+
+    def _post_for_review(self, data=None):
+        """POST, as the public user, an ACECF from an untrusted signer (R70a);
+        return the review activity it creates (R96)."""
+        response = self._post(data or self._untrusted_acecf())
+        self.assertEqual(response.status_code, 200, response.text)
+        activity = self.move.sudo().activity_ids.filtered(
+            lambda a: a.summary == "Buyer response to review"
+        )
+        self.assertEqual(len(activity), 1)
+        self.assertEqual(
+            self.document.sudo().response_ids.activity_id, activity, "R70a"
+        )
+        return activity
+
+    def test_issue_124_no_manager_falls_back_to_administrator(self):
+        """Issue #124: with no accounting manager, a buyer's post (made as the
+        public user) assigns the review to the first system administrator
+        allowed in the company, never to the public user."""
+        self._drop_group("account.group_account_manager")
+        administrator = self._company_users("base.group_system")[:1]
+        self.assertTrue(administrator, "test setup")
+        activity = self._post_for_review()
+        self.assertEqual(activity.user_id, administrator)
+        self.assertNotEqual(activity.user_id, self.env.ref("base.public_user"))
+        self.assertFalse(activity.user_id.share)
+
+    def test_issue_124_no_administrator_falls_back_to_internal_user(self):
+        """Issue #124: with neither an accounting manager nor a system
+        administrator, the review goes to an internal user of the company."""
+        self._drop_group("account.group_account_manager")
+        self._drop_group("base.group_system")
+        internal = self._company_users()
+        self.assertTrue(internal, "test setup")
+        activity = self._post_for_review()
+        self.assertEqual(activity.user_id, internal[:1])
+        self.assertFalse(activity.user_id.share)
+
+    def test_issue_124_no_internal_user_leaves_activity_unassigned(self):
+        """Issue #124: with no internal user allowed in the company, a warning
+        is logged and the review activity is still created, unassigned. Every
+        read after the setup is sudo: the test user leaves the company too."""
+        data = self._untrusted_acecf()
+        main_company = self.env.ref("base.main_company")
+        self.assertNotEqual(main_company, self.company, "test setup")
+        self.env.flush_all()
+        for user in self._company_users():
+            other = (user.company_ids - self.company)[:1] or main_company
+            user.write(
+                {
+                    "company_ids": [
+                        Command.link(other.id),
+                        Command.unlink(self.company.id),
+                    ],
+                    "company_id": (
+                        user.company_id if user.company_id != self.company else other
+                    ).id,
+                }
+            )
+        self.assertFalse(self._company_users(), "test setup")
+        logger = "odoo.addons.l10n_do_ecf.models.res_company"
+        with self.assertLogs(logger, "WARNING") as logs:
+            activity = self._post_for_review(data)
+        self.assertIn("left unassigned", logs.output[0])
+        self.assertFalse(activity.user_id)
 
     # ------------------------------------------------------------------
     # R70a: an RNC match counts only with a trusted CA chain (issue #18)
