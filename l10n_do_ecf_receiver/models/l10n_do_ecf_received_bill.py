@@ -315,19 +315,7 @@ class BillBuilder:
         self.add_withholding(item)
         if indicator == "0":
             # R40: not part of MontoTotal; a note line.
-            self.reason(
-                "non_billable_lines",
-                self.env._("The document has non-billable lines."),
-            )
-            return {
-                "display_type": "line_note",
-                "name": self.env._(
-                    "%(label)s (not billable: %(amount)s)",
-                    label=label,
-                    amount=text(item, "MontoItem"),
-                ),
-                "l10n_do_ecf_rcv_line_key": line_key,
-            }
+            return self.note_line(label, text(item, "MontoItem"), line_key)
         quantity = _float(item, "CantidadItem") or 0.0
         price = self.amount(
             item, "PrecioUnitarioItem", "OtraMonedaDetalle/PrecioOtraMoneda"
@@ -367,6 +355,22 @@ class BillBuilder:
         if uom:
             values["product_uom_id"] = uom.id
         return values
+
+    def note_line(self, label, amount, line_key):
+        """R40: a line of billing indicator 0 (not billable) is outside
+        MontoTotal: a note line with its label and amount, and review reason
+        non_billable_lines."""
+        self.reason(
+            "non_billable_lines",
+            self.env._("The document has non-billable lines."),
+        )
+        return {
+            "display_type": "line_note",
+            "name": self.env._(
+                "%(label)s (not billable: %(amount)s)", label=label, amount=amount
+            ),
+            "l10n_do_ecf_rcv_line_key": line_key,
+        }
 
     def discount(self, item, price, quantity):
         """R38: a discount percentage that makes the subtotal MontoItem; a
@@ -412,6 +416,17 @@ class BillBuilder:
             )
             if not amount:
                 continue  # R43 step 5
+            if indicator == "0":
+                # R40, R43 (maintainer decision, issue #99): an entry of billing
+                # indicator 0 is outside MontoTotal, like an item line of it.
+                lines.append(
+                    self.note_line(
+                        label,
+                        text(entry, "MontoDescuentooRecargo") or f"{amount:.2f}",
+                        line_key,
+                    )
+                )
+                continue
             sign = -1 if is_discount else 1
             if not indicator:
                 # R43 step 4: no indicator, no tax.
@@ -432,10 +447,12 @@ class BillBuilder:
                 continue
             items = [item for item in self.items if item["indicator"] == indicator]
             if not items:
-                # R43 step 4: one services line with the (indicator, any) tax.
+                # R43 step 4: one services line, so its tax is the one of
+                # (indicator, services), else (indicator, any) (R36; maintainer
+                # decision, issue #99).
                 tax = self.itbis_tax(
                     indicator,
-                    "any",
+                    SERVICES,
                     line_key,
                     number,
                     self.env._("adjustment %s", number),
