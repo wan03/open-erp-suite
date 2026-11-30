@@ -104,14 +104,17 @@ class TestLifecycle(DataSetM):
             [(r["quantity"], r["amount"]) for r in find("ANEXO-II", "1", "")],
             [("2", "150000.00")],
         )
+        # R14: the PDF's content (the PDF itself is rendered in test_tour, where
+        # an HTTP server serves the report's assets to wkhtmltopdf).
         report = self.env.ref("l10n_do_dgii_returns.action_report_return")
-        pdf, kind = (
-            self.env["ir.actions.report"]
-            .with_context(force_report_rendering=True)
-            ._render_qweb_pdf(report, ret.ids)
+        html, kind = self.env["ir.actions.report"]._render_qweb_html(
+            report, ret.ids
         )
-        self.assertEqual(kind, "pdf")
-        self.assertTrue(pdf.startswith(b"%PDF"))
+        self.assertEqual(kind, "html")
+        text = html.decode()
+        self.assertIn("IT-1 202608", text)
+        self.assertIn("Nuevo saldo a favor", text)
+        self.assertIn("2,828.57", text)
 
 
 @tagged("post_install_l10n", "post_install", "-at_install")

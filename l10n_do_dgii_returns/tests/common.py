@@ -304,7 +304,10 @@ class ReturnsCommon(AccountTestInvoicingCommon):
         for line in move.line_ids:
             code = line.account_id.code
             debit, credit = result.get(code, (0.0, 0.0))
-            result[code] = (round(debit + line.debit, 2), round(credit + line.credit, 2))
+            result[code] = (
+                round(debit + line.debit, 2),
+                round(credit + line.credit, 2),
+            )
         return result
 
 
@@ -367,7 +370,11 @@ class DataSetM(ReturnsCommon):
                 (
                     cls.consulting,
                     20000.0,
-                    t("tax_18_purch_serv", "ret_100_tax_person", "ret_15_income_person"),
+                    t(
+                        "tax_18_purch_serv",
+                        "ret_100_tax_person",
+                        "ret_15_income_person",
+                    ),
                 )
             ],
         )

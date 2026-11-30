@@ -391,7 +391,9 @@ class L10nDoDgiiReturn(models.Model):
         """R8, R17, Appendices A, B, D: every box value from the computed parts,
         the manual values and the manual entries."""
         self.ensure_one()
-        derived = derive(self.kind, self.layout, self._box_inputs(), self._entry_inputs())
+        derived = derive(
+            self.kind, self.layout, self._box_inputs(), self._entry_inputs()
+        )
         Box = self.env["l10n_do_dgii.return.box"].with_context(**{INTERNAL: True})
         for box in self.box_ids:
             value = derived["boxes"].get(box.code)
@@ -667,6 +669,10 @@ class L10nDoDgiiReturn(models.Model):
     def action_open_closing(self):
         self.ensure_one()
         return self.closing_move_id._get_records_action()
+
+    def _period_last_day(self):
+        self.ensure_one()
+        return period_last_day(self.period)
 
     def _report_sections(self):
         """Boxes grouped by section, in the layout's order (R7, R14)."""

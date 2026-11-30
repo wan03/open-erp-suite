@@ -166,7 +166,10 @@ class TestIt1Cases(ReturnsCommon):
         modified-document date is late."""
         self.make_s7()
         note = self.refund(
-            self.cliente_dos, False, "2026-10-20", [(self.consulting, 1000.0, self.sale18)]
+            self.cliente_dos,
+            False,
+            "2026-10-20",
+            [(self.consulting, 1000.0, self.sale18)],
         )
         note.write(
             {
@@ -230,7 +233,10 @@ class TestIt1Cases(ReturnsCommon):
             [(self.consulting, 40000.0, self.sale0)],
         )
         export = self.invoice(
-            self.foreign_buyer, False, "2026-10-06", [(self.consulting, 60000.0, self.sale0)]
+            self.foreign_buyer,
+            False,
+            "2026-10-06",
+            [(self.consulting, 60000.0, self.sale0)],
         )
         export.l10n_do_ecf_encf = "E460000000002"
         self.invoice(
@@ -303,7 +309,10 @@ class TestIt1Cases(ReturnsCommon):
         """Test 8 variant (R39): a product line without ITBIS is an error naming
         the document."""
         self.invoice(
-            self.cliente_dos, "B0100000106", "2026-10-07", [(self.consulting, 100.0, False)]
+            self.cliente_dos,
+            "B0100000106",
+            "2026-10-07",
+            [(self.consulting, 100.0, False)],
         )
         ret = self.new_return("it1", "202610")
         errors = self.messages(ret, "error")
@@ -337,7 +346,10 @@ class TestIt1Cases(ReturnsCommon):
             [(self.paper, 10000.0, self.taxes("tax_18_purch"))],
         )
         sale = self.invoice(
-            self.cliente_dos, False, "2026-10-14", [(self.consulting, 1000.0, self.sale18)]
+            self.cliente_dos,
+            False,
+            "2026-10-14",
+            [(self.consulting, 1000.0, self.sale18)],
         )
         ret = self.new_return("it1", "202610")
         self.assert_values(
@@ -404,7 +416,13 @@ class TestIt1Cases(ReturnsCommon):
             self.suplidor_uno,
             "B0100000400",
             "2026-10-05",
-            [(self.consulting, 50000.0, self.taxes("tax_18_purch_serv", "ret_30_tax_moral"))],
+            [
+                (
+                    self.consulting,
+                    50000.0,
+                    self.taxes("tax_18_purch_serv", "ret_30_tax_moral"),
+                )
+            ],
         )
         self.pay(moral, 56300.0, "2026-10-10")
         nonformal = self.tax_ref("ret_75_tax_nonformal")
@@ -435,7 +453,13 @@ class TestIt1Cases(ReturnsCommon):
             self.luis,
             "B1100000005",
             "2026-10-06",
-            [(self.paper, 10000.0, self.taxes("tax_18_purch", "ret_100_tax_nonformal"))],
+            [
+                (
+                    self.paper,
+                    10000.0,
+                    self.taxes("tax_18_purch", "ret_100_tax_nonformal"),
+                )
+            ],
         )
         self.pay(receipt, 10000.0, "2026-10-10")
         ret = self.new_return("it1", "202610")
@@ -497,7 +521,9 @@ class TestIt1Cases(ReturnsCommon):
         self.assertEqual(
             len(blocking_findings(d("16200.01"), d("16200.00"), d("0"), d("0"))), 1
         )
-        self.assertFalse(blocking_findings(d("16200.00"), d("16200.00"), d("0"), d("0")))
+        self.assertFalse(
+            blocking_findings(d("16200.00"), d("16200.00"), d("0"), d("0"))
+        )
         self.assertEqual(
             len(blocking_findings(d("0"), d("0"), d("5399.99"), d("5400.00"))), 1
         )
@@ -516,7 +542,10 @@ class TestIt1Cases(ReturnsCommon):
         )
         self.assertFalse(twelve.l10n_do_dgii_it1_sales_class)
         self.invoice(
-            self.cliente_dos, "B0100000107", "2026-10-05", [(self.consulting, 100.0, twelve)]
+            self.cliente_dos,
+            "B0100000107",
+            "2026-10-05",
+            [(self.consulting, 100.0, twelve)],
         )
         itbis_wh = self.make_tax(
             "ITBIS withheld without box (test)",

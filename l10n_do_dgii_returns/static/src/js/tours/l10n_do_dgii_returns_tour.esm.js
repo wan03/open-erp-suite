@@ -1,13 +1,12 @@
+/* Spec specs/l10n_do_dgii_returns.md, acceptance test 24: an accountant checks an
+ * IT-1. */
 import {registry} from "@web/core/registry";
+import {stepUtils} from "@web_tour/tour_utils";
 
-// Acceptance test 24 (R5-R7): an accountant checks an IT-1.
 registry.category("web_tour.tours").add("l10n_do_dgii_returns_it1_tour", {
+    url: "/odoo",
     steps: () => [
-        {
-            content: "Open Accounting",
-            trigger: ".o_app[data-menu-xmlid='account.menu_finance']",
-            run: "click",
-        },
+        ...stepUtils.goToAppSteps("account.menu_finance", "Open accounting"),
         {
             content: "Open the Reporting menu",
             trigger: "button[data-menu-xmlid='account.menu_finance_reports']",
@@ -24,9 +23,8 @@ registry.category("web_tour.tours").add("l10n_do_dgii_returns_it1_tour", {
             run: "click",
         },
         {
-            content: "Kind IT-1",
-            trigger: ".o_field_widget[name='kind'] select",
-            run: "select it1",
+            content: "The kind is IT-1 by default",
+            trigger: "div[name='kind']",
         },
         {
             content: "Period 202608",
@@ -40,7 +38,7 @@ registry.category("web_tour.tours").add("l10n_do_dgii_returns_it1_tour", {
         },
         {
             content: "The return is computed",
-            trigger: ".o_statusbar_status button.active:contains('Computed')",
+            trigger: ".o_statusbar_status button.o_arrow_button_current[data-value='computed']",
         },
         {
             content: "Open the IT-1 page",
@@ -60,10 +58,10 @@ registry.category("web_tour.tours").add("l10n_do_dgii_returns_it1_tour", {
         },
         {
             content: "Three documents make up box 11",
-            trigger: ".modal .o_list_view, .o_action .o_list_view",
+            trigger: ".o_list_view:has(th[data-name='move_date'])",
             run() {
                 const rows = document.querySelectorAll(
-                    ".o_list_view tbody tr.o_data_row"
+                    ".o_list_view:has(th[data-name='move_date']) tbody tr.o_data_row"
                 );
                 if (rows.length !== 3) {
                     throw new Error(`expected 3 sources, found ${rows.length}`);

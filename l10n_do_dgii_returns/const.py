@@ -399,12 +399,33 @@ IR17_TOTALS = [
         27,
         30,
     ),
-    ("payments", "Pagos computables a cuenta", _lt("Payments on account"), "manual", 28, 31),
-    ("previous_credit", "Saldo a favor anterior", _lt("Previous credit"), "manual", 29, 32),
+    (
+        "payments",
+        "Pagos computables a cuenta",
+        _lt("Payments on account"),
+        "manual",
+        28,
+        31,
+    ),
+    (
+        "previous_credit",
+        "Saldo a favor anterior",
+        _lt("Previous credit"),
+        "manual",
+        29,
+        32,
+    ),
     ("difference", "Diferencia a pagar", _lt("Difference to pay"), "derived", 30, 33),
     ("new_credit", "Nuevo saldo a favor", _lt("New credit"), "derived", 31, 34),
     ("surcharges", "Recargos", _lt("Surcharges"), "manual", 32, 35),
-    ("interest", "Interés indemnizatorio", _lt("Compensatory interest"), "manual", 33, 36),
+    (
+        "interest",
+        "Interés indemnizatorio",
+        _lt("Compensatory interest"),
+        "manual",
+        33,
+        36,
+    ),
     ("total", "Total a pagar", _lt("Total to pay"), "derived", 34, 37),
 ]
 COMPLEMENTARY_RATE = Decimal("0.27")
@@ -449,14 +470,54 @@ IR17_SECTION_KEYS = {
 
 # Appendix A.1: Anexo A. (box, DGII name, English label, kind)
 ANEXO_BOXES = [
-    (1, "Comprobantes válido para crédito fiscal (01 y 31)", _lt("Tax-credit invoices (01, 31)"), "computed"),
-    (2, "Comprobantes consumo (02 y 32)", _lt("Consumer invoices (02, 32)"), "computed"),
-    (3, "Comprobantes nota de débito (03 y 33)", _lt("Debit notes (03, 33)"), "computed"),
-    (4, "Comprobantes nota de crédito (04 y 34)", _lt("Credit notes (04, 34), subtracted"), "computed"),
-    (5, "Comprobantes registro único de ingresos (12)", _lt("Single-income records (12)"), "computed"),
-    (6, "Comprobantes registro regímenes especiales (14 y 44)", _lt("Special tax regimes (14, 44)"), "computed"),
-    (7, "Comprobantes gubernamentales (15 y 45)", _lt("Government (15, 45)"), "computed"),
-    (8, "Comprobantes para exportaciones (16 y 46)", _lt("Exports (16, 46)"), "computed"),
+    (
+        1,
+        "Comprobantes válido para crédito fiscal (01 y 31)",
+        _lt("Tax-credit invoices (01, 31)"),
+        "computed",
+    ),
+    (
+        2,
+        "Comprobantes consumo (02 y 32)",
+        _lt("Consumer invoices (02, 32)"),
+        "computed",
+    ),
+    (
+        3,
+        "Comprobantes nota de débito (03 y 33)",
+        _lt("Debit notes (03, 33)"),
+        "computed",
+    ),
+    (
+        4,
+        "Comprobantes nota de crédito (04 y 34)",
+        _lt("Credit notes (04, 34), subtracted"),
+        "computed",
+    ),
+    (
+        5,
+        "Comprobantes registro único de ingresos (12)",
+        _lt("Single-income records (12)"),
+        "computed",
+    ),
+    (
+        6,
+        "Comprobantes registro regímenes especiales (14 y 44)",
+        _lt("Special tax regimes (14, 44)"),
+        "computed",
+    ),
+    (
+        7,
+        "Comprobantes gubernamentales (15 y 45)",
+        _lt("Government (15, 45)"),
+        "computed",
+    ),
+    (
+        8,
+        "Comprobantes para exportaciones (16 y 46)",
+        _lt("Exports (16, 46)"),
+        "computed",
+    ),
     (9, "Otras operaciones (positivas)", _lt("Other operations, positive"), "computed"),
     (10, "Otras operaciones (negativas)", _lt("Other operations, negative"), "manual"),
     (11, "Total operaciones", _lt("Total operations"), "derived"),
@@ -467,43 +528,178 @@ ANEXO_BOXES = [
     (16, "Bonos o certificados de regalo", _lt("Gift certificates"), "computed"),
     (17, "Permutas", _lt("Barter"), "computed"),
     (18, "Otras formas de venta", _lt("Other forms of sale"), "computed"),
-    (19, "Total operaciones por tipo de venta", _lt("Total by payment type"), "derived"),
-    (20, "Ingresos por operaciones (no financieros)", _lt("Operating income"), "computed"),
+    (
+        19,
+        "Total operaciones por tipo de venta",
+        _lt("Total by payment type"),
+        "derived",
+    ),
+    (
+        20,
+        "Ingresos por operaciones (no financieros)",
+        _lt("Operating income"),
+        "computed",
+    ),
     (21, "Ingresos financieros", _lt("Financial income"), "computed"),
     (22, "Ingresos extraordinarios", _lt("Extraordinary income"), "computed"),
     (23, "Ingresos por arrendamientos", _lt("Lease income"), "computed"),
-    (24, "Ingresos por ventas de activos depreciables", _lt("Sale of depreciable assets"), "computed"),
+    (
+        24,
+        "Ingresos por ventas de activos depreciables",
+        _lt("Sale of depreciable assets"),
+        "computed",
+    ),
     (25, "Otros ingresos", _lt("Other income"), "computed"),
     (26, "Total por tipo de ingreso", _lt("Total by income type"), "derived"),
-    (27, "Pagos computables por retenciones (Norma 08-04)", _lt("Card acquirers' withholdings (Norma 08-04)"), "computed"),
-    (28, "Pagos computables por ventas de pasajes aéreos (BSP-IATA)", _lt("Air-ticket sales (BSP-IATA)"), "computed"),
-    (29, "Pagos computables por otras retenciones (Norma 02-05)", _lt("Other withholdings suffered (Norma 02-05)"), "computed"),
-    (30, "Pagos computables por paquetes de alojamiento y ocupación", _lt("Hotel packages"), "computed"),
-    (31, "Crédito por retención de entidades del Estado", _lt("Withholdings by State entities"), "computed"),
+    (
+        27,
+        "Pagos computables por retenciones (Norma 08-04)",
+        _lt("Card acquirers' withholdings (Norma 08-04)"),
+        "computed",
+    ),
+    (
+        28,
+        "Pagos computables por ventas de pasajes aéreos (BSP-IATA)",
+        _lt("Air-ticket sales (BSP-IATA)"),
+        "computed",
+    ),
+    (
+        29,
+        "Pagos computables por otras retenciones (Norma 02-05)",
+        _lt("Other withholdings suffered (Norma 02-05)"),
+        "computed",
+    ),
+    (
+        30,
+        "Pagos computables por paquetes de alojamiento y ocupación",
+        _lt("Hotel packages"),
+        "computed",
+    ),
+    (
+        31,
+        "Crédito por retención de entidades del Estado",
+        _lt("Withholdings by State entities"),
+        "computed",
+    ),
     (32, "Pagos computables por ITBIS percibido", _lt("ITBIS perceived"), "computed"),
-    (33, "Total pagos computables por retenciones/percepción", _lt("Total computable payments"), "derived"),
-    (34, "Dirección técnica (Norma 07-07 Art. 4)", _lt("Technical direction (Norma 07-07)"), "computed"),
-    (35, "Contrato de administración (Norma 07-07 Art. 4 ¶I)", _lt("Administration contracts"), "manual"),
+    (
+        33,
+        "Total pagos computables por retenciones/percepción",
+        _lt("Total computable payments"),
+        "derived",
+    ),
+    (
+        34,
+        "Dirección técnica (Norma 07-07 Art. 4)",
+        _lt("Technical direction (Norma 07-07)"),
+        "computed",
+    ),
+    (
+        35,
+        "Contrato de administración (Norma 07-07 Art. 4 ¶I)",
+        _lt("Administration contracts"),
+        "manual",
+    ),
     (36, "Asesorías / honorarios", _lt("Advice and fees"), "manual"),
-    (37, "Total operaciones constructoras", _lt("Total construction operations"), "derived"),
-    (38, "No sujetas a ITBIS por servicios de construcción", _lt("Not subject: construction services"), "derived"),
+    (
+        37,
+        "Total operaciones constructoras",
+        _lt("Total construction operations"),
+        "derived",
+    ),
+    (
+        38,
+        "No sujetas a ITBIS por servicios de construcción",
+        _lt("Not subject: construction services"),
+        "derived",
+    ),
     (39, "Ventas de bienes por comisión", _lt("Goods sold on commission"), "manual"),
-    (40, "Ventas de servicios en nombre de terceros", _lt("Services sold on behalf of others"), "manual"),
-    (41, "Total operaciones comisionistas", _lt("Total commission operations"), "derived"),
-    (42, "No sujetas a ITBIS por comisiones", _lt("Not subject: commissions"), "derived"),
-    (43, "Notas de crédito emitidas con más de 30 días (Art. 338 CT)", _lt("Credit notes issued after 30 days"), "computed"),
-    (44, "Facturas en comprobantes para regímenes especiales (606)", _lt("Purchases on special-regime documents (606)"), "computed"),
-    (45, "No deducible: productores de bienes o servicios exentos", _lt("Not deductible: exempt production"), "computed"),
-    (46, "No deducible: a incluir en activos (categoría I)", _lt("Not deductible: fixed assets"), "computed"),
+    (
+        40,
+        "Ventas de servicios en nombre de terceros",
+        _lt("Services sold on behalf of others"),
+        "manual",
+    ),
+    (
+        41,
+        "Total operaciones comisionistas",
+        _lt("Total commission operations"),
+        "derived",
+    ),
+    (
+        42,
+        "No sujetas a ITBIS por comisiones",
+        _lt("Not subject: commissions"),
+        "derived",
+    ),
+    (
+        43,
+        "Notas de crédito emitidas con más de 30 días (Art. 338 CT)",
+        _lt("Credit notes issued after 30 days"),
+        "computed",
+    ),
+    (
+        44,
+        "Facturas en comprobantes para regímenes especiales (606)",
+        _lt("Purchases on special-regime documents (606)"),
+        "computed",
+    ),
+    (
+        45,
+        "No deducible: productores de bienes o servicios exentos",
+        _lt("Not deductible: exempt production"),
+        "computed",
+    ),
+    (
+        46,
+        "No deducible: a incluir en activos (categoría I)",
+        _lt("Not deductible: fixed assets"),
+        "computed",
+    ),
     (47, "Otros ITBIS pagados no deducibles", _lt("Not deductible: other"), "computed"),
     (48, "Total ITBIS no deducible", _lt("Total not deductible"), "derived"),
-    (49, "Deducible: producción o venta de bienes exportados", _lt("Deductible: exported goods"), "computed"),
-    (50, "Deducible: producción o venta de bienes gravados", _lt("Deductible: taxed goods"), "computed"),
-    (51, "Deducible: prestación de servicios gravados", _lt("Deductible: taxed services"), "computed"),
-    (52, "Total ITBIS deducible no sujeto a proporcionalidad", _lt("Deductible, not proportional"), "derived"),
-    (53, "ITBIS sujeto a proporcionalidad", _lt("Subject to proportionality"), "computed"),
-    (54, "Coeficiente de proporcionalidad", _lt("Proportionality coefficient (%)"), "derived"),
-    (55, "ITBIS admitido por proporcionalidad", _lt("Admitted by proportionality"), "derived"),
+    (
+        49,
+        "Deducible: producción o venta de bienes exportados",
+        _lt("Deductible: exported goods"),
+        "computed",
+    ),
+    (
+        50,
+        "Deducible: producción o venta de bienes gravados",
+        _lt("Deductible: taxed goods"),
+        "computed",
+    ),
+    (
+        51,
+        "Deducible: prestación de servicios gravados",
+        _lt("Deductible: taxed services"),
+        "computed",
+    ),
+    (
+        52,
+        "Total ITBIS deducible no sujeto a proporcionalidad",
+        _lt("Deductible, not proportional"),
+        "derived",
+    ),
+    (
+        53,
+        "ITBIS sujeto a proporcionalidad",
+        _lt("Subject to proportionality"),
+        "computed",
+    ),
+    (
+        54,
+        "Coeficiente de proporcionalidad",
+        _lt("Proportionality coefficient (%)"),
+        "derived",
+    ),
+    (
+        55,
+        "ITBIS admitido por proporcionalidad",
+        _lt("Admitted by proportionality"),
+        "derived",
+    ),
     (56, "Total ITBIS deducible", _lt("Total deductible ITBIS"), "derived"),
 ]
 ANEXO_TWO_AMOUNTS = (34, 35, 36, 37, 39, 40, 41)
@@ -511,64 +707,219 @@ ANEXO_QUANTITY = tuple(range(1, 12))
 
 # Appendix A.2: IT-1 form.
 IT1_BOXES = [
-    (1, "Total de operaciones del periodo", _lt("Total operations of the period"), "derived"),
+    (
+        1,
+        "Total de operaciones del periodo",
+        _lt("Total operations of the period"),
+        "derived",
+    ),
     (2, "Exportaciones de bienes (Art. 342 CT)", _lt("Exports of goods"), "computed"),
-    (3, "Exportaciones de servicios (Art. 344 CT)", _lt("Exports of services"), "computed"),
-    (4, "Ventas locales de bienes o servicios exentos (Art. 343, 344)", _lt("Exempt local sales"), "computed"),
+    (
+        3,
+        "Exportaciones de servicios (Art. 344 CT)",
+        _lt("Exports of services"),
+        "computed",
+    ),
+    (
+        4,
+        "Ventas locales de bienes o servicios exentos (Art. 343, 344)",
+        _lt("Exempt local sales"),
+        "computed",
+    ),
     (5, "Ventas exentas por destino", _lt("Exempt by destination"), "computed"),
-    (6, "No sujetas por servicios de construcción", _lt("Not subject: construction"), "derived"),
+    (
+        6,
+        "No sujetas por servicios de construcción",
+        _lt("Not subject: construction"),
+        "derived",
+    ),
     (7, "No sujetas por comisiones", _lt("Not subject: commissions"), "derived"),
-    (8, "Ventas locales de bienes exentos (Art. 343 ¶III–IV)", _lt("Exempt goods (Art. 343 III-IV)"), "computed"),
-    (9, "Total ingresos por operaciones no gravadas", _lt("Total untaxed operations"), "derived"),
-    (10, "Total ingresos por operaciones gravadas", _lt("Total taxed operations"), "derived"),
+    (
+        8,
+        "Ventas locales de bienes exentos (Art. 343 ¶III–IV)",
+        _lt("Exempt goods (Art. 343 III-IV)"),
+        "computed",
+    ),
+    (
+        9,
+        "Total ingresos por operaciones no gravadas",
+        _lt("Total untaxed operations"),
+        "derived",
+    ),
+    (
+        10,
+        "Total ingresos por operaciones gravadas",
+        _lt("Total taxed operations"),
+        "derived",
+    ),
     (11, "Operaciones gravadas al 18 %", _lt("Taxed at 18 %"), "computed"),
     (12, "Operaciones gravadas al 16 %", _lt("Taxed at 16 %"), "computed"),
     (13, "Operaciones gravadas al 9 % (Ley 690-16)", _lt("Taxed at 9 %"), "computed"),
     (14, "Operaciones gravadas al 8 % (Ley 690-16)", _lt("Taxed at 8 %"), "computed"),
-    (15, "Gravadas por ventas de activos depreciables (cat. 2 y 3)", _lt("Taxed sales of depreciable assets"), "computed"),
+    (
+        15,
+        "Gravadas por ventas de activos depreciables (cat. 2 y 3)",
+        _lt("Taxed sales of depreciable assets"),
+        "computed",
+    ),
     (16, "ITBIS cobrado (18 % de 11)", _lt("ITBIS charged (18 % of 11)"), "derived"),
     (17, "ITBIS cobrado (16 % de 12)", _lt("ITBIS charged (16 % of 12)"), "derived"),
     (18, "ITBIS cobrado (9 % de 13)", _lt("ITBIS charged (9 % of 13)"), "derived"),
     (19, "ITBIS cobrado (8 % de 14)", _lt("ITBIS charged (8 % of 14)"), "derived"),
-    (20, "ITBIS cobrado por ventas de activos depreciables (18 % de 15)", _lt("ITBIS charged on depreciable assets"), "derived"),
+    (
+        20,
+        "ITBIS cobrado por ventas de activos depreciables (18 % de 15)",
+        _lt("ITBIS charged on depreciable assets"),
+        "derived",
+    ),
     (21, "Total ITBIS cobrado", _lt("Total ITBIS charged"), "derived"),
-    (22, "ITBIS pagado en compras locales", _lt("ITBIS paid on local purchases"), "derived"),
-    (23, "ITBIS pagado por servicios deducibles", _lt("ITBIS paid on services"), "derived"),
+    (
+        22,
+        "ITBIS pagado en compras locales",
+        _lt("ITBIS paid on local purchases"),
+        "derived",
+    ),
+    (
+        23,
+        "ITBIS pagado por servicios deducibles",
+        _lt("ITBIS paid on services"),
+        "derived",
+    ),
     (24, "ITBIS pagado en importaciones", _lt("ITBIS paid on imports"), "derived"),
     (25, "Total ITBIS deducible", _lt("Total deductible ITBIS"), "derived"),
     (26, "Impuesto a pagar", _lt("Tax to pay"), "derived"),
     (27, "Saldo a favor", _lt("Credit balance"), "derived"),
-    (28, "Saldos compensables autorizados y/o reembolsos", _lt("Authorised offsets and refunds"), "manual"),
+    (
+        28,
+        "Saldos compensables autorizados y/o reembolsos",
+        _lt("Authorised offsets and refunds"),
+        "manual",
+    ),
     (29, "Saldo a favor anterior", _lt("Previous credit"), "manual"),
-    (30, "Total pagos computables por retenciones", _lt("Computable payments (withholdings)"), "derived"),
-    (31, "Otros pagos computables a cuenta", _lt("Other payments on account"), "manual"),
-    (32, "Compensaciones y/o reembolsos autorizados", _lt("Authorised compensations and refunds"), "manual"),
+    (
+        30,
+        "Total pagos computables por retenciones",
+        _lt("Computable payments (withholdings)"),
+        "derived",
+    ),
+    (
+        31,
+        "Otros pagos computables a cuenta",
+        _lt("Other payments on account"),
+        "manual",
+    ),
+    (
+        32,
+        "Compensaciones y/o reembolsos autorizados",
+        _lt("Authorised compensations and refunds"),
+        "manual",
+    ),
     (33, "Diferencia a pagar", _lt("Difference to pay"), "derived"),
     (34, "Nuevo saldo a favor", _lt("New credit balance"), "derived"),
     (35, "Recargos", _lt("Surcharges"), "manual"),
     (36, "Interés indemnizatorio", _lt("Compensatory interest"), "manual"),
     (37, "Sanciones", _lt("Sanctions"), "manual"),
     (38, "Total a pagar", _lt("Total to pay"), "derived"),
-    (39, "Servicios sujetos a retención personas físicas", _lt("Services of individuals"), "computed"),
-    (40, "Servicios sujetos a retención entidades no lucrativas (01-11)", _lt("Services of non-profit entities"), "computed"),
-    (41, "Total servicios personas físicas y entidades no lucrativas", _lt("Total individuals and non-profit"), "derived"),
-    (42, "Servicios sujetos a retención sociedades (Norma 07-09)", _lt("Services of companies (07-09)"), "computed"),
-    (43, "Servicios sujetos a retención sociedades (Normas 02-05, 07-07)", _lt("Services of companies (02-05, 07-07)"), "computed"),
-    (44, "Bienes o servicios sujetos a retención a RST (18 %)", _lt("Simplified regime RST (18 %)"), "computed"),
-    (45, "Bienes o servicios sujetos a retención a RST (16 %)", _lt("Simplified regime RST (16 %)"), "computed"),
+    (
+        39,
+        "Servicios sujetos a retención personas físicas",
+        _lt("Services of individuals"),
+        "computed",
+    ),
+    (
+        40,
+        "Servicios sujetos a retención entidades no lucrativas (01-11)",
+        _lt("Services of non-profit entities"),
+        "computed",
+    ),
+    (
+        41,
+        "Total servicios personas físicas y entidades no lucrativas",
+        _lt("Total individuals and non-profit"),
+        "derived",
+    ),
+    (
+        42,
+        "Servicios sujetos a retención sociedades (Norma 07-09)",
+        _lt("Services of companies (07-09)"),
+        "computed",
+    ),
+    (
+        43,
+        "Servicios sujetos a retención sociedades (Normas 02-05, 07-07)",
+        _lt("Services of companies (02-05, 07-07)"),
+        "computed",
+    ),
+    (
+        44,
+        "Bienes o servicios sujetos a retención a RST (18 %)",
+        _lt("Simplified regime RST (18 %)"),
+        "computed",
+    ),
+    (
+        45,
+        "Bienes o servicios sujetos a retención a RST (16 %)",
+        _lt("Simplified regime RST (16 %)"),
+        "computed",
+    ),
     (46, "Total sujetos a retención a RST", _lt("Total simplified regime"), "derived"),
-    (47, "Bienes sujetos a retención de comprobante de compras (18 %)", _lt("Goods on purchase receipts (18 %)"), "computed"),
-    (48, "Bienes sujetos a retención de comprobante de compras (16 %)", _lt("Goods on purchase receipts (16 %)"), "computed"),
-    (49, "Total bienes sujetos a retención comprobante de compras", _lt("Total goods on purchase receipts"), "derived"),
-    (50, "ITBIS por servicios de personas físicas y no lucrativas", _lt("ITBIS: individuals and non-profit"), "derived"),
-    (51, "ITBIS por servicios sociedades (07-09)", _lt("ITBIS: companies (07-09)"), "derived"),
-    (52, "ITBIS por servicios sociedades (02-05, 07-07)", _lt("ITBIS: companies (02-05, 07-07)"), "derived"),
+    (
+        47,
+        "Bienes sujetos a retención de comprobante de compras (18 %)",
+        _lt("Goods on purchase receipts (18 %)"),
+        "computed",
+    ),
+    (
+        48,
+        "Bienes sujetos a retención de comprobante de compras (16 %)",
+        _lt("Goods on purchase receipts (16 %)"),
+        "computed",
+    ),
+    (
+        49,
+        "Total bienes sujetos a retención comprobante de compras",
+        _lt("Total goods on purchase receipts"),
+        "derived",
+    ),
+    (
+        50,
+        "ITBIS por servicios de personas físicas y no lucrativas",
+        _lt("ITBIS: individuals and non-profit"),
+        "derived",
+    ),
+    (
+        51,
+        "ITBIS por servicios sociedades (07-09)",
+        _lt("ITBIS: companies (07-09)"),
+        "derived",
+    ),
+    (
+        52,
+        "ITBIS por servicios sociedades (02-05, 07-07)",
+        _lt("ITBIS: companies (02-05, 07-07)"),
+        "derived",
+    ),
     (53, "ITBIS retenido a RST (18 %)", _lt("ITBIS: RST (18 %)"), "derived"),
     (54, "ITBIS retenido a RST (16 %)", _lt("ITBIS: RST (16 %)"), "derived"),
     (55, "Total ITBIS retenido a RST", _lt("Total ITBIS: RST"), "derived"),
-    (56, "ITBIS por bienes de comprobante de compras (18 %)", _lt("ITBIS: purchase receipts (18 %)"), "derived"),
-    (57, "ITBIS por bienes de comprobante de compras (16 %)", _lt("ITBIS: purchase receipts (16 %)"), "derived"),
-    (58, "Total por bienes de comprobante de compras", _lt("Total ITBIS: purchase receipts"), "derived"),
+    (
+        56,
+        "ITBIS por bienes de comprobante de compras (18 %)",
+        _lt("ITBIS: purchase receipts (18 %)"),
+        "derived",
+    ),
+    (
+        57,
+        "ITBIS por bienes de comprobante de compras (16 %)",
+        _lt("ITBIS: purchase receipts (16 %)"),
+        "derived",
+    ),
+    (
+        58,
+        "Total por bienes de comprobante de compras",
+        _lt("Total ITBIS: purchase receipts"),
+        "derived",
+    ),
     (59, "Total ITBIS percibido en venta", _lt("ITBIS perceived on sales"), "computed"),
     (60, "Impuesto a pagar (retenciones)", _lt("Withholdings to pay"), "derived"),
     (61, "Pagos computables a cuenta", _lt("Payments on account"), "manual"),
@@ -617,144 +968,190 @@ def ir17_lines(layout):
     ]
 
 
-def box_definitions(kind, layout):
-    """Every box of a layout in DGII's order (R7). Each definition is a dict with
-    code, form, section, number, column, kind, label_es, label_en (lazy) and the
-    flags of the values it holds."""
+def _definition(code, form, section, number, label_es, label_en, kind, **flags):
+    return {
+        "code": code,
+        "form": form,
+        "section": section,
+        "number": number,
+        "column": flags.get("column", False),
+        "kind": kind,
+        "label_es": label_es,
+        "label_en": label_en,
+        "has_quantity": flags.get("has_quantity", False),
+        "has_second": flags.get("has_second", False),
+        "has_rate": flags.get("has_rate", False),
+        "edit_amount": flags.get("edit_amount", False),
+        "edit_second": flags.get("edit_second", False),
+        "overridable": flags.get("overridable", False),
+        "has_counterpart": flags.get("has_counterpart", False),
+    }
+
+
+def _anexo_definitions():
     result = []
+    for number, label_es, label_en, kind in ANEXO_BOXES:
+        section = section_of(ANEXO_SECTIONS, number)
+        flags = {
+            "has_quantity": number in ANEXO_QUANTITY,
+            "has_second": number in ANEXO_TWO_AMOUNTS,
+        }
+        if number in (35, 39, 40):
+            flags.update(edit_amount=True, edit_second=True)
+        elif number == 36:
+            flags.update(edit_second=True)
+        elif number == 34:
+            # R34: a manual addition to the total invoiced.
+            flags.update(edit_amount=True)
+        if number < 45 or number == 54:
+            result.append(
+                _definition(
+                    f"anexo_{number}",
+                    "anexo",
+                    section,
+                    number,
+                    label_es,
+                    label_en,
+                    kind,
+                    **flags,
+                )
+            )
+            continue
+        for column, _label in COLUMNS:
+            result.append(
+                _definition(
+                    f"anexo_{number}_{column}",
+                    "anexo",
+                    section,
+                    number,
+                    label_es,
+                    label_en,
+                    kind,
+                    column=column,
+                    **flags,
+                )
+            )
+    return result
 
-    def add(code, form, section, number, label_es, label_en, kind_, **flags):
+
+def _it1_definitions():
+    result = []
+    for number, label_es, label_en, kind in IT1_BOXES:
+        flags = {
+            "edit_amount": kind == "manual",
+            "has_counterpart": number in IT1_COUNTERPART,
+            "overridable": number in IT1_OVERRIDABLE,
+        }
         result.append(
-            {
-                "code": code,
-                "form": form,
-                "section": section,
-                "number": number,
-                "column": flags.pop("column", False),
-                "kind": kind_,
-                "label_es": label_es,
-                "label_en": label_en,
-                "has_quantity": flags.pop("has_quantity", False),
-                "has_second": flags.pop("has_second", False),
-                "has_rate": flags.pop("has_rate", False),
-                "edit_amount": flags.pop("edit_amount", False),
-                "edit_second": flags.pop("edit_second", False),
-                "overridable": flags.pop("overridable", False),
-                "has_counterpart": flags.pop("has_counterpart", False),
-            }
-        )
-
-    if kind == "it1":
-        for number, label_es, label_en, kind_ in ANEXO_BOXES:
-            section = section_of(ANEXO_SECTIONS, number)
-            flags = {
-                "has_quantity": number in ANEXO_QUANTITY,
-                "has_second": number in ANEXO_TWO_AMOUNTS,
-            }
-            if number in (35, 39, 40):
-                flags.update(edit_amount=True, edit_second=True)
-            elif number == 36:
-                flags.update(edit_second=True)
-            elif number == 34:
-                # R34: a manual addition to the total invoiced.
-                flags.update(edit_amount=True)
-            if number >= 45:
-                for column, _label in COLUMNS:
-                    if number == 54 and column != "total":
-                        continue
-                    add(
-                        f"anexo_{number}_{column}" if number != 54 else "anexo_54",
-                        "anexo",
-                        section,
-                        number,
-                        label_es,
-                        label_en,
-                        kind_,
-                        column=column if number != 54 else False,
-                        **flags,
-                    )
-            else:
-                add(f"anexo_{number}", "anexo", section, number, label_es, label_en, kind_, **flags)
-        for number, label_es, label_en, kind_ in IT1_BOXES:
-            flags = {}
-            if kind_ == "manual":
-                flags["edit_amount"] = True
-            if number in IT1_COUNTERPART:
-                flags["has_counterpart"] = True
-            if number in IT1_OVERRIDABLE:
-                flags["overridable"] = True
-            add(
+            _definition(
                 f"it1_{number}",
                 "it1",
                 section_of(IT1_SECTIONS, number),
                 number,
                 label_es,
                 label_en,
-                kind_,
+                kind,
                 **flags,
             )
-        return result
+        )
+    return result
 
-    numbers = ir17_box_numbers(layout)
+
+def _ir17_definitions(layout):
+    result = []
     for line, _concept, label_es, label_en, _rate in ir17_lines(layout):
-        add(
-            f"ir17_{line}",
-            "ir17",
-            "IR17-II",
-            line,
-            label_es,
-            label_en,
-            "computed",
-            has_second=True,
-            has_rate=True,
-        )
-    for key, label_es, label_en, kind_, _b25, _b26 in IR17_TOTALS:
-        number = numbers[key]
-        flags = {}
-        if key == "complementary":
-            flags.update(edit_amount=True, has_second=True, has_rate=True)
-        elif kind_ == "manual":
-            flags["edit_amount"] = True
-        if key in ("offsets", "payments"):
-            flags["has_counterpart"] = True
-        if key == "previous_credit":
-            flags["overridable"] = True
-        add(
-            f"ir17_{number}",
-            "ir17",
-            IR17_SECTION_KEYS[key],
-            number,
-            label_es,
-            label_en,
-            kind_,
-            **flags,
-        )
-    for country, offset in TREATY_COUNTRY_OFFSET.items():
-        for code, label in TREATY_INCOME_TYPES:
-            number = offset + int(code)
-            add(
-                f"r9c_{number}",
-                "r9c",
-                "R9C-II",
-                number,
-                f"{TREATY_COUNTRY_NAMES[country]} - {code}",
-                label,
+        result.append(
+            _definition(
+                f"ir17_{line}",
+                "ir17",
+                "IR17-II",
+                line,
+                label_es,
+                label_en,
                 "computed",
                 has_second=True,
                 has_rate=True,
             )
-        total = offset + 17 if country == "es" else 34
-        add(
-            f"r9c_{total}",
+        )
+    numbers = ir17_box_numbers(layout)
+    for key, label_es, label_en, kind, _b25, _b26 in IR17_TOTALS:
+        flags = {
+            "edit_amount": kind == "manual",
+            "has_counterpart": key in ("offsets", "payments"),
+            "overridable": key == "previous_credit",
+        }
+        if key == "complementary":
+            flags.update(has_second=True, has_rate=True)
+        result.append(
+            _definition(
+                f"ir17_{numbers[key]}",
+                "ir17",
+                IR17_SECTION_KEYS[key],
+                numbers[key],
+                label_es,
+                label_en,
+                kind,
+                **flags,
+            )
+        )
+    return result
+
+
+def _r9c_definitions():
+    result = []
+    totals = {
+        "es": (17, _lt("Total withheld, Spain")),
+        "ca": (34, _lt("Total withheld, Canada")),
+    }
+    for country, offset in TREATY_COUNTRY_OFFSET.items():
+        for code, label in TREATY_INCOME_TYPES:
+            number = offset + int(code)
+            result.append(
+                _definition(
+                    f"r9c_{number}",
+                    "r9c",
+                    "R9C-II",
+                    number,
+                    f"{TREATY_COUNTRY_NAMES[country]} - {code}",
+                    label,
+                    "computed",
+                    has_second=True,
+                    has_rate=True,
+                )
+            )
+        number, label = totals[country]
+        result.append(
+            _definition(
+                f"r9c_{number}",
+                "r9c",
+                "R9C-II",
+                number,
+                f"TOTAL {TREATY_COUNTRY_NAMES[country]}",
+                label,
+                "derived",
+            )
+        )
+    result.append(
+        _definition(
+            "r9c_35",
             "r9c",
             "R9C-II",
-            total,
-            f"TOTAL {TREATY_COUNTRY_NAMES[country]}",
-            _lt("Total withheld, Spain") if country == "es" else _lt("Total withheld, Canada"),
+            35,
+            "TOTAL GENERAL",
+            _lt("Total treaty withholdings"),
             "derived",
         )
-    add("r9c_35", "r9c", "R9C-II", 35, "TOTAL GENERAL", _lt("Total treaty withholdings"), "derived")
+    )
     return result
+
+
+def box_definitions(kind, layout):
+    """Every box of a layout in DGII's order (R7). Each definition is a dict with
+    code, form, section, number, column, kind, label_es, label_en (lazy) and the
+    flags of the values it holds."""
+    if kind == "it1":
+        return _anexo_definitions() + _it1_definitions()
+    return _ir17_definitions(layout) + _r9c_definitions()
 
 
 # Appendix C: presets by l10n_do tax template id.
@@ -791,7 +1188,13 @@ TAX_PRESETS = {
         "l10n_do_dgii_ir17_concept": "royalties_nr"
     },
 }
-for _xmlid in ("tax_18_purch", "tax_16_purch", "tax_9_purch", "tax_8_purch", "tax_0_purch"):
+for _xmlid in (
+    "tax_18_purch",
+    "tax_16_purch",
+    "tax_9_purch",
+    "tax_8_purch",
+    "tax_0_purch",
+):
     TAX_PRESETS[_xmlid] = {"l10n_do_dgii_it1_purchase_column": "goods"}
 
 # R62: l10n_do chart accounts used as defaults of the settings.

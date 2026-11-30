@@ -37,9 +37,9 @@
                             </tr>
                             <tr>
                                 <td><strong>Due date</strong></td>
-                                <td t-field="ret.due_date" />
+                                <td><span t-field="ret.due_date" /></td>
                                 <td><strong>State</strong></td>
-                                <td t-field="ret.state" />
+                                <td><span t-field="ret.state" /></td>
                             </tr>
                             <tr>
                                 <td><strong>Errors / warnings</strong></td>
