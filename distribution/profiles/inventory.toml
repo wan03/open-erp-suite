@@ -1,0 +1,23 @@
+name = "inventory"
+title = "Inventory"
+description = "Warehouses and transfers, with OCA quality checks, links between receipts and bills, product barcodes and grouped counts. It does not install Manufacturing."
+modules = [
+    # Community and suite modules (specs/distribution.md R25)
+    "stock",
+    # OCA modules (specs/oca-replacements.md section 5)
+    "quality_control_oca",
+    "quality_control_stock_oca",
+    "purchase_reception_status",
+    "purchase_stock_picking_invoice_link",
+    "stock_picking_invoice_link",
+    "product_multi_barcode",
+    "barcodes_generator_product",
+    "stock_inventory",
+    "stock_inventory_discrepancy",
+    "stock_picking_batch_extended",
+    "stock_move_location",
+    "stock_picking_report_valued",
+    "stock_landed_costs_purchase_auto",
+    "stock_location_lockdown",
+    "stock_analytic",
+]
