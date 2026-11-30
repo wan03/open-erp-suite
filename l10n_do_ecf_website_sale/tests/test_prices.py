@@ -209,13 +209,21 @@ class TestPrices(WebsiteSaleDoCommon):
         self.assertIn("0.00", table.text_content())
 
     def test_r12_portal_rows_per_tax_group(self):
-        """R12: the portal order page shows the ITBIS and Propina groups."""
+        """R12: the confirmation and portal pages show the ITBIS and Propina
+        groups."""
         customer = self._create_customer("Ana Prueba", "ana@cliente.test")
         order = self._create_cart(
             customer, [(self.product_chair, 2), (self.product_tip, 1)]
         )
         order.action_confirm()
-        self._open_session(None)
+        session = self._open_session(None)
+        session["sale_last_order_id"] = order.id
+        root.session_store.save(session)
+        rows = self._summary_rows(self._get("/shop/confirmation").text)
+        self.assertRow(rows, "ITBIS", "360.00")
+        self.assertRow(rows, "Propina", "10.00")
+        self.assertNotIn("Taxes", [label for label, _value in rows])
+        # The portal page uses Community's tax totals, already one row per group.
         portal = self._get(
             f"/my/orders/{order.id}?access_token={order._portal_ensure_token()}"
         )
@@ -231,6 +239,10 @@ class TestPrices(WebsiteSaleDoCommon):
 
     def test_r12_other_websites_unchanged(self):
         """R12: websites that are not DO websites keep Community's "Taxes" row."""
+        ana = self._create_customer("Ana Prueba", "ana@cliente.test")
+        self._open_session(self._create_cart(ana, [(self.product_chair, 1)]))
+        rows = self._summary_rows(self._get("/shop/cart").text)
+        self.assertNotIn("Taxes", [label for label, _value in rows])
         self._use_website(self.website_us)
         customer = self._create_customer(
             "John Example",

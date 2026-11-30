@@ -105,9 +105,10 @@ class TestFiscalReceiptStep(WebsiteSaleDoCommon):
     def test_r15_r26_not_an_ecf_website(self):
         """R15, R26, acceptance test 8: without e-CF the route answers 404 and the
         checkout has no such step."""
-        self.company.l10n_do_ecf_enabled = False
         order = self._create_cart(self.ana, [(self.product_chair, 1)])
         self._open_session(order)
+        self.assertEqual(self._get(STEP_URL).status_code, 200)
+        self.company.l10n_do_ecf_enabled = False
         self.assertEqual(self._get(STEP_URL).status_code, 404)
         self.assertEqual(self._submit(receipt_kind="32").status_code, 404)
         self.assertEqual(self._main_button_href(), "/shop/payment")
