@@ -3,6 +3,8 @@ module: l10n_do_ecf_receiver
 status: ready
 spec_session: 9f963bec-4fb8-4b18-befd-5d9e7a4afa33
 date: 2026-11-24
+revised_by: e06fa8a4-03f0-4740-ad16-3564b340307f
+revised: 2026-11-30
 ---
 
 # Dominican electronic fiscal documents (e-CF): receiving from suppliers
@@ -22,13 +24,16 @@ commercial approval or rejection. Users are the company's accounts-payable clerk
 accountants; the accounting manager configures reception, the journal and the tax
 mapping.
 
-Requirements are numbered R1…R64. "(our design)" marks behaviour that no allowed source
-prescribes and that we chose. Spanish terms are DGII's names for protocol elements, kept
-because the implementation must read or write them literally. This spec builds on
-`specs/l10n_do_ecf.md` (the _issuer spec_); "issuer R45" means requirement R45 of that
-spec, and "issuer Appendix A" its field reference. Everything the issuer spec defines
-(certificate, signing, DGII authentication and tokens, environments, the directory
-cache, the inbound authentication service, the shipped XSDs) is reused, not redefined.
+Requirements are numbered R1…R66 (R65 and R66 were added in the revision of 2026-11-30
+and sit in section F, where they belong). "(maintainer decision)" marks a rule the
+maintainer set (issue #27, decisions of 2026-11-28/29). "(our design)" marks behaviour
+that no allowed source prescribes and that we chose. Spanish terms are DGII's names for
+protocol elements, kept because the implementation must read or write them literally.
+This spec builds on `specs/l10n_do_ecf.md` (the _issuer spec_); "issuer R45" means
+requirement R45 of that spec, and "issuer Appendix A" its field reference. Everything
+the issuer spec defines (certificate, signing, DGII authentication and tokens,
+environments, the directory cache, the inbound authentication service, the shipped XSDs)
+is reused, not redefined.
 
 ### Terms used in this spec
 
@@ -41,7 +46,7 @@ billing indicator, security code). In addition:
 | Supplier             | The issuer of a received e-CF (`Emisor/RNCEmisor`).                                                                                                                                                   |
 | Received e-CF record | The record this module keeps for every e-CF delivered to the reception service (R60).                                                                                                                 |
 | Receipt verdict      | The `Estado` the module put in its ARECF: 0 received, 1 not received (with a reason code).                                                                                                            |
-| DGII status          | What DGII's status query (`consultaestado`) says about a received e-CF: accepted, conditionally accepted, rejected, or not found.                                                                     |
+| DGII status          | Where DGII's status query (`consultaestado`) leaves a received e-CF: pending, accepted, conditionally accepted, rejected, unconfirmed, or not checkable (R30, R32).                                   |
 | Review reason        | A coded note that the bill built from a received e-CF needs a person, because some data could not be matched or does not add up (R60).                                                                |
 | Inbound services     | The four web services a company publishes for other taxpayers: seed and seed validation (authentication), reception (this module) and commercial approval (issuer R68).                               |
 | Base URL             | The public URL prefix under which the company's inbound services are published and registered with DGII (issuer R92). DGII allows any host and prefix; the part from `/fe/` onwards is fixed by DGII. |
@@ -50,19 +55,20 @@ billing indicator, security code). In addition:
 
 ### A. Activation and settings
 
-- **R1.** The module depends on `l10n_do_ecf`. Reception applies only to companies that
-  have e-CF issuing switched on (issuer R1) **and** the company setting "Receive e-CF
-  from suppliers" switched on (our design). DGII defines an electronic receiver as a
-  taxpayer that is also authorised to issue e-CF, so reception cannot be switched on
-  while issuing is off; the settings form says why. Switching reception on requires a
-  usable signing certificate (issuer R4) and a purchase journal (R2); missing items are
-  listed in one error message.
+- **R1.** The module depends on `l10n_do_ecf` and on `l10n_do_dgii_formats` (R65).
+  Reception applies only to companies that have e-CF issuing switched on (issuer R1)
+  **and** the company setting "Receive e-CF from suppliers" switched on (our design).
+  DGII defines an electronic receiver as a taxpayer that is also authorised to issue
+  e-CF, so reception cannot be switched on while issuing is off; the settings form says
+  why. Switching reception on requires a usable signing certificate (issuer R4) and a
+  purchase journal (R2); missing items are listed in one error message.
 - **R2.** Per company the settings hold (our design): the reception switch; the purchase
   journal in which bills from received e-CF are created (default: the company's first
   purchase journal by sequence); an optional "responsible for received e-CF" user who
-  gets the review activities of R50; and the tax mapping of R36. The settings page also
-  shows the full reception URL for the selected environment next to the URLs the issuer
-  module already lists (issuer R92), ready to register with DGII.
+  gets the review activities of R50; the default expense type for received e-CF (R65;
+  preset `02`); and the tax mapping of R36. The settings page also shows the full
+  reception URL for the selected environment next to the URLs the issuer module already
+  lists (issuer R92), ready to register with DGII.
 - **R3.** Only the accounting manager (Community `account.group_account_manager`) can
   change these settings, the tax mapping and the rate limits of R23.
 
@@ -87,10 +93,12 @@ billing indicator, security code). In addition:
   exact signed bytes (issuer R40), not re-serialised.
 - **R7.** When the receiving company has the inbound authentication service switched on
   (issuer R70), reception requires the header `Authorization: Bearer <token>` with a
-  token issued by that service and not expired. A missing, unknown or expired token is
-  answered HTTP 401 with the header `WWW-Authenticate: Bearer` (RFC 6750), no ARECF, and
-  nothing is stored. When the company has it switched off, the header is ignored (DGII
-  makes authentication optional).
+  token issued by that service and not expired, and the document must be signed by the
+  certificate that obtained the token (R20). A missing, unknown or expired token, or a
+  document signed by another certificate, is answered HTTP 401 with the header
+  `WWW-Authenticate: Bearer` (RFC 6750), no ARECF, and nothing is stored. When the
+  company has it switched off, the header is ignored (DGII makes authentication
+  optional).
 - **R8.** An incoming document is processed in this fixed order (our design for the
   order). The first failing step decides the answer:
 
@@ -101,7 +109,7 @@ billing indicator, security code). In addition:
   | 3    | Request shape (R5)                                                                                                                                                                               | HTTP 400                                                           |
   | 4    | The file is well-formed XML under the parser rules of R27, its root element is `ECF`, and `Encabezado/Emisor/RNCEmisor` (9 or 11 digits) and `Encabezado/IdDoc/eNCF` (13 characters) can be read | HTTP 400 (an ARECF cannot be built without these values)           |
   | 5    | A receiving company can be determined (R9)                                                                                                                                                       | HTTP 400                                                           |
-  | 6    | Authentication, if the company requires it (R7)                                                                                                                                                  | HTTP 401                                                           |
+  | 6    | Authentication, if the company requires it: token valid, and the document's signer is the token's certificate (R7, R20)                                                                          | HTTP 401                                                           |
   | 7    | Duplicate check (R14)                                                                                                                                                                            | earlier ARECF repeated, or ARECF `Estado` 1, code 3                |
   | 8    | `Comprador/RNCComprador` is present and equals the receiving company's RNC                                                                                                                       | ARECF `Estado` 1, code 4 (RNC of the buyer does not correspond)    |
   | 9    | Specification: type accepted (R10), XSD and format rules (R11)                                                                                                                                   | ARECF `Estado` 1, code 1 (specification error)                     |
@@ -111,6 +119,12 @@ billing indicator, security code). In addition:
 
   Steps 7–11 and the success case store the document (R16) before answering; steps 1–6
   store nothing except the request log line of R29.
+
+  Step 6 needs the document's signer, so when authentication is required the module runs
+  R12 checks 1 and 4 (with the retry of R13) at step 6 to find it. If no signer can be
+  found, the answer is HTTP 401 rather than an ARECF with code 2 (our design: a caller
+  that authenticated can only deliver documents it signed itself). When authentication
+  is not required, signature errors are found at step 10 as before.
 
 - **R9.** Receiving company (our design): among the companies of the database with
   reception switched on, the one whose RNC (digits of its tax ID) equals
@@ -145,26 +159,33 @@ billing indicator, security code). In addition:
      `http://www.w3.org/2001/04/xmlenc#sha256`;
   3. the digest of the document without its `Signature` element, canonicalised, equals
      `DigestValue`;
-  4. `SignatureValue` verifies over the canonical `SignedInfo` with the public key of
-     the single certificate in `KeyInfo/X509Data/X509Certificate`, which must be an RSA
-     key of at least 2048 bits;
+  4. `KeyInfo` holds one or more certificates (`X509Certificate` elements, in one or
+     several `X509Data` elements): the signer's certificate and, often, the certificates
+     of its chain (maintainer decision). At most 10 are read (our design; more gives
+     code 2), and every one must parse as an X.509 certificate. The **signer** is the
+     certificate whose public key verifies `SignatureValue` over the canonical
+     `SignedInfo`; it must be an RSA key of at least 2048 bits. Certificates are tried
+     in document order. When none verifies, the signature fails. When more than one
+     verifies (for example a renewed certificate on the same key), the signer is the
+     first of them, in document order, that also passes check 5 (our design);
   5. the signing time `FechaHoraFirma`, read in America/Santo_Domingo time, lies inside
-     the certificate's validity period.
+     the signer's validity period.
 
-  The module does not check the certificate chain or revocation (DGII publishes no list
-  of trusted roots on its public pages, see Q4), and it does not compare the
-  certificate's subject with `RNCEmisor`: DGII lets a delegated person sign for an RNC
-  (issuer R4), so the subject `serialNumber` is often a personal cédula. Authenticity of
-  the issuer is confirmed later by DGII's status (R30).
+  The other certificates in `KeyInfo` play no part in the verdict and are not stored
+  (our design). The module does not check the certificate chain or revocation (DGII
+  publishes no list of trusted roots on its public pages, see Q4), and it does not
+  compare the certificate's subject with `RNCEmisor`: DGII lets a delegated person sign
+  for an RNC (issuer R4), so the subject `serialNumber` is often a personal cédula.
+  Authenticity of the issuer is confirmed later by DGII's status (R30).
 
 - **R13.** Many issuers sign the compact XML and indent it before sending; strict
   XMLDSig then fails although no value changed (the `dgii-ecf` library reports this for
   about a quarter of the documents one receiver got). When steps 3 or 4 of R12 fail, the
-  module repeats them once on a copy from which only whitespace-only text nodes
-  **between elements** have been removed (text inside a value is never touched). If that
-  succeeds, the document is received and the record is flagged "signature verified after
-  removing indentation" (our design, see Q5). The stored XML is always the original
-  bytes.
+  module repeats them once (step 4 with every certificate of `KeyInfo` again) on a copy
+  from which only whitespace-only text nodes **between elements** have been removed
+  (text inside a value is never touched). If that succeeds, the document is received and
+  the record is flagged "signature verified after removing indentation" (our design, see
+  Q5). The stored XML is always the original bytes.
 - **R14.** Duplicates are detected per receiving company and environment on the pair
   (`RNCEmisor`, `eNCF`) (our design for the key):
   - if any record (whatever its verdict) has stored XML with the same sha256 as the new
@@ -221,6 +242,14 @@ billing indicator, security code). In addition:
   `yyyy-MM-ddTHH:mm:ssZ`) as JSON, or as XML root `RespuestaAutenticacion` when the
   request's `Accept` header asks for XML. The seed validation service must answer XML
   when asked, not only JSON (our completion of issuer R70).
+
+  A token is tied to the certificate that signed the seed it was exchanged for (issuer
+  R70a; kept by maintainer decision, 2026-11-29). The module keeps the SHA-256
+  fingerprint of that certificate's DER bytes with the token. Reception accepts the
+  token only for a document whose signer (R12 check 4) has the same fingerprint; any
+  other document is answered HTTP 401 (R7) and nothing is stored. A token works for any
+  number of documents signed by its certificate until it expires.
+
 - **R21.** Every seed handed out is single-use: once a signed seed has been exchanged
   for a token it cannot be exchanged again (our design; issuer R70 already limits a seed
   to 5 minutes).
@@ -257,7 +286,13 @@ billing indicator, security code). In addition:
   credit note is a few megabytes): reception 10 MiB; approval 256 KiB; seed validation
   64 KiB; seed 1 KiB. They are enforced on the route (Community's route option
   `max_content_length`) before the body is read, so a larger body is refused HTTP 413
-  without being stored or parsed.
+  without being stored or parsed. The limits hold whether or not the request declares
+  its length (maintainer decision): a `Content-Length` above the limit is refused before
+  anything is read; a request without `Content-Length` (for example
+  `Transfer-Encoding: chunked`) is read through a counter that stops at limit + 1 byte,
+  and reaching it gives the same HTTP 413, with nothing stored or parsed and at most
+  limit + 1 byte held in memory. The implementation must not rely on a framework default
+  here; a test proves it (acceptance test 11).
 - **R26.** Error answers never reveal internal information. Every non-200 answer has
   content type `application/json` and the body
   `{"mensaje": "<text>", "referencia": "<id>"}`, where `<text>` is one of the fixed
@@ -302,17 +337,35 @@ billing indicator, security code). In addition:
   `https://ecf.dgii.gov.do/{env}/consultaestado/api/consultas/estado?rncemisor=<RNCEmisor>&ncfelectronico=<eNCF>&rnccomprador=<RNCComprador>&codigoseguridad=<security code>`,
   with the company's DGII token (issuer R45–R48). The security code is the first six
   characters of the received document's `SignatureValue` (issuer R42), percent-encoded
-  as a query value. The answer's `codigo` maps to: 0 not found, 1 accepted, 2 rejected;
-  an `estado` text "Aceptado Condicional" (DGII returns it only for consumer invoices
-  under DOP 250,000) maps to conditionally accepted. Anything else is an error, retried
-  like a transport failure.
+  as a query value. The DGII status of a record with verdict "received" is one of
+  `pending` (the start), `accepted`, `accepted_conditional`, `rejected`, `unconfirmed`
+  (R32) and `not_checkable` (R32). The answer's `codigo` maps to: 1 accepted, 2
+  rejected; an `estado` text "Aceptado Condicional" (DGII returns it only for consumer
+  invoices under DOP 250,000) maps to `accepted_conditional`. `codigo` 0 (DGII does not
+  find the document) is not a final answer: the status stays `pending`, and the record
+  and the bill's banner show DGII's last answer (its `estado` and `mensaje` texts and
+  the time of the check) (maintainer decision; there is no separate "not found" status).
+  Checks continue under R32. Anything else is an error, retried like a transport
+  failure; it does not replace the last answer shown.
 - **R31.** When DGII answers accepted, the module compares the answer's `montoTotal`,
   `fechaEmision` and `codigoSeguridad` with the received XML; a difference adds review
   reason `dgii_data_mismatch` (R60) and DGII's values are shown next to the document's.
+  Such a difference may mean the delivered document is not the one DGII accepted, so
+  this reason is cleared only by a user of Community `account.group_account_manager`,
+  through a "Clear DGII mismatch" action that requires a written reason (1–500
+  characters, our design for the length). The reason, the user, the time and the
+  mismatched values (document and DGII) are posted in the bill's chatter and kept on the
+  review reason line. "Mark as reviewed" (R48) does not close it, saving the bill does
+  not re-evaluate it, and while it is open posting is refused (R49) (maintainer
+  decision).
 - **R32.** Checks follow a back-off per document (our design for the intervals; DGII
   requires progressive back-off and an explicit stop): after 1, 5, 15 and 60 minutes,
   then every 6 hours, stopping after 10 days without a final answer (DGII lets an e-CF
-  issued in contingency reach it up to 72 hours after the issuer reconnects). On
+  issued in contingency reach it up to 72 hours after the issuer reconnects). The first
+  check is due at exactly the record's stored `received_at` + 1 minute: the module
+  computes that next check time from the stored value, not from a second reading of the
+  clock, so the two never differ by the time the request took (maintainer decision). A
+  check runs at the first run of the scheduled action at or after its due time. On
   stopping, the record gets DGII status `unconfirmed` and review reason
   `dgii_unconfirmed`. A user can ask for one more check at any time with a button. In
   the certification environment DGII does not publish this service; there the DGII
@@ -341,6 +394,9 @@ billing indicator, security code). In addition:
   | `currency_id`, `invoice_currency_rate`  | R37                                                                                              |
   | `narration`                             | `TerminoPago` when present                                                                       |
   | `reversed_entry_id` / `debit_origin_id` | for 34 / 33, the bill of the referenced document (R44)                                           |
+  | fiscal number (606 spec R14)            | the `eNCF` (R65)                                                                                 |
+  | modified fiscal number (606 spec R14)   | for 34 / 33, `NCFModificado` (R65)                                                               |
+  | expense type (606 spec R22)             | proposed under R65                                                                               |
   | link to the received e-CF record        | always (R61)                                                                                     |
 
   The bill gets no e-CF type (`l10n_latam_document_type_id` stays empty) and never
@@ -395,13 +451,24 @@ billing indicator, security code). In addition:
     rounded to Community's "Discount" precision; a surcharge gives a negative discount
     (our design);
   - taxes: R36 and R39;
-  - product: R42; account: the product's expense account, otherwise the journal's
-    default account (Community behaviour).
-- **R39.** When `IndicadorMontoGravado` is 1, the document's prices include ITBIS. The
-  module then divides the unit price of each ITBIS-taxed line (indicators 1 and 2) by
-  (1 + rate) and keeps the tax-excluded purchase tax of R36 (our design; it avoids
-  needing tax-included copies of every purchase tax). Additional taxes are never
-  included in prices (issuer Appendix A.5), so they are not divided out.
+  - product: R42, or the goods product of R66; account: the matched product's expense
+    account, otherwise the journal's default account (Community behaviour; the goods
+    product of R66 never changes the account).
+- **R39.** When `IndicadorMontoGravado` is 1, the document's prices include ITBIS, and
+  so do the amounts of its global discounts and surcharges (R43) (maintainer decision;
+  DGII's format computes `MontoGravadoI1` as (Σ `MontoItem` − global discounts + global
+  surcharges of indicator 1) ÷ 1.18, FMT p.20, issuer Appendix A.5). The module then
+  divides the unit price of each ITBIS-taxed line (indicators 1 and 2), and the price of
+  each discount or surcharge line on those indicators, by (1 + rate), and keeps the
+  tax-excluded purchase tax of R36 (our design; it avoids needing tax-included copies of
+  every purchase tax). Discount and surcharge prices are rounded half-up to 2 decimals
+  after the division. Example: one item at 1,180.00 (indicator 1, goods) and a global
+  discount of 118.00 on indicator 1 give a line at 1,000.00 and a discount line at
+  −100.00, so the bill shows untaxed 900.00, ITBIS 162.00, total 1,062.00, which are the
+  document's `MontoGravadoI1`, `TotalITBIS1` and `MontoTotal`; treating the discount as
+  tax-excluded would give untaxed 882.00. Additional taxes are never included in prices
+  (issuer Appendix A.5), so they are not divided out. Indicators 3 (rate 0) and 4
+  (exempt) are not divided.
 - **R40.** Lines with billing indicator 0 (not billable) are not part of `MontoTotal`;
   the module adds them as note lines (Community `display_type` `line_note`) showing the
   label and `MontoItem`, and adds review reason `non_billable_lines` (our design).
@@ -420,17 +487,41 @@ billing indicator, security code). In addition:
 - **R42.** Product matching uses only exact codes (our design). For each line, the
   `CodigoItem` values of `TablaCodigosItem` are tried in document order against: the
   supplier's own product codes (Community supplier info `product_code` for the matched
-  supplier), then product barcodes, then internal references (`default_code`). The first
-  code that matches exactly one active purchasable product of the company sets the
-  product. No name matching. A line without a match has no product; this is normal for a
-  vendor bill and is not a review reason. When a product is set, the bill line keeps the
-  document's label, quantity, price and taxes (the product does not override them).
-- **R43.** Global discounts and surcharges (`DescuentosORecargos`): each entry becomes a
-  line with quantity 1, label `DescripcionDescuentooRecargo` (or "Descuento"/"Recargo"),
-  price −`MontoDescuentooRecargo` for `TipoAjuste` D and +`MontoDescuentooRecargo` for R
-  (foreign-currency amount when R37 applies), and the purchase tax mapped from
-  `IndicadorFacturacionDescuentooRecargo` with goods/services "any". An entry with
-  `IndicadorNorma1007` = 1 adds review reason `special_discount` (our design).
+  supplier), then product barcodes, then internal references (`default_code`). Only
+  products of the line's kind are candidates (R66): types Goods and Combo for
+  `IndicadorBienoServicio` 1, type Service for 2; a code that matches only products of
+  the other kind counts as no match. The first code that matches exactly one active
+  purchasable product of the company sets the product. No name matching. A line without
+  a match gets the goods product of R66 when it is a goods line and no product when it
+  is a services line; neither is a review reason. When a product is set, the bill line
+  keeps the document's label, quantity, price and taxes (the product does not override
+  them).
+- **R43.** Global discounts and surcharges (`DescuentosORecargos`). Each entry has an
+  amount A (`MontoDescuentooRecargo`, or `MontoDescuentooRecargoOtraMoneda` when R37
+  applies) and an indicator k (`IndicadorFacturacionDescuentooRecargo`). It is spread
+  across the document's `Item` lines of billing indicator k, goods and services alike,
+  in proportion to their `MontoItem` (maintainer decision):
+  1. the lines of indicator k are grouped by the purchase tax they got under R36 and by
+     goods/services (`IndicadorBienoServicio`). With the default mapping, indicator 1
+     gives at most two groups (goods with "18% ITBIS", services with "18% ITBIS Serv.").
+     Where one tax covers both goods and services lines (a row "any"), they form two
+     groups, so that the 606 split of R66 stays right (our design, see Q13);
+  2. each group gets A × (Σ `MontoItem` of the group) ÷ (Σ `MontoItem` of the indicator
+     k lines), rounded half-up to 2 decimals; the group with the largest share (the one
+     with the lowest first line number on a tie) gets A minus the other parts instead,
+     so that the parts add up to A exactly (our design);
+  3. each part becomes one bill line: quantity 1, label `DescripcionDescuentooRecargo`
+     (or "Descuento"/"Recargo"), price −part for `TipoAjuste` D and +part for R, divided
+     by (1 + rate) under R39, the group's tax, and the group's kind (R66);
+  4. when no `Item` line has indicator k, the entry becomes one services line with the
+     tax mapped from (k, "any") (R36; no row gives `tax_unmapped`); when the entry has
+     no indicator, it becomes one services line without tax and review reason
+     `tax_unmapped` naming the entry's `NumeroLinea` (our design);
+  5. an entry without an amount, or with amount 0.00, adds no line.
+
+  An entry with `IndicadorNorma1007` = 1 adds review reason `special_discount` (our
+  design).
+
 - **R44.** Credit and debit notes (34, 33) and references: the module looks for a bill
   of the same company created from a received e-CF with the same supplier RNC (or
   `RNCOtroContribuyente` when present) and `eNCF` = `NCFModificado`. If found, the note
@@ -438,13 +529,30 @@ billing indicator, security code). In addition:
   reason `reference_not_found`. `CodigoModificacion` and `RazonModificacion` are shown
   on the bill. A 34 with code 2 (text correction, all amounts 0) gets review reason
   `text_correction` so a person decides whether to keep it.
-- **R45.** After the lines are built, the module checks totals (our design): the bill's
-  untaxed amount must equal `MontoGravadoTotal` + `MontoExento` (in the document
-  currency's mirror fields under R37), and its total must equal `MontoTotal` (or
-  `MontoTotalOtraMoneda`), each within 0.01 × the number of `Item` lines (our design,
-  far inside DGII's own tolerance of one peso per line, issuer Appendix A.5). A larger
-  difference adds review reason `totals_mismatch` with both values. The module never
-  changes amounts to force a match.
+- **R45.** After the lines are built, the module checks the bill against the document's
+  own totals (maintainer decision for the list of figures). Each bill figure is computed
+  from the bill's product lines (`display_type` `product`) and taxes, grouped by the
+  billing indicator (issuer R77) of the tax each line carries:
+
+  | Document figure                                      | Bill figure                                                         |
+  | ---------------------------------------------------- | ------------------------------------------------------------------- |
+  | `MontoGravadoI1`, `MontoGravadoI2`, `MontoGravadoI3` | untaxed amount of the lines whose tax has billing indicator 1, 2, 3 |
+  | `TotalITBIS1`, `TotalITBIS2`, `TotalITBIS3`          | tax amount of the taxes with billing indicator 1, 2, 3              |
+  | `MontoExento`                                        | untaxed amount of the lines whose tax has billing indicator 4       |
+  | `MontoGravadoTotal` + `MontoExento`                  | untaxed amount of the bill                                          |
+  | `MontoTotal`                                         | total of the bill                                                   |
+
+  A figure absent from the document counts as 0.00. Under R37 the document's
+  `OtraMoneda` mirrors (`MontoGravado1OtraMoneda` … `MontoGravado3OtraMoneda`,
+  `TotalITBIS1OtraMoneda` … `TotalITBIS3OtraMoneda`, `MontoExentoOtraMoneda`,
+  `MontoGravadoTotalOtraMoneda`, `MontoTotalOtraMoneda`) are compared with the bill's
+  amounts in its currency; when R37 kept the bill in DOP, the DOP figures are used. Each
+  comparison allows 0.01 × the number of `Item` lines (our design, far inside DGII's own
+  tolerance of one peso per line, issuer Appendix A.5). Any larger difference adds
+  review reason `totals_mismatch`, whose message lists every figure that differs with
+  the bill's and the document's values. The module never changes amounts to force a
+  match.
+
 - **R46.** An e-CF with `InformacionReferencia/CodigoModificacion` 4 replaces a paper
   NCF issued during the supplier's contingency. DGII says such replacements go only to
   DGII and the receiver keeps the paper document for its costs. If one is delivered
@@ -456,6 +564,46 @@ billing indicator, security code). In addition:
   like in production but are marked "test environment" with a banner and can never be
   posted (our design, mirroring issuer R86: a test document must never become a fiscal
   one).
+- **R65.** _606 data (maintainer decision, issue #27)._ Bills built from received e-CF
+  are vendor documents of DGII's 606 purchase report, which spec `l10n_do_dgii_formats`
+  (the _606 spec_) builds. This module depends on that module and fills, on every bill
+  it creates under R33, what the 606 reads:
+  1. the **fiscal number** (606 spec R14) = the `eNCF`, so that it is the bill's
+     reported NCF (606 spec R21) and the bill is a 606 document once posted (606 spec
+     R4). For types 33 and 34, the **modified fiscal number** (606 spec R14, R18) =
+     `NCFModificado`, also when R44 finds no referenced bill. Both are written in the
+     606 spec's normalised form (R15 there; a valid e-NCF already is). On a bill linked
+     to a received e-CF the fiscal number is read-only (our design: it is the number of
+     the signed document); the modified fiscal number stays editable while the bill is a
+     draft, as the 606 spec allows;
+  2. a **proposed expense type** (606 spec R22): the value the 606 spec computes (R23
+     there: products, product categories, accounts, then the partner's default) and,
+     when that gives nothing, the company's "default expense type for received e-CF"
+     (R2; preset `02`, work, supplies and services, the broadest code of the 606 spec's
+     Appendix B.4) (our design). The fallback is part of the computation, so it holds
+     while the bill is a draft and its lines change. The user may change the value as
+     the 606 spec R24 allows;
+  3. **goods or services per line** from `IndicadorBienoServicio` (R66).
+
+  `ref` keeps the `eNCF` as well (R34).
+
+- **R66.** _Goods and services, in the form the 606 reads._ The 606 spec (R27) counts a
+  product line as goods when its product is of type Goods or Combo, and as services when
+  its product is of type Service or it has no product. The module therefore makes each
+  line's product agree with the line's `IndicadorBienoServicio` (our design):
+  - product matching (R42) only accepts products of the line's kind;
+  - a goods line (1) without a matched product gets the module's **goods product**
+    ("Goods received by e-CF", our wording): type Goods, purchasable, no taxes, no
+    company (shared by all companies), shipped as data and kept active. It changes
+    nothing else on the line: label, quantity, price and taxes stay as R38 sets them,
+    and the account stays the journal's default account;
+  - a services line (2) without a matched product has no product;
+  - discount and surcharge lines (R43) take the kind of their group the same way;
+  - note lines (R40) are not product lines and carry no product.
+
+  The module sets products only when it builds the bill. If a user later changes a
+  line's product, the 606 reads the new one. The goods product has no expense type; a
+  manager may give it one, which then takes part in the 606 spec R23 computation.
 
 ### G. Review, posting and the original XML
 
@@ -463,17 +611,19 @@ billing indicator, security code). In addition:
   it has at least one open review reason (R60). The bill form shows a banner listing the
   reasons in words, the DGII status and the receipt verdict. A user with Community
   `account.group_account_invoice` can resolve the bill (edit partner, taxes, lines) and
-  press "Mark as reviewed", which closes all open reasons and records user and time in
-  the chatter. Reasons that the module itself can re-check (`supplier_not_found`,
-  `supplier_ambiguous`, `tax_unmapped`, `currency_unknown`, `totals_mismatch`) are
-  re-evaluated when the bill is saved and closed automatically when no longer true.
+  press "Mark as reviewed", which closes all open reasons except `dgii_data_mismatch`
+  (closed only under R31) and records user and time in the chatter. Reasons that the
+  module itself can re-check (`supplier_not_found`, `supplier_ambiguous`,
+  `tax_unmapped`, `currency_unknown`, `totals_mismatch`) are re-evaluated when the bill
+  is saved and closed automatically when no longer true.
 - **R49.** Posting a bill linked to a received e-CF is refused, with a message naming
-  the cause, while: it needs review; the DGII status is not accepted or conditionally
-  accepted (including `pending`, `not_found`, `rejected`, `unconfirmed`); it is from a
-  test environment (R47); or the commercial approval state is `rejected` (R56) (our
-  design: a bill is booked only when DGII confirms the document gives fiscal effect).
-  When DGII answers rejected, review reason `dgii_rejected` is added and an activity
-  goes to the responsible user (R50).
+  the cause, while: it needs review (in particular while a `dgii_data_mismatch` reason
+  is open, R31); the DGII status is not `accepted` or `accepted_conditional` (that is,
+  `pending`, which includes documents DGII does not find yet, `rejected`, `unconfirmed`,
+  `not_checkable`); it is from a test environment (R47); or the commercial approval
+  state is `rejected` (R56) (our design: a bill is booked only when DGII confirms the
+  document gives fiscal effect). When DGII answers rejected, review reason
+  `dgii_rejected` is added and an activity goes to the responsible user (R50).
 - **R50.** When a bill is created with at least one review reason, when DGII rejects the
   document, or when R32 stops without an answer, an activity "Review received e-CF" is
   scheduled on the bill for the responsible user of R2; with no responsible user set, no
@@ -551,17 +701,19 @@ billing indicator, security code). In addition:
   `tax_unmapped`, `additional_tax_unsupported`, `withholding_declared`,
   `non_billable_lines`, `currency_unknown`, `reference_not_found`, `text_correction`,
   `special_discount`, `totals_mismatch`, `dgii_rejected`, `dgii_data_mismatch`,
-  `dgii_unconfirmed`.
+  `dgii_unconfirmed`. A closed `dgii_data_mismatch` line also keeps the reason written
+  by the manager who cleared it (R31).
 - **R61.** Each received e-CF record keeps: company, environment, supplier RNC and name,
   receiving RNC as written in the document, type, e-NCF, issue date, `MontoTotal` (text
   as written and as a number), currency, security code, `FechaHoraFirma`, the original
   XML attachment and its sha256, file name, received at, client IP, receipt verdict
   (`received` / `not_received` / `unanswered`) and reason code, the internal reason text
   for a refusal, ARECF attachment, "signature verified after removing indentation" flag,
-  signer certificate subject, serial number and validity, DGII status, last and next
-  check time, check count, DGII answer body, declared withholding amounts, bill, bill
-  state (`none`, `created`, `failed`, `not_applicable`), review reasons, and the
-  approval fields of R56 with the ACECF attachment.
+  signer certificate subject, serial number, validity and SHA-256 fingerprint (R12,
+  R20), DGII status, last and next check time, check count, DGII's last answer body and
+  its time (R30), declared withholding amounts, bill, bill state (`none`, `created`,
+  `failed`, `not_applicable`), review reasons, and the approval fields of R56 with the
+  ACECF attachment.
 
 ### J. Tests and fixtures
 
@@ -596,28 +748,35 @@ All names below are ours. New fields on existing models are prefixed `l10n_do_ec
   following the pattern of Community `auth_totp`'s rate-limit log. (R23, R29)
 - _Used seeds_: the issuer module's issued-seed table (issuer Data) gains a "used at"
   value (R21); if the issuer module already marks seeds used, nothing is added.
+- _Inbound tokens_: each token keeps the SHA-256 fingerprint of the certificate that
+  obtained it (R20; issuer R70a). If the issuer module already keeps it, nothing is
+  added.
 
 **Extended Community models**
 
-- `res.company`: reception enabled, bill journal, responsible user. (R1, R2)
+- `res.company`: reception enabled, bill journal, responsible user, default expense type
+  for received e-CF. (R1, R2, R65)
 - `account.move`: link to the received e-CF record; related fields for the receipt
-  verdict, DGII status, approval decision and states; "needs review" (computed from open
-  reasons, stored, searchable); "test environment" flag. (R34, R47–R49)
+  verdict, DGII status, DGII's last answer, approval decision and states; "needs review"
+  (computed from open reasons, stored, searchable); "test environment" flag. The fiscal
+  number, modified fiscal number and expense type are the 606 module's fields (606 spec
+  R14, R22), filled under R65. (R34, R47–R49, R65)
 - `account.tax`: no new field; the issuer module's billing indicator and additional-tax
   code are reused, and this module presets them on the `l10n_do` purchase templates
   listed in R36 and R41.
 
 **Dependencies (Odoo Community 19.0, LGPL-3):** `l10n_do_ecf` (which brings `l10n_do`,
-`l10n_latam_invoice_document`, `base_vat`, `certificate`), `account`, `mail`. No new
-Python library: `lxml` (parsing, C14N, XSD), `cryptography` (signature verification,
-X.509), `requests` (outbound calls) are Odoo requirements already. Community's
-`certificate.key` offers `_verify_with_key`, which the implementation may use for step 4
-of R12.
+`l10n_latam_invoice_document`, `base_vat`, `certificate`, `account_debit_note`),
+`l10n_do_dgii_formats` (this repository, LGPL-3; R65), `account`, `mail`. No new Python
+library: `lxml` (parsing, C14N, XSD), `cryptography` (signature verification, X.509),
+`requests` (outbound calls) are Odoo requirements already. Community's `certificate.key`
+offers `_verify_with_key`, which the implementation may use for step 4 of R12.
 
 **Shipped data:** the purchase-tax presets of R36 and R41 (applied through the chart
-template's tax XML ids, only where the tax exists); the default rate limits of R23 as
-system parameters; scheduled actions for processing (R18), DGII checks (R32) and log
-purge (R29). The XSDs come from `l10n_do_ecf` (nothing new to ship).
+template's tax XML ids, only where the tax exists); the goods product of R66; the
+default rate limits of R23 as system parameters; scheduled actions for processing (R18),
+DGII checks (R32) and log purge (R29). The XSDs come from `l10n_do_ecf` (nothing new to
+ship).
 
 ## Acceptance tests
 
@@ -678,7 +837,14 @@ Requests are made with Community's HTTP test client against the real routes.
    `FechaHoraFirma` → code 2; (e) F31 signed compactly then re-indented with CRLF line
    breaks → `Estado` 0 and the record's "verified after removing indentation" flag is
    set; the stored attachment is the indented original; (f) like (e) but a space added
-   inside `NombreItem` → code 2.
+   inside `NombreItem` → code 2. KeyInfo with several certificates (R12 check 4; the
+   test script makes a test root and intermediate CA and a supplier certificate issued
+   by them): (g) `KeyInfo` holds the supplier certificate, then the intermediate, then
+   the root → `Estado` 0, and the record's signer subject and fingerprint are the
+   supplier certificate's; (h) the same three in the order root, intermediate, supplier
+   → `Estado` 0, same signer; (i) only the intermediate and the root (the signer's
+   certificate left out) → code 2; (j) the supplier certificate and ten more → code 2;
+   (k) the supplier certificate plus a `X509Certificate` holding `not base64` → code 2.
 7. **(R14) Duplicates.** Post F31 twice → both HTTP 200 with byte-identical bodies; one
    record; two log lines. Post F31 with item 2 changed to 1001.00 (same e-NCF,
    re-signed) → ARECF `Estado` 1, code 3; a second record with verdict `not_received`;
@@ -691,7 +857,10 @@ Requests are made with Community's HTTP test client against the real routes.
    `/fe/autenticacion/api/validacioncertificado` with `Accept: application/xml` → XML
    `RespuestaAutenticacion` with `token`, `expira`, `expedido`; post the same signed
    seed again → refused. POST F31 with `Authorization: Bearer <token>` → HTTP 200,
-   `Estado` 0. Move time 61 minutes ahead and post again with the same token → 401.
+   `Estado` 0. With the same token, POST a document (different e-NCF) signed with the
+   second test certificate → HTTP 401 with `WWW-Authenticate: Bearer`, no record; POST
+   F31 with its `SignatureValue` damaged → HTTP 401, no record (R8 step 6, Q15). Move
+   time 61 minutes ahead and post F31 again with the same token → 401.
 9. **(R17) Company cannot sign.** Company certificate expired → POST F31 → HTTP 503,
    generic body; record with verdict `unanswered`; an activity for the accounting
    managers. Replace the certificate and post the same F31 again → HTTP 200 with an
@@ -702,8 +871,11 @@ Requests are made with Community's HTTP test client against the real routes.
     within 10 minutes from one IP → from the 21st on, also a valid F31 and a seed GET
     from that IP get 429 for 15 minutes.
 11. **(R25) Size.** A 10 MiB + 1 byte body to reception → HTTP 413 with the 413 body, no
-    record, and the controller never parses it (a mock on the parser is not called). A
-    70 KiB body to seed validation → 413.
+    record, and the controller never parses it (a mock on the parser is not called). The
+    same body sent with `Transfer-Encoding: chunked` and no `Content-Length` (64 KiB
+    chunks) → HTTP 413, no record, parser not called. F31 sent chunked without
+    `Content-Length` → HTTP 200, `Estado` 0. A 70 KiB body to seed validation → 413,
+    with and without `Content-Length`.
 12. **(R26, R27) No leaks, no entities.** A file with
     `<!DOCTYPE ECF [<!ENTITY x SYSTEM "file:///etc/passwd">]>` → HTTP 400, body without
     any file content; a "billion laughs" document → 400 within 2 seconds. Force an
@@ -715,7 +887,11 @@ Requests are made with Community's HTTP test client against the real routes.
     "18% ITBIS" (`tax_18_purch`); line 2 "Mantenimiento", quantity 1, price 1000.00, tax
     "ITBIS Exempt"; untaxed 3500.00, tax 450.00, total 3950.00; not "needs review"; main
     attachment `131000029E310000000101.xml` with the posted bytes' sha256; no e-CF type
-    on the bill. Running the action again creates nothing new.
+    on the bill. Line 1 (goods) carries the goods product of R66 and the journal's
+    default account; line 2 (services) has no product. The bill's fiscal number is
+    E310000000101 and read-only; its expense type is `02` (the test data gives no
+    product, category, account or partner a default expense type). Running the action
+    again creates nothing new.
 14. **(R35) Supplier matching.** (a) Supplier partner's `vat` written `131-00002-9` →
     matched. (b) No partner with that RNC but a partner named "Suministros Ficticios
     SRL" → bill without partner, reason `supplier_not_found`; "Create supplier from
@@ -735,10 +911,22 @@ Requests are made with Community's HTTP test client against the real routes.
     USD, `invoice_currency_rate` 1/60.5, DOP total 7139.00. With `TipoMoneda` `CHY` and
     CNY active → bill in CNY. With `HTG` inactive → DOP bill with DOP amounts and reason
     `currency_unknown`.
-17. **(R38, R43) Discounts and surcharges.** Item 10 × 100.00 with `DescuentoMonto`
-    100.00, `MontoItem` 900.00 → discount 10 %, subtotal 900.00. Global
-    `DescuentoORecargo` D 50.00 on indicator 1 → extra line −50.00 with "18% ITBIS". The
-    totals in the fixture are consistent; the bill has no `totals_mismatch`.
+17. **(R38, R39, R43) Discounts and surcharges.** Every fixture here has consistent
+    totals, and no bill gets `totals_mismatch`. (a) Item 1 "Resma de papel" 10 × 100.00,
+    indicator 1, goods, `DescuentoMonto` 100.00, `MontoItem` 900.00 → discount 10 %,
+    subtotal 900.00. (b) The same item plus item 2 "Instalación" 1 × 300.00, indicator
+    1, services, and a global `DescuentoORecargo` D 50.00 on indicator 1; document
+    `MontoGravadoI1` 1150.00, `TotalITBIS1` 207.00, `MontoTotal` 1357.00 → two discount
+    lines: −37.50 with "18% ITBIS" and the goods product, −12.50 with "18% ITBIS Serv."
+    and no product; bill untaxed 1150.00, ITBIS 207.00, total 1357.00. (c) Goods item
+    100.00 and services item 200.00, both indicator 1, global D 10.00 → −3.33 (goods)
+    and −6.67 (services, the largest share, takes the remainder). (d) One exempt
+    services item 1000.00 and a global R 30.00 on indicator 4 → one line +30.00 with
+    "ITBIS Exempt", no product; `MontoExento` 1030.00 matches. (e) Tax-included:
+    `IndicadorMontoGravado` 1, one goods item 1 × 1180.00, indicator 1, `MontoItem`
+    1180.00, global D 118.00 on indicator 1; document `MontoGravadoI1` 900.00,
+    `TotalITBIS1` 162.00, `MontoTotal` 1062.00 → line price 1000.00 and discount line
+    −100.00, both "18% ITBIS"; bill untaxed 900.00, ITBIS 162.00, total 1062.00.
 18. **(R40, R41) Special lines.** (a) An item with indicator 0, `MontoItem` 200.00 → a
     note line mentioning 200.00 and reason `non_billable_lines`. (b) An item with
     `TipoImpuesto` 001 (10 %) → line taxes "18% ITBIS" and "10% Propina". (c) An item
@@ -748,29 +936,43 @@ Requests are made with Community's HTTP test client against the real routes.
 19. **(R42) Products.** Product "Papel A4" with supplier info for the supplier, product
     code `PAP-01`; F31 item 1 with `CodigoItem` `PAP-01` → product set, label stays
     "Resma de papel", price stays 250.00. An item whose `NombreItem` equals a product's
-    name but has no code → no product, no review reason.
+    name but has no code → not that product (a goods item gets the goods product of
+    R66), no review reason. A service product "Asesoría" with internal reference
+    `ASE-01` and a goods item with `CodigoItem` `ASE-01` → not matched; the line gets
+    the goods product.
 20. **(R44) Notes.** After test 13, a type-34 e-CF `E340000000005` with `NCFModificado`
     E310000000101, `CodigoModificacion` 3 → draft `in_refund` with `reversed_entry_id` =
     the bill of test 13. A 34 referencing `E310000000999` → reason
     `reference_not_found`. A 33 referencing E310000000101 → `in_invoice` with
     `debit_origin_id` set.
-21. **(R45) Totals mismatch.** F31 where `MontoTotal` says 3960.00 (re-signed, XSD
+21. **(R45) Totals mismatch.** (a) F31 where `MontoTotal` says 3960.00 (re-signed, XSD
     valid) → bill total 3950.00, reason `totals_mismatch` showing 3950.00 and 3960.00;
-    amounts not changed.
+    amounts not changed. (b) Per rate: the manager maps indicator 4/any to a purchase
+    tax "ITBIS 0 %" (rate 0, billing indicator 3); F31 → untaxed 3500.00 and total
+    3950.00 match, but `totals_mismatch` lists `MontoGravadoI3` (bill 1000.00, document
+    0.00) and `MontoExento` (bill 0.00, document 1000.00). (c) F31 with `TotalITBIS1`
+    460.00, `TotalITBIS` 460.00 and `MontoTotal` 3960.00 → `totals_mismatch` lists
+    `TotalITBIS1` (bill 450.00, document 460.00) and `MontoTotal`. (d) Test 16's USD
+    document with `TotalITBIS1OtraMoneda` 19.00 and `MontoTotalOtraMoneda` 119.00 →
+    `totals_mismatch` lists `TotalITBIS1` (bill 18.00, document 19.00) and `MontoTotal`.
 22. **(R46, R47) No-bill and test cases.** F31 with `InformacionReferencia`
     `NCFModificado` `B0100000123`, `CodigoModificacion` 4 → ARECF `Estado` 0, bill state
     `not_applicable`, no new bill; if a bill of the supplier has `ref` B0100000123, it
     gets the XML attached. In pre-certification, F31 → bill with the "test environment"
     banner; posting it is refused.
-23. **(R30–R32, R49) DGII status.** Fake DGII answers `codigo` 0 three times, then 1 →
-    the record's status moves `pending` → `accepted` at the 4th check (1, 5, 15, 60
-    minutes); posting the reviewed bill before that is refused naming the DGII status,
-    after it succeeds. With answer 2 → status `rejected`, reason `dgii_rejected`,
-    activity for "Ana Ficticia", posting refused. With no final answer for 10 days →
-    status `unconfirmed`, reason `dgii_unconfirmed`. An accepted answer with
-    `montoTotal` 3960 → reason `dgii_data_mismatch`. In certification → no call, status
-    `not_checkable`. The query string carries `codigoseguridad` with `+` and `/`
-    percent-encoded.
+23. **(R30–R32, R49) DGII status.** After receiving F31, the record's next check time
+    equals its stored `received_at` + 60 seconds exactly. Fake DGII answers `codigo` 0
+    with `estado` "No encontrado" (a fictional text) three times, then 1 → after each of
+    the first three checks the status is still `pending` and the record and the bill's
+    banner show the last answer's `estado` and the time of that check; the status
+    becomes `accepted` at the 4th check (1, 5, 15, 60 minutes); at no point does the
+    record have a status other than `pending` or `accepted`. Posting the reviewed bill
+    before the 4th check is refused naming the DGII status; after it, posting succeeds.
+    A transport error after a `codigo` 0 answer leaves that answer shown. With answer 2
+    → status `rejected`, reason `dgii_rejected`, activity for "Ana Ficticia", posting
+    refused. With no final answer for 10 days → status `unconfirmed`, reason
+    `dgii_unconfirmed`. In certification → no call, status `not_checkable`. The query
+    string carries `codigoseguridad` with `+` and `/` percent-encoded.
 24. **(R48) Review flow.** Bill with reason `withholding_declared` → posting refused; an
     invoicing user presses "Mark as reviewed" → reason closed with user and time,
     chatter line, posting (with DGII accepted) succeeds.
@@ -801,6 +1003,32 @@ Requests are made with Community's HTTP test client against the real routes.
     tax mapping.
 29. **(R29) Log.** After tests 1, 3a and 8 (401): three log lines with status 200, 400,
     401; none contains the bearer token or the request body.
+30. **(R65, R66) 606 row.** Receive F31, run the scheduled action, let the fake DGII
+    answer accepted, and post the bill without changing it (accounting date 2026-11-10).
+    Create the 606 for 202611 of "Receptora Ficticia SRL" and Generate → the file
+    `DGII_F_606_131000012_202611.TXT` starts with `606|131000012|202611|1` and holds the
+    row
+    `131000029|1|02|E310000000101||20261110||1000.00|2500.00|3500.00|450.00||||450.00||||||||04`
+    (services 1000.00 from item 2, goods 2500.00 from item 1, expense type `02`
+    proposed), with no error finding on it. (b) With the supplier partner's default
+    expense type set to `09` before the bill is built → the bill proposes `09` and the
+    row carries `09`. (c) After (a), the type-34 note of test 20 (`E340000000005`,
+    `FechaEmision` 10-11-2026, 1 × 100.00 of item 1, indicator 1, goods, total 118.00),
+    posted → its modified fiscal number is E310000000101 and the 606 has the row
+    `131000029|1|02|E340000000005|E310000000101|20261110|||100.00|100.00|18.00||||18.00||||||||06`
+    once the note is reconciled with the bill (606 spec R42: credit note → `06`). (d) A
+    34 whose referenced bill does not exist (test 20, `E310000000999`) still gets
+    modified fiscal number E310000000999.
+31. **(R31, R48, R49) Clearing a DGII data mismatch.** Fake DGII answers accepted with
+    `montoTotal` 3960.00 for F31 → reason `dgii_data_mismatch` showing 3950.00 and
+    3960.00. An invoicing user presses "Mark as reviewed" → every other reason closes,
+    this one stays open, and posting is still refused naming it. The invoicing user does
+    not see "Clear DGII mismatch", and calling the action through the ORM as that user
+    raises an access error. An accounting manager calls it with an empty reason →
+    refused; with 501 characters → refused; with "Supplier confirmed the amount by
+    phone" → the reason is closed with the manager and the time, and the bill's chatter
+    has one message with that text, the manager's name, 3950.00 and 3960.00. Saving the
+    bill afterwards does not reopen it. Posting then succeeds.
 
 Each of these is a `TransactionCase` or `HttpCase` calling the routes. One browser tour
 covers the user journey of tests 13, 24 and 25: open "Received e-CF" → open the bill →
@@ -855,8 +1083,9 @@ issuer R64).
   non-electronic suppliers (paper or PDF invoices are entered as ordinary bills).
 - Automatic commercial approval rules; approval deadlines (no allowed source gives one,
   Q9).
-- Choosing withholding taxes from the declared amounts (R41) and the 606 purchase report
-  (separate issue).
+- Choosing withholding taxes from the declared amounts (R41).
+- The 606 report itself, which the `l10n_do_dgii_formats` module builds; this module
+  only fills the data it reads (R65, R66).
 - Selective consumption tax (ISC) on alcohol and tobacco, codes 006–039 (issuer Q7).
 - Checking the signer certificate chain or revocation (Q4).
 - Linking received bills to purchase orders beyond what Community does by itself.
@@ -874,8 +1103,10 @@ Each states the default this spec takes until the maintainer decides.
 - **Q2. Bearer tokens per company.** Issuer R70 issues tokens without saying for which
   company. With several receiving companies in one database, a token obtained for one is
   accepted for all (R7). Default: accepted database-wide, since the token only proves
-  the caller holds a certificate. Should tokens be tied to the company whose RNC the
-  caller targets?
+  the caller holds a certificate. Tokens are tied to the certificate that obtained them
+  (R20, maintainer decision 2026-11-29), which limits what a token can deliver to
+  documents its holder signed. Still open: should tokens also be tied to the company
+  whose RNC the caller targets?
 - **Q3. Which types to accept.** DGII does not restrict reception by type; the
   `dgii-ecf` library accepts only 31, 33, 34 and 44 and refuses 32, 41, 43, 45, 46
   and 47. Default: accept 31, 32, 33, 34, 44, 45, 46 (R10), refuse 41, 43, 47.
@@ -894,7 +1125,8 @@ Each states the default this spec takes until the maintainer decides.
 - **Q7. Document types on received bills.** Community's LATAM document framework could
   carry the supplier's e-NCF as a document number on vendor bills, which would help the
   606 report, but issuer R6 keeps e-CF types on vendor bills for self-issued types only.
-  Default: no document type; the e-NCF goes in `ref` and on the record (R34).
+  Default: no document type; the e-NCF goes in `ref`, on the record, and in the 606
+  module's fiscal number field (R65), which is what the 606 reads.
 - **Q8. Changing a commercial decision.** DGII's documents do not say whether a receiver
   may send a second ACECF for the same e-CF. Default: the decision is final once sent
   (R56).
@@ -908,3 +1140,17 @@ Each states the default this spec takes until the maintainer decides.
   files, so the implementation PR should add it.
 - **Q12. Licence of `dgii-ecf`.** Same as issuer Q12: MIT is declared only in
   `package.json`. Only facts were taken, no code.
+- **Q13. One discount line per tax, or per tax and kind?** The maintainer's rule for R43
+  says one line per tax. Where a mapping row "any" gives goods and services lines the
+  same tax (indicators 2 and 4 by default), one line could not be both goods and
+  services for the 606 (R66). Default: one line per tax and kind, which is one line per
+  tax whenever a tax covers only one kind (indicator 1 with the default mapping).
+- **Q14. Goods versus services in the 606 without a product.** The 606 spec (R27) reads
+  goods or services only from the line's product, so R66 puts a shared goods product on
+  goods lines that match no product. Alternative: a goods/services value on the bill
+  line itself, which the 606 would read first; that needs a change to the 606 spec and
+  module. Default: the goods product (no change to the 606 module).
+- **Q15. Unverifiable signature with authentication on.** When reception requires a
+  token, the signer must be known at step 6 (R8, R20), so a document whose signature
+  verifies with no certificate gets HTTP 401 instead of an ARECF with code 2. Default:
+  401, since such a document cannot be tied to the token's holder.
