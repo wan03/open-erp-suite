@@ -12,6 +12,7 @@
     "development_status": "Alpha",
     "depends": [
         "website_sale",
+        "website_seo_structured_data",
     ],
     "data": [
         "views/res_config_settings_views.xml",

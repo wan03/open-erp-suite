@@ -21,10 +21,12 @@ class TestStructuredData(WebsiteSaleSeoCase):
         cls.website.show_line_subtotals_tax_selection = "tax_included"
 
     def test_r50_no_organization_block(self):
-        """R50, test 32: no page carries website_sale's minimal Organization block."""
-        for url in ("/shop", "/", self.p1.website_url):
+        """R50, test 32: website_sale's minimal Organization block is gone; the home
+        page has exactly one, from website_seo_structured_data (R41)."""
+        for url in ("/shop", self.p1.website_url):
             tree = self.get_tree(url)
             self.assertFalse(self.blocks_of_type(tree, "Organization"), url)
+        self.assertEqual(len(self.blocks_of_type(self.get_tree("/"), "Organization")), 1)
 
     def test_r51_offer_properties(self):
         """R51, test 33: the Offer gains url, itemCondition and availability."""
