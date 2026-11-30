@@ -335,3 +335,13 @@ class TestCallFlow(VoipCallLogCommon):
         call.with_user(self.sam).miss_call()
         call.with_user(self.sam).set_linked_record("res.partner", self.ana.id)
         self.assertEqual(len(self._notes(self.ana)), 1)
+
+    def test_format_call_without_partner(self):
+        """A call without partner sends False as partner, not voip_oca's empty
+        recordset (which reaches the browser as the text "res.partner()")."""
+        call, data = self._call(
+            self.sam, {"phone_number": "+1 849-555-0104", "type_call": "incoming"}
+        )
+        self.assertFalse(call.partner_id)
+        self.assertIs(data["partner"], False)
+        self.assertIs(call.with_user(self.sam).miss_call()["partner"], False)

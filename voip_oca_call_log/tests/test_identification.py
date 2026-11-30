@@ -32,7 +32,12 @@ class TestIdentification(VoipCallLogCommon):
         # Same last 8 digits as Ana, another area code: the exact match on
         # Ana's number must not bring this partner.
         self.env["res.partner"].with_company(self.c1).create(
-            {"name": "Otra Ana", "phone": "829-555-0100", "company_id": self.c1.id}
+            {
+                "name": "Otra Ana",
+                "phone": "829-555-0100",
+                "company_id": self.c1.id,
+                "country_id": self.country_do.id,
+            }
         )
         call, data = self._incoming(self.sam, "8095550100")
         self.assertEqual(

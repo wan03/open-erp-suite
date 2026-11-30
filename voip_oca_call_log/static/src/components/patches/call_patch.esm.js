@@ -10,6 +10,10 @@ import {CallerInfo} from "../caller_info/caller_info.esm";
 import {patch} from "@web/core/utils/patch";
 
 Object.assign(Call.components, {CallerInfo});
+if (!Call.props) {
+    // The call page takes no props; saying so avoids Owl's dev-mode warning.
+    Call.props = {};
+}
 
 patch(Call.prototype, {
     get model() {

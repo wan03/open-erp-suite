@@ -23,6 +23,7 @@ class VoipCrmCommon(VoipCallLogCommon):
             "team_id": cls.team.id,
             "stage_id": cls.stage_new.id,
             "company_id": cls.c1.id,
+            "country_id": cls.country_do.id,
         }
         cls.l1 = Lead.create(
             dict(

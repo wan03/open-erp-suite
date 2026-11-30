@@ -490,6 +490,10 @@ class VoipCall(models.Model):
 
     def format_call(self):
         data = super().format_call()
+        # voip_oca sends an empty recordset (serialised as the text
+        # "res.partner()") when the call has no partner; the widget then stores
+        # a partner without id. Send False instead.
+        data["partner"] = self.partner_id.format_partner() if self.partner_id else False
         record = self._call_linked_record_sudo()
         data.update(
             {

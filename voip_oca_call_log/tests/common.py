@@ -49,8 +49,12 @@ class VoipCallLogCommon(TransactionCase):
         cls.mia = cls._make_user(
             "mia", "Mia Manager", cls.manager_groups, False, companies=cls.c1 | cls.c2
         )
+        # The contacts of C1 are Dominican: their sanitized numbers must not
+        # depend on the company that happens to flush them.
         env_c1 = cls.env(context=dict(cls.env.context, allowed_company_ids=[cls.c1.id]))
-        Partner = env_c1["res.partner"]
+        Partner = env_c1["res.partner"].with_context(
+            default_country_id=cls.country_do.id
+        )
         cls.ana = Partner.create(
             {"name": "Ana Pérez", "phone": "809-555-0100", "company_id": cls.c1.id}
         )
