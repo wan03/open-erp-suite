@@ -1,5 +1,6 @@
 from datetime import timedelta
 
+from odoo import Command
 from odoo.exceptions import UserError
 from odoo.tests import tagged
 
@@ -136,6 +137,69 @@ class TestDgiiStatus(ReceiverCommon):
         self.assertIn("3960", reason.message)
         self.assertNotIn("issue date", reason.message)
         self.assertEqual(self.record.dgii_total, "3960")
+
+    def test_23j_recheck_keeps_one_mismatch_line(self):
+        """R31, R60 (issue #99): re-checks that find the same differences keep
+        one dgii_data_mismatch line; once cleared it stays cleared; a new
+        difference opens one new line."""
+        manager = self.env["res.users"].create(
+            {
+                "name": "Marta Ficticia",
+                "login": "marta.ficticia",
+                "company_id": self.company.id,
+                "company_ids": [Command.set(self.company.ids)],
+                "group_ids": [
+                    Command.set(
+                        [
+                            self.env.ref("account.group_account_manager").id,
+                            self.env.ref("base.group_user").id,
+                        ]
+                    )
+                ],
+            }
+        )
+        answer = {
+            "codigo": 1,
+            "estado": "Aceptado",
+            "montoTotal": 3960,
+            "fechaEmision": "10-11-2026",
+            "codigoSeguridad": self.record.security_code,
+        }
+        self.fake.status_default = answer
+
+        def mismatches():
+            return self.record.reason_ids.filtered(
+                lambda r: r.code == "dgii_data_mismatch"
+            )
+
+        for _check in range(3):
+            self.record.action_check_dgii_status()
+        self.assertEqual(self.record.dgii_state, "accepted")
+        first = mismatches()
+        self.assertEqual(len(first), 1, "Same differences: one line")
+        self.assertTrue(first.is_open)
+        self.assertIn("3960.00", first.message)
+
+        self.record.with_user(manager)._clear_dgii_mismatch("Confirmed by phone")
+        self.assertFalse(first.is_open)
+        # The same differences, DGII writing the amount another way.
+        self.fake.status_default = dict(answer, montoTotal="3960.00")
+        for _check in range(2):
+            self.record.action_check_dgii_status()
+        self.assertEqual(mismatches(), first, "A cleared reason stays cleared")
+        self.assertFalse(first.is_open)
+        self.assertFalse(self.bill.l10n_do_ecf_rcv_needs_review)
+
+        # A new difference opens one new line.
+        self.fake.status_default = dict(answer, fechaEmision="11-11-2026")
+        for _check in range(2):
+            self.record.action_check_dgii_status()
+        second = mismatches() - first
+        self.assertEqual(len(second), 1)
+        self.assertTrue(second.is_open)
+        self.assertIn("issue date", second.message)
+        self.assertFalse(first.is_open)
+        self.assertTrue(self.bill.l10n_do_ecf_rcv_needs_review)
 
     def test_23e_conditional(self):
         """R30: "Aceptado Condicional" is conditionally accepted."""

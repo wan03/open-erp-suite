@@ -15,6 +15,12 @@ Our modules are **LGPL-3**, the same as Odoo Community.
 
 A dependency not in this table needs a PR to this file first.
 
+**A module that depends on an AGPL-3 module, directly or through its dependency chain,
+is itself AGPL-3** (in `__manifest__.py` and the file headers). CI runs
+`manifestoo check-licenses`, which fails an LGPL-3 module with an AGPL-3 dependency.
+Most OCA modules are AGPL-3. Check the licence of each dependency before choosing the
+module's licence (learned on PR #102, 2026-11-30).
+
 ## Assets
 
 Every icon, image, font or sample file is either our own work or comes from its original
