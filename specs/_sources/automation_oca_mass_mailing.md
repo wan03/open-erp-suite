@@ -1,17 +1,18 @@
 # Sources: automation_oca_mass_mailing
 
 Spec: `specs/automation_oca_mass_mailing.md`, revised for option (b) of #3 (issue #13).
-Spec session `177efea8-4dd3-4e2c-a294-224c2976ed3c`, 2026-11-26. This file replaces
-`specs/_sources/marketing_journey.md` (spec session
+Spec session `177efea8-4dd3-4e2c-a294-224c2976ed3c`, 2026-11-26, revised by spec session
+`36c5cd8f-d866-42c3-acae-4efef59b9e6b` on 2026-11-30 for issue #28 (section 6). This
+file replaces `specs/_sources/marketing_journey.md` (spec session
 `74a9ea57-4ee4-4d21-a738-a56b612c57c1`, 2026-11-24); section 5 keeps that earlier
 record.
 
-Everything was read on 2026-11-26 (UTC). Hashes are sha256 of the bytes fetched: the
-file as stored in git for repository files, the file as installed for local Community
-files, and the raw JSON response for API calls. Git commits are given by full SHA, which
-identifies their content. Nothing was copied verbatim apart from technical identifiers
-(model, field, method, route, group and XML id names, commit SHAs) that the spec must
-name.
+Sections 1 to 5 were read on 2026-11-26 (UTC), section 6 on 2026-11-30. Hashes are
+sha256 of the bytes fetched: the file as stored in git for repository files, the file as
+installed for local Community files, and the raw JSON response for API calls. Git
+commits are given by full SHA, which identifies their content. Nothing was copied
+verbatim apart from technical identifiers (model, field, method, route, group and XML id
+names, commit SHAs) that the spec must name.
 
 ## 1. OCA/automation (allowed source §1.3, AGPL-3)
 
@@ -149,10 +150,82 @@ They are listed for provenance only:
 | Campaign metrics             | <https://www.odoo.com/documentation/19.0/applications/marketing/marketing_automation/understanding_metrics.html>           | `015b4599661cbec937c7eec264ca8eec560a964c828ad71124d668f958d494af` |
 | Double Opt-in template       | <https://www.odoo.com/documentation/19.0/applications/marketing/marketing_automation/campaign_templates/double_optin.html> | `79f327ddbfbf88579495225bcafd27397456f56e466371075d9a56b3c45c1443` |
 
-## 6. Forbidden material
+## 6. Revision of 2026-11-30 (issue #28)
+
+Spec session `36c5cd8f-d866-42c3-acae-4efef59b9e6b`, 2026-11-30 (UTC). Everything in
+this section was read on that date. Same hashing rules as above. No Odoo documentation
+page was opened.
+
+### 6.1 Maintainer's decisions and verification
+
+| Source                                              | What was taken                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
+| --------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Issue #28, as given to this session by the operator | The six decisions of 2026-11-28/29 and the results of the maintainer's check of PR #23 (Mailpit, real gateway): where replies go and when a lead is created (R33, R33a, tests 6, 18); immediate sending and the figures of test 15 (R30); archived leads not enrolled (R45, test 19); `phonenumbers==8.12.57` and the formats of test 11 (2.1, R20); unsubscribe (R44, test 25); 2,000 participants, 12.6 s now, under 1 s, company rules (R42, R46, tests 26, 27). |
+
+### 6.2 Standards and libraries (allowed sources §1.4, §1.5)
+
+| URL                                                      | sha256                                                             | What was taken                                                                                                                                                                                  |
+| -------------------------------------------------------- | ------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| <https://www.rfc-editor.org/rfc/rfc8058.txt>             | `94f4529f3545fd0d6e7faac0f57d59ab7933b8fdf6e700017114c783b526c68f` | One-click unsubscribe: one HTTPS URI in `List-Unsubscribe`, `List-Unsubscribe-Post: List-Unsubscribe=One-Click`, POST without cookies, no redirect, DKIM over both headers (R44, Integrations). |
+| <https://www.rfc-editor.org/rfc/rfc2369.txt>             | `659e81dbe0c700870b9ae35c765a70ad8c4c4127506df8c809d6e1393dc1998b` | The `List-Unsubscribe` header: angle-bracketed URIs (R44).                                                                                                                                      |
+| <https://pypi.org/pypi/phonenumbers/8.12.57/json>        | `a812fc896f505ed99d6af43d708de50f7ee2699f8e6ab5df537fdb1c6b97a33f` | Version 8.12.57 exists (wheel uploaded 2022-10-14), licence Apache License 2.0 (2.1).                                                                                                           |
+| <https://packages.ubuntu.com/noble/python3-phonenumbers> | `252f7e69c346a8516beb15b52ba247d336be9db3e8f12b743d65ea8578b98c66` | Ubuntu 24.04 (noble) ships `python3-phonenumbers` 8.12.57-4 (2.1).                                                                                                                              |
+
+`phonenumbers` 8.12.57 was installed from PyPI into a scratch virtual environment
+outside the repository (`/tmp`), and a script of ours repeated `phone_validation`'s
+parse, recheck and E.164 steps on the numbers of test 11, with region US. Results:
+`+1 201 555 0103`, `+12015550103`, `(201) 555-0103` and `201-555-0103` all give
+`+12015550103`; `(201) 555-01` is not a possible number (too short). This chose the
+inputs of test 11. Nothing from the library was copied.
+
+### 6.3 Odoo Community 19.0 source (allowed source §1.3, LGPL-3)
+
+Read locally from `/opt/odoo`, as in section 4.
+
+| File (under `addons/`)                         | sha256                                                             | What was taken                                                                                                                                                                                           |
+| ---------------------------------------------- | ------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `mass_mailing/models/mail_mail.py`             | `81fcc93e12eeca5f0dc5017fa9fe25518a1782d1921c077e592d434e9c063759` | Unsubscribe headers, `Precedence`, `X-Auto-Response-Suppress` and the placeholder replacement are added in `_prepare_outgoing_list`, only for emails with a `mailing_id`; first `To` address used (R44). |
+| `mass_mailing/models/mailing.py`               | `d3bd67361082b04eb3fd8de594bc86ad9f49c10646306917796f8e65ff093acf` | `_get_unsubscribe_oneclick_url`, `_get_unsubscribe_url`, `_generate_mailing_recipient_token`, recipient base URL (R44, test 25).                                                                         |
+| `mass_mailing/controllers/main.py`             | `d2aea618a2601da41318927192cb634140524ec1c21cfc45310656144d0d711c` | One-click route (POST, public, no CSRF, answers 200); confirmation page and its POST; token check (401 on mismatch); blocklist for non-list mailings, list opt-out for `mailing.contact` (R44, test 25). |
+| `mass_mailing/models/mail_render_mixin.py`     | `242fee860030e539ab673aae89c3d902282db03833bae457d1ff04f3057e67c8` | Community skips `/unsubscribe_from_list` and `/view` when shortening (R44).                                                                                                                              |
+| `mass_mailing/views/themes_templates.xml`      | `d515365a262e4c86ba4fb77837c0bed5b2b82ac677d6e87ea3b45fa366380779` | The `/unsubscribe_from_list` placeholder link in Community's mailing bodies (R44).                                                                                                                       |
+| `mass_mailing/models/mail_thread.py`           | `a60c0f5b37510cca5eef69ab0eb629723b9f226a8ec96c8f00efda4649dd2316` | Reply matching by References whatever the route; UTM values on documents created from replies (R33).                                                                                                     |
+| `mass_mailing/report/mailing_trace_report.py`  | `64270340f336d485edd40a9a5c8dc5b2bbea76f39856ada388c0a53cabc17db8` | The report's Sent measure counts traces with a sent time (test 15).                                                                                                                                      |
+| `mail/wizard/mail_compose_message.py`          | `639145d3deb83406b99250bcdfdd8a731511ac80a7e7c413ab5cb99d97636204` | `_compute_force_send`: single-record composers force-send (R30); Reply-To from the template forces a new thread, otherwise the records' reply-to (R33); blocklist gives `mail_bl` (R44).                 |
+| `link_tracker/models/mail_render_mixin.py`     | `b24e562ad4a9d26d01a4785055e3ec8ecd74f7d9c45931b29f161fc54ea31278` | `_shorten_links` skips only the given skip list (R44).                                                                                                                                                   |
+| `phone_validation/tools/phone_validation.py`   | `79189fb009901b02564b18c5e7d91615ba95498d469e77f9d4856672b8a2d97f` | Parsing, possible and valid checks, E.164 format; without `phonenumbers` the number is returned unchanged (2.1, R20).                                                                                    |
+| `phone_validation/models/models.py`            | `dbea3eeb3a9f3a254c16280252a15b8da2bb2b6eb5eb913a2dbd3c53bfb230e9` | `_phone_format`: the document's country, else the company's (R20).                                                                                                                                       |
+| `phone_validation/models/phone_blacklist.py`   | `436dd87b15bd92caa6f965536a3f35172d087d5878a881255d3b123c7ead17df` | Blocklist entries are stored normalised (test 11).                                                                                                                                                       |
+| `phone_validation/models/mail_thread_phone.py` | `1b7ff3efeb8916b8feaaaa977fc8766ecb7a47c6b4e8bd26887629153a83319c` | `phone_sanitized` from the number fields (R20).                                                                                                                                                          |
+| `sms/wizard/sms_composer.py`                   | `434123b9aafb66a95058be908b267f961b7333d88fd566160a006da9e2c1c4d1` | Blocklist matched on the sanitized number; `sms_number_format` when a number exists but does not sanitize (R20).                                                                                         |
+| `crm/security/crm_security.xml`                | `9135481ed506d2db65c53292291768027db3078a2c9b2c0c0e642dc053eb6122` | Lead multi-company rule: company in the user's companies, or none (R42).                                                                                                                                 |
+| `mass_mailing_crm/models/mailing_mailing.py`   | `04b8899938bada67d5bc88139fca4e4cbe0458aa6213548da09796fb9ab1d908` | Community's per-mailing lead count reads all companies as superuser (Open question 8).                                                                                                                   |
+| `crm/models/crm_lead.py`                       | `1aebe0388e13ca1d7b581cd956a2845351ddebb4dab0d674cc1f8cfed94715e6` | `date_conversion` is set only on conversion (test 26).                                                                                                                                                   |
+
+### 6.4 OCA `automation_oca` (allowed source §1.3, AGPL-3)
+
+Read from the installed copy pinned in `test-requirements-unreleased.txt` (#58 at
+`050bdd1`). The hashes equal those of section 1 for #58.
+
+| File (under `automation_oca/`)       | sha256                                                             | What was taken                                                                                                      |
+| ------------------------------------ | ------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------- |
+| `models/automation_record_step.py`   | `0ec2bab361f924c3a789231b5aa4c16a697e46a1cd506b8cc566b38ac9d1faf9` | `_run_mail` builds a mass-mail composer for one record, so Community force-sends (R30).                             |
+| `models/mail_mail.py`                | `2c01f3e6970f7cd6a0ad1c0fac3e66c3d3d8b06735faf2c67d2fee582476b470` | `_prepare_outgoing_body` shortens every body link with no skip list (R44).                                          |
+| `models/automation_configuration.py` | `6feaf40716f6fc00b5abc7fdfad0db46ad4ce745dfa42cd567344e017d0b9678` | Enrolment uses `_search(domain, bypass_access=True)` with the default active filter; optional company filter (R45). |
+
+### 6.5 This repository (context, not a behaviour source)
+
+Read with `git show` from branch `origin/fleet/impl-20` (the implementation of PR #23),
+only to name the slow method of R46 and the test-19 set-up that #28 corrects:
+`automation_oca_mass_mailing/models/automation_configuration.py`
+(`_get_crm_participant_leads` matches each participant to its lead in a Python loop) and
+`automation_oca_mass_mailing/tests/test_crm.py` (test 19 deleted L2 and L3 instead of
+archiving them). No behaviour was taken from them.
+
+## 7. Forbidden material
 
 None encountered. No Odoo Enterprise source, package, instance or screenshot was
-searched for, opened or used, and no Odoo documentation page was opened in this session.
-No proprietary module was read. The three SMS trigger kinds (click, no click, bounce)
-come from what Community's SMS traces can record (click time and bounce status), not
-from any Enterprise product.
+searched for, opened or used, and no Odoo documentation page was opened in either
+session (2026-11-26 and 2026-11-30). No proprietary module was read. The three SMS
+trigger kinds (click, no click, bounce) come from what Community's SMS traces can record
+(click time and bounce status), not from any Enterprise product.

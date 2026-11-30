@@ -1,8 +1,8 @@
 ---
 module: automation_oca_mass_mailing
 status: ready
-spec_session: 177efea8-4dd3-4e2c-a294-224c2976ed3c
-date: 2026-11-26
+spec_session: 36c5cd8f-d866-42c3-acae-4efef59b9e6b
+date: 2026-11-30
 ---
 
 # SMS steps, mailing statistics and CRM figures for OCA automations (automation_oca_mass_mailing)
@@ -21,12 +21,13 @@ This spec has two parts:
 - **Part 1, the migration.** This is our work on `automation_oca` for 19.0: which open
   pull request to build on, what breaks between 18.0 and 19.0, and what remains before
   it can merge. We will propose it to OCA. No code from it lives in this repository.
-- **Part 2, `automation_oca_mass_mailing`.** This is our module on top. It does three
+- **Part 2, `automation_oca_mass_mailing`.** This is our module on top. It does four
   things and nothing else:
   1. adds SMS steps, sent through Community's `sms` and `mass_mailing_sms`;
   2. records every automation email and SMS as a Community `mailing.trace`, under a UTM
      campaign, so Email Marketing, SMS Marketing and UTM reporting include them;
-  3. shows CRM conversion figures for each automation.
+  3. shows CRM conversion figures for each automation;
+  4. gives every automation email Community's unsubscribe header and opt-out link (R44).
 
 Users are the people who already use `automation_oca`: its managers build automations,
 and its users read them. Email Marketing users read the statistics, and CRM users read
@@ -40,6 +41,23 @@ provides that engine. The section "Provided by automation_oca" lists what we rel
 do not re-specify. The spec was renamed to match the new module
 (`specs/automation_oca_mass_mailing.md`). No Odoo documentation page was used for this
 revision; see the sources file.
+
+**Revision of 2026-11-30 (issue #28).** Spec session
+`36c5cd8f-d866-42c3-acae-4efef59b9e6b` revised the spec written on 2026-11-26 by spec
+session `177efea8-4dd3-4e2c-a294-224c2976ed3c`. It records the maintainer's decisions of
+2026-11-28 and 2026-11-29, and the results of the maintainer's own check of the
+implementation (PR #23: Mailpit, replies through the real mail gateway):
+
+- replies and lead creation depend on the email's Reply-To (R33, R33a; tests 6, 18);
+- single-record emails are sent at once, which changes the expected figures (R30; tests
+  4, 14, 15);
+- archived documents are not enrolled (R45; test 19);
+- phone numbers are normalised with `phonenumbers` 8.12.57 (2.1, R20; test 11);
+- every email carries a one-click unsubscribe header and an opt-out link (R44; test 25);
+- the CRM figures are fast and follow company rules (R42, R46; tests 26, 27).
+
+Earlier requirement numbers are unchanged. New requirements are numbered after R43 (R33a
+sits next to R33).
 
 "(our design)" marks behaviour that no source prescribes and that this spec chose.
 **"Provided by automation_oca"** marks behaviour that `automation_oca` already has and
@@ -193,7 +211,8 @@ below changes it:
 - automations on any `mail.thread` model, with a filter (editable or saved), an optional
   deduplication field, an optional company, and periodic (every 6 hours) or on-demand
   enrolment; states draft, periodic, on demand and done; start, back to draft, and "mark
-  as done";
+  as done". Enrolment searches with Community's default active filter, so archived
+  documents are never enrolled (R45);
 - the step tree: parent steps and child steps; `step_type` email (`mail`), server action
   (`action`) and activity (`activity`); triggers `start`, `after_step`, `mail_open`,
   `mail_not_open`, `mail_reply`, `mail_not_reply`, `mail_click`, `mail_not_clicked`,
@@ -227,6 +246,17 @@ below changes it:
   `crm`). All except `automation_oca` are Odoo Community 19.0, LGPL-3. All these
   licences are on `standards/licences.md`.
 - It copies no code from `automation_oca`. It extends it through inheritance.
+- Python library **`phonenumbers`**, version **8.12.57** (Apache-2.0, on
+  `standards/licences.md`). Community's `phone_validation` uses it to normalise numbers.
+  Without it, Community keeps numbers as typed: a blocklisted number written another way
+  is not matched, and no number is ever "badly formatted" (R20). Odoo 19.0 pins no
+  version; 8.12.57 is the one Ubuntu 24.04 ships (`python3-phonenumbers` 8.12.57-4).
+  Maintainer's decision (#28):
+  - `test-requirements.txt` pins `phonenumbers==8.12.57`, and so will the distribution's
+    requirements once `distribution/` exists;
+  - the manifest declares it in `external_dependencies`
+    (`{"python": ["phonenumbers"]}`), so the module cannot be installed where numbers
+    would not be normalised (our design).
 
 ### A. Automation campaign and step mailings
 
@@ -314,6 +344,14 @@ below changes it:
   for an email that Community cancels. Its `after_step` children are created as usual
   (our design).
 
+  Numbers are compared in Community's normalised form (E.164, through `phone_validation`
+  and `phonenumbers`, section 2.1), using the document's country, or the company's
+  country when the document has none. So a blocklisted number is blocked whatever way it
+  is written: with country United States, `+1 201 555 0103`, `+12015550103` and
+  `(201) 555-0103` are all `+12015550103`. A number that `phonenumbers` 8.12.57 cannot
+  parse, or finds impossible or invalid for its country (for example `(201) 555-01`, too
+  short), is badly formatted. The module adds no normalisation of its own.
+
 - **R21.** Community's "already sent by this mailing" check MUST NOT cancel an
   automation SMS. A retried participant step and a second document with the same number
   both get their SMS (our design; deduplication is automation_oca's job, through its
@@ -369,6 +407,14 @@ below changes it:
 - **R30.** When the email leaves the outgoing queue, the trace becomes `sent` with
   `sent_datetime`. If the outgoing mail server refuses it, the trace becomes `error`
   with Community's failure type.
+
+  automation_oca sends each participant's email through Community's mass-mail composer
+  for one record, and Community's composer force-sends single-record emails. So the
+  email is normally handed to the mail server while the participant step runs, and the
+  trace is already `sent` (or `error`) when "run the steps" returns. The mail queue only
+  matters when that immediate send did not happen. The module MUST NOT change this
+  (confirmed by the maintainer, #28).
+
 - **R31.** **Opens.** When automation_oca records an open (its pixel, a click or a
   reply), the trace becomes `open` with `open_datetime`, the first time only. A replied
   trace stays `reply`.
@@ -381,6 +427,25 @@ below changes it:
   processing as automation_oca's own handling. A document created from a reply (for
   example a lead created through a sales team alias) gets the automation campaign, the
   step mailing's source and its medium, through Community's `message_new`.
+
+  Where a reply goes depends on the email's Reply-To, which the module does not change
+  (Community's composer decides it):
+  - **Reply-To set on the template** (for example to a sales team alias that creates
+    leads): the reply reaches that alias, which creates a new document. The trace is
+    still matched by Message-ID and becomes `reply`;
+  - **no Reply-To on the template**: Community uses the document's own reply address, or
+    the catchall. The reply is posted on the participant's own document (its chatter)
+    and creates nothing. On an automation over leads, the reply lands on the existing
+    lead; on an automation over contacts, it lands on the contact.
+
+  So a new lead is created from a reply only when the template's Reply-To is a sales
+  team alias that creates leads (verified by the maintainer through the real gateway,
+  #28).
+
+- **R33a.** The module's `readme/USAGE.md` (and so its README) MUST say, in its own
+  words, that a reply creates a lead only when the email template's Reply-To is set to a
+  sales team's lead-creating alias, and that with the default reply address the reply
+  goes to the participant's chatter (a lead's or a contact's) and creates no lead.
 - **R34.** **Links.** Before automation_oca adds its click redirect, the module shortens
   the email body's links with the step mailing's UTM values: campaign, medium Email, and
   the step mailing's source. So each `link.tracker` carries them, and the landing URL
@@ -390,6 +455,47 @@ below changes it:
   email carries exactly one tracking pixel, and each short link has exactly one suffix,
   `/au/<id>/<token>`. Adding both breaks the links. This is why the email keeps
   `mail.mail.mailing_id` empty (our design).
+- **R44.** **Unsubscribe** (maintainer's decision, #28). Every email sent by an email
+  participant step (not a test) lets its recipient opt out, in two ways, both through
+  Community's mass-mailing unsubscribe pages and Community's email blocklist
+  (`mail.blacklist`). Community adds these only to emails that have a `mailing_id`,
+  which automation emails do not have (R34), so the module adds them itself:
+  - **One-click header (RFC 8058).** The email carries `List-Unsubscribe: <URL>` with
+    Community's one-click URL for the email's step mailing, document and recipient
+    (`/mailing/<step mailing id>/unsubscribe_oneclick` with `document_id`, `email` and
+    `hash_token`, as built by the mailing's `_get_unsubscribe_oneclick_url`), and
+    `List-Unsubscribe-Post: List-Unsubscribe=One-Click`. The header holds exactly one
+    URL, and no `mailto:` (our design). It is built on the recipient's base URL, and RFC
+    8058 requires HTTPS, so USAGE.md says that production databases need an `https` base
+    URL and DKIM signing by their mail server (RFC 8058, section 4).
+  - **Opt-out link in the body.** The body holds a link to Community's unsubscribe
+    confirmation page for the same step mailing, document and recipient
+    (`/mailing/<step mailing id>/confirm_unsubscribe?...`, as built by the mailing's
+    `_get_unsubscribe_url`). If the template's body has Community's placeholder link
+    (`/unsubscribe_from_list`), that link is replaced, as Community does for mailings.
+    Otherwise the module appends a short paragraph at the end of the body with the link,
+    in our own words and translatable, for example "Don't want these emails any more?
+    _Opt out here._" (our design).
+  - The recipient is the email's first `To` address, normalised, as in Community. The
+    step mailing is the one of the email's trace (R28), so links in emails sent before a
+    step changed kind (R13) keep working.
+  - The opt-out link and the header URL are not shortened, carry no `/au/` suffix and no
+    UTM parameters, and opening them records no click and no open. (automation_oca
+    shortens every link of the body with no skip list, so the module must keep these
+    links out of it.)
+  - The email also carries `Precedence: list` and `X-Auto-Response-Suppress: OOF`, as
+    Community's mailings do. They stop most out-of-office replies, which would otherwise
+    mark the trace `reply` (our design).
+
+  Using either way blocklists the recipient's address, as for a Community mailing on the
+  same model: the one-click POST answers HTTP 200 with no confirmation, and the body
+  link asks for a confirmation, then blocklists. On automations over `mailing.contact`,
+  Community would instead opt the address out of the mailing's contact lists, and a step
+  mailing has none; there the module makes the step mailing blocklist the address too
+  (our design). A wrong `hash_token` blocklists nothing (Community answers 401). From
+  then on, Community's composer cancels the address's emails with `mail_bl` (R29), so
+  the participant's next email step sends nothing. Test participants send no email
+  (provided by automation_oca), so this does not apply to them.
 
 ### D. Mailing and UTM reporting
 
@@ -447,9 +553,27 @@ Test participants create no trace, so nothing has to be excluded:
   step mailing (leads whose source is the step mailing's source), with Community's
   button to those leads.
 - **R42.** The CRM figures and their buttons are shown only to users who can read leads
-  (`sales_team.group_sale_salesman`). The counts are computed as superuser, as Community
-  counts leads on a mailing. The lists they open apply the user's own rights (our
+  (`sales_team.group_sale_salesman`). The counts of R39 and R40 ignore the user's
+  per-salesperson lead rules, so that two salespeople see the same figures, but they
+  respect company rules (maintainer's decision, #28). A lead counts only if it has no
+  company or its company is one of the user's active companies (`self.env.companies`,
+  the same set Community's lead multi-company rule uses). No count reads leads of other
+  companies as superuser. For R40, a participant whose lead exists in a company outside
+  the active ones is left out of all three figures; a participant whose lead was deleted
+  still counts in Enrolled. The lists they open apply the user's own rights (our
   design).
+- **R45.** **Archived documents are not enrolled** (provided by automation_oca, verified
+  by the maintainer, #28). A document archived and saved before enrolment is not
+  enrolled, whether the filter is empty, names the document, or is
+  `[("active", "=", True)]`. The module MUST NOT change this. A document archived after
+  it was enrolled stays a participant; R40 counts it in Enrolled.
+- **R46.** **Performance.** Opening the form of an automation on `crm.lead` with 2,000
+  participants computes its CRM figures (R39 and R40) in under 1 second. Today it takes
+  12.6 seconds, because the participant figures match each participant to its lead in a
+  Python loop over all leads, which grows with the square of the number of participants.
+  The figures MUST be computed with a number of SQL queries that does not depend on the
+  number of participants (grouped reads or one SQL query per figure, not a
+  per-participant lookup), and with the company rule of R42.
 
 ### F. Installation
 
@@ -468,7 +592,7 @@ All new names are proposals (our design). The implementer may rename them within
 - `campaign_id`: many2one `utm.campaign`, required, `copy=False`, `ondelete="restrict"`
   (R10, R11);
 - computed, not stored: the email and SMS figures of section D, and the CRM figures of
-  R39 and R40;
+  R39 and R40 (computed in batch, with the company rule of R42, R46);
 - extended JSON export and import for SMS templates (R27);
 - an extended `start_automation` that refuses SMS steps without a template (R16).
 
@@ -506,7 +630,12 @@ All new names are proposals (our design). The implementer may rename them within
   (`mailing_trace_ids`, as Community does in mass-mailing mode) and shorten links with
   the step mailing's UTM values (R28, R29, R34).
 - `mail.mail`: in `_postprocess_sent_message`, set the traces of automation emails to
-  sent or failed (R30). Community does this only for emails that have a `mailing_id`.
+  sent or failed (R30). Community does this only for emails that have a `mailing_id`. In
+  `_prepare_outgoing_list` (after automation_oca's body processing), add the unsubscribe
+  headers and the opt-out link to automation emails, using the step mailing of the
+  email's trace (R44). Community does this only for emails that have a `mailing_id`.
+- `mailing.mailing`: for step mailings on `mailing.contact`, the unsubscribe pages
+  blocklist the address instead of updating list subscriptions (R44).
 - `sms.composer`: a transient `automation_record_step_id`, copied onto the trace values,
   and used to skip the mailing's "already sent" list (R19, R21).
 - `link.tracker.click`: when automation_oca records a click with
@@ -514,6 +643,8 @@ All new names are proposals (our design). The implementer may rename them within
   that step's trace (R32).
 
 **Hooks:** `post_init_hook` (R43).
+
+**Manifest:** `external_dependencies` `{"python": ["phonenumbers"]}` (2.1, R20).
 
 No new scheduled action. SMS leave through Community's SMS queue. Emails leave through
 Community's mail queue. Participant steps run through automation_oca's jobs.
@@ -549,17 +680,37 @@ mocks and helpers: `mail.tests.common.MockEmail`, `MassMailCase` / `MassSMSCase`
 `link_tracker.tests.common.MockLinkTracker`. "Run the steps" means
 `env["automation.record.step"]._cron_automation_steps()`. "Enrol" means
 `configuration.run_automation()` (both provided by automation_oca). "Process the mail
-queue" means `env["mail.mail"].process_email_queue()` under the mock.
+queue" means `env["mail.mail"].process_email_queue()` under the mock. Emails of email
+steps are sent while the steps run (R30), so most tests need no queue processing.
+"Through the gateway" means Community's incoming mail gateway,
+`env["mail.thread"].message_process()` on a raw RFC 5322 message (for example with
+`MailCase.format_and_process`), not a direct call to a trace or participant method.
 
-**Fixture F1.** Three leads (`crm.lead`, type lead):
+The `phonenumbers` library, version 8.12.57, is installed (2.1).
+
+**Fixture F1.** Three leads (`crm.lead`, type lead, country United States):
 
 - L1 "Ana Ruiz", `ana@example.com`, phone `+1 201 555 0101`;
 - L2 "Ben Ortiz", `ben@example.com`, phone `+1 201 555 0102`;
 - L3 "Cleo Marte", `cleo@example.com`, phone `+1 201 555 0103`.
 
 Mail template MT1 on `crm.lead`, subject "Welcome", body
-`<p>Hi <a href="https://example.com/offer">see the offer</a></p>`. SMS template ST1 on
-`crm.lead`, body "Hello, see https://example.com/sms-offer".
+`<p>Hi <a href="https://example.com/offer">see the offer</a></p>`, no Reply-To. SMS
+template ST1 on `crm.lead`, body "Hello, see https://example.com/sms-offer".
+
+**Fixture F2 (contacts).** Sales team T1 "Direct sales" with leads enabled and an email
+alias `sales` on the test company's alias domain, which creates leads (`crm.lead`) for
+T1. Two contacts (`res.partner`, country United States): P1 "Eva Soto",
+`eva@example.com`; P2 "Fede Cruz", `fede@example.com`. Mail template MT2 on
+`res.partner`, subject "Hello from our team", body as MT1, with Reply-To set to T1's
+alias address. Mail template MT3: the same as MT2 but with no Reply-To.
+
+- **Automation A6** "Contact outreach" on `res.partner`, filter
+  `[("email", "=", "eva@example.com")]`, on demand, one root email step C1 "Hello",
+  `start`, 0 hours, template MT2.
+- **Automation A7** "Contact note" on `res.partner`, filter
+  `[("email", "=", "fede@example.com")]`, on demand, one root email step C2 "Note",
+  `start`, 0 hours, template MT3.
 
 **Automation A1** "Spring follow-up" on `crm.lead`, filter `[("type", "=", "lead")]`, on
 demand:
@@ -608,9 +759,9 @@ demand:
      `/m/`;
    - the `link.tracker` for `https://example.com/offer` has A1's campaign, medium Email
      and S1's step mailing source. Its redirect URL contains `utm_campaign`,
-     `utm_medium` and `utm_source`.
-
-   Process the mail queue. Expected: the three traces are `sent`, with sent time T0.
+     `utm_medium` and `utm_source`;
+   - the three emails were handed to the (mock) mail server while the steps ran, and the
+     three traces are already `sent`, with sent time T0, before any queue processing.
 
 5. **(R31, R32)** Continue 4. Open L1's tracking pixel URL (`url_open`) at T0 + 1 h.
    Expected: L1's trace is `open`, opened at T0 + 1 h. Open L1's offer short link at
@@ -618,11 +769,23 @@ demand:
    - the trace has click time T0 + 2 h;
    - the new `link.tracker.click` has `mailing_trace_id` = L1's trace, `mass_mailing_id`
      = S1's step mailing, and `campaign_id` = A1's campaign.
-6. **(R33)** Continue 4.
-   - Process an incoming email from `ben@example.com`, sent to a sales team alias that
-     creates leads, whose References header holds L2's S1 Message-ID. Expected: L2's
-     trace is `reply`; a new lead N1 exists with A1's campaign, S1's step mailing source
-     and medium Email.
+6. **(R33)** Continue 4. All replies go through the gateway.
+   - **Reply on a campaign over leads.** Count the leads. Process an email from
+     `ben@example.com`, sent to the Reply-To address of L2's S1 email, whose References
+     header holds L2's S1 Message-ID. Expected: L2's trace is `reply`, with reply time;
+     the reply is a message on L2's chatter; the number of leads is unchanged (no lead
+     is created).
+   - **Reply to a sales team alias, campaign over contacts (F2).** Start A6, enrol and
+     run the steps at T0. Expected: P1's email has Reply-To T1's alias address. Process
+     an email from `eva@example.com` to T1's alias address, whose References header
+     holds P1's C1 Message-ID. Expected: P1's C1 trace is `reply`; a new lead N1 exists,
+     in team T1, with A6's campaign, C1's step mailing source and medium Email.
+   - **Reply with the default reply address, campaign over contacts (F2).** Start A7,
+     enrol and run the steps at T0. Expected: P2's email's Reply-To is not T1's alias
+     address. Count the leads. Process an email from `fede@example.com` to that Reply-To
+     address, whose References header holds P2's C2 Message-ID. Expected: P2's C2 trace
+     is `reply`; the reply is a message on P2's chatter; the number of leads is
+     unchanged.
    - Process a bounce for L3's Message-ID through `_routing_handle_bounce`. Expected:
      L3's trace is `bounce`, with failure type `mail_bounce`.
 7. **(R19)** Continue 4. Run the steps at T0 + 1 day. Expected:
@@ -647,17 +810,26 @@ demand:
    - L2's S4 participant step is scheduled at T0 + 1 day 2 h, and its S3 participant
      step is `rejected`.
 
-   Run the steps. Expected: one email "Welcome" (MT1) to `ben@example.com`.
+   Run the steps. Expected: one email "Welcome" (MT1) to `ben@example.com`, sent at
+   once: its trace (on S4's step mailing) is `sent`.
 
 10. **(R23)** Continue 8 and 9. Run the steps at T0 + 3 days. Expected:
     - L1's S5 is `rejected` (clicked);
     - L2's S5 is `rejected` (bounced);
     - L3's S5 is `done`, and L3's priority is "1".
 11. **(R20, R29)** A2: on `crm.lead`, one root SMS step and one `after_step` server
-    action child. Add `+12015550103` to `phone.blacklist` and `cleo@example.com` to
-    `mail.blacklist`. Enrol L3 and run the steps. Expected:
-    - no SMS is sent; L3's SMS trace is `cancel` with failure type `sms_blacklist`;
-    - the SMS participant step is `done`; the server action child exists and runs.
+    action child, no deduplication field. Add these leads, all type lead and country
+    United States: L6 "Gus Vidal", phone `+12015550103`; L7 "Hana Rios", phone
+    `(201) 555-0103`; L8 "Ivan Sosa", phone `(201) 555-01`; L9 "Jade Ruiz", no phone.
+    Create a `phone.blacklist` entry typed as `+1 201 555 0103`, and add
+    `cleo@example.com` to `mail.blacklist`. Expected: the blocklist entry is stored as
+    `+12015550103`. Enrol L3, L6, L7, L8 and L9, and run the steps. Expected:
+    - no SMS is sent;
+    - the SMS traces of L3 (`+1 201 555 0103`), L6 (`+12015550103`) and L7
+      (`(201) 555-0103`) are `cancel` with failure type `sms_blacklist`;
+    - L8's trace is `cancel` with failure type `sms_number_format`;
+    - L9's trace is `cancel` with failure type `sms_number_missing`;
+    - every SMS participant step is `done`; each server action child exists and runs.
 
     Separately, A3: on `crm.lead`, one root email step. Enrol L3 and run the steps.
     Expected: L3's trace is `cancel` with failure type `mail_bl`.
@@ -670,21 +842,24 @@ demand:
 13. **(R22)** Use automation_oca's test wizard on A2 with L1, then run the steps.
     Expected: no SMS, no trace, and the SMS participant step is `done`.
 14. **(R30)** A3 with L2, with the outgoing server failing (`MockEmail` SMTP error
-    simulation). Process the mail queue. Expected: L2's trace is `error` and has a
-    failure type.
-15. **(R35, R36, R37, R38)** After tests 4 to 10 on the same data, A1 has these traces.
-    Email: L1 opened and clicked, L2 replied, L3 bounced, all three sent. SMS: L1
-    clicked, L2 bounced, L3 delivered, all three sent. The mail queue is not processed
-    after test 9, so S4's email to L2 has a trace with no sent time and is not in Sent.
-    Expected figures on A1:
-    - email: Sent 3, Opened 2 (100.00 % of Sent − Bounced = 2), Clicked 1 (50.00 %),
-      Replied 1 (50.00 %), Bounced 1 (33.33 % of Sent);
+    simulation). Run the steps (the email is sent at once). Expected: L2's trace is
+    `error` and has a failure type, with no queue processing.
+15. **(R35, R36, R37, R38)** After tests 4 to 10 on the same data, A1 has these traces
+    (A6 and A7 of test 6 have their own campaigns and do not count). Email, S1: L1
+    opened and clicked, L2 replied, L3 bounced, all three sent. Email, S4: L2's
+    "Welcome" of test 9, sent at once (R30), not opened. SMS: L1 clicked, L2 bounced, L3
+    delivered, all three sent. Expected figures on A1 (confirmed by the maintainer,
+    #28):
+    - email: Sent 4, Opened 2 (66.67 % of Sent − Bounced = 3), Clicked 1 (33.33 %),
+      Replied 1 (33.33 %), Bounced 1 (25.00 % of Sent);
     - SMS: Sent 3, Clicked 1 (50.00 %), Bounced 1 (33.33 %).
 
-    S1's step form shows the email figures above. S2's shows the SMS figures. The Email
-    Marketing trace analysis, grouped by campaign, shows A1's campaign with 3 email
-    traces. As an Email Marketing user, the Opened button lists L1's and L2's traces.
-    The campaign button opens A1's campaign form.
+    S1's step form shows Sent 3, Opened 2 (100.00 %), Clicked 1 (50.00 %), Replied 1
+    (50.00 %), Bounced 1 (33.33 %). S4's shows Sent 1, Opened 0 (0.00 %), Clicked 0
+    (0.00 %), Replied 0 (0.00 %), Bounced 0 (0.00 %). S2's shows the SMS figures above.
+    The Email Marketing trace analysis, grouped by campaign, shows A1's campaign with
+    Sent 4 for email. As an Email Marketing user, the Opened button lists L1's and L2's
+    S1 traces. The campaign button opens A1's campaign form.
 
 16. **(R11)** Continue 4. Set another campaign on A1. Expected: user error. On a new
     automation with no traces, change the campaign. Expected: its step mailings follow.
@@ -693,15 +868,27 @@ demand:
     After test 15, change S1's kind to server action. Expected: S1's old step mailing is
     archived, still holds its 3 traces, and S1 has no step mailing. A1's email figures
     are unchanged (section D counts archived step mailings).
-18. **(R39, R41)** After test 6, also create lead N2 with A1's campaign, set it won.
-    Expected:
-    - A1 shows Leads 2 and Won 1;
-    - S1's step form shows a lead count of 1 (N1, through its source).
-19. **(R40)** A4: on `crm.lead`, filter `[]`, one root server action step. Lead L5 is an
-    opportunity converted on 2026-03-01. Enrol L1 and L5 at T0. At T0 + 2 h, convert L1
-    to an opportunity. At T0 + 1 day, move L1 to a won stage. Expected:
+18. **(R39, R41)** After test 6 (N1 comes from the reply to A6, through T1's alias),
+    also create lead N2 with A6's campaign, and set it won. Expected:
+    - A6 shows Leads 2 and Won 1;
+    - C1's step form shows a lead count of 1 (N1, through its source);
+    - A1 and A7 show Leads 0 and Won 0 (their replies created no lead).
+19. **(R40, R45)** A4: on `crm.lead`, filter `[]`, one root server action step. Lead L5
+    is an opportunity converted on 2026-03-01. Archive L2 and L3 (`action_archive`) and
+    save (flush) before any enrolment. Enrol at T0. Expected: the participants are
+    exactly L1 and L5 (L2 and L3 stay out). Also, at T0, start and enrol two more
+    automations with the same step: one with filter `[("name", "=", "Ben Ortiz")]` and
+    one with filter `[("active", "=", True)]`. Expected: the first has no participant;
+    the second has exactly L1 and L5.
+
+    On A4: at T0 + 2 h, convert L1 to an opportunity. At T0 + 1 day, move L1 to a won
+    stage. Expected:
     - Enrolled 2; Converted 1 (L1; L5 converted before enrolment); Won 1;
     - conversion rate 50.00 %, win rate 50.00 %.
+
+    Then mark L5 lost (which archives it). Expected: Enrolled is still 2 (R40, archived
+    after enrolment).
+
 20. **(R42, R35)** Log in as an automation manager with neither CRM nor Email Marketing
     rights and open A1. Expected: email and SMS numbers are visible, with no buttons;
     the CRM figures are not shown.
@@ -717,6 +904,68 @@ demand:
 24. **Tour (R12, R15, R16):** As an automation manager, create an automation on
     Lead/Opportunity. Add a root SMS step with template ST1, save, and click the step
     mailing button. Expected: the step mailing form opens, with type SMS.
+25. **(R44)** `HttpCase`. A8 "Two notes" on `crm.lead`, filter
+    `[("type", "=", "lead")]`, on demand: U1 email "First note", root, `start`, 0 hours,
+    template MT1; U2 email "Second note", child of U1, `after_step`, 1 day, template
+    MT1. Start A8, enrol L1, L2 and L3 and run the steps at T0. Expected, for each of
+    the three emails, with `m` = U1's step mailing, `e` = the lead's address and `d` =
+    the lead's id:
+    - header `List-Unsubscribe` is `<` + `m._get_unsubscribe_oneclick_url(e, d)` + `>`,
+      the URL's path is `/mailing/<m id>/unsubscribe_oneclick`, and there is no
+      `mailto:`;
+    - header `List-Unsubscribe-Post` is `List-Unsubscribe=One-Click`; header
+      `Precedence` is `list`;
+    - the body has exactly one link to `m._get_unsubscribe_url(e, d)` (path
+      `/mailing/<m id>/confirm_unsubscribe`), not shortened and with no `/au/`; the
+      offer link is still `/r/<code>/au/...`; the body has exactly one tracking pixel;
+    - no `link.tracker` has an unsubscribe URL as its target.
+
+    Then:
+    - **Body link (L1).** Open L1's body link (GET) as a public visitor. Expected: HTTP
+      200 and a page with a confirmation form; `ana@example.com` is not yet blocklisted.
+      Submit that form as a browser would (POST its action with its fields). Expected:
+      `ana@example.com` is in `mail.blacklist`, active. L1's U1 trace has no click time
+      and is still `sent`.
+    - **One-click (L2).** POST to L2's header URL with body `List-Unsubscribe=One-Click`
+      and no session cookie. Expected: HTTP 200; `ben@example.com` is in
+      `mail.blacklist`, active.
+    - **Wrong token (L3).** POST to L3's header URL with its `hash_token` changed by one
+      character. Expected: HTTP 401; `cleo@example.com` is not blocklisted.
+    - Run the steps at T0 + 1 day. Expected: U2's traces for L1 and L2 are `cancel` with
+      failure type `mail_bl` and no email goes to them; L3 receives U2's email, which
+      carries the headers and link of U2's step mailing.
+    - **Placeholder.** Template MT4 on `crm.lead`, body
+      `<p>Hi</p><p><a href="/unsubscribe_from_list">Leave this list</a></p>`. A9: one
+      root email step with MT4. Enrol L3 and run the steps. Expected: the "Leave this
+      list" link points to `m9._get_unsubscribe_url("cleo@example.com", L3 id)` (`m9` =
+      A9's step mailing); no `/unsubscribe_from_list` remains; the module's own opt-out
+      paragraph is not added (one opt-out link in total).
+    - **Contacts of mailing lists.** Mailing contact `mailing.contact` "Jo Diaz",
+      `jo@example.com`. A10 on `mailing.contact`, one root email step (a template on
+      `mailing.contact` with MT1's body). Enrol and run the steps; POST the one-click
+      request. Expected: `jo@example.com` is in `mail.blacklist`.
+
+26. **(R46)** A11 "Big list" on `crm.lead`, filter `[("name", "=like", "Perf %")]`, one
+    root server action step. Create 2,000 leads in one `create` call, "Perf 0001" to
+    "Perf 2000", `perf0001@example.com` and so on, type lead, no company. Enrol at T0.
+    At T0 + 1 h, write `date_conversion` = T0 + 1 h and type opportunity on the first
+    1,000; at T0 + 1 day, move the first 200 to a won stage. Expected figures: Enrolled
+    2,000, Converted 1,000, Won 200, conversion rate 50.00 %, win rate 10.00 %.
+    - Time (outside any frozen-time block): after `env.invalidate_all()`, `read()` of
+      A11's R39 and R40 fields as a sales manager takes less than 1.0 s.
+    - Query count: reading the same fields after `invalidate_all()` takes the same
+      number of SQL queries for A11 as for an automation built the same way with 20
+      leads.
+27. **(R42)** Two companies: the test company C1 and C2 "Second Example Co". User U1:
+    sales manager and automation user, with both companies allowed. A12 "Two companies"
+    on `crm.lead`, no company, filter `[("name", "=like", "XC %")]`, one root server
+    action step. Leads "XC One" (company C1) and "XC Two" (company C2), both with A12's
+    campaign. As admin with both companies active, enrol at T0, then move "XC Two" to a
+    won stage at T0 + 1 h. Expected:
+    - as U1 with only C1 active (`allowed_company_ids` [C1]): Leads 1, Won 0; Enrolled
+      1, Converted 0, Won 0;
+    - as U1 with C1 and C2 active: Leads 2, Won 1; Enrolled 2, Converted 0, Won 1;
+    - the leads list opened from Leads, with only C1 active, lists only "XC One".
 
 ## Integrations
 
@@ -727,6 +976,13 @@ demand:
   reports and bounces depend on the provider's status callbacks. Clicks use Community's
   `/r/<code>/s/<sms id>` short links.
 - **Links:** Community's `link_tracker` and automation_oca's click redirect.
+- **Unsubscribe headers:** `List-Unsubscribe` (RFC 2369) with one-click unsubscribe (RFC
+  8058): an HTTPS URI, a `List-Unsubscribe-Post: List-Unsubscribe=One-Click` header, a
+  POST that needs no cookie or login and answers without a redirect. Community's
+  one-click route already meets the last two. RFC 8058 also requires a DKIM signature
+  covering both headers; that is the outgoing mail server's job, not this module's.
+- **Phone numbers:** the `phonenumbers` library 8.12.57 (a Python port of Google's
+  libphonenumber), through Community's `phone_validation`.
 - No new external protocol.
 
 ## Out of scope
@@ -745,11 +1001,13 @@ demand:
 
 ## Open questions
 
-1. **Getting `automation_oca` 19.0 into our CI.** Implementation sessions can reach only
-   PyPI, the OCA wheelhouse and npm. `automation_oca` 19.0 is not on PyPI
-   (`odoo-addon-automation-oca` stops at 18.0.1.0.5 on 2026-11-26), and #58 is not
-   merged. Should the implementation wait for the merge and the release? Or will the
-   maintainer pin #58's branch, or vendor it, in `distribution/`?
+1. **(Answered: the maintainer pinned #58's commit in
+   `test-requirements-unreleased.txt`.)** **Getting `automation_oca` 19.0 into our CI.**
+   Implementation sessions can reach only PyPI, the OCA wheelhouse and npm.
+   `automation_oca` 19.0 is not on PyPI (`odoo-addon-automation-oca` stops at 18.0.1.0.5
+   on 2026-11-26), and #58 is not merged. Should the implementation wait for the merge
+   and the release? Or will the maintainer pin #58's branch, or vendor it, in
+   `distribution/`?
 2. **Licence rule.** AGENTS.md rule 14 and `standards/licences.md` ("Our modules are
    LGPL-3") say LGPL-3. The issue sets AGPL-3 for this module. The implementer will
    follow the issue; should a `standards/` PR record the exception?
@@ -769,3 +1027,21 @@ demand:
    `automation_oca_mass_mailing`: "SMS steps, mailing traces with UTM reporting, and CRM
    figures for OCA automation_oca". Spec sessions may only write `specs/`, so the
    implementation PR (or the maintainer) should add it.
+8. **Community's per-mailing lead count across companies (R41).** The lead count on a
+   step's form (R41) is Community's own `mass_mailing_crm` figure, which counts leads of
+   every company as superuser. R42's company rule covers only our figures (R39, R40).
+   Should the module also override Community's count for step mailings, or is
+   Community's behaviour acceptable there?
+9. **Which lead rules the CRM figures follow (R42).** The issue asks that the figures
+   respect company rules. R42 reads that as: company rules apply, per-salesperson rules
+   ("own leads only") do not, so the figures are the same for every salesperson of the
+   company. Should a salesperson who sees only their own leads instead see figures for
+   their own leads only?
+10. **An opt-out link in every email (R44).** Some automations send service messages
+    (for example a reminder about an order) where an unsubscribe link is unusual. Should
+    a step be able to turn off the appended opt-out paragraph, keeping the header? The
+    spec follows the decision as given: every automation email has both.
+11. **A timing test in CI (test 26).** "Under 1 second" depends on the CI runner. The
+    query-count check is stable; the timing check may be flaky on a busy runner. Should
+    the timing bound stay in the test suite, or move to a separate benchmark, with the
+    query-count check kept in CI?
