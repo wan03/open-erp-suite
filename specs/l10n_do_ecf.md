@@ -1995,6 +1995,7 @@ the RFCE of 51.5. All were validated with `lxml` against `specs/l10n_do_ecf/xsd`
        1260.00, `MontoTotal` 8960.00, which equals B's `amount_total`. There is no
        `MontoAvancePago` and no `ValorPagar`. Together, D and B declare 12,800.00 and an
        ITBIS of 1,800.00, which is 18 % of 10,000.00.
+
     3. _Two down payments._ B, but its deductions are "Anticipo 10%" −1 × 1,000.00 `T18`
        and −1 × 100.00 `EX` with marker 7, then "Anticipo 20%" −1 × 2,000.00 `T18` and
        −1 × 200.00 `EX` with marker 8. Entries: (1, D, "Anticipo 10%", 1000.00, 1), (2,
@@ -2018,6 +2019,7 @@ the RFCE of 51.5. All were validated with `lxml` against `specs/l10n_do_ecf/xsd`
        the receiver's bill builder as in test 40 gives no `totals_mismatch`. The bill
        has untaxed 7700.00, tax 1260.00 and total 8960.00. When the receiver is absent,
        this step is skipped with a message (Q31).
+
 52. **(R131–R134, R138) Through the sales order.** This test runs only when `sale` is
     installed. Otherwise it is skipped with a message, and the PR reports it as not run
     (Q42). A sales order to A for "Escritorio" 2 × 5,000.00 `T18` and "Instalación" 1 ×
