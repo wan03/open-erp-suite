@@ -1,23 +1,51 @@
 import hashlib
 import json
+import socket
 import time
 from datetime import datetime, timedelta, timezone
 from unittest.mock import patch
+from urllib.parse import urlsplit
 
 import xmlsec
+from cryptography import x509
+from cryptography.hazmat.primitives import hashes
 from lxml import etree
+from requests.structures import CaseInsensitiveDict
 
 from odoo import fields
 from odoo.tests import HttpCase, tagged
 from odoo.tools import mute_logger
 
-from odoo.addons.l10n_do_ecf.tests.certificates import make_certificate
+from odoo.addons.l10n_do_ecf.tests.certificates import make_ca, make_certificate
 from odoo.addons.l10n_do_ecf.tests.xmlsec_tools import sign as xmlsec_sign
 
 from . import fixtures
 from .common import RECEPTION, SEED, VALIDATE, ReceiverCommon
 
 DO_TZ = timezone(timedelta(hours=-4))
+
+
+class _RawResponse:
+    """The parts of an HTTP/1.1 answer the tests read."""
+
+    def __init__(self, data):
+        head, _sep, body = data.partition(b"\r\n\r\n")
+        lines = head.decode("latin-1").split("\r\n")
+        self.status_code = int(lines[0].split()[1]) if lines[0] else 0
+        self.headers = CaseInsensitiveDict(
+            line.split(": ", 1) for line in lines[1:] if ": " in line
+        )
+        if "chunked" in self.headers.get("Transfer-Encoding", "").lower():
+            content = b""
+            while body:
+                size, _sep, body = body.partition(b"\r\n")
+                size = int(size.split(b";")[0] or b"0", 16)
+                if not size:
+                    break
+                content += body[:size]
+                body = body[size + 2 :]
+            body = content
+        self.content = body
 F31_NAME = f"{fixtures.SUPPLIER_RNC}{fixtures.F31_ENCF}.xml"
 
 
@@ -263,6 +291,98 @@ class TestReception(ReceiverCommon, HttpCase):
         data = self.signed(c14n_transform=True)
         self.assertArecf(self._post_variant(data).content, "0")
 
+    # KeyInfo with the signer's chain (R12 check 4, acceptance test 6 g-k)
+
+    def _chain(self):
+        """A test root and intermediate CA and a supplier certificate issued by
+        them (R63: made at test time)."""
+        root = make_ca("Raiz Ficticia de Prueba")
+        intermediate = make_ca("CA Intermedia Ficticia", issuer=root)
+        _data, key, leaf = make_certificate(
+            serial_number="00100000029",
+            common_name="Suministros Ficticios SRL",
+            issuer=intermediate,
+        )
+        return key, leaf, intermediate[1], root[1]
+
+    def assertSigner(self, certificate):
+        record = self.received_record()
+        self.assertEqual(record.receipt_state, "received")
+        self.assertEqual(
+            record.signer_subject, certificate.subject.rfc4514_string()
+        )
+        self.assertEqual(
+            record.signer_fingerprint,
+            certificate.fingerprint(hashes.SHA256()).hex().upper(),
+        )
+
+    def test_06h_chain_signer_first(self):
+        """R12.4 (test 6g): KeyInfo holds the supplier certificate, then the
+        intermediate, then the root: received, and the signer is the supplier."""
+        key, leaf, intermediate, root = self._chain()
+        data = fixtures.with_keyinfo(
+            self.signed(key=key, cert=leaf), after=[intermediate, root]
+        )
+        self.assertArecf(self._post_variant(data).content, "0")
+        self.assertSigner(leaf)
+
+    def test_06i_chain_signer_last(self):
+        """R12.4 (test 6h): root, intermediate, supplier: received, same signer."""
+        key, leaf, intermediate, root = self._chain()
+        data = fixtures.with_keyinfo(
+            self.signed(key=key, cert=leaf), before=[root, intermediate]
+        )
+        self.assertArecf(self._post_variant(data).content, "0")
+        self.assertSigner(leaf)
+
+    def test_06j_chain_without_signer(self):
+        """R12.4 (test 6i): only the intermediate and the root: code 2."""
+        key, leaf, intermediate, root = self._chain()
+        data = fixtures.with_keyinfo(
+            self.signed(key=key, cert=leaf),
+            after=[intermediate, root],
+            drop_signer=True,
+        )
+        self.assertArecf(self._post_variant(data).content, "1", "2")
+
+    def test_06k_too_many_certificates(self):
+        """R12.4 (test 6j): the supplier certificate and ten more: code 2."""
+        key, leaf, intermediate, _root = self._chain()
+        data = fixtures.with_keyinfo(
+            self.signed(key=key, cert=leaf), after=[intermediate] * 10
+        )
+        self.assertArecf(self._post_variant(data).content, "1", "2")
+        # Nine more (ten in all) are still read.
+        values = fixtures.f31()
+        values["Encabezado"]["IdDoc"]["eNCF"] = "E310000000102"
+        data = fixtures.with_keyinfo(
+            self.signed(values, key=key, cert=leaf), after=[intermediate] * 9
+        )
+        self.assertArecf(self._post_variant(data).content, "0")
+
+    def test_06l_unreadable_certificate(self):
+        """R12.4 (test 6k): every certificate must parse: code 2."""
+        data = fixtures.with_keyinfo(self.signed(), after=["not base64"])
+        self.assertArecf(self._post_variant(data).content, "1", "2")
+
+    def test_06m_renewed_certificate(self):
+        """R12.4: when two certificates on the same key verify, the signer is
+        the first that is valid at FechaHoraFirma."""
+        # Same key as the supplier's certificate, expired before the signature.
+        old = (
+            x509.CertificateBuilder()
+            .subject_name(self.supplier_cert.subject)
+            .issuer_name(self.supplier_cert.subject)
+            .public_key(self.supplier_key.public_key())
+            .serial_number(x509.random_serial_number())
+            .not_valid_before(datetime(2024, 1, 1))
+            .not_valid_after(datetime(2025, 1, 1))
+            .sign(self.supplier_key, hashes.SHA256())
+        )
+        data = fixtures.with_keyinfo(self.signed(), before=[old])
+        self.assertArecf(self._post_variant(data).content, "0")
+        self.assertSigner(self.supplier_cert)
+
     # ------------------------------------------------------------------
     # 7: duplicates
     # ------------------------------------------------------------------
@@ -361,6 +481,28 @@ class TestReception(ReceiverCommon, HttpCase):
         seed.token_expires_at = fields.Datetime.now() - timedelta(minutes=1)
         values["Encabezado"]["IdDoc"]["eNCF"] = "E310000000104"
         self.assertGenericError(self.post(self.signed(values), token=token), 401)
+
+    def test_08c_token_with_chain(self):
+        """R7, R8 step 6, R12.4, R20: with authentication on, a document whose
+        KeyInfo carries the signer and its chain is tied to the token of the
+        signer's certificate."""
+        self.company.l10n_do_ecf_inbound_auth = True
+        response, _seed = self._token()
+        token = etree.fromstring(response.content).findtext("token")
+        _key, _leaf, intermediate, root = self._chain()
+        data = fixtures.with_keyinfo(self.signed(), before=[root, intermediate])
+        response = self.post(data, token=token)
+        self.assertEqual(response.status_code, 200)
+        self.assertArecf(response.content, "0")
+        # A certificate of the chain is not the signer (the token's certificate
+        # placed before the real signer of another key does not count).
+        values = fixtures.f31()
+        values["Encabezado"]["IdDoc"]["eNCF"] = "E310000000102"
+        other = fixtures.with_keyinfo(
+            self.signed(values, key=self.wrong_key, cert=self.wrong_cert),
+            before=[self.supplier_cert],
+        )
+        self.assertGenericError(self.post(other, token=token), 401)
 
     def test_08b_json_token(self):
         """R20: without an XML Accept header the token comes as JSON."""
@@ -462,6 +604,76 @@ class TestReception(ReceiverCommon, HttpCase):
             files={"xml": ("semilla.xml", b"x" * (70 * 1024), "text/xml")},
         )
         self.assertGenericError(response, 413)
+
+    def _chunked(self, path, body, content_type, chunk=64 * 1024):
+        """POST `body` with Transfer-Encoding: chunked and no Content-Length
+        (test 11: 64 KiB chunks), on a socket of its own: the whole request is
+        written before the answer is read, as a server that refuses early may
+        close the connection while a chunk-by-chunk client is still sending."""
+        self.env.flush_all()
+        url = urlsplit(self.base_url())
+        head = (
+            f"POST {path} HTTP/1.1\r\nHost: {url.netloc}\r\n"
+            f"Content-Type: {content_type}\r\nTransfer-Encoding: chunked\r\n"
+            "Connection: close\r\n\r\n"
+        ).encode()
+        payload = b"".join(
+            b"%x\r\n" % len(body[start : start + chunk])
+            + body[start : start + chunk]
+            + b"\r\n"
+            for start in range(0, len(body), chunk)
+        )
+        received = b""
+        with socket.create_connection((url.hostname, url.port), timeout=30) as sock:
+            try:
+                sock.sendall(head + payload + b"0\r\n\r\n")
+            except (BrokenPipeError, ConnectionResetError):
+                pass
+            try:
+                while True:
+                    data = sock.recv(65536)
+                    if not data:
+                        break
+                    received += data
+            except ConnectionResetError:
+                pass
+        self.env.invalidate_all()
+        return _RawResponse(received)
+
+    @staticmethod
+    def _multipart(name, data, boundary="limite-ficticio-0001"):
+        head = (
+            f"--{boundary}\r\nContent-Disposition: form-data; name=\"xml\"; "
+            f'filename="{name}"\r\nContent-Type: text/xml\r\n\r\n'
+        ).encode()
+        tail = f"\r\n--{boundary}--\r\n".encode()
+        return head + data + tail, f"multipart/form-data; boundary={boundary}"
+
+    def test_11b_size_limits_chunked(self):
+        """R25 (test 11): without Content-Length the limit holds while the body
+        is read: over 10 MiB is 413, nothing stored, nothing parsed; a chunked
+        F31 is received; 70 KiB chunked to seed validation is 413."""
+        big = b"<" + b"a" * (10 * 1024 * 1024 + 1)
+        multipart, multipart_type = self._multipart(F31_NAME, big)
+        with patch(
+            "odoo.addons.l10n_do_ecf_receiver.tools.xmlcheck.parse_inbound"
+        ) as parser:
+            self.assertGenericError(
+                self._chunked(RECEPTION, big, "application/xml"), 413
+            )
+            self.assertGenericError(
+                self._chunked(RECEPTION, multipart, multipart_type), 413
+            )
+            parser.assert_not_called()
+        self.assertFalse(self.env["l10n_do_ecf.received"].search([]))
+        self.assertEqual(self.logs().mapped("http_status"), [413, 413])
+        body, content_type = self._multipart(F31_NAME, self.signed())
+        response = self._chunked(RECEPTION, body, content_type)
+        self.assertEqual(response.status_code, 200)
+        self.assertArecf(response.content, "0")
+        self.company.l10n_do_ecf_inbound_auth = True
+        body, content_type = self._multipart("semilla.xml", b"x" * (70 * 1024))
+        self.assertGenericError(self._chunked(VALIDATE, body, content_type), 413)
 
     # ------------------------------------------------------------------
     # 12: no leaks
