@@ -53,7 +53,8 @@ This module uses the workbooks. P5 can therefore stay ranked.
 
 - **R1.** One module, `currency_rate_update_bcrd` (OCA's naming pattern for provider
   modules: `currency_rate_update_xe`, `currency_rate_update_frankfurter`; sources §4.2).
-  The manifest follows AGENTS.md rule 14: licence `AGPL-3` (it depends on AGPL-3 `currency_rate_update`; `standards/licences.md`), version `19.0.1.0.0`,
+  The manifest follows AGENTS.md rule 14: licence `AGPL-3` (it depends on AGPL-3
+  `currency_rate_update`; `standards/licences.md`), version `19.0.1.0.0`,
   `development_status` `Beta`. It depends only on OCA `currency_rate_update` (AGPL-3, as
   a dependency only, which `standards/licences.md` allows). It does **not** depend on
   `l10n_do`, so a company outside the Dominican Republic can also use it (R30).
