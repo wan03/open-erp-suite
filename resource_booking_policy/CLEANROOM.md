@@ -7,7 +7,8 @@
   `standards/role-impl.md` requires)
 - Spec session: 69cb4e67-e208-4736-a22d-437ed4f0ceb6, 2026-11-30
 - Implementation session(s): edd7f319-6de9-41d5-95c0-ae8fb8a19112, 2026-11-30 (issue
-  #94)
+  #94); 9821fd7d-1884-413c-80dd-9b0bd4c4b66d, 2026-11-30 (issue #148, Spanish
+  translation, written in our own words from the module's exported terms)
 - Reused code: none. The module extends OCA's `resource_booking` 19.0.1.0.2 (AGPL-3,
   installed from PyPI as `odoo-addon-resource_booking`) by model inheritance only and
   calls its functions `_availability_is_fitting` and `_merge_intervals` by import; no
