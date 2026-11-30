@@ -1,3 +1,4 @@
+import contextlib
 import hashlib
 import json
 import socket
@@ -637,18 +638,16 @@ class TestReception(ReceiverCommon, HttpCase):
     def _socket_exchange(url, request):
         received = b""
         with socket.create_connection((url.hostname, url.port), timeout=30) as sock:
-            try:
+            # The server may close the connection early (R8 size limit): that is
+            # the behaviour under test, so a reset is expected here.
+            with contextlib.suppress(BrokenPipeError, ConnectionResetError):
                 sock.sendall(request)
-            except (BrokenPipeError, ConnectionResetError):
-                pass
-            try:
+            with contextlib.suppress(ConnectionResetError):
                 while True:
                     data = sock.recv(65536)
                     if not data:
                         break
                     received += data
-            except ConnectionResetError:
-                pass
         return received
 
     @staticmethod
