@@ -136,13 +136,17 @@ class TestRevocation(SignerCommon):
     @classmethod
     def make_issuing_crl(
         cls,
-        this_update=at("2026-12-01 03:00"),
-        next_update=at("2026-12-02 03:00"),
+        this_update=None,
+        next_update=None,
         number=10,
         reason=x509.ReasonFlags.key_compromise,
         **kwargs,
     ):
         """The Issuing CRL: one entry, serial 0x1002 revoked 2026-11-03 10:00."""
+        if this_update is None:
+            this_update = at("2026-12-01 03:00")
+        if next_update is None:
+            next_update = at("2026-12-02 03:00")
         return ca.crl(
             cls.issuing,
             this_update,
@@ -1360,7 +1364,7 @@ class TestRevocation(SignerCommon):
         """RV6: only http(s) URIs are used; others are listed as ignored, and a
         distribution point with cRLIssuer is ignored whole."""
         with freeze_time(NOW):
-            root = self.add_root()
+            self.add_root()
         CRLS.serve(ROOT_DP, self.root_crl)
         self.run_cron()
         ldap = "ldap://ldap.ca.test/cn=Test%20Issuing%20CA?certificateRevocationList"

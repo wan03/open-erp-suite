@@ -5,6 +5,7 @@ from . import res_partner
 from . import res_country_state
 from . import account_tax
 from . import uom_uom
+from . import product_template
 from . import l10n_latam_document_type
 from . import l10n_do_ecf_environment_log
 from . import l10n_do_ecf_cache
@@ -14,6 +15,7 @@ from . import l10n_do_ecf_response
 from . import l10n_do_ecf_trusted_root
 from . import l10n_do_ecf_revocation
 from . import account_move
+from . import account_move_line
 from . import l10n_do_ecf_annulment
 from . import account_move_send
 from . import account_chart_template

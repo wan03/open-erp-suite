@@ -3,8 +3,7 @@
 
 from odoo import models
 
-# Local links Community never shortens in mailings either.
-SHORTEN_BLACKLIST = ["/unsubscribe_from_list", "/view", "/cards"]
+from ..models.mail_mail import SHORTEN_BLACKLIST
 
 
 class MailComposeMessage(models.TransientModel):

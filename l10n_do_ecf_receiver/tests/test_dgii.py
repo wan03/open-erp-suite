@@ -1,5 +1,6 @@
 from datetime import timedelta
 
+from odoo import Command
 from odoo.exceptions import UserError
 from odoo.tests import tagged
 
@@ -51,6 +52,46 @@ class TestDgiiStatus(ReceiverCommon):
         self.assertTrue(call["url"].startswith("https://ecf.dgii.gov.do/ecf/"))
         self.assertTrue(call["headers"]["Authorization"].startswith("Bearer "))
 
+    def test_23i_not_found_keeps_pending_and_shows_answer(self):
+        """R30, R32, R49 (test 23): the first check is due at received_at + 60 s
+        exactly; codigo 0 keeps the status pending and shows DGII's last answer
+        (estado, mensaje, time); a transport error does not replace it."""
+        self.assertEqual(
+            self.record.dgii_next_check_at, self.start + timedelta(seconds=60)
+        )
+        not_found = {
+            "codigo": 0,
+            "estado": "No encontrado",
+            "mensaje": "Documento ficticio no localizado",
+        }
+        self.fake.status_answers.extend([not_found] * 3 + [(500, "")])
+        elapsed = 0
+        for delay in (1, 5, 15):
+            elapsed += delay
+            self.cron_at(elapsed)
+            self.assertEqual(self.record.dgii_state, "pending")
+            self.assertEqual(
+                self.record.dgii_answer_at, self.start + timedelta(minutes=elapsed)
+            )
+            self.assertIn("No encontrado", self.record.dgii_last_answer)
+            self.assertIn(
+                "Documento ficticio no localizado", self.record.dgii_last_answer
+            )
+            self.assertIn("No encontrado", self.bill.l10n_do_ecf_rcv_dgii_last_answer)
+        self.cron_at(elapsed + 60)
+        self.assertEqual(self.fake.count("received_status"), 4)
+        self.assertEqual(self.record.dgii_state, "pending")
+        self.assertEqual(self.record.dgii_check_count, 4)
+        self.assertIn("No encontrado", self.record.dgii_last_answer)
+        self.assertEqual(
+            self.record.dgii_answer_at, self.start + timedelta(minutes=elapsed)
+        )
+        self.assertEqual(
+            self.record.dgii_last_check_at, self.start + timedelta(minutes=elapsed + 60)
+        )
+        with self.assertRaisesRegex(UserError, "Waiting for DGII"):
+            self.bill.action_post()
+
     def test_23b_rejected(self):
         """R49, R50: rejected: reason, activity for the responsible, no post."""
         self.fake.status_default = {"codigo": 2, "estado": "Rechazado"}
@@ -96,6 +137,69 @@ class TestDgiiStatus(ReceiverCommon):
         self.assertIn("3960", reason.message)
         self.assertNotIn("issue date", reason.message)
         self.assertEqual(self.record.dgii_total, "3960")
+
+    def test_23j_recheck_keeps_one_mismatch_line(self):
+        """R31, R60 (issue #99): re-checks that find the same differences keep
+        one dgii_data_mismatch line; once cleared it stays cleared; a new
+        difference opens one new line."""
+        manager = self.env["res.users"].create(
+            {
+                "name": "Marta Ficticia",
+                "login": "marta.ficticia",
+                "company_id": self.company.id,
+                "company_ids": [Command.set(self.company.ids)],
+                "group_ids": [
+                    Command.set(
+                        [
+                            self.env.ref("account.group_account_manager").id,
+                            self.env.ref("base.group_user").id,
+                        ]
+                    )
+                ],
+            }
+        )
+        answer = {
+            "codigo": 1,
+            "estado": "Aceptado",
+            "montoTotal": 3960,
+            "fechaEmision": "10-11-2026",
+            "codigoSeguridad": self.record.security_code,
+        }
+        self.fake.status_default = answer
+
+        def mismatches():
+            return self.record.reason_ids.filtered(
+                lambda r: r.code == "dgii_data_mismatch"
+            )
+
+        for _check in range(3):
+            self.record.action_check_dgii_status()
+        self.assertEqual(self.record.dgii_state, "accepted")
+        first = mismatches()
+        self.assertEqual(len(first), 1, "Same differences: one line")
+        self.assertTrue(first.is_open)
+        self.assertIn("3960.00", first.message)
+
+        self.record.with_user(manager)._clear_dgii_mismatch("Confirmed by phone")
+        self.assertFalse(first.is_open)
+        # The same differences, DGII writing the amount another way.
+        self.fake.status_default = dict(answer, montoTotal="3960.00")
+        for _check in range(2):
+            self.record.action_check_dgii_status()
+        self.assertEqual(mismatches(), first, "A cleared reason stays cleared")
+        self.assertFalse(first.is_open)
+        self.assertFalse(self.bill.l10n_do_ecf_rcv_needs_review)
+
+        # A new difference opens one new line.
+        self.fake.status_default = dict(answer, fechaEmision="11-11-2026")
+        for _check in range(2):
+            self.record.action_check_dgii_status()
+        second = mismatches() - first
+        self.assertEqual(len(second), 1)
+        self.assertTrue(second.is_open)
+        self.assertIn("issue date", second.message)
+        self.assertFalse(first.is_open)
+        self.assertTrue(self.bill.l10n_do_ecf_rcv_needs_review)
 
     def test_23e_conditional(self):
         """R30: "Aceptado Condicional" is conditionally accepted."""
