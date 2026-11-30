@@ -16,3 +16,6 @@ phonenumbers==8.12.57
 -r test-requirements-unreleased.txt
 # stock_barcodes (#78) depends on web_widget_numeric_step, released for 19.0.
 odoo-addon-web_widget_numeric_step
+# resource_booking_policy (specs/website_resource_booking.md, section 1, Q3): the OCA
+# booking engine it extends; it brings web_calendar_slot_duration.
+odoo-addon-resource_booking==19.0.1.0.2
