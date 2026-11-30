@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 open-erp-suite contributors
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <record id="whatsapp_composer_form_view" model="ir.ui.view">
+        <field name="name">whatsapp.composer.form (in mail_gateway_whatsapp_document)</field>
+        <field name="model">whatsapp.composer</field>
+        <field name="inherit_id" ref="mail_gateway_whatsapp.whatsapp_composer_form_view" />
+        <field name="arch" type="xml">
+            <xpath expr="//group" position="before">
+                <field name="available_gateway_ids" invisible="1" />
+                <field name="available_template_ids" invisible="1" />
+                <field name="phone_readonly" invisible="1" />
+                <field name="will_create_partner" invisible="1" />
+                <field name="channel_id" invisible="1" />
+                <field name="window_open" invisible="1" />
+                <field name="consent_id" invisible="1" />
+                <group name="recipient">
+                    <field
+                        name="partner_id"
+                        invisible="will_create_partner and not partner_id"
+                        options="{'no_create': True}"
+                    />
+                    <div
+                        class="text-muted"
+                        colspan="2"
+                        invisible="not will_create_partner or partner_id"
+                    >
+                        A contact will be created from this lead when you send.
+                    </div>
+                    <field name="phone" readonly="phone_readonly" force_save="1" />
+                </group>
+                <div class="o_whatsapp_status mb-2" name="status">
+                    <div class="o_whatsapp_window_summary">
+                        <i class="fa fa-clock-o me-1" title="Service window" />
+                        <field name="window_summary" nolabel="1" />
+                    </div>
+                    <div class="o_whatsapp_consent_summary">
+                        <i class="fa fa-check-square-o me-1" title="Consent" />
+                        <field name="consent_summary" nolabel="1" />
+                    </div>
+                    <div
+                        class="o_whatsapp_block_reason alert alert-warning mt-2 mb-0"
+                        role="alert"
+                        invisible="not block_reason"
+                    >
+                        <field name="block_reason" nolabel="1" />
+                    </div>
+                </div>
+            </xpath>
+            <xpath expr="//field[@name='body']" position="after">
+                <field
+                    name="attachment_ids"
+                    widget="many2many_binary"
+                    string="Attachments"
+                />
+            </xpath>
+            <xpath expr="//button[@name='action_send_whatsapp']" position="attributes">
+                <attribute name="invisible">block_reason</attribute>
+            </xpath>
+            <xpath expr="//button[@name='action_send_whatsapp']" position="after">
+                <button
+                    string="Send"
+                    class="btn-primary o_whatsapp_send_disabled"
+                    icon="fa-whatsapp"
+                    disabled="1"
+                    invisible="not block_reason"
+                />
+            </xpath>
+            <xpath expr="//button[@name='action_view_whatsapp']" position="attributes">
+                <attribute name="string">Open conversation</attribute>
+            </xpath>
+            <xpath expr="//button[@name='action_view_whatsapp']" position="after">
+                <button name="action_record_opt_in" string="Record opt-in" type="object" />
+                <button
+                    name="action_record_opt_out"
+                    string="Record opt-out"
+                    type="object"
+                />
+            </xpath>
+        </field>
+    </record>
+</odoo>

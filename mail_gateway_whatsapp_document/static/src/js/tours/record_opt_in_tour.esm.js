@@ -38,8 +38,8 @@ registry.category("web_tour.tours").add("mail_gateway_whatsapp_document_record_o
         },
         {
             content: "Choose the source",
-            trigger: ".modal div[name='source'] select",
-            run: "select \"in_person\"",
+            trigger: ".modal div[name='source'] input[data-value='in_person']",
+            run: "click",
         },
         {
             content: "Save the consent",

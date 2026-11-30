@@ -288,7 +288,7 @@ class TestSend(WhatsAppCommon):
         """Test 16 (R14, R21): outside the window the template is sent but the
         attachment is not."""
         with freeze_time("2026-12-02 12:00:00"):
-            attachment = self.env["ir.attachment"].create(
+            attachment = self.env["ir.attachment"].with_user(self.agent).create(
                 {
                     "name": "pedido.pdf",
                     "raw": b"%PDF-1.4 test",
@@ -316,7 +316,7 @@ class TestSend(WhatsAppCommon):
     def test_16b_media_inside_window(self):
         """R14: inside the window the attachment is sent after the text."""
         self._incoming()
-        attachment = self.env["ir.attachment"].create(
+        attachment = self.env["ir.attachment"].with_user(self.agent).create(
             {
                 "name": "pedido.pdf",
                 "datas": base64.b64encode(b"%PDF-1.4 test"),

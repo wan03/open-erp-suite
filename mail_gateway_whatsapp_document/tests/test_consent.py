@@ -6,6 +6,7 @@ from datetime import datetime
 
 from odoo.exceptions import UserError
 from odoo.tests import freeze_time, new_test_user, tagged
+from odoo.tools import mute_logger
 
 from .common import WhatsAppCommon
 
@@ -231,12 +232,17 @@ class TestConsent(WhatsAppCommon):
                 "source": "other",
             }
         )
-        t_c2 = self.t1.copy({"name": "Pedido C2", "gateway_id": g2.id})
-        t_c2.write({"state": "approved", "is_supported": True})
+        t_c2 = self._template(
+            "Pedido C2",
+            "utility",
+            "Hola {{1}}, su pedido está listo.",
+            "300000000000021",
+            gateway=g2,
+        )
         agent_c2 = new_test_user(
             self.env,
             login="wa_agent_c2",
-            groups="base.group_user,mail_gateway.gateway_user",
+            groups=self._agent_groups(),
             company_id=self.c2.id,
             company_ids=[(6, 0, self.c2.ids)],
         )
@@ -275,6 +281,7 @@ class TestConsent(WhatsAppCommon):
         action = partner.with_user(self.plain).action_view_whatsapp_consents()
         self.assertEqual(action["res_model"], "mail.whatsapp.consent")
 
+    @mute_logger("odoo.sql_db")
     def test_r30_constraints_and_tracking(self):
         """R30: one consent per company and number; history is tracked."""
         Consent = self.env["mail.whatsapp.consent"]
@@ -283,6 +290,8 @@ class TestConsent(WhatsAppCommon):
         with self.assertRaises(Exception), self.cr.savepoint():
             Consent.create({"company_id": self.c1.id})
         self.k1.with_user(self.agent).write({"state": "opt_out", "source": "phone_call"})
+        self.env.flush_all()
+        self.env.cr.precommit.run()
         self.assertEqual(self.k1.change_user_id, self.agent)
         tracked = self.k1.message_ids.tracking_value_ids.field_id.mapped("name")
         self.assertIn("state", tracked)

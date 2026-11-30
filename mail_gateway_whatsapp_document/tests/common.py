@@ -14,6 +14,7 @@ import requests
 from odoo.tests import HttpCase, new_test_user
 
 GRAPH = "https://graph.facebook.com/"
+LOCAL = ("http://127.0.0.1", "http://localhost")
 MESSAGES_URL = re.compile(r"^https://graph\.facebook\.com/v[\d.]+/(\d+)/messages$")
 MEDIA_URL = re.compile(r"^https://graph\.facebook\.com/v[\d.]+/(\d+)/media$")
 
@@ -37,7 +38,9 @@ class FakeMeta:
     (spec 10.1). Calls to unforeseen URLs are recorded in ``unexpected`` and
     make the test fail in tearDown."""
 
-    def __init__(self):
+    def __init__(self, real_get=None, real_post=None):
+        self.real_get = real_get
+        self.real_post = real_post
         self.calls = []
         self.queue = []
         self.get_answers = {}
@@ -73,6 +76,9 @@ class FakeMeta:
 
     # requests API
     def post(self, url, headers=None, json=None, data=None, **kwargs):
+        if url.startswith(LOCAL):
+            # the test browser and the test server, not the gateway modules
+            return self.real_post(url, headers=headers, json=json, data=data, **kwargs)
         self.calls.append(
             {"method": "POST", "url": url, "headers": headers or {}, "json": json}
         )
@@ -105,6 +111,8 @@ class FakeMeta:
         return _response(404, {}, url)
 
     def get(self, url, headers=None, **kwargs):
+        if url.startswith(LOCAL):
+            return self.real_get(url, headers=headers, **kwargs)
         self.calls.append({"method": "GET", "url": url, "headers": headers or {}})
         if url in self.get_answers:
             answer = self.get_answers[url]
@@ -202,9 +210,14 @@ class WhatsAppCommon(HttpCase):
             "utility",
             "Hola {{1}}, su pedido está listo.",
             "300000000000001",
+            template_name="order_ready",
         )
         cls.t2 = cls._template(
-            "Oferta", "marketing", "Hola {{1}}, tenemos ofertas.", "300000000000002"
+            "Oferta",
+            "marketing",
+            "Hola {{1}}, tenemos ofertas.",
+            "300000000000002",
+            template_name="december_offer",
         )
         cls.k1 = cls.env["mail.whatsapp.consent"].create(
             {
@@ -217,7 +230,10 @@ class WhatsAppCommon(HttpCase):
 
     @classmethod
     def _agent_groups(cls):
-        return "base.group_user,mail_gateway.gateway_user"
+        # The spec's agent is also a salesman (10.1); in this module, which does
+        # not depend on sales, contact creation gives the same right to post on
+        # contacts (R71).
+        return "base.group_user,base.group_partner_manager,mail_gateway.gateway_user"
 
     @classmethod
     def _hook_groups(cls):
@@ -232,7 +248,26 @@ class WhatsAppCommon(HttpCase):
         return "es_ES"
 
     @classmethod
-    def _template(cls, name, category, body, uid, model="res.partner", fields=None):
+    def _template(
+        cls,
+        name,
+        category,
+        body,
+        uid,
+        model="res.partner",
+        fields=None,
+        gateway=None,
+        template_name=None,
+    ):
+        fields = fields or {"{{1}}": "name"}
+        variables = []
+        for placeholder, value in fields.items():
+            values = {"name": placeholder, "line_type": "body"}
+            if value == "document_link":
+                values["value_kind"] = "document_link"
+            else:
+                values["field_name"] = value
+            variables.append((0, 0, values))
         template = cls.env["mail.whatsapp.template"].create(
             {
                 "name": name,
@@ -240,28 +275,23 @@ class WhatsAppCommon(HttpCase):
                 "language": "es",
                 "body": body,
                 "model_id": cls.env["ir.model"]._get_id(model),
-                "gateway_id": cls.g1.id,
+                "gateway_id": (gateway or cls.g1).id,
+                "variable_ids": variables,
             }
         )
-        fields = fields or {"{{1}}": "name"}
-        for variable in template.variable_ids:
-            value = fields[variable.name]
-            if value == "document_link":
-                variable.value_kind = "document_link"
-            else:
-                variable.field_name = value
         template.write(
             {
                 "state": "approved",
                 "is_supported": True,
                 "template_uid": uid,
+                "template_name": template_name or template.template_name,
             }
         )
         return template
 
     def setUp(self):
         super().setUp()
-        self.meta = FakeMeta()
+        self.meta = FakeMeta(real_get=requests.get, real_post=requests.post)
         post_patch = patch("requests.post", side_effect=self.meta.post)
         get_patch = patch("requests.get", side_effect=self.meta.get)
         post_patch.start()
