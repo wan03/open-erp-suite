@@ -11,4 +11,5 @@ Every module of this repository, with a one-line purpose (see `standards/naming.
 | `website_seo_structured_data`    | Describe the business (type, contact, address, hours, returns) to search engines with JSON-LD on the home page.                 |
 | `mail_gateway_whatsapp_document` | WhatsApp templates and replies from any document, with the 24-hour window, consent, statuses and retries.                       |
 | `mail_gateway_whatsapp_crm`      | WhatsApp buttons on leads, quotations and invoices; contacts from leads; leads from new conversations.                          |
+| `website_crm_lead_capture`       | Website lead forms with tags, source and campaign, landing-page UTM without cookies, marketing consent and a honeypot.          |
 | `account_cutoff_start_end_dates` | Cut-off entries from invoice lines' start and end dates: prepaid and accrued revenue and expense (port of OCA PR #383, AGPL-3). |
