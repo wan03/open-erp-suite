@@ -11,3 +11,6 @@ phonenumbers==8.12.57
 # real guard for everything else. Remove that file and pin the released package here when OCA
 # merges #58 (specs/automation_oca_mass_mailing.md, 1.2). Never upstream to OCA with it.
 -r test-requirements-unreleased.txt
+# resource_booking_policy (specs/website_resource_booking.md, section 1, Q3): the OCA
+# booking engine it extends; it brings web_calendar_slot_duration.
+odoo-addon-resource_booking==19.0.1.0.2
