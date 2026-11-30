@@ -1,0 +1,170 @@
+#!/usr/bin/env python3
+"""Smoke test of a running instance through its proxy (specs/distribution.md R104).
+
+Usage:
+  scripts/smoke-test --url https://suite.test --db ci --login <login> \\
+      --password <password> --profile <entry> [--cacert root.crt] [--resolve 127.0.0.1]
+
+The host name of --url is sent (SNI and Host header) to the --resolve address, as
+`curl --resolve` does, and the certificate is checked against --cacert (Caddy's
+internal root in CI). The checks run in order; the first failure exits 1 and names
+the check. `--profile all` means every profile.
+"""
+
+import argparse
+import base64
+import os
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "scripts"))
+
+from suitectl import catalogue  # noqa: E402
+from suitectl.rpcclient import Client  # noqa: E402
+
+
+class Failed(Exception):
+    pass
+
+
+def expect(condition, message):
+    if not condition:
+        raise Failed(message)
+
+
+def run_checks(client, args, modules):
+    status, data = client.json("/web/health?db_server_status=1")
+    expect(
+        status == 200
+        and (data or {}).get("status") == "pass"
+        and (data or {}).get("db_server_status") is True,
+        f"1 web health: {status} {data}",
+    )
+    yield "1 web health"
+
+    status, data = client.json("/websocket/health")
+    expect(
+        status == 200 and (data or {}).get("status") == "pass",
+        f"2 websocket health: {status} {data}",
+    )
+    yield "2 websocket health"
+
+    saved = client.cookie
+    status, data = client.rpc(
+        "/web/session/authenticate",
+        {"db": args.db, "login": args.login, "password": "wrong-password"},
+    )
+    uid = ((data or {}).get("result") or {}).get("uid")
+    client.cookie = saved
+    wrong_ok = (data or {}).get("error") is not None or not uid
+
+    status, data = client.rpc(
+        "/web/session/authenticate",
+        {"db": args.db, "login": args.login, "password": args.password},
+    )
+    uid = ((data or {}).get("result") or {}).get("uid")
+    expect(
+        isinstance(uid, int) and uid >= 2 and client.cookie, f"3 login: {status} {data}"
+    )
+    yield "3 login"
+
+    expect(wrong_ok, "4 wrong password was accepted")
+    yield "4 wrong password refused"
+
+    status, data = client.rpc("/web/session/modules", {})
+    installed = set((data or {}).get("result") or [])
+    missing = sorted(set(modules) - installed)
+    expect(status == 200 and not missing, f"5 modules: missing {missing}")
+    yield "5 modules"
+
+    status, headers, body = client.request("GET", "/odoo")
+    content_type = {k.lower(): v for k, v in headers.items()}.get("content-type", "")
+    expect(
+        status == 200 and "text/html" in content_type and b"<html" in body.lower(),
+        f"6 web client: {status} {content_type}",
+    )
+    yield "6 web client"
+
+    status, data = client.rpc(
+        "/web/dataset/call_kw/ir.module.module/search",
+        {
+            "model": "ir.module.module",
+            "method": "search",
+            "args": [[["name", "=", "base"]]],
+            "kwargs": {},
+        },
+    )
+    ids = (data or {}).get("result") or []
+    expect(len(ids) == 1, f"7 report: cannot find the base module: {data}")
+    status, headers, body = client.request(
+        "GET", f"/report/pdf/base.report_irmodulereference/{ids[0]}"
+    )
+    content_type = {k.lower(): v for k, v in headers.items()}.get("content-type", "")
+    expect(
+        status == 200
+        and content_type.startswith("application/pdf")
+        and body.startswith(b"%PDF-"),
+        f"7 report: {status} {content_type} {body[:40]!r}",
+    )
+    yield "7 PDF report"
+
+    key = base64.b64encode(os.urandom(16)).decode()
+    status, _headers, _body = client.request(
+        "GET",
+        "/websocket",
+        headers={
+            "Connection": "Upgrade",
+            "Upgrade": "websocket",
+            "Sec-WebSocket-Version": "13",
+            "Sec-WebSocket-Key": key,
+            "Origin": args.url,
+        },
+    )
+    expect(status == 101, f"8 websocket upgrade: {status}")
+    yield "8 websocket upgrade"
+
+    status, _headers, _body = client.request("GET", "/web/database/manager")
+    expect(status == 404, f"9 database manager: {status}")
+    yield "9 database manager blocked"
+
+    status, headers, _body = client.request("GET", "/web/login", https=False)
+    location = {k.lower(): v for k, v in headers.items()}.get("location", "")
+    expect(
+        300 <= status < 400 and location == f"https://{client.host}/web/login",
+        f"10 http redirect: {status} {location}",
+    )
+    yield "10 http redirect"
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("--url", required=True)
+    parser.add_argument("--db", required=True)
+    parser.add_argument("--login", required=True)
+    parser.add_argument("--password", required=True)
+    parser.add_argument("--profile", action="append", required=True, dest="profiles")
+    parser.add_argument("--cacert")
+    parser.add_argument("--resolve", default="127.0.0.1")
+    parser.add_argument("--distribution", default=str(ROOT / "distribution"))
+    args = parser.parse_args()
+
+    dist = catalogue.load(args.distribution)
+    dist.fail_on_problems()
+    names = sorted(dist.profiles) if "all" in args.profiles else args.profiles
+    modules = catalogue.resolve(dist, names).modules
+    client = Client(args.url, args.resolve, args.cacert)
+    try:
+        for name in run_checks(client, args, modules):
+            sys.stdout.write(f"ok {name}\n")
+    except Failed as exc:
+        sys.stdout.write(f"FAIL {exc}\n")
+        return 1
+    except OSError as exc:
+        sys.stdout.write(f"FAIL connection: {exc}\n")
+        return 1
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

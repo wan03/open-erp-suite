@@ -1,0 +1,13 @@
+# Build context of distribution/Dockerfile (the repository root). Secrets, settings,
+# backups and git history never enter the image.
+.git
+.fleet
+.github
+**/__pycache__
+**/*.pyc
+distribution/secrets
+distribution/.env
+distribution/backups
+backups
+specs
+tools
