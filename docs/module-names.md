@@ -11,3 +11,4 @@ Every module of this repository, with a one-line purpose (see `standards/naming.
 | `website_seo_structured_data`    | Describe the business (type, contact, address, hours, returns) to search engines with JSON-LD on the home page.    |
 | `mail_gateway_whatsapp_document` | WhatsApp templates and replies from any document, with the 24-hour window, consent, statuses and retries.          |
 | `mail_gateway_whatsapp_crm`      | WhatsApp buttons on leads, quotations and invoices; contacts from leads; leads from new conversations.             |
+| `l10n_do_mis_reports`            | NIIF statements and IR-2 annexes A-1/B-1 as MIS Builder templates for the Dominican chart of accounts.             |
