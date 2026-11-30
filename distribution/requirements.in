@@ -90,10 +90,12 @@ odoo-addon-website_sale_vat_required==19.0.*
 odoo-addon-website_sale_wishlist_keep==19.0.*
 ./automation_oca_mass_mailing
 ./l10n_do_dgii_formats
+./l10n_do_dgii_returns
 ./l10n_do_ecf
 ./l10n_do_ecf_receiver
 ./mail_gateway_whatsapp_crm
 ./mail_gateway_whatsapp_document
+./resource_booking_policy
 ./website_crm_lead_capture
 ./website_seo_structured_data
 -r requirements-unreleased.txt
