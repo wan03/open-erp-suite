@@ -46,6 +46,9 @@ registry.category("web_tour.tours").add("l10n_do_mis_reports_tour", {
         },
         {
             content: "Total assets, current year",
+            // MIS computes the whole report in one call; slow CI runners need
+            // more than the default 10 seconds.
+            timeout: 60000,
             trigger:
                 "table.mis_builder tr:has(td:first-child:contains('Total assets')) " +
                 "td:nth-child(2):contains('1,710,600.00')",
