@@ -3,14 +3,16 @@ from contextlib import ExitStack, contextmanager
 from unittest.mock import patch
 from urllib.parse import urlsplit
 
+from cryptography.hazmat.primitives import serialization
 from lxml import etree
 
 from odoo import Command, fields
 
 from odoo.addons.account.tests.common import AccountTestInvoicingCommon
 
+from ..tools import xmldsig
 from . import xmlsec_tools
-from .certificates import PASSWORD, make_certificate
+from .certificates import PASSWORD, make_ca, make_certificate
 from .fake_dgii import BUYER_HOST, DGII_HOSTS, FakeDgii
 
 FAKE = FakeDgii()
@@ -44,6 +46,9 @@ class EcfCommon(AccountTestInvoicingCommon):
         # certificate.certificate id -> (private key, x509 certificate)
         cls.test_certificates = {}
         cls.certificate = cls._create_certificate()
+        # R70a: a test certification authority. Only the tests that call
+        # trust_ca() put it on the database's list of trusted roots.
+        cls.test_ca_key, cls.test_ca = make_ca()
         cls.company.with_context(no_vat_validation=True).write(
             {
                 "name": "Prueba Ficticia SRL",
@@ -114,6 +119,37 @@ class EcfCommon(AccountTestInvoicingCommon):
     # ------------------------------------------------------------------
     # Helpers
     # ------------------------------------------------------------------
+
+    @classmethod
+    def trust_ca(cls, certificate=None, name="CA Ficticia de Prueba"):
+        """R70a: put a CA root (default: the test CA) on the trusted list."""
+        certificate = certificate or cls.test_ca
+        roots = cls.env["l10n_do_ecf.trusted.root"].with_context(active_test=False)
+        existing = roots.search(
+            [("fingerprint", "=", xmldsig.certificate_fingerprint(certificate))]
+        )
+        if existing:
+            existing.active = True
+            return existing
+        return roots.create(
+            {
+                "name": name,
+                "content": base64.b64encode(
+                    certificate.public_bytes(serialization.Encoding.PEM)
+                ),
+            }
+        )
+
+    @classmethod
+    def make_buyer_certificate(
+        cls, serial_number="131000002", common_name="Comprador Ficticio", **kwargs
+    ):
+        """(key, certificate) of a buyer certificate issued by the test CA."""
+        kwargs.setdefault("issuer", (cls.test_ca_key, cls.test_ca))
+        _data, key, certificate = make_certificate(
+            serial_number=serial_number, common_name=common_name, **kwargs
+        )
+        return key, certificate
 
     @classmethod
     def create_range(
