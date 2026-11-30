@@ -6,6 +6,9 @@ xmlsec==1.3.18
 # phone_validation normalises numbers with it, so that blocklisted numbers match whatever way
 # they are written. 8.12.57 is the version Ubuntu 24.04 ships (python3-phonenumbers).
 phonenumbers==8.12.57
+# account_cutoff_start_end_dates (#81) depends on it; the version pinned by
+# specs/oca-replacements.md §5.1 (A9, service dates on invoice lines).
+odoo-addon-account_invoice_start_end_dates==19.0.1.0.0.6
 # automation_oca 19.0 is not released yet (OCA/automation PR #58). Its pin lives in
 # test-requirements-unreleased.txt so that CI's "Detect unreleased dependencies" job stays a
 # real guard for everything else. Remove that file and pin the released package here when OCA

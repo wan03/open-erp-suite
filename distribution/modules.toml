@@ -1,0 +1,25 @@
+# Catalogue of the addons the suite ships beyond Community's own (specs/distribution.md,
+# R20). This file was started by issue #81 with the entries that
+# account_cutoff_start_end_dates needs; the distribution's implementation fills in the
+# rest (specs/oca-replacements.md, R1).
+
+# A9: deferred revenue and expense.
+[module.account_cutoff_start_end_dates]
+source = "suite"
+licence = "AGPL-3"
+covers = "Prepaid and accrued revenue and expense entries at a cut-off date, from the start and end dates of invoice lines."
+
+# A9 (dates only)
+[module.account_invoice_start_end_dates]
+source = "oca"
+repo = "OCA/account-closing"
+licence = "LGPL-3"
+covers = "Service start and end dates on invoice lines."
+
+# Needed by account_cutoff_start_end_dates. Unreleased: OCA/account-closing PR #381,
+# pinned in test-requirements-unreleased.txt.
+[module.account_cutoff_base]
+source = "oca-unreleased"
+repo = "OCA/account-closing"
+licence = "AGPL-3"
+dependency_only = true
