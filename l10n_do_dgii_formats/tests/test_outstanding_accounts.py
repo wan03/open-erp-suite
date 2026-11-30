@@ -33,6 +33,18 @@ class TestOutstandingAccounts(DgiiCommon):
             "tax_18_purch_serv", "ret_100_tax_person", "ret_15_income_person"
         )
         cls.t_serv = cls.taxes("tax_18_purch_serv")
+        # Community's AccountTestInvoicingCommon names the outstanding accounts on
+        # the first method lines of the test bank journal, which the DO chart does
+        # not do. Bank payments here go through a journal created the way a user
+        # creates one, and the chart's own journals are checked on a second company.
+        cls.bank = cls.env["account.journal"].create(
+            {"name": "Banco de prueba", "type": "bank", "code": "BNKT"}
+        )
+        other = cls.setup_other_company(name="Ficticia Dos SRL")
+        cls.other_company = other["company"]
+        cls.other_journals = (
+            other["default_journal_bank"] | other["default_journal_cash"]
+        )
 
     def setUp(self):
         super().setUp()
@@ -51,8 +63,9 @@ class TestOutstandingAccounts(DgiiCommon):
     # Helpers
     # ------------------------------------------------------------------
 
-    def outstanding(self, payment_type):
-        return self.tax_ref(OUTSTANDING_ACCOUNT_XMLIDS[payment_type])
+    def outstanding(self, payment_type, company=None):
+        chart = self.env["account.chart.template"].with_company(company or self.company)
+        return chart.ref(OUTSTANDING_ACCOUNT_XMLIDS[payment_type])
 
     @staticmethod
     def method_lines(journals):
@@ -67,7 +80,7 @@ class TestOutstandingAccounts(DgiiCommon):
         for line in lines:
             self.assertEqual(
                 line.payment_account_id,
-                self.outstanding(line.payment_type),
+                self.outstanding(line.payment_type, line.company_id),
                 f"{line.display_name} ({line.payment_type})",
             )
 
@@ -92,12 +105,20 @@ class TestOutstandingAccounts(DgiiCommon):
     def test_chart_journals(self):
         """Issue #163: the bank and cash journals of a newly loaded DO chart book
         their payments on the outstanding accounts."""
+        company = self.other_company
+        self.assertEqual(company.chart_template, "do", "test setup")
         self.assertEqual(
-            self.outstanding("inbound").name, "Outstanding Receipts", "test setup"
+            self.outstanding("inbound", company).name,
+            "Outstanding Receipts",
+            "test setup",
         )
         self.assertEqual(
-            self.outstanding("outbound").name, "Outstanding Payments", "test setup"
+            self.outstanding("outbound", company).name,
+            "Outstanding Payments",
+            "test setup",
         )
+        self.assertEqual(len(self.other_journals), 2, "test setup")
+        self.assert_outstanding_accounts(self.other_journals)
         self.assert_outstanding_accounts(self.bank | self.cash)
 
     def test_new_journals_and_lines(self):
@@ -155,21 +176,20 @@ class TestOutstandingAccounts(DgiiCommon):
         """Issue #163: installing the module, or upgrading it to 19.0.1.1.0,
         names the accounts on the lines of existing Dominican companies that have
         none."""
-        lines = self.method_lines(self.bank | self.cash)
+        journals = self.bank | self.cash | self.other_journals
+        lines = self.method_lines(journals)
         lines.payment_account_id = False
         _post_init_hook(self.env)
-        self.assert_outstanding_accounts(self.bank | self.cash)
+        self.assert_outstanding_accounts(journals)
 
         lines.payment_account_id = False
-        path = file_path(
-            "l10n_do_dgii_formats/migrations/19.0.1.1.0/post-migration.py"
-        )
+        path = file_path("l10n_do_dgii_formats/migrations/19.0.1.1.0/post-migration.py")
         spec = importlib.util.spec_from_file_location("l10n_do_dgii_163", path)
         migration = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(migration)
         migration.migrate(self.env.cr, "19.0.1.0.0")
         self.env.invalidate_all()
-        self.assert_outstanding_accounts(self.bank | self.cash)
+        self.assert_outstanding_accounts(journals)
 
     # ------------------------------------------------------------------
     # 606 rows (R36-R39, R42), as measured in the issue
