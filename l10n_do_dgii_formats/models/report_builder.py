@@ -775,9 +775,7 @@ class ReportBuilder:
         texts = row["texts"]
         date_name, amount_names = WITHHOLDING_DATE_FIELDS[self.format]
         filled = [
-            name
-            for name in amount_names
-            if texts.get(name) not in (None, "", "0.00")
+            name for name in amount_names if texts.get(name) not in (None, "", "0.00")
         ]
         if filled and not texts.get(date_name):
             if "f606_12" in filled:
