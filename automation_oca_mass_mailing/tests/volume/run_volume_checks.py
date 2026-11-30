@@ -523,7 +523,24 @@ def check_i3(odoo, database, state, catcher, size):
     keeps progressing; then exactly one message per address."""
     odoo.start(database, "i3", "--limit-time-real-cron=20")
     odoo.shell(database, TRIGGER.format(xmlids=["automation_oca.cron_step_execute"]))
-    wait_for(lambda: not state.due(), DRAIN_TIMEOUT, "no V1 step due", interval=2)
+
+    # Odoo 19's cron worker sleeps (60 to 69 s, or until a NOTIFY on
+    # "cron_trigger") before it polls, and the master's 20 s watchdog kills
+    # it during that sleep: with this limit, a new worker never polls on its
+    # own (see .fleet/questions.md). Wake the workers every 5 s instead,
+    # standing for their polls.
+    # The workers LISTEN on the "postgres" database, as Odoo's _notifydb.
+    waker = connect("postgres")
+
+    def due_after_waking():
+        with waker.cursor() as cr:
+            cr.execute("SELECT pg_notify('cron_trigger', %s)", [database])
+        return not state.due()
+
+    try:
+        wait_for(due_after_waking, DRAIN_TIMEOUT, "no V1 step due", interval=5)
+    finally:
+        waker.close()
     log = odoo.log()
     kills = re.findall(r"WorkerCron \(\d+\) timeout after 20s", log)
     check(kills, f"the master killed the cron worker {len(kills)} time(s)")
