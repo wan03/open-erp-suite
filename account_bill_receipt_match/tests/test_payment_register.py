@@ -78,3 +78,25 @@ class TestPaymentRegister(ReceiptMatchCommon):
         self.bill_h.action_toggle_block_payment()
         action = self.bill_h.action_register_payment()
         self.assertEqual(action["res_model"], "account.payment.register")
+
+    def test_29_reconcile_not_blocked(self):
+        """R29: a payment made from the Payments menu can still be reconciled
+        with a held bill; the hold controls payment proposals only."""
+        payment = self.env["account.payment"].create(
+            {
+                "payment_type": "outbound",
+                "partner_type": "supplier",
+                "partner_id": self.vendor.id,
+                "amount": self.bill_h.amount_total,
+                "journal_id": self.company_data["default_journal_bank"].id,
+            }
+        )
+        payment.action_post()
+        lines = (self.bill_h.line_ids + payment.move_id.line_ids).filtered(
+            lambda line: line.account_type == "liability_payable"
+            and not line.reconciled
+        )
+        lines.reconcile()
+        self._end_transaction()
+        self.assertIn(self.bill_h.payment_state, ("paid", "in_payment"))
+        self.assertEqual(self.bill_h.receipt_check_state, "hold")

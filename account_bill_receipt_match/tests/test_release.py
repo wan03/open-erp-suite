@@ -41,6 +41,10 @@ class TestRelease(ReceiptMatchCommon):
         arch = bill_luis.get_views([(False, "form")])["views"]["form"]["arch"]
         self.assertNotIn("action_receipt_release_open", arch)
         self.assertNotIn("action_receipt_hold_again", arch)
+        # R41: but the state, the banner and the tab are there.
+        self.assertIn("receipt_hold_banner", arch)
+        self.assertIn('name="receipt_check_state"', arch)
+        self.assertIn("receipt_check_tab", arch)
         with self.assertRaises(AccessError):
             bill_luis.action_receipt_release_open()
         with self.assertRaises(AccessError):
