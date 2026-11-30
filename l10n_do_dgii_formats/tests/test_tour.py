@@ -46,6 +46,7 @@ class TestTour(DgiiCommon, HttpCase):
             response.headers.get("Content-Disposition", ""),
         )
         self.assertEqual(response.content, report.attachment_id.raw)
+        self.assert_dgii_file(report, "at21")
 
         nobody = self.env["res.partner"].create({"name": "Suplidor Sin RNC"})
         report.invalidate_recordset()
