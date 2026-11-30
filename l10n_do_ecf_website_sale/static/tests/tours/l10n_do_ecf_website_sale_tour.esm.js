@@ -29,6 +29,7 @@ registry.category("web_tour.tours").add("l10n_do_ecf_website_sale_tour", {
             ["phone", "+1 809 555 0199"],
             ["street", "Calle Prueba 5"],
             ["city", "Santo Domingo"],
+            ["zip", "10101"],
         ].map(([field, value]) => ({
             content: `Address: ${field}`,
             trigger: `form.address_autoformat input[name=${field}]`,
