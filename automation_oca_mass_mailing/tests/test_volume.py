@@ -6,6 +6,7 @@ Fixture F3: ``n`` leads "Vol 0001", "Vol 0002"... created in one call, and
 automation A13 "Volume": V1 email (MT1), root, at once; V2 server action
 "Mark reached", one day after V1."""
 
+import logging
 import time
 from unittest.mock import patch
 
@@ -19,6 +20,7 @@ from odoo.addons.mail.tests.common import mail_new_test_user
 from .common import DAY, STEP_JOB_CRON, T0
 from .common import AutomationMassMailingCase as Case
 
+_logger = logging.getLogger(__name__)
 BATCH_SIZE = "automation_oca_mass_mailing.step_batch_size"
 TIME_BUDGET = "automation_oca_mass_mailing.step_time_budget"
 
@@ -69,7 +71,9 @@ class TestVolume(Case):
                 for index in range(1, size + 1)
             ]
         )
-        a13 = self._create_configuration("Volume", domain="[('name', '=like', 'Vol %')]")
+        a13 = self._create_configuration(
+            "Volume", domain="[('name', '=like', 'Vol %')]"
+        )
         v1 = self._create_step(a13, "Volume note", "mail")
         v2 = self._create_step(
             a13,
@@ -109,7 +113,9 @@ class TestVolume(Case):
             ),
             self.env["mail.mail"]
             .sudo()
-            .search_count([("automation_record_step_id.configuration_step_id", "=", v1.id)]),
+            .search_count(
+                [("automation_record_step_id.configuration_step_id", "=", v1.id)]
+            ),
             Step.search_count(
                 [
                     ("configuration_step_id", "=", v1.id),
@@ -135,7 +141,9 @@ class TestVolume(Case):
         )
 
     def _last_trigger_id(self):
-        return self.env["ir.cron.trigger"].sudo().search([], order="id desc", limit=1).id
+        return (
+            self.env["ir.cron.trigger"].sudo().search([], order="id desc", limit=1).id
+        )
 
     def _patch_batch_boundary(self, before=None, after=None):
         """Patch the module's batch-boundary method (Data), to observe or
@@ -267,12 +275,16 @@ class TestVolume(Case):
         self.assertEqual(record_step.state, "done")
         self.assertEqual(len(record_step.mailing_trace_ids), 1)
 
-    @mute_logger("odoo.addons.automation_oca_mass_mailing.models.automation_record_step")
+    @mute_logger(
+        "odoo.addons.automation_oca_mass_mailing.models.automation_record_step"
+    )
     def test_at29_partial_failure(self):
         """AT-29 (R50, R54): the rendering fails for L2 only. L1 and L3 get
         their email; L2's step is in error and left nothing behind. A retry
         sends exactly one email."""
-        a16 = self._create_configuration("Partial failure", domain="[('type', '=', 'lead')]")
+        a16 = self._create_configuration(
+            "Partial failure", domain="[('type', '=', 'lead')]"
+        )
         e1 = self._create_step(a16, "Hello", "mail")
         e2 = self._create_step(
             a16,
@@ -311,12 +323,16 @@ class TestVolume(Case):
         self.assertEqual(len(self.traces(e1, self.lead_2)), 1)
         self.assertEqual(step_l2.state, "done")
 
-    @mute_logger("odoo.addons.automation_oca_mass_mailing.models.automation_record_step")
+    @mute_logger(
+        "odoo.addons.automation_oca_mass_mailing.models.automation_record_step"
+    )
     def test_at29_failure_after_the_email(self):
         """R50: a step that fails after its email and trace were created
         (here, while creating its children) keeps neither; it is in error
         with the traceback, and a retry sends exactly one email."""
-        a16 = self._create_configuration("Late failure", domain="[('type', '=', 'lead')]")
+        a16 = self._create_configuration(
+            "Late failure", domain="[('type', '=', 'lead')]"
+        )
         e1 = self._create_step(a16, "Hello", "mail")
         self._create_step(
             a16,
@@ -446,12 +462,18 @@ class TestVolume(Case):
 
         vol_0150 = leads.filtered(lambda lead: lead.name == "Vol 0150")
         with self.mock_mail_gateway(), self.at(T0):
+            # Not assertRaises: Odoo's rolls back a savepoint of its own, taken
+            # before the "commits", which would drop them.
+            killed = False
             with (
                 self._patch_batch_boundary(after=commit),
                 self._patch_rendering(vol_0150, SimulatedKill),
-                self.assertRaises(SimulatedKill),
             ):
-                self.run_step_job()
+                try:
+                    self.run_step_job()
+                except SimulatedKill:
+                    killed = True
+            self.assertTrue(killed, "the job was cut off")
             self.assertEqual(len(commits), 1)
             commits[-1].rollback()
             self.env.invalidate_all(flush=False)
@@ -489,13 +511,16 @@ class TestVolume(Case):
             self.run_step_job()
             self.env.flush_all()
             elapsed = time.monotonic() - started
+            _logger.info("AT-33: one call of the step job took %.1f s", elapsed)
             self.assertLess(elapsed, 50, f"the step job took {elapsed:.1f} s")
             self.assertFalse(self._steps(v1, "scheduled"))
             self.assertFalse(self._step_job_triggers_due(after_id=last_trigger))
             mails = (
                 self.env["mail.mail"]
                 .sudo()
-                .search([("automation_record_step_id.configuration_step_id", "=", v1.id)])
+                .search(
+                    [("automation_record_step_id.configuration_step_id", "=", v1.id)]
+                )
             )
             self.assertEqual(len(mails), 2000)
             self.assertEqual(set(mails.mapped("state")), {"outgoing"})

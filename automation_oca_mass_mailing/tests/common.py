@@ -207,11 +207,11 @@ class AutomationMassMailingCase(MassSMSCommon):
         return response
 
     def run_step_job(self):
-        """"Run the step job": automation_oca's scheduled action."""
+        """ "Run the step job": automation_oca's scheduled action."""
         self.env["automation.record.step"]._cron_automation_steps()
 
     def run_steps(self):
-        """"Run the steps": the step job, then the mail queue (revised for
+        """ "Run the steps": the step job, then the mail queue (revised for
         #34: emails are queued, R30, R47)."""
         self.run_step_job()
         self.process_mail_queue()
