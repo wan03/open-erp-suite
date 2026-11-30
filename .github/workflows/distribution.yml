@@ -1,0 +1,349 @@
+name: distribution
+
+# specs/distribution.md section 6, and the profile checks of specs/oca-replacements.md
+# R9-R14. It needs no secrets and publishes nothing: images stay on the runners.
+
+on:
+  pull_request:
+    branches:
+      - "19.0*"
+  push:
+    branches:
+      - "19.0"
+  schedule:
+    - cron: "0 5 * * 1"
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  IMAGE: open-erp-suite:ci
+  IMAGE_CACHE_KEY: suite-image-${{ github.run_id }}-${{ github.run_attempt }}
+  CI_LOGIN: ci-admin@example.com
+
+jobs:
+  check:
+    name: static checks and unit tests
+    runs-on: ubuntu-24.04
+    outputs:
+      entries: ${{ steps.entries.outputs.entries }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: "3.12"
+      - name: check-distribution (R100)
+        run: scripts/check-distribution
+      - name: Unit tests of scripts/ (R110)
+        run: |
+          pip install "pytest==9.2.0"
+          python -m pytest -v scripts/tests
+      - name: Matrix of install entries (R103, oca-replacements R11)
+        id: entries
+        run: |
+          entries="$(PYTHONPATH=scripts python -m suitectl profiles list --json \
+            | python -c 'import json,sys; print(json.dumps(json.load(sys.stdin) + ["all", "all-demo"]))')"
+          echo "entries=${entries}" >> "$GITHUB_OUTPUT"
+          echo "${entries}"
+
+  build:
+    name: build the image
+    needs: check
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Build (R30-R35)
+        run: |
+          # R107: the weekly run builds without any cache.
+          extra=""
+          if [ "${{ github.event_name }}" = "schedule" ]; then extra="--no-cache --pull"; fi
+          docker buildx build --load ${extra} \
+            --platform linux/amd64 \
+            --build-arg SUITE_COMMIT="${GITHUB_SHA}" \
+            -f distribution/Dockerfile -t "${IMAGE}" .
+      - name: suitectl doctor (R34)
+        run: docker run --rm "${IMAGE}" doctor
+      - name: Pins and user (acceptance test 13)
+        run: |
+          docker run --rm "${IMAGE}" version | tee pins.json
+          expected="$(sed -n 's/^ARG ODOO_COMMIT=//p' distribution/Dockerfile)"
+          test "$(python3 -c 'import json; print(json.load(open("pins.json"))["odoo_commit"])')" = "${expected}"
+          test "$(docker run --rm --entrypoint id "${IMAGE}")" = "uid=1001(odoo) gid=1001(odoo) groups=1001(odoo)"
+          test "$(docker image inspect -f '{{ index .Config.Labels "org.opencontainers.image.revision" }}' "${IMAGE}")" = "${GITHUB_SHA}"
+      - name: Profile checks on the image (oca-replacements R12, R13)
+        run: docker run --rm --entrypoint python "${IMAGE}" /opt/suite/scripts/check-profiles
+      - name: Save the image for the next jobs
+        run: docker save "${IMAGE}" | gzip -1 > /tmp/suite-image.tar.gz
+      - uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: /tmp/suite-image.tar.gz
+          key: ${{ env.IMAGE_CACHE_KEY }}
+
+  install:
+    name: install ${{ matrix.entry }}
+    needs: [check, build]
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        entry: ${{ fromJSON(needs.check.outputs.entries) }}
+    defaults:
+      run:
+        working-directory: distribution
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: /tmp/suite-image.tar.gz
+          key: ${{ env.IMAGE_CACHE_KEY }}
+          fail-on-cache-miss: true
+      - name: Load the image
+        run: gunzip -c /tmp/suite-image.tar.gz | docker load
+      - name: Settings and random secrets
+        run: ../scripts/ci-setup-instance "${IMAGE}"
+      - name: Start db and proxy (R103 step 1)
+        run: |
+          docker compose up -d --wait db
+          docker compose up -d --no-deps proxy
+      - name: Install (R103 step 2)
+        run: |
+          args=""
+          case "${{ matrix.entry }}" in
+            all|all-demo)
+              for name in $(PYTHONPATH=../scripts python3 -m suitectl profiles list --json | python3 -c 'import json,sys; print(" ".join(json.load(sys.stdin)))'); do
+                args="${args} --profile ${name}"
+              done ;;
+            *) args="--profile ${{ matrix.entry }}" ;;
+          esac
+          if [ "${{ matrix.entry }}" = "all-demo" ]; then args="${args} --with-demo"; fi
+          docker compose run --rm -T odoo install ${args} 2>&1 | tee install.log
+      - name: checklog-odoo (R103 step 3, oca-replacements R11)
+        run: |
+          cd .. && pipx run --spec "checklog-odoo==1.0" checklog-odoo distribution/install.log
+      - name: Recorded parameters (acceptance test 14)
+        run: |
+          psql() { docker compose exec -T db psql -U postgres -d ci -tAc "$1"; }
+          case "${{ matrix.entry }}" in
+            all|all-demo) expected="$(PYTHONPATH=../scripts python3 -m suitectl profiles list --json | python3 -c 'import json,sys; print(",".join(sorted(set(json.load(sys.stdin)) | {"base"})))')" ;;
+            *) expected="$(printf '%s\n' base "${{ matrix.entry }}" | sort -u | paste -sd,)" ;;
+          esac
+          test "$(psql "select value from ir_config_parameter where key='suite.profiles'")" = "${expected}"
+          test "$(psql "select value from ir_config_parameter where key='web.base.url'")" = "https://suite.test"
+      - name: Inventory does not install Manufacturing (oca-replacements R10)
+        if: matrix.entry == 'inventory'
+        run: |
+          state="$(docker compose exec -T db psql -U postgres -d ci -tAc "select coalesce((select state from ir_module_module where name='mrp'), 'absent')")"
+          echo "mrp: ${state}"
+          test "${state}" != "installed"
+      - name: Serve (R103 step 4)
+        run: docker compose up -d --wait --wait-timeout 900 odoo
+      - name: Smoke test (R104)
+        run: |
+          docker compose cp proxy:/data/caddy/pki/authorities/local/root.crt /tmp/root.crt
+          case "${{ matrix.entry }}" in all|all-demo) profile=all ;; *) profile="${{ matrix.entry }}" ;; esac
+          python3 ../scripts/smoke-test --url https://suite.test --db ci \
+            --login "${CI_LOGIN}" --password "$(cat secrets/admin_password)" \
+            --profile "${profile}" --cacert /tmp/root.crt
+      - name: Logs
+        if: failure()
+        run: docker compose logs --no-color
+
+  upgrade-plan:
+    name: base image for the upgrade test
+    needs: check
+    runs-on: ubuntu-24.04
+    outputs:
+      base: ${{ steps.plan.outputs.base }}
+      entries: ${{ steps.plan.outputs.entries }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Entries the base commit can install (R105)
+        id: plan
+        env:
+          ENTRIES: ${{ needs.check.outputs.entries }}
+          PR_BASE: ${{ github.event.pull_request.base.sha }}
+          PUSH_BEFORE: ${{ github.event.before }}
+        run: |
+          base="${PR_BASE:-${PUSH_BEFORE:-}}"
+          if [ -z "${base}" ] || ! git cat-file -e "${base}^{commit}" 2>/dev/null; then
+            base="$(git rev-parse HEAD^)"
+          fi
+          echo "base=${base}" >> "$GITHUB_OUTPUT"
+          available="[]"
+          if git cat-file -e "${base}:distribution/Dockerfile" 2>/dev/null; then
+            available="$(python3 - "${base}" <<'EOF'
+          import json, os, subprocess, sys
+          base = sys.argv[1]
+          entries = json.loads(os.environ["ENTRIES"])
+          profiles = [e for e in entries if e not in ("all", "all-demo")]
+          def present(name):
+              return subprocess.run(["git", "cat-file", "-e", f"{base}:distribution/profiles/{name}.toml"],
+                                    capture_output=True).returncode == 0
+          ok = [e for e in profiles if present(e)]
+          if ok and len(ok) == len(profiles):
+              ok += ["all", "all-demo"]
+          print(json.dumps(ok))
+          EOF
+          )"
+          fi
+          for entry in $(echo "${ENTRIES}" | python3 -c 'import json,sys; print(" ".join(json.load(sys.stdin)))'); do
+            if ! echo "${available}" | python3 -c "import json,sys; sys.exit(0 if '${entry}' in json.load(sys.stdin) else 1)"; then
+              echo "skipped: no base image for ${entry}"
+            fi
+          done
+          echo "entries=${available}" >> "$GITHUB_OUTPUT"
+
+  upgrade:
+    name: upgrade ${{ matrix.entry }}
+    needs: [build, upgrade-plan]
+    # R105: without a base image the job is skipped (neutral), never passed.
+    if: needs.upgrade-plan.outputs.entries != '[]'
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        entry: ${{ fromJSON(needs.upgrade-plan.outputs.entries) }}
+    defaults:
+      run:
+        working-directory: distribution
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          ref: ${{ needs.upgrade-plan.outputs.base }}
+          path: base-commit
+      - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: /tmp/suite-image.tar.gz
+          key: ${{ env.IMAGE_CACHE_KEY }}
+          fail-on-cache-miss: true
+      - name: Load the new image and build the base image
+        run: |
+          gunzip -c /tmp/suite-image.tar.gz | docker load
+          cd ../base-commit
+          docker buildx build --load --platform linux/amd64 \
+            --build-arg SUITE_COMMIT="${{ needs.upgrade-plan.outputs.base }}" \
+            -f distribution/Dockerfile -t open-erp-suite:base .
+      - name: Settings and random secrets
+        run: ../scripts/ci-setup-instance open-erp-suite:base
+      - name: Install with the base image
+        run: |
+          docker compose up -d --wait db
+          docker compose up -d --no-deps proxy
+          args=""
+          case "${{ matrix.entry }}" in
+            all|all-demo)
+              for name in $(PYTHONPATH=../base-commit/scripts python3 -m suitectl profiles list --json | python3 -c 'import json,sys; print(" ".join(json.load(sys.stdin)))'); do
+                args="${args} --profile ${name}"
+              done ;;
+            *) args="--profile ${{ matrix.entry }}" ;;
+          esac
+          if [ "${{ matrix.entry }}" = "all-demo" ]; then args="${args} --with-demo"; fi
+          docker compose run --rm -T odoo install ${args}
+      - name: Upgrade with the new image (R81)
+        run: SUITE_IMAGE="${IMAGE}" docker compose run --rm -T odoo upgrade 2>&1 | tee upgrade.log
+      - name: checklog-odoo on the upgrade log (R103 step 3)
+        run: |
+          cd .. && pipx run --spec "checklog-odoo==1.0" checklog-odoo distribution/upgrade.log
+      - name: Serve with the new image and smoke test (R104)
+        run: |
+          SUITE_IMAGE="${IMAGE}" docker compose up -d --wait --wait-timeout 900 odoo
+          docker compose cp proxy:/data/caddy/pki/authorities/local/root.crt /tmp/root.crt
+          case "${{ matrix.entry }}" in all|all-demo) profile=all ;; *) profile="${{ matrix.entry }}" ;; esac
+          python3 ../scripts/smoke-test --url https://suite.test --db ci \
+            --login "${CI_LOGIN}" --password "$(cat secrets/admin_password)" \
+            --profile "${profile}" --cacert /tmp/root.crt
+      - name: Logs
+        if: failure()
+        run: docker compose logs --no-color
+
+  backup-restore:
+    name: backup and restore
+    needs: build
+    runs-on: ubuntu-24.04
+    defaults:
+      run:
+        working-directory: distribution
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: /tmp/suite-image.tar.gz
+          key: ${{ env.IMAGE_CACHE_KEY }}
+          fail-on-cache-miss: true
+      - name: Load the image
+        run: gunzip -c /tmp/suite-image.tar.gz | docker load
+      - name: Settings and random secrets
+        run: ../scripts/ci-setup-instance "${IMAGE}"
+      - name: Install base and serve (R106 step 1)
+        run: |
+          docker compose up -d --wait db
+          docker compose up -d --no-deps proxy
+          docker compose run --rm -T odoo install --profile base
+          docker compose up -d --wait --wait-timeout 900 odoo
+          docker compose cp proxy:/data/caddy/pki/authorities/local/root.crt /tmp/root.crt
+      - name: Probe data (R106 step 2)
+        run: |
+          python3 ../scripts/backup-probe create --url https://suite.test --db ci \
+            --login "${CI_LOGIN}" --password "$(cat secrets/admin_password)" --cacert /tmp/root.crt
+      - name: Backup (R106 step 3)
+        run: docker compose exec -T odoo suitectl backup
+      - name: Lose the database and the filestore (R106 step 4)
+        run: |
+          docker compose stop odoo
+          docker compose exec -T db dropdb -U postgres ci
+          docker compose run --rm -T --no-deps --entrypoint sh odoo -c 'rm -rf /var/lib/odoo/filestore/ci'
+      - name: Restore (R106 step 5)
+        run: |
+          backup="$(sudo ls backups/ci | grep -E '^[0-9]{8}T[0-9]{6}Z$' | tail -n 1)"
+          test -n "${backup}"
+          echo "BACKUP=/backups/ci/${backup}" >> "$GITHUB_ENV"
+          docker compose run --rm -T odoo restore "/backups/ci/${backup}"
+      - name: The probe survived (R106 step 6)
+        run: |
+          docker compose up -d --wait --wait-timeout 900 odoo
+          python3 ../scripts/backup-probe check --url https://suite.test --db ci \
+            --login "${CI_LOGIN}" --password "$(cat secrets/admin_password)" --cacert /tmp/root.crt
+      - name: A second restore without --force exits 7 (R106 step 7)
+        run: |
+          set +e
+          docker compose run --rm -T odoo restore "${BACKUP}"
+          code=$?
+          set -e
+          echo "exit code ${code}"
+          test "${code}" -eq 7
+      - name: Logs
+        if: failure()
+        run: docker compose logs --no-color
+
+  released-pins:
+    name: unreleased pins released at last (R10)
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: "3.12"
+      - run: scripts/check-distribution --released-pins

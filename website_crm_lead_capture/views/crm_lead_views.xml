@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <!-- R77: the form page and the consent fields, read-only, for salespeople. -->
+    <record id="crm_lead_view_form" model="ir.ui.view">
+        <field name="name">crm.lead.form.lead.capture</field>
+        <field name="model">crm.lead</field>
+        <field name="inherit_id" ref="crm.crm_lead_view_form" />
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside">
+                <page name="website_lead_capture" string="Website form">
+                    <group>
+                        <group name="lead_capture_form" string="Form">
+                            <field name="website_form_page" readonly="1" />
+                        </group>
+                        <group name="lead_capture_consent" string="Marketing consent">
+                            <field name="marketing_consent" readonly="1" />
+                            <field name="marketing_consent_date" readonly="1" />
+                            <field name="marketing_consent_list_id" readonly="1" />
+                            <field name="marketing_consent_text" readonly="1" />
+                        </group>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>
