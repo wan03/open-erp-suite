@@ -3,7 +3,9 @@
      License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl). -->
 <odoo>
     <record id="res_config_settings_view_form" model="ir.ui.view">
-        <field name="name">res.config.settings.view.form.website.seo.structured.data</field>
+        <field
+            name="name"
+        >res.config.settings.view.form.website.seo.structured.data</field>
         <field name="model">res.config.settings</field>
         <field name="inherit_id" ref="website.res_config_settings_view_form" />
         <field name="arch" type="xml">
@@ -27,13 +29,15 @@
                         invisible="website_seo_business_type in ('Organization', 'OnlineStore')"
                     >
                         <div class="text-muted">
-                            <span invisible="website_seo_opening_hours_count">No hours yet</span>
+                            <span
+                                invisible="website_seo_opening_hours_count"
+                            >No hours yet</span>
                             <span invisible="not website_seo_opening_hours_count">
                                 <field
-                                    name="website_seo_opening_hours_count"
-                                    class="oe_inline"
-                                    readonly="1"
-                                /> lines
+                                name="website_seo_opening_hours_count"
+                                class="oe_inline"
+                                readonly="1"
+                            /> lines
                             </span>
                         </div>
                         <button

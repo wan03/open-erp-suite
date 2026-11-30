@@ -43,7 +43,9 @@
         <field name="res_model">website.business.hours</field>
         <field name="view_mode">list</field>
         <field name="help" type="html">
-            <p class="o_view_nocontent_smiling_face">Add the hours your business is open</p>
+            <p
+                class="o_view_nocontent_smiling_face"
+            >Add the hours your business is open</p>
             <p>
                 Search engines show them for local businesses. A day can have several lines,
                 for example a morning and an afternoon.

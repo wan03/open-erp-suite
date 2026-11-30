@@ -385,8 +385,7 @@ class TestStructuredData(StructuredDataCommon, TransactionCase):
                 "@type": "Organization",
                 "name": "Example Inc",
                 "url": "https://example.test/",
-                "logo": f"{self.w2.get_base_url()}/web/image/website/"
-                f"{self.w2.id}/logo",
+                "logo": f"{self.w2.get_base_url()}/web/image/website/{self.w2.id}/logo",
                 "image": f"{self.w2.get_base_url()}/web/image/website/"
                 f"{self.w2.id}/logo",
             },

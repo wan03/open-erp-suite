@@ -1,7 +1,7 @@
 # Clean-room record: website_seo_structured_data
 
-- Spec: specs/website_storefront.md @ e3d77049d59374102eeb28ac2516d70a984edfa5
-  (section B.2, R40–R49, and acceptance tests 25–31)
+- Spec: specs/website_storefront.md @ e3d77049d59374102eeb28ac2516d70a984edfa5 (section
+  B.2, R40–R49, and acceptance tests 25–31)
 - Spec sources: specs/\_sources/website_storefront.md @
   e3d77049d59374102eeb28ac2516d70a984edfa5 (not read by the implementation session, as
   `standards/role-impl.md` requires)
