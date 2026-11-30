@@ -154,6 +154,13 @@ class LeadCaptureFormOptionPlugin extends Plugin {
             LeadCaptureTagsAction,
             LeadCaptureConsentAction,
         },
+        // R78: the honeypot is added when a form is rendered, like
+        // Community's form signature; it is not saved with the page.
+        clean_for_save_handlers: ({root}) => {
+            for (const honeypotEl of root.querySelectorAll(".o_lead_capture_hp")) {
+                honeypotEl.remove();
+            }
+        },
     };
 }
 

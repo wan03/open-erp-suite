@@ -12,6 +12,9 @@ from contextlib import contextmanager
 from datetime import timedelta
 from unittest.mock import patch
 
+from lxml import html
+from markupsafe import Markup
+
 from odoo import fields
 from odoo.tests import RecordCapturer, tagged
 from odoo.tools import html2plaintext, mute_logger
@@ -429,6 +432,20 @@ class TestHoneypot(LeadCaptureCase):
         self.assertIn("crm.lead", message)
         self.assertIn(QUOTE_URL, message)
         self.assertNotIn("marta", message.lower())
+
+    def test_52_honeypot_in_html_field(self):
+        """R78: a builder form kept in an HTML field (as in a product page
+        description) gets the honeypot when rendered; other forms do not."""
+        value = Markup(
+            '<p>Pide tu cotizacion</p><form action="/website/form/" '
+            'data-model_name="crm.lead"><input name="name"/></form>'
+            '<form action="/shop/cart/update"><input name="qty"/></form>'
+        )
+        rendered = self.env["ir.qweb.field.html"].value_to_html(value, {})
+        doc = html.fromstring(f"<div>{rendered}</div>")
+        builder_form, other_form = doc.xpath("//form")
+        self.assert_honeypot(builder_form)
+        self.assertFalse(other_form.xpath(".//input[@name='website_url_extra']"))
 
     def test_52_honeypot_on_contact_form(self):
         """R78, R79 (test 52), Q7: the same applies to Community's contact form,

@@ -190,3 +190,28 @@ class TestLeadMerge(TransactionCase):
             "medium_id",
         ):
             self.assertNotIn(name, writable)
+
+
+@tagged("post_install", "-at_install")
+class TestSpanish(TransactionCase):
+    def test_r2_spanish_terms(self):
+        """R2: the module ships Spanish for its strings, with the wording the
+        spec gives in brackets."""
+        self.env["res.lang"]._activate_lang("es_DO")
+        self.env["ir.module.module"]._load_module_terms(
+            ["website_crm_lead_capture"], ["es_DO"], overwrite=True
+        )
+        field = (
+            self.env["ir.model.fields"]
+            ._get("crm.lead", "website_form_page")
+            .with_context(lang="es_DO")
+        )
+        self.assertEqual(field.field_description, "Página del formulario")
+        env_es = self.env["crm.lead"].with_context(lang="es_DO").env
+        self.assertEqual(
+            env_es._(
+                "Send me news and offers by email. I can unsubscribe at any time."
+            ),
+            "Quiero recibir noticias y ofertas por correo. Puedo darme de baja "
+            "cuando quiera.",
+        )

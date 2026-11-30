@@ -58,5 +58,7 @@ class TestLeadCaptureTour(LeadCaptureCase):
         self.assertIsNone(box.get("required"))
         label = form.xpath(".//*[contains(@class, 's_lead_capture_consent_label')]")[0]
         self.assertEqual(label.text_content().strip(), CONSENT_LABEL_EN)
+        self.assertEqual(len(form.xpath(".//input[@name='website_url_extra']")), 1)
         self.env.invalidate_all()
         self.assertIn("s_lead_capture_consent", page.view_id.arch_db)
+        self.assertNotIn("website_url_extra", page.view_id.arch_db)

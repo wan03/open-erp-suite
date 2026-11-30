@@ -48,6 +48,15 @@ registerWebsitePreviewTour(
             trigger:
                 ":iframe form[data-model_name='crm.lead'] input[name=tag_ids]:not(:visible)",
         },
+        {
+            content: "Close the tag picker, which stays open for more tags",
+            trigger: ".o-hb-selectMany2X-dropdown input",
+            run: "press Escape",
+        },
+        {
+            content: "The tag picker is closed",
+            trigger: "body:not(:has(.o-hb-selectMany2X-dropdown))",
+        },
         ...pickOption("Lead source", "Formulario web"),
         {
             content: "The source is saved in the form as a hidden field",
