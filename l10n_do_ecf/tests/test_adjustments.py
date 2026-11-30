@@ -664,9 +664,7 @@ class TestEcfAdjustments(AdjustmentCommon):
             type_code="43",
             post=False,
             lines=[
-                self.line(
-                    "Gasto menor", 1, 500.0, self.tax_0_purchase, discount=-10.0
-                )
+                self.line("Gasto menor", 1, 500.0, self.tax_0_purchase, discount=-10.0)
             ],
         )
         self.assertRefused(bill, "Gasto menor")
@@ -842,9 +840,7 @@ class TestEcfAdjustments(AdjustmentCommon):
                 self.line("Descuento 44", 1, -50.0, self.tax_18, product=self.desc),
             ],
         )
-        self.assertRefused(
-            move, "Descuento 44: type 44 requires billing indicator 4"
-        )
+        self.assertRefused(move, "Descuento 44: type 44 requires billing indicator 4")
 
     def test_r106_not_billable_refused(self):
         """R106.1: an adjustment of indicator 0 is refused."""
@@ -907,9 +903,7 @@ class TestEcfAdjustments(AdjustmentCommon):
             lines=[
                 self.line("Item con propina", 1, 1000.0, tipped),
                 self.line("Item sin propina", 1, 100.0, self.tax_18),
-                self.line(
-                    "Descuento minimo", 1, -0.04, self.tax_18, product=self.desc
-                ),
+                self.line("Descuento minimo", 1, -0.04, self.tax_18, product=self.desc),
             ],
         )
         self.assertRefused(move, r"Descuento minimo: as a percentage .* 0\.00 %")
@@ -1226,4 +1220,3 @@ class TestEcfAdjustmentsRoundTrip(AdjustmentCommon):
                 ],
             )
         )
-
