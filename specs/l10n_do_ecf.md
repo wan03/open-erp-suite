@@ -538,8 +538,8 @@ everything the XSDs do not say.
   and a token can only post documents signed by that same certificate.
   - **R70a.1. Two ways to be trusted.** The signing certificate (the _leaf_) is trusted
     when **(a)** its SHA-256 fingerprint is on the buyer partner's list of trusted e-CF
-    certificates (a _pin_), or **(b)** its subject `serialNumber` equals the response's
-    `RNCComprador` **and** it chains to a trusted root that applies to the e-CF's
+    certificates (a _pin_), or **(b)** it names the response's `RNCComprador` as its
+    holder (R70a.9) **and** it chains to a trusted root that applies to the e-CF's
     company (R70a.2, R70a.3). In both cases the time rules (R70a.4) and the key-usage
     rule (R70a.5) must also hold. A self-signed certificate can carry any
     `serialNumber`, so the subject alone proves nothing (decision of 2026-11-26).
@@ -591,12 +591,34 @@ everything the XSDs do not say.
   - **R70a.7. Revocation** of the certificates used under R70a.1 is checked with the
     certification authorities' CRLs, as specified in `specs/l10n_do_ecf_revocation.md`
     (RV1–RV27).
+  - **R70a.9. The buyer's RNC in the certificate (maintainer decision, 2026-11-30).**
+    The certificate policies of Viafirma and OGTIC put a natural person's cédula in the
+    subject `serialNumber` (`IDCDO-<number>`, or an `IDC`/`PAS` prefix), and a company's
+    RNC in `organizationIdentifier` (OID 2.5.4.97, `VATDO-<RNC>`; the policies' own
+    examples also show `VAT-` and other prefixes). Sources:
+    https://cps.viafirma.do/CP-VIAFIRMA-DO-PI-TAX-SW.pdf,
+    CP-VIAFIRMA-ELECTRONIC-SEAL.pdf,
+    https://ca.ogtic.gob.do/politicas/CP-OGTIC-C-SW.pdf, CP-OGTIC-ELECTRONIC-SEAL.pdf,
+    §3.1.2 and §7.1.2 of each. For R70a.1 (b) the certificate names `RNCComprador` when:
+    - its subject `organizationIdentifier` is `VATDO-<RNC>`, `VAT-<RNC>`, or a bare RNC,
+      and the digits of `<RNC>` equal `RNCComprador`; or
+    - its subject `serialNumber` is a bare RNC (9 or 11 digits, no letters) equal to
+      `RNCComprador`.
+
+    Any other `serialNumber` (a person's `IDC…`/`PAS…`, or any value with letters) never
+    names a buyer. A response signed by such a certificate is trusted only through a pin
+    (R70a.1 (a)); otherwise it goes to review. When a user accepts a reviewed response,
+    the form offers to pin its certificate on the buyer, so the next response from that
+    signer is trusted (our design; this is the existing "may trust the certificate").
+    Mapping a person's cédula to a buyer is out of scope.
+
   - **R70a.8. Setup instructions.** The module's `readme/CONFIGURE.md` gains a step 9,
     in our own words: an administrator adds the root certificates of the Dominican
     accredited certification authorities in _Invoicing > Configuration > Dominican
     e-CF > Trusted certification authorities_; a root can be limited to one company, and
     roots without a company apply to every company; the list is empty by default. That
     menu item is visible to system administrators and accounting managers (R70a.2).
+
 - **R70b. Answers reveal nothing (our design).** To callers, every refusal under R69 is
   the same HTTP 400 with the fixed text "documento no aceptado". The specific reason is
   only logged. Parser and XSD error texts are never sent back.
@@ -1050,6 +1072,13 @@ in these tests is also validated against the shipped XSD.
        Uploading `P2` (self-signed, not a CA) → refused. Uploading `RA` twice without a
        company → the second is refused; `RA` once with company A and once with no
        company → both stored.
+    10. _Buyer identity (R70a.9)._ `RA` is shared. Leaf `L9` like `L1` but without
+        `serialNumber` and with `organizationIdentifier` `VATDO-131000002` → approved;
+        with `VAT-131000002` → approved; with `131000002` → approved; with
+        `VATDO-131000009` → review. Leaf `L10` like `L1` but with `serialNumber`
+        `IDCDO-00100000004` → review; then a user accepts the review and pins `L10`, and
+        a second ACECF signed by `L10` for the same buyer → approved. Leaf `L11` with
+        `serialNumber` `RNC131000002` (letters) → review.
 
 Each of these is a `TransactionCase`, except 15 (report rendering, checked by text
 extraction from the PDF), 18 (`HttpCase`, calling the controller) and the ACECF cases of
