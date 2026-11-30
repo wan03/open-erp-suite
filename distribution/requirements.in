@@ -88,6 +88,7 @@ odoo-addon-website_sale_require_legal==19.0.*
 odoo-addon-website_sale_stock_available==19.0.*
 odoo-addon-website_sale_vat_required==19.0.*
 odoo-addon-website_sale_wishlist_keep==19.0.*
+./account_cutoff_start_end_dates
 ./automation_oca_mass_mailing
 ./l10n_do_dgii_formats
 ./l10n_do_ecf
