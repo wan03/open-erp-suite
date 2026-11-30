@@ -13,9 +13,12 @@ from odoo.exceptions import UserError
 from odoo.tools import float_compare, float_is_zero, float_repr, float_round
 
 from ..const import (
+    CREDIT_NOTE_ITBIS_DAYS,
     DGII_CURRENCY_CODES,
     ITBIS_RATES,
     MAX_LINES,
+    NOTE_TYPES,
+    PURCHASE_TYPES,
     RFCE_THRESHOLD,
     SUPPORTED_ADDITIONAL_TAX_CODES,
 )
@@ -23,9 +26,11 @@ from . import xmltools as xt
 
 FORCED_INDICATOR = {"43": "4", "44": "4", "47": "4", "46": "3"}
 NO_ADDITIONAL_TAX_TYPES = ("41", "43", "46", "47")
-# R107, R114: types whose XSD has no DescuentosORecargos and no line surcharge.
+# R107, R114, R118.2: types whose XSD has no DescuentosORecargos and no line
+# discount or surcharge; notes on them follow the same rule.
 NO_ADJUSTMENT_TYPES = ("43", "47")
 NO_LINE_SURCHARGE_TYPES = ("43", "47")
+NO_LINE_DISCOUNT_TYPES = ("43", "47")
 MAX_ADJUSTMENT_ENTRIES = 20  # R108, Appendix A.6
 # R113: billing indicators in words, as printed.
 INDICATOR_WORDS = {
@@ -50,13 +55,17 @@ B_SERIES_TYPES = {
 
 
 def referenced_type(ncf):
-    """e-CF type of a referenced document number (e-NCF or series B)."""
+    """R115: e-CF type of a referenced document number: an e-NCF's characters
+    2-3; a series-B NCF's characters 2-3 and a legacy 19-character NCF's
+    characters 10-11, mapped to the matching e-CF type."""
     if not ncf:
         return None
     if ncf.startswith("E") and len(ncf) == 13:
         return ncf[1:3]
     if ncf.startswith("B") and len(ncf) == 11:
         return B_SERIES_TYPES.get(ncf[1:3])
+    if ncf[:1] in ("A", "P") and len(ncf) == 19:
+        return B_SERIES_TYPES.get(ncf[9:11])
     return None
 
 
@@ -209,6 +218,20 @@ class EcfBuilder:
             )
         indicator = itbis[:1].l10n_do_ecf_billing_indicator or "4"
         forced = FORCED_INDICATOR.get(self.type)
+        base = self._purchase_base()
+        if not forced and base in FORCED_INDICATOR:
+            # R118.2: a note on a 43 or 47 carries only exempt lines.
+            forced = FORCED_INDICATOR[base]
+            if indicator != forced:
+                self.errors.append(
+                    self.env._(
+                        "Line %(line)s: a note on a type %(base)s document requires "
+                        "billing indicator 4 (exempt), as the document it modifies.",
+                        line=xt.first_line(line.name),
+                        base=base,
+                    )
+                )
+            return indicator
         if forced and indicator != forced:
             self.errors.append(
                 self.env._(
@@ -291,7 +314,29 @@ class EcfBuilder:
         # R114: a negative line discount is a line surcharge.
         surcharge_pct = -discount_pct if discount_pct < 0 else 0.0
         discount_pct = max(discount_pct, 0.0)
-        if surcharge_pct and self.type in NO_LINE_SURCHARGE_TYPES:
+        rule = self._rule_type()
+        if (discount_pct or surcharge_pct) and self._purchase_base() in (
+            NO_LINE_DISCOUNT_TYPES
+        ):
+            # R118.2: the XSDs of 43 and 47 have neither.
+            self.errors.append(
+                self.env._(
+                    "Line %(line)s: a note on a type %(base)s document cannot carry "
+                    "a line discount or surcharge (the modified document's type has "
+                    "none).",
+                    line=xt.first_line(line.name),
+                    base=rule,
+                )
+            )
+        elif discount_pct and rule in NO_LINE_DISCOUNT_TYPES:
+            self.errors.append(
+                self.env._(
+                    "Line %(line)s: type %(type)s does not allow a line discount.",
+                    line=xt.first_line(line.name),
+                    type=rule,
+                )
+            )
+        elif surcharge_pct and rule in NO_LINE_SURCHARGE_TYPES:
             self.errors.append(
                 self.env._(
                     "Line %(line)s: type %(type)s does not allow a line surcharge "
@@ -314,7 +359,8 @@ class EcfBuilder:
         if not name:
             self.errors.append(self.env._("Line %s needs a product or a label.", index))
         description = xt.clean_text(line.name, 1000)
-        is_service = self.type == "47" or (line.product_id.type == "service")
+        # R29, R118.2: always a service on type 47 and on notes on a 47.
+        is_service = rule == "47" or (line.product_id.type == "service")
         item = {
             "NumeroLinea": str(index),
             "IndicadorFacturacion": indicator,
@@ -429,12 +475,13 @@ class EcfBuilder:
                 )
             )
             return None
-        if self.type in NO_ADJUSTMENT_TYPES:
+        if self._rule_type() in NO_ADJUSTMENT_TYPES:
+            # R107, R118.2: notes on 43 and 47 follow their base type.
             self.errors.append(
                 self.env._(
                     "Global discounts and surcharges are not allowed on type "
-                    "%(type)s (line %(line)s).",
-                    type=self.type,
+                    "%(type)s or on notes on it (line %(line)s).",
+                    type=self._rule_type(),
                     line=name,
                 )
             )
@@ -603,11 +650,12 @@ class EcfBuilder:
                         code=code,
                     )
                 )
-            elif self.type in NO_ADDITIONAL_TAX_TYPES:
+            elif self.type in NO_ADDITIONAL_TAX_TYPES or self._purchase_base():
+                # R37, R118.2: nor do notes on 41, 43 and 47.
                 self.errors.append(
                     self.env._(
                         "Type %(type)s does not allow additional taxes (%(tax)s).",
-                        type=self.type,
+                        type=self._rule_type(),
                         tax=tax.name,
                     )
                 )
@@ -636,12 +684,28 @@ class EcfBuilder:
         )
         itbis_withheld = self.round(itbis_withheld)
         isr_withheld = self.round(isr_withheld)
-        if self.type in ("41", "47"):
+        # R38, R118.3: notes on 41 and 47 follow the rule of their base type.
+        rule = self._rule_type() if self.type in NOTE_TYPES else self.type
+        if rule in ("41", "47"):
             block = {"IndicadorAgenteRetencionoPercepcion": "1"}
-            if self.type == "41":
+            if rule == "41":
                 block["MontoITBISRetenido"] = xt.fmt_amount(itbis_withheld)
                 if isr_withheld and is_service:
                     block["MontoISRRetenido"] = xt.fmt_amount(isr_withheld)
+            elif self.type in NOTE_TYPES:
+                has_isr = any(
+                    tax.l10n_do_ecf_withholding_kind == "isr" for tax in withholding
+                )
+                if not has_isr and not self._text_correction():
+                    self.errors.append(
+                        self.env._(
+                            "Line %(line)s: a note on a type 47 document needs an ISR "
+                            "withholding tax on every line, as the payment abroad it "
+                            "modifies.",
+                            line=xt.first_line(line.name),
+                        )
+                    )
+                block["MontoISRRetenido"] = xt.fmt_amount(isr_withheld)
             else:
                 # TODO: 0.00 when no ISR is withheld (question 8 on issue #6).
                 block["MontoISRRetenido"] = xt.fmt_amount(isr_withheld)
@@ -947,7 +1011,11 @@ class EcfBuilder:
         document, else 0."""
         origin_date = self.reference.get("date")
         note_date = self.move.invoice_date
-        if origin_date and note_date and note_date - origin_date > timedelta(days=30):
+        if (
+            origin_date
+            and note_date
+            and note_date - origin_date > timedelta(days=CREDIT_NOTE_ITBIS_DAYS)
+        ):
             return "1"
         return "0"
 
@@ -984,7 +1052,10 @@ class EcfBuilder:
             "ActividadEconomica": xt.clean_text(
                 company.l10n_do_ecf_economic_activity, 100
             ),
-            "CodigoVendedor": xt.clean_text(self.move.invoice_user_id.login, 60),
+            # R118.4: types 41, 43 and 47 have none, nor do notes on them.
+            "CodigoVendedor": None
+            if self._purchase_base()
+            else xt.clean_text(self.move.invoice_user_id.login, 60),
             "FechaEmision": xt.fmt_date(self.move.invoice_date),
         }
 
@@ -1000,14 +1071,26 @@ class EcfBuilder:
         return partner, rnc, foreign_id
 
     def _rule_type(self):
-        """R9: types 33 and 34 follow the rule of the document they modify."""
-        if self.type in ("33", "34"):
-            return referenced_type(self.reference.get("ncf")) or "31"
+        """R9, R115: types 33 and 34 follow the rule of the document they modify
+        (their base type); other types their own."""
+        if self.type in NOTE_TYPES:
+            return (
+                self.reference.get("base_type")
+                or referenced_type(self.reference.get("ncf"))
+                or "31"
+            )
         return self.type
 
+    def _purchase_base(self):
+        """R118: the base type of a note on a 41, 43 or 47, else None."""
+        if self.type in NOTE_TYPES:
+            rule = self._rule_type()
+            return rule if rule in PURCHASE_TYPES else None
+        return None
+
     def _buyer(self, totals):
-        """R9, R10: Comprador."""
-        if self.type == "43":
+        """R9, R10, R118.1: Comprador."""
+        if self._rule_type() == "43":
             return None
         partner, rnc, foreign_id = self._buyer_identity()
         name = xt.clean_text(partner.name, 150)
@@ -1035,8 +1118,10 @@ class EcfBuilder:
                     missing=", ".join(missing),
                 )
             )
-        if self.type == "47":
+        if rule == "47":
             return {"IdentificadorExtranjero": foreign_id, "RazonSocialComprador": name}
+        if rule == "41":
+            return {"RNCComprador": rnc, "RazonSocialComprador": name}
         street = ", ".join(p for p in (partner.street, partner.street2) if p)
         buyer = {
             "RNCComprador": rnc,
@@ -1055,12 +1140,13 @@ class EcfBuilder:
         return buyer
 
     def _reference(self):
-        """R36: InformacionReferencia."""
+        """R36, R119: InformacionReferencia."""
         reference = self.reference
         if not reference.get("ncf"):
             return None
         return {
             "NCFModificado": reference["ncf"],
+            "RNCOtroContribuyente": reference.get("other_rnc") or None,
             "FechaNCFModificado": xt.fmt_date(reference.get("date")),
             "CodigoModificacion": reference.get("code"),
             "RazonModificacion": xt.clean_text(reference.get("reason"), 90)

@@ -673,6 +673,9 @@ class TestEcfNotes(EcfCommon):
 
     def test_46_received_notes(self):
         """R116, R115, R130, acceptance 46."""
+        # An e-CF of the same journal comes first: received documents never
+        # continue its numbering.
+        self.b41()
         bill = self.bill(
             self.partner_u,
             "2026-08-03",
@@ -682,6 +685,8 @@ class TestEcfNotes(EcfCommon):
         self.assertFalse(bill.l10n_latam_document_type_id)
         self.post(bill)
         self.assertEqual(bill.state, "posted")
+        self.assertTrue(bill.name and bill.name != "/")
+        self.assertFalse(bill.name.startswith("E"), bill.name)
         self.assertFalse(bill.l10n_do_ecf_document_ids)
         note = self.reverse(bill, "2026-08-10")
         self.assertEqual(note.move_type, "in_refund")
@@ -689,6 +694,7 @@ class TestEcfNotes(EcfCommon):
         self.assertFalse(note.l10n_latam_available_document_type_ids)
         self.post(note)
         self.assertEqual(note.state, "posted")
+        self.assertFalse(note.name.startswith("E"), note.name)
         self.assertFalse(note.l10n_do_ecf_encf)
         self.assertFalse(note.l10n_do_ecf_document_ids)
         debit = self.debit(bill, "2026-08-12", "Flete", copy_lines=True)
@@ -706,6 +712,9 @@ class TestEcfNotes(EcfCommon):
         )
         self.assertEqual(by_hand.state, "posted")
         self.assertFalse(by_hand.l10n_do_ecf_document_ids)
+        self.assertFalse(
+            {bill.name, note.name, debit.name, by_hand.name} & {"/", False}
+        )
         self.assertEqual(self.fake.calls, [])
         own = self.make_invoice(
             partner=self.partner_u,
