@@ -1,6 +1,7 @@
 # Copyright 2026 open-erp-suite contributors
 # License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl).
 from datetime import datetime
+from unittest.mock import patch
 
 from odoo.fields import Command
 from odoo.tests import tagged
@@ -83,12 +84,11 @@ class TestStructuredData(WebsiteSaleSeoCase):
         self.assertNotIn("priceValidUntil", offer)
 
     def test_r51_out_of_stock_when_not_sellable(self):
-        """R51: availability is OutOfStock when the product cannot be added to the cart."""
-        self.p1.sale_ok = False
-        variant = self.p1.product_variant_id
-        with MockRequest(self.env(user=self.website.user_id), website=self.website):
-            data = variant.with_user(self.website.user_id)._to_markup_data(self.website)
-        self.assertEqual(data["offers"]["availability"], SCHEMA + "OutOfStock")
+        """R51: availability is OutOfStock when the product cannot go in the cart."""
+        product_model = self.registry["product.product"]
+        with patch.object(product_model, "_is_add_to_cart_allowed", lambda self: False):
+            offer = self.product_block(self.p1)["offers"]
+        self.assertEqual(offer["availability"], SCHEMA + "OutOfStock")
 
     def test_r51_existing_availability_is_kept(self):
         """R51, test 34 (rule only): an availability set by another module is kept.
@@ -98,11 +98,13 @@ class TestStructuredData(WebsiteSaleSeoCase):
         an availability.
         """
         variant = self.p1.product_variant_id
-        offer = {"@type": "Offer", "price": 1180.0, "availability": SCHEMA + "OutOfStock"}
+        offer = {
+            "@type": "Offer",
+            "price": 1180.0,
+            "availability": SCHEMA + "OutOfStock",
+        }
         with MockRequest(self.env, website=self.website):
-            variant._website_sale_seo_complete_offer(
-                offer, self.website, SCHEMA + "x"
-            )
+            variant._website_sale_seo_complete_offer(offer, self.website, SCHEMA + "x")
         self.assertEqual(offer["availability"], SCHEMA + "OutOfStock")
 
     def test_r51_product_group_variants(self):
@@ -141,7 +143,7 @@ class TestStructuredData(WebsiteSaleSeoCase):
         self.assertEqual(len(urls), 2)
 
     def test_r52_zero_price(self):
-        """R52, test 35: a zero price gives no offers; no Product block without rating."""
+        """R52, test 35: no offers at price 0, and no Product block without rating."""
         tree = self.get_tree(self.p3.website_url)
         self.assertFalse(self.blocks_of_type(tree, "Product", "ProductGroup"))
         self.assertEqual(len(self.blocks_of_type(tree, "BreadcrumbList")), 1)

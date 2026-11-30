@@ -31,7 +31,8 @@ class TestImageCache(WebsiteSaleSeoCase):
         return re.search(r"unique=([^&]+)", src).group(1)
 
     def image_url(self, record, field):
-        return f"/web/image/{record._name}/{record.id}/{field}?unique={self.unique(record)}"
+        unique = self.unique(record)
+        return f"/web/image/{record._name}/{record.id}/{field}?unique={unique}"
 
     def cache_control(self, url):
         response = self.url_open(url)
@@ -56,7 +57,7 @@ class TestImageCache(WebsiteSaleSeoCase):
         srcs = [
             img.get("src")
             for img in tree.xpath('//img[contains(@class, "oe_product_image_img")]')
-            if f"/product.template/{self.p1.id}/" in img.get("src")
+            if img.xpath("ancestor::a[1]/@title") == [self.p1.name]
         ]
         self.assertEqual(len(srcs), 1)
         self.assertIn("/image_512/", srcs[0])
@@ -84,7 +85,13 @@ class TestImageCache(WebsiteSaleSeoCase):
         )
         self.category.image_1920 = make_png((3, 3, 3))
         self.website.favicon = make_png((5, 5, 5), size=(32, 32))
-        for field in ("image_1920", "image_1024", "image_512", "image_256", "image_128"):
+        for field in (
+            "image_1920",
+            "image_1024",
+            "image_512",
+            "image_256",
+            "image_128",
+        ):
             for record in (self.p1, variant, extra, variant_image, self.category):
                 self.assert_public(self.image_url(record, field))
         for field in ("logo", "favicon"):
@@ -120,7 +127,9 @@ class TestImageCache(WebsiteSaleSeoCase):
 
     def test_r61_no_unique(self):
         """R61, test 42: without unique, Community's headers are kept."""
-        cache = self.assert_not_public(f"/web/image/product.template/{self.p1.id}/image_512")
+        cache = self.assert_not_public(
+            f"/web/image/product.template/{self.p1.id}/image_512"
+        )
         self.assertNotIn("immutable", cache)
 
     def test_r61_other_website(self):

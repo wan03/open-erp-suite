@@ -14,6 +14,11 @@ CAROUSEL_IMG = (
 )
 
 
+def tile_name(img):
+    """Name of the product whose shop tile holds ``img``."""
+    return img.xpath("ancestor::a[1]/@title")[0]
+
+
 @tagged("post_install", "-at_install")
 class TestImageLoading(WebsiteSaleSeoCase):
     @classmethod
@@ -53,7 +58,7 @@ class TestImageLoading(WebsiteSaleSeoCase):
             [img.get("fetchpriority") for img in images], ["high"] + [None] * 7
         )
         # Page order follows the products' order.
-        self.assertIn(f"/product.template/{self.p1.id}/", images[0].get("src"))
+        self.assertEqual(tile_name(images[0]), self.p1.name)
 
     def test_r56_setting_zero(self):
         """R56, test 38: with the setting at 0, all images are lazy."""
@@ -92,8 +97,12 @@ class TestImageLoading(WebsiteSaleSeoCase):
     def test_r57_product_page_main_image(self):
         """R57, test 39: the first carousel image is eager, the others stay lazy."""
         self.p1.product_template_image_ids = [
-            Command.create({"name": "Vista lateral", "image_1920": make_png((1, 2, 3))}),
-            Command.create({"name": "Vista trasera", "image_1920": make_png((4, 5, 6))}),
+            Command.create(
+                {"name": "Vista lateral", "image_1920": make_png((1, 2, 3))}
+            ),
+            Command.create(
+                {"name": "Vista trasera", "image_1920": make_png((4, 5, 6))}
+            ),
         ]
         tree = self.get_tree(self.p1.website_url)
         carousel = tree.xpath(CAROUSEL_IMG)
@@ -142,26 +151,24 @@ class TestImageLoading(WebsiteSaleSeoCase):
         """R59, test 40: grid images use image_512, a srcset and sizes."""
         self.p2.website_size_x = 2
         images = self.grid_images()
-        by_template = {}
-        for img in images:
-            match = re.search(r"/product\.template/(\d+)/", img.get("src"))
-            by_template[int(match.group(1))] = img
-        img = by_template[self.p1.id]
+        by_name = {tile_name(img): img for img in images}
+        img = by_name[self.p1.name]
         src = img.get("src")
         self.assertIn("/image_512/", src)
+        holder = re.search(r"^/web/image/([\w.]+/\d+)/", src).group(1)
         unique = re.search(r"unique=([^&]+)", src).group(1)
         entries = [entry.strip().split(" ") for entry in img.get("srcset").split(",")]
         self.assertEqual([width for _url, width in entries], ["256w", "512w", "1024w"])
         for (url, _width), field in zip(
             entries, ("image_256", "image_512", "image_1024"), strict=True
         ):
-            self.assertIn(f"/product.template/{self.p1.id}/{field}/", url)
+            self.assertIn(f"/web/image/{holder}/{field}/", url)
             self.assertIn(f"unique={unique}", url)
         self.assertEqual(
             img.get("sizes"), "(min-width: 992px) calc(100vw * 1 / 4), 50vw"
         )
         self.assertEqual(
-            by_template[self.p2.id].get("sizes"),
+            by_name[self.p2.name].get("sizes"),
             "(min-width: 992px) calc(100vw * 2 / 4), 50vw",
         )
 
