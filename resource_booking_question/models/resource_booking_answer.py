@@ -27,14 +27,12 @@ class ResourceBookingAnswer(models.Model):
 
     booking_id = fields.Many2one(
         comodel_name="resource.booking",
-        string="Booking",
         required=True,
         index=True,
         ondelete="cascade",
     )
     question_id = fields.Many2one(
         comodel_name="resource.booking.question",
-        string="Question",
         index=True,
         ondelete="set null",
     )
@@ -59,7 +57,8 @@ class ResourceBookingAnswer(models.Model):
             if answer.option_ids - question.option_ids:
                 raise ValidationError(
                     self.env._(
-                        "The options chosen must belong to the question “%(question)s”.",
+                        "The options chosen must belong to the question "
+                        "“%(question)s”.",
                         question=answer.question_id.name,
                     )
                 )

@@ -11,7 +11,6 @@ class ResourceBookingQuestionOption(models.Model):
 
     question_id = fields.Many2one(
         comodel_name="resource.booking.question",
-        string="Question",
         required=True,
         index=True,
         ondelete="cascade",

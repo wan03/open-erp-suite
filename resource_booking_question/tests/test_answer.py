@@ -25,7 +25,9 @@ class TestAnswer(QuestionCase):
         booking = self._book_with_answers()
         answers = booking.answer_ids
         self.assertEqual(len(answers), 2)
-        self.assertEqual(answers.mapped("question_label"), ["Company name", "Team size"])
+        self.assertEqual(
+            answers.mapped("question_label"), ["Company name", "Team size"]
+        )
         self.assertEqual(answers.mapped("value_text"), ["Ejemplo Muebles SRL", "11-50"])
         self.assertEqual(answers.mapped("question_id"), self.q1 + self.q2)
         self.assertEqual(answers.mapped("answer_type"), ["line", "choice"])

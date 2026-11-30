@@ -119,7 +119,9 @@ class ResourceBooking(models.Model):
             description = _without_answers_block(meeting.description)
             description += booking._answers_block()
             new_value = description if not is_html_empty(description) else False
-            if (meeting.description or False) != new_value:
+            # Compare as stored (sanitised) to skip writes that change nothing.
+            stored = meeting._fields["description"].convert_to_cache(new_value, meeting)
+            if (stored or False) != (meeting.description or False):
                 meeting.write({"description": new_value})
 
     def _sync_meeting(self):
