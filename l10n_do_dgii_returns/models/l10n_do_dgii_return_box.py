@@ -76,8 +76,7 @@ class L10nDoDgiiReturnBox(models.Model):
     counterpart_account_id = fields.Many2one(
         "account.account",
         string="Counterpart account",
-        help="Account the closing entry uses for this reduction of the amount to "
-        "pay.",
+        help="Account the closing entry uses for this reduction of the amount to pay.",
     )
     source_ids = fields.One2many("l10n_do_dgii.return.source", "box_id", "Sources")
     source_count = fields.Integer(compute="_compute_source_count")

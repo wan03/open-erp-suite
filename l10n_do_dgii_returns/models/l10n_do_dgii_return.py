@@ -312,9 +312,7 @@ class L10nDoDgiiReturn(models.Model):
     def write(self, vals):
         if not self.env.context.get(INTERNAL):
             if any(r.state in ("filed", "closed") for r in self):
-                raise UserError(
-                    self.env._("A filed DGII return cannot be changed.")
-                )
+                raise UserError(self.env._("A filed DGII return cannot be changed."))
             for name in ("company_id", "kind", "period", "version"):
                 if name in vals and any(
                     (r[name].id if name == "company_id" else r[name]) != vals[name]
@@ -478,9 +476,7 @@ class L10nDoDgiiReturn(models.Model):
     def _store_differences(self):
         """R11: boxes whose amount or quantity differs from the previous
         version."""
-        previous = {
-            box.code: box for box in self.previous_version_id.box_ids
-        }
+        previous = {box.code: box for box in self.previous_version_id.box_ids}
         for box in self.box_ids:
             before = previous.get(box.code)
             values = {
@@ -540,9 +536,7 @@ class L10nDoDgiiReturn(models.Model):
         self._check_manager()
         for ret in self:
             if ret.state != "filed":
-                raise UserError(
-                    self.env._("Only a filed return gets a closing entry.")
-                )
+                raise UserError(self.env._("Only a filed return gets a closing entry."))
             if ret.closing_move_id:
                 raise UserError(self.env._("This return already has a closing entry."))
             ClosingBuilder(ret).post()
@@ -552,9 +546,7 @@ class L10nDoDgiiReturn(models.Model):
         self._check_manager()
         self.ensure_one()
         if self.state not in ("filed", "closed"):
-            raise UserError(
-                self.env._("Only a filed return can get a new version.")
-            )
+            raise UserError(self.env._("Only a filed return can get a new version."))
         latest = self.search(
             [
                 ("company_id", "=", self.company_id.id),

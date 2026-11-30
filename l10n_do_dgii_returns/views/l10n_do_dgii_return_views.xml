@@ -44,8 +44,16 @@
                     domain="[('error_count', '>', 0)]"
                 />
                 <group>
-                    <filter name="group_period" string="Period" context="{'group_by': 'period'}" />
-                    <filter name="group_kind" string="Kind" context="{'group_by': 'kind'}" />
+                    <filter
+                        name="group_period"
+                        string="Period"
+                        context="{'group_by': 'period'}"
+                    />
+                    <filter
+                        name="group_kind"
+                        string="Kind"
+                        context="{'group_by': 'kind'}"
+                    />
                 </group>
             </search>
         </field>
@@ -116,8 +124,8 @@
                             <div class="o_stat_info">
                                 <span class="o_stat_value">
                                     <field name="error_count" /> / <field
-                                        name="warning_count"
-                                    />
+                                    name="warning_count"
+                                />
                                 </span>
                                 <span class="o_stat_text">Errors / warnings</span>
                             </div>
@@ -174,7 +182,10 @@
                                 name="ofv_receipt_number"
                                 readonly="state not in ('draft', 'computed')"
                             />
-                            <field name="closing_move_id" invisible="not closing_move_id" />
+                            <field
+                                name="closing_move_id"
+                                invisible="not closing_move_id"
+                            />
                             <field
                                 name="reversed_closing_move_id"
                                 invisible="not reversed_closing_move_id"
@@ -187,298 +198,322 @@
                         </group>
                     </group>
                     <notebook>
-                        <page
-                            string="Anexo A"
-                            name="anexo"
-                            invisible="kind != 'it1'"
-                        >
-                    <field name="anexo_box_ids" nolabel="1" colspan="2">
-                        <list
-                            editable="bottom"
-                            create="0"
-                            delete="0"
-                            decoration-muted="kind == 'derived'"
-                            decoration-info="kind == 'manual'"
-                        >
-                            <field name="sequence" column_invisible="1" />
-                            <field name="return_state" column_invisible="1" />
-                            <field name="currency_id" column_invisible="1" />
-                            <field name="has_quantity" column_invisible="1" />
-                            <field name="has_second" column_invisible="1" />
-                            <field name="has_rate" column_invisible="1" />
-                            <field name="edit_amount" column_invisible="1" />
-                            <field name="edit_second" column_invisible="1" />
-                            <field name="overridable" column_invisible="1" />
-                            <field name="has_counterpart" column_invisible="1" />
-                            <field name="value_hidden" column_invisible="1" />
-                            <field name="source_count" column_invisible="1" />
-                            <field name="section" readonly="1" />
-                            <field name="number" readonly="1" />
-                            <field name="column" readonly="1" />
-                            <field name="label_en" />
-                            <field name="label_es" readonly="1" />
-                            <field name="kind" readonly="1" />
-                            <field
-                                name="quantity"
-                                invisible="not has_quantity"
-                                optional="show"
-                            />
-                            <field name="amount" invisible="value_hidden" />
-                            <field
-                                name="second_amount"
-                                invisible="not has_second"
-                                optional="show"
-                            />
-                            <field name="rate" invisible="not has_rate" optional="show" />
-                            <field
-                                name="manual_amount"
-                                invisible="not edit_amount"
-                                readonly="return_state not in ('draft', 'computed')"
-                                optional="show"
-                            />
-                            <field
-                                name="manual_second"
-                                invisible="not edit_second"
-                                readonly="return_state not in ('draft', 'computed')"
-                                optional="show"
-                            />
-                            <field
-                                name="overridden"
-                                invisible="not overridable"
-                                readonly="return_state not in ('draft', 'computed')"
-                                optional="show"
-                            />
-                            <field
-                                name="counterpart_account_id"
-                                invisible="not has_counterpart"
-                                readonly="return_state not in ('draft', 'computed')"
-                                optional="show"
-                            />
-                            <button
-                                name="action_open_sources"
-                                type="object"
-                                string="Sources"
-                                icon="fa-list"
-                                invisible="source_count == 0"
-                            />
-                        </list>
-                    </field>
+                        <page string="Anexo A" name="anexo" invisible="kind != 'it1'">
+                            <field name="anexo_box_ids" nolabel="1" colspan="2">
+                                <list
+                                    editable="bottom"
+                                    create="0"
+                                    delete="0"
+                                    decoration-muted="kind == 'derived'"
+                                    decoration-info="kind == 'manual'"
+                                >
+                                    <field name="sequence" column_invisible="1" />
+                                    <field name="return_state" column_invisible="1" />
+                                    <field name="currency_id" column_invisible="1" />
+                                    <field name="has_quantity" column_invisible="1" />
+                                    <field name="has_second" column_invisible="1" />
+                                    <field name="has_rate" column_invisible="1" />
+                                    <field name="edit_amount" column_invisible="1" />
+                                    <field name="edit_second" column_invisible="1" />
+                                    <field name="overridable" column_invisible="1" />
+                                    <field
+                                        name="has_counterpart"
+                                        column_invisible="1"
+                                    />
+                                    <field name="value_hidden" column_invisible="1" />
+                                    <field name="source_count" column_invisible="1" />
+                                    <field name="section" readonly="1" />
+                                    <field name="number" readonly="1" />
+                                    <field name="column" readonly="1" />
+                                    <field name="label_en" />
+                                    <field name="label_es" readonly="1" />
+                                    <field name="kind" readonly="1" />
+                                    <field
+                                        name="quantity"
+                                        invisible="not has_quantity"
+                                        optional="show"
+                                    />
+                                    <field name="amount" invisible="value_hidden" />
+                                    <field
+                                        name="second_amount"
+                                        invisible="not has_second"
+                                        optional="show"
+                                    />
+                                    <field
+                                        name="rate"
+                                        invisible="not has_rate"
+                                        optional="show"
+                                    />
+                                    <field
+                                        name="manual_amount"
+                                        invisible="not edit_amount"
+                                        readonly="return_state not in ('draft', 'computed')"
+                                        optional="show"
+                                    />
+                                    <field
+                                        name="manual_second"
+                                        invisible="not edit_second"
+                                        readonly="return_state not in ('draft', 'computed')"
+                                        optional="show"
+                                    />
+                                    <field
+                                        name="overridden"
+                                        invisible="not overridable"
+                                        readonly="return_state not in ('draft', 'computed')"
+                                        optional="show"
+                                    />
+                                    <field
+                                        name="counterpart_account_id"
+                                        invisible="not has_counterpart"
+                                        readonly="return_state not in ('draft', 'computed')"
+                                        optional="show"
+                                    />
+                                    <button
+                                        name="action_open_sources"
+                                        type="object"
+                                        string="Sources"
+                                        icon="fa-list"
+                                        invisible="source_count == 0"
+                                    />
+                                </list>
+                            </field>
                         </page>
                         <page string="IT-1" name="it1" invisible="kind != 'it1'">
-                    <field name="it1_box_ids" nolabel="1" colspan="2">
-                        <list
-                            editable="bottom"
-                            create="0"
-                            delete="0"
-                            decoration-muted="kind == 'derived'"
-                            decoration-info="kind == 'manual'"
-                        >
-                            <field name="sequence" column_invisible="1" />
-                            <field name="return_state" column_invisible="1" />
-                            <field name="currency_id" column_invisible="1" />
-                            <field name="has_quantity" column_invisible="1" />
-                            <field name="has_second" column_invisible="1" />
-                            <field name="has_rate" column_invisible="1" />
-                            <field name="edit_amount" column_invisible="1" />
-                            <field name="edit_second" column_invisible="1" />
-                            <field name="overridable" column_invisible="1" />
-                            <field name="has_counterpart" column_invisible="1" />
-                            <field name="value_hidden" column_invisible="1" />
-                            <field name="source_count" column_invisible="1" />
-                            <field name="section" readonly="1" />
-                            <field name="number" readonly="1" />
-                            <field name="label_en" />
-                            <field name="label_es" readonly="1" />
-                            <field name="kind" readonly="1" />
-                            <field
-                                name="quantity"
-                                invisible="not has_quantity"
-                                optional="show"
-                            />
-                            <field name="amount" invisible="value_hidden" />
-                            <field
-                                name="second_amount"
-                                invisible="not has_second"
-                                optional="show"
-                            />
-                            <field name="rate" invisible="not has_rate" optional="show" />
-                            <field
-                                name="manual_amount"
-                                invisible="not edit_amount"
-                                readonly="return_state not in ('draft', 'computed')"
-                                optional="show"
-                            />
-                            <field
-                                name="manual_second"
-                                invisible="not edit_second"
-                                readonly="return_state not in ('draft', 'computed')"
-                                optional="show"
-                            />
-                            <field
-                                name="overridden"
-                                invisible="not overridable"
-                                readonly="return_state not in ('draft', 'computed')"
-                                optional="show"
-                            />
-                            <field
-                                name="counterpart_account_id"
-                                invisible="not has_counterpart"
-                                readonly="return_state not in ('draft', 'computed')"
-                                optional="show"
-                            />
-                            <button
-                                name="action_open_sources"
-                                type="object"
-                                string="Sources"
-                                icon="fa-list"
-                                invisible="source_count == 0"
-                            />
-                        </list>
-                    </field>
+                            <field name="it1_box_ids" nolabel="1" colspan="2">
+                                <list
+                                    editable="bottom"
+                                    create="0"
+                                    delete="0"
+                                    decoration-muted="kind == 'derived'"
+                                    decoration-info="kind == 'manual'"
+                                >
+                                    <field name="sequence" column_invisible="1" />
+                                    <field name="return_state" column_invisible="1" />
+                                    <field name="currency_id" column_invisible="1" />
+                                    <field name="has_quantity" column_invisible="1" />
+                                    <field name="has_second" column_invisible="1" />
+                                    <field name="has_rate" column_invisible="1" />
+                                    <field name="edit_amount" column_invisible="1" />
+                                    <field name="edit_second" column_invisible="1" />
+                                    <field name="overridable" column_invisible="1" />
+                                    <field
+                                        name="has_counterpart"
+                                        column_invisible="1"
+                                    />
+                                    <field name="value_hidden" column_invisible="1" />
+                                    <field name="source_count" column_invisible="1" />
+                                    <field name="section" readonly="1" />
+                                    <field name="number" readonly="1" />
+                                    <field name="label_en" />
+                                    <field name="label_es" readonly="1" />
+                                    <field name="kind" readonly="1" />
+                                    <field
+                                        name="quantity"
+                                        invisible="not has_quantity"
+                                        optional="show"
+                                    />
+                                    <field name="amount" invisible="value_hidden" />
+                                    <field
+                                        name="second_amount"
+                                        invisible="not has_second"
+                                        optional="show"
+                                    />
+                                    <field
+                                        name="rate"
+                                        invisible="not has_rate"
+                                        optional="show"
+                                    />
+                                    <field
+                                        name="manual_amount"
+                                        invisible="not edit_amount"
+                                        readonly="return_state not in ('draft', 'computed')"
+                                        optional="show"
+                                    />
+                                    <field
+                                        name="manual_second"
+                                        invisible="not edit_second"
+                                        readonly="return_state not in ('draft', 'computed')"
+                                        optional="show"
+                                    />
+                                    <field
+                                        name="overridden"
+                                        invisible="not overridable"
+                                        readonly="return_state not in ('draft', 'computed')"
+                                        optional="show"
+                                    />
+                                    <field
+                                        name="counterpart_account_id"
+                                        invisible="not has_counterpart"
+                                        readonly="return_state not in ('draft', 'computed')"
+                                        optional="show"
+                                    />
+                                    <button
+                                        name="action_open_sources"
+                                        type="object"
+                                        string="Sources"
+                                        icon="fa-list"
+                                        invisible="source_count == 0"
+                                    />
+                                </list>
+                            </field>
                         </page>
                         <page string="IR-17" name="ir17" invisible="kind != 'ir17'">
-                    <field name="ir17_box_ids" nolabel="1" colspan="2">
-                        <list
-                            editable="bottom"
-                            create="0"
-                            delete="0"
-                            decoration-muted="kind == 'derived'"
-                            decoration-info="kind == 'manual'"
-                        >
-                            <field name="sequence" column_invisible="1" />
-                            <field name="return_state" column_invisible="1" />
-                            <field name="currency_id" column_invisible="1" />
-                            <field name="has_quantity" column_invisible="1" />
-                            <field name="has_second" column_invisible="1" />
-                            <field name="has_rate" column_invisible="1" />
-                            <field name="edit_amount" column_invisible="1" />
-                            <field name="edit_second" column_invisible="1" />
-                            <field name="overridable" column_invisible="1" />
-                            <field name="has_counterpart" column_invisible="1" />
-                            <field name="value_hidden" column_invisible="1" />
-                            <field name="source_count" column_invisible="1" />
-                            <field name="section" readonly="1" />
-                            <field name="number" readonly="1" />
-                            <field name="label_en" />
-                            <field name="label_es" readonly="1" />
-                            <field name="kind" readonly="1" />
-                            <field
-                                name="quantity"
-                                invisible="not has_quantity"
-                                optional="show"
-                            />
-                            <field name="amount" invisible="value_hidden" />
-                            <field
-                                name="second_amount"
-                                invisible="not has_second"
-                                optional="show"
-                            />
-                            <field name="rate" invisible="not has_rate" optional="show" />
-                            <field
-                                name="manual_amount"
-                                invisible="not edit_amount"
-                                readonly="return_state not in ('draft', 'computed')"
-                                optional="show"
-                            />
-                            <field
-                                name="manual_second"
-                                invisible="not edit_second"
-                                readonly="return_state not in ('draft', 'computed')"
-                                optional="show"
-                            />
-                            <field
-                                name="overridden"
-                                invisible="not overridable"
-                                readonly="return_state not in ('draft', 'computed')"
-                                optional="show"
-                            />
-                            <field
-                                name="counterpart_account_id"
-                                invisible="not has_counterpart"
-                                readonly="return_state not in ('draft', 'computed')"
-                                optional="show"
-                            />
-                            <button
-                                name="action_open_sources"
-                                type="object"
-                                string="Sources"
-                                icon="fa-list"
-                                invisible="source_count == 0"
-                            />
-                        </list>
-                    </field>
+                            <field name="ir17_box_ids" nolabel="1" colspan="2">
+                                <list
+                                    editable="bottom"
+                                    create="0"
+                                    delete="0"
+                                    decoration-muted="kind == 'derived'"
+                                    decoration-info="kind == 'manual'"
+                                >
+                                    <field name="sequence" column_invisible="1" />
+                                    <field name="return_state" column_invisible="1" />
+                                    <field name="currency_id" column_invisible="1" />
+                                    <field name="has_quantity" column_invisible="1" />
+                                    <field name="has_second" column_invisible="1" />
+                                    <field name="has_rate" column_invisible="1" />
+                                    <field name="edit_amount" column_invisible="1" />
+                                    <field name="edit_second" column_invisible="1" />
+                                    <field name="overridable" column_invisible="1" />
+                                    <field
+                                        name="has_counterpart"
+                                        column_invisible="1"
+                                    />
+                                    <field name="value_hidden" column_invisible="1" />
+                                    <field name="source_count" column_invisible="1" />
+                                    <field name="section" readonly="1" />
+                                    <field name="number" readonly="1" />
+                                    <field name="label_en" />
+                                    <field name="label_es" readonly="1" />
+                                    <field name="kind" readonly="1" />
+                                    <field
+                                        name="quantity"
+                                        invisible="not has_quantity"
+                                        optional="show"
+                                    />
+                                    <field name="amount" invisible="value_hidden" />
+                                    <field
+                                        name="second_amount"
+                                        invisible="not has_second"
+                                        optional="show"
+                                    />
+                                    <field
+                                        name="rate"
+                                        invisible="not has_rate"
+                                        optional="show"
+                                    />
+                                    <field
+                                        name="manual_amount"
+                                        invisible="not edit_amount"
+                                        readonly="return_state not in ('draft', 'computed')"
+                                        optional="show"
+                                    />
+                                    <field
+                                        name="manual_second"
+                                        invisible="not edit_second"
+                                        readonly="return_state not in ('draft', 'computed')"
+                                        optional="show"
+                                    />
+                                    <field
+                                        name="overridden"
+                                        invisible="not overridable"
+                                        readonly="return_state not in ('draft', 'computed')"
+                                        optional="show"
+                                    />
+                                    <field
+                                        name="counterpart_account_id"
+                                        invisible="not has_counterpart"
+                                        readonly="return_state not in ('draft', 'computed')"
+                                        optional="show"
+                                    />
+                                    <button
+                                        name="action_open_sources"
+                                        type="object"
+                                        string="Sources"
+                                        icon="fa-list"
+                                        invisible="source_count == 0"
+                                    />
+                                </list>
+                            </field>
                         </page>
                         <page string="R9C" name="r9c" invisible="kind != 'ir17'">
-                    <field name="r9c_box_ids" nolabel="1" colspan="2">
-                        <list
-                            editable="bottom"
-                            create="0"
-                            delete="0"
-                            decoration-muted="kind == 'derived'"
-                            decoration-info="kind == 'manual'"
-                        >
-                            <field name="sequence" column_invisible="1" />
-                            <field name="return_state" column_invisible="1" />
-                            <field name="currency_id" column_invisible="1" />
-                            <field name="has_quantity" column_invisible="1" />
-                            <field name="has_second" column_invisible="1" />
-                            <field name="has_rate" column_invisible="1" />
-                            <field name="edit_amount" column_invisible="1" />
-                            <field name="edit_second" column_invisible="1" />
-                            <field name="overridable" column_invisible="1" />
-                            <field name="has_counterpart" column_invisible="1" />
-                            <field name="value_hidden" column_invisible="1" />
-                            <field name="source_count" column_invisible="1" />
-                            <field name="section" readonly="1" />
-                            <field name="number" readonly="1" />
-                            <field name="label_en" />
-                            <field name="label_es" readonly="1" />
-                            <field name="kind" readonly="1" />
-                            <field
-                                name="quantity"
-                                invisible="not has_quantity"
-                                optional="show"
-                            />
-                            <field name="amount" invisible="value_hidden" />
-                            <field
-                                name="second_amount"
-                                invisible="not has_second"
-                                optional="show"
-                            />
-                            <field name="rate" invisible="not has_rate" optional="show" />
-                            <field
-                                name="manual_amount"
-                                invisible="not edit_amount"
-                                readonly="return_state not in ('draft', 'computed')"
-                                optional="show"
-                            />
-                            <field
-                                name="manual_second"
-                                invisible="not edit_second"
-                                readonly="return_state not in ('draft', 'computed')"
-                                optional="show"
-                            />
-                            <field
-                                name="overridden"
-                                invisible="not overridable"
-                                readonly="return_state not in ('draft', 'computed')"
-                                optional="show"
-                            />
-                            <field
-                                name="counterpart_account_id"
-                                invisible="not has_counterpart"
-                                readonly="return_state not in ('draft', 'computed')"
-                                optional="show"
-                            />
-                            <button
-                                name="action_open_sources"
-                                type="object"
-                                string="Sources"
-                                icon="fa-list"
-                                invisible="source_count == 0"
-                            />
-                        </list>
-                    </field>
+                            <field name="r9c_box_ids" nolabel="1" colspan="2">
+                                <list
+                                    editable="bottom"
+                                    create="0"
+                                    delete="0"
+                                    decoration-muted="kind == 'derived'"
+                                    decoration-info="kind == 'manual'"
+                                >
+                                    <field name="sequence" column_invisible="1" />
+                                    <field name="return_state" column_invisible="1" />
+                                    <field name="currency_id" column_invisible="1" />
+                                    <field name="has_quantity" column_invisible="1" />
+                                    <field name="has_second" column_invisible="1" />
+                                    <field name="has_rate" column_invisible="1" />
+                                    <field name="edit_amount" column_invisible="1" />
+                                    <field name="edit_second" column_invisible="1" />
+                                    <field name="overridable" column_invisible="1" />
+                                    <field
+                                        name="has_counterpart"
+                                        column_invisible="1"
+                                    />
+                                    <field name="value_hidden" column_invisible="1" />
+                                    <field name="source_count" column_invisible="1" />
+                                    <field name="section" readonly="1" />
+                                    <field name="number" readonly="1" />
+                                    <field name="label_en" />
+                                    <field name="label_es" readonly="1" />
+                                    <field name="kind" readonly="1" />
+                                    <field
+                                        name="quantity"
+                                        invisible="not has_quantity"
+                                        optional="show"
+                                    />
+                                    <field name="amount" invisible="value_hidden" />
+                                    <field
+                                        name="second_amount"
+                                        invisible="not has_second"
+                                        optional="show"
+                                    />
+                                    <field
+                                        name="rate"
+                                        invisible="not has_rate"
+                                        optional="show"
+                                    />
+                                    <field
+                                        name="manual_amount"
+                                        invisible="not edit_amount"
+                                        readonly="return_state not in ('draft', 'computed')"
+                                        optional="show"
+                                    />
+                                    <field
+                                        name="manual_second"
+                                        invisible="not edit_second"
+                                        readonly="return_state not in ('draft', 'computed')"
+                                        optional="show"
+                                    />
+                                    <field
+                                        name="overridden"
+                                        invisible="not overridable"
+                                        readonly="return_state not in ('draft', 'computed')"
+                                        optional="show"
+                                    />
+                                    <field
+                                        name="counterpart_account_id"
+                                        invisible="not has_counterpart"
+                                        readonly="return_state not in ('draft', 'computed')"
+                                        optional="show"
+                                    />
+                                    <button
+                                        name="action_open_sources"
+                                        type="object"
+                                        string="Sources"
+                                        icon="fa-list"
+                                        invisible="source_count == 0"
+                                    />
+                                </list>
+                            </field>
                         </page>
                         <page
                             string="Manual other operations"

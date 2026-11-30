@@ -1,9 +1,9 @@
 from odoo import fields, models
 
 from ..const import (
+    DEDUCTIBLE_DESTINATIONS,
     DEFAULT_CARRIED_FORWARD_ACCOUNT,
     DEFAULT_NON_ADMITTED_ACCOUNT,
-    DEDUCTIBLE_DESTINATIONS,
 )
 
 ACCOUNT_DOMAIN = "[('deprecated', '=', False)]"

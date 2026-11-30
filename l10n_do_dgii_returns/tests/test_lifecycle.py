@@ -107,9 +107,7 @@ class TestLifecycle(DataSetM):
         # R14: the PDF's content (the PDF itself is rendered in test_tour, where
         # an HTTP server serves the report's assets to wkhtmltopdf).
         report = self.env.ref("l10n_do_dgii_returns.action_report_return")
-        html, kind = self.env["ir.actions.report"]._render_qweb_html(
-            report, ret.ids
-        )
+        html, kind = self.env["ir.actions.report"]._render_qweb_html(report, ret.ids)
         self.assertEqual(kind, "html")
         text = html.decode()
         self.assertIn("IT-1 202608", text)

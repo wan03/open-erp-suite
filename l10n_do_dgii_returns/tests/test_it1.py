@@ -97,9 +97,7 @@ class TestIt1DataSetM(DataSetM):
         sources = self.box(ret, "it1_11").source_ids
         self.assertEqual(
             sorted((s.move_id, round(s.amount, 2)) for s in sources),
-            sorted(
-                [(self.s1, 100000.0), (self.s2, 10000.0), (self.s5, -10000.0)]
-            ),
+            sorted([(self.s1, 100000.0), (self.s2, 10000.0), (self.s5, -10000.0)]),
         )
 
     def test_18_agreement_with_sent_formats(self):

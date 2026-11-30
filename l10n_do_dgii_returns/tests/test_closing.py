@@ -153,9 +153,7 @@ class TestClosing(DataSetM):
                 "it1_34": 2472.95,
             },
         )
-        changed = {
-            (box.form, box.number) for box in ret.box_ids.filtered("differs")
-        }
+        changed = {(box.form, box.number) for box in ret.box_ids.filtered("differs")}
         self.assertEqual(
             changed,
             {("anexo", n) for n in (9, 11, 54, 55, 56)}

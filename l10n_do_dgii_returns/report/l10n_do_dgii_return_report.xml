@@ -21,34 +21,54 @@
                         <h2 t-out="ret.name" />
                         <table class="table table-sm table-borderless">
                             <tr>
-                                <td><strong>Company RNC</strong></td>
+                                <td>
+                                    <strong>Company RNC</strong>
+                                </td>
                                 <td t-out="ret.company_vat" />
-                                <td><strong>Layout</strong></td>
+                                <td>
+                                    <strong>Layout</strong>
+                                </td>
                                 <td t-out="ret.layout" />
                             </tr>
                             <tr>
-                                <td><strong>Period</strong></td>
+                                <td>
+                                    <strong>Period</strong>
+                                </td>
                                 <td t-out="ret.period" />
-                                <td><strong>Version</strong></td>
+                                <td>
+                                    <strong>Version</strong>
+                                </td>
                                 <td>
                                     <span t-out="ret.version" />
                                     (<span t-field="ret.declaration_type" />)
                                 </td>
                             </tr>
                             <tr>
-                                <td><strong>Due date</strong></td>
-                                <td><span t-field="ret.due_date" /></td>
-                                <td><strong>State</strong></td>
-                                <td><span t-field="ret.state" /></td>
+                                <td>
+                                    <strong>Due date</strong>
+                                </td>
+                                <td>
+                                    <span t-field="ret.due_date" />
+                                </td>
+                                <td>
+                                    <strong>State</strong>
+                                </td>
+                                <td>
+                                    <span t-field="ret.state" />
+                                </td>
                             </tr>
                             <tr>
-                                <td><strong>Errors / warnings</strong></td>
+                                <td>
+                                    <strong>Errors / warnings</strong>
+                                </td>
                                 <td>
                                     <span t-out="ret.error_count" /> / <span
-                                        t-out="ret.warning_count"
-                                    />
+                                    t-out="ret.warning_count"
+                                />
                                 </td>
-                                <td><strong>OFV receipt number</strong></td>
+                                <td>
+                                    <strong>OFV receipt number</strong>
+                                </td>
                                 <td t-out="ret.ofv_receipt_number or ''" />
                             </tr>
                         </table>

@@ -849,9 +849,7 @@ class ReturnBuilder:
             for line in lines:
                 if line.move_id in closing:
                     continue
-                self.add(
-                    f"anexo_{number}", line.balance, move=line.move_id, line=line
-                )
+                self.add(f"anexo_{number}", line.balance, move=line.move_id, line=line)
 
     # Section IX (R36, R57)
 
@@ -1336,9 +1334,7 @@ class ReturnBuilder:
                 )
             )
         if manual:
-            parts.append(
-                self.env._("manual entries (%s)", fmt_money(manual))
-            )
+            parts.append(self.env._("manual entries (%s)", fmt_money(manual)))
         if rest:
             parts.append(self.env._("rounding (%s)", fmt_money(rest)))
         self.itbis_explanation = "; ".join(parts)

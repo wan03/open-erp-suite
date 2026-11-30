@@ -410,9 +410,7 @@ class DataSetM(ReturnsCommon):
                             "name": "Dividends",
                             "account_id": cls.account("21020100").id,
                             "debit": 100000.0,
-                            "tax_ids": [
-                                Command.set(t("ret_10_income_dividend").ids)
-                            ],
+                            "tax_ids": [Command.set(t("ret_10_income_dividend").ids)],
                         }
                     ),
                     Command.create(

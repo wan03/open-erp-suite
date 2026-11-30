@@ -38,7 +38,8 @@ registry.category("web_tour.tours").add("l10n_do_dgii_returns_it1_tour", {
         },
         {
             content: "The return is computed",
-            trigger: ".o_statusbar_status button.o_arrow_button_current[data-value='computed']",
+            trigger:
+                ".o_statusbar_status button.o_arrow_button_current[data-value='computed']",
         },
         {
             content: "Open the IT-1 page",
@@ -94,7 +95,8 @@ registry.category("web_tour.tours").add("l10n_do_dgii_returns_it1_tour", {
         },
         {
             content: "Still on the return",
-            trigger: ".o_form_view .o_field_widget[name='name']:contains('IT-1 202608')",
+            trigger:
+                ".o_form_view .o_field_widget[name='name']:contains('IT-1 202608')",
         },
     ],
 });
