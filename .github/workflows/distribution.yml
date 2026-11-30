@@ -261,7 +261,13 @@ jobs:
         run: SUITE_IMAGE="${IMAGE}" docker compose run --rm -T odoo upgrade 2>&1 | tee upgrade.log
       - name: checklog-odoo on the upgrade log (R103 step 3)
         run: |
-          cd .. && pipx run --spec "checklog-odoo==1.0" checklog-odoo distribution/upgrade.log
+          # When the base image has the same addons (a push to 19.0 without addon changes),
+          # suitectl reports "nothing to upgrade" and Odoo writes no log records to check.
+          if grep -q "^suitectl: nothing to upgrade" upgrade.log; then
+            echo "nothing was upgraded; no Odoo log to check"
+          else
+            cd .. && pipx run --spec "checklog-odoo==1.0" checklog-odoo distribution/upgrade.log
+          fi
       - name: Serve with the new image and smoke test (R104)
         run: |
           SUITE_IMAGE="${IMAGE}" docker compose up -d --wait --wait-timeout 900 odoo
