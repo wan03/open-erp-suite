@@ -1,8 +1,8 @@
 # Clean-room record: automation_oca_mass_mailing
 
 - Spec: specs/automation_oca_mass_mailing.md @ 625a6425535b0e4f829906a8831cb0d3f9303d00
-  (Part 2 only; revision of 2026-11-30, issue #28). The first implementation followed the
-  spec @ e06a01c42081a4ebb95d61840e2fce420626156b.
+  (Part 2 only; revision of 2026-11-30, issue #28). The first implementation followed
+  the spec @ e06a01c42081a4ebb95d61840e2fce420626156b.
 - Spec sources: specs/\_sources/automation_oca_mass_mailing.md @
   625a6425535b0e4f829906a8831cb0d3f9303d00 (not read by the implementation sessions, as
   `standards/role-impl.md` requires)
@@ -15,8 +15,8 @@
   PR #58 at 050bdd1dbf24dd07ba8b0382182dd88e3ad8e210) by inheritance only, and calls
   Odoo Community's `mass_mailing`, `mass_mailing_sms`, `mass_mailing_crm`, `sms`, `utm`,
   `link_tracker` and `phone_validation` (LGPL-3) through their public methods. No code
-  was copied from either. The unsubscribe headers of R44 follow the names the spec
-  gives and RFC 2369 / RFC 8058.
+  was copied from either. The unsubscribe headers of R44 follow the names the spec gives
+  and RFC 2369 / RFC 8058.
 - Python library: `phonenumbers` 8.12.57 (Apache-2.0), used through Community's
   `phone_validation`; not bundled.
 - Licence: AGPL-3, because the module depends on and extends `automation_oca` (spec 2.1,
