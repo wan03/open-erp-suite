@@ -91,7 +91,7 @@ registry.category("web_tour.tours").add("voip_oca_crm_tour_incoming_lead", {
         },
         {
             content: "The lead form opens",
-            trigger: ".o_form_view .o_field_widget[name='name'] :value(Mesa de reuniones)",
+            trigger: ".o_breadcrumb:contains(Mesa de reuniones)",
         },
         {
             content: "Answer",
@@ -141,7 +141,7 @@ registry.category("web_tour.tours").add("voip_oca_crm_tour_unknown_caller", {
         },
         {
             content: "Name the lead",
-            trigger: ".modal .o_form_view .o_field_widget[name='name'] input",
+            trigger: ".modal .o_form_view .o_field_widget[name='name'] :is(input, textarea)",
             run: "edit Lead desde llamada",
         },
         {

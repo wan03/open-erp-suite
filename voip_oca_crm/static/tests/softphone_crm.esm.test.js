@@ -15,7 +15,7 @@ import {click, contains, openFormView, start, startServer} from "@mail/../tests/
 import {defineModels, getService, onRpc, patchWithCleanup} from "@web/../tests/web_test_helpers";
 import {describe, expect, test} from "@odoo/hoot";
 import {CrmLead} from "@crm/../tests/mock_server/mock_models/crm_lead";
-import {animationFrame} from "@odoo/hoot-dom";
+import {animationFrame, queryOne} from "@odoo/hoot-dom";
 
 describe.current.tags("desktop");
 
@@ -99,9 +99,10 @@ test("R23, R34: the pop-up lists the caller's open leads; clicking one opens and
     fakeSip.deliverInvite("8095550101");
     await contains(".o_voip_softphone .o_voip_lead", {count: 1});
     await contains(".o_voip_softphone .o_voip_lead", {text: "20 sillas de oficina"});
-    await contains(".o_voip_softphone .o_voip_lead", {text: "New"});
-    await contains(".o_voip_softphone .o_voip_lead", {text: "Sam Seller"});
-    await contains(".o_voip_softphone .o_voip_lead", {text: "$ 1,500.00"});
+    const details = queryOne(".o_voip_softphone .o_voip_lead").textContent;
+    for (const text of ["New", "Sam Seller", "$ 1,500.00"]) {
+        expect(details).toInclude(text);
+    }
     await click(".o_voip_softphone .o_voip_lead");
     await animationFrame();
     expect(linked).toEqual([["crm.lead", leadId]]);

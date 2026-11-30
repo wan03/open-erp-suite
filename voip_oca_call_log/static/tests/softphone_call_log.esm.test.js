@@ -9,7 +9,7 @@ import {click, contains, insertText, openFormView, start, startServer} from "@ma
 import {defineModels, onRpc, patchWithCleanup} from "@web/../tests/web_test_helpers";
 import {describe, expect, test} from "@odoo/hoot";
 import {fakeSip, setupConnectedSoftphone, voipCallLogModels} from "./voip_call_log_test_helpers.esm";
-import {animationFrame} from "@odoo/hoot-dom";
+import {animationFrame, queryOne} from "@odoo/hoot-dom";
 import {getService} from "@web/../tests/web_test_helpers";
 
 describe.current.tags("desktop");
@@ -103,6 +103,7 @@ test("AT-23 (R6): a call from the contacts tab is linked to the contact", async 
 
 test("AT-23 (R6): a call again from a recent call keeps its linked record", async () => {
     const pyEnv = await startServer();
+    const leadId = pyEnv["crm.lead"].create({name: "20 sillas de oficina"});
     pyEnv["voip.call"].create({
         phone_number: "+1 809-555-0101",
         type_call: "outgoing",
@@ -110,7 +111,7 @@ test("AT-23 (R6): a call again from a recent call keeps its linked record", asyn
         pbx_id: 1,
         user_id: pyEnv.user.id,
         res_model: "crm.lead",
-        res_id: 3,
+        res_id: leadId,
         record_name: "20 sillas de oficina",
     });
     const created = recordRpc("create_call");
@@ -122,7 +123,7 @@ test("AT-23 (R6): a call again from a recent call keeps its linked record", asyn
     await click(".o_voip_softphone .o_voip_call_item");
     await click(".o_voip_softphone .o_voip_partner_header button.text-success");
     await contains(".o_voip_softphone .o_voip_call_record", {text: "20 sillas de oficina"});
-    expect(created[0][0]).toMatchObject({res_model: "crm.lead", res_id: 3});
+    expect(created[0][0]).toMatchObject({res_model: "crm.lead", res_id: leadId});
 });
 
 test("AT-23 (R6): a call typed on the keypad has no linked record", async () => {
@@ -151,8 +152,14 @@ test("AT-24 (R8): open document and send email act on the activity's record", as
         phone: "8095550101",
     });
     const typeId = pyEnv["mail.activity.type"].create({name: "Call", category: "phonecall"});
+    const [, , leadId] = pyEnv["crm.lead"].create([
+        {name: "Otra"},
+        {name: "Otra más"},
+        {name: "20 sillas de oficina"},
+    ]);
+    expect(leadId).toBe(3);
     const activityId = pyEnv["mail.activity"].create({
-        res_id: 3,
+        res_id: leadId,
         res_model: "crm.lead",
         res_name: "20 sillas de oficina",
         user_id: pyEnv.user.id,
@@ -337,7 +344,9 @@ test("R18, R21: the follow-up fields are sent when ticked", async () => {
     await contains(".o_voip_softphone .o_voip_wrap_up");
     await click(".o_voip_wrap_up input.o_voip_wrap_up_followup");
     await contains(".o_voip_wrap_up input.o_voip_wrap_up_followup_date");
-    expect(".o_voip_wrap_up input.o_voip_wrap_up_followup_date").toHaveValue("2026-12-03");
+    expect(queryOne(".o_voip_wrap_up input.o_voip_wrap_up_followup_date").value).toBe(
+        "2026-12-03"
+    );
     expect(".o_voip_wrap_up input.o_voip_wrap_up_followup_summary").toHaveValue("Follow-up call");
     await click(".o_voip_wrap_up .o_voip_wrap_up_save");
     await contains(".o_voip_softphone .o_voip_wrap_up", {count: 0});

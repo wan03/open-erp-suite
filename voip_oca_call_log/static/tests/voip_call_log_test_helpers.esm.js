@@ -7,12 +7,40 @@
     used by the widget") the simple way; the real rules are tested in Python.
 */
 import {fakeSip, installFakeSip} from "./fake_sip/fake_sip.esm";
-import {fields, patchWithCleanup} from "@web/../tests/web_test_helpers";
+import {fields, models, patchWithCleanup} from "@web/../tests/web_test_helpers";
 import {VoipAgent} from "@voip_oca/services/voip_agent_service.esm";
 import {VoipOcaCall} from "@voip_oca/../tests/mock_server/mock_models/voip_call.esm";
 import {mailModels} from "@mail/../tests/mail_test_helpers";
 import {session} from "@web/session";
 import {voipModels} from "@voip_oca/../tests/voip_test_helpers.esm";
+
+/** A stand-in for crm.lead: calls may be linked to any model. */
+export class CrmLead extends models.Model {
+    _name = "crm.lead";
+
+    name = fields.Char();
+    phone = fields.Char();
+    partner_id = fields.Many2one({relation: "res.partner"});
+}
+
+/** voip_oca's mock answers for the first partner when called by RPC. */
+export class ResPartner extends voipModels.ResPartner {
+    format_partner(ids) {
+        const [partner] = Array.isArray(ids) ? this.browse(ids) : this;
+        if (!partner) {
+            // Like the server for an empty recordset.
+            return {id: false, type: "partner", display_name: false, name: false};
+        }
+        return {
+            id: partner.id,
+            type: "partner",
+            display_name: partner.display_name || partner.name,
+            email: partner.email,
+            phone: partner.phone,
+            name: partner.name,
+        };
+    }
+}
 
 const FINAL = ["terminated", "rejected", "missed", "aborted"];
 
@@ -67,6 +95,14 @@ export class VoipCall extends VoipOcaCall {
         }
         return data;
     }
+    _recordName(model, id) {
+        try {
+            const [record] = this.env[model].browse(id);
+            return record ? record.display_name || record.name : "";
+        } catch {
+            return "";
+        }
+    }
     _identify(number) {
         const digits = (number || "").replace(/\D/g, "").slice(-10);
         const partners = this.env["res.partner"]
@@ -77,6 +113,10 @@ export class VoipCall extends VoipOcaCall {
             leads: [],
             best_partner_id: partners.length === 1 ? partners[0].id : false,
         };
+    }
+    get_recent_calls() {
+        // The server's format_call (voip_oca_call_log) carries the linked record.
+        return this.search([["user_id", "=", this.env.user.id]]).map((id) => this._callData(id));
     }
     create_call(values) {
         const vals = {...values};
@@ -92,6 +132,9 @@ export class VoipCall extends VoipOcaCall {
             vals.partner_id = identification.best_partner_id;
             vals.res_model = "res.partner";
             vals.res_id = identification.best_partner_id;
+        }
+        if (vals.res_model && !vals.record_name) {
+            vals.record_name = this._recordName(vals.res_model, vals.res_id);
         }
         if (vals.type_call !== "incoming") {
             // A dial string the client could not guess, as the server's is.
@@ -138,7 +181,11 @@ export class VoipCall extends VoipOcaCall {
         return this._callData(ids[0]);
     }
     set_linked_record(ids, resModel, resId) {
-        const values = {res_model: resModel, res_id: resId};
+        const values = {
+            res_model: resModel,
+            res_id: resId,
+            record_name: this._recordName(resModel, resId),
+        };
         if (resModel === "res.partner") {
             values.partner_id = resId;
         }
@@ -147,7 +194,13 @@ export class VoipCall extends VoipOcaCall {
     }
 }
 
-export const voipCallLogModels = {...mailModels, ...voipModels, VoipOcaCall: VoipCall};
+export const voipCallLogModels = {
+    ...mailModels,
+    ...voipModels,
+    ResPartner,
+    VoipOcaCall: VoipCall,
+    CrmLead,
+};
 
 /**
  * Session of a user whose softphone is configured and connects to the fake
