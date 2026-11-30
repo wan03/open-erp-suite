@@ -497,9 +497,8 @@ class VoipCall(models.Model):
                 "dialString": self.dial_string or False,
                 "outcome": self.outcome or False,
                 "note": self.note or "",
-                "duration": self.duration,
                 "durationDisplay": self._call_duration_display(self.duration),
-                "record": record
+                "linkedRecord": record
                 and {
                     "model": self.res_model,
                     "id": self.res_id,
