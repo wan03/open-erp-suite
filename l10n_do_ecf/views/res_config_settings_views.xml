@@ -183,7 +183,7 @@
                     <setting
                         id="l10n_do_ecf_trusted_roots"
                         string="Trusted certification authorities"
-                        help="Roots under which a buyer's certificate with the buyer's RNC as serialNumber is trusted for receipts and commercial approvals. Empty by default; shared by every company."
+                        help="Roots under which a buyer's certificate that names the buyer's RNC is trusted for receipts and commercial approvals. Empty by default; a root applies to one company, or to every company when it has none."
                         groups="base.group_system"
                     >
                         <button

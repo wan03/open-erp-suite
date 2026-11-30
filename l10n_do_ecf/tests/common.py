@@ -121,12 +121,16 @@ class EcfCommon(AccountTestInvoicingCommon):
     # ------------------------------------------------------------------
 
     @classmethod
-    def trust_ca(cls, certificate=None, name="CA Ficticia de Prueba"):
-        """R70a: put a CA root (default: the test CA) on the trusted list."""
+    def trust_ca(cls, certificate=None, name="CA Ficticia de Prueba", company=None):
+        """R70a.2: put a CA root (default: the test CA) on the trusted list, for
+        `company` or (default) for every company."""
         certificate = certificate or cls.test_ca
         roots = cls.env["l10n_do_ecf.trusted.root"].with_context(active_test=False)
         existing = roots.search(
-            [("fingerprint", "=", xmldsig.certificate_fingerprint(certificate))]
+            [
+                ("fingerprint", "=", xmldsig.certificate_fingerprint(certificate)),
+                ("company_id", "=", company.id if company else False),
+            ]
         )
         if existing:
             existing.active = True
@@ -137,6 +141,7 @@ class EcfCommon(AccountTestInvoicingCommon):
                 "content": base64.b64encode(
                     certificate.public_bytes(serialization.Encoding.PEM)
                 ),
+                "company_id": company.id if company else False,
             }
         )
 
