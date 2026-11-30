@@ -298,9 +298,9 @@ list and wkhtmltopdf choice serve as the reference for system packages (R31).
 - **R30. Stages.** `distribution/Dockerfile` MUST be a multi-stage build on
   `ubuntu:24.04@sha256:…` (R13). It has three stages:
   1. a **builder** stage with compilers and `-dev` headers (`build-essential`,
-     `python3.12-dev`, `libpq-dev`, `libldap2-dev`, `libsasl2-dev`, `libxml2-dev`,
-     `libxslt1-dev`, `libjpeg-dev`, `zlib1g-dev`, `git`). It creates `/opt/venv` and
-     installs R7 into it;
+     `python3.12-dev`, `python3.12-venv`, `libpq-dev`, `libldap2-dev`, `libsasl2-dev`,
+     `libxml2-dev`, `libxslt1-dev`, `libjpeg-dev`, `zlib1g-dev`, `git`). It creates
+     `/opt/venv` and installs R7 into it;
   2. a **runtime** stage without compilers, which copies `/opt/venv`, `/opt/odoo` (with
      its shallow `.git`, used by R34) and `/opt/suite`;
   3. nothing else. Test tools such as Chrome are not in the image.
