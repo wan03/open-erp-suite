@@ -1,5 +1,5 @@
-In Website › Configuration › Settings, choose the website at the top, then fill in the
-section "Business details for search engines" (website designers):
+In Website › Configuration › Settings, choose the website at the top, then fill in
+the section "Business details for search engines" (website designers):
 
 1. **Business type**. One of these schema.org types:
 
@@ -31,6 +31,6 @@ section "Business details for search engines" (website designers):
 Name, address, phone, email and tax ID are edited on the company; the logo and social
 links in the website settings and editor.
 
-To check the result, open the home page's URL in Google's Rich Results Test or the
-Schema Markup Validator (validator.schema.org), or look for
-`<script type="application/ld+json">` in the page source.
+To check the result, test the home page's URL with Google's Rich Results Test, or look
+for `<script type="application/ld+json">` in the head of the home page's source. The
+blocks are only on the home page.
