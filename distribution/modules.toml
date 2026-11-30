@@ -732,3 +732,11 @@ source = "oca"
 repo = "OCA/social"
 licence = "AGPL-3"
 dependency_only = true
+
+[module.account_loan]
+source = "suite"
+licence = "AGPL-3"
+
+[module.resource_booking_policy]
+source = "suite"
+licence = "AGPL-3"
