@@ -15,11 +15,11 @@ from odoo.addons.l10n_do_ecf.tools import xmldsig, xmltools
 
 from ..const import (
     APPROVAL_DECISIONS,
-    MISMATCH_REASON_MAX,
     BILL_STATES,
     DGII_ACCEPTED,
     DGII_APPROVAL_STATES,
     DGII_STATES,
+    MISMATCH_REASON_MAX,
     NOT_RECEIVED_CODES,
     REASON_CODES,
     RECEIPT_STATES,
@@ -115,9 +115,7 @@ class L10nDoEcfReceived(models.Model):
     signer_serial = fields.Char(string="Signer certificate serial", readonly=True)
     signer_valid_from = fields.Datetime(readonly=True)
     signer_valid_to = fields.Datetime(readonly=True)
-    signer_fingerprint = fields.Char(
-        string="Signer certificate SHA-256", readonly=True
-    )
+    signer_fingerprint = fields.Char(string="Signer certificate SHA-256", readonly=True)
 
     # R30-R32
     dgii_state = fields.Selection(

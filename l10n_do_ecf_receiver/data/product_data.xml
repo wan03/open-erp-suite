@@ -13,6 +13,6 @@
         <field name="supplier_taxes_id" eval="[Command.clear()]" />
         <field
             name="description_purchase"
-            >Goods line of a received e-CF that matched no product of the company.</field>
+        >Goods line of a received e-CF that matched no product of the company.</field>
     </record>
 </odoo>

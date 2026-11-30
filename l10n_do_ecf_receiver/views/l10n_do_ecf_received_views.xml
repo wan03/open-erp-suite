@@ -164,7 +164,10 @@
                                 name="dgii_last_answer"
                                 invisible="not dgii_answer_at"
                             />
-                            <field name="dgii_answer_at" invisible="not dgii_answer_at" />
+                            <field
+                                name="dgii_answer_at"
+                                invisible="not dgii_answer_at"
+                            />
                             <field name="dgii_error" invisible="not dgii_error" />
                             <field name="dgii_total" invisible="not dgii_total" />
                             <field

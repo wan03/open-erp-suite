@@ -47,6 +47,8 @@ class _RawResponse:
                 body = body[size + 2 :]
             body = content
         self.content = body
+
+
 F31_NAME = f"{fixtures.SUPPLIER_RNC}{fixtures.F31_ENCF}.xml"
 
 
@@ -309,9 +311,7 @@ class TestReception(ReceiverCommon, HttpCase):
     def assertSigner(self, certificate):
         record = self.received_record()
         self.assertEqual(record.receipt_state, "received")
-        self.assertEqual(
-            record.signer_subject, certificate.subject.rfc4514_string()
-        )
+        self.assertEqual(record.signer_subject, certificate.subject.rfc4514_string())
         self.assertEqual(
             record.signer_fingerprint,
             certificate.fingerprint(hashes.SHA256()).hex().upper(),
@@ -654,7 +654,7 @@ class TestReception(ReceiverCommon, HttpCase):
     @staticmethod
     def _multipart(name, data, boundary="limite-ficticio-0001"):
         head = (
-            f"--{boundary}\r\nContent-Disposition: form-data; name=\"xml\"; "
+            f'--{boundary}\r\nContent-Disposition: form-data; name="xml"; '
             f'filename="{name}"\r\nContent-Type: text/xml\r\n\r\n'
         ).encode()
         tail = f"\r\n--{boundary}--\r\n".encode()

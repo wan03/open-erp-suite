@@ -348,9 +348,7 @@ class TestBill(ReceiverCommon):
 
     def adjustment_lines(self, bill):
         return self.product_lines(bill).filtered(
-            lambda line: (line.l10n_do_ecf_rcv_line_key or "").startswith(
-                "adjustment:"
-            )
+            lambda line: (line.l10n_do_ecf_rcv_line_key or "").startswith("adjustment:")
         )
 
     def test_17b_global_discount_goods_and_services(self):
@@ -495,8 +493,10 @@ class TestBill(ReceiverCommon):
         surcharge, discount = self.adjustment_lines(record.bill_id).sorted(
             "price_unit", reverse=True
         )
-        tax_16 = self.env["account.chart.template"].with_company(self.company).ref(
-            "tax_16_purch"
+        tax_16 = (
+            self.env["account.chart.template"]
+            .with_company(self.company)
+            .ref("tax_16_purch")
         )
         self.assertAlmostEqual(surcharge.price_unit, 10.0)
         self.assertEqual(surcharge.tax_ids, tax_16)

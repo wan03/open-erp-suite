@@ -462,9 +462,7 @@ class BillBuilder:
                     )
                 price = sign * _half_up(self.net_price(group["part"], indicator))
                 lines.append(
-                    self.adjustment_line(
-                        key, label, price, group["tax"], group["kind"]
-                    )
+                    self.adjustment_line(key, label, price, group["tax"], group["kind"])
                 )
         return lines
 
@@ -494,9 +492,7 @@ class BillBuilder:
         base = sum(group["amount"] for group in groups)
         largest = max(groups, key=lambda g: (g["amount"], -g["first"]))
         for group in groups:
-            group["part"] = (
-                _half_up(amount * group["amount"] / base) if base else 0.0
-            )
+            group["part"] = _half_up(amount * group["amount"] / base) if base else 0.0
         largest["part"] = _half_up(
             amount - sum(g["part"] for g in groups if g is not largest)
         )
