@@ -56,7 +56,7 @@ class VolumeMixin:
         type(self).stop_after = None
         self.assertEqual(run.state, "reading")
         before = self.env.cr.sql_log_count
-        run._phase_read()
+        run._phase_read(run._claim())
         count = self.env.cr.sql_log_count - before
         self.assertIn(run.state, ("applying", "held"))
         run._end("cancelled")
@@ -90,7 +90,9 @@ class TestVolumeMillion(VolumeMixin, RncCommon):
         """R88 b: 1,000,000 records, then 1% changed (not in the default
         run; run with --test-tags rnc_registry_volume)."""
         self.icp.set_param(PARAM + "max_download_mb", "200")
-        run, elapsed, peak = self.timed_import(self.zip_file(1000000), '"m1"', trace=True)
+        run, elapsed, peak = self.timed_import(
+            self.zip_file(1000000), '"m1"', trace=True
+        )
         self.assertEqual(run.count_created, 1000000)
         self.assertLess(elapsed, 20 * 60)
         self.assertLess(peak, 200 * MB)

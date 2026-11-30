@@ -42,7 +42,14 @@ L1 = [
         "DADO DE BAJA",
         "NORMAL",
     ),
-    ("199000031", "DELTA MODELO EIRL", "COLMADOS", "05/05/2020", "CESE TEMPORAL", "RST"),
+    (
+        "199000031",
+        "DELTA MODELO EIRL",
+        "COLMADOS",
+        "05/05/2020",
+        "CESE TEMPORAL",
+        "RST",
+    ),
     ("199000048", "ÉPSILON MUESTRA SRL", "", "", "ANULADO", "NORMAL"),
     (
         "199000082",

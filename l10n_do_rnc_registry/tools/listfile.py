@@ -42,9 +42,7 @@ TXT_COLUMNS = {
     10: "regime",
 }
 
-Record = namedtuple(
-    "Record", "record_no line_no values reason raw end_offset end_line"
-)
+Record = namedtuple("Record", "record_no line_no values reason raw end_offset end_line")
 
 
 class ListFileError(Exception):

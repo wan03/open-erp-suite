@@ -1,6 +1,7 @@
 from freezegun import freeze_time
 
 from odoo.tests import Form, tagged
+from odoo.tools import html2plaintext
 
 from .common import RncCommon
 from .fixtures import L1, L2, T1_LINES, csv_zip, txt_zip
@@ -11,6 +12,10 @@ NOT_ACTIVE = ("inactive", "closed", "other")
 @freeze_time("2026-11-30 12:00:00")
 @tagged("post_install", "-at_install")
 class TestPartner(RncCommon):
+    @staticmethod
+    def panel(partner):
+        return html2plaintext(partner.l10n_do_rnc_panel or "")
+
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
@@ -39,7 +44,9 @@ class TestPartner(RncCommon):
         child = self.Partner.create({"name": "Contacto", "parent_id": parent.id})
         self.assertEqual(parent.l10n_do_rnc_number, "199000005")
         self.assertEqual(child.l10n_do_rnc_number, "199000005")
-        self.assertEqual(self.partner("199000005", country=False).l10n_do_rnc_number, "199000005")
+        self.assertEqual(
+            self.partner("199000005", country=False).l10n_do_rnc_number, "199000005"
+        )
         spain = self.partner("199000005", country=self.env.ref("base.es").id)
         self.assertFalse(spain.l10n_do_rnc_number)
 
@@ -56,7 +63,9 @@ class TestPartner(RncCommon):
         self.assertIn("Alfa", note)
         self.assertIn("28/11/2026", note)
         # Same as the legal name apart from case, accents and spaces.
-        self.assertFalse(self.partner("199000005", "alfa  prueba srl").l10n_do_rnc_name_differs)
+        self.assertFalse(
+            self.partner("199000005", "alfa  prueba srl").l10n_do_rnc_name_differs
+        )
         run = self.upload(txt_zip(T1_LINES))
         run.action_apply_anyway()
         self.process()
@@ -91,16 +100,16 @@ class TestPartner(RncCommon):
         self.assertIn("SUSPENDIDO", beta.l10n_do_rnc_panel)
         self.assertEqual(self.partner("199000021").l10n_do_rnc_badge, "danger")
         self.assertIn(
-            "not in DGII's taxpayer list of 28/11/2026",
-            self.partner("199000064").l10n_do_rnc_panel,
+            "Not in DGII's taxpayer list of 28/11/2026",
+            self.panel(self.partner("199000064")),
         )
-        cedula = self.partner("99900000037").l10n_do_rnc_panel
-        self.assertIn("not in DGII's taxpayer list of 28/11/2026", cedula)
+        cedula = self.panel(self.partner("99900000037"))
+        self.assertIn("Not in DGII's taxpayer list of 28/11/2026", cedula)
         self.assertIn("without being a taxpayer", cedula)
-        wrong = self.partner("199000006", country=False).l10n_do_rnc_panel
+        wrong = self.panel(self.partner("199000006", country=False))
         self.assertIn("check digit of this RNC is wrong", wrong)
-        short = self.partner("12345", country=False).l10n_do_rnc_panel
-        self.assertIn("an RNC has 9 digits and a cédula 11", short)
+        short = self.panel(self.partner("12345", country=False))
+        self.assertIn("An RNC has 9 digits and a cédula 11", short)
         spain = self.partner("199000005", country=self.env.ref("base.es").id)
         self.assertFalse(spain.l10n_do_rnc_panel)
         self.assertEqual(spain.l10n_do_rnc_status_group, "not_checked")
@@ -110,7 +119,13 @@ class TestPartner(RncCommon):
         self.load_l1()
         partners = {
             number: self.partner(number)
-            for number in ("199000013", "199000021", "199000031", "199000005", "199000064")
+            for number in (
+                "199000013",
+                "199000021",
+                "199000031",
+                "199000005",
+                "199000064",
+            )
         }
         p = partners["199000013"]
         self.assertEqual(p.l10n_do_rnc_status_group, "inactive")
@@ -136,8 +151,8 @@ class TestPartner(RncCommon):
         self.assertIn("ACTIVO", p.l10n_do_rnc_panel)
         gamma = partners["199000021"]
         self.assertEqual(gamma.l10n_do_rnc_status_group, "not_listed")
-        self.assertIn("not in DGII's current list since 05/12/2026", gamma.l10n_do_rnc_panel)
-        self.assertIn("DADO DE BAJA", gamma.l10n_do_rnc_panel)
+        self.assertIn("Not in DGII's current list since 05/12/2026", self.panel(gamma))
+        self.assertIn("DADO DE BAJA", self.panel(gamma))
 
     def test_at22_registry_not_loaded(self):
         """AT-22 (R53): with an empty registry, no panel and no filter hits."""
@@ -146,12 +161,18 @@ class TestPartner(RncCommon):
         self.assertEqual(partner.l10n_do_rnc_status_group, "not_checked")
         self.assertFalse(
             self.Partner.search(
-                [("id", "=", partner.id), ("l10n_do_rnc_status_group", "=", "not_listed")]
+                [
+                    ("id", "=", partner.id),
+                    ("l10n_do_rnc_status_group", "=", "not_listed"),
+                ]
             )
         )
         self.assertEqual(
             self.Partner.search(
-                [("id", "=", partner.id), ("l10n_do_rnc_status_group", "=", "not_checked")]
+                [
+                    ("id", "=", partner.id),
+                    ("l10n_do_rnc_status_group", "=", "not_checked"),
+                ]
             ),
             partner,
         )

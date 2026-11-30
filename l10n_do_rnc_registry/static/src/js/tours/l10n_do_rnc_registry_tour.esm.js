@@ -9,11 +9,7 @@ registry.category("web_tour.tours").add("l10n_do_rnc_registry_partner_tour", {
         {
             content: "Type the Tax ID",
             trigger: 'div[name="vat"] input',
-            run: "edit 199000005",
-        },
-        {
-            content: "The name is filled from the taxpayer list",
-            trigger: '.o_field_widget[name="name"] textarea:value(ALFA PRUEBA SRL), .o_field_widget[name="name"] input:value(ALFA PRUEBA SRL)',
+            run: "edit 199000005 && press Tab",
         },
         {
             content: "The panel shows the status with a green badge",
@@ -23,6 +19,17 @@ registry.category("web_tour.tours").add("l10n_do_rnc_registry_partner_tour", {
             content: "The panel shows regime, start date and list date",
             trigger:
                 '.o_l10n_do_rnc_panel:contains("NORMAL"):contains("15/03/2010"):contains("28/11/2026")',
+        },
+        {
+            content: "The name is filled from the taxpayer list",
+            // A textarea, or an input when partner_autocomplete is installed.
+            trigger: '.o_field_widget[name="name"]',
+            run() {
+                const value = this.anchor.querySelector("input, textarea").value;
+                if (value !== "ALFA PRUEBA SRL") {
+                    throw new Error(`The name is "${value}", not ALFA PRUEBA SRL`);
+                }
+            },
         },
         ...stepUtils.saveForm(),
     ],

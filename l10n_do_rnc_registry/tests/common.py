@@ -34,7 +34,9 @@ class RncCommon(TransactionCase):
                 return 0
             return float("inf")
 
-        cls.classPatch(cls.registry["ir.cron"], "_commit_progress", fake_commit_progress)
+        cls.classPatch(
+            cls.registry["ir.cron"], "_commit_progress", fake_commit_progress
+        )
 
     def setUp(self):
         super().setUp()
@@ -53,7 +55,9 @@ class RncCommon(TransactionCase):
         )
 
     def serve_txt(self, data, etag='"t1"', last_modified=None, **kw):
-        self.server.serve("/DGII_RNC.zip", data, etag=etag, last_modified=last_modified, **kw)
+        self.server.serve(
+            "/DGII_RNC.zip", data, etag=etag, last_modified=last_modified, **kw
+        )
 
     def cron(self):
         """The scheduled action's method (R50, R86)."""

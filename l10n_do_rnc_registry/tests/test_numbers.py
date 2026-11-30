@@ -47,7 +47,9 @@ class TestNumbers(RncCommon):
         self.assertEqual((check["kind"], check["check_digit"]), ("none", "na"))
         self.assertEqual(self.Registry.check(False)["kind"], "none")
         # R6: dots, spaces and a DO prefix are removed; leading zeros kept.
-        self.assertEqual(self.Registry.check("DO 001.0000001 1")["number"], "00100000011")
+        self.assertEqual(
+            self.Registry.check("DO 001.0000001 1")["number"], "00100000011"
+        )
 
     def test_at02_listed_numbers_pass(self):
         """AT-2 (R11, R12, R13): a listed number passes whatever its check

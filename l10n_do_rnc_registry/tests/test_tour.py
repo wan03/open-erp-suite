@@ -13,6 +13,8 @@ class TestTour(RncCommon, HttpCase):
         self.assertEqual(run.state, "done", run.message)
         self.start_tour(
             "/odoo/action-base.action_partner_form/new",
-            "l10n_do_rnc_registry_partner_tour", login="admin")
+            "l10n_do_rnc_registry_partner_tour",
+            login="admin",
+        )
         partner = self.env["res.partner"].search([("vat", "=", "199000005")])
         self.assertEqual(partner.name, "ALFA PRUEBA SRL")

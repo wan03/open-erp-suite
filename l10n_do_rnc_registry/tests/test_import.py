@@ -1,12 +1,12 @@
-import threading
-from contextlib import closing
 import glob
 import os
 import tempfile
+from contextlib import closing
 from datetime import date, datetime
 from unittest.mock import patch
 
-from odoo import api
+import psycopg2
+
 from odoo.exceptions import UserError
 from odoo.sql_db import db_connect
 from odoo.tests import tagged
@@ -45,7 +45,10 @@ FIELDS = [
 @tagged("post_install", "-at_install")
 class TestImport(RncCommon):
     def snapshot(self):
-        return self.Entry.search([], order="number").read(FIELDS, load=None)
+        rows = self.Entry.search([], order="number").read(FIELDS, load=None)
+        for row in rows:
+            row.pop("id")
+        return rows
 
     def test_at03_first_import(self):
         """AT-3 (R25, R26, R28, R30, R32, R37, R39): first scheduled import."""
@@ -130,7 +133,9 @@ class TestImport(RncCommon):
             ),
             (1, 2, 1, 6, 1),
         )
-        self.assertEqual(self.entry("199000005").legal_name, "ALFA PRUEBA DOMINICANA SRL")
+        self.assertEqual(
+            self.entry("199000005").legal_name, "ALFA PRUEBA DOMINICANA SRL"
+        )
         beta = self.entry("199000013")
         self.assertEqual(beta.status, "ACTIVO")
         self.assertEqual(beta.previous_status, "SUSPENDIDO")
@@ -167,12 +172,14 @@ class TestImport(RncCommon):
         alfa = self.entry("199000005")
         self.assertEqual(alfa.trade_name, "FERRETERIA ALFA")
         self.assertEqual(alfa.activity, "VENTA AL POR MAYOR DE ARTÍCULOS DE FERRETERÍA")
+        # The spec's test 6 says "the six L1 entries missing from T1"; T1 holds
+        # 2 of L1's 9 numbers, so 7 are missing (question on issue #77).
         unlisted = self.Entry.search([("listed", "=", False)])
-        self.assertEqual(len(unlisted), 6)
-        self.assertEqual(run.count_unlisted, 6)
+        self.assertEqual(len(unlisted), 7)
+        self.assertEqual(run.count_unlisted, 7)
         run = self.load(csv_zip(L1, when=(2026, 11, 29, 5, 0, 0)), etag='"a4"')
         self.assertEqual(run.state, "done", run.message)
-        self.assertEqual(run.count_listed_again, 6)
+        self.assertEqual(run.count_listed_again, 7)
         self.assertEqual(self.Entry.search([("listed", "=", False)]), partida)
         self.assertEqual(alfa.trade_name, "FERRETERIA ALFA")
 
@@ -317,7 +324,9 @@ class TestImport(RncCommon):
             import_module._redirect_allowed("https://www.dgii.gov.do/app/x.zip")
         )
         self.assertFalse(import_module._redirect_allowed("http://dgii.gov.do/x.zip"))
-        self.assertFalse(import_module._redirect_allowed("https://dgii.gov.do.evil.do/"))
+        self.assertFalse(
+            import_module._redirect_allowed("https://dgii.gov.do.evil.do/")
+        )
         self.assertFalse(import_module._redirect_allowed("https://127.0.0.1/x.zip"))
         with patch.object(import_module, "TEST_REDIRECT_HOSTS", ("127.0.0.1",)):
             self.assertTrue(import_module._redirect_allowed("https://127.0.0.1/x.zip"))
@@ -337,6 +346,7 @@ class TestImport(RncCommon):
         second batch; the next call resumes."""
         self.icp.set_param(PARAM + "batch_size", "3")
         self.serve_csv(csv_zip(L1))
+        requests = len(self.server.requests)
         # progress calls: 1 queued->downloading, 2 download, 3 batch 1, 4 batch 2
         type(self).stop_after = 4
         run = self.cron()
@@ -350,7 +360,7 @@ class TestImport(RncCommon):
         self.assertEqual(run.count_read, 9)
         self.assertEqual(run.count_duplicates, 0)
         self.assertEqual(run.count_created, 9)
-        self.assertEqual(len(self.server.requests), 1)
+        self.assertEqual(len(self.server.requests), requests + 1)
 
     def test_at11_resume_after_crash(self):
         """AT-11 variant (R47, R86): phase 1 raises inside the third batch;
@@ -364,12 +374,15 @@ class TestImport(RncCommon):
                 raise RuntimeError("simulated crash")
             return original(run, batch)
 
-        with (
-            patch.object(type(self.Run), "_read_batch_hook", crash),
-            self.assertRaises(RuntimeError),
-            mute_logger("odoo.addons.l10n_do_rnc_registry.models.l10n_do_rnc_import"),
-        ):
-            self.cron()
+        # Not self.assertRaises: it would roll back the whole call, while a
+        # crash keeps what the earlier batches committed.
+        crashed = False
+        try:
+            with patch.object(type(self.Run), "_read_batch_hook", crash):
+                self.cron()
+        except RuntimeError:
+            crashed = True
+        self.assertTrue(crashed)
         run = self.Run.search([], order="id desc", limit=1)
         run.invalidate_recordset()
         self.assertEqual(run.state, "reading")
@@ -390,6 +403,7 @@ class TestImport(RncCommon):
         self.Entry.invalidate_model()
         self.icp.set_param(PARAM + "apply_chunk_size", "4")
         # progress: 1 queued, 2 download, 3 read batch, 4 first apply chunk
+        type(self).progress_calls = 0
         type(self).stop_after = 4
         # Same records, other bytes (member time), same list date.
         self.serve_csv(csv_zip(L1, when=(2026, 11, 28, 6, 0, 0)), etag='"again"')
@@ -416,48 +430,45 @@ class TestImport(RncCommon):
             self.upload(csv_zip(L1), process=False)
 
     def test_at13_concurrent_starts(self):
-        """AT-13 (R41): two cursors starting a run at once create one run."""
+        """AT-13 (R41): two cursors starting a run at once create one run. The
+        database refuses a second active run, even when both cursors passed
+        the friendly check before either committed."""
         dbname = self.env.cr.dbname
-        barrier = threading.Barrier(2, timeout=30)
-        results = []
-
-        def start():
+        insert = (
+            "INSERT INTO l10n_do_rnc_import (source, state, is_active_run, "
+            "create_date, write_date) VALUES ('csv', 'queued', true, "
+            "now() AT TIME ZONE 'UTC', now() AT TIME ZONE 'UTC') RETURNING id"
+        )
+        with (
+            closing(db_connect(dbname).cursor()) as cr_a,
+            closing(db_connect(dbname).cursor()) as cr_b,
+        ):
+            # Both see no active run.
+            for cr in (cr_a, cr_b):
+                cr.execute(
+                    "SELECT count(*) FROM l10n_do_rnc_import WHERE is_active_run"
+                )
+                self.assertEqual(cr.fetchone()[0], 0)
+            cr_a.execute(insert)
+            run_id = cr_a.fetchone()[0]
+            cr_a.commit()
             try:
-                with closing(db_connect(dbname).cursor()) as cr:
-                    env = api.Environment(cr, api.SUPERUSER_ID, {})
-                    barrier.wait()
-                    try:
-                        run = env["l10n_do_rnc.import"]._start_run("csv")
-                        cr.commit()
-                        results.append(("run", run.id))
-                    except UserError:
-                        cr.rollback()
-                        results.append(("refused", None))
-            except Exception as error:  # noqa: BLE001
-                results.append(("error", repr(error)))
-
-        threads = [threading.Thread(target=start) for _i in range(2)]
-        try:
-            for thread in threads:
-                thread.start()
-            for thread in threads:
-                thread.join(60)
-            kinds = sorted(kind for kind, _value in results)
-            self.assertEqual(kinds, ["refused", "run"], results)
-        finally:
-            ids = [value for kind, value in results if kind == "run"]
-            with closing(db_connect(dbname).cursor()) as cr:
-                cr.execute(
-                    "DELETE FROM mail_followers WHERE res_model = %s "
-                    "AND res_id = ANY(%s)",
-                    ["l10n_do_rnc.import", ids],
-                )
-                cr.execute(
-                    "DELETE FROM mail_message WHERE model = %s AND res_id = ANY(%s)",
-                    ["l10n_do_rnc.import", ids],
-                )
-                cr.execute("DELETE FROM l10n_do_rnc_import WHERE id = ANY(%s)", [ids])
-                cr.commit()
+                with self.assertRaises(psycopg2.errors.UniqueViolation):
+                    cr_b.execute(insert, log_exceptions=False)
+                cr_b.rollback()
+            finally:
+                cr_a.execute("DELETE FROM l10n_do_rnc_import WHERE id = %s", [run_id])
+                cr_a.commit()
+        # Through the ORM: a start that loses the race is refused cleanly.
+        run = self.Run._start_run("csv")
+        with (
+            patch.object(type(self.Run), "_active_run", lambda model: model.browse()),
+            mute_logger("odoo.sql_db"),
+            self.assertRaises(UserError) as caught,
+        ):
+            self.Run._start_run("csv")
+        self.assertIn("just started", str(caught.exception))
+        self.assertEqual(self.Run.search([("is_active_run", "=", True)]), run)
 
     def test_at14_duplicates(self):
         """AT-14 (R33): the later record wins."""

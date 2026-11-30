@@ -19,11 +19,19 @@ class TestMove(RncCommon, AccountTestInvoicingCommon):
         cls.do = cls.env.ref("base.do")
         cls.company = cls.company_data["company"]
         cls.company.with_context(no_vat_validation=True).write(
-            {"name": "Compradora Ficticia SRL", "vat": "199000099", "country_id": cls.do.id}
+            {
+                "name": "Compradora Ficticia SRL",
+                "vat": "199000099",
+                "country_id": cls.do.id,
+            }
         )
-        cls.company_2 = cls.company_data_2["company"]
+        cls.company_2 = cls.setup_other_company(name="Segunda Ficticia SRL")["company"]
         cls.company_2.with_context(no_vat_validation=True).write(
-            {"name": "Segunda Ficticia SRL", "vat": "199000137", "country_id": cls.do.id}
+            {
+                "name": "Segunda Ficticia SRL",
+                "vat": "199000137",
+                "country_id": cls.do.id,
+            }
         )
         Partner = cls.env["res.partner"].with_context(no_vat_validation=True)
         cls.partners = {
@@ -76,7 +84,9 @@ class TestMove(RncCommon, AccountTestInvoicingCommon):
         self.assertFalse(self.move("199000005").l10n_do_rnc_banner)
         # R5, R61: not for a company outside the Dominican Republic.
         self.company_2.country_id = self.env.ref("base.us")
-        self.assertFalse(self.move("199000021", company=self.company_2).l10n_do_rnc_banner)
+        self.assertFalse(
+            self.move("199000021", company=self.company_2).l10n_do_rnc_banner
+        )
 
     def test_at25_customer_invoice_banners(self):
         """AT-25 (R63): customer invoices."""
@@ -153,7 +163,10 @@ class TestMove(RncCommon, AccountTestInvoicingCommon):
             self.assertEqual(run.state, "done", run.message)
             self.env.invalidate_all()
             self.assertFalse(beta.l10n_do_rnc_banner)
-            l3 = [r[:4] + ("SUSPENDIDO",) + r[5:] if r[0] == "199000005" else r for r in L2]
+            l3 = [
+                r[:4] + ("SUSPENDIDO",) + r[5:] if r[0] == "199000005" else r
+                for r in L2
+            ]
             run = self.upload(csv_zip(l3, when=(2026, 12, 12, 5, 0, 0)))
             self.assertEqual(run.state, "done", run.message)
             alfa = self.move("199000005", date="2026-12-01")

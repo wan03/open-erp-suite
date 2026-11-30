@@ -10,6 +10,22 @@
     "development_status": "Alpha",
     "countries": ["do"],
     "depends": ["account", "base_vat", "l10n_do"],
-    "data": [],
+    "data": [
+        "security/ir.model.access.csv",
+        "data/ir_config_parameter.xml",
+        "wizards/l10n_do_rnc_upload_views.xml",
+        "views/l10n_do_rnc_entry_views.xml",
+        "views/l10n_do_rnc_import_views.xml",
+        "data/ir_cron.xml",
+        "views/menus.xml",
+        "views/res_partner_views.xml",
+        "views/account_move_views.xml",
+        "views/res_config_settings_views.xml",
+    ],
+    "assets": {
+        "web.assets_tests": [
+            "l10n_do_rnc_registry/static/src/js/tours/l10n_do_rnc_registry_tour.esm.js",
+        ],
+    },
     "installable": True,
 }

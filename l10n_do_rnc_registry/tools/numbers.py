@@ -3,7 +3,8 @@ digits of Dominican RNC and cédula numbers. Pure functions, no ORM."""
 
 import re
 
-from stdnum.do import cedula as stdnum_cedula, rnc as stdnum_rnc
+from stdnum.do import cedula as stdnum_cedula
+from stdnum.do import rnc as stdnum_rnc
 
 NON_DIGITS = re.compile(r"[^0-9]")
 
@@ -65,8 +66,7 @@ def check_digit_passes(number):
     kind = number_kind(number)
     if kind == KIND_RNC:
         return (
-            int(number[8]) == rnc_check_digit(number)
-            or number in stdnum_rnc.whitelist
+            int(number[8]) == rnc_check_digit(number) or number in stdnum_rnc.whitelist
         )
     if kind == KIND_CEDULA:
         return (

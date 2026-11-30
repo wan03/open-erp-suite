@@ -4,9 +4,12 @@ It serves fixture ZIPs with ETag and Last-Modified, answers 304 to matching
 conditional requests, and can answer an error status, a redirect, a slow
 body or an oversized body."""
 
+import logging
 import threading
 import time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+
+_logger = logging.getLogger(__name__)
 
 
 class _Handler(BaseHTTPRequestHandler):
@@ -54,8 +57,8 @@ class _Handler(BaseHTTPRequestHandler):
                     piece = block[: route["size"] - sent]
                     self.wfile.write(piece)
                     sent += len(piece)
-            except OSError:
-                pass
+            except OSError as error:
+                _logger.info("fake DGII server: client went away (%s)", error)
             return
         if route.get("delay"):
             self.send_response(status)
@@ -68,8 +71,8 @@ class _Handler(BaseHTTPRequestHandler):
                 self.wfile.flush()
                 time.sleep(route["delay"])
                 self.wfile.write(body[10:])
-            except OSError:
-                pass
+            except OSError as error:
+                _logger.info("fake DGII server: client went away (%s)", error)
             return
         self._reply(status, body, headers)
 
@@ -82,8 +85,8 @@ class _Handler(BaseHTTPRequestHandler):
         if body:
             try:
                 self.wfile.write(body)
-            except OSError:
-                pass
+            except OSError as error:
+                _logger.info("fake DGII server: client went away (%s)", error)
 
 
 class FakeDgiiServer:
