@@ -11,6 +11,31 @@ import {_t} from "@web/core/l10n/translation";
 import {patch} from "@web/core/utils/patch";
 import {refreshLinkedThread} from "../utils/call_helpers.esm";
 
+/**
+ * Values of create_call for an outgoing call.
+ *
+ * @param {Object} params
+ * @returns {Object}
+ */
+function outgoingCallValues({phoneNumber, partner, record, activityId}) {
+    const values = {
+        phone_number: phoneNumber,
+        type_call: "outgoing",
+        state: "calling",
+    };
+    if (partner && partner.id) {
+        values.partner_id = partner.id;
+    }
+    if (record && record.model && record.id) {
+        values.res_model = record.model;
+        values.res_id = record.id;
+    }
+    if (activityId) {
+        values.activity_id = activityId;
+    }
+    return values;
+}
+
 patch(VoipAgent.prototype, {
     /**
      * Place a call. The server creates it (with its linked record) and
@@ -30,21 +55,7 @@ patch(VoipAgent.prototype, {
         this.voip.isOpened = true;
         this.voip.isFolded = false;
         this.voip.wrapUp = false;
-        const values = {
-            phone_number: phoneNumber,
-            type_call: "outgoing",
-            state: "calling",
-        };
-        if (partner && partner.id) {
-            values.partner_id = partner.id;
-        }
-        if (record && record.model && record.id) {
-            values.res_model = record.model;
-            values.res_id = record.id;
-        }
-        if (activityId) {
-            values.activity_id = activityId;
-        }
+        const values = outgoingCallValues({phoneNumber, partner, record, activityId});
         this.playTone("dialtone");
         await this.createCall(values);
         this.voip.inCall = true;
@@ -94,7 +105,8 @@ patch(VoipAgent.prototype, {
                     phone_number: invitation.remoteIdentity.uri.user,
                     type_call: "incoming",
                     state: "missed",
-                    sip_call_id: (invitation.request && invitation.request.callId) || false,
+                    sip_call_id:
+                        (invitation.request && invitation.request.callId) || false,
                 },
             ]);
             return;
@@ -110,10 +122,11 @@ patch(VoipAgent.prototype, {
     },
     async createCall(values) {
         const pending = this._incomingPending;
-        if (values.type_call === "incoming" && pending && pending.request) {
-            values = {...values, sip_call_id: pending.request.callId};
-        }
-        await super.createCall(values);
+        const options =
+            values.type_call === "incoming" && pending && pending.request
+                ? {...values, sip_call_id: pending.request.callId}
+                : values;
+        await super.createCall(options);
         if (!this.voip.call.partner) {
             // Do not show the contact of a previous call.
             this.voip.partner = false;

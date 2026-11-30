@@ -31,7 +31,8 @@ registry.category("web_tour.tours").add("voip_oca_crm_tour_click_to_call", {
         },
         {
             content: "The widget shows the call to the lead",
-            trigger: ".o_voip_softphone .o_voip_call_record:contains(20 sillas de oficina)",
+            trigger:
+                ".o_voip_softphone .o_voip_call_record:contains(20 sillas de oficina)",
         },
         {
             content: "The far end answers",
@@ -128,11 +129,13 @@ registry.category("web_tour.tours").add("voip_oca_crm_tour_unknown_caller", {
         },
         {
             content: "The pop-up says the caller is unknown",
-            trigger: ".o_voip_softphone .o_voip_unknown_caller:contains(Unknown caller)",
+            trigger:
+                ".o_voip_softphone .o_voip_unknown_caller:contains(Unknown caller)",
         },
         {
             content: "It shows the number in international form",
-            trigger: ".o_voip_softphone .o_voip_caller_number:contains(+1 849-555-0104)",
+            trigger:
+                ".o_voip_softphone .o_voip_caller_number:contains(+1 849-555-0104)",
         },
         {
             content: "Create a lead",
@@ -141,7 +144,8 @@ registry.category("web_tour.tours").add("voip_oca_crm_tour_unknown_caller", {
         },
         {
             content: "Name the lead",
-            trigger: ".modal .o_form_view .o_field_widget[name='name'] :is(input, textarea)",
+            trigger:
+                ".modal .o_form_view .o_field_widget[name='name'] :is(input, textarea)",
             run: "edit Lead desde llamada",
         },
         {
@@ -151,7 +155,8 @@ registry.category("web_tour.tours").add("voip_oca_crm_tour_unknown_caller", {
         },
         {
             content: "The dialog is closed and the call shows the new lead",
-            trigger: "body:not(:has(.modal)) .o_voip_softphone .o_voip_call_record:contains(Lead desde llamada)",
+            trigger:
+                "body:not(:has(.modal)) .o_voip_softphone .o_voip_call_record:contains(Lead desde llamada)",
         },
     ],
 });

@@ -24,7 +24,11 @@
                     decoration-warning="outcome in ('busy', 'no_answer')"
                 />
                 <field name="state" optional="hide" />
-                <field name="company_id" groups="base.group_multi_company" optional="hide" />
+                <field
+                    name="company_id"
+                    groups="base.group_multi_company"
+                    optional="hide"
+                />
             </list>
         </field>
     </record>
@@ -46,7 +50,11 @@
                             icon="fa-file-text-o"
                             invisible="not res_model"
                         >
-                            <field name="record_name" string="Linked record" widget="statinfo" />
+                            <field
+                                name="record_name"
+                                string="Linked record"
+                                widget="statinfo"
+                            />
                         </button>
                     </div>
                     <div class="oe_title">
@@ -60,14 +68,24 @@
                             <field name="phone_number" readonly="1" />
                             <field name="user_id" readonly="1" />
                             <field name="pbx_id" readonly="1" />
-                            <field name="company_id" groups="base.group_multi_company" />
+                            <field
+                                name="company_id"
+                                groups="base.group_multi_company"
+                            />
                             <field name="start_date" readonly="1" />
                             <field name="end_date" readonly="1" />
                             <field name="duration_display" />
                             <field name="duration" invisible="1" />
-                            <field name="sip_status_code" invisible="not sip_status_code" />
+                            <field
+                                name="sip_status_code"
+                                invisible="not sip_status_code"
+                            />
                             <field name="dial_string" invisible="not dial_string" />
-                            <field name="activity_name" readonly="1" invisible="not activity_name" />
+                            <field
+                                name="activity_name"
+                                readonly="1"
+                                invisible="not activity_name"
+                            />
                         </group>
                         <group name="wrap_up" string="Result">
                             <field name="outcome" />
@@ -95,12 +113,28 @@
                 <field name="partner_id" />
                 <field name="record_name" />
                 <field name="user_id" />
-                <filter name="my_calls" string="My calls" domain="[('user_id', '=', uid)]" />
+                <filter
+                    name="my_calls"
+                    string="My calls"
+                    domain="[('user_id', '=', uid)]"
+                />
                 <separator />
-                <filter name="incoming" string="Incoming" domain="[('type_call', '=', 'incoming')]" />
-                <filter name="outgoing" string="Outgoing" domain="[('type_call', '=', 'outgoing')]" />
+                <filter
+                    name="incoming"
+                    string="Incoming"
+                    domain="[('type_call', '=', 'incoming')]"
+                />
+                <filter
+                    name="outgoing"
+                    string="Outgoing"
+                    domain="[('type_call', '=', 'outgoing')]"
+                />
                 <separator />
-                <filter name="missed" string="Missed" domain="[('outcome', '=', 'missed')]" />
+                <filter
+                    name="missed"
+                    string="Missed"
+                    domain="[('outcome', '=', 'missed')]"
+                />
                 <separator />
                 <filter
                     name="today"
@@ -113,15 +147,31 @@
                     domain="[('create_date', '&gt;=', (context_today() - relativedelta(days=6)).strftime('%Y-%m-%d 00:00:00'))]"
                 />
                 <group>
-                    <filter name="group_user" string="User" context="{'group_by': 'user_id'}" />
-                    <filter name="group_outcome" string="Outcome" context="{'group_by': 'outcome'}" />
-                    <filter name="group_direction" string="Direction" context="{'group_by': 'type_call'}" />
+                    <filter
+                        name="group_user"
+                        string="User"
+                        context="{'group_by': 'user_id'}"
+                    />
+                    <filter
+                        name="group_outcome"
+                        string="Outcome"
+                        context="{'group_by': 'outcome'}"
+                    />
+                    <filter
+                        name="group_direction"
+                        string="Direction"
+                        context="{'group_by': 'type_call'}"
+                    />
                     <filter
                         name="group_model"
                         string="Linked document type"
                         context="{'group_by': 'res_model_name'}"
                     />
-                    <filter name="group_day" string="Day" context="{'group_by': 'create_date:day'}" />
+                    <filter
+                        name="group_day"
+                        string="Day"
+                        context="{'group_by': 'create_date:day'}"
+                    />
                 </group>
             </search>
         </field>

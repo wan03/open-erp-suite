@@ -12,8 +12,16 @@
                 <field name="team_id" />
             </field>
             <filter name="group_model" position="after">
-                <filter name="group_lead" string="Lead" context="{'group_by': 'lead_id'}" />
-                <filter name="group_team" string="Sales team" context="{'group_by': 'team_id'}" />
+                <filter
+                    name="group_lead"
+                    string="Lead"
+                    context="{'group_by': 'lead_id'}"
+                />
+                <filter
+                    name="group_team"
+                    string="Sales team"
+                    context="{'group_by': 'team_id'}"
+                />
             </filter>
         </field>
     </record>

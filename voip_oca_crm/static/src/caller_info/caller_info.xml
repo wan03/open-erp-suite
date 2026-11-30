@@ -19,14 +19,19 @@
                         <span class="small text-muted">
                             <t t-esc="lead.stage" />
                             <t t-if="lead.user"> · <t t-esc="lead.user" /></t>
-                            <t t-if="lead.expected_revenue"> · <t t-esc="lead.expected_revenue" /></t>
+                            <t t-if="lead.expected_revenue"> · <t
+                                t-esc="lead.expected_revenue"
+                            /></t>
                         </span>
                     </button>
                 </t>
             </div>
         </xpath>
         <xpath expr="//button[hasclass('o_voip_new_contact')]" position="after">
-            <button class="btn btn-sm btn-secondary o_voip_new_lead" t-on-click="onNewLead">
+            <button
+                class="btn btn-sm btn-secondary o_voip_new_lead"
+                t-on-click="onNewLead"
+            >
                 <i class="fa fa-star me-1" />Create a lead
             </button>
         </xpath>

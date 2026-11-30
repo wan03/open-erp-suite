@@ -33,7 +33,9 @@ class TestCrmTours(HttpCase, VoipCrmCommon):
         self.assertEqual(call.outcome, "answered")
         self.assertEqual(call.note, "Envío cotización")
         self.assertEqual(call.dial_string, "18095550101")
-        self.assertIn("Outgoing call to +1 809-555-0101 by Sam Seller", call.message_id.body)
+        self.assertIn(
+            "Outgoing call to +1 809-555-0101 by Sam Seller", call.message_id.body
+        )
         self.assertIn("Envío cotización", call.message_id.body)
 
     def test_at29_incoming_call_and_lead(self):

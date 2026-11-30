@@ -93,9 +93,7 @@ class VoipCall(models.Model):
         store=True,
         aggregator="sum",
     )
-    duration_display = fields.Char(
-        string="Length", compute="_compute_duration_display"
-    )
+    duration_display = fields.Char(string="Length", compute="_compute_duration_display")
     sip_status_code = fields.Integer(string="SIP status code", readonly=True)
     sip_call_id = fields.Char(string="SIP Call-ID", index=True, readonly=True)
     outcome = fields.Selection(OUTCOMES)
@@ -181,7 +179,9 @@ class VoipCall(models.Model):
     @api.model
     def get_dial_string(self, phone_number, pbx_id=False):
         """R3: the string the softphone puts in the SIP request URI."""
-        pbx = self.env["voip.pbx"].browse(pbx_id) if pbx_id else self.env.user.voip_pbx_id
+        pbx = (
+            self.env["voip.pbx"].browse(pbx_id) if pbx_id else self.env.user.voip_pbx_id
+        )
         raw = phone_number or ""
         e164 = self._call_normalise(raw)
         if not e164:
@@ -565,9 +565,7 @@ class VoipCall(models.Model):
     def accept_call(self):
         self._call_check_owner()
         if self.state not in FINAL_STATES:
-            self.sudo().write(
-                {"start_date": fields.Datetime.now(), "state": "ongoing"}
-            )
+            self.sudo().write({"start_date": fields.Datetime.now(), "state": "ongoing"})
         return self.format_call()
 
     def terminate_call(self):

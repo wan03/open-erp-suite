@@ -23,7 +23,7 @@ export class CrmLead extends models.Model {
     partner_id = fields.Many2one({relation: "res.partner"});
 }
 
-/** voip_oca's mock answers for the first partner when called by RPC. */
+/** Voip_oca's mock answers for the first partner when called by RPC. */
 export class ResPartner extends voipModels.ResPartner {
     format_partner(ids) {
         const [partner] = Array.isArray(ids) ? this.browse(ids) : this;
@@ -116,7 +116,9 @@ export class VoipCall extends VoipOcaCall {
     }
     get_recent_calls() {
         // The server's format_call (voip_oca_call_log) carries the linked record.
-        return this.search([["user_id", "=", this.env.user.id]]).map((id) => this._callData(id));
+        return this.search([["user_id", "=", this.env.user.id]]).map((id) =>
+            this._callData(id)
+        );
     }
     create_call(values) {
         const vals = {...values};

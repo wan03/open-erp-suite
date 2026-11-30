@@ -15,6 +15,16 @@
 import {assets} from "@web/core/assets";
 import {patch} from "@web/core/utils/patch";
 
+/** Test controls and what the fake recorded; see the methods below. */
+export const fakeSip = {
+    markBody: false,
+    userAgent: null,
+    dialled: [],
+    outgoing: [],
+    invitations: [],
+    log: [],
+};
+
 export const SessionState = {
     Initial: "Initial",
     Establishing: "Establishing",
@@ -192,13 +202,7 @@ export const FakeSIP = {
     SessionState,
 };
 
-export const fakeSip = {
-    markBody: false,
-    userAgent: null,
-    dialled: [],
-    outgoing: [],
-    invitations: [],
-    log: [],
+Object.assign(fakeSip, {
     reset() {
         this.userAgent = null;
         this.dialled = [];
@@ -206,21 +210,18 @@ export const fakeSip = {
         this.invitations = [];
         this.log = [];
     },
-    get lastOutgoing() {
-        return this.outgoing.at(-1);
-    },
     /** The far end answers the last outgoing call. */
-    answer(inviter = this.lastOutgoing) {
+    answer(inviter = this.outgoing.at(-1)) {
         inviter.setState(SessionState.Established);
         inviter.requestDelegate.onAccept?.({message: {statusCode: 200}});
     },
     /** The far end refuses the last outgoing call with a final response. */
-    reject(statusCode, reasonPhrase = "Busy Here", inviter = this.lastOutgoing) {
+    reject(statusCode, reasonPhrase = "Busy Here", inviter = this.outgoing.at(-1)) {
         inviter.requestDelegate.onReject?.({message: {statusCode, reasonPhrase}});
         inviter.setState(SessionState.Terminated);
     },
     /** The far end hangs up an established call. */
-    hangUp(session = this.lastOutgoing) {
+    hangUp(session = this.outgoing.at(-1)) {
         session.delegate?.onBye?.({});
         session.setState(SessionState.Terminated);
     },
@@ -241,7 +242,7 @@ export const fakeSip = {
         invitation.delegate?.onCancel?.({});
         invitation.setState(SessionState.Terminated);
     },
-};
+});
 
 /**
  * Serve the fake instead of voip_oca's SIP.js bundle.

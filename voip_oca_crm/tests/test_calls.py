@@ -108,17 +108,15 @@ class TestCrmCalls(VoipCrmCommon):
         self.assertEqual(call.message_id, new)
 
     def _l1_activity(self):
-        return (
-            self.env["mail.activity"].create(
-                {
-                    "res_model_id": self.env["ir.model"]._get_id("crm.lead"),
-                    "res_id": self.l1.id,
-                    "activity_type_id": self.env.ref("mail.mail_activity_data_call").id,
-                    "summary": "Llamar a Carla",
-                    "user_id": self.sam.id,
-                    "date_deadline": fields.Date.today(),
-                }
-            )
+        return self.env["mail.activity"].create(
+            {
+                "res_model_id": self.env["ir.model"]._get_id("crm.lead"),
+                "res_id": self.l1.id,
+                "activity_type_id": self.env.ref("mail.mail_activity_data_call").id,
+                "summary": "Llamar a Carla",
+                "user_id": self.sam.id,
+                "date_deadline": fields.Date.today(),
+            }
         )
 
     def _answered_activity_call(self, activity):
@@ -241,7 +239,9 @@ class TestCrmCalls(VoipCrmCommon):
         self.assertFalse(call.res_model)
         self.assertEqual(data["leadDefaults"]["default_phone"], "+1 849-555-0104")
         context = dict(data["leadDefaults"], voip_link_call_id=call.id)
-        with Form(self.env["crm.lead"].with_user(self.sam).with_context(**context)) as f:
+        with Form(
+            self.env["crm.lead"].with_user(self.sam).with_context(**context)
+        ) as f:
             f.name = "Lead desde llamada"
         lead = f.record
         self.assertEqual(lead.phone, "+1 849-555-0104")

@@ -9,7 +9,7 @@ def run_hoot_suite(case, suite):
     """Run the hoot unit tests of `suite` (a module prefix) in the browser."""
     job = HOOTCommon._generate_hash(case, suite)
     case.browser_js(
-        "/web/tests?headless&loglevel=2&preset=desktop&timeout=15000" f"&id={job}",
+        f"/web/tests?headless&loglevel=2&preset=desktop&timeout=15000&id={job}",
         "",
         "",
         login="admin",

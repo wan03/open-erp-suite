@@ -11,11 +11,22 @@ import {
     setupConnectedSoftphone,
     voipCallLogModels,
 } from "@voip_oca_call_log/../tests/voip_call_log_test_helpers.esm";
-import {click, contains, openFormView, start, startServer} from "@mail/../tests/mail_test_helpers";
-import {defineModels, getService, onRpc, patchWithCleanup} from "@web/../tests/web_test_helpers";
+import {animationFrame, queryOne} from "@odoo/hoot-dom";
+import {
+    click,
+    contains,
+    openFormView,
+    start,
+    startServer,
+} from "@mail/../tests/mail_test_helpers";
+import {
+    defineModels,
+    getService,
+    onRpc,
+    patchWithCleanup,
+} from "@web/../tests/web_test_helpers";
 import {describe, expect, test} from "@odoo/hoot";
 import {CrmLead} from "@crm/../tests/mock_server/mock_models/crm_lead";
-import {animationFrame, queryOne} from "@odoo/hoot-dom";
 
 describe.current.tags("desktop");
 
@@ -28,7 +39,8 @@ class VoipCallCrm extends VoipCall {
             .search_read([], ["id", "name", "phone", "partner_id"])
             .filter(
                 (lead) =>
-                    (lead.phone && lead.phone.replace(/\D/g, "").slice(-10) === digits) ||
+                    (lead.phone &&
+                        lead.phone.replace(/\D/g, "").slice(-10) === digits) ||
                     (lead.partner_id && partnerIds.includes(lead.partner_id[0]))
             )
             .map((lead) => ({
@@ -44,7 +56,10 @@ class VoipCallCrm extends VoipCall {
         const [call] = this.browse(id);
         return {
             ...super._callData(id),
-            leadDefaults: {default_phone: call.phone_number, default_user_id: call.user_id},
+            leadDefaults: {
+                default_phone: call.phone_number,
+                default_user_id: call.user_id,
+            },
         };
     }
 }
@@ -61,7 +76,10 @@ async function waitAgentConnected() {
 
 test("AT-23 (R5, R35): clicking a lead's number links the call to the lead", async () => {
     const pyEnv = await startServer();
-    const leadId = pyEnv["crm.lead"].create({name: "20 sillas de oficina", phone: "(809) 555-0101"});
+    const leadId = pyEnv["crm.lead"].create({
+        name: "20 sillas de oficina",
+        phone: "(809) 555-0101",
+    });
     const created = [];
     onRpc("voip.call", "create_call", ({args}) => {
         created.push(args[0]);
@@ -81,7 +99,10 @@ test("AT-23 (R5, R35): clicking a lead's number links the call to the lead", asy
 
 test("R23, R34: the pop-up lists the caller's open leads; clicking one opens and links it", async () => {
     const pyEnv = await startServer();
-    const leadId = pyEnv["crm.lead"].create({name: "20 sillas de oficina", phone: "(809) 555-0101"});
+    const leadId = pyEnv["crm.lead"].create({
+        name: "20 sillas de oficina",
+        phone: "(809) 555-0101",
+    });
     pyEnv["crm.lead"].create({name: "Otra sin teléfono"});
     const linked = [];
     onRpc("voip.call", "set_linked_record", ({args}) => {

@@ -14,12 +14,18 @@
         </xpath>
     </t>
 
-    <t t-name="voip_oca_call_log.Call" t-inherit="voip_oca.Call" t-inherit-mode="extension">
+    <t
+        t-name="voip_oca_call_log.Call"
+        t-inherit="voip_oca.Call"
+        t-inherit-mode="extension"
+    >
         <xpath expr="//span[@t-esc='voip.call.phoneNumber']/.." position="after">
             <CallerInfo />
         </xpath>
         <xpath expr="//span[@t-esc='voip.call.phoneNumber']" position="attributes">
-            <attribute name="t-esc">voip.call.phoneDisplay or voip.call.phoneNumber</attribute>
+            <attribute
+                name="t-esc"
+            >voip.call.phoneDisplay or voip.call.phoneNumber</attribute>
             <attribute name="class" add="o_voip_caller_number" separator=" " />
         </xpath>
         <!-- R23: "Unknown caller" or the candidates are shown by CallerInfo. -->

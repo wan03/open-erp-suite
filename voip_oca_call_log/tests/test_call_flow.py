@@ -179,7 +179,9 @@ class TestCallFlow(VoipCallLogCommon):
         self.assertEqual(notes.author_id, self.sam.partner_id)
         self.assertEqual(
             notes.body,
-            Markup("<p>Outgoing call to +1 809-555-0100 by Sam Seller, 2:05, Talked.</p>"),
+            Markup(
+                "<p>Outgoing call to +1 809-555-0100 by Sam Seller, 2:05, Talked.</p>"
+            ),
         )
         self.assertEqual(call.message_id, notes)
 
@@ -190,7 +192,9 @@ class TestCallFlow(VoipCallLogCommon):
         call.with_user(self.sam).miss_call()
         self.assertEqual(
             self._notes(self.ana).body,
-            Markup("<p>Incoming call from +1 809-555-0100 to Sam Seller, 0:00, Missed.</p>"),
+            Markup(
+                "<p>Incoming call from +1 809-555-0100 to Sam Seller, 0:00, Missed.</p>"
+            ),
         )
         before = self.env["mail.message"].search_count([])
         call = self._incoming_call("+1 849-555-0104")
@@ -208,17 +212,15 @@ class TestCallFlow(VoipCallLogCommon):
         self.assertEqual(len(self._notes(self.ana)), 1)
 
     def _activity(self, record, summary="Llamar a Ana"):
-        return (
-            self.env["mail.activity"].create(
-                {
-                    "res_model_id": self.env["ir.model"]._get_id(record._name),
-                    "res_id": record.id,
-                    "activity_type_id": self.env.ref("mail.mail_activity_data_call").id,
-                    "summary": summary,
-                    "user_id": self.sam.id,
-                    "date_deadline": fields.Date.today(),
-                }
-            )
+        return self.env["mail.activity"].create(
+            {
+                "res_model_id": self.env["ir.model"]._get_id(record._name),
+                "res_id": record.id,
+                "activity_type_id": self.env.ref("mail.mail_activity_data_call").id,
+                "summary": summary,
+                "user_id": self.sam.id,
+                "date_deadline": fields.Date.today(),
+            }
         )
 
     def test_r07_call_from_activity(self):

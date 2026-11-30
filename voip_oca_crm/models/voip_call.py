@@ -14,7 +14,6 @@ class VoipCall(models.Model):
 
     lead_id = fields.Many2one(
         "crm.lead",
-        string="Lead",
         compute="_compute_lead_id",
         store=True,
         index=True,
