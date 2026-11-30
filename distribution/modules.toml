@@ -737,3 +737,7 @@ dependency_only = true
 source = "suite"
 licence = "AGPL-3"
 covers = "Booking rules: buffers, notice, horizon, seats and a slot lock"
+
+[module.l10n_do_ecf_website_sale]
+source = "suite"
+licence = "AGPL-3"
