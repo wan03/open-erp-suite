@@ -96,6 +96,13 @@ ADDITIONAL_TAX_CODES = [
     (f"{code:03d}", f"{code:03d} - ISC on alcohol or tobacco") for code in range(6, 40)
 ]
 
+# R77a, R104: whether a product's lines are global adjustments.
+ADJUSTMENT_KINDS = [
+    ("none", "None"),
+    ("discount", "Global discount"),
+    ("surcharge", "Global surcharge"),
+]
+
 WITHHOLDING_KINDS = [
     ("itbis", "ITBIS withheld"),
     ("isr", "ISR withheld"),
