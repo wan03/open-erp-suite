@@ -6,7 +6,7 @@
     "category": "Website/Website",
     "website": "https://github.com/wan03/open-erp-suite",
     "author": "open-erp-suite contributors",
-    "license": "LGPL-3",
+    "license": "AGPL-3",
     "development_status": "Alpha",
     "countries": ["do"],
     "depends": [

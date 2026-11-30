@@ -13,9 +13,9 @@ Dominican Republic - e-CF checkout for the web shop
 .. |badge1| image:: https://img.shields.io/badge/maturity-Alpha-red.png
     :target: https://odoo-community.org/page/development-status
     :alt: Alpha
-.. |badge2| image:: https://img.shields.io/badge/license-LGPL--3-blue.png
-    :target: http://www.gnu.org/licenses/lgpl-3.0-standalone.html
-    :alt: License: LGPL-3
+.. |badge2| image:: https://img.shields.io/badge/license-AGPL--3-blue.png
+    :target: http://www.gnu.org/licenses/agpl-3.0-standalone.html
+    :alt: License: AGPL-3
 .. |badge3| image:: https://img.shields.io/badge/github-wan03%2Fopen--erp--suite-lightgray.png?logo=github
     :target: https://github.com/wan03/open-erp-suite/tree/19.0/l10n_do_ecf_website_sale
     :alt: wan03/open-erp-suite
