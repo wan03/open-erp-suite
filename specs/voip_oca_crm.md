@@ -15,7 +15,7 @@ what came of it and a short note. Managers want to see their team's calls. OCA a
 ships a browser softphone for 19.0, `voip_oca` (OCA/connector-telephony, AGPL-3): it
 registers with a SIP provider over a WebSocket, places and receives calls, and keeps a
 basic call list. This spec **builds on `voip_oca`** and adds what it lacks for CRM work,
-in thin LGPL-3 modules of our own.
+in thin AGPL-3 modules of our own (AGPL-3 because they depend on `voip_oca`).
 
 This spec covers three modules:
 
@@ -85,8 +85,9 @@ the copy `voip_oca` already loads.
   lists them since PR #372).
 - **Write two thin modules** (`voip_oca_call_log`, `voip_oca_crm`) for what `voip_oca`
   does not do (0.4). They extend `voip_oca`'s models by inheritance and copy none of its
-  code, so they can be LGPL-3 while depending on an AGPL-3 module
-  (`standards/licences.md`). They are written so that their generic parts could later be
+  code. They are AGPL-3: OCA's licence check (`manifestoo check-licenses`, run in CI)
+  refuses an LGPL-3 module that depends on an AGPL-3 one (verification of PR #102;
+  `standards/licences.md`). They are written so that their generic parts could later be
   offered to OCA.
 - **Do not port `base_phone`.** We need only number normalisation and matching, which
   Community's `phone_validation` already does (`_phone_format`, `phone_sanitized`). The
@@ -165,7 +166,7 @@ Opening these upstream is optional and outside this spec's modules (Q6).
 | Item                 | `voip_oca_call_log`                      | `voip_oca_crm`                                        | `voip_oca_asterisk` (phase 2)              |
 | -------------------- | ---------------------------------------- | ----------------------------------------------------- | ------------------------------------------ |
 | Version              | `19.0.1.0.0`                             | `19.0.1.0.0`                                          | `19.0.1.0.0`                               |
-| Licence              | `LGPL-3`                                 | `LGPL-3`                                              | `LGPL-3`                                   |
+| Licence              | `AGPL-3`                                 | `AGPL-3`                                              | `AGPL-3`                                   |
 | Author               | `open-erp-suite contributors`            | same                                                  | same                                       |
 | `development_status` | `Beta`                                   | `Beta`                                                | `Alpha`                                    |
 | Depends              | `voip_oca`, `phone_validation`, `mail`   | `voip_oca_call_log`, `crm`                            | `voip_oca_call_log`                        |

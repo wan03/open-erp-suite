@@ -9,3 +9,4 @@ from . import l10n_do_ecf_received
 from . import l10n_do_ecf_received_reason
 from . import account_move
 from . import ir_http
+from . import product

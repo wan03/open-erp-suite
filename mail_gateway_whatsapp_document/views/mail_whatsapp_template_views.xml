@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 open-erp-suite contributors
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <record id="view_mail_whatsapp_template_form" model="ir.ui.view">
+        <field
+            name="name"
+        >mail.whatsapp.template.form (in mail_gateway_whatsapp_document)</field>
+        <field name="model">mail.whatsapp.template</field>
+        <field
+            name="inherit_id"
+            ref="mail_gateway_whatsapp.view_mail_whatsapp_template_form"
+        />
+        <field name="arch" type="xml">
+            <xpath
+                expr="//field[@name='variable_ids']/list/field[@name='field_name']"
+                position="before"
+            >
+                <field name="value_kind" />
+            </xpath>
+            <xpath
+                expr="//field[@name='variable_ids']/list/field[@name='field_name']"
+                position="attributes"
+            >
+                <attribute name="required">value_kind == 'field'</attribute>
+                <attribute name="readonly">value_kind != 'field'</attribute>
+            </xpath>
+        </field>
+    </record>
+</odoo>

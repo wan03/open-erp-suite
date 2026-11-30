@@ -23,10 +23,13 @@ validity at both times), so that these do not depend on OpenSSL's defaults.
 """
 
 import datetime
+import hashlib
 import re
 
 from cryptography import x509
-from cryptography.hazmat.primitives import hashes
+from cryptography.exceptions import InvalidSignature
+from cryptography.hazmat.primitives import hashes, serialization
+from cryptography.hazmat.primitives.asymmetric import ec, ed448, ed25519, padding, rsa
 from OpenSSL import crypto
 
 # R70a.4: a signing time up to 5 minutes after receipt is still accepted.
@@ -87,6 +90,12 @@ def _key_usage(certificate):
         return certificate.extensions.get_extension_for_class(x509.KeyUsage).value
     except x509.ExtensionNotFound:
         return None
+
+
+def has_ca_flag(certificate):
+    """basicConstraints with cA true (revocation RV19)."""
+    constraints = _basic_constraints(certificate)
+    return constraints is not None and bool(constraints.ca)
 
 
 def is_self_issued(certificate):
@@ -210,9 +219,17 @@ def _path_error(path, anchors, moments):
 
 
 def chain_error(leaf, intermediates, roots, signed_at, received_at):
-    """R70a.1 (b): why `leaf` does not chain to one of `roots`, valid at both the
-    signing and the receipt time, or None when it does. The caller has checked
-    that the leaf names the buyer (R70a.9).
+    """R70a.1 (b): why `leaf` does not chain to one of `roots`, or None; see
+    `chain_path`."""
+    return chain_path(leaf, intermediates, roots, signed_at, received_at)[1]
+
+
+def chain_path(leaf, intermediates, roots, signed_at, received_at):
+    """R70a.1 (b), R70a.3: (path, None) when `leaf` chains to one of `roots`,
+    valid at both the signing and the receipt time, else (None, why it does not).
+    The path runs from the leaf through the KeyInfo intermediates to the root
+    (revocation RV2 checks every certificate of it but the root). The caller
+    checks whether the leaf names the buyer (R70a.9).
 
     :param leaf: the signer's certificate (cryptography x509).
     :param intermediates: the other certificates of the signature's KeyInfo;
@@ -223,7 +240,7 @@ def chain_error(leaf, intermediates, roots, signed_at, received_at):
     """
     error = time_error(signed_at, received_at) or key_usage_error(leaf)
     if error:
-        return error
+        return None, error
     anchors, seen = [], set()
     for root in roots:
         key = root.fingerprint(hashes.SHA256())
@@ -232,7 +249,7 @@ def chain_error(leaf, intermediates, roots, signed_at, received_at):
             seen.add(key)
             anchors.append(root)
     if not anchors:
-        return "no trusted certification authority applies to the company"
+        return None, "no trusted certification authority applies to the company"
     moments = (signed_at, received_at)
     errors = []
     # OpenSSL builds a path valid at one moment; the module then requires it to be
@@ -242,7 +259,104 @@ def chain_error(leaf, intermediates, roots, signed_at, received_at):
         path, error = _openssl_path(leaf, list(intermediates), anchors, at)
         error = error or _path_error(path, anchors, moments)
         if not error:
-            return None
+            return path, None
         if error not in errors:
             errors.append(error)
-    return "; ".join(errors)
+    return None, "; ".join(errors)
+
+
+# ----------------------------------------------------------------------
+# Revocation (specs/l10n_do_ecf_revocation.md)
+# ----------------------------------------------------------------------
+
+_USABLE_SCHEMES = ("http://", "https://")
+
+
+def public_key_der(certificate):
+    """RV5: the certificate's SubjectPublicKeyInfo, DER."""
+    return certificate.public_key().public_bytes(
+        serialization.Encoding.DER,
+        serialization.PublicFormat.SubjectPublicKeyInfo,
+    )
+
+
+def key_hash(certificate=None, public_key=None):
+    """RV5: lower-case hexadecimal SHA-256 of a SubjectPublicKeyInfo (DER), of
+    `certificate` or given as `public_key` bytes."""
+    data = public_key if public_key is not None else public_key_der(certificate)
+    return hashlib.sha256(data).hexdigest()
+
+
+def subject_text(name):
+    """The RFC 4514 text of an x509 Name (subjects and CRL issuers)."""
+    return name.rfc4514_string()
+
+
+def serial_hex(certificate_or_serial):
+    """RV14, Data: a serial number as lower-case hex without leading zeros."""
+    serial = getattr(certificate_or_serial, "serial_number", certificate_or_serial)
+    return format(serial, "x")
+
+
+def may_sign_crl(certificate):
+    """RV5: False when a keyUsage extension is present without cRLSign."""
+    usage = _key_usage(certificate)
+    return usage is None or usage.crl_sign
+
+
+def distribution_points(certificate):
+    """RV5, RV6: the CRL distribution points of `certificate` as a list of
+    (usable URLs, ignored URLs), one per distribution point, URLs in the order
+    the certificate lists them. Only http(s) `fullName` URIs are usable; a point
+    with cRLIssuer or reasons set is ignored whole (indirect or partitioned CRLs
+    are not supported)."""
+    try:
+        extension = certificate.extensions.get_extension_for_class(
+            x509.CRLDistributionPoints
+        ).value
+    except x509.ExtensionNotFound:
+        return []
+    except ValueError:  # a malformed extension: no usable point
+        return []
+    points = []
+    for point in extension:
+        uris = [
+            name.value
+            for name in (point.full_name or [])
+            if isinstance(name, x509.UniformResourceIdentifier)
+        ]
+        if point.crl_issuer or point.reasons:
+            points.append(([], uris))
+            continue
+        usable = [uri for uri in uris if uri.lower().startswith(_USABLE_SCHEMES)]
+        ignored = [uri for uri in uris if uri not in usable]
+        points.append((usable, ignored))
+    return points
+
+
+def signed_by(certificate, issuer):
+    """RV19: True when `certificate`'s signature verifies with `issuer`'s key."""
+    if certificate.issuer != issuer.subject:
+        return False
+    return signature_valid(
+        issuer.public_key(),
+        certificate.signature,
+        certificate.tbs_certificate_bytes,
+        certificate.signature_hash_algorithm,
+    )
+
+
+def signature_valid(public_key, signature, data, hash_algorithm):
+    """Verify an X.509 signature (RSA PKCS#1 v1.5, ECDSA, Ed25519 or Ed448)."""
+    try:
+        if isinstance(public_key, rsa.RSAPublicKey):
+            public_key.verify(signature, data, padding.PKCS1v15(), hash_algorithm)
+        elif isinstance(public_key, ec.EllipticCurvePublicKey):
+            public_key.verify(signature, data, ec.ECDSA(hash_algorithm))
+        elif isinstance(public_key, ed25519.Ed25519PublicKey | ed448.Ed448PublicKey):
+            public_key.verify(signature, data)
+        else:
+            return False
+    except (InvalidSignature, ValueError, TypeError):
+        return False
+    return True
