@@ -1,6 +1,6 @@
 ---
 module: mrp_multi_level_schedule
-status: draft
+status: ready
 spec_session: 790c1605-a3fd-437d-8bab-4d90ce82a3d9
 date: 2026-11-30
 ---
