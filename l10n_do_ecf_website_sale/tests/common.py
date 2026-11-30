@@ -17,6 +17,15 @@ class WebsiteSaleDoCommon(EcfCommon, HttpCase):
     checksum-valid numbers made up for these tests."""
 
     @classmethod
+    def get_default_groups(cls):
+        # The test user also runs the shop: delivery methods, websites, orders.
+        return (
+            super().get_default_groups()
+            | cls.quick_ref("sales_team.group_sale_manager")
+            | cls.quick_ref("website.group_website_designer")
+        )
+
+    @classmethod
     def setUpClass(cls):
         super().setUpClass()
         now = datetime.now()
