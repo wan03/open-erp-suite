@@ -9,7 +9,6 @@ import openpyxl
 
 from odoo.exceptions import UserError
 from odoo.tests import tagged
-from odoo.tools import mute_logger
 
 from .common import (
     CRLF,
@@ -20,11 +19,6 @@ from .common import (
     ROWS_A,
     DoStatementImportCommon,
     csv_file,
-)
-
-PARSER_LOGGER = (
-    "odoo.addons.account_statement_import_sheet_file.wizard."
-    "account_statement_import_sheet_parser"
 )
 
 
@@ -80,7 +74,9 @@ class TestImport(DoStatementImportCommon):
         """R20: the same template reads an XLSX workbook with typed cells."""
         workbook = openpyxl.Workbook()
         sheet = workbook.active
-        sheet.append(["Fecha", "Descripcion", "Referencia", "Debito", "Credito", "Balance"])
+        sheet.append(
+            ["Fecha", "Descripcion", "Referencia", "Debito", "Credito", "Balance"]
+        )
         sheet.append(
             [
                 datetime(2026, 2, 2),
@@ -139,7 +135,6 @@ class TestImport(DoStatementImportCommon):
         )
         self.assertBalances(statements, 10000.00, 11030.00)
 
-    @mute_logger(PARSER_LOGGER)
     def test_08_wrong_header(self):
         """R22, R40: a missing column stops the import and names the column."""
         header = HEADER_A.replace(b"Fecha,", b"Fecha Transaccion,", 1)

@@ -91,7 +91,12 @@ class TestTemplates(DoStatementImportCommon):
         self.assertFalse(
             own_records.filtered(
                 lambda d: d.model
-                in ("ir.model", "ir.model.fields", "ir.ui.view", "ir.actions.act_window")
+                in (
+                    "ir.model",
+                    "ir.model.fields",
+                    "ir.ui.view",
+                    "ir.actions.act_window",
+                )
             )
         )
 

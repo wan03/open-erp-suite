@@ -22,28 +22,30 @@ ROWS_A = [
     b'05/02/2026,Deposito cheque 000123,DEP-0003,,"12,345.67","20,875.67"',
 ]
 
+
+def csv_file(lines):
+    """Join lines with CR LF, the last line too (fixture convention)."""
+    return CRLF.join(lines) + CRLF
+
+
 # Fixture B (plantilla_monto.csv).
-FIXTURE_B = CRLF.join(
+FIXTURE_B = csv_file(
     [
         b"Fecha,Descripcion,Referencia,Monto,Balance",
         b'10/02/2026,Deposito Cliente Ficticio SRL,DEP-0010,"RD$1,180.00","1,180.00"',
         b'11/02/2026,Comision bancaria,COM-0011,-150.00,"1,030.00"',
     ]
-) + CRLF
+)
 
 # Fixture C (acentos.csv): UTF-8 with a byte-order mark.
-FIXTURE_C = (
-    b"\xef\xbb\xbf"
-    + CRLF.join(
-        [
-            HEADER_A,
-            '02/02/2026,Depósito Cliente Ficticio SRL,DEP-0001,,"1,180.00",'
-            '"11,180.00"'.encode(),
-            '03/02/2026,Comisión por manejo de cuenta,COM-0001,150.00,,'
-            '"11,030.00"'.encode(),
-        ]
-    )
-    + CRLF
+FIXTURE_C = b"\xef\xbb\xbf" + csv_file(
+    [
+        HEADER_A,
+        "02/02/2026,Depósito Cliente Ficticio SRL,DEP-0001,,"
+        '"1,180.00","11,180.00"'.encode(),
+        "03/02/2026,Comisión por manejo de cuenta,COM-0001,150.00,,"
+        '"11,030.00"'.encode(),
+    ]
 )
 
 # Expected lines of acceptance test 2: (date, payment_ref, ref, amount).
@@ -58,12 +60,6 @@ EXPECTED_A = [
     ),
     ("2026-02-05", "Deposito cheque 000123", "DEP-0003", 12345.67),
 ]
-
-
-def csv_file(lines):
-    """Join lines with CR LF, the last line too (fixture convention)."""
-    return CRLF.join(lines) + CRLF
-
 
 FIXTURE_A = csv_file([HEADER_A] + ROWS_A)
 
