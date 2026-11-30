@@ -62,7 +62,7 @@ class ResConfigSettings(models.TransientModel):
             )
 
     def set_values(self):
-        super().set_values()
+        res = super().set_values()
         for settings in self.filtered("website_id"):
             website = settings.website_id
             values = {
@@ -72,6 +72,7 @@ class ResConfigSettings(models.TransientModel):
             }
             if values:
                 website.write(values)
+        return res
 
     def action_website_seo_opening_hours(self):
         """R40: the opening hours of the website being configured."""

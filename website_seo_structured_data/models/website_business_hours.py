@@ -18,7 +18,7 @@ DAYS_OF_WEEK = [
 def float_to_hhmm(value):
     """Hours as a float (8.5) to HH:MM ("08:30"), rounded to the minute."""
     minutes = round(value * 60)
-    return "%02d:%02d" % divmod(minutes, 60)
+    return "{:02d}:{:02d}".format(*divmod(minutes, 60))
 
 
 class WebsiteBusinessHours(models.Model):
