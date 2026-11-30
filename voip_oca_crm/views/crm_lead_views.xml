@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 open-erp-suite contributors
+     License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl). -->
+<odoo>
+    <record id="crm_lead_view_form" model="ir.ui.view">
+        <field name="name">crm.lead.form (voip_oca_crm)</field>
+        <field name="model">crm.lead</field>
+        <field name="inherit_id" ref="crm.crm_lead_view_form" />
+        <field name="arch" type="xml">
+            <div name="button_box" position="inside">
+                <button
+                    name="action_view_calls"
+                    type="object"
+                    class="oe_stat_button"
+                    icon="fa-phone"
+                    invisible="not id"
+                >
+                    <field name="call_count" string="Calls" widget="statinfo" />
+                </button>
+            </div>
+        </field>
+    </record>
+</odoo>

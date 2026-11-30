@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 open-erp-suite contributors
+     License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl). -->
+<odoo>
+    <!-- R27, Q4 (default): sales administrators see every call. -->
+    <record id="sales_team.group_sale_manager" model="res.groups">
+        <field
+            name="implied_ids"
+            eval="[(4, ref('voip_oca_call_log.group_call_all'))]"
+        />
+    </record>
+</odoo>

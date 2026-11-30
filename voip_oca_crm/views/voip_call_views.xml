@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 open-erp-suite contributors
+     License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl). -->
+<odoo>
+    <record id="voip_call_view_search" model="ir.ui.view">
+        <field name="name">voip.call.search (voip_oca_crm)</field>
+        <field name="model">voip.call</field>
+        <field name="inherit_id" ref="voip_oca_call_log.voip_call_view_search" />
+        <field name="arch" type="xml">
+            <field name="record_name" position="after">
+                <field name="lead_id" />
+                <field name="team_id" />
+            </field>
+            <filter name="group_model" position="after">
+                <filter name="group_lead" string="Lead" context="{'group_by': 'lead_id'}" />
+                <filter name="group_team" string="Sales team" context="{'group_by': 'team_id'}" />
+            </filter>
+        </field>
+    </record>
+    <record id="voip_call_view_list" model="ir.ui.view">
+        <field name="name">voip.call.list (voip_oca_crm)</field>
+        <field name="model">voip.call</field>
+        <field name="inherit_id" ref="voip_oca_call_log.voip_call_view_list" />
+        <field name="arch" type="xml">
+            <field name="record_name" position="after">
+                <field name="team_id" optional="hide" />
+            </field>
+        </field>
+    </record>
+
+    <record id="action_crm_calls" model="ir.actions.act_window">
+        <field name="name">Calls</field>
+        <field name="res_model">voip.call</field>
+        <field name="view_mode">list,form,pivot,graph</field>
+        <field name="view_id" ref="voip_oca_call_log.voip_call_view_list" />
+        <field name="search_view_id" ref="voip_oca_call_log.voip_call_view_search" />
+        <field name="context">{'search_default_my_calls': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No calls yet</p>
+            <p>Calls made and received with the softphone are listed here.</p>
+        </field>
+    </record>
+    <menuitem
+        id="menu_crm_calls"
+        name="Calls"
+        parent="crm.crm_menu_root"
+        action="action_crm_calls"
+        sequence="15"
+    />
+</odoo>

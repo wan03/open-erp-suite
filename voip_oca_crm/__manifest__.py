@@ -11,7 +11,11 @@
     "license": "LGPL-3",
     "development_status": "Beta",
     "depends": ["voip_oca_call_log", "crm"],
-    "data": [],
+    "data": [
+        "security/voip_oca_crm_security.xml",
+        "views/crm_lead_views.xml",
+        "views/voip_call_views.xml",
+    ],
     "auto_install": True,
     "installable": True,
 }

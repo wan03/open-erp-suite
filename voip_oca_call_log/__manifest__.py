@@ -12,6 +12,14 @@
     "development_status": "Beta",
     "depends": ["voip_oca", "phone_validation", "mail"],
     "external_dependencies": {"python": ["phonenumbers"]},
-    "data": [],
+    "data": [
+        "security/voip_call_security.xml",
+        "security/ir.model.access.csv",
+        "views/voip_call_views.xml",
+        "views/voip_pbx_views.xml",
+        "views/res_partner_views.xml",
+        "views/res_config_settings_views.xml",
+    ],
+    "uninstall_hook": "uninstall_hook",
     "installable": True,
 }
