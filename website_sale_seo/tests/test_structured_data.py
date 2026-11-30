@@ -26,7 +26,9 @@ class TestStructuredData(WebsiteSaleSeoCase):
         for url in ("/shop", self.p1.website_url):
             tree = self.get_tree(url)
             self.assertFalse(self.blocks_of_type(tree, "Organization"), url)
-        self.assertEqual(len(self.blocks_of_type(self.get_tree("/"), "Organization")), 1)
+        self.assertEqual(
+            len(self.blocks_of_type(self.get_tree("/"), "Organization")), 1
+        )
 
     def test_r51_offer_properties(self):
         """R51, test 33: the Offer gains url, itemCondition and availability."""
