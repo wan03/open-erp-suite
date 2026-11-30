@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!-- Copyright 2026 open-erp-suite contributors
+     License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl). -->
+<templates xml:space="preserve">
+    <t
+        t-inherit="website.s_website_form_form_action_fields_option"
+        t-inherit-mode="extension"
+    >
+        <xpath expr="//BuilderRow[@t-elif]" position="after">
+            <BuilderRow
+                t-elif="field.type === 'lead_capture_tags'"
+                label="field.string"
+                preview="false"
+            >
+                <BuilderMany2Many
+                    action="'leadCaptureTags'"
+                    model="field.relation"
+                    limit="10"
+                />
+            </BuilderRow>
+            <BuilderRow
+                t-elif="field.type === 'lead_capture_consent'"
+                label="field.string"
+                preview="false"
+            >
+                <BuilderMany2One
+                    action="'leadCaptureConsent'"
+                    model="field.relation"
+                    allowUnselect="true"
+                />
+            </BuilderRow>
+        </xpath>
+    </t>
+</templates>

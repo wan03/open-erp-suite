@@ -1,0 +1,10 @@
+name = "base"
+title = "Base"
+description = "The core every instance has: the web client, discussion and contacts."
+modules = [
+    # Community and suite modules (specs/distribution.md R25)
+    "base",
+    "web",
+    "mail",
+    "contacts",
+]
