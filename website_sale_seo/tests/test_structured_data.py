@@ -78,6 +78,12 @@ class TestStructuredData(WebsiteSaleSeoCase):
         offer = self.product_block(self.p1)["offers"]
         self.assertEqual(offer["price"], 1062.0)
         self.assertEqual(offer["priceValidUntil"], "2027-01-31")
+        # The end is read in the company's time zone: 23:59 on 31 January in Santo
+        # Domingo (UTC-4) is stored as 03:59 on 1 February UTC.
+        self.website.company_id.partner_id.tz = "America/Santo_Domingo"
+        pricelist.item_ids.date_end = datetime(2027, 2, 1, 3, 59, 59)
+        offer = self.product_block(self.p1)["offers"]
+        self.assertEqual(offer["priceValidUntil"], "2027-01-31")
         # A rule without an end date gives no priceValidUntil.
         pricelist.item_ids.date_end = False
         offer = self.product_block(self.p1)["offers"]

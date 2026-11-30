@@ -1,6 +1,6 @@
 # Copyright 2026 open-erp-suite contributors
 # License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl).
-from odoo import models
+from odoo import fields, models
 from odoo.http import request
 
 IN_STOCK = "https://schema.org/InStock"
@@ -41,8 +41,10 @@ class ProductProduct(models.Model):
     def _website_sale_seo_price_valid_until(self, website):
         """End date (YYYY-MM-DD) of the pricelist rule giving the price, if any.
 
-        TODO(issue #72, question 2): the spec does not say in which time zone the
-        rule's end is read; this uses its UTC date, as R54 does for sitemap dates.
+        The rule's end is stored in UTC; it is read in the time zone of the
+        website's company (its partner's ``tz``, UTC when unset), so a rule ending
+        at 23:59 on 31 January in Santo Domingo gives 2027-01-31 (R51, maintainer
+        review of PR #101).
         """
         pricelist = request.pricelist if request else None
         if not pricelist:
@@ -53,4 +55,10 @@ class ProductProduct(models.Model):
         if not rule_id:
             return None
         rule = self.env["product.pricelist.item"].sudo().browse(rule_id)
-        return rule.date_end.date().isoformat() if rule.date_end else None
+        if not rule.date_end:
+            return None
+        tz = website.company_id.partner_id.tz or "UTC"
+        local = fields.Datetime.context_timestamp(
+            rule.with_context(tz=tz), rule.date_end
+        )
+        return local.date().isoformat()
