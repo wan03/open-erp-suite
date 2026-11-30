@@ -868,7 +868,7 @@ Mail template MT1 on `crm.lead`, subject "Welcome", body
 template ST1 on `crm.lead`, body "Hello, see https://example.com/sms-offer".
 
 **Fixture F2 (contacts).** Sales team T1 "Direct sales" with leads enabled and an email
-alias `sales` on the test company's alias domain, which creates leads (`crm.lead`) for
+alias `direct-sales` on the test company's alias domain, which creates leads (`crm.lead`) for
 T1. Two contacts (`res.partner`, country United States): P1 "Eva Soto",
 `eva@example.com`; P2 "Fede Cruz", `fede@example.com`. Mail template MT2 on
 `res.partner`, subject "Hello from our team", body as MT1, with Reply-To set to T1's

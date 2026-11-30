@@ -73,7 +73,7 @@ class TestScenario(AutomationMassMailingCase):
         and P2, templates MT2 (Reply-To: T1's alias) and MT3 (no Reply-To),
         and automations A6 and A7 on contacts."""
         self.team_1 = self.env["crm.team"].create(
-            {"name": "Direct sales", "use_leads": True, "alias_name": "sales"}
+            {"name": "Direct sales", "use_leads": True, "alias_name": "direct-sales"}
         )
         self.team_1_alias = self.team_1.alias_id.alias_full_name
         self.assertEqual(self.team_1_alias, f"sales@{self.alias_domain}")
