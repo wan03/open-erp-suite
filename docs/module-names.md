@@ -12,4 +12,5 @@ Every module of this repository, with a one-line purpose (see `standards/naming.
 | `mail_gateway_whatsapp_document` | WhatsApp templates and replies from any document, with the 24-hour window, consent, statuses and retries.              |
 | `mail_gateway_whatsapp_crm`      | WhatsApp buttons on leads, quotations and invoices; contacts from leads; leads from new conversations.                 |
 | `website_crm_lead_capture`       | Website lead forms with tags, source and campaign, landing-page UTM without cookies, marketing consent and a honeypot. |
+| `resource_booking_policy`        | Minimum notice, horizon, buffers, seats per slot and a slot lock for OCA `resource_booking` types.                     |
 | `l10n_do_bank_payment_file`      | Dominican bank directory (ACH routing, LBTR codes) and the Banesco payment file for OCA payment orders.                |

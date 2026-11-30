@@ -1,0 +1,20 @@
+#!/usr/bin/env python3
+"""Profile checks on installed addons (specs/oca-replacements.md R12, R13).
+
+Usage: scripts/check-profiles [--addons-path DIRS] [--community-path DIRS]
+                              [--profile NAME]... [--module NAME]...
+
+Inside the suite image the defaults are the image's addons path. It prints the
+dependency closure of the profiles with each addon's licence, and fails on a licence
+other than AGPL-3 or LGPL-3, or on an addon that imports odoo.tests outside tests/.
+"""
+
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+from suitectl import profilecheck  # noqa: E402
+
+if __name__ == "__main__":
+    sys.exit(profilecheck.main())

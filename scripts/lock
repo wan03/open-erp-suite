@@ -1,0 +1,149 @@
+#!/usr/bin/env python3
+"""Regenerate the lock input and the lock (specs/distribution.md R4, R5).
+
+Usage: scripts/lock [--dry-run] [--odoo-source DIR] [--override FILE]...
+
+1. Read ODOO_COMMIT from distribution/Dockerfile (R1).
+2. Fetch Odoo Community at that commit (shallow fetch by SHA), or use --odoo-source,
+   a git checkout that must be at that commit.
+3. Copy its requirements.txt to distribution/odoo-requirements.txt, with a first
+   line naming the commit, so that check-distribution can check R6 offline.
+4. Write distribution/requirements.in from the catalogue (R4). --dry-run prints it
+   and stops.
+5. Run `uv pip compile` with hashes for CPython 3.12 on x86_64 Linux with glibc 2.39
+   (Ubuntu 24.04), leaving out odoo, the suite modules and the unreleased pins (R5).
+
+--override adds a uv override file through UV_OVERRIDE, which is not written into
+the lock's header. It is meant for offline use, for example to resolve an unreleased
+pin from a local wheel when GitHub is out of reach.
+"""
+
+import argparse
+import os
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "scripts"))
+
+from suitectl import catalogue, distcheck, lockinput  # noqa: E402
+
+UV_VERSION = "0.13.10"
+PYTHON_VERSION = "3.12"
+PYTHON_PLATFORM = "x86_64-manylinux_2_39"
+INDEX_URL = "https://pypi.org/simple"
+ODOO_REPO = "https://github.com/odoo/odoo"
+DIST = ROOT / "distribution"
+
+
+def say(text):
+    sys.stderr.write(f"lock: {text}\n")
+
+
+def odoo_commit():
+    text = (DIST / "Dockerfile").read_text()
+    match = re.search(r"^ARG ODOO_COMMIT=([0-9a-f]{40})\s*$", text, re.M)
+    if not match:
+        sys.exit("lock: distribution/Dockerfile has no ARG ODOO_COMMIT=<40 hex> (R1)")
+    return match.group(1)
+
+
+def git(*args, cwd):
+    return subprocess.run(
+        ["git", *args], cwd=cwd, check=True, capture_output=True, text=True
+    ).stdout.strip()
+
+
+def fetch_odoo(commit):
+    cache = Path(os.environ.get("XDG_CACHE_HOME", Path.home() / ".cache"))
+    target = cache / "open-erp-suite" / f"odoo-{commit}"
+    if not (target / ".git").is_dir():
+        if target.exists():
+            shutil.rmtree(target)
+        target.mkdir(parents=True)
+        say(f"fetching {ODOO_REPO} at {commit}")
+        git("init", "-q", cwd=target)
+        git("fetch", "-q", "--depth", "1", ODOO_REPO, commit, cwd=target)
+        git("checkout", "-q", "FETCH_HEAD", cwd=target)
+    return target
+
+
+def check_source(source, commit):
+    head = git("rev-parse", "HEAD", cwd=source)
+    if head != commit:
+        sys.exit(f"lock: {source} is at {head}, not at ODOO_COMMIT {commit} (R1)")
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("--dry-run", action="store_true")
+    parser.add_argument("--odoo-source", type=Path)
+    parser.add_argument("--override", action="append", default=[], type=Path)
+    args = parser.parse_args()
+
+    modules = catalogue.load_catalogue(DIST)
+    requirements_in = lockinput.render_requirements_in(modules)
+    if args.dry_run:
+        sys.stdout.write(requirements_in)
+        return 0
+
+    version = subprocess.run(
+        ["uv", "--version"], capture_output=True, text=True, check=False
+    ).stdout.split()
+    if version[1:2] != [UV_VERSION]:
+        sys.exit(f"lock: needs uv {UV_VERSION} (pip install uv=={UV_VERSION})")
+
+    commit = odoo_commit()
+    source = args.odoo_source or fetch_odoo(commit)
+    check_source(source, commit)
+    odoo_requirements = (source / "requirements.txt").read_text()
+    (DIST / lockinput.ODOO_REQUIREMENTS).write_text(
+        f"# odoo/odoo requirements.txt at {commit}\n" + odoo_requirements
+    )
+    (DIST / "requirements.in").write_text(requirements_in)
+
+    excluded = ["odoo"]
+    excluded += [f"odoo-addon-{n}" for n, m in modules.items() if m.source == "suite"]
+    unreleased = (DIST / lockinput.UNRELEASED).read_text().splitlines()
+    excluded += [
+        line.split(" @", 1)[0].strip()
+        for line in unreleased
+        if line.strip() and not line.lstrip().startswith("#")
+    ]
+    command = [
+        "uv",
+        "pip",
+        "compile",
+        "distribution/requirements.in",
+        "--generate-hashes",
+        "--python-version",
+        PYTHON_VERSION,
+        "--python-platform",
+        PYTHON_PLATFORM,
+        "--index-url",
+        INDEX_URL,
+        "--output-file",
+        "distribution/requirements.txt",
+    ]
+    for name in sorted(set(distcheck.normalize(n) for n in excluded)):
+        command += ["--no-emit-package", name]
+    with tempfile.TemporaryDirectory() as tmp:
+        overrides = Path(tmp) / "odoo-override.txt"
+        # Odoo is resolved from its source at ODOO_COMMIT, never from PyPI.
+        overrides.write_text(f"odoo @ {source.resolve().as_uri()}\n")
+        env = dict(os.environ)
+        env["UV_OVERRIDE"] = " ".join(
+            str(p.resolve()) for p in [overrides, *args.override]
+        )
+        say(" ".join(command))
+        subprocess.run(command, cwd=ROOT, env=env, check=True)
+    say("done; now run scripts/check-distribution")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

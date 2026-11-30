@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 open-erp-suite contributors
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <record id="resource_booking_type_view_form" model="ir.ui.view">
+        <field name="name">resource.booking.type.form.policy</field>
+        <field name="model">resource.booking.type</field>
+        <field
+            name="inherit_id"
+            ref="resource_booking.resource_booking_type_view_form"
+        />
+        <field name="arch" type="xml">
+            <group name="event_defaults" position="after">
+                <group name="booking_policy" string="Policy">
+                    <field name="booking_notice" widget="float_time" />
+                    <field name="booking_horizon_days" />
+                    <field name="buffer_before" widget="float_time" />
+                    <field name="buffer_after" widget="float_time" />
+                    <field name="seats_per_slot" />
+                    <field name="max_seats_per_booking" />
+                </group>
+            </group>
+        </field>
+    </record>
+</odoo>
