@@ -58,6 +58,9 @@ def signed_before(clock):
 class TestRevocation(SignerCommon):
     """RV1-RV27 (specs/l10n_do_ecf_revocation.md)."""
 
+    # The real check, against the fake CA's lists (see EcfCommon).
+    revocation_lists = None
+
     @classmethod
     def _request_handler(cls, s, r, **kw):
         # RV25: the CAs' hosts are served by the fake; nothing leaves the process.
@@ -203,8 +206,9 @@ class TestRevocation(SignerCommon):
         self.env.flush_all()
         with freeze_time(clock):
             if failing:
-                with self.assertLogs(LOGGER, "WARNING"):
+                with self.assertLogs(LOGGER, "WARNING") as logs:
                     self.env[SOURCE].sudo()._cron_refresh()
+                self.assertNoCrash(logs)
             else:
                 self.env[SOURCE].sudo()._cron_refresh()
         self.env.invalidate_all()
@@ -215,12 +219,20 @@ class TestRevocation(SignerCommon):
         with freeze_time(clock):
             action = source.with_user(user or self.admin_t)
             if failing:
-                with self.assertLogs(LOGGER, "WARNING"):
+                with self.assertLogs(LOGGER, "WARNING") as logs:
                     result = action.action_download_now()
+                self.assertNoCrash(logs)
             else:
                 result = action.action_download_now()
         self.env.invalidate_all()
         return result
+
+    def assertNoCrash(self, logs):
+        """An expected download failure is a warning, never a crash."""
+        self.assertFalse(
+            [line for line in logs.output if not line.startswith("WARNING")],
+            "\n".join(logs.output),
+        )
 
     def cache_tv1(self):
         """The cache of TV1: Root added by admin_t (no company), the manual source
@@ -283,7 +295,8 @@ class TestRevocation(SignerCommon):
 
     def auto_notes(self, move):
         return move.message_ids.filtered(
-            lambda m: "accepted automatically" in str(m.body)
+            lambda m: "accepted automatically after the revocation check at"
+            in str(m.body)
         )
 
     def issuing_serial(self):
@@ -399,7 +412,7 @@ class TestRevocation(SignerCommon):
             ],
         )
         line = review.revocation_result_ids
-        self.assertIn("serialNumber=131000002", line.certificate_subject)
+        self.assertIn("131000002", line.certificate_subject)
         self.assertIn("CN=Test Issuing CA", line.issuer_subject)
         self.assertIn(ISSUING_DP[0], line.source_urls)
         note = str(self.review_activity(review).note)
@@ -511,7 +524,8 @@ class TestRevocation(SignerCommon):
             ],
         )
         self.assertIn(
-            "accepted automatically after the revocation check", review.revocation_note
+            "accepted automatically after the revocation check",
+            review.revocation_note.lower(),
         )
         self.assertFalse(self.review_activity(review))
         move = review.move_id

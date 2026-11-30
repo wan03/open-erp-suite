@@ -2,11 +2,12 @@ import base64
 import json
 import logging
 import time
+from collections import namedtuple
 from datetime import datetime, timedelta, timezone
 
 from markupsafe import Markup
 
-from odoo import api, fields, models
+from odoo import Command, api, fields, models
 from odoo.exceptions import UserError
 from odoo.tools import SQL
 
@@ -53,6 +54,14 @@ TRACK_ESTADOS = {
     "rechazado": "rejected",
 }
 DELIVERY_MAX_HOURS = 72
+# R70a and specs/l10n_do_ecf_revocation.md: who signed a buyer response.
+# trusted: whether the response changes the e-CF now; branch: "pin", "chain" or
+# None (R70a.1); path: the certification path, if any; results: one revocation
+# result per checked certificate (RV13); created: revocation sources created
+# (RV5.2); held: the results that hold the response (RV1, RV3).
+SignerOutcome = namedtuple(
+    "SignerOutcome", "trusted branch path results created held"
+)
 
 
 def backoff_minutes(attempt):
@@ -802,17 +811,28 @@ class L10nDoEcfDocument(models.Model):
                 }
             )
             return
-        if not self._signer_is_trusted(
+        signed_at = self._response_signed_at(values.get("FechaHoraAcuseRecibo"))
+        outcome = self._signer_outcome(
             certificate,
             xmldsig.chain_certificates(root, certificate),
-            self._response_signed_at(values.get("FechaHoraAcuseRecibo")),
+            signed_at,
             received_at,
-        ):
-            # R70a: a valid signature by a key not trusted for the buyer.
+        )
+        if not outcome.trusted:
+            # R70a: a valid signature by a key not trusted for the buyer, or held
+            # by the revocation check (revocation RV1, RV3).
             self.sudo().write(
                 {"delivery_state": "received_unverified", "delivery_reason": False}
             )
-            self._create_review("arecf", data, values, certificate, received_at)
+            self._create_review(
+                "arecf",
+                data,
+                values,
+                certificate,
+                received_at,
+                outcome=outcome,
+                signed_at=signed_at,
+            )
             return
         self._apply_arecf_values(values)
 
@@ -929,49 +949,105 @@ class L10nDoEcfDocument(models.Model):
     def _signer_is_trusted(
         self, certificate, intermediates=(), signed_at=None, received_at=None
     ):
+        """R70a.1 and the revocation checks (RV1, RV3): see `_signer_outcome`."""
+        return self._signer_outcome(
+            certificate, intermediates, signed_at, received_at
+        ).trusted
+
+    def _signer_outcome(
+        self,
+        certificate,
+        intermediates=(),
+        signed_at=None,
+        received_at=None,
+        at=None,
+        received_after=None,
+    ):
         """R70a.1: the signing certificate is trusted for the buyer when (a) its
         SHA-256 fingerprint is pinned on the buyer, or (b) it names the e-CF's
         RNCComprador (R70a.9) and chains to a trusted root of the e-CF's company
         or of every company (R70a.2, R70a.3). Both need the time rules (R70a.4)
         and the key-usage rule (R70a.5).
 
+        Revocation (specs/l10n_do_ecf_revocation.md): when the certificates of
+        KeyInfo give the signer a path to an applicable root, every certificate
+        of it but the root is checked against the cached CRLs (RV2, RV13). A
+        signer trusted through the chain (b) also needs every result `clear`
+        (RV1); a pinned one (a) is held only by a `revoked` result (RV3).
+
         :param intermediates: the other certificates of the response's KeyInfo.
         :param signed_at: the response's signing time, naive UTC (or None).
         :param received_at: when the module received it, naive UTC (default now).
+        :param at: the time of the revocation check (default `received_at`, RV4).
+        :param received_after: for a re-check, only CRLs whose nextUpdate is
+            after this time count (RV17).
+        :return: a SignerOutcome.
         """
         self.ensure_one()
         received_at = received_at or fields.Datetime.now()
+        at = at or received_at
+        intermediates = list(intermediates)
         fingerprint = xmldsig.certificate_fingerprint(certificate)
         partner = self.move_id.commercial_partner_id.sudo()
+        roots = self.env["l10n_do_ecf.trusted.root"]._l10n_do_ecf_certificates(
+            self.company_id
+        )
+        branch = path = None
         if fingerprint in partner.l10n_do_ecf_trusted_certificate_ids.mapped(
             "fingerprint"
         ):
             error = pki.pin_error(certificate, signed_at, received_at)
             if not error:
-                return True
-            _logger.info(
-                "e-CF %s: the response's signer is pinned on the buyer but not "
-                "trusted (%s)",
-                self.encf,
-                error,
+                # RV3: a pinned signer is checked only when KeyInfo gives it a path.
+                branch = "pin"
+                path = pki.chain_path(
+                    certificate, intermediates, roots, signed_at, received_at
+                )[0]
+            else:
+                _logger.info(
+                    "e-CF %s: the response's signer is pinned on the buyer but not "
+                    "trusted (%s)",
+                    self.encf,
+                    error,
+                )
+        if not branch:
+            if not pki.names_buyer(certificate, self.buyer_rnc):
+                return SignerOutcome(False, None, None, [], None, [])
+            path, error = pki.chain_path(
+                certificate, intermediates, roots, signed_at, received_at
             )
-        if not pki.names_buyer(certificate, self.buyer_rnc):
-            return False
-        roots = self.env["l10n_do_ecf.trusted.root"]._l10n_do_ecf_certificates(
-            self.company_id
-        )
-        error = pki.chain_error(
-            certificate, list(intermediates), roots, signed_at, received_at
-        )
-        if error:
-            _logger.info(
-                "e-CF %s: the response's signer names the buyer but is not "
-                "trusted (%s)",
-                self.encf,
-                error,
+            if error:
+                _logger.info(
+                    "e-CF %s: the response's signer names the buyer but is not "
+                    "trusted (%s)",
+                    self.encf,
+                    error,
+                )
+                return SignerOutcome(False, None, None, [], None, [])
+            branch = "chain"
+        Sources = self.env["l10n_do_ecf.revocation.source"].sudo()
+        results, created = [], Sources
+        if path:
+            results, created = Sources._check_path(
+                self.company_id, path, at, received_after=received_after
             )
-            return False
-        return True
+        if branch == "pin":
+            held = [r for r in results if r["result"] == "revoked"]
+        else:
+            held = [r for r in results if r["result"] != "clear"]
+        if held:
+            _logger.info(
+                "e-CF %s: the response's signer is held by the revocation check (%s)",
+                self.encf,
+                ", ".join(f"{r['certificate_subject']}: {r['result']}" for r in held),
+            )
+        return SignerOutcome(not held, branch, path, results, created, held)
+
+    def _revocation_snapshot(self, kind):
+        """RV17: the e-CF's state that a held response is compared with."""
+        self.ensure_one()
+        state = self.approval_state if kind == "acecf" else self.delivery_state
+        return (self.state or "", state or "")
 
     @api.model
     def _response_signed_at(self, text):
@@ -983,10 +1059,26 @@ class L10nDoEcfDocument(models.Model):
             return None
         return local.replace(tzinfo=DO_TZ).astimezone(timezone.utc).replace(tzinfo=None)
 
-    def _create_review(self, kind, data, values, certificate, received_at=None):
+    def _create_review(
+        self,
+        kind,
+        data,
+        values,
+        certificate,
+        received_at=None,
+        outcome=None,
+        signed_at=None,
+    ):
         """R70a: keep a validly signed response of an untrusted signer for review,
-        with an activity on the move; the e-CF's states do not change."""
+        with an activity on the move; the e-CF's states do not change.
+
+        Revocation (RV14, RV17): a response held by the revocation check keeps
+        its results, its signing time and a snapshot of the e-CF's state, and
+        the activity names the reason."""
         self.ensure_one()
+        held = outcome.held if outcome else []
+        snapshot = self._revocation_snapshot(kind)
+        Result = self.env["l10n_do_ecf.revocation.result"]
         response = (
             self.env["l10n_do_ecf.response"]
             .sudo()
@@ -1002,9 +1094,17 @@ class L10nDoEcfDocument(models.Model):
                     or values.get("CodigoMotivoNoRecibido"),
                     "values_json": json.dumps(values),
                     "received_at": received_at or fields.Datetime.now(),
+                    "signed_at": signed_at,
+                    "snapshot_document_state": snapshot[0],
+                    "snapshot_state": snapshot[1],
+                    "revocation_result_ids": [
+                        Command.create(Result._vals(result)) for result in held
+                    ],
                 }
             )
         )
+        if outcome and outcome.created:
+            outcome.created.sudo().write({"first_seen_response_id": response.id})
         response.attachment_id = (
             self.env["ir.attachment"]
             .sudo()
@@ -1019,36 +1119,81 @@ class L10nDoEcfDocument(models.Model):
                 }
             )
         )
-        self.move_id.activity_schedule(
-            "mail.mail_activity_data_todo",
-            summary=self.env._("Buyer response to review"),
-            note=self.env._(
-                "A signed %(kind)s for e-CF %(encf)s came from a certificate that is "
-                "not trusted for this buyer (%(subject)s, SHA-256 %(fingerprint)s). "
-                "Accept or reject it in the e-CF responses.",
+        if held:
+            note = self.env._(
+                "A signed %(kind)s for e-CF %(encf)s waits for review because of "
+                "the revocation check: %(reasons)s (%(subject)s, SHA-256 "
+                "%(fingerprint)s). It is accepted automatically if the list "
+                "becomes available and shows no revocation; otherwise accept or "
+                "reject it in the e-CF responses.",
+                kind=kind.upper(),
+                encf=self.encf,
+                reasons="; ".join(self._revocation_reason(result) for result in held),
+                subject=response.signer_subject,
+                fingerprint=response.signer_fingerprint,
+            )
+        else:
+            note = self.env._(
+                "A signed %(kind)s for e-CF %(encf)s came from a certificate that "
+                "is not trusted for this buyer (%(subject)s, SHA-256 "
+                "%(fingerprint)s). Accept or reject it in the e-CF responses.",
                 kind=kind.upper(),
                 encf=self.encf,
                 subject=response.signer_subject,
                 fingerprint=response.signer_fingerprint,
-            ),
+            )
+        response.activity_id = self.move_id.activity_schedule(
+            "mail.mail_activity_data_todo",
+            summary=self.env._("Buyer response to review"),
+            note=note,
             user_id=self.company_id._l10n_do_ecf_manager().id,
         )
         return response
+
+    def _revocation_reason(self, result):
+        """RV14: a result in plain words."""
+        issuer = result.get("issuer_subject") or ""
+        kind = result.get("result")
+        if kind == "revoked":
+            date = result.get("revocation_date")
+            date = date.strftime("%d-%m-%Y") if date else "?"
+            if result.get("is_leaf"):
+                return self.env._("the signer's certificate was revoked on %s", date)
+            return self.env._(
+                "the certificate %(subject)s was revoked on %(date)s",
+                subject=result.get("certificate_subject"),
+                date=date,
+            )
+        if kind == "stale":
+            return self.env._("the revocation list of %s is out of date", issuer)
+        if kind == "missing":
+            return self.env._("no revocation list of %s could be downloaded", issuer)
+        return self.env._("%s publishes no revocation list", issuer)
 
     def _receive_acecf(self, data, values, certificate, received_at=None):
         """R69, R70a: apply a checked ACECF received at `received_at` (naive UTC;
         default now), or keep it for review."""
         self.ensure_one()
         received_at = received_at or fields.Datetime.now()
-        if self._signer_is_trusted(
+        signed_at = self._response_signed_at(values.get("FechaHoraAprobacionComercial"))
+        outcome = self._signer_outcome(
             certificate,
             xmldsig.chain_certificates(xmltools.parse(data), certificate),
-            self._response_signed_at(values.get("FechaHoraAprobacionComercial")),
+            signed_at,
             received_at,
-        ):
+        )
+        if outcome.trusted:
             self._apply_acecf(data, values)
             return True
-        self._create_review("acecf", data, values, certificate, received_at)
+        self._create_review(
+            "acecf",
+            data,
+            values,
+            certificate,
+            received_at,
+            outcome=outcome,
+            signed_at=signed_at,
+        )
         return False
 
     def _apply_acecf(self, data, values):
