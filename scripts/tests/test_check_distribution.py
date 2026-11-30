@@ -434,3 +434,21 @@ def test_readme_profile_list(repo):
     assert "- **`base`** (Base): Fixture base profile." in text
     assert text.endswith("<!-- profiles:end -->\n\n## Requirements\n")
     assert check(repo)[0] == 0
+
+
+def test_uninstallable_vendored_addon_needs_no_entry(repo):
+    """R20: code vendored for porting ("installable": False) needs no catalogue
+    entry; the same addon once installable does."""
+    vendored = repo / "vendored_probe"
+    vendored.mkdir()
+    (vendored / "__manifest__.py").write_text(
+        '{"name": "Vendored probe", "license": "AGPL-3", "installable": False}\n'
+    )
+    code, out = check(repo)
+    assert code == 0, out
+    (vendored / "__manifest__.py").write_text(
+        '{"name": "Vendored probe", "license": "AGPL-3"}\n'
+    )
+    code, out = check(repo)
+    assert code == 1
+    assert "vendored_probe: suite module without a catalogue entry" in out

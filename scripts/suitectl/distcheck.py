@@ -373,6 +373,10 @@ class Checker:
             )
         for manifest in sorted(self.root.glob("*/__manifest__.py")):
             name = manifest.parent.name
+            # Code vendored for porting is marked uninstallable and ships in no
+            # image until it is ported (VENDORED.md), so it needs no catalogue entry.
+            if not addons.read_manifest(manifest.parent).get("installable", True):
+                continue
             if name not in dist.modules:
                 self.add(
                     cat_path,
