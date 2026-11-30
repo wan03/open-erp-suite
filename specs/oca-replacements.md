@@ -91,7 +91,7 @@ inalterability check and analytic plans.
 | A6  | Bank statement file import (CSV, XLS/XLSX, CAMT, QIF, OFX)                                             | H     | `account_statement_import_file`, `account_statement_import_sheet_file` (+ `_xlsx`), `account_statement_import_camt`, `account_statement_import_qif`; OFX in `account_statement_import_ofx` (PR #924) | Each bank's CSV layout needs a sheet mapping. We should ship mappings for the main Dominican banks: rank P4. OFX not released.                                                                                                          |
 | A7  | Online bank feeds (automatic statement synchronisation)                                                | M     | `account_statement_import_online` + providers (Ponto, GoCardless, PayPal, Stripe, Qonto released; Wise PR #1067; Plaid PR)                                                                           | **No provider reaches Dominican banks.** Whether any DR bank offers a public statement API is unknown (Q4). Until then, file import (A6) is the path.                                                                                   |
 | A8  | Fixed assets: asset register, depreciation schedules, models, disposal, modification                   | H     | `account_asset_management`; `account_asset_number` (PR #2456), `account_asset_transfer` (PR #2299), `account_asset_compute_batch` (PR #2300)                                                         | Core lifecycle covered. Numbering and transfer from construction-in-progress wait on PRs.                                                                                                                                               |
-| A9  | Deferred revenue and expense (spread an invoice line over months)                                      | M     | `account_invoice_start_end_dates` (released, adds service dates to lines); `account_cutoff_start_end_dates` (PR #383), `account_spread_cost_revenue` (PR #2422)                                      | **No released 19.0 module generates the deferral entries.** Rank P3 (finish one upstream port).                                                                                                                                         |
+| A9  | Deferred revenue and expense (spread an invoice line over months)                                      | M     | `account_invoice_start_end_dates` (released, adds service dates to lines); `account_start_end_dates` (PR #383), `account_spread_cost_revenue` (PR #2422)                                             | **No released 19.0 module generates the deferral entries.** Rank P3 (finish one upstream port).                                                                                                                                         |
 | A10 | Budgets: analytic budgets and financial (P&L) budgets, budget vs actual                                | M     | `account_budget_oca` (LGPL-3, analytic budgets), `mis_builder_budget` (budget by KPI or account on any MIS report)                                                                                   | No budget-control blocking. Covered for reporting.                                                                                                                                                                                      |
 | A11 | Payment follow-ups (levels by days overdue, letters, emails, actions)                                  | H     | `account_credit_control`; simpler alternative `account_invoice_overdue_reminder`                                                                                                                     | Covered. Spanish (DR) wording of the letters is ours to write (Q6).                                                                                                                                                                     |
 | A12 | Customer and vendor statements                                                                         | H     | `partner_statement`                                                                                                                                                                                  | Covered (activity, detailed activity, outstanding, aging buckets).                                                                                                                                                                      |
@@ -136,7 +136,7 @@ inalterability check and analytic plans.
 | `account_asset_number`                        | account-financial-tools     | PR #2456             | AGPL-3  | —                | 2026-11-16    |
 | `account_asset_transfer`                      | account-financial-tools     | PR #2299             | AGPL-3  | kittiu, Saran440 | 2026-11-08    |
 | `account_invoice_start_end_dates`             | account-closing             | released 19.0.1.0.0  | LGPL-3  | alexis-via       | 2026-06-30    |
-| `account_cutoff_start_end_dates`              | account-closing             | PR #383              | AGPL-3  | alexis-via       | 2026-11-20    |
+| `account_start_end_dates`                     | account-closing             | PR #383              | AGPL-3  | alexis-via       | 2026-11-20    |
 | `account_spread_cost_revenue`                 | account-financial-tools     | PR #2422             | AGPL-3  | —                | 2026-11-07    |
 | `account_budget_oca`                          | account-budgeting           | released 19.0.1.1.0  | LGPL-3  | —                | 2026-11-11    |
 | `account_credit_control`                      | credit-control              | released 19.0.1.0.2  | AGPL-3  | —                | 2026-11-25    |
@@ -436,7 +436,7 @@ against the Enterprise module names that Community's settings expose.
 | P1   | Port `stock_barcodes` to 19.0 (help finish OCA/stock-logistics-barcode PR #742)                                                                                                  | Port | M    | Barcode scanning (I1, H) is the biggest Inventory gap, and nothing is released on 19.0. A PR exists and was updated 2026-11-26.                                                            |
 | P1   | `l10n_do_dgii_returns`: ITBIS return IT-1 and withholding return IR-17 figures from posted entries, with the period's closing entry                                              | New  | L    | A4 for DR. Every DR company files IT-1 monthly. Nothing covers it, and `l10n_do_dgii_formats` explicitly leaves it out. Needs its own spec session from DGII's published forms.            |
 | P2   | `l10n_do_mis_reports`: MIS Builder templates for the balance sheet, profit and loss and cash flow over the Dominican chart (`l10n_do`)                                           | New  | M    | A2 (H): the statements an accountant prints. MIS templates are data plus a few KPIs. It depends on `mis_builder`. P2's generic half also needs `mis_template_financial_report` (PR #1485). |
-| P3   | Port `account_cutoff_start_end_dates` (account-closing PR #383) or `account_spread_cost_revenue` (PR #2422) to generate deferral entries                                         | Port | M    | A9 (M). Both PRs are open; pick one (Q3).                                                                                                                                                  |
+| P3   | Port `account_start_end_dates` (account-closing PR #383) or `account_spread_cost_revenue` (PR #2422) to generate deferral entries                                                | Port | M    | A9 (M). Both PRs are open; pick one (Q3).                                                                                                                                                  |
 | P4   | `l10n_do_bank_statement_import`: sheet-import mappings for the main Dominican banks' CSV/XLSX statement exports                                                                  | New  | S    | A6 (H). Data-only module on `account_statement_import_sheet_file`. Needs sample layouts from customers (Q4); test files must be fictional.                                                 |
 | P5   | `currency_rate_update_bcrd`: provider for the Banco Central de la República Dominicana USD/EUR reference rates                                                                   | New  | S    | A16 (H). Every DR company books USD purchases. Blocked on confirming a public, documented rate feed (Q5).                                                                                  |
 | P6   | `account_bill_receipt_match`: mark a vendor bill "hold" when billed quantities exceed received quantities, and keep it out of payment batches                                    | New  | S    | I5 (M). Builds on `purchase_reception_status`. Behaviour is ours to design in its spec.                                                                                                    |
@@ -504,7 +504,7 @@ passed once the library was added.
    `python-barcode` (needed by `barcodes_generator_abstract`) and `openupgradelib`
    (needed by `account_usability`, AGPL-3) are not in the CI image, so Odoo refuses to
    install a module that needs them. CI's `oca_install_addons` installs them from the
-   manifests. The profile files must list them (R8).
+   manifests. The profile files must list them (R5).
 4. **Environment-only error.** The scratch PostgreSQL build has no `pg_trgm` extension,
    so every run logs
    `ERROR odoo.sql_db: bad query: CREATE EXTENSION IF NOT EXISTS pg_trgm`, and Odoo
@@ -522,33 +522,31 @@ passed once the library was added.
 These requirements are for the implementation session that turns §5 into the
 repository's `distribution/` directory and its checks.
 
-### A. Profile files
+### A. Profiles (in the distribution's format)
 
-- **R1.** `distribution/` holds one file per profile: `do-accounting.txt`,
-  `inventory.txt`, `sales.txt`, `website.txt` (our design). Each line is a pip
-  requirement `odoo-addon-<module>==<version>`, and a `#` comment line above it names
-  the feature codes it replaces (for example `# A5, A6`). Comment lines may also mark †
-  items.
-- **R2.** `do-accounting.txt` lists exactly the 27 modules of §5.1, at the versions
-  given there or newer 19.0 releases.
-- **R3.** `inventory.txt` lists exactly the 15 modules of §5.2, at those versions or
-  newer.
-- **R4.** `sales.txt` lists exactly the 11 modules of §5.3, at those versions or newer.
-- **R5.** `website.txt` lists exactly the 10 modules of §5.4, at those versions or
-  newer.
-- **R6.** A profile file lists only modules that are released for 19.0 on PyPI. A module
-  whose 19.0 status is "PR #n" or "18.0 only" is never pinned. If one is needed before
-  OCA releases it, it goes in `test-requirements-unreleased.txt` with the maintainer's
-  approval, as `automation_oca` does today.
-- **R7.** Optional add-ons (§5.2 and §5.4 "optional") go in `distribution/optional.txt`,
-  grouped under a comment naming the feature code. They are never required by a profile.
-- **R8.** Each profile file ends with a comment block listing the profile's external
-  Python dependencies, as found on 2026-11-30:
-  - `do-accounting`: `openupgradelib`, `python-dateutil`;
-  - `inventory`: `python-barcode`;
-  - `sales`: `python-dateutil`;
-  - `website`: `geoip2`, which Community's `website` already needs;
-  - `optional.txt`: `cssselect` (booking).
+The distribution spec (`specs/distribution.md`, R20–R26) defines the format: a catalogue
+`distribution/modules.toml` and one file `distribution/profiles/<name>.toml` per
+profile. This survey only fills them (maintainer review, 2026-11-30; replaces this
+spec's earlier `.txt` files).
+
+- **R1.** Every module of §5.1–§5.4 and every optional add-on gets an entry in
+  `distribution/modules.toml` under the distribution spec's R20, with its source (PyPI
+  `odoo-addon-<module>`), the version of §5 or a newer 19.0 release, and its licence.
+  The entry's comment names the feature codes it replaces (for example `# A5, A6`).
+- **R2.** The profiles `do-accounting`, `inventory`, `sales` and `website` list exactly
+  the modules of §5.1 (27), §5.2 (15), §5.3 (11) and §5.4 (10). They replace the
+  distribution spec's seed profiles of the same names (its Q9).
+- **R3.** A profile lists only modules released for 19.0 on PyPI. A module whose 19.0
+  status is "PR #n" or "18.0 only" is never in a profile. If one is needed before OCA
+  releases it, it is pinned to an exact commit in `test-requirements-unreleased.txt`, as
+  `automation_oca` is today.
+- **R4.** Optional add-ons (§5.2 and §5.4 "optional") are in the catalogue but in no
+  profile, grouped by a comment naming the feature code.
+- **R5.** The external Python dependencies found on 2026-11-30 go in each catalogue
+  entry as the distribution spec says: `do-accounting` needs `openupgradelib` and
+  `python-dateutil`; `inventory` needs `python-barcode`; `sales` needs
+  `python-dateutil`; `website` needs `geoip2` (already needed by Community's `website`);
+  the optional booking add-on needs `cssselect`.
 
 ### B. Checks
 
@@ -560,7 +558,8 @@ repository's `distribution/` directory and its checks.
 
   A check script fails, naming the pair, if one does (our design).
 
-- **R10.** Installing `inventory.txt` alone on a fresh database does not install `mrp`.
+- **R10.** Installing the `inventory` profile alone on a fresh database does not install
+  `mrp`.
 - **R11.** Installing all four profiles together on a fresh 19.0 database ends with
   every listed module in state `installed`. The Odoo log then contains no line at level
   `ERROR` or `CRITICAL` other than those `checklog-odoo.cfg` ignores. This holds both
@@ -577,22 +576,22 @@ repository's `distribution/` directory and its checks.
 
 ### C. Follow-up issues
 
-- **R15.** Each row P1–P14 of §6 becomes one GitHub issue. Its title starts with the
-  rank, and its body gives the kind (port or new), the size, the feature codes it closes
-  and, for ports, the OCA PR to build on. New modules start with a spec issue. Ports
-  start with an implementation issue against the OCA repository.
+- **R15.** Each row P1–P14 of §6 becomes one GitHub issue in this repository. Its title
+  starts with the rank, and its body gives the kind (port or new), the size, the feature
+  codes it closes and, for ports, the OCA PR to build on. New modules start with a spec
+  issue. Ports are done in this repository: either the module is pinned to the OCA PR's
+  commit (R3) and fixed here, or the port is kept as a module in this repo. Nothing is
+  sent upstream to OCA until the maintainer decides to (OCA upstreaming is deferred,
+  2026-11-28).
 - **R16.** When an OCA module listed here as "PR #n" or "18.0 only" is released for 19.0
   and it closes a feature gap of §1–§4, the profile gains it through a PR that also
   updates this survey's row.
 
 ## Data
 
-No new models. The feature keeps only files:
-
-- `distribution/<profile>.txt` and `distribution/optional.txt` (R1–R8): pip requirement
-  lines and comments;
-- the check script's input is those files plus the installed addons' manifests (licence,
-  dependencies) and their Python files (R13).
+No new models. The feature only fills the distribution's `distribution/modules.toml` and
+`distribution/profiles/*.toml` (R1–R5). The check script reads those files plus the
+installed addons' manifests (licence, dependencies) and Python files (R13).
 
 ## Acceptance tests
 
@@ -604,16 +603,16 @@ DOP. Where a test names an OCA screen, it means the screen that module adds. Beh
 tests (4–19) check that the pinned replacement does what §1–§4 say. They are written as
 `TransactionCase` tests in a test-only module (see Q7), one test per item.
 
-1. (R2–R5, R1) Read the four profile files. Their module sets equal §5.1–§5.4 exactly
-   (27, 15, 11 and 10 modules). Every line matches
-   `^odoo-addon-[a-z0-9_]+==19\.0\.[0-9.]+$` or is a comment.
-2. (R6) For every pinned line, PyPI's JSON for `odoo-addon-<module>` lists that version.
-   Adding the line `odoo-addon-sale_rental==19.0.1.0.0` to `sales.txt` makes the check
-   fail with "sale_rental: not released for 19.0".
-3. (R9) Add `odoo-addon-account_payment_order==19.0.1.0.8` to `do-accounting.txt`. The
+1. (R1, R2) Read the four profile files and the catalogue. The profiles' module sets
+   equal §5.1–§5.4 exactly (27, 15, 11 and 10 modules), and every one has a catalogue
+   entry with a PyPI source, a 19.0 version and a licence.
+2. (R3) For every catalogue entry used by a profile, PyPI's JSON for
+   `odoo-addon-<module>` lists that version. Adding `sale_rental` at 19.0.1.0.0 to the
+   `sales` profile makes the check fail with "sale_rental: not released for 19.0".
+3. (R9) Add `account_payment_order` (19.0.1.0.8) to the `do-accounting` profile. The
    check fails, naming `account_payment_batch_oca` and `account_payment_order`. Remove
    it and the check passes.
-4. (R10) Fresh database, install `inventory.txt` only. Afterwards
+4. (R10) Fresh database, install the `inventory` profile only. Afterwards
    `ir_module_module.state` of `mrp` is not `installed`, and all 15 profile modules are
    `installed`.
 5. (R11) Fresh database, install the four profiles together with demo data. All 63
@@ -679,7 +678,7 @@ tests (4–19) check that the pinned replacement does what §1–§4 say. They a
 ## Integrations
 
 - PyPI JSON API (`https://pypi.org/pypi/<package>/json`), public, to check that a pinned
-  version is released (R6). The check reads it at CI time only.
+  version is released (R3). The check reads it at CI time only.
 - No other external service.
 
 ## Out of scope
@@ -706,10 +705,10 @@ Each question has a default, so implementation can start without waiting.
   (Beta, closer to a sales-led subscription flow with stages and pause/resume)?
   _Default: `contract`; `subscription_oca` stays optional and excluded from
   co-installation (R9)._
-- **Q3. Deferrals.** Which upstream port for A9: `account_cutoff_start_end_dates`
-  (cut-off entries at period end) or `account_spread_cost_revenue` (a spread board per
-  line)? _Default: `account_cutoff_start_end_dates`, because
-  `account_invoice_start_end_dates` is already pinned and it builds on that._
+- **Q3. Deferrals.** Which upstream port for A9: `account_start_end_dates` (cut-off
+  entries at period end) or `account_spread_cost_revenue` (a spread board per line)?
+  _Default: `account_start_end_dates`, because `account_invoice_start_end_dates` is
+  already pinned and it builds on that._
 - **Q4. Dominican banks.** Which banks' statement exports (P4) and payment files (P8) to
   support first, and can customers supply fictionalised sample files? Is any DR bank
   known to offer a public statement API (A7)? _Default: Banreservas, Banco Popular and
@@ -726,6 +725,5 @@ Each question has a default, so implementation can start without waiting.
   (proposed name `distribution_profile_test`, not installable in production, depends on
   the four profiles), or a script outside the addons? _Default: the test-only module,
   run in CI by R14._
-- **Q8. Profile file format.** pip requirement lines (R1) or a richer format (YAML with
-  repository and commit)? _Default: pip lines, which `oca_install_addons` and pip
-  understand directly._
+- **Q8. Profile file format.** Settled: the distribution spec's TOML catalogue and
+  profiles (R1–R5).
