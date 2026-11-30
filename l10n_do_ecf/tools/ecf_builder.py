@@ -1,4 +1,5 @@
-"""Build the e-CF values of a move (spec R22-R38, Appendix A.3, A.5, A.8).
+"""Build the e-CF values of a move (spec R22-R38, R104-R114, Appendix A.3, A.5,
+A.8).
 
 The result is a nested dict that `xmltools.build_document` turns into XML in the
 order of the type's XSD; elements that the type's XSD does not have are dropped
@@ -9,7 +10,7 @@ from collections import defaultdict
 from datetime import timedelta
 
 from odoo.exceptions import UserError
-from odoo.tools import float_compare, float_is_zero, float_round
+from odoo.tools import float_compare, float_is_zero, float_repr, float_round
 
 from ..const import (
     DGII_CURRENCY_CODES,
@@ -22,6 +23,17 @@ from . import xmltools as xt
 
 FORCED_INDICATOR = {"43": "4", "44": "4", "47": "4", "46": "3"}
 NO_ADDITIONAL_TAX_TYPES = ("41", "43", "46", "47")
+# R107, R114: types whose XSD has no DescuentosORecargos and no line surcharge.
+NO_ADJUSTMENT_TYPES = ("43", "47")
+NO_LINE_SURCHARGE_TYPES = ("43", "47")
+MAX_ADJUSTMENT_ENTRIES = 20  # R108, Appendix A.6
+# R113: billing indicators in words, as printed.
+INDICATOR_WORDS = {
+    "1": "ITBIS 18 %",
+    "2": "ITBIS 16 %",
+    "3": "ITBIS 0 %",
+    "4": "Exento",
+}
 # B-series prefixes (pre-electronic NCF) -> matching e-CF type (R99).
 B_SERIES_TYPES = {
     "01": "31",
@@ -66,6 +78,7 @@ class EcfBuilder:
         self.rate = (move.invoice_currency_rate or 1.0) if self.foreign else 1.0
         self.items = []
         self.line_info = []
+        self.adjustments = []  # R108: the DescuentoORecargo entries
         self.rounding = 0.0
         self.rounding_currency = 0.0
 
@@ -87,6 +100,7 @@ class EcfBuilder:
                 "OtraMoneda": self._other_currency(totals),
             },
             "DetallesItems": {"Item": self.items},
+            "DescuentosORecargos": self._adjustment_values(),
             "InformacionReferencia": self._reference(),
             "FechaHoraFirma": "01-01-2000 00:00:00",
         }
@@ -231,7 +245,12 @@ class EcfBuilder:
         return amounts, amounts_currency
 
     def _build_items(self):
-        lines = self._product_lines()
+        product_lines = self._product_lines()
+        # R29, R104: global adjustment lines are not items and are not numbered.
+        adjustment_lines = product_lines.filtered(
+            lambda line: line._l10n_do_ecf_adjustment_kind()
+        )
+        lines = product_lines - adjustment_lines
         if not lines:
             self.errors.append(self.env._("An e-CF needs at least one product line."))
         if len(lines) > MAX_LINES:
@@ -240,12 +259,18 @@ class EcfBuilder:
         for index, line in enumerate(lines, start=1):
             self.items.append(self._item(index, line, details.get(line)))
         self._collect_cash_rounding()
+        self._build_adjustments(adjustment_lines, details)
 
     def _item(self, index, line, taxes_data):
         precision = self.currency.rounding
         if float_compare(line.price_subtotal, 0.0, precision_rounding=precision) < 0:
             self.errors.append(
-                self.env._("Line %s has a negative amount.", xt.first_line(line.name))
+                self.env._(
+                    "Line %s has a negative amount. A discount must use a discount "
+                    "product (a product whose e-CF adjustment is a global discount), "
+                    "a line discount, or a credit note.",
+                    xt.first_line(line.name),
+                )
             )
         quantity = float_round(line.quantity, precision_digits=2)
         if quantity <= 0:
@@ -263,8 +288,25 @@ class EcfBuilder:
             amount = amount_currency = 0.0
         price = float_round(self._unit_price(line, line.tax_ids), precision_digits=4)
         discount_pct = float_round(line.discount or 0.0, precision_digits=2)
+        # R114: a negative line discount is a line surcharge.
+        surcharge_pct = -discount_pct if discount_pct < 0 else 0.0
+        discount_pct = max(discount_pct, 0.0)
+        if surcharge_pct and self.type in NO_LINE_SURCHARGE_TYPES:
+            self.errors.append(
+                self.env._(
+                    "Line %(line)s: type %(type)s does not allow a line surcharge "
+                    "(negative discount).",
+                    line=xt.first_line(line.name),
+                    type=self.type,
+                )
+            )
         discount = (
             self.round(price * quantity * discount_pct / 100.0) if discount_pct else 0.0
+        )
+        surcharge = (
+            self.round(price * quantity * surcharge_pct / 100.0)
+            if surcharge_pct
+            else 0.0
         )
         name = xt.clean_text(xt.first_line(line.product_id.name), 80) or xt.clean_text(
             xt.first_line(line.name), 80
@@ -300,6 +342,17 @@ class EcfBuilder:
                     }
                 ]
             }
+        if surcharge:
+            item["RecargoMonto"] = xt.fmt_amount(surcharge)
+            item["TablaSubRecargo"] = {
+                "SubRecargo": [
+                    {
+                        "TipoSubRecargo": "%",
+                        "SubRecargoPorcentaje": xt.fmt_percent(surcharge_pct),
+                        "MontoSubRecargo": xt.fmt_amount(surcharge),
+                    }
+                ]
+            }
         codes = self._line_additional_codes(line, additional)
         if codes:
             item["TablaImpuestoAdicional"] = {
@@ -315,6 +368,15 @@ class EcfBuilder:
                 )
                 if discount_pct
                 else None,
+                "RecargoOtraMoneda": xt.fmt_amount(
+                    self._unit_price(line, line.tax_ids)
+                    * self.rate
+                    * line.quantity
+                    * surcharge_pct
+                    / 100.0
+                )
+                if surcharge_pct
+                else None,
                 "MontoItemOtraMoneda": xt.fmt_amount(amount_currency),
             }
         self.line_info.append(
@@ -325,6 +387,8 @@ class EcfBuilder:
                 "price": price,
                 "quantity": quantity,
                 "discount": discount,
+                "surcharge": surcharge,
+                "codes": frozenset(codes),
                 "itbis": sum(tax_amounts[tax] for tax in itbis),
                 "itbis_currency": sum(tax_amounts_currency[tax] for tax in itbis),
                 "additional": {tax: tax_amounts[tax] for tax in additional},
@@ -333,6 +397,195 @@ class EcfBuilder:
             }
         )
         return item
+
+    # ------------------------------------------------------------------
+    # Global adjustments (R104-R110)
+    # ------------------------------------------------------------------
+
+    def _adjustment_line(self, line, taxes_data, item_indicators):
+        """R104-R106: the values of one adjustment line, or None when it is
+        refused or ignored (errors are collected)."""
+        name = xt.first_line(line.name) or line.product_id.display_name or ""
+        kind = line._l10n_do_ecf_adjustment_kind()
+        marker = line._l10n_do_ecf_computation_key().startswith("global_discount")
+        if marker and line.product_id.l10n_do_ecf_adjustment_kind == "surcharge":
+            self.errors.append(
+                self.env._(
+                    "Line %s carries the global-discount marker of the sales order "
+                    "but its product is an e-CF surcharge.",
+                    name,
+                )
+            )
+            return None
+        subtotal = line.price_subtotal
+        if self.currency.is_zero(subtotal):
+            return None  # R105: ignored
+        if self._text_correction():
+            self.errors.append(
+                self.env._(
+                    "Line %s: on a credit note that only corrects text (code 2) "
+                    "every global discount or surcharge must be 0.00.",
+                    name,
+                )
+            )
+            return None
+        if self.type in NO_ADJUSTMENT_TYPES:
+            self.errors.append(
+                self.env._(
+                    "Global discounts and surcharges are not allowed on type "
+                    "%(type)s (line %(line)s).",
+                    type=self.type,
+                    line=name,
+                )
+            )
+            return None
+        if (kind == "discount") != (subtotal < 0):
+            self.errors.append(
+                self.env._(
+                    "Line %s: a global discount must have a negative amount and a "
+                    "global surcharge a positive one.",
+                    name,
+                )
+            )
+            return None
+        itbis, additional, withholding = self._classify_taxes(line)
+        indicator = self._indicator(line, itbis)
+        codes = self._line_additional_codes(line, additional)
+        problems = []
+        if indicator == "0":
+            problems.append(self.env._("it is not billable (billing indicator 0)"))
+        elif indicator not in item_indicators:
+            problems.append(
+                self.env._(
+                    "no item has its billing indicator (%s)",
+                    INDICATOR_WORDS.get(indicator, indicator),
+                )
+            )
+        if withholding:
+            problems.append(self.env._("it carries a withholding tax"))
+        for problem in problems:
+            self.errors.append(
+                self.env._(
+                    "Line %(line)s cannot be a global discount or surcharge: "
+                    "%(problem)s.",
+                    line=name,
+                    problem=problem,
+                )
+            )
+        if problems:
+            return None
+        sign = -1.0 if kind == "discount" else 1.0
+        tax_amounts, tax_amounts_currency = self._line_tax_amounts(taxes_data)
+        return {
+            "line": line,
+            "kind": kind,
+            "indicator": indicator,
+            "codes": codes,
+            "amount": abs(line.balance) if self.foreign else abs(subtotal),
+            "amount_currency": abs(subtotal),
+            "itbis": sign * sum(tax_amounts[tax] for tax in itbis),
+            "itbis_currency": sign * sum(tax_amounts_currency[tax] for tax in itbis),
+            "additional": {tax: sign * tax_amounts[tax] for tax in additional},
+        }
+
+    def _build_adjustments(self, lines, details):
+        """R105-R108: group the adjustment lines and make one entry per
+        adjustment and billing indicator."""
+        item_indicators = {info["indicator"] for info in self.line_info}
+        groups = {}
+        for line in lines.sorted(lambda line: (line.sequence, line.id)):
+            values = self._adjustment_line(line, details.get(line), item_indicators)
+            if values is None:
+                continue
+            key = line._l10n_do_ecf_computation_key()
+            if not key.startswith("global_discount"):
+                key = ("line", line.id)
+            groups.setdefault(key, []).append(values)
+        for group in groups.values():
+            by_indicator = {}
+            for values in group:
+                by_indicator.setdefault(values["indicator"], []).append(values)
+            for indicator in sorted(by_indicator):
+                parts = by_indicator[indicator]
+                additional = defaultdict(float)
+                for part in parts:
+                    for tax, amount in part["additional"].items():
+                        additional[tax] += amount
+                self.adjustments.append(
+                    {
+                        "line": parts[0]["line"],
+                        "kind": parts[0]["kind"],
+                        "indicator": indicator,
+                        "amount": self.round(sum(p["amount"] for p in parts)),
+                        "amount_currency": self.round(
+                            sum(p["amount_currency"] for p in parts)
+                        ),
+                        "itbis": sum(p["itbis"] for p in parts),
+                        "itbis_currency": sum(p["itbis_currency"] for p in parts),
+                        "additional": dict(additional),
+                    }
+                )
+        if len(self.adjustments) > MAX_ADJUSTMENT_ENTRIES:
+            self.errors.append(
+                self.env._(
+                    "An e-CF carries at most 20 global discounts and surcharges; "
+                    "this one would carry %s.",
+                    len(self.adjustments),
+                )
+            )
+
+    @staticmethod
+    def _sign(entry):
+        return -1.0 if entry["kind"] == "discount" else 1.0
+
+    def _adjustment_percentage(self, entry):
+        """R108, Q28: the percentage when the items of the entry's indicator
+        carry different sets of additional-tax codes, else None."""
+        items = [i for i in self.line_info if i["indicator"] == entry["indicator"]]
+        if len({info["codes"] for info in items}) < 2:
+            return None
+        base = sum(info["amount"] for info in items)
+        value = float_round(
+            100.0 * entry["amount"] / base if base else 0.0, precision_digits=2
+        )
+        if value <= 0.0 or value > 999.99:
+            self.errors.append(
+                self.env._(
+                    "Line %(line)s: as a percentage of its items the global "
+                    "discount or surcharge is %(value)s %%, outside DGII's range "
+                    "(0.01 to 999.99).",
+                    line=xt.first_line(entry["line"].name),
+                    value=float_repr(value, 2),
+                )
+            )
+        return value
+
+    def _adjustment_values(self):
+        """R108, R111: DescuentosORecargos, or None without entries."""
+        entries = []
+        for number, entry in enumerate(self.adjustments, start=1):
+            percentage = self._adjustment_percentage(entry)
+            entries.append(
+                {
+                    "NumeroLinea": str(number),
+                    "TipoAjuste": "D" if entry["kind"] == "discount" else "R",
+                    "DescripcionDescuentooRecargo": xt.clean_text(
+                        xt.first_line(entry["line"].name), 45
+                    ),
+                    "TipoValor": "%" if percentage is not None else "$",
+                    "ValorDescuentooRecargo": float_repr(percentage, 2)
+                    if percentage
+                    else None,
+                    "MontoDescuentooRecargo": xt.fmt_amount(entry["amount"]),
+                    "MontoDescuentooRecargoOtraMoneda": xt.fmt_amount(
+                        entry["amount_currency"]
+                    )
+                    if self.foreign
+                    else None,
+                    "IndicadorFacturacionDescuentooRecargo": entry["indicator"],
+                }
+            )
+        return {"DescuentoORecargo": entries} if entries else None
 
     def _text_correction(self):
         return self.type == "34" and self.reference.get("code") == "2"
@@ -417,13 +670,24 @@ class EcfBuilder:
         by_indicator = defaultdict(float)
         itbis_by_indicator = defaultdict(float)
         additional = {}
-        for info in self.line_info:
-            by_indicator[info["indicator"]] += info["amount"]
+        # R109: items, minus the discounts, plus the surcharges of each
+        # indicator; ITBIS and additional taxes are the move's own amounts.
+        for info in self.line_info + self.adjustments:
+            sign = self._sign(info) if "kind" in info else 1.0
+            by_indicator[info["indicator"]] += sign * info["amount"]
             itbis_by_indicator[info["indicator"]] += info["itbis"]
             for tax, amount in info["additional"].items():
                 code = tax.l10n_do_ecf_additional_tax_code
                 entry = additional.setdefault(code, {"rate": tax.amount, "amount": 0.0})
                 entry["amount"] += amount
+        for indicator in ("1", "2", "3", "4"):
+            if self.adjustments and self.round(by_indicator.get(indicator, 0.0)) < 0:
+                self.errors.append(
+                    self.env._(
+                        "The global discounts bring the total of %s below zero.",
+                        INDICATOR_WORDS[indicator],
+                    )
+                )
         totals = {}
         taxed_total = 0.0
         for indicator in ("1", "2", "3"):
@@ -483,8 +747,9 @@ class EcfBuilder:
         rate = self.rate
         taxed = defaultdict(float)
         itbis = defaultdict(float)
-        for info in self.line_info:
-            taxed[info["indicator"]] += info["amount_currency"]
+        for info in self.line_info + self.adjustments:
+            sign = self._sign(info) if "kind" in info else 1.0
+            taxed[info["indicator"]] += sign * info["amount_currency"]
             itbis[info["indicator"]] += info["itbis_currency"]
         values = {
             "TipoMoneda": DGII_CURRENCY_CODES.get(self.currency.name),
@@ -550,14 +815,16 @@ class EcfBuilder:
         """R32: recompute DGII's checks and refuse what DGII would only accept
         conditionally."""
         for info in self.line_info:
-            expected = info["price"] * info["quantity"] - info["discount"]
+            expected = (
+                info["price"] * info["quantity"] - info["discount"] + info["surcharge"]
+            )
             if self._text_correction():
                 continue
             if abs(expected - info["amount"]) > 1.0:
                 self.errors.append(
                     self.env._(
                         "Line %(line)s: %(amount)s differs by more than 1.00 from "
-                        "quantity x unit price - discount.",
+                        "quantity x unit price - discount + surcharge.",
                         line=xt.first_line(info["line"].name),
                         amount=xt.fmt_amount(info["amount"]),
                     )
@@ -597,6 +864,44 @@ class EcfBuilder:
                         "%(expected)s by more than the tolerance.",
                         n=indicator,
                         actual=xt.fmt_amount(actual),
+                        expected=xt.fmt_amount(expected),
+                    )
+                )
+        if not self._text_correction():
+            self._check_additional_taxes(tolerance)
+
+    def _check_additional_taxes(self, tolerance):
+        """R110: each additional-tax code's header amount against its rate x the
+        MontoItem of the items carrying it, adjusted by their share (in
+        proportion to MontoItem) of the global adjustments of their indicator."""
+        base = defaultdict(float)
+        net = defaultdict(float)
+        for info in self.line_info:
+            base[info["indicator"]] += info["amount"]
+        for entry in self.adjustments:
+            net[entry["indicator"]] += self._sign(entry) * entry["amount"]
+        for code, values in sorted(self.additional.items()):
+            taxed = 0.0
+            for info in self.line_info:
+                if code not in info["codes"]:
+                    continue
+                indicator = info["indicator"]
+                share = (
+                    net[indicator] * info["amount"] / base[indicator]
+                    if base[indicator]
+                    else 0.0
+                )
+                taxed += info["amount"] + share
+            expected = taxed * values["rate"] / 100.0
+            if abs(expected - values["amount"]) > tolerance:
+                self.errors.append(
+                    self.env._(
+                        "Additional tax %(code)s: %(actual)s differs from DGII's "
+                        "computation %(expected)s by more than the tolerance; give "
+                        "the global discount or surcharge the same taxes as the "
+                        "items it applies to.",
+                        code=code,
+                        actual=xt.fmt_amount(values["amount"]),
                         expected=xt.fmt_amount(expected),
                     )
                 )
