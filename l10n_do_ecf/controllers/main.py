@@ -188,6 +188,8 @@ class EcfInboundController(http.Controller):
         max_content_length=MAX_INBOUND_BYTES,
     )
     def ecf_commercial_approval(self, **kwargs):
+        # R70a.4: the receipt time of an ACECF is the arrival of the POST.
+        received_at = fields.Datetime.now()
         env = request.env(su=True)
         data = _uploaded_xml()
         if data is None:
@@ -224,7 +226,7 @@ class EcfInboundController(http.Controller):
                 "signed by another certificate than the token's "
                 f"(e-NCF {values.get('eNCF')})"
             )
-        document._receive_acecf(data, values, certificate)
+        document._receive_acecf(data, values, certificate, received_at=received_at)
         return _text(200, "OK")
 
     def _check_acecf(self, env, root, data, values, company):

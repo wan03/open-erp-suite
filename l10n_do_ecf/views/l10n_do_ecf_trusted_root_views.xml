@@ -8,6 +8,8 @@
             <list>
                 <field name="name" />
                 <field name="subject" />
+                <field name="company_id" groups="base.group_multi_company" />
+                <field name="date_start" optional="hide" />
                 <field name="date_end" />
                 <field name="fingerprint" optional="hide" />
             </list>
@@ -26,16 +28,24 @@
                         invisible="active"
                     />
                     <p class="text-muted">
-                        A buyer response signed by a certificate whose serialNumber is
-                        the buyer's RNC changes the e-CF only when that certificate was
-                        issued, directly or through intermediate CAs, under one of these
-                        roots and was valid when the response was signed. Add only the
-                        roots of certification authorities you trust to vouch for RNCs.
+                        A buyer response signed by a certificate that names the buyer's
+                        RNC changes the e-CF only when that certificate was issued,
+                        directly or through intermediate CAs sent with the response,
+                        under a root on this list, and every certificate involved was
+                        valid both when the response was signed and when it arrived.
+                        Leave the company empty to use the root for every company. Add
+                        only roots of certification authorities you trust to vouch for
+                        RNCs.
                     </p>
                     <group>
                         <field name="name" />
                         <field name="content" filename="content_filename" />
                         <field name="content_filename" invisible="1" />
+                        <field
+                            name="company_id"
+                            groups="base.group_multi_company"
+                            placeholder="Every company"
+                        />
                         <field name="active" invisible="1" />
                         <field name="subject" />
                         <field name="fingerprint" />
@@ -55,7 +65,7 @@
         id="menu_l10n_do_ecf_trusted_root"
         action="action_l10n_do_ecf_trusted_root"
         parent="menu_l10n_do_ecf_root"
-        groups="base.group_system"
+        groups="base.group_system,account.group_account_manager"
         sequence="40"
     />
 </odoo>
