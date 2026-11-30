@@ -5,6 +5,9 @@ xmlsec==1.3.18
 # VoIP call log and CRM (specs/voip_oca_crm.md, section 1, Q7): OCA's softphone and
 # the phone number library Community's phone_validation needs to normalise numbers.
 odoo-addon-voip_oca==19.0.1.0.2
+# WhatsApp modules (specs/mail_gateway_whatsapp_document.md, 4.1, Q9): OCA's
+# connector, released on PyPI.
+odoo-addon-mail_gateway_whatsapp==19.0.1.0.1.1
 # automation_oca_mass_mailing (specs/automation_oca_mass_mailing.md, 2.1, R20): Community's
 # phone_validation normalises numbers with it, so that blocklisted numbers match whatever way
 # they are written. 8.12.57 is the version Ubuntu 24.04 ships (python3-phonenumbers).
