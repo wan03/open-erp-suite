@@ -1,5 +1,5 @@
 # Copyright 2026 open-erp-suite contributors
-# License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl).
+# License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
 """Acceptance tests 1-7, 12 and 14 of specs/website_resource_booking.md, section A."""
 
 from datetime import date

@@ -1,5 +1,5 @@
 # Copyright 2026 open-erp-suite contributors
-# License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl).
+# License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
 """Acceptance test 13 of specs/website_resource_booking.md: two real database
 connections book the same slot at the same time (R14)."""
 
