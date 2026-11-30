@@ -588,8 +588,9 @@ everything the XSDs do not say.
     effect at its start date). The same fingerprint cannot be added twice for the same
     company, or twice without a company (our design). Each root shows its subject,
     fingerprint, validity period and company.
-  - **R70a.7. Revocation** of leaves, intermediates or roots is not checked (out of
-    scope; separate follow-up).
+  - **R70a.7. Revocation** of the certificates used under R70a.1 is checked with the
+    certification authorities' CRLs, as specified in `specs/l10n_do_ecf_revocation.md`
+    (RV1–RV27).
   - **R70a.8. Setup instructions.** The module's `readme/CONFIGURE.md` gains a step 9,
     in our own words: an administrator adds the root certificates of the Dominican
     accredited certification authorities in _Invoicing > Configuration > Dominican
