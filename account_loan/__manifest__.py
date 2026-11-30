@@ -3,10 +3,12 @@
 {
     "name": "Account Loan management",
     "version": "19.0.1.0.0",
-    "author": "Creu Blanca,Odoo Community Association (OCA)",
+    "author": "Creu Blanca,Odoo Community Association (OCA),"
+    "open-erp-suite contributors",
     "website": "https://github.com/wan03/open-erp-suite",
     "license": "AGPL-3",
     "category": "Accounting",
+    "development_status": "Beta",
     "depends": ["account"],
     "data": [
         "wizards/account_loan_increase_amount.xml",
@@ -22,7 +24,7 @@
         "views/res_partner.xml",
         "views/account_loan_lines_view.xml",
     ],
-    "installable": False,
+    "installable": True,
     "maintainers": ["etobella"],
     "external_dependencies": {
         "python": ["numpy>=1.15", "numpy-financial<=1.0.0"],
