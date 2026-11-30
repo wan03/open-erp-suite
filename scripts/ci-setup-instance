@@ -1,0 +1,22 @@
+#!/usr/bin/env bash
+# Settings and random secrets for a throw-away CI instance of
+# distribution/compose.yaml (specs/distribution.md R103 step 1). Run it from
+# distribution/. Argument: the image to run (SUITE_IMAGE).
+set -euo pipefail
+image="$1"
+mkdir -p secrets backups
+for name in pg_superuser_password pg_odoo_password admin_passwd admin_password; do
+    openssl rand -base64 33 > "secrets/${name}"
+done
+: > secrets/smtp_password
+# Read inside the containers by uid 999 (postgres) and 1001 (odoo).
+chmod 0644 secrets/*
+sudo chown 1001:1001 backups
+cat > .env <<EOF_ENV
+SUITE_DOMAIN=suite.test
+SUITE_TLS=internal
+SUITE_DB_NAME=ci
+SUITE_ADMIN_LOGIN=${CI_LOGIN:-ci-admin@example.com}
+SUITE_IMAGE=${image}
+SUITE_WORKERS=2
+EOF_ENV

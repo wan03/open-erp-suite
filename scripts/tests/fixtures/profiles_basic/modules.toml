@@ -1,0 +1,17 @@
+# Fixture catalogue for acceptance tests 1-4 of specs/distribution.md.
+
+[module.base]
+source = "community"
+licence = "LGPL-3"
+
+[module.web]
+source = "community"
+licence = "LGPL-3"
+
+[module.sale_management]
+source = "community"
+licence = "LGPL-3"
+
+[module.stock]
+source = "community"
+licence = "LGPL-3"

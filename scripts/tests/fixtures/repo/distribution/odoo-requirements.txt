@@ -1,0 +1,4 @@
+# odoo/odoo requirements.txt at 1111111111111111111111111111111111111111
+lxml==4.8.0 ; python_version < '3.12'
+lxml==5.2.1 ; python_version >= '3.12'
+pywin32==306 ; sys_platform == 'win32'
