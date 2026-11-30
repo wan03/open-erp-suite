@@ -733,10 +733,11 @@ repo = "OCA/social"
 licence = "AGPL-3"
 dependency_only = true
 
-[module.account_loan]
+[module.resource_booking_policy]
 source = "suite"
 licence = "AGPL-3"
+covers = "Booking rules: buffers, notice, horizon, seats and a slot lock"
 
-[module.resource_booking_policy]
+[module.account_loan]
 source = "suite"
 licence = "AGPL-3"
