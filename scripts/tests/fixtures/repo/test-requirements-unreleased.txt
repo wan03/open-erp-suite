@@ -1,0 +1,2 @@
+# Unreleased dependencies for module CI.
+odoo-addon-automation_oca @ git+https://github.com/OCA/automation@050bdd1dbf24dd07ba8b0382182dd88e3ad8e210#subdirectory=automation_oca

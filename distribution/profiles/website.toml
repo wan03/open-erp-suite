@@ -1,0 +1,18 @@
+name = "website"
+title = "Website and shop"
+description = "The website builder, with the OCA additions a business-to-business shop commonly needs: hidden prices, prices with and without tax, a required tax number at checkout, brands and stock shown."
+modules = [
+    # Community and suite modules (specs/distribution.md R25)
+    "website",
+    # OCA modules (specs/oca-replacements.md section 5)
+    "website_sale_hide_price",
+    "website_sale_b2x_alt_price",
+    "website_sale_vat_required",
+    "website_sale_product_brand",
+    "website_sale_stock_available",
+    "website_sale_require_legal",
+    "website_sale_cart_expire",
+    "website_sale_product_minimal_price",
+    "website_sale_wishlist_keep",
+    "website_google_tag_manager",
+]

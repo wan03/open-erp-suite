@@ -1,0 +1,4 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_website_business_hours_designer,website.business.hours designer,model_website_business_hours,website.group_website_designer,1,1,1,1
+access_website_business_hours_user,website.business.hours user,model_website_business_hours,base.group_user,1,0,0,0
+access_website_business_hours_portal,website.business.hours portal,model_website_business_hours,base.group_portal,1,0,0,0

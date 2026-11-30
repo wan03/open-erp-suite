@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<templates xml:space="preserve">
+    <t t-inherit="mail.MessageNotificationPopover" t-inherit-mode="extension">
+        <xpath
+            expr="//div[@t-foreach='otherNotifications']//span[@t-if='notification.isFailure']"
+            position="after"
+        >
+            <button
+                t-if="notification.whatsapp_can_retry"
+                class="btn btn-link btn-sm ms-1 p-0 o_whatsapp_retry"
+                t-on-click="() => this.onClickWhatsappRetry(notification)"
+            >Retry</button>
+        </xpath>
+    </t>
+</templates>
