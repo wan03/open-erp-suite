@@ -5,8 +5,6 @@
 Each test replays the steps it continues from (``_at04`` ...), inside one
 email and one SMS gateway mock, so no real email or SMS goes out."""
 
-import email
-import email.policy
 import re
 
 from odoo.exceptions import UserError
@@ -68,20 +66,65 @@ class TestScenario(AutomationMassMailingCase):
         super().setUp()
         self.a1, self.s1, self.s2, self.s3, self.s4, self.s5 = self._create_a1()
         self.campaign = self.a1.campaign_id
-        self.sales_team = self.env["crm.team"].create(
-            {
-                "name": "Spring sales",
-                "use_leads": True,
-                "alias_name": "spring-sales",
-            }
-        )
+        self._setup_f2()
 
-    def _http_request(self, method, *args, **kwargs):
-        """Let the test server see pending writes, then reload what it did."""
-        self.env.flush_all()
-        response = method(*args, **kwargs)
-        self.env.invalidate_all()
-        return response
+    def _setup_f2(self):
+        """Fixture F2: sales team T1 whose alias creates leads, contacts P1
+        and P2, templates MT2 (Reply-To: T1's alias) and MT3 (no Reply-To),
+        and automations A6 and A7 on contacts."""
+        self.team_1 = self.env["crm.team"].create(
+            {"name": "Direct sales", "use_leads": True, "alias_name": "sales"}
+        )
+        self.team_1_alias = self.team_1.alias_id.alias_full_name
+        self.assertEqual(self.team_1_alias, f"sales@{self.alias_domain}")
+        self.partner_1, self.partner_2 = self.env["res.partner"].create(
+            [
+                {
+                    "name": "Eva Soto",
+                    "email": "eva@example.com",
+                    "country_id": self.country_us.id,
+                },
+                {
+                    "name": "Fede Cruz",
+                    "email": "fede@example.com",
+                    "country_id": self.country_us.id,
+                },
+            ]
+        )
+        model_partner = self.env["ir.model"]._get("res.partner")
+        self.mail_template_2, self.mail_template_3 = self.env["mail.template"].create(
+            [
+                {
+                    "name": "MT2",
+                    "model_id": model_partner.id,
+                    "subject": "Hello from our team",
+                    "body_html": self.mail_template.body_html,
+                    "reply_to": self.team_1_alias,
+                },
+                {
+                    "name": "MT3",
+                    "model_id": model_partner.id,
+                    "subject": "Hello from our team",
+                    "body_html": self.mail_template.body_html,
+                },
+            ]
+        )
+        self.a6 = self._create_configuration(
+            "Contact outreach",
+            domain="[('email', '=', 'eva@example.com')]",
+            model=model_partner,
+        )
+        self.c1 = self._create_step(
+            self.a6, "Hello", "mail", mail_template_id=self.mail_template_2.id
+        )
+        self.a7 = self._create_configuration(
+            "Contact note",
+            domain="[('email', '=', 'fede@example.com')]",
+            model=model_partner,
+        )
+        self.c2 = self._create_step(
+            self.a7, "Note", "mail", mail_template_id=self.mail_template_3.id
+        )
 
     # ------------------------------------------------------------
     # The steps of the scenario
@@ -178,44 +221,98 @@ class TestScenario(AutomationMassMailingCase):
         self.assertEqual(click.mass_mailing_id, self.s1.mailing_id)
         self.assertEqual(click.campaign_id, self.campaign)
 
-    def _reply_message(self, email_from, references, msg_id):
+    def _process_reply(self, email_from, to, references, msg_id, moment):
+        """Process a reply through Community's incoming mail gateway."""
         raw = REPLY_TEMPLATE.format(
             email_from=email_from,
-            to=f"spring-sales@{self.alias_domain}",
+            to=to,
             subject="Re: Welcome",
             msg_id=msg_id,
             references=references,
         )
-        return raw, email.message_from_string(raw, policy=email.policy.SMTP)
+        with self.at(moment):
+            self.env["mail.thread"].sudo().message_process(False, raw)
+        return self.env["mail.message"].search([("message_id", "=", msg_id)])
+
+    def _lead_count(self):
+        return self.env["crm.lead"].with_context(active_test=False).search_count([])
 
     def _at06(self):
-        """AT-6 (R33): L2 replies, L3's email bounces."""
+        """AT-6 (R33): replies through the gateway; where they land depends
+        on the email's Reply-To. L3's email bounces.
+
+        :return: N1, the lead created from P1's reply to T1's alias
+        """
+        # Reply on a campaign over leads (MT1 has no Reply-To): the reply is
+        # posted on L2 and creates no lead.
         trace_l2 = self.traces(self.s1, self.lead_2)
-        raw, message = self._reply_message(
-            "ben@example.com", trace_l2.message_id, "<reply-ben-1@example.com>"
+        reply_to_l2 = self.sent_email("ben@example.com")["reply_to"]
+        self.assertTrue(reply_to_l2)
+        leads_before = self._lead_count()
+        message = self._process_reply(
+            "ben@example.com",
+            reply_to_l2,
+            trace_l2.message_id,
+            "<reply-ben-1@example.com>",
+            T0 + 3 * HOUR,
         )
-        with self.at(T0 + 3 * HOUR):
-            self.env["mail.thread"].sudo().message_process(False, raw)
         self.assertEqual(trace_l2.trace_status, "reply")
         self.assertEqual(trace_l2.reply_datetime, T0 + 3 * HOUR)
         self.assertEqual(self.record_step(self.s1, self.lead_2).mail_status, "reply")
+        self.assertEqual(len(message), 1)
+        self.assertEqual((message.model, message.res_id), ("crm.lead", self.lead_2.id))
+        self.assertEqual(self._lead_count(), leads_before, "no lead is created")
 
-        # Community's message_new gives a document created from the reply the
-        # trace's campaign, source and medium. (Community's gateway routes this
-        # particular reply to L2's own thread, as it answers a message of a
-        # lead; see the variant on contacts in test_at06_reply_creates_lead.)
-        msg_dict = self.env["mail.thread"].message_parse(message)
-        msg_dict["message_id"] = "<reply-ben-2@example.com>"
-        with self.at(T0 + 3 * HOUR):
-            n1 = (
-                self.env["crm.lead"]
-                .with_context(default_team_id=self.sales_team.id)
-                .message_new(msg_dict)
-            )
-        self.assertEqual(n1.campaign_id, self.campaign)
-        self.assertEqual(n1.source_id, self.s1.mailing_id.source_id)
+        # Reply to a sales team alias, campaign over contacts (A6, MT2).
+        with self.at(T0):
+            self.a6.start_automation()
+            self.a6.run_automation()
+            self.run_steps()
+        email_p1 = self.sent_email("eva@example.com")
+        self.assertIn(self.team_1_alias, email_p1["reply_to"])
+        trace_p1 = self.traces(self.c1, self.partner_1)
+        self.assertEqual(trace_p1.trace_status, "sent")
+        self._process_reply(
+            "eva@example.com",
+            self.team_1_alias,
+            trace_p1.message_id,
+            "<reply-eva-1@example.com>",
+            T0 + 3 * HOUR,
+        )
+        self.assertEqual(trace_p1.trace_status, "reply")
+        n1 = self.env["crm.lead"].search([("email_from", "ilike", "eva@example.com")])
+        self.assertEqual(len(n1), 1, "the reply to T1's alias creates lead N1")
+        self.assertEqual(n1.team_id, self.team_1)
+        self.assertEqual(n1.campaign_id, self.a6.campaign_id)
+        self.assertEqual(n1.source_id, self.c1.mailing_id.source_id)
         self.assertEqual(n1.medium_id, self.env.ref("utm.utm_medium_email"))
 
+        # Reply with the default reply address, campaign over contacts (A7,
+        # MT3): the reply is posted on P2 and creates no lead.
+        with self.at(T0):
+            self.a7.start_automation()
+            self.a7.run_automation()
+            self.run_steps()
+        reply_to_p2 = self.sent_email("fede@example.com")["reply_to"]
+        self.assertTrue(reply_to_p2)
+        self.assertNotIn(self.team_1_alias, reply_to_p2)
+        trace_p2 = self.traces(self.c2, self.partner_2)
+        leads_before = self._lead_count()
+        message = self._process_reply(
+            "fede@example.com",
+            reply_to_p2,
+            trace_p2.message_id,
+            "<reply-fede-1@example.com>",
+            T0 + 3 * HOUR,
+        )
+        self.assertEqual(trace_p2.trace_status, "reply")
+        self.assertEqual(len(message), 1)
+        self.assertEqual(
+            (message.model, message.res_id), ("res.partner", self.partner_2.id)
+        )
+        self.assertEqual(self._lead_count(), leads_before, "no lead is created")
+
+        # A bounce for L3's Message-ID, through _routing_handle_bounce.
         trace_l3 = self.traces(self.s1, self.lead_3)
         with self.at(T0 + 4 * HOUR):
             self.gateway_mail_trace_bounce(self.s1.mailing_id, self.lead_3)
@@ -405,6 +502,13 @@ class TestScenario(AutomationMassMailingCase):
         self.assertEqual(s4_trace.sent_datetime, T0 + DAY + 2 * HOUR)
 
         self.assertEqual(self._figures(self.a1), A1_EMAIL_FIGURES | S2_SMS_FIGURES)
+        # A6 and A7 of test 6 have their own campaigns: one replied email each.
+        for contacts in (self.a6, self.a7):
+            self.assertNotEqual(contacts.campaign_id, self.campaign)
+            figures = self._figures(contacts)
+            self.assertEqual(
+                (figures["mail_sent_count"], figures["mail_replied_count"]), (1, 1)
+            )
         self.assertEqual(self._figures(self.s1), S1_EMAIL_FIGURES | NO_SMS)
         self.assertEqual(self._figures(self.s2), NO_EMAIL | S2_SMS_FIGURES)
 
@@ -511,8 +615,9 @@ class TestScenario(AutomationMassMailingCase):
         self.assertNotEqual(self.s1.mailing_id, old_mailing)
 
     def test_at18_attributed_leads(self):
-        """AT-18 (R39, R41): N1 (from the reply) and N2 (won) carry A1's
-        campaign; S1's step mailing counts N1 through its source."""
+        """AT-18 (R39, R41): N1 (from P1's reply to T1's alias) and N2 (won)
+        carry A6's campaign; C1's step mailing counts N1 through its source.
+        A1 and A7, whose replies created no lead, have no lead."""
         with self.mock_mail_gateway(), self.mockSMSGateway():
             self._at04()
             n1 = self._at06()
@@ -521,20 +626,26 @@ class TestScenario(AutomationMassMailingCase):
                 "name": "N2 Fern Lagos",
                 "type": "opportunity",
                 "email_from": "fern@example.com",
-                "campaign_id": self.campaign.id,
+                "campaign_id": self.a6.campaign_id.id,
             }
         )
         n2.action_set_won()
-        self.a1.invalidate_recordset()
-        self.assertEqual(self.a1.crm_lead_count, 2)
-        self.assertEqual(self.a1.crm_lead_won_count, 1)
-        self.assertEqual(self.s1.mailing_crm_lead_count, 1)
+        (self.a1 | self.a6 | self.a7).invalidate_recordset()
+        self.assertRecordValues(
+            self.a1 | self.a6 | self.a7,
+            [
+                {"crm_lead_count": 0, "crm_lead_won_count": 0},
+                {"crm_lead_count": 2, "crm_lead_won_count": 1},
+                {"crm_lead_count": 0, "crm_lead_won_count": 0},
+            ],
+        )
+        self.assertEqual(self.c1.mailing_crm_lead_count, 1)
         leads = self.env["crm.lead"].with_context(active_test=False)
-        action = self.a1.action_view_crm_leads()
+        action = self.a6.action_view_crm_leads()
         self.assertEqual(leads.search(action["domain"]), n1 | n2)
-        action = self.a1.with_context(automation_figure="won").action_view_crm_leads()
+        action = self.a6.with_context(automation_figure="won").action_view_crm_leads()
         self.assertEqual(leads.search(action["domain"]), n2)
-        action = self.s1.action_view_mailing_leads()
+        action = self.c1.action_view_mailing_leads()
         self.assertEqual(leads.search(action["domain"]), n1)
 
     def test_at21_sms_indicators(self):
@@ -559,46 +670,3 @@ class TestScenario(AutomationMassMailingCase):
         self.assertEqual(
             indicators(self.lead_3), {"Sent": True, "Clicked": False, "Bounced": False}
         )
-
-    def test_at06_reply_creates_lead(self):
-        """AT-6 variant (R33): a reply that Community's gateway turns into a new
-        lead (an automation on contacts, a reply to the sales team alias) gets
-        the automation campaign, the step mailing's source and medium Email."""
-        partner = self.env["res.partner"].create(
-            {"name": "Eva Nunez", "email": "eva@example.com"}
-        )
-        template = self.env["mail.template"].create(
-            {
-                "name": "Partner welcome",
-                "model_id": self.env["ir.model"]._get_id("res.partner"),
-                "subject": "Welcome",
-                "body_html": "<p>Hello</p>",
-            }
-        )
-        contacts = self._create_configuration(
-            "Contacts follow-up",
-            domain=f"[('id', '=', {partner.id})]",
-            model=self.env["ir.model"]._get("res.partner"),
-        )
-        step = self._create_step(
-            contacts, "Welcome", "mail", mail_template_id=template.id
-        )
-        with self.mock_mail_gateway(), self.at(T0):
-            contacts.start_automation()
-            contacts.run_automation()
-            self.run_steps()
-            self.process_mail_queue()
-        trace = self.traces(step, partner)
-        self.assertEqual(trace.trace_status, "sent")
-        raw, _message = self._reply_message(
-            "eva@example.com", trace.message_id, "<reply-eva-1@example.com>"
-        )
-        with self.at(T0 + HOUR):
-            self.env["mail.thread"].sudo().message_process(False, raw)
-        lead = self.env["crm.lead"].search([("email_from", "ilike", "eva@example.com")])
-        self.assertEqual(len(lead), 1)
-        self.assertEqual(lead.team_id, self.sales_team)
-        self.assertEqual(lead.campaign_id, contacts.campaign_id)
-        self.assertEqual(lead.source_id, step.mailing_id.source_id)
-        self.assertEqual(lead.medium_id, self.env.ref("utm.utm_medium_email"))
-        self.assertEqual(trace.trace_status, "reply")
