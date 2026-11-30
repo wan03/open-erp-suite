@@ -51,10 +51,10 @@ session cannot read DGII's documents, so the appendices are the reference.
 ### A. Module, dependencies and scope
 
 - **R1.** Module `l10n_do_mis_reports` (OCA naming `l10n_<cc>_mis_reports`), licence
-  LGPL-3, depends on `mis_builder` (OCA/mis-builder, AGPL-3, used as a dependency only)
-  and Community `l10n_do`. It does not depend on `mis_builder_cash_flow` (a forecast
-  tool, not a statement of cash flows) nor on the unreleased
-  `mis_template_financial_report`.
+  AGPL-3 (because it depends on AGPL-3 `mis_builder`; `standards/licences.md`), depends
+  on `mis_builder` (OCA/mis-builder) and Community `l10n_do`. It does not depend on
+  `mis_builder_cash_flow` (a forecast tool, not a statement of cash flows) nor on the
+  unreleased `mis_template_financial_report`.
 - **R2.** Installing the module creates, as data, five templates shared by all companies
   (MIS templates have no company):
 
