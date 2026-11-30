@@ -1,0 +1,5 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_mail_whatsapp_consent_user,mail.whatsapp.consent user,model_mail_whatsapp_consent,base.group_user,1,0,0,0
+access_mail_whatsapp_consent_agent,mail.whatsapp.consent agent,model_mail_whatsapp_consent,mail_gateway.gateway_user,1,1,1,0
+access_mail_whatsapp_consent_system,mail.whatsapp.consent system,model_mail_whatsapp_consent,base.group_system,1,1,1,1
+access_whatsapp_consent_record_agent,whatsapp.consent.record agent,model_whatsapp_consent_record,mail_gateway.gateway_user,1,1,1,1
