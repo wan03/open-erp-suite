@@ -260,9 +260,7 @@ class SignerCommon(EcfCommon, HttpCase):
             }
         )
 
-    def _deliver(
-        self, signer, signed_at, chain=(), clock=RECEIPT, date="2026-11-15"
-    ):
+    def _deliver(self, signer, signed_at, chain=(), clock=RECEIPT, date="2026-11-15"):
         """R64, R65: deliver a new e-CF dated `date` to the listed buyer with the
         clock at the receipt time `clock`; the fake buyer answers an ARECF
         (Estado 0) signed by `signer` with FechaHoraAcuseRecibo `signed_at`."""

@@ -139,7 +139,9 @@ def entries(crl):
             reason = reason.value.reason.value
         except x509.ExtensionNotFound:
             reason = False
-        result.append((pki.serial_hex(entry.serial_number), _revocation_date(entry), reason))
+        result.append(
+            (pki.serial_hex(entry.serial_number), _revocation_date(entry), reason)
+        )
     return result
 
 
@@ -158,7 +160,8 @@ def _unsupported(crl):
                 return "it covers attribute certificates only"
             continue
         if extension.critical:
-            return f"it has an unsupported critical extension {extension.oid.dotted_string}"
+            oid = extension.oid.dotted_string
+            return f"it has an unsupported critical extension {oid}"
     return None
 
 
@@ -200,13 +203,15 @@ def validate(data, signer_subject, signer_public_key, may_sign, cached, now):
     number = crl_number(crl)
     if cached:
         cached_issued, cached_number = cached
-        if number is not None and cached_number is not None and number < cached_number:
+        if None not in (number, cached_number) and number < cached_number:
             raise CrlError(
-                "rollback", f"CRL number {number} is lower than the cached {cached_number}"
+                "rollback",
+                f"CRL number {number} is lower than the cached {cached_number}",
             )
         if cached_issued and issued < cached_issued:
             raise CrlError(
-                "rollback", f"thisUpdate {issued} is older than the cached {cached_issued}"
+                "rollback",
+                f"thisUpdate {issued} is older than the cached {cached_issued}",
             )
     return {
         "sha256": hashlib.sha256(data).hexdigest(),

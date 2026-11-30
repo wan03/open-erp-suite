@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <odoo>
-    <!-- specs/l10n_do_ecf_revocation.md RV12, RV19: revocation lists of the trusted roots. -->
+    <!-- Revocation spec RV12, RV19: the revocation lists of trusted roots. -->
     <record id="view_l10n_do_ecf_revocation_source_list" model="ir.ui.view">
         <field name="name">l10n_do_ecf.revocation.source.list</field>
         <field name="model">l10n_do_ecf.revocation.source</field>
@@ -11,11 +11,21 @@
                 decoration-muted="not active"
             >
                 <field name="root_id" optional="show" />
-                <field name="company_id" groups="base.group_multi_company" optional="hide" />
+                <field
+                    name="company_id"
+                    groups="base.group_multi_company"
+                    optional="hide"
+                />
                 <field name="signer_subject" />
                 <field name="first_url" string="URL" />
                 <field name="origin" optional="show" />
-                <field name="state" widget="badge" decoration-success="state == 'current'" decoration-warning="state == 'stale'" decoration-danger="state == 'missing'" />
+                <field
+                    name="state"
+                    widget="badge"
+                    decoration-success="state == 'current'"
+                    decoration-warning="state == 'stale'"
+                    decoration-danger="state == 'missing'"
+                />
                 <field name="this_update" optional="show" />
                 <field name="next_update" />
                 <field name="crl_number" optional="hide" />
@@ -67,7 +77,10 @@
                     <group>
                         <group string="List">
                             <field name="root_id" readonly="id" />
-                            <field name="company_id" groups="base.group_multi_company" />
+                            <field
+                                name="company_id"
+                                groups="base.group_multi_company"
+                            />
                             <field
                                 name="signer_certificate"
                                 invisible="id"
@@ -79,7 +92,10 @@
                             <field name="urls" />
                             <field name="ignored_urls" invisible="not ignored_urls" />
                             <field name="origin" invisible="not id" />
-                            <field name="first_seen_at" invisible="origin != 'response'" />
+                            <field
+                                name="first_seen_at"
+                                invisible="origin != 'response'"
+                            />
                             <field
                                 name="first_seen_response_id"
                                 invisible="origin != 'response'"
@@ -142,7 +158,11 @@
                     domain="[('active', '=', False)]"
                 />
                 <group>
-                    <filter name="group_root" string="Trusted root" context="{'group_by': 'root_id'}" />
+                    <filter
+                        name="group_root"
+                        string="Trusted root"
+                        context="{'group_by': 'root_id'}"
+                    />
                 </group>
             </search>
         </field>

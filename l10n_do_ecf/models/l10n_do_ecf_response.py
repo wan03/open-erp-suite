@@ -122,9 +122,7 @@ class L10nDoEcfResponse(models.Model):
     )
     # specs/l10n_do_ecf_revocation.md (Data): what RV14 and RV17 need.
     signed_at = fields.Datetime(string="Signing time", readonly=True)
-    snapshot_document_state = fields.Char(
-        string="e-CF state when held", readonly=True
-    )
+    snapshot_document_state = fields.Char(string="e-CF state when held", readonly=True)
     snapshot_state = fields.Char(
         string="Approval or delivery state when held", readonly=True
     )
@@ -139,7 +137,9 @@ class L10nDoEcfResponse(models.Model):
         readonly=True,
         help="Accepted automatically after the revocation check.",
     )
-    auto_accepted_at = fields.Datetime(string="Accepted automatically at", readonly=True)
+    auto_accepted_at = fields.Datetime(
+        string="Accepted automatically at", readonly=True
+    )
     revocation_note = fields.Char(readonly=True)
     activity_id = fields.Many2one("mail.activity", readonly=True, ondelete="set null")
 
@@ -323,7 +323,9 @@ class L10nDoEcfResponse(models.Model):
                 with self.env.cr.savepoint():
                     response._recheck_one(refreshed, now)
             except Exception:  # pylint: disable=broad-except
-                _logger.exception("e-CF buyer response %s: re-check failed", response.id)
+                _logger.exception(
+                    "e-CF buyer response %s: re-check failed", response.id
+                )
             if commit:
                 self.env["ir.cron"]._commit_progress()
 

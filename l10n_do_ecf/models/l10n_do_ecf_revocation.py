@@ -18,7 +18,8 @@ import requests
 from odoo import SUPERUSER_ID, Command, api, fields, models
 from odoo.exceptions import AccessError, ValidationError
 
-from ..tools import crl as crl_tools, pki, xmldsig
+from ..tools import crl as crl_tools
+from ..tools import pki, xmldsig
 from .l10n_do_ecf_client import _Tls12Adapter
 
 _logger = logging.getLogger(__name__)
@@ -73,9 +74,10 @@ def _split_urls(text):
     """RV6: (usable http(s) URLs, other URLs) of a typed list, order kept."""
     usable, ignored = [], []
     for url in _url_list(text):
-        (usable if url.lower().startswith(("http://", "https://")) else ignored).append(
-            url
-        )
+        if url.lower().startswith(("http://", "https://")):
+            usable.append(url)
+        else:
+            ignored.append(url)
     return usable, ignored
 
 
@@ -192,7 +194,9 @@ class L10nDoEcfRevocationSource(models.Model):
         usable, ignored = _split_urls(text)
         if not usable:
             raise ValidationError(
-                self.env._("A revocation list needs at least one http:// or https:// URL.")
+                self.env._(
+                    "A revocation list needs at least one http:// or https:// URL."
+                )
             )
         return {"urls": "\n".join(usable), "ignored_urls": "\n".join(ignored) or False}
 
@@ -226,9 +230,8 @@ class L10nDoEcfRevocationSource(models.Model):
                 )
             )
         root_certificate = root._load(root.with_context(bin_size=False).content)
-        is_root = xmldsig.certificate_fingerprint(
-            certificate
-        ) == xmldsig.certificate_fingerprint(root_certificate)
+        fingerprint = xmldsig.certificate_fingerprint
+        is_root = fingerprint(certificate) == fingerprint(root_certificate)
         if not is_root and not pki.signed_by(certificate, root_certificate):
             raise ValidationError(
                 self.env._(
@@ -271,7 +274,9 @@ class L10nDoEcfRevocationSource(models.Model):
         if vals.get("signer_certificate"):
             content = vals.pop("signer_certificate")
             for source in self:
-                source_vals = self._uploaded_signer_values(source.root_id.sudo(), content)
+                source_vals = self._uploaded_signer_values(
+                    source.root_id.sudo(), content
+                )
                 super(L10nDoEcfRevocationSource, source).write(source_vals)
         else:
             vals.pop("signer_certificate", None)
@@ -314,11 +319,11 @@ class L10nDoEcfRevocationSource(models.Model):
 
     def _request_refresh(self):
         """RV13: ask the scheduled action to download these sources soon, without
-        downloading anything now (RV15)."""
+        downloading anything now (RV15). The action is woken only for new
+        requests: a request still pending already woke it."""
         pending = self.filtered(lambda s: not s.refresh_requested)
         if pending:
             pending.sudo().write({"refresh_requested": True})
-        if self:
             self._wake_cron()
 
     @api.model
@@ -355,7 +360,9 @@ class L10nDoEcfRevocationSource(models.Model):
                         refreshed |= source
             except Exception:  # pylint: disable=broad-except
                 # One broken source never stops the others (RV8).
-                _logger.exception("e-CF revocation list %s: download crashed", source.id)
+                _logger.exception(
+                    "e-CF revocation list %s: download crashed", source.id
+                )
             if commit:
                 self.env["ir.cron"]._commit_progress(1)
         if refreshed:
@@ -445,14 +452,15 @@ class L10nDoEcfRevocationSource(models.Model):
                         stream=True,
                     )
                 except requests.exceptions.Timeout as error:
-                    raise FetchError("timeout", f"no answer within {TIMEOUT} s") from error
+                    raise FetchError(
+                        "timeout", f"no answer within {TIMEOUT} s"
+                    ) from error
                 except requests.exceptions.RequestException as error:
                     raise FetchError("connection", type(error).__name__) from error
                 try:
-                    if response.status_code in REDIRECT_STATUSES and response.headers.get(
-                        "Location"
-                    ):
-                        location = urljoin(current, response.headers["Location"])
+                    location = response.headers.get("Location")
+                    if response.status_code in REDIRECT_STATUSES and location:
+                        location = urljoin(current, location)
                         if not location.lower().startswith(("http://", "https://")):
                             raise FetchError(
                                 "redirect", f"redirect to {location} is not http(s)"
@@ -547,7 +555,9 @@ class L10nDoEcfRevocationSource(models.Model):
         )
         # RV21: the next successful download closes the alert.
         summary = source._alert_summary()
-        source.activity_ids.filtered(lambda a: a.summary == summary).action_feedback(feedback=self.env._("The list was downloaded again."))
+        source.activity_ids.filtered(lambda a: a.summary == summary).action_feedback(
+            feedback=self.env._("The list was downloaded again.")
+        )
 
     def _record_failure(self, errors, now):
         """RV11, RV21: keep the cached CRL; record what each URL answered."""
@@ -669,7 +679,9 @@ class L10nDoEcfRevocationSource(models.Model):
         return results, created
 
     @api.model
-    def _check_certificate(self, company, anchors, certificate, issuer, at, received_after):
+    def _check_certificate(
+        self, company, anchors, certificate, issuer, at, received_after
+    ):
         Sources = self.sudo().with_context(active_test=False)
         points = [
             (urls, ignored)
@@ -690,15 +702,20 @@ class L10nDoEcfRevocationSource(models.Model):
         for urls, ignored in points:
             if candidates.filtered(lambda s, u=urls: set(u) & set(s._urls())):
                 continue
-            new = self._create_from_response(company, anchors, issuer, urls + ignored, at)
+            new = self._create_from_response(
+                company, anchors, issuer, urls + ignored, at
+            )
             created |= new
             candidates |= new
-        covering = candidates.filtered(
-            lambda s: s.active
-            and (
-                bool(usable & set(s._urls())) or (not usable and s.origin == "manual")
-            )
-        )
+
+        def covers(source):
+            if not source.active:
+                return False
+            if usable:
+                return bool(usable & set(source._urls()))
+            return source.origin == "manual"
+
+        covering = candidates.filtered(covers)
         result = {
             "certificate_subject": pki.subject_text(certificate.subject),
             "certificate_serial": pki.serial_hex(certificate),

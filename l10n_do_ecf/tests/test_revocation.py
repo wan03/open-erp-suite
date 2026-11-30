@@ -585,8 +585,9 @@ class TestRevocation(SignerCommon):
                 }
             ],
         )
-        self.assertIn("CN=Test Issuing CA", review.revocation_result_ids.certificate_subject)
-        self.assertIn("CN=Test Root CA", review.revocation_result_ids.issuer_subject)
+        line = review.revocation_result_ids
+        self.assertIn("CN=Test Issuing CA", line.certificate_subject)
+        self.assertIn("CN=Test Root CA", line.issuer_subject)
 
     # ------------------------------------------------------------------
     # TV8-TV10: downloading
@@ -732,9 +733,7 @@ class TestRevocation(SignerCommon):
                             "last_attempt_failed": True,
                             "crl_number": "10",
                             "entry_count": 1,
-                            "crl_sha256": hashlib.sha256(
-                                self.issuing_crl
-                            ).hexdigest(),
+                            "crl_sha256": hashlib.sha256(self.issuing_crl).hexdigest(),
                         }
                     ],
                 )
@@ -759,7 +758,9 @@ class TestRevocation(SignerCommon):
         CRLS.serve(ROOT_DP, self.root_crl)
         self.run_cron()
         crl3 = "http://crl3.ca.test/issuing-b.crl"
-        signer_n = self.signer(0x1003, "Firmante Ficticio N", distribution_points=[[crl3]])
+        signer_n = self.signer(
+            0x1003, "Firmante Ficticio N", distribution_points=[[crl3]]
+        )
         cron = self.env.ref(CRON)
         Triggers = self.env["ir.cron.trigger"].sudo()
         triggers = Triggers.search([("cron_id", "=", cron.id)])
@@ -813,9 +814,13 @@ class TestRevocation(SignerCommon):
         signer_p = self.signer(0x1004, "Firmante Ficticio P", distribution_points=())
         count = len(self.all_sources())
         review = self.outcome("review", signer_p)
-        self.assertLines(review, [{"certificate_serial": "1004", "result": "no_source"}])
+        self.assertLines(
+            review, [{"certificate_serial": "1004", "result": "no_source"}]
+        )
         self.assertEqual(len(self.all_sources()), count)
-        self.assertIn("publishes no revocation list", str(self.review_activity(review).note))
+        self.assertIn(
+            "publishes no revocation list", str(self.review_activity(review).note)
+        )
         with freeze_time(NOW):
             manual = self.add_manual(root, urls=[ISSUING_DP[0]])
         CRLS.serve(ISSUING_DP[0], self.issuing_crl)
@@ -932,7 +937,9 @@ class TestRevocation(SignerCommon):
         review = self.outcome("review", self.signer_m)
         # (a) mgr_a
         Sources = self.env[SOURCE].with_user(self.mgr_a)
-        self.assertEqual(Sources.search([("root_id", "=", root.id)]), root_source | manual)
+        self.assertEqual(
+            Sources.search([("root_id", "=", root.id)]), root_source | manual
+        )
         entries = self.env[ENTRY].with_user(self.mgr_a).search(
             [("source_id", "=", manual.id)]
         )
@@ -1206,7 +1213,8 @@ class TestRevocation(SignerCommon):
         roots = self.env[ROOT].with_context(active_test=False).search([])
         self.assertEqual(roots, root)
         self.assertNotIn(
-            xmldsig.certificate_fingerprint(self.issuing[1]), roots.mapped("fingerprint")
+            xmldsig.certificate_fingerprint(self.issuing[1]),
+            roots.mapped("fingerprint"),
         )
         der = self.issuing[1].public_bytes(serialization.Encoding.DER)
         pem = self.issuing[1].public_bytes(serialization.Encoding.PEM)
@@ -1311,6 +1319,34 @@ class TestRevocation(SignerCommon):
         self.assertFalse(old_review.revocation_result_ids)
 
     # ------------------------------------------------------------------
+    # The journey in a browser (standards/testing.md)
+    # ------------------------------------------------------------------
+
+    def test_tour_download_now(self):
+        """TV1, RV12, RV19 in a browser: a system administrator sees the issuing
+        CA's list as not downloaded, runs "Download now", and reads the revoked
+        entry. The browser's clock cannot be frozen, so this list is valid around
+        the real time."""
+        root = self.add_root()
+        self.add_manual(root)
+        now = dt.datetime.utcnow().replace(microsecond=0)
+        CRLS.serve(
+            ISSUING_DP,
+            self.make_issuing_crl(
+                this_update=now - dt.timedelta(hours=1),
+                next_update=now + dt.timedelta(days=1),
+            ),
+        )
+        self.start_tour(
+            "/odoo/action-l10n_do_ecf.action_l10n_do_ecf_revocation_source",
+            "l10n_do_ecf_revocation_tour",
+            login=self.admin_t.login,
+        )
+        manual = self.all_sources().filtered(lambda s: s.origin == "manual")
+        self.assertEqual(manual.crl_number, "10")
+        self.assertFalse(manual.refresh_requested)
+
+    # ------------------------------------------------------------------
     # Requirements without an acceptance test of their own
     # ------------------------------------------------------------------
 
@@ -1323,7 +1359,9 @@ class TestRevocation(SignerCommon):
         self.run_cron()
         ldap = "ldap://ldap.ca.test/cn=Test%20Issuing%20CA?certificateRevocationList"
         crl = "http://crl1.ca.test/issuing-ldap.crl"
-        signer = self.signer(0x1005, "Firmante Ficticio Q", distribution_points=[[ldap, crl]])
+        signer = self.signer(
+            0x1005, "Firmante Ficticio Q", distribution_points=[[ldap, crl]]
+        )
         self.outcome("review", signer)
         learnt = self.all_sources().filtered(lambda s: s.origin == "response")
         self.assertRecordValues(learnt, [{"urls": crl, "ignored_urls": ldap}])
@@ -1357,7 +1395,9 @@ class TestRevocation(SignerCommon):
         manual.action_archive()
         count = len(self.all_sources())
         review = self.outcome("review", self.signer_l)
-        self.assertLines(review, [{"certificate_serial": "1001", "result": "no_source"}])
+        self.assertLines(
+            review, [{"certificate_serial": "1001", "result": "no_source"}]
+        )
         self.assertEqual(len(self.all_sources()), count)
         CRLS.calls.clear()
         self.run_cron("2026-12-02 12:00:00")

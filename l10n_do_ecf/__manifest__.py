@@ -39,6 +39,7 @@
     "assets": {
         "web.assets_tests": [
             "l10n_do_ecf/static/src/js/tours/l10n_do_ecf_tour.esm.js",
+            "l10n_do_ecf/static/src/js/tours/l10n_do_ecf_revocation_tour.esm.js",
         ],
     },
     "installable": True,

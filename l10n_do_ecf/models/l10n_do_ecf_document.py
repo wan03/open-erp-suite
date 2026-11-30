@@ -59,9 +59,7 @@ DELIVERY_MAX_HOURS = 72
 # None (R70a.1); path: the certification path, if any; results: one revocation
 # result per checked certificate (RV13); created: revocation sources created
 # (RV5.2); held: the results that hold the response (RV1, RV3).
-SignerOutcome = namedtuple(
-    "SignerOutcome", "trusted branch path results created held"
-)
+SignerOutcome = namedtuple("SignerOutcome", "trusted branch path results created held")
 
 
 def backoff_minutes(attempt):
