@@ -76,7 +76,7 @@ class TestScenario(AutomationMassMailingCase):
             {"name": "Direct sales", "use_leads": True, "alias_name": "direct-sales"}
         )
         self.team_1_alias = self.team_1.alias_id.alias_full_name
-        self.assertEqual(self.team_1_alias, f"sales@{self.alias_domain}")
+        self.assertEqual(self.team_1_alias, f"direct-sales@{self.alias_domain}")
         self.partner_1, self.partner_2 = self.env["res.partner"].create(
             [
                 {
