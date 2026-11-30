@@ -172,6 +172,20 @@ class TestImageLoading(WebsiteSaleSeoCase):
             "(min-width: 992px) calc(100vw * 2 / 4), 50vw",
         )
 
+    def test_r59_srcset_follows_cdn(self):
+        """R59: with a CDN, the srcset URLs use the CDN as src does."""
+        self.website.write(
+            {"cdn_activated": True, "cdn_url": "https://cdn.ejemplo.test"}
+        )
+        img = self.grid_images()[0]
+        self.assertTrue(
+            img.get("src").startswith("https://cdn.ejemplo.test/web/image/")
+        )
+        urls = [entry.strip().split(" ")[0] for entry in img.get("srcset").split(",")]
+        self.assertEqual(len(urls), 3)
+        for url in urls:
+            self.assertTrue(url.startswith("https://cdn.ejemplo.test/web/image/"), url)
+
     def test_r59_width_capped(self):
         """R59: the grid width is capped at the products per row."""
         self.website.shop_ppr = 2
