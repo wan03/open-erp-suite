@@ -725,8 +725,13 @@ Community marker.
     `received_unverified` (ARECF), never an HTTP 400.
   - **R70a.5. Key usage.** If the leaf has a keyUsage extension, it must assert
     `digitalSignature` or `nonRepudiation` (also called `contentCommitment`); otherwise
-    the leaf is not trusted. A leaf without a keyUsage extension passes this check. The
-    rule applies to pinned leaves too.
+    the leaf is not trusted. A leaf without a keyUsage extension passes this check. If
+    the leaf has an extendedKeyUsage extension, it must include `emailProtection`
+    (1.3.6.1.5.5.7.3.4), document signing (1.3.6.1.4.1.311.10.3.12) or
+    `anyExtendedKeyUsage` (2.5.29.37.0); a leaf whose EKU lists only other purposes (for
+    example `serverAuth` alone) is not trusted (our design, 2026-11-30, issue #30 item
+    5). A leaf without an extendedKeyUsage extension passes. The rules apply to pinned
+    leaves too.
   - **R70a.6. Adding a root.** A root is added by uploading a certificate file (PEM or
     DER, our design). The upload is refused with a message that names the certificate's
     subject and the reason when the certificate is expired at upload time (the message
@@ -748,7 +753,8 @@ Community marker.
     https://ca.ogtic.gob.do/politicas/CP-OGTIC-C-SW.pdf, CP-OGTIC-ELECTRONIC-SEAL.pdf,
     §3.1.2 and §7.1.2 of each. For R70a.1 (b) the certificate names `RNCComprador` when:
     - its subject `organizationIdentifier` is `VATDO-<RNC>`, `VAT-<RNC>`, or a bare RNC,
-      and the digits of `<RNC>` equal `RNCComprador`; or
+      and the digits of `<RNC>` (single hyphens between digits are ignored) equal
+      `RNCComprador`; or
     - its subject `serialNumber` is a bare RNC (9 or 11 digits, no letters) equal to
       `RNCComprador`.
 
@@ -1212,6 +1218,10 @@ in these tests is also validated against the shipped XSD.
        only → review. Leaf `L4` with keyUsage `nonRepudiation` only → approved. Leaf
        `L5` with `digitalSignature` only → approved. Leaf `L6` without a keyUsage
        extension → approved. `L3`'s fingerprint pinned on the buyer → still review.
+       Extended key usage: leaf `L12` like `L1` with EKU `serverAuth` only → review;
+       `L13` with EKU `emailProtection` → approved; `L14` with EKU document signing
+       (1.3.6.1.4.1.311.10.3.12) → approved; `L15` with `anyExtendedKeyUsage` →
+       approved.
     8. _Intermediates._ `RA` is shared. Intermediate `IA`: issued by `RA`, `cA` true,
        keyUsage `keyCertSign`, valid 01-01-2024 to 31-12-2030. Leaf `L7` issued by `IA`,
        otherwise like `L1`. `KeyInfo` with `L7` and `IA` → approved. `KeyInfo` with `L7`
