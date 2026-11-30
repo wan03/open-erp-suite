@@ -224,3 +224,25 @@ Enterprise or Online database was used; no proprietary module was read. This ses
 also read the repository's commit `eb09780` (PR #21, implementation of issue #19) only
 to map its "issue #19, item 1/2" citations to the new R-numbers; nothing was taken from
 it for the spec.
+
+## 9. Issue #50: the company's own notes on its buyer-issued documents (spec session d6b17f10-c7fb-4718-9839-37c1a03161b2)
+
+Read on 2026-11-30 (UTC). This adds section P (R102–R103), acceptance test 31 and Q23,
+and one sentence to R4. The same session revised `specs/l10n_do_ecf.md` (its sources
+file, §5c, lists every page in full).
+
+| Source                                                                                                                                                                                                                                                                                     | sha256                                                             | What was taken                                                                                                                                                                                                                                                          |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| DGII help answer CA5299 (official solution, 2025-09-23) — <https://ayuda.dgii.gov.do/conversations/facturacin-electrnica/ca5299-cmo-debo-reportar-las-notas-de-crdito-electrnicas-emitidas-para-anular-o-modificar-un-comprobante-fiscal-electrnico-autogenerado/68d2f942c8792738a62570d1> | `9005e5470f343fb94705c27d8217c342003a06fe9034d727efcd450496683194` | Notes on self-issued e-CF go only through the web service; the modified document is left out of 606 (full voiding) or sent adjusted (partial), with a rectified 606 when it was already sent; F606 accepts E34 only on documents that are not self-issued (R102, R103). |
+| DGII help answer, "Cómo podemos anular una E41…" (official solution, 2025-10-30) — <https://ayuda.dgii.gov.do/conversations/discusiones/cmo-podemos-anular-una-e41-tomando-en-cuenta-que-es-el-mismo-contribuyente-que-la-emite/6903dfe153201f3e08717f31>                                  | `87073e5eb4951dad0d9c049eb2e4d22c73dc175eac770a19a73f7736671b7556` | After voiding an E41, the 606 where it was reported is rectified to remove it (R103).                                                                                                                                                                                   |
+| DGII help answer, "Las notas de credito electronicas se envian en el 606" (official solution, 2025-08-07) — <https://ayuda.dgii.gov.do/conversations/discusiones/las-notas-de-credito-electronicas-se-envian-en-el-606/6894c692495a506b5677e641>                                           | `58b28772831fded14044a3cbef38efc20ba1600e758cb60a88bdb076ee69c493` | Electronic credit notes the company issues reach DGII through the web service, not the 606 (R4, R102).                                                                                                                                                                  |
+
+The pages embed dynamic content, so the hashes (HTML as fetched with `curl`) will not
+reproduce. `dgii.gov.do` itself answered HTTP 403 in this session (see
+`specs/_sources/l10n_do_ecf.md` §5c); no other route to it was tried.
+
+**Our design** (no source): which notes count when a report is generated, debit notes
+added in the netting, the netting of withholdings at the modified document's dates, the
+same rule for 609 and for older-series 11/13/17 documents, and where the rectification
+warning appears (Q23). No Odoo Enterprise source, instance or documentation was used. No
+forbidden material was encountered.
