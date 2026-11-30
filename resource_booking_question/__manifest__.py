@@ -10,6 +10,11 @@
     "license": "AGPL-3",
     "development_status": "Beta",
     "depends": ["resource_booking"],
-    "data": [],
+    "data": [
+        "security/ir.model.access.csv",
+        "security/resource_booking_question_security.xml",
+        "views/resource_booking_type_views.xml",
+        "views/resource_booking_views.xml",
+    ],
     "installable": True,
 }
