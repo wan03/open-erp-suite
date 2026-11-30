@@ -2,7 +2,8 @@
 # The wheel bundles libxml2; it must be the same version as lxml's (2.14.6 for
 # lxml 6.1.3 in the CI image), or xmlsec refuses to load.
 xmlsec==1.3.18
-# automation_oca 19.0 is not released yet: OCA/automation PR #58, pinned at its head
-# (specs/automation_oca_mass_mailing.md, 1.2). Replace with the released package when OCA
-# merges it. Until then CI's "Detect unreleased dependencies" job fails, on purpose.
-odoo-addon-automation_oca @ git+https://github.com/OCA/automation@050bdd1dbf24dd07ba8b0382182dd88e3ad8e210#subdirectory=automation_oca
+# automation_oca 19.0 is not released yet (OCA/automation PR #58). Its pin lives in
+# test-requirements-unreleased.txt so that CI's "Detect unreleased dependencies" job stays a
+# real guard for everything else. Remove that file and pin the released package here when OCA
+# merges #58 (specs/automation_oca_mass_mailing.md, 1.2). Never upstream to OCA with it.
+-r test-requirements-unreleased.txt
