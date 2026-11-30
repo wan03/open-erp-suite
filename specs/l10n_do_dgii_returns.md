@@ -332,7 +332,6 @@ Box numbers, DGII names and formulas: Appendix A.1.
   exactly one tax of DGII category `itbis`; a line with none or with two is an error
   naming the document. Its IT-1 box is, in this order (our design, from the meaning of
   each box in DGII's instructions):
-
   1. class `exempt` or `zero_rated` on a document of NCF type 16 or 46 (exports): IT-1 2
      when the line's product is goods or combo or has no product, IT-1 3 when it is a
      service;
@@ -518,7 +517,6 @@ Lines, rates and box numbers per layout: Appendix B; R9C: Appendix D.
 - **R63.** _IT-1 closing entry_ (our design). Dated the last day of P, in the closing
   journal, reference `IT-1 AAAAMM v<version>`, with one line per account and purpose,
   each labelled with the boxes it settles. Its lines carry no taxes and no tax grids.
-
   1. _ITBIS charged:_ for each account, the opposite of the ledger balance of the
      sales-document tax lines of R56 on that account (so a credit balance on `21030102`
      becomes a debit).
