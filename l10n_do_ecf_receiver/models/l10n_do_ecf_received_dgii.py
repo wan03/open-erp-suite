@@ -180,6 +180,7 @@ class L10nDoEcfReceivedDgii(models.AbstractModel):
                 "dgii_security_code": "" if dgii_code is None else str(dgii_code),
             }
         )
+        # (what differs, as a stable key; the same in words)
         differences = []
         if dgii_total is not None:
             try:
@@ -190,33 +191,75 @@ class L10nDoEcfReceivedDgii(models.AbstractModel):
                 total, self.total_amount, precision_digits=2
             ):
                 differences.append(
-                    self.env._(
-                        "total %(dgii)s (document: %(document)s)",
-                        dgii=_amount_text(dgii_total),
-                        document=self.total_text,
+                    (
+                        f"total={_amount_text(dgii_total)}",
+                        self.env._(
+                            "total %(dgii)s (document: %(document)s)",
+                            dgii=_amount_text(dgii_total),
+                            document=self.total_text,
+                        ),
                     )
                 )
-        if dgii_date is not None and _dgii_date(dgii_date) != self.issue_date:
+        parsed_date = _dgii_date(dgii_date)
+        if dgii_date is not None and parsed_date != self.issue_date:
+            date_key = (
+                parsed_date.isoformat() if parsed_date else str(dgii_date).strip()
+            )
             differences.append(
-                self.env._(
-                    "issue date %(dgii)s (document: %(document)s)",
-                    dgii=dgii_date,
-                    document=self.issue_date_text,
+                (
+                    f"date={date_key}",
+                    self.env._(
+                        "issue date %(dgii)s (document: %(document)s)",
+                        dgii=dgii_date,
+                        document=self.issue_date_text,
+                    ),
                 )
             )
         if dgii_code is not None and str(dgii_code).strip() != self.security_code:
             differences.append(
-                self.env._(
-                    "security code %(dgii)s (document: %(document)s)",
-                    dgii=dgii_code,
-                    document=self.security_code,
+                (
+                    f"code={str(dgii_code).strip()}",
+                    self.env._(
+                        "security code %(dgii)s (document: %(document)s)",
+                        dgii=dgii_code,
+                        document=self.security_code,
+                    ),
                 )
             )
         if differences:
-            self._add_reason(
-                "dgii_data_mismatch",
-                self.env._("DGII's data differ: %s", "; ".join(differences)),
+            self._add_dgii_mismatch(
+                "dgii:" + "|".join(key for key, _words in differences),
+                self.env._(
+                    "DGII's data differ: %s",
+                    "; ".join(words for _key, words in differences),
+                ),
             )
+
+    def _add_dgii_mismatch(self, check_key, message):
+        """R31, R60 (issue #99): one reason line per set of differences. A
+        re-check that finds the same differences updates the open line instead
+        of adding one, and leaves a cleared line cleared; differences that
+        change open one new line."""
+        lines = self.reason_ids.filtered(lambda r: r.code == "dgii_data_mismatch")
+
+        def same_differences(reason):
+            if not reason.check_key:
+                # A line written before the key existed: compare the words.
+                return reason.message == message
+            return reason.check_key == check_key
+
+        same = lines.filtered(same_differences)
+        still_open = same.filtered("is_open")
+        if still_open:
+            still_open.filtered(lambda r: r.message != message).sudo().write(
+                {"message": message}
+            )
+            return still_open
+        latest = lines.sorted("id")[-1:]
+        if latest and latest in same:
+            # Cleared under R31, and DGII's data have not changed since.
+            return latest
+        return self._add_reason("dgii_data_mismatch", message, check_key=check_key)
 
     def _on_dgii_rejected(self):
         """R49, R50: reason dgii_rejected and an activity for the responsible."""

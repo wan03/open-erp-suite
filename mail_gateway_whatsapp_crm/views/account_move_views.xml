@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 open-erp-suite contributors
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <record id="view_move_form" model="ir.ui.view">
+        <field name="name">account.move.form (in mail_gateway_whatsapp_crm)</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_move_form" />
+        <field name="arch" type="xml">
+            <xpath expr="//form/header" position="inside">
+                <field name="whatsapp_available" invisible="1" />
+                <button
+                    name="action_whatsapp_open_composer"
+                    type="object"
+                    string="WhatsApp"
+                    icon="fa-whatsapp"
+                    groups="mail_gateway.gateway_user"
+                    invisible="not whatsapp_available"
+                />
+            </xpath>
+        </field>
+    </record>
+</odoo>
