@@ -1033,7 +1033,8 @@ Each has a default that the spec already follows.
 - **Q2. Port OCA `contract_payment_auto` instead?** The 16.0 module (AGPL-3) could be
   ported to 19.0 and extended upstream. Its design differs: no hold for unknown
   outcomes, retries in hours, and it switches auto-pay off and clears the token after
-  failures. _Default: our own AGPL-3 module (it depends on AGPL-3 `contract`), and offer it to OCA later._
+  failures. _Default: our own AGPL-3 module (it depends on AGPL-3 `contract`), and offer
+  it to OCA later._
 - **Q3. Post, then charge.** R25 posts the invoice before charging (see §0.3). The
   alternative keeps invoices in draft until paid, which uses no e-NCF on failed charges,
   but can take money for an invoice that then fails `l10n_do_ecf`'s posting checks.
