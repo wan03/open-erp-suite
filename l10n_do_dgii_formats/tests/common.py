@@ -5,7 +5,6 @@ from odoo.tools.misc import file_open, file_path
 
 from odoo.addons.account.tests.common import AccountTestInvoicingCommon
 
-
 FILES_DIR = "l10n_do_dgii_formats/tests/files"
 # Set this variable to rewrite tests/files/ from the module's output instead of
 # comparing with it (after a deliberate change of the expected rows).
