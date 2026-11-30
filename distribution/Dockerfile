@@ -3,8 +3,9 @@
 # Build from the repository root:
 #   docker build -f distribution/Dockerfile --build-arg SUITE_COMMIT="$(git rev-parse HEAD)" .
 #
-# The runtime package list and the wkhtmltopdf choice follow Odoo's official 19.0
-# Dockerfile (odoo/docker, LGPL-3), as recorded in distribution/CLEANROOM.md.
+# The runtime package list, the wkhtmltopdf build and its sha1 values, and the
+# PostgreSQL key fingerprint are those that specs/distribution.md R31 gives, taken there
+# from Odoo's official 19.0 Dockerfile (odoo/docker, LGPL-3). See CLEANROOM.md.
 
 # R1: the one place where the Odoo Community commit (branch 19.0) is set.
 # TODO(maintainer, open question Q1 of issue #76): pin a 19.0 commit of https://github.com/odoo/odoo here and

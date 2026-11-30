@@ -92,7 +92,9 @@ def test_upgrade_backup_failure_changes_nothing(fake_instance, monkeypatch, suit
 
     monkeypatch.setattr(backup, "run_backup", broken)
     monkeypatch.setattr(
-        odoo, "run", lambda *a, **k: pytest.fail("no update may run after a failed backup")
+        odoo,
+        "run",
+        lambda *a, **k: pytest.fail("no update may run after a failed backup"),
     )
     code, out, err = suitectl("upgrade")
     assert code == 2
@@ -105,7 +107,9 @@ def test_upgrade_no_backup(fake_instance, monkeypatch, suitectl):
     calls, _ = fake_instance
     ran = []
     monkeypatch.setattr(
-        odoo, "run", lambda what, argv, **kw: ran.append(argv) or odoo.Run(what, 0, 0, 0, [])
+        odoo,
+        "run",
+        lambda what, argv, **kw: ran.append(argv) or odoo.Run(what, 0, 0, 0, []),
     )
     code, out, err = suitectl("upgrade", "--no-backup")
     assert code == 0, err

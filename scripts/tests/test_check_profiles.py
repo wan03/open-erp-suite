@@ -4,7 +4,6 @@ import subprocess
 import sys
 
 import pytest
-
 from conftest import SCRIPTS
 
 CATALOGUE = """
@@ -35,7 +34,7 @@ licence = "AGPL-3"
 
 
 def manifest(licence, depends):
-    return "{'name': 'x', 'license': %r, 'depends': %r}\n" % (licence, depends)
+    return f"{{'name': 'x', 'license': {licence!r}, 'depends': {depends!r}}}\n"
 
 
 @pytest.fixture

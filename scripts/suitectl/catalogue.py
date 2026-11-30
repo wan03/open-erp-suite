@@ -153,62 +153,66 @@ def _load_catalogue(dist):
 
 def _load_profiles(dist):
     for path in sorted((dist.root / "profiles").glob("*.toml")):
-        data = _read_toml(dist, path, "R21")
-        if data is None:
-            continue
-        text = path.read_text()
-        rel = dist.relative(path)
-        problems = []
+        _load_profile(dist, path)
 
-        def problem(key, message, problems=problems, text=text, rel=rel):
-            line = line_of(text, f"{key} =") if key else None
-            problems.append(Finding(rel, line, "R21", message))
 
-        stem = path.stem
-        name = data.get("name")
-        if not PROFILE_NAME.match(stem):
-            problem(None, f"{path.name}: file name is not a valid profile name")
-        if name != stem:
-            problem("name", f"{path.name}: name must be {stem!r}, not {name!r}")
-        unknown = set(data) - PROFILE_KEYS
-        if unknown:
-            problem(None, f"{path.name}: unknown keys {', '.join(sorted(unknown))}")
-        for key in ("title", "description"):
-            if not isinstance(data.get(key), str) or not data.get(key).strip():
-                problem(key, f"{path.name}: {key} is required")
-        modules = data.get("modules")
-        if not isinstance(modules, list) or not all(isinstance(m, str) for m in modules):
-            problem("modules", f"{path.name}: modules must be a list of names")
-            modules = []
-        if not modules and stem != "base":
-            problem("modules", f"{path.name}: modules may be empty only for base")
-        if len(set(modules)) != len(modules):
-            problem("modules", f"{path.name}: a module is listed twice")
-        requires = data.get("requires", [])
-        if not isinstance(requires, list) or not all(isinstance(r, str) for r in requires):
-            problem("requires", f"{path.name}: requires must be a list of profiles")
-            requires = []
-        country = data.get("country")
-        if country is not None and (
-            not isinstance(country, str) or not COUNTRY.match(country)
-        ):
-            problem("country", f"{path.name}: country must be ISO 3166-1 alpha-2")
-        for module in modules:
-            entry = dist.modules.get(module)
-            if entry and entry.dependency_only:
-                problem(
-                    "modules",
-                    f"{path.name}: {module} is dependency_only and may not be listed",
-                )
-        dist.findings.extend(problems)
-        dist.profiles[stem] = Profile(
-            name=stem,
-            title=data.get("title") or "",
-            description=data.get("description") or "",
-            modules=tuple(modules),
-            requires=tuple(requires),
-            country=country,
-        )
+def _load_profile(dist, path):
+    data = _read_toml(dist, path, "R21")
+    if data is None:
+        return
+    text = path.read_text()
+    rel = dist.relative(path)
+    problems = []
+
+    def problem(key, message):
+        line = line_of(text, f"{key} =") if key else None
+        problems.append(Finding(rel, line, "R21", message))
+
+    stem = path.stem
+    name = data.get("name")
+    if not PROFILE_NAME.match(stem):
+        problem(None, f"{path.name}: file name is not a valid profile name")
+    if name != stem:
+        problem("name", f"{path.name}: name must be {stem!r}, not {name!r}")
+    unknown = set(data) - PROFILE_KEYS
+    if unknown:
+        problem(None, f"{path.name}: unknown keys {', '.join(sorted(unknown))}")
+    for key in ("title", "description"):
+        if not isinstance(data.get(key), str) or not data.get(key).strip():
+            problem(key, f"{path.name}: {key} is required")
+    modules = data.get("modules")
+    if not isinstance(modules, list) or not all(isinstance(m, str) for m in modules):
+        problem("modules", f"{path.name}: modules must be a list of names")
+        modules = []
+    if not modules and stem != "base":
+        problem("modules", f"{path.name}: modules may be empty only for base")
+    if len(set(modules)) != len(modules):
+        problem("modules", f"{path.name}: a module is listed twice")
+    requires = data.get("requires", [])
+    if not isinstance(requires, list) or not all(isinstance(r, str) for r in requires):
+        problem("requires", f"{path.name}: requires must be a list of profiles")
+        requires = []
+    country = data.get("country")
+    if country is not None and (
+        not isinstance(country, str) or not COUNTRY.match(country)
+    ):
+        problem("country", f"{path.name}: country must be ISO 3166-1 alpha-2")
+    for module in modules:
+        entry = dist.modules.get(module)
+        if entry and entry.dependency_only:
+            problem(
+                "modules",
+                f"{path.name}: {module} is dependency_only and may not be listed",
+            )
+    dist.findings.extend(problems)
+    dist.profiles[stem] = Profile(
+        name=stem,
+        title=data.get("title") or "",
+        description=data.get("description") or "",
+        modules=tuple(modules),
+        requires=tuple(requires),
+        country=country,
+    )
 
 
 @dataclass(frozen=True)

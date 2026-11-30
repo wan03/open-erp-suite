@@ -4,6 +4,7 @@ psycopg2 is imported lazily so that the commands that need no database (and the
 unit tests) work without it.
 """
 
+import subprocess
 import time
 
 from suitectl.errors import DB_MISSING, DB_UNREACHABLE, ODOO_ERROR, SuiteError
@@ -58,37 +59,38 @@ def database_exists(cfg, name):
         conn.close()
 
 
+def _pg_tool(cfg, argv, what):
+    proc = subprocess.run(
+        argv, env=cfg.pg_environ(), capture_output=True, text=True, check=False
+    )
+    if proc.returncode != 0:
+        raise SuiteError(ODOO_ERROR, f"{what} failed: {proc.stderr.strip()}")
+
+
 def create_database(cfg, name):
     """An empty database owned by PGUSER, as Odoo creates them (R88 step 3)."""
-    from psycopg2 import sql
-
-    conn = _maintenance(cfg)
-    try:
-        with conn.cursor() as cr:
-            cr.execute(
-                sql.SQL(
-                    "CREATE DATABASE {} ENCODING 'unicode' LC_COLLATE 'C' "
-                    "TEMPLATE template0"
-                ).format(sql.Identifier(name))
-            )
-    finally:
-        conn.close()
+    _pg_tool(
+        cfg,
+        [
+            "createdb",
+            "--maintenance-db=postgres",
+            "--encoding=unicode",
+            "--lc-collate=C",
+            "--template=template0",
+            "--",
+            name,
+        ],
+        f"creating database {name}",
+    )
 
 
 def drop_database(cfg, name):
     """Drop a database, closing other sessions first (R88 step 2, --force)."""
-    from psycopg2 import sql
-
-    conn = _maintenance(cfg)
-    try:
-        with conn.cursor() as cr:
-            cr.execute(
-                sql.SQL("DROP DATABASE IF EXISTS {} WITH (FORCE)").format(
-                    sql.Identifier(name)
-                )
-            )
-    finally:
-        conn.close()
+    _pg_tool(
+        cfg,
+        ["dropdb", "--maintenance-db=postgres", "--if-exists", "--force", "--", name],
+        f"dropping database {name}",
+    )
 
 
 class Database:
@@ -110,7 +112,8 @@ class Database:
 
     def installed_modules(self):
         rows = self._all(
-            "SELECT name, latest_version FROM ir_module_module WHERE state = 'installed'"
+            "SELECT name, latest_version FROM ir_module_module "
+            "WHERE state = 'installed'"
         )
         return {name: version for name, version in sorted(rows)}
 

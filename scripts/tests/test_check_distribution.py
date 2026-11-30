@@ -7,7 +7,6 @@ import subprocess
 import sys
 
 import pytest
-
 from conftest import SCRIPTS
 
 SUITE_PROBE_MANIFEST = """{
@@ -275,7 +274,11 @@ def test_url_outside_allow_list(repo):
 
 def test_catalogue_bad_licence(repo):
     """R20: a licence outside the list is an error."""
-    edit(repo / "distribution" / "modules.toml", 'licence = "AGPL-3"', 'licence = "GPL-2"')
+    edit(
+        repo / "distribution" / "modules.toml",
+        'licence = "AGPL-3"',
+        'licence = "GPL-2"',
+    )
     code, out = check(repo)
     assert code == 1
     assert "R20:" in out and "GPL-2" in out
@@ -363,7 +366,9 @@ def _add_oca(repo, name, version, profile="accounting"):
     req_in.write_text("\n".join(rest[:index] + oca + rest[index:]) + "\n")
     lock = repo / "distribution" / "requirements.txt"
     dist = "odoo-addon-" + name.replace("_", "-")
-    lock.write_text(lock.read_text() + f"{dist}=={version} \\\n    --hash=sha256:{HASH}\n")
+    lock.write_text(
+        lock.read_text() + f"{dist}=={version} \\\n    --hash=sha256:{HASH}\n"
+    )
     path = repo / "distribution" / "profiles" / f"{profile}.toml"
     edit(path, '"suite_probe"]', f'"suite_probe", "{name}"]')
 
@@ -392,3 +397,40 @@ def test_empty_modules_only_for_base(repo):
     code, out = check(repo)
     assert code == 1
     assert "empty.toml" in out and "R21:" in out
+
+
+README = """# Guide
+
+<!-- profiles:start (generated from distribution/profiles; R120) -->
+
+- **`base`** (Base): old text.
+
+<!-- profiles:end -->
+
+## Requirements
+"""
+
+
+def test_readme_profile_list(repo):
+    """R120 item 1: the README's profile list is generated from the profile files;
+    a stale list fails, and --write-readme rewrites it."""
+    readme = repo / "distribution" / "README.md"
+    readme.write_text(README)
+    code, out = check(repo)
+    assert code == 1
+    assert "R120: the profile list is out of date" in out
+    subprocess.run(
+        [
+            sys.executable,
+            str(SCRIPTS / "check-distribution"),
+            "--root",
+            str(repo),
+            "--write-readme",
+        ],
+        check=True,
+    )
+    text = readme.read_text()
+    assert "- **`accounting`** (Accounting): Fixture accounting profile." in text
+    assert "- **`base`** (Base): Fixture base profile." in text
+    assert text.endswith("<!-- profiles:end -->\n\n## Requirements\n")
+    assert check(repo)[0] == 0

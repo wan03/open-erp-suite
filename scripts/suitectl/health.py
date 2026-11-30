@@ -37,7 +37,9 @@ def check(local=False, url=None):
     if status == 200 and data.get("status") == "pass" and data.get("db_server_status"):
         out("ok web_health")
     elif data.get("db_server_status") is False:
-        failures.append(f"db_server_status: the server cannot reach PostgreSQL ({status})")
+        failures.append(
+            f"db_server_status: the server cannot reach PostgreSQL ({status})"
+        )
     else:
         failures.append(f"web_health: status {status}, body {data}")
     status, data = get_json(f"{websocket}/websocket/health", TIMEOUT)

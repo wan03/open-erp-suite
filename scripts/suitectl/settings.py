@@ -129,10 +129,10 @@ def available_cpus():
         count = os.cpu_count() or 1
     try:
         quota, period = Path("/sys/fs/cgroup/cpu.max").read_text().split()
-        if quota != "max":
-            count = min(count, max(1, math.ceil(int(quota) / int(period))))
     except (OSError, ValueError):
-        pass
+        quota = period = None  # no cgroup v2 limit visible
+    if quota and quota != "max":
+        count = min(count, max(1, math.ceil(int(quota) / int(period))))
     return max(1, count)
 
 
@@ -261,7 +261,9 @@ def load(environ=None, for_install=False):
     admin_password = reader.raw("SUITE_ADMIN_PASSWORD", required=for_install)
     if for_install and admin_password:
         if len(admin_password) < 12:
-            reader.errors.append("SUITE_ADMIN_PASSWORD must have at least 12 characters")
+            reader.errors.append(
+                "SUITE_ADMIN_PASSWORD must have at least 12 characters"
+            )
         if admin_password == admin_login or admin_password.lower() == "admin":
             reader.errors.append("SUITE_ADMIN_PASSWORD may not be admin or the login")
     cfg = Settings(

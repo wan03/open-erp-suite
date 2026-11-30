@@ -23,6 +23,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 from suitectl import catalogue  # noqa: E402
 from suitectl.rpcclient import Client  # noqa: E402
 
+
 class Failed(Exception):
     pass
 
@@ -43,8 +44,10 @@ def run_checks(client, args, modules):
     yield "1 web health"
 
     status, data = client.json("/websocket/health")
-    expect(status == 200 and (data or {}).get("status") == "pass",
-           f"2 websocket health: {status} {data}")
+    expect(
+        status == 200 and (data or {}).get("status") == "pass",
+        f"2 websocket health: {status} {data}",
+    )
     yield "2 websocket health"
 
     saved = client.cookie
@@ -61,8 +64,9 @@ def run_checks(client, args, modules):
         {"db": args.db, "login": args.login, "password": args.password},
     )
     uid = ((data or {}).get("result") or {}).get("uid")
-    expect(isinstance(uid, int) and uid >= 2 and client.cookie,
-           f"3 login: {status} {data}")
+    expect(
+        isinstance(uid, int) and uid >= 2 and client.cookie, f"3 login: {status} {data}"
+    )
     yield "3 login"
 
     expect(wrong_ok, "4 wrong password was accepted")
@@ -76,8 +80,10 @@ def run_checks(client, args, modules):
 
     status, headers, body = client.request("GET", "/odoo")
     content_type = {k.lower(): v for k, v in headers.items()}.get("content-type", "")
-    expect(status == 200 and "text/html" in content_type and b"<html" in body.lower(),
-           f"6 web client: {status} {content_type}")
+    expect(
+        status == 200 and "text/html" in content_type and b"<html" in body.lower(),
+        f"6 web client: {status} {content_type}",
+    )
     yield "6 web client"
 
     status, data = client.rpc(
@@ -96,7 +102,8 @@ def run_checks(client, args, modules):
     )
     content_type = {k.lower(): v for k, v in headers.items()}.get("content-type", "")
     expect(
-        status == 200 and content_type.startswith("application/pdf")
+        status == 200
+        and content_type.startswith("application/pdf")
         and body.startswith(b"%PDF-"),
         f"7 report: {status} {content_type} {body[:40]!r}",
     )

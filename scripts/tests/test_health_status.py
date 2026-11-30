@@ -14,7 +14,9 @@ def responses(monkeypatch):
 
     def fake_get(url, timeout, **kwargs):
         seen.append((url, timeout))
-        return answers[url.split("?")[0].rsplit("/", 2)[-2] + "/" + url.rsplit("/", 1)[1]]
+        return answers[
+            url.split("?")[0].rsplit("/", 2)[-2] + "/" + url.rsplit("/", 1)[1]
+        ]
 
     monkeypatch.setattr(health, "get_json", fake_get)
     return answers, seen

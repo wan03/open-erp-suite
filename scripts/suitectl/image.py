@@ -66,12 +66,16 @@ def check_catalogue(dist, lookup=odoo_lookup):
                 f"catalogue's {entry.licence}"
             )
         if entry.source == "community":
-            problems.append(f"R20: {name}: catalogue says community, found {extra[name]}")
+            problems.append(
+                f"R20: {name}: catalogue says community, found {extra[name]}"
+            )
     for name, entry in sorted(dist.modules.items()):
         if entry.source != "community" and located.get(name):
             if addons.is_under(located[name], paths.community_dirs()):
-                problems.append(f"R20: {name}: catalogue says {entry.source}, but it is "
-                                "a Community addon")
+                problems.append(
+                    f"R20: {name}: catalogue says {entry.source}, but it is "
+                    "a Community addon"
+                )
     return problems
 
 

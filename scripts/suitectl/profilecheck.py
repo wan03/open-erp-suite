@@ -21,8 +21,10 @@ def imports_test_framework(source):
         return False
     for node in ast.walk(tree):
         if isinstance(node, ast.Import):
-            if any(a.name == "odoo.tests" or a.name.startswith("odoo.tests.")
-                   for a in node.names):
+            if any(
+                a.name == "odoo.tests" or a.name.startswith("odoo.tests.")
+                for a in node.names
+            ):
                 return True
         elif isinstance(node, ast.ImportFrom) and node.level == 0 and node.module:
             if node.module == "odoo.tests" or node.module.startswith("odoo.tests."):
@@ -76,8 +78,13 @@ def main(argv=None):
     parser.add_argument("--addons-path", help="comma-separated; default: the image's")
     parser.add_argument("--community-path", help="comma-separated Community dirs")
     parser.add_argument("--profile", action="append", dest="profiles")
-    parser.add_argument("--module", action="append", default=[], dest="modules",
-                        help="also check this addon and its dependencies")
+    parser.add_argument(
+        "--module",
+        action="append",
+        default=[],
+        dest="modules",
+        help="also check this addon and its dependencies",
+    )
     args = parser.parse_args(argv)
 
     def split(value):

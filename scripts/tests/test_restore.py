@@ -8,7 +8,6 @@ import tarfile
 import zipfile
 
 import pytest
-
 from conftest import make_addons
 
 

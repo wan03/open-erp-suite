@@ -71,7 +71,8 @@ def check_guards(major, modules):
     """R89 and R90."""
     if major != paths.ODOO_MAJOR:
         raise SuiteError(
-            BACKUP_VERSION, f"backup is from {major}; this image runs {paths.ODOO_MAJOR}"
+            BACKUP_VERSION,
+            f"backup is from {major}; this image runs {paths.ODOO_MAJOR}",
         )
     available = addons.image_modules()
     if available is None:

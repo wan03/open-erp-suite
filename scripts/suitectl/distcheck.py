@@ -73,10 +73,12 @@ class Checker:
         self.findings = []
 
     def add(self, path, line, rule, message):
-        rel = str(Path(path).relative_to(self.root)) if Path(path).is_absolute() else path
+        rel = (
+            str(Path(path).relative_to(self.root)) if Path(path).is_absolute() else path
+        )
         self.findings.append(Finding(rel, line, rule, message))
 
-    def read(self, name):
+    def read_file(self, name):
         path = self.dist_dir / name
         try:
             return path.read_text(encoding="utf-8")
@@ -86,7 +88,7 @@ class Checker:
 
     # R1 ---------------------------------------------------------------------
     def odoo_commit(self):
-        text = self.read("Dockerfile")
+        text = self.read_file("Dockerfile")
         if text is None:
             return None
         found = [
@@ -96,7 +98,9 @@ class Checker:
         ]
         path = self.dist_dir / "Dockerfile"
         if len(found) != 1:
-            self.add(path, None, "R1", "ODOO_COMMIT must be set in exactly one ARG line")
+            self.add(
+                path, None, "R1", "ODOO_COMMIT must be set in exactly one ARG line"
+            )
             return None
         number, value = found[0]
         if not HEX40.match(value):
@@ -107,19 +111,23 @@ class Checker:
     # R13 --------------------------------------------------------------------
     def images(self):
         path = self.dist_dir / "Dockerfile"
-        text = self.read("Dockerfile") or ""
+        text = self.read_file("Dockerfile") or ""
         stages = set()
         for number, line in enumerate(text.splitlines(), 1):
-            match = re.match(r"^\s*FROM\s+(?:--\S+\s+)*(\S+)(?:\s+AS\s+(\S+))?", line, re.I)
+            match = re.match(
+                r"^\s*FROM\s+(?:--\S+\s+)*(\S+)(?:\s+AS\s+(\S+))?", line, re.I
+            )
             if not match:
                 continue
             image, stage = match.group(1), match.group(2)
             if image not in stages and not DIGEST_IMAGE.match(image):
-                self.add(path, number, "R13", f"{image} is not <name>:<tag>@sha256:<digest>")
+                self.add(
+                    path, number, "R13", f"{image} is not <name>:<tag>@sha256:<digest>"
+                )
             if stage:
                 stages.add(stage)
         path = self.dist_dir / "compose.yaml"
-        text = self.read("compose.yaml") or ""
+        text = self.read_file("compose.yaml") or ""
         for number, line in enumerate(text.splitlines(), 1):
             match = re.match(r"^\s*image:\s*(\S+)\s*$", line)
             if not match:
@@ -128,19 +136,26 @@ class Checker:
             if image.startswith("${SUITE_IMAGE"):
                 continue
             if not DIGEST_IMAGE.match(image):
-                self.add(path, number, "R13", f"{image} is not <name>:<tag>@sha256:<digest>")
+                self.add(
+                    path, number, "R13", f"{image} is not <name>:<tag>@sha256:<digest>"
+                )
 
     # R6 (Odoo's pins) -------------------------------------------------------
     def odoo_pins(self, commit):
-        text = self.read(lockinput.ODOO_REQUIREMENTS)
+        text = self.read_file(lockinput.ODOO_REQUIREMENTS)
         path = self.dist_dir / lockinput.ODOO_REQUIREMENTS
         if text is None:
             return {}
         lines = text.splitlines()
         header = ODOO_REQ_HEADER.match(lines[0]) if lines else None
         if not header:
-            self.add(path, 1, "R6", "first line must be '# odoo/odoo requirements.txt "
-                     "at <commit>' (written by scripts/lock)")
+            self.add(
+                path,
+                1,
+                "R6",
+                "first line must be '# odoo/odoo requirements.txt "
+                "at <commit>' (written by scripts/lock)",
+            )
         elif commit and header.group("commit") != commit:
             self.add(
                 path,
@@ -170,11 +185,15 @@ class Checker:
     # R5, R6 -----------------------------------------------------------------
     def lock(self, odoo_pins, forbidden):
         path = self.dist_dir / "requirements.txt"
-        text = self.read("requirements.txt")
+        text = self.read_file("requirements.txt")
         if text is None:
             return {}
         lines = text.splitlines()
-        if len(lines) < 2 or lines[0] != LOCK_HEADER or "uv pip compile" not in lines[1]:
+        if (
+            len(lines) < 2
+            or lines[0] != LOCK_HEADER
+            or "uv pip compile" not in lines[1]
+        ):
             self.add(path, 1, "R5", "the uv header naming the command is missing")
         entries = {}
         logical, start = "", None
@@ -187,7 +206,9 @@ class Checker:
             logical += " " + stripped.rstrip("\\").strip()
             if stripped.endswith("\\"):
                 continue
-            self._lock_entry(path, start, logical.split(), entries, odoo_pins, forbidden)
+            self._lock_entry(
+                path, start, logical.split(), entries, odoo_pins, forbidden
+            )
             start = None
         return entries
 
@@ -212,13 +233,18 @@ class Checker:
             self.add(path, number, "R6", f"{name}=={version} is not a 19.0 version")
         pinned = odoo_pins.get(key)
         if pinned and pinned != version:
-            self.add(path, number, "R6", f"{name}=={version} differs from Odoo's pin {pinned}")
+            self.add(
+                path,
+                number,
+                "R6",
+                f"{name}=={version} differs from Odoo's pin {pinned}",
+            )
         entries[key] = (number, version)
 
     # R8, R9 -----------------------------------------------------------------
     def unreleased(self):
         path = self.dist_dir / lockinput.UNRELEASED
-        text = self.read(lockinput.UNRELEASED)
+        text = self.read_file(lockinput.UNRELEASED)
         pins = {}
         if text is None:
             return pins
@@ -263,7 +289,7 @@ class Checker:
 
     # R4 ---------------------------------------------------------------------
     def requirements_in(self, dist):
-        text = self.read("requirements.in")
+        text = self.read_file("requirements.in")
         if text is None:
             return
         expected = lockinput.render_requirements_in(dist.modules)
@@ -285,54 +311,92 @@ class Checker:
                 continue
             name = by_key.get(key)
             if name is None:
-                self.add(self.dist_dir / "requirements.txt", number, "R20",
-                         f"{key} has no catalogue entry")
+                self.add(
+                    self.dist_dir / "requirements.txt",
+                    number,
+                    "R20",
+                    f"{key} has no catalogue entry",
+                )
             elif dist.modules[name].source != "oca":
-                self.add(cat_path, None, "R3",
-                         f"{name} is in the lock, so its source must be oca")
+                self.add(
+                    cat_path,
+                    None,
+                    "R3",
+                    f"{name} is in the lock, so its source must be oca",
+                )
         unreleased_names = {
-            normalize(entry[1])[len("odoo-addon-"):].replace("-", "_")
+            normalize(entry[1])[len("odoo-addon-") :].replace("-", "_")
             for entry in unreleased.values()
         }
         for name, module in sorted(dist.modules.items()):
             key = normalize("odoo-addon-" + name)
             if module.source == "oca" and key not in lock:
                 if module.dependency_only:
-                    self.add(cat_path, None, "R20",
-                             f"{name}: dependency_only, but no longer in the lock")
+                    self.add(
+                        cat_path,
+                        None,
+                        "R20",
+                        f"{name}: dependency_only, but no longer in the lock",
+                    )
                 else:
-                    self.add(cat_path, None, "R3",
-                             f"{name}: not released for 19.0 (not in the lock)")
+                    self.add(
+                        cat_path,
+                        None,
+                        "R3",
+                        f"{name}: not released for 19.0 (not in the lock)",
+                    )
             if module.source == "oca-unreleased" and name not in unreleased_names:
-                self.add(cat_path, None, "R8",
-                         f"{name}: oca-unreleased without a line in "
-                         "requirements-unreleased.txt")
+                self.add(
+                    cat_path,
+                    None,
+                    "R8",
+                    f"{name}: oca-unreleased without a line in "
+                    "requirements-unreleased.txt",
+                )
             for package in module.python:
                 if normalize(package) not in lock:
-                    self.add(cat_path, None, "R5",
-                             f"{name} needs {package}, which is not in the lock")
+                    self.add(
+                        cat_path,
+                        None,
+                        "R5",
+                        f"{name} needs {package}, which is not in the lock",
+                    )
             if module.source == "suite":
                 self._suite_module(name, module, cat_path)
         for name in sorted(unreleased_names - set(dist.modules)):
-            self.add(self.dist_dir / lockinput.UNRELEASED, None, "R20",
-                     f"{name} has no catalogue entry")
+            self.add(
+                self.dist_dir / lockinput.UNRELEASED,
+                None,
+                "R20",
+                f"{name} has no catalogue entry",
+            )
         for manifest in sorted(self.root.glob("*/__manifest__.py")):
             name = manifest.parent.name
             if name not in dist.modules:
-                self.add(cat_path, None, "R20",
-                         f"{name}: suite module without a catalogue entry")
+                self.add(
+                    cat_path,
+                    None,
+                    "R20",
+                    f"{name}: suite module without a catalogue entry",
+                )
         self.profiles(dist)
 
     def _suite_module(self, name, module, cat_path):
         directory = self.root / name
         if not (directory / "__manifest__.py").is_file():
-            self.add(cat_path, None, "R11", f"{name}: suite module not found at {name}/")
+            self.add(
+                cat_path, None, "R11", f"{name}: suite module not found at {name}/"
+            )
             return
         licence = addons.read_manifest(directory).get("license")
         if licence != module.licence:
-            self.add(cat_path, None, "R20",
-                     f"{name}: catalogue licence {module.licence} differs from the "
-                     f"manifest's {licence}")
+            self.add(
+                cat_path,
+                None,
+                "R20",
+                f"{name}: catalogue licence {module.licence} differs from the "
+                f"manifest's {licence}",
+            )
 
     def profiles(self, dist):
         resolved = {}
@@ -341,8 +405,12 @@ class Checker:
                 resolved[name] = catalogue.resolve(dist, [name])
             except SuiteError as exc:
                 for message in exc.message.splitlines():
-                    self.add(self.dist_dir / "profiles" / f"{name}.toml", None, "R22",
-                             message)
+                    self.add(
+                        self.dist_dir / "profiles" / f"{name}.toml",
+                        None,
+                        "R22",
+                        message,
+                    )
         if len(resolved) == len(dist.profiles) and dist.profiles:
             try:  # R24: every profile together
                 catalogue.resolve(dist, sorted(dist.profiles))
@@ -396,12 +464,18 @@ class Checker:
         lock = self.lock(self.odoo_pins(commit), forbidden)
         version = lock.get("click-odoo-contrib", (None, None))[1]
         if version != lockinput.CLICK_ODOO_CONTRIB:
-            self.add(self.dist_dir / "requirements.txt", None, "R80",
-                     f"click-odoo-contrib must be {lockinput.CLICK_ODOO_CONTRIB} in the "
-                     f"lock, not {version}")
+            self.add(
+                self.dist_dir / "requirements.txt",
+                None,
+                "R80",
+                f"click-odoo-contrib must be {lockinput.CLICK_ODOO_CONTRIB} in the "
+                f"lock, not {version}",
+            )
         self.requirements_in(dist)
         self.catalogue(dist, lock, unreleased)
         self.urls()
+        if (self.dist_dir / "README.md").exists():
+            self.findings.extend(check_readme(self.root))
         return self.findings
 
 
@@ -423,14 +497,17 @@ def evaluate_marker(marker):
             variable, op, value = match.groups()
             left = PYTHON_TARGET[variable]
             right = _version_tuple(value) if variable == "python_version" else value
-            ok = ok and {
-                "==": left == right,
-                "!=": left != right,
-                "<": left < right,
-                "<=": left <= right,
-                ">": left > right,
-                ">=": left >= right,
-            }[op]
+            ok = (
+                ok
+                and {
+                    "==": left == right,
+                    "!=": left != right,
+                    "<": left < right,
+                    "<=": left <= right,
+                    ">": left > right,
+                    ">=": left >= right,
+                }[op]
+            )
         results.append(ok)
     return any(results)
 
@@ -447,14 +524,18 @@ def url_allowed(url):
         return True  # a placeholder, not an address
     if host in LOCAL_HOSTS or host.endswith(RESERVED_SUFFIXES):
         return True
-    if host in RESERVED_DOMAINS or host.endswith(tuple("." + d for d in RESERVED_DOMAINS)):
+    if host in RESERVED_DOMAINS or host.endswith(
+        tuple("." + d for d in RESERVED_DOMAINS)
+    ):
         return True
     target = host + rest
     for allowed in ALLOWED_URLS:
         if allowed.endswith("/"):
             if target.startswith(allowed):
                 return True
-        elif target == allowed or re.match(re.escape(allowed) + r"(?:[/?#]|\.git)", target):
+        elif target == allowed or re.match(
+            re.escape(allowed) + r"(?:[/?#]|\.git)", target
+        ):
             return True
     return False
 
@@ -491,8 +572,11 @@ def check_released_pins(root, fetch_json=fetch_json):
         except NotFound:
             continue
         released = sorted(
-            (v for v, files in data.get("releases", {}).items()
-             if v.startswith("19.0.") and files),
+            (
+                v
+                for v, files in data.get("releases", {}).items()
+                if v.startswith("19.0.") and files
+            ),
             key=_version_tuple,
         )
         if released:
@@ -505,3 +589,45 @@ def check_released_pins(root, fetch_json=fetch_json):
                 )
             )
     return findings
+
+
+README_START = "<!-- profiles:start (generated from distribution/profiles; R120) -->"
+README_END = "<!-- profiles:end -->"
+
+
+def readme_profiles(dist):
+    """R120 item 1: the profile list of the README, from each profile's title and
+    description."""
+    lines = []
+    for name in sorted(dist.profiles):
+        profile = dist.profiles[name]
+        lines.append(f"- **`{name}`** ({profile.title}): {profile.description}")
+    return "\n".join(lines)
+
+
+def check_readme(root, write=False):
+    """The README's profile list must match the profile files."""
+    path = Path(root) / "distribution" / "README.md"
+    dist = catalogue.load(Path(root) / "distribution")
+    text = path.read_text(encoding="utf-8")
+    if README_START not in text or README_END not in text:
+        return [
+            Finding("distribution/README.md", None, "R120", "no profile list markers")
+        ]
+    head, rest = text.split(README_START, 1)
+    _old, tail = rest.split(README_END, 1)
+    new = f"{head}{README_START}\n\n{readme_profiles(dist)}\n\n{README_END}{tail}"
+    if new == text:
+        return []
+    if write:
+        path.write_text(new, encoding="utf-8")
+        return []
+    return [
+        Finding(
+            "distribution/README.md",
+            None,
+            "R120",
+            "the profile list is out of date; run scripts/check-distribution "
+            "--write-readme",
+        )
+    ]

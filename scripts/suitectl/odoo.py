@@ -125,7 +125,14 @@ def set_params(cfg_path, db_name, params):
 
 
 def update_cmd(cfg_path, db_name, *args):
-    return [paths.venv_bin("click-odoo-update"), "-c", str(cfg_path), "-d", db_name, *args]
+    return [
+        paths.venv_bin("click-odoo-update"),
+        "-c",
+        str(cfg_path),
+        "-d",
+        db_name,
+        *args,
+    ]
 
 
 def pending_updates(cfg_path, db_name):

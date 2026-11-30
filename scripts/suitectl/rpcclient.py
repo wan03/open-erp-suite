@@ -61,7 +61,9 @@ class Client:
             return status, None
 
     def rpc(self, path, params):
-        body = json.dumps({"jsonrpc": "2.0", "method": "call", "params": params, "id": 1})
+        body = json.dumps(
+            {"jsonrpc": "2.0", "method": "call", "params": params, "id": 1}
+        )
         status, _headers, data = self.request(
             "POST", path, body=body, headers={"Content-Type": "application/json"}
         )

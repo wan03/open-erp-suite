@@ -74,8 +74,13 @@ def main():
         client,
         "ir.attachment",
         "search_read",
-        [[["res_model", "=", "res.partner"], ["res_id", "=", partners[0]],
-          ["name", "=", "probe.txt"]]],
+        [
+            [
+                ["res_model", "=", "res.partner"],
+                ["res_id", "=", partners[0]],
+                ["name", "=", "probe.txt"],
+            ]
+        ],
         {"fields": ["raw"]},
     )
     raw = found[0]["raw"] if found else None

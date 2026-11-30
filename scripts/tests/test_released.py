@@ -1,4 +1,4 @@
-"""Weekly check that unreleased pins are released at last (specs/distribution.md R10)."""
+"""Weekly check: unreleased pins released at last (specs/distribution.md R10)."""
 
 import pytest
 

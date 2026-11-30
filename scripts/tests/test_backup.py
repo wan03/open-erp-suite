@@ -1,4 +1,4 @@
-"""Backups: layout, atomicity, retention and schedule (specs/distribution.md R84-R87)."""
+"""Backups: layout, atomicity, retention, schedule (specs/distribution.md R84-R87)."""
 
 import hashlib
 import json

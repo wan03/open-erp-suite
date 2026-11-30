@@ -67,6 +67,6 @@ def make_addons(root, names):
     for name in names:
         (root / name).mkdir(exist_ok=True)
         (root / name / "__manifest__.py").write_text(
-            "{'name': %r, 'license': 'LGPL-3', 'depends': []}\n" % name
+            f"{{'name': {name!r}, 'license': 'LGPL-3', 'depends': []}}\n"
         )
     return root

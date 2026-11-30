@@ -106,7 +106,9 @@ def apply_retention(db_dir, keep, keep_pre_upgrade=KEEP_PRE_UPGRADE):
     backups = complete_backups(Path(db_dir))
     pre = [p for p in backups if p.name.endswith("-" + PRE_UPGRADE)]
     rest = [p for p in backups if p not in pre]
-    doomed = rest[: max(0, len(rest) - keep)] + pre[: max(0, len(pre) - keep_pre_upgrade)]
+    doomed = (
+        rest[: max(0, len(rest) - keep)] + pre[: max(0, len(pre) - keep_pre_upgrade)]
+    )
     for path in doomed:
         log(f"retention: removing {path}")
         shutil.rmtree(path)
