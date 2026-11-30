@@ -112,7 +112,8 @@ kept because the implementation must match them.
   (sources §3). The cédula is issued by the Junta Central Electoral, not DGII; no
   allowed source of the issuer describes the rule. In DGII's TXT list, 293,405 of
   293,439 cédulas pass and 34 do not (measured; all 34 begin with `402` and none is on
-  stdnum's list of exceptions).
+  stdnum's list of exceptions). In the CSV list of 28 Nov 2026, 36 of 293,790 cédulas
+  fail (re-measured 2026-11-30).
 - **R11.** _Listed numbers count as valid:_ a number that is listed in the registry
   passes the check, whatever its check digit (our design, following R9–R10: DGII's own
   list holds numbers that fail the rules). Numbers on stdnum's lists of exceptions also
