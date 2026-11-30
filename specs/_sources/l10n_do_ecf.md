@@ -197,6 +197,55 @@ and company, ignoring stored non-anchor roots, the handling of an ARECF without 
 readable signing time, and the reading of "per-buyer pin" in Q24. No Odoo documentation
 was consulted for this revision.
 
+## 5b. Global discounts and surcharges (issue #47), 2026-11-30
+
+Spec session `0457effc-f6bc-4ec2-9d9c-4927cd466f09`, 2026-11-30. This revision adds
+section D1 (R104–R114), R77a, acceptance tests 31–40 and Q26–Q31, and changes R21, R29,
+R31, the Data section, Appendix A.8 (new A.8.4), Out of scope, Q6 and Q21. Everything
+read on 2026-11-30 (UTC).
+
+| Source                                                                                                                                                                 | sha256                                                             | What was taken                                                                                                                                                                                                                                                                                         |
+| ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| DGII XSDs in `specs/l10n_do_ecf/xsd/` (§1 above; types 31, 32, 33, 34, 41, 43, 44, 45, 46, 47 and RFCE)                                                                | as in §1                                                           | Structure of `DescuentosORecargos`: 0..1, 1..20 entries, element order, types `TipoAjusteType`, `TipoDescuentoRecargoType`, `Decimal5D1or2ValidationTypeMayorCero` (> 0, max 999.99), `IndicadorFacturacionDRType` (1–4); `IndicadorNorma1007` only in 31–34 and 45; no section in 43, 47 or the RFCE. |
+| This spec, Appendix A.3.4 and A.5 (compiled by session `88ed2b2c…` from DGII's _Formato e-CF v1.0_, FMT p.20, p.27, p.49–50, and _Informe Técnico_ p.30; hashes in §1) | —                                                                  | Totals formula per indicator with global adjustments; tax-included case under `IndicadorMontoGravado` 1; "percentage when lines carry different tax codes"; one entry per indicator; amount always filled; 10-07 formulas (Q26). Not re-read: DGII refused the download (below).                       |
+| `specs/l10n_do_ecf_receiver.md` R38, R39, R43, R45 and test 17 (this repository)                                                                                       | —                                                                  | The receiver's reading of line surcharges, tax-included adjustments, spreading of entries and the totals check (R109, R112, R114, test 40).                                                                                                                                                            |
+| Odoo Community 19.0 `addons/sale/wizard/sale_order_discount.py` (local checkout, §3)                                                                                   | `ebf7fc42af396110ce619158faf56106d83d09fafd12fca6a44658aafdf68c55` | The three modes of the sales-order discount wizard; global and fixed-amount modes add one negative line per tax combination, tagged `global_discount,<id>` in `extra_tax_data` (R104).                                                                                                                 |
+| Odoo Community 19.0 `addons/account/models/account_tax.py`                                                                                                             | `3279ad2921662017a7c3980db8d9901a5eec39c6a1b7fc4df09ad4abc05f6fbf` | `_prepare_global_discount_lines`, `_reduce_base_lines_to_target_amount` (proportional split per tax group), `_dispatch_global_discount_lines`, `_can_be_discounted` (A.8.4, R110).                                                                                                                     |
+| Odoo Community 19.0 `addons/account/models/account_move.py`                                                                                                            | `6f5911d9c1d9683fafd69bcd169a5206b6d47810ac991095b056e508b303518b` | `_prepare_product_base_line_for_taxes_computation`: a line is a global discount when its `computation_key` starts `global_discount`, a down payment when it starts `down_payment` (R104).                                                                                                              |
+| Odoo Community 19.0 `addons/account/models/account_move_line.py`                                                                                                       | `08cfb23b33bcffbcce21f186238e89d9fd512725d8994c0ac324e7566960588b` | `extra_tax_data` is a plain `Json` field on invoice lines (copied with the line).                                                                                                                                                                                                                      |
+| Odoo Community 19.0 `addons/sale/models/sale_order_line.py`                                                                                                            | `f4508ed86bfdaf80f1d6aa125c135c356409bff9759bfe49226f93c2f9ff398d` | `_prepare_invoice_line` copies `extra_tax_data` and `is_downpayment` to the invoice line; `_is_global_discount` (R104, Q30).                                                                                                                                                                           |
+| Odoo Community 19.0 `addons/l10n_do/data/template/account.tax-do.csv`                                                                                                  | `b6f69d84fa282bb36aec1175962b2092d309c355dbf03c739e00ea5613fad66e` | No 16 % or 0 % sale tax ships (tests create one); `tax_18_of_10` exists (Q27).                                                                                                                                                                                                                         |
+| Odoo public documentation (allowed source §1.1), <https://www.odoo.com/documentation/19.0/applications/sales/sales/products_prices/prices/discounts.html>              | `2a80837b50740eba83729dd78a716862000da54b35fd36a4685cb45f35bb0e6d` | Behaviour only: the Discount button's three modes, and that a negative line discount raises the price (R114). No sentences copied.                                                                                                                                                                     |
+| Web search (search engine) for "Norma General 10-07" and "Norma General 07-07" on DGII's site                                                                          | —                                                                  | Only the topics of the two norms, as summarised by the search engine (10-07: distributors' commissions shown as a discount, not for final consumers; 07-07: construction sector). Used only to word Q26 and Q27; no requirement relies on it.                                                          |
+
+**Blocked, not used.** These DGII URLs answered HTTP 403 with an HTML "Acceso Denegado"
+page (6,153 bytes, sha256
+`b57aa85275888de291f50727e0643fc09b34b019a7fb8a11c1389b6ce1dce4ee`, identical for all
+three). As `standards/clean-room.md` and the session rules require, no other route was
+tried (no other client, user agent or mirror):
+
+- `…/Formatos%20XML/Formato%20Comprobante%20Fiscal%20Electr%C3%B3nico%20%28e-CF%29%20V1.0.pdf`
+  (the format, already recorded in §1 with its hash from 2026-11-23);
+- <https://dgii.gov.do/legislacion/normasGenerales/Documents/NG%20sobre%20Impuesto%20sobre%20Transferencias%20de%20Bienes%20Industrializados%20y%20Servicios%20(ITBIS)/norma10-07.pdf>;
+- <https://dgii.gov.do/legislacion/normasGenerales/Documents/NG%20sobre%20(ITBIS),%20NG%20sobre%20(ISR),%20NG%20sobre%20Comprobantes%20Fiscales/norma07-07.pdf>.
+
+**Checked by the spec writer.** The e-CF of acceptance tests 31–36 (types 31, 32, 33,
+34, 44, 45, with discounts, surcharges, mixed rates and exempt lines) and the line
+surcharge of test 37 were written by hand with the expected values and validated with
+`lxml` against `specs/l10n_do_ecf/xsd` (patched copy for type 31, DGII's files
+otherwise), using a placeholder `Signature`. All were valid. The script was scratch work
+and is not committed.
+
+**Our design in this revision** (no source): Community's marker plus a product-level
+adjustment kind as the only ways to mark adjustments; ignoring 0.00 lines; refusing
+adjustments with withholding taxes, on indicators without items, or that would make a
+total negative; grouping and order of entries; `$` for single-indicator documents and
+the base and rounding of percentages; `MontoDescuentooRecargoOtraMoneda` on foreign
+moves; the PDF block and its wording; line surcharges from negative line discounts.
+
+No Odoo Enterprise source, instance or documentation of Enterprise-only features was
+used. No forbidden material was encountered.
+
 ## 6. Forbidden material
 
 None encountered. No Odoo Enterprise source was searched for or opened; no Odoo
