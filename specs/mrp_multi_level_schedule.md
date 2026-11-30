@@ -207,7 +207,6 @@ Read in `OCA/manufacture` 19.0 at `d59454fa89c2b8e78422092123e21490eff248a3` and
   design). A cell is **editable** when it is not mixed and the user may edit forecasts
   (R25).
 - **R11.** **Typing a forecast.** Saving value `v` in an editable cell:
-
   1. `v` must be a number ≥ 0, else a user error and nothing changes; `v` is rounded;
   2. no estimate and `v > 0`: create an estimate with the product, the area location,
      the area's company, `manual_date_from` = period start, `manual_date_to` = period
@@ -244,7 +243,6 @@ Read in `OCA/manufacture` 19.0 at `d59454fa89c2b8e78422092123e21490eff248a3` and
   shows how a line acts on stock). Each `mrp.move` and planned order counts in the
   period that contains its date (`mrp_date`, `due_date`); a date before period 1 counts
   in period 1; a date after the last period is not shown.
-
   1. **Opening stock** `O(p)`: for period 1, the row's stored opening quantity (R16);
      for later periods, `X(p−1)`.
   2. **− Forecast**: the entered forecast `F(p)` (R9), editable per R10–R11. When the
@@ -265,7 +263,6 @@ Read in `OCA/manufacture` 19.0 at `d59454fa89c2b8e78422092123e21490eff248a3` and
   a **Total** column over the horizon (our design).
 
 - **R15.** **Highlights.**
-
   1. A closing stock cell is flagged **below safety** when `X(p)` is less than the row's
      safety stock (`mrp_minimum_stock`).
   2. A planned orders cell is **to release** when at least one of its planned orders has
@@ -288,7 +285,6 @@ Read in `OCA/manufacture` 19.0 at `d59454fa89c2b8e78422092123e21490eff248a3` and
 ### E. Staleness and recompute
 
 - **R17.** Each area has a flag "needs a run" (true for a new area). It is set when:
-
   1. a forecast is saved through R11 or R12;
   2. an estimate is created, deleted, or has its quantity, unit, dates, location,
      product or active flag changed, and its location (old or new) is the area location
@@ -354,7 +350,6 @@ Read in `OCA/manufacture` 19.0 at `d59454fa89c2b8e78422092123e21490eff248a3` and
 - **R27.** **Data method.** All grid data comes from one server method on `mrp.area`,
   `schedule_get_data(search=None, filters=None)`, so that tests can check it without a
   browser. It returns a dict with:
-
   - `area`: id, name, period kind and count, needs-run flag, last run time, strategy,
     whether the user may edit, recompute;
   - `periods`: list of `{index, start, end, label}`;
@@ -367,7 +362,6 @@ Read in `OCA/manufacture` 19.0 at `d59454fa89c2b8e78422092123e21490eff248a3` and
     (`to_release`, `planned`, `none`).
 
   The other server entry points, also used by tests:
-
   - `product.mrp.area.schedule_set_forecast(period_start, quantity)` (R11), where
     `period_start` must be the start of a horizon period of the area, otherwise a user
     error;
