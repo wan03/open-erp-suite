@@ -21,8 +21,13 @@ from ..const import (
     DGII_COUNTRY_CODES,
     FORMAT_FIELDS,
     FORMAT_RE,
+    GOVERNMENT_ECF_FROM,
+    GOVERNMENT_ECF_ISR_TYPE,
+    GOVERNMENT_ECF_PREFIX,
+    ISR_CATTLE_EXPENSE_TYPE,
+    ISR_CATTLE_NCF,
+    ISR_CATTLE_TYPE,
     ISR_MAX_RATES,
-    ISR_RATES_UNKNOWN,
     JOURNAL_METHOD_606,
     NON_REGISTERED_TYPES,
     NOTE_TYPES_B,
@@ -77,6 +82,58 @@ def fmt_date(value):
 
 def fmt_money(value):
     return f"{round2(value):,.2f}"
+
+
+def text_amount(text):
+    """The value of an amount field as written in the file (0.0 when empty)."""
+    try:
+        return float(text or 0.0)
+    except ValueError:
+        return 0.0
+
+
+def isr_limit_amount(base_text, percent):
+    """R97: the ISR limit the way DGII's tool computes it, in IEEE 754 doubles:
+    the base field's text read as a float, times the rate as a float fraction,
+    rounded half-even at cents as round(p * 100.0) / 100.0. Neither decimal
+    rounding of the exact product nor round(p, 2) gives DGII's results."""
+    product = text_amount(base_text) * (percent / 100.0)
+    return round(product * 100.0) / 100.0
+
+
+def isr_rate(isr_type, period):
+    """R96: (base field, percent) of an ISR type in a report period, or None.
+    Q17: periods after the last measured one keep the latest rate."""
+    entry = ISR_MAX_RATES.get(isr_type)
+    if not entry:
+        return None
+    base_field, rates = entry
+    percent = rates[0][1]
+    for start, value in rates:
+        if period >= start:
+            percent = value
+    return base_field, percent
+
+
+def isr_limit(isr_type, period, texts):
+    """R96, R97: the ISR limit of a 606 row, given the texts of its fields.
+    Returns None for an unknown type, else a dict with the base field, its text,
+    the percent and the limit."""
+    found = isr_rate(isr_type, period)
+    if not found:
+        return None
+    base_field, percent = found
+    base_text = texts.get(base_field) or ""
+    return {
+        "base_field": base_field,
+        "base_text": base_text,
+        "percent": percent,
+        "limit": isr_limit_amount(base_text, percent),
+    }
+
+
+def cents(value):
+    return int(round(value * 100.0))
 
 
 def clean_text(value):
@@ -534,77 +591,158 @@ class ReportBuilder:
                 )
 
     def check_isr_606(self, row):
-        """ISR checks from DGII's pre-validator (issue #19), on the row as written."""
+        """R96-R100: ISR checks from DGII's pre-validator, on the row as written."""
+        texts = row["texts"]
+        isr = text_amount(texts.get("f606_18"))
+        isr_code = texts.get("f606_17") or ""
+        if not isr_code and float_is_zero(isr, precision_digits=2):
+            self.check_isr_required_606(row)
+            return
+        if not isr_code or float_is_zero(isr, precision_digits=2):
+            # ISR without a single type (R31's error), or R101's type 07 with no
+            # amount.
+            return
+        if isr_code == ISR_CATTLE_TYPE:
+            self.check_isr_cattle_606(row)
+        found = isr_limit(isr_code, self.report.period, texts)
+        if not found:
+            return
+        base_field = found["base_field"]
+        number, base_name = self.field_number_and_name(base_field)
+        base = text_amount(found["base_text"])
+        if base_field != "f606_10" and float_is_zero(base, precision_digits=2):
+            # R98
+            if base_field == "f606_09":
+                message = self._(
+                    "ISR of type %(code)s may only be withheld on goods, and field "
+                    "%(number)s %(field)s is zero",
+                    code=isr_code,
+                    number=number,
+                    field=base_name,
+                )
+            else:
+                message = self._(
+                    "ISR of type %(code)s may only be withheld on services, and "
+                    "field %(number)s %(field)s is zero",
+                    code=isr_code,
+                    number=number,
+                    field=base_name,
+                )
+            self.finding(row["findings"], "error", message, "f606_18", row["move"])
+            return
+        limit = found["limit"]
+        # R97: compared in cents; equal to the limit passes.
+        if cents(isr) > cents(limit):
+            self.finding(
+                row["findings"],
+                "error",
+                self._(
+                    "ISR withheld %(isr)s is above the limit %(limit)s for ISR type "
+                    "%(code)s in period %(period)s: %(rate)s of field %(number)s "
+                    "%(field)s (%(base)s)",
+                    isr=fmt_money(isr),
+                    limit=fmt_money(limit),
+                    code=isr_code,
+                    period=self.report.period,
+                    rate=f"{found['percent']:g} %",
+                    number=number,
+                    field=base_name,
+                    base=fmt_money(base),
+                ),
+                "f606_18",
+                row["move"],
+            )
+
+    def field_number_and_name(self, name):
+        """Field number and DGII name of a field of this format (Appendix A)."""
+        for number, (field, dgii_name, _label) in enumerate(
+            FORMAT_FIELDS[self.format], start=1
+        ):
+            if field == name:
+                return number, dgii_name
+        return 0, name
+
+    def check_isr_required_606(self, row):
+        """R100: services paid to an individual need an ISR withholding type."""
+        texts = row["texts"]
+        if (
+            texts.get("f606_02") != "2"
+            # Q18: rows without a payment date are not checked.
+            or not texts.get("f606_07")
+            or text_amount(texts.get("f606_08")) <= 0
+        ):
+            return
+        if row["doc"].ncf_type in OWN_ID_TYPES_606:
+            # Q19: the company's own cédula; the company does not withhold from
+            # itself.
+            self.finding(
+                row["findings"],
+                "warning",
+                self._(
+                    "this row carries the company's own cédula, so no ISR is "
+                    "required; DGII may still ask for ISR on services paid to an "
+                    "individual"
+                ),
+                "f606_17",
+                row["move"],
+            )
+            return
+        self.finding(
+            row["findings"],
+            "error",
+            self._(
+                "DGII requires ISR on services paid to an individual: this row has "
+                "services (field 8) and a payment date (field 7) but no ISR "
+                "withholding type (field 17)"
+            ),
+            "f606_17",
+            row["move"],
+        )
+
+    def check_isr_cattle_606(self, row):
+        """R99: the conditions of ISR type 09, each a blocking error."""
         texts = row["texts"]
         findings = row["findings"]
-
-        def amount(name):
-            try:
-                return float(texts.get(name) or 0.0)
-            except ValueError:
-                return 0.0
-
-        isr = amount("f606_18")
-        isr_code = texts.get("f606_17") or ""
-        # Issue #19, item 1 (from DGII's pre-validator): ITBIS withheld on services
-        # from an individual (identification type 2) requires an ISR withholding
-        # type and amount.
-        if (
-            texts.get("f606_02") == "2"
-            and amount("f606_12") > 0
-            # TODO: question 5 on issue #19 (goods-only rows).
-            and amount("f606_08") > 0
-            and float_is_zero(isr, precision_digits=2)
+        move = row["move"]
+        if texts.get("f606_03") != ISR_CATTLE_EXPENSE_TYPE:
+            self.finding(
+                findings,
+                "error",
+                self._(
+                    "ISR type %(code)s requires expense type %(expense)s",
+                    code=ISR_CATTLE_TYPE,
+                    expense=ISR_CATTLE_EXPENSE_TYPE,
+                ),
+                "f606_03",
+                move,
+            )
+        ncf = texts.get("f606_04") or ""
+        if not any(
+            ncf.startswith(prefix) and len(ncf) == length
+            for prefix, length in ISR_CATTLE_NCF
         ):
             self.finding(
                 findings,
                 "error",
                 self._(
-                    "ITBIS is withheld on services from an individual but no ISR is "
-                    "withheld; DGII's pre-validator requires an ISR withholding type "
-                    "and amount on such a row"
+                    "ISR type %s requires an NCF of type 11 in series B (B11) or of "
+                    "type 41 in series E (E41)",
+                    ISR_CATTLE_TYPE,
                 ),
-                "f606_17",
-                row["move"],
+                "f606_04",
+                move,
             )
-        if not isr_code or float_is_zero(isr, precision_digits=2):
-            return
-        # Issue #19, item 2 (from DGII's pre-validator): the ISR withheld may not
-        # exceed the rate DGII accepts for the row's ISR type, applied to field 10.
-        # TODO: questions 4 and 6 on issue #19 (base of the rate; types 05, 09).
-        if isr_code in ISR_RATES_UNKNOWN:
-            self.finding(
-                findings,
-                "warning",
-                self._(
-                    "DGII's pre-validator rejected every ISR rate tried for ISR type "
-                    "%s; check this row with DGII's tool before sending",
-                    isr_code,
-                ),
-                "f606_17",
-                row["move"],
-            )
-            return
-        rate = ISR_MAX_RATES.get(isr_code)
-        if rate is None:
-            return
-        total = amount("f606_10")
-        limit = round2(total * rate / 100.0)
-        if float_compare(isr, limit, precision_digits=2) > 0:
+        if texts.get("f606_02") != "2":
             self.finding(
                 findings,
                 "error",
                 self._(
-                    "ISR withheld (%(isr)s) is more than %(rate)s of the invoiced "
-                    "amount (%(total)s), the most DGII's pre-validator accepts for ISR "
-                    "type %(code)s",
-                    isr=fmt_money(isr),
-                    rate=f"{rate:g} %",
-                    total=fmt_money(total),
-                    code=isr_code,
+                    "ISR type %s requires a supplier identified by cédula "
+                    "(identification type 2)",
+                    ISR_CATTLE_TYPE,
                 ),
-                "f606_18",
-                row["move"],
+                "f606_02",
+                move,
             )
 
     def check_document(self, row, total_field):
@@ -636,16 +774,20 @@ class ReportBuilder:
         """R39, R63"""
         texts = row["texts"]
         date_name, amount_names = WITHHOLDING_DATE_FIELDS[self.format]
-        if any(
-            texts.get(name) not in (None, "", "0.00") for name in amount_names
-        ) and not texts.get(date_name):
-            self.finding(
-                row["findings"],
-                "error",
-                self._("a withholding is reported without its date"),
-                date_name,
-                row["move"],
-            )
+        filled = [
+            name for name in amount_names if texts.get(name) not in (None, "", "0.00")
+        ]
+        if filled and not texts.get(date_name):
+            if "f606_12" in filled:
+                # DGII's pre-validator: "Si tiene ITBIS Retenido debe Especificar
+                # la Fecha de Pago".
+                message = self._(
+                    "ITBIS withheld (field 12) is reported without a payment date "
+                    "(field 7); DGII rejects such a row"
+                )
+            else:
+                message = self._("a withholding is reported without its date")
+            self.finding(row["findings"], "error", message, date_name, row["move"])
         when = row["date"]
         if not when:
             self.finding(
@@ -713,6 +855,21 @@ class ReportBuilder:
             move,
         )
         return "04"
+
+    def government_ecf_606(self, doc, texts):
+        """R101: from 202607, a governmental e-CF (E45) paid without ISR is written
+        with ISR type 07 and no amount, which DGII accepts (measured by the
+        maintainer from 202607 for identification types 1 and 2); R100 then does
+        not apply to it."""
+        if (
+            self.report.period >= GOVERNMENT_ECF_FROM
+            and doc.ncf.startswith(GOVERNMENT_ECF_PREFIX)
+            and texts["f606_07"]
+            and text_amount(texts["f606_08"]) > 0
+            and not texts["f606_17"]
+            and not texts["f606_18"]
+        ):
+            texts["f606_17"] = GOVERNMENT_ECF_ISR_TYPE
 
     def row_606(self, doc, kind, withholdings):
         move = doc.move
@@ -814,6 +971,7 @@ class ReportBuilder:
             "f606_22": fmt_amount(values["tip"]),
             "f606_23": pay_code,
         }
+        self.government_ecf_606(doc, texts)
         row["texts"] = texts
 
         self.check_identification(row, "f606_01", ident, id_type, partner, own)
