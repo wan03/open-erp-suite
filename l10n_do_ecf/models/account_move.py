@@ -501,19 +501,21 @@ class AccountMove(models.Model):
         change it."""
         self.ensure_one()
         balance = self._l10n_do_ecf_total_dop()
-        encf = self.l10n_do_ecf_encf
-        if not encf:
-            return float_round(balance, precision_digits=2)
         excluded = self._origin.ids + (exclude._origin.ids if exclude else [])
-        notes = self.search(
-            [
-                ("company_id", "=", self.company_id.id),
-                ("l10n_do_ecf_modified_ncf", "=ilike", encf),
+        domain = [
+            ("company_id", "=", self.company_id.id),
+            ("state", "=", "posted"),
+            ("id", "not in", excluded),
+        ]
+        if self.l10n_do_ecf_encf:
+            domain += [
+                ("l10n_do_ecf_modified_ncf", "=ilike", self.l10n_do_ecf_encf),
                 ("l10n_do_ecf_environment", "=", self.l10n_do_ecf_environment),
-                ("state", "=", "posted"),
-                ("id", "not in", excluded),
             ]
-        )
+        else:
+            # A document in Odoo without e-CF: its credit notes are its reversals.
+            domain.append(("reversed_entry_id", "=", self._origin.id))
+        notes = self.search(domain)
         for note in notes:
             document = note.l10n_do_ecf_document_ids.sorted("id")[-1:]
             if (
