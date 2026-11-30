@@ -1,7 +1,7 @@
 {
     "name": "Dominican Republic - Electronic Fiscal Documents (e-CF)",
     "summary": "Number, sign and send invoices, notes and bills to DGII as e-CF",
-    "version": "19.0.1.1.0",
+    "version": "19.0.1.2.0",
     "category": "Accounting/Localizations/EDI",
     "website": "https://github.com/wan03/open-erp-suite",
     "author": "open-erp-suite contributors",
