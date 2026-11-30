@@ -62,8 +62,7 @@ class ResourceBookingQuestion(models.Model):
             if len(question.name or "") > LABEL_MAX:
                 raise ValidationError(
                     self.env._(
-                        "The label of a question can have at most %(max)s "
-                        "characters.",
+                        "The label of a question can have at most %(max)s characters.",
                         max=LABEL_MAX,
                     )
                 )

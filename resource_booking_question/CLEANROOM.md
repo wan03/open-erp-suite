@@ -1,9 +1,8 @@
 # Clean-room record: resource_booking_question
 
 - Spec: specs/website_resource_booking.md @ 13d532118a3047367c692103348daf84a525916a
-  (section B, R17-R24, with R78, R79, R85 and R86 for this module's models and
-  screens; acceptance tests 16-21, and the answer parts of 62 and 66; spec issue #43,
-  PR #75)
+  (section B, R17-R24, with R78, R79, R85 and R86 for this module's models and screens;
+  acceptance tests 16-21, and the answer parts of 62 and 66; spec issue #43, PR #75)
 - Spec sources: specs/\_sources/website_resource_booking.md @
   13d532118a3047367c692103348daf84a525916a (not read by the implementation session, as
   `standards/role-impl.md` requires)
