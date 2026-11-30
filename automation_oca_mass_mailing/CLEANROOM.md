@@ -15,15 +15,21 @@
   `phonenumbers`, R44 unsubscribe, R42 and R46 CRM figures), 2026-11-30;
   4f8f6049-19d2-4d54-a7da-19c33f9d6b96 (issue #55: section G, queued sending in batches,
   R47 to R56), 2026-11-30
-- Reused code: none. The module extends OCA's `automation_oca` (AGPL-3, OCA/automation
-  PR #58 at 050bdd1dbf24dd07ba8b0382182dd88e3ad8e210) by inheritance only, and calls
-  Odoo Community's `mass_mailing`, `mass_mailing_sms`, `mass_mailing_crm`, `sms`, `utm`,
-  `link_tracker` and `phone_validation` (LGPL-3) through their public methods. No code
-  was copied from either. The unsubscribe headers of R44 follow the names the spec gives
-  and RFC 2369 / RFC 8058. Section G overrides automation_oca's step job and participant
-  step run through inheritance, written from the spec and from the public methods of
-  Community's `ir.cron` (`_trigger`, `_commit_progress`) and ORM (`try_lock_for_update`,
-  `lock_for_update`, savepoints); no code was copied.
+- Reused code: one adaptation of Odoo Community code (LGPL-3, reuse allowed by AGENTS.md
+  rule 16): `mail.render.mixin._shorten_links_together` (issue #55, R54) follows the
+  steps of `link_tracker`'s `mail.render.mixin._shorten_links` (Copyright Odoo S.A.), so
+  that a group of email bodies gets its link trackers in one lookup; the docstring
+  credits it. Nothing else was copied. The module extends OCA's `automation_oca`
+  (AGPL-3, OCA/automation PR #58 at 050bdd1dbf24dd07ba8b0382182dd88e3ad8e210) by
+  inheritance only, and calls Odoo Community's `mass_mailing`, `mass_mailing_sms`,
+  `mass_mailing_crm`, `sms`, `utm`, `link_tracker` and `phone_validation` (LGPL-3)
+  through their public methods. The unsubscribe headers of R44 follow the names the spec
+  gives and RFC 2369 / RFC 8058. Section G overrides automation_oca's step job,
+  participant step run, `_fill_childs` and `resource_ref` compute through inheritance,
+  written from the spec and from the public methods of Community's `ir.cron`
+  (`_trigger`, `_commit_progress`) and ORM (`try_lock_for_update`, `lock_for_update`,
+  savepoints). The grouped rendering builds its composer and its children with the same
+  values as automation_oca's `_run_mail` and `_fill_childs` (written anew, not copied).
 - Python library: `phonenumbers` 8.12.57 (Apache-2.0), used through Community's
   `phone_validation`; not bundled. The integration checks I1 to I4
   (`tests/volume/run_volume_checks.py`, not part of the module's runtime) use the SMTP
