@@ -7,6 +7,7 @@ log line use a cursor of their own, so that a refused request leaves no lock beh
 and its log line survives a rollback of the request (R28).
 """
 
+import io
 import json
 import logging
 import secrets
@@ -23,6 +24,7 @@ _logger = logging.getLogger(__name__)
 ENVIRON_KEY = "l10n_do_ecf_receiver.inbound"
 REFERENCE_ALPHABET = string.ascii_uppercase + string.digits
 REFERENCE_LENGTH = 12
+READ_CHUNK = 64 * 1024
 
 
 def new_reference():
@@ -83,10 +85,46 @@ def check_before_body(info):
             headers=[("Allow", method)],
             internal_reason=f"method {request.httprequest.method}",
         )
+    limit = SIZE_LIMITS[service]
     length = request.httprequest.content_length
-    if length and length > SIZE_LIMITS[service]:
+    if length and length > limit:
         return answer(info, 413, internal_reason=f"body of {length} bytes")
+    if length is None and not read_unsized_body(limit):
+        return answer(
+            info, 413, internal_reason=f"body without length over {limit} bytes"
+        )
     return None
+
+
+def read_unsized_body(limit):
+    """R25: a body without Content-Length (Transfer-Encoding: chunked) is read
+    here, before Odoo or werkzeug parse anything, through a counter that stops
+    at limit + 1 byte; werkzeug's own limit only applies to declared lengths.
+    When the body fits, it is put back for the normal parsing.
+
+    :returns: False when the body is over the limit.
+    """
+    # The WSGI environ itself (Odoo's request only exposes a filtered copy);
+    # Community's own websocket code reaches it the same way.
+    environ = request.httprequest._HTTPRequest__environ
+    if not environ.get("wsgi.input_terminated"):
+        # Without a length and without a terminated stream werkzeug reads
+        # nothing at all.
+        return True
+    stream = environ["wsgi.input"]
+    buffer = io.BytesIO()
+    size = 0
+    while size <= limit:
+        data = stream.read(min(READ_CHUNK, limit + 1 - size))
+        if not data:
+            break
+        buffer.write(data)
+        size += len(data)
+    if size > limit:
+        return False
+    buffer.seek(0)
+    environ["wsgi.input"] = buffer
+    return True
 
 
 def error_body(status, reference):

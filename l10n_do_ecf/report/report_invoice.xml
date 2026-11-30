@@ -75,6 +75,25 @@
                 <span class="l10n_do_ecf_exempt"> (E)</span>
             </t>
         </xpath>
+        <xpath expr="//div[@id='total']" position="before">
+            <!-- R113: global discounts and surcharges, between items and totals. -->
+            <table
+                t-if="ecf and ecf['adjustments']"
+                class="table table-sm o_main_table l10n_do_ecf_adjustments"
+                name="l10n_do_ecf_adjustments"
+            >
+                <tbody>
+                    <tr t-foreach="ecf['adjustments']" t-as="adjustment">
+                        <td t-out="adjustment[0]" />
+                        <td t-out="adjustment[1]" />
+                        <td class="text-end">
+                            <span t-if="adjustment[2]" t-out="adjustment[2]" />
+                        </td>
+                        <td class="text-end" t-out="adjustment[3]" />
+                    </tr>
+                </tbody>
+            </table>
+        </xpath>
         <xpath expr="//div[@id='total']" position="after">
             <div
                 t-if="ecf"

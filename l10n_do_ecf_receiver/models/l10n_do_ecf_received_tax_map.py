@@ -72,16 +72,13 @@ class L10nDoEcfReceivedTaxMap(models.Model):
 
     @api.model
     def _find(self, company, indicator, kind):
-        """R36: the most specific row for (indicator, kind); `kind` "any" (global
-        discounts, R43) takes the "any" row, else the goods row, else the
-        services row."""
+        """R36: the most specific row for (indicator, kind): the row of the kind,
+        else the "any" row. `kind` "any" (R43 step 4: a global discount or
+        surcharge with no line of its indicator) takes only the "any" row."""
         rows = self.sudo().search(
             [("company_id", "=", company.id), ("indicator", "=", indicator)]
         )
-        if kind == "any":
-            order = ("any", "1", "2")
-        else:
-            order = (kind, "any")
+        order = ("any",) if kind == "any" else (kind, "any")
         for key in order:
             row = rows.filtered(lambda r, key=key: r.goods_services == key)[:1]
             if row:

@@ -36,7 +36,10 @@ Dominican company, as DGII requires of every electronic issuer.
   XML attached: supplier matched by RNC, taxes through a configurable
   mapping, foreign currency, discounts, credit and debit notes. Anything
   that cannot be matched is flagged for review; a bill is posted only
-  once DGII accepted the document.
+  once DGII accepted the document. The bills carry what DGII's 606
+  purchase report (``l10n_do_dgii_formats``) reads: the e-NCF as fiscal
+  number, the modified e-NCF of notes, a proposed expense type, and
+  goods or services per line.
 - Lets an accountant approve or reject the purchase commercially
   (ACECF), sent to the supplier and to DGII.
 
@@ -59,8 +62,9 @@ In Accounting › Configuration › Settings, section "Dominican e-CF
 1. Switch on e-CF issuing (``l10n_do_ecf``) with a valid signing
    certificate.
 2. Switch on "Receive e-CF from suppliers", and check the journal for
-   the bills (the first purchase journal by default) and the user
-   responsible for reviews.
+   the bills (the first purchase journal by default), the user
+   responsible for reviews, and the default expense type for the 606
+   (``02`` by default).
 3. Register the reception URL shown under "Services to register with
    DGII" in DGII's portal, next to the other inbound services.
 4. Check the taxes of received e-CF (Accounting › Configuration › Taxes
@@ -81,7 +85,9 @@ done for the receipt itself.
 2. Open the bill. A banner lists what needs review (unknown supplier,
    unmapped tax, declared withholdings, totals that do not match, …).
    Fix the bill, or use "Create supplier from document", then "Mark as
-   reviewed".
+   reviewed". When DGII's data (total, issue date, security code) differ
+   from the delivered document, only an accounting manager can close
+   that point, with "Clear DGII mismatch" and a written reason.
 3. Once DGII has accepted the e-CF, the bill can be posted, and "Approve
    commercially" or "Reject commercially" (with a reason) send the
    decision to the supplier and to DGII.

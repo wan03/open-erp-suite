@@ -36,6 +36,13 @@
                             />
                             <field name="l10n_do_ecf_rcv_responsible_id" />
                         </div>
+                        <div class="row">
+                            <label
+                                for="l10n_do_ecf_rcv_expense_type"
+                                class="col-lg-5 o_light_label"
+                            />
+                            <field name="l10n_do_ecf_rcv_expense_type" />
+                        </div>
                         <div class="mt8">
                             <button
                                 name="%(l10n_do_ecf_receiver.action_l10n_do_ecf_received_tax_map)d"
