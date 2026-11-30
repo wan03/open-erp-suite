@@ -115,9 +115,7 @@ class TestBankDirectory(TransactionCase):
         self.assertEqual(mine.country, self.do)
         self.assertEqual(mine.name, "Popular (mi banco)")
         self.assertEqual(mine.bic, "BPDODOSX")
-        self.assertEqual(
-            Bank.search([("bic", "=ilike", "BPDODOSX%")]), mine | abroad
-        )
+        self.assertEqual(Bank.search([("bic", "=ilike", "BPDODOSX%")]), mine | abroad)
         self.assertFalse(abroad.l10n_do_ach_routing)
         self.assertEqual(self.env.ref(f"{MODULE}.bank_bhd"), old_bhd)
         self.assertEqual(old_bhd.l10n_do_ach_routing, "101012308")

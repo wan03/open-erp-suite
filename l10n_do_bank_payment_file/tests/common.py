@@ -28,7 +28,9 @@ class BanescoCommon(AccountTestInvoicingCommon):
             cls.startClassPatcher(freeze_time(cls.freeze_date))
         cls.env = cls.env(context=dict(cls.env.context, tracking_disable=True))
         cls.env.user.group_ids = [
-            Command.link(cls.env.ref("account_payment_batch_oca.group_account_payment").id)
+            Command.link(
+                cls.env.ref("account_payment_batch_oca.group_account_payment").id
+            )
         ]
         cls.company = cls.company_data["company"]
         cls.company.with_context(no_vat_validation=True).write(
@@ -106,7 +108,9 @@ class BanescoCommon(AccountTestInvoicingCommon):
                 "phone": "809-555-0102",
             }
         )
-        cls.s1_account = cls._account(cls.s1, "001234567890", cls.bank_banesco, "current")
+        cls.s1_account = cls._account(
+            cls.s1, "001234567890", cls.bank_banesco, "current"
+        )
         cls.s2_account = cls._account(cls.s2, "0712345678", cls.bank_popular, "savings")
         cls.s3_account = cls._account(
             cls.s3, "960-012345-6", cls.bank_banreservas, "current"
@@ -167,7 +171,9 @@ class BanescoCommon(AccountTestInvoicingCommon):
                             "name": "Supplies",
                             "quantity": 1.0,
                             "price_unit": amount,
-                            "account_id": cls.company_data["default_account_expense"].id,
+                            "account_id": cls.company_data[
+                                "default_account_expense"
+                            ].id,
                             "tax_ids": [Command.clear()],
                         }
                     )

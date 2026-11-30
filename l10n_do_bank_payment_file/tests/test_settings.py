@@ -60,9 +60,7 @@ class TestSettings(BanescoCommon):
         """R4, R19, R20: a method line of another method keeps OCA's default
         date type, and its orders have no channel."""
         self.assertFalse(self.manual_line.default_date_prefered)
-        order = self._order(
-            self.b3, method_line=self.manual_line, date_prefered="due"
-        )
+        order = self._order(self.b3, method_line=self.manual_line, date_prefered="due")
         self.assertFalse(order.l10n_do_channel)
 
     def test_r20_order_form(self):

@@ -42,8 +42,6 @@ class TestTour(BanescoCommon, HttpCase):
         )
         self.assertEqual(len(order), 1)
         self.assertEqual(order.state, "generated")
-        self.assertEqual(
-            order.payment_line_ids.move_line_id.move_id, self.b3 | self.b4
-        )
+        self.assertEqual(order.payment_line_ids.move_line_id.move_id, self.b3 | self.b4)
         self.assertEqual(order.payment_file_id.name, f"{order.name}.txt")
         self.assertTrue(order.payment_file_id.raw.startswith(b"C"))

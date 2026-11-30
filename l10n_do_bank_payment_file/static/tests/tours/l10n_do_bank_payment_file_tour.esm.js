@@ -66,7 +66,8 @@ registry.category("web_tour.tours").add("l10n_do_bank_payment_file_tour", {
         },
         {
             content: "The order is in state file generated",
-            trigger: ".o_statusbar_status button.o_arrow_button_current:contains('File Generated')",
+            trigger:
+                ".o_statusbar_status button.o_arrow_button_current:contains('File Generated')",
         },
         {
             content: "The file is attached",

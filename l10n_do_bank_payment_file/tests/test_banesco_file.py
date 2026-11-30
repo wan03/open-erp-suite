@@ -23,7 +23,9 @@ class TestBanescoFile(BanescoCommon):
         grouped = order.payment_ids.filtered(lambda p: p.partner_id == self.s1)
         self.assertEqual(grouped.amount, 17500.50)
         self.assertEqual(grouped.payment_reference, "FACT-1001 - FACT-1002")
-        self.assertEqual(order.payment_file_id.name, order.name.replace("/", "-") + ".txt")
+        self.assertEqual(
+            order.payment_file_id.name, order.name.replace("/", "-") + ".txt"
+        )
         self.assertEqual(content, self._expected("at09_banesco_ach.txt"))
         self.assertEqual(len(content), 651)
 
@@ -68,10 +70,19 @@ class TestBanescoFile(BanescoCommon):
         )
         method_line = self._banesco_method_line(journal)
         s1_usd = self._account(
-            self.s1, "009988776655", self.bank_banesco, "savings", currency_id=self.usd.id
+            self.s1,
+            "009988776655",
+            self.bank_banesco,
+            "savings",
+            currency_id=self.usd.id,
         )
         b7 = self._bill(
-            self.s1, 1234.56, "FACT-2001", "2026-12-15", currency=self.usd, account=s1_usd
+            self.s1,
+            1234.56,
+            "FACT-2001",
+            "2026-12-15",
+            currency=self.usd,
+            account=s1_usd,
         )
         return method_line, b7
 

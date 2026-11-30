@@ -100,6 +100,10 @@ class ResBank(models.Model):
         row's first 8 BIC characters is used. Empty fields of the bank are
         filled from the row; values already set are kept. Without a match a new
         bank is created. Running it again changes nothing.
+
+        TODO (.fleet/questions.md, uninstall): a bank adopted here carries this
+        module's XML id, so uninstalling the module deletes it like the banks
+        the module created.
         """
         country = self.env.ref("base.do")
         Data = self.env["ir.model.data"].sudo()

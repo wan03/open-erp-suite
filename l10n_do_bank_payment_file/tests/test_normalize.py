@@ -36,7 +36,9 @@ class TestNormalize(TransactionCase):
         spaces; empty input gives an empty field."""
         self.assertEqual(normalize_text("Pingüino_3/b", 30), "PINGUINO 3 B")
         self.assertEqual(normalize_text(False, 30), "")
-        self.assertEqual(normalize_text("FACT-1001 - FACT-1002", 30), "FACT 1001 FACT 1002")
+        self.assertEqual(
+            normalize_text("FACT-1001 - FACT-1002", 30), "FACT 1001 FACT 1002"
+        )
         self.assertEqual(normalize_text("abcdef", 3), "ABC")
         # The result is plain ASCII (R34).
         self.assertTrue(normalize_text("Ça coûte 5€ — ½", 30).isascii())

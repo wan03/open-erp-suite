@@ -141,11 +141,10 @@ class AccountPaymentOrder(models.Model):
                 )
             )
 
-        _ = self.env._
         currency = line.currency_id.name
         if currency not in BANESCO_CURRENCIES:
             add(
-                _(
+                self.env._(
                     "the currency %(currency)s cannot be paid in a Banesco file, "
                     "only DOP or USD.",
                     currency=currency,
@@ -153,15 +152,19 @@ class AccountPaymentOrder(models.Model):
             )
         account = line.partner_bank_id
         if not account:
-            add(_("there is no bank account to pay."))
+            add(self.env._("there is no bank account to pay."))
         else:
             number = account.sanitized_acc_number or ""
             bank = account.bank_id
             if not bank:
-                add(_("the bank account %(account)s has no bank.", account=number))
+                add(
+                    self.env._(
+                        "the bank account %(account)s has no bank.", account=number
+                    )
+                )
             if not BENEFICIARY_ACCOUNT_RE.match(number):
                 add(
-                    _(
+                    self.env._(
                         "the account number %(account)s must have 1 to 20 digits "
                         "and nothing else.",
                         account=number,
@@ -169,7 +172,7 @@ class AccountPaymentOrder(models.Model):
                 )
             if not account.l10n_do_account_type:
                 add(
-                    _(
+                    self.env._(
                         "the bank account %(account)s has no Dominican account type "
                         "(savings or current).",
                         account=number,
@@ -177,7 +180,7 @@ class AccountPaymentOrder(models.Model):
                 )
             if account.currency_id and account.currency_id != line.currency_id:
                 add(
-                    _(
+                    self.env._(
                         "the bank account %(account)s is in %(account_currency)s but "
                         "the payment is in %(currency)s.",
                         account=number,
@@ -188,7 +191,7 @@ class AccountPaymentOrder(models.Model):
             if bank and not bank._l10n_do_is_banesco():
                 if currency == "USD":
                     add(
-                        _(
+                        self.env._(
                             "a USD payment can only go to an account at Banesco, "
                             "and %(bank)s is not Banesco.",
                             bank=bank.name,
@@ -196,7 +199,7 @@ class AccountPaymentOrder(models.Model):
                     )
                 elif self.l10n_do_channel == "lbtr" and not bank.l10n_do_lbtr_code:
                     add(
-                        _(
+                        self.env._(
                             "the bank %(bank)s has no LBTR code, which instant "
                             "payments need.",
                             bank=bank.name,
@@ -204,7 +207,7 @@ class AccountPaymentOrder(models.Model):
                     )
                 elif self.l10n_do_channel != "lbtr" and not bank.l10n_do_ach_routing:
                     add(
-                        _(
+                        self.env._(
                             "the bank %(bank)s has no ACH routing number, which ACH "
                             "payments need.",
                             bank=bank.name,
@@ -213,7 +216,7 @@ class AccountPaymentOrder(models.Model):
             holder = account.acc_holder_name or line.partner_id.name
             if not normalize_text(holder, NAME_LENGTH):
                 add(
-                    _(
+                    self.env._(
                         "the account holder name %(name)s has nothing left once the "
                         "characters the bank refuses are removed.",
                         name=holder or "",
@@ -222,10 +225,10 @@ class AccountPaymentOrder(models.Model):
         vat = line.partner_id.commercial_partner_id.vat
         identification = normalize_identification(vat)
         if not identification:
-            add(_("the partner has no tax ID (RNC or cédula)."))
+            add(self.env._("the partner has no tax ID (RNC or cédula)."))
         elif len(identification) > IDENTIFICATION_LENGTH:
             add(
-                _(
+                self.env._(
                     "the tax ID %(vat)s gives %(identification)s, which has more "
                     "than 15 characters.",
                     vat=vat,
