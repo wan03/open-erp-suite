@@ -732,3 +732,11 @@ source = "oca"
 repo = "OCA/social"
 licence = "AGPL-3"
 dependency_only = true
+
+[module.l10n_do_rnc_registry]
+source = "suite"
+licence = "LGPL-3"
+
+[module.l10n_do_rnc_registry_dgii_formats]
+source = "suite"
+licence = "LGPL-3"
