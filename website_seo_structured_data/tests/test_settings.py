@@ -155,6 +155,22 @@ class TestSettings(StructuredDataCommon, TransactionCase):
         self.assertEqual(self.w1.seo_return_policy, "not_permitted")
         self.assertEqual(self.w2.seo_business_type, "Organization")
         self.assertFalse(self.w2.seo_price_range)
+        settings = self.env["res.config.settings"].create(
+            {
+                "website_id": self.w1.id,
+                "website_seo_return_policy": "finite",
+                "website_seo_return_days": 30,
+                "website_seo_return_fees": "customer",
+            }
+        )
+        settings.execute()
+        self.assertEqual(self.w1.seo_return_policy, "finite")
+        self.assertEqual(self.w1.seo_return_days, 30)
+        self.assertEqual(self.w1.seo_return_fees, "customer")
+        settings = self.env["res.config.settings"].create({"website_id": self.w1.id})
+        self.assertEqual(settings.website_seo_return_policy, "finite")
+        self.assertEqual(settings.website_seo_return_days, 30)
+        self.assertEqual(settings.website_seo_return_fees, "customer")
         action = settings.action_website_seo_opening_hours()
         self.assertEqual(action["res_model"], "website.business.hours")
         self.assertIn(("website_id", "=", self.w1.id), action["domain"])

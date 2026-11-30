@@ -2,6 +2,7 @@
 # License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl).
 
 from odoo.tests import HttpCase, tagged
+from odoo.tools import mute_logger
 
 
 @tagged("post_install", "-at_install")
@@ -16,11 +17,13 @@ class TestTour(HttpCase):
             [("company_id", "=", self.env.ref("base.main_company").id)], limit=1
         )
         website.seo_opening_hours_ids.unlink()
-        self.start_tour(
-            "/odoo/action-website.action_website_configuration",
-            "website_seo_structured_data_settings_tour",
-            login="admin",
-        )
+        # The refused line is logged by the server as a warning: it is expected.
+        with mute_logger("odoo.http"):
+            self.start_tour(
+                "/odoo/action-website.action_website_configuration",
+                "website_seo_structured_data_settings_tour",
+                login="admin",
+            )
         self.assertEqual(website.seo_business_type, "Store")
         self.assertEqual(website.seo_price_range, "RD$$")
         self.assertEqual(website.seo_return_policy, "finite")

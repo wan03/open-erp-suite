@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 open-erp-suite contributors
+     License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl). -->
+<odoo>
+    <record id="website_business_hours_view_list" model="ir.ui.view">
+        <field name="name">website.business.hours.list</field>
+        <field name="model">website.business.hours</field>
+        <field name="arch" type="xml">
+            <list editable="bottom">
+                <field name="sequence" widget="handle" />
+                <field
+                    name="website_id"
+                    groups="website.group_multi_website"
+                    options="{'no_create': True}"
+                />
+                <field name="day_of_week" />
+                <field name="opens" widget="float_time" />
+                <field name="closes" widget="float_time" />
+            </list>
+        </field>
+    </record>
+
+    <record id="website_business_hours_view_search" model="ir.ui.view">
+        <field name="name">website.business.hours.search</field>
+        <field name="model">website.business.hours</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="website_id" />
+                <field name="day_of_week" />
+                <group>
+                    <filter
+                        name="group_by_website"
+                        string="Website"
+                        context="{'group_by': 'website_id'}"
+                    />
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="website_business_hours_action" model="ir.actions.act_window">
+        <field name="name">Opening hours</field>
+        <field name="res_model">website.business.hours</field>
+        <field name="view_mode">list</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Add the hours your business is open</p>
+            <p>
+                Search engines show them for local businesses. A day can have several lines,
+                for example a morning and an afternoon.
+            </p>
+        </field>
+    </record>
+</odoo>

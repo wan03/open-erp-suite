@@ -30,6 +30,8 @@ class TestRendering(StructuredDataCommon, HttpCase):
         cls.w2.domain = f"http://localhost:{cls.http_port()}"
 
     def _get(self, website, path):
+        # The server reads through its own cursor: write pending changes first.
+        self.env.flush_all()
         response = self.url_open(website.domain + path)
         self.assertEqual(response.status_code, 200, path)
         return response.text
@@ -86,7 +88,10 @@ class TestRendering(StructuredDataCommon, HttpCase):
         hours = store["openingHoursSpecification"]
         self.assertEqual(len(hours), 2)
         self.assertEqual(
-            [(len(entry["dayOfWeek"]), entry["opens"], entry["closes"]) for entry in hours],
+            [
+                (len(entry["dayOfWeek"]), entry["opens"], entry["closes"])
+                for entry in hours
+            ],
             [(5, "08:00", "18:00"), (1, "09:00", "13:00")],
         )
         self.assertEqual(hours[1]["dayOfWeek"], ["https://schema.org/Saturday"])
@@ -145,6 +150,10 @@ class TestRendering(StructuredDataCommon, HttpCase):
         parses back exactly, and adds no script tag."""
         plain = self._get(self.w1, "/")
         self.company_do.name = EVIL_NAME
+        # Community keeps public pages in its "templates" cache for up to an hour
+        # and a company rename does not clear it (as for the footer's company
+        # data); clear it to see the new name now.
+        self.env.registry.clear_cache("templates")
         page = self._get(self.w1, "/")
         self.assertIn("\\u003c/script\\u003e", page)
         self.assertIn("\\u0026", page)
@@ -156,6 +165,29 @@ class TestRendering(StructuredDataCommon, HttpCase):
         self.assertEqual(page.count("<script"), plain.count("<script"))
         # One script tag per block (R45): the blocks are the only ld+json tags.
         self.assertEqual(page.count(f'type="{LD_JSON}"'), 2)
+
+    def test_r41_hours_change_shows_at_once(self):
+        """R40, R41: a change of opening hours is on the home page at once,
+        although Community caches public pages."""
+        self.w1.seo_business_type = "Store"
+        business = self._blocks(self._get(self.w1, "/"))[0]
+        self.assertNotIn("openingHoursSpecification", business)
+        self.env["website.business.hours"].create(
+            {
+                "website_id": self.w1.id,
+                "day_of_week": "6",
+                "opens": 9.0,
+                "closes": 12.0,
+            }
+        )
+        hours = self._blocks(self._get(self.w1, "/"))[0]["openingHoursSpecification"]
+        self.assertEqual(hours[0]["dayOfWeek"], ["https://schema.org/Sunday"])
+        self.w1.seo_opening_hours_ids.closes = 13.0
+        hours = self._blocks(self._get(self.w1, "/"))[0]["openingHoursSpecification"]
+        self.assertEqual(hours[0]["closes"], "13:00")
+        self.w1.seo_opening_hours_ids.unlink()
+        business = self._blocks(self._get(self.w1, "/"))[0]
+        self.assertNotIn("openingHoursSpecification", business)
 
     def test_at31_second_website(self):
         """AT-31 (R46): W2 (Company US, Organization, no hours) shows Example

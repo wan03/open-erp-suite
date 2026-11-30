@@ -11,7 +11,12 @@
     "license": "LGPL-3",
     "development_status": "Alpha",
     "depends": ["website"],
-    "data": [],
+    "data": [
+        "security/ir.model.access.csv",
+        "views/website_business_hours_views.xml",
+        "views/res_config_settings_views.xml",
+        "views/website_templates.xml",
+    ],
     "assets": {
         "web.assets_tests": [
             "website_seo_structured_data/static/src/js/tours/*.esm.js",

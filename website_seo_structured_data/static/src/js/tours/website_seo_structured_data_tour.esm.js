@@ -9,8 +9,7 @@ registry.category("web_tour.tours").add("website_seo_structured_data_settings_to
     steps: () => [
         {
             content: "Open the business types",
-            trigger:
-                "#website_seo_structured_data_settings div[name='website_seo_business_type'] .o_select_menu_toggler",
+            trigger: "div[name='website_seo_business_type'] .o_select_menu_toggler",
             run: "click",
         },
         {
@@ -39,13 +38,14 @@ registry.category("web_tour.tours").add("website_seo_structured_data_settings_to
             run: "click",
         },
         {
-            content: "Save the settings",
+            content: "Save the settings (the page reloads)",
             trigger: ".o_form_button_save",
             run: "click",
+            expectUnloadPage: true,
         },
         {
-            content: "The settings are saved",
-            trigger: ".o-settings-form-view:not(:has(.o_dirty_warning))",
+            content: "The saved settings are shown",
+            trigger: "div[name='website_seo_price_range'] input:value(RD$$)",
         },
         {
             content: "Open the opening hours",

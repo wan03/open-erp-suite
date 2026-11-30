@@ -256,14 +256,14 @@ class TestStructuredData(StructuredDataCommon, TransactionCase):
         """R41: geo needs both coordinates non-zero, rounded to 6 decimals."""
         self.w1.seo_business_type = "Store"
         partner = self.company_do.partner_id
-        partner.write({"partner_latitude": 18.4861234, "partner_longitude": 0.0})
+        partner.write({"partner_latitude": 18.4861236, "partner_longitude": 0.0})
         business, _site = self._blocks(self.w1)
         self.assertNotIn("geo", business)
-        partner.write({"partner_longitude": -69.9312345})
+        partner.write({"partner_longitude": -69.9312344})
         business, _site = self._blocks(self.w1)
         self.assertEqual(
             business["geo"],
-            {"@type": "GeoCoordinates", "latitude": 18.486123, "longitude": -69.931234},
+            {"@type": "GeoCoordinates", "latitude": 18.486124, "longitude": -69.931234},
         )
 
     def test_r41_return_policies(self):

@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 open-erp-suite contributors
+     License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl). -->
+<odoo>
+    <record id="res_config_settings_view_form" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.website.seo.structured.data</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="website.res_config_settings_view_form" />
+        <field name="arch" type="xml">
+            <xpath expr="//block[@id='website_settings']" position="after">
+                <block
+                    title="Business details for search engines"
+                    id="website_seo_structured_data_settings"
+                    invisible="not website_id"
+                >
+                    <setting
+                        id="website_seo_business_type_setting"
+                        string="Business type"
+                        help="How search engines describe your business on the home page"
+                    >
+                        <field name="website_seo_business_type" required="website_id" />
+                    </setting>
+                    <setting
+                        id="website_seo_opening_hours_setting"
+                        string="Opening hours"
+                        help="Days and hours your business is open; used for local businesses"
+                        invisible="website_seo_business_type in ('Organization', 'OnlineStore')"
+                    >
+                        <div class="text-muted">
+                            <span invisible="website_seo_opening_hours_count">No hours yet</span>
+                            <span invisible="not website_seo_opening_hours_count">
+                                <field
+                                    name="website_seo_opening_hours_count"
+                                    class="oe_inline"
+                                    readonly="1"
+                                /> lines
+                            </span>
+                        </div>
+                        <button
+                            name="action_website_seo_opening_hours"
+                            type="object"
+                            string="Opening hours"
+                            class="btn-link"
+                            icon="oi-arrow-right"
+                        />
+                    </setting>
+                    <setting
+                        id="website_seo_price_range_setting"
+                        string="Price range"
+                        help="A short sign of your prices, for example RD$$; used for local businesses"
+                        invisible="website_seo_business_type in ('Organization', 'OnlineStore')"
+                    >
+                        <field name="website_seo_price_range" placeholder="RD$$" />
+                    </setting>
+                    <setting
+                        id="website_seo_returns_setting"
+                        string="Returns"
+                        help="Your return policy, as search engines show it"
+                    >
+                        <field
+                            name="website_seo_return_policy"
+                            widget="radio"
+                            required="website_id"
+                        />
+                        <div
+                            class="content-group"
+                            invisible="website_seo_return_policy != 'finite'"
+                        >
+                            <div class="row mt8">
+                                <label
+                                    class="col-lg-4 o_light_label"
+                                    string="Days"
+                                    for="website_seo_return_days"
+                                />
+                                <field
+                                    name="website_seo_return_days"
+                                    required="website_seo_return_policy == 'finite'"
+                                />
+                            </div>
+                            <div class="row mt8">
+                                <label
+                                    class="col-lg-4 o_light_label"
+                                    string="Return shipping"
+                                    for="website_seo_return_fees"
+                                />
+                                <field
+                                    name="website_seo_return_fees"
+                                    widget="radio"
+                                    required="website_seo_return_policy == 'finite'"
+                                />
+                            </div>
+                        </div>
+                    </setting>
+                </block>
+            </xpath>
+        </field>
+    </record>
+</odoo>
