@@ -78,15 +78,22 @@ class WhatsAppGatewayController(GatewayController):
         try:
             update = json.loads(raw.decode("utf-8"))
         except (UnicodeDecodeError, ValueError):
-            _logger.warning("WhatsApp notification for gateway %s is not JSON", gateway.name)
+            _logger.warning(
+                "WhatsApp notification for gateway %s is not JSON", gateway.name
+            )
             return self._whatsapp_answer(400)
         request.update_env(user=data["webhook_user_id"])
         service = request.env["mail.gateway.whatsapp"].with_context(
             no_gateway_notification=True
         )
-        if data.get("company_id") and data["company_id"] in request.env.user.company_ids.ids:
+        if (
+            data.get("company_id")
+            and data["company_id"] in request.env.user.company_ids.ids
+        ):
             service = service.with_company(data["company_id"])
-        service._receive_update(service.env["mail.gateway"].sudo().browse(data["id"]), update)
+        service._receive_update(
+            service.env["mail.gateway"].sudo().browse(data["id"]), update
+        )
         return self._whatsapp_answer(200)
 
     @staticmethod

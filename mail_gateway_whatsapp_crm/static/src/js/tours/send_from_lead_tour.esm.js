@@ -7,7 +7,8 @@ registry.category("web_tour.tours").add("mail_gateway_whatsapp_crm_send_from_lea
     steps: () => [
         {
             content: "Open the WhatsApp composer from the lead",
-            trigger: ".o_form_view .o_form_statusbar button[name='action_whatsapp_open_composer']",
+            trigger:
+                ".o_form_view .o_form_statusbar button[name='action_whatsapp_open_composer']",
             run: "click",
         },
         {

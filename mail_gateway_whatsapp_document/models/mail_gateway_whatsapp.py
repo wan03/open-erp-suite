@@ -43,9 +43,7 @@ def _digits(value):
 
 def _timestamp(value):
     try:
-        return datetime.fromtimestamp(int(value), tz=timezone.utc).replace(
-            tzinfo=None
-        )
+        return datetime.fromtimestamp(int(value), tz=timezone.utc).replace(tzinfo=None)
     except (TypeError, ValueError):
         return fields.Datetime.now()
 
@@ -311,7 +309,10 @@ class MailGatewayWhatsappService(models.AbstractModel):
             self.env["discuss.channel"]
             .sudo()
             .search_count(
-                [("id", "in", messages.mapped("res_id")), ("gateway_id", "=", gateway.id)]
+                [
+                    ("id", "in", messages.mapped("res_id")),
+                    ("gateway_id", "=", gateway.id),
+                ]
             )
         )
 
@@ -508,7 +509,9 @@ class MailGatewayWhatsappService(models.AbstractModel):
             body = escape(keyword_text)
         elif kind == "interactive":
             interactive = message.get("interactive") or {}
-            reply = interactive.get("button_reply") or interactive.get("list_reply") or {}
+            reply = (
+                interactive.get("button_reply") or interactive.get("list_reply") or {}
+            )
             keyword_text = reply.get("title") or ""
             body = escape(keyword_text)
         elif kind == "reaction":
@@ -539,8 +542,12 @@ class MailGatewayWhatsappService(models.AbstractModel):
             )
             copy = kind != "system"
         notes = [
-            f"[{error.get('code')}] "
-            f"{(error.get('error_data') or {}).get('details') or error.get('title') or ''}"
+            "[{}] {}".format(
+                error.get("code"),
+                (error.get("error_data") or {}).get("details")
+                or error.get("title")
+                or "",
+            )
             for error in message.get("errors") or []
             if isinstance(error, dict)
         ]
@@ -898,9 +905,7 @@ class MailGatewayWhatsappService(models.AbstractModel):
             return WhatsAppSendError(
                 QUERY_STRING.sub("", str(exc)),
                 None,
-                errors.TEMPORARY
-                if response.status_code >= 500
-                else errors.PERMANENT,
+                errors.TEMPORARY if response.status_code >= 500 else errors.PERMANENT,
             )
         if isinstance(
             exc, (requests.exceptions.Timeout, requests.exceptions.ConnectionError)
@@ -1017,4 +1022,3 @@ class MailGatewayWhatsappService(models.AbstractModel):
 
     def _get_send_failure_reason(self, exc):
         return self._whatsapp_error(exc).reason
-

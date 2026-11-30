@@ -191,8 +191,7 @@ class TestWebhook(WhatsAppCommon):
         self.send_template(self.p1, self.t1)  # test 11: wamid.OUT1
         channel = self.conversation()
         out1 = channel.message_ids.filtered(
-            lambda m: "wamid.OUT1"
-            in m.notification_ids.mapped("gateway_message_id")
+            lambda m: "wamid.OUT1" in m.notification_ids.mapped("gateway_message_id")
         )
         self.assertEqual(len(out1), 1)
         cases = [

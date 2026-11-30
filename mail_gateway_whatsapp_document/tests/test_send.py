@@ -82,7 +82,9 @@ class TestSend(WhatsAppCommon):
                 channel.with_user(self.agent)
                 .with_context(whatsapp_template_id=code.id)
                 .message_post(
-                    body="Su código", message_type="comment", subtype_xmlid="mail.mt_comment"
+                    body="Su código",
+                    message_type="comment",
+                    subtype_xmlid="mail.mt_comment",
                 )
             )
         notification = self.gateway_notifications(message)
@@ -184,7 +186,11 @@ class TestSend(WhatsAppCommon):
     def test_12_contact_link_locks_number(self):
         """Test 12 (R13): an existing contact link fixes the number."""
         self.env["res.partner.gateway.channel"].create(
-            {"partner_id": self.p1.id, "gateway_id": self.g1.id, "gateway_token": PHONE_P1}
+            {
+                "partner_id": self.p1.id,
+                "gateway_id": self.g1.id,
+                "gateway_token": PHONE_P1,
+            }
         )
         self.p1.phone = "+1 809 555 0177"
         composer = self.composer(self.p1)
@@ -288,13 +294,17 @@ class TestSend(WhatsAppCommon):
         """Test 16 (R14, R21): outside the window the template is sent but the
         attachment is not."""
         with freeze_time("2026-12-02 12:00:00"):
-            attachment = self.env["ir.attachment"].with_user(self.agent).create(
-                {
-                    "name": "pedido.pdf",
-                    "raw": b"%PDF-1.4 test",
-                    "mimetype": "application/pdf",
-                    "res_model": "whatsapp.composer",
-                }
+            attachment = (
+                self.env["ir.attachment"]
+                .with_user(self.agent)
+                .create(
+                    {
+                        "name": "pedido.pdf",
+                        "raw": b"%PDF-1.4 test",
+                        "mimetype": "application/pdf",
+                        "res_model": "whatsapp.composer",
+                    }
+                )
             )
             self.send_template(
                 self.p1, self.t1, attachment_ids=[(6, 0, attachment.ids)]
@@ -316,13 +326,17 @@ class TestSend(WhatsAppCommon):
     def test_16b_media_inside_window(self):
         """R14: inside the window the attachment is sent after the text."""
         self._incoming()
-        attachment = self.env["ir.attachment"].with_user(self.agent).create(
-            {
-                "name": "pedido.pdf",
-                "datas": base64.b64encode(b"%PDF-1.4 test"),
-                "mimetype": "application/pdf",
-                "res_model": "whatsapp.composer",
-            }
+        attachment = (
+            self.env["ir.attachment"]
+            .with_user(self.agent)
+            .create(
+                {
+                    "name": "pedido.pdf",
+                    "datas": base64.b64encode(b"%PDF-1.4 test"),
+                    "mimetype": "application/pdf",
+                    "res_model": "whatsapp.composer",
+                }
+            )
         )
         composer = self.composer(
             self.p1, body="Su pedido", attachment_ids=[(6, 0, attachment.ids)]

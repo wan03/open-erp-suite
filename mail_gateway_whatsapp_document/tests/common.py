@@ -173,6 +173,8 @@ class WhatsAppCommon(HttpCase):
             company_ids=[(6, 0, (cls.c1 | cls.c2).ids)],
             tz="America/Santo_Domingo",
         )
+        # Spec 10.1 names every gateway of the tests (demo ones are removed)
+        cls.env["mail.gateway"].search([("gateway_type", "=", "whatsapp")]).unlink()
         cls.g1 = cls.env["mail.gateway"].create(
             {
                 "name": "Ventas",
@@ -388,9 +390,7 @@ class WhatsAppCommon(HttpCase):
         return self.envelope(
             {
                 "contacts": [self.contact(from_, name=name, user_id=user_id)],
-                "messages": [
-                    self.message(from_, id_, ts, text, user_id=user_id, **kw)
-                ],
+                "messages": [self.message(from_, id_, ts, text, user_id=user_id, **kw)],
             },
             phone_number_id=phone_number_id,
         )
@@ -427,6 +427,8 @@ class WhatsAppCommon(HttpCase):
 
     def composer(self, record, user=None, **values):
         user = user or self.agent
+        if "gateway_id" not in values and user == self.agent:
+            values["gateway_id"] = self.g1.id
         composer = (
             self.env["whatsapp.composer"]
             .with_user(user)

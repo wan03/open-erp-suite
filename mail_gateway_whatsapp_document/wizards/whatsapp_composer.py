@@ -40,9 +40,7 @@ class WhatsappComposer(models.TransientModel):
     window_end = fields.Datetime(compute="_compute_channel_id")
     window_open = fields.Boolean(compute="_compute_channel_id")
     window_summary = fields.Char(compute="_compute_channel_id")
-    consent_id = fields.Many2one(
-        "mail.whatsapp.consent", compute="_compute_consent_id"
-    )
+    consent_id = fields.Many2one("mail.whatsapp.consent", compute="_compute_consent_id")
     consent_summary = fields.Char(compute="_compute_consent_id")
     block_reason = fields.Char(compute="_compute_block_reason")
     will_create_partner = fields.Boolean(compute="_compute_will_create_partner")
@@ -91,7 +89,9 @@ class WhatsappComposer(models.TransientModel):
 
     @api.model
     def _whatsapp_default_gateway(self, gateways, record):
-        company = record.company_id if record and "company_id" in record._fields else False
+        company = (
+            record.company_id if record and "company_id" in record._fields else False
+        )
         if company:
             same = gateways.sudo().filtered(lambda g: g.company_id == company)
             if same:
@@ -209,9 +209,13 @@ class WhatsappComposer(models.TransientModel):
                 if token:
                     gateway = wizard.gateway_id.sudo()
                     if "." in token:
-                        channel = Service._whatsapp_find_conversation(gateway, bsuid=token)
+                        channel = Service._whatsapp_find_conversation(
+                            gateway, bsuid=token
+                        )
                     else:
-                        channel = Service._whatsapp_find_conversation(gateway, phone=token)
+                        channel = Service._whatsapp_find_conversation(
+                            gateway, phone=token
+                        )
             wizard.channel_id = channel
             wizard.window_end = channel.whatsapp_window_end if channel else False
             wizard.window_open = bool(channel) and channel._whatsapp_window_open()
@@ -349,8 +353,10 @@ class WhatsappComposer(models.TransientModel):
         if not record:
             raise UserError(self.env._("The document no longer exists."))
         self._whatsapp_check_post_access(record)
-        if not self.template_id and not html2plaintext(self.body or "").strip() and (
-            not self.attachment_ids
+        if (
+            not self.template_id
+            and not html2plaintext(self.body or "").strip()
+            and (not self.attachment_ids)
         ):
             raise UserError(self.env._("Write a message or choose a template."))
         phone = self.phone
@@ -378,7 +384,9 @@ class WhatsappComposer(models.TransientModel):
                 "partner_id": partner.id,
             }
         ]
-        poster = record.with_context(context)
+        # a fresh context: the composer's default_* keys must not reach the
+        # records created while posting
+        poster = record.with_env(record.env(context=context))
         if body:
             poster.message_post(
                 body=Markup(plaintext2html(body)),
@@ -393,7 +401,7 @@ class WhatsappComposer(models.TransientModel):
                 {"res_model": record._name, "res_id": record.id}
             )
             poster.with_context(whatsapp_template_id=False).message_post(
-                body="",
+                body=Markup(),
                 attachment_ids=self.attachment_ids.ids,
                 subtype_xmlid="mail.mt_comment",
                 message_type="comment",

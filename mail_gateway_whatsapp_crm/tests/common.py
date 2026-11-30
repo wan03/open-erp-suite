@@ -8,9 +8,12 @@ from odoo.addons.mail_gateway_whatsapp_document.tests.common import WhatsAppComm
 class WhatsAppCrmCommon(WhatsAppCommon):
     @classmethod
     def _agent_groups(cls):
+        # Spec 10.1, plus invoicing so that the agent can open customer
+        # invoices (test 36)
         return (
             "base.group_user,mail_gateway.gateway_user,"
-            "sales_team.group_sale_salesman_all_leads,crm.group_use_lead"
+            "sales_team.group_sale_salesman_all_leads,crm.group_use_lead,"
+            "account.group_account_invoice"
         )
 
     @classmethod

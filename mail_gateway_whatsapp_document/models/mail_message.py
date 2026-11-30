@@ -17,7 +17,9 @@ MIRRORED_FIELDS = (
 class MailMessage(models.Model):
     _inherit = "mail.message"
 
-    whatsapp_wamid = fields.Char(string="WhatsApp message ID", index=True, readonly=True)
+    whatsapp_wamid = fields.Char(
+        string="WhatsApp message ID", index=True, readonly=True
+    )
 
     def _send_to_gateway_thread(self, gateway_channel_id):
         result = super()._send_to_gateway_thread(gateway_channel_id)
@@ -25,12 +27,16 @@ class MailMessage(models.Model):
         if gateway.gateway_type != "whatsapp":
             return result
         message = self.sudo()
-        channel = self.env["discuss.channel"].sudo().search(
-            [
-                ("gateway_id", "=", gateway.id),
-                ("gateway_channel_token", "=", gateway_channel_id.gateway_token),
-            ],
-            limit=1,
+        channel = (
+            self.env["discuss.channel"]
+            .sudo()
+            .search(
+                [
+                    ("gateway_id", "=", gateway.id),
+                    ("gateway_channel_token", "=", gateway_channel_id.gateway_token),
+                ],
+                limit=1,
+            )
         )
         if not channel:
             return result

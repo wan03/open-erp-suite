@@ -11,6 +11,18 @@
     "license": "AGPL-3",
     "development_status": "Alpha",
     "depends": ["mail_gateway_whatsapp_document", "sale_crm"],
-    "data": [],
+    "data": [
+        "data/utm_medium_data.xml",
+        "views/mail_gateway_views.xml",
+        "views/crm_lead_views.xml",
+        "views/sale_order_views.xml",
+        "views/account_move_views.xml",
+    ],
+    "demo": ["demo/mail_whatsapp_template_demo.xml"],
+    "assets": {
+        "web.assets_tests": [
+            "mail_gateway_whatsapp_crm/static/src/js/tours/*.esm.js",
+        ],
+    },
     "installable": True,
 }

@@ -45,9 +45,7 @@ class TestCrm(WhatsAppCrmCommon):
         self.send_template(self.s1, self.t3)
         parameters = self.meta.bodies()[-1]["template"]["components"][0]["parameters"]
         url = self.s1.get_base_url() + self.s1.get_portal_url()
-        self.assertEqual(
-            [p["text"] for p in parameters], ["Ana Pérez", "S00042", url]
-        )
+        self.assertEqual([p["text"] for p in parameters], ["Ana Pérez", "S00042", url])
         self.assertIn("access_token=", parameters[2]["text"])
         message = self.comments(self.s1)[-1]
         self.assertIn("S00042", text_of(message))
@@ -103,7 +101,9 @@ class TestCrm(WhatsAppCrmCommon):
     def test_34_leads_from_new_conversations(self):
         """Test 34 (R61): a gateway with a lead team creates leads for new
         conversations, or uses the contact's open lead."""
-        team = self.env["crm.team"].create({"name": "WhatsApp", "company_id": self.c1.id})
+        team = self.env["crm.team"].create(
+            {"name": "WhatsApp", "company_id": self.c1.id}
+        )
         self.g1.whatsapp_lead_team_id = team
         Lead = self.env["crm.lead"].with_context(active_test=False)
         other = "DO.1000000000000000099"
@@ -125,7 +125,8 @@ class TestCrm(WhatsAppCrmCommon):
         self.assertEqual(lead.contact_name, "Carla")
         self.assertEqual(lead.phone, "+18095550199")
         self.assertEqual(
-            lead.medium_id, self.env.ref("mail_gateway_whatsapp_crm.utm_medium_whatsapp")
+            lead.medium_id,
+            self.env.ref("mail_gateway_whatsapp_crm.utm_medium_whatsapp"),
         )
         self.assertFalse(lead.source_id)
         copy = self.comments(lead)[-1]
@@ -154,7 +155,9 @@ class TestCrm(WhatsAppCrmCommon):
         self.l1.action_set_won()
         self.conversation().sudo().write({"whatsapp_document_model": False})
         self.post_webhook(self.M(id_="wamid.IN14", text="Otra cosa"))
-        new_lead = Lead.search([("partner_id", "=", self.p1.id), ("id", "!=", self.l1.id)])
+        new_lead = Lead.search(
+            [("partner_id", "=", self.p1.id), ("id", "!=", self.l1.id)]
+        )
         self.assertEqual(len(new_lead), 1)
         self.assertEqual(text_of(self.comments(new_lead)[-1]), "Otra cosa")
         # no lead team, no lead
@@ -217,15 +220,21 @@ class TestCrm(WhatsAppCrmCommon):
             ("sale.order", "sale.view_order_form"),
             ("account.move", "account.view_move_form"),
         ]
+        seller = new_test_user(
+            self.env,
+            login="wa_seller",
+            groups="base.group_user,sales_team.group_sale_salesman_all_leads,"
+            "account.group_account_invoice",
+            company_id=self.c1.id,
+            company_ids=[(6, 0, self.c1.ids)],
+        )
         for model, xmlid in views:
             view_id = self.env.ref(xmlid).id
-            arch = self.env[model].with_user(self.agent).get_view(view_id, "form")[
-                "arch"
-            ]
+            arch = (
+                self.env[model].with_user(self.agent).get_view(view_id, "form")["arch"]
+            )
             self.assertIn('name="action_whatsapp_open_composer"', arch, model)
-            arch = self.env[model].with_user(self.plain).get_view(view_id, "form")[
-                "arch"
-            ]
+            arch = self.env[model].with_user(seller).get_view(view_id, "form")["arch"]
             self.assertNotIn('name="action_whatsapp_open_composer"', arch, model)
         for record in (self.l1, self.s1, invoice):
             self.assertTrue(record.with_user(self.agent).whatsapp_available)
@@ -233,7 +242,8 @@ class TestCrm(WhatsAppCrmCommon):
         invoice.button_cancel()
         self.assertFalse(invoice.with_user(self.agent).whatsapp_available)
         with self.assertRaises(AccessError):
-            self.l1.with_user(self.plain).action_whatsapp_open_composer()
+            self.l1.with_user(seller).action_whatsapp_open_composer()
+        self.assertFalse(self.l1.with_user(seller).whatsapp_available)
 
     def test_37_post_access(self):
         """Test 37 (R71): own-documents salesmen cannot send from others' leads."""
@@ -266,6 +276,11 @@ class TestCrm(WhatsAppCrmCommon):
 
     def test_64_demo_templates(self):
         """R64: the demo templates load, as drafts, with their variables bound."""
+        # The test data removed the demo gateway (if demo data was loaded), so
+        # the file is loaded again here.
+        self.env["ir.model.data"].search(
+            [("module", "=", "mail_gateway_whatsapp_crm"), ("model", "like", "mail.")]
+        ).unlink()
         path = get_module_path("mail_gateway_whatsapp_crm")
         convert_file(
             self.env,

@@ -3,9 +3,14 @@
      License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
 <odoo>
     <record id="whatsapp_composer_form_view" model="ir.ui.view">
-        <field name="name">whatsapp.composer.form (in mail_gateway_whatsapp_document)</field>
+        <field
+            name="name"
+        >whatsapp.composer.form (in mail_gateway_whatsapp_document)</field>
         <field name="model">whatsapp.composer</field>
-        <field name="inherit_id" ref="mail_gateway_whatsapp.whatsapp_composer_form_view" />
+        <field
+            name="inherit_id"
+            ref="mail_gateway_whatsapp.whatsapp_composer_form_view"
+        />
         <field name="arch" type="xml">
             <xpath expr="//group" position="before">
                 <field name="available_gateway_ids" invisible="1" />
@@ -71,7 +76,11 @@
                 <attribute name="string">Open conversation</attribute>
             </xpath>
             <xpath expr="//button[@name='action_view_whatsapp']" position="after">
-                <button name="action_record_opt_in" string="Record opt-in" type="object" />
+                <button
+                    name="action_record_opt_in"
+                    string="Record opt-in"
+                    type="object"
+                />
                 <button
                     name="action_record_opt_out"
                     string="Record opt-out"

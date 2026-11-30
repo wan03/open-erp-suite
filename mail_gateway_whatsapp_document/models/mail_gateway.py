@@ -43,8 +43,7 @@ class MailGateway(models.Model):
     )
     whatsapp_optout_reply = fields.Text(
         string="Opt-out confirmation",
-        help="When set, this text is sent back after a customer opts out by "
-        "keyword.",
+        help="When set, this text is sent back after a customer opts out by keyword.",
     )
     whatsapp_document_link_days = fields.Integer(
         string="Document link lifetime (days)",

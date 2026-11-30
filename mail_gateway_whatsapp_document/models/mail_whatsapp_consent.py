@@ -70,7 +70,9 @@ class MailWhatsappConsent(models.Model):
         Partner = self.env["res.partner"].with_context(active_test=False)
         for consent in self:
             consent.partner_id = (
-                Partner.search([("phone_sanitized", "=", consent.phone_sanitized)], limit=1)
+                Partner.search(
+                    [("phone_sanitized", "=", consent.phone_sanitized)], limit=1
+                )
                 if consent.phone_sanitized
                 else False
             )
@@ -91,9 +93,10 @@ class MailWhatsappConsent(models.Model):
         phone = vals.get("phone_sanitized")
         if phone:
             if company is None:
-                company = self.env["res.company"].browse(
-                    vals.get("company_id")
-                ) or self.env.company
+                company = (
+                    self.env["res.company"].browse(vals.get("company_id"))
+                    or self.env.company
+                )
             formatted = self.env["res.partner"]._phone_format(
                 number=phone,
                 country=company.country_id or self.env.company.country_id,

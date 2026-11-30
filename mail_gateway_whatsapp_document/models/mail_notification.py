@@ -39,9 +39,7 @@ class MailNotification(models.Model):
     )
     whatsapp_can_retry = fields.Boolean(compute="_compute_whatsapp_can_retry")
 
-    @api.depends(
-        "notification_status", "gateway_type", "whatsapp_failure_class"
-    )
+    @api.depends("notification_status", "gateway_type", "whatsapp_failure_class")
     def _compute_whatsapp_can_retry(self):
         for notification in self:
             notification.whatsapp_can_retry = (

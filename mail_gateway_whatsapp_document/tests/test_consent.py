@@ -4,7 +4,9 @@
 
 from datetime import datetime
 
-from odoo.exceptions import UserError
+from psycopg2 import IntegrityError
+
+from odoo.exceptions import AccessError, UserError
 from odoo.tests import freeze_time, new_test_user, tagged
 from odoo.tools import mute_logger
 
@@ -96,9 +98,7 @@ class TestConsent(WhatsAppCommon):
             }
         )
         with self.assertNoCall():
-            action.with_context(
-                active_model="res.partner", active_id=self.p2.id
-            ).run()
+            action.with_context(active_model="res.partner", active_id=self.p2.id).run()
         self.env.invalidate_all()
         message = self.comments(self.p2)[-1]
         notification = self.gateway_notifications(message)
@@ -285,11 +285,15 @@ class TestConsent(WhatsAppCommon):
     def test_r30_constraints_and_tracking(self):
         """R30: one consent per company and number; history is tracked."""
         Consent = self.env["mail.whatsapp.consent"]
-        with self.assertRaises(Exception), self.cr.savepoint():
-            Consent.create({"company_id": self.c1.id, "phone_sanitized": "+18095550101"})
-        with self.assertRaises(Exception), self.cr.savepoint():
+        with self.assertRaises(IntegrityError), self.cr.savepoint():
+            Consent.create(
+                {"company_id": self.c1.id, "phone_sanitized": "+18095550101"}
+            )
+        with self.assertRaises(IntegrityError), self.cr.savepoint():
             Consent.create({"company_id": self.c1.id})
-        self.k1.with_user(self.agent).write({"state": "opt_out", "source": "phone_call"})
+        self.k1.with_user(self.agent).write(
+            {"state": "opt_out", "source": "phone_call"}
+        )
         self.env.flush_all()
         self.env.cr.precommit.run()
         self.assertEqual(self.k1.change_user_id, self.agent)
@@ -299,7 +303,7 @@ class TestConsent(WhatsAppCommon):
     def test_r72_access(self):
         """R72: internal users read, agents write, only administrators delete."""
         self.assertTrue(self.k1.with_user(self.plain).state)
-        with self.assertRaises(Exception):
+        with self.assertRaises(AccessError):
             self.k1.with_user(self.plain).write({"state": "opt_out"})
-        with self.assertRaises(Exception):
+        with self.assertRaises(AccessError):
             self.k1.with_user(self.agent).unlink()

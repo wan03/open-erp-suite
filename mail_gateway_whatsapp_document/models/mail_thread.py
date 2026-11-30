@@ -16,9 +16,13 @@ class MailThread(models.AbstractModel):
         if link:
             token = link.gateway_token
         else:
-            number = self._phone_format(number=self[field_name]) if field_name else False
+            number = (
+                self._phone_format(number=self[field_name]) if field_name else False
+            )
             if not number:
-                raise UserError(self.env._("This phone number is not valid for WhatsApp."))
+                raise UserError(
+                    self.env._("This phone number is not valid for WhatsApp.")
+                )
             token = number.replace("+", "")
             if partner:
                 Service._whatsapp_create_link(partner, gateway, token)
