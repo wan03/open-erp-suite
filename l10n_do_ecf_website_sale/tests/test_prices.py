@@ -95,7 +95,8 @@ class TestPrices(WebsiteSaleDoCommon):
         self.assertEqual(product_page.count(NOTICE), 1)
         tree = html.fromstring(product_page)
         self.assertEqual(
-            len(tree.cssselect("div[name=product_price] .o_l10n_do_ecf_itbis_notice")), 1
+            len(tree.cssselect("div[name=product_price] .o_l10n_do_ecf_itbis_notice")),
+            1,
         )
         shop_page = self._get("/shop").text
         self.assertEqual(shop_page.count(NOTICE), 1)
@@ -107,7 +108,11 @@ class TestPrices(WebsiteSaleDoCommon):
         self.assertEqual(cart_page.count(NOTICE), 1)
         tree = html.fromstring(cart_page)
         self.assertEqual(
-            len(tree.cssselect("tr[name=o_order_total_untaxed] .o_l10n_do_ecf_itbis_notice")),
+            len(
+                tree.cssselect(
+                    "tr[name=o_order_total_untaxed] .o_l10n_do_ecf_itbis_notice"
+                )
+            ),
             1,
         )
 
@@ -115,10 +120,10 @@ class TestPrices(WebsiteSaleDoCommon):
         for url in (self.product_chair.website_url, "/shop", "/shop/cart"):
             self.assertNotIn(NOTICE, self._get(url).text, url)
 
-    def test_r11_no_notice_elsewhere(self):
-        """R11: websites that are not DO websites never show the notice."""
+        # Websites that are not DO websites never show it.
         self.website.company_id = self.company_us
         self.website.show_line_subtotals_tax_selection = "tax_excluded"
+        self.assertFalse(self.website._l10n_do_ecf_ws_show_itbis_notice())
         self.assertNotIn(NOTICE, self._get("/shop").text)
 
     # ------------------------------------------------------------------
@@ -174,7 +179,7 @@ class TestPrices(WebsiteSaleDoCommon):
         """R12: an order without tax shows one row "ITBIS" with 0.00, also on the
         confirmation and portal pages."""
         untaxed = self._create_shop_product(
-            "Producto exento", 500.0, self.env["account.tax"], type="service"
+            "Producto exento", 500.0, self.env["account.tax"], kind="service"
         )
         customer = self._create_customer("Ana Prueba", "ana@cliente.test")
         order = self._create_cart(customer, [(untaxed, 1)])

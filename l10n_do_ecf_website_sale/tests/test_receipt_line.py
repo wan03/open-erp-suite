@@ -122,6 +122,7 @@ class TestReceiptLine(WebsiteSaleDoCommon):
         """R25, R26: an order without kind has no receipt line."""
         order = self._create_cart(self.ana, [(self.product_chair, 1)])
         order.action_confirm()
+        self.assertEqual(order._l10n_do_ecf_ws_receipt_line(), "")
         confirmation, portal = self._pages(order)
         self.assertNotIn("Fiscal receipt:", confirmation)
         self.assertNotIn("Fiscal receipt:", portal)

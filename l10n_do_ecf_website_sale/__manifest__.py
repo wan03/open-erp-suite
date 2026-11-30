@@ -14,8 +14,18 @@
         "website_sale",
         "website_sale_require_legal",
     ],
-    "data": [],
+    "data": [
+        "data/website_checkout_step_data.xml",
+        "views/templates.xml",
+        "views/sale_order_views.xml",
+        "views/res_config_settings_views.xml",
+    ],
+    "post_init_hook": "post_init_hook",
+    "uninstall_hook": "uninstall_hook",
     "assets": {
+        "web.assets_frontend": [
+            "l10n_do_ecf_website_sale/static/src/interactions/*.esm.js",
+        ],
         "web.assets_tests": [
             "l10n_do_ecf_website_sale/static/tests/tours/*.esm.js",
         ],

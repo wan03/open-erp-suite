@@ -68,7 +68,9 @@ class TestInvoiceType(WebsiteSaleDoCommon):
         order.l10n_do_ecf_receipt_kind = "32"
         order.action_confirm()
         invoice = order._create_invoices()
-        self.assertEqual(invoice.commercial_partner_id.l10n_do_ecf_fiscal_category, "taxpayer")
+        self.assertEqual(
+            invoice.commercial_partner_id.l10n_do_ecf_fiscal_category, "taxpayer"
+        )
         self.assertEqual(invoice.l10n_latam_document_type_id.code, "32")
 
     def test_r23_down_payment_and_credit_note(self):
@@ -169,4 +171,6 @@ class TestInvoiceType(WebsiteSaleDoCommon):
             }
         )
         order.action_confirm()
-        self.assertEqual(order._create_invoices().l10n_latam_document_type_id.code, "32")
+        self.assertEqual(
+            order._create_invoices().l10n_latam_document_type_id.code, "32"
+        )

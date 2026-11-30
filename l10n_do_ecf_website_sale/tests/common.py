@@ -79,12 +79,14 @@ class WebsiteSaleDoCommon(EcfCommon, HttpCase):
         cls.product_chair = cls._create_shop_product(
             "Silla Ejemplo", 1000.0, cls.tax_18, default_code="SE-1"
         )
-        cls.product_table = cls._create_shop_product("Mesa Grande", 300000.0, cls.tax_18)
+        cls.product_table = cls._create_shop_product(
+            "Mesa Grande", 300000.0, cls.tax_18
+        )
         cls.product_consult = cls._create_shop_product(
-            "Consulta", 0.0, cls.env["account.tax"], type="service"
+            "Consulta", 0.0, cls.env["account.tax"], kind="service"
         )
         cls.product_tip = cls._create_shop_product(
-            "Servicio de mesa", 100.0, cls.tax_tip, type="service"
+            "Servicio de mesa", 100.0, cls.tax_tip, kind="service"
         )
         delivery_product = cls.env["product.product"].create(
             {"name": "Mensajería", "type": "service", "taxes_id": [Command.clear()]}
@@ -101,11 +103,11 @@ class WebsiteSaleDoCommon(EcfCommon, HttpCase):
         )
 
     @classmethod
-    def _create_shop_product(cls, name, price, taxes, type="consu", **values):
+    def _create_shop_product(cls, name, price, taxes, kind="consu", **values):
         return cls.env["product.product"].create(
             {
                 "name": name,
-                "type": type,
+                "type": kind,
                 "list_price": price,
                 "taxes_id": [Command.set(taxes.ids)],
                 "is_published": True,

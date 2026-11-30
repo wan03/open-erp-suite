@@ -112,7 +112,9 @@ class TestFiscalReceiptStep(WebsiteSaleDoCommon):
         self.assertEqual(self._submit(receipt_kind="32").status_code, 404)
         self.assertEqual(self._main_button_href(), "/shop/payment")
         tree = html.fromstring(self._get("/shop/checkout").text)
-        self.assertNotIn("Fiscal receipt", tree.cssselect(".o_wizard")[0].text_content())
+        self.assertNotIn(
+            "Fiscal receipt", tree.cssselect(".o_wizard")[0].text_content()
+        )
         self.assertEqual(self._get("/shop/payment").status_code, 200)
 
     # ------------------------------------------------------------------
@@ -171,7 +173,9 @@ class TestFiscalReceiptStep(WebsiteSaleDoCommon):
         )
         self._open_session(order_3)
         self.assertRedirectsTo(
-            self._submit(receipt_kind="31", credit_vat="130000001", credit_name="x" * 150),
+            self._submit(
+                receipt_kind="31", credit_vat="130000001", credit_name="x" * 150
+            ),
             "/shop/payment",
         )
 

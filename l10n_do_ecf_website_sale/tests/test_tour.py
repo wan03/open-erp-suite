@@ -21,7 +21,10 @@ class TestCheckoutTour(WebsiteSaleDoCommon):
             self.product_chair.website_url, "l10n_do_ecf_website_sale_tour", login=None
         )
         order = self.env["sale.order"].search(
-            [("website_id", "=", self.website.id), ("partner_id.name", "=", "Ana Prueba")]
+            [
+                ("website_id", "=", self.website.id),
+                ("partner_id.name", "=", "Ana Prueba"),
+            ]
         )
         self.assertEqual(len(order), 1)
         self.assertEqual(order.l10n_do_ecf_receipt_kind, "31")

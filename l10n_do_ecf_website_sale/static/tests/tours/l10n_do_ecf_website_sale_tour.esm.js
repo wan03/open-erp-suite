@@ -37,7 +37,7 @@ registry.category("web_tour.tours").add("l10n_do_ecf_website_sale_tour", {
         },
         {
             content: "Continue from the delivery step to the fiscal receipt",
-            trigger: "a[name='website_sale_main_button'][href^='/es_DO/shop/fiscal_receipt']",
+            trigger: "a[name='website_sale_main_button'][href*='/shop/fiscal_receipt']",
             run: "click",
             expectUnloadPage: true,
         },
