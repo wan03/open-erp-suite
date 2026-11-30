@@ -8,6 +8,7 @@ layout the spec measured on BCRD's files (R8, R9). Nothing from BCRD is committe
 """
 
 import io
+import logging
 import math
 import threading
 import time
@@ -17,6 +18,8 @@ import openpyxl
 
 from odoo import Command
 from odoo.tests import TransactionCase
+
+_logger = logging.getLogger(__name__)
 
 USD_HEADER = ["Año", "Mes", "Día", "Compra", "Venta"]
 # Acceptance data U1 (spec, "Acceptance tests"): sheet rows 4 to 9.
@@ -63,8 +66,9 @@ def make_workbook(
     blank_rows=1,
 ):
     """Build an .xlsx in BCRD's measured layout (R8, R9): a title row, an empty
-    row, the header row (row 3; later with more blank rows), the data rows, trailing empty rows (cells that
-    exist but hold no value) and an optional footnote row."""
+    row, the header row (row 3, later with more blank rows), the data rows,
+    trailing empty rows (cells that exist but hold no value) and an optional
+    footnote row."""
     workbook = openpyxl.Workbook()
     for name in extra_sheets:
         workbook.create_sheet(name).append(["Promedios de prueba"])
@@ -132,8 +136,9 @@ class FakeBcrdServer:
                 kind, value = server.routes.get(self.path, ("status", 404))
                 try:
                     self._answer(kind, value)
-                except (BrokenPipeError, ConnectionResetError):
-                    pass
+                except (BrokenPipeError, ConnectionResetError) as error:
+                    # The module hung up on purpose (size limit, timeout).
+                    _logger.debug("fake BCRD server: %s", error)
 
             def do_HEAD(self):  # pragma: no cover - the module only GETs
                 server.log.append(("HEAD", self.path, dict(self.headers.items())))
@@ -145,9 +150,7 @@ class FakeBcrdServer:
                     self.send_response(200)
                     self.send_header("Content-Type", "application/octet-stream")
                     self.send_header("Content-Length", str(len(value)))
-                    self.send_header(
-                        "Last-Modified", "Fri, 06 Nov 2026 21:15:00 GMT"
-                    )
+                    self.send_header("Last-Modified", "Fri, 06 Nov 2026 21:15:00 GMT")
                     self.end_headers()
                     self.wfile.write(value)
                 elif kind == "status":
@@ -310,4 +313,3 @@ class BcrdCommon(TransactionCase):
         return provider.message_ids.filtered(
             lambda m: "skipped" in (m.body or "").lower()
         )
-

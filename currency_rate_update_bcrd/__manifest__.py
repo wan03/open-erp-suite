@@ -12,7 +12,11 @@
     "development_status": "Beta",
     "depends": ["currency_rate_update"],
     "external_dependencies": {"python": ["openpyxl"]},
-    "data": [],
+    "data": [
+        "data/ir_config_parameter.xml",
+        "data/ir_cron.xml",
+        "views/res_currency_rate_provider_views.xml",
+    ],
     "assets": {
         "web.assets_tests": [
             "currency_rate_update_bcrd/static/src/js/tours/currency_rate_update_bcrd_tour.esm.js",

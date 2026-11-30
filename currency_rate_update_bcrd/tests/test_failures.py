@@ -20,7 +20,6 @@ from .common import (
     O1_ROWS,
     OTHER_HEADER,
     U1_ROWS,
-    USD_HEADER,
     BcrdCommon,
     other_workbook,
     usd_workbook,
@@ -258,7 +257,9 @@ class TestFailures(BcrdCommon):
     def test_normalize(self):
         """R20: labels are compared without accents, case, leading asterisks
         or extra spaces."""
-        self.assertEqual(normalize("*BOLIVAR FUERTE VENEZOLANO "), "BOLIVAR FUERTE VENEZOLANO")
+        self.assertEqual(
+            normalize("*BOLIVAR FUERTE VENEZOLANO "), "BOLIVAR FUERTE VENEZOLANO"
+        )
         self.assertEqual(normalize("Día"), "DIA")
         self.assertEqual(normalize("Año"), "ANO")
         self.assertEqual(normalize("  Real   Brasileño "), "REAL BRASILENO")
@@ -304,8 +305,6 @@ class TestFailures(BcrdCommon):
         self.provider.bcrd_date_rule = "market"
         self.provider.currency_ids = self.usd
         self.run_wizard(date(2026, 11, 1), date(2026, 11, 30))
-        self.assertRates(
-            self.usd, {date(2026, 11, 5): 58.1, date(2026, 11, 12): 58.5}
-        )
+        self.assertRates(self.usd, {date(2026, 11, 5): 58.1, date(2026, 11, 12): 58.5})
         self.assertIn("2 skipped cells (sheet rows 7, 8)", self.notes().body)
         self.assertIn("0 skipped rows", self.notes().body)

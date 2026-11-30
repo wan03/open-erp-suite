@@ -13,3 +13,4 @@ Every module of this repository, with a one-line purpose (see `standards/naming.
 | `mail_gateway_whatsapp_crm`      | WhatsApp buttons on leads, quotations and invoices; contacts from leads; leads from new conversations.                 |
 | `website_crm_lead_capture`       | Website lead forms with tags, source and campaign, landing-page UTM without cookies, marketing consent and a honeypot. |
 | `resource_booking_policy`        | Minimum notice, horizon, buffers, seats per slot and a slot lock for OCA `resource_booking` types.                     |
+| `currency_rate_update_bcrd`      | Daily exchange rates from Banco Central de la República Dominicana for OCA's rate updater.                             |

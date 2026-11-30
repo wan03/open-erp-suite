@@ -9,7 +9,14 @@ from unittest import mock
 from odoo import Command
 from odoo.tests import freeze_time, tagged
 
-from .common import O1_ROWS, U1_ROWS, BcrdCommon, cut_after, other_workbook, usd_workbook
+from .common import (
+    O1_ROWS,
+    U1_ROWS,
+    BcrdCommon,
+    cut_after,
+    other_workbook,
+    usd_workbook,
+)
 
 
 @tagged("post_install", "-at_install")
@@ -17,7 +24,9 @@ class TestSchedule(BcrdCommon):
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
-        cls.provider.write({"next_run": date(2026, 11, 6), "last_successful_run": False})
+        cls.provider.write(
+            {"next_run": date(2026, 11, 6), "last_successful_run": False}
+        )
 
     def serve_until(self, day):
         self.serve(
@@ -46,12 +55,8 @@ class TestSchedule(BcrdCommon):
         """R25, R27.2, R37 (test 8): Friday's run stores Thursday's rate on
         Friday and Friday's rate on Monday, provisionally."""
         self.step_08()
-        self.assertRates(
-            self.usd, {date(2026, 11, 6): 58.1, date(2026, 11, 9): 58.2}
-        )
-        self.assertRates(
-            self.eur, {date(2026, 11, 6): 67.1, date(2026, 11, 9): 67.2}
-        )
+        self.assertRates(self.usd, {date(2026, 11, 6): 58.1, date(2026, 11, 9): 58.2})
+        self.assertRates(self.eur, {date(2026, 11, 6): 67.1, date(2026, 11, 9): 67.2})
         self.assertEqual(self.provider.last_successful_run, date(2026, 11, 9))
 
     def test_09_weekend(self):
@@ -61,9 +66,7 @@ class TestSchedule(BcrdCommon):
         messages = self.provider.message_ids
         self.scheduled_update("2026-11-08 00:01:00")
         self.scheduled_update("2026-11-10 00:01:00")
-        self.assertRates(
-            self.usd, {date(2026, 11, 6): 58.1, date(2026, 11, 9): 58.2}
-        )
+        self.assertRates(self.usd, {date(2026, 11, 6): 58.1, date(2026, 11, 9): 58.2})
         self.assertEqual(self.provider.message_ids, messages)
         self.assertEqual(self.provider.last_successful_run, date(2026, 11, 9))
 
@@ -107,8 +110,13 @@ class TestSchedule(BcrdCommon):
         """R26, R58: the clean-up touches only the provider's company and
         currencies, and only dates before the newest market date."""
         self.step_09()
+        # Its own provider does not run here (no automatic updates).
         other_company = self.env["res.company"].create(
-            {"name": "Otra Ficticia SRL", "currency_id": self.dop.id}
+            {
+                "name": "Otra Ficticia SRL",
+                "currency_id": self.dop.id,
+                "currency_rates_autoupdate": False,
+            }
         )
         other_provider = self.Provider.create(
             {

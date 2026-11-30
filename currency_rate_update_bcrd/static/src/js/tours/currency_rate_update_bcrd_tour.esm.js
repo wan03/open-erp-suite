@@ -56,6 +56,26 @@ function addCurrency(code) {
     ];
 }
 
+function setDate(field, value) {
+    return [
+        {
+            content: `Open the ${field} input`,
+            trigger: `.modal div[name="${field}"] button, .modal div[name="${field}"] input`,
+            run: "click",
+        },
+        {
+            content: `${field}: ${value}`,
+            trigger: `.modal div[name="${field}"] input`,
+            run: `edit ${value}`,
+        },
+        {
+            content: `Confirm ${field}`,
+            trigger: `.modal div[name="${field}"] input`,
+            run: "press Enter",
+        },
+    ];
+}
+
 registry.category("web_tour.tours").add("currency_rate_update_bcrd_tour", {
     url: "/odoo",
     steps: () => [
@@ -122,21 +142,8 @@ registry.category("web_tour.tours").add("currency_rate_update_bcrd_tour", {
             trigger: '.o_form_view button:contains("Update Rates Now")',
             run: "click",
         },
-        {
-            content: "From 2026-11-05",
-            trigger: '.modal div[name="date_from"] input',
-            run: "edit 11/05/2026",
-        },
-        {
-            content: "To 2026-11-06",
-            trigger: '.modal div[name="date_to"] input',
-            run: "edit 11/06/2026",
-        },
-        {
-            content: "Leave the date field",
-            trigger: '.modal div[name="provider_ids"]',
-            run: "click",
-        },
+        ...setDate("date_from", "11/05/2026"),
+        ...setDate("date_to", "11/06/2026"),
         {
             content: "Update",
             trigger: '.modal button[name="action_update"]',
@@ -177,7 +184,8 @@ registry.category("web_tour.tours").add("currency_rate_update_bcrd_tour", {
         },
         {
             content: "The rates list shows the rate stored for 2026-11-06",
-            trigger: 'div[name="rate_ids"] .o_data_row td[name="name"]:contains("11/06/2026")',
+            trigger:
+                'div[name="rate_ids"] .o_data_row td[name="name"]:contains("Nov 6")',
         },
     ],
 });

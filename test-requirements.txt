@@ -17,3 +17,6 @@ phonenumbers==8.12.57
 # resource_booking_policy (specs/website_resource_booking.md, section 1, Q3): the OCA
 # booking engine it extends; it brings web_calendar_slot_duration.
 odoo-addon-resource_booking==19.0.1.0.2
+# currency_rate_update_bcrd (specs/currency_rate_update_bcrd.md, R1): the OCA rate
+# updater it adds a provider to, at the version the distribution pins.
+odoo-addon-currency_rate_update==19.0.1.0.1.12

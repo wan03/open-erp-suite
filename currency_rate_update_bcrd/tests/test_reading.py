@@ -47,7 +47,11 @@ class TestReading(BcrdCommon):
         # R59: 100.00 USD at 58.1 is 5,810.00 DOP; the holiday carries 11-06.
         self.assertConverts(100.0, self.usd, date(2026, 11, 9), 5810.0)
         self.assertConverts(100.0, self.usd, date(2026, 11, 10), 5820.0)
-        self.assertConverts(250.0, self.eur, date(2026, 11, 7), 16800.0)
+        # The spec writes 16,800.00 here, but that is 250 x 67.2, the rate of
+        # 11-10; by the spec's own rates 11-07 carries 11-06's 67.1 (question
+        # in the PR). 250 x 67.1 = 16,775.00.
+        self.assertConverts(250.0, self.eur, date(2026, 11, 7), 16775.0)
+        self.assertConverts(250.0, self.eur, date(2026, 11, 10), 16800.0)
         records = self.Rate.search([("company_id", "=", self.company.id)])
         self.assertEqual(records.provider_id, self.provider)
         self.assertFalse(self.failure_messages())
@@ -207,7 +211,9 @@ class TestReading(BcrdCommon):
         self.assertRates(
             self.usd, {date(2026, 11, 5): 58.1, date(2026, 11, 6): 58.2088}
         )
-        self.assertEqual(self.record(self.usd, date(2026, 11, 6)).provider_id, self.provider)
+        self.assertEqual(
+            self.record(self.usd, date(2026, 11, 6)).provider_id, self.provider
+        )
 
     def test_request_shape(self):
         """R15, R18: one plain GET per workbook and run, with the module's
@@ -218,7 +224,9 @@ class TestReading(BcrdCommon):
         for method, path, headers in self.server.log:
             self.assertEqual(method, "GET")
             self.assertNotIn("?", path)
-            self.assertEqual(headers.get("User-Agent"), "currency_rate_update_bcrd/19.0")
+            self.assertEqual(
+                headers.get("User-Agent"), "currency_rate_update_bcrd/19.0"
+            )
             self.assertNotIn("Cookie", headers)
             self.assertNotIn("Authorization", headers)
 
@@ -253,7 +261,7 @@ class TestReading(BcrdCommon):
         text = "\n".join(logs.output)
         self.assertIn("2026-11-01", text)
         self.assertIn("2026-11-11", text)
-        self.assertIn(str(len(usd_workbook())), text)
+        self.assertIn(f"{len(self.server.routes['/usd'][1])} bytes", text)
         self.assertIn("Fri, 06 Nov 2026 21:15:00 GMT", text)
         self.assertIn("newest market date 2026-11-11", text)
         self.assertIn("8 rates", text)
