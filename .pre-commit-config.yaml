@@ -47,6 +47,12 @@ repos:
         entry: found obsolete files; remove them
         files: '^(\.travis\.yml|\.t2d\.yml|CONTRIBUTING\.md|\.prettierrc\.yml|\.eslintrc\.yml)$'
         language: fail
+      - id: check-distribution
+        name: check-distribution (specs/distribution.md R100)
+        entry: scripts/check-distribution
+        language: system
+        files: ^(distribution|scripts)/
+        pass_filenames: false
   - repo: https://github.com/sbidoul/whool
     rev: v1.3
     hooks:

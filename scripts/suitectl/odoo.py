@@ -16,7 +16,7 @@ LOG_RECORD = re.compile(
     r"^\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2},\d{3} \d+ "
     r"(?P<level>DEBUG|INFO|WARNING|ERROR|CRITICAL) "
 )
-PENDING = re.compile(r"Updating addons for their hash changed: (?P<names>[^ ]+?)\.?$")
+PENDING = re.compile(r"Updating addons for their hash changed: (?P<names>\S+?)\.?\s*$")
 
 
 @dataclass
