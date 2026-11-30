@@ -8,8 +8,7 @@ registry.category("web_tour.tours").add("l10n_do_ecf_revocation_tour", {
     steps: () => [
         {
             content: "The issuing CA's list has not been downloaded yet",
-            trigger:
-                `${ISSUING_ROW} .o_field_widget[name="state"]:contains("Not downloaded")`,
+            trigger: `${ISSUING_ROW} .o_field_widget[name="state"]:contains("Not downloaded")`,
         },
         {
             content: "Download it now",

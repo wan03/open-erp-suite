@@ -390,8 +390,7 @@ class L10nDoEcfResponse(models.Model):
             [
                 {**Result._vals(result), "response_id": self.id}
                 for result in results
-                if result["result"] != "clear"
-                or result["certificate_serial"] in listed
+                if result["result"] != "clear" or result["certificate_serial"] in listed
             ]
         )
 
@@ -399,9 +398,9 @@ class L10nDoEcfResponse(models.Model):
         """RV17: apply the response as if a user had accepted it, without pinning
         its certificate."""
         self.ensure_one()
-        signers = (
-            self.revocation_result_ids.sudo().source_ids & refreshed
-        ).mapped("signer_subject")
+        signers = (self.revocation_result_ids.sudo().source_ids & refreshed).mapped(
+            "signer_subject"
+        )
         self._set_revocation_results(results)
         document = self.document_id
         if self.kind == "acecf":

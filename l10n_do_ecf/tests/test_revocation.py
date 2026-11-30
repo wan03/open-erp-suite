@@ -329,9 +329,13 @@ class TestRevocation(SignerCommon):
             manual = self.add_manual(root)
             self.assertEqual(manual.origin, "manual")
             self.assertIn("CN=Test Issuing CA", manual.signer_subject)
-            spki = self.issuing[1].public_key().public_bytes(
-                serialization.Encoding.DER,
-                serialization.PublicFormat.SubjectPublicKeyInfo,
+            spki = (
+                self.issuing[1]
+                .public_key()
+                .public_bytes(
+                    serialization.Encoding.DER,
+                    serialization.PublicFormat.SubjectPublicKeyInfo,
+                )
             )
             self.assertEqual(manual.signer_key_hash, hashlib.sha256(spki).hexdigest())
         self.serve_defaults()
@@ -940,8 +944,10 @@ class TestRevocation(SignerCommon):
         self.assertEqual(
             Sources.search([("root_id", "=", root.id)]), root_source | manual
         )
-        entries = self.env[ENTRY].with_user(self.mgr_a).search(
-            [("source_id", "=", manual.id)]
+        entries = (
+            self.env[ENTRY]
+            .with_user(self.mgr_a)
+            .search([("source_id", "=", manual.id)])
         )
         self.assertEqual(entries.mapped("serial"), ["1002"])
         attachment = manual.crl_attachment_id.with_user(self.mgr_a)

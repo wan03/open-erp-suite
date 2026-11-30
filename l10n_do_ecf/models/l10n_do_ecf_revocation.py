@@ -734,13 +734,17 @@ class L10nDoEcfRevocationSource(models.Model):
             return result, created
         current = covering.filtered(lambda s: s._is_current(at, received_after))
         if current:
-            entry = self.env["l10n_do_ecf.revocation.entry"].sudo().search(
-                [
-                    ("source_id", "in", current.ids),
-                    ("serial", "=", result["certificate_serial"]),
-                ],
-                order="revocation_date, id",
-                limit=1,
+            entry = (
+                self.env["l10n_do_ecf.revocation.entry"]
+                .sudo()
+                .search(
+                    [
+                        ("source_id", "in", current.ids),
+                        ("serial", "=", result["certificate_serial"]),
+                    ],
+                    order="revocation_date, id",
+                    limit=1,
+                )
             )
             if entry:
                 result.update(
