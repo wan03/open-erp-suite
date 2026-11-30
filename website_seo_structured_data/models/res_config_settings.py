@@ -44,7 +44,8 @@ class ResConfigSettings(models.TransientModel):
         readonly=False,
     )
     website_seo_opening_hours_count = fields.Integer(
-        compute="_compute_website_seo_opening_hours_count"
+        string="Number of opening hours lines",
+        compute="_compute_website_seo_opening_hours_count",
     )
 
     @api.depends("website_id")
