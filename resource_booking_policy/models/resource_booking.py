@@ -28,6 +28,9 @@ SLOT_FIELDS = (
 )
 # Of those, the ones that start a lock when a booking is created.
 CREATE_LOCK_FIELDS = ("start", "stop", "combination_id", "seat_count")
+# Set while this module creates or writes bookings: the combination is then
+# assigned for that operation, not recomputed later by a flush.
+ASSIGNING_KEY = "resource_booking_policy_assigning"
 
 
 def _aware(value):
@@ -264,9 +267,7 @@ class ResourceBooking(models.Model):
             )
         booking = self.with_context(**{IGNORE_MEETINGS_KEY: ignored})
         intervals = _merge_intervals(
-            booking._get_intervals(
-                day_start, end_dt, combination.with_env(booking.env)
-            )
+            booking._get_intervals(day_start, end_dt, combination.with_env(booking.env))
         )
         for free_start, free_stop, _records in intervals:
             start = free_start
@@ -316,7 +317,7 @@ class ResourceBooking(models.Model):
             if self._policy_fits(combination, self.start, self.stop, occupancy):
                 return combination
         best = super()._get_best_combination()
-        if not best and self._origin:
+        if not best and self._origin and self.env.context.get(ASSIGNING_KEY):
             self._policy_raise_no_combination(candidates, occupancy)
         return best
 
@@ -326,13 +327,19 @@ class ResourceBooking(models.Model):
         meeting = self.meeting_id
         return bool(
             self.combination_id
+            and self.combination_id in self.type_id.combination_rel_ids.combination_id
             and meeting
             and (meeting.start, meeting.stop) == (self.start, self.stop)
         )
 
     def _policy_raise_no_combination(self, candidates, occupancy):
         """R6, R10: refuse a saved booking that no combination can take, rather
-        than leave it scheduled without resources."""
+        than leave it scheduled without resources.
+
+        Only while this module creates or writes the booking: `resource_booking`'s
+        portal route catches a refused start but keeps the pending recompute,
+        which then runs again at the end of the request, where it must stay
+        silent as it does without this module."""
         sessions_left = [
             self._policy_seats_left(occupancy, combination, self.start, self.stop)
             for combination in candidates
@@ -541,16 +548,22 @@ class ResourceBooking(models.Model):
                 vals.get("combination_auto_assign", True),
             )
         resources._booking_lock()
-        bookings = super().create(vals_list)
+        bookings = (
+            super(ResourceBooking, self.with_context(**{ASSIGNING_KEY: True}))
+            .create(vals_list)
+            .with_env(self.env)
+        )
         bookings._check_start_policy()
         bookings._check_session_seats()
         return bookings
 
     def write(self, vals):
-        if any(name in vals for name in SLOT_FIELDS):
-            self._policy_lock_resources(vals)
+        booking_self = self.with_context(**{ASSIGNING_KEY: True})
+        if not any(name in vals for name in SLOT_FIELDS):
+            return super(ResourceBooking, booking_self).write(vals)
+        self._policy_lock_resources(vals)
         before = self._policy_snapshot()
-        result = super().write(vals)
+        result = super(ResourceBooking, booking_self).write(vals)
         after = self._policy_snapshot()
         if "start" in vals:
             self.filtered(

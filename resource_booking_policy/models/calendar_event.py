@@ -1,7 +1,7 @@
 # Copyright 2026 open-erp-suite contributors
 # License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl).
 
-from odoo import api, models
+from odoo import models
 from odoo.fields import Domain
 
 # Context keys set only while the booking policy analyses availability.
@@ -12,7 +12,6 @@ PERSONAL_ONLY_KEY = "resource_booking_policy_personal_only"
 class CalendarEvent(models.Model):
     _inherit = "calendar.event"
 
-    @api.model
     def _search(self, domain, *args, **kwargs):
         """Narrow the events that `resource_booking` counts as busy.
 
@@ -34,6 +33,7 @@ class CalendarEvent(models.Model):
         result = super().write(vals)
         moved = self.filtered(lambda event: before[event] != (event.start, event.stop))
         bookings = moved.sudo().resource_booking_ids.with_env(self.env)
-        bookings._check_start_policy()
-        bookings._check_session_seats()
+        if bookings:
+            bookings._check_start_policy()
+            bookings._check_session_seats()
         return result

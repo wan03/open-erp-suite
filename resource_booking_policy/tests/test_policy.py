@@ -114,8 +114,12 @@ class TestPolicy(PolicyCase):
         overlaps another booking of the same resource."""
         self._book(self.consultation, local(2027, 3, 9, 9), partner=self.alice)
         with self.assertRaises(ValidationError):
-            self._book(self.demo, local(2027, 3, 9, 10), combination_auto_assign=False,
-                       combination_id=self.c_luis.id)
+            self._book(
+                self.demo,
+                local(2027, 3, 9, 10),
+                combination_auto_assign=False,
+                combination_id=self.c_luis.id,
+            )
         # Half-open intervals: a booking starting at the padded end fits.
         booking = self._book(
             self.consultation, local(2027, 3, 9, 10, 30), partner=self.bob

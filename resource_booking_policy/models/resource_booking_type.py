@@ -70,8 +70,7 @@ class ResourceBookingType(models.Model):
     max_seats_per_booking = fields.Integer(
         string="Seats per booking",
         default=1,
-        help="The most seats one booking may take, unless a booking manager "
-        "makes it.",
+        help="The most seats one booking may take, unless a booking manager makes it.",
     )
 
     @api.constrains("seats_per_slot", "max_seats_per_booking")

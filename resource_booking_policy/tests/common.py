@@ -10,7 +10,6 @@ from datetime import datetime, timedelta
 from pytz import timezone, utc
 
 from odoo import Command
-
 from odoo.tests import TransactionCase
 
 SANTO_DOMINGO = timezone("America/Santo_Domingo")
@@ -63,9 +62,7 @@ def create_fixture(cls):
                     "lang": "en_US",
                     "company_id": cls.company.id,
                     "company_ids": [Command.set(cls.company.ids)],
-                    "group_ids": [
-                        Command.set([env.ref(group).id for group in groups])
-                    ],
+                    "group_ids": [Command.set([env.ref(group).id for group in groups])],
                 }
             )
         )
@@ -217,10 +214,11 @@ class PolicyMixin:
         """Local "HH:MM" starts offered on a Santo Domingo date."""
         booking = self._pending(booking_type, **vals)
         slots = booking._get_available_slots(*self._day_window(day))
+        starts = sorted(start for day_slots in slots.values() for start in day_slots)
         return [
-            slot.astimezone(SANTO_DOMINGO).strftime("%H:%M")
-            for slot in sorted(s for slots_of_day in slots.values() for s in slots_of_day)
-            if slot.astimezone(SANTO_DOMINGO).date() == day
+            start.astimezone(SANTO_DOMINGO).strftime("%H:%M")
+            for start in starts
+            if start.astimezone(SANTO_DOMINGO).date() == day
         ]
 
     def _seats(self, booking_type, day, **vals):
