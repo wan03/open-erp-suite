@@ -49,6 +49,8 @@ class TestStructuredData(WebsiteSaleSeoCase):
 
     def test_r51_price_valid_until(self):
         """R51, test 33: a pricelist rule with an end date gives priceValidUntil."""
+        # R51: the rule's end is read in the company's time zone.
+        self.website.company_id.partner_id.sudo().write({"tz": "America/Santo_Domingo"})
         self.env.ref("base.group_user").implied_ids += self.env.ref(
             "product.group_product_pricelist"
         )
@@ -80,7 +82,6 @@ class TestStructuredData(WebsiteSaleSeoCase):
         self.assertEqual(offer["priceValidUntil"], "2027-01-31")
         # The end is read in the company's time zone: 23:59 on 31 January in Santo
         # Domingo (UTC-4) is stored as 03:59 on 1 February UTC.
-        self.website.company_id.partner_id.tz = "America/Santo_Domingo"
         pricelist.item_ids.date_end = datetime(2027, 2, 1, 3, 59, 59)
         offer = self.product_block(self.p1)["offers"]
         self.assertEqual(offer["priceValidUntil"], "2027-01-31")
