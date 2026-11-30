@@ -484,7 +484,6 @@ No new security group (our design): the OCA group is the WhatsApp agent role.
 
 - **R30.** A **consent** belongs to one company (or none, for gateways without company)
   and one WhatsApp identity: a normalised phone number (E.164) and/or a BSUID. It has:
-
   - **state**: `opt_in` (the person agreed to receive WhatsApp messages from the
     company), `opt_out` (the person asked not to receive them), or no consent record at
     all ("unknown");
@@ -503,7 +502,6 @@ No new security group (our design): the OCA group is the WhatsApp agent role.
 - **R31.** The consent that applies to a send is the one of the gateway's company with
   the recipient's phone number, else with the recipient's BSUID.
 - **R32.** **Consent policy** per gateway (`whatsapp_consent_policy`, our design):
-
   - `all_templates` (default, Q2): every template needs consent `opt_in`;
   - `marketing`: marketing templates need `opt_in`; utility and authentication templates
     need only "not `opt_out`".
@@ -558,7 +556,6 @@ No new security group (our design): the OCA group is the WhatsApp agent role.
   it.
 - **R42.** **Copy of replies.** An incoming message is posted on the conversation
   (provided by OCA) and also on exactly one document, chosen in this order:
-
   1. the document whose message it quotes (`context.id` is the wamid of a document
      message's notification) (provided by OCA, kept);
   2. else the linked document, if the link was set less than the gateway's
@@ -653,7 +650,6 @@ No new security group (our design): the OCA group is the WhatsApp agent role.
 ## 6. Phase 1 requirements: `mail_gateway_whatsapp_crm`
 
 - **R60.** A **WhatsApp** header button opens the composer (R10) on:
-
   - the lead and opportunity form (`crm.lead`);
   - the quotation and sales order form (`sale.order`);
   - the customer invoice and credit note form (`account.move` with `move_type`
@@ -665,7 +661,6 @@ No new security group (our design): the OCA group is the WhatsApp agent role.
 - **R61.** **Leads from new conversations** (our design, Q4). A gateway may name a sales
   team (`whatsapp_lead_team_id`, empty by default = off). When an incoming message
   reaches step 3 of R42 on such a gateway:
-
   1. if the author is a contact with an open lead (active, not won, `type` lead or
      opportunity) in the gateway's company or without company, the most recently created
      one is the document;
