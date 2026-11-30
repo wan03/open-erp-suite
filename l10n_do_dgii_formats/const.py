@@ -84,22 +84,33 @@ ISR_TYPES = [
     ("08", "08 - Telephone games"),
     ("09", "09 - Beef-cattle subsector"),
 ]
-# Issue #19, item 2 (from DGII's pre-validator): highest ISR withheld, in percent
-# of 606 field 10 (Total Monto Facturado), that DGII's tool accepted for each ISR
-# withholding type in the maintainer's runs. A row above its limit is an error.
+# R96 (from DGII's pre-validator): ISR limit of each ISR withholding type, by the
+# period of the report. Each type gives the 606 field the rate applies to, and
+# (first period, percent) pairs, oldest first: a rate applies from its period until
+# the next pair's. A later change of rates adds a pair. Periods before 201805 (the
+# Norma 07-2018 format) take the first pair.
 ISR_MAX_RATES = {
-    "01": 10.0,
-    "02": 10.0,
-    "03": 10.0,
-    "04": 2.0,
-    "06": 10.0,
-    "07": 5.0,
-    "08": 5.0,
+    "01": ("f606_08", (("201805", 10.0), ("202607", 15.0))),
+    "02": ("f606_08", (("201805", 10.0), ("202607", 15.0))),
+    "03": ("f606_08", (("201805", 10.0), ("202607", 15.0))),
+    # Q16: 3 % from 202607, the rate DGII states (confirmed by the maintainer).
+    "04": ("f606_08", (("201805", 2.0), ("202607", 3.0))),
+    "05": ("f606_08", (("201805", 1.0),)),
+    "06": ("f606_08", (("201805", 10.0),)),
+    "07": ("f606_10", (("201805", 5.0),)),
+    "08": ("f606_08", (("201805", 5.0),)),
+    "09": ("f606_09", (("201805", 1.0),)),
 }
-# Issue #19, item 2 (from DGII's pre-validator): for these types DGII's tool
-# accepted none of 15, 10, 5 and 2 % on the maintainer's test figures. The limit is
-# unknown, so a row with ISR under these types gets a warning.
-ISR_RATES_UNKNOWN = ("05", "09")
+# R99: the ISR type of the beef-cattle subsector and the NCF it needs (B11 or E41;
+# Q22: legacy 19-character numbers are refused).
+ISR_CATTLE_TYPE = "09"
+ISR_CATTLE_EXPENSE_TYPE = "02"
+ISR_CATTLE_NCF = (("B11", 11), ("E41", 13))
+# R101: from this period a governmental e-CF paid without ISR is written with ISR
+# type 07 and no amount.
+GOVERNMENT_ECF_PREFIX = "E45"
+GOVERNMENT_ECF_ISR_TYPE = "07"
+GOVERNMENT_ECF_FROM = "202607"
 
 # Appendix B.7
 PAYMENT_CODES = [

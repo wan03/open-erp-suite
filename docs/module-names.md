@@ -10,3 +10,4 @@ Every module of this repository, with a one-line purpose (see `standards/naming.
 | `automation_oca_mass_mailing` | SMS steps, mailing traces with UTM reporting, and CRM figures for OCA `automation_oca`.                                     |
 | `voip_oca_call_log`           | Calls of the OCA softphone linked to their records: number matching, caller identification, outcome, wrap-up, chatter note. |
 | `voip_oca_crm`                | Leads in the OCA softphone: caller identification, lead pop-up, lead from an unknown caller, call counts.                   |
+| `website_seo_structured_data` | Describe the business (type, contact, address, hours, returns) to search engines with JSON-LD on the home page.             |

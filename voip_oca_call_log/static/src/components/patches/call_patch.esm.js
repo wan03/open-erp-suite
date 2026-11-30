@@ -1,6 +1,6 @@
 /*
     Copyright 2026 open-erp-suite contributors
-    License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl).
+    License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
 
     The call page of the widget (and incoming pop-up, R23). Its email and
     activity buttons act on the call's linked record (R8, U2).

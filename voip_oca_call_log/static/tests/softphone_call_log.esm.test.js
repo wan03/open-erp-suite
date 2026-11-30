@@ -1,6 +1,6 @@
 /*
     Copyright 2026 open-erp-suite contributors
-    License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl).
+    License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
 
     specs/voip_oca_crm.md, JS unit tests 23 (contacts, recent calls, keypad,
     click-to-call on a contact form), 24, 25, 26 and 27.

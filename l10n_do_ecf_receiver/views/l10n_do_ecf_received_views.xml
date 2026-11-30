@@ -77,6 +77,14 @@
                         groups="account.group_account_invoice"
                         invisible="receipt_state != 'received' or dgii_state in ('accepted', 'accepted_conditional', 'rejected', 'not_checkable')"
                     />
+                    <field name="needs_review" invisible="1" />
+                    <button
+                        name="action_clear_dgii_mismatch"
+                        string="Clear DGII mismatch"
+                        type="object"
+                        groups="account.group_account_manager"
+                        invisible="not mismatch_open"
+                    />
                     <field
                         name="receipt_state"
                         widget="statusbar"
@@ -152,6 +160,15 @@
                             <field name="dgii_last_check_at" />
                             <field name="dgii_next_check_at" />
                             <field name="dgii_check_count" />
+                            <field
+                                name="dgii_last_answer"
+                                invisible="not dgii_answer_at"
+                            />
+                            <field
+                                name="dgii_answer_at"
+                                invisible="not dgii_answer_at"
+                            />
+                            <field name="dgii_error" invisible="not dgii_error" />
                             <field name="dgii_total" invisible="not dgii_total" />
                             <field
                                 name="dgii_issue_date"
@@ -233,6 +250,7 @@
                             <field name="signer_serial" />
                             <field name="signer_valid_from" />
                             <field name="signer_valid_to" />
+                            <field name="signer_fingerprint" />
                         </group>
                     </group>
                     <notebook>
@@ -245,6 +263,7 @@
                                     <field name="is_open" />
                                     <field name="closed_by_id" />
                                     <field name="closed_at" />
+                                    <field name="clear_reason" optional="show" />
                                 </list>
                             </field>
                         </page>

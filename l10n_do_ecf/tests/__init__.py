@@ -5,3 +5,5 @@ from . import test_report
 from . import test_controller
 from . import test_tour
 from . import test_misc
+from . import test_trusted_signer
+from . import test_adjustments

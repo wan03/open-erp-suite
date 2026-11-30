@@ -1,5 +1,5 @@
 # Copyright 2026 open-erp-suite contributors
-# License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl).
+# License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
 """Fixtures of specs/voip_oca_crm.md, "Acceptance tests", with the leads."""
 
 from odoo.addons.voip_oca_call_log.tests.common import VoipCallLogCommon

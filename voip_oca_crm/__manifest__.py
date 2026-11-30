@@ -1,5 +1,5 @@
 # Copyright 2026 open-erp-suite contributors
-# License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl).
+# License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
 {
     "name": "VoIP OCA - CRM",
     "summary": "Leads and opportunities in the OCA softphone: caller "
@@ -8,7 +8,7 @@
     "category": "Sales/CRM",
     "website": "https://github.com/wan03/open-erp-suite",
     "author": "open-erp-suite contributors",
-    "license": "LGPL-3",
+    "license": "AGPL-3",
     "development_status": "Beta",
     "depends": ["voip_oca_call_log", "crm"],
     "data": [

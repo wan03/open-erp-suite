@@ -13,7 +13,9 @@ from odoo.addons.l10n_do_ecf.models.l10n_do_ecf_client import (
 from ..const import DGII_CHECK_DELAYS, DGII_CHECK_LATER, DGII_CHECK_STOP_DAYS
 
 STATUS_PATH = "consultaestado/api/consultas/estado"
-CODE_STATES = {0: "not_found", 1: "accepted", 2: "rejected"}
+# R30: codigo 0 (DGII does not find the document) is not a final answer; the
+# status stays pending (maintainer decision: no separate "not found" status).
+CODE_STATES = {0: "pending", 1: "accepted", 2: "rejected"}
 DATE_FORMATS = ("%d-%m-%Y", "%Y-%m-%d", "%d/%m/%Y")
 
 
@@ -26,6 +28,28 @@ def _dgii_date(value):
         except ValueError:
             continue
     return None
+
+
+def _answer_text(data):
+    """R30: DGII's estado and mensaje texts, as shown on the record and the bill."""
+    estado = str(data.get("estado") or "").strip()
+    mensaje = data.get("mensaje")
+    if isinstance(mensaje, list | tuple):
+        mensaje = "; ".join(
+            str(item.get("valor") if isinstance(item, dict) else item)
+            for item in mensaje
+            if item
+        )
+    mensaje = str(mensaje or "").strip()
+    return " - ".join(filter(None, [estado, mensaje]))[:500]
+
+
+def _amount_text(value):
+    """DGII's montoTotal written with two decimals when it is a number."""
+    try:
+        return f"{float(value):.2f}"
+    except (TypeError, ValueError):
+        return str(value)
 
 
 class L10nDoEcfReceivedDgii(models.AbstractModel):
@@ -57,22 +81,32 @@ class L10nDoEcfReceivedDgii(models.AbstractModel):
                 company, "GET", url, params=params, environment=self.environment
             )
         except DgiiError as error:
-            self.write({"dgii_answer": error.message})
+            # R30: an error does not replace the last answer shown.
+            self.write({"dgii_error": error.message})
             self._plan_next_dgii_check(now, manual)
             return
-        body = response.content.decode("utf-8", "replace")
         verdict, data = self._dgii_verdict(response)
-        self.write({"dgii_answer": body[:4000]})
-        if verdict in (None, "not_found"):
+        if verdict is None:
             # Unknown answers are retried like a transport failure (R30).
-            if verdict is None:
-                self.write(
-                    {
-                        "dgii_answer": self.env._(
-                            "Unexpected answer: %s", extract_message(response.content)
-                        )
-                    }
-                )
+            self.write(
+                {
+                    "dgii_error": self.env._(
+                        "Unexpected answer: %s", extract_message(response.content)
+                    )
+                }
+            )
+            self._plan_next_dgii_check(now, manual)
+            return
+        self.write(
+            {
+                "dgii_answer": response.content.decode("utf-8", "replace")[:4000],
+                "dgii_answer_at": now,
+                "dgii_last_answer": _answer_text(data),
+                "dgii_error": False,
+            }
+        )
+        if verdict == "pending":
+            # R30, R32: DGII does not find the document yet; keep checking.
             self._plan_next_dgii_check(now, manual)
             return
         self.write(
@@ -89,8 +123,9 @@ class L10nDoEcfReceivedDgii(models.AbstractModel):
             self._on_dgii_rejected()
 
     def _dgii_verdict(self, response):
-        """R30: codigo 0 not found, 1 accepted, 2 rejected; the estado text
-        "Aceptado Condicional" is conditionally accepted. Anything else: None."""
+        """R30: codigo 0 pending (not found yet), 1 accepted, 2 rejected; the
+        estado text "Aceptado Condicional" is conditionally accepted. Anything
+        else: None."""
         if response.status_code != 200:
             return None, None
         try:
@@ -157,7 +192,7 @@ class L10nDoEcfReceivedDgii(models.AbstractModel):
                 differences.append(
                     self.env._(
                         "total %(dgii)s (document: %(document)s)",
-                        dgii=dgii_total,
+                        dgii=_amount_text(dgii_total),
                         document=self.total_text,
                     )
                 )

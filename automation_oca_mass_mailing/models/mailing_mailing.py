@@ -54,6 +54,20 @@ class MailingMailing(models.Model):
         return super()._search(domain, *args, **kwargs)
 
     # ------------------------------------------------------------
+    # R44: unsubscribing blocklists the address
+    # ------------------------------------------------------------
+
+    def _compute_mailing_on_mailing_list(self):
+        """A step mailing has no contact list to opt out of, whatever the
+        automation's model: Community's unsubscribe pages then blocklist the
+        address, as for a mailing on documents."""
+        result = super()._compute_mailing_on_mailing_list()
+        self.filtered(
+            lambda m: m._is_automation_step_mailing()
+        ).mailing_on_mailing_list = False
+        return result
+
+    # ------------------------------------------------------------
     # R14: Community never sends a step mailing
     # ------------------------------------------------------------
 

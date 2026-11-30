@@ -11,6 +11,8 @@ company, as DGII requires of every electronic issuer.
 - Turns each received e-CF into a draft vendor bill with the original XML attached:
   supplier matched by RNC, taxes through a configurable mapping, foreign currency,
   discounts, credit and debit notes. Anything that cannot be matched is flagged for
-  review; a bill is posted only once DGII accepted the document.
+  review; a bill is posted only once DGII accepted the document. The bills carry what
+  DGII's 606 purchase report (`l10n_do_dgii_formats`) reads: the e-NCF as fiscal number,
+  the modified e-NCF of notes, a proposed expense type, and goods or services per line.
 - Lets an accountant approve or reject the purchase commercially (ACECF), sent to the
   supplier and to DGII.

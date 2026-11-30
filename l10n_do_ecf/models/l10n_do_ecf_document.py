@@ -762,11 +762,16 @@ class L10nDoEcfDocument(models.Model):
                 ),
                 status=response.status_code,
             )
+        # R70a.4: the receipt time of an ARECF is the arrival of the buyer's answer.
+        received_at = fields.Datetime.now()
         self._attach(f"ARECF-{self.filename}", response.content, "arecf_attachment_id")
-        self._apply_arecf(response.content)
+        self._apply_arecf(response.content, received_at=received_at)
 
-    def _apply_arecf(self, data):
+    def _apply_arecf(self, data, received_at=None):
+        """R65, R70a: apply a buyer's ARECF received at `received_at` (naive UTC;
+        default now), or keep it for review."""
         self.ensure_one()
+        received_at = received_at or fields.Datetime.now()
         try:
             root, certificate = xmldsig.verify(data)
         except xmldsig.SignatureError as error:
@@ -801,12 +806,13 @@ class L10nDoEcfDocument(models.Model):
             certificate,
             xmldsig.chain_certificates(root, certificate),
             self._response_signed_at(values.get("FechaHoraAcuseRecibo")),
+            received_at,
         ):
             # R70a: a valid signature by a key not trusted for the buyer.
             self.sudo().write(
                 {"delivery_state": "received_unverified", "delivery_reason": False}
             )
-            self._create_review("arecf", data, values, certificate)
+            self._create_review("arecf", data, values, certificate, received_at)
             return
         self._apply_arecf_values(values)
 
@@ -920,31 +926,47 @@ class L10nDoEcfDocument(models.Model):
     # Who signed a buyer response (R70a)
     # ------------------------------------------------------------------
 
-    def _signer_is_trusted(self, certificate, intermediates=(), signed_at=None):
-        """R70a: the certificate's SHA-256 fingerprint is on the buyer's list, or
-        its subject serialNumber is the e-CF's RNCComprador and it chains, valid at
-        the signing time, to a root on the database's list of trusted
-        certification authorities.
+    def _signer_is_trusted(
+        self, certificate, intermediates=(), signed_at=None, received_at=None
+    ):
+        """R70a.1: the signing certificate is trusted for the buyer when (a) its
+        SHA-256 fingerprint is pinned on the buyer, or (b) it names the e-CF's
+        RNCComprador (R70a.9) and chains to a trusted root of the e-CF's company
+        or of every company (R70a.2, R70a.3). Both need the time rules (R70a.4)
+        and the key-usage rule (R70a.5).
 
         :param intermediates: the other certificates of the response's KeyInfo.
         :param signed_at: the response's signing time, naive UTC (or None).
+        :param received_at: when the module received it, naive UTC (default now).
         """
         self.ensure_one()
+        received_at = received_at or fields.Datetime.now()
         fingerprint = xmldsig.certificate_fingerprint(certificate)
         partner = self.move_id.commercial_partner_id.sudo()
         if fingerprint in partner.l10n_do_ecf_trusted_certificate_ids.mapped(
             "fingerprint"
         ):
-            return True
-        serial = xmldsig.certificate_serial(certificate)
-        if not (serial and self.buyer_rnc and serial == self.buyer_rnc):
+            error = pki.pin_error(certificate, signed_at, received_at)
+            if not error:
+                return True
+            _logger.info(
+                "e-CF %s: the response's signer is pinned on the buyer but not "
+                "trusted (%s)",
+                self.encf,
+                error,
+            )
+        if not pki.names_buyer(certificate, self.buyer_rnc):
             return False
-        roots = self.env["l10n_do_ecf.trusted.root"]._l10n_do_ecf_certificates()
-        error = pki.chain_error(certificate, list(intermediates), roots, signed_at)
+        roots = self.env["l10n_do_ecf.trusted.root"]._l10n_do_ecf_certificates(
+            self.company_id
+        )
+        error = pki.chain_error(
+            certificate, list(intermediates), roots, signed_at, received_at
+        )
         if error:
             _logger.info(
-                "e-CF %s: the response's signer has the buyer's serialNumber but no "
-                "trusted certification path (%s)",
+                "e-CF %s: the response's signer names the buyer but is not "
+                "trusted (%s)",
                 self.encf,
                 error,
             )
@@ -961,7 +983,7 @@ class L10nDoEcfDocument(models.Model):
             return None
         return local.replace(tzinfo=DO_TZ).astimezone(timezone.utc).replace(tzinfo=None)
 
-    def _create_review(self, kind, data, values, certificate):
+    def _create_review(self, kind, data, values, certificate, received_at=None):
         """R70a: keep a validly signed response of an untrusted signer for review,
         with an activity on the move; the e-CF's states do not change."""
         self.ensure_one()
@@ -979,6 +1001,7 @@ class L10nDoEcfDocument(models.Model):
                     "reason": values.get("DetalleMotivoRechazo")
                     or values.get("CodigoMotivoNoRecibido"),
                     "values_json": json.dumps(values),
+                    "received_at": received_at or fields.Datetime.now(),
                 }
             )
         )
@@ -1012,17 +1035,20 @@ class L10nDoEcfDocument(models.Model):
         )
         return response
 
-    def _receive_acecf(self, data, values, certificate):
-        """R69, R70a: apply a checked ACECF, or keep it for review."""
+    def _receive_acecf(self, data, values, certificate, received_at=None):
+        """R69, R70a: apply a checked ACECF received at `received_at` (naive UTC;
+        default now), or keep it for review."""
         self.ensure_one()
+        received_at = received_at or fields.Datetime.now()
         if self._signer_is_trusted(
             certificate,
             xmldsig.chain_certificates(xmltools.parse(data), certificate),
             self._response_signed_at(values.get("FechaHoraAprobacionComercial")),
+            received_at,
         ):
             self._apply_acecf(data, values)
             return True
-        self._create_review("acecf", data, values, certificate)
+        self._create_review("acecf", data, values, certificate, received_at)
         return False
 
     def _apply_acecf(self, data, values):

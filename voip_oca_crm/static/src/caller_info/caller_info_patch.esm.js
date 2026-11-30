@@ -1,6 +1,6 @@
 /*
     Copyright 2026 open-erp-suite contributors
-    License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl).
+    License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
 
     R34: the caller's open leads in the pop-up; clicking one opens it and
     links the call to it. R36: "Create a lead" for an unknown caller.

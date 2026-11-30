@@ -1,15 +1,18 @@
-"""Certification-authority roots trusted for buyer responses (spec R70a).
+"""Certification-authority roots trusted for buyer responses (spec R70a.2-R70a.6).
 
-The list is the database's, for every company, and empty by default: an administrator
-adds the roots of the Dominican accredited certification authorities. A buyer
-response's signer whose subject serialNumber is the e-CF's RNCComprador is trusted only
-when its certificate chains, valid at the signing time, to one of these roots.
+The list is empty by default: an administrator adds the roots of the Dominican
+accredited certification authorities. A root without a company applies to every
+company of the database; a root with a company applies to that company only. A buyer
+response's signer that names the buyer's RNC is trusted only when its certificate
+chains, valid at the signing and at the receipt time, to a root that applies to the
+e-CF's company.
 """
 
 import base64
 
 from odoo import api, fields, models
 from odoo.exceptions import ValidationError
+from odoo.tools import SQL, format_date
 
 from ..tools import pki, xmldsig
 
@@ -21,6 +24,11 @@ class L10nDoEcfTrustedRoot(models.Model):
 
     name = fields.Char(required=True)
     active = fields.Boolean(default=True)
+    company_id = fields.Many2one(
+        "res.company",
+        index=True,
+        help="Leave empty to trust this root for every company of the database.",
+    )
     content = fields.Binary(
         string="Root certificate",
         required=True,
@@ -39,9 +47,15 @@ class L10nDoEcfTrustedRoot(models.Model):
         string="Valid until", compute="_compute_certificate", store=True
     )
 
+    # R70a.6: the same fingerprint once per company, and once without a company
+    # (a plain UNIQUE treats every empty company as different).
     _unique_fingerprint = models.Constraint(
-        "UNIQUE(fingerprint)",
-        "This certification authority is already trusted.",
+        "UNIQUE(fingerprint, company_id)",
+        "This certification authority is already trusted for this company.",
+    )
+    _unique_fingerprint_shared = models.UniqueIndex(
+        "(fingerprint) WHERE company_id IS NULL",
+        "This certification authority is already trusted for every company.",
     )
 
     @api.model
@@ -70,17 +84,21 @@ class L10nDoEcfTrustedRoot(models.Model):
                     }
                 )
                 continue
+            date_start, date_end = pki.validity(certificate)
             root.update(
                 {
                     "subject": xmldsig.certificate_subject(certificate),
                     "fingerprint": xmldsig.certificate_fingerprint(certificate),
-                    "date_start": certificate.not_valid_before,
-                    "date_end": certificate.not_valid_after,
+                    "date_start": date_start,
+                    "date_end": date_end,
                 }
             )
 
     @api.constrains("content")
     def _check_content(self):
+        """R70a.6: refuse a file that is not one certificate, and a certificate
+        that is expired at upload time, not self-issued or not a CA (R70a.3)."""
+        now = fields.Datetime.now()
         for root in self:
             try:
                 certificate = root._load(root.with_context(bin_size=False).content)
@@ -92,24 +110,78 @@ class L10nDoEcfTrustedRoot(models.Model):
                         error=error,
                     )
                 ) from error
-            if not pki.is_ca_root(certificate):
+            subject = xmldsig.certificate_subject(certificate)
+            _date_start, date_end = pki.validity(certificate)
+            if date_end < now:
                 raise ValidationError(
                     self.env._(
-                        "%s: the certificate is not a root certification authority "
-                        "(it must be self-issued and marked as a CA).",
-                        root.name,
+                        "The certificate %(subject)s cannot be trusted: it expired "
+                        "on %(date)s.",
+                        subject=subject,
+                        date=format_date(self.env, date_end),
+                    )
+                )
+            if not pki.is_self_issued(certificate):
+                raise ValidationError(
+                    self.env._(
+                        "The certificate %s cannot be trusted as a root: it is not "
+                        "self-issued (its issuer is another certificate). Add the "
+                        "root of its certification authority instead.",
+                        subject,
+                    )
+                )
+            if not pki.is_ca(certificate):
+                raise ValidationError(
+                    self.env._(
+                        "The certificate %s cannot be trusted as a root: it is not "
+                        "a certification authority (basicConstraints must mark it "
+                        "as a CA allowed to sign certificates).",
+                        subject,
+                    )
+                )
+
+    @api.constrains("content", "company_id")
+    def _check_unique(self):
+        """R70a.6: the same fingerprint cannot be added twice for the same company,
+        or twice without a company. This gives a readable message; the SQL
+        constraint and index above remain the guarantee. The query is raw SQL so
+        that it does not flush the new fingerprint first (which would hit the
+        index before the message)."""
+        for root in self:
+            if not root.fingerprint:
+                continue
+            self.env.cr.execute(
+                SQL(
+                    "SELECT 1 FROM l10n_do_ecf_trusted_root WHERE fingerprint = %s "
+                    "AND company_id IS NOT DISTINCT FROM %s AND id != %s LIMIT 1",
+                    root.fingerprint,
+                    root.company_id.id or None,
+                    root.id,
+                )
+            )
+            if self.env.cr.fetchone():
+                raise ValidationError(
+                    self.env._(
+                        "The certificate %(subject)s is already trusted for %(scope)s.",
+                        subject=root.subject,
+                        scope=root.company_id.name or self.env._("every company"),
                     )
                 )
 
     @api.model
-    def _l10n_do_ecf_certificates(self):
-        """R70a: the x509 certificates of the active trusted roots."""
+    def _l10n_do_ecf_certificates(self, company):
+        """R70a.2, R70a.3: the x509 certificates of the active roots that apply to
+        `company` (its own and those without a company) and are self-issued CAs.
+        Never the roots of another company."""
         certificates = []
-        for root in self.sudo().search([("active", "=", True)]):
+        roots = self.sudo().search(
+            [("active", "=", True), ("company_id", "in", [False, company.id])]
+        )
+        for root in roots:
             try:
-                certificates.append(
-                    root._load(root.with_context(bin_size=False).content)
-                )
+                certificate = root._load(root.with_context(bin_size=False).content)
             except pki.CertificateLoadError:
                 continue
+            if pki.is_ca_root(certificate):
+                certificates.append(certificate)
         return certificates

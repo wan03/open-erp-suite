@@ -8,6 +8,7 @@ issuer module's test script. Each fixture is validated against the shipped XSD o
 type before it is used, unless a test asks for a deliberately invalid one.
 """
 
+import base64
 import copy
 
 import xmlsec
@@ -22,6 +23,7 @@ OTHER_COMPANY_RNC = "131000037"
 UNKNOWN_RNC = "131000045"
 F31_ENCF = "E310000000101"
 XML_DECLARATION = b'<?xml version="1.0" encoding="utf-8"?>'
+DS_NS = "http://www.w3.org/2000/09/xmldsig#"
 
 
 def item(number, indicator, name, kind, quantity, price, amount, **extra):
@@ -178,3 +180,33 @@ def reindent(data, crlf=True):
     if crlf:
         text = text.replace(b"\r\n", b"\n").replace(b"\n", b"\r\n")
     return text
+
+
+def der_b64(certificate):
+    """The base64 text of a certificate, as KeyInfo carries it."""
+    return base64.b64encode(certificate.public_bytes(serialization.Encoding.DER))
+
+
+def with_keyinfo(data, before=(), after=(), drop_signer=False):
+    """R12 check 4: the signed `data` with other X509Certificate values in its
+    KeyInfo (base64 texts or certificates), before or after the signer's.
+    KeyInfo is outside the signed Reference, so any sender can change it after
+    signing, as suppliers that add their chain do.
+
+    :param drop_signer: leave the signer's own certificate out.
+    """
+    root = etree.fromstring(data)
+    signer = root.find(f".//{{{DS_NS}}}X509Certificate")
+    for value in before:
+        node = etree.Element(signer.tag)
+        node.text = value if isinstance(value, str) else der_b64(value).decode()
+        signer.addprevious(node)
+    anchor = signer
+    for value in after:
+        node = etree.Element(signer.tag)
+        node.text = value if isinstance(value, str) else der_b64(value).decode()
+        anchor.addnext(node)
+        anchor = node
+    if drop_signer:
+        signer.getparent().remove(signer)
+    return XML_DECLARATION + etree.tostring(root, encoding="utf-8")

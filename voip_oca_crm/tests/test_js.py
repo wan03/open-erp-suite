@@ -1,5 +1,5 @@
 # Copyright 2026 open-erp-suite contributors
-# License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl).
+# License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
 from odoo.tests import HttpCase, no_retry, tagged
 
 from odoo.addons.voip_oca_call_log.tests.test_js import run_hoot_suite

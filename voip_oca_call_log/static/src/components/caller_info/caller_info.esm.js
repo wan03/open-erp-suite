@@ -1,6 +1,6 @@
 /*
     Copyright 2026 open-erp-suite contributors
-    License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl).
+    License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
 
     R23, R36: who is calling, shown in the call page of the widget: the
     linked record, the candidates when several contacts match, or "Unknown

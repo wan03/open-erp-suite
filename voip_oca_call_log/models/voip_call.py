@@ -1,5 +1,5 @@
 # Copyright 2026 open-erp-suite contributors
-# License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl).
+# License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
 """Calls linked to records, identification, outcome and chatter note.
 
 Implements specs/voip_oca_crm.md R1-R3, R5-R7, R9-R30 on top of OCA

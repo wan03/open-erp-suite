@@ -1,6 +1,6 @@
 /*
     Copyright 2026 open-erp-suite contributors
-    License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl).
+    License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
 
     specs/voip_oca_crm.md, JS unit test 23 (lead form) and the lead part of
     the pop-up (R23, R34, R36).

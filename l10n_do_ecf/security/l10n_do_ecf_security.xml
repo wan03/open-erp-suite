@@ -23,6 +23,14 @@
             name="domain_force"
         >['|', ('document_id.company_id', 'in', company_ids), ('annulment_id.company_id', 'in', company_ids)]</field>
     </record>
+    <!-- R70a.2: roots of the user's companies, plus roots without a company. -->
+    <record id="rule_trusted_root_company" model="ir.rule">
+        <field name="name">e-CF trusted root: own companies or shared</field>
+        <field name="model_id" ref="model_l10n_do_ecf_trusted_root" />
+        <field
+            name="domain_force"
+        >['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+    </record>
     <record id="rule_response_company" model="ir.rule">
         <field name="name">e-CF buyer response: own companies</field>
         <field name="model_id" ref="model_l10n_do_ecf_response" />

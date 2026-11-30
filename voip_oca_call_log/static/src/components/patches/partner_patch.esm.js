@@ -1,6 +1,6 @@
 /*
     Copyright 2026 open-erp-suite contributors
-    License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl).
+    License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
 
     The widget's detail page of a contact, an activity or a recent call.
     R6, R7: calls started from it keep their record. R8 (works around U2):

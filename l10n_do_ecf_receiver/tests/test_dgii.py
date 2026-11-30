@@ -51,6 +51,46 @@ class TestDgiiStatus(ReceiverCommon):
         self.assertTrue(call["url"].startswith("https://ecf.dgii.gov.do/ecf/"))
         self.assertTrue(call["headers"]["Authorization"].startswith("Bearer "))
 
+    def test_23i_not_found_keeps_pending_and_shows_answer(self):
+        """R30, R32, R49 (test 23): the first check is due at received_at + 60 s
+        exactly; codigo 0 keeps the status pending and shows DGII's last answer
+        (estado, mensaje, time); a transport error does not replace it."""
+        self.assertEqual(
+            self.record.dgii_next_check_at, self.start + timedelta(seconds=60)
+        )
+        not_found = {
+            "codigo": 0,
+            "estado": "No encontrado",
+            "mensaje": "Documento ficticio no localizado",
+        }
+        self.fake.status_answers.extend([not_found] * 3 + [(500, "")])
+        elapsed = 0
+        for delay in (1, 5, 15):
+            elapsed += delay
+            self.cron_at(elapsed)
+            self.assertEqual(self.record.dgii_state, "pending")
+            self.assertEqual(
+                self.record.dgii_answer_at, self.start + timedelta(minutes=elapsed)
+            )
+            self.assertIn("No encontrado", self.record.dgii_last_answer)
+            self.assertIn(
+                "Documento ficticio no localizado", self.record.dgii_last_answer
+            )
+            self.assertIn("No encontrado", self.bill.l10n_do_ecf_rcv_dgii_last_answer)
+        self.cron_at(elapsed + 60)
+        self.assertEqual(self.fake.count("received_status"), 4)
+        self.assertEqual(self.record.dgii_state, "pending")
+        self.assertEqual(self.record.dgii_check_count, 4)
+        self.assertIn("No encontrado", self.record.dgii_last_answer)
+        self.assertEqual(
+            self.record.dgii_answer_at, self.start + timedelta(minutes=elapsed)
+        )
+        self.assertEqual(
+            self.record.dgii_last_check_at, self.start + timedelta(minutes=elapsed + 60)
+        )
+        with self.assertRaisesRegex(UserError, "Waiting for DGII"):
+            self.bill.action_post()
+
     def test_23b_rejected(self):
         """R49, R50: rejected: reason, activity for the responsible, no post."""
         self.fake.status_default = {"codigo": 2, "estado": "Rechazado"}

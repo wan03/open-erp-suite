@@ -1,5 +1,5 @@
 # Copyright 2026 open-erp-suite contributors
-# License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl).
+# License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
 {
     "name": "VoIP OCA - Call log",
     "summary": "Calls linked to the records they are about, number matching, "
@@ -8,7 +8,7 @@
     "category": "Productivity/VOIP",
     "website": "https://github.com/wan03/open-erp-suite",
     "author": "open-erp-suite contributors",
-    "license": "LGPL-3",
+    "license": "AGPL-3",
     "development_status": "Beta",
     "depends": ["voip_oca", "phone_validation", "mail"],
     "external_dependencies": {"python": ["phonenumbers"]},

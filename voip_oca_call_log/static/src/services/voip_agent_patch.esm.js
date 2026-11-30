@@ -1,7 +1,7 @@
 /* global SIP */
 /*
     Copyright 2026 open-erp-suite contributors
-    License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl).
+    License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
 
     Softphone agent of voip_oca, completed for the call log
     (specs/voip_oca_crm.md R3, R5-R7, R13, R18, R24, R26).

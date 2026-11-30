@@ -111,7 +111,9 @@ class FakeDgii:
         self.buyer_key = None
         self.buyer_certificate = None
         self.buyer_chain = ()  # R70a: CA certificates the buyer adds to KeyInfo
-        self.buyer_signed_at = "15-06-2026 09:00:00"  # FechaHoraAcuseRecibo
+        # FechaHoraAcuseRecibo (GMT-4): a minute before the tests' clock, 12:00 UTC
+        # (R70a.4: a signing time more than 5 minutes after receipt is not trusted).
+        self.buyer_signed_at = "15-06-2026 07:59:00"
         self.buyer_estado = "0"
         self.buyer_broken_signature = False
         self.buyer_requires_auth = False

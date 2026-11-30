@@ -12,6 +12,7 @@
   `phone_validation`, `crm` (LGPL-3) through their public methods. No code was copied
   from `voip_oca`, `base_phone` or `asterisk_click2dial`; the JavaScript patches of
   `voip_oca`'s widget were written for this module against the SIP.js API.
-- Licence: LGPL-3; it depends on the AGPL-3 `voip_oca` as a module dependency only
+- Licence: AGPL-3, because it depends on the AGPL-3 `voip_oca` (manifestoo's licence
+  check; `standards/licences.md`). It uses `voip_oca` as a module dependency only
   (`standards/licences.md`).
 - Encountered forbidden material: none
