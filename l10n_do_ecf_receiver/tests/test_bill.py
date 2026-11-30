@@ -13,6 +13,13 @@ from .common import ReceiverCommon
 class TestBill(ReceiverCommon):
     """Acceptance tests 13-22: draft bills from received e-CF."""
 
+    @classmethod
+    def setUpClass(cls):
+        super().setUpClass()
+        cls.goods_product = cls.env.ref(
+            "l10n_do_ecf_receiver.product_goods_received", raise_if_not_found=False
+        )
+
     def open_codes(self, record):
         return set(record.reason_ids.filtered("is_open").mapped("code"))
 
@@ -43,6 +50,15 @@ class TestBill(ReceiverCommon):
         self.assertEqual(line2.quantity, 1)
         self.assertAlmostEqual(line2.price_unit, 1000.0)
         self.assertEqual(line2.tax_ids, self.tax_0_purch)
+        # R66: the goods line gets the goods product, which changes nothing
+        # else; the services line has no product.
+        self.assertEqual(line1.product_id, self.goods_product)
+        self.assertEqual(line1.account_id, self.bills_journal.default_account_id)
+        self.assertFalse(line2.product_id)
+        self.assertEqual(line2.account_id, self.bills_journal.default_account_id)
+        # R65: what the 606 reads.
+        self.assertEqual(bill.l10n_do_dgii_fiscal_number, fixtures.F31_ENCF)
+        self.assertEqual(bill.l10n_do_dgii_expense_type, "02")
         self.assertAlmostEqual(bill.amount_untaxed, 3500.0)
         self.assertAlmostEqual(bill.amount_tax, 450.0)
         self.assertAlmostEqual(bill.amount_total, 3950.0)
@@ -60,6 +76,33 @@ class TestBill(ReceiverCommon):
         self.run_cron()
         record.action_create_bill()
         self.assertEqual(self.env["account.move"].search_count([]), moves)
+
+    def test_13b_606_fields(self):
+        """R65: the fiscal number is the e-NCF and cannot be changed; the
+        expense type falls back to the company's default for received e-CF
+        while the bill is a draft, and the user may change it."""
+        self.company.l10n_do_ecf_rcv_expense_type = "07"
+        bill = self.bill_of(self.signed()).bill_id
+        self.assertEqual(bill.l10n_do_dgii_expense_type, "07")
+        with self.assertRaises(UserError):
+            bill.l10n_do_dgii_fiscal_number = "E310000000999"
+        self.assertEqual(bill.l10n_do_dgii_fiscal_number, fixtures.F31_ENCF)
+        view = bill.get_views([(False, "form")])["views"]["form"]["arch"]
+        self.assertRegex(
+            view,
+            r'name="l10n_do_dgii_fiscal_number"[^>]*'
+            r'readonly="[^"]*l10n_do_ecf_rcv_received_id',
+        )
+        # The fallback is part of the computation: it holds when lines change.
+        bill.invoice_line_ids[0].price_unit = 260.0
+        self.assertEqual(bill.l10n_do_dgii_expense_type, "07")
+        # A product with an expense type takes part in the computation.
+        self.goods_product.product_tmpl_id.l10n_do_dgii_expense_type = "09"
+        bill.invoice_line_ids[0].product_id = self.goods_product
+        bill.invoice_line_ids[0].price_unit = 270.0
+        self.assertEqual(bill.l10n_do_dgii_expense_type, "09")
+        bill.l10n_do_dgii_expense_type = "05"
+        self.assertEqual(bill.l10n_do_dgii_expense_type, "05")
 
     def test_14a_supplier_formatted_vat(self):
         """R35: the vat is compared on its digits."""
@@ -140,6 +183,8 @@ class TestBill(ReceiverCommon):
                 "amount": 0,
                 "type_tax_use": "purchase",
                 "company_id": self.company.id,
+                # R45: its lines count as MontoGravadoI3.
+                "l10n_do_ecf_billing_indicator": "3",
             }
         )
         self.env["l10n_do_ecf.received.tax_map"].create(
@@ -278,6 +323,258 @@ class TestBill(ReceiverCommon):
         self.assertAlmostEqual(bill.amount_total, 1003.0)
         self.assertNotIn("totals_mismatch", self.open_codes(record))
 
+    def _discount_document(self, items, adjustments, totals, included=False):
+        values = fixtures.f31()
+        values["Encabezado"]["IdDoc"]["IndicadorMontoGravado"] = (
+            "1" if included else "0"
+        )
+        values["DetallesItems"]["Item"] = items
+        values["DescuentosORecargos"] = {"DescuentoORecargo": adjustments}
+        values["Encabezado"]["Totales"] = totals
+        return values
+
+    @staticmethod
+    def _adjustment(number, kind, amount, indicator, label=None):
+        values = {
+            "NumeroLinea": str(number),
+            "TipoAjuste": kind,
+            "TipoValor": "$",
+            "MontoDescuentooRecargo": amount,
+            "IndicadorFacturacionDescuentooRecargo": indicator,
+        }
+        if label:
+            values["DescripcionDescuentooRecargo"] = label
+        return values
+
+    def adjustment_lines(self, bill):
+        return self.product_lines(bill).filtered(
+            lambda line: (line.l10n_do_ecf_rcv_line_key or "").startswith("adjustment:")
+        )
+
+    def test_17b_global_discount_goods_and_services(self):
+        """R43, R66 (test 17b): a global discount on indicator 1 is spread over
+        the goods and the services lines by amount, one line per tax and kind."""
+        values = self._discount_document(
+            [
+                fixtures.item(
+                    1,
+                    "1",
+                    "Resma de papel",
+                    "1",
+                    "10",
+                    "100.00",
+                    "900.00",
+                    DescuentoMonto="100.00",
+                ),
+                fixtures.item(2, "1", "Instalación", "2", "1", "300.00", "300.00"),
+            ],
+            [self._adjustment(1, "D", "50.00", "1", "Descuento por volumen")],
+            {
+                "MontoGravadoTotal": "1150.00",
+                "MontoGravadoI1": "1150.00",
+                "ITBIS1": "18",
+                "TotalITBIS": "207.00",
+                "TotalITBIS1": "207.00",
+                "MontoTotal": "1357.00",
+            },
+        )
+        record = self.bill_of(self.signed(values))
+        bill = record.bill_id
+        goods, services = self.adjustment_lines(bill).sorted("price_unit")
+        self.assertAlmostEqual(goods.price_unit, -37.5)
+        self.assertEqual(goods.tax_ids, self.tax_18_purch)
+        self.assertEqual(goods.product_id, self.goods_product)
+        self.assertEqual(goods.name, "Descuento por volumen")
+        self.assertEqual(goods.quantity, 1)
+        self.assertAlmostEqual(services.price_unit, -12.5)
+        self.assertEqual(services.tax_ids, self.tax_18_purch_serv)
+        self.assertFalse(services.product_id)
+        self.assertAlmostEqual(bill.amount_untaxed, 1150.0)
+        self.assertAlmostEqual(bill.amount_tax, 207.0)
+        self.assertAlmostEqual(bill.amount_total, 1357.0)
+        self.assertFalse(self.open_codes(record))
+
+    def test_17c_global_discount_remainder(self):
+        """R43 step 2 (test 17c): parts rounded half-up; the largest share takes
+        the remainder so that they add up to the discount."""
+        values = self._discount_document(
+            [
+                fixtures.item(1, "1", "Resma de papel", "1", "1", "100.00", "100.00"),
+                fixtures.item(2, "1", "Instalación", "2", "1", "200.00", "200.00"),
+            ],
+            [self._adjustment(1, "D", "10.00", "1")],
+            {
+                "MontoGravadoTotal": "290.00",
+                "MontoGravadoI1": "290.00",
+                "ITBIS1": "18",
+                "TotalITBIS": "52.20",
+                "TotalITBIS1": "52.20",
+                "MontoTotal": "342.20",
+            },
+        )
+        record = self.bill_of(self.signed(values))
+        lines = self.adjustment_lines(record.bill_id)
+        goods = lines.filtered(lambda line: line.tax_ids == self.tax_18_purch)
+        services = lines - goods
+        self.assertAlmostEqual(goods.price_unit, -3.33)
+        self.assertAlmostEqual(services.price_unit, -6.67)
+        self.assertEqual(goods.name, "Descuento")
+        self.assertFalse(self.open_codes(record))
+
+    def test_17d_surcharge_exempt(self):
+        """R43 (test 17d): a surcharge on exempt services."""
+        values = self._discount_document(
+            [fixtures.item(1, "4", "Mantenimiento", "2", "1", "1000.00", "1000.00")],
+            [self._adjustment(1, "R", "30.00", "4")],
+            {"MontoExento": "1030.00", "MontoTotal": "1030.00"},
+        )
+        record = self.bill_of(self.signed(values))
+        line = self.adjustment_lines(record.bill_id)
+        self.assertAlmostEqual(line.price_unit, 30.0)
+        self.assertEqual(line.tax_ids, self.tax_0_purch)
+        self.assertFalse(line.product_id)
+        self.assertEqual(line.name, "Recargo")
+        self.assertFalse(self.open_codes(record))
+
+    def test_17e_global_discount_tax_included(self):
+        """R39, R43 (test 17e): with IndicadorMontoGravado 1 the discount also
+        includes ITBIS."""
+        values = self._discount_document(
+            [fixtures.item(1, "1", "Resma de papel", "1", "1", "1180.00", "1180.00")],
+            [self._adjustment(1, "D", "118.00", "1")],
+            {
+                "MontoGravadoTotal": "900.00",
+                "MontoGravadoI1": "900.00",
+                "ITBIS1": "18",
+                "TotalITBIS": "162.00",
+                "TotalITBIS1": "162.00",
+                "MontoTotal": "1062.00",
+            },
+            included=True,
+        )
+        record = self.bill_of(self.signed(values))
+        bill = record.bill_id
+        item = self.product_lines(bill) - self.adjustment_lines(bill)
+        self.assertAlmostEqual(item.price_unit, 1000.0)
+        self.assertAlmostEqual(self.adjustment_lines(bill).price_unit, -100.0)
+        self.assertEqual(self.product_lines(bill).tax_ids, self.tax_18_purch)
+        self.assertAlmostEqual(bill.amount_untaxed, 900.0)
+        self.assertAlmostEqual(bill.amount_tax, 162.0)
+        self.assertAlmostEqual(bill.amount_total, 1062.0)
+        self.assertFalse(self.open_codes(record))
+
+    def test_17f_global_discount_without_lines(self):
+        """R43 step 4: no line of the indicator: one services line with the
+        (indicator, services) tax, else the (indicator, any) tax; no indicator:
+        no tax and tax_unmapped."""
+        values = self._discount_document(
+            [fixtures.item(1, "1", "Resma de papel", "1", "1", "100.00", "100.00")],
+            [
+                self._adjustment(1, "R", "10.00", "2"),
+                {
+                    "NumeroLinea": "2",
+                    "TipoAjuste": "D",
+                    "TipoValor": "$",
+                    "MontoDescuentooRecargo": "5.00",
+                },
+            ],
+            {
+                "MontoGravadoTotal": "110.00",
+                "MontoGravadoI1": "100.00",
+                "MontoGravadoI2": "10.00",
+                "ITBIS1": "18",
+                "ITBIS2": "16",
+                "TotalITBIS": "19.60",
+                "TotalITBIS1": "18.00",
+                "TotalITBIS2": "1.60",
+                "MontoTotal": "124.60",
+            },
+        )
+        record = self.bill_of(self.signed(values))
+        surcharge, discount = self.adjustment_lines(record.bill_id).sorted(
+            "price_unit", reverse=True
+        )
+        tax_16 = (
+            self.env["account.chart.template"]
+            .with_company(self.company)
+            .ref("tax_16_purch")
+        )
+        self.assertAlmostEqual(surcharge.price_unit, 10.0)
+        self.assertEqual(surcharge.tax_ids, tax_16)
+        self.assertFalse(surcharge.product_id)
+        self.assertAlmostEqual(discount.price_unit, -5.0)
+        self.assertFalse(discount.tax_ids)
+        self.assertFalse(discount.product_id)
+        reason = record.reason_ids.filtered(lambda r: r.code == "tax_unmapped")
+        self.assertEqual(len(reason), 1)
+        self.assertIn("2", reason.message)
+
+    def test_17g_global_discount_without_lines_services_row(self):
+        """R36, R43 step 4 (issue #99): with no line of indicator k the entry is
+        a services line, so the (k, services) row is tried before (k, any)."""
+        values = self._discount_document(
+            [fixtures.item(1, "4", "Mantenimiento", "2", "1", "1000.00", "1000.00")],
+            [self._adjustment(1, "R", "10.00", "1", "Recargo por envío")],
+            {
+                "MontoGravadoTotal": "10.00",
+                "MontoGravadoI1": "10.00",
+                "MontoExento": "1000.00",
+                "ITBIS1": "18",
+                "TotalITBIS": "1.80",
+                "TotalITBIS1": "1.80",
+                "MontoTotal": "1011.80",
+            },
+        )
+        record = self.bill_of(self.signed(values))
+        surcharge = self.adjustment_lines(record.bill_id)
+        self.assertEqual(len(surcharge), 1)
+        self.assertEqual(surcharge.name, "Recargo por envío")
+        self.assertAlmostEqual(surcharge.price_unit, 10.0)
+        self.assertEqual(surcharge.tax_ids, self.tax_18_purch_serv)
+        self.assertFalse(surcharge.product_id)
+        self.assertAlmostEqual(record.bill_id.amount_total, 1011.8)
+        self.assertFalse(self.open_codes(record))
+
+    def test_17h_global_discount_not_billable(self):
+        """R40, R43 (issue #99): a global discount on billing indicator 0 is
+        outside MontoTotal: a note line and reason non_billable_lines, no
+        amount and no tax_unmapped. DGII's XSDs do not allow indicator 0 on a
+        global discount, so the document is altered after its reception."""
+        values = self._discount_document(
+            [fixtures.item(1, "1", "Resma de papel", "1", "1", "100.00", "100.00")],
+            [self._adjustment(1, "D", "20.00", "1", "Descuento de cortesía")],
+            {
+                "MontoGravadoTotal": "100.00",
+                "MontoGravadoI1": "100.00",
+                "ITBIS1": "18",
+                "TotalITBIS": "18.00",
+                "TotalITBIS1": "18.00",
+                "MontoTotal": "118.00",
+            },
+        )
+        data = self.signed(values)
+        self.assertEqual(self.receive(data)["status"], 200)
+        record = self.received_record()
+        root = record._xml_root()
+        root.find(
+            "DescuentosORecargos/DescuentoORecargo/"
+            "IndicadorFacturacionDescuentooRecargo"
+        ).text = "0"
+        with patch.object(type(record), "_xml_root", lambda received: root):
+            self.run_cron()
+        bill = record.bill_id
+        self.assertTrue(bill)
+        self.assertFalse(self.adjustment_lines(bill))
+        notes = bill.invoice_line_ids.filtered(
+            lambda line: line.display_type == "line_note"
+        )
+        self.assertEqual(len(notes), 1)
+        self.assertIn("Descuento de cortesía", notes.name)
+        self.assertIn("20.00", notes.name)
+        self.assertEqual(notes.l10n_do_ecf_rcv_line_key, "adjustment:1")
+        self.assertAlmostEqual(bill.amount_total, 118.0)
+        self.assertEqual(self.open_codes(record), {"non_billable_lines"})
+
     def test_18a_non_billable(self):
         """R40: indicator 0 lines become notes."""
         values = fixtures.f31()
@@ -375,6 +672,42 @@ class TestBill(ReceiverCommon):
         self.assertFalse(line2.product_id)
         self.assertFalse(self.open_codes(record))
 
+    def test_19b_products_of_the_line_kind(self):
+        """R42, R66 (test 19): a name is not a code; a code that matches only a
+        product of the other kind is no match."""
+        self.env["product.product"].create(
+            {"name": "Resma de papel", "purchase_ok": True, "type": "consu"}
+        )
+        self.env["product.product"].create(
+            {
+                "name": "Asesoría",
+                "purchase_ok": True,
+                "type": "service",
+                "default_code": "ASE-01",
+            }
+        )
+        service = self.env["product.product"].create(
+            {
+                "name": "Mantenimiento mensual",
+                "purchase_ok": True,
+                "type": "service",
+                "default_code": "MAN-01",
+            }
+        )
+        values = fixtures.f31()
+        values["DetallesItems"]["Item"][0]["TablaCodigosItem"] = {
+            "CodigosItem": [{"TipoCodigo": "Interna", "CodigoItem": "ASE-01"}]
+        }
+        values["DetallesItems"]["Item"][1]["TablaCodigosItem"] = {
+            "CodigosItem": [{"TipoCodigo": "Interna", "CodigoItem": "MAN-01"}]
+        }
+        record = self.bill_of(self.signed(values))
+        line1, line2 = self.product_lines(record.bill_id).sorted("sequence")
+        self.assertEqual(line1.product_id, self.goods_product)
+        self.assertEqual(line2.product_id, service)
+        self.assertEqual(line2.tax_ids, self.tax_0_purch)
+        self.assertFalse(self.open_codes(record))
+
     def test_20_notes(self):
         """R44: credit and debit notes are linked to the referenced bill."""
         original = self.bill_of(self.signed()).bill_id
@@ -408,6 +741,65 @@ class TestBill(ReceiverCommon):
         self.assertIn("3950.00", reason.message)
         self.assertIn("3960.00", reason.message)
         self.assertTrue(self.ana in record.bill_id.activity_ids.user_id)
+
+    def test_21b_totals_per_rate(self):
+        """R45 (test 21b): untaxed and total match, but the exempt amount is
+        booked as ITBIS 0 %: both figures are listed."""
+        tax_zero = self.env["account.tax"].create(
+            {
+                "name": "ITBIS 0 % (prueba)",
+                "amount": 0.0,
+                "amount_type": "percent",
+                "type_tax_use": "purchase",
+                "company_id": self.company.id,
+                "l10n_do_ecf_billing_indicator": "3",
+            }
+        )
+        self.env["l10n_do_ecf.received.tax_map"].search(
+            [
+                ("company_id", "=", self.company.id),
+                ("indicator", "=", "4"),
+                ("goods_services", "=", "any"),
+            ]
+        ).tax_id = tax_zero
+        record = self.bill_of(self.signed())
+        bill = record.bill_id
+        self.assertAlmostEqual(bill.amount_untaxed, 3500.0)
+        self.assertAlmostEqual(bill.amount_total, 3950.0)
+        reason = record.reason_ids.filtered(lambda r: r.code == "totals_mismatch")
+        self.assertEqual(len(reason), 1)
+        self.assertIn("MontoGravadoI3 (bill 1000.00, document 0.00)", reason.message)
+        self.assertIn("MontoExento (bill 0.00, document 1000.00)", reason.message)
+        self.assertNotIn("MontoTotal", reason.message)
+        self.assertNotIn("MontoGravadoI1", reason.message)
+
+    def test_21c_itbis_per_rate(self):
+        """R45 (test 21c): TotalITBIS1 is compared."""
+        values = fixtures.f31()
+        values["Encabezado"]["Totales"].update(
+            {"TotalITBIS1": "460.00", "TotalITBIS": "460.00", "MontoTotal": "3960.00"}
+        )
+        record = self.bill_of(self.signed(values))
+        reason = record.reason_ids.filtered(lambda r: r.code == "totals_mismatch")
+        self.assertIn("TotalITBIS1 (bill 450.00, document 460.00)", reason.message)
+        self.assertIn("MontoTotal (bill 3950.00, document 3960.00)", reason.message)
+        self.assertNotIn("MontoExento", reason.message)
+
+    def test_21d_itbis_per_rate_foreign(self):
+        """R45 (test 21d): in another currency the OtraMoneda figures count."""
+        values = self._usd()
+        values["Encabezado"]["OtraMoneda"].update(
+            {
+                "TotalITBIS1OtraMoneda": "19.00",
+                "TotalITBISOtraMoneda": "19.00",
+                "MontoTotalOtraMoneda": "119.00",
+            }
+        )
+        record = self.bill_of(self.signed(values))
+        reason = record.reason_ids.filtered(lambda r: r.code == "totals_mismatch")
+        self.assertIn("TotalITBIS1 (bill 18.00, document 19.00)", reason.message)
+        self.assertIn("MontoTotal (bill 118.00, document 119.00)", reason.message)
+        self.assertNotIn("MontoGravadoI1", reason.message)
 
     def test_22a_contingency_replacement(self):
         """R46: a replacement of a contingency NCF gets no bill; its XML goes to

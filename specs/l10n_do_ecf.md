@@ -21,13 +21,14 @@ approval, and prints the representation DGII requires, with its QR code. Users a
 company's accountants and invoicing clerks; the company's accounting manager configures
 the certificate, the environment and the number ranges.
 
-Requirements are numbered R1…R114 (R104–R114, section D1, cover global discounts and
-surcharges). "(our design)" marks behaviour that no allowed source prescribes and that
-we chose. Spanish terms are DGII's own names for protocol elements and are kept because
-the implementation must emit them literally. Appendix A holds the field-level format
-(which XML element each type needs, code lists, formulas and limits); the implementation
-session cannot read DGII's PDFs, so Appendix A is the reference for everything the XSDs
-do not say.
+Requirements are numbered R1…R130 (R104–R114, section D1, cover global discounts and
+surcharges; R115–R130, section D2, cover notes, references and modification codes,
+including notes on types 41, 43 and 47 and `CodigoModificacion` 5). "(our design)" marks
+behaviour that no allowed source prescribes and that we chose. Spanish terms are DGII's
+own names for protocol elements and are kept because the implementation must emit them
+literally. Appendix A holds the field-level format (which XML element each type needs,
+code lists, formulas and limits); the implementation session cannot read DGII's PDFs, so
+Appendix A is the reference for everything the XSDs do not say.
 
 ### Terms used in this spec
 
@@ -117,9 +118,12 @@ do not say.
   | Customer debit note (created with Community's debit-note action, i.e. with `debit_origin_id`, or entered by hand with a reference, R11) | 33                                                                                                                                                                             |
   | Customer credit note                                                                                                                    | 34                                                                                                                                                                             |
   | Vendor bill documented by the buyer                                                                                                     | 41 Comprobante Electrónico de Compras (supplier not registered as taxpayer), 43 Comprobante Electrónico para Gastos Menores, 47 Comprobante Electrónico para Pagos al Exterior |
+  | Vendor credit note (`in_refund`) that modifies one of the company's own documents of type 41, 43 or 47 (R116)                           | 34                                                                                                                                                                             |
+  | Vendor debit note (`in_invoice` with `debit_origin_id`, or entered by hand with a reference) that modifies such a document (R116)       | 33                                                                                                                                                                             |
+  | Any other vendor credit or debit note (a note received from a supplier)                                                                 | none: a received document, never sent (R116)                                                                                                                                   |
 
-  Posting a move with a type outside its row is refused. Credit and debit notes on types
-  41, 43 and 47 are not supported in this version and are refused (see Q18).
+  Posting a move with a type outside its row is refused. Section D2 says which documents
+  a note may modify (R115).
 
 - **R9.** Buyer identification, per type (DGII format, Appendix A.3.1): 31 and 45
   require a buyer RNC (9 digits) or cédula (11 digits), as validated by Community
@@ -129,8 +133,9 @@ do not say.
   buyer below RD$250,000.00 and requires the buyer's name plus RNC/cédula or foreign
   identifier at 250,000.00 or more. A buyer whose country is not the Dominican Republic
   is written with `IdentificadorExtranjero` (its tax ID, max 20 characters) instead of
-  `RNCComprador`. Types 33 and 34 follow the rule of the document they modify. Posting a
-  move that misses required buyer data is refused with the missing items listed.
+  `RNCComprador`. Types 33 and 34 follow the rule of the document they modify (its _base
+  type_, R115), including R10 for notes on 41, 43 and 47 (R118). Posting a move that
+  misses required buyer data is refused with the missing items listed.
 - **R10.** For types 41 and 47, where the company is the buyer, the `Comprador` block
   carries the **counterparty** (the informal supplier for 41, with its cédula as
   `RNCComprador`, required; the foreign beneficiary for 47, with
@@ -139,17 +144,19 @@ do not say.
 - **R11.** Types 33 and 34 require a reference to the document they modify: the original
   e-NCF (13 characters), or a pre-electronic NCF (11 characters, series B; or 19
   characters, series A/P), the original's issue date, and a modification code (R12).
-  When the note is created from an invoice in Odoo (`reversed_entry_id` or
+  When the note is created from an invoice or bill in Odoo (`reversed_entry_id` or
   `debit_origin_id`), these are filled from the origin; otherwise the user enters them.
-  Posting without them is refused.
+  Posting without them is refused. Which documents a note may reference is R115.
 - **R12.** The modification codes are DGII's: 1 voids the referenced document; 2
-  corrects text; 3 corrects amounts; 4 replaces an NCF issued during contingency (R99).
-  Types 33/34 accept only 1, 2 or 3; code 4 is used only by R99; code 5 (reference to a
-  consumer invoice) is not supported (Q19). Defaults (our design): a full credit note
-  made with Community's reversal → 1; a partial credit note → 3; a debit note → 3. A
-  credit note with code 2 has every `MontoItem` equal to 0.00. The sum of `MontoTotal`
-  of all accepted credit notes referencing one document, including the new one, may not
-  exceed that document's `MontoTotal`; posting a note that would exceed it is refused.
+  corrects text; 3 corrects amounts; 4 replaces an NCF issued during contingency (R99);
+  5 references a consumer invoice from a tax-credit invoice (R126). Which code each type
+  accepts, and what each code requires of the amounts, is R120. Defaults (our design): a
+  credit note whose `MontoTotal` equals the referenced document's open balance (R125) →
+  1; any other credit note → 3; a debit note → 3. A credit note with code 2 has every
+  `MontoItem` equal to 0.00. The sum of `MontoTotal` of all credit notes referencing one
+  document that are not rejected or annulled, including the new one, may not exceed that
+  document's `MontoTotal`; posting a note that would exceed it is refused (R125 says how
+  the sums are taken).
 
 ### C. e-NCF number ranges and expiry
 
@@ -303,13 +310,14 @@ do not say.
   the payment-term name (R25), on types that allow it. The payment-form table
   (`TablaFormasPago`) and bank-account fields are not written (optional everywhere; our
   design).
-- **R36.** Types 33 and 34, and any e-CF replacing a contingency NCF (R99), carry
-  `InformacionReferencia`: `NCFModificado`, `FechaNCFModificado`, `CodigoModificacion`,
+- **R36.** Types 33 and 34, any e-CF replacing a contingency NCF (R99), and a type-31
+  invoice with code 5 (R126) carry `InformacionReferencia`: `NCFModificado`,
+  `RNCOtroContribuyente` when set (R119), `FechaNCFModificado`, `CodigoModificacion`,
   and on 33/34 `RazonModificacion` when the user gave a reason (max 90 characters; from
-  the reversal or debit-note wizard's reason). Type 34 always carries
-  `IndicadorNotaCredito`: 1 when the note's date is more than 30 calendar days after the
-  credited document's date, else 0 (DGII: after 30 days only the price, not the ITBIS,
-  may be returned).
+  the reversal or debit-note wizard's reason). No other e-CF carries the block (R119).
+  Type 34 always carries `IndicadorNotaCredito`: 1 when the note's date is more than 30
+  calendar days after the credited document's date, else 0; after 30 days the note
+  returns only the price, not the ITBIS (R123).
 - **R37.** Additional taxes with DGII codes 001–005 (legal tip 10 %, telecommunications
   development contribution CDT 2 %, ISC on insurance 16 %, ISC on telecommunications 10
   %, first vehicle registration 17 %; Appendix A.4 Tabla I) are written per line in
@@ -326,8 +334,9 @@ do not say.
   withholding or ISR withholding, R77), `MontoITBISRetenido` (41 only) and
   `MontoISRRetenido` (required on 47; on 41 for service lines with ISR withheld), as
   positive amounts. On 31, 33 and 34 the block is written only for lines that carry a
-  withholding tax. Header `TotalITBISRetenido` and `TotalISRRetencion` are the sums.
-  Perception fields are never written (that regime is not in force).
+  withholding tax, except on a 33 or 34 whose base type is 41 or 47, which follows the
+  rule of its base type (R118). Header `TotalITBISRetenido` and `TotalISRRetencion` are
+  the sums. Perception fields are never written (that regime is not in force).
 
 ### D1. Global discounts and surcharges (`DescuentosORecargos`)
 
@@ -441,7 +450,10 @@ Community marker.
   items carrying that code − their share of the `D` entries + their share of the `R`
   entries of the same indicator). An item's share is in proportion to its `MontoItem`
   among the items of that indicator (Appendix A.5). The header tolerance stays the
-  number of items; adjustment entries do not add to it (our design).
+  number of items; adjustment entries do not add to it (our design). Additional taxes
+  charged as a fixed amount per unit (rather than a rate) are not adjusted by global
+  entries; such a tax would need its own rule before this module supports it
+  (verification of PR #103).
 
 - **R111. Without adjustments.** A move without adjustment lines, or whose adjustment
   lines are all 0.00, has no `DescuentosORecargos` element (R24).
@@ -469,6 +481,242 @@ Community marker.
   43 and 47 do not allow line surcharges (Appendix A.3.2), so on them a negative line
   discount is refused (our design). The receiver already reads a line surcharge as a
   negative discount (receiver R38).
+
+### D2. Notes, references and modification codes
+
+DGII corrects an e-CF that has reached DGII only through a credit note (34) or a debit
+note (33), and this holds for the e-CF the company issues as buyer too: purchases (41),
+minor expenses (43) and payments abroad (47). A note may be issued only to the same
+acquirer, to modify a document issued earlier (DGII help answers CA4275, CA5299 and the
+answers of 2025 listed in the sources, §5c). The ANECF voiding service (R72) covers only
+documents never sent. A _note_ below is a move of type 33 or 34; the _modified document_
+is the one its `NCFModificado` names.
+
+- **R115. Which documents a note may modify.** The _type of an NCF_ is: for an e-NCF,
+  its characters 2–3; for a series-B NCF (11 characters), the e-CF type matching its
+  characters 2–3 (01→31, 02→32, 03→33, 04→34, 11→41, 13→43, 14→44, 15→45, 16→46, 17→47);
+  for a legacy 19-character NCF, the e-CF type matching its characters 10–11 in the same
+  way. A note may modify exactly these types:
+
+  | Note | Odoo move                                                 | Types it may modify                                                                   |
+  | ---- | --------------------------------------------------------- | ------------------------------------------------------------------------------------- |
+  | 34   | customer credit note (`out_refund`)                       | 31, 32, 44, 45, 46; 33 only when the debit note is in Odoo (its origin)               |
+  | 33   | customer debit note (`out_invoice` + origin or reference) | 31, 32, 44, 45, 46                                                                    |
+  | 34   | the company's own vendor credit note (`in_refund`, R116)  | 41, 43, 47; 33 only when that debit note is in Odoo and its base type is one of these |
+  | 33   | the company's own vendor debit note (`in_invoice`, R116)  | 41, 43, 47                                                                            |
+
+  The **base type** of a note is the type of the document it modifies, or, when it
+  modifies a 33, that debit note's base type. A customer credit note that references a
+  33 by hand (no origin in Odoo) has base type 31 (our design, as before this revision).
+  Posting a note whose modified type is not in its row is refused (R130). In particular
+  (our design, Q35): no note modifies a 34, so Community's debit note on a credit note
+  is refused for e-CF credit notes; a customer note never modifies a 41, 43 or 47, and a
+  vendor-side note never modifies a sales type.
+
+- **R116. Own notes and received notes on the vendor side.** A vendor credit note
+  (`in_refund`) or vendor debit note (`in_invoice` with `debit_origin_id`) is the
+  company's **own** note when:
+  1. its origin (`reversed_entry_id` or `debit_origin_id`) is a move of the company with
+     e-CF type 41, 43 or 47 (or, for a credit note, a 33 whose base type is one of
+     these). Its e-CF type is then 34 (credit) or 33 (debit) and cannot be removed; or
+  2. it has no origin in Odoo and the user sets type 34 or 33 on it. R11 then requires
+     the reference, and R115 limits it to types 41, 43 and 47.
+
+  Every other vendor credit or debit note is a **received** document: it has no e-CF
+  type (when its origin is a received bill, the type field offers none; without an
+  origin the type stays empty unless the user sets it as in 2), nothing is signed or
+  sent, and this module never refuses its posting (R6; its NCF is the supplier's,
+  recorded under `l10n_do_dgii_formats` R14 and R18). A vendor debit note never gets
+  type 41, 43 or 47, whatever its fiscal position (our design: it is not a new purchase
+  document). A bill created by reversing an own 34 (Community reverses an `in_refund`
+  into an `in_invoice` with `reversed_entry_id`) is an ordinary bill: R7 gives its type
+  and it carries no reference (R119).
+
+- **R117. Community's flows.** Community 19.0 offers these on posted invoices and bills
+  (`account.move.reversal`, `account.debit.note`, with `l10n_latam_invoice_document`'s
+  document-type field on both). The module maps them as follows; none needs a new button
+  except R127:
+  1. **Reverse** (`refund_moves`) creates a draft credit note with the origin's lines
+     and taxes (withholdings included), the wizard date as invoice date and the wizard's
+     reason. The note gets type 34 when the origin is an e-CF of a type R115 allows (own
+     vendor documents included), its reference from the origin (R11), its code from R12,
+     `RazonModificacion` from the reason, and R124 applies.
+  2. **Reverse and Create Invoice** (`modify_moves`) posts the credit note at once and
+     reconciles it with the origin, then opens a draft copy of the origin. The note is
+     numbered, checked, signed and queued like any posting (R21). If any check fails,
+     the whole action is rolled back. The copy is a new document of the origin's kind,
+     typed by R7, with no reference (R119). This is the "void and issue again" flow DGII
+     describes (help answer of 2025 on E41 and E43, §5c).
+  3. **Debit note** (`account.debit.note`) creates an `out_invoice` or `in_invoice` with
+     `debit_origin_id`, the wizard date and reason, and the origin's lines when "Copy
+     Lines" is ticked (none otherwise). It gets type 33 when the origin is an e-CF of a
+     type R115 allows for a 33, its reference from the origin and code 3.
+  4. **Reversing a 34** (Community allows it) gives an ordinary invoice or bill without
+     reference. A debit note on a 34 is refused (R115).
+  5. On a received bill (no e-CF type), all of these give received notes (R116).
+
+- **R118. Content of a note whose base type is 41, 43 or 47.** (Our design throughout:
+  DGII's format describes 33 and 34 for sales; these rules carry each base type's own
+  restrictions over to its notes, so that the note never states what the modified
+  document could not.)
+  1. _Counterparty:_ the `Comprador` block the base document carries (R10): on base 41,
+     `RNCComprador` (the supplier's cédula or RNC, required) and `RazonSocialComprador`;
+     on base 47, only `IdentificadorExtranjero` when the beneficiary has a tax ID and
+     `RazonSocialComprador`; on base 43, no `Comprador`. The note's partner must be the
+     modified document's (R121).
+  2. _Lines:_ the base type's line rules apply: billing indicator 4 on every line for
+     bases 43 and 47 (R30); `IndicadorBienoServicio` 2 on base 47; no additional taxes
+     (R37); no global adjustments on bases 43 and 47 (R107); and no line discount or
+     line surcharge on bases 43 and 47 (their XSDs have neither, Appendix A.3.2). A line
+     that breaks one is refused, naming the line and the base type.
+  3. _Withholdings:_ on bases 41 and 47 every item carries a `Retencion` block with
+     `IndicadorAgenteRetencionoPercepcion` 1 and the amounts of R38. On base 47 every
+     line needs an ISR withholding tax and `MontoISRRetenido` is always written, except
+     under code 2, where it is 0.00. `MontoITBISRetenido` is never written on base 47.
+  4. _Header:_ `TipoIngresos` is written (FMT stricter than XSD-33/34, R23) with the
+     move's income type, default `01` (Q33); `TipoPago` follows R35;
+     `FechaVencimientoSecuencia` on 33 only; `IndicadorNotaCredito` on 34 (R123);
+     `CodigoVendedor` is not written (types 41, 43 and 47 have none);
+     `IndicadorMontoGravado` follows R33.
+  5. _Numbers:_ from the company's 33 and 34 ranges, the same ones as customer notes
+     (R15).
+  6. _Delivery and QR:_ never delivered (R67). The QR leaves out `RncComprador` when the
+     XML has no `RNCComprador` (R84), so always for bases 43 and 47.
+
+- **R119. `InformacionReferencia`, field by field.**
+  - `NCFModificado`: the origin's e-NCF, or, for a document Odoo does not number, the
+    NCF the user enters (R11), upper case without spaces.
+  - `RNCOtroContribuyente`: a new optional field on notes, "RNC of the original issuer",
+    for a modified document issued under another RNC (merger, split or dissolution,
+    Appendix A.3.6). Written only when set. Posting is refused when it is not 9 or 11
+    digits, when it equals the company's own RNC, or when the note has an origin in Odoo
+    (that document is the company's own) (our design).
+  - `FechaNCFModificado`: the origin's invoice date, or the date the user enters. A date
+    after the note's own issue date is refused (our design).
+  - `CodigoModificacion`: R120.
+  - `RazonModificacion`: on 33 and 34 only, max 90 characters (R25). Never on other
+    types (absent from their XSDs).
+
+  Only 33, 34, replacements of contingency NCF (R99) and 31 with code 5 (R126) carry the
+  block. A move that Community links to another (for example an invoice made by
+  reversing a credit note) but that is none of these carries no `InformacionReferencia`
+  and keeps its reference fields empty (our design; Appendix A.3.9 D22).
+
+- **R120. Codes per type.** (DGII: CA4275 and Appendix A.3.6; the amount rules for codes
+  1 and 2 are DGII's, as stated in CA4275.)
+
+  | Code | Allowed on                                          | Amounts                                                                      |
+  | ---- | --------------------------------------------------- | ---------------------------------------------------------------------------- |
+  | 1    | 34                                                  | `MontoTotal` equals the modified document's open balance (R125), to the cent |
+  | 2    | 34                                                  | every `MontoItem` and `MontoTotal` are 0.00                                  |
+  | 3    | 33, 34                                              | `MontoTotal` greater than 0.00; on 34 at most the open balance (R125)        |
+  | 4    | the e-CF that replaces a contingency NCF (R99) only | as R99                                                                       |
+  | 5    | 31 only (R126)                                      | as R126                                                                      |
+
+  A 33 accepts only code 3: DGII describes debit notes only as raising the amount
+  (CA4275). Any other combination is refused (R130), naming the type and the code.
+
+- **R121. Same acquirer.** When the modified document is in Odoo, the note's commercial
+  partner must be the modified document's commercial partner; otherwise posting is
+  refused, naming both (DGII: notes only to the same acquirer, CA4275). A reference
+  entered by hand cannot be checked and is taken as given.
+
+- **R122. State of the modified document.** When the modified document is in Odoo and
+  its latest e-CF document is `rejected` or `annulled`, posting a note on it is refused:
+  for DGII that number holds no valid document (our design, after Appendix A.3.6: the
+  modified NCF must have been reported to DGII). Documents still `to_send`, `sent` or
+  `send_failed` may be modified. R95 sends the oldest first, so the note follows its
+  origin.
+
+- **R123. The 30-day rule.** `IndicadorNotaCredito` is 1 when the note's issue date is
+  more than 30 calendar days after `FechaNCFModificado`, and 0 otherwise: a credit note
+  dated 01-07-2026 on a document of 01-06-2026 (30 days) has 0; dated 02-07-2026 it has
+  1 (Appendix A.4; DGII's free invoicing tool shows the two values as "1" and "2",
+  CA4275, but the XSD values are 0 and 1). With 1, DGII lets the note return only the
+  price: the ITBIS is lost (Reglamento 293-11 Arts. 8 and 28, as cited by DGII in CA4275
+  and the help answers of §5c). Therefore, on a 34 with indicator 1:
+  1. no line may carry an ITBIS tax with a non-zero rate (billing indicator 1 or 2), nor
+     an ITBIS withholding tax; posting such a note is refused, naming the lines and the
+     two dates;
+  2. the lines, now without ITBIS tax, are written as exempt (indicator 4, R30), so
+     `MontoExento` carries the credited price and no ITBIS totals are written (our
+     design, Q32);
+  3. ISR withholdings, additional taxes and lines at ITBIS 0 % (indicator 3) are not
+     affected.
+
+  The rule applies to every 34, on either side. On bases 43 and 47 there is never any
+  ITBIS, so only the indicator changes. A 33 has no indicator.
+
+- **R124. Reversals after 30 days.** When Community's reversal (R117.1 or R117.2) makes
+  a credit note whose invoice date is more than 30 days after its origin's, the module
+  prepares the draft for R123 (our design): from each product line it removes the ITBIS
+  taxes with a non-zero rate and the ITBIS withholding taxes. When a removed tax was
+  included in the price, it sets the unit price to the tax-excluded price, so the line's
+  subtotal stays as on the origin. It writes one chatter line listing the lines changed.
+  The default code then follows R12 (3, since the note no longer equals the open
+  balance). A later change of the draft's date is caught by R123 at posting.
+
+- **R125. Open balance and the credited total.** The **open balance** of a modified
+  document D in Odoo is the `MontoTotal` of D's latest e-CF document that is not
+  rejected or annulled, minus the `MontoTotal` of every other type-34 note of the
+  company that references D and is not rejected or annulled. These are the amounts
+  written in the XML (R31: ITBIS and additional taxes included, withholdings not
+  subtracted), never Odoo's `amount_total`, which subtracts withholdings on 41 and 47.
+  Debit notes do not change it (our design). A credit note's `MontoTotal` may not exceed
+  the open balance (R12), and under code 1 must equal it (R120). Otherwise posting is
+  refused, giving both amounts. For a document not in Odoo the amounts cannot be checked
+  and are taken as given (our design).
+
+- **R126. Code 5: a tax-credit invoice for a consumer invoice.** DGII's code list gives
+  code 5 as a reference to a consumer invoice, to be used only when issuing a tax-credit
+  invoice (Appendix A.3.6, A.3.9 D22). It serves the customer who was invoiced as a
+  final consumer (32) and later asks for an invoice with fiscal value (31) for the same
+  sale. DGII's procedure for that case is to void the consumer invoice with a credit
+  note and then issue the tax-credit invoice (DGII help answer of March 2023, §5c, for
+  series B; CA4275 for e-CF corrections). So (our design, Q34):
+  1. the 31 carries `InformacionReferencia` with `NCFModificado` = the consumer
+     invoice's e-NCF (or its `B02` / legacy type-02 NCF), `FechaNCFModificado` = its
+     date and `CodigoModificacion` 5, and no `RazonModificacion` (absent from XSD-31).
+     Everything else is an ordinary 31: R9 requires the buyer's RNC or cédula, and it is
+     delivered like any 31 (R63);
+  2. posting is refused when code 5 is set on any type other than 31; when the
+     referenced NCF's type is not 32; when its date is after the 31's issue date; and,
+     if the consumer invoice is in Odoo, when it belongs to another company, when its
+     latest e-CF document is `rejected` or `annulled`, when the 31's
+     `FechaNCFModificado` differs from its invoice date, when no type-34 note of the
+     company that is not rejected or annulled references it, or when another 31 with
+     code 5 that is not rejected or annulled already references it;
+  3. the 31's buyer need not be the consumer invoice's (the same-acquirer rule, R121, is
+     for notes), and its amounts are not compared with the consumer invoice's.
+
+- **R127. Code 5 in Odoo (our design).** On a posted type-32 invoice whose e-CF is
+  `accepted` or `accepted_conditional`, the reversal wizard offers "Issue a tax-credit
+  invoice for this sale" with a buyer field, only together with "Reverse and Create
+  Invoice". On confirmation: the credit note is posted as in R117.2, with code 1 (or 3
+  after 30 days, R124). Its reason defaults to "Sustituida por factura de crédito
+  fiscal" (our wording). The draft copy gets the chosen buyer, type 31 and the reference
+  of R126.1. The user may also set code 5 on a draft 31 by hand and type the reference.
+
+- **R128. Printed representation of notes and references.** R80 applies to every note.
+  On a note of base 43 the buyer block of R81 is left out. On base 47 it shows the
+  beneficiary's name and foreign tax ID. A 31 with code 5 shows the consumer invoice's
+  number and the code-5 text of R80.
+
+- **R129. DGII's 606, 607 and 609.** This module issues e-NCF only, and DGII's 607 never
+  holds e-NCF (`l10n_do_dgii_formats` R5), so no note or code-5 invoice of this module
+  is a 607 row. The company's own notes on its 41, 43 and 47 reach DGII only through the
+  e-CF service. They are never 606 rows: DGII's 606 refuses them, and the modified
+  document's row is reported net of them instead (`l10n_do_dgii_formats` R102–R103, from
+  DGII's CA5299). Received vendor notes stay ordinary 606 rows (formats R4, R18, R19).
+  For that module this one provides, per note: e-CF type, e-NCF, modified NCF,
+  modification code, base type and `MontoTotal` (R75).
+
+- **R130. Refusals.** Every refusal of this section stops the posting before a number is
+  taken (R21) and names: the move; its e-CF type and move kind; the modified NCF and its
+  type, when relevant; the rule broken; and the way forward (our design). For example:
+  "A customer credit note cannot modify E410000000001 (type 41, a purchase document the
+  company issued). Create the credit note from that vendor bill instead." The exact
+  texts are the implementer's. Acceptance tests check the facts each message names.
 
 ### E. Signing
 
@@ -647,8 +895,9 @@ Community marker.
   transport reasons, it is retried with the back-off of R51 and then flagged "needs
   review".
 - **R67.** Documents of types 32 (under the threshold), 41, 43 and 47 are never
-  delivered (no buyer, or the issuer is the buyer). E-CF replacing a contingency NCF are
-  never delivered (R99).
+  delivered (no buyer, or the issuer is the buyer). Neither are notes (33, 34) whose
+  base type is 41, 43 or 47 (R118). E-CF replacing a contingency NCF are never delivered
+  (R99).
 - **R68.** The module exposes the issuer's commercial-approval service at
   `/fe/aprobacioncomercial/api/ecf` (POST, multipart field `xml`), and the optional
   authentication service at `/fe/autenticacion/api/semilla` (GET) and
@@ -831,7 +1080,11 @@ Community marker.
   32 and 34, "Fecha Vencimiento" with the range's expiry date; for types 33/34 also the
   modified NCF and the modification code in words (1 "Anula el NCF modificado", 2
   "Corrige Texto del Comprobante Fiscal modificado", 3 "Corrige montos del NCF
-  modificado", 4 "Reemplazo NCF emitido en contingencia" — DGII's descriptions).
+  modificado", 4 "Reemplazo NCF emitido en contingencia" — DGII's descriptions). Every
+  other e-CF that carries `InformacionReferencia` (R99, R126) shows the same two items;
+  code 5 is shown as "Referencia a factura de consumo electrónica" (our wording, after
+  DGII's code list), and a 34 with `IndicadorNotaCredito` 1 also says "Nota de crédito
+  emitida después de 30 días: no reduce el ITBIS" (our wording) (R128).
 - **R81.** Top left: trade name (if any), legal name, branch (if any), RNC, address,
   municipality, province, issue date. Below it: buyer's legal name and RNC (RNC optional
   for type 32 under the threshold).
@@ -980,10 +1233,11 @@ All names below are ours. New fields on existing models are prefixed `l10n_do_ec
 - `account.move`: e-NCF (stored, indexed, unique per company and environment among
   non-voided values); e-CF state (computed from the latest document, stored,
   searchable); security code and signature time (related to the latest document);
-  reference fields for notes and replacements (modified NCF, its date, modification
-  code, reason); income type (`TipoIngresos`, default `01`, Appendix A.4); "issued in
-  contingency" and "needs review" flags; delivery and commercial-approval states
-  (related to the latest document).
+  reference fields for notes, replacements and code-5 invoices (modified NCF, its date,
+  modification code 1–5, reason, RNC of the original issuer, R119); income type
+  (`TipoIngresos`, default `01`, Appendix A.4); "issued in contingency" and "needs
+  review" flags; delivery and commercial-approval states (related to the latest
+  document).
 - `account.tax`: billing indicator, additional-tax code, withholding kind (R77).
 - `uom.uom`: DGII unit code (R79).
 - `product.template`: e-CF adjustment kind (none / discount / surcharge; R77a, R104).
@@ -1368,9 +1622,14 @@ in these tests is also validated against the shipped XSD.
        refused (44 requires indicator 4).
     9. A line with the wizard marker whose product is `CARGO` → refused as
        contradictory.
-    10. Items 1 × 1,000.00 `T18` and 1 × 1.00 `EX`, plus `CARGO` 1 × 20.00 `EX` →
-        refused (2000.00 % exceeds 999.99). Items 1 × 1,000.00 `T18` and 1 × 100.00
-        `EX`, plus `DESC` 1 × −0.04 `T18` → refused (0.004 % rounds to 0.00).
+    10. (R108 as settled in Q28: a percentage exists only when the indicator's items
+        carry different additional-tax codes.) Items "Item con propina" 1 × 1.00 `T18`
+        with the legal tip (code 001) and "Item sin propina" 1 × 1.00 `T18`, plus
+        `CARGO` "Cargo enorme" 1 × 20.00 `T18` → refused (1000.00 % exceeds 999.99). The
+        same two items at 1,000.00 and 100.00, plus `DESC` "Descuento minimo" 1 × −0.04
+        `T18` → refused (0.0036 % rounds to 0.00). Control: items 1 × 1,000.00 `T18` and
+        1 × 1.00 `EX` plus `CARGO` 1 × 20.00 `EX` carry no additional-tax code, so the
+        entry is an amount (R, `$`, 20.00, indicator 4) and nothing is refused.
     11. A type-34 credit note with modification code 2 that has a `DESC` line −10.00
         `T18` → refused.
     12. `DESC` 1 × 0.00 `T18` → posted; the XML has no `DescuentosORecargos` element.
@@ -1394,11 +1653,169 @@ in these tests is also validated against the shipped XSD.
     the test is skipped with a message saying so. The PR then reports it as not run (see
     Q31).
 
-Each of these is a `TransactionCase`, except 15, 32 and 34 (report rendering, checked by
-text extraction from the PDF), 18 (`HttpCase`, calling the controller) and the ACECF
-cases of 30 (`HttpCase`, posting to the controller with the clock frozen). One browser
-tour covers tests 4, 9 and 15 as a user journey: create an invoice → post → see the
-accepted state and the security code on the form → print.
+**Notes and references (tests 41–50).** Common setup: the pre-certification ranges of
+R93 (so 33, 41, 43 and 47 expire 31-12-2028). The fake DGII server accepts every
+document (code 1) unless a case says otherwise. Taxes: `P18` = `tax_18_purch_serv`
+(indicator 1); `PEX` = `tax_0_purch` (indicator 4); `RIT` = `ret_100_tax_nonformal`
+(withholding kind ITBIS, −18 %); `RISR` = `ret_15_income_person` (withholding kind ISR,
+−15 %); `R27` = `ret_27_income_remittance` (withholding kind ISR, −27 %); `T18` and `EX`
+as in test 31. Partners: S = "Juan Pérez Ficticio", cédula `00100000002`, fiscal
+position `position_nonformal`; F = "Foreign Consulting LLC", country United States,
+`vat` `US123456789`, fiscal position `position_exterior`; P = "Peaje Ficticio", no tax
+ID; U = "Suplidor Uno SRL", RNC `131000002`, no fiscal position; A and C as in test 31.
+Documents:
+
+- **B41**: vendor bill to S, type 41, dated 03-08-2026, one service line "Servicio de
+  jardinería" 1 × 10,000.00 with `P18`, `RIT` and `RISR` → `E410000000001`, `MontoTotal`
+  11800.00, `TotalITBISRetenido` 1800.00, `TotalISRRetencion` 1500.00 (Odoo
+  `amount_total` 8,500.00).
+- **B43**: vendor bill to P, type 43 chosen by hand, dated 05-08-2026: "Peaje autopista"
+  4 × 100.00 `PEX`; "Parqueo" 1 × 150.00 `PEX` (both services) → `E430000000001`,
+  `MontoExento` and `MontoTotal` 550.00.
+- **B47**: vendor bill to F, type 47, dated 03-08-2026: "Consultoría remota" (service) 1
+  × 50,000.00 `PEX` with `R27` → `E470000000001`, `MontoTotal` 50000.00,
+  `MontoISRRetenido` 13500.00.
+
+Every expected e-CF below was written by the spec writer with these values and validated
+with `lxml` against `specs/l10n_do_ecf/xsd` (types 33 and 34 against DGII's files, type
+31 against the patched copy, with a placeholder `Signature`): all valid.
+
+41. **(R8, R115–R118, R117.1, R120, R123, R125) Credit note on a purchase (41).**
+    Reverse B41 with Community's wizard, date 20-08-2026, reason "Servicio no prestado",
+    button _Reverse_. The draft `in_refund` has type 34, partner S, the line with `P18`,
+    `RIT` and `RISR`, and modification code 1. Post → `E340000000001`. The XML has:
+    `IndicadorNotaCredito` 0 (17 days); `IndicadorMontoGravado` 0; `TipoIngresos` 01;
+    `TipoPago` 1; no `FechaVencimientoSecuencia`; `Comprador` with exactly
+    `RNCComprador` 00100000002 and `RazonSocialComprador` "Juan Pérez Ficticio"; no
+    `CodigoVendedor`; one `Item` with `IndicadorFacturacion` 1, `Retencion` (1, 1800.00,
+    1500.00), `IndicadorBienoServicio` 2, `MontoItem` 10000.00; `MontoGravadoI1`
+    10000.00, `TotalITBIS1` 1800.00, `MontoTotal` 11800.00, `TotalITBISRetenido`
+    1800.00, `TotalISRRetencion` 1500.00; `InformacionReferencia` = (`E410000000001`,
+    `03-08-2026`, 1, "Servicio no prestado"). It validates against XSD-34. Nothing is
+    posted to any buyer URL and no directory call is made.
+42. **(R115, R117.3, R118, R120) Debit note on a purchase (41).** Debit-note wizard on
+    B41, date 25-08-2026, reason "Trabajo adicional", "Copy Lines" not ticked; the user
+    adds "Materiales adicionales" (service) 1 × 2,000.00 with `P18`, `RIT`, `RISR`. Post
+    → `E330000000001` with `FechaVencimientoSecuencia` 31-12-2028, no
+    `IndicadorNotaCredito`, the same `Comprador` as test 41, `Retencion` (1, 360.00,
+    300.00), `MontoGravadoI1` 2000.00, `TotalITBIS1` 360.00, `MontoTotal` 2360.00,
+    `TotalITBISRetenido` 360.00, `TotalISRRetencion` 300.00, reference (`E410000000001`,
+    `03-08-2026`, 3, "Trabajo adicional"). Validates against XSD-33. The same debit note
+    with code 1 or 2 set by the user → refused, naming type 33 and the code.
+43. **(R115, R118, R120, R125) Notes on minor expenses (43).**
+    1. Reverse B43 dated 10-08-2026 and delete the "Peaje autopista" line from the
+       draft. Default code 3. Post → `E340000000001`: no `Comprador` element,
+       `IndicadorNotaCredito` 0, no `IndicadorMontoGravado`, one `Item` "Parqueo" with
+       `IndicadorFacturacion` 4, `MontoExento` and `MontoTotal` 150.00, reference
+       (`E430000000001`, `05-08-2026`, 3). Validates.
+    2. A second reversal of B43 dated 11-08-2026, both lines kept, code 1 → refused: the
+       open balance is 400.00 and the note is 550.00 (both amounts in the message).
+       Delete "Parqueo" from it → default code 1, post → `E340000000002` with
+       `MontoTotal` 400.00 and code 1. Validates. A third credit note on B43 of 1 ×
+       10.00 → refused (open balance 0.00).
+    3. Debit-note wizard on B43, 12-08-2026, line "Peaje autopista" 1 × 100.00 `PEX` →
+       `E330000000001`, no `Comprador`, `MontoExento` 100.00, code 3, validates against
+       XSD-33.
+    4. Refused, each naming the line and base type 43: a credit note on B43 whose line
+       has `P18`; one with a `DESC` line (test 31's discount product) of −10.00 `PEX`;
+       one with a line discount of 10 %.
+44. **(R115, R118, R123) Notes on a payment abroad (47).**
+    1. Reverse B47 dated 15-09-2026 (43 days), keep the line and set its quantity to 1
+       and price to 10,000.00 → code 3, post → `E340000000001` with
+       `IndicadorNotaCredito` 1, `Comprador` with exactly `IdentificadorExtranjero`
+       US123456789 and `RazonSocialComprador` "Foreign Consulting LLC", one `Item` with
+       `IndicadorFacturacion` 4, `IndicadorBienoServicio` 2 and `Retencion` (1, no
+       `MontoITBISRetenido`, `MontoISRRetenido` 2700.00), `MontoExento` and `MontoTotal`
+       10000.00, `TotalISRRetencion` 2700.00. Validates. Its QR URL has no
+       `RncComprador`.
+    2. Debit note on B47, 20-08-2026, "Consultoría remota" 1 × 5,000.00 `PEX` with `R27`
+       → `E330000000001`, same `Comprador`, `MontoISRRetenido` 1350.00, `MontoTotal`
+       5000.00. Validates.
+    3. A credit note on B47 whose line has no ISR withholding tax → refused (base 47
+       needs ISR on every line).
+45. **(R123, R124, R120) The 30-day rule.** Type-31 invoice to A dated 01-06-2026,
+    "Resma de papel" 10 × 100.00 `T18` → `E310000000001`, `MontoTotal` 1180.00.
+    1. Reverse dated 01-07-2026 (30 days) → the line keeps `T18`; code 1;
+       `IndicadorNotaCredito` 0; `MontoGravadoI1` 1000.00, `TotalITBIS1` 180.00,
+       `MontoTotal` 1180.00. Validates.
+    2. Instead, reverse dated 02-07-2026 (31 days) → the draft line has no ITBIS tax and
+       price 100.00; the chatter lists the change; code 3. Post → `IndicadorNotaCredito`
+       1, no `IndicadorMontoGravado`, `Item` with `IndicadorFacturacion` 4 and
+       `MontoItem` 1000.00, `MontoExento` and `MontoTotal` 1000.00, no ITBIS totals.
+       Validates.
+    3. On the draft of case 2, put `T18` back on the line and post → refused; the
+       message names the line, 01-06-2026 and 02-07-2026. Setting code 1 on the draft of
+       case 2 → refused (open balance 1180.00, note 1000.00).
+    4. Price-included variant: invoice to A dated 01-06-2026 with "Abanico" 1 × 1,180.00
+       and test 36's tax-included 18 % tax. Reverse dated 15-07-2026 → the draft line
+       has no tax and unit price 1000.00; the XML has `MontoExento` 1000.00.
+46. **(R116, R115, R130) Received notes stay received.** Bill from U, no e-CF type,
+    dated 03-08-2026, one goods line "Papel" 1 × 1,000.00 `P18`. Reverse it → the
+    `in_refund` has no e-CF type and the type field offers none. Post it → posted, no
+    e-NCF, no e-CF document, nothing sent. Debit note on the same bill → no e-CF type,
+    posts. A vendor credit note to U entered by hand without type → posts. A vendor
+    credit note to U entered by hand with type 34 and modified NCF `E310000000077`, date
+    01-08-2026, code 3 → refused (an own vendor-side note may modify only 41, 43 and
+    47). A customer credit note to S with modified NCF `E410000000001`, date 03-08-2026,
+    code 3 → refused (a customer note cannot modify a purchase document).
+47. **(R115, R119, R121, R122, R117.4) References.**
+    1. B41 variant whose e-CF the fake server rejects (code 2): a credit note created
+       from it → posting refused (modified document rejected).
+    2. A draft reversal of B41 whose partner is changed to P → refused, naming S and P.
+    3. Type-31 invoice to A, accepted, then a full credit note on it → `E34…`. Reverse
+       that credit note with Community's wizard → an `out_invoice` with type 31 and no
+       `InformacionReferencia` in its XML. The debit-note wizard on that credit note →
+       posting refused (a 33 cannot modify a 34).
+    4. Debit note to A on a type-31 invoice → `E33…`; a credit note created from that
+       debit note → type 34 with `NCFModificado` = the debit note's e-NCF and buyer data
+       as for a 31. Validates.
+    5. Customer credit note to A entered by hand: modified NCF `B0100000456`, date
+       10-01-2026, code 3, RNC of the original issuer `131000099`, dated 15-08-2026, one
+       line "Ajuste de precio" (service) 1 × 500.00 `EX` → `InformacionReferencia` =
+       (`B0100000456`, `131000099`, `10-01-2026`, 3) and `IndicadorNotaCredito` 1.
+       Validates. With RNC `13100009` (8 digits) → refused; with `131000001` (the
+       company's) → refused; on a credit note created from an invoice in Odoo → refused.
+       Modified date 16-08-2026 (after the note) → refused.
+    6. Code 4 or code 5 on any credit note → refused.
+48. **(R125) Credited total uses `MontoTotal`, not Odoo's net total.** Credit note 1 on
+    B41: "Servicio de jardinería" 1 × 6,000.00 with `P18`, `RIT`, `RISR` → `MontoTotal`
+    7080.00 (Odoo `amount_total` 5,100.00), code 3, posted. Credit note 2: 1 × 5,000.00
+    with the same taxes → `MontoTotal` 5900.00 (net 4,250.00) → refused: 7,080.00 +
+    5,900.00 = 12,980.00 exceeds 11,800.00, although the net totals add up to only
+    9,350.00. Credit note 2 with 1 × 4,000.00 instead → `MontoTotal` 4720.00, equal to
+    the open balance → default code 1, posted.
+49. **(R126, R127, R80) Code 5.** Type-32 invoice to C dated 10-08-2026, "Almuerzo
+    ejecutivo" (service) 2 × 400.00 `T18` → `E320000000001`, `MontoTotal` 944.00, RFCE
+    accepted. On 12-08-2026, reversal wizard, "Issue a tax-credit invoice for this sale"
+    with buyer A, _Reverse and Create Invoice_. Expected:
+    1. the credit note is posted → `E340000000001` with reference (`E320000000001`,
+       `10-08-2026`, 1, "Sustituida por factura de crédito fiscal"),
+       `IndicadorNotaCredito` 0, `MontoTotal` 944.00, no `RNCComprador`. Validates;
+    2. a draft invoice to A, type 31, the same line, reference (`E320000000001`,
+       `10-08-2026`, 5). Post → `E310000000001`: `InformacionReferencia` with
+       `NCFModificado`, `FechaNCFModificado`, `CodigoModificacion` 5 and no
+       `RazonModificacion`; `MontoTotal` 944.00. Validates against the patched XSD-31.
+       Its PDF shows "E320000000001" and "Referencia a factura de consumo electrónica";
+    3. refused: a second type-31 invoice with code 5 on `E320000000001`; code 5 on a
+       type-32 invoice; a type-31 invoice with code 5 referencing `E310000000001`; a
+       type-31 invoice with code 5 on a second accepted 32 that has no credit note; one
+       with `FechaNCFModificado` 11-08-2026 for `E320000000001`;
+    4. a type-31 invoice to A, entered by hand with code 5, modified NCF `B0200000123`
+       (not in Odoo), date 05-08-2026 → posted; its XML carries that reference.
+50. **(R117.2, R80, R128) Void and issue again, and the PDF.** On B41, the reversal
+    wizard dated 20-08-2026 with _Reverse and Create Invoice_ → the credit note is
+    posted at once as `E340000000001` with code 1 and reconciled with B41. The draft
+    copy is a vendor bill to S of type 41; posting it gives `E410000000002`, with no
+    `InformacionReferencia`. The PDF of `E340000000001` contains "E410000000001" and
+    "Anula el NCF modificado". The PDF of test 44.1's note contains "Foreign Consulting
+    LLC", "US123456789" and the 30-day text of R80. The PDF of test 43.1's note has no
+    buyer block.
+
+Each of these is a `TransactionCase`, except 15, 32, 34 and 50 and the PDF check of 49
+(report rendering, checked by text extraction from the PDF), 18 (`HttpCase`, calling the
+controller) and the ACECF cases of 30 (`HttpCase`, posting to the controller with the
+clock frozen). One browser tour covers tests 4, 9 and 15 as a user journey: create an
+invoice → post → see the accepted state and the security code on the form → print.
 
 ## Integrations
 
@@ -1447,7 +1864,9 @@ given, `<urlOpcional>/fe/autenticacion/api/semilla` and `…/validacioncertifica
   and transport details of type 46 beyond the mandatory fields; mining fields.
 - Down-payment deductions on final invoices (`MontoAvancePago`, Q30); early-payment
   discounts and cash-rounding lines as e-CF fields.
-- Credit and debit notes on types 41, 43 and 47 (Q18); `CodigoModificacion` 5 (Q19).
+- Notes that modify a credit note (34), and debit notes on credit notes (R115, Q35).
+- Rectifying a 606 already sent to DGII: the module flags it (`l10n_do_dgii_formats`
+  R103) but the new version is sent by the user.
 - The `consultaestado` query and DGII's service-status portal.
 - Signing with a hardware token or a remote signing service.
 - Revocation checks (CRL, OCSP) for the certificates of ACECF and ARECF signers (R70a.7;
@@ -1517,11 +1936,14 @@ default this spec takes until the maintainer decides.
   authorisation are not in the documents read. Default: not supported.
 - **Q17. Whose data is in `Comprador` on 41 and 47?** Default: the counterparty
   (supplier or foreign beneficiary) (R10).
-- **Q18. Credit/debit notes for 41, 43, 47.** Not described for the buyer-issued types.
-  Default: refused (R8).
-- **Q19. `CodigoModificacion` 5.** The format says it is for referencing a consumer
-  invoice when issuing a tax-credit invoice, with no further rule. Default: not
-  supported.
+- **Q18. Credit/debit notes for 41, 43, 47. Settled (2026-11-30, from DGII's help
+  answers CA4275, CA5299 and those of 2025, sources §5c).** DGII corrects the e-CF the
+  company issues as buyer with ordinary credit and debit notes. Section D2 specifies
+  them (R115–R118); some details are our design (Q33, Q35).
+- **Q19. `CodigoModificacion` 5. Specified (R126, R127), with our design for the
+  procedure (Q34).** DGII's format reserves it for a tax-credit invoice that references
+  a consumer invoice. DGII did not answer the forum question on when to use it (it
+  referred the asker to its e-mail address, sources §5c).
 - **Q20. Line and page limits.** The XSDs cap lines at 1,000 (10,000 on 33/34); the
   technical report allows 10,000 for type 32 under the threshold, but the type-32 XSD
   allows 1,000; the format PDF says 100 in places. Default: refuse more than 1,000 lines
@@ -1582,6 +2004,42 @@ default this spec takes until the maintainer decides.
   installs every addon in one database, so it runs there; `run-tests l10n_do_ecf` alone
   skips it, and `run-tests l10n_do_ecf,l10n_do_ecf_receiver` runs it. Alternative: put
   the test in the receiver's suite in a separate issue.
+- **Q32. Lines of a credit note after 30 days.** DGII says such a note considers only
+  the price paid, without the ITBIS (help answers, sources §5c), but not how the lines
+  are coded in the XML. Default (R123): the lines carry no ITBIS tax and are written as
+  exempt (indicator 4), so `MontoExento` carries the price and DGII's arithmetic checks
+  pass. Alternative: keep indicator 1 or 2 with `TotalITBISn` 0.00. That says more
+  accurately that the goods were taxed, but it breaks the check `TotalITBISn` =
+  `MontoGravadoIn` × rate. DGII would then probably give _aceptado condicional_, unless
+  it waives that check under `IndicadorNotaCredito` 1, which no source says.
+- **Q33. `TipoIngresos` on notes on 41, 43 and 47.** The format makes it mandatory on 33
+  and 34 (A.3.9 D4), but an income type means little on a note about a purchase, and
+  types 41, 43 and 47 have none. Default (R118.4): written, from the move's income type
+  (default `01`). Alternative: leave it out on these notes (XSD-33/34 allow that).
+- **Q34. Code 5 procedure.** Default (R126, R127): the consumer invoice is voided by a
+  credit note (34), as DGII advises for series B, and the tax-credit invoice references
+  it with code 5. Alternative: the code-5 invoice replaces the consumer invoice by
+  itself, with no credit note. In that case the module would have to reverse the
+  consumer invoice in the accounts without sending a 34. Also undecided: whether the
+  31's amounts must equal the consumer invoice's (default: not checked). The question
+  could go to `facturacionelectronica@dgii.gov.do`, which DGII named for it.
+- **Q35. Notes on notes.** No source says whether a note may modify another note.
+  Default (R115): a 34 may modify a 33 recorded in Odoo; nothing may modify a 34, so a
+  debit note on a credit note is refused, and the user issues a new invoice or bill
+  instead. Alternative: allow a 33 on a 34 (Community's debit-note wizard offers it).
+- **Q36. Notes and the 606.** DGII's CA5299 says notes on self-issued e-CF are not sent
+  in 606, and the modified document is left out (full voiding) or sent with the adjusted
+  amount (partial). Default (`l10n_do_dgii_formats` R102): the modified row is computed
+  net of every own note posted, and not rejected or annulled, when the report is
+  generated, whatever the note's date. Debit notes add to it, and a row netted to zero
+  is left out. Alternatives: count only notes dated in or before the report's period, or
+  leave debit notes out of the netting (CA5299 speaks of credit notes only). The same
+  netting is applied to 609 rows of payments abroad (our design).
+- **Q37. Notes on documents DGII has not accepted yet.** R122 refuses notes only on
+  rejected or annulled documents. Default: a note may be posted while its origin is
+  still `to_send`, `sent` or `send_failed`. Alternative: require the origin to be
+  accepted first, at the cost of blocking the "Reverse and Create Invoice" flow until
+  DGII answers.
 
 ## Appendix A. DGII e-CF format reference (v1.0)
 
@@ -1626,9 +2084,12 @@ p.20).
 
 Correction rules (IT p.18–19): an issued e-CF is corrected only through 33/34. A 34
 issued more than 30 days after the tax point can only return the price, not the ITBIS
-(hence `IndicadorNotaCredito`). A signed e-CF that was not yet sent to DGII or the
-buyer, and unused numbers, are voided with the separate ANECF format (out of scope of
-this note).
+(hence `IndicadorNotaCredito`). DGII's help answers (sources §5c) add: the same applies
+to the e-CF the company issues as buyer (41, 43, 47); notes go only to the same
+acquirer; code 1 must equal the modified document's balance and code 2 is zero; debit
+notes use code 3 (section D2). A signed e-CF that was not yet sent to DGII or the buyer,
+and unused numbers, are voided with the separate ANECF format (out of scope of this
+note).
 
 ---
 
@@ -2005,7 +2466,7 @@ How to read the tables:
 | · `NCFModificado`        | string len 11..19                                                            | 0..1,1..1  | 2   | 2   | 1   | 1   | 2   | 2   | 2   | 2   | 2   | 2   | 57     | e-NCF (13) or paper NCF (11 "B..." or 19 "A..."/"P..."); must have been reported to DGII; same issuer RNC unless RNCOtroContribuyente. |
 | · `RNCOtroContribuyente` | string pat `[0-9]{11}\|[0-9]{9}`                                             | 0..1       | 2   | 2   | 2   | 2   | 2   | 2   | 2   | 2   | 2   | 2   | 57     | When the modified document was issued under another RNC (merger, split, dissolution).                                                  |
 | · `FechaNCFModificado`   | string pat `(3[01]\|[12][0-9]\|0?[1-9])\-(1[012]\|0?[1-9])\-((19\|20)\d{2})` | 0..1,1..1  | 2   | 2   | 1   | 1   | 2   | 2   | 2   | 2   | 2   | 2   | 58     | Issue date of the modified document.                                                                                                   |
-| · `CodigoModificacion`   | integer enum 1, 2, 3, 4, 5                                                   | 0..1,1..1  | 2   | 2   | 1   | 1   | 2   | 2   | 2   | 2   | 2   | 2   | 58     | 1 cancel, 2 text fix, 3 amount fix, 4 contingency replacement, 5 reference to a consumer invoice (codes 1-3 only on 33/34).            |
+| · `CodigoModificacion`   | integer enum 1, 2, 3, 4, 5                                                   | 0..1,1..1  | 2   | 2   | 1   | 1   | 2   | 2   | 2   | 2   | 2   | 2   | 58     | 1 cancel, 2 text fix, 3 amount fix, 4 contingency replacement, 5 reference to a consumer invoice (codes 1-3 only on 33/34; R120).      |
 | · `RazonModificacion`    | string len 1..90                                                             | 0..1       | 0   | 0   | 3   | 3   | 0   | 0   | 0   | 0   | 0   | 0   | 58     | Free text reason.                                                                                                                      |
 
 #### A.3.7 FechaHoraFirma — p. 59
@@ -2048,7 +2509,7 @@ Where the two differ, the safe choice is noted.
 | D19 | `UnidadMedidaType` base         | Codes 1–62 (FMT p.86–88)                                                                                                                                                                                                                                                             | Base `xs:integer` in most XSDs, `xs:string` in XSD-33/34/44; same values.                                                                                                                                                                                        | Emit plain integers without leading zeros.                                                                                                      |
 | D20 | File name example               | DTE p.4: `101672919E310000000001.xml` (13-char e-NCF).                                                                                                                                                                                                                               | DTS p.12/16 examples have an 11-char e-NCF (`E3100000001`).                                                                                                                                                                                                      | Follow DTE (13 characters).                                                                                                                     |
 | D21 | `Comprador` in RFCE             | Area code 3, optional (RFCE p.6).                                                                                                                                                                                                                                                    | XSD-RFCE: `Comprador` minOccurs **1**, all children optional. "No empty tags" rule (DTE p.6).                                                                                                                                                                    | See Q15. Schema-valid choice: always emit `Comprador`; when no buyer data exists the element would be empty, which conflicts with DTE p.6.      |
-| D22 | `CodigoModificacion`            | Codes 1–3 only on 33/34 (FMT p.58 fn 80). Code 5 "only for issuing a Factura de Crédito Fiscal" (fn 81). Also says "conditional on code = 4", which reads like an editing slip.                                                                                                      | Enum 1–5 in all XSDs.                                                                                                                                                                                                                                            | Validate in code: 33/34 → 1, 2 or 3; other types → 4 (contingency replacement) or 5 (on 31 only).                                               |
+| D22 | `CodigoModificacion`            | Codes 1–3 only on 33/34 (FMT p.58 fn 80). Code 5 "only for issuing a Factura de Crédito Fiscal" (fn 81). Also says "conditional on code = 4", which reads like an editing slip.                                                                                                      | Enum 1–5 in all XSDs.                                                                                                                                                                                                                                            | Validate in code (R120): 34 → 1, 2 or 3; 33 → 3; other types → 4 (contingency replacement) or 5 (on 31 only).                                   |
 | D23 | e-NCF letter and type           | IT p.15: `E` + 2-digit type + 10-digit sequence.                                                                                                                                                                                                                                     | Pattern only checks 13 alphanumerics.                                                                                                                                                                                                                            | Enforce `^E(31                                                                                                                                  | 32  | 33  | 34  | 41  | 43  | 44  | 45  | 46  | 47)\d{10}$`and the prefix equal to`TipoeCF`. |
 
 ---
@@ -2391,7 +2852,7 @@ Verified Community sources:
 | `TipoeCF`                                                        | `l10n_latam_document_type_id.code` (DO document types `31`…`47` added by this module)                                                         | Defaults and allowed types: R7, R8. Fiscal positions of `l10n_do` may also suggest the type (`position_gov` → 45, `position_especial` → 44, `position_nonformal` → 41, `position_exterior` → 47) (our design: the fiscal position wins over the partner category when it maps to a type). |
 | `eNCF`                                                           | NEW e-NCF field on the move, drawn from the authorised-range model (R13–R18); the move's `name` shows the same value (R16)                    | Numbers can only come from DGII-authorised ranges.                                                                                                                                                                                                                                        |
 | `FechaVencimientoSecuencia`                                      | NEW expiry date on the authorised-range record                                                                                                | Omit on 32/34.                                                                                                                                                                                                                                                                            |
-| `IndicadorNotaCredito` (34)                                      | computed: `invoice_date` − `reversed_entry_id.invoice_date` > 30 days → 1, else 0                                                             | Needs a NEW manual reference date when the credited document is not in Odoo (paper NCF).                                                                                                                                                                                                  |
+| `IndicadorNotaCredito` (34)                                      | computed (R123): `invoice_date` − `FechaNCFModificado` > 30 days → 1, else 0; with 1, no ITBIS on the lines                                   | Needs a NEW manual reference date when the credited document is not in Odoo (paper NCF).                                                                                                                                                                                                  |
 | `IndicadorEnvioDiferido`                                         | not emitted in this version (Q16)                                                                                                             |                                                                                                                                                                                                                                                                                           |
 | `IndicadorMontoGravado`                                          | `0` on every type that allows it and has ITBIS-taxed lines (R33: amounts always exclude ITBIS)                                                | Tax-included prices are converted to tax-excluded amounts before writing.                                                                                                                                                                                                                 |
 | `TipoIngresos`                                                   | NEW field (move, defaulted from journal or company), default `01`                                                                             | No Community equivalent.                                                                                                                                                                                                                                                                  |
@@ -2432,11 +2893,11 @@ Verified Community sources:
 | Other export/transport fields (46)                               | NEW optional fields                                                                                                                           | Not needed for an MVP.                                                                                                                                                                                                                                                                    |
 | `TipoMoneda`                                                     | `currency_id.name` mapped to Tabla II (D17); only when ≠ DOP                                                                                  |                                                                                                                                                                                                                                                                                           |
 | `TipoCambio`                                                     | 1 / `invoice_currency_rate`, rounded to 4 decimals                                                                                            | DOP per foreign unit; must be < 1000 (D14).                                                                                                                                                                                                                                               |
-| `InformacionReferencia/NCFModificado`                            | 34: e-NCF of `reversed_entry_id`; 33: e-NCF of `debit_origin_id`; NEW manual field when the original is a paper NCF or is not in Odoo         |                                                                                                                                                                                                                                                                                           |
+| `InformacionReferencia/NCFModificado`                            | 34: e-NCF of `reversed_entry_id`; 33: e-NCF of `debit_origin_id` (also on own vendor notes, R116); NEW manual field otherwise (R115, R119)    |                                                                                                                                                                                                                                                                                           |
 | `FechaNCFModificado`                                             | `invoice_date` of the origin document, or NEW manual date                                                                                     |                                                                                                                                                                                                                                                                                           |
-| `CodigoModificacion`                                             | NEW selection on the move (1–5); default 1 for a full reversal, 3 for a partial credit note                                                   | Odoo's reversal wizard does not record this.                                                                                                                                                                                                                                              |
+| `CodigoModificacion`                                             | NEW selection on the move (1–5); defaults and rules R12, R120; code 5 only on 31 (R126)                                                       | Odoo's reversal wizard does not record this.                                                                                                                                                                                                                                              |
 | `RazonModificacion`                                              | NEW char field filled from the reversal/debit wizard `reason` (max 90)                                                                        | Today the reason only ends up in `ref`.                                                                                                                                                                                                                                                   |
-| `RNCOtroContribuyente`                                           | NEW optional field                                                                                                                            | Rare.                                                                                                                                                                                                                                                                                     |
+| `RNCOtroContribuyente`                                           | NEW optional field, "RNC of the original issuer" (R119)                                                                                       | Rare.                                                                                                                                                                                                                                                                                     |
 | `FechaHoraFirma`                                                 | NEW datetime stored at signing time, printed in GMT-4                                                                                         |                                                                                                                                                                                                                                                                                           |
 | Signature / security code                                        | NEW stored fields: signed XML (attachment), first 6 characters of the signature hash                                                          | Also needed for the RFCE and the QR.                                                                                                                                                                                                                                                      |
 

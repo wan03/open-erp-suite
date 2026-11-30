@@ -3,7 +3,8 @@ module: l10n_do_dgii_formats
 status: ready
 spec_session:
   "0a084dbc-9b1e-459d-b13d-99e80c705c6f (R1–R95, 2026-11-24);
-  52265172-ee57-4a3c-9418-848d608faa5c (section O, R96–R101, issue #25, 2026-11-30)"
+  52265172-ee57-4a3c-9418-848d608faa5c (section O, R96–R101, issue #25, 2026-11-30);
+  d6b17f10-c7fb-4718-9839-37c1a03161b2 (section P, R102–R103, issue #50, 2026-11-30)"
 date: 2026-11-30
 ---
 
@@ -74,7 +75,8 @@ requirements do not restate.
   whose NCF type is accepted by 606 (Appendix B.2). This includes, per DGII's 606
   instructions (February 2026), e-CF received from electronic suppliers and the
   company's own buyer-issued documents of types 41/11 (purchases from non-registered
-  persons), 43/13 (minor expenses) and 47/17 (payments abroad).
+  persons), 43/13 (minor expenses) and 47/17 (payments abroad). The company's own notes
+  on those documents are not rows: they adjust the modified document's row (R102).
 - **R5.** _607 documents:_ posted moves of the company of type customer invoice or
   customer credit note (`out_invoice`, `out_refund`; a customer debit note is an
   `out_invoice` with `debit_origin_id`) whose reported NCF is a **pre-electronic** NCF
@@ -651,6 +653,33 @@ warnings that PR #21 gives for ISR types 05 and 09.
   design: the module fills field 17 so that the row meets DGII's condition; Q20). In
   earlier periods, R100 applies to such rows as written.
 
+### P. The company's own notes on its buyer-issued documents (issue #50)
+
+- **R102.** _Own notes are netted, not reported._ A credit or debit note that the
+  company issues through `l10n_do_ecf` on one of its own documents of types 41, 43 or
+  47, or 11, 13 or 17 of the older series (`l10n_do_ecf` R115–R116: e-CF type 34 or 33
+  with base type 41, 43 or 47), is never written in 606 or 609. DGII's 606 refuses such
+  notes; they reach DGII through the e-CF service only, and the modified document is
+  reported with its amounts adjusted, or left out when it is fully voided (DGII help
+  answer CA5299). So every row of the modified document (first-report and withholding
+  rows, R38, in 606 and 609) takes each amount field as: the modified document's value −
+  each own credit note's value + each own debit note's value. Each note's values come
+  from the same rules (R26–R32, R37, R85). The notes counted are those posted, and not
+  in e-CF state `rejected` or `annulled`, when the report is generated, whatever their
+  date (our design, Q23). A note's withholdings are counted with its modified document's
+  withholdings, at their dates (R37–R38), not on the note's own settlement (our design:
+  the note has no payment of its own). R33's total check uses the same adjusted totals.
+  When every adjusted amount of the modified document is 0.00, it produces no row. A
+  negative adjusted amount is a row error (R62). Dates and classification fields stay
+  the modified document's.
+- **R103.** _Rectification warning._ When an own note under R102 is posted after a 606
+  or 609 report that contains a row of its modified document was marked sent (R51), the
+  report of the same format for the period of the note's accounting date gets a warning.
+  The warning names the note, the modified document and the sent report, and says that
+  DGII expects a new version of that report (R53) (CA5299; our design for where the
+  warning appears). The new version's rows follow R102, and R53's comparison shows the
+  changed or removed row.
+
 ## Data
 
 All names are ours. New fields on existing models are prefixed `l10n_do_dgii_`.
@@ -950,6 +979,30 @@ is expected.
     100.00 / 100.00; 06 → 1,000.00 / 1,000.00; 07 → 1,500.00 / 1,500.00; 08 → 500.00 /
     500.00; 09 → 200.00 / 200.00. Periods `201805` and `202601` give the first column;
     `202612` and `202701` give the second (R96, Q17).
+31. **(R102, R103, R4) Own notes on a minor-expense document.** e-CF issuing on, set up
+    as in `l10n_do_ecf`'s tests 41–50 (pre-certification ranges, fake DGII server
+    accepting every document). Product "Toll" (service, expense type `02`); partner
+    "Peaje Ficticio" without tax ID. Bill of type 43 dated 2026-08-05: "Toll" 4 × 100.00
+    and "Toll" 1 × 150.00, both `tax_0_purch`, unpaid → `E430000000001`.
+    1. Credit note from it, dated 2026-08-10, keeping only the 150.00 line →
+       `E340000000001`, not reconciled. 606 for 202608 → exactly one row for these
+       documents,
+       `131000001|1|02|E430000000001||20260805||400.00||400.00|0.00||||0.00||||||||04`,
+       and no row with `E340000000001`.
+    2. Debit note on the bill, dated 2026-08-12, "Toll" 1 × 100.00 `tax_0_purch` →
+       `E330000000001`. Generate again → the same row with fields 8 and 10 at 500.00;
+       still no row for either note.
+    3. Mark 202608 as sent. Credit note dated 2026-09-03 for the remaining 500.00 (code
+       1. → `E340000000002`. 606 for 202609 → no row for any of the four documents and a
+          warning naming `E340000000002`, `E430000000001` and the sent 606 of 202608.
+          New version of 202608 → no row for `E430000000001`; the comparison lists it as
+          removed.
+    4. 609: bill of type 47 from Foreign Cloud Inc., dated 2026-08-03, "Cloud licence" 1
+       × 50,000.00 with `ret_27_income_remittance`, paid in full (36,500.00) on
+       2026-08-20 → `E470000000001`; credit note on it dated 2026-08-25, 1 × 10,000.00
+       with the same tax → `E340000000001`. 609 for 202608 → one row for the bill, with
+       field 10 `40000.00`, field 12 `40000.00` and field 13 `10800.00`; no row for the
+       note, and field 11 `20260820`. The 606 of 202608 has no row for the note either.
 
 ## Integrations
 
@@ -1062,6 +1115,14 @@ Each states the default this spec takes until the maintainer decides.
   - Q20: R101 is measured.
   - Q21: R97's assumed bases give exactly DGII's results.
   - Q22: legacy NCF type 11 is rejected.
+- **Q23. Netting own notes (R102).** DGII's CA5299 says what to do with the company's
+  own notes on its self-issued e-CF, but not which notes count when a period is
+  generated. Default: every note posted, and not rejected or annulled, at generation
+  time, whatever its date, since DGII asks for a rectified 606 rather than for the note
+  in a later period. Debit notes add, although CA5299 speaks only of credit notes, and
+  the same rule applies to 609 and to notes on older-series 11, 13 and 17 documents (our
+  design). Alternatives: count only notes dated up to the end of the report's period;
+  leave debit notes out. Mirrors `l10n_do_ecf` Q36.
 
 ## Appendix A. Field reference
 

@@ -110,6 +110,10 @@ REASON_CODES = [
     ("dgii_data_mismatch", "DGII data differ from the document"),
     ("dgii_unconfirmed", "DGII did not confirm the document"),
 ]
+# R31 (our design): length of the reason for clearing a DGII data mismatch.
+MISMATCH_REASON_MAX = 500
+# R2, R65 (our design): the default expense type preset for received e-CF.
+DEFAULT_EXPENSE_TYPE = "02"
 # R48: reasons the module re-checks when the bill is saved.
 RECHECKED_REASONS = (
     "supplier_not_found",

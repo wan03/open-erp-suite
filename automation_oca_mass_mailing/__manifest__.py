@@ -4,7 +4,7 @@
     "name": "Automation OCA - SMS steps, mailing statistics and CRM figures",
     "summary": "SMS steps, mailing traces under a UTM campaign, and lead figures "
     "for OCA automations",
-    "version": "19.0.1.0.0",
+    "version": "19.0.1.1.0",
     "category": "Marketing/Automation",
     "website": "https://github.com/wan03/open-erp-suite",
     "author": "open-erp-suite contributors",
@@ -15,6 +15,8 @@
         "mass_mailing_sms",
         "mass_mailing_crm",
     ],
+    # R20: Community's phone_validation normalises numbers with it.
+    "external_dependencies": {"python": ["phonenumbers"]},
     "data": [
         "views/automation_configuration_views.xml",
         "views/automation_configuration_step_views.xml",

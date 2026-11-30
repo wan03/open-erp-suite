@@ -1,0 +1,132 @@
+# The suite's deployment (specs/distribution.md section 4). Run every command from
+# this directory; distribution/README.md walks through it. Settings come from .env
+# (copy .env.example) and secrets from secrets/ (see secrets/README).
+name: open-erp-suite
+
+x-suite-environment: &suite-environment
+  PGHOST: db
+  PGUSER: odoo
+  PGPASSWORD_FILE: /run/secrets/pg_odoo_password
+  SUITE_ADMIN_PASSWD_FILE: /run/secrets/admin_passwd
+  SUITE_ADMIN_PASSWORD_FILE: /run/secrets/admin_password
+  SMTP_PASSWORD_FILE: /run/secrets/smtp_password
+
+services:
+  db:
+    # TODO(maintainer, open question Q2 of issue #76): pin by digest (R13).
+    image: postgres:17.6-bookworm@sha256:f3bd19c606e442c3d7bdfa8002e03fe260a1023351e0ea4598032022b68dd6e3
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD_FILE: /run/secrets/pg_superuser_password
+      POSTGRES_DB: postgres
+    secrets:
+      - pg_superuser_password
+      - pg_odoo_password
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./db-init/10-suite-role.sh:/docker-entrypoint-initdb.d/10-suite-role.sh:ro
+    networks:
+      - backend
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "postgres", "-d", "postgres"]
+      interval: 10s
+      retries: 10
+    restart: unless-stopped
+
+  odoo:
+    image: ${SUITE_IMAGE:-open-erp-suite:local}
+    build:
+      context: ..
+      dockerfile: distribution/Dockerfile
+      args:
+        SUITE_COMMIT: ${SUITE_COMMIT:-unknown}
+    command: ["serve"]
+    env_file: .env
+    environment: *suite-environment
+    secrets:
+      - pg_odoo_password
+      - admin_passwd
+      - admin_password
+      - smtp_password
+    volumes:
+      - odoo-data:/var/lib/odoo
+      - ${SUITE_BACKUP_HOST_DIR:-./backups}:/backups
+    networks:
+      - backend
+      - frontend
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "suitectl", "health", "--local"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      # An automatic upgrade (R43) may run before the server answers.
+      start_period: 600s
+    restart: unless-stopped
+
+  proxy:
+    # TODO(maintainer, open question Q2 of issue #76): pin by digest (R13).
+    image: caddy:2.10@sha256:c3d7ee5d2b11f9dc54f947f68a734c84e9c9666c92c88a7f30b9cba5da182adb
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    environment:
+      SUITE_DOMAIN: ${SUITE_DOMAIN:?set SUITE_DOMAIN in distribution/.env}
+      SUITE_TLS: ${SUITE_TLS:?set SUITE_TLS in distribution/.env}
+      SUITE_MAX_UPLOAD: ${SUITE_MAX_UPLOAD:-128MB}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+    networks:
+      - frontend
+    depends_on:
+      - odoo
+    restart: unless-stopped
+
+  backup:
+    image: ${SUITE_IMAGE:-open-erp-suite:local}
+    command: ["backup-scheduler"]
+    env_file: .env
+    environment: *suite-environment
+    secrets:
+      - pg_odoo_password
+      - admin_passwd
+      - admin_password
+      - smtp_password
+    volumes:
+      - odoo-data:/var/lib/odoo:ro
+      - ${SUITE_BACKUP_HOST_DIR:-./backups}:/backups
+    networks:
+      - backend
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+
+networks:
+  # R51: no route out of the backend network; only the proxy publishes ports (R50).
+  backend:
+    internal: true
+  frontend: {}
+
+volumes:
+  pgdata: {}
+  odoo-data: {}
+  caddy-data: {}
+  caddy-config: {}
+
+secrets:
+  pg_superuser_password:
+    file: ./secrets/pg_superuser_password
+  pg_odoo_password:
+    file: ./secrets/pg_odoo_password
+  admin_passwd:
+    file: ./secrets/admin_passwd
+  admin_password:
+    file: ./secrets/admin_password
+  smtp_password:
+    file: ./secrets/smtp_password

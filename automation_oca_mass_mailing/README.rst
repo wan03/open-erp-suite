@@ -20,7 +20,7 @@ Automation OCA - SMS steps, mailing statistics and CRM figures
 
 |badge1| |badge2| |badge3|
 
-This module adds three things to OCA's ``automation_oca``:
+This module adds four things to OCA's ``automation_oca``:
 
 - **SMS steps.** An automation step can send an SMS from an SMS
   template, through Community's SMS and SMS Marketing apps. Three new
@@ -36,6 +36,9 @@ This module adds three things to OCA's ``automation_oca``:
   automation campaign and, for automations on leads, how many
   participants were converted to an opportunity or won after they
   entered the automation.
+- **Unsubscribe.** Every automation email lets its recipient opt out,
+  through a one-click header and a link in its body, with Email
+  Marketing's unsubscribe pages and email blocklist.
 
 .. IMPORTANT::
    This is an alpha version, the data model and design can change at any time without warning.
@@ -71,6 +74,26 @@ Usage
    participants.
 
 Emails sent before the module was installed get no trace.
+
+**Where replies go.** The module does not change an email's Reply-To;
+the email template decides it. A reply creates a new lead only when the
+template's Reply-To is the email alias of a sales team that creates
+leads. With the default reply address, the reply is posted in the
+chatter of the participant's own document (the lead, or the contact)
+and no lead is created. In both cases the reply counts as a reply in the
+figures.
+
+**Unsubscribing.** Every automation email carries a one-click
+unsubscribe header (``List-Unsubscribe`` and ``List-Unsubscribe-Post``)
+and an opt-out link in its body, both through Email Marketing's
+unsubscribe pages. Using either adds the address to the email blocklist,
+and later automation emails to it are cancelled. To use your own
+wording, put a link to ``/unsubscribe_from_list`` in the email template:
+the module turns it into the recipient's opt-out link instead of adding
+its own paragraph. Mail providers accept the one-click header only over
+HTTPS and with a DKIM signature: in production, set an ``https`` base
+URL (``web.base.url``) and have your outgoing mail server sign emails
+with DKIM.
 
 Bug Tracker
 ===========

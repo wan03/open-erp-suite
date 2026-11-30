@@ -9,6 +9,7 @@ from odoo.addons.l10n_do_ecf.const import ITBIS_RATES, SUPPORTED_ADDITIONAL_TAX_
 
 from ..const import DGII_TO_ISO_CURRENCY
 from ..tools.xmlcheck import text
+from .product import GOODS_PRODUCT_XMLID
 
 _logger = logging.getLogger(__name__)
 
@@ -21,6 +22,29 @@ INDICATOR_NAMES = {
     "4": "exempt",
 }
 REPLACEMENT_CODE = "4"  # R46: replaces a contingency NCF
+GOODS = "1"  # IndicadorBienoServicio: 1 goods, 2 services
+SERVICES = "2"
+# R66, 606 spec R27: product types read as goods; Service is services.
+GOODS_PRODUCT_TYPES = ("consu", "combo")
+# R45: the document's figures, their OtraMoneda mirrors, and the bill's.
+TOTAL_FIGURES = (
+    ("MontoGravadoI1", "MontoGravado1OtraMoneda", ("untaxed", "1")),
+    ("MontoGravadoI2", "MontoGravado2OtraMoneda", ("untaxed", "2")),
+    ("MontoGravadoI3", "MontoGravado3OtraMoneda", ("untaxed", "3")),
+    ("TotalITBIS1", "TotalITBIS1OtraMoneda", ("tax", "1")),
+    ("TotalITBIS2", "TotalITBIS2OtraMoneda", ("tax", "2")),
+    ("TotalITBIS3", "TotalITBIS3OtraMoneda", ("tax", "3")),
+    ("MontoExento", "MontoExentoOtraMoneda", ("untaxed", "4")),
+)
+
+
+def _half_up(value):
+    return float_round(value, precision_digits=2, rounding_method="HALF-UP")
+
+
+def _line_kind(value):
+    """R66: goods for IndicadorBienoServicio 1, services otherwise."""
+    return GOODS if value == GOODS else SERVICES
 
 
 def _float(element, path):
@@ -53,6 +77,12 @@ class BillBuilder:
         self.withholding_declared = False
         self.partner = self.env["res.partner"]
         self.currency, self.exchange_rate = self._currency()
+        # R43: the item lines already built (indicator, kind, tax, amount).
+        self.items = []
+        # R66: the shared goods product, and the account it must not change.
+        self.goods_product = self.env.ref(GOODS_PRODUCT_XMLID, raise_if_not_found=False)
+        journal = self.company.l10n_do_ecf_rcv_journal_id
+        self.default_account = journal.default_account_id
 
     @property
     def foreign(self):
@@ -206,14 +236,27 @@ class BillBuilder:
     # Products and units (R38, R42)
     # ------------------------------------------------------------------
 
-    def _company_products(self, products):
+    def _company_products(self, products, kind):
+        """R42, R66: active purchasable products of the company and of the
+        line's kind (Goods or Combo for goods, Service for services)."""
         return products.filtered(
             lambda p: p.active
             and p.purchase_ok
             and p.company_id in (self.company, self.env["res.company"])
+            and ((p.type in GOODS_PRODUCT_TYPES) == (kind == GOODS))
         )
 
-    def product(self, item):
+    def kind_values(self, kind):
+        """R66: a goods line without a matched product gets the goods product;
+        it changes nothing else, so the account stays the journal's default."""
+        if kind != GOODS or not self.goods_product:
+            return {}
+        return {
+            "product_id": self.goods_product.id,
+            "account_id": self.default_account.id,
+        }
+
+    def product(self, item, kind):
         Product = self.env["product.product"].with_company(self.company)
         codes = [
             text(node, "CodigoItem")
@@ -232,12 +275,15 @@ class BillBuilder:
                     infos.product_id
                     | infos.filtered(
                         lambda i: not i.product_id
-                    ).product_tmpl_id.product_variant_ids
+                    ).product_tmpl_id.product_variant_ids,
+                    kind,
                 )
                 if len(products) == 1:
                     return products
             for field in ("barcode", "default_code"):
-                products = self._company_products(Product.search([(field, "=", code)]))
+                products = self._company_products(
+                    Product.search([(field, "=", code)]), kind
+                )
                 if len(products) == 1:
                     return products
         return Product
@@ -269,19 +315,7 @@ class BillBuilder:
         self.add_withholding(item)
         if indicator == "0":
             # R40: not part of MontoTotal; a note line.
-            self.reason(
-                "non_billable_lines",
-                self.env._("The document has non-billable lines."),
-            )
-            return {
-                "display_type": "line_note",
-                "name": self.env._(
-                    "%(label)s (not billable: %(amount)s)",
-                    label=label,
-                    amount=text(item, "MontoItem"),
-                ),
-                "l10n_do_ecf_rcv_line_key": line_key,
-            }
+            return self.note_line(label, text(item, "MontoItem"), line_key)
         quantity = _float(item, "CantidadItem") or 0.0
         price = self.amount(
             item, "PrecioUnitarioItem", "OtraMonedaDetalle/PrecioOtraMoneda"
@@ -294,23 +328,49 @@ class BillBuilder:
             "discount": self.discount(item, price, quantity),
             "l10n_do_ecf_rcv_line_key": line_key,
         }
-        kind = text(item, "IndicadorBienoServicio")
-        taxes = self.itbis_tax(
-            indicator,
-            kind if kind in ("1", "2") else "any",
-            line_key,
-            number,
-            self.env._("line %s", number),
+        kind = _line_kind(text(item, "IndicadorBienoServicio"))
+        itbis = self.itbis_tax(
+            indicator, kind, line_key, number, self.env._("line %s", number)
         )
-        taxes |= self.additional_taxes(item, line_key, number)
+        taxes = itbis | self.additional_taxes(item, line_key, number)
         values["tax_ids"] = [Command.set(taxes.ids)]
-        product = self.product(item)
+        product = self.product(item, kind)
         if product:
             values["product_id"] = product.id
+        else:
+            values.update(self.kind_values(kind))
+        self.items.append(
+            {
+                "number": number,
+                "indicator": indicator,
+                "kind": kind,
+                "tax": itbis,
+                "amount": self.amount(
+                    item, "MontoItem", "OtraMonedaDetalle/MontoItemOtraMoneda"
+                )
+                or 0.0,
+            }
+        )
         uom = self.uom(item)
         if uom:
             values["product_uom_id"] = uom.id
         return values
+
+    def note_line(self, label, amount, line_key):
+        """R40: a line of billing indicator 0 (not billable) is outside
+        MontoTotal: a note line with its label and amount, and review reason
+        non_billable_lines."""
+        self.reason(
+            "non_billable_lines",
+            self.env._("The document has non-billable lines."),
+        )
+        return {
+            "display_type": "line_note",
+            "name": self.env._(
+                "%(label)s (not billable: %(amount)s)", label=label, amount=amount
+            ),
+            "l10n_do_ecf_rcv_line_key": line_key,
+        }
 
     def discount(self, item, price, quantity):
         """R38: a discount percentage that makes the subtotal MontoItem; a
@@ -332,7 +392,9 @@ class BillBuilder:
             self.withholding_isr += _float(item, "Retencion/MontoISRRetenido") or 0
 
     def adjustment_lines(self):
-        """R43: global discounts (D) and surcharges (R)."""
+        """R43: global discounts (D) and surcharges (R), spread over the item
+        lines of their billing indicator, goods and services alike, in
+        proportion to their MontoItem; one line per tax and kind."""
         lines = []
         for entry in self.root.findall("DescuentosORecargos/DescuentoORecargo"):
             number = int(text(entry, "NumeroLinea") or 0)
@@ -342,12 +404,6 @@ class BillBuilder:
                 "Descuento" if is_discount else "Recargo"
             )
             indicator = text(entry, "IndicadorFacturacionDescuentooRecargo")
-            amount = (
-                self.amount(
-                    entry, "MontoDescuentooRecargo", "MontoDescuentooRecargoOtraMoneda"
-                )
-                or 0.0
-            )
             if text(entry, "IndicadorNorma1007") == "1":
                 self.reason(
                     "special_discount",
@@ -355,25 +411,120 @@ class BillBuilder:
                         "Adjustment %s is a special discount (Norma 10-07).", number
                     ),
                 )
-            values = {
-                "name": label,
-                "quantity": 1,
-                "price_unit": (-1 if is_discount else 1)
-                * self.net_price(amount, indicator),
-                "l10n_do_ecf_rcv_line_key": line_key,
-            }
-            taxes = self.env["account.tax"]
-            if indicator and indicator != "0":
-                taxes = self.itbis_tax(
+            amount = self.amount(
+                entry, "MontoDescuentooRecargo", "MontoDescuentooRecargoOtraMoneda"
+            )
+            if not amount:
+                continue  # R43 step 5
+            if indicator == "0":
+                # R40, R43 (maintainer decision, issue #99): an entry of billing
+                # indicator 0 is outside MontoTotal, like an item line of it.
+                lines.append(
+                    self.note_line(
+                        label,
+                        text(entry, "MontoDescuentooRecargo") or f"{amount:.2f}",
+                        line_key,
+                    )
+                )
+                continue
+            sign = -1 if is_discount else 1
+            if not indicator:
+                # R43 step 4: no indicator, no tax.
+                self.reason(
+                    "tax_unmapped",
+                    self.env._(
+                        "Adjustment %s has no billing indicator, so it has no tax.",
+                        number,
+                    ),
+                    number,
+                    f"{line_key}|itbis",
+                )
+                lines.append(
+                    self.adjustment_line(
+                        line_key, label, sign * _half_up(amount), self.no_tax, SERVICES
+                    )
+                )
+                continue
+            items = [item for item in self.items if item["indicator"] == indicator]
+            if not items:
+                # R43 step 4: one services line, so its tax is the one of
+                # (indicator, services), else (indicator, any) (R36; maintainer
+                # decision, issue #99).
+                tax = self.itbis_tax(
                     indicator,
-                    "any",
+                    SERVICES,
                     line_key,
-                    0,
+                    number,
                     self.env._("adjustment %s", number),
                 )
-            values["tax_ids"] = [Command.set(taxes.ids)]
-            lines.append(values)
+                price = sign * _half_up(self.net_price(amount, indicator))
+                lines.append(
+                    self.adjustment_line(line_key, label, price, tax, SERVICES)
+                )
+                continue
+            groups = self.adjustment_groups(items, amount)
+            for index, group in enumerate(groups, start=1):
+                key = line_key if len(groups) == 1 else f"{line_key}:{index}"
+                if not group["tax"]:
+                    self.reason(
+                        "tax_unmapped",
+                        self.env._(
+                            "No purchase tax is mapped for adjustment %(number)s, "
+                            "%(indicator)s.",
+                            number=number,
+                            indicator=INDICATOR_NAMES.get(indicator, indicator),
+                        ),
+                        number,
+                        f"{key}|itbis",
+                    )
+                price = sign * _half_up(self.net_price(group["part"], indicator))
+                lines.append(
+                    self.adjustment_line(key, label, price, group["tax"], group["kind"])
+                )
         return lines
+
+    @property
+    def no_tax(self):
+        return self.env["account.tax"]
+
+    @staticmethod
+    def adjustment_groups(items, amount):
+        """R43 steps 1-2: the item lines grouped by tax and kind, each with its
+        part of `amount`, rounded half-up; the group with the largest share (the
+        lowest first line number on a tie) takes the remainder."""
+        groups = {}
+        for item in items:
+            group = groups.setdefault(
+                (item["tax"].id, item["kind"]),
+                {
+                    "tax": item["tax"],
+                    "kind": item["kind"],
+                    "first": item["number"],
+                    "amount": 0.0,
+                },
+            )
+            group["amount"] += item["amount"]
+            group["first"] = min(group["first"], item["number"])
+        groups = sorted(groups.values(), key=lambda g: g["first"])
+        base = sum(group["amount"] for group in groups)
+        largest = max(groups, key=lambda g: (g["amount"], -g["first"]))
+        for group in groups:
+            group["part"] = _half_up(amount * group["amount"] / base) if base else 0.0
+        largest["part"] = _half_up(
+            amount - sum(g["part"] for g in groups if g is not largest)
+        )
+        return groups
+
+    def adjustment_line(self, key, label, price, tax, kind):
+        """R43 step 3: quantity 1, the group's tax and kind (R66)."""
+        return {
+            "name": label,
+            "quantity": 1,
+            "price_unit": price,
+            "tax_ids": [Command.set(tax.ids)],
+            "l10n_do_ecf_rcv_line_key": key,
+            **self.kind_values(kind),
+        }
 
     def totals_withholding(self):
         totals = self.root.find("Encabezado/Totales")
@@ -501,6 +652,7 @@ class L10nDoEcfReceivedBill(models.AbstractModel):
             "l10n_do_ecf_rcv_received_id": self.id,
             "invoice_line_ids": [Command.create(line) for line in lines],
             **builder.reference_values(self.ecf_type),
+            **self._606_values(root),
         }
         due = text(root, "Encabezado/IdDoc/FechaLimitePago")
         if due:
@@ -541,6 +693,17 @@ class L10nDoEcfReceivedBill(models.AbstractModel):
             )
         return move
 
+    def _606_values(self, root):
+        """R65.1: the fiscal number is the e-NCF; for notes (33, 34) the modified
+        fiscal number is NCFModificado, found or not by R44. The expense type is
+        computed by the 606 module, with this module's fallback (R65.2)."""
+        values = {"l10n_do_dgii_fiscal_number": self.encf}
+        if self.ecf_type in ("33", "34"):
+            modified = text(root, "InformacionReferencia/NCFModificado")
+            if modified:
+                values["l10n_do_dgii_modified_fiscal_number"] = modified
+        return values
+
     def _reference_fields(self, root):
         return {
             "modified_ncf": text(root, "InformacionReferencia/NCFModificado") or False,
@@ -572,8 +735,9 @@ class L10nDoEcfReceivedBill(models.AbstractModel):
         return attachment
 
     def _totals_message(self, move, root=None):
-        """R45: the bill's untaxed amount and total against the document's, within
-        0.01 per Item line; a message when they differ, else None."""
+        """R45: the bill against the document's own totals, figure by figure,
+        within 0.01 per Item line; a message listing every figure that differs,
+        else None."""
         self.ensure_one()
         root = root if root is not None else self._xml_root()
         totals = root.find("Encabezado/Totales")
@@ -581,30 +745,72 @@ class L10nDoEcfReceivedBill(models.AbstractModel):
         foreign = move.currency_id != self.company_id.currency_id and (
             other is not None
         )
-        if foreign:
-            untaxed = (_float(other, "MontoGravadoTotalOtraMoneda") or 0.0) + (
-                _float(other, "MontoExentoOtraMoneda") or 0.0
+        source = other if foreign else totals
+        figures = self._bill_figures(move)
+
+        def document(dop_name, foreign_name):
+            return _float(source, foreign_name if foreign else dop_name) or 0.0
+
+        rows = [
+            (name, figures[key], document(name, foreign_name))
+            for name, foreign_name, key in TOTAL_FIGURES
+        ]
+        rows.append(
+            (
+                "MontoGravadoTotal + MontoExento",
+                move.amount_untaxed,
+                document("MontoGravadoTotal", "MontoGravadoTotalOtraMoneda")
+                + document("MontoExento", "MontoExentoOtraMoneda"),
             )
-            total = _float(other, "MontoTotalOtraMoneda") or 0.0
-        else:
-            untaxed = (_float(totals, "MontoGravadoTotal") or 0.0) + (
-                _float(totals, "MontoExento") or 0.0
+        )
+        rows.append(
+            (
+                "MontoTotal",
+                move.amount_total,
+                document("MontoTotal", "MontoTotalOtraMoneda"),
             )
-            total = _float(totals, "MontoTotal") or 0.0
+        )
         tolerance = 0.01 * max(len(root.findall("DetallesItems/Item")), 1) + 1e-9
-        if (
-            abs(move.amount_untaxed - untaxed) <= tolerance
-            and abs(move.amount_total - total) <= tolerance
-        ):
+        differences = [
+            self.env._(
+                "%(figure)s (bill %(bill).2f, document %(document).2f)",
+                figure=name,
+                bill=bill,
+                document=value,
+            )
+            for name, bill, value in rows
+            if abs(bill - value) > tolerance
+        ]
+        if not differences:
             return None
         return self.env._(
-            "The bill's amounts (untaxed %(bill_untaxed).2f, total %(bill_total).2f) "
-            "differ from the document's (untaxed %(untaxed).2f, total %(total).2f).",
-            bill_untaxed=move.amount_untaxed,
-            bill_total=move.amount_total,
-            untaxed=untaxed,
-            total=total,
+            "The bill's amounts differ from the document's: %s.",
+            "; ".join(differences),
         )
+
+    @staticmethod
+    def _bill_figures(move):
+        """R45: the bill's untaxed and tax amounts per billing indicator (issuer
+        R77) of the ITBIS tax, in the bill's currency."""
+        figures = {(kind, k): 0.0 for kind in ("untaxed", "tax") for k in "1234"}
+        for line in move.invoice_line_ids.filtered(
+            lambda line: line.display_type == "product"
+        ):
+            itbis = line.tax_ids.filtered(
+                lambda t: t.l10n_do_ecf_billing_indicator
+                and not t.l10n_do_ecf_additional_tax_code
+            )[:1]
+            key = ("untaxed", itbis.l10n_do_ecf_billing_indicator)
+            if key in figures:
+                figures[key] += line.price_subtotal
+        for line in move.line_ids.filtered("tax_line_id"):
+            tax = line.tax_line_id
+            if tax.l10n_do_ecf_additional_tax_code:
+                continue
+            key = ("tax", tax.l10n_do_ecf_billing_indicator)
+            if key in figures:
+                figures[key] += line.amount_currency * move.direction_sign
+        return figures
 
     def _replacement_without_bill(self, root):
         """R46: a replacement of a contingency NCF gets no bill; its XML goes to
