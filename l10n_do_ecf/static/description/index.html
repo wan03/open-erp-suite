@@ -416,67 +416,23 @@ in <em>Settings &gt; Technical &gt; Certificates</em>. Its subject must carry th
 holder’s RNC, cédula or passport as serialNumber.</li>
 <li>In <em>Invoicing &gt; Configuration &gt; Settings &gt; Dominican e-CF (DGII)</em>,
 select the certificate, the date from which the company is an
-electronic issuer, and switch <em>Issue e-CF</em> on. New companies start
-in the pre-certification environment; the <em>Create pre-certification
+electronic issuer, and switch <em>Issue e-CF</em> on. New companies start in
+the pre-certification environment; the <em>Create pre-certification
 ranges</em> button records DGII’s test ranges.</li>
-<li>Record the e-NCF ranges DGII authorised in <em>Invoicing &gt;
-Configuration &gt; Dominican e-CF &gt; e-NCF ranges</em> (production ranges
-come from DGII’s Oficina Virtual).</li>
-<li>Sales journals without posted entries start using document types
-when e-CF is switched on. For bills the company documents itself
-(types 41, 43 and 47), create a purchase journal with <em>Use
-Documents</em> on.</li>
+<li>Record the e-NCF ranges DGII authorised in <em>Invoicing &gt; Configuration
+&gt; Dominican e-CF &gt; e-NCF ranges</em> (production ranges come from DGII’s
+Oficina Virtual).</li>
+<li>Sales journals without posted entries start using document types when
+e-CF is switched on. For bills the company documents itself (types
+41, 43 and 47), create a purchase journal with <em>Use Documents</em> on.</li>
 <li>Check the e-CF fields of taxes (billing indicator, additional-tax
-code, withholding); the module presets them for the <tt class="docutils literal">l10n_do</tt>
-taxes whose meaning is clear.</li>
+code, withholding); the module presets them for the <tt class="docutils literal">l10n_do</tt> taxes
+whose meaning is clear.</li>
 <li>Register the URLs shown in the settings with DGII for the
 commercial-approval and optional authentication services. They must
 be reachable over HTTPS on port 443.</li>
 <li>Change environment only with <em>Change environment</em>, once no document
 waits for DGII.</li>
-<li>Decide which certification authorities may vouch for your buyers. A
-system administrator uploads the root certificate (PEM or DER) of
-each Dominican accredited certification authority in <em>Invoicing &gt;
-Configuration &gt; Dominican e-CF &gt; Trusted certification authorities</em>.
-A root can be limited to one company; a root left without a company
-is used for every company. The list starts empty, so until roots are
-added every commercial approval or receipt from a buyer waits for
-review unless its certificate is trusted on the buyer. System
-administrators and accounting managers see this menu item; only
-system administrators change the list.</li>
-<li>Revocation lists. A certificate that chains to a trusted root still
-counts only if its certification authority has not revoked it. Each
-trusted root has a <em>Revocation lists</em> tab. When a root is added, the
-module creates an entry for each revocation-list address the root
-certificate itself publishes. It learns the addresses of the issuing
-CAs from the certificates that buyers send with their responses. The
-scheduled action <em>Refresh e-CF revocation lists</em> runs every hour. It
-downloads each list at least once a day, again in the two hours
-before the list expires, and on every run after that until a newer
-list arrives.<ul>
-<li>The first response under an issuing CA that the module has not
-seen waits for review until that CA’s list is downloaded, and is
-then applied automatically. To avoid that wait, a system
-administrator can pre-load the CA’s list: use <em>Add a line</em> on the
-tab, upload the issuing CA’s certificate (PEM or DER; it must be
-the root itself or a CA the root signs directly, and allowed to
-sign revocation lists), and type the list’s addresses, one per
-line.</li>
-<li><em>Download now</em> fetches a list at once. Archiving a list makes the
-module ignore it. Certificates that only an archived list covers
-then wait for review.</li>
-<li>When a list cannot be downloaded and none is usable, the module
-assigns one activity to the administrator who added the root, or
-else to the first system administrator of the root’s company. The
-activity is closed after the next successful download.</li>
-<li>The server must reach the authorities’ list addresses over HTTP
-(port 80) and HTTPS (port 443), following redirects to other
-hosts.</li>
-<li>Accounting managers can read the lists of the roots they can see
-under <em>Dominican e-CF &gt; Revocation lists</em>. Only system
-administrators change them.</li>
-</ul>
-</li>
 </ol>
 </div>
 <div class="section" id="usage">
@@ -502,14 +458,6 @@ invoice’s <em>Void e-NCF</em> button.</li>
 <li>To replace a series-B NCF issued during a declared contingency, enter
 the B number and its date in the invoice’s e-CF tab and use <em>Issue
 replacing e-CF</em>.</li>
-<li>Global discounts and surcharges: a line added by the sales order’s
-<em>Discount</em> button, or a line whose product has <em>e-CF adjustment</em> set
-to “Global discount” or “Global surcharge”, is written in the e-CF as
-a discount or surcharge on the whole document (one entry per ITBIS
-rate or exempt), not as an item. A discount line has a negative amount
-and a surcharge line a positive one. Any other negative line is
-refused: use a discount product, a line discount or a credit note. A
-negative line discount is sent as a line surcharge.</li>
 </ul>
 </div>
 <div class="section" id="bug-tracker">
