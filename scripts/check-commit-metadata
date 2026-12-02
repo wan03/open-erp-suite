@@ -4,7 +4,8 @@
 Usage: scripts/check-commit-metadata <rev-range>
 
 Checks each commit in the range for links to agent sessions and for non-public author or
-committer addresses. Commits committed before CUTOFF are left alone: history before it
+committer names and addresses. File contents are checked by the no-session-links
+pre-commit hook. Commits committed before CUTOFF are left alone: history before it
 is handled separately.
 """
 
@@ -18,7 +19,9 @@ BAD_TEXT = [
     (re.compile(r"(?i)\bclaude-session:"), "agent session trailer"),
     (re.compile(r"(?<![\w.])(~|/home/[^/\s]+)/[A-Za-z]"), "local path"),
 ]
-BAD_ADDRESS = re.compile(r"(?i)\.local$|\.localdomain$|\.lan$|\.internal$")
+BAD_IDENTITY = re.compile(
+    r"(?i)\.(local|localdomain|lan|internal)>$|mindboost|\bMB session\b|spec-brain-cap"
+)
 
 
 def main(argv):
@@ -29,7 +32,7 @@ def main(argv):
         [
             "git",
             "log",
-            "--format=%H%x00%ae%x00%ce%x00%cI%x00%B%x01",
+            "--format=%H%x00%an <%ae>%x00%cn <%ce>%x00%cI%x00%B%x01",
             f"--since={CUTOFF}",
             argv[1],
         ],
@@ -40,9 +43,9 @@ def main(argv):
     failures = []
     for rec in filter(None, (r.strip("\n") for r in out.split("\x01"))):
         sha, author, committer, _date, body = rec.split("\x00", 4)
-        for addr, who in ((author, "author"), (committer, "committer")):
-            if BAD_ADDRESS.search(addr):
-                failures.append(f"{sha[:10]}: {who} address {addr} is not public")
+        for ident, who in ((author, "author"), (committer, "committer")):
+            if BAD_IDENTITY.search(ident):
+                failures.append(f"{sha[:10]}: {who} {ident} is not a public identity")
         for pat, what in BAD_TEXT:
             if pat.search(body):
                 failures.append(f"{sha[:10]}: message has: {what}")
