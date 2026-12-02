@@ -21,8 +21,7 @@
   c3a42eb5-15f3-4aa8-ab60-e1fc6b606228, 2026-11-30
 - Spec: specs/l10n_do_ecf.md @ 08666cfd61f4da8e9bb26b7dba45510e86bb8d44 (R70a.5:
   extendedKeyUsage rule, R70a.9: single hyphens in the RNC, acceptance test 30.7 cases
-  L12-L15; our design of 2026-11-30, issue #68; the spec commit records its session as
-  session_01RbBuDpHeHjHupt1TW4V9UV)
+  L12-L15; our design of 2026-11-30, issue #68; written by the maintainer)
 - Spec: specs/l10n_do_ecf.md @ f783f0b73674ec2adcc4bc9823dd1a8ab63676ae (R104-R114 and
   acceptance tests 31-40: global discounts and surcharges, spec issue #47, PR #59; Q28
   as settled 2026-11-30), @ 772c7c2e2830bc741ba266d1329db1622a798488 (R70a.9: the
