@@ -1,6 +1,7 @@
 # Licences
 
-Our modules are **LGPL-3**, the same as Odoo Community.
+Our modules are **LGPL-3**, the same as Odoo Community, unless they depend on an AGPL-3
+module: then they are **AGPL-3** (see below).
 
 ## Allowed dependencies and reused code
 

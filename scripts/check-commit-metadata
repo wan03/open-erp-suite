@@ -1,0 +1,57 @@
+#!/usr/bin/env python3
+"""Fail on commits whose message or identity is unfit for a public repo (AGENTS.md 25).
+
+Usage: scripts/check-commit-metadata <rev-range>
+
+Checks each commit in the range for links to agent sessions and for non-public author or
+committer addresses. Commits committed before CUTOFF are left alone: history before it
+is handled separately.
+"""
+
+import re
+import subprocess
+import sys
+
+CUTOFF = "2026-12-02T00:00:00Z"
+BAD_TEXT = [
+    (re.compile(r"claude\.ai/code/session"), "link to an agent session"),
+    (re.compile(r"(?i)\bclaude-session:"), "agent session trailer"),
+    (re.compile(r"(?<![\w.])(~|/home/[^/\s]+)/[A-Za-z]"), "local path"),
+]
+BAD_ADDRESS = re.compile(r"(?i)\.local$|\.localdomain$|\.lan$|\.internal$")
+
+
+def main(argv):
+    if len(argv) != 2:
+        sys.stderr.write(__doc__)
+        return 2
+    out = subprocess.run(
+        [
+            "git",
+            "log",
+            "--format=%H%x00%ae%x00%ce%x00%cI%x00%B%x01",
+            f"--since={CUTOFF}",
+            argv[1],
+        ],
+        check=True,
+        capture_output=True,
+        text=True,
+    ).stdout
+    failures = []
+    for rec in filter(None, (r.strip("\n") for r in out.split("\x01"))):
+        sha, author, committer, _date, body = rec.split("\x00", 4)
+        for addr, who in ((author, "author"), (committer, "committer")):
+            if BAD_ADDRESS.search(addr):
+                failures.append(f"{sha[:10]}: {who} address {addr} is not public")
+        for pat, what in BAD_TEXT:
+            if pat.search(body):
+                failures.append(f"{sha[:10]}: message has: {what}")
+    for f in failures:
+        sys.stdout.write(f + "\n")
+    if failures:
+        sys.stdout.write("Fix: reword or amend the commits; see AGENTS.md rule 25.\n")
+    return 1 if failures else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv))
