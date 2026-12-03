@@ -21,6 +21,8 @@ BAD_TEXT = [
 ]
 BAD_IDENTITY = re.compile(
     r"(?i)\.(local|localdomain|lan|internal)>$|mindboost|\bMB session\b|spec-brain-cap"
+    # an unrelated GitHub account owns this one; fleet used it until 2026-12-02
+    r"|<fleet-agent@users\.noreply\.github\.com>"
 )
 
 
