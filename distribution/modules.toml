@@ -737,3 +737,7 @@ dependency_only = true
 source = "suite"
 licence = "AGPL-3"
 covers = "Booking rules: buffers, notice, horizon, seats and a slot lock"
+
+[module.resource_booking_question]
+source = "suite"
+licence = "AGPL-3"
