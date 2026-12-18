@@ -1,0 +1,3 @@
+CPAY0042                       PP1234567890  11/12/2026DOP000005029999000000002
+DLSERVICIOS TECNICOS DEL ESTE SA23456789012         CBCBHDOSDXXXX000004999999199000021      CONTRATO 7 2026                                                                 8095550102      
+DBSUPLIDORA NAME HIJOS SRL      001234567890        C            000000030000199000082      FACT 1003                     pagos@suplidora.example                           8095550101      

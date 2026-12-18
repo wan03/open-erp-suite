@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 open-erp-suite contributors
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl.html). -->
+<odoo>
+    <record id="account_payment_order_form" model="ir.ui.view">
+        <field name="name">account.payment.order.form.l10n_do</field>
+        <field name="model">account.payment.order</field>
+        <field
+            name="inherit_id"
+            ref="account_payment_batch_oca.account_payment_order_form"
+        />
+        <field name="arch" type="xml">
+            <!-- R48 -->
+            <div name="warning_untrusted_accounts" position="after">
+                <div
+                    class="alert alert-info"
+                    role="status"
+                    name="l10n_do_banesco_reminder"
+                    invisible="state != 'generated' or payment_method_code != 'l10n_do_banesco'"
+                >
+                    Next step: in Banesco's online business banking, load this file
+                    with the option to create a batch from a file, then approve the
+                    batch there before the execution date. Mark this order as
+                    uploaded once the bank has it.
+                </div>
+            </div>
+            <!-- R20 -->
+            <field name="journal_id" position="after">
+                <field
+                    name="l10n_do_channel"
+                    invisible="payment_method_code != 'l10n_do_banesco'"
+                    required="payment_method_code == 'l10n_do_banesco'"
+                    readonly="state not in ('draft', 'open')"
+                />
+            </field>
+        </field>
+    </record>
+</odoo>

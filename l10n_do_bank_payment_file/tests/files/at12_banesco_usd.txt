@@ -1,0 +1,2 @@
+CPAGO USD                      PP1234567891  15/12/2026USD000000123456000000001
+DBSUPLIDORA NAME HIJOS SRL      009988776655        S            000000123456199000082      FACT 2001                     pagos@suplidora.example                           8095550101      

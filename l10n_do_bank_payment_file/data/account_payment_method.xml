@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 open-erp-suite contributors
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl.html). -->
+<odoo>
+    <!-- R16: the Banesco file method. -->
+    <record id="payment_method_banesco" model="account.payment.method">
+        <field name="name">Banesco (RD) payment file</field>
+        <field name="code">l10n_do_banesco</field>
+        <field name="payment_type">outbound</field>
+        <field name="bank_account_required" eval="True" />
+        <field name="payment_order_ok" eval="True" />
+    </record>
+</odoo>

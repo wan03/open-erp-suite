@@ -1,2 +1,3 @@
 test-requirements.txt merge=union
 l10n_do_dgii_formats/tests/files/** -text
+l10n_do_bank_payment_file/tests/files/** -text
