@@ -43,9 +43,8 @@ S2_SMS_FIGURES = {
 }
 NO_EMAIL = dict.fromkeys(S1_EMAIL_FIGURES, 0)
 NO_SMS = dict.fromkeys(S2_SMS_FIGURES, 0)
-# On A1, S4's email to L2 counts too: automation_oca sends a participant's
-# email at once (Community's composer force-sends single-record emails), so
-# it has a sent time. Sent 4, of which 1 bounced (see .fleet/questions.md).
+# On A1, S4's email to L2 counts too: it was sent when the mail queue ran
+# after test 9's step job, so it has a sent time. Sent 4, of which 1 bounced.
 A1_EMAIL_FIGURES = {
     "mail_sent_count": 4,
     "mail_opened_count": 2,
@@ -131,11 +130,30 @@ class TestScenario(AutomationMassMailingCase):
     # ------------------------------------------------------------
 
     def _at04(self):
-        """AT-4 (R28, R30, R34): the welcome emails, their traces and links."""
+        """AT-4 (R28, R30, R34, R47, R48): the welcome emails, their traces
+        and links. The step job queues the emails; the mail queue sends
+        them."""
         with self.at(T0):
             self.a1.start_automation()
             self.a1.run_automation()
-            self.run_steps()
+            self.run_step_job()
+        # R30, R47, R48: between the step job and the mail queue.
+        queued = self.env["mail.mail"].search(
+            [("model", "=", "crm.lead"), ("res_id", "in", self.leads.ids)]
+        )
+        self.assertEqual(len(queued), 3, "three queued emails, one per lead")
+        self.assertEqual(set(queued.mapped("res_id")), set(self.leads.ids))
+        self.assertEqual(set(queued.mapped("state")), {"outgoing"})
+        self.assertFalse(self._mails, "no email handed to the mail server yet")
+        for lead in self.leads:
+            trace = self.traces(self.s1, lead)
+            self.assertEqual(trace.trace_status, "outgoing")
+            self.assertFalse(trace.sent_datetime)
+            record_step = self.record_step(self.s1, lead)
+            self.assertEqual(record_step.state, "done")
+            self.assertEqual(len(self.record_step(self.s2, lead)), 1)
+            self.assertEqual(self.record_step(self.s2, lead).parent_id, record_step)
+        self.assertTrue(self.mail_queue_triggers(call_at=T0))
         participants = self.env["automation.record"].search(
             [("configuration_id", "=", self.a1.id)]
         )
@@ -170,8 +188,7 @@ class TestScenario(AutomationMassMailingCase):
         for parameter in ("utm_campaign", "utm_medium", "utm_source"):
             self.assertIn(f"{parameter}=", tracker.redirected_url)
 
-        # Community's composer sends a single-record email at once (force_send),
-        # so the queue holds nothing more; processing it changes nothing.
+        # After the mail queue: the three emails left, their traces are sent.
         with self.at(T0):
             self.process_mail_queue()
         for lead in self.leads:
@@ -410,14 +427,24 @@ class TestScenario(AutomationMassMailingCase):
         self.assertEqual(s4_l2.scheduled_date, moment)
         self.assertEqual(self.record_step(self.s3, self.lead_2).state, "rejected")
         mails_before = self._new_mails
+        sent_before = len(self._mails)
         with self.at(moment):
-            self.run_steps()
+            self.run_step_job()
         new_mails = self._new_mails - mails_before
         self.assertEqual(len(new_mails), 1)
         self.assertEqual(new_mails.subject, "Welcome")
         self.assertEqual(new_mails.res_id, self.lead_2.id)
         self.assertEqual(new_mails.recipient_ids.mapped("email"), ["ben@example.com"])
+        self.assertEqual(new_mails.state, "outgoing", "R47: the email is queued")
+        self.assertEqual(len(self._mails), sent_before, "nothing handed yet")
+        s4_trace = self.traces(self.s4, self.lead_2)
+        self.assertEqual(s4_trace.trace_status, "outgoing")
         self.assertEqual(s4_l2.state, "done")
+        with self.at(moment):
+            self.process_mail_queue()
+        self.assertEqual(len(self._mails), sent_before + 1)
+        self.assertIn("ben@example.com", str(self._mails[-1]["email_to"]))
+        self.assertEqual(s4_trace.trace_status, "sent")
 
     def _at10(self):
         """AT-10 (R23): "no click within 2 days" runs only for L3."""
