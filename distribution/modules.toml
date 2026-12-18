@@ -738,6 +738,10 @@ source = "suite"
 licence = "AGPL-3"
 covers = "Booking rules: buffers, notice, horizon, seats and a slot lock"
 
+[module.sale_commission_oca_target]
+source = "suite"
+licence = "AGPL-3"
+
 [module.account_cutoff_start_end_dates]
 source = "suite"
 licence = "AGPL-3"
