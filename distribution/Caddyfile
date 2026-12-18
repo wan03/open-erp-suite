@@ -1,0 +1,33 @@
+# Reverse proxy of the suite (specs/distribution.md R55). Caddy obtains and renews
+# the certificate itself; with SUITE_TLS=internal it uses its own local CA instead.
+# Caddy adds X-Forwarded-For, X-Forwarded-Proto and X-Forwarded-Host, which Odoo's
+# proxy mode needs, and redirects HTTP to HTTPS.
+# Documentation: https://caddyserver.com/docs/caddyfile
+
+{$SUITE_DOMAIN} {
+	tls {$SUITE_TLS}
+
+	encode zstd gzip
+
+	request_body {
+		max_size {$SUITE_MAX_UPLOAD:128MB}
+	}
+
+	header Strict-Transport-Security "max-age=31536000; includeSubDomains"
+
+	# The database manager is off in Odoo (list_db = False); block it here too.
+	@database_manager path /web/database/*
+	handle @database_manager {
+		respond 404
+	}
+
+	# Odoo's gevent worker serves the websocket.
+	@websocket path /websocket /websocket/*
+	handle @websocket {
+		reverse_proxy odoo:8072
+	}
+
+	handle {
+		reverse_proxy odoo:8069
+	}
+}

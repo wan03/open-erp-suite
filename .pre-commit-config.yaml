@@ -14,6 +14,8 @@ exclude: |
   ^README\.md$|
   # Published third-party standards (e.g. DGII's XSDs), kept byte-identical
   /xsd/dgii/|/xsd/patched/|
+  # Odoo's requirements.txt at ODOO_COMMIT, kept byte-identical (scripts/lock, R6)
+  ^distribution/odoo-requirements\.txt$|
   # Files the module generates, kept byte-identical for DGII's pre-validator
   /tests/files/|
   # Library files can have extraneous formatting (even minimized)
@@ -36,6 +38,11 @@ repos:
     hooks:
       # These files are most likely copier diff rejection junks; if found,
       # review them manually, fix the problem (if needed) and remove them
+      - id: no-session-links
+        name: no links to agent sessions (AGENTS.md 25)
+        entry: "(claude\\.ai/code/session|\\bsession_01[A-Za-z0-9]{20,})"
+        language: pygrep
+        types: [text]
       - id: forbidden-files
         name: forbidden files
         entry: found forbidden files; remove them
@@ -51,6 +58,12 @@ repos:
         entry: found obsolete files; remove them
         files: '^(\.travis\.yml|\.t2d\.yml|CONTRIBUTING\.md|\.prettierrc\.yml|\.eslintrc\.yml)$'
         language: fail
+      - id: check-distribution
+        name: check-distribution (specs/distribution.md R100)
+        entry: scripts/check-distribution
+        language: system
+        files: ^(distribution|scripts)/
+        pass_filenames: false
   - repo: https://github.com/sbidoul/whool
     rev: v1.3
     hooks:

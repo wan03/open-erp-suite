@@ -1,0 +1,19 @@
+name = "sales"
+title = "Sales"
+description = "Quotations and orders, with OCA recurring contracts, commissions and sales reports."
+modules = [
+    # Community and suite modules (specs/distribution.md R25)
+    "sale_management",
+    # OCA modules (specs/oca-replacements.md section 5)
+    "contract",
+    "product_contract",
+    "contract_sale",
+    "contract_termination",
+    "commission_oca",
+    "sale_commission_oca",
+    "account_commission_oca",
+    "sales_team_invoiced_target_report",
+    "sale_report_salesman",
+    "sale_financial_risk",
+    "sale_order_report_product_image",
+]
