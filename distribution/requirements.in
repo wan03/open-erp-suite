@@ -76,6 +76,7 @@ odoo-addon-stock_picking_batch_extended==19.0.*
 odoo-addon-stock_picking_invoice_link==19.0.*
 odoo-addon-stock_picking_report_valued==19.0.*
 odoo-addon-stock_warehouse_calendar==19.0.*
+odoo-addon-voip_oca==19.0.*
 odoo-addon-web_calendar_slot_duration==19.0.*
 odoo-addon-web_ir_actions_act_multi==19.0.*
 odoo-addon-website_google_tag_manager==19.0.*
@@ -96,6 +97,9 @@ odoo-addon-website_sale_wishlist_keep==19.0.*
 ./mail_gateway_whatsapp_crm
 ./mail_gateway_whatsapp_document
 ./resource_booking_policy
+./resource_booking_question
+./voip_oca_call_log
+./voip_oca_crm
 ./website_crm_lead_capture
 ./website_seo_structured_data
 -r requirements-unreleased.txt
