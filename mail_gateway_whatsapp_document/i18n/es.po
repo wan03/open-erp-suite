@@ -1,0 +1,1008 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* mail_gateway_whatsapp_document
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+
+#. module: mail_gateway_whatsapp_document
+#. odoo-python
+#: code:addons/mail_gateway_whatsapp_document/models/mail_gateway_whatsapp.py:0
+msgid "%(name)s (WhatsApp %(identity)s)"
+msgstr "%(name)s (WhatsApp %(identity)s)"
+
+#. module: mail_gateway_whatsapp_document
+#. odoo-python
+#: code:addons/mail_gateway_whatsapp_document/models/mail_gateway_whatsapp.py:0
+msgid "(Message of type %(type)s that cannot be shown here.)"
+msgstr "(Mensaje de tipo %(type)s que no se puede mostrar aquí.)"
+
+#. module: mail_gateway_whatsapp_document
+#. odoo-python
+#: code:addons/mail_gateway_whatsapp_document/models/mail_gateway_whatsapp.py:0
+msgid "(The %(type)s could not be downloaded.)"
+msgstr "(No se pudo descargar el archivo de tipo %(type)s.)"
+
+#. module: mail_gateway_whatsapp_document
+#. odoo-python
+#: code:addons/mail_gateway_whatsapp_document/models/mail_gateway_whatsapp.py:0
+msgid "(WhatsApp could not deliver part of this message: %(errors)s)"
+msgstr "(WhatsApp no pudo entregar parte de este mensaje: %(errors)s)"
+
+#. module: mail_gateway_whatsapp_document
+#: model_terms:ir.ui.view,arch_db:mail_gateway_whatsapp_document.whatsapp_composer_form_view
+msgid "<i class=\"fa fa-check-square-o me-1\" title=\"Consent\"/>"
+msgstr "<i class=\"fa fa-check-square-o me-1\" title=\"Consentimiento\"/>"
+
+#. module: mail_gateway_whatsapp_document
+#: model_terms:ir.ui.view,arch_db:mail_gateway_whatsapp_document.whatsapp_composer_form_view
+msgid "<i class=\"fa fa-clock-o me-1\" title=\"Service window\"/>"
+msgstr "<i class=\"fa fa-clock-o me-1\" title=\"Ventana de atención\"/>"
+
+#. module: mail_gateway_whatsapp_document
+#: model_terms:ir.ui.view,arch_db:mail_gateway_whatsapp_document.view_partner_form
+msgid "<span class=\"o_stat_text\">WhatsApp consent</span>"
+msgstr "<span class=\"o_stat_text\">Consentimiento WhatsApp</span>"
+
+#. module: mail_gateway_whatsapp_document
+#: model:ir.model.constraint,message:mail_gateway_whatsapp_document.constraint_mail_whatsapp_consent_identity_required
+msgid "A consent needs a number or a WhatsApp user ID."
+msgstr "Un consentimiento necesita un número o un ID de usuario de WhatsApp."
+
+#. module: mail_gateway_whatsapp_document
+#: model_terms:ir.ui.view,arch_db:mail_gateway_whatsapp_document.whatsapp_composer_form_view
+msgid "A contact will be created from this lead when you send."
+msgstr "Al enviar, se creará un contacto a partir de este lead."
+
+#. module: mail_gateway_whatsapp_document
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_document.field_mail_whatsapp_consent__message_needaction
+msgid "Action Needed"
+msgstr "Acción requerida"
+
+#. module: mail_gateway_whatsapp_document
+#. odoo-python
+#: code:addons/mail_gateway_whatsapp_document/models/mail_gateway_whatsapp.py:0
+#: code:addons/mail_gateway_whatsapp_document/wizards/whatsapp_composer.py:0
+msgid ""
+"An authentication template needs a phone number; this WhatsApp user is known"
+" only by their user ID."
+msgstr ""
+"Una plantilla de autenticación necesita un número de teléfono; de este "
+"usuario de WhatsApp solo se conoce su ID de usuario."
+
+#. module: mail_gateway_whatsapp_document
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_document.field_mail_whatsapp_consent__message_attachment_count
+msgid "Attachment Count"
+msgstr "Cantidad de adjuntos"
+
+#. module: mail_gateway_whatsapp_document
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_document.field_whatsapp_composer__attachment_ids
+#: model_terms:ir.ui.view,arch_db:mail_gateway_whatsapp_document.whatsapp_composer_form_view
+msgid "Attachments"
+msgstr "Adjuntos"
+
+#. module: mail_gateway_whatsapp_document
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_document.field_whatsapp_composer__available_gateway_ids
+msgid "Available Gateway"
+msgstr "Pasarelas disponibles"
+
+#. module: mail_gateway_whatsapp_document
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_document.field_whatsapp_composer__available_template_ids
+msgid "Available Template"
+msgstr "Plantillas disponibles"
+
+#. module: mail_gateway_whatsapp_document
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_document.field_mail_whatsapp_consent__whatsapp_user_id
+msgid "BSUID"
+msgstr "BSUID"
+
+#. module: mail_gateway_whatsapp_document
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_document.field_whatsapp_composer__block_reason
+msgid "Block Reason"
+msgstr "Motivo del bloqueo"
+
+#. module: mail_gateway_whatsapp_document
+#: model:ir.model.fields,help:mail_gateway_whatsapp_document.field_mail_notification__whatsapp_request
+msgid "Body of the last request sent to Meta, without token."
+msgstr "Cuerpo de la última solicitud enviada a Meta, sin el token."
+
+#. module: mail_gateway_whatsapp_document
+#: model_terms:ir.ui.view,arch_db:mail_gateway_whatsapp_document.whatsapp_consent_record_view_form
+msgid "Cancel"
+msgstr "Cancelar"
+
+#. module: mail_gateway_whatsapp_document
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_document.field_mail_whatsapp_consent__change_user_id
+msgid "Changed by"
+msgstr "Cambiado por"
+
+#. module: mail_gateway_whatsapp_document
+#. odoo-python
+#: code:addons/mail_gateway_whatsapp_document/wizards/whatsapp_composer.py:0
+msgid "Choose the contact to write to."
+msgstr "Elija el contacto al que desea escribir."
+
+#. module: mail_gateway_whatsapp_document
+#: model:ir.model.fields,help:mail_gateway_whatsapp_document.field_mail_gateway__whatsapp_optin_keywords
+msgid ""
+"Comma-separated words. A customer message made only of one of them records "
+"an opt-in."
+msgstr ""
+"Palabras separadas por comas. Un mensaje del cliente que contenga solo una "
+"de ellas registra una aceptación."
+
+#. module: mail_gateway_whatsapp_document
+#: model:ir.model.fields,help:mail_gateway_whatsapp_document.field_mail_gateway__whatsapp_optout_keywords
+msgid ""
+"Comma-separated words. A customer message made only of one of them records "
+"an opt-out."
+msgstr ""
+"Palabras separadas por comas. Un mensaje del cliente que contenga solo una "
+"de ellas registra una baja."
+
+#. module: mail_gateway_whatsapp_document
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_document.field_mail_whatsapp_consent__company_id
+#: model_terms:ir.ui.view,arch_db:mail_gateway_whatsapp_document.mail_whatsapp_consent_view_search
+msgid "Company"
+msgstr "Compañía"
+
+#. module: mail_gateway_whatsapp_document
+#: model:ir.model,name:mail_gateway_whatsapp_document.model_whatsapp_composer
+msgid "Compose a whatsapp message"
+msgstr "Redactar un mensaje de WhatsApp"
+
+#. module: mail_gateway_whatsapp_document
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_document.field_whatsapp_consent_record__composer_id
+msgid "Composer"
+msgstr "Redactor"
+
+#. module: mail_gateway_whatsapp_document
+#: model:ir.model.fields.selection,name:mail_gateway_whatsapp_document.selection__mail_notification__whatsapp_failure_class__configuration
+msgid "Configuration"
+msgstr "Configuración"
+
+#. module: mail_gateway_whatsapp_document
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_document.field_mail_whatsapp_consent__state
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_document.field_whatsapp_composer__consent_id
+#: model:ir.model.fields.selection,name:mail_gateway_whatsapp_document.selection__mail_notification__whatsapp_failure_class__consent
+#: model_terms:ir.ui.view,arch_db:mail_gateway_whatsapp_document.mail_gateway_form_view
+#: model_terms:ir.ui.view,arch_db:mail_gateway_whatsapp_document.mail_whatsapp_consent_view_search
+msgid "Consent"
+msgstr "Consentimiento"
+
+#. module: mail_gateway_whatsapp_document
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_document.field_whatsapp_composer__consent_summary
+msgid "Consent Summary"
+msgstr "Resumen del consentimiento"
+
+#. module: mail_gateway_whatsapp_document
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_document.field_mail_gateway__whatsapp_consent_policy
+msgid "Consent policy"
+msgstr "Política de consentimiento"
+
+#. module: mail_gateway_whatsapp_document
+#: model:ir.model,name:mail_gateway_whatsapp_document.model_res_partner
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_document.field_mail_whatsapp_consent__partner_id
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_document.field_whatsapp_composer__partner_id
+msgid "Contact"
+msgstr "Contacto"
+
+#. module: mail_gateway_whatsapp_document
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_document.field_whatsapp_composer__channel_id
+msgid "Conversation"
+msgstr "Conversación"
+
+#. module: mail_gateway_whatsapp_document
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_document.field_mail_whatsapp_consent__create_uid
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_document.field_whatsapp_consent_record__create_uid
+msgid "Created by"
+msgstr "Creado por"
+
+#. module: mail_gateway_whatsapp_document
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_document.field_mail_whatsapp_consent__create_date
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_document.field_whatsapp_consent_record__create_date
+msgid "Created on"
+msgstr "Creado el"
+
+#. module: mail_gateway_whatsapp_document
+#: model:ir.model.fields.selection,name:mail_gateway_whatsapp_document.selection__mail_whatsapp_consent__source__customer_message
+msgid "Customer message (keyword)"
+msgstr "Mensaje del cliente (palabra clave)"
+
+#. module: mail_gateway_whatsapp_document
+#: model:ir.model.fields.selection,name:mail_gateway_whatsapp_document.selection__mail_whatsapp_consent__source__delivery_error
+msgid "Delivery error"
+msgstr "Error de entrega"
+
+#. module: mail_gateway_whatsapp_document
+#: model:ir.model,name:mail_gateway_whatsapp_document.model_discuss_channel
+msgid "Discussion Channel"
+msgstr "Canal de conversación"
+
+#. module: mail_gateway_whatsapp_document
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_document.field_discuss_channel__display_name
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_document.field_mail_gateway__display_name
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_document.field_mail_gateway_whatsapp__display_name
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_document.field_mail_message__display_name
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_document.field_mail_notification__display_name
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_document.field_mail_thread__display_name
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_document.field_mail_whatsapp_consent__display_name
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_document.field_mail_whatsapp_document_mixin__display_name
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_document.field_mail_whatsapp_template__display_name
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_document.field_mail_whatsapp_template_variable__display_name
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_document.field_res_partner__display_name
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_document.field_res_partner_gateway_channel__display_name
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_document.field_whatsapp_composer__display_name
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_document.field_whatsapp_consent_record__display_name
+msgid "Display Name"
+msgstr "Nombre mostrado"
+
+#. module: mail_gateway_whatsapp_document
+#: model:ir.model.fields.selection,name:mail_gateway_whatsapp_document.selection__mail_whatsapp_template_variable__value_kind__document_link
+msgid "Document link"
+msgstr "Enlace al documento"
+
+#. module: mail_gateway_whatsapp_document
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_document.field_mail_gateway__whatsapp_document_link_days
+msgid "Document link lifetime (days)"
+msgstr "Duración del enlace al documento (días)"
+
+#. module: mail_gateway_whatsapp_document
+#: model:ir.model.fields,help:mail_gateway_whatsapp_document.field_mail_whatsapp_template_variable__value_kind
+msgid ""
+"Document link: the address of the document on the customer portal, with its "
+"access token."
+msgstr ""
+"Enlace al documento: la dirección del documento en el portal del cliente, "
+"con su token de acceso."
+
+#. module: mail_gateway_whatsapp_document
+#: model_terms:ir.ui.view,arch_db:mail_gateway_whatsapp_document.mail_gateway_form_view
+msgid "Documents"
+msgstr "Documentos"
+
+#. module: mail_gateway_whatsapp_document
+#: model:ir.model,name:mail_gateway_whatsapp_document.model_mail_thread
+msgid "Email Thread"
+msgstr "Hilo de correo electrónico"
+
+#. module: mail_gateway_whatsapp_document
+#: model:ir.model.fields.selection,name:mail_gateway_whatsapp_document.selection__mail_gateway__whatsapp_consent_policy__all_templates
+msgid "Every template needs an opt-in"
+msgstr "Toda plantilla requiere aceptación"
+
+#. module: mail_gateway_whatsapp_document
+#: model:ir.model.fields.selection,name:mail_gateway_whatsapp_document.selection__mail_whatsapp_template_variable__value_kind__field
+msgid "Field"
+msgstr "Campo"
+
+#. module: mail_gateway_whatsapp_document
+#. odoo-python
+#: code:addons/mail_gateway_whatsapp_document/models/mail_gateway_whatsapp.py:0
+msgid "Files of type %(mimetype)s cannot be sent by WhatsApp."
+msgstr "Los archivos de tipo %(mimetype)s no se pueden enviar por WhatsApp."
+
+#. module: mail_gateway_whatsapp_document
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_document.field_mail_whatsapp_consent__message_follower_ids
+msgid "Followers"
+msgstr "Seguidores"
+
+#. module: mail_gateway_whatsapp_document
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_document.field_mail_whatsapp_consent__message_partner_ids
+msgid "Followers (Partners)"
+msgstr "Seguidores (contactos)"
+
+#. module: mail_gateway_whatsapp_document
+#. odoo-python
+#: code:addons/mail_gateway_whatsapp_document/wizards/whatsapp_composer.py:0
+msgid "Free messages allowed until %(date)s"
+msgstr "Se permiten mensajes libres hasta el %(date)s"
+
+#. module: mail_gateway_whatsapp_document
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_document.field_whatsapp_composer__gateway_id
+msgid "Gateway"
+msgstr "Pasarela"
+
+#. module: mail_gateway_whatsapp_document
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_document.field_mail_notification__gateway_message_id
+msgid "Gateway Message"
+msgstr "Mensaje de la pasarela"
+
+#. module: mail_gateway_whatsapp_document
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_document.field_mail_whatsapp_consent__has_message
+msgid "Has Message"
+msgstr "Tiene mensaje"
+
+#. module: mail_gateway_whatsapp_document
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_document.field_discuss_channel__id
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_document.field_mail_gateway__id
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_document.field_mail_gateway_whatsapp__id
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_document.field_mail_message__id
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_document.field_mail_notification__id
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_document.field_mail_thread__id
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_document.field_mail_whatsapp_consent__id
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_document.field_mail_whatsapp_document_mixin__id
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_document.field_mail_whatsapp_template__id
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_document.field_mail_whatsapp_template_variable__id
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_document.field_res_partner__id
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_document.field_res_partner_gateway_channel__id
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_document.field_whatsapp_composer__id
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_document.field_whatsapp_consent_record__id
+msgid "ID"
+msgstr "ID"
+
+#. module: mail_gateway_whatsapp_document
+#: model:ir.model.fields,help:mail_gateway_whatsapp_document.field_mail_whatsapp_consent__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr "Si está marcado, hay mensajes nuevos que requieren su atención."
+
+#. module: mail_gateway_whatsapp_document
+#: model:ir.model.fields,help:mail_gateway_whatsapp_document.field_mail_whatsapp_consent__message_has_error
+#: model:ir.model.fields,help:mail_gateway_whatsapp_document.field_mail_whatsapp_consent__message_has_sms_error
+msgid "If checked, some messages have a delivery error."
+msgstr "Si está marcado, algunos mensajes tienen un error de entrega."
+
+#. module: mail_gateway_whatsapp_document
+#: model:ir.model.fields.selection,name:mail_gateway_whatsapp_document.selection__mail_whatsapp_consent__source__import
+#: model:ir.model.fields.selection,name:mail_gateway_whatsapp_document.selection__whatsapp_consent_record__source__import
+msgid "Import"
+msgstr "Importación"
+
+#. module: mail_gateway_whatsapp_document
+#: model:ir.model.fields.selection,name:mail_gateway_whatsapp_document.selection__mail_whatsapp_consent__source__in_person
+#: model:ir.model.fields.selection,name:mail_gateway_whatsapp_document.selection__whatsapp_consent_record__source__in_person
+msgid "In person"
+msgstr "En persona"
+
+#. module: mail_gateway_whatsapp_document
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_document.field_mail_whatsapp_consent__message_is_follower
+msgid "Is Follower"
+msgstr "Es seguidor"
+
+#. module: mail_gateway_whatsapp_document
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_document.field_mail_whatsapp_consent__write_uid
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_document.field_whatsapp_consent_record__write_uid
+msgid "Last Updated by"
+msgstr "Última actualización por"
+
+#. module: mail_gateway_whatsapp_document
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_document.field_mail_whatsapp_consent__write_date
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_document.field_whatsapp_consent_record__write_date
+msgid "Last Updated on"
+msgstr "Última actualización el"
+
+#. module: mail_gateway_whatsapp_document
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_document.field_mail_whatsapp_consent__change_date
+msgid "Last change"
+msgstr "Último cambio"
+
+#. module: mail_gateway_whatsapp_document
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_document.field_discuss_channel__whatsapp_last_inbound_date
+msgid "Last incoming WhatsApp message"
+msgstr "Último mensaje de WhatsApp recibido"
+
+#. module: mail_gateway_whatsapp_document
+#: model:ir.model,name:mail_gateway_whatsapp_document.model_mail_gateway
+msgid "Mail Gateway"
+msgstr "Pasarela de mensajes"
+
+#. module: mail_gateway_whatsapp_document
+#: model:ir.model,name:mail_gateway_whatsapp_document.model_mail_whatsapp_template
+msgid "Mail WhatsApp template"
+msgstr "Plantilla de WhatsApp"
+
+#. module: mail_gateway_whatsapp_document
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_document.field_mail_whatsapp_consent__marketing_stopped
+msgid "Marketing Stopped"
+msgstr "Marketing detenido"
+
+#. module: mail_gateway_whatsapp_document
+#. odoo-python
+#: code:addons/mail_gateway_whatsapp_document/models/mail_whatsapp_consent.py:0
+msgid "Marketing messages stopped in WhatsApp"
+msgstr "Mensajes de marketing detenidos en WhatsApp"
+
+#. module: mail_gateway_whatsapp_document
+#: model_terms:ir.ui.view,arch_db:mail_gateway_whatsapp_document.mail_whatsapp_consent_view_search
+msgid "Marketing stopped"
+msgstr "Marketing detenido"
+
+#. module: mail_gateway_whatsapp_document
+#: model:ir.model,name:mail_gateway_whatsapp_document.model_mail_message
+msgid "Message"
+msgstr "Mensaje"
+
+#. module: mail_gateway_whatsapp_document
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_document.field_mail_whatsapp_consent__message_has_error
+msgid "Message Delivery error"
+msgstr "Error de entrega del mensaje"
+
+#. module: mail_gateway_whatsapp_document
+#: model:ir.model,name:mail_gateway_whatsapp_document.model_mail_notification
+msgid "Message Notifications"
+msgstr "Notificaciones de mensajes"
+
+#. module: mail_gateway_whatsapp_document
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_document.field_mail_whatsapp_consent__message_ids
+msgid "Messages"
+msgstr "Mensajes"
+
+#. module: mail_gateway_whatsapp_document
+#. odoo-python
+#: code:addons/mail_gateway_whatsapp_document/wizards/whatsapp_composer.py:0
+msgid "No WhatsApp gateway is available."
+msgstr "No hay ninguna pasarela de WhatsApp disponible."
+
+#. module: mail_gateway_whatsapp_document
+#: model_terms:ir.ui.view,arch_db:mail_gateway_whatsapp_document.mail_whatsapp_consent_view_search
+msgid "No consent"
+msgstr "Sin consentimiento"
+
+#. module: mail_gateway_whatsapp_document
+#. odoo-python
+#: code:addons/mail_gateway_whatsapp_document/models/mail_whatsapp_consent.py:0
+msgid "No consent recorded"
+msgstr "No hay consentimiento registrado"
+
+#. module: mail_gateway_whatsapp_document
+#. odoo-python
+#: code:addons/mail_gateway_whatsapp_document/models/mail_gateway_whatsapp.py:0
+msgid "Not delivered"
+msgstr "No entregado"
+
+#. module: mail_gateway_whatsapp_document
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_document.field_mail_whatsapp_consent__note
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_document.field_whatsapp_consent_record__note
+msgid "Note"
+msgstr "Nota"
+
+#. module: mail_gateway_whatsapp_document
+#: model_terms:ir.ui.view,arch_db:mail_gateway_whatsapp_document.mail_whatsapp_consent_view_form
+msgid "Note on the last change"
+msgstr "Nota sobre el último cambio"
+
+#. module: mail_gateway_whatsapp_document
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_document.field_mail_whatsapp_consent__phone_sanitized
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_document.field_whatsapp_composer__phone
+msgid "Number"
+msgstr "Número"
+
+#. module: mail_gateway_whatsapp_document
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_document.field_mail_whatsapp_consent__message_needaction_counter
+msgid "Number of Actions"
+msgstr "Número de acciones"
+
+#. module: mail_gateway_whatsapp_document
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_document.field_mail_whatsapp_consent__message_has_error_counter
+msgid "Number of errors"
+msgstr "Número de errores"
+
+#. module: mail_gateway_whatsapp_document
+#: model:ir.model.fields,help:mail_gateway_whatsapp_document.field_mail_whatsapp_consent__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr "Número de mensajes que requieren una acción"
+
+#. module: mail_gateway_whatsapp_document
+#: model:ir.model.fields,help:mail_gateway_whatsapp_document.field_mail_whatsapp_consent__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr "Número de mensajes con error de entrega"
+
+#. module: mail_gateway_whatsapp_document
+#. odoo-python
+#: code:addons/mail_gateway_whatsapp_document/models/mail_notification.py:0
+msgid "Only WhatsApp agents can retry messages."
+msgstr "Solo los agentes de WhatsApp pueden reintentar mensajes."
+
+#. module: mail_gateway_whatsapp_document
+#. odoo-python
+#: code:addons/mail_gateway_whatsapp_document/models/mail_whatsapp_document_mixin.py:0
+#: code:addons/mail_gateway_whatsapp_document/wizards/whatsapp_composer.py:0
+msgid "Only WhatsApp agents can send WhatsApp messages."
+msgstr "Solo los agentes de WhatsApp pueden enviar mensajes de WhatsApp."
+
+#. module: mail_gateway_whatsapp_document
+#. odoo-python
+#: code:addons/mail_gateway_whatsapp_document/wizards/whatsapp_composer.py:0
+msgid ""
+"Only an approved template can be sent: the customer has not written in the "
+"last 24 hours."
+msgstr ""
+"Solo se puede enviar una plantilla aprobada: el cliente no ha escrito en las"
+" últimas 24 horas."
+
+#. module: mail_gateway_whatsapp_document
+#: model:ir.model.fields.selection,name:mail_gateway_whatsapp_document.selection__mail_gateway__whatsapp_consent_policy__marketing
+msgid "Only marketing templates need an opt-in"
+msgstr "Solo las plantillas de marketing requieren aceptación"
+
+#. module: mail_gateway_whatsapp_document
+#: model_terms:ir.ui.view,arch_db:mail_gateway_whatsapp_document.whatsapp_composer_form_view
+msgid "Open conversation"
+msgstr "Abrir conversación"
+
+#. module: mail_gateway_whatsapp_document
+#: model:ir.model.fields.selection,name:mail_gateway_whatsapp_document.selection__whatsapp_consent_record__state__opt_in
+msgid "Opt-in"
+msgstr "Aceptación"
+
+#. module: mail_gateway_whatsapp_document
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_document.field_mail_gateway__whatsapp_optin_keywords
+msgid "Opt-in keywords"
+msgstr "Palabras clave de aceptación"
+
+#. module: mail_gateway_whatsapp_document
+#: model:ir.model.fields.selection,name:mail_gateway_whatsapp_document.selection__whatsapp_consent_record__state__opt_out
+msgid "Opt-out"
+msgstr "Baja"
+
+#. module: mail_gateway_whatsapp_document
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_document.field_mail_gateway__whatsapp_optout_reply
+msgid "Opt-out confirmation"
+msgstr "Confirmación de baja"
+
+#. module: mail_gateway_whatsapp_document
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_document.field_mail_gateway__whatsapp_optout_keywords
+msgid "Opt-out keywords"
+msgstr "Palabras clave de baja"
+
+#. module: mail_gateway_whatsapp_document
+#: model:ir.model.fields.selection,name:mail_gateway_whatsapp_document.selection__mail_whatsapp_consent__state__opt_in
+#: model_terms:ir.ui.view,arch_db:mail_gateway_whatsapp_document.mail_whatsapp_consent_view_search
+msgid "Opted in"
+msgstr "Aceptado"
+
+#. module: mail_gateway_whatsapp_document
+#. odoo-python
+#: code:addons/mail_gateway_whatsapp_document/models/mail_whatsapp_consent.py:0
+msgid "Opted in on %(date)s"
+msgstr "Aceptado el %(date)s"
+
+#. module: mail_gateway_whatsapp_document
+#. odoo-python
+#: code:addons/mail_gateway_whatsapp_document/models/mail_whatsapp_consent.py:0
+msgid "Opted in on %(date)s (%(origin)s)"
+msgstr "Aceptado el %(date)s (%(origin)s)"
+
+#. module: mail_gateway_whatsapp_document
+#: model:ir.model.fields.selection,name:mail_gateway_whatsapp_document.selection__mail_whatsapp_consent__state__opt_out
+#: model_terms:ir.ui.view,arch_db:mail_gateway_whatsapp_document.mail_whatsapp_consent_view_search
+msgid "Opted out"
+msgstr "Dado de baja"
+
+#. module: mail_gateway_whatsapp_document
+#. odoo-python
+#: code:addons/mail_gateway_whatsapp_document/models/mail_whatsapp_consent.py:0
+msgid "Opted out on %(date)s"
+msgstr "Dado de baja el %(date)s"
+
+#. module: mail_gateway_whatsapp_document
+#: model:ir.model.fields.selection,name:mail_gateway_whatsapp_document.selection__mail_whatsapp_consent__source__other
+#: model:ir.model.fields.selection,name:mail_gateway_whatsapp_document.selection__whatsapp_consent_record__source__other
+msgid "Other"
+msgstr "Otro"
+
+#. module: mail_gateway_whatsapp_document
+#: model:ir.model.fields.selection,name:mail_gateway_whatsapp_document.selection__mail_notification__whatsapp_failure_class__permanent
+msgid "Permanent"
+msgstr "Permanente"
+
+#. module: mail_gateway_whatsapp_document
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_document.field_whatsapp_composer__phone_readonly
+msgid "Phone Readonly"
+msgstr "Teléfono de solo lectura"
+
+#. module: mail_gateway_whatsapp_document
+#: model:ir.model.fields.selection,name:mail_gateway_whatsapp_document.selection__mail_whatsapp_consent__source__phone_call
+#: model:ir.model.fields.selection,name:mail_gateway_whatsapp_document.selection__whatsapp_consent_record__source__phone_call
+msgid "Phone call"
+msgstr "Llamada telefónica"
+
+#. module: mail_gateway_whatsapp_document
+#: model:ir.model,name:mail_gateway_whatsapp_document.model_whatsapp_consent_record
+msgid "Record a WhatsApp consent"
+msgstr "Registrar un consentimiento de WhatsApp"
+
+#. module: mail_gateway_whatsapp_document
+#. odoo-python
+#: code:addons/mail_gateway_whatsapp_document/wizards/whatsapp_composer.py:0
+#: model_terms:ir.ui.view,arch_db:mail_gateway_whatsapp_document.whatsapp_composer_form_view
+msgid "Record opt-in"
+msgstr "Registrar aceptación"
+
+#. module: mail_gateway_whatsapp_document
+#. odoo-python
+#: code:addons/mail_gateway_whatsapp_document/wizards/whatsapp_composer.py:0
+#: model_terms:ir.ui.view,arch_db:mail_gateway_whatsapp_document.whatsapp_composer_form_view
+msgid "Record opt-out"
+msgstr "Registrar baja"
+
+#. module: mail_gateway_whatsapp_document
+#: model:ir.model.fields,help:mail_gateway_whatsapp_document.field_mail_gateway__whatsapp_document_link_days
+msgid ""
+"Replies are copied to the document that last sent a message in the "
+"conversation for this many days. 0 turns the copy off."
+msgstr ""
+"Durante esta cantidad de días, las respuestas se copian en el documento que "
+"envió el último mensaje de la conversación. 0 desactiva la copia."
+
+#. module: mail_gateway_whatsapp_document
+#. odoo-javascript
+#: code:addons/mail_gateway_whatsapp_document/static/src/components/message_notification_popover/message_notification_popover.xml:0
+msgid "Retry"
+msgstr "Reintentar"
+
+#. module: mail_gateway_whatsapp_document
+#. odoo-python
+#: code:addons/mail_gateway_whatsapp_document/models/mail_gateway_whatsapp.py:0
+msgid "Retrying (attempt %(attempt)s of %(total)s) at %(time)s"
+msgstr "Reintentando (intento %(attempt)s de %(total)s) a las %(time)s"
+
+#. module: mail_gateway_whatsapp_document
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_document.field_mail_whatsapp_consent__message_has_sms_error
+msgid "SMS Delivery error"
+msgstr "Error de entrega del SMS"
+
+#. module: mail_gateway_whatsapp_document
+#: model_terms:ir.ui.view,arch_db:mail_gateway_whatsapp_document.whatsapp_consent_record_view_form
+msgid "Save"
+msgstr "Guardar"
+
+#. module: mail_gateway_whatsapp_document
+#: model_terms:ir.ui.view,arch_db:mail_gateway_whatsapp_document.whatsapp_composer_form_view
+msgid "Send"
+msgstr "Enviar"
+
+#. module: mail_gateway_whatsapp_document
+#. odoo-python
+#: code:addons/mail_gateway_whatsapp_document/models/mail_whatsapp_document_mixin.py:0
+#: code:addons/mail_gateway_whatsapp_document/wizards/whatsapp_composer.py:0
+msgid "Send a WhatsApp message"
+msgstr "Enviar un mensaje de WhatsApp"
+
+#. module: mail_gateway_whatsapp_document
+#: model:ir.model.fields.selection,name:mail_gateway_whatsapp_document.selection__mail_notification__whatsapp_failure_class__window
+msgid "Service window"
+msgstr "Ventana de atención"
+
+#. module: mail_gateway_whatsapp_document
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_document.field_discuss_channel__whatsapp_window_end
+msgid "Service window end"
+msgstr "Fin de la ventana de atención"
+
+#. module: mail_gateway_whatsapp_document
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_document.field_mail_whatsapp_consent__source
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_document.field_whatsapp_consent_record__source
+msgid "Source"
+msgstr "Origen"
+
+#. module: mail_gateway_whatsapp_document
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_document.field_whatsapp_consent_record__state
+msgid "State"
+msgstr "Estado"
+
+#. module: mail_gateway_whatsapp_document
+#: model:ir.model,name:mail_gateway_whatsapp_document.model_res_partner_gateway_channel
+msgid "Technical data used to get the gateway author"
+msgstr "Datos técnicos para obtener el autor de la pasarela"
+
+#. module: mail_gateway_whatsapp_document
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_document.field_whatsapp_composer__template_id
+#: model:ir.model.fields.selection,name:mail_gateway_whatsapp_document.selection__mail_notification__whatsapp_failure_class__template
+msgid "Template"
+msgstr "Plantilla"
+
+#. module: mail_gateway_whatsapp_document
+#: model:ir.model.fields.selection,name:mail_gateway_whatsapp_document.selection__mail_notification__whatsapp_failure_class__temporary
+msgid "Temporary"
+msgstr "Temporal"
+
+#. module: mail_gateway_whatsapp_document
+#. odoo-python
+#: code:addons/mail_gateway_whatsapp_document/models/mail_gateway_whatsapp.py:0
+#: code:addons/mail_gateway_whatsapp_document/wizards/whatsapp_composer.py:0
+msgid ""
+"The 24-hour service window is closed. Send an approved template instead."
+msgstr ""
+"La ventana de atención de 24 horas está cerrada. Envíe en su lugar una "
+"plantilla aprobada."
+
+#. module: mail_gateway_whatsapp_document
+#. odoo-python
+#: code:addons/mail_gateway_whatsapp_document/models/mail_gateway.py:0
+msgid "The document link lifetime cannot be negative."
+msgstr "La duración del enlace al documento no puede ser negativa."
+
+#. module: mail_gateway_whatsapp_document
+#. odoo-python
+#: code:addons/mail_gateway_whatsapp_document/wizards/whatsapp_composer.py:0
+msgid "The document no longer exists."
+msgstr "El documento ya no existe."
+
+#. module: mail_gateway_whatsapp_document
+#: model:ir.model.fields,help:mail_gateway_whatsapp_document.field_mail_whatsapp_consent__marketing_stopped
+msgid ""
+"The person stopped marketing messages in WhatsApp. Only Meta can change "
+"this."
+msgstr ""
+"La persona detuvo los mensajes de marketing en WhatsApp. Solo Meta puede "
+"cambiarlo."
+
+#. module: mail_gateway_whatsapp_document
+#: model:ir.model.constraint,message:mail_gateway_whatsapp_document.constraint_mail_whatsapp_consent_company_bsuid_unique
+msgid "There is already a consent for this WhatsApp user in this company."
+msgstr ""
+"Ya existe un consentimiento para este usuario de WhatsApp en esta compañía."
+
+#. module: mail_gateway_whatsapp_document
+#: model:ir.model.constraint,message:mail_gateway_whatsapp_document.constraint_mail_whatsapp_consent_company_phone_unique
+msgid "There is already a consent for this number in this company."
+msgstr "Ya existe un consentimiento para este número en esta compañía."
+
+#. module: mail_gateway_whatsapp_document
+#. odoo-python
+#: code:addons/mail_gateway_whatsapp_document/models/mail_gateway.py:0
+msgid ""
+"This Graph API version is no longer supported by Meta; update it in Meta and"
+" here."
+msgstr ""
+"Meta ya no admite esta versión de Graph API; actualícela en Meta y aquí."
+
+#. module: mail_gateway_whatsapp_document
+#. odoo-python
+#: code:addons/mail_gateway_whatsapp_document/models/mail_gateway.py:0
+msgid ""
+"This Graph API version stops working on %(date)s; update it in Meta and "
+"here."
+msgstr ""
+"Esta versión de Graph API deja de funcionar el %(date)s; actualícela en Meta"
+" y aquí."
+
+#. module: mail_gateway_whatsapp_document
+#. odoo-python
+#: code:addons/mail_gateway_whatsapp_document/models/mail_notification.py:0
+msgid "This message cannot be sent again."
+msgstr "Este mensaje no se puede volver a enviar."
+
+#. module: mail_gateway_whatsapp_document
+#. odoo-python
+#: code:addons/mail_gateway_whatsapp_document/models/mail_whatsapp_template.py:0
+msgid "This model has no customer portal page."
+msgstr "Este modelo no tiene página en el portal del cliente."
+
+#. module: mail_gateway_whatsapp_document
+#. odoo-python
+#: code:addons/mail_gateway_whatsapp_document/models/mail_whatsapp_consent.py:0
+msgid "This person has not opted in to WhatsApp messages from %(company)s."
+msgstr ""
+"Esta persona no ha aceptado recibir mensajes de WhatsApp de %(company)s."
+
+#. module: mail_gateway_whatsapp_document
+#. odoo-python
+#: code:addons/mail_gateway_whatsapp_document/models/mail_whatsapp_consent.py:0
+msgid "This person opted out of WhatsApp messages from %(company)s."
+msgstr ""
+"Esta persona se dio de baja de los mensajes de WhatsApp de %(company)s."
+
+#. module: mail_gateway_whatsapp_document
+#. odoo-python
+#: code:addons/mail_gateway_whatsapp_document/models/mail_whatsapp_consent.py:0
+msgid "This person stopped marketing messages in WhatsApp."
+msgstr "Esta persona detuvo los mensajes de marketing en WhatsApp."
+
+#. module: mail_gateway_whatsapp_document
+#. odoo-python
+#: code:addons/mail_gateway_whatsapp_document/models/mail_thread.py:0
+#: code:addons/mail_gateway_whatsapp_document/wizards/whatsapp_composer.py:0
+msgid "This phone number is not valid for WhatsApp."
+msgstr "Este número de teléfono no es válido para WhatsApp."
+
+#. module: mail_gateway_whatsapp_document
+#. odoo-python
+#: code:addons/mail_gateway_whatsapp_document/models/mail_gateway_whatsapp.py:0
+msgid "Unable to send the WhatsApp message"
+msgstr "No se pudo enviar el mensaje de WhatsApp"
+
+#. module: mail_gateway_whatsapp_document
+#: model:ir.model.fields,help:mail_gateway_whatsapp_document.field_mail_gateway__whatsapp_consent_policy
+msgid ""
+"Under both policies an opt-out blocks every template, and free messages "
+"inside an open service window are always allowed."
+msgstr ""
+"Con ambas políticas, una baja bloquea todas las plantillas, y los mensajes "
+"libres dentro de una ventana de atención abierta siempre se permiten."
+
+#. module: mail_gateway_whatsapp_document
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_document.field_mail_whatsapp_template_variable__value_kind
+msgid "Value"
+msgstr "Valor"
+
+#. module: mail_gateway_whatsapp_document
+#: model:ir.model.fields.selection,name:mail_gateway_whatsapp_document.selection__mail_whatsapp_consent__source__web_form
+#: model:ir.model.fields.selection,name:mail_gateway_whatsapp_document.selection__whatsapp_consent_record__source__web_form
+msgid "Web form"
+msgstr "Formulario web"
+
+#. module: mail_gateway_whatsapp_document
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_document.field_mail_whatsapp_consent__website_message_ids
+msgid "Website Messages"
+msgstr "Mensajes del sitio web"
+
+#. module: mail_gateway_whatsapp_document
+#: model:ir.model.fields,help:mail_gateway_whatsapp_document.field_mail_whatsapp_consent__website_message_ids
+msgid "Website communication history"
+msgstr "Historial de comunicación del sitio web"
+
+#. module: mail_gateway_whatsapp_document
+#: model_terms:ir.ui.view,arch_db:mail_gateway_whatsapp_document.mail_gateway_form_view
+#: model_terms:ir.ui.view,arch_db:mail_gateway_whatsapp_document.view_partner_form
+msgid "WhatsApp"
+msgstr "WhatsApp"
+
+#. module: mail_gateway_whatsapp_document
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_document.field_discuss_channel__whatsapp_user_id
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_document.field_res_partner_gateway_channel__whatsapp_user_id
+msgid "WhatsApp BSUID"
+msgstr "BSUID de WhatsApp"
+
+#. module: mail_gateway_whatsapp_document
+#: model:ir.model,name:mail_gateway_whatsapp_document.model_mail_whatsapp_template_variable
+msgid "WhatsApp Template Variable"
+msgstr "Variable de plantilla de WhatsApp"
+
+#. module: mail_gateway_whatsapp_document
+#: model:ir.model,name:mail_gateway_whatsapp_document.model_mail_whatsapp_document_mixin
+msgid "WhatsApp button on documents"
+msgstr "Botón de WhatsApp en documentos"
+
+#. module: mail_gateway_whatsapp_document
+#: model:ir.model,name:mail_gateway_whatsapp_document.model_mail_whatsapp_consent
+msgid "WhatsApp consent"
+msgstr "Consentimiento de WhatsApp"
+
+#. module: mail_gateway_whatsapp_document
+#: model:ir.actions.act_window,name:mail_gateway_whatsapp_document.mail_whatsapp_consent_action
+#: model:ir.ui.menu,name:mail_gateway_whatsapp_document.mail_whatsapp_consent_menu
+msgid "WhatsApp consents"
+msgstr "Consentimientos de WhatsApp"
+
+#. module: mail_gateway_whatsapp_document
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_document.field_mail_mail__whatsapp_wamid
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_document.field_mail_message__whatsapp_wamid
+msgid "WhatsApp message ID"
+msgstr "ID del mensaje de WhatsApp"
+
+#. module: mail_gateway_whatsapp_document
+#: model:ir.model.fields.selection,name:mail_gateway_whatsapp_document.selection__mail_whatsapp_consent__source__whatsapp_setting
+msgid "WhatsApp setting"
+msgstr "Configuración de WhatsApp"
+
+#. module: mail_gateway_whatsapp_document
+#: model:ir.actions.server,name:mail_gateway_whatsapp_document.ir_cron_whatsapp_retry_ir_actions_server
+msgid "WhatsApp: retry messages"
+msgstr "WhatsApp: reintentar mensajes"
+
+#. module: mail_gateway_whatsapp_document
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_document.field_mail_whatsapp_document_mixin__whatsapp_available
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_document.field_res_partner__whatsapp_available
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_document.field_res_users__whatsapp_available
+msgid "Whatsapp Available"
+msgstr "WhatsApp disponible"
+
+#. module: mail_gateway_whatsapp_document
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_document.field_mail_notification__whatsapp_can_retry
+msgid "Whatsapp Can Retry"
+msgstr "WhatsApp puede reintentar"
+
+#. module: mail_gateway_whatsapp_document
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_document.field_res_partner__whatsapp_consent_count
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_document.field_res_users__whatsapp_consent_count
+msgid "Whatsapp Consent Count"
+msgstr "Cantidad de consentimientos de WhatsApp"
+
+#. module: mail_gateway_whatsapp_document
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_document.field_discuss_channel__whatsapp_document_id
+msgid "Whatsapp Document"
+msgstr "Documento de WhatsApp"
+
+#. module: mail_gateway_whatsapp_document
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_document.field_discuss_channel__whatsapp_document_date
+msgid "Whatsapp Document Date"
+msgstr "Fecha del documento de WhatsApp"
+
+#. module: mail_gateway_whatsapp_document
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_document.field_discuss_channel__whatsapp_document_model
+msgid "Whatsapp Document Model"
+msgstr "Modelo del documento de WhatsApp"
+
+#. module: mail_gateway_whatsapp_document
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_document.field_mail_notification__whatsapp_error_code
+msgid "Whatsapp Error Code"
+msgstr "Código de error de WhatsApp"
+
+#. module: mail_gateway_whatsapp_document
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_document.field_mail_notification__whatsapp_failure_class
+msgid "Whatsapp Failure Class"
+msgstr "Clase de fallo de WhatsApp"
+
+#. module: mail_gateway_whatsapp_document
+#: model:ir.model,name:mail_gateway_whatsapp_document.model_mail_gateway_whatsapp
+msgid "Whatsapp Gateway services"
+msgstr "Servicios de pasarela de WhatsApp"
+
+#. module: mail_gateway_whatsapp_document
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_document.field_mail_notification__whatsapp_next_retry_date
+msgid "Whatsapp Next Retry Date"
+msgstr "Fecha del próximo reintento de WhatsApp"
+
+#. module: mail_gateway_whatsapp_document
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_document.field_mail_notification__whatsapp_request
+msgid "Whatsapp Request"
+msgstr "Solicitud de WhatsApp"
+
+#. module: mail_gateway_whatsapp_document
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_document.field_mail_notification__whatsapp_retry_count
+msgid "Whatsapp Retry Count"
+msgstr "Cantidad de reintentos de WhatsApp"
+
+#. module: mail_gateway_whatsapp_document
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_document.field_mail_notification__whatsapp_template_id
+msgid "Whatsapp Template"
+msgstr "Plantilla de WhatsApp"
+
+#. module: mail_gateway_whatsapp_document
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_document.field_mail_gateway__whatsapp_version
+msgid "Whatsapp Version"
+msgstr "Versión de WhatsApp"
+
+#. module: mail_gateway_whatsapp_document
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_document.field_mail_gateway__whatsapp_version_warning
+msgid "Whatsapp Version Warning"
+msgstr "Aviso de versión de WhatsApp"
+
+#. module: mail_gateway_whatsapp_document
+#: model:ir.model.fields,help:mail_gateway_whatsapp_document.field_mail_gateway__whatsapp_optout_reply
+msgid "When set, this text is sent back after a customer opts out by keyword."
+msgstr ""
+"Si se indica, este texto se envía como respuesta cuando un cliente se da de "
+"baja con una palabra clave."
+
+#. module: mail_gateway_whatsapp_document
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_document.field_whatsapp_composer__will_create_partner
+msgid "Will Create Partner"
+msgstr "Creará contacto"
+
+#. module: mail_gateway_whatsapp_document
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_document.field_whatsapp_composer__window_end
+msgid "Window End"
+msgstr "Fin de la ventana"
+
+#. module: mail_gateway_whatsapp_document
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_document.field_whatsapp_composer__window_open
+msgid "Window Open"
+msgstr "Ventana abierta"
+
+#. module: mail_gateway_whatsapp_document
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_document.field_whatsapp_composer__window_summary
+msgid "Window Summary"
+msgstr "Resumen de la ventana"
+
+#. module: mail_gateway_whatsapp_document
+#. odoo-python
+#: code:addons/mail_gateway_whatsapp_document/wizards/whatsapp_composer.py:0
+msgid "Write a message or choose a template."
+msgstr "Escriba un mensaje o elija una plantilla."
+
+#. module: mail_gateway_whatsapp_document
+#: model:ir.model.fields.selection,name:mail_gateway_whatsapp_document.selection__mail_whatsapp_consent__source__written
+#: model:ir.model.fields.selection,name:mail_gateway_whatsapp_document.selection__whatsapp_consent_record__source__written
+msgid "Written"
+msgstr "Por escrito"
