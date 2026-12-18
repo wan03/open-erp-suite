@@ -751,3 +751,7 @@ source = "oca"
 repo = "OCA/connector-telephony"
 licence = "AGPL-3"
 dependency_only = true
+
+[module.resource_booking_question]
+source = "suite"
+licence = "AGPL-3"

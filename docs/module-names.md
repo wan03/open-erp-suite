@@ -2,6 +2,7 @@
 
 Every module of this repository, with a one-line purpose (see `standards/naming.md`).
 
+<<<<<<< HEAD
 | Module                           | Purpose                                                                                                                     |
 | -------------------------------- | --------------------------------------------------------------------------------------------------------------------------- |
 | `l10n_do_ecf`                    | Issue Dominican electronic fiscal documents (e-CF) to DGII from invoices, credit and debit notes and vendor bills.          |
@@ -15,3 +16,4 @@ Every module of this repository, with a one-line purpose (see `standards/naming.
 | `resource_booking_policy`        | Minimum notice, horizon, buffers, seats per slot and a slot lock for OCA `resource_booking` types.                          |
 | `voip_oca_call_log`              | Calls of the OCA softphone linked to their records: number matching, caller identification, outcome, wrap-up, chatter note. |
 | `voip_oca_crm`                   | Leads in the OCA softphone: caller identification, lead pop-up, lead from an unknown caller, call counts.                   |
+| `resource_booking_question`      | Questions on OCA `resource_booking` types, the answers on each booking, and the answers in the meeting.                     |
