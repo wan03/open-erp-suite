@@ -1,0 +1,253 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* resource_booking_policy
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+
+#. module: resource_booking_policy
+#. odoo-python
+#: code:addons/resource_booking_policy/models/resource_booking.py:0
+msgid ""
+"%(booking)s needs %(wanted)s seats, but only %(left)s seats are left at this"
+" time."
+msgstr ""
+"%(booking)s necesita %(wanted)s cupos, pero a esta hora solo quedan %(left)s"
+" cupos."
+
+#. module: resource_booking_policy
+#. odoo-python
+#: code:addons/resource_booking_policy/models/resource_booking.py:0
+msgid ""
+"%(booking)s takes %(seats)s seats, but a time slot of %(type)s has only "
+"%(slot)s."
+msgstr ""
+"%(booking)s ocupa %(seats)s cupos, pero un turno de %(type)s solo tiene "
+"%(slot)s."
+
+#. module: resource_booking_policy
+#. odoo-python
+#: code:addons/resource_booking_policy/models/resource_booking.py:0
+msgid ""
+"%(booking)s takes %(seats)s seats, but one booking of %(type)s may take at "
+"most %(max)s."
+msgstr ""
+"%(booking)s ocupa %(seats)s cupos, pero una reserva de %(type)s puede ocupar"
+" como máximo %(max)s."
+
+#. module: resource_booking_policy
+#. odoo-python
+#: code:addons/resource_booking_policy/models/resource_booking_type.py:0
+msgid ""
+"%(type)s: seats per booking (%(max)s) cannot be more than seats per slot "
+"(%(slot)s)."
+msgstr ""
+"%(type)s: los cupos por reserva (%(max)s) no pueden superar los cupos por "
+"turno (%(slot)s)."
+
+#. module: resource_booking_policy
+#: model:ir.model.constraint,message:resource_booking_policy.constraint_resource_booking_seat_count_positive
+#: model:ir.model.constraint,message:resource_booking_policy.constraint_resource_booking_type_max_seats_per_booking_positive
+msgid "A booking takes at least one seat."
+msgstr "Una reserva ocupa al menos un cupo."
+
+#. module: resource_booking_policy
+#: model:ir.model.constraint,message:resource_booking_policy.constraint_resource_booking_type_seats_per_slot_positive
+msgid "A time slot needs at least one seat."
+msgstr "Un turno necesita al menos un cupo."
+
+#. module: resource_booking_policy
+#: model:ir.model.fields,field_description:resource_booking_policy.field_resource_resource__booking_lock_seq
+msgid "Booking Lock Seq"
+msgstr "Secuencia de bloqueo de reservas"
+
+#. module: resource_booking_policy
+#: model:ir.model.fields,field_description:resource_booking_policy.field_resource_booking_type__booking_horizon_days
+msgid "Booking horizon (days)"
+msgstr "Horizonte de reserva (días)"
+
+#. module: resource_booking_policy
+#: model:ir.model.fields,field_description:resource_booking_policy.field_resource_booking_type__buffer_after
+msgid "Buffer After"
+msgstr "Margen posterior"
+
+#. module: resource_booking_policy
+#: model:ir.model.fields,field_description:resource_booking_policy.field_resource_booking_type__buffer_before
+msgid "Buffer Before"
+msgstr "Margen previo"
+
+#. module: resource_booking_policy
+#: model:ir.model,name:resource_booking_policy.model_calendar_event
+msgid "Calendar Event"
+msgstr "Evento del calendario"
+
+#. module: resource_booking_policy
+#. odoo-python
+#: code:addons/resource_booking_policy/models/resource_booking.py:0
+msgid ""
+"Cannot schedule %(booking)s: no resource combination of its type is free at "
+"that time."
+msgstr ""
+"No se puede programar %(booking)s: ninguna combinación de recursos de su "
+"tipo está libre a esa hora."
+
+#. module: resource_booking_policy
+#. odoo-python
+#: code:addons/resource_booking_policy/models/resource_booking.py:0
+msgid ""
+"Cannot schedule these bookings because the time kept free before or after them overlaps another booking or a busy event of their resources:\n"
+"\n"
+"- %s"
+msgstr ""
+"No se pueden programar estas reservas porque el tiempo que se deja libre antes o después de ellas se solapa con otra reserva o con un evento ocupado de sus recursos:\n"
+"\n"
+"- %s"
+
+#. module: resource_booking_policy
+#: model:ir.model.fields,field_description:resource_booking_policy.field_calendar_event__display_name
+#: model:ir.model.fields,field_description:resource_booking_policy.field_resource_booking__display_name
+#: model:ir.model.fields,field_description:resource_booking_policy.field_resource_booking_type__display_name
+#: model:ir.model.fields,field_description:resource_booking_policy.field_resource_resource__display_name
+msgid "Display Name"
+msgstr "Nombre mostrado"
+
+#. module: resource_booking_policy
+#: model:ir.model.fields,help:resource_booking_policy.field_resource_booking_type__buffer_after
+msgid "Free time kept on the booked resources after each booking."
+msgstr "Tiempo libre que se reserva en los recursos después de cada reserva."
+
+#. module: resource_booking_policy
+#: model:ir.model.fields,help:resource_booking_policy.field_resource_booking_type__buffer_before
+msgid "Free time kept on the booked resources before each booking."
+msgstr "Tiempo libre que se reserva en los recursos antes de cada reserva."
+
+#. module: resource_booking_policy
+#: model:ir.model.fields,help:resource_booking_policy.field_resource_booking_type__booking_notice
+msgid ""
+"Hours between now and the earliest time that can be booked. The modification"
+" deadline still decides until when a booking can be changed or cancelled."
+msgstr ""
+"Horas entre este momento y la primera hora que se puede reservar. La fecha "
+"límite para modificaciones sigue decidiendo hasta cuándo se puede cambiar o "
+"cancelar una reserva."
+
+#. module: resource_booking_policy
+#: model:ir.model.fields,help:resource_booking_policy.field_resource_booking_type__booking_horizon_days
+msgid ""
+"How many days ahead a booking may start, counted from today in the "
+"availability calendar's time zone. 0 means no limit."
+msgstr ""
+"Con cuántos días de antelación puede empezar una reserva, contados desde hoy"
+" en la zona horaria del calendario de disponibilidad. 0 significa sin "
+"límite."
+
+#. module: resource_booking_policy
+#: model:ir.model.fields,help:resource_booking_policy.field_resource_booking_type__seats_per_slot
+msgid ""
+"How many seats one time slot offers. With more than one, several bookings "
+"can share the same time on the same resources."
+msgstr ""
+"Cuántos cupos ofrece un turno. Con más de uno, varias reservas pueden "
+"compartir la misma hora en los mismos recursos."
+
+#. module: resource_booking_policy
+#: model:ir.model.fields,field_description:resource_booking_policy.field_calendar_event__id
+#: model:ir.model.fields,field_description:resource_booking_policy.field_resource_booking__id
+#: model:ir.model.fields,field_description:resource_booking_policy.field_resource_booking_type__id
+#: model:ir.model.fields,field_description:resource_booking_policy.field_resource_resource__id
+msgid "ID"
+msgstr "ID"
+
+#. module: resource_booking_policy
+#: model:ir.model.fields,field_description:resource_booking_policy.field_resource_booking_type__booking_notice
+msgid "Minimum notice"
+msgstr "Antelación mínima"
+
+#. module: resource_booking_policy
+#: model_terms:ir.ui.view,arch_db:resource_booking_policy.resource_booking_type_view_form
+msgid "Policy"
+msgstr "Política"
+
+#. module: resource_booking_policy
+#: model:ir.model,name:resource_booking_policy.model_resource_booking
+msgid "Resource Booking"
+msgstr "Reserva de recursos"
+
+#. module: resource_booking_policy
+#: model:ir.model,name:resource_booking_policy.model_resource_booking_type
+msgid "Resource Booking Type"
+msgstr "Tipo de reserva de recursos"
+
+#. module: resource_booking_policy
+#: model:ir.model,name:resource_booking_policy.model_resource_resource
+msgid "Resources"
+msgstr "Recursos"
+
+#. module: resource_booking_policy
+#: model:ir.model.fields,field_description:resource_booking_policy.field_resource_booking__seat_count
+msgid "Seats"
+msgstr "Cupos"
+
+#. module: resource_booking_policy
+#: model:ir.model.fields,field_description:resource_booking_policy.field_resource_booking_type__seats_per_slot
+msgid "Seats Per Slot"
+msgstr "Cupos por turno"
+
+#. module: resource_booking_policy
+#: model:ir.model.fields,field_description:resource_booking_policy.field_resource_booking_type__max_seats_per_booking
+msgid "Seats per booking"
+msgstr "Cupos por reserva"
+
+#. module: resource_booking_policy
+#: model:ir.model.fields,help:resource_booking_policy.field_resource_booking__seat_count
+msgid "Seats this booking takes in its time slot."
+msgstr "Cupos que ocupa esta reserva en su turno."
+
+#. module: resource_booking_policy
+#: model:ir.model.constraint,message:resource_booking_policy.constraint_resource_booking_type_booking_horizon_days_not_negative
+msgid "The booking horizon cannot be negative."
+msgstr "El horizonte de reserva no puede ser negativo."
+
+#. module: resource_booking_policy
+#: model:ir.model.constraint,message:resource_booking_policy.constraint_resource_booking_type_buffer_after_not_negative
+msgid "The buffer after a booking cannot be negative."
+msgstr "El margen posterior a una reserva no puede ser negativo."
+
+#. module: resource_booking_policy
+#: model:ir.model.constraint,message:resource_booking_policy.constraint_resource_booking_type_buffer_before_not_negative
+msgid "The buffer before a booking cannot be negative."
+msgstr "El margen previo a una reserva no puede ser negativo."
+
+#. module: resource_booking_policy
+#: model:ir.model.constraint,message:resource_booking_policy.constraint_resource_booking_type_booking_notice_not_negative
+msgid "The minimum notice cannot be negative."
+msgstr "La antelación mínima no puede ser negativa."
+
+#. module: resource_booking_policy
+#: model:ir.model.fields,help:resource_booking_policy.field_resource_booking_type__max_seats_per_booking
+msgid ""
+"The most seats one booking may take, unless a booking manager makes it."
+msgstr ""
+"Máximo de cupos que puede ocupar una reserva, salvo que la haga un "
+"responsable de reservas."
+
+#. module: resource_booking_policy
+#. odoo-python
+#: code:addons/resource_booking_policy/models/resource_booking.py:0
+msgid ""
+"These bookings start too soon or too far ahead for their type:\n"
+"\n"
+"- %s"
+msgstr ""
+"Estas reservas empiezan demasiado pronto o demasiado lejos en el futuro para su tipo:\n"
+"\n"
+"- %s"

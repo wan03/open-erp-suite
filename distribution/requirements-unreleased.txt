@@ -7,3 +7,7 @@
 # automation_oca, 19.0 port: https://github.com/OCA/automation/pull/58
 # remove when released, and move automation_oca to source = "oca" in modules.toml.
 odoo-addon-automation_oca @ git+https://github.com/OCA/automation@050bdd1dbf24dd07ba8b0382182dd88e3ad8e210#subdirectory=automation_oca
+
+# account_cutoff_base, 19.0 port: https://github.com/OCA/account-closing/pull/381
+# needed by account_cutoff_start_end_dates; remove when released.
+odoo-addon-account_cutoff_base @ git+https://github.com/OCA/account-closing@f2e6a7dbc2064c23216c71218d4da9a4ff7acb23#subdirectory=account_cutoff_base

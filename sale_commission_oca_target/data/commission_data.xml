@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 open-erp-suite contributors
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo noupdate="1">
+    <!-- R31: label of the settlement lines of target plans; its rate is not used. -->
+    <record id="commission_target_plan_payout" model="commission">
+        <field name="name">Target plan payout</field>
+        <field name="commission_type">fixed</field>
+        <field name="fix_qty" eval="0.0" />
+    </record>
+</odoo>
