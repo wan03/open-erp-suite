@@ -8,6 +8,8 @@ from datetime import datetime
 from lxml import etree
 
 from odoo.tests import TransactionCase, tagged
+from odoo.tools.misc import file_path
+from odoo.tools.translate import PoFileReader
 
 from odoo.addons.mail.tests.common import mail_new_test_user
 
@@ -215,3 +217,11 @@ class TestSpanish(TransactionCase):
             "Quiero recibir noticias y ofertas por correo. Puedo darme de baja "
             "cuando quiera.",
         )
+
+    def test_r2_es_po_complete(self):
+        """R2: every term of the module's POT has a Spanish translation in
+        es.po, none fuzzy (issue #147)."""
+        # PoFileReader merges the module's POT into the PO file.
+        po = PoFileReader(file_path("website_crm_lead_capture/i18n/es.po")).pofile
+        self.assertFalse([entry.msgid for entry in po.untranslated_entries()])
+        self.assertFalse([entry.msgid for entry in po.fuzzy_entries()])

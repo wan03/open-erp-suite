@@ -1,0 +1,191 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 open-erp-suite contributors
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <record id="commission_target_result_view_list" model="ir.ui.view">
+        <field name="name">commission.target.result.list</field>
+        <field name="model">commission.target.result</field>
+        <field name="arch" type="xml">
+            <list
+                create="0"
+                edit="0"
+                delete="0"
+                decoration-success="state == 'to_settle'"
+                decoration-muted="state in ('nothing_due', 'settled')"
+            >
+                <field name="plan_id" />
+                <field name="participant_id" />
+                <field name="payee_id" optional="show" />
+                <field name="period_name" />
+                <field name="date_start" optional="hide" />
+                <field name="date_end" optional="hide" />
+                <field name="target" />
+                <field name="achieved" />
+                <field name="completion" />
+                <field name="payout_rate" optional="show" />
+                <field name="payout_amount" sum="Total payout" />
+                <field name="currency_id" column_invisible="1" />
+                <field name="company_id" groups="base.group_multi_company" />
+                <field name="state" widget="badge" />
+            </list>
+        </field>
+    </record>
+
+    <record id="commission_target_result_view_form" model="ir.ui.view">
+        <field name="name">commission.target.result.form</field>
+        <field name="model">commission.target.result</field>
+        <field name="arch" type="xml">
+            <form create="0" edit="0" delete="0">
+                <header>
+                    <field
+                        name="state"
+                        widget="statusbar"
+                        statusbar_visible="in_progress,to_settle,settled"
+                    />
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button
+                            name="action_show_invoice_lines"
+                            type="object"
+                            class="oe_stat_button"
+                            icon="fa-file-text-o"
+                            string="Invoice lines"
+                        />
+                        <button
+                            name="action_show_order_lines"
+                            type="object"
+                            class="oe_stat_button"
+                            icon="fa-shopping-cart"
+                            string="Order lines"
+                        />
+                    </div>
+                    <group>
+                        <group>
+                            <field name="plan_id" />
+                            <field name="participant_id" />
+                            <field name="payee_id" />
+                            <field name="period_name" />
+                            <field name="date_start" />
+                            <field name="date_end" />
+                        </group>
+                        <group>
+                            <field name="target" />
+                            <field name="achieved" />
+                            <field name="completion" />
+                            <field name="payout_rate" />
+                            <field name="payout_amount" />
+                            <field name="currency_id" invisible="1" />
+                            <field
+                                name="company_id"
+                                groups="base.group_multi_company"
+                            />
+                        </group>
+                    </group>
+                    <field name="settlement_line_ids" readonly="1">
+                        <list>
+                            <field name="settlement_id" />
+                            <field name="date" />
+                            <field name="settled_amount" />
+                        </list>
+                    </field>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="commission_target_result_view_pivot" model="ir.ui.view">
+        <field name="name">commission.target.result.pivot</field>
+        <field name="model">commission.target.result</field>
+        <field name="arch" type="xml">
+            <pivot string="Target plan results" sample="1">
+                <field name="period_name" type="row" />
+                <field name="payee_id" type="col" />
+                <field name="achieved" type="measure" />
+                <field name="payout_amount" type="measure" />
+            </pivot>
+        </field>
+    </record>
+
+    <record id="commission_target_result_view_graph" model="ir.ui.view">
+        <field name="name">commission.target.result.graph</field>
+        <field name="model">commission.target.result</field>
+        <field name="arch" type="xml">
+            <graph string="Target plan results" type="bar" sample="1">
+                <field name="period_name" />
+                <field name="payout_amount" type="measure" />
+            </graph>
+        </field>
+    </record>
+
+    <record id="commission_target_result_view_search" model="ir.ui.view">
+        <field name="name">commission.target.result.search</field>
+        <field name="model">commission.target.result</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="plan_id" />
+                <field name="participant_id" />
+                <field name="payee_id" />
+                <field name="period_name" />
+                <filter
+                    name="in_progress"
+                    string="In progress"
+                    domain="[('state', '=', 'in_progress')]"
+                />
+                <filter
+                    name="to_settle"
+                    string="To settle"
+                    domain="[('state', '=', 'to_settle')]"
+                />
+                <filter
+                    name="nothing_due"
+                    string="Nothing due"
+                    domain="[('state', '=', 'nothing_due')]"
+                />
+                <filter
+                    name="settled"
+                    string="Settled"
+                    domain="[('state', '=', 'settled')]"
+                />
+                <group>
+                    <filter
+                        name="group_plan"
+                        string="Plan"
+                        context="{'group_by': 'plan_id'}"
+                    />
+                    <filter
+                        name="group_participant"
+                        string="Participant"
+                        context="{'group_by': 'participant_id'}"
+                    />
+                    <filter
+                        name="group_payee"
+                        string="Payee"
+                        context="{'group_by': 'payee_id'}"
+                    />
+                    <filter
+                        name="group_period"
+                        string="Period"
+                        context="{'group_by': 'period_name'}"
+                    />
+                    <filter
+                        name="group_state"
+                        string="State"
+                        context="{'group_by': 'state'}"
+                    />
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_commission_target_result" model="ir.actions.act_window">
+        <field name="name">Target plan results</field>
+        <field name="res_model">commission.target.result</field>
+        <field name="view_mode">list,pivot,graph,form</field>
+        <field name="search_view_id" ref="commission_target_result_view_search" />
+        <field name="help" type="html">
+            <p class="o_view_nocontent_empty_folder">No results yet</p>
+            <p>Results appear when a target plan is confirmed.</p>
+        </field>
+    </record>
+</odoo>
