@@ -6,11 +6,6 @@ from odoo import api, fields, models
 from odoo.exceptions import AccessError, UserError
 from odoo.tools import html2plaintext, plaintext2html
 
-WINDOW_CLOSED_TEXT = (
-    "Only an approved template can be sent: the customer has not written in the "
-    "last 24 hours."
-)
-
 
 class WhatsappComposer(models.TransientModel):
     _inherit = "whatsapp.composer"
@@ -225,7 +220,10 @@ class WhatsappComposer(models.TransientModel):
                     date=wizard._whatsapp_format_datetime(wizard.window_end, tz),
                 )
             else:
-                wizard.window_summary = self.env._(WINDOW_CLOSED_TEXT)
+                wizard.window_summary = self.env._(
+                    "Only an approved template can be sent: the customer has not "
+                    "written in the last 24 hours."
+                )
 
     def _whatsapp_format_datetime(self, value, tz):
         """Date in the user's language format and time zone, 24-hour time."""

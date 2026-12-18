@@ -9,8 +9,9 @@
     "category": "Accounting & Finance",
     "license": "AGPL-3",
     "summary": "Cutoffs based on start/end dates",
-    "author": "Akretion,Odoo Community Association (OCA)",
+    "author": "Akretion,Odoo Community Association (OCA),open-erp-suite contributors",
     "maintainers": ["alexis-via"],
+    "development_status": "Beta",
     "website": "https://github.com/wan03/open-erp-suite",
     "depends": ["account_cutoff_base", "account_invoice_start_end_dates"],
     "data": [
@@ -22,5 +23,5 @@
         "images/prepaid_revenue_journal_entry.jpg",
         "images/prepaid_revenue_done.jpg",
     ],
-    "installable": False,
+    "installable": True,
 }
