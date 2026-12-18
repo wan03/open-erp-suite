@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-26 05:18+0000\n"
-"PO-Revision-Date: 2026-11-26 05:18+0000\n"
+"POT-Creation-Date: 2026-11-30 11:56+0000\n"
+"PO-Revision-Date: 2026-11-30 11:56+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "Language: es\n"
@@ -884,6 +884,18 @@ msgid "DGII reports cannot be created for %(company)s: %(missing)s."
 msgstr "No se pueden crear reportes DGII para %(company)s: %(missing)s."
 
 #. module: l10n_do_dgii_formats
+#. odoo-python
+#: code:addons/l10n_do_dgii_formats/models/report_builder.py:0
+msgid ""
+"DGII requires ISR on services paid to an individual: this row has services "
+"(field 8) and a payment date (field 7) but no ISR withholding type (field "
+"17)"
+msgstr ""
+"la DGII exige ISR sobre servicios pagados a una persona física: esta fila "
+"tiene servicios (campo 8) y fecha de pago (campo 7) pero ningún tipo de "
+"retención de ISR (campo 17)"
+
+#. module: l10n_do_dgii_formats
 #: model:ir.model.fields,help:l10n_do_dgii_formats.field_account_tax__l10n_do_dgii_isr_type
 msgid "DGII's code for this ISR withholding in the 606 format."
 msgstr "Código de la DGII para esta retención de ISR en el formato 606."
@@ -1313,10 +1325,56 @@ msgid "ISR Retenido (609)"
 msgstr "ISR Retenido (609)"
 
 #. module: l10n_do_dgii_formats
+#. odoo-python
+#: code:addons/l10n_do_dgii_formats/models/report_builder.py:0
+msgid ""
+"ISR of type %(code)s may only be withheld on goods, and field %(number)s "
+"%(field)s is zero"
+msgstr ""
+"el ISR del tipo %(code)s solo puede retenerse sobre bienes, y el campo "
+"%(number)s %(field)s es cero"
+
+#. module: l10n_do_dgii_formats
+#. odoo-python
+#: code:addons/l10n_do_dgii_formats/models/report_builder.py:0
+msgid ""
+"ISR of type %(code)s may only be withheld on services, and field %(number)s "
+"%(field)s is zero"
+msgstr ""
+"el ISR del tipo %(code)s solo puede retenerse sobre servicios, y el campo "
+"%(number)s %(field)s es cero"
+
+#. module: l10n_do_dgii_formats
 #: model:ir.model.fields,help:l10n_do_dgii_formats.field_l10n_do_dgii_report_line__f606_19
 #: model:ir.model.fields,help:l10n_do_dgii_formats.field_l10n_do_dgii_report_line__f607_13
 msgid "ISR perceived (always empty)"
 msgstr "ISR percibido (siempre vacío)"
+
+#. module: l10n_do_dgii_formats
+#. odoo-python
+#: code:addons/l10n_do_dgii_formats/models/report_builder.py:0
+msgid "ISR type %(code)s requires expense type %(expense)s"
+msgstr ""
+"el tipo de retención de ISR %(code)s exige el tipo de gasto %(expense)s"
+
+#. module: l10n_do_dgii_formats
+#. odoo-python
+#: code:addons/l10n_do_dgii_formats/models/report_builder.py:0
+msgid ""
+"ISR type %s requires a supplier identified by cédula (identification type 2)"
+msgstr ""
+"el tipo de retención de ISR %s exige un proveedor identificado con cédula "
+"(tipo de identificación 2)"
+
+#. module: l10n_do_dgii_formats
+#. odoo-python
+#: code:addons/l10n_do_dgii_formats/models/report_builder.py:0
+msgid ""
+"ISR type %s requires an NCF of type 11 in series B (B11) or of type 41 in "
+"series E (E41)"
+msgstr ""
+"el tipo de retención de ISR %s exige un NCF del tipo 11 de la serie B (B11) "
+"o del tipo 41 de la serie E (E41)"
 
 #. module: l10n_do_dgii_formats
 #: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_l10n_do_dgii_report_line__amount_isr_withheld
@@ -1326,6 +1384,17 @@ msgstr "ISR percibido (siempre vacío)"
 #: model:ir.model.fields.selection,name:l10n_do_dgii_formats.selection__l10n_do_dgii_report_ledger__category__isr_withholding
 msgid "ISR withheld"
 msgstr "ISR retenido"
+
+#. module: l10n_do_dgii_formats
+#. odoo-python
+#: code:addons/l10n_do_dgii_formats/models/report_builder.py:0
+msgid ""
+"ISR withheld %(isr)s is above the limit %(limit)s for ISR type %(code)s in "
+"period %(period)s: %(rate)s of field %(number)s %(field)s (%(base)s)"
+msgstr ""
+"el ISR retenido %(isr)s supera el límite %(limit)s del tipo de retención "
+"%(code)s en el período %(period)s: %(rate)s del campo %(number)s %(field)s "
+"(%(base)s)"
 
 #. module: l10n_do_dgii_formats
 #: model:ir.model.fields,help:l10n_do_dgii_formats.field_l10n_do_dgii_report_line__f607_12
@@ -1348,95 +1417,6 @@ msgstr "Tipo de retención de ISR"
 #: code:addons/l10n_do_dgii_formats/models/report_builder.py:0
 msgid "ISR withholding type missing or ambiguous (taxes: %s)"
 msgstr "tipo de retención de ISR faltante o ambiguo (impuestos: %s)"
-
-#. module: l10n_do_dgii_formats
-#. odoo-python
-#: code:addons/l10n_do_dgii_formats/models/report_builder.py:0
-msgid ""
-"ISR of type %(code)s may only be withheld on goods, and field %(number)s "
-"%(field)s is zero"
-msgstr ""
-"el ISR del tipo %(code)s solo puede retenerse sobre bienes, y el campo "
-"%(number)s %(field)s es cero"
-
-#. module: l10n_do_dgii_formats
-#. odoo-python
-#: code:addons/l10n_do_dgii_formats/models/report_builder.py:0
-msgid ""
-"ISR of type %(code)s may only be withheld on services, and field %(number)s "
-"%(field)s is zero"
-msgstr ""
-"el ISR del tipo %(code)s solo puede retenerse sobre servicios, y el campo "
-"%(number)s %(field)s es cero"
-
-#. module: l10n_do_dgii_formats
-#. odoo-python
-#: code:addons/l10n_do_dgii_formats/models/report_builder.py:0
-msgid ""
-"ISR withheld %(isr)s is above the limit %(limit)s for ISR type %(code)s in "
-"period %(period)s: %(rate)s of field %(number)s %(field)s (%(base)s)"
-msgstr ""
-"el ISR retenido %(isr)s supera el límite %(limit)s del tipo de retención "
-"%(code)s en el período %(period)s: %(rate)s del campo %(number)s %(field)s "
-"(%(base)s)"
-
-#. module: l10n_do_dgii_formats
-#. odoo-python
-#: code:addons/l10n_do_dgii_formats/models/report_builder.py:0
-msgid ""
-"this row carries the company's own cédula, so no ISR is required; DGII may "
-"still ask for ISR on services paid to an individual"
-msgstr ""
-"esta fila lleva la cédula de la propia empresa, por lo que no se exige ISR; "
-"la DGII puede pedir ISR sobre servicios pagados a una persona física"
-
-#. module: l10n_do_dgii_formats
-#. odoo-python
-#: code:addons/l10n_do_dgii_formats/models/report_builder.py:0
-msgid ""
-"DGII requires ISR on services paid to an individual: this row has services "
-"(field 8) and a payment date (field 7) but no ISR withholding type (field "
-"17)"
-msgstr ""
-"la DGII exige ISR sobre servicios pagados a una persona física: esta fila "
-"tiene servicios (campo 8) y fecha de pago (campo 7) pero ningún tipo de "
-"retención de ISR (campo 17)"
-
-#. module: l10n_do_dgii_formats
-#. odoo-python
-#: code:addons/l10n_do_dgii_formats/models/report_builder.py:0
-msgid "ISR type %(code)s requires expense type %(expense)s"
-msgstr ""
-"el tipo de retención de ISR %(code)s exige el tipo de gasto %(expense)s"
-
-#. module: l10n_do_dgii_formats
-#. odoo-python
-#: code:addons/l10n_do_dgii_formats/models/report_builder.py:0
-msgid ""
-"ISR type %s requires an NCF of type 11 in series B (B11) or of type 41 in "
-"series E (E41)"
-msgstr ""
-"el tipo de retención de ISR %s exige un NCF del tipo 11 de la serie B (B11) "
-"o del tipo 41 de la serie E (E41)"
-
-#. module: l10n_do_dgii_formats
-#. odoo-python
-#: code:addons/l10n_do_dgii_formats/models/report_builder.py:0
-msgid ""
-"ISR type %s requires a supplier identified by cédula (identification type 2)"
-msgstr ""
-"el tipo de retención de ISR %s exige un suplidor identificado con cédula "
-"(tipo de identificación 2)"
-
-#. module: l10n_do_dgii_formats
-#. odoo-python
-#: code:addons/l10n_do_dgii_formats/models/report_builder.py:0
-msgid ""
-"ITBIS withheld (field 12) is reported without a payment date (field 7); DGII"
-" rejects such a row"
-msgstr ""
-"se reporta ITBIS retenido (campo 12) sin fecha de pago (campo 7); la DGII "
-"rechaza esa fila"
 
 #. module: l10n_do_dgii_formats
 #: model:ir.model.fields,field_description:l10n_do_dgii_formats.field_l10n_do_dgii_report_ecf__amount_itbis
@@ -1595,6 +1575,16 @@ msgstr "Tratamiento del ITBIS"
 #: model:ir.model.fields.selection,name:l10n_do_dgii_formats.selection__l10n_do_dgii_report_ledger__category__itbis_withholding
 msgid "ITBIS withheld"
 msgstr "ITBIS retenido"
+
+#. module: l10n_do_dgii_formats
+#. odoo-python
+#: code:addons/l10n_do_dgii_formats/models/report_builder.py:0
+msgid ""
+"ITBIS withheld (field 12) is reported without a payment date (field 7); DGII"
+" rejects such a row"
+msgstr ""
+"se reporta ITBIS retenido (campo 12) sin fecha de pago (campo 7); la DGII "
+"rechaza esa fila"
 
 #. module: l10n_do_dgii_formats
 #: model:ir.model.fields,help:l10n_do_dgii_formats.field_l10n_do_dgii_report_line__f607_10
@@ -3103,6 +3093,16 @@ msgid ""
 msgstr ""
 "el proveedor emite e-CF desde %s; no se espera un número de comprobante "
 "fiscal de la serie B"
+
+#. module: l10n_do_dgii_formats
+#. odoo-python
+#: code:addons/l10n_do_dgii_formats/models/report_builder.py:0
+msgid ""
+"this row carries the company's own cédula, so no ISR is required; DGII may "
+"still ask for ISR on services paid to an individual"
+msgstr ""
+"esta fila lleva la cédula de la propia empresa, por lo que no se exige ISR; "
+"la DGII puede pedir ISR sobre servicios pagados a una persona física"
 
 #. module: l10n_do_dgii_formats
 #. odoo-python

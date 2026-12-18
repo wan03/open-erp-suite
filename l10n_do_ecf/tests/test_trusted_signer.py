@@ -12,6 +12,8 @@ import datetime as dt
 import json
 
 from cryptography.hazmat.primitives import serialization
+from cryptography.x509 import ObjectIdentifier
+from cryptography.x509.oid import ExtendedKeyUsageOID
 from freezegun import freeze_time
 
 from odoo import Command
@@ -24,6 +26,9 @@ from .signer_common import BUYER_RNC, SignerCommon
 
 # Roots uploaded without a frozen clock must not expire while the tests are used.
 FAR = dt.datetime(2049, 12, 31)
+# R70a.5: extended key purposes, written out as the spec gives them.
+DOCUMENT_SIGNING = ObjectIdentifier("1.3.6.1.4.1.311.10.3.12")
+ANY_EXTENDED_KEY_USAGE = ObjectIdentifier("2.5.29.37.0")
 
 
 @tagged("post_install_l10n", "post_install", "-at_install")
@@ -261,6 +266,66 @@ class TestTrustedSigner(SignerCommon):
         self.pin(l3[1])
         self.assertOutcome("review", l3)
 
+    def test_r70a5_extended_key_usage(self):
+        """R70a.5, acceptance 30.7 (L12-L15; issue #30 item 5): a leaf's
+        extendedKeyUsage, when present, must include emailProtection, document
+        signing (1.3.6.1.4.1.311.10.3.12) or anyExtendedKeyUsage; a leaf whose
+        EKU lists only other purposes is not trusted."""
+        self.trust_ca(self.ra[1])
+        for name, purposes, expected in (
+            ("L12", [ExtendedKeyUsageOID.SERVER_AUTH], "review"),
+            ("L13", [ExtendedKeyUsageOID.EMAIL_PROTECTION], "approved"),
+            ("L14", [DOCUMENT_SIGNING], "approved"),
+            ("L15", [ANY_EXTENDED_KEY_USAGE], "approved"),
+            # Only other purposes, more than one of them: still not trusted.
+            (
+                "L12b",
+                [
+                    ExtendedKeyUsageOID.SERVER_AUTH,
+                    ExtendedKeyUsageOID.CLIENT_AUTH,
+                    ExtendedKeyUsageOID.CODE_SIGNING,
+                ],
+                "review",
+            ),
+            # An accepted purpose among others is enough.
+            (
+                "L13b",
+                [
+                    ExtendedKeyUsageOID.SERVER_AUTH,
+                    ExtendedKeyUsageOID.EMAIL_PROTECTION,
+                ],
+                "approved",
+            ),
+        ):
+            with self.subTest(leaf=name):
+                leaf = self.leaf(name, extended_key_usage=purposes)
+                self.assertOutcome(expected, leaf)
+        # No extendedKeyUsage extension at all (L1) passes.
+        self.assertOutcome("approved", self.l1)
+
+    def test_r70a5_extended_key_usage_pinned(self):
+        """R70a.5, acceptance 30.7: the extendedKeyUsage rule applies to pinned
+        leaves too. No roots: only the pin can trust these self-signed leaves."""
+        server_only = make_x509(
+            "Firmante Fijado L12",
+            serial_number=BUYER_RNC,
+            extended_key_usage=[ExtendedKeyUsageOID.SERVER_AUTH],
+        )
+        self.pin(server_only[1])
+        self.assertOutcome("review", server_only)
+        # Control: the same kind of pinned leaf with an accepted purpose.
+        for name, purposes in (
+            ("Firmante Fijado L13", [ExtendedKeyUsageOID.EMAIL_PROTECTION]),
+            ("Firmante Fijado L14", [DOCUMENT_SIGNING]),
+            ("Firmante Fijado L15", [ANY_EXTENDED_KEY_USAGE]),
+        ):
+            with self.subTest(leaf=name):
+                leaf = make_x509(
+                    name, serial_number=BUYER_RNC, extended_key_usage=purposes
+                )
+                self.pin(leaf[1])
+                self.assertOutcome("approved", leaf)
+
     # ------------------------------------------------------------------
     # 30.8: intermediates (R70a.3)
     # ------------------------------------------------------------------
@@ -406,6 +471,29 @@ class TestTrustedSigner(SignerCommon):
             ("VAT-131000002", "approved"),
             ("131000002", "approved"),
             ("VATDO-131000009", "review"),
+        ):
+            with self.subTest(organizationIdentifier=value):
+                l9 = self.leaf(
+                    "Comprador Ficticio L9",
+                    serial_number=None,
+                    organization_identifier=value,
+                )
+                self.assertOutcome(expected, l9)
+
+    def test_r70a9_organization_identifier_hyphens(self):
+        """R70a.9 (spec revised 2026-11-30): single hyphens between the digits
+        of the RNC are ignored; anything else around them still does not name
+        the buyer."""
+        self.trust_ca(self.ra[1])
+        for value, expected in (
+            ("VATDO-1-31-00000-2", "approved"),
+            ("VAT-131-00000-2", "approved"),
+            ("131-00000-2", "approved"),
+            ("VATDO-1-31-00000-9", "review"),
+            # Not single hyphens between digits.
+            ("VATDO-131--000002", "review"),
+            ("VATDO-131000002-", "review"),
+            ("VATDO--131000002", "review"),
         ):
             with self.subTest(organizationIdentifier=value):
                 l9 = self.leaf(

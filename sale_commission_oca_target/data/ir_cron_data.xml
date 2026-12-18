@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 open-erp-suite contributors
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo noupdate="1">
+    <!-- R25 (c) -->
+    <record id="ir_cron_update_results" model="ir.cron">
+        <field name="name">Commission target plans: update results</field>
+        <field name="model_id" ref="model_commission_target_plan" />
+        <field name="state">code</field>
+        <field name="code">model._cron_update_results()</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
+        <field name="active" eval="True" />
+    </record>
+</odoo>
