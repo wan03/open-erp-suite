@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 open-erp-suite contributors
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo noupdate="1">
+    <!-- R38: users see plans and results of their allowed companies only. -->
+    <record id="rule_target_plan_company" model="ir.rule">
+        <field name="name">Commission target plan: multi-company</field>
+        <field name="model_id" ref="model_commission_target_plan" />
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_target_plan_period_company" model="ir.rule">
+        <field name="name">Commission target plan period: multi-company</field>
+        <field name="model_id" ref="model_commission_target_plan_period" />
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_target_plan_measure_company" model="ir.rule">
+        <field name="name">Commission target plan measure: multi-company</field>
+        <field name="model_id" ref="model_commission_target_plan_measure" />
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_target_plan_level_company" model="ir.rule">
+        <field name="name">Commission target plan level: multi-company</field>
+        <field name="model_id" ref="model_commission_target_plan_level" />
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_target_plan_participant_company" model="ir.rule">
+        <field name="name">Commission target plan participant: multi-company</field>
+        <field name="model_id" ref="model_commission_target_plan_participant" />
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_target_result_company" model="ir.rule">
+        <field name="name">Commission target result: multi-company</field>
+        <field name="model_id" ref="model_commission_target_result" />
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+</odoo>

@@ -21,6 +21,8 @@ from ..const import (
     ENVIRONMENTS,
     FINAL_STATES,
     INBOUND_PATH_RECEPTION,
+    MODIFICATION_CODES,
+    PURCHASE_TYPES,
     STATUS_BACKOFF_MINUTES,
     STATUS_STOP_HOURS,
 )
@@ -102,6 +104,16 @@ class L10nDoEcfDocument(models.Model):
     security_code = fields.Char(readonly=True)
     total_text = fields.Char(string="MontoTotal", readonly=True)
     buyer_rnc = fields.Char(readonly=True)
+    # R129, R75: per note, the modified NCF, the code and the base type (R115).
+    modified_ncf = fields.Char(string="Modified NCF", readonly=True)
+    modification_code = fields.Selection(
+        MODIFICATION_CODES, string="Modification code", readonly=True
+    )
+    base_type = fields.Char(
+        readonly=True,
+        help="For a credit or debit note: the type of the document it modifies, "
+        "or that document's own base type when it is a debit note.",
+    )
     issue_date = fields.Date(readonly=True)
     track_id = fields.Char(string="TrackId", readonly=True, index=True)
     sent_at = fields.Datetime(readonly=True)
@@ -577,8 +589,10 @@ class L10nDoEcfDocument(models.Model):
     def _after_final_state(self):
         self.ensure_one()
         if self.state in ACCEPTED_STATES:
+            # R67, R118.6: notes on 41, 43 and 47 are never delivered.
             if (
                 self.ecf_type in DELIVERED_TYPES
+                and self.base_type not in PURCHASE_TYPES
                 and not self.is_rfce
                 and not self.is_replacement
             ):
