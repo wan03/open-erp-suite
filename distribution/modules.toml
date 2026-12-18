@@ -738,6 +738,20 @@ source = "suite"
 licence = "AGPL-3"
 covers = "Booking rules: buffers, notice, horizon, seats and a slot lock"
 
+[module.voip_oca_call_log]
+source = "suite"
+licence = "AGPL-3"
+
+[module.voip_oca_crm]
+source = "suite"
+licence = "AGPL-3"
+
+[module.voip_oca]
+source = "oca"
+repo = "OCA/connector-telephony"
+licence = "AGPL-3"
+dependency_only = true
+
 [module.resource_booking_question]
 source = "suite"
 licence = "AGPL-3"
