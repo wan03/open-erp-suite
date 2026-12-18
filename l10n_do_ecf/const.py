@@ -12,6 +12,15 @@ SALE_INVOICE_TYPES = ("31", "32", "44", "45", "46")
 DEBIT_NOTE_TYPES = ("33",)
 CREDIT_NOTE_TYPES = ("34",)
 PURCHASE_TYPES = ("41", "43", "47")
+NOTE_TYPES = ("33", "34")
+
+# R120: the modification codes each note type accepts.
+NOTE_CODES = {"33": ("3",), "34": ("1", "2", "3")}
+# R125, R126: e-CF document states that hold no valid document for DGII.
+VOID_STATES = ("rejected", "annulled")
+# R123: a credit note more than this many days after the modified document
+# credits only the price.
+CREDIT_NOTE_ITBIS_DAYS = 30
 
 # R14, R20: no expiry date in the XML or the printed representation.
 NO_EXPIRY_TYPES = ("32", "34")
@@ -62,7 +71,14 @@ MODIFICATION_CODES = [
     ("2", "Corrige Texto del Comprobante Fiscal modificado"),
     ("3", "Corrige montos del NCF modificado"),
     ("4", "Reemplazo NCF emitido en contingencia"),
+    # R80: our wording, after DGII's code list (code 5, R126).
+    ("5", "Referencia a factura de consumo electrónica"),
 ]
+# R127: default reason of the credit note that voids a consumer invoice replaced
+# by a tax-credit invoice (our wording).
+TAX_CREDIT_REASON = "Sustituida por factura de crédito fiscal"
+# R80: printed on a type 34 with IndicadorNotaCredito 1 (our wording).
+LATE_CREDIT_NOTE_TEXT = "Nota de crédito emitida después de 30 días: no reduce el ITBIS"
 
 # Appendix A.4, TipoIngresosValidationType.
 INCOME_TYPES = [
