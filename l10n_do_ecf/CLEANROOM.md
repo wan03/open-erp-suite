@@ -54,7 +54,9 @@
   c2ddfb56-1445-4d6b-9a4c-1d9bd16e19af, 2026-11-30 (issue #68: R70a.5 extendedKeyUsage);
   198692eb-ce0e-456d-8a7b-43df33256c79, 2026-11-30 (issue #124: who gets the e-CF
   activities when the company has no accounting manager; the fallback order is the
-  issue's, not the spec's)
+  issue's, not the spec's); b383a006-f7f7-4cd3-b2ea-39bfe958c342, 2026-11-30 (issue
+  #145: Spanish translations in `i18n/es.po`, written from the module's own strings and
+  the DGII terms its spec cites; no Odoo translation or documentation was copied)
 - Reused code: none. The signing approach (lxml C14N plus the `certificate` module's
   `_sign`) follows the pattern of Odoo Community's `l10n_es_edi_facturae/xml_utils.py`,
   and the chart-template presets and post-init hook follow `l10n_es_edi_verifactu` (both
