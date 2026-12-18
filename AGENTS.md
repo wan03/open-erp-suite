@@ -99,3 +99,8 @@ The default branch is `19.0`.
 24. Do not commit scratch files, agent tool files (`.claude/`), secrets, certificates or
     personal data. Test data is generated or fictional. Never use a real company's RNC,
     invoices or certificate.
+25. Everything here is public: code, history, issues and PR text. Commit messages, PR
+    and issue text carry no links to agent sessions, no local paths outside the repo,
+    and no names of real customers or companies. Commits use a public identity (your
+    GitHub noreply address or `fleet-agent`). CI checks new commits
+    (`scripts/check-commit-metadata`).
