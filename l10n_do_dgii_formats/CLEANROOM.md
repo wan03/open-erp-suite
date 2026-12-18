@@ -12,7 +12,10 @@
   DGII's pre-validator, taken from the maintainer's runs of DGII's tool as reported in
   the issue, not from the spec's sources); 27d8883e-8f87-4a79-9c93-52fb793edacc,
   2026-11-30 (issue #29: section O, R96-R101, and R39's ITBIS-withheld date check as
-  measured by the maintainer and stated in the issue)
+  measured by the maintainer and stated in the issue);
+  40950fd0-55d9-4f2b-9ac4-f3aafbfe5eaf, 2026-11-30 (issue #146: regenerated .pot,
+  Spanish review and es_DO test; translations written from the module's own English
+  terms)
 - Reused code: none. The chart-template presets and the post-init hook follow the
   pattern of this repository's `l10n_do_ecf` (LGPL-3); the payment and reconciliation
   data are read through Odoo Community's `account` models (LGPL-3). No code was copied.
