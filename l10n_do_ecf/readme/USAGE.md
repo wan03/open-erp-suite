@@ -11,6 +11,21 @@
 - A rejected document whose number DGII did not consume can be reset to draft,
   corrected and posted again with the same e-NCF. Accepted documents are corrected
   with credit or debit notes.
+- Bills the company documents itself (types 41, 43 and 47) are corrected the same
+  way: *Reverse* or *Debit Note* on such a bill gives a type 34 or 33 that follows the
+  bill's own rules (buyer data, exempt lines on 43 and 47, withholdings on 41 and 47)
+  and is never sent to the supplier. Notes created from a bill received from a
+  supplier have no e-CF type and are posted as usual.
+- A credit note may not credit more than what is left of the document it modifies
+  (its total in the e-CF, less the credit notes already issued on it). Code 1 voids
+  that whole remainder. A credit note dated more than 30 days after the document
+  returns only the price: a reversal made that late drops the ITBIS taxes from its
+  lines, and posting refuses lines that still carry them.
+- To give a final consumer an invoice with fiscal value for a sale already invoiced
+  as type 32 and accepted by DGII, reverse the consumer invoice with *Issue a
+  tax-credit invoice for this sale*, choose the buyer and use *Reverse and Create
+  Invoice*: the consumer invoice is voided by a credit note and the draft type 31
+  references it with modification code 5.
 - Unused numbers, and the e-NCF of a signed document that was never sent, are voided
   from *Dominican e-CF > e-NCF voiding (ANECF)* or the invoice's *Void e-NCF* button.
 - To replace a series-B NCF issued during a declared contingency, enter the B number
