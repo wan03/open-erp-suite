@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 open-erp-suite contributors
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <!-- R53: the run buttons lock the participant step before running it. -->
+    <record id="automation_record_step_tree_view" model="ir.ui.view">
+        <field name="model">automation.record.step</field>
+        <field
+            name="inherit_id"
+            ref="automation_oca.automation_record_step_tree_view"
+        />
+        <field name="arch" type="xml">
+            <xpath expr="//button[@name='run']" position="attributes">
+                <attribute name="name">action_run</attribute>
+            </xpath>
+        </field>
+    </record>
+    <record id="automation_record_form_view" model="ir.ui.view">
+        <field name="model">automation.record</field>
+        <field name="inherit_id" ref="automation_oca.automation_record_form_view" />
+        <field name="arch" type="xml">
+            <xpath expr="//button[@name='run']" position="attributes">
+                <attribute name="name">action_run</attribute>
+            </xpath>
+        </field>
+    </record>
+</odoo>
