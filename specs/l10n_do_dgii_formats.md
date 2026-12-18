@@ -552,16 +552,16 @@ requirements do not restate.
 
 The requirements in this section come from the maintainer's runs of DGII's
 pre-validation program ("Herramienta de Pre-Validación de Envío de Datos" v5, run
-headless with `tools/dgii-prevalidator`), one row per file, on 2026-11-28/29. They are
-marked "(from DGII's pre-validator)". DGII describes the same checks, without figures,
-in its list of 606 alerts (help answer CA3901): one alert for ISR above the value
-expected for the withholding type, and one for ISR missing on services paid to a cédula.
-The rates that changed for periods from `202607` are those of Ley 30-26, Art. 17, which
-amended Art. 309 of the Código Tributario; DGII's Aviso 10-26 gives 1 July 2026 as the
-date the new rates apply (sources §8). The implementation of issue #19 (PR #21) cites
-"issue #19, item 1" for what is now R100 and "issue #19, item 2" for what is now
-R96–R98; those citations should become these R-numbers. R96–R101 also replace the
-warnings that PR #21 gives for ISR types 05 and 09.
+headless under Mono in the maintainer's verification tools), one row per file, on
+2026-11-28/29. They are marked "(from DGII's pre-validator)". DGII describes the same
+checks, without figures, in its list of 606 alerts (help answer CA3901): one alert for
+ISR above the value expected for the withholding type, and one for ISR missing on
+services paid to a cédula. The rates that changed for periods from `202607` are those of
+Ley 30-26, Art. 17, which amended Art. 309 of the Código Tributario; DGII's Aviso 10-26
+gives 1 July 2026 as the date the new rates apply (sources §8). The implementation of
+issue #19 (PR #21) cites "issue #19, item 1" for what is now R100 and "issue #19, item
+2" for what is now R96–R98; those citations should become these R-numbers. R96–R101 also
+replace the warnings that PR #21 gives for ISR types 05 and 09.
 
 - **R96.** _ISR limit by type and period_ (from DGII's pre-validator). On every 606 row
   that writes field 18 (`Monto Retención Renta`), first-report rows and withholding rows
@@ -1015,8 +1015,8 @@ is expected.
 - DGII's Oficina Virtual: manual upload only (R78). No web service exists for these
   formats in the documents read.
 - DGII's pre-validation program ("Herramienta de Pre-validación de Envío de Datos") is a
-  Windows .NET program. `tools/dgii-prevalidator` runs it headless under Mono. It is the
-  best available oracle for the files, and section O comes from it (Q10).
+  Windows .NET program. The maintainer runs it headless under Mono. It is the best
+  available oracle for the files, and section O comes from it (Q10).
 
 ## Out of scope
 
@@ -1079,10 +1079,10 @@ Each states the default this spec takes until the maintainer decides.
   10,000).
 - **Q10. Oracle for the files.** DGII's pre-validation program is the closest thing to a
   conformance test. It is a Windows .NET program, and the maintainer now runs it
-  headless under Mono with `tools/dgii-prevalidator`; section O comes from those runs.
-  Default: tests compare against the exact rows in the acceptance tests, built from
-  DGII's macro logic. Request: the files of AT-1, 2, 11, 13, 16, 17 and 22–29 are run
-  through `tools/dgii-prevalidator`, with the results recorded in the implementation PR.
+  headless under Mono; section O comes from those runs. Default: tests compare against
+  the exact rows in the acceptance tests, built from DGII's macro logic. Request: the
+  files of AT-1, 2, 11, 13, 16, 17 and 22–29 are run through it by the maintainer, with
+  the results recorded in the implementation PR.
 - **Q11. ISR withholding-type presets.** Only `ret_15_income_rent` → `01` and
   `ret_15_income_person` → `02` are preset; the others (`ret_10_income_dividend`,
   `ret_3_income_person`, `ret_2_income_transfer`, `ret_3_income_article_70`) need a
