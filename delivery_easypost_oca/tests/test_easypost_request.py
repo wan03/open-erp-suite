@@ -254,7 +254,7 @@ class TestEasypostRequest(EasypostTestBaseCase):
         self.assertEqual(result, "es_new")
         mock_end_shipper.create.assert_called_once()
 
-    @patch("easypost.batch")
+    @patch("easypost.Batch")
     def test_create_batch(self, mock_batch):
         # Prepare mock response
         mock_response = Mock()
@@ -271,7 +271,7 @@ class TestEasypostRequest(EasypostTestBaseCase):
         self.assertEqual(result.id, "batch_123")
         mock_batch.create.assert_called_once_with(shipments=shipments)
 
-    @patch("easypost.batch")
+    @patch("easypost.Batch")
     @mute_logger(
         "odoo.addons.delivery_easypost_oca.models.easypost_request",
         "odoo.tools.translate",
@@ -284,13 +284,13 @@ class TestEasypostRequest(EasypostTestBaseCase):
         with self.assertRaises(UserError):
             self.easypost_request.create_batch([])
 
-    @patch("easypost.batch")
+    @patch("easypost.Batch")
     def test_buy_batch(self, mock_batch):
         # Prepare mock response
         mock_response = Mock()
         mock_response.id = "batch_123"
         mock_response.state = "purchased"
-        mock_batch.Buy.return_value = mock_response
+        mock_batch.retrieve.return_value.buy.return_value = mock_response
 
         # Execute test
         result = self.easypost_request.buy_batch("batch_123")
@@ -298,16 +298,18 @@ class TestEasypostRequest(EasypostTestBaseCase):
         # Verify results
         self.assertEqual(result.id, "batch_123")
         self.assertEqual(result.state, "purchased")
-        mock_batch.Buy.assert_called_once_with(id="batch_123")
+        mock_batch.retrieve.assert_called_once_with("batch_123")
 
-    @patch("easypost.batch")
+    @patch("easypost.Batch")
     @mute_logger(
         "odoo.addons.delivery_easypost_oca.models.easypost_request",
         "odoo.tools.translate",
     )
     def test_buy_batch_error(self, mock_batch):
         # Simulate API error
-        mock_batch.Buy.side_effect = Exception("Batch purchase failed")
+        mock_batch.retrieve.return_value.buy.side_effect = Exception(
+            "Batch purchase failed"
+        )
 
         # Execute test
         with self.assertRaises(UserError):
@@ -381,7 +383,7 @@ class TestEasypostRequest(EasypostTestBaseCase):
         # Verify results
         self.assertEqual(result.id, "shp_123")
         self.assertEqual(result.tracking_code, "TRACK123")
-        mock_shipment.retrieve.assert_called_once_with(id="shp_123")
+        mock_shipment.retrieve.assert_called_once_with("shp_123")
 
     @patch("easypost.Shipment")
     @mute_logger(
