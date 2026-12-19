@@ -2,6 +2,8 @@
 # License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl).
 
 from odoo.tests import TransactionCase, tagged
+from odoo.tools.misc import file_path
+from odoo.tools.translate import PoFileReader
 
 
 @tagged("post_install", "-at_install")
@@ -33,3 +35,11 @@ class TestTranslations(TransactionCase):
             "website_seo_structured_data.res_config_settings_view_form"
         ).arch
         self.assertIn("Datos del negocio para buscadores", arch)
+
+    def test_r2_es_po_complete(self):
+        """R2: every term of the module's POT has a Spanish translation in
+        es.po, none fuzzy (issue #147)."""
+        # PoFileReader merges the module's POT into the PO file.
+        po = PoFileReader(file_path("website_seo_structured_data/i18n/es.po")).pofile
+        self.assertFalse([entry.msgid for entry in po.untranslated_entries()])
+        self.assertFalse([entry.msgid for entry in po.fuzzy_entries()])

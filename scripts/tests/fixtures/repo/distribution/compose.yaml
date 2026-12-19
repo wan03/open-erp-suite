@@ -1,0 +1,7 @@
+services:
+  db:
+    image: postgres:17.6-bookworm@sha256:eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee
+  odoo:
+    image: ${SUITE_IMAGE:-open-erp-suite:local}
+  proxy:
+    image: caddy:2.10@sha256:eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee
