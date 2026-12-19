@@ -241,7 +241,11 @@ class WebsiteSaleDoCommon(EcfCommon, HttpCase):
 
     def _use_website(self, website):
         """Serve the test server's host name from `website`."""
-        (self.env["website"].search([]) - website).write({"domain": False})
+        others = self.env["website"].search([]) - website
+        others.write({"domain": False})
+        # Flush first: both writes in one UPDATE can hit website_domain_unique
+        # when another website held the URL and is updated after this one.
+        others.flush_recordset(["domain"])
         website.domain = self.base_url()
 
     def _transaction_route(self, order, provider):
