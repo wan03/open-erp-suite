@@ -15,6 +15,7 @@ import importlib.util
 import json
 import os
 import re
+import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
@@ -141,7 +142,7 @@ def main():
     with open(os.path.join(I18N, "es.po"), "w", encoding="utf-8") as f:
         f.write("\n\n".join(out) + "\n")
     for m in missing:
-        print("no translation:", m)
+        sys.stderr.write(f"no translation: {m}\n")
 
 
 if __name__ == "__main__":

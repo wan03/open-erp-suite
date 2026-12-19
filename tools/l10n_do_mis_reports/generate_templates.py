@@ -1514,7 +1514,7 @@ def main():
         path = os.path.join(OUT_DIR, name)
         with open(path, "w", encoding="utf-8") as f:
             f.write("\n".join(lines) + "\n")
-        print("wrote", os.path.relpath(path, ROOT))
+        sys.stdout.write(f"wrote {os.path.relpath(path, ROOT)}\n")
 
     style = [
         '<?xml version="1.0" encoding="utf-8" ?>',
