@@ -22,7 +22,10 @@ class TestCrmTours(HttpCase, VoipCrmCommon):
     def test_at28_click_to_call_and_wrap_up(self):
         """AT-28 (R5, R10, R17, R18, R19)."""
         self.start_tour(
-            f"/odoo/crm/{self.l1.id}",
+            # Open the lead through the pipeline window action: "/odoo/crm" is a
+            # server action, which Community now confirms in a dialog when it is
+            # loaded from a URL.
+            f"/odoo/action-crm.crm_lead_action_pipeline/{self.l1.id}",
             "voip_oca_crm_tour_click_to_call",
             login="sam",
         )
