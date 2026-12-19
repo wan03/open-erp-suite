@@ -66,6 +66,9 @@ class TestInvoiceJourney(EcfCommon, HttpCase):
             [("partner_id.name", "=", "Comprador Tour SRL")], limit=1
         )
         self.assertEqual(move.name, "E310000000001")
+        line = move.invoice_line_ids
+        self.assertEqual(line.name, "Servicio de prueba")
+        self.assertEqual(line.price_unit, 100)
         self.assertEqual(move.l10n_do_ecf_state, "accepted")
         self.assertEqual(self.fake.count("reception"), 1)
 

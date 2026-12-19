@@ -36,6 +36,7 @@ class DgiiCommon(AccountTestInvoicingCommon):
         cls.tax_ref = ref
         cls.cash = cls.company_data["default_journal_cash"]
         cls.bank = cls.company_data["default_journal_bank"]
+        cls.book_payments_on_outstanding_accounts(cls.cash | cls.bank)
         Partner = cls.env["res.partner"].with_context(no_vat_validation=True)
         cls.suplidor = Partner.create(
             {
@@ -92,6 +93,34 @@ class DgiiCommon(AccountTestInvoicingCommon):
     @classmethod
     def taxes(cls, *xmlids):
         return cls.env["account.tax"].union(*(cls.tax_ref(x) for x in xmlids))
+
+    @classmethod
+    def outstanding_account(cls, payment_type):
+        """The account Community books a payment on when its method line names
+        none (account.payment._get_outstanding_account)."""
+        return cls.tax_ref(
+            "account_journal_payment_debit_account_id"
+            if payment_type == "inbound"
+            else "account_journal_payment_credit_account_id"
+        )
+
+    @classmethod
+    def book_payments_on_outstanding_accounts(cls, journals):
+        """The tests' payments stand for payments booked when they are made: R36
+        settles a document through its reconciliations. Community books every
+        payment, on the outstanding account above when the method line names
+        none. Once a module makes `account.move._get_invoice_in_payment_state()`
+        return "in_payment" (OCA's account_payment_batch_oca does), Community
+        books a payment only when its method line names an outstanding account,
+        and a payment without a journal entry reconciles nothing (issue #156).
+        Naming the same accounts on the method lines gives the same entries in
+        both setups."""
+        lines = (
+            journals.inbound_payment_method_line_ids
+            | journals.outbound_payment_method_line_ids
+        )
+        for line in lines.filtered(lambda line: not line.payment_account_id):
+            line.payment_account_id = cls.outstanding_account(line.payment_type)
 
     def make_move(
         self,
@@ -150,7 +179,13 @@ class DgiiCommon(AccountTestInvoicingCommon):
                 }
             )
         )
-        return wizard._create_payments()
+        payments = wizard._create_payments()
+        # See book_payments_on_outstanding_accounts(): without a journal entry
+        # the payment would leave the document open.
+        self.assertTrue(
+            all(payments.mapped("move_id")), "the test payment has no journal entry"
+        )
+        return payments
 
     def reverse(self, move, when, **values):
         wizard = (

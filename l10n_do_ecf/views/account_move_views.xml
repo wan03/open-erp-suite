@@ -112,9 +112,11 @@
                             <field name="l10n_do_ecf_delivery_state" />
                             <field name="l10n_do_ecf_approval_state" />
                         </group>
+                        <!-- R11, R119; R126: a type 31 may reference a consumer
+                             invoice (code 5). -->
                         <group
                             string="Modified document"
-                            invisible="l10n_do_ecf_type_code not in ('33', '34')"
+                            invisible="l10n_do_ecf_type_code not in ('31', '33', '34')"
                         >
                             <field
                                 name="l10n_do_ecf_modified_ncf"
@@ -130,6 +132,11 @@
                             />
                             <field
                                 name="l10n_do_ecf_modification_reason"
+                                readonly="state != 'draft'"
+                                invisible="l10n_do_ecf_type_code == '31'"
+                            />
+                            <field
+                                name="l10n_do_ecf_other_rnc"
                                 readonly="state != 'draft'"
                             />
                         </group>

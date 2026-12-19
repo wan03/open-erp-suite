@@ -10,8 +10,8 @@ can name anyone. So a buyer's ACECF or ARECF counts only when its signing certif
 
 Both ways also need the time rules (R70a.4): every certificate used must be valid at
 the response's stated signing time and at the time the module received it, and the
-signing time may not be more than 5 minutes after receipt; and the key-usage rule
-(R70a.5) on the leaf.
+signing time may not be more than 5 minutes after receipt; and the key-usage and
+extended-key-usage rules (R70a.5) on the leaf.
 
 The certification path is built by OpenSSL (`X509_verify_cert`, through pyOpenSSL)
 from the leaf, the other certificates of the signature's KeyInfo (untrusted
@@ -34,6 +34,14 @@ from OpenSSL import crypto
 
 # R70a.4: a signing time up to 5 minutes after receipt is still accepted.
 FUTURE_TOLERANCE = datetime.timedelta(minutes=5)
+# R70a.5: extended key purposes that allow a leaf to sign a buyer response.
+SIGNING_PURPOSES = frozenset(
+    {
+        x509.ObjectIdentifier("1.3.6.1.5.5.7.3.4"),  # emailProtection
+        x509.ObjectIdentifier("1.3.6.1.4.1.311.10.3.12"),  # document signing
+        x509.ObjectIdentifier("2.5.29.37.0"),  # anyExtendedKeyUsage
+    }
+)
 # R70a.9: subject organizationIdentifier (X.520, OID 2.5.4.97).
 ORGANIZATION_IDENTIFIER = x509.ObjectIdentifier("2.5.4.97")
 # R70a.9: `VATDO-<RNC>`, `VAT-<RNC>` or a bare RNC; the RNC part is digits (hyphens
@@ -92,6 +100,15 @@ def _key_usage(certificate):
         return None
 
 
+def _extended_key_usage(certificate):
+    try:
+        return certificate.extensions.get_extension_for_class(
+            x509.ExtendedKeyUsage
+        ).value
+    except x509.ExtensionNotFound:
+        return None
+
+
 def has_ca_flag(certificate):
     """basicConstraints with cA true (revocation RV19)."""
     constraints = _basic_constraints(certificate)
@@ -139,11 +156,19 @@ def names_buyer(certificate, rnc):
 
 def key_usage_error(leaf):
     """R70a.5: with a keyUsage extension, the leaf must assert digitalSignature or
-    nonRepudiation (contentCommitment); without one, it passes."""
+    nonRepudiation (contentCommitment); with an extendedKeyUsage extension, it must
+    include emailProtection, document signing or anyExtendedKeyUsage. A leaf
+    without either extension passes that part of the check."""
     usage = _key_usage(leaf)
-    if usage is None or usage.digital_signature or usage.content_commitment:
-        return None
-    return "the leaf's keyUsage has neither digitalSignature nor nonRepudiation"
+    if not (usage is None or usage.digital_signature or usage.content_commitment):
+        return "the leaf's keyUsage has neither digitalSignature nor nonRepudiation"
+    purposes = _extended_key_usage(leaf)
+    if purposes is not None and not SIGNING_PURPOSES.intersection(purposes):
+        return (
+            "the leaf's extendedKeyUsage has none of emailProtection, document "
+            "signing and anyExtendedKeyUsage"
+        )
+    return None
 
 
 def time_error(signed_at, received_at):
