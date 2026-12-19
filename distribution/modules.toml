@@ -787,3 +787,7 @@ dependency_only = true
 [module.resource_booking_question]
 source = "suite"
 licence = "AGPL-3"
+
+[module.l10n_do_ecf_website_sale]
+source = "suite"
+licence = "AGPL-3"

@@ -20,6 +20,10 @@ odoo-addon-account_invoice_start_end_dates==19.0.1.0.0.6
 # real guard for everything else. Remove that file and pin the released package here when OCA
 # merges #58 (specs/automation_oca_mass_mailing.md, 1.2). Never upstream to OCA with it.
 -r test-requirements-unreleased.txt
+# l10n_do_ecf_website_sale (specs/website_storefront.md R1): OCA/e-commerce 19.0,
+# commit 1c2ab1b604e24d2b79d8f71e1e906e5ae4d93793 or later. AGPL-3, used as a module
+# dependency only.
+odoo-addon-website_sale_require_legal>=19.0.1.0.2
 # resource_booking_policy (specs/website_resource_booking.md, section 1, Q3): the OCA
 # booking engine it extends; it brings web_calendar_slot_duration.
 odoo-addon-resource_booking==19.0.1.0.2
