@@ -20,6 +20,8 @@ odoo-addon-account_invoice_start_end_dates==19.0.1.0.0.6
 # real guard for everything else. Remove that file and pin the released package here when OCA
 # merges #58 (specs/automation_oca_mass_mailing.md, 1.2). Never upstream to OCA with it.
 -r test-requirements-unreleased.txt
+# stock_barcodes (#78) depends on web_widget_numeric_step, released for 19.0.
+odoo-addon-web_widget_numeric_step
 # resource_booking_policy (specs/website_resource_booking.md, section 1, Q3): the OCA
 # booking engine it extends; it brings web_calendar_slot_duration.
 odoo-addon-resource_booking==19.0.1.0.2
