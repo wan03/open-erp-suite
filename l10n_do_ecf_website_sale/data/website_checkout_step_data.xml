@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <!-- R15: generic step, copied to each website (hooks.py and Community's
+         website._create_checkout_steps). -->
+    <record id="checkout_step_fiscal_receipt" model="website.checkout.step">
+        <field name="name">Fiscal receipt</field>
+        <field name="sequence">400</field>
+        <field name="step_href">/shop/fiscal_receipt</field>
+        <field name="main_button_label">Continue</field>
+        <field name="back_button_label">Back to fiscal receipt</field>
+    </record>
+</odoo>
