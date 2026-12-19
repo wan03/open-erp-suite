@@ -1,7 +1,6 @@
 exclude: |
   (?x)
   # NOT INSTALLABLE ADDONS
-  ^account_cutoff_start_end_dates/|
   ^delivery_easypost_oca/|
   ^stock_barcodes/|
   # END NOT INSTALLABLE ADDONS
