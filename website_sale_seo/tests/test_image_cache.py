@@ -85,6 +85,12 @@ class TestImageCache(WebsiteSaleSeoCase):
         self.assertNotIn("public", cache, url)
         return cache
 
+    def assert_private(self, url):
+        """R61: the response is private, whatever Community would send."""
+        cache = self.assert_not_public(url)
+        self.assertIn("private", cache, url)
+        return cache
+
     def test_r60_grid_image_and_logo(self):
         """R60, test 41: the grid image URL and the logo URL are public."""
         slug = self.env["ir.http"]._slug(self.category)
@@ -138,12 +144,12 @@ class TestImageCache(WebsiteSaleSeoCase):
         )
 
     def test_r61_unpublished(self):
-        """R61, test 42: an unpublished product's URL is not public."""
+        """R61, test 42: an unpublished product's URL is private."""
         url = self.image_url(self.p1, "image_512")
         self.assert_public(url)
         self.p1.is_published = False
-        self.assert_not_public(url)
-        self.assert_not_public(self.image_url(self.p1.product_variant_id, "image_512"))
+        self.assert_private(url)
+        self.assert_private(self.image_url(self.p1.product_variant_id, "image_512"))
         extra = self.env["product.image"].create(
             {
                 "name": "Vista lateral",
@@ -151,7 +157,10 @@ class TestImageCache(WebsiteSaleSeoCase):
                 "product_tmpl_id": self.p1.id,
             }
         )
-        self.assert_not_public(self.image_url(extra, "image_512"))
+        self.assert_private(self.image_url(extra, "image_512"))
+        # Without unique or with nocache, R60 does not apply, but R61 still does.
+        self.assert_private(f"/web/image/product.template/{self.p1.id}/image_512")
+        self.assert_private(f"{url}&nocache=1")
 
     def test_r61_logged_in(self):
         """R61, test 42: a logged-in portal user gets private responses."""
@@ -170,12 +179,21 @@ class TestImageCache(WebsiteSaleSeoCase):
     def test_r61_other_website(self):
         """R61: a record of another website, or that website's logo, stays private."""
         self.p2.website_id = self.other_website
-        self.assert_not_public(self.image_url(self.p2, "image_512"))
+        self.assert_private(self.image_url(self.p2, "image_512"))
         self.other_website.logo = make_png((1, 1, 1))
-        self.assert_not_public(self.image_url(self.other_website, "logo"))
+        self.assert_private(self.image_url(self.other_website, "logo"))
         self.category.website_id = self.other_website
         self.category.image_1920 = make_png((3, 3, 3))
-        self.assert_not_public(self.image_url(self.category, "image_512"))
+        self.assert_private(self.image_url(self.category, "image_512"))
+
+    def test_r61_logged_in_every_listed_image(self):
+        """R61: a logged-in user gets private responses for R60's other images."""
+        self.authenticate("cliente_portal", "cliente_portal")
+        for record, field in (
+            (self.p1.product_variant_id, "image_256"),
+            (self.website, "logo"),
+        ):
+            self.assert_private(self.image_url(record, field))
 
     def test_r61_other_fields(self):
         """R60: fields outside the list keep Community's headers.

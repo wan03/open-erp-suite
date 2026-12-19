@@ -66,31 +66,35 @@ class WebsiteSaleSeoBinary(Binary):
             and self._website_sale_seo_is_shared_image(model, id, field)
         ):
             response.headers["Cache-Control"] = PUBLIC_CACHE_CONTROL
+        elif not xmlid and self._website_sale_seo_must_stay_private(model, id, field):
+            # Community marks a response public on its own when the visitor is
+            # the public user, whatever the record. R61 keeps these private, the
+            # way Community marks any response it does not share.
+            response.cache_control.pop("public", None)
+            response.cache_control.private = True
         return response
 
-    def _website_sale_seo_is_shared_image(self, model, record_id, field):
-        """Whether a shared cache may keep this image (R60, R61).
-
-        True only for the website's public user, and for an image field of a
-        published shop record of the current website, or the current website's
-        logo or favicon.
-        """
-        if request.session.uid or not record_id:
-            return False
-        website = request.env["website"].sudo().get_current_website()
-        if not website or request.env.user != website.user_id:
-            return False
-        try:
-            record_id = int(record_id)
-        except (TypeError, ValueError):
-            return False
+    def _website_sale_seo_is_listed_image(self, model, field):
+        """Whether the URL names one of the image fields that R60 lists."""
         if model == "website":
-            return field in WEBSITE_IMAGE_FIELDS and record_id == website.id
-        if model not in PRODUCT_MODELS or field not in PRODUCT_IMAGE_FIELDS:
-            return False
-        record = request.env[model].sudo().browse(record_id).exists()
-        if not record:
-            return False
+            return field in WEBSITE_IMAGE_FIELDS
+        return model in PRODUCT_MODELS and field in PRODUCT_IMAGE_FIELDS
+
+    def _website_sale_seo_is_public_visitor(self, website):
+        """Whether the visitor is the website's public user (R60, condition 2)."""
+        return (
+            not request.session.uid
+            and bool(website)
+            and request.env.user == website.user_id
+        )
+
+    def _website_sale_seo_is_shown(self, model, record, website):
+        """Whether the shop record is published on the current website.
+
+        :param record: an existing record of ``model``, read as superuser.
+        """
+        if model == "website":
+            return record == website
         if model == "product.public.category":
             return record.can_access_from_current_website()
         if model == "product.product":
@@ -105,3 +109,48 @@ class WebsiteSaleSeoBinary(Binary):
             template.is_published and template.can_access_from_current_website()
             for template in templates
         )
+
+    def _website_sale_seo_must_stay_private(self, model, record_id, field):
+        """Whether R61 keeps the response private, whatever Community sends.
+
+        True for a listed image field (R60) asked by a logged-in user, or of an
+        unpublished record or of another website's record. Every other response,
+        including one for a record that does not exist, keeps Community's headers.
+        """
+        if not record_id or not self._website_sale_seo_is_listed_image(model, field):
+            return False
+        # TODO(question 1 in the PR): a URL with an access_token is shared on
+        # purpose and Community marks it public; R61 does not say whether it
+        # overrides that, so those responses keep Community's headers.
+        if request.httprequest.args.get("access_token"):
+            return False
+        try:
+            record_id = int(record_id)
+        except (TypeError, ValueError):
+            return False
+        record = request.env[model].sudo().browse(record_id).exists()
+        if not record:
+            return False
+        website = request.env["website"].sudo().get_current_website()
+        if not self._website_sale_seo_is_public_visitor(website):
+            return True
+        return not self._website_sale_seo_is_shown(model, record, website)
+
+    def _website_sale_seo_is_shared_image(self, model, record_id, field):
+        """Whether a shared cache may keep this image (R60, R61).
+
+        True only for the website's public user, and for an image field of a
+        published shop record of the current website, or the current website's
+        logo or favicon.
+        """
+        if not record_id or not self._website_sale_seo_is_listed_image(model, field):
+            return False
+        website = request.env["website"].sudo().get_current_website()
+        if not self._website_sale_seo_is_public_visitor(website):
+            return False
+        try:
+            record_id = int(record_id)
+        except (TypeError, ValueError):
+            return False
+        record = request.env[model].sudo().browse(record_id).exists()
+        return bool(record) and self._website_sale_seo_is_shown(model, record, website)
