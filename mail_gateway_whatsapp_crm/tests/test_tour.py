@@ -12,7 +12,10 @@ class TestTour(WhatsAppCrmCommon):
     def test_38_send_from_lead(self):
         """Test 38: an agent sends the lead template from the lead form."""
         self.start_tour(
-            f"/odoo/crm/{self.l1.id}",
+            # Open the lead through the pipeline window action: "/odoo/crm" is a
+            # server action, which Community now confirms in a dialog when it is
+            # loaded from a URL.
+            f"/odoo/action-crm.crm_lead_action_pipeline/{self.l1.id}",
             "mail_gateway_whatsapp_crm_send_from_lead",
             login="wa_agent",
         )

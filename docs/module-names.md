@@ -18,3 +18,4 @@ Every module of this repository, with a one-line purpose (see `standards/naming.
 | `sale_commission_oca_target`     | Target plans on OCA commissions: period targets, measures, a payout curve, results settled as OCA settlements.                  |
 | `voip_oca_call_log`              | Calls of the OCA softphone linked to their records: number matching, caller identification, outcome, wrap-up, chatter note.     |
 | `voip_oca_crm`                   | Leads in the OCA softphone: caller identification, lead pop-up, lead from an unknown caller, call counts.                       |
+| `currency_rate_update_bcrd`      | Daily exchange rates from Banco Central de la República Dominicana for OCA's rate updater.                                      |
