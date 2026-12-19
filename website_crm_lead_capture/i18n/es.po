@@ -56,7 +56,7 @@ msgstr "Texto del consentimiento: %(text)s"
 #. module: website_crm_lead_capture
 #: model:ir.model,website_form_label:website_crm_lead_capture.model_crm_lead
 msgid "Create an Opportunity"
-msgstr ""
+msgstr "Crear una oportunidad"
 
 #. module: website_crm_lead_capture
 #: model:ir.model.fields,field_description:website_crm_lead_capture.field_crm_lead__display_name
@@ -65,7 +65,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:website_crm_lead_capture.field_ir_qweb_field_html__display_name
 #: model:ir.model.fields,field_description:website_crm_lead_capture.field_website__display_name
 msgid "Display Name"
-msgstr ""
+msgstr "Nombre en pantalla"
 
 #. module: website_crm_lead_capture
 #. odoo-python
@@ -86,7 +86,7 @@ msgstr "Página del formulario"
 #. module: website_crm_lead_capture
 #: model:ir.model,name:website_crm_lead_capture.model_ir_http
 msgid "HTTP Routing"
-msgstr ""
+msgstr "Enrutamiento HTTP"
 
 #. module: website_crm_lead_capture
 #: model:ir.model.fields,field_description:website_crm_lead_capture.field_crm_lead__id
@@ -95,12 +95,12 @@ msgstr ""
 #: model:ir.model.fields,field_description:website_crm_lead_capture.field_ir_qweb_field_html__id
 #: model:ir.model.fields,field_description:website_crm_lead_capture.field_website__id
 msgid "ID"
-msgstr ""
+msgstr "ID"
 
 #. module: website_crm_lead_capture
 #: model:ir.model,name:website_crm_lead_capture.model_crm_lead
 msgid "Lead"
-msgstr ""
+msgstr "Lead"
 
 #. module: website_crm_lead_capture
 #. odoo-javascript
@@ -135,12 +135,12 @@ msgstr "Consentimiento de marketing dado en el formulario del sitio web."
 #. module: website_crm_lead_capture
 #: model:ir.model,name:website_crm_lead_capture.model_ir_qweb
 msgid "Qweb"
-msgstr ""
+msgstr "Qweb"
 
 #. module: website_crm_lead_capture
 #: model:ir.model,name:website_crm_lead_capture.model_ir_qweb_field_html
 msgid "Qweb Field HTML"
-msgstr ""
+msgstr "Campo Qweb HTML"
 
 #. module: website_crm_lead_capture
 #. odoo-javascript
@@ -162,7 +162,7 @@ msgstr "Esta dirección de correo está en la lista negra. Se suscribió a la li
 #. module: website_crm_lead_capture
 #: model:ir.model,name:website_crm_lead_capture.model_website
 msgid "Website"
-msgstr ""
+msgstr "Sitio web"
 
 #. module: website_crm_lead_capture
 #: model_terms:ir.ui.view,arch_db:website_crm_lead_capture.crm_lead_view_form

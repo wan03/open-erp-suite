@@ -283,12 +283,22 @@ class TestSmsSteps(AutomationMassMailingCase):
 
     @mute_logger("odoo.addons.mail.models.mail_mail")
     def test_at14_outgoing_server_failure(self):
-        """AT-14 (R30): the outgoing server refuses the email; the trace is in
-        error with a failure type."""
+        """AT-14 (R30): the step job queues the email; the outgoing server
+        then refuses it, and the trace is in error with a failure type."""
         a3 = self._create_configuration(
             "Email only", domain=f"[('id', '=', {self.lead_2.id})]"
         )
         email_step = self._create_step(a3, "Welcome", "mail")
+        with self.mock_mail_gateway(), self.at(T0):
+            a3.start_automation()
+            a3.run_automation()
+            self.run_step_job()
+        trace = self.traces(email_step, self.lead_2)
+        mail = self.env["mail.mail"].search(
+            [("model", "=", "crm.lead"), ("res_id", "=", self.lead_2.id)]
+        )
+        self.assertEqual(mail.state, "outgoing")
+        self.assertEqual(trace.trace_status, "outgoing")
         with (
             self.mock_mail_gateway(),
             self.mock_send_email_delivery_exception(
@@ -296,11 +306,7 @@ class TestSmsSteps(AutomationMassMailingCase):
             ),
             self.at(T0),
         ):
-            a3.start_automation()
-            a3.run_automation()
-            self.run_steps()
             self.process_mail_queue()
-        trace = self.traces(email_step, self.lead_2)
         self.assertEqual(trace.trace_status, "error")
         self.assertTrue(trace.failure_type)
         self.assertFalse(trace.sent_datetime)
