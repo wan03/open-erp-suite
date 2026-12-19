@@ -14,8 +14,9 @@ Every module of this repository, with a one-line purpose (see `standards/naming.
 | `website_crm_lead_capture`       | Website lead forms with tags, source and campaign, landing-page UTM without cookies, marketing consent and a honeypot.          |
 | `resource_booking_policy`        | Minimum notice, horizon, buffers, seats per slot and a slot lock for OCA `resource_booking` types.                              |
 | `resource_booking_question`      | Questions on OCA `resource_booking` types, the answers on each booking, and the answers in the meeting.                         |
-| `account_cutoff_start_end_dates` | Cut-off entries from invoice lines' start and end dates: prepaid and accrued revenue and expense (port of OCA PR #383, AGPL-3). |
-| `sale_commission_oca_target`     | Target plans on OCA commissions: period targets, measures, a payout curve, results settled as OCA settlements.                  |
 | `voip_oca_call_log`              | Calls of the OCA softphone linked to their records: number matching, caller identification, outcome, wrap-up, chatter note.     |
 | `voip_oca_crm`                   | Leads in the OCA softphone: caller identification, lead pop-up, lead from an unknown caller, call counts.                       |
+| `account_cutoff_start_end_dates` | Cut-off entries from invoice lines' start and end dates: prepaid and accrued revenue and expense (port of OCA PR #383, AGPL-3). |
+| `sale_commission_oca_target`     | Target plans on OCA commissions: period targets, measures, a payout curve, results settled as OCA settlements.                  |
+| `l10n_do_mis_reports`            | NIIF statements and IR-2 annexes A-1/B-1 as MIS Builder templates for the Dominican chart of accounts.                          |
 | `currency_rate_update_bcrd`      | Daily exchange rates from Banco Central de la República Dominicana for OCA's rate updater.                                      |
