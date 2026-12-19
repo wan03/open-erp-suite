@@ -8,7 +8,7 @@
 - Status: copied verbatim and marked `"installable": False`, then ported by issue #78
   (installable on 19.0, tests pass in this repository's CI).
 - Unreleased dependency: `stock_move_line_qty_picked` (OCA/stock-logistics-workflow PR
-  #2459), pinned in `test-requirements-unreleased.txt`.
+  #2459), vendored in this repository (`stock_move_line_qty_picked/`, issue #166).
 
 ## Changes made here (issue #78)
 

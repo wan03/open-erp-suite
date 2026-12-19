@@ -6,8 +6,11 @@
     "version": "19.0.1.0.0",
     "development_status": "Beta",
     "category": "Inventory",
-    "website": "https://github.com/OCA/stock-logistics-workflow",
-    "author": "Camptocamp, BCIM, Odoo Community Association (OCA)",
+    "website": "https://github.com/wan03/open-erp-suite",
+    "author": (
+        "Camptocamp, BCIM, Odoo Community Association (OCA), "
+        "open-erp-suite contributors"
+    ),
     "maintainers": ["grindtildeath", "jbaudoux"],
     "license": "AGPL-3",
     "depends": [
