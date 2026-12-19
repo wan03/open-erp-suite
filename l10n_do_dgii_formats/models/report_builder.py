@@ -165,14 +165,16 @@ def numeric_country_code(alpha2):
 
 
 class Withholding:
-    __slots__ = ("category", "amount", "date", "tax", "base")
+    __slots__ = ("category", "amount", "date", "tax", "base", "line")
 
-    def __init__(self, category, amount, when, tax, base):
+    def __init__(self, category, amount, when, tax, base, line=None):
         self.category = category
         self.amount = amount
         self.date = when
         self.tax = tax
         self.base = base
+        # The journal item of the withholding (used by l10n_do_dgii_returns).
+        self.line = line
 
 
 class Document:
@@ -208,7 +210,13 @@ class Document:
                     self.unclassified |= tax
                 elif category in WITHHOLDING_CATEGORIES:
                     self.doc_withholdings.append(
-                        (category, abs(line.balance), tax, abs(line.tax_base_amount))
+                        (
+                            category,
+                            abs(line.balance),
+                            tax,
+                            abs(line.tax_base_amount),
+                            line,
+                        )
                     )
                 else:
                     amount = self.sign * line.balance
@@ -265,8 +273,8 @@ class Document:
         result = []
         settled = self.settlement_date(as_of)
         if settled:
-            for category, amount, tax, base in self.doc_withholdings:
-                result.append(Withholding(category, amount, settled, tax, base))
+            for category, amount, tax, base, line in self.doc_withholdings:
+                result.append(Withholding(category, amount, settled, tax, base, line))
         by_payment = defaultdict(float)
         for partial, counterpart in self.partials:
             if partial.max_date > as_of or counterpart.is_invoice(
@@ -290,6 +298,7 @@ class Document:
                         payment.date,
                         line.tax_line_id,
                         abs(line.tax_base_amount) * share,
+                        line,
                     )
                 )
         self._withholdings[as_of] = result
