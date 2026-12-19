@@ -19,3 +19,4 @@ Every module of this repository, with a one-line purpose (see `standards/naming.
 | `account_cutoff_start_end_dates` | Cut-off entries from invoice lines' start and end dates: prepaid and accrued revenue and expense (port of OCA PR #383, AGPL-3). |
 | `sale_commission_oca_target`     | Target plans on OCA commissions: period targets, measures, a payout curve, results settled as OCA settlements.                  |
 | `l10n_do_mis_reports`            | NIIF statements and IR-2 annexes A-1/B-1 as MIS Builder templates for the Dominican chart of accounts.                          |
+| `currency_rate_update_bcrd`      | Daily exchange rates from Banco Central de la República Dominicana for OCA's rate updater.                                      |

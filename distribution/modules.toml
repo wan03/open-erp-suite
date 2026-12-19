@@ -743,6 +743,18 @@ source = "suite"
 licence = "AGPL-3"
 covers = "Booking rules: buffers, notice, horizon, seats and a slot lock"
 
+[module.delivery_easypost_oca]
+source = "suite"
+licence = "AGPL-3"
+
+[module.account_loan]
+source = "suite"
+licence = "AGPL-3"
+
+[module.currency_rate_update_bcrd]
+source = "suite"
+licence = "AGPL-3"
+
 [module.sale_commission_oca_target]
 source = "suite"
 licence = "AGPL-3"
