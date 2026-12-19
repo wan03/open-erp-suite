@@ -738,6 +738,39 @@ source = "suite"
 licence = "AGPL-3"
 covers = "Booking rules: buffers, notice, horizon, seats and a slot lock"
 
+[module.sale_commission_oca_target]
+source = "suite"
+licence = "AGPL-3"
+
+[module.account_cutoff_start_end_dates]
+source = "suite"
+licence = "AGPL-3"
+covers = "Prepaid and accrued revenue and expense entries at a cut-off date, from the start and end dates of invoice lines."
+
+# A9 (dates only)
+[module.account_cutoff_base]
+source = "oca-unreleased"
+repo = "OCA/account-closing"
+licence = "AGPL-3"
+
+[module.voip_oca_call_log]
+source = "suite"
+licence = "AGPL-3"
+
+[module.voip_oca_crm]
+source = "suite"
+licence = "AGPL-3"
+
+[module.voip_oca]
+source = "oca"
+repo = "OCA/connector-telephony"
+licence = "AGPL-3"
+dependency_only = true
+
+[module.resource_booking_question]
+source = "suite"
+licence = "AGPL-3"
+
 [module.l10n_do_ecf_website_sale]
 source = "suite"
 licence = "AGPL-3"

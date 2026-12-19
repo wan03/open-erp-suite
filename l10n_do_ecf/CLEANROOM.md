@@ -23,6 +23,9 @@
   acceptance tests 41-49 and the related changes to R8-R12, R36, R67, R80: notes on
   types 41, 43 and 47 and CodigoModificacion 5, spec issue #50, PR #93; Q32-Q37 at their
   defaults), read as at d1c169cf1e6eaa21d67f91edc6ce53b9922c5fdf
+- Spec: specs/l10n_do_ecf.md @ 08666cfd61f4da8e9bb26b7dba45510e86bb8d44 (R70a.5:
+  extendedKeyUsage rule, R70a.9: single hyphens in the RNC, acceptance test 30.7 cases
+  L12-L15; our design of 2026-11-30, issue #68; written by the maintainer)
 - Spec: specs/l10n_do_ecf.md @ f783f0b73674ec2adcc4bc9823dd1a8ab63676ae (R104-R114 and
   acceptance tests 31-40: global discounts and surcharges, spec issue #47, PR #59; Q28
   as settled 2026-11-30), @ 772c7c2e2830bc741ba266d1329db1622a798488 (R70a.9: the
@@ -47,7 +50,13 @@
   R70a.9); 610969ce-9164-4bf8-bb32-3ae8a2488d41, 2026-11-30 (issue #52: CRL revocation
   checks) R70a.9); 06753713-c926-4a5e-af2e-c72cb0a9d7bd, 2026-11-30 (issue #66: global
   discounts and surcharges, R104-R114); 13df37b7-f837-4bfd-80a5-d31ba2f29eca, 2026-11-30
-  (issue #98: notes on 41, 43 and 47 and code 5, R115-R130)
+  (issue #98: notes on 41, 43 and 47 and code 5, R115-R130);
+  c2ddfb56-1445-4d6b-9a4c-1d9bd16e19af, 2026-11-30 (issue #68: R70a.5 extendedKeyUsage);
+  198692eb-ce0e-456d-8a7b-43df33256c79, 2026-11-30 (issue #124: who gets the e-CF
+  activities when the company has no accounting manager; the fallback order is the
+  issue's, not the spec's); b383a006-f7f7-4cd3-b2ea-39bfe958c342, 2026-11-30 (issue
+  #145: Spanish translations in `i18n/es.po`, written from the module's own strings and
+  the DGII terms its spec cites; no Odoo translation or documentation was copied)
 - Reused code: none. The signing approach (lxml C14N plus the `certificate` module's
   `_sign`) follows the pattern of Odoo Community's `l10n_es_edi_facturae/xml_utils.py`,
   and the chart-template presets and post-init hook follow `l10n_es_edi_verifactu` (both
