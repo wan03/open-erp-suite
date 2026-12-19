@@ -1,0 +1,35 @@
+#!/usr/bin/env bash
+# CI only, diagnosis: before the proxy publishes host ports 80 and 443
+# (specs/distribution.md R50, R103 step 1), report anything already listening
+# on them. Some GitHub-hosted ubuntu-24.04 runners start with a host process on
+# 443, and the proxy then fails with "address already in use". This script only
+# logs the holder, so the cause can be identified; it changes nothing.
+set -uo pipefail
+if [ "${GITHUB_ACTIONS:-}" != "true" ]; then
+    echo "ci-report-proxy-ports: only for GitHub Actions runners" >&2
+    exit 2
+fi
+for port in 80 443; do
+    holders=$(sudo ss -Hltnup "( sport = :${port} )" 2>/dev/null)
+    [ -z "${holders}" ] && continue
+    echo "::warning::host port ${port} is already in use on this runner before the proxy starts"
+    echo "--- ss"
+    echo "${holders}"
+    for pid in $(grep -o 'pid=[0-9]*' <<<"${holders}" | cut -d= -f2 | sort -u); do
+        echo "--- process ${pid}"
+        ps -o pid,ppid,user,lstart,args -p "${pid}"
+        echo "--- parent chain"
+        p=${pid}
+        while [ -n "${p}" ] && [ "${p}" != 1 ] && [ "${p}" != 0 ]; do
+            ps -o pid=,args= -p "${p}"
+            p=$(ps -o ppid= -p "${p}" | tr -d ' ')
+        done
+        echo "--- systemd unit"
+        systemctl status "${pid}" --no-pager 2>/dev/null | head -5
+        echo "--- container"
+        sudo cat "/proc/${pid}/cgroup" 2>/dev/null | head -3
+    done
+    echo "--- docker ps"
+    docker ps -a --format '{{.Names}} {{.Image}} {{.Ports}} {{.Status}}'
+done
+exit 0
