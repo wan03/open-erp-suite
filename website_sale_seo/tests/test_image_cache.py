@@ -1,9 +1,11 @@
 # Copyright 2026 open-erp-suite contributors
 # License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl).
 import re
+from unittest.mock import patch
 
 from odoo.tests import new_test_user, tagged
 
+from ..controllers.binary import WebsiteSaleSeoBinary
 from .common import WebsiteSaleSeoCase, make_png
 
 PUBLIC = "public, max-age=31536000, immutable"
@@ -44,6 +46,39 @@ class TestImageCache(WebsiteSaleSeoCase):
         for directive in ("public", "max-age=31536000", "immutable"):
             self.assertIn(directive, cache, url)
         self.assertNotIn("private", cache, url)
+
+    def community_cache_control(self, url):
+        """The Cache-Control header Community alone sends for this URL.
+
+        The module's rule is switched off, so the response is Community's whatever
+        its version does for this URL.
+        """
+        with patch.object(
+            WebsiteSaleSeoBinary,
+            "_website_sale_seo_is_shared_image",
+            autospec=True,
+            return_value=False,
+        ) as rule:
+            cache = self.cache_control(url)
+        self.assertTrue(rule.called, url)
+        return cache
+
+    def assert_community_headers(self, url):
+        """The module's rule refuses the URL and leaves Community's headers."""
+        original = WebsiteSaleSeoBinary._website_sale_seo_is_shared_image
+        answers = []
+
+        def spy(controller, *args):
+            answers.append(original(controller, *args))
+            return answers[-1]
+
+        with patch.object(
+            WebsiteSaleSeoBinary, "_website_sale_seo_is_shared_image", spy
+        ):
+            cache = self.cache_control(url)
+        self.assertEqual(answers, [False], url)
+        self.assertEqual(cache, self.community_cache_control(url), url)
+        return cache
 
     def assert_not_public(self, url):
         cache = self.cache_control(url)
@@ -143,11 +178,16 @@ class TestImageCache(WebsiteSaleSeoCase):
         self.assert_not_public(self.image_url(self.category, "image_512"))
 
     def test_r61_other_fields(self):
-        """R60, R61: fields outside the list keep Community's headers."""
+        """R60: fields outside the list keep Community's headers.
+
+        The module leaves these responses exactly as Community sends them. Whether
+        Community itself marks them public depends on its version, so the test
+        compares with Community's own answer rather than with a fixed header.
+        """
         partner = self.company.partner_id
         partner.image_1920 = make_png((2, 2, 2))
-        self.assert_not_public(self.image_url(partner, "image_512"))
-        self.p1.product_variant_id.write({"image_variant_1920": make_png((2, 4, 6))})
-        self.assert_not_public(
-            self.image_url(self.p1.product_variant_id, "image_variant_1920")
-        )
+        self.assert_community_headers(self.image_url(partner, "image_512"))
+        variant = self.p1.product_variant_id
+        variant.write({"image_variant_1920": make_png((2, 4, 6))})
+        for field in ("image_variant_1920", "image_variant_512"):
+            self.assert_community_headers(self.image_url(variant, field))
