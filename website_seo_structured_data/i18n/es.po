@@ -77,17 +77,17 @@ msgstr "La hora de cierre debe ser posterior a la de apertura."
 #. module: website_seo_structured_data
 #: model:ir.model,name:website_seo_structured_data.model_res_config_settings
 msgid "Config Settings"
-msgstr ""
+msgstr "Ajustes de configuración"
 
 #. module: website_seo_structured_data
 #: model:ir.model.fields,field_description:website_seo_structured_data.field_website_business_hours__create_uid
 msgid "Created by"
-msgstr ""
+msgstr "Creado por"
 
 #. module: website_seo_structured_data
 #: model:ir.model.fields,field_description:website_seo_structured_data.field_website_business_hours__create_date
 msgid "Created on"
-msgstr ""
+msgstr "Creado el"
 
 #. module: website_seo_structured_data
 #: model:ir.model.fields,field_description:website_seo_structured_data.field_website_business_hours__day_of_week
@@ -115,7 +115,7 @@ msgstr "Dentista"
 #: model:ir.model.fields,field_description:website_seo_structured_data.field_website__display_name
 #: model:ir.model.fields,field_description:website_seo_structured_data.field_website_business_hours__display_name
 msgid "Display Name"
-msgstr ""
+msgstr "Nombre en pantalla"
 
 #. module: website_seo_structured_data
 #: model:ir.model.fields,help:website_seo_structured_data.field_res_config_settings__website_seo_price_range
@@ -150,17 +150,17 @@ msgstr "Cómo describen los buscadores su negocio en la página de inicio"
 #: model:ir.model.fields,field_description:website_seo_structured_data.field_website__id
 #: model:ir.model.fields,field_description:website_seo_structured_data.field_website_business_hours__id
 msgid "ID"
-msgstr ""
+msgstr "ID"
 
 #. module: website_seo_structured_data
 #: model:ir.model.fields,field_description:website_seo_structured_data.field_website_business_hours__write_uid
 msgid "Last Updated by"
-msgstr ""
+msgstr "Última actualización por"
 
 #. module: website_seo_structured_data
 #: model:ir.model.fields,field_description:website_seo_structured_data.field_website_business_hours__write_date
 msgid "Last Updated on"
-msgstr ""
+msgstr "Última actualización el"
 
 #. module: website_seo_structured_data
 #: model:ir.model.fields.selection,name:website_seo_structured_data.selection__website__seo_business_type__legalservice
@@ -330,7 +330,7 @@ msgstr ""
 #. module: website_seo_structured_data
 #: model:ir.model.fields,field_description:website_seo_structured_data.field_website_business_hours__sequence
 msgid "Sequence"
-msgstr ""
+msgstr "Secuencia"
 
 #. module: website_seo_structured_data
 #: model:ir.model.fields.selection,name:website_seo_structured_data.selection__website__seo_business_type__store
@@ -374,7 +374,7 @@ msgstr "Martes"
 #: model:ir.model.fields,field_description:website_seo_structured_data.field_website_business_hours__website_id
 #: model_terms:ir.ui.view,arch_db:website_seo_structured_data.website_business_hours_view_search
 msgid "Website"
-msgstr ""
+msgstr "Sitio web"
 
 #. module: website_seo_structured_data
 #: model:ir.model.fields.selection,name:website_seo_structured_data.selection__website_business_hours__day_of_week__2
