@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <!-- R39, R46, R47: import runs. -->
+    <record id="view_import_list" model="ir.ui.view">
+        <field name="name">l10n_do_rnc.import.list</field>
+        <field name="model">l10n_do_rnc.import</field>
+        <field name="arch" type="xml">
+            <list create="0" edit="0" delete="0">
+                <header>
+                    <button
+                        name="action_import_now"
+                        type="object"
+                        string="Import now"
+                        class="btn-primary"
+                        display="always"
+                    />
+                    <button
+                        name="%(action_upload)d"
+                        type="action"
+                        string="Upload a file"
+                        display="always"
+                    />
+                </header>
+                <field name="started_at" />
+                <field name="source" />
+                <field name="user_id" />
+                <field
+                    name="state"
+                    decoration-success="state == 'done'"
+                    decoration-info="state in ('queued', 'downloading', 'reading', 'applying', 'unchanged')"
+                    decoration-warning="state == 'held'"
+                    decoration-danger="state == 'failed'"
+                />
+                <field name="file_format" />
+                <field name="list_date" />
+                <field name="count_read" />
+                <field name="count_created" optional="show" />
+                <field name="count_changed" optional="show" />
+                <field name="count_unlisted" optional="show" />
+            </list>
+        </field>
+    </record>
+    <record id="view_import_form" model="ir.ui.view">
+        <field name="name">l10n_do_rnc.import.form</field>
+        <field name="model">l10n_do_rnc.import</field>
+        <field name="arch" type="xml">
+            <form create="0" edit="0" delete="0">
+                <header>
+                    <button
+                        name="action_apply_anyway"
+                        type="object"
+                        string="Apply anyway"
+                        class="btn-primary"
+                        invisible="state != 'held'"
+                        confirm="The list will replace the registry even though it looks short. Continue?"
+                    />
+                    <button
+                        name="action_cancel"
+                        type="object"
+                        string="Cancel"
+                        invisible="state not in ('held', 'queued')"
+                    />
+                    <button
+                        name="action_resume"
+                        type="object"
+                        string="Resume"
+                        invisible="not can_resume"
+                    />
+                    <field
+                        name="state"
+                        widget="statusbar"
+                        statusbar_visible="queued,downloading,reading,applying,done"
+                    />
+                </header>
+                <sheet>
+                    <div
+                        class="alert alert-warning"
+                        role="alert"
+                        invisible="state not in ('held', 'failed') or not message"
+                    >
+                        <field name="message" />
+                    </div>
+                    <group>
+                        <group>
+                            <field name="source" />
+                            <field name="url" invisible="not url" />
+                            <field name="user_id" />
+                            <field name="started_at" />
+                            <field name="ended_at" />
+                            <field name="can_resume" invisible="1" />
+                        </group>
+                        <group>
+                            <field name="file_name" />
+                            <field name="file_size" />
+                            <field name="file_format" />
+                            <field name="list_date" />
+                            <field name="sha256" />
+                            <field name="etag" />
+                            <field name="last_modified" />
+                        </group>
+                    </group>
+                    <group string="Counts">
+                        <group>
+                            <field name="count_read" />
+                            <field name="count_staged" />
+                            <field name="count_malformed" />
+                            <field name="count_duplicates" />
+                            <field name="count_invalid_dates" />
+                        </group>
+                        <group>
+                            <field name="count_created" />
+                            <field name="count_changed" />
+                            <field name="count_status_changes" />
+                            <field name="count_unchanged" />
+                            <field name="count_listed_again" />
+                            <field name="count_unlisted" />
+                        </group>
+                    </group>
+                    <group string="Log" invisible="not log">
+                        <field name="log" nolabel="1" colspan="2" />
+                    </group>
+                </sheet>
+                <chatter />
+            </form>
+        </field>
+    </record>
+    <record id="action_import" model="ir.actions.act_window">
+        <field name="name">Taxpayer list imports</field>
+        <field name="res_model">l10n_do_rnc.import</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

@@ -1,0 +1,13 @@
+# CI-only override for the distribution workflow; installs use distribution/compose.yaml as is.
+#
+# Some GitHub ubuntu-24.04 runners run GitHub's own egress proxy
+# (egress-outbound-proxy.service) listening on 127.0.0.2:443, so publishing the
+# proxy on every address (0.0.0.0:443) fails with "address already in use".
+# CI only connects through 127.0.0.1 (scripts/smoke-test and scripts/backup-probe
+# --resolve), so publish there.
+services:
+  proxy:
+    ports: !override
+      - "127.0.0.1:80:80"
+      - "127.0.0.1:443:443"
+      - "127.0.0.1:443:443/udp"

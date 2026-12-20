@@ -1,0 +1,15 @@
+{
+    "name": "Dominican Republic - DGII taxpayer list checks in the 606",
+    "summary": "Warn on 606 rows whose supplier is not active in DGII's taxpayer list",
+    "version": "19.0.1.0.0",
+    "category": "Accounting/Localizations/Reporting",
+    "website": "https://github.com/wan03/open-erp-suite",
+    "author": "open-erp-suite contributors",
+    "license": "LGPL-3",
+    "development_status": "Alpha",
+    "countries": ["do"],
+    "depends": ["l10n_do_rnc_registry", "l10n_do_dgii_formats"],
+    "data": [],
+    "auto_install": True,
+    "installable": True,
+}
