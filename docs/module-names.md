@@ -20,4 +20,6 @@ Every module of this repository, with a one-line purpose (see `standards/naming.
 | `voip_oca_crm`                   | Leads in the OCA softphone: caller identification, lead pop-up, lead from an unknown caller, call counts.                       |
 | `resource_booking_question`      | Questions on OCA `resource_booking` types, the answers on each booking, and the answers in the meeting.                         |
 | `stock_move_line_qty_picked`     | Picked quantity on move lines, kept apart from the reserved quantity; needed by `stock_barcodes` (OCA PR #2459, AGPL-3).        |
+| `l10n_do_ecf_website_sale`       | Dominican web shop checkout: prices with ITBIS, e-CF 31 or 32 fiscal receipt step, terms checkbox.                              |
+| `l10n_do_mis_reports`            | NIIF statements and IR-2 annexes A-1/B-1 as MIS Builder templates for the Dominican chart of accounts.                          |
 | `currency_rate_update_bcrd`      | Daily exchange rates from Banco Central de la República Dominicana for OCA's rate updater.                                      |
