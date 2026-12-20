@@ -17,10 +17,10 @@
   Spanish review and es_DO test; translations written from the module's own English
   terms); d9ec95e3-ca16-462c-a19f-6f369ac89969, 2026-11-30 (issue #156: tests only; the
   payment order tests drive OCA's `account_payment_batch_oca` (AGPL-3) through its
-  public methods, as a test-time dependency that is not in the manifest; no code copied);
-  db0ea348-3d1c-4674-a144-1ac3921bd7a7, 2026-11-30 (issue #163: outstanding accounts on
-  the bank and cash payment method lines of Dominican companies, the fix the maintainer
-  chose in the issue; the spec does not cover it. Follows Odoo Community's
+  public methods, as a test-time dependency that is not in the manifest; no code
+  copied); db0ea348-3d1c-4674-a144-1ac3921bd7a7, 2026-11-30 (issue #163: outstanding
+  accounts on the bank and cash payment method lines of Dominican companies, the fix the
+  maintainer chose in the issue; the spec does not cover it. Follows Odoo Community's
   `account.journal._assign_outsanding_account_to_payment_method_lines()` pattern
   (LGPL-3) without copying it. The tests run against OCA's `account_payment_batch_oca`
   (AGPL-3) where it is installed, as a test-time dependency kept out of the manifest;
