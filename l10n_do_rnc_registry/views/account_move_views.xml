@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <!-- R62-R65: the banner on invoices and bills. -->
+    <record id="view_move_form" model="ir.ui.view">
+        <field name="name">account.move.form.l10n_do_rnc_registry</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_move_form" />
+        <field name="arch" type="xml">
+            <xpath expr="//div[@id='alerts']" position="after">
+                <field name="l10n_do_rnc_banner_level" invisible="1" />
+                <field name="l10n_do_rnc_entry_id" invisible="1" />
+                <div
+                    class="alert alert-warning d-flex align-items-center gap-2"
+                    role="alert"
+                    invisible="not l10n_do_rnc_banner or l10n_do_rnc_banner_level != 'warning'"
+                >
+                    <field name="l10n_do_rnc_banner" class="mb-0" />
+                    <button
+                        name="action_l10n_do_rnc_open_entry"
+                        type="object"
+                        string="View in DGII list"
+                        class="btn-link p-0 text-nowrap"
+                        invisible="not l10n_do_rnc_entry_id"
+                    />
+                </div>
+                <div
+                    class="alert alert-danger d-flex align-items-center gap-2"
+                    role="alert"
+                    invisible="not l10n_do_rnc_banner or l10n_do_rnc_banner_level != 'danger'"
+                >
+                    <field name="l10n_do_rnc_banner" class="mb-0" />
+                    <button
+                        name="action_l10n_do_rnc_open_entry"
+                        type="object"
+                        string="View in DGII list"
+                        class="btn-link p-0 text-nowrap"
+                        invisible="not l10n_do_rnc_entry_id"
+                    />
+                </div>
+            </xpath>
+        </field>
+    </record>
+</odoo>

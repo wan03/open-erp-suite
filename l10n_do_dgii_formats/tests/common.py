@@ -15,6 +15,14 @@ class DgiiCommon(AccountTestInvoicingCommon):
     """Common setup of the spec's acceptance tests: company "Ficticia SRL", RNC
     131000001, l10n_do chart, e-CF issuing off. Every value is fictional."""
 
+    def own_findings(self, report):
+        """Findings of this module only. Other modules may add their own report
+        findings (e.g. l10n_do_rnc_registry_dgii_formats warns that DGII's taxpayer
+        list was never imported); tests here check this module's rules."""
+        return report.finding_ids.filtered(
+            lambda f: not (f.message or "").startswith("supplier status")
+        )
+
     @classmethod
     @AccountTestInvoicingCommon.setup_country("do")
     def setUpClass(cls):

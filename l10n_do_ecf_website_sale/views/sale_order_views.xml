@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <!-- R24: the fiscal receipt on the "Other Info" tab. -->
+    <record id="view_order_form" model="ir.ui.view">
+        <field name="name">sale.order.form.l10n_do_ecf_website_sale</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form" />
+        <field name="arch" type="xml">
+            <group name="sale_info" position="inside">
+                <field name="l10n_do_ecf_receipt_locked" invisible="1" />
+                <field
+                    name="l10n_do_ecf_receipt_kind"
+                    invisible="country_code != 'DO'"
+                    readonly="l10n_do_ecf_receipt_locked"
+                />
+                <field
+                    name="l10n_do_ecf_receipt_vat"
+                    invisible="not l10n_do_ecf_receipt_vat"
+                />
+                <field
+                    name="l10n_do_ecf_receipt_name"
+                    invisible="not l10n_do_ecf_receipt_name"
+                />
+            </group>
+        </field>
+    </record>
+</odoo>

@@ -11,6 +11,7 @@ on:
       - "distribution/**"
       - "scripts/**"
       - ".github/workflows/distribution.yml"
+      - ".github/compose.ci.yaml"
   push:
     branches:
       - "19.0"
@@ -18,6 +19,7 @@ on:
       - "distribution/**"
       - "scripts/**"
       - ".github/workflows/distribution.yml"
+      - ".github/compose.ci.yaml"
   schedule:
     - cron: "0 5 * * 1"
   workflow_dispatch:
@@ -33,6 +35,8 @@ env:
   IMAGE: open-erp-suite:ci
   IMAGE_CACHE_KEY: suite-image-${{ github.run_id }}-${{ github.run_attempt }}
   CI_LOGIN: ci-admin@example.com
+  # Publish the proxy on 127.0.0.1 only: see .github/compose.ci.yaml.
+  COMPOSE_FILE: compose.yaml:../.github/compose.ci.yaml
 
 jobs:
   check:
