@@ -1,0 +1,1 @@
+- open-erp-suite contributors

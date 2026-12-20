@@ -90,6 +90,11 @@ source = "suite"
 licence = "LGPL-3"
 covers = "DGII 606, 607, 608 and 609 files"
 
+[module.l10n_do_mis_reports]
+source = "suite"
+licence = "AGPL-3"
+covers = "Dominican NIIF financial statements and IR-2 annexes A-1/B-1 on MIS Builder"
+
 [module.automation_oca_mass_mailing]
 source = "suite"
 licence = "AGPL-3"
@@ -788,5 +793,23 @@ licence = "AGPL-3"
 dependency_only = true
 
 [module.resource_booking_question]
+source = "suite"
+licence = "AGPL-3"
+
+[module.stock_barcodes]
+source = "suite"
+licence = "AGPL-3"
+
+[module.stock_move_line_qty_picked]
+source = "suite"
+licence = "AGPL-3"
+
+[module.web_widget_numeric_step]
+source = "oca"
+repo = "OCA/web"
+licence = "AGPL-3"
+dependency_only = true
+
+[module.l10n_do_ecf_website_sale]
 source = "suite"
 licence = "AGPL-3"
