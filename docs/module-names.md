@@ -13,16 +13,17 @@ Every module of this repository, with a one-line purpose (see `standards/naming.
 | `mail_gateway_whatsapp_crm`         | WhatsApp buttons on leads, quotations and invoices; contacts from leads; leads from new conversations.                          |
 | `website_crm_lead_capture`          | Website lead forms with tags, source and campaign, landing-page UTM without cookies, marketing consent and a honeypot.          |
 | `resource_booking_policy`           | Minimum notice, horizon, buffers, seats per slot and a slot lock for OCA `resource_booking` types.                              |
-| `resource_booking_question`         | Questions on OCA `resource_booking` types, the answers on each booking, and the answers in the meeting.                         |
-| `account_cutoff_start_end_dates`    | Cut-off entries from invoice lines' start and end dates: prepaid and accrued revenue and expense (port of OCA PR #383, AGPL-3). |
+| `website_sale_seo`                  | Product offers for search engines, sitemap dates, faster shop images and public caching of shop images.                         |
 | `sale_commission_oca_target`        | Target plans on OCA commissions: period targets, measures, a payout curve, results settled as OCA settlements.                  |
+| `account_cutoff_start_end_dates`    | Cut-off entries from invoice lines' start and end dates: prepaid and accrued revenue and expense (port of OCA PR #383, AGPL-3). |
 | `voip_oca_call_log`                 | Calls of the OCA softphone linked to their records: number matching, caller identification, outcome, wrap-up, chatter note.     |
 | `voip_oca_crm`                      | Leads in the OCA softphone: caller identification, lead pop-up, lead from an unknown caller, call counts.                       |
+| `resource_booking_question`         | Questions on OCA `resource_booking` types, the answers on each booking, and the answers in the meeting.                         |
+| `l10n_do_ecf_website_sale`          | Dominican web shop checkout: prices with ITBIS, e-CF 31 or 32 fiscal receipt step, terms checkbox.                              |
+| `l10n_do_mis_reports`               | NIIF statements and IR-2 annexes A-1/B-1 as MIS Builder templates for the Dominican chart of accounts.                          |
 | `currency_rate_update_bcrd`         | Daily exchange rates from Banco Central de la República Dominicana for OCA's rate updater.                                      |
 | `l10n_do_dgii_returns`              | Compute DGII's monthly IT-1 (ITBIS) and IR-17 (ISR withholdings) returns and post their closing entries.                        |
 | `l10n_do_rnc_registry`              | Local copy of DGII's taxpayer list: RNC and cédula checks, partner names and status, warnings on bills.                         |
 | `l10n_do_rnc_registry_dgii_formats` | Supplier-status warnings from the DGII taxpayer list on `l10n_do_dgii_formats` 606 reports.                                     |
 | `stock_barcodes`                    | OCA's barcode scanning screens for transfers and inventory counts, ported to 19.0 here (AGPL-3, survey P1).                     |
 | `stock_move_line_qty_picked`        | Picked quantity on move lines, kept apart from the reserved quantity; needed by `stock_barcodes` (OCA PR #2459, AGPL-3).        |
-| `l10n_do_ecf_website_sale`          | Dominican web shop checkout: prices with ITBIS, e-CF 31 or 32 fiscal receipt step, terms checkbox.                              |
-| `l10n_do_mis_reports`               | NIIF statements and IR-2 annexes A-1/B-1 as MIS Builder templates for the Dominican chart of accounts.                          |
