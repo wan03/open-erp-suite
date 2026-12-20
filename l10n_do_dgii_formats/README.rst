@@ -78,6 +78,18 @@ Usage
 - Taxes have a *DGII category* (and, for ITBIS, a treatment; for ISR
   withholdings, a withholding type). The ``l10n_do`` taxes come preset.
 - Cash, bank and card journals have a *DGII payment method*.
+- The 606 and 607 date a payment by the journal entry that settles the
+  document. So that a payment is booked when it is registered, the
+  module sets the company's *Outstanding Receipts* or *Outstanding
+  Payments* account on each payment method of the bank and cash journals
+  that has no outstanding account. It does this when the module is
+  installed or upgraded, and when a journal or a payment method line is
+  created. Payment methods for OCA payment orders are not changed.
+  Leaving the account empty matters once OCA's
+  ``account_payment_batch_oca`` is installed: payments of that method
+  are then booked only when a bank statement line is matched with them,
+  and until then the bills they pay show no payment date or withholdings
+  in the 606.
 - Products, product categories, accounts and suppliers may carry a
   default expense type. Suppliers abroad may carry a default 609 service
   type and detail, and a related-party flag. These defaults are for

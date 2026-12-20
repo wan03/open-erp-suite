@@ -1,7 +1,7 @@
 {
     "name": "Dominican Republic - DGII data-sending formats (606, 607, 608, 609)",
     "summary": "Build DGII's 606, 607, 608 and 609 files from posted accounting data",
-    "version": "19.0.1.0.0",
+    "version": "19.0.1.1.0",
     "category": "Accounting/Localizations/Reporting",
     "website": "https://github.com/wan03/open-erp-suite",
     "author": "open-erp-suite contributors",

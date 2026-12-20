@@ -81,6 +81,8 @@ class EcfBuilder:
         self.expiry_date = expiry_date
         self.reference = reference or {}
         self.errors = []
+        # Messages for the invoice's chatter once the e-CF is issued (issue #159).
+        self.notes = []
         self.company_currency = self.company.currency_id
         self.currency = move.currency_id
         self.foreign = self.currency != self.company_currency
@@ -1052,7 +1054,7 @@ class EcfBuilder:
             "Municipio": company.l10n_do_ecf_municipality_code or None,
             "Provincia": company.state_id.l10n_do_ecf_dgii_code or None,
             "TablaTelefonoEmisor": {"TelefonoEmisor": [phone]} if phone else None,
-            "CorreoEmisor": xt.clean_email(company.email or partner.email),
+            "CorreoEmisor": xt.clean_email(company.email or partner.email, self.type),
             "WebSite": xt.clean_text(company.website, 50),
             "ActividadEconomica": xt.clean_text(
                 company.l10n_do_ecf_economic_activity, 100
@@ -1125,11 +1127,21 @@ class EcfBuilder:
         if rule == "41":
             return {"RNCComprador": rnc, "RazonSocialComprador": name}
         street = ", ".join(p for p in (partner.street, partner.street2) if p)
+        email = xt.clean_email(partner.email, self.type)
+        if partner.email and partner.email.strip() and not email:
+            # R25: CorreoComprador is optional; leave it out and say so (#159).
+            self.notes.append(
+                self.env._(
+                    "The buyer's e-mail %s does not fit DGII's e-mail pattern, so "
+                    "the e-CF was issued without it (CorreoComprador).",
+                    partner.email.strip(),
+                )
+            )
         buyer = {
             "RNCComprador": rnc,
             "IdentificadorExtranjero": None if rnc else foreign_id,
             "RazonSocialComprador": name,
-            "CorreoComprador": xt.clean_email(partner.email),
+            "CorreoComprador": email,
             "DireccionComprador": xt.clean_text(street, 100),
             "ProvinciaComprador": partner.state_id.l10n_do_ecf_dgii_code or None,
             "CodigoInternoComprador": xt.clean_text(partner.ref, 20),
