@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo noupdate="1">
+    <!-- R51: the source URLs of R19, the source and the staleness limit. -->
+    <record id="param_url_csv" model="ir.config_parameter">
+        <field name="key">l10n_do_rnc_registry.url_csv</field>
+        <field
+            name="value"
+        >https://dgii.gov.do/app/WebApps/Consultas/RNC/RNC_CONTRIBUYENTES.zip</field>
+    </record>
+    <record id="param_url_txt" model="ir.config_parameter">
+        <field name="key">l10n_do_rnc_registry.url_txt</field>
+        <field
+            name="value"
+        >https://dgii.gov.do/app/WebApps/Consultas/RNC/DGII_RNC.zip</field>
+    </record>
+    <record id="param_source" model="ir.config_parameter">
+        <field name="key">l10n_do_rnc_registry.source</field>
+        <field name="value">csv</field>
+    </record>
+    <record id="param_stale_days" model="ir.config_parameter">
+        <field name="key">l10n_do_rnc_registry.stale_days</field>
+        <field name="value">14</field>
+    </record>
+</odoo>
