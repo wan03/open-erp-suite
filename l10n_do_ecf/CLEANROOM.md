@@ -57,8 +57,8 @@
   issue's, not the spec's); b383a006-f7f7-4cd3-b2ea-39bfe958c342, 2026-11-30 (issue
   #145: Spanish translations in `i18n/es.po`, written from the module's own strings and
   the DGII terms its spec cites; no Odoo translation or documentation was copied);
-  f187cc1f-5c97-4b09-989b-a4ecdbc40393, 2026-11-30
-  (issue #159: e-mails checked against DGII's XSD pattern, R25)
+  f187cc1f-5c97-4b09-989b-a4ecdbc40393, 2026-11-30 (issue #159: e-mails checked against
+  DGII's XSD pattern, R25)
 - Reused code: none. The signing approach (lxml C14N plus the `certificate` module's
   `_sign`) follows the pattern of Odoo Community's `l10n_es_edi_facturae/xml_utils.py`,
   and the chart-template presets and post-init hook follow `l10n_es_edi_verifactu` (both
