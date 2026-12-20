@@ -96,6 +96,7 @@ odoo-addon-website_sale_wishlist_keep==19.0.*
 ./currency_rate_update_bcrd
 ./delivery_easypost_oca
 ./l10n_do_dgii_formats
+./l10n_do_dgii_returns
 ./l10n_do_ecf
 ./l10n_do_ecf_receiver
 ./l10n_do_ecf_website_sale
