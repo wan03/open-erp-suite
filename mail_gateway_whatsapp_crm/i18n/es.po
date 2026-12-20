@@ -1,0 +1,99 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* mail_gateway_whatsapp_crm
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+
+#. module: mail_gateway_whatsapp_crm
+#: model:ir.model,name:mail_gateway_whatsapp_crm.model_whatsapp_composer
+msgid "Compose a whatsapp message"
+msgstr "Redactar un mensaje de WhatsApp"
+
+#. module: mail_gateway_whatsapp_crm
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_crm.field_account_move__display_name
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_crm.field_crm_lead__display_name
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_crm.field_mail_gateway__display_name
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_crm.field_mail_gateway_whatsapp__display_name
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_crm.field_sale_order__display_name
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_crm.field_whatsapp_composer__display_name
+msgid "Display Name"
+msgstr "Nombre mostrado"
+
+#. module: mail_gateway_whatsapp_crm
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_crm.field_account_move__id
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_crm.field_crm_lead__id
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_crm.field_mail_gateway__id
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_crm.field_mail_gateway_whatsapp__id
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_crm.field_sale_order__id
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_crm.field_whatsapp_composer__id
+msgid "ID"
+msgstr "ID"
+
+#. module: mail_gateway_whatsapp_crm
+#: model:ir.model,name:mail_gateway_whatsapp_crm.model_account_move
+msgid "Journal Entry"
+msgstr "Asiento contable"
+
+#. module: mail_gateway_whatsapp_crm
+#: model:ir.model,name:mail_gateway_whatsapp_crm.model_crm_lead
+msgid "Lead"
+msgstr "Lead"
+
+#. module: mail_gateway_whatsapp_crm
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_crm.field_mail_gateway__whatsapp_lead_team_id
+msgid "Leads from new conversations"
+msgstr "Leads de conversaciones nuevas"
+
+#. module: mail_gateway_whatsapp_crm
+#: model:ir.model,name:mail_gateway_whatsapp_crm.model_mail_gateway
+msgid "Mail Gateway"
+msgstr "Pasarela de mensajes"
+
+#. module: mail_gateway_whatsapp_crm
+#: model:ir.model,name:mail_gateway_whatsapp_crm.model_sale_order
+msgid "Sales Order"
+msgstr "Orden de venta"
+
+#. module: mail_gateway_whatsapp_crm
+#: model_terms:ir.ui.view,arch_db:mail_gateway_whatsapp_crm.crm_lead_view_form
+#: model_terms:ir.ui.view,arch_db:mail_gateway_whatsapp_crm.view_move_form
+#: model_terms:ir.ui.view,arch_db:mail_gateway_whatsapp_crm.view_order_form
+msgid "WhatsApp"
+msgstr "WhatsApp"
+
+#. module: mail_gateway_whatsapp_crm
+#. odoo-python
+#: code:addons/mail_gateway_whatsapp_crm/models/mail_gateway_whatsapp.py:0
+msgid "WhatsApp: %(who)s"
+msgstr "WhatsApp: %(who)s"
+
+#. module: mail_gateway_whatsapp_crm
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_crm.field_account_move__whatsapp_available
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_crm.field_crm_lead__whatsapp_available
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_crm.field_sale_order__whatsapp_available
+msgid "Whatsapp Available"
+msgstr "WhatsApp disponible"
+
+#. module: mail_gateway_whatsapp_crm
+#: model:ir.model,name:mail_gateway_whatsapp_crm.model_mail_gateway_whatsapp
+msgid "Whatsapp Gateway services"
+msgstr "Servicios de pasarela de WhatsApp"
+
+#. module: mail_gateway_whatsapp_crm
+#: model:ir.model.fields,help:mail_gateway_whatsapp_crm.field_mail_gateway__whatsapp_lead_team_id
+msgid ""
+"When set, a message that reaches no document creates a lead in this sales "
+"team, or goes to the open lead of its contact."
+msgstr ""
+"Si se indica, un mensaje que no llega a ningún documento crea un lead en "
+"este equipo de ventas, o se agrega al lead abierto de su contacto."

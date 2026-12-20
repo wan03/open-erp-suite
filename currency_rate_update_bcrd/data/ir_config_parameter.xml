@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 open-erp-suite contributors
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<!-- R14: BCRD's two workbook addresses (R6), editable by an administrator. -->
+<odoo noupdate="1">
+    <record id="param_usd_url" model="ir.config_parameter">
+        <field name="key">currency_rate_update_bcrd.usd_url</field>
+        <field
+            name="value"
+        >https://cdn.bancentral.gov.do/documents/estadisticas/mercado-cambiario/documents/TASA_DOLAR_REFERENCIA_MC.xlsx</field>
+    </record>
+    <record id="param_other_url" model="ir.config_parameter">
+        <field name="key">currency_rate_update_bcrd.other_url</field>
+        <field
+            name="value"
+        >https://cdn.bancentral.gov.do/documents/estadisticas/mercado-cambiario/documents/TASAS_CONVERTIBLES_OTRAS_MONEDAS.xlsx</field>
+    </record>
+</odoo>

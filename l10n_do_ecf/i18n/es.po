@@ -1,0 +1,4424 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* l10n_do_ecf
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-30 11:56+0000\n"
+"PO-Revision-Date: 2026-11-30 11:56+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: l10n_do_ecf
+#. odoo-python
+#: code:addons/l10n_do_ecf/models/l10n_do_ecf_annulment.py:0
+msgid "%(first)s-%(last)s is not inside one e-NCF range of type %(type)s."
+msgstr ""
+"%(first)s-%(last)s no está dentro de un único rango de e-NCF del tipo "
+"%(type)s."
+
+#. module: l10n_do_ecf
+#. odoo-python
+#: code:addons/l10n_do_ecf/models/l10n_do_ecf_response.py:0
+msgid ""
+"%(kind)s from %(subject)s accepted automatically after the revocation check "
+"at %(time)s UTC: the revocation lists of %(signers)s were refreshed and list"
+" none of its certificates."
+msgstr ""
+"%(kind)s de %(subject)s aceptado automáticamente tras la verificación de "
+"revocación a las %(time)s UTC: se actualizaron las listas de revocación de "
+"%(signers)s y ninguna incluye sus certificados."
+
+#. module: l10n_do_ecf
+#. odoo-python
+#: code:addons/l10n_do_ecf/models/account_move.py:0
+msgid ""
+"%(move)s is %(state)s with DGII and cannot be reset to draft. Issue a credit"
+" note, or void an unsent number through ANECF."
+msgstr ""
+"%(move)s está %(state)s ante la DGII y no se puede devolver a borrador. "
+"Emita una nota de crédito o anule un número no enviado mediante ANECF."
+
+#. module: l10n_do_ecf
+#. odoo-python
+#: code:addons/l10n_do_ecf/models/l10n_do_ecf_trusted_root.py:0
+msgid "%(name)s: the file is not one X.509 certificate (%(error)s)."
+msgstr "%(name)s: el archivo no es un único certificado X.509 (%(error)s)."
+
+#. module: l10n_do_ecf
+#. odoo-python
+#: code:addons/l10n_do_ecf/models/l10n_latam_document_type.py:0
+msgid "%(number)s is not a valid e-NCF of type %(type)s."
+msgstr "%(number)s no es un e-NCF válido del tipo %(type)s."
+
+#. module: l10n_do_ecf
+#. odoo-python
+#: code:addons/l10n_do_ecf/models/l10n_do_ecf_revocation.py:0
+msgid ""
+"%(subject)s is not signed by this root (%(root)s) and is not the root "
+"itself. Add sources only for the root or for CAs it signs directly."
+msgstr ""
+"%(subject)s no está firmado por esta raíz (%(root)s) ni es la propia raíz. "
+"Añada fuentes solo para la raíz o para las CA que ella firma directamente."
+
+#. module: l10n_do_ecf
+#. odoo-python
+#: code:addons/l10n_do_ecf/models/l10n_do_ecf_revocation.py:0
+msgid ""
+"%s cannot sign this root's revocation lists: it is not a CA (its "
+"basicConstraints do not set cA)."
+msgstr ""
+"%s no puede firmar las listas de revocación de esta raíz: no es una CA (su "
+"basicConstraints no establece cA)."
+
+#. module: l10n_do_ecf
+#. odoo-python
+#: code:addons/l10n_do_ecf/wizard/l10n_do_ecf_environment_wizard.py:0
+msgid ""
+"%s e-CF documents are still waiting for DGII. Wait until they reach a final "
+"state before changing environment."
+msgstr ""
+"%s documentos e-CF siguen en espera de la DGII. Espere a que lleguen a un "
+"estado final antes de cambiar de ambiente."
+
+#. module: l10n_do_ecf
+#. odoo-python
+#: code:addons/l10n_do_ecf/models/account_move.py:0
+msgid "%s has no matching e-CF type."
+msgstr "%s no tiene un tipo de e-CF correspondiente."
+
+#. module: l10n_do_ecf
+#. odoo-python
+#: code:addons/l10n_do_ecf/models/res_company.py:0
+msgid "%s is not a code of DGII's territorial table."
+msgstr "%s no es un código de la tabla territorial de la DGII."
+
+#. module: l10n_do_ecf
+#. odoo-python
+#: code:addons/l10n_do_ecf/models/account_move.py:0
+msgid "%s is not a valid e-NCF for this document."
+msgstr "%s no es un e-NCF válido para este documento."
+
+#. module: l10n_do_ecf
+#. odoo-python
+#: code:addons/l10n_do_ecf/models/l10n_do_ecf_revocation.py:0
+msgid "%s may not sign CRLs: its keyUsage does not include cRLSign."
+msgstr "%s no puede firmar CRL: su keyUsage no incluye cRLSign."
+
+#. module: l10n_do_ecf
+#. odoo-python
+#: code:addons/l10n_do_ecf/models/l10n_do_ecf_range.py:0
+msgid "%s numbers left"
+msgstr "Quedan %s números"
+
+#. module: l10n_do_ecf
+#. odoo-python
+#: code:addons/l10n_do_ecf/models/l10n_do_ecf_document.py:0
+msgid "%s publishes no revocation list"
+msgstr "%s no publica ninguna lista de revocación"
+
+#. module: l10n_do_ecf
+#. odoo-python
+#: code:addons/l10n_do_ecf/models/l10n_do_ecf_response.py:0
+msgid "%s was already reviewed."
+msgstr "%s ya fue revisado."
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields.selection,name:l10n_do_ecf.selection__account_tax__l10n_do_ecf_billing_indicator__0
+msgid "0 - Not billable"
+msgstr "0 - No facturable"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields.selection,name:l10n_do_ecf.selection__account_tax__l10n_do_ecf_additional_tax_code__001
+msgid "001 - Legal tip"
+msgstr "001 - Propina legal"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields.selection,name:l10n_do_ecf.selection__account_tax__l10n_do_ecf_additional_tax_code__002
+msgid "002 - Telecommunications development contribution (CDT)"
+msgstr "002 - Contribución al desarrollo de las telecomunicaciones (CDT)"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields.selection,name:l10n_do_ecf.selection__account_tax__l10n_do_ecf_additional_tax_code__003
+msgid "003 - ISC on insurance services"
+msgstr "003 - ISC sobre servicios de seguros"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields.selection,name:l10n_do_ecf.selection__account_tax__l10n_do_ecf_additional_tax_code__004
+msgid "004 - ISC on telecommunications services"
+msgstr "004 - ISC sobre servicios de telecomunicaciones"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields.selection,name:l10n_do_ecf.selection__account_tax__l10n_do_ecf_additional_tax_code__005
+msgid "005 - First vehicle registration"
+msgstr "005 - Primera placa de vehículos"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields.selection,name:l10n_do_ecf.selection__account_tax__l10n_do_ecf_additional_tax_code__006
+msgid "006 - ISC on alcohol or tobacco"
+msgstr "006 - ISC sobre alcohol o tabaco"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields.selection,name:l10n_do_ecf.selection__account_tax__l10n_do_ecf_additional_tax_code__007
+msgid "007 - ISC on alcohol or tobacco"
+msgstr "007 - ISC sobre alcohol o tabaco"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields.selection,name:l10n_do_ecf.selection__account_tax__l10n_do_ecf_additional_tax_code__008
+msgid "008 - ISC on alcohol or tobacco"
+msgstr "008 - ISC sobre alcohol o tabaco"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields.selection,name:l10n_do_ecf.selection__account_tax__l10n_do_ecf_additional_tax_code__009
+msgid "009 - ISC on alcohol or tobacco"
+msgstr "009 - ISC sobre alcohol o tabaco"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields.selection,name:l10n_do_ecf.selection__account_move__l10n_do_ecf_income_type__01
+msgid "01 - Operating income"
+msgstr "01 - Ingresos por operaciones"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields.selection,name:l10n_do_ecf.selection__account_tax__l10n_do_ecf_additional_tax_code__010
+msgid "010 - ISC on alcohol or tobacco"
+msgstr "010 - ISC sobre alcohol o tabaco"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields.selection,name:l10n_do_ecf.selection__account_tax__l10n_do_ecf_additional_tax_code__011
+msgid "011 - ISC on alcohol or tobacco"
+msgstr "011 - ISC sobre alcohol o tabaco"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields.selection,name:l10n_do_ecf.selection__account_tax__l10n_do_ecf_additional_tax_code__012
+msgid "012 - ISC on alcohol or tobacco"
+msgstr "012 - ISC sobre alcohol o tabaco"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields.selection,name:l10n_do_ecf.selection__account_tax__l10n_do_ecf_additional_tax_code__013
+msgid "013 - ISC on alcohol or tobacco"
+msgstr "013 - ISC sobre alcohol o tabaco"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields.selection,name:l10n_do_ecf.selection__account_tax__l10n_do_ecf_additional_tax_code__014
+msgid "014 - ISC on alcohol or tobacco"
+msgstr "014 - ISC sobre alcohol o tabaco"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields.selection,name:l10n_do_ecf.selection__account_tax__l10n_do_ecf_additional_tax_code__015
+msgid "015 - ISC on alcohol or tobacco"
+msgstr "015 - ISC sobre alcohol o tabaco"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields.selection,name:l10n_do_ecf.selection__account_tax__l10n_do_ecf_additional_tax_code__016
+msgid "016 - ISC on alcohol or tobacco"
+msgstr "016 - ISC sobre alcohol o tabaco"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields.selection,name:l10n_do_ecf.selection__account_tax__l10n_do_ecf_additional_tax_code__017
+msgid "017 - ISC on alcohol or tobacco"
+msgstr "017 - ISC sobre alcohol o tabaco"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields.selection,name:l10n_do_ecf.selection__account_tax__l10n_do_ecf_additional_tax_code__018
+msgid "018 - ISC on alcohol or tobacco"
+msgstr "018 - ISC sobre alcohol o tabaco"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields.selection,name:l10n_do_ecf.selection__account_tax__l10n_do_ecf_additional_tax_code__019
+msgid "019 - ISC on alcohol or tobacco"
+msgstr "019 - ISC sobre alcohol o tabaco"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields.selection,name:l10n_do_ecf.selection__account_move__l10n_do_ecf_income_type__02
+msgid "02 - Financial income"
+msgstr "02 - Ingresos financieros"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields.selection,name:l10n_do_ecf.selection__account_tax__l10n_do_ecf_additional_tax_code__020
+msgid "020 - ISC on alcohol or tobacco"
+msgstr "020 - ISC sobre alcohol o tabaco"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields.selection,name:l10n_do_ecf.selection__account_tax__l10n_do_ecf_additional_tax_code__021
+msgid "021 - ISC on alcohol or tobacco"
+msgstr "021 - ISC sobre alcohol o tabaco"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields.selection,name:l10n_do_ecf.selection__account_tax__l10n_do_ecf_additional_tax_code__022
+msgid "022 - ISC on alcohol or tobacco"
+msgstr "022 - ISC sobre alcohol o tabaco"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields.selection,name:l10n_do_ecf.selection__account_tax__l10n_do_ecf_additional_tax_code__023
+msgid "023 - ISC on alcohol or tobacco"
+msgstr "023 - ISC sobre alcohol o tabaco"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields.selection,name:l10n_do_ecf.selection__account_tax__l10n_do_ecf_additional_tax_code__024
+msgid "024 - ISC on alcohol or tobacco"
+msgstr "024 - ISC sobre alcohol o tabaco"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields.selection,name:l10n_do_ecf.selection__account_tax__l10n_do_ecf_additional_tax_code__025
+msgid "025 - ISC on alcohol or tobacco"
+msgstr "025 - ISC sobre alcohol o tabaco"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields.selection,name:l10n_do_ecf.selection__account_tax__l10n_do_ecf_additional_tax_code__026
+msgid "026 - ISC on alcohol or tobacco"
+msgstr "026 - ISC sobre alcohol o tabaco"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields.selection,name:l10n_do_ecf.selection__account_tax__l10n_do_ecf_additional_tax_code__027
+msgid "027 - ISC on alcohol or tobacco"
+msgstr "027 - ISC sobre alcohol o tabaco"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields.selection,name:l10n_do_ecf.selection__account_tax__l10n_do_ecf_additional_tax_code__028
+msgid "028 - ISC on alcohol or tobacco"
+msgstr "028 - ISC sobre alcohol o tabaco"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields.selection,name:l10n_do_ecf.selection__account_tax__l10n_do_ecf_additional_tax_code__029
+msgid "029 - ISC on alcohol or tobacco"
+msgstr "029 - ISC sobre alcohol o tabaco"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields.selection,name:l10n_do_ecf.selection__account_move__l10n_do_ecf_income_type__03
+msgid "03 - Extraordinary income"
+msgstr "03 - Ingresos extraordinarios"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields.selection,name:l10n_do_ecf.selection__account_tax__l10n_do_ecf_additional_tax_code__030
+msgid "030 - ISC on alcohol or tobacco"
+msgstr "030 - ISC sobre alcohol o tabaco"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields.selection,name:l10n_do_ecf.selection__account_tax__l10n_do_ecf_additional_tax_code__031
+msgid "031 - ISC on alcohol or tobacco"
+msgstr "031 - ISC sobre alcohol o tabaco"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields.selection,name:l10n_do_ecf.selection__account_tax__l10n_do_ecf_additional_tax_code__032
+msgid "032 - ISC on alcohol or tobacco"
+msgstr "032 - ISC sobre alcohol o tabaco"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields.selection,name:l10n_do_ecf.selection__account_tax__l10n_do_ecf_additional_tax_code__033
+msgid "033 - ISC on alcohol or tobacco"
+msgstr "033 - ISC sobre alcohol o tabaco"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields.selection,name:l10n_do_ecf.selection__account_tax__l10n_do_ecf_additional_tax_code__034
+msgid "034 - ISC on alcohol or tobacco"
+msgstr "034 - ISC sobre alcohol o tabaco"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields.selection,name:l10n_do_ecf.selection__account_tax__l10n_do_ecf_additional_tax_code__035
+msgid "035 - ISC on alcohol or tobacco"
+msgstr "035 - ISC sobre alcohol o tabaco"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields.selection,name:l10n_do_ecf.selection__account_tax__l10n_do_ecf_additional_tax_code__036
+msgid "036 - ISC on alcohol or tobacco"
+msgstr "036 - ISC sobre alcohol o tabaco"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields.selection,name:l10n_do_ecf.selection__account_tax__l10n_do_ecf_additional_tax_code__037
+msgid "037 - ISC on alcohol or tobacco"
+msgstr "037 - ISC sobre alcohol o tabaco"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields.selection,name:l10n_do_ecf.selection__account_tax__l10n_do_ecf_additional_tax_code__038
+msgid "038 - ISC on alcohol or tobacco"
+msgstr "038 - ISC sobre alcohol o tabaco"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields.selection,name:l10n_do_ecf.selection__account_tax__l10n_do_ecf_additional_tax_code__039
+msgid "039 - ISC on alcohol or tobacco"
+msgstr "039 - ISC sobre alcohol o tabaco"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields.selection,name:l10n_do_ecf.selection__account_move__l10n_do_ecf_income_type__04
+msgid "04 - Lease income"
+msgstr "04 - Ingresos por arrendamientos"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields.selection,name:l10n_do_ecf.selection__account_move__l10n_do_ecf_income_type__05
+msgid "05 - Sale of depreciable assets"
+msgstr "05 - Venta de activos depreciables"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields.selection,name:l10n_do_ecf.selection__account_move__l10n_do_ecf_income_type__06
+msgid "06 - Other income"
+msgstr "06 - Otros ingresos"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields.selection,name:l10n_do_ecf.selection__account_tax__l10n_do_ecf_billing_indicator__1
+msgid "1 - ITBIS 18%"
+msgstr "1 - ITBIS 18%"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields.selection,name:l10n_do_ecf.selection__account_tax__l10n_do_ecf_billing_indicator__2
+msgid "2 - ITBIS 16%"
+msgstr "2 - ITBIS 16%"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields.selection,name:l10n_do_ecf.selection__account_tax__l10n_do_ecf_billing_indicator__3
+msgid "3 - ITBIS 0%"
+msgstr "3 - ITBIS 0%"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields.selection,name:l10n_do_ecf.selection__account_tax__l10n_do_ecf_billing_indicator__4
+msgid "4 - Exempt"
+msgstr "4 - Exento"
+
+#. module: l10n_do_ecf
+#: model_terms:ir.ui.view,arch_db:l10n_do_ecf.report_invoice_document_l10n_do_ecf
+msgid "<span class=\"l10n_do_ecf_exempt\"> (E)</span>"
+msgstr "<span class=\"l10n_do_ecf_exempt\"> (E)</span>"
+
+#. module: l10n_do_ecf
+#: model_terms:ir.ui.view,arch_db:l10n_do_ecf.view_move_form_inherit_l10n_do_ecf
+msgid "<strong>DGII observations: </strong>"
+msgstr "<strong>Observaciones de la DGII: </strong>"
+
+#. module: l10n_do_ecf
+#: model_terms:ir.ui.view,arch_db:l10n_do_ecf.view_move_form_inherit_l10n_do_ecf
+msgid "<strong>DGII: </strong>"
+msgstr "<strong>DGII: </strong>"
+
+#. module: l10n_do_ecf
+#: model_terms:ir.ui.view,arch_db:l10n_do_ecf.view_move_form_inherit_l10n_do_ecf
+msgid "<strong>The buyer refused this e-CF: </strong>"
+msgstr "<strong>El comprador rechazó este e-CF: </strong>"
+
+#. module: l10n_do_ecf
+#: model_terms:ir.ui.view,arch_db:l10n_do_ecf.view_l10n_do_ecf_trusted_root_form
+msgid ""
+"A buyer response signed by a certificate that names the buyer's\n"
+"                        RNC changes the e-CF only when that certificate was issued,\n"
+"                        directly or through intermediate CAs sent with the response,\n"
+"                        under a root on this list, and every certificate involved was\n"
+"                        valid both when the response was signed and when it arrived.\n"
+"                        Leave the company empty to use the root for every company. Add\n"
+"                        only roots of certification authorities you trust to vouch for\n"
+"                        RNCs."
+msgstr ""
+"Una respuesta del comprador firmada con un certificado que indica el RNC del"
+" comprador solo modifica el e-CF si ese certificado fue emitido, "
+"directamente o mediante CA intermedias enviadas con la respuesta, bajo una "
+"raíz de esta lista, y si todos los certificados involucrados eran válidos "
+"tanto al firmarse la respuesta como al recibirse. Deje la empresa vacía para"
+" usar la raíz en todas las empresas. Añada solo raíces de autoridades de "
+"certificación en las que confíe para avalar RNC."
+
+#. module: l10n_do_ecf
+#: model_terms:ir.ui.view,arch_db:l10n_do_ecf.view_l10n_do_ecf_trusted_root_form
+msgid ""
+"A buyer response whose signer chains to this root\n"
+"                                counts only when every certificate below the root\n"
+"                                is checked against a current revocation list of its\n"
+"                                issuer and is not on it. Lists are downloaded every\n"
+"                                hour, at least daily and before they expire."
+msgstr ""
+"Una respuesta del comprador cuyo firmante se encadena a esta raíz solo "
+"cuenta si cada certificado por debajo de la raíz se verifica contra una "
+"lista de revocación vigente de su emisor y no figura en ella. Las listas se "
+"descargan cada hora, al menos una vez al día y antes de que venzan."
+
+#. module: l10n_do_ecf
+#. odoo-python
+#: code:addons/l10n_do_ecf/models/account_move.py:0
+msgid ""
+"A credit note that only corrects text (code 2) carries no amounts: set its "
+"line prices to zero."
+msgstr ""
+"Una nota de crédito que solo corrige texto (código 2) no lleva montos: ponga"
+" a cero los precios de sus líneas."
+
+#. module: l10n_do_ecf
+#. odoo-python
+#: code:addons/l10n_do_ecf/models/account_move.py:0
+msgid "A debit note (type 33) needs the document it modifies."
+msgstr "Una nota de débito (tipo 33) necesita el documento que modifica."
+
+#. module: l10n_do_ecf
+#. odoo-python
+#: code:addons/l10n_do_ecf/models/account_move.py:0
+msgid "A document cannot reference itself."
+msgstr "Un documento no puede hacer referencia a sí mismo."
+
+#. module: l10n_do_ecf
+#. odoo-python
+#: code:addons/l10n_do_ecf/models/account_move.py:0
+msgid "A move with e-CF documents cannot be deleted."
+msgstr "Un asiento con documentos e-CF no se puede eliminar."
+
+#. module: l10n_do_ecf
+#. odoo-python
+#: code:addons/l10n_do_ecf/models/l10n_do_ecf_range.py:0
+msgid "A range of type %s needs an expiry date."
+msgstr "Un rango del tipo %s necesita una fecha de vencimiento."
+
+#. module: l10n_do_ecf
+#. odoo-python
+#: code:addons/l10n_do_ecf/models/l10n_do_ecf_range.py:0
+msgid "A range with assigned numbers cannot be deleted."
+msgstr "Un rango con números asignados no se puede eliminar."
+
+#. module: l10n_do_ecf
+#. odoo-python
+#: code:addons/l10n_do_ecf/models/l10n_do_ecf_revocation.py:0
+msgid "A revocation list needs at least one http:// or https:// URL."
+msgstr "Una lista de revocación necesita al menos una URL http:// o https://."
+
+#. module: l10n_do_ecf
+#. odoo-python
+#: code:addons/l10n_do_ecf/models/l10n_do_ecf_document.py:0
+msgid ""
+"A signed %(kind)s for e-CF %(encf)s came from a certificate that is not "
+"trusted for this buyer (%(subject)s, SHA-256 %(fingerprint)s). Accept or "
+"reject it in the e-CF responses."
+msgstr ""
+"Un %(kind)s firmado para el e-CF %(encf)s provino de un certificado que no "
+"es de confianza para este comprador (%(subject)s, SHA-256 %(fingerprint)s). "
+"Acéptelo o rechácelo en las respuestas de e-CF."
+
+#. module: l10n_do_ecf
+#. odoo-python
+#: code:addons/l10n_do_ecf/models/l10n_do_ecf_document.py:0
+msgid ""
+"A signed %(kind)s for e-CF %(encf)s waits for review because of the "
+"revocation check: %(reasons)s (%(subject)s, SHA-256 %(fingerprint)s). It is "
+"accepted automatically if the list becomes available and shows no "
+"revocation; otherwise accept or reject it in the e-CF responses."
+msgstr ""
+"Un %(kind)s firmado para el e-CF %(encf)s espera revisión por la "
+"verificación de revocación: %(reasons)s (%(subject)s, SHA-256 "
+"%(fingerprint)s). Se acepta automáticamente si la lista llega a estar "
+"disponible y no muestra revocación; de lo contrario, acéptelo o rechácelo en"
+" las respuestas de e-CF."
+
+#. module: l10n_do_ecf
+#. odoo-python
+#: code:addons/l10n_do_ecf/models/l10n_do_ecf_annulment.py:0
+msgid "ANECF %s"
+msgstr "ANECF %s"
+
+#. module: l10n_do_ecf
+#: model_terms:ir.ui.view,arch_db:l10n_do_ecf.view_l10n_do_ecf_response_form
+msgid "Accept"
+msgstr "Aceptar"
+
+#. module: l10n_do_ecf
+#: model_terms:ir.ui.view,arch_db:l10n_do_ecf.view_l10n_do_ecf_response_form
+msgid "Accept and trust this certificate"
+msgstr "Aceptar y confiar en este certificado"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields.selection,name:l10n_do_ecf.selection__account_move__l10n_do_ecf_state__accepted
+#: model:ir.model.fields.selection,name:l10n_do_ecf.selection__l10n_do_ecf_document__state__accepted
+#: model:ir.model.fields.selection,name:l10n_do_ecf.selection__l10n_do_ecf_response__state__accepted
+msgid "Accepted"
+msgstr "Aceptado"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_response__auto_accepted
+msgid "Accepted automatically"
+msgstr "Aceptado automáticamente"
+
+#. module: l10n_do_ecf
+#. odoo-python
+#: code:addons/l10n_do_ecf/models/l10n_do_ecf_response.py:0
+#: model:ir.model.fields,help:l10n_do_ecf.field_l10n_do_ecf_response__auto_accepted
+msgid "Accepted automatically after the revocation check."
+msgstr "Aceptado automáticamente tras la verificación de revocación."
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_response__auto_accepted_at
+msgid "Accepted automatically at"
+msgstr "Aceptado automáticamente el"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields.selection,name:l10n_do_ecf.selection__account_move__l10n_do_ecf_state__accepted_conditional
+#: model:ir.model.fields.selection,name:l10n_do_ecf.selection__l10n_do_ecf_document__state__accepted_conditional
+msgid "Accepted with observations"
+msgstr "Aceptado condicional"
+
+#. module: l10n_do_ecf
+#: model:ir.model,name:l10n_do_ecf.model_account_chart_template
+msgid "Account Chart Template"
+msgstr "Plantilla de plan contable"
+
+#. module: l10n_do_ecf
+#: model:ir.model,name:l10n_do_ecf.model_account_move_reversal
+msgid "Account Move Reversal"
+msgstr "Reversión de asiento contable"
+
+#. module: l10n_do_ecf
+#: model:ir.model,name:l10n_do_ecf.model_account_move_send
+msgid "Account Move Send"
+msgstr "Envío de asiento contable"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_document__acecf_attachment_id
+msgid "Acecf Attachment"
+msgstr "Adjunto ACECF"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_annulment__message_needaction
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_range__message_needaction
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_revocation_source__message_needaction
+msgid "Action Needed"
+msgstr "Acción requerida"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_revocation_source__active
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_trusted_root__active
+#: model:ir.model.fields.selection,name:l10n_do_ecf.selection__l10n_do_ecf_range__state__active
+msgid "Active"
+msgstr "Activo"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_range__activity_ids
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_revocation_source__activity_ids
+msgid "Activities"
+msgstr "Actividades"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_response__activity_id
+msgid "Activity"
+msgstr "Actividad"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_range__activity_exception_decoration
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_revocation_source__activity_exception_decoration
+msgid "Activity Exception Decoration"
+msgstr "Decoración de excepción de actividad"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_range__activity_state
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_revocation_source__activity_state
+msgid "Activity State"
+msgstr "Estado de la actividad"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_range__activity_type_icon
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_revocation_source__activity_type_icon
+msgid "Activity Type Icon"
+msgstr "Icono del tipo de actividad"
+
+#. module: l10n_do_ecf
+#: model:ir.model,name:l10n_do_ecf.model_account_debit_note
+msgid "Add Debit Note wizard"
+msgstr "Asistente para añadir nota de débito"
+
+#. module: l10n_do_ecf
+#. odoo-python
+#: code:addons/l10n_do_ecf/models/l10n_do_ecf_annulment.py:0
+msgid "Add the numbers to void."
+msgstr "Añada los números que desea anular."
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields.selection,name:l10n_do_ecf.selection__l10n_do_ecf_revocation_source__origin__manual
+msgid "Added manually"
+msgstr "Añadido manualmente"
+
+#. module: l10n_do_ecf
+#. odoo-python
+#: code:addons/l10n_do_ecf/tools/ecf_builder.py:0
+msgid ""
+"Additional tax %(code)s: %(actual)s differs from DGII's computation "
+"%(expected)s by more than the tolerance; give the global discount or "
+"surcharge the same taxes as the items it applies to."
+msgstr ""
+"Impuesto adicional %(code)s: %(actual)s difiere del cálculo de la DGII "
+"%(expected)s en más de la tolerancia; asigne al descuento o recargo global "
+"los mismos impuestos que los ítems a los que se aplica."
+
+#. module: l10n_do_ecf
+#. odoo-python
+#: code:addons/l10n_do_ecf/models/l10n_do_ecf_annulment.py:0
+msgid "An ANECF holds at most ten types."
+msgstr "Un ANECF contiene como máximo diez tipos."
+
+#. module: l10n_do_ecf
+#. odoo-python
+#: code:addons/l10n_do_ecf/tools/ecf_builder.py:0
+msgid "An e-CF cannot have more than 1,000 lines."
+msgstr "Un e-CF no puede tener más de 1,000 líneas."
+
+#. module: l10n_do_ecf
+#. odoo-python
+#: code:addons/l10n_do_ecf/tools/ecf_builder.py:0
+msgid ""
+"An e-CF carries at most 20 global discounts and surcharges; this one would "
+"carry %s."
+msgstr ""
+"Un e-CF lleva como máximo 20 descuentos y recargos globales; este llevaría "
+"%s."
+
+#. module: l10n_do_ecf
+#. odoo-python
+#: code:addons/l10n_do_ecf/tools/ecf_builder.py:0
+msgid "An e-CF needs at least one product line."
+msgstr "Un e-CF necesita al menos una línea de producto."
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_annulment_line__annulment_id
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_exchange__annulment_id
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_range_void__annulment_id
+msgid "Annulment"
+msgstr "Anulación"
+
+#. module: l10n_do_ecf
+#: model:ir.model.constraint,message:l10n_do_ecf.constraint_account_move_unique_name
+#: model:ir.model.constraint,message:l10n_do_ecf.constraint_account_move_unique_name_latam
+msgid "Another entry with the same name already exists."
+msgstr "Ya existe otra entrada con el mismo nombre."
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields.selection,name:l10n_do_ecf.selection__account_move__l10n_do_ecf_modification_code__1
+msgid "Anula el NCF modificado"
+msgstr "Anula el NCF modificado"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_document__approval_reason
+msgid "Approval Reason"
+msgstr "Motivo de aprobación"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_document__approval_state
+msgid "Approval State"
+msgstr "Estado de aprobación"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_response__snapshot_state
+msgid "Approval or delivery state when held"
+msgstr "Estado de aprobación o de entrega al retenerse"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields.selection,name:l10n_do_ecf.selection__l10n_do_ecf_document__approval_state__approved
+msgid "Approved by the buyer"
+msgstr "Aprobado por el comprador"
+
+#. module: l10n_do_ecf
+#: model_terms:ir.ui.view,arch_db:l10n_do_ecf.view_l10n_do_ecf_revocation_source_form
+#: model_terms:ir.ui.view,arch_db:l10n_do_ecf.view_l10n_do_ecf_revocation_source_search
+#: model_terms:ir.ui.view,arch_db:l10n_do_ecf.view_l10n_do_ecf_trusted_root_form
+msgid "Archived"
+msgstr "Archivado"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_document__arecf_attachment_id
+msgid "Arecf Attachment"
+msgstr "Adjunto ARECF"
+
+#. module: l10n_do_ecf
+#. odoo-python
+#: code:addons/l10n_do_ecf/models/l10n_do_ecf_annulment.py:0
+msgid "At most 10,000 ranges per type."
+msgstr "Como máximo 10,000 rangos por tipo."
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_response__attachment_id
+msgid "Attachment"
+msgstr "Adjunto"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_annulment__message_attachment_count
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_range__message_attachment_count
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_revocation_source__message_attachment_count
+msgid "Attachment Count"
+msgstr "Número de adjuntos"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields.selection,name:l10n_do_ecf.selection__l10n_do_ecf_document__failure_kind__auth
+msgid "Auth"
+msgstr "Autenticación"
+
+#. module: l10n_do_ecf
+#. odoo-python
+#: code:addons/l10n_do_ecf/models/res_company.py:0
+msgid "Authentication (seed): %s"
+msgstr "Autenticación (semilla): %s"
+
+#. module: l10n_do_ecf
+#. odoo-python
+#: code:addons/l10n_do_ecf/models/res_company.py:0
+msgid "Authentication (validation): %s"
+msgstr "Autenticación (validación): %s"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_range__authorization_date
+msgid "Authorization Date"
+msgstr "Fecha de autorización"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,help:l10n_do_ecf.field_res_company__l10n_do_ecf_public_base_url
+#: model:ir.model.fields,help:l10n_do_ecf.field_res_config_settings__l10n_do_ecf_public_base_url
+msgid ""
+"Base URL that DGII and buyers use to reach this database. Defaults to the "
+"database's web.base.url."
+msgstr ""
+"URL base que la DGII y los compradores usan para acceder a esta base de "
+"datos. Por defecto, el web.base.url de la base de datos."
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_exchange__body
+msgid "Body"
+msgstr "Cuerpo"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_res_company__l10n_do_ecf_branch
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_res_config_settings__l10n_do_ecf_branch
+msgid "Branch"
+msgstr "Sucursal"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_response__partner_id
+#: model_terms:ir.ui.view,arch_db:l10n_do_ecf.view_l10n_do_ecf_document_form
+msgid "Buyer"
+msgstr "Comprador"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_document__buyer_rnc
+msgid "Buyer Rnc"
+msgstr "RNC del comprador"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields.selection,name:l10n_do_ecf.selection__l10n_do_ecf_document__delivery_state__not_electronic
+msgid "Buyer is not an electronic receiver"
+msgstr "El comprador no es receptor electrónico"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields.selection,name:l10n_do_ecf.selection__l10n_do_ecf_revocation_source__origin__response
+msgid "Buyer response"
+msgstr "Respuesta del comprador"
+
+#. module: l10n_do_ecf
+#. odoo-python
+#: code:addons/l10n_do_ecf/models/l10n_do_ecf_document.py:0
+#: code:addons/l10n_do_ecf/models/l10n_do_ecf_response.py:0
+msgid "Buyer response to review"
+msgstr "Respuesta del comprador por revisar"
+
+#. module: l10n_do_ecf
+#: model:ir.model,name:l10n_do_ecf.model_l10n_do_ecf_response
+msgid "Buyer response waiting for review"
+msgstr "Respuesta del comprador en espera de revisión"
+
+#. module: l10n_do_ecf
+#. odoo-python
+#: code:addons/l10n_do_ecf/models/l10n_do_ecf_response.py:0
+msgid "Buyer responses are kept with the e-CF and cannot be deleted."
+msgstr ""
+"Las respuestas del comprador se conservan con el e-CF y no se pueden "
+"eliminar."
+
+#. module: l10n_do_ecf
+#: model:ir.actions.act_window,name:l10n_do_ecf.action_l10n_do_ecf_response
+#: model:ir.ui.menu,name:l10n_do_ecf.menu_l10n_do_ecf_response
+msgid "Buyer responses to review"
+msgstr "Respuestas del comprador por revisar"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_revocation_source__crl_number
+msgid "CRL number"
+msgstr "Número de CRL"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_revocation_source__signer_subject
+msgid "CRL signer"
+msgstr "Firmante de la CRL"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_revocation_source__signer_certificate
+msgid "CRL signer certificate"
+msgstr "Certificado del firmante de la CRL"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_revocation_source__signer_key_hash
+msgid "CRL signer key SHA-256"
+msgstr "SHA-256 de la clave del firmante de la CRL"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_revocation_source__signer_public_key
+msgid "CRL signer public key"
+msgstr "Clave pública del firmante de la CRL"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_revocation_source__crl_attachment_id
+#: model_terms:ir.ui.view,arch_db:l10n_do_ecf.view_l10n_do_ecf_revocation_source_form
+msgid "Cached list"
+msgstr "Lista en caché"
+
+#. module: l10n_do_ecf
+#: model_terms:ir.ui.view,arch_db:l10n_do_ecf.view_l10n_do_ecf_environment_wizard_form
+msgid "Cancel"
+msgstr "Cancelar"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_seed__certificate_fingerprint
+msgid "Certificate SHA-256"
+msgstr "SHA-256 del certificado"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_revocation_result__certificate_subject
+msgid "Certificate Subject"
+msgstr "Sujeto del certificado"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_res_company__l10n_do_ecf_certificate_expiry
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_res_config_settings__l10n_do_ecf_certificate_expiry
+msgid "Certificate expiry"
+msgstr "Vencimiento del certificado"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_res_company__l10n_do_ecf_certificate_serial
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_res_config_settings__l10n_do_ecf_certificate_serial
+msgid "Certificate serial number (SN)"
+msgstr "Número de serie del certificado (SN)"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_trusted_certificate__subject
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_res_company__l10n_do_ecf_certificate_subject
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_res_config_settings__l10n_do_ecf_certificate_subject
+msgid "Certificate subject"
+msgstr "Sujeto del certificado"
+
+#. module: l10n_do_ecf
+#: model:ir.model,name:l10n_do_ecf.model_l10n_do_ecf_trusted_certificate
+msgid "Certificate trusted for a buyer's e-CF responses"
+msgstr "Certificado de confianza para las respuestas de e-CF de un comprador"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_res_company__l10n_do_ecf_certificate_warning
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_res_config_settings__l10n_do_ecf_certificate_warning
+msgid "Certificate warning"
+msgstr "Advertencia del certificado"
+
+#. module: l10n_do_ecf
+#: model_terms:ir.ui.view,arch_db:l10n_do_ecf.view_partner_form_inherit_l10n_do_ecf
+msgid ""
+"Certificates allowed to sign this buyer's e-CF receipts and\n"
+"                        commercial approvals, besides those whose serialNumber is the\n"
+"                        buyer's RNC and that were issued under a trusted certification\n"
+"                        authority."
+msgstr ""
+"Certificados autorizados a firmar los acuses de recibo y las aprobaciones "
+"comerciales de e-CF de este comprador, además de aquellos cuyo serialNumber "
+"es el RNC del comprador y que fueron emitidos bajo una autoridad de "
+"certificación de confianza."
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields.selection,name:l10n_do_ecf.selection__account_move__l10n_do_ecf_environment__certecf
+#: model:ir.model.fields.selection,name:l10n_do_ecf.selection__l10n_do_ecf_annulment__environment__certecf
+#: model:ir.model.fields.selection,name:l10n_do_ecf.selection__l10n_do_ecf_directory__environment__certecf
+#: model:ir.model.fields.selection,name:l10n_do_ecf.selection__l10n_do_ecf_document__environment__certecf
+#: model:ir.model.fields.selection,name:l10n_do_ecf.selection__l10n_do_ecf_environment_log__new_environment__certecf
+#: model:ir.model.fields.selection,name:l10n_do_ecf.selection__l10n_do_ecf_environment_log__old_environment__certecf
+#: model:ir.model.fields.selection,name:l10n_do_ecf.selection__l10n_do_ecf_environment_wizard__new_environment__certecf
+#: model:ir.model.fields.selection,name:l10n_do_ecf.selection__l10n_do_ecf_range__environment__certecf
+#: model:ir.model.fields.selection,name:l10n_do_ecf.selection__l10n_do_ecf_token__environment__certecf
+#: model:ir.model.fields.selection,name:l10n_do_ecf.selection__res_company__l10n_do_ecf_environment__certecf
+msgid "Certification"
+msgstr "Certificación"
+
+#. module: l10n_do_ecf
+#: model:ir.model,name:l10n_do_ecf.model_l10n_do_ecf_trusted_root
+msgid "Certification authority trusted for e-CF buyer responses"
+msgstr ""
+"Autoridad de certificación de confianza para las respuestas de compradores a"
+" e-CF"
+
+#. module: l10n_do_ecf
+#. odoo-python
+#: code:addons/l10n_do_ecf/models/res_company.py:0
+msgid "Change DGII environment"
+msgstr "Cambio de ambiente DGII"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_environment_log__change_date
+msgid "Change Date"
+msgstr "Fecha del cambio"
+
+#. module: l10n_do_ecf
+#: model_terms:ir.ui.view,arch_db:l10n_do_ecf.res_config_settings_view_form
+msgid "Change environment"
+msgstr "Cambiar de ambiente"
+
+#. module: l10n_do_ecf
+#: model:ir.model,name:l10n_do_ecf.model_l10n_do_ecf_environment_wizard
+msgid "Change the e-CF environment"
+msgstr "Cambiar el ambiente de e-CF"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_document__check_count
+msgid "Check Count"
+msgstr "Número de consultas"
+
+#. module: l10n_do_ecf
+#: model_terms:ir.ui.view,arch_db:l10n_do_ecf.view_move_form_inherit_l10n_do_ecf
+msgid "Check DGII status"
+msgstr "Consultar estado en la DGII"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_seed__client_ip
+msgid "Client Ip"
+msgstr "IP del cliente"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_annulment_line__ecf_type
+msgid "Code"
+msgstr "Código"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,help:l10n_do_ecf.field_res_country_state__l10n_do_ecf_dgii_code
+msgid "Code of DGII's territorial table, e.g. 010000 for Distrito Nacional."
+msgstr ""
+"Código de la tabla territorial de la DGII, p. ej., 010000 para el Distrito "
+"Nacional."
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,help:l10n_do_ecf.field_uom_uom__l10n_do_ecf_unit_code
+msgid ""
+"Code of DGII's unit table (1-62) written as UnidadMedida on e-CF lines."
+msgstr ""
+"Código de la tabla de unidades de la DGII (1-62) que se escribe como "
+"UnidadMedida en las líneas del e-CF."
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,help:l10n_do_ecf.field_l10n_do_ecf_annulment_line__ecf_type
+#: model:ir.model.fields,help:l10n_do_ecf.field_l10n_do_ecf_range__ecf_type
+msgid "Code used by different localizations"
+msgstr "Código usado por distintas localizaciones"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_account_bank_statement_line__l10n_do_ecf_approval_state
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_account_move__l10n_do_ecf_approval_state
+msgid "Commercial approval"
+msgstr "Aprobación comercial"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields.selection,name:l10n_do_ecf.selection__l10n_do_ecf_response__kind__acecf
+msgid "Commercial approval (ACECF)"
+msgstr "Aprobación comercial (ACECF)"
+
+#. module: l10n_do_ecf
+#. odoo-python
+#: code:addons/l10n_do_ecf/models/res_company.py:0
+msgid "Commercial approval: %s"
+msgstr "Aprobación comercial: %s"
+
+#. module: l10n_do_ecf
+#: model:ir.model,name:l10n_do_ecf.model_res_company
+msgid "Companies"
+msgstr "Empresas"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_annulment__company_id
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_annulment_line__company_id
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_document__company_id
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_environment_log__company_id
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_environment_wizard__company_id
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_range__company_id
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_response__company_id
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_revocation_entry__company_id
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_revocation_result__company_id
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_revocation_source__company_id
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_seed__company_id
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_token__company_id
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_trusted_root__company_id
+msgid "Company"
+msgstr "Empresa"
+
+#. module: l10n_do_ecf
+#: model:l10n_latam.document.type,name:l10n_do_ecf.document_type_45
+#: model:l10n_latam.document.type,report_name:l10n_do_ecf.document_type_45
+msgid "Comprobante Electrónico Gubernamental"
+msgstr "Comprobante Electrónico Gubernamental"
+
+#. module: l10n_do_ecf
+#: model:l10n_latam.document.type,name:l10n_do_ecf.document_type_41
+#: model:l10n_latam.document.type,report_name:l10n_do_ecf.document_type_41
+msgid "Comprobante Electrónico de Compras"
+msgstr "Comprobante Electrónico de Compras"
+
+#. module: l10n_do_ecf
+#: model:l10n_latam.document.type,name:l10n_do_ecf.document_type_46
+#: model:l10n_latam.document.type,report_name:l10n_do_ecf.document_type_46
+msgid "Comprobante Electrónico para Exportaciones"
+msgstr "Comprobante Electrónico para Exportaciones"
+
+#. module: l10n_do_ecf
+#: model:l10n_latam.document.type,name:l10n_do_ecf.document_type_43
+#: model:l10n_latam.document.type,report_name:l10n_do_ecf.document_type_43
+msgid "Comprobante Electrónico para Gastos Menores"
+msgstr "Comprobante Electrónico para Gastos Menores"
+
+#. module: l10n_do_ecf
+#: model:l10n_latam.document.type,name:l10n_do_ecf.document_type_47
+#: model:l10n_latam.document.type,report_name:l10n_do_ecf.document_type_47
+msgid "Comprobante Electrónico para Pagos al Exterior"
+msgstr "Comprobante Electrónico para Pagos al Exterior"
+
+#. module: l10n_do_ecf
+#: model:l10n_latam.document.type,name:l10n_do_ecf.document_type_44
+#: model:l10n_latam.document.type,report_name:l10n_do_ecf.document_type_44
+msgid "Comprobante Electrónico para Regímenes Especiales"
+msgstr "Comprobante Electrónico para Regímenes Especiales"
+
+#. module: l10n_do_ecf
+#: model:ir.model,name:l10n_do_ecf.model_res_config_settings
+msgid "Config Settings"
+msgstr "Ajustes de configuración"
+
+#. module: l10n_do_ecf
+#: model_terms:ir.ui.view,arch_db:l10n_do_ecf.view_l10n_do_ecf_environment_wizard_form
+msgid "Confirm the change"
+msgstr "Confirmar el cambio"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_environment_wizard__confirmation
+msgid "Confirmation"
+msgstr "Confirmación"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_revocation_source__consecutive_failures
+msgid "Consecutive Failures"
+msgstr "Fallos consecutivos"
+
+#. module: l10n_do_ecf
+#: model:ir.model,name:l10n_do_ecf.model_res_partner
+msgid "Contact"
+msgstr "Contacto"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_trusted_root__content_filename
+msgid "Content Filename"
+msgstr "Nombre del archivo de contenido"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_account_bank_statement_line__l10n_do_ecf_contingency_ncf
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_account_move__l10n_do_ecf_contingency_ncf
+msgid "Contingency NCF (series B)"
+msgstr "NCF de contingencia (serie B)"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_account_bank_statement_line__l10n_do_ecf_contingency_date
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_account_move__l10n_do_ecf_contingency_date
+msgid "Contingency NCF date"
+msgstr "Fecha del NCF de contingencia"
+
+#. module: l10n_do_ecf
+#: model_terms:ir.ui.view,arch_db:l10n_do_ecf.view_move_form_inherit_l10n_do_ecf
+msgid "Contingency replacement"
+msgstr "Reemplazo de contingencia"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields.selection,name:l10n_do_ecf.selection__account_move__l10n_do_ecf_modification_code__2
+msgid "Corrige Texto del Comprobante Fiscal modificado"
+msgstr "Corrige Texto del Comprobante Fiscal modificado"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields.selection,name:l10n_do_ecf.selection__account_move__l10n_do_ecf_modification_code__3
+msgid "Corrige montos del NCF modificado"
+msgstr "Corrige montos del NCF modificado"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_annulment_line__count
+msgid "Count"
+msgstr "Cantidad"
+
+#. module: l10n_do_ecf
+#: model:ir.model,name:l10n_do_ecf.model_res_country_state
+msgid "Country state"
+msgstr "Provincia"
+
+#. module: l10n_do_ecf
+#: model_terms:ir.ui.view,arch_db:l10n_do_ecf.res_config_settings_view_form
+msgid "Create pre-certification ranges"
+msgstr "Crear rangos de precertificación"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_annulment__create_uid
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_annulment_line__create_uid
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_directory__create_uid
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_document__create_uid
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_environment_log__create_uid
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_environment_wizard__create_uid
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_exchange__create_uid
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_range__create_uid
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_range_void__create_uid
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_response__create_uid
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_revocation_entry__create_uid
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_revocation_result__create_uid
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_revocation_source__create_uid
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_seed__create_uid
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_token__create_uid
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_trusted_certificate__create_uid
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_trusted_root__create_uid
+msgid "Created by"
+msgstr "Creado por"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_annulment__create_date
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_annulment_line__create_date
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_directory__create_date
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_document__create_date
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_environment_log__create_date
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_environment_wizard__create_date
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_exchange__create_date
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_range__create_date
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_range_void__create_date
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_response__create_date
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_revocation_entry__create_date
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_revocation_result__create_date
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_revocation_source__create_date
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_seed__create_date
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_token__create_date
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_trusted_certificate__create_date
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_trusted_root__create_date
+msgid "Created on"
+msgstr "Creado el"
+
+#. module: l10n_do_ecf
+#. odoo-python
+#: code:addons/l10n_do_ecf/models/account_move.py:0
+msgid "Credit notes on e-CF types 41, 43 and 47 are not supported."
+msgstr ""
+"Las notas de crédito de los tipos de e-CF 41, 43 y 47 no están soportadas."
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_environment_wizard__old_environment
+#: model:ir.model.fields.selection,name:l10n_do_ecf.selection__l10n_do_ecf_revocation_source__state__current
+msgid "Current"
+msgstr "Actual"
+
+#. module: l10n_do_ecf
+#: model_terms:ir.ui.view,arch_db:l10n_do_ecf.report_invoice_document_l10n_do_ecf
+msgid "Código de Seguridad:"
+msgstr "Código de Seguridad:"
+
+#. module: l10n_do_ecf
+#: model_terms:ir.ui.view,arch_db:l10n_do_ecf.view_l10n_do_ecf_document_form
+msgid "DGII"
+msgstr "DGII"
+
+#. module: l10n_do_ecf
+#. odoo-python
+#: code:addons/l10n_do_ecf/models/l10n_do_ecf_client.py:0
+msgid "DGII cannot be reached: %s"
+msgstr "No se puede contactar a la DGII: %s"
+
+#. module: l10n_do_ecf
+#. odoo-python
+#: code:addons/l10n_do_ecf/models/l10n_do_ecf_document.py:0
+msgid "DGII does not know TrackId %s."
+msgstr "La DGII no conoce el TrackId %s."
+
+#. module: l10n_do_ecf
+#: model:ir.model,name:l10n_do_ecf.model_l10n_do_ecf_client
+msgid "DGII e-CF web service client"
+msgstr "Cliente del servicio web de e-CF de la DGII"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_res_company__l10n_do_ecf_environment
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_res_config_settings__l10n_do_ecf_environment
+msgid "DGII environment"
+msgstr "Ambiente DGII"
+
+#. module: l10n_do_ecf
+#. odoo-python
+#: code:addons/l10n_do_ecf/models/l10n_do_ecf_document.py:0
+msgid "DGII gave no final answer within 72 hours."
+msgstr "La DGII no dio una respuesta final en 72 horas."
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_account_bank_statement_line__l10n_do_ecf_dgii_messages
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_account_move__l10n_do_ecf_dgii_messages
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_annulment__messages
+msgid "DGII messages"
+msgstr "Mensajes de la DGII"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_res_company__l10n_do_ecf_offline
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_res_config_settings__l10n_do_ecf_offline
+msgid "DGII offline mode"
+msgstr "Modo fuera de línea DGII"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_res_country_state__l10n_do_ecf_dgii_code
+msgid "DGII province code"
+msgstr "Código de provincia DGII"
+
+#. module: l10n_do_ecf
+#. odoo-python
+#: code:addons/l10n_do_ecf/models/l10n_do_ecf_client.py:0
+msgid ""
+"DGII refused the signed seed: %s\n"
+"Check in DGII's Oficina Virtual that the certificate holder is delegated for this RNC."
+msgstr ""
+"La DGII rechazó la semilla firmada: %s\n"
+"Verifique en la Oficina Virtual de la DGII que el titular del certificado está delegado para este RNC."
+
+#. module: l10n_do_ecf
+#. odoo-python
+#: code:addons/l10n_do_ecf/models/l10n_do_ecf_annulment.py:0
+msgid "DGII refused the voiding request: %s"
+msgstr "La DGII rechazó la solicitud de anulación: %s"
+
+#. module: l10n_do_ecf
+#. odoo-python
+#: code:addons/l10n_do_ecf/models/res_company.py:0
+msgid "DGII requires HTTPS on the standard port (443) for these services."
+msgstr "La DGII exige HTTPS en el puerto estándar (443) para estos servicios."
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_uom_uom__l10n_do_ecf_unit_code
+msgid "DGII unit code"
+msgstr "Código de unidad DGII"
+
+#. module: l10n_do_ecf
+#. odoo-python
+#: code:addons/l10n_do_ecf/models/uom_uom.py:0
+msgid "DGII unit codes go from 1 to 62."
+msgstr "Los códigos de unidad de la DGII van del 1 al 62."
+
+#. module: l10n_do_ecf
+#. odoo-python
+#: code:addons/l10n_do_ecf/models/l10n_do_ecf_annulment.py:0
+msgid "DGII voided %s numbers."
+msgstr "La DGII anuló %s números."
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,help:l10n_do_ecf.field_account_tax__l10n_do_ecf_billing_indicator
+msgid "DGII's IndicadorFacturacion for lines carrying this ITBIS tax."
+msgstr ""
+"IndicadorFacturacion de la DGII para las líneas que llevan este impuesto "
+"ITBIS."
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,help:l10n_do_ecf.field_account_tax__l10n_do_ecf_additional_tax_code
+msgid "DGII's code (Tabla I) for an additional tax such as the legal tip."
+msgstr ""
+"Código de la DGII (Tabla I) para un impuesto adicional, como la propina "
+"legal."
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_document__delivery_count
+msgid "Delivery Count"
+msgstr "Número de entregas"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_document__delivery_next_at
+msgid "Delivery Next At"
+msgstr "Próxima entrega el"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_document__delivery_reason
+msgid "Delivery Reason"
+msgstr "Motivo de entrega"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_document__delivery_state
+msgid "Delivery State"
+msgstr "Estado de entrega"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields.selection,name:l10n_do_ecf.selection__l10n_do_ecf_document__delivery_state__delivery_error
+msgid "Delivery error"
+msgstr "Error de entrega"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_account_bank_statement_line__l10n_do_ecf_delivery_state
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_account_move__l10n_do_ecf_delivery_state
+msgid "Delivery to buyer"
+msgstr "Entrega al comprador"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_document__dgii_code
+msgid "Dgii Code"
+msgstr "Código DGII"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_document__dgii_messages
+msgid "Dgii Messages"
+msgstr "Mensajes DGII"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_account_chart_template__display_name
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_account_debit_note__display_name
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_account_move__display_name
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_account_move_line__display_name
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_account_move_reversal__display_name
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_account_move_send__display_name
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_account_tax__display_name
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_ir_http__display_name
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_annulment__display_name
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_annulment_line__display_name
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_client__display_name
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_directory__display_name
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_document__display_name
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_environment_log__display_name
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_environment_wizard__display_name
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_exchange__display_name
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_range__display_name
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_range_void__display_name
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_response__display_name
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_revocation_entry__display_name
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_revocation_result__display_name
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_revocation_source__display_name
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_seed__display_name
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_token__display_name
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_trusted_certificate__display_name
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_trusted_root__display_name
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_latam_document_type__display_name
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_product_template__display_name
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_res_company__display_name
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_res_config_settings__display_name
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_res_country_state__display_name
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_res_partner__display_name
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_uom_uom__display_name
+msgid "Display Name"
+msgstr "Nombre mostrado"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_exchange__document_id
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_response__document_id
+#: model_terms:ir.ui.view,arch_db:l10n_do_ecf.view_move_form_inherit_l10n_do_ecf
+msgid "Document"
+msgstr "Documento"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_document__document_type_id
+msgid "Document Type"
+msgstr "Tipo de documento"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_res_company__l10n_do_ecf_send_rate
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_res_config_settings__l10n_do_ecf_send_rate
+msgid "Documents sent per minute"
+msgstr "Documentos enviados por minuto"
+
+#. module: l10n_do_ecf
+#: model:ir.ui.menu,name:l10n_do_ecf.menu_l10n_do_ecf_root
+msgid "Dominican e-CF"
+msgstr "e-CF dominicano"
+
+#. module: l10n_do_ecf
+#: model_terms:ir.ui.view,arch_db:l10n_do_ecf.res_config_settings_view_form
+msgid "Dominican e-CF (DGII)"
+msgstr "e-CF dominicano (DGII)"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields.selection,name:l10n_do_ecf.selection__l10n_do_ecf_annulment__state__done
+msgid "Done"
+msgstr "Hecho"
+
+#. module: l10n_do_ecf
+#: model_terms:ir.ui.view,arch_db:l10n_do_ecf.view_l10n_do_ecf_revocation_source_form
+#: model_terms:ir.ui.view,arch_db:l10n_do_ecf.view_l10n_do_ecf_revocation_source_list
+msgid "Download now"
+msgstr "Descargar ahora"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_revocation_source__crl_url
+msgid "Downloaded from"
+msgstr "Descargada de"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields.selection,name:l10n_do_ecf.selection__l10n_do_ecf_annulment__state__draft
+msgid "Draft"
+msgstr "Borrador"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_document__ecf_type
+msgid "Ecf Type"
+msgstr "Tipo de e-CF"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_res_company__l10n_do_ecf_economic_activity
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_res_config_settings__l10n_do_ecf_economic_activity
+msgid "Economic activity"
+msgstr "Actividad económica"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_res_company__l10n_do_ecf_start_date
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_res_config_settings__l10n_do_ecf_start_date
+msgid "Electronic issuer since"
+msgstr "Emisor electrónico desde"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,help:l10n_do_ecf.field_l10n_do_ecf_token__service_url
+msgid "Empty for DGII; the authentication URL of the buyer otherwise."
+msgstr ""
+"Vacío para la DGII; en otro caso, la URL de autenticación del comprador."
+
+#. module: l10n_do_ecf
+#. odoo-python
+#: code:addons/l10n_do_ecf/models/account_move.py:0
+msgid "Enter the date of the replaced NCF."
+msgstr "Introduzca la fecha del NCF reemplazado."
+
+#. module: l10n_do_ecf
+#. odoo-python
+#: code:addons/l10n_do_ecf/models/account_move.py:0
+msgid "Enter the series-B NCF (11 characters) that is replaced."
+msgstr "Introduzca el NCF de serie B (11 caracteres) que se reemplaza."
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_revocation_source__entry_count
+msgid "Entries"
+msgstr "Asientos"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_revocation_source__entry_ids
+msgid "Entry"
+msgstr "Asiento"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_annulment__environment
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_directory__environment
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_document__environment
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_range__environment
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_token__environment
+msgid "Environment"
+msgstr "Ambiente"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_res_company__l10n_do_ecf_environment_log_ids
+msgid "Environment changes"
+msgstr "Cambios de ambiente"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_exchange__error
+#: model:ir.model.fields.selection,name:l10n_do_ecf.selection__l10n_do_ecf_document__failure_kind__error
+msgid "Error"
+msgstr "Error"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_response__estado
+msgid "Estado"
+msgstr "Estado"
+
+#. module: l10n_do_ecf
+#: model_terms:ir.ui.view,arch_db:l10n_do_ecf.view_l10n_do_ecf_trusted_root_form
+msgid "Every company"
+msgstr "Todas las empresas"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_annulment__exchange_ids
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_document__exchange_ids
+msgid "Exchange"
+msgstr "Intercambio"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_exchange__exchange_date
+msgid "Exchange Date"
+msgstr "Fecha del intercambio"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields.selection,name:l10n_do_ecf.selection__l10n_do_ecf_range__state__exhausted
+msgid "Exhausted"
+msgstr "Agotado"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields.selection,name:l10n_do_ecf.selection__l10n_do_ecf_range__state__expired
+msgid "Expired"
+msgstr "Vencido"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_token__expires_at
+msgid "Expires At"
+msgstr "Vence el"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_range__expiry_date
+msgid "Expiry Date"
+msgstr "Fecha de vencimiento"
+
+#. module: l10n_do_ecf
+#: model:l10n_latam.document.type,name:l10n_do_ecf.document_type_32
+#: model:l10n_latam.document.type,report_name:l10n_do_ecf.document_type_32
+msgid "Factura de Consumo Electrónica"
+msgstr "Factura de Consumo Electrónica"
+
+#. module: l10n_do_ecf
+#: model:l10n_latam.document.type,name:l10n_do_ecf.document_type_31
+#: model:l10n_latam.document.type,report_name:l10n_do_ecf.document_type_31
+msgid "Factura de Crédito Fiscal Electrónica"
+msgstr "Factura de Crédito Fiscal Electrónica"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields.selection,name:l10n_do_ecf.selection__l10n_do_ecf_annulment__state__failed
+msgid "Failed"
+msgstr "Fallido"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_document__failure_kind
+msgid "Failure Kind"
+msgstr "Tipo de fallo"
+
+#. module: l10n_do_ecf
+#: model_terms:ir.ui.view,arch_db:l10n_do_ecf.report_invoice_document_l10n_do_ecf
+msgid "Fecha Emisión:"
+msgstr "Fecha Emisión:"
+
+#. module: l10n_do_ecf
+#: model_terms:ir.ui.view,arch_db:l10n_do_ecf.report_invoice_document_l10n_do_ecf
+msgid "Fecha Vencimiento:"
+msgstr "Fecha Vencimiento:"
+
+#. module: l10n_do_ecf
+#: model_terms:ir.ui.view,arch_db:l10n_do_ecf.report_invoice_document_l10n_do_ecf
+msgid "Fecha de Firma Digital:"
+msgstr "Fecha de Firma Digital:"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,help:l10n_do_ecf.field_l10n_do_ecf_document__signed_at_local
+msgid "FechaHoraFirma as written in the XML (Dominican local time)."
+msgstr "FechaHoraFirma tal como figura en el XML (hora local dominicana)."
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_directory__fetched_at
+msgid "Fetched At"
+msgstr "Obtenida el"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_document__filename
+msgid "Filename"
+msgstr "Nombre del archivo"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields.selection,name:l10n_do_ecf.selection__res_partner__l10n_do_ecf_fiscal_category__final_consumer
+msgid "Final consumer"
+msgstr "Consumidor final"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_annulment_line__first_number
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_range__first_number
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_range_void__first_number
+msgid "First Number"
+msgstr "Primer número"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_revocation_source__first_seen_at
+msgid "First Seen At"
+msgstr "Visto por primera vez el"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_revocation_source__first_seen_response_id
+msgid "First Seen Response"
+msgstr "Primera respuesta vista"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_revocation_source__first_url
+msgid "First Url"
+msgstr "Primera URL"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_res_partner__l10n_do_ecf_fiscal_category
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_res_users__l10n_do_ecf_fiscal_category
+msgid "Fiscal category (e-CF)"
+msgstr "Categoría fiscal (e-CF)"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_annulment__message_follower_ids
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_range__message_follower_ids
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_revocation_source__message_follower_ids
+msgid "Followers"
+msgstr "Seguidores"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_annulment__message_partner_ids
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_range__message_partner_ids
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_revocation_source__message_partner_ids
+msgid "Followers (Partners)"
+msgstr "Seguidores (contactos)"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,help:l10n_do_ecf.field_l10n_do_ecf_range__activity_type_icon
+#: model:ir.model.fields,help:l10n_do_ecf.field_l10n_do_ecf_revocation_source__activity_type_icon
+msgid "Font awesome icon e.g. fa-tasks"
+msgstr "Icono de Font Awesome, p. ej., fa-tasks"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields.selection,name:l10n_do_ecf.selection__res_partner__l10n_do_ecf_fiscal_category__foreign
+msgid "Foreign"
+msgstr "Extranjero"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_annulment__generated_at
+msgid "Generated at (DGII time)"
+msgstr "Generada el (hora de la DGII)"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields.selection,name:l10n_do_ecf.selection__product_template__l10n_do_ecf_adjustment_kind__discount
+msgid "Global discount"
+msgstr "Descuento global"
+
+#. module: l10n_do_ecf
+#. odoo-python
+#: code:addons/l10n_do_ecf/tools/ecf_builder.py:0
+msgid ""
+"Global discounts and surcharges are not allowed on type %(type)s (line "
+"%(line)s)."
+msgstr ""
+"Los descuentos y recargos globales no están permitidos en el tipo %(type)s "
+"(línea %(line)s)."
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields.selection,name:l10n_do_ecf.selection__product_template__l10n_do_ecf_adjustment_kind__surcharge
+msgid "Global surcharge"
+msgstr "Recargo global"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields.selection,name:l10n_do_ecf.selection__res_partner__l10n_do_ecf_fiscal_category__government
+msgid "Government body"
+msgstr "Entidad gubernamental"
+
+#. module: l10n_do_ecf
+#: model:ir.model,name:l10n_do_ecf.model_ir_http
+msgid "HTTP Routing"
+msgstr "Enrutamiento HTTP"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields.selection,name:l10n_do_ecf.selection__l10n_do_ecf_revocation_source__last_error_kind__http
+msgid "HTTP error"
+msgstr "Error HTTP"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_annulment__has_message
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_range__has_message
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_revocation_source__has_message
+msgid "Has Message"
+msgstr "Tiene mensajes"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_account_chart_template__id
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_account_debit_note__id
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_account_move__id
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_account_move_line__id
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_account_move_reversal__id
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_account_move_send__id
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_account_tax__id
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_ir_http__id
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_annulment__id
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_annulment_line__id
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_client__id
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_directory__id
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_document__id
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_environment_log__id
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_environment_wizard__id
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_exchange__id
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_range__id
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_range_void__id
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_response__id
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_revocation_entry__id
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_revocation_result__id
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_revocation_source__id
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_seed__id
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_token__id
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_trusted_certificate__id
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_trusted_root__id
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_latam_document_type__id
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_product_template__id
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_res_company__id
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_res_config_settings__id
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_res_country_state__id
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_res_partner__id
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_uom_uom__id
+msgid "ID"
+msgstr "ID"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields.selection,name:l10n_do_ecf.selection__account_tax__l10n_do_ecf_withholding_kind__isr
+msgid "ISR withheld"
+msgstr "ISR retenido"
+
+#. module: l10n_do_ecf
+#. odoo-python
+#: code:addons/l10n_do_ecf/tools/ecf_builder.py:0
+msgid "ITBIS 0%"
+msgstr "ITBIS 0%"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields.selection,name:l10n_do_ecf.selection__account_tax__l10n_do_ecf_withholding_kind__itbis
+msgid "ITBIS withheld"
+msgstr "ITBIS retenido"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_range__activity_exception_icon
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_revocation_source__activity_exception_icon
+msgid "Icon"
+msgstr "Icono"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,help:l10n_do_ecf.field_l10n_do_ecf_range__activity_exception_icon
+#: model:ir.model.fields,help:l10n_do_ecf.field_l10n_do_ecf_revocation_source__activity_exception_icon
+msgid "Icon to indicate an exception activity."
+msgstr "Icono que indica una actividad de excepción."
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,help:l10n_do_ecf.field_l10n_do_ecf_annulment__message_needaction
+#: model:ir.model.fields,help:l10n_do_ecf.field_l10n_do_ecf_range__message_needaction
+#: model:ir.model.fields,help:l10n_do_ecf.field_l10n_do_ecf_revocation_source__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr "Si está marcado, hay mensajes nuevos que requieren su atención."
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,help:l10n_do_ecf.field_l10n_do_ecf_annulment__message_has_error
+#: model:ir.model.fields,help:l10n_do_ecf.field_l10n_do_ecf_annulment__message_has_sms_error
+#: model:ir.model.fields,help:l10n_do_ecf.field_l10n_do_ecf_range__message_has_error
+#: model:ir.model.fields,help:l10n_do_ecf.field_l10n_do_ecf_range__message_has_sms_error
+#: model:ir.model.fields,help:l10n_do_ecf.field_l10n_do_ecf_revocation_source__message_has_error
+#: model:ir.model.fields,help:l10n_do_ecf.field_l10n_do_ecf_revocation_source__message_has_sms_error
+msgid "If checked, some messages have a delivery error."
+msgstr "Si está marcado, algunos mensajes tienen un error de entrega."
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_revocation_source__ignored_urls
+msgid "Ignored URLs"
+msgstr "URL ignoradas"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_account_bank_statement_line__l10n_do_ecf_income_type
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_account_move__l10n_do_ecf_income_type
+msgid "Income type (DGII)"
+msgstr "Tipo de ingreso (DGII)"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_annulment__message_is_follower
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_range__message_is_follower
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_revocation_source__message_is_follower
+msgid "Is Follower"
+msgstr "Es seguidor"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_document__issue_date
+msgid "Issue Date"
+msgstr "Fecha de emisión"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_res_company__l10n_do_ecf_enabled
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_res_config_settings__l10n_do_ecf_enabled
+#: model_terms:ir.ui.view,arch_db:l10n_do_ecf.res_config_settings_view_form
+msgid "Issue e-CF"
+msgstr "Emitir e-CF"
+
+#. module: l10n_do_ecf
+#: model_terms:ir.ui.view,arch_db:l10n_do_ecf.view_move_form_inherit_l10n_do_ecf
+msgid "Issue replacing e-CF"
+msgstr "Emitir e-CF de reemplazo"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_seed__issued_at
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_token__issued_at
+msgid "Issued At"
+msgstr "Emitido el"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_account_bank_statement_line__l10n_do_ecf_contingency
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_account_move__l10n_do_ecf_contingency
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_document__is_contingency
+msgid "Issued in contingency"
+msgstr "Emitido en contingencia"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_revocation_result__issuer_subject
+msgid "Issuer"
+msgstr "Emisor"
+
+#. module: l10n_do_ecf
+#: model_terms:ir.ui.view,arch_db:l10n_do_ecf.res_config_settings_view_form
+msgid "Issuer data for DGII"
+msgstr "Datos del emisor para la DGII"
+
+#. module: l10n_do_ecf
+#: model:ir.model,name:l10n_do_ecf.model_account_move
+msgid "Journal Entry"
+msgstr "Asiento contable"
+
+#. module: l10n_do_ecf
+#: model:ir.model,name:l10n_do_ecf.model_account_move_line
+msgid "Journal Item"
+msgstr "Apunte contable"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_response__kind
+msgid "Kind"
+msgstr "Clase"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_account_bank_statement_line__l10n_do_ecf_certificate_warning
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_account_move__l10n_do_ecf_certificate_warning
+msgid "L10N Do Ecf Certificate Warning"
+msgstr "Advertencia del certificado de e-CF"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_res_company__l10n_do_ecf_service_url_warning
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_res_config_settings__l10n_do_ecf_service_url_warning
+msgid "L10N Do Ecf Service Url Warning"
+msgstr "Advertencia de la URL de servicio de e-CF"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_revocation_source__last_attempt_at
+msgid "Last Attempt At"
+msgstr "Último intento el"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_revocation_source__last_attempt_failed
+msgid "Last Attempt Failed"
+msgstr "Último intento fallido"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_document__last_check_at
+msgid "Last Check At"
+msgstr "Última consulta el"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_revocation_source__last_error
+msgid "Last Error"
+msgstr "Último error"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_revocation_source__last_error_kind
+msgid "Last Error Kind"
+msgstr "Tipo del último error"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_annulment_line__last_number
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_range__last_number
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_range_void__last_number
+msgid "Last Number"
+msgstr "Último número"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_annulment__write_uid
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_annulment_line__write_uid
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_directory__write_uid
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_document__write_uid
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_environment_log__write_uid
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_environment_wizard__write_uid
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_exchange__write_uid
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_range__write_uid
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_range_void__write_uid
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_response__write_uid
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_revocation_entry__write_uid
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_revocation_result__write_uid
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_revocation_source__write_uid
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_seed__write_uid
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_token__write_uid
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_trusted_certificate__write_uid
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_trusted_root__write_uid
+msgid "Last Updated by"
+msgstr "Última actualización por"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_annulment__write_date
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_annulment_line__write_date
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_directory__write_date
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_document__write_date
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_environment_log__write_date
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_environment_wizard__write_date
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_exchange__write_date
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_range__write_date
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_range_void__write_date
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_response__write_date
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_revocation_entry__write_date
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_revocation_result__write_date
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_revocation_source__write_date
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_seed__write_date
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_token__write_date
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_trusted_certificate__write_date
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_trusted_root__write_date
+msgid "Last Updated on"
+msgstr "Última actualización el"
+
+#. module: l10n_do_ecf
+#: model_terms:ir.ui.view,arch_db:l10n_do_ecf.view_l10n_do_ecf_revocation_source_form
+msgid "Last attempt"
+msgstr "Último intento"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_revocation_result__last_error
+msgid "Last download error"
+msgstr "Último error de descarga"
+
+#. module: l10n_do_ecf
+#: model_terms:ir.ui.view,arch_db:l10n_do_ecf.view_l10n_do_ecf_revocation_source_search
+msgid "Last download failed"
+msgstr "Falló la última descarga"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_revocation_source__downloaded_at
+msgid "Last success"
+msgstr "Último éxito"
+
+#. module: l10n_do_ecf
+#: model:ir.model,name:l10n_do_ecf.model_l10n_latam_document_type
+msgid "Latam Document Type"
+msgstr "Tipo de documento LATAM"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_account_bank_statement_line__l10n_do_ecf_document_id
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_account_move__l10n_do_ecf_document_id
+msgid "Latest e-CF document"
+msgstr "Último documento e-CF"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,help:l10n_do_ecf.field_l10n_do_ecf_revocation_entry__company_id
+#: model:ir.model.fields,help:l10n_do_ecf.field_l10n_do_ecf_revocation_source__company_id
+#: model:ir.model.fields,help:l10n_do_ecf.field_l10n_do_ecf_trusted_root__company_id
+msgid "Leave empty to trust this root for every company of the database."
+msgstr ""
+"Deje vacío para confiar en esta raíz en todas las empresas de la base de "
+"datos."
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_annulment__line_ids
+msgid "Line"
+msgstr "Línea"
+
+#. module: l10n_do_ecf
+#. odoo-python
+#: code:addons/l10n_do_ecf/tools/ecf_builder.py:0
+msgid "Line %(line)s cannot be a global discount or surcharge: %(problem)s."
+msgstr ""
+"La línea %(line)s no puede ser un descuento o recargo global: %(problem)s."
+
+#. module: l10n_do_ecf
+#. odoo-python
+#: code:addons/l10n_do_ecf/tools/ecf_builder.py:0
+msgid ""
+"Line %(line)s: %(amount)s differs by more than 1.00 from quantity x unit "
+"price - discount + surcharge."
+msgstr ""
+"Línea %(line)s: %(amount)s difiere en más de 1.00 de cantidad x precio "
+"unitario - descuento + recargo."
+
+#. module: l10n_do_ecf
+#. odoo-python
+#: code:addons/l10n_do_ecf/tools/ecf_builder.py:0
+msgid ""
+"Line %(line)s: as a percentage of its items the global discount or surcharge"
+" is %(value)s %%, outside DGII's range (0.01 to 999.99)."
+msgstr ""
+"Línea %(line)s: como porcentaje de sus ítems, el descuento o recargo global "
+"es %(value)s %%, fuera del rango de la DGII (0.01 a 999.99)."
+
+#. module: l10n_do_ecf
+#. odoo-python
+#: code:addons/l10n_do_ecf/tools/ecf_builder.py:0
+msgid ""
+"Line %(line)s: the tax %(tax)s has no e-CF classification (billing "
+"indicator, additional-tax code or withholding)."
+msgstr ""
+"Línea %(line)s: el impuesto %(tax)s no tiene clasificación e-CF (indicador "
+"de facturación, código de impuesto adicional o retención)."
+
+#. module: l10n_do_ecf
+#. odoo-python
+#: code:addons/l10n_do_ecf/tools/ecf_builder.py:0
+msgid ""
+"Line %(line)s: type %(type)s does not allow a line surcharge (negative "
+"discount)."
+msgstr ""
+"Línea %(line)s: el tipo %(type)s no admite un recargo de línea (descuento "
+"negativo)."
+
+#. module: l10n_do_ecf
+#. odoo-python
+#: code:addons/l10n_do_ecf/tools/ecf_builder.py:0
+msgid ""
+"Line %(line)s: type %(type)s requires billing indicator %(forced)s "
+"(%(meaning)s)."
+msgstr ""
+"Línea %(line)s: el tipo %(type)s exige el indicador de facturación "
+"%(forced)s (%(meaning)s)."
+
+#. module: l10n_do_ecf
+#. odoo-python
+#: code:addons/l10n_do_ecf/tools/ecf_builder.py:0
+msgid "Line %s carries more than two additional taxes."
+msgstr "La línea %s lleva más de dos impuestos adicionales."
+
+#. module: l10n_do_ecf
+#. odoo-python
+#: code:addons/l10n_do_ecf/tools/ecf_builder.py:0
+msgid ""
+"Line %s carries the global-discount marker of the sales order but its "
+"product is an e-CF surcharge."
+msgstr ""
+"La línea %s lleva la marca de descuento global del pedido de venta, pero su "
+"producto es un recargo e-CF."
+
+#. module: l10n_do_ecf
+#. odoo-python
+#: code:addons/l10n_do_ecf/tools/ecf_builder.py:0
+msgid "Line %s carries two ITBIS taxes."
+msgstr "La línea %s lleva dos impuestos ITBIS."
+
+#. module: l10n_do_ecf
+#. odoo-python
+#: code:addons/l10n_do_ecf/tools/ecf_builder.py:0
+msgid ""
+"Line %s has a negative amount. A discount must use a discount product (a "
+"product whose e-CF adjustment is a global discount), a line discount, or a "
+"credit note."
+msgstr ""
+"La línea %s tiene un monto negativo. Un descuento debe usar un producto de "
+"descuento (un producto cuyo ajuste e-CF es un descuento global), un "
+"descuento de línea o una nota de crédito."
+
+#. module: l10n_do_ecf
+#. odoo-python
+#: code:addons/l10n_do_ecf/tools/ecf_builder.py:0
+msgid "Line %s needs a product or a label."
+msgstr "La línea %s necesita un producto o una descripción."
+
+#. module: l10n_do_ecf
+#. odoo-python
+#: code:addons/l10n_do_ecf/tools/ecf_builder.py:0
+msgid "Line %s needs a quantity above zero."
+msgstr "La línea %s necesita una cantidad mayor que cero."
+
+#. module: l10n_do_ecf
+#. odoo-python
+#: code:addons/l10n_do_ecf/tools/ecf_builder.py:0
+msgid ""
+"Line %s: a global discount must have a negative amount and a global "
+"surcharge a positive one."
+msgstr ""
+"Línea %s: un descuento global debe tener un monto negativo y un recargo "
+"global, uno positivo."
+
+#. module: l10n_do_ecf
+#. odoo-python
+#: code:addons/l10n_do_ecf/tools/ecf_builder.py:0
+msgid ""
+"Line %s: on a credit note that only corrects text (code 2) every global "
+"discount or surcharge must be 0.00."
+msgstr ""
+"Línea %s: en una nota de crédito que solo corrige texto (código 2), todo "
+"descuento o recargo global debe ser 0.00."
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,help:l10n_do_ecf.field_product_product__l10n_do_ecf_adjustment_kind
+#: model:ir.model.fields,help:l10n_do_ecf.field_product_template__l10n_do_ecf_adjustment_kind
+msgid ""
+"Lines with this product are written in the e-CF as a discount or a surcharge"
+" on the whole document (DescuentosORecargos), not as items."
+msgstr ""
+"Las líneas con este producto se escriben en el e-CF como un descuento o "
+"recargo sobre todo el documento (DescuentosORecargos), no como ítems."
+
+#. module: l10n_do_ecf
+#: model_terms:ir.ui.view,arch_db:l10n_do_ecf.view_l10n_do_ecf_revocation_source_form
+msgid "List"
+msgstr "Lista"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_revocation_result__source_urls
+msgid "List URLs"
+msgstr "URL de la lista"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields.selection,name:l10n_do_ecf.selection__l10n_do_ecf_revocation_result__result__missing
+msgid "List not downloaded"
+msgstr "Lista no descargada"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields.selection,name:l10n_do_ecf.selection__l10n_do_ecf_revocation_result__result__stale
+msgid "List out of date"
+msgstr "Lista desactualizada"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_revocation_result__next_update
+msgid "List valid until"
+msgstr "Lista válida hasta"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_directory__listed
+msgid "Listed"
+msgstr "En la lista"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_range__low_warning_sent
+msgid "Low Warning Sent"
+msgstr "Aviso de pocos números enviado"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,help:l10n_do_ecf.field_l10n_do_ecf_revocation_entry__serial
+msgid "Lower-case hex."
+msgstr "Hexadecimal en minúsculas."
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,help:l10n_do_ecf.field_l10n_do_ecf_range__next_number
+msgid "Lowest number not yet assigned."
+msgstr "Número más bajo aún no asignado."
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,help:l10n_do_ecf.field_res_company__l10n_do_ecf_send_rate
+#: model:ir.model.fields,help:l10n_do_ecf.field_res_config_settings__l10n_do_ecf_send_rate
+msgid "Maximum number of documents the scheduled action sends per minute."
+msgstr ""
+"Número máximo de documentos que la acción planificada envía por minuto."
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_revocation_source__signer_may_sign_crl
+msgid "May sign CRLs"
+msgstr "Puede firmar CRL"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_annulment__message_has_error
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_range__message_has_error
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_revocation_source__message_has_error
+msgid "Message Delivery error"
+msgstr "Error de entrega del mensaje"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_annulment__message_ids
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_range__message_ids
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_revocation_source__message_ids
+msgid "Messages"
+msgstr "Mensajes"
+
+#. module: l10n_do_ecf
+#. odoo-python
+#: code:addons/l10n_do_ecf/tools/ecf_builder.py:0
+msgid "Missing buyer data for type %(type)s: %(missing)s"
+msgstr "Faltan datos del comprador para el tipo %(type)s: %(missing)s"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_account_bank_statement_line__l10n_do_ecf_modification_code
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_account_move__l10n_do_ecf_modification_code
+msgid "Modification code"
+msgstr "Código de modificación"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_account_bank_statement_line__l10n_do_ecf_modification_reason
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_account_move__l10n_do_ecf_modification_reason
+msgid "Modification reason"
+msgstr "Motivo de modificación"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_account_bank_statement_line__l10n_do_ecf_modified_ncf
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_account_move__l10n_do_ecf_modified_ncf
+msgid "Modified NCF"
+msgstr "NCF modificado"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_account_bank_statement_line__l10n_do_ecf_modified_date
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_account_move__l10n_do_ecf_modified_date
+msgid "Modified NCF date"
+msgstr "Fecha del NCF modificado"
+
+#. module: l10n_do_ecf
+#: model_terms:ir.ui.view,arch_db:l10n_do_ecf.view_move_form_inherit_l10n_do_ecf
+msgid "Modified document"
+msgstr "Documento modificado"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_document__total_text
+msgid "MontoTotal"
+msgstr "MontoTotal"
+
+#. module: l10n_do_ecf
+#. odoo-python
+#: code:addons/l10n_do_ecf/tools/ecf_builder.py:0
+msgid ""
+"MontoTotal %(total)s differs from the move's total in DOP %(expected)s by "
+"more than DGII's tolerance (%(tolerance)s)."
+msgstr ""
+"MontoTotal %(total)s difiere del total del asiento en DOP %(expected)s en "
+"más de la tolerancia de la DGII (%(tolerance)s)."
+
+#. module: l10n_do_ecf
+#. odoo-python
+#: code:addons/l10n_do_ecf/tools/ecf_builder.py:0
+msgid ""
+"MontoTotal %(total)s differs from the sum of its parts %(parts)s by more "
+"than the tolerance."
+msgstr ""
+"MontoTotal %(total)s difiere de la suma de sus partes %(parts)s en más de la"
+" tolerancia."
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_document__move_id
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_response__move_id
+msgid "Move"
+msgstr "Asiento"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_res_company__l10n_do_ecf_municipality_code
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_res_config_settings__l10n_do_ecf_municipality_code
+msgid "Municipality code (DGII)"
+msgstr "Código de municipio (DGII)"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_range__my_activity_date_deadline
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_revocation_source__my_activity_date_deadline
+msgid "My Activity Deadline"
+msgstr "Fecha límite de mi actividad"
+
+#. module: l10n_do_ecf
+#: model_terms:ir.ui.view,arch_db:l10n_do_ecf.report_invoice_document_l10n_do_ecf
+msgid "NCF modificado:"
+msgstr "NCF modificado:"
+
+#. module: l10n_do_ecf
+#: model_terms:ir.ui.view,arch_db:l10n_do_ecf.report_invoice_document_l10n_do_ecf
+msgid "NOT VALID FOR TAX PURPOSES – TEST ENVIRONMENT"
+msgstr "NO VÁLIDO PARA FINES FISCALES – AMBIENTE DE PRUEBAS"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_annulment__name
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_directory__name
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_trusted_root__name
+msgid "Name"
+msgstr "Nombre"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_document__needs_review
+msgid "Needs Review"
+msgstr "Requiere revisión"
+
+#. module: l10n_do_ecf
+#: model_terms:ir.ui.view,arch_db:l10n_do_ecf.view_l10n_do_ecf_document_search
+msgid "Needs review"
+msgstr "Requiere revisión"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_environment_wizard__new_environment
+msgid "New"
+msgstr "Nuevo"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_environment_log__new_environment
+msgid "New Environment"
+msgstr "Nuevo ambiente"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,help:l10n_do_ecf.field_l10n_do_ecf_environment_wizard__old_environment
+#: model:ir.model.fields,help:l10n_do_ecf.field_res_company__l10n_do_ecf_environment
+#: model:ir.model.fields,help:l10n_do_ecf.field_res_config_settings__l10n_do_ecf_environment
+msgid ""
+"New companies start in pre-certification. Use the change button to switch "
+"environment."
+msgstr ""
+"Las empresas nuevas empiezan en precertificación. Use el botón de cambio "
+"para cambiar de ambiente."
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_range__activity_date_deadline
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_revocation_source__activity_date_deadline
+msgid "Next Activity Deadline"
+msgstr "Fecha límite de la siguiente actividad"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_range__activity_summary
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_revocation_source__activity_summary
+msgid "Next Activity Summary"
+msgstr "Resumen de la siguiente actividad"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_range__activity_type_id
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_revocation_source__activity_type_id
+msgid "Next Activity Type"
+msgstr "Tipo de la siguiente actividad"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_document__next_check_at
+msgid "Next Check At"
+msgstr "Próxima consulta el"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_range__next_number
+msgid "Next Number"
+msgstr "Próximo número"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_revocation_source__next_update
+msgid "Next Update"
+msgstr "Próxima actualización"
+
+#. module: l10n_do_ecf
+#. odoo-python
+#: code:addons/l10n_do_ecf/models/l10n_do_ecf_document.py:0
+msgid "No TrackId was returned."
+msgstr "No se devolvió ningún TrackId."
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields.selection,name:l10n_do_ecf.selection__l10n_do_ecf_document__failure_kind__timeout
+msgid "No answer (outcome unknown)"
+msgstr "Sin respuesta (resultado desconocido)"
+
+#. module: l10n_do_ecf
+#. odoo-python
+#: code:addons/l10n_do_ecf/models/l10n_do_ecf_client.py:0
+msgid "No answer from %s before the timeout."
+msgstr "Sin respuesta de %s antes de agotarse el tiempo de espera."
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,help:l10n_do_ecf.field_res_company__l10n_do_ecf_start_date
+#: model:ir.model.fields,help:l10n_do_ecf.field_res_config_settings__l10n_do_ecf_start_date
+msgid "No e-CF may carry an issue date before this date."
+msgstr "Ningún e-CF puede llevar una fecha de emisión anterior a esta fecha."
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields.selection,name:l10n_do_ecf.selection__l10n_do_ecf_revocation_result__result__no_source
+msgid "No revocation list"
+msgstr "Sin lista de revocación"
+
+#. module: l10n_do_ecf
+#. odoo-python
+#: code:addons/l10n_do_ecf/models/res_company.py:0
+msgid "No signing certificate is selected."
+msgstr "No hay ningún certificado de firma seleccionado."
+
+#. module: l10n_do_ecf
+#. odoo-python
+#: code:addons/l10n_do_ecf/models/l10n_do_ecf_client.py:0
+msgid "No token was issued: %s"
+msgstr "No se emitió ningún token: %s"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields.selection,name:l10n_do_ecf.selection__product_template__l10n_do_ecf_adjustment_kind__none
+msgid "None"
+msgstr "Ninguno"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields.selection,name:l10n_do_ecf.selection__l10n_do_ecf_document__delivery_state__not_applicable
+msgid "Not delivered"
+msgstr "No entregado"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields.selection,name:l10n_do_ecf.selection__l10n_do_ecf_revocation_source__state__missing
+msgid "Not downloaded"
+msgstr "No descargada"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields.selection,name:l10n_do_ecf.selection__l10n_do_ecf_document__delivery_state__not_received
+msgid "Not received by the buyer"
+msgstr "No recibido por el comprador"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields.selection,name:l10n_do_ecf.selection__l10n_do_ecf_revocation_result__result__clear
+msgid "Not revoked"
+msgstr "No revocado"
+
+#. module: l10n_do_ecf
+#: model:l10n_latam.document.type,name:l10n_do_ecf.document_type_34
+#: model:l10n_latam.document.type,report_name:l10n_do_ecf.document_type_34
+msgid "Nota de Crédito Electrónica"
+msgstr "Nota de Crédito Electrónica"
+
+#. module: l10n_do_ecf
+#: model:l10n_latam.document.type,name:l10n_do_ecf.document_type_33
+#: model:l10n_latam.document.type,report_name:l10n_do_ecf.document_type_33
+msgid "Nota de Débito Electrónica"
+msgstr "Nota de Débito Electrónica"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_annulment__message_needaction_counter
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_range__message_needaction_counter
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_revocation_source__message_needaction_counter
+msgid "Number of Actions"
+msgstr "Número de acciones"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_annulment__message_has_error_counter
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_range__message_has_error_counter
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_revocation_source__message_has_error_counter
+msgid "Number of errors"
+msgstr "Número de errores"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,help:l10n_do_ecf.field_l10n_do_ecf_annulment__message_needaction_counter
+#: model:ir.model.fields,help:l10n_do_ecf.field_l10n_do_ecf_range__message_needaction_counter
+#: model:ir.model.fields,help:l10n_do_ecf.field_l10n_do_ecf_revocation_source__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr "Número de mensajes que requieren una acción"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,help:l10n_do_ecf.field_l10n_do_ecf_annulment__message_has_error_counter
+#: model:ir.model.fields,help:l10n_do_ecf.field_l10n_do_ecf_range__message_has_error_counter
+#: model:ir.model.fields,help:l10n_do_ecf.field_l10n_do_ecf_revocation_source__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr "Número de mensajes con error de entrega"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,help:l10n_do_ecf.field_res_company__l10n_do_ecf_enabled
+#: model:ir.model.fields,help:l10n_do_ecf.field_res_config_settings__l10n_do_ecf_enabled
+msgid "Number, sign and send invoices, notes and bills to DGII as e-CF."
+msgstr ""
+"Numere, firme y envíe a la DGII facturas, notas y facturas de proveedor como"
+" e-CF."
+
+#. module: l10n_do_ecf
+#: model_terms:ir.ui.view,arch_db:l10n_do_ecf.res_config_settings_view_form
+msgid "Number, sign and send invoices, notes and bills to DGII."
+msgstr ""
+"Numere, firme y envíe a la DGII facturas, notas y facturas de proveedor."
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_annulment__total_count
+msgid "Numbers"
+msgstr "Números"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_annulment__excluded_numbers
+msgid "Numbers DGII did not void"
+msgstr "Números que la DGII no anuló"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_range__remaining_count
+msgid "Numbers left"
+msgstr "Números restantes"
+
+#. module: l10n_do_ecf
+#: model:ir.model,name:l10n_do_ecf.model_l10n_do_ecf_annulment_line
+msgid "Numbers to void"
+msgstr "Números por anular"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_environment_log__old_environment
+msgid "Old Environment"
+msgstr "Ambiente anterior"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,help:l10n_do_ecf.field_l10n_do_ecf_revocation_source__urls
+msgid "One http:// or https:// URL per line."
+msgstr "Una URL http:// o https:// por línea."
+
+#. module: l10n_do_ecf
+#. odoo-python
+#: code:addons/l10n_do_ecf/models/l10n_do_ecf_client.py:0
+msgid "Only HTTPS URLs are allowed: %s"
+msgstr "Solo se permiten URL HTTPS: %s"
+
+#. module: l10n_do_ecf
+#. odoo-python
+#: code:addons/l10n_do_ecf/wizard/l10n_do_ecf_environment_wizard.py:0
+msgid "Only accounting managers can change the DGII environment."
+msgstr ""
+"Solo los administradores de contabilidad pueden cambiar el ambiente DGII."
+
+#. module: l10n_do_ecf
+#. odoo-python
+#: code:addons/l10n_do_ecf/models/l10n_do_ecf_annulment.py:0
+msgid "Only accounting managers can void e-NCF numbers."
+msgstr "Solo los administradores de contabilidad pueden anular números e-NCF."
+
+#. module: l10n_do_ecf
+#. odoo-python
+#: code:addons/l10n_do_ecf/models/l10n_do_ecf_response.py:0
+msgid "Only accounting managers review buyer responses."
+msgstr ""
+"Solo los administradores de contabilidad revisan las respuestas de los "
+"compradores."
+
+#. module: l10n_do_ecf
+#. odoo-python
+#: code:addons/l10n_do_ecf/models/account_move.py:0
+msgid "Only an e-CF that was never sent can be voided."
+msgstr "Solo se puede anular un e-CF que nunca se haya enviado."
+
+#. module: l10n_do_ecf
+#. odoo-python
+#: code:addons/l10n_do_ecf/models/l10n_do_ecf_annulment.py:0
+msgid "Only draft voiding requests can be deleted."
+msgstr "Solo se pueden eliminar las solicitudes de anulación en borrador."
+
+#. module: l10n_do_ecf
+#. odoo-python
+#: code:addons/l10n_do_ecf/models/account_move.py:0
+msgid "Only posted moves of an e-CF company can be replaced."
+msgstr ""
+"Solo se pueden reemplazar asientos publicados de una empresa con e-CF."
+
+#. module: l10n_do_ecf
+#. odoo-python
+#: code:addons/l10n_do_ecf/models/l10n_do_ecf_revocation.py:0
+msgid "Only system administrators download revocation lists."
+msgstr ""
+"Solo los administradores del sistema descargan las listas de revocación."
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_exchange__operation
+msgid "Operation"
+msgstr "Operación"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_revocation_source__origin
+msgid "Origin"
+msgstr "Origen"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields.selection,name:l10n_do_ecf.selection__l10n_do_ecf_revocation_source__state__stale
+msgid "Out of date"
+msgstr "Desactualizada"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields.selection,name:l10n_do_ecf.selection__l10n_do_ecf_annulment__state__partial
+msgid "Partly done"
+msgstr "Parcialmente hecho"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_trusted_certificate__partner_id
+msgid "Partner"
+msgstr "Contacto"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields.selection,name:l10n_do_ecf.selection__l10n_do_ecf_document__delivery_state__pending
+msgid "Pending"
+msgstr "Pendiente"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields.selection,name:l10n_do_ecf.selection__account_move__l10n_do_ecf_environment__testecf
+#: model:ir.model.fields.selection,name:l10n_do_ecf.selection__l10n_do_ecf_annulment__environment__testecf
+#: model:ir.model.fields.selection,name:l10n_do_ecf.selection__l10n_do_ecf_directory__environment__testecf
+#: model:ir.model.fields.selection,name:l10n_do_ecf.selection__l10n_do_ecf_document__environment__testecf
+#: model:ir.model.fields.selection,name:l10n_do_ecf.selection__l10n_do_ecf_environment_log__new_environment__testecf
+#: model:ir.model.fields.selection,name:l10n_do_ecf.selection__l10n_do_ecf_environment_log__old_environment__testecf
+#: model:ir.model.fields.selection,name:l10n_do_ecf.selection__l10n_do_ecf_environment_wizard__new_environment__testecf
+#: model:ir.model.fields.selection,name:l10n_do_ecf.selection__l10n_do_ecf_range__environment__testecf
+#: model:ir.model.fields.selection,name:l10n_do_ecf.selection__l10n_do_ecf_token__environment__testecf
+#: model:ir.model.fields.selection,name:l10n_do_ecf.selection__res_company__l10n_do_ecf_environment__testecf
+msgid "Pre-certification"
+msgstr "Precertificación"
+
+#. module: l10n_do_ecf
+#. odoo-python
+#: code:addons/l10n_do_ecf/models/l10n_do_ecf_document.py:0
+msgid "Processing stopped on an unexpected error (%s)."
+msgstr "El procesamiento se detuvo por un error inesperado (%s)."
+
+#. module: l10n_do_ecf
+#: model:ir.model,name:l10n_do_ecf.model_product_template
+msgid "Product"
+msgstr "Producto"
+
+#. module: l10n_do_ecf
+#: model:ir.model,name:l10n_do_ecf.model_uom_uom
+msgid "Product Unit of Measure"
+msgstr "Unidad de medida del producto"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields.selection,name:l10n_do_ecf.selection__account_move__l10n_do_ecf_environment__ecf
+#: model:ir.model.fields.selection,name:l10n_do_ecf.selection__l10n_do_ecf_annulment__environment__ecf
+#: model:ir.model.fields.selection,name:l10n_do_ecf.selection__l10n_do_ecf_directory__environment__ecf
+#: model:ir.model.fields.selection,name:l10n_do_ecf.selection__l10n_do_ecf_document__environment__ecf
+#: model:ir.model.fields.selection,name:l10n_do_ecf.selection__l10n_do_ecf_environment_log__new_environment__ecf
+#: model:ir.model.fields.selection,name:l10n_do_ecf.selection__l10n_do_ecf_environment_log__old_environment__ecf
+#: model:ir.model.fields.selection,name:l10n_do_ecf.selection__l10n_do_ecf_environment_wizard__new_environment__ecf
+#: model:ir.model.fields.selection,name:l10n_do_ecf.selection__l10n_do_ecf_range__environment__ecf
+#: model:ir.model.fields.selection,name:l10n_do_ecf.selection__l10n_do_ecf_token__environment__ecf
+#: model:ir.model.fields.selection,name:l10n_do_ecf.selection__res_company__l10n_do_ecf_environment__ecf
+msgid "Production"
+msgstr "Producción"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_res_company__l10n_do_ecf_public_base_url
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_res_config_settings__l10n_do_ecf_public_base_url
+msgid "Public base URL"
+msgstr "URL base pública"
+
+#. module: l10n_do_ecf
+#: model_terms:ir.ui.view,arch_db:l10n_do_ecf.report_invoice_document_l10n_do_ecf
+msgid "QR"
+msgstr "QR"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,help:l10n_do_ecf.field_l10n_do_ecf_document__is_replacement
+msgid "R99"
+msgstr "R99"
+
+#. module: l10n_do_ecf
+#: model_terms:ir.ui.view,arch_db:l10n_do_ecf.report_invoice_document_l10n_do_ecf
+msgid "RNC Cliente:"
+msgstr "RNC Cliente:"
+
+#. module: l10n_do_ecf
+#: model_terms:ir.ui.view,arch_db:l10n_do_ecf.report_invoice_document_l10n_do_ecf
+msgid "RNC:"
+msgstr "RNC:"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_annulment_line__range_id
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_document__range_id
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_range_void__range_id
+msgid "Range"
+msgstr "Rango"
+
+#. module: l10n_do_ecf
+#. odoo-python
+#: code:addons/l10n_do_ecf/models/l10n_do_ecf_range.py:0
+msgid "Range bounds must be between 1 and 9,999,999,999."
+msgstr "Los límites del rango deben estar entre 1 y 9,999,999,999."
+
+#. module: l10n_do_ecf
+#. odoo-python
+#: code:addons/l10n_do_ecf/models/l10n_do_ecf_range.py:0
+msgid "Range bounds must be whole numbers."
+msgstr "Los límites del rango deben ser números enteros."
+
+#. module: l10n_do_ecf
+#: model_terms:ir.ui.view,arch_db:l10n_do_ecf.report_invoice_document_l10n_do_ecf
+msgid "Razón Social Cliente:"
+msgstr "Razón Social Cliente:"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_response__reason
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_revocation_entry__reason
+msgid "Reason"
+msgstr "Motivo"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields.selection,name:l10n_do_ecf.selection__l10n_do_ecf_response__kind__arecf
+msgid "Receipt (ARECF)"
+msgstr "Acuse de recibo (ARECF)"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_response__received_at
+msgid "Received At"
+msgstr "Recibido el"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_document__received_at_dgii
+msgid "Received At Dgii"
+msgstr "Recibido por la DGII el"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields.selection,name:l10n_do_ecf.selection__l10n_do_ecf_document__delivery_state__received
+msgid "Received by the buyer"
+msgstr "Recibido por el comprador"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields.selection,name:l10n_do_ecf.selection__l10n_do_ecf_document__delivery_state__received_unverified
+msgid "Received, signer not verified"
+msgstr "Recibido, firmante no verificado"
+
+#. module: l10n_do_ecf
+#. odoo-python
+#: code:addons/l10n_do_ecf/models/res_company.py:0
+msgid "Reception: %s"
+msgstr "Recepción: %s"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields.selection,name:l10n_do_ecf.selection__account_move__l10n_do_ecf_modification_code__4
+msgid "Reemplazo NCF emitido en contingencia"
+msgstr "Reemplazo NCF emitido en contingencia"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_revocation_source__refresh_requested
+msgid "Refresh Requested"
+msgstr "Actualización solicitada"
+
+#. module: l10n_do_ecf
+#: model:ir.actions.server,name:l10n_do_ecf.ir_cron_refresh_revocation_ir_actions_server
+msgid "Refresh e-CF revocation lists"
+msgstr "Actualizar las listas de revocación de e-CF"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_account_bank_statement_line__l10n_do_ecf_approval_reason
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_account_move__l10n_do_ecf_approval_reason
+msgid "Refusal reason"
+msgstr "Motivo del rechazo"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields.selection,name:l10n_do_ecf.selection__l10n_do_ecf_document__approval_state__refused
+msgid "Refused by the buyer"
+msgstr "Rechazado por el comprador"
+
+#. module: l10n_do_ecf
+#: model_terms:ir.ui.view,arch_db:l10n_do_ecf.view_l10n_do_ecf_response_form
+msgid "Reject"
+msgstr "Rechazar"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields.selection,name:l10n_do_ecf.selection__account_move__l10n_do_ecf_state__rejected
+#: model:ir.model.fields.selection,name:l10n_do_ecf.selection__l10n_do_ecf_document__state__rejected
+#: model:ir.model.fields.selection,name:l10n_do_ecf.selection__l10n_do_ecf_response__state__rejected
+msgid "Rejected"
+msgstr "Rechazado"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_document__is_replacement
+msgid "Replaces a contingency NCF"
+msgstr "Reemplaza un NCF de contingencia"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_res_company__l10n_do_ecf_inbound_auth
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_res_config_settings__l10n_do_ecf_inbound_auth
+msgid "Require authentication on inbound services"
+msgstr "Exigir autenticación en los servicios de entrada"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_revocation_result__response_id
+#: model_terms:ir.ui.view,arch_db:l10n_do_ecf.view_l10n_do_ecf_response_form
+msgid "Response"
+msgstr "Respuesta"
+
+#. module: l10n_do_ecf
+#. odoo-python
+#: code:addons/l10n_do_ecf/models/l10n_do_ecf_response.py:0
+msgid ""
+"Response %(response)s accepted on review; signer %(subject)s (SHA-256 "
+"%(fingerprint)s)."
+msgstr ""
+"Respuesta %(response)s aceptada tras revisión; firmante %(subject)s (SHA-256"
+" %(fingerprint)s)."
+
+#. module: l10n_do_ecf
+#. odoo-python
+#: code:addons/l10n_do_ecf/models/l10n_do_ecf_response.py:0
+msgid "Response %s rejected on review."
+msgstr "Respuesta %s rechazada tras revisión."
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_annulment__response_body
+msgid "Response Body"
+msgstr "Cuerpo de la respuesta"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_document__response_ids
+msgid "Responses to review"
+msgstr "Respuestas por revisar"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_range__activity_user_id
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_revocation_source__activity_user_id
+msgid "Responsible User"
+msgstr "Usuario responsable"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_revocation_result__result
+msgid "Result"
+msgstr "Resultado"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_document__retry_count
+msgid "Retry Count"
+msgstr "Número de reintentos"
+
+#. module: l10n_do_ecf
+#: model_terms:ir.ui.view,arch_db:l10n_do_ecf.view_move_form_inherit_l10n_do_ecf
+msgid "Retry e-CF"
+msgstr "Reintentar e-CF"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_response__reviewed_at
+msgid "Reviewed At"
+msgstr "Revisado el"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_response__reviewed_by_id
+msgid "Reviewed By"
+msgstr "Revisado por"
+
+#. module: l10n_do_ecf
+#. odoo-python
+#: code:addons/l10n_do_ecf/models/l10n_do_ecf_response.py:0
+msgid "Reviewed: %s"
+msgstr "Revisado: %s"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_revocation_entry__revocation_date
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_revocation_result__revocation_date
+msgid "Revocation Date"
+msgstr "Fecha de revocación"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_response__revocation_note
+msgid "Revocation Note"
+msgstr "Nota de revocación"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_revocation_result__revocation_reason
+msgid "Revocation Reason"
+msgstr "Motivo de revocación"
+
+#. module: l10n_do_ecf
+#: model_terms:ir.ui.view,arch_db:l10n_do_ecf.view_l10n_do_ecf_response_form
+msgid "Revocation check"
+msgstr "Verificación de revocación"
+
+#. module: l10n_do_ecf
+#. odoo-python
+#: code:addons/l10n_do_ecf/models/l10n_do_ecf_revocation.py:0
+msgid "Revocation list"
+msgstr "Lista de revocación"
+
+#. module: l10n_do_ecf
+#. odoo-python
+#: code:addons/l10n_do_ecf/models/l10n_do_ecf_revocation.py:0
+msgid "Revocation list cannot be downloaded"
+msgstr "No se puede descargar la lista de revocación"
+
+#. module: l10n_do_ecf
+#: model:ir.model,name:l10n_do_ecf.model_l10n_do_ecf_revocation_source
+msgid "Revocation list of a trusted e-CF certification authority"
+msgstr ""
+"Lista de revocación de una autoridad de certificación de e-CF de confianza"
+
+#. module: l10n_do_ecf
+#: model:ir.actions.act_window,name:l10n_do_ecf.action_l10n_do_ecf_revocation_source
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_trusted_root__revocation_source_ids
+#: model:ir.ui.menu,name:l10n_do_ecf.menu_l10n_do_ecf_revocation_source
+#: model_terms:ir.ui.view,arch_db:l10n_do_ecf.view_l10n_do_ecf_trusted_root_form
+msgid "Revocation lists"
+msgstr "Listas de revocación"
+
+#. module: l10n_do_ecf
+#: model:ir.model,name:l10n_do_ecf.model_l10n_do_ecf_revocation_result
+msgid "Revocation result of a buyer response under review"
+msgstr "Resultado de revocación de una respuesta del comprador en revisión"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_response__revocation_result_ids
+msgid "Revocation results"
+msgstr "Resultados de revocación"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields.selection,name:l10n_do_ecf.selection__l10n_do_ecf_revocation_result__result__revoked
+msgid "Revoked"
+msgstr "Revocado"
+
+#. module: l10n_do_ecf
+#: model:ir.model,name:l10n_do_ecf.model_l10n_do_ecf_revocation_entry
+msgid "Revoked certificate of a cached e-CF revocation list"
+msgstr "Certificado revocado de una lista de revocación de e-CF en caché"
+
+#. module: l10n_do_ecf
+#: model_terms:ir.ui.view,arch_db:l10n_do_ecf.view_l10n_do_ecf_revocation_source_form
+msgid "Revoked certificates"
+msgstr "Certificados revocados"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_document__rfce_attachment_id
+msgid "Rfce Attachment"
+msgstr "Adjunto RFCE"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_directory__rnc
+msgid "Rnc"
+msgstr "RNC"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_trusted_root__content
+#: model:ir.model.fields.selection,name:l10n_do_ecf.selection__l10n_do_ecf_revocation_source__origin__root
+msgid "Root certificate"
+msgstr "Certificado raíz"
+
+#. module: l10n_do_ecf
+#: model_terms:ir.ui.view,arch_db:l10n_do_ecf.res_config_settings_view_form
+msgid ""
+"Roots under which a buyer's certificate that names the buyer's RNC is "
+"trusted for receipts and commercial approvals. Empty by default; a root "
+"applies to one company, or to every company when it has none."
+msgstr ""
+"Raíces bajo las cuales un certificado del comprador que indica el RNC del "
+"comprador es de confianza para acuses de recibo y aprobaciones comerciales. "
+"Vacío por defecto; una raíz se aplica a una empresa, o a todas las empresas "
+"cuando no tiene ninguna."
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_revocation_source__crl_sha256
+msgid "SHA-256"
+msgstr "SHA-256"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_trusted_certificate__fingerprint
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_trusted_root__fingerprint
+msgid "SHA-256 fingerprint"
+msgstr "Huella SHA-256"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_annulment__message_has_sms_error
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_range__message_has_sms_error
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_revocation_source__message_has_sms_error
+msgid "SMS Delivery error"
+msgstr "Error de entrega del SMS"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_document__security_code
+msgid "Security Code"
+msgstr "Código de seguridad"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_account_bank_statement_line__l10n_do_ecf_security_code
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_account_move__l10n_do_ecf_security_code
+msgid "Security code"
+msgstr "Código de seguridad"
+
+#. module: l10n_do_ecf
+#: model_terms:ir.ui.view,arch_db:l10n_do_ecf.view_l10n_do_ecf_annulment_form
+#: model_terms:ir.ui.view,arch_db:l10n_do_ecf.view_move_form_inherit_l10n_do_ecf
+msgid "Send to DGII"
+msgstr "Enviar a la DGII"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields.selection,name:l10n_do_ecf.selection__account_move__l10n_do_ecf_state__send_failed
+#: model:ir.model.fields.selection,name:l10n_do_ecf.selection__l10n_do_ecf_document__state__send_failed
+msgid "Sending failed"
+msgstr "Falló el envío"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields.selection,name:l10n_do_ecf.selection__l10n_do_ecf_annulment__state__sent
+msgid "Sent"
+msgstr "Enviado"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_document__sent_at
+msgid "Sent At"
+msgstr "Enviado el"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_document__is_rfce
+msgid "Sent as RFCE"
+msgstr "Enviado como RFCE"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields.selection,name:l10n_do_ecf.selection__account_move__l10n_do_ecf_state__sent
+#: model:ir.model.fields.selection,name:l10n_do_ecf.selection__l10n_do_ecf_document__state__sent
+msgid "Sent, waiting for DGII"
+msgstr "Enviado, en espera de la DGII"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_revocation_result__sequence
+msgid "Sequence"
+msgstr "Secuencia"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_document__sequence_used
+msgid "Sequence used (DGII)"
+msgstr "Secuencia utilizada (DGII)"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_revocation_result__certificate_serial
+msgid "Serial (hex)"
+msgstr "Serie (hex)"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_revocation_entry__serial
+msgid "Serial number"
+msgstr "Número de serie"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_token__service_url
+msgid "Service Url"
+msgstr "URL del servicio"
+
+#. module: l10n_do_ecf
+#: model_terms:ir.ui.view,arch_db:l10n_do_ecf.res_config_settings_view_form
+msgid "Services to register with DGII"
+msgstr "Servicios que se deben registrar ante la DGII"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_account_bank_statement_line__l10n_do_ecf_signed_at
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_account_move__l10n_do_ecf_signed_at
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_document__signed_at
+msgid "Signature time"
+msgstr "Hora de la firma"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_document__signed_at_local
+msgid "Signature time (DGII)"
+msgstr "Hora de la firma (DGII)"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_annulment__attachment_id
+msgid "Signed ANECF"
+msgstr "ANECF firmado"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_document__xml_attachment_id
+msgid "Signed XML"
+msgstr "XML firmado"
+
+#. module: l10n_do_ecf
+#: model_terms:ir.ui.view,arch_db:l10n_do_ecf.view_l10n_do_ecf_response_form
+msgid "Signer"
+msgstr "Firmante"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_response__signer_fingerprint
+msgid "Signer SHA-256"
+msgstr "SHA-256 del firmante"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_response__signer_subject
+msgid "Signer Subject"
+msgstr "Sujeto del firmante"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_response__signer_trusted
+msgid "Signer Trusted"
+msgstr "Firmante de confianza"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_response__signer_serial
+msgid "Signer serialNumber"
+msgstr "serialNumber del firmante"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_revocation_result__is_leaf
+msgid "Signer's certificate"
+msgstr "Certificado del firmante"
+
+#. module: l10n_do_ecf
+#: model_terms:ir.ui.view,arch_db:l10n_do_ecf.res_config_settings_view_form
+msgid "Signing certificate"
+msgstr "Certificado de firma"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_response__signed_at
+msgid "Signing time"
+msgstr "Hora de la firma"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,help:l10n_do_ecf.field_res_company__l10n_do_ecf_municipality_code
+#: model:ir.model.fields,help:l10n_do_ecf.field_res_config_settings__l10n_do_ecf_municipality_code
+msgid "Six-digit code from DGII's territorial table."
+msgstr "Código de seis dígitos de la tabla territorial de la DGII."
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_revocation_source__crl_size
+msgid "Size (bytes)"
+msgstr "Tamaño (bytes)"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,help:l10n_do_ecf.field_res_company__l10n_do_ecf_offline
+#: model:ir.model.fields,help:l10n_do_ecf.field_res_config_settings__l10n_do_ecf_offline
+msgid ""
+"Skip every call to DGII when posting, for planned maintenance windows. "
+"Documents are sent by the scheduled action once this is switched off."
+msgstr ""
+"Omite toda llamada a la DGII al publicar, para ventanas de mantenimiento "
+"planificadas. La acción planificada envía los documentos una vez que se "
+"desactiva."
+
+#. module: l10n_do_ecf
+#. odoo-python
+#: code:addons/l10n_do_ecf/models/l10n_do_ecf_annulment.py:0
+msgid "Some of these numbers are already voided."
+msgstr "Algunos de estos números ya están anulados."
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_revocation_entry__source_id
+msgid "Source"
+msgstr "Fuente"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_revocation_result__source_ids
+msgid "Sources"
+msgstr "Fuentes"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields.selection,name:l10n_do_ecf.selection__res_partner__l10n_do_ecf_fiscal_category__special_regime
+msgid "Special tax regime"
+msgstr "Régimen especial de tributación"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_annulment__state
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_document__state
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_range__state
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_response__state
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_revocation_source__state
+msgid "State"
+msgstr "Estado"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_exchange__status_code
+msgid "Status Code"
+msgstr "Código de estado"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,help:l10n_do_ecf.field_l10n_do_ecf_range__activity_state
+#: model:ir.model.fields,help:l10n_do_ecf.field_l10n_do_ecf_revocation_source__activity_state
+msgid ""
+"Status based on activities\n"
+"Overdue: Due date is already passed\n"
+"Today: Activity date is today\n"
+"Planned: Future activities."
+msgstr ""
+"Estado según las actividades\n"
+"Vencida: la fecha límite ya pasó\n"
+"Hoy: la fecha de la actividad es hoy\n"
+"Planificada: actividades futuras."
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_trusted_root__subject
+msgid "Subject"
+msgstr "Sujeto"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_trusted_certificate__serial_number
+msgid "Subject serialNumber"
+msgstr "serialNumber del sujeto"
+
+#. module: l10n_do_ecf
+#: model:ir.model,name:l10n_do_ecf.model_account_tax
+msgid "Tax"
+msgstr "Impuesto"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields.selection,name:l10n_do_ecf.selection__res_partner__l10n_do_ecf_fiscal_category__taxpayer
+msgid "Taxpayer (RNC or cédula)"
+msgstr "Contribuyente (RNC o cédula)"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,help:l10n_do_ecf.field_l10n_do_ecf_trusted_root__content
+msgid "The CA's self-signed root certificate, PEM or DER."
+msgstr "Certificado raíz autofirmado de la CA, en PEM o DER."
+
+#. module: l10n_do_ecf
+#. odoo-python
+#: code:addons/l10n_do_ecf/models/l10n_do_ecf_document.py:0
+msgid "The buyer answered HTTP %(status)s: %(text)s"
+msgstr "El comprador respondió HTTP %(status)s: %(text)s"
+
+#. module: l10n_do_ecf
+#. odoo-python
+#: code:addons/l10n_do_ecf/models/l10n_do_ecf_document.py:0
+msgid "The buyer approved e-CF %s."
+msgstr "El comprador aprobó el e-CF %s."
+
+#. module: l10n_do_ecf
+#. odoo-python
+#: code:addons/l10n_do_ecf/models/l10n_do_ecf_document.py:0
+msgid ""
+"The buyer refused e-CF %(encf)s (%(reason)s). Consider issuing a credit note"
+" with modification code 1."
+msgstr ""
+"El comprador rechazó el e-CF %(encf)s (%(reason)s). Considere emitir una "
+"nota de crédito con el código de modificación 1."
+
+#. module: l10n_do_ecf
+#. odoo-python
+#: code:addons/l10n_do_ecf/models/l10n_do_ecf_document.py:0
+msgid "The buyer refused e-CF %(encf)s: %(reason)s"
+msgstr "El comprador rechazó el e-CF %(encf)s: %(reason)s"
+
+#. module: l10n_do_ecf
+#. odoo-python
+#: code:addons/l10n_do_ecf/models/l10n_do_ecf_client.py:0
+msgid "The call to %(url)s could not be made: %(error)s"
+msgstr "No se pudo hacer la llamada a %(url)s: %(error)s"
+
+#. module: l10n_do_ecf
+#. odoo-python
+#: code:addons/l10n_do_ecf/models/l10n_do_ecf_client.py:0
+msgid "The call to %(url)s failed after it was sent: %(error)s"
+msgstr "La llamada a %(url)s falló después de enviarse: %(error)s"
+
+#. module: l10n_do_ecf
+#. odoo-python
+#: code:addons/l10n_do_ecf/models/res_company.py:0
+msgid "The certificate %(name)s cannot be loaded."
+msgstr "No se puede cargar el certificado %(name)s."
+
+#. module: l10n_do_ecf
+#. odoo-python
+#: code:addons/l10n_do_ecf/models/res_company.py:0
+msgid "The certificate %(name)s has no private key."
+msgstr "El certificado %(name)s no tiene clave privada."
+
+#. module: l10n_do_ecf
+#. odoo-python
+#: code:addons/l10n_do_ecf/models/res_company.py:0
+msgid ""
+"The certificate %(name)s has no serialNumber attribute in its subject (DGII "
+"requires the holder's RNC, cédula or passport there)."
+msgstr ""
+"El certificado %(name)s no tiene el atributo serialNumber en su sujeto (la "
+"DGII exige allí el RNC, la cédula o el pasaporte del titular)."
+
+#. module: l10n_do_ecf
+#. odoo-python
+#: code:addons/l10n_do_ecf/models/res_company.py:0
+msgid ""
+"The certificate %(name)s is not valid now: it is valid from %(start)s to "
+"%(end)s."
+msgstr ""
+"El certificado %(name)s no es válido ahora: es válido del %(start)s al "
+"%(end)s."
+
+#. module: l10n_do_ecf
+#. odoo-python
+#: code:addons/l10n_do_ecf/models/l10n_do_ecf_trusted_root.py:0
+msgid "The certificate %(subject)s cannot be trusted: it expired on %(date)s."
+msgstr ""
+"No se puede confiar en el certificado %(subject)s: venció el %(date)s."
+
+#. module: l10n_do_ecf
+#. odoo-python
+#: code:addons/l10n_do_ecf/models/l10n_do_ecf_trusted_root.py:0
+msgid "The certificate %(subject)s is already trusted for %(scope)s."
+msgstr "El certificado %(subject)s ya es de confianza para %(scope)s."
+
+#. module: l10n_do_ecf
+#. odoo-python
+#: code:addons/l10n_do_ecf/models/l10n_do_ecf_trusted_root.py:0
+msgid ""
+"The certificate %s cannot be trusted as a root: it is not a certification "
+"authority (basicConstraints must mark it as a CA allowed to sign "
+"certificates)."
+msgstr ""
+"No se puede confiar en el certificado %s como raíz: no es una autoridad de "
+"certificación (basicConstraints debe marcarlo como una CA autorizada a "
+"firmar certificados)."
+
+#. module: l10n_do_ecf
+#. odoo-python
+#: code:addons/l10n_do_ecf/models/l10n_do_ecf_trusted_root.py:0
+msgid ""
+"The certificate %s cannot be trusted as a root: it is not self-issued (its "
+"issuer is another certificate). Add the root of its certification authority "
+"instead."
+msgstr ""
+"No se puede confiar en el certificado %s como raíz: no es autoemitido (su "
+"emisor es otro certificado). Añada en su lugar la raíz de su autoridad de "
+"certificación."
+
+#. module: l10n_do_ecf
+#. odoo-python
+#: code:addons/l10n_do_ecf/models/account_move.py:0
+msgid "The company is in DGII offline mode."
+msgstr "La empresa está en modo fuera de línea DGII."
+
+#. module: l10n_do_ecf
+#. odoo-python
+#: code:addons/l10n_do_ecf/wizard/l10n_do_ecf_environment_wizard.py:0
+msgid ""
+"The company will move from %(old)s to %(new)s. Number ranges, tokens and "
+"documents of one environment are never used in another."
+msgstr ""
+"La empresa pasará de %(old)s a %(new)s. Los rangos de números, tokens y "
+"documentos de un ambiente nunca se usan en otro."
+
+#. module: l10n_do_ecf
+#. odoo-python
+#: code:addons/l10n_do_ecf/models/l10n_do_ecf_client.py:0
+msgid "The connection to %s dropped before an answer."
+msgstr "La conexión con %s se cortó antes de recibir una respuesta."
+
+#. module: l10n_do_ecf
+#. odoo-python
+#: code:addons/l10n_do_ecf/models/account_move.py:0
+msgid ""
+"The credit notes on %(origin)s would total %(credited).2f, more than the "
+"credited document (%(total).2f)."
+msgstr ""
+"Las notas de crédito sobre %(origin)s sumarían %(credited).2f, más que el "
+"documento acreditado (%(total).2f)."
+
+#. module: l10n_do_ecf
+#. odoo-python
+#: code:addons/l10n_do_ecf/tools/ecf_builder.py:0
+msgid "The currency %s is not in DGII's currency list."
+msgstr "La moneda %s no está en la lista de monedas de la DGII."
+
+#. module: l10n_do_ecf
+#. odoo-python
+#: code:addons/l10n_do_ecf/models/l10n_do_ecf_cache.py:0
+msgid "The directory answer is not JSON."
+msgstr "La respuesta del directorio no es JSON."
+
+#. module: l10n_do_ecf
+#. odoo-python
+#: code:addons/l10n_do_ecf/models/l10n_do_ecf_cache.py:0
+msgid "The directory query failed: %s"
+msgstr "Falló la consulta al directorio: %s"
+
+#. module: l10n_do_ecf
+#. odoo-python
+#: code:addons/l10n_do_ecf/models/l10n_do_ecf_document.py:0
+msgid "The e-CF %s was not sent to DGII within 72 hours."
+msgstr "El e-CF %s no se envió a la DGII en 72 horas."
+
+#. module: l10n_do_ecf
+#. odoo-python
+#: code:addons/l10n_do_ecf/tools/ecf_builder.py:0
+msgid ""
+"The e-CF cannot be issued:\n"
+"%s"
+msgstr ""
+"No se puede emitir el e-CF:\n"
+"%s"
+
+#. module: l10n_do_ecf
+#. odoo-python
+#: code:addons/l10n_do_ecf/models/account_move.py:0
+msgid ""
+"The e-CF does not match DGII's schema:\n"
+"%s"
+msgstr ""
+"El e-CF no cumple el esquema de la DGII:\n"
+"%s"
+
+#. module: l10n_do_ecf
+#. odoo-python
+#: code:addons/l10n_do_ecf/models/account_move.py:0
+msgid "The e-CF type %(type)s cannot be used on %(move)s."
+msgstr "El tipo de e-CF %(type)s no se puede usar en %(move)s."
+
+#. module: l10n_do_ecf
+#. odoo-python
+#: code:addons/l10n_do_ecf/models/l10n_do_ecf_range.py:0
+msgid ""
+"The e-NCF range of type %(type)s in the %(env)s environment expired on "
+"%(date)s; it cannot number a document dated %(issue)s."
+msgstr ""
+"El rango de e-NCF del tipo %(type)s en el ambiente %(env)s venció el "
+"%(date)s; no puede numerar un documento con fecha %(issue)s."
+
+#. module: l10n_do_ecf
+#. odoo-python
+#: code:addons/l10n_do_ecf/tools/ecf_builder.py:0
+msgid "The exchange rate must be below 1,000 DOP per unit of currency."
+msgstr "La tasa de cambio debe ser inferior a 1,000 DOP por unidad de moneda."
+
+#. module: l10n_do_ecf
+#. odoo-python
+#: code:addons/l10n_do_ecf/models/l10n_do_ecf_revocation.py:0
+msgid "The file is not one X.509 certificate (%s)."
+msgstr "El archivo no es un único certificado X.509 (%s)."
+
+#. module: l10n_do_ecf
+#. odoo-python
+#: code:addons/l10n_do_ecf/models/l10n_do_ecf_range.py:0
+msgid "The first number must not exceed the last number."
+msgstr "El primer número no debe superar el último número."
+
+#. module: l10n_do_ecf
+#. odoo-python
+#: code:addons/l10n_do_ecf/models/l10n_do_ecf_annulment.py:0
+msgid "The first number must not exceed the last one."
+msgstr "El primer número no debe superar el último."
+
+#. module: l10n_do_ecf
+#. odoo-python
+#: code:addons/l10n_do_ecf/models/l10n_do_ecf_range.py:0
+msgid "The first number of a range that has been used cannot change."
+msgstr "El primer número de un rango que ya se ha usado no puede cambiar."
+
+#. module: l10n_do_ecf
+#. odoo-python
+#: code:addons/l10n_do_ecf/tools/ecf_builder.py:0
+msgid "The global discounts bring the total of %s below zero."
+msgstr "Los descuentos globales dejan el total de %s por debajo de cero."
+
+#. module: l10n_do_ecf
+#. odoo-python
+#: code:addons/l10n_do_ecf/tools/ecf_builder.py:0
+msgid ""
+"The issue date %(date)s is before the date the company became an electronic "
+"issuer (%(start)s)."
+msgstr ""
+"La fecha de emisión %(date)s es anterior a la fecha en que la empresa pasó a"
+" ser emisor electrónico (%(start)s)."
+
+#. module: l10n_do_ecf
+#. odoo-python
+#: code:addons/l10n_do_ecf/models/l10n_do_ecf_revocation.py:0
+msgid "The list could not be downloaded: %s"
+msgstr "No se pudo descargar la lista: %s"
+
+#. module: l10n_do_ecf
+#. odoo-python
+#: code:addons/l10n_do_ecf/models/l10n_do_ecf_revocation.py:0
+msgid "The list was downloaded again."
+msgstr "La lista se descargó de nuevo."
+
+#. module: l10n_do_ecf
+#. odoo-python
+#: code:addons/l10n_do_ecf/models/l10n_do_ecf_revocation.py:0
+msgid "The list was downloaded."
+msgstr "La lista se descargó."
+
+#. module: l10n_do_ecf
+#. odoo-python
+#: code:addons/l10n_do_ecf/models/account_move.py:0
+msgid "The note %(name)s needs %(missing)s."
+msgstr "La nota %(name)s necesita %(missing)s."
+
+#. module: l10n_do_ecf
+#. odoo-python
+#: code:addons/l10n_do_ecf/models/l10n_do_ecf_range.py:0
+msgid "The range cannot end before its last assigned number."
+msgstr "El rango no puede terminar antes de su último número asignado."
+
+#. module: l10n_do_ecf
+#. odoo-python
+#: code:addons/l10n_do_ecf/models/l10n_do_ecf_range.py:0
+msgid "The range overlaps %(other)s of the same type and environment."
+msgstr "El rango se solapa con %(other)s del mismo tipo y ambiente."
+
+#. module: l10n_do_ecf
+#. odoo-python
+#: code:addons/l10n_do_ecf/models/l10n_do_ecf_document.py:0
+msgid "The receipt does not match: %s"
+msgstr "El acuse de recibo no coincide: %s"
+
+#. module: l10n_do_ecf
+#. odoo-python
+#: code:addons/l10n_do_ecf/models/l10n_do_ecf_response.py:0
+msgid "The receipt was rejected on review."
+msgstr "El acuse de recibo fue rechazado tras revisión."
+
+#. module: l10n_do_ecf
+#. odoo-python
+#: code:addons/l10n_do_ecf/models/l10n_do_ecf_response.py:0
+msgid "The response has no buyer or no certificate."
+msgstr "La respuesta no tiene comprador o no tiene certificado."
+
+#. module: l10n_do_ecf
+#. odoo-python
+#: code:addons/l10n_do_ecf/models/l10n_do_ecf_response.py:0
+msgid ""
+"The revocation check now passes, but the e-CF changed since this response "
+"was held; decide it here."
+msgstr ""
+"La verificación de revocación ahora se supera, pero el e-CF cambió desde que"
+" se retuvo esta respuesta; decida aquí."
+
+#. module: l10n_do_ecf
+#. odoo-python
+#: code:addons/l10n_do_ecf/models/l10n_do_ecf_revocation.py:0
+msgid ""
+"The revocation list of %(signer)s, under the trusted root %(root)s, could not be downloaded. Until it is, buyer responses signed under this CA wait for review. URLs:\n"
+"%(urls)s\n"
+"Last error:\n"
+"%(error)s"
+msgstr ""
+"No se pudo descargar la lista de revocación de %(signer)s, bajo la raíz de confianza %(root)s. Hasta que se descargue, las respuestas de compradores firmadas bajo esta CA esperan revisión. URL:\n"
+"%(urls)s\n"
+"Último error:\n"
+"%(error)s"
+
+#. module: l10n_do_ecf
+#. odoo-python
+#: code:addons/l10n_do_ecf/models/l10n_do_ecf_client.py:0
+msgid "The seed could not be obtained: %s"
+msgstr "No se pudo obtener la semilla: %s"
+
+#. module: l10n_do_ecf
+#. odoo-python
+#: code:addons/l10n_do_ecf/models/l10n_do_ecf_client.py:0
+msgid "The seed is not valid XML."
+msgstr "La semilla no es un XML válido."
+
+#. module: l10n_do_ecf
+#. odoo-python
+#: code:addons/l10n_do_ecf/models/l10n_do_ecf_document.py:0
+msgid "The send timed out in the certification environment."
+msgstr ""
+"Se agotó el tiempo de espera del envío en el ambiente de certificación."
+
+#. module: l10n_do_ecf
+#. odoo-python
+#: code:addons/l10n_do_ecf/models/l10n_do_ecf_document.py:0
+msgid "The send timed out; check it manually."
+msgstr "Se agotó el tiempo de espera del envío; verifíquelo manualmente."
+
+#. module: l10n_do_ecf
+#. odoo-python
+#: code:addons/l10n_do_ecf/models/l10n_do_ecf_client.py:0
+msgid "The service at %(url)s answered HTTP %(status)s: %(text)s"
+msgstr "El servicio en %(url)s respondió HTTP %(status)s: %(text)s"
+
+#. module: l10n_do_ecf
+#. odoo-python
+#: code:addons/l10n_do_ecf/models/l10n_do_ecf_client.py:0
+msgid "The service refused the authentication twice: %s"
+msgstr "El servicio rechazó la autenticación dos veces: %s"
+
+#. module: l10n_do_ecf
+#: model_terms:ir.ui.view,arch_db:l10n_do_ecf.view_l10n_do_ecf_response_form
+msgid ""
+"The signature of this response is valid, but its certificate\n"
+"                        is not known to belong to the buyer. Check with the buyer\n"
+"                        before you accept it."
+msgstr ""
+"La firma de esta respuesta es válida, pero no se sabe si su certificado "
+"pertenece al comprador. Confírmelo con el comprador antes de aceptarla."
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,help:l10n_do_ecf.field_l10n_do_ecf_response__signer_trusted
+msgid "The signer is now on the buyer's list of trusted certificates."
+msgstr ""
+"El firmante está ahora en la lista de certificados de confianza del "
+"comprador."
+
+#. module: l10n_do_ecf
+#. odoo-python
+#: code:addons/l10n_do_ecf/models/res_company.py:0
+msgid "The signing certificate expired on %s."
+msgstr "El certificado de firma venció el %s."
+
+#. module: l10n_do_ecf
+#. odoo-python
+#: code:addons/l10n_do_ecf/models/res_company.py:0
+msgid "The signing certificate expires on %s."
+msgstr "El certificado de firma vence el %s."
+
+#. module: l10n_do_ecf
+#. odoo-python
+#: code:addons/l10n_do_ecf/tools/ecf_builder.py:0
+msgid ""
+"The tax %(tax)s uses additional-tax code %(code)s; ISC on alcohol and "
+"tobacco is not supported."
+msgstr ""
+"El impuesto %(tax)s usa el código de impuesto adicional %(code)s; el ISC "
+"sobre alcohol y tabaco no está soportado."
+
+#. module: l10n_do_ecf
+#. odoo-python
+#: code:addons/l10n_do_ecf/models/l10n_do_ecf_range.py:0
+msgid ""
+"There is no usable e-NCF range of type %(type)s for the %(env)s environment."
+" Record the range DGII authorised before posting."
+msgstr ""
+"No hay ningún rango de e-NCF utilizable del tipo %(type)s para el ambiente "
+"%(env)s. Registre el rango que autorizó la DGII antes de publicar."
+
+#. module: l10n_do_ecf
+#. odoo-python
+#: code:addons/l10n_do_ecf/models/l10n_do_ecf_annulment.py:0
+msgid "These numbers were already sent to DGII and cannot be voided: %s"
+msgstr "Estos números ya se enviaron a la DGII y no se pueden anular: %s"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_revocation_source__this_update
+msgid "This Update"
+msgstr "Esta actualización"
+
+#. module: l10n_do_ecf
+#: model:ir.model.constraint,message:l10n_do_ecf.constraint_l10n_do_ecf_trusted_certificate_unique_partner_fingerprint
+msgid "This certificate is already trusted for this partner."
+msgstr "Este certificado ya es de confianza para este contacto."
+
+#. module: l10n_do_ecf
+#: model:ir.model.constraint,message:l10n_do_ecf.constraint_l10n_do_ecf_trusted_root_unique_fingerprint_shared
+msgid "This certification authority is already trusted for every company."
+msgstr ""
+"Esta autoridad de certificación ya es de confianza para todas las empresas."
+
+#. module: l10n_do_ecf
+#: model:ir.model.constraint,message:l10n_do_ecf.constraint_l10n_do_ecf_trusted_root_unique_fingerprint
+msgid "This certification authority is already trusted for this company."
+msgstr "Esta autoridad de certificación ya es de confianza para esta empresa."
+
+#. module: l10n_do_ecf
+#: model_terms:ir.ui.view,arch_db:l10n_do_ecf.view_move_form_inherit_l10n_do_ecf
+msgid "This e-CF needs review: DGII gave no usable answer in time."
+msgstr ""
+"Este e-CF requiere revisión: la DGII no dio una respuesta utilizable a "
+"tiempo."
+
+#. module: l10n_do_ecf
+#: model:ir.model.constraint,message:l10n_do_ecf.constraint_account_move_unique_l10n_do_ecf_encf
+msgid "This e-NCF is already used by another move."
+msgstr "Este e-NCF ya lo usa otro asiento."
+
+#. module: l10n_do_ecf
+#. odoo-python
+#: code:addons/l10n_do_ecf/models/account_move.py:0
+msgid "This move already has an e-CF."
+msgstr "Este asiento ya tiene un e-CF."
+
+#. module: l10n_do_ecf
+#. odoo-python
+#: code:addons/l10n_do_ecf/models/l10n_do_ecf_annulment.py:0
+msgid "This request was already sent."
+msgstr "Esta solicitud ya se envió."
+
+#. module: l10n_do_ecf
+#: model:ir.model.constraint,message:l10n_do_ecf.constraint_l10n_do_ecf_revocation_source_unique_source
+msgid ""
+"This trusted root already has a revocation list for this CA at this URL."
+msgstr ""
+"Esta raíz de confianza ya tiene una lista de revocación para esta CA en esta"
+" URL."
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields.selection,name:l10n_do_ecf.selection__account_move__l10n_do_ecf_state__to_send
+#: model:ir.model.fields.selection,name:l10n_do_ecf.selection__l10n_do_ecf_document__state__to_send
+msgid "To send"
+msgstr "Por enviar"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_seed__token
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_token__token
+msgid "Token"
+msgstr "Token"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_seed__token_expires_at
+msgid "Token Expires At"
+msgstr "Token vence el"
+
+#. module: l10n_do_ecf
+#. odoo-python
+#: code:addons/l10n_do_ecf/tools/ecf_builder.py:0
+msgid ""
+"TotalITBIS%(n)s %(actual)s differs from DGII's computation %(expected)s by "
+"more than the tolerance."
+msgstr ""
+"TotalITBIS%(n)s %(actual)s difiere del cálculo de la DGII %(expected)s en "
+"más de la tolerancia."
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_document__track_id
+msgid "TrackId"
+msgstr "TrackId"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_res_company__l10n_do_ecf_trade_name
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_res_config_settings__l10n_do_ecf_trade_name
+msgid "Trade name"
+msgstr "Nombre comercial"
+
+#. module: l10n_do_ecf
+#: model:ir.actions.act_window,name:l10n_do_ecf.action_l10n_do_ecf_trusted_root
+#: model:ir.ui.menu,name:l10n_do_ecf.menu_l10n_do_ecf_trusted_root
+#: model_terms:ir.ui.view,arch_db:l10n_do_ecf.res_config_settings_view_form
+msgid "Trusted certification authorities"
+msgstr "Autoridades de certificación de confianza"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_res_partner__l10n_do_ecf_trusted_certificate_ids
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_res_users__l10n_do_ecf_trusted_certificate_ids
+#: model_terms:ir.ui.view,arch_db:l10n_do_ecf.view_partner_form_inherit_l10n_do_ecf
+msgid "Trusted e-CF certificates"
+msgstr "Certificados de e-CF de confianza"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_revocation_source__root_id
+#: model_terms:ir.ui.view,arch_db:l10n_do_ecf.view_l10n_do_ecf_revocation_source_search
+msgid "Trusted root"
+msgstr "Raíz de confianza"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_range__ecf_type
+msgid "Type"
+msgstr "Tipo"
+
+#. module: l10n_do_ecf
+#. odoo-python
+#: code:addons/l10n_do_ecf/tools/ecf_builder.py:0
+msgid "Type %(type)s does not allow additional taxes (%(tax)s)."
+msgstr "El tipo %(type)s no admite impuestos adicionales (%(tax)s)."
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,help:l10n_do_ecf.field_l10n_do_ecf_range__activity_exception_decoration
+#: model:ir.model.fields,help:l10n_do_ecf.field_l10n_do_ecf_revocation_source__activity_exception_decoration
+msgid "Type of the exception activity on record."
+msgstr "Tipo de la actividad de excepción del registro."
+
+#. module: l10n_do_ecf
+#: model_terms:ir.ui.view,arch_db:l10n_do_ecf.view_l10n_do_ecf_revocation_source_list
+msgid "URL"
+msgstr "URL"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_revocation_source__urls
+msgid "URLs"
+msgstr "URL"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_res_company__l10n_do_ecf_service_urls
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_res_config_settings__l10n_do_ecf_service_urls
+msgid "URLs to register with DGII"
+msgstr "URL que se deben registrar ante la DGII"
+
+#. module: l10n_do_ecf
+#. odoo-python
+#: code:addons/l10n_do_ecf/models/l10n_do_ecf_document.py:0
+msgid "Unexpected status answer: %s"
+msgstr "Respuesta de estado inesperada: %s"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields.selection,name:l10n_do_ecf.selection__l10n_do_ecf_document__failure_kind__unreachable
+msgid "Unreachable"
+msgstr "Inaccesible"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,help:l10n_do_ecf.field_l10n_do_ecf_revocation_source__signer_certificate
+msgid ""
+"Upload the certificate (PEM or DER) of the CA that signs this list. Only its"
+" subject and public key are kept."
+msgstr ""
+"Cargue el certificado (PEM o DER) de la CA que firma esta lista. Solo se "
+"conservan su sujeto y su clave pública."
+
+#. module: l10n_do_ecf
+#. odoo-python
+#: code:addons/l10n_do_ecf/models/l10n_do_ecf_revocation.py:0
+msgid "Upload the certificate of the CA that signs the list."
+msgstr "Cargue el certificado de la CA que firma la lista."
+
+#. module: l10n_do_ecf
+#: model_terms:ir.ui.view,arch_db:l10n_do_ecf.view_l10n_do_ecf_revocation_source_form
+msgid ""
+"Upload the certificate of the certification authority that\n"
+"                        signs the list (this root, or a CA it signs directly), and\n"
+"                        the addresses where the authority publishes the list, one per\n"
+"                        line. Only the certificate's subject and public key are kept."
+msgstr ""
+"Cargue el certificado de la autoridad de certificación que firma la lista "
+"(esta raíz o una CA que ella firma directamente) y las direcciones donde la "
+"autoridad publica la lista, una por línea. Solo se conservan el sujeto y la "
+"clave pública del certificado."
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,help:l10n_do_ecf.field_l10n_do_ecf_trusted_certificate__fingerprint
+msgid ""
+"Upper-case hexadecimal SHA-256 of the certificate (DER), no separators."
+msgstr ""
+"SHA-256 del certificado (DER) en hexadecimal en mayúsculas, sin separadores."
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_exchange__url
+msgid "Url"
+msgstr "URL"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_directory__url_approval
+msgid "Url Approval"
+msgstr "URL de aprobación"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_directory__url_auth
+msgid "Url Auth"
+msgstr "URL de autenticación"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_directory__url_reception
+msgid "Url Reception"
+msgstr "URL de recepción"
+
+#. module: l10n_do_ecf
+#. odoo-python
+#: code:addons/l10n_do_ecf/models/res_company.py:0
+msgid "Use the 'Change environment' button to change the DGII environment."
+msgstr "Use el botón «Cambiar de ambiente» para cambiar el ambiente DGII."
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_seed__used
+msgid "Used"
+msgstr "Usado"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,help:l10n_do_ecf.field_res_partner__l10n_do_ecf_fiscal_category
+#: model:ir.model.fields,help:l10n_do_ecf.field_res_users__l10n_do_ecf_fiscal_category
+msgid "Used to propose the e-CF type of a new invoice."
+msgstr "Se usa para proponer el tipo de e-CF de una factura nueva."
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_environment_log__user_id
+msgid "User"
+msgstr "Usuario"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_trusted_root__date_start
+msgid "Valid from"
+msgstr "Válido desde"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_trusted_root__date_end
+msgid "Valid until"
+msgstr "Válido hasta"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_seed__value
+msgid "Value"
+msgstr "Valor"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_response__values_json
+msgid "Values Json"
+msgstr "Valores JSON"
+
+#. module: l10n_do_ecf
+#: model_terms:ir.ui.view,arch_db:l10n_do_ecf.view_move_form_inherit_l10n_do_ecf
+msgid "Void e-NCF"
+msgstr "Anular e-NCF"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,help:l10n_do_ecf.field_l10n_do_ecf_annulment_line__void_to_end
+msgid "Void every number from the first one to the end of its range."
+msgstr "Anula todos los números desde el primero hasta el final de su rango."
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_annulment_line__void_to_end
+msgid "Void to the end of the range"
+msgstr "Anular hasta el final del rango"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields.selection,name:l10n_do_ecf.selection__account_move__l10n_do_ecf_state__annulled
+#: model:ir.model.fields.selection,name:l10n_do_ecf.selection__l10n_do_ecf_document__state__annulled
+msgid "Voided (ANECF)"
+msgstr "Anulado (ANECF)"
+
+#. module: l10n_do_ecf
+#: model:ir.model,name:l10n_do_ecf.model_l10n_do_ecf_range_void
+msgid "Voided e-NCF numbers of a range"
+msgstr "Números e-NCF anulados de un rango"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_range__void_ids
+msgid "Voided numbers"
+msgstr "Números anulados"
+
+#. module: l10n_do_ecf
+#. odoo-python
+#: code:addons/l10n_do_ecf/models/l10n_do_ecf_annulment.py:0
+msgid "Voided through ANECF."
+msgstr "Anulado mediante ANECF."
+
+#. module: l10n_do_ecf
+#: model_terms:ir.ui.view,arch_db:l10n_do_ecf.view_l10n_do_ecf_document_search
+msgid "Waiting for DGII"
+msgstr "En espera de la DGII"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields.selection,name:l10n_do_ecf.selection__l10n_do_ecf_response__state__pending_review
+#: model_terms:ir.ui.view,arch_db:l10n_do_ecf.view_l10n_do_ecf_response_search
+msgid "Waiting for review"
+msgstr "En espera de revisión"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_res_company__l10n_do_ecf_low_range_threshold
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_res_config_settings__l10n_do_ecf_low_range_threshold
+msgid "Warn when fewer numbers remain"
+msgstr "Avisar cuando queden menos números"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_range__warning
+msgid "Warning"
+msgstr "Advertencia"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_annulment__website_message_ids
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_range__website_message_ids
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_revocation_source__website_message_ids
+msgid "Website Messages"
+msgstr "Mensajes del sitio web"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,help:l10n_do_ecf.field_l10n_do_ecf_annulment__website_message_ids
+#: model:ir.model.fields,help:l10n_do_ecf.field_l10n_do_ecf_range__website_message_ids
+#: model:ir.model.fields,help:l10n_do_ecf.field_l10n_do_ecf_revocation_source__website_message_ids
+msgid "Website communication history"
+msgstr "Historial de comunicación del sitio web"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,help:l10n_do_ecf.field_account_tax__l10n_do_ecf_withholding_kind
+msgid "Whether this tax is an ITBIS or ISR withholding for e-CF."
+msgstr "Indica si este impuesto es una retención de ITBIS o de ISR para e-CF."
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_seed__xml
+msgid "Xml"
+msgstr "XML"
+
+#. module: l10n_do_ecf
+#. odoo-python
+#: code:addons/l10n_do_ecf/models/res_company.py:0
+msgid "a DGII environment"
+msgstr "un ambiente DGII"
+
+#. module: l10n_do_ecf
+#. odoo-python
+#: code:addons/l10n_do_ecf/models/account_move.py:0
+msgid "a modification code 1, 2 or 3"
+msgstr "un código de modificación 1, 2 o 3"
+
+#. module: l10n_do_ecf
+#. odoo-python
+#: code:addons/l10n_do_ecf/tools/ecf_builder.py:0
+msgid "a valid RNC or cédula for the buyer (%s)"
+msgstr "un RNC o cédula válido para el comprador (%s)"
+
+#. module: l10n_do_ecf
+#. odoo-python
+#: code:addons/l10n_do_ecf/models/res_company.py:0
+msgid "a valid signing certificate (%s)"
+msgstr "un certificado de firma válido (%s)"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields.selection,name:l10n_do_ecf.selection__l10n_do_ecf_revocation_entry__reason__aacompromise
+#: model:ir.model.fields.selection,name:l10n_do_ecf.selection__l10n_do_ecf_revocation_result__revocation_reason__aacompromise
+msgid "aACompromise (10)"
+msgstr "aACompromise (10)"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields.selection,name:l10n_do_ecf.selection__l10n_do_ecf_revocation_entry__reason__affiliationchanged
+#: model:ir.model.fields.selection,name:l10n_do_ecf.selection__l10n_do_ecf_revocation_result__revocation_reason__affiliationchanged
+msgid "affiliationChanged (3)"
+msgstr "affiliationChanged (3)"
+
+#. module: l10n_do_ecf
+#. odoo-python
+#: code:addons/l10n_do_ecf/models/l10n_do_ecf_document.py:0
+msgid "buyer RNC does not match"
+msgstr "el RNC del comprador no coincide"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields.selection,name:l10n_do_ecf.selection__l10n_do_ecf_revocation_entry__reason__cacompromise
+#: model:ir.model.fields.selection,name:l10n_do_ecf.selection__l10n_do_ecf_revocation_result__revocation_reason__cacompromise
+msgid "cACompromise (2)"
+msgstr "cACompromise (2)"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields.selection,name:l10n_do_ecf.selection__l10n_do_ecf_revocation_entry__reason__certificatehold
+#: model:ir.model.fields.selection,name:l10n_do_ecf.selection__l10n_do_ecf_revocation_result__revocation_reason__certificatehold
+msgid "certificateHold (6)"
+msgstr "certificateHold (6)"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields.selection,name:l10n_do_ecf.selection__l10n_do_ecf_revocation_entry__reason__cessationofoperation
+#: model:ir.model.fields.selection,name:l10n_do_ecf.selection__l10n_do_ecf_revocation_result__revocation_reason__cessationofoperation
+msgid "cessationOfOperation (5)"
+msgstr "cessationOfOperation (5)"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields.selection,name:l10n_do_ecf.selection__l10n_do_ecf_revocation_source__last_error_kind__connection
+msgid "connection error"
+msgstr "error de conexión"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields.selection,name:l10n_do_ecf.selection__l10n_do_ecf_revocation_source__last_error_kind__dates
+msgid "dates"
+msgstr "fechas"
+
+#. module: l10n_do_ecf
+#. odoo-python
+#: code:addons/l10n_do_ecf/models/l10n_do_ecf_document.py:0
+msgid "duplicate submission"
+msgstr "envío duplicado"
+
+#. module: l10n_do_ecf
+#: model_terms:ir.ui.view,arch_db:l10n_do_ecf.view_move_form_inherit_l10n_do_ecf
+msgid "e-CF"
+msgstr "e-CF"
+
+#. module: l10n_do_ecf
+#. odoo-python
+#: code:addons/l10n_do_ecf/models/account_move.py:0
+msgid "e-CF %(encf)s signed (security code %(code)s)."
+msgstr "e-CF %(encf)s firmado (código de seguridad %(code)s)."
+
+#. module: l10n_do_ecf
+#. odoo-python
+#: code:addons/l10n_do_ecf/models/l10n_do_ecf_document.py:0
+msgid "e-CF %(encf)s: %(old)s → %(new)s"
+msgstr "e-CF %(encf)s: %(old)s → %(new)s"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_account_tax__l10n_do_ecf_additional_tax_code
+msgid "e-CF additional tax code"
+msgstr "Código de impuesto adicional e-CF"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_product_product__l10n_do_ecf_adjustment_kind
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_product_template__l10n_do_ecf_adjustment_kind
+msgid "e-CF adjustment"
+msgstr "Ajuste e-CF"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_account_tax__l10n_do_ecf_billing_indicator
+msgid "e-CF billing indicator"
+msgstr "Indicador de facturación e-CF"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_account_bank_statement_line__l10n_do_ecf_response_ids
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_account_move__l10n_do_ecf_response_ids
+msgid "e-CF buyer responses"
+msgstr "Respuestas de compradores al e-CF"
+
+#. module: l10n_do_ecf
+#: model:ir.model,name:l10n_do_ecf.model_l10n_do_ecf_document
+msgid "e-CF document"
+msgstr "Documento e-CF"
+
+#. module: l10n_do_ecf
+#: model:ir.actions.act_window,name:l10n_do_ecf.action_l10n_do_ecf_document
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_account_bank_statement_line__l10n_do_ecf_document_ids
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_account_move__l10n_do_ecf_document_ids
+#: model:ir.ui.menu,name:l10n_do_ecf.menu_l10n_do_ecf_document
+msgid "e-CF documents"
+msgstr "Documentos e-CF"
+
+#. module: l10n_do_ecf
+#. odoo-python
+#: code:addons/l10n_do_ecf/models/l10n_do_ecf_document.py:0
+msgid "e-CF documents are kept for ten years and cannot be deleted."
+msgstr ""
+"Los documentos e-CF se conservan durante diez años y no se pueden eliminar."
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_account_bank_statement_line__l10n_do_ecf_environment
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_account_move__l10n_do_ecf_environment
+msgid "e-CF environment"
+msgstr "Ambiente de e-CF"
+
+#. module: l10n_do_ecf
+#: model:ir.model,name:l10n_do_ecf.model_l10n_do_ecf_environment_log
+msgid "e-CF environment change"
+msgstr "Cambio de ambiente de e-CF"
+
+#. module: l10n_do_ecf
+#: model:ir.model,name:l10n_do_ecf.model_l10n_do_ecf_exchange
+msgid "e-CF exchange with DGII or a buyer"
+msgstr "Intercambio de e-CF con la DGII o un comprador"
+
+#. module: l10n_do_ecf
+#. odoo-python
+#: code:addons/l10n_do_ecf/models/l10n_do_ecf_document.py:0
+msgid "e-CF exchanges are kept for ten years and cannot be deleted."
+msgstr ""
+"Los intercambios de e-CF se conservan durante diez años y no se pueden "
+"eliminar."
+
+#. module: l10n_do_ecf
+#: model:ir.model,name:l10n_do_ecf.model_l10n_do_ecf_seed
+msgid "e-CF inbound authentication seed"
+msgstr "Semilla de autenticación de entrada de e-CF"
+
+#. module: l10n_do_ecf
+#. odoo-python
+#: code:addons/l10n_do_ecf/models/res_company.py:0
+msgid "e-CF issuing cannot be switched on. Missing: %s"
+msgstr "No se puede activar la emisión de e-CF. Falta: %s"
+
+#. module: l10n_do_ecf
+#. odoo-python
+#: code:addons/l10n_do_ecf/models/res_company.py:0
+msgid "e-CF issuing is only available for Dominican companies."
+msgstr "La emisión de e-CF solo está disponible para empresas dominicanas."
+
+#. module: l10n_do_ecf
+#. odoo-python
+#: code:addons/l10n_do_ecf/models/l10n_do_ecf_document.py:0
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_account_bank_statement_line__l10n_do_ecf_needs_review
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_account_move__l10n_do_ecf_needs_review
+msgid "e-CF needs review"
+msgstr "El e-CF requiere revisión"
+
+#. module: l10n_do_ecf
+#: model:ir.model,name:l10n_do_ecf.model_l10n_do_ecf_range
+msgid "e-CF number range"
+msgstr "Rango de números de e-CF"
+
+#. module: l10n_do_ecf
+#: model:ir.model,name:l10n_do_ecf.model_l10n_do_ecf_directory
+msgid "e-CF receiver directory cache"
+msgstr "Caché del directorio de receptores de e-CF"
+
+#. module: l10n_do_ecf
+#. odoo-python
+#: code:addons/l10n_do_ecf/models/l10n_do_ecf_document.py:0
+msgid "e-CF refused by the buyer"
+msgstr "e-CF rechazado por el comprador"
+
+#. module: l10n_do_ecf
+#: model:ir.model,name:l10n_do_ecf.model_l10n_do_ecf_token
+msgid "e-CF service token (server side only)"
+msgstr "Token del servicio de e-CF (solo en el servidor)"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_res_company__l10n_do_ecf_certificate_id
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_res_config_settings__l10n_do_ecf_certificate_id
+msgid "e-CF signing certificate"
+msgstr "Certificado de firma de e-CF"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_account_bank_statement_line__l10n_do_ecf_state
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_account_move__l10n_do_ecf_state
+msgid "e-CF state"
+msgstr "Estado del e-CF"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_response__snapshot_document_state
+msgid "e-CF state when held"
+msgstr "Estado del e-CF al retenerse"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_annulment_line__document_type_id
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_range__document_type_id
+msgid "e-CF type"
+msgstr "Tipo de e-CF"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_account_bank_statement_line__l10n_do_ecf_type_code
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_account_move__l10n_do_ecf_type_code
+msgid "e-CF type code"
+msgstr "Código del tipo de e-CF"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_account_tax__l10n_do_ecf_withholding_kind
+msgid "e-CF withholding"
+msgstr "Retención e-CF"
+
+#. module: l10n_do_ecf
+#: model:ir.actions.server,name:l10n_do_ecf.ir_cron_delete_expired_seeds_ir_actions_server
+msgid "e-CF: delete expired inbound seeds and tokens"
+msgstr "e-CF: eliminar semillas y tokens de entrada vencidos"
+
+#. module: l10n_do_ecf
+#: model:ir.actions.server,name:l10n_do_ecf.ir_cron_process_documents_ir_actions_server
+msgid "e-CF: send documents and check DGII status"
+msgstr "e-CF: enviar documentos y consultar el estado en la DGII"
+
+#. module: l10n_do_ecf
+#: model:ir.actions.server,name:l10n_do_ecf.ir_cron_range_warnings_ir_actions_server
+msgid "e-CF: warn about ranges running out"
+msgstr "e-CF: avisar de rangos por agotarse"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_account_bank_statement_line__l10n_do_ecf_encf
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_account_move__l10n_do_ecf_encf
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_document__encf
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_response__encf
+msgid "e-NCF"
+msgstr "e-NCF"
+
+#. module: l10n_do_ecf
+#. odoo-python
+#: code:addons/l10n_do_ecf/models/l10n_do_ecf_range.py:0
+msgid "e-NCF range running out"
+msgstr "Rango de e-NCF por agotarse"
+
+#. module: l10n_do_ecf
+#: model:ir.actions.act_window,name:l10n_do_ecf.action_l10n_do_ecf_range
+#: model:ir.ui.menu,name:l10n_do_ecf.menu_l10n_do_ecf_range
+msgid "e-NCF ranges"
+msgstr "Rangos de e-NCF"
+
+#. module: l10n_do_ecf
+#: model:ir.actions.act_window,name:l10n_do_ecf.action_l10n_do_ecf_annulment
+#: model:ir.ui.menu,name:l10n_do_ecf.menu_l10n_do_ecf_annulment
+msgid "e-NCF voiding (ANECF)"
+msgstr "Anulación de e-NCF (ANECF)"
+
+#. module: l10n_do_ecf
+#: model:ir.model,name:l10n_do_ecf.model_l10n_do_ecf_annulment
+msgid "e-NCF voiding request (ANECF)"
+msgstr "Solicitud de anulación de e-NCF (ANECF)"
+
+#. module: l10n_do_ecf
+#: model_terms:ir.ui.view,arch_db:l10n_do_ecf.report_invoice_document_l10n_do_ecf
+msgid "e-NCF:"
+msgstr "e-NCF:"
+
+#. module: l10n_do_ecf
+#. odoo-python
+#: code:addons/l10n_do_ecf/models/l10n_do_ecf_trusted_root.py:0
+msgid "every company"
+msgstr "todas las empresas"
+
+#. module: l10n_do_ecf
+#. odoo-python
+#: code:addons/l10n_do_ecf/tools/ecf_builder.py:0
+msgid "exempt"
+msgstr "exento"
+
+#. module: l10n_do_ecf
+#. odoo-python
+#: code:addons/l10n_do_ecf/models/l10n_do_ecf_range.py:0
+msgid "expires on %s"
+msgstr "vence el %s"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields.selection,name:l10n_do_ecf.selection__l10n_do_ecf_revocation_source__last_error_kind__issuer
+msgid "issuer"
+msgstr "emisor"
+
+#. module: l10n_do_ecf
+#. odoo-python
+#: code:addons/l10n_do_ecf/tools/ecf_builder.py:0
+msgid "it carries a withholding tax"
+msgstr "lleva un impuesto de retención"
+
+#. module: l10n_do_ecf
+#. odoo-python
+#: code:addons/l10n_do_ecf/tools/ecf_builder.py:0
+msgid "it is not billable (billing indicator 0)"
+msgstr "no es facturable (indicador de facturación 0)"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields.selection,name:l10n_do_ecf.selection__l10n_do_ecf_revocation_entry__reason__keycompromise
+#: model:ir.model.fields.selection,name:l10n_do_ecf.selection__l10n_do_ecf_revocation_result__revocation_reason__keycompromise
+msgid "keyCompromise (1)"
+msgstr "keyCompromise (1)"
+
+#. module: l10n_do_ecf
+#. odoo-python
+#: code:addons/l10n_do_ecf/models/l10n_do_ecf_revocation.py:0
+msgid "no URL to try"
+msgstr "ninguna URL que probar"
+
+#. module: l10n_do_ecf
+#. odoo-python
+#: code:addons/l10n_do_ecf/tools/ecf_builder.py:0
+msgid "no item has its billing indicator (%s)"
+msgstr "ningún ítem tiene su indicador de facturación (%s)"
+
+#. module: l10n_do_ecf
+#. odoo-python
+#: code:addons/l10n_do_ecf/models/l10n_do_ecf_document.py:0
+msgid "no revocation list of %s could be downloaded"
+msgstr "no se pudo descargar ninguna lista de revocación de %s"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields.selection,name:l10n_do_ecf.selection__l10n_do_ecf_revocation_source__last_error_kind__parse
+msgid "parse"
+msgstr "análisis"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields.selection,name:l10n_do_ecf.selection__l10n_do_ecf_revocation_entry__reason__privilegewithdrawn
+#: model:ir.model.fields.selection,name:l10n_do_ecf.selection__l10n_do_ecf_revocation_result__revocation_reason__privilegewithdrawn
+msgid "privilegeWithdrawn (9)"
+msgstr "privilegeWithdrawn (9)"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields.selection,name:l10n_do_ecf.selection__l10n_do_ecf_revocation_source__last_error_kind__redirect
+msgid "redirect refused"
+msgstr "redirección rechazada"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields.selection,name:l10n_do_ecf.selection__l10n_do_ecf_revocation_entry__reason__removefromcrl
+#: model:ir.model.fields.selection,name:l10n_do_ecf.selection__l10n_do_ecf_revocation_result__revocation_reason__removefromcrl
+msgid "removeFromCRL (8)"
+msgstr "removeFromCRL (8)"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields.selection,name:l10n_do_ecf.selection__l10n_do_ecf_revocation_source__last_error_kind__rollback
+msgid "rollback"
+msgstr "retroceso"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields.selection,name:l10n_do_ecf.selection__l10n_do_ecf_revocation_source__last_error_kind__signature
+msgid "signature"
+msgstr "firma"
+
+#. module: l10n_do_ecf
+#. odoo-python
+#: code:addons/l10n_do_ecf/models/l10n_do_ecf_document.py:0
+msgid "signature error"
+msgstr "error de firma"
+
+#. module: l10n_do_ecf
+#. odoo-python
+#: code:addons/l10n_do_ecf/models/l10n_do_ecf_document.py:0
+msgid "specification error"
+msgstr "error de especificación"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields.selection,name:l10n_do_ecf.selection__l10n_do_ecf_revocation_entry__reason__superseded
+#: model:ir.model.fields.selection,name:l10n_do_ecf.selection__l10n_do_ecf_revocation_result__revocation_reason__superseded
+msgid "superseded (4)"
+msgstr "superseded (4)"
+
+#. module: l10n_do_ecf
+#. odoo-python
+#: code:addons/l10n_do_ecf/tools/ecf_builder.py:0
+msgid "the buyer's RNC or cédula"
+msgstr "el RNC o la cédula del comprador"
+
+#. module: l10n_do_ecf
+#. odoo-python
+#: code:addons/l10n_do_ecf/tools/ecf_builder.py:0
+msgid "the buyer's RNC, cédula or foreign tax ID"
+msgstr ""
+"el RNC, la cédula o la identificación tributaria extranjera del comprador"
+
+#. module: l10n_do_ecf
+#. odoo-python
+#: code:addons/l10n_do_ecf/tools/ecf_builder.py:0
+msgid "the buyer's name"
+msgstr "el nombre del comprador"
+
+#. module: l10n_do_ecf
+#. odoo-python
+#: code:addons/l10n_do_ecf/models/l10n_do_ecf_document.py:0
+msgid "the certificate %(subject)s was revoked on %(date)s"
+msgstr "el certificado %(subject)s fue revocado el %(date)s"
+
+#. module: l10n_do_ecf
+#. odoo-python
+#: code:addons/l10n_do_ecf/models/res_company.py:0
+msgid "the company's RNC (9 digits) or cédula (11 digits)"
+msgstr "el RNC (9 dígitos) o la cédula (11 dígitos) de la empresa"
+
+#. module: l10n_do_ecf
+#. odoo-python
+#: code:addons/l10n_do_ecf/models/account_move.py:0
+msgid "the date of the modified document"
+msgstr "la fecha del documento modificado"
+
+#. module: l10n_do_ecf
+#. odoo-python
+#: code:addons/l10n_do_ecf/models/account_move.py:0
+msgid "the e-NCF or NCF of the modified document"
+msgstr "el e-NCF o NCF del documento modificado"
+
+#. module: l10n_do_ecf
+#. odoo-python
+#: code:addons/l10n_do_ecf/models/res_company.py:0
+msgid "the legal name"
+msgstr "la razón social"
+
+#. module: l10n_do_ecf
+#. odoo-python
+#: code:addons/l10n_do_ecf/models/l10n_do_ecf_document.py:0
+msgid "the revocation list of %s is out of date"
+msgstr "la lista de revocación de %s está desactualizada"
+
+#. module: l10n_do_ecf
+#. odoo-python
+#: code:addons/l10n_do_ecf/models/l10n_do_ecf_document.py:0
+msgid "the signer's certificate was revoked on %s"
+msgstr "el certificado del firmante fue revocado el %s"
+
+#. module: l10n_do_ecf
+#. odoo-python
+#: code:addons/l10n_do_ecf/models/res_company.py:0
+msgid "the street address"
+msgstr "la dirección"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields.selection,name:l10n_do_ecf.selection__l10n_do_ecf_revocation_source__last_error_kind__timeout
+msgid "timeout"
+msgstr "tiempo de espera agotado"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields.selection,name:l10n_do_ecf.selection__l10n_do_ecf_revocation_source__last_error_kind__too_large
+msgid "too large"
+msgstr "demasiado grande"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields.selection,name:l10n_do_ecf.selection__l10n_do_ecf_revocation_entry__reason__unspecified
+#: model:ir.model.fields.selection,name:l10n_do_ecf.selection__l10n_do_ecf_revocation_result__revocation_reason__unspecified
+msgid "unspecified (0)"
+msgstr "unspecified (0)"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields.selection,name:l10n_do_ecf.selection__l10n_do_ecf_revocation_source__last_error_kind__unsupported
+msgid "unsupported"
+msgstr "no soportado"

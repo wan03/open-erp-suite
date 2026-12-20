@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <!-- R14: warn when a DO website prices in another currency. -->
+    <record id="res_config_settings_view_form" model="ir.ui.view">
+        <field name="name">res.config.settings.form.l10n_do_ecf_website_sale</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="website_sale.res_config_settings_view_form" />
+        <field name="arch" type="xml">
+            <setting id="website_tax_inclusion_setting" position="inside">
+                <div
+                    class="alert alert-warning mt-2 mb-0"
+                    role="alert"
+                    invisible="not l10n_do_ecf_price_currency_warning"
+                >
+                    <field name="l10n_do_ecf_price_currency_warning" />
+                </div>
+            </setting>
+        </field>
+    </record>
+</odoo>

@@ -27,5 +27,31 @@ through Email Marketing's unsubscribe pages. Using either adds the address to th
 blocklist, and later automation emails to it are cancelled. To use your own wording, put
 a link to `/unsubscribe_from_list` in the email template: the module turns it into the
 recipient's opt-out link instead of adding its own paragraph. Mail providers accept the
-one-click header only over HTTPS and with a DKIM signature: in production, set an `https`
-base URL (`web.base.url`) and have your outgoing mail server sign emails with DKIM.
+one-click header only over HTTPS and with a DKIM signature: in production, set an
+`https` base URL (`web.base.url`) and have your outgoing mail server sign emails with
+DKIM.
+
+**Sending at volume.** An email step does not hand its email to the mail server itself.
+It puts the email on the outgoing mail queue, and the module wakes the queue's scheduled
+action after each batch of steps, so the email normally leaves within about a minute. So
+the participant form can show an email step as done (and "Sent") while its email is
+still waiting in the queue; the step's mailing trace stays "outgoing" until the email
+has really left.
+
+The scheduled action that runs automation steps works in batches. Each batch is saved on
+its own, so if the server stops in the middle of a run, the steps already saved are not
+run again and the others run on the next call: no email is sent twice and none is lost.
+Two system parameters (Settings > Technical > System Parameters) tune it:
+
+- `automation_oca_mass_mailing.step_batch_size`: how many steps one batch runs, 100 by
+  default (any value that is not a positive whole number means 100);
+- `automation_oca_mass_mailing.step_time_budget`: after how many seconds one call stops
+  starting new batches, 50 by default (0 means no limit). The remaining steps are picked
+  up by the next call, a minute or so later. The default keeps one call within Odoo's
+  default time limits for scheduled actions (60 s of CPU, 120 s in total).
+
+The outgoing mail queue itself is Community's. Each call sends at most
+`mail.mail.queue.batch.size` emails (1,000 by default), and while emails remain, Odoo
+calls it again in the same round, until it has made ten calls and at least ten seconds
+have passed. If your mail server is slow to accept emails, lower that parameter so that
+ten calls stay well within the time limit of scheduled actions.

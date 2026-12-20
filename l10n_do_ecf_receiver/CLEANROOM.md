@@ -10,7 +10,10 @@
 - Implementation session(s): 43707db6-b680-485a-8a01-4f72718d3567, 2026-11-28;
   edc5d62f-a011-4443-9a23-e3c7c2577250, 2026-11-30 (fixes of issue #31);
   ae108fc0-4783-468e-a5c2-bb395b22ec3d, 2026-11-30 (fixes of issue #99, which records
-  two maintainer decisions on R40/R43 that the spec does not yet state)
+  two maintainer decisions on R40/R43 that the spec does not yet state);
+  b383a006-f7f7-4cd3-b2ea-39bfe958c342, 2026-11-30 (issue #145: Spanish translations in
+  `i18n/es.po`, written from the module's own strings and the DGII terms its spec cites;
+  no Odoo translation or documentation was copied)
 - Reused code: none copied. Signing, XML-DSig verification, XML parsing, DGII
   authentication and tokens, the directory lookup, the inbound authentication and
   approval services and the XSDs are called from this repository's `l10n_do_ecf`

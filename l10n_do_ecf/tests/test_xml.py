@@ -473,11 +473,15 @@ class TestEcfXml(EcfCommon):
         self.assertNotIn(
             self.doc_types["34"], invoice.l10n_latam_available_document_type_ids
         )
+        # R8, R116 (spec revision of issue #50): a vendor credit note without
+        # origin is a received document unless the user sets type 34.
         bill_refund = self.make_invoice(
             move_type="in_refund", journal=self.purchase_journal, post=False
         )
-        with self.assertRaisesRegex(UserError, "not supported"):
-            bill_refund.action_post()
+        self.assertFalse(bill_refund.l10n_latam_document_type_id)
+        self.assertEqual(
+            bill_refund.l10n_latam_available_document_type_ids, self.doc_types["34"]
+        )
 
     def test_r32_r29_refusals(self):
         """R29: negative lines are refused."""
@@ -611,10 +615,11 @@ class TestEcfXml(EcfCommon):
         note = self.make_invoice(move_type="out_refund", post=False)
         with self.assertRaisesRegex(UserError, "modified document"):
             note.with_context(l10n_do_ecf_no_send=True).action_post()
+        # Within 30 days, so that the note may keep its ITBIS (R123).
         note.write(
             {
                 "l10n_do_ecf_modified_ncf": "B0100000123",
-                "l10n_do_ecf_modified_date": "2026-05-01",
+                "l10n_do_ecf_modified_date": "2026-06-01",
                 "l10n_do_ecf_modification_code": "3",
             }
         )

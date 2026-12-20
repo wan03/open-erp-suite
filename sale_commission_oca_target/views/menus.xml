@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 open-erp-suite contributors
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <!-- R40 -->
+    <menuitem
+        id="menu_commission_target"
+        name="Target plans"
+        parent="commission_oca.menu_commission"
+        sequence="15"
+    />
+    <menuitem
+        id="menu_commission_target_plan"
+        name="Plans"
+        parent="menu_commission_target"
+        action="action_commission_target_plan"
+        sequence="10"
+    />
+    <menuitem
+        id="menu_commission_target_result"
+        name="Results"
+        parent="menu_commission_target"
+        action="action_commission_target_result"
+        sequence="20"
+    />
+</odoo>

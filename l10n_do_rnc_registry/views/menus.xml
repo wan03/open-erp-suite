@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <!-- R18 -->
+    <menuitem
+        id="menu_rnc_registry"
+        name="DGII taxpayer list"
+        parent="account.menu_finance_configuration"
+        action="action_entry"
+        sequence="60"
+    />
+    <menuitem
+        id="menu_rnc_import"
+        name="Taxpayer list imports"
+        parent="account.menu_finance_configuration"
+        action="action_import"
+        groups="account.group_account_manager,base.group_system"
+        sequence="61"
+    />
+</odoo>

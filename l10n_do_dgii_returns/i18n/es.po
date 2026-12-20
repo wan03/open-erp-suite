@@ -1,0 +1,3333 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* l10n_do_dgii_returns
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-30 10:29+0000\n"
+"PO-Revision-Date: 2026-11-30 10:29+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: l10n_do_dgii_returns
+#. odoo-python
+#: code:addons/l10n_do_dgii_returns/models/return_compute.py:0
+msgid ""
+"%(document)s: ITBIS withheld on %(date)s from an authorised electronic "
+"issuer on an e-CF; from 16 September 2026 Norma General 02-26 says not to "
+"withhold it."
+msgstr ""
+"%(document)s: ITBIS retenido el %(date)s a un emisor electrónico autorizado "
+"sobre un e-CF; desde el 16 de septiembre de 2026 la Norma General 02-26 "
+"indica no retenerlo."
+
+#. module: l10n_do_dgii_returns
+#. odoo-python
+#: code:addons/l10n_do_dgii_returns/models/return_compute.py:0
+msgid ""
+"%(document)s: NCF type %(type)s has no box in Anexo A section II (buyer-"
+"issued types cannot be sales)."
+msgstr ""
+"%(document)s: el tipo de NCF %(type)s no tiene casilla en la sección II del "
+"Anexo A (los tipos que emite el comprador no pueden ser ventas)."
+
+#. module: l10n_do_dgii_returns
+#. odoo-python
+#: code:addons/l10n_do_dgii_returns/models/return_compute.py:0
+msgid ""
+"%(what)s differs from the formats as sent: %(field)s sent %(sent)s, now "
+"%(now)s."
+msgstr ""
+"%(what)s difiere de los formatos enviados: %(field)s enviado %(sent)s, ahora"
+" %(now)s."
+
+#. module: l10n_do_dgii_returns
+#. odoo-python
+#: code:addons/l10n_do_dgii_returns/models/return_compute.py:0
+msgid ""
+"%s carries ITBIS but is neither a sales nor a vendor document: it is not "
+"counted in the IT-1."
+msgstr ""
+"%s lleva ITBIS pero no es un documento de venta ni de proveedor: no se "
+"cuenta en el IT-1."
+
+#. module: l10n_do_dgii_returns
+#. odoo-python
+#: code:addons/l10n_do_dgii_returns/models/return_compute.py:0
+msgid "%s has no fiscal number: it is not counted in the IT-1."
+msgstr "%s no tiene número fiscal: no se cuenta en el IT-1."
+
+#. module: l10n_do_dgii_returns
+#. odoo-python
+#: code:addons/l10n_do_dgii_returns/models/return_compute.py:0
+msgid "%s has no income type: it is not counted in Anexo A section IV."
+msgstr ""
+"%s no tiene tipo de ingreso: no se cuenta en la sección IV del Anexo A."
+
+#. module: l10n_do_dgii_returns
+#. odoo-python
+#: code:addons/l10n_do_dgii_returns/models/return_compute.py:0
+msgid ""
+"%s: date of credited document unknown; the credit note is treated as not "
+"late."
+msgstr ""
+"%s: fecha del documento acreditado desconocida; la nota de crédito se trata "
+"como no tardía."
+
+#. module: l10n_do_dgii_returns
+#. odoo-python
+#: code:addons/l10n_do_dgii_returns/models/return_compute.py:0
+msgid "%s: each product line needs exactly one ITBIS tax."
+msgstr "%s: cada línea de producto necesita exactamente un impuesto ITBIS."
+
+#. module: l10n_do_dgii_returns
+#: model:ir.model.fields.selection,name:l10n_do_dgii_returns.selection__account_tax__l10n_do_dgii_treaty_income_type__1
+msgid "1 - Real-estate income"
+msgstr "1 - Rentas inmobiliarias"
+
+#. module: l10n_do_dgii_returns
+#: model:ir.model.fields.selection,name:l10n_do_dgii_returns.selection__account_tax__l10n_do_dgii_ir17_concept__rent
+msgid "1 - Rent"
+msgstr "1 - Alquileres"
+
+#. module: l10n_do_dgii_returns
+#: model:ir.model.fields.selection,name:l10n_do_dgii_returns.selection__account_tax__l10n_do_dgii_treaty_income_type__10
+msgid "10 - Independent professional services"
+msgstr "10 - Servicios profesionales independientes"
+
+#. module: l10n_do_dgii_returns
+#: model:ir.model.fields.selection,name:l10n_do_dgii_returns.selection__account_tax__l10n_do_dgii_ir17_concept__remittances
+msgid "10 - Remittances abroad"
+msgstr "10 - Remesas al exterior"
+
+#. module: l10n_do_dgii_returns
+#: model:ir.model.fields.selection,name:l10n_do_dgii_returns.selection__account_tax__l10n_do_dgii_treaty_income_type__11
+msgid "11 - Directors"
+msgstr "11 - Consejeros"
+
+#. module: l10n_do_dgii_returns
+#: model:ir.model.fields.selection,name:l10n_do_dgii_returns.selection__account_tax__l10n_do_dgii_ir17_concept__interest_nonfin_person
+msgid "11 - Interest from non-financial entities"
+msgstr "11 - Intereses de entidades no financieras"
+
+#. module: l10n_do_dgii_returns
+#: model:ir.model.fields.selection,name:l10n_do_dgii_returns.selection__account_tax__l10n_do_dgii_treaty_income_type__12
+msgid "12 - Artists and sportspeople"
+msgstr "12 - Artistas y deportistas"
+
+#. module: l10n_do_dgii_returns
+#: model:ir.model.fields.selection,name:l10n_do_dgii_returns.selection__account_tax__l10n_do_dgii_ir17_concept__state_suppliers
+msgid "12 - Payments to suppliers of the State"
+msgstr "12 - Pagos a proveedores del Estado"
+
+#. module: l10n_do_dgii_returns
+#: model:ir.model.fields.selection,name:l10n_do_dgii_returns.selection__account_tax__l10n_do_dgii_treaty_income_type__13
+msgid "13 - Pensions and annuities"
+msgstr "13 - Pensiones y anualidades"
+
+#. module: l10n_do_dgii_returns
+#: model:ir.model.fields.selection,name:l10n_do_dgii_returns.selection__account_tax__l10n_do_dgii_ir17_concept__phone_games
+msgid "13 - Telephone games"
+msgstr "13 - Juegos telefónicos"
+
+#. module: l10n_do_dgii_returns
+#: model:ir.model.fields.selection,name:l10n_do_dgii_returns.selection__account_tax__l10n_do_dgii_ir17_concept__capital_gain
+msgid "14 - Capital gains"
+msgstr "14 - Ganancias de capital"
+
+#. module: l10n_do_dgii_returns
+#: model:ir.model.fields.selection,name:l10n_do_dgii_returns.selection__account_tax__l10n_do_dgii_treaty_income_type__14
+msgid "14 - Government service"
+msgstr "14 - Funciones públicas"
+
+#. module: l10n_do_dgii_returns
+#: model:ir.model.fields.selection,name:l10n_do_dgii_returns.selection__account_tax__l10n_do_dgii_ir17_concept__internet_games
+msgid "15 - Internet games"
+msgstr "15 - Juegos por internet"
+
+#. module: l10n_do_dgii_returns
+#: model:ir.model.fields.selection,name:l10n_do_dgii_returns.selection__account_tax__l10n_do_dgii_treaty_income_type__15
+msgid "15 - Students"
+msgstr "15 - Estudiantes"
+
+#. module: l10n_do_dgii_returns
+#: model:ir.model.fields.selection,name:l10n_do_dgii_returns.selection__account_tax__l10n_do_dgii_treaty_income_type__16
+msgid "16 - Other income"
+msgstr "16 - Otras rentas"
+
+#. module: l10n_do_dgii_returns
+#: model:ir.model.fields.selection,name:l10n_do_dgii_returns.selection__account_tax__l10n_do_dgii_ir17_concept__other_income
+msgid "16 - Other income (Art. 309 f)"
+msgstr "16 - Otras rentas (Art. 309 f)"
+
+#. module: l10n_do_dgii_returns
+#: model:ir.model.fields.selection,name:l10n_do_dgii_returns.selection__account_tax__l10n_do_dgii_ir17_concept__other_income_art70
+msgid "17 - Other income (Decreto 139-98 Art. 70)"
+msgstr "17 - Otras rentas (Decreto 139-98 Art. 70)"
+
+#. module: l10n_do_dgii_returns
+#: model:ir.model.fields.selection,name:l10n_do_dgii_returns.selection__account_tax__l10n_do_dgii_ir17_concept__other_withholdings
+msgid "18 - Other withholdings (Norma 07-2007)"
+msgstr "18 - Otras retenciones (Norma 07-2007)"
+
+#. module: l10n_do_dgii_returns
+#: model:ir.model.fields.selection,name:l10n_do_dgii_returns.selection__account_tax__l10n_do_dgii_ir17_concept__interest_fin_company
+msgid "19 - Interest from financial entities to companies"
+msgstr "19 - Intereses de entidades financieras a personas jurídicas"
+
+#. module: l10n_do_dgii_returns
+#: model:ir.model.fields.selection,name:l10n_do_dgii_returns.selection__account_tax__l10n_do_dgii_treaty_income_type__2
+msgid "2 - Business profits"
+msgstr "2 - Beneficios empresariales"
+
+#. module: l10n_do_dgii_returns
+#: model:ir.model.fields.selection,name:l10n_do_dgii_returns.selection__account_tax__l10n_do_dgii_ir17_concept__fees
+msgid "2 - Fees for independent services"
+msgstr "2 - Honorarios por servicios independientes"
+
+#. module: l10n_do_dgii_returns
+#: model:ir.model.fields.selection,name:l10n_do_dgii_returns.selection__account_tax__l10n_do_dgii_ir17_concept__interest_fin_person
+msgid "20 - Interest from financial entities to individuals"
+msgstr "20 - Intereses de entidades financieras a personas físicas"
+
+#. module: l10n_do_dgii_returns
+#: model:ir.model.fields.selection,name:l10n_do_dgii_returns.selection__account_tax__l10n_do_dgii_ir17_concept__cattle
+msgid "21 - Beef cattle from informal suppliers"
+msgstr "21 - Ganado bovino de proveedores informales"
+
+#. module: l10n_do_dgii_returns
+#: model:ir.model.fields.selection,name:l10n_do_dgii_returns.selection__account_tax__l10n_do_dgii_ir17_concept__royalties_nr
+msgid "22 - Royalties to non-residents (from 202607)"
+msgstr "22 - Regalías a no residentes (desde 202607)"
+
+#. module: l10n_do_dgii_returns
+#: model:ir.model.fields.selection,name:l10n_do_dgii_returns.selection__account_tax__l10n_do_dgii_ir17_concept__software_nr
+msgid "23 - Software, online advertising, data (from 202607)"
+msgstr "23 - Software, publicidad en línea, datos (desde 202607)"
+
+#. module: l10n_do_dgii_returns
+#: model:ir.model.fields.selection,name:l10n_do_dgii_returns.selection__account_tax__l10n_do_dgii_ir17_concept__remittances_large
+msgid "24 - Large remittances abroad (from 202607)"
+msgstr "24 - Remesas al exterior grandes (desde 202607)"
+
+#. module: l10n_do_dgii_returns
+#: model:ir.model.fields.selection,name:l10n_do_dgii_returns.selection__account_tax__l10n_do_dgii_ir17_concept__prizes
+msgid "3 - Prizes"
+msgstr "3 - Premios"
+
+#. module: l10n_do_dgii_returns
+#: model:ir.model.fields.selection,name:l10n_do_dgii_returns.selection__account_tax__l10n_do_dgii_treaty_income_type__3
+msgid "3 - Sea and air transport"
+msgstr "3 - Transporte marítimo y aéreo"
+
+#. module: l10n_do_dgii_returns
+#: model:ir.model.fields.selection,name:l10n_do_dgii_returns.selection__account_tax__l10n_do_dgii_it1_withholding_box__39
+msgid "39 - Services of individuals"
+msgstr "39 - Servicios de personas físicas"
+
+#. module: l10n_do_dgii_returns
+#: model:ir.model.fields.selection,name:l10n_do_dgii_returns.selection__account_tax__l10n_do_dgii_treaty_income_type__4
+msgid "4 - Dividends"
+msgstr "4 - Dividendos"
+
+#. module: l10n_do_dgii_returns
+#: model:ir.model.fields.selection,name:l10n_do_dgii_returns.selection__account_tax__l10n_do_dgii_ir17_concept__property_transfer
+msgid "4 - Transfer of titles and property"
+msgstr "4 - Transferencia de títulos y propiedades"
+
+#. module: l10n_do_dgii_returns
+#: model:ir.model.fields.selection,name:l10n_do_dgii_returns.selection__account_tax__l10n_do_dgii_it1_withholding_box__40
+msgid "40 - Services of non-profit entities (Norma 01-11)"
+msgstr "40 - Servicios de entidades sin fines de lucro (Norma 01-11)"
+
+#. module: l10n_do_dgii_returns
+#: model:ir.model.fields.selection,name:l10n_do_dgii_returns.selection__account_tax__l10n_do_dgii_it1_withholding_box__42
+msgid "42 - Services of companies (Norma 07-09)"
+msgstr "42 - Servicios de sociedades (Norma 07-09)"
+
+#. module: l10n_do_dgii_returns
+#: model:ir.model.fields.selection,name:l10n_do_dgii_returns.selection__account_tax__l10n_do_dgii_it1_withholding_box__43
+msgid "43 - Services of companies (Normas 02-05, 07-07)"
+msgstr "43 - Servicios de sociedades (Normas 02-05, 07-07)"
+
+#. module: l10n_do_dgii_returns
+#: model:ir.model.fields.selection,name:l10n_do_dgii_returns.selection__account_tax__l10n_do_dgii_it1_withholding_box__44
+msgid "44 - Simplified regime RST, 18 %"
+msgstr "44 - Régimen simplificado RST, 18 %"
+
+#. module: l10n_do_dgii_returns
+#: model:ir.model.fields.selection,name:l10n_do_dgii_returns.selection__account_tax__l10n_do_dgii_it1_withholding_box__45
+msgid "45 - Simplified regime RST, 16 %"
+msgstr "45 - Régimen simplificado RST, 16 %"
+
+#. module: l10n_do_dgii_returns
+#: model:ir.model.fields.selection,name:l10n_do_dgii_returns.selection__account_tax__l10n_do_dgii_it1_withholding_box__47
+msgid "47 - Goods on a purchase receipt, 18 % (Norma 05-19)"
+msgstr "47 - Bienes con comprobante de compras, 18 % (Norma 05-19)"
+
+#. module: l10n_do_dgii_returns
+#: model:ir.model.fields.selection,name:l10n_do_dgii_returns.selection__account_tax__l10n_do_dgii_it1_withholding_box__48
+msgid "48 - Goods on a purchase receipt, 16 % (Norma 05-19)"
+msgstr "48 - Bienes con comprobante de compras, 16 % (Norma 05-19)"
+
+#. module: l10n_do_dgii_returns
+#: model:ir.model.fields.selection,name:l10n_do_dgii_returns.selection__account_tax__l10n_do_dgii_ir17_concept__dividends
+msgid "5 - Dividends"
+msgstr "5 - Dividendos"
+
+#. module: l10n_do_dgii_returns
+#: model:ir.model.fields.selection,name:l10n_do_dgii_returns.selection__account_tax__l10n_do_dgii_treaty_income_type__5
+msgid "5 - Interest"
+msgstr "5 - Intereses"
+
+#. module: l10n_do_dgii_returns
+#: model:ir.model.fields.selection,name:l10n_do_dgii_returns.selection__account_tax__l10n_do_dgii_ir17_concept__interest_nr_company
+msgid "6 - Interest to non-resident companies"
+msgstr "6 - Intereses a personas jurídicas no residentes"
+
+#. module: l10n_do_dgii_returns
+#: model:ir.model.fields.selection,name:l10n_do_dgii_returns.selection__account_tax__l10n_do_dgii_treaty_income_type__6
+msgid "6 - Royalties"
+msgstr "6 - Regalías"
+
+#. module: l10n_do_dgii_returns
+#. odoo-python
+#: code:addons/l10n_do_dgii_returns/models/return_compute.py:0
+msgid "606 field 12"
+msgstr "campo 12 del 606"
+
+#. module: l10n_do_dgii_returns
+#. odoo-python
+#: code:addons/l10n_do_dgii_returns/models/return_compute.py:0
+msgid "606 field 14"
+msgstr "campo 14 del 606"
+
+#. module: l10n_do_dgii_returns
+#. odoo-python
+#: code:addons/l10n_do_dgii_returns/models/return_compute.py:0
+msgid "606 field 15"
+msgstr "campo 15 del 606"
+
+#. module: l10n_do_dgii_returns
+#. odoo-python
+#: code:addons/l10n_do_dgii_returns/models/return_compute.py:0
+msgid "606 field 18 and 609 field 13"
+msgstr "campo 18 del 606 y campo 13 del 609"
+
+#. module: l10n_do_dgii_returns
+#: model:ir.model.fields.selection,name:l10n_do_dgii_returns.selection__account_tax__l10n_do_dgii_ir17_concept__interest_nr_company_57
+msgid "7 - Interest to non-resident companies (57-2007)"
+msgstr "7 - Intereses a personas jurídicas no residentes (57-2007)"
+
+#. module: l10n_do_dgii_returns
+#: model:ir.model.fields.selection,name:l10n_do_dgii_returns.selection__account_tax__l10n_do_dgii_treaty_income_type__7
+msgid "7 - Services"
+msgstr "7 - Servicios"
+
+#. module: l10n_do_dgii_returns
+#: model:ir.model.fields.selection,name:l10n_do_dgii_returns.selection__account_tax__l10n_do_dgii_treaty_income_type__8
+msgid "8 - Capital gains"
+msgstr "8 - Ganancias de capital"
+
+#. module: l10n_do_dgii_returns
+#: model:ir.model.fields.selection,name:l10n_do_dgii_returns.selection__account_tax__l10n_do_dgii_ir17_concept__interest_nr_person
+msgid "8 - Interest to non-resident individuals"
+msgstr "8 - Intereses a personas físicas no residentes"
+
+#. module: l10n_do_dgii_returns
+#: model:ir.model.fields.selection,name:l10n_do_dgii_returns.selection__account_tax__l10n_do_dgii_treaty_income_type__9
+msgid "9 - Dependent personal services"
+msgstr "9 - Servicios personales dependientes"
+
+#. module: l10n_do_dgii_returns
+#: model:ir.model.fields.selection,name:l10n_do_dgii_returns.selection__account_tax__l10n_do_dgii_ir17_concept__interest_nr_person_57
+msgid "9 - Interest to non-resident individuals (57-2007)"
+msgstr "9 - Intereses a personas físicas no residentes (57-2007)"
+
+#. module: l10n_do_dgii_returns
+#: model_terms:ir.ui.view,arch_db:l10n_do_dgii_returns.return_form
+msgid "<span class=\"o_stat_text\">Errors / warnings</span>"
+msgstr "<span class=\"o_stat_text\">Errores / avisos</span>"
+
+#. module: l10n_do_dgii_returns
+#: model_terms:ir.ui.view,arch_db:l10n_do_dgii_returns.report_return
+msgid "<strong>Company RNC</strong>"
+msgstr "<strong>RNC de la empresa</strong>"
+
+#. module: l10n_do_dgii_returns
+#: model_terms:ir.ui.view,arch_db:l10n_do_dgii_returns.report_return
+msgid "<strong>Due date</strong>"
+msgstr "<strong>Fecha límite</strong>"
+
+#. module: l10n_do_dgii_returns
+#: model_terms:ir.ui.view,arch_db:l10n_do_dgii_returns.report_return
+msgid "<strong>Errors / warnings</strong>"
+msgstr "<strong>Errores / avisos</strong>"
+
+#. module: l10n_do_dgii_returns
+#: model_terms:ir.ui.view,arch_db:l10n_do_dgii_returns.report_return
+msgid "<strong>Layout</strong>"
+msgstr "<strong>Formulario</strong>"
+
+#. module: l10n_do_dgii_returns
+#: model_terms:ir.ui.view,arch_db:l10n_do_dgii_returns.report_return
+msgid "<strong>OFV receipt number</strong>"
+msgstr "<strong>Número de acuse de la OFV</strong>"
+
+#. module: l10n_do_dgii_returns
+#: model_terms:ir.ui.view,arch_db:l10n_do_dgii_returns.report_return
+msgid "<strong>Period</strong>"
+msgstr "<strong>Período</strong>"
+
+#. module: l10n_do_dgii_returns
+#: model_terms:ir.ui.view,arch_db:l10n_do_dgii_returns.report_return
+msgid "<strong>State</strong>"
+msgstr "<strong>Estado</strong>"
+
+#. module: l10n_do_dgii_returns
+#: model_terms:ir.ui.view,arch_db:l10n_do_dgii_returns.report_return
+msgid "<strong>Version</strong>"
+msgstr "<strong>Versión</strong>"
+
+#. module: l10n_do_dgii_returns
+#. odoo-python
+#: code:addons/l10n_do_dgii_returns/models/l10n_do_dgii_return.py:0
+msgid "A filed DGII return cannot be changed."
+msgstr "Una declaración DGII presentada no se puede modificar."
+
+#. module: l10n_do_dgii_returns
+#. odoo-python
+#: code:addons/l10n_do_dgii_returns/models/l10n_do_dgii_return.py:0
+msgid "A filed DGII return cannot be computed again."
+msgstr "Una declaración DGII presentada no se puede calcular de nuevo."
+
+#. module: l10n_do_dgii_returns
+#. odoo-python
+#: code:addons/l10n_do_dgii_returns/models/l10n_do_dgii_return.py:0
+msgid "A filed DGII return cannot be deleted."
+msgstr "Una declaración DGII presentada no se puede eliminar."
+
+#. module: l10n_do_dgii_returns
+#: model:ir.model.fields,help:l10n_do_dgii_returns.field_l10n_do_dgii_return__needs_compute
+msgid ""
+"A manual box or entry changed since the last Compute: compute again to "
+"refresh the findings."
+msgstr ""
+"Una casilla manual o una operación cambió desde el último cálculo: calcule "
+"de nuevo para actualizar los hallazgos."
+
+#. module: l10n_do_dgii_returns
+#. odoo-python
+#: code:addons/l10n_do_dgii_returns/models/l10n_do_dgii_return.py:0
+msgid ""
+"A manual value changed since the last Compute: compute the return again "
+"before filing it."
+msgstr ""
+"Un valor manual cambió desde el último cálculo: calcule la declaración de "
+"nuevo antes de presentarla."
+
+#. module: l10n_do_dgii_returns
+#: model_terms:ir.ui.view,arch_db:l10n_do_dgii_returns.return_form
+msgid "A manual value changed: click Compute to refresh the findings."
+msgstr "Un valor manual cambió: pulse Calcular para actualizar los hallazgos."
+
+#. module: l10n_do_dgii_returns
+#. odoo-python
+#: code:addons/l10n_do_dgii_returns/models/l10n_do_dgii_return.py:0
+msgid ""
+"A return of this kind for %(period)s that is not yet filed already exists."
+msgstr ""
+"Ya existe una declaración de este tipo para %(period)s que aún no se ha "
+"presentado."
+
+#. module: l10n_do_dgii_returns
+#. odoo-python
+#: code:addons/l10n_do_dgii_returns/models/l10n_do_dgii_return.py:0
+msgid "A return with errors cannot be marked as filed."
+msgstr "Una declaración con errores no se puede marcar como presentada."
+
+#. module: l10n_do_dgii_returns
+#: model:ir.model.fields,field_description:l10n_do_dgii_returns.field_l10n_do_dgii_return_source__account_id
+msgid "Account"
+msgstr "Cuenta"
+
+#. module: l10n_do_dgii_returns
+#: model:ir.model,name:l10n_do_dgii_returns.model_account_chart_template
+msgid "Account Chart Template"
+msgstr ""
+
+#. module: l10n_do_dgii_returns
+#: model:ir.model.fields,field_description:l10n_do_dgii_returns.field_res_company__l10n_do_dgii_returns_anexo27_account_id
+#: model:ir.model.fields,field_description:l10n_do_dgii_returns.field_res_config_settings__l10n_do_dgii_returns_anexo27_account_id
+msgid "Account of Anexo 27 (card acquirers, Norma 08-04)"
+msgstr ""
+"Cuenta de la casilla 27 del Anexo (adquirentes de tarjetas, Norma 08-04)"
+
+#. module: l10n_do_dgii_returns
+#: model:ir.model.fields,field_description:l10n_do_dgii_returns.field_res_company__l10n_do_dgii_returns_anexo28_account_id
+#: model:ir.model.fields,field_description:l10n_do_dgii_returns.field_res_config_settings__l10n_do_dgii_returns_anexo28_account_id
+msgid "Account of Anexo 28 (air tickets, BSP-IATA)"
+msgstr "Cuenta de la casilla 28 del Anexo (boletos aéreos, BSP-IATA)"
+
+#. module: l10n_do_dgii_returns
+#: model:ir.model.fields,field_description:l10n_do_dgii_returns.field_res_company__l10n_do_dgii_returns_anexo30_account_id
+#: model:ir.model.fields,field_description:l10n_do_dgii_returns.field_res_config_settings__l10n_do_dgii_returns_anexo30_account_id
+msgid "Account of Anexo 30 (hotel packages)"
+msgstr "Cuenta de la casilla 30 del Anexo (paquetes de alojamiento)"
+
+#. module: l10n_do_dgii_returns
+#: model:ir.model.fields,help:l10n_do_dgii_returns.field_l10n_do_dgii_return_box__counterpart_account_id
+msgid ""
+"Account the closing entry uses for this reduction of the amount to pay."
+msgstr ""
+"Cuenta que usa el asiento de cierre para esta reducción del monto a pagar."
+
+#. module: l10n_do_dgii_returns
+#: model_terms:ir.ui.view,arch_db:l10n_do_dgii_returns.res_config_settings_view_form_l10n_do_dgii_returns
+msgid "Accounts of the IR-17 closing entry."
+msgstr "Cuentas del asiento de cierre del IR-17."
+
+#. module: l10n_do_dgii_returns
+#: model_terms:ir.ui.view,arch_db:l10n_do_dgii_returns.res_config_settings_view_form_l10n_do_dgii_returns
+msgid ""
+"Accounts of the IT-1 closing entry. Empty carried-forward and non-admitted "
+"accounts use 11080303 and 51010500 of the chart; an empty withholdings "
+"account uses the ITBIS payable account."
+msgstr ""
+"Cuentas del asiento de cierre del IT-1. Si las cuentas de saldo a favor y de"
+" ITBIS no admitido están vacías se usan 11080303 y 51010500 del plan; si la "
+"cuenta de retenciones está vacía se usa la de ITBIS por pagar."
+
+#. module: l10n_do_dgii_returns
+#: model:ir.model.fields,field_description:l10n_do_dgii_returns.field_l10n_do_dgii_return__message_needaction
+msgid "Action Needed"
+msgstr ""
+
+#. module: l10n_do_dgii_returns
+#. odoo-python
+#: code:addons/l10n_do_dgii_returns/const.py:0
+msgid "Administration contracts"
+msgstr "Contratos de administración"
+
+#. module: l10n_do_dgii_returns
+#. odoo-python
+#: code:addons/l10n_do_dgii_returns/const.py:0
+msgid "Admitted by proportionality"
+msgstr "Admitido por proporcionalidad"
+
+#. module: l10n_do_dgii_returns
+#. odoo-python
+#: code:addons/l10n_do_dgii_returns/const.py:0
+msgid "Advice and fees"
+msgstr "Asesorías y honorarios"
+
+#. module: l10n_do_dgii_returns
+#. odoo-python
+#: code:addons/l10n_do_dgii_returns/const.py:0
+msgid "Air-ticket sales (BSP-IATA)"
+msgstr "Venta de boletos aéreos (BSP-IATA)"
+
+#. module: l10n_do_dgii_returns
+#: model:ir.model.fields,field_description:l10n_do_dgii_returns.field_l10n_do_dgii_return_box__amount
+#: model:ir.model.fields,field_description:l10n_do_dgii_returns.field_l10n_do_dgii_return_entry__amount
+#: model_terms:ir.ui.view,arch_db:l10n_do_dgii_returns.report_return
+msgid "Amount"
+msgstr "Monto"
+
+#. module: l10n_do_dgii_returns
+#: model:ir.model.fields,field_description:l10n_do_dgii_returns.field_l10n_do_dgii_return_source__amount
+msgid "Amount contributed"
+msgstr "Monto aportado"
+
+#. module: l10n_do_dgii_returns
+#: model:ir.model.fields,help:l10n_do_dgii_returns.field_l10n_do_dgii_return_box__second_amount
+msgid ""
+"Amount subject to ITBIS (Anexo A VI-VII), tax (IR-17 lines and complementary"
+" benefits) or amount withheld (R9C)."
+msgstr ""
+"Monto sujeto a ITBIS (Anexo A VI-VII), impuesto (líneas del IR-17 y "
+"retribuciones complementarias) o monto retenido (R9C)."
+
+#. module: l10n_do_dgii_returns
+#: model:ir.model.fields,field_description:l10n_do_dgii_returns.field_l10n_do_dgii_return__anexo_box_ids
+#: model:ir.model.fields.selection,name:l10n_do_dgii_returns.selection__l10n_do_dgii_return_box__form__anexo
+#: model_terms:ir.ui.view,arch_db:l10n_do_dgii_returns.return_form
+msgid "Anexo A"
+msgstr "Anexo A"
+
+#. module: l10n_do_dgii_returns
+#. odoo-python
+#: code:addons/l10n_do_dgii_returns/models/return_compute.py:0
+msgid ""
+"Anexo A 56, goods and services (%(form)s), is greater than the ITBIS to "
+"credit of 606 (field 15: %(sent)s); DGII refuses such a return."
+msgstr ""
+"La casilla 56 del Anexo A, bienes y servicios (%(form)s), es mayor que el "
+"ITBIS por adelantar del 606 (campo 15: %(sent)s); la DGII rechaza esa "
+"declaración."
+
+#. module: l10n_do_dgii_returns
+#. odoo-python
+#: code:addons/l10n_do_dgii_returns/models/return_compute.py:0
+msgid ""
+"Anexo A box %(box)s is negative (%(amount)s): credit notes exceed the "
+"period's sales of that income type."
+msgstr ""
+"La casilla %(box)s del Anexo A es negativa (%(amount)s): las notas de "
+"crédito superan las ventas del período de ese tipo de ingreso."
+
+#. module: l10n_do_dgii_returns
+#. odoo-python
+#: code:addons/l10n_do_dgii_returns/const.py:0
+msgid "Artists and sportspeople"
+msgstr "Artistas y deportistas"
+
+#. module: l10n_do_dgii_returns
+#: model:ir.model.fields,field_description:l10n_do_dgii_returns.field_l10n_do_dgii_return__message_attachment_count
+msgid "Attachment Count"
+msgstr ""
+
+#. module: l10n_do_dgii_returns
+#. odoo-python
+#: code:addons/l10n_do_dgii_returns/const.py:0
+msgid "Authorised compensations and refunds"
+msgstr "Compensaciones y reembolsos autorizados"
+
+#. module: l10n_do_dgii_returns
+#. odoo-python
+#: code:addons/l10n_do_dgii_returns/const.py:0
+msgid "Authorised offsets (other taxes)"
+msgstr "Compensaciones autorizadas (otros impuestos)"
+
+#. module: l10n_do_dgii_returns
+#. odoo-python
+#: code:addons/l10n_do_dgii_returns/const.py:0
+msgid "Authorised offsets and refunds"
+msgstr "Saldos compensables y reembolsos autorizados"
+
+#. module: l10n_do_dgii_returns
+#. odoo-python
+#: code:addons/l10n_do_dgii_returns/const.py:0
+msgid "Barter"
+msgstr "Permutas"
+
+#. module: l10n_do_dgii_returns
+#: model:ir.model.fields,field_description:l10n_do_dgii_returns.field_l10n_do_dgii_return_source__base
+msgid "Base"
+msgstr "Base"
+
+#. module: l10n_do_dgii_returns
+#. odoo-python
+#: code:addons/l10n_do_dgii_returns/const.py:0
+msgid "Beef cattle from informal suppliers"
+msgstr "Ganado bovino de proveedores informales"
+
+#. module: l10n_do_dgii_returns
+#: model:ir.model.fields,field_description:l10n_do_dgii_returns.field_l10n_do_dgii_return_box__number
+#: model:ir.model.fields,field_description:l10n_do_dgii_returns.field_l10n_do_dgii_return_finding__box_id
+#: model:ir.model.fields,field_description:l10n_do_dgii_returns.field_l10n_do_dgii_return_source__box_id
+#: model_terms:ir.ui.view,arch_db:l10n_do_dgii_returns.report_return
+msgid "Box"
+msgstr "Casilla"
+
+#. module: l10n_do_dgii_returns
+#. odoo-python
+#: code:addons/l10n_do_dgii_returns/models/return_closing.py:0
+msgid ""
+"Box %(box)s has an amount but no counterpart account; set it on the box "
+"before posting the closing entry."
+msgstr ""
+"La casilla %(box)s tiene un monto pero no tiene cuenta de contrapartida; "
+"indíquela en la casilla antes de asentar el cierre."
+
+#. module: l10n_do_dgii_returns
+#: model:ir.model.fields,field_description:l10n_do_dgii_returns.field_l10n_do_dgii_return_finding__box_number
+msgid "Box number"
+msgstr "Número de casilla"
+
+#. module: l10n_do_dgii_returns
+#: model:ir.model.fields,help:l10n_do_dgii_returns.field_account_tax__l10n_do_dgii_it1_withholding_box
+msgid "Box of IT-1 section A that receives the base of this withholding."
+msgstr ""
+"Casilla de la sección A del IT-1 que recibe la base de esta retención."
+
+#. module: l10n_do_dgii_returns
+#: model:ir.model.fields,field_description:l10n_do_dgii_returns.field_l10n_do_dgii_return__box_ids
+msgid "Boxes"
+msgstr "Casillas"
+
+#. module: l10n_do_dgii_returns
+#. odoo-python
+#: code:addons/l10n_do_dgii_returns/const.py:0
+msgid "Business profits"
+msgstr "Beneficios empresariales"
+
+#. module: l10n_do_dgii_returns
+#: model:ir.model.fields.selection,name:l10n_do_dgii_returns.selection__account_tax__l10n_do_dgii_treaty_country__ca
+msgid "Canada"
+msgstr "Canadá"
+
+#. module: l10n_do_dgii_returns
+#. odoo-python
+#: code:addons/l10n_do_dgii_returns/const.py:0
+msgid "Capital gains"
+msgstr "Ganancias de capital"
+
+#. module: l10n_do_dgii_returns
+#. odoo-python
+#: code:addons/l10n_do_dgii_returns/const.py:0
+msgid "Card acquirers' withholdings (Norma 08-04)"
+msgstr "Retenciones de adquirentes de tarjetas (Norma 08-04)"
+
+#. module: l10n_do_dgii_returns
+#. odoo-python
+#: code:addons/l10n_do_dgii_returns/const.py:0
+msgid "Cash"
+msgstr "Efectivo"
+
+#. module: l10n_do_dgii_returns
+#: model:ir.model.fields,field_description:l10n_do_dgii_returns.field_l10n_do_dgii_return__difference_count
+msgid "Changed boxes"
+msgstr "Casillas cambiadas"
+
+#. module: l10n_do_dgii_returns
+#: model:ir.model.fields,field_description:l10n_do_dgii_returns.field_l10n_do_dgii_return__changed_box_ids
+#: model_terms:ir.ui.view,arch_db:l10n_do_dgii_returns.return_form
+msgid "Changes from the previous version"
+msgstr "Cambios respecto de la versión anterior"
+
+#. module: l10n_do_dgii_returns
+#. odoo-python
+#: code:addons/l10n_do_dgii_returns/const.py:0
+msgid "Cheque, transfer or deposit"
+msgstr "Cheque, transferencia o depósito"
+
+#. module: l10n_do_dgii_returns
+#: model:ir.model.fields.selection,name:l10n_do_dgii_returns.selection__l10n_do_dgii_return__state__closed
+msgid "Closed"
+msgstr "Cerrada"
+
+#. module: l10n_do_dgii_returns
+#: model:ir.model.fields,field_description:l10n_do_dgii_returns.field_l10n_do_dgii_return__closing_move_id
+#: model_terms:ir.ui.view,arch_db:l10n_do_dgii_returns.return_form
+msgid "Closing entry"
+msgstr "Asiento de cierre"
+
+#. module: l10n_do_dgii_returns
+#. odoo-python
+#: code:addons/l10n_do_dgii_returns/models/return_closing.py:0
+msgid "Closing entry %(move)s posted (%(total)s)."
+msgstr "Asiento de cierre %(move)s asentado (%(total)s)."
+
+#. module: l10n_do_dgii_returns
+#. odoo-python
+#: code:addons/l10n_do_dgii_returns/models/return_closing.py:0
+msgid "Closing journal"
+msgstr "Diario de cierre"
+
+#. module: l10n_do_dgii_returns
+#: model:ir.model.fields,field_description:l10n_do_dgii_returns.field_res_company__l10n_do_dgii_returns_journal_id
+#: model:ir.model.fields,field_description:l10n_do_dgii_returns.field_res_config_settings__l10n_do_dgii_returns_journal_id
+msgid "Closing journal (DGII returns)"
+msgstr "Diario de cierre (declaraciones DGII)"
+
+#. module: l10n_do_dgii_returns
+#: model:ir.model.fields,field_description:l10n_do_dgii_returns.field_l10n_do_dgii_return_box__code
+msgid "Code"
+msgstr "Código"
+
+#. module: l10n_do_dgii_returns
+#: model:ir.model.fields,field_description:l10n_do_dgii_returns.field_l10n_do_dgii_return_box__column
+msgid "Column"
+msgstr "Columna"
+
+#. module: l10n_do_dgii_returns
+#: model:ir.model.fields,help:l10n_do_dgii_returns.field_account_tax__l10n_do_dgii_it1_purchase_column
+msgid "Column of Anexo A section IX that receives this ITBIS paid."
+msgstr "Columna de la sección IX del Anexo A que recibe este ITBIS pagado."
+
+#. module: l10n_do_dgii_returns
+#: model:ir.model,name:l10n_do_dgii_returns.model_res_company
+msgid "Companies"
+msgstr ""
+
+#. module: l10n_do_dgii_returns
+#: model:ir.model.fields,field_description:l10n_do_dgii_returns.field_l10n_do_dgii_return__company_id
+#: model:ir.model.fields,field_description:l10n_do_dgii_returns.field_l10n_do_dgii_return_box__company_id
+#: model:ir.model.fields,field_description:l10n_do_dgii_returns.field_l10n_do_dgii_return_entry__company_id
+#: model:ir.model.fields,field_description:l10n_do_dgii_returns.field_l10n_do_dgii_return_finding__company_id
+#: model:ir.model.fields,field_description:l10n_do_dgii_returns.field_l10n_do_dgii_return_source__company_id
+#: model:ir.model.fields.selection,name:l10n_do_dgii_returns.selection__l10n_do_dgii_return_finding__record_ref__res_company
+msgid "Company"
+msgstr "Empresa"
+
+#. module: l10n_do_dgii_returns
+#: model:ir.model.fields,field_description:l10n_do_dgii_returns.field_l10n_do_dgii_return__company_vat
+msgid "Company RNC"
+msgstr "RNC de la empresa"
+
+#. module: l10n_do_dgii_returns
+#. odoo-python
+#: code:addons/l10n_do_dgii_returns/models/l10n_do_dgii_return.py:0
+msgid ""
+"Company, kind, period and version cannot be changed; create a new return "
+"instead."
+msgstr ""
+"La empresa, el tipo, el período y la versión no se pueden cambiar; cree una "
+"declaración nueva."
+
+#. module: l10n_do_dgii_returns
+#. odoo-python
+#: code:addons/l10n_do_dgii_returns/const.py:0
+msgid "Compensatory interest"
+msgstr "Interés indemnizatorio"
+
+#. module: l10n_do_dgii_returns
+#. odoo-python
+#: code:addons/l10n_do_dgii_returns/const.py:0
+msgid "Complementary benefits (27 %)"
+msgstr "Retribuciones complementarias (27 %)"
+
+#. module: l10n_do_dgii_returns
+#. odoo-python
+#: code:addons/l10n_do_dgii_returns/models/return_closing.py:0
+msgid "Complementary benefits (IR-17 %s)"
+msgstr "Retribuciones complementarias (IR-17 %s)"
+
+#. module: l10n_do_dgii_returns
+#. odoo-python
+#: code:addons/l10n_do_dgii_returns/models/return_closing.py:0
+msgid "Complementary-benefits tax expense account"
+msgstr "Cuenta de gasto del impuesto sobre retribuciones complementarias"
+
+#. module: l10n_do_dgii_returns
+#: model:ir.model.fields,field_description:l10n_do_dgii_returns.field_res_company__l10n_do_dgii_returns_complementary_account_id
+#: model:ir.model.fields,field_description:l10n_do_dgii_returns.field_res_config_settings__l10n_do_dgii_returns_complementary_account_id
+msgid "Complementary-benefits tax expense account (IR-17)"
+msgstr ""
+"Cuenta de gasto del impuesto sobre retribuciones complementarias (IR-17)"
+
+#. module: l10n_do_dgii_returns
+#. odoo-python
+#: code:addons/l10n_do_dgii_returns/models/return_closing.py:0
+msgid "Computable payments (Anexo A %s)"
+msgstr "Pagos computables (Anexo A %s)"
+
+#. module: l10n_do_dgii_returns
+#. odoo-python
+#: code:addons/l10n_do_dgii_returns/const.py:0
+msgid "Computable payments (withholdings)"
+msgstr "Pagos computables (retenciones)"
+
+#. module: l10n_do_dgii_returns
+#: model_terms:ir.ui.view,arch_db:l10n_do_dgii_returns.return_form
+msgid "Compute"
+msgstr "Calcular"
+
+#. module: l10n_do_dgii_returns
+#: model_terms:ir.actions.act_window,help:l10n_do_dgii_returns.action_return
+msgid ""
+"Compute the IT-1 (ITBIS) or IR-17 (ISR withholdings) of a month from\n"
+"                the posted entries, type its figures in DGII's Oficina Virtual, and\n"
+"                post its closing entry."
+msgstr ""
+"Calcule el IT-1 (ITBIS) o el IR-17 (retenciones de ISR) de un mes a partir\n"
+"                de los asientos publicados, digite sus cifras en la Oficina Virtual de la DGII y\n"
+"                asiente su cierre."
+
+#. module: l10n_do_dgii_returns
+#. odoo-python
+#: code:addons/l10n_do_dgii_returns/models/l10n_do_dgii_return.py:0
+msgid "Compute the return before marking it as filed."
+msgstr "Calcule la declaración antes de marcarla como presentada."
+
+#. module: l10n_do_dgii_returns
+#: model:ir.model.fields.selection,name:l10n_do_dgii_returns.selection__l10n_do_dgii_return__state__computed
+#: model:ir.model.fields.selection,name:l10n_do_dgii_returns.selection__l10n_do_dgii_return_box__kind__computed
+msgid "Computed"
+msgstr "Calculada"
+
+#. module: l10n_do_dgii_returns
+#: model:ir.model.fields,field_description:l10n_do_dgii_returns.field_l10n_do_dgii_return_box__computed_amount
+msgid "Computed Amount"
+msgstr "Monto calculado"
+
+#. module: l10n_do_dgii_returns
+#: model:ir.model.fields,field_description:l10n_do_dgii_returns.field_l10n_do_dgii_return__computed_at
+msgid "Computed At"
+msgstr "Calculada el"
+
+#. module: l10n_do_dgii_returns
+#: model:ir.model.fields,field_description:l10n_do_dgii_returns.field_l10n_do_dgii_return_box__computed_quantity
+msgid "Computed Quantity"
+msgstr "Cantidad calculada"
+
+#. module: l10n_do_dgii_returns
+#: model:ir.model.fields,field_description:l10n_do_dgii_returns.field_l10n_do_dgii_return_box__computed_second
+msgid "Computed Second"
+msgstr "Segundo monto calculado"
+
+#. module: l10n_do_dgii_returns
+#: model:ir.model,name:l10n_do_dgii_returns.model_res_config_settings
+msgid "Config Settings"
+msgstr ""
+
+#. module: l10n_do_dgii_returns
+#: model:ir.model.fields.selection,name:l10n_do_dgii_returns.selection__account_tax__l10n_do_dgii_it1_sales_class__construction_10
+msgid "Construction: ITBIS on 10 % (Norma 07-07)"
+msgstr "Construcción: ITBIS sobre el 10 % (Norma 07-07)"
+
+#. module: l10n_do_dgii_returns
+#. odoo-python
+#: code:addons/l10n_do_dgii_returns/const.py:0
+msgid "Consumer invoices (02, 32)"
+msgstr "Facturas de consumo (02, 32)"
+
+#. module: l10n_do_dgii_returns
+#: model:ir.model.fields,field_description:l10n_do_dgii_returns.field_l10n_do_dgii_return_box__counterpart_account_id
+msgid "Counterpart account"
+msgstr "Cuenta de contrapartida"
+
+#. module: l10n_do_dgii_returns
+#: model_terms:ir.actions.act_window,help:l10n_do_dgii_returns.action_return
+msgid "Create a DGII return"
+msgstr "Cree una declaración DGII"
+
+#. module: l10n_do_dgii_returns
+#: model:ir.model.fields,field_description:l10n_do_dgii_returns.field_l10n_do_dgii_return__create_uid
+#: model:ir.model.fields,field_description:l10n_do_dgii_returns.field_l10n_do_dgii_return_box__create_uid
+#: model:ir.model.fields,field_description:l10n_do_dgii_returns.field_l10n_do_dgii_return_entry__create_uid
+#: model:ir.model.fields,field_description:l10n_do_dgii_returns.field_l10n_do_dgii_return_finding__create_uid
+#: model:ir.model.fields,field_description:l10n_do_dgii_returns.field_l10n_do_dgii_return_source__create_uid
+msgid "Created by"
+msgstr ""
+
+#. module: l10n_do_dgii_returns
+#: model:ir.model.fields,field_description:l10n_do_dgii_returns.field_l10n_do_dgii_return__create_date
+#: model:ir.model.fields,field_description:l10n_do_dgii_returns.field_l10n_do_dgii_return_box__create_date
+#: model:ir.model.fields,field_description:l10n_do_dgii_returns.field_l10n_do_dgii_return_entry__create_date
+#: model:ir.model.fields,field_description:l10n_do_dgii_returns.field_l10n_do_dgii_return_finding__create_date
+#: model:ir.model.fields,field_description:l10n_do_dgii_returns.field_l10n_do_dgii_return_source__create_date
+msgid "Created on"
+msgstr ""
+
+#. module: l10n_do_dgii_returns
+#. odoo-python
+#: code:addons/l10n_do_dgii_returns/const.py:0
+msgid "Credit balance"
+msgstr "Saldo a favor"
+
+#. module: l10n_do_dgii_returns
+#. odoo-python
+#: code:addons/l10n_do_dgii_returns/const.py:0
+msgid "Credit notes (04, 34), subtracted"
+msgstr "Notas de crédito (04, 34), restadas"
+
+#. module: l10n_do_dgii_returns
+#. odoo-python
+#: code:addons/l10n_do_dgii_returns/const.py:0
+msgid "Credit notes issued after 30 days"
+msgstr "Notas de crédito emitidas después de 30 días"
+
+#. module: l10n_do_dgii_returns
+#: model:ir.model.fields,field_description:l10n_do_dgii_returns.field_l10n_do_dgii_return__currency_id
+#: model:ir.model.fields,field_description:l10n_do_dgii_returns.field_l10n_do_dgii_return_box__currency_id
+#: model:ir.model.fields,field_description:l10n_do_dgii_returns.field_l10n_do_dgii_return_entry__currency_id
+#: model:ir.model.fields,field_description:l10n_do_dgii_returns.field_l10n_do_dgii_return_source__currency_id
+msgid "Currency"
+msgstr "Moneda"
+
+#. module: l10n_do_dgii_returns
+#: model:ir.model.fields.selection,name:l10n_do_dgii_returns.selection__l10n_do_dgii_return_finding__record_ref__l10n_do_dgii_report
+msgid "DGII format report"
+msgstr "Reporte de formato DGII"
+
+#. module: l10n_do_dgii_returns
+#: model:ir.model.fields,field_description:l10n_do_dgii_returns.field_l10n_do_dgii_return_box__label_es
+#: model_terms:ir.ui.view,arch_db:l10n_do_dgii_returns.report_return
+msgid "DGII name"
+msgstr "Nombre DGII"
+
+#. module: l10n_do_dgii_returns
+#: model:ir.actions.report,name:l10n_do_dgii_returns.action_report_return
+#: model:ir.model,name:l10n_do_dgii_returns.model_l10n_do_dgii_return
+#: model:ir.model.fields.selection,name:l10n_do_dgii_returns.selection__l10n_do_dgii_return_finding__record_ref__l10n_do_dgii_return
+msgid "DGII return"
+msgstr "Declaración DGII"
+
+#. module: l10n_do_dgii_returns
+#: model:ir.model,name:l10n_do_dgii_returns.model_l10n_do_dgii_return_box
+msgid "DGII return box"
+msgstr "Casilla de declaración DGII"
+
+#. module: l10n_do_dgii_returns
+#: model:ir.model,name:l10n_do_dgii_returns.model_l10n_do_dgii_return_source
+msgid "DGII return box source"
+msgstr "Origen de casilla de declaración DGII"
+
+#. module: l10n_do_dgii_returns
+#: model:ir.model,name:l10n_do_dgii_returns.model_l10n_do_dgii_return_finding
+msgid "DGII return finding"
+msgstr "Hallazgo de declaración DGII"
+
+#. module: l10n_do_dgii_returns
+#: model:ir.model,name:l10n_do_dgii_returns.model_l10n_do_dgii_return_entry
+msgid "DGII return manual other operation"
+msgstr "Otra operación manual de declaración DGII"
+
+#. module: l10n_do_dgii_returns
+#: model:ir.actions.act_window,name:l10n_do_dgii_returns.action_return
+#: model:ir.ui.menu,name:l10n_do_dgii_returns.menu_return
+msgid "DGII returns"
+msgstr "Declaraciones DGII"
+
+#. module: l10n_do_dgii_returns
+#: model_terms:ir.ui.view,arch_db:l10n_do_dgii_returns.res_config_settings_view_form_l10n_do_dgii_returns
+msgid "DGII returns IT-1 and IR-17"
+msgstr "Declaraciones DGII IT-1 e IR-17"
+
+#. module: l10n_do_dgii_returns
+#. odoo-python
+#: code:addons/l10n_do_dgii_returns/models/l10n_do_dgii_return.py:0
+msgid "DGII returns cannot be created for %(company)s: %(missing)s."
+msgstr "No se pueden crear declaraciones DGII para %(company)s: %(missing)s."
+
+#. module: l10n_do_dgii_returns
+#: model:ir.model.fields,field_description:l10n_do_dgii_returns.field_l10n_do_dgii_return_source__move_date
+msgid "Date"
+msgstr "Fecha"
+
+#. module: l10n_do_dgii_returns
+#. odoo-python
+#: code:addons/l10n_do_dgii_returns/const.py:0
+msgid "Debit notes (03, 33)"
+msgstr "Notas de débito (03, 33)"
+
+#. module: l10n_do_dgii_returns
+#. odoo-python
+#: code:addons/l10n_do_dgii_returns/const.py:0
+msgid "Debit or credit card"
+msgstr "Tarjeta de débito o crédito"
+
+#. module: l10n_do_dgii_returns
+#: model:ir.model.fields,field_description:l10n_do_dgii_returns.field_l10n_do_dgii_return__declaration_type
+msgid "Declaration Type"
+msgstr "Tipo de declaración"
+
+#. module: l10n_do_dgii_returns
+#. odoo-python
+#: code:addons/l10n_do_dgii_returns/const.py:0
+msgid "Deductible, not proportional"
+msgstr "Deducible, no sujeto a proporcionalidad"
+
+#. module: l10n_do_dgii_returns
+#. odoo-python
+#: code:addons/l10n_do_dgii_returns/const.py:0
+msgid "Deductible: exported goods"
+msgstr "Deducible: bienes exportados"
+
+#. module: l10n_do_dgii_returns
+#: model:ir.model.fields.selection,name:l10n_do_dgii_returns.selection__account_tax__l10n_do_dgii_it1_purchase_row__exported_goods
+#: model:ir.model.fields.selection,name:l10n_do_dgii_returns.selection__res_company__l10n_do_dgii_returns_destination__exported_goods
+msgid "Deductible: exported goods (49)"
+msgstr "Deducible: bienes exportados (49)"
+
+#. module: l10n_do_dgii_returns
+#. odoo-python
+#: code:addons/l10n_do_dgii_returns/const.py:0
+msgid "Deductible: taxed goods"
+msgstr "Deducible: bienes gravados"
+
+#. module: l10n_do_dgii_returns
+#: model:ir.model.fields.selection,name:l10n_do_dgii_returns.selection__account_tax__l10n_do_dgii_it1_purchase_row__taxed_goods
+#: model:ir.model.fields.selection,name:l10n_do_dgii_returns.selection__res_company__l10n_do_dgii_returns_destination__taxed_goods
+msgid "Deductible: taxed goods (50)"
+msgstr "Deducible: bienes gravados (50)"
+
+#. module: l10n_do_dgii_returns
+#. odoo-python
+#: code:addons/l10n_do_dgii_returns/const.py:0
+msgid "Deductible: taxed services"
+msgstr "Deducible: servicios gravados"
+
+#. module: l10n_do_dgii_returns
+#: model:ir.model.fields.selection,name:l10n_do_dgii_returns.selection__account_tax__l10n_do_dgii_it1_purchase_row__taxed_services
+#: model:ir.model.fields.selection,name:l10n_do_dgii_returns.selection__res_company__l10n_do_dgii_returns_destination__taxed_services
+msgid "Deductible: taxed services (51)"
+msgstr "Deducible: servicios gravados (51)"
+
+#. module: l10n_do_dgii_returns
+#: model:ir.model.fields,field_description:l10n_do_dgii_returns.field_res_company__l10n_do_dgii_returns_destination
+#: model:ir.model.fields,field_description:l10n_do_dgii_returns.field_res_config_settings__l10n_do_dgii_returns_destination
+msgid "Default deductible destination (IT-1)"
+msgstr "Destino deducible por defecto (IT-1)"
+
+#. module: l10n_do_dgii_returns
+#. odoo-python
+#: code:addons/l10n_do_dgii_returns/const.py:0
+msgid "Dependent personal services"
+msgstr "Servicios personales dependientes"
+
+#. module: l10n_do_dgii_returns
+#: model:ir.model.fields.selection,name:l10n_do_dgii_returns.selection__l10n_do_dgii_return_box__kind__derived
+msgid "Derived"
+msgstr "Derivada"
+
+#. module: l10n_do_dgii_returns
+#: model:ir.model.fields,field_description:l10n_do_dgii_returns.field_l10n_do_dgii_return_entry__name
+msgid "Description"
+msgstr "Descripción"
+
+#. module: l10n_do_dgii_returns
+#. odoo-python
+#: code:addons/l10n_do_dgii_returns/const.py:0
+msgid "Difference to pay"
+msgstr "Diferencia a pagar"
+
+#. module: l10n_do_dgii_returns
+#. odoo-python
+#: code:addons/l10n_do_dgii_returns/models/return_closing.py:0
+msgid "Difference to pay (IR-17 %s)"
+msgstr "Diferencia a pagar (IR-17 %s)"
+
+#. module: l10n_do_dgii_returns
+#. odoo-python
+#: code:addons/l10n_do_dgii_returns/models/return_closing.py:0
+msgid "Difference to pay (IT-1 33)"
+msgstr "Diferencia a pagar (IT-1 33)"
+
+#. module: l10n_do_dgii_returns
+#: model:ir.model.fields,field_description:l10n_do_dgii_returns.field_l10n_do_dgii_return_box__differs
+msgid "Differs"
+msgstr "Difiere"
+
+#. module: l10n_do_dgii_returns
+#: model:ir.model.fields,help:l10n_do_dgii_returns.field_l10n_do_dgii_return_box__differs
+msgid "Differs from the previous version of the return."
+msgstr "Difiere de la versión anterior de la declaración."
+
+#. module: l10n_do_dgii_returns
+#. odoo-python
+#: code:addons/l10n_do_dgii_returns/const.py:0
+msgid "Directors"
+msgstr "Consejeros"
+
+#. module: l10n_do_dgii_returns
+#: model:ir.model.fields,field_description:l10n_do_dgii_returns.field_account_chart_template__display_name
+#: model:ir.model.fields,field_description:l10n_do_dgii_returns.field_account_tax__display_name
+#: model:ir.model.fields,field_description:l10n_do_dgii_returns.field_l10n_do_dgii_return__display_name
+#: model:ir.model.fields,field_description:l10n_do_dgii_returns.field_l10n_do_dgii_return_box__display_name
+#: model:ir.model.fields,field_description:l10n_do_dgii_returns.field_l10n_do_dgii_return_entry__display_name
+#: model:ir.model.fields,field_description:l10n_do_dgii_returns.field_l10n_do_dgii_return_finding__display_name
+#: model:ir.model.fields,field_description:l10n_do_dgii_returns.field_l10n_do_dgii_return_source__display_name
+#: model:ir.model.fields,field_description:l10n_do_dgii_returns.field_res_company__display_name
+#: model:ir.model.fields,field_description:l10n_do_dgii_returns.field_res_config_settings__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: l10n_do_dgii_returns
+#. odoo-python
+#: code:addons/l10n_do_dgii_returns/const.py:0
+msgid "Dividends"
+msgstr "Dividendos"
+
+#. module: l10n_do_dgii_returns
+#. odoo-python
+#: code:addons/l10n_do_dgii_returns/models/return_compute.py:0
+msgid "Documents that differ: %s."
+msgstr "Documentos que difieren: %s."
+
+#. module: l10n_do_dgii_returns
+#: model:ir.model.fields.selection,name:l10n_do_dgii_returns.selection__l10n_do_dgii_return__state__draft
+msgid "Draft"
+msgstr "Borrador"
+
+#. module: l10n_do_dgii_returns
+#: model:ir.model.fields,field_description:l10n_do_dgii_returns.field_l10n_do_dgii_return__due_date
+msgid "Due Date"
+msgstr "Fecha límite"
+
+#. module: l10n_do_dgii_returns
+#: model:ir.model.fields,field_description:l10n_do_dgii_returns.field_l10n_do_dgii_return_box__edit_amount
+msgid "Edit Amount"
+msgstr "Monto editable"
+
+#. module: l10n_do_dgii_returns
+#: model:ir.model.fields,field_description:l10n_do_dgii_returns.field_l10n_do_dgii_return_box__edit_second
+msgid "Edit Second"
+msgstr "Segundo monto editable"
+
+#. module: l10n_do_dgii_returns
+#: model:ir.model.fields,help:l10n_do_dgii_returns.field_res_company__l10n_do_dgii_returns_itbis_carried_account_id
+#: model:ir.model.fields,help:l10n_do_dgii_returns.field_res_config_settings__l10n_do_dgii_returns_itbis_carried_account_id
+msgid "Empty: account 11080303 of the chart."
+msgstr "Vacía: cuenta 11080303 del plan."
+
+#. module: l10n_do_dgii_returns
+#: model:ir.model.fields,help:l10n_do_dgii_returns.field_res_company__l10n_do_dgii_returns_non_admitted_account_id
+#: model:ir.model.fields,help:l10n_do_dgii_returns.field_res_config_settings__l10n_do_dgii_returns_non_admitted_account_id
+msgid "Empty: account 51010500 of the chart."
+msgstr "Vacía: cuenta 51010500 del plan."
+
+#. module: l10n_do_dgii_returns
+#: model:ir.model.fields,help:l10n_do_dgii_returns.field_res_company__l10n_do_dgii_returns_withholding_payable_account_id
+#: model:ir.model.fields,help:l10n_do_dgii_returns.field_res_config_settings__l10n_do_dgii_returns_withholding_payable_account_id
+msgid "Empty: the ITBIS payable account."
+msgstr "Vacía: la cuenta de ITBIS por pagar."
+
+#. module: l10n_do_dgii_returns
+#: model:ir.model.fields.selection,name:l10n_do_dgii_returns.selection__l10n_do_dgii_return_finding__severity__error
+msgid "Error"
+msgstr "Error"
+
+#. module: l10n_do_dgii_returns
+#: model:ir.model.fields,field_description:l10n_do_dgii_returns.field_l10n_do_dgii_return__error_count
+msgid "Errors"
+msgstr "Errores"
+
+#. module: l10n_do_dgii_returns
+#. odoo-python
+#: code:addons/l10n_do_dgii_returns/models/l10n_do_dgii_return.py:0
+msgid ""
+"Every box is zero. DGII states that the IR-17 applies only to companies that"
+" withheld income tax or owe the complementary-benefits tax in the period."
+msgstr ""
+"Todas las casillas están en cero. La DGII indica que el IR-17 solo aplica a "
+"las empresas que retuvieron impuesto sobre la renta o deben el impuesto "
+"sobre retribuciones complementarias en el período."
+
+#. module: l10n_do_dgii_returns
+#. odoo-python
+#: code:addons/l10n_do_dgii_returns/models/l10n_do_dgii_return.py:0
+msgid ""
+"Every box is zero. DGII takes an IT-1 without operations through the Oficina"
+" Virtual's option for zero returns (Declaraciones en Cero)."
+msgstr ""
+"Todas las casillas están en cero. La DGII recibe un IT-1 sin operaciones "
+"mediante la opción de la Oficina Virtual para declaraciones sin movimiento "
+"(Declaraciones en Cero)."
+
+#. module: l10n_do_dgii_returns
+#. odoo-python
+#: code:addons/l10n_do_dgii_returns/const.py:0
+msgid "Exempt by destination"
+msgstr "Exentas por destino"
+
+#. module: l10n_do_dgii_returns
+#. odoo-python
+#: code:addons/l10n_do_dgii_returns/const.py:0
+#: model:ir.model.fields.selection,name:l10n_do_dgii_returns.selection__account_tax__l10n_do_dgii_it1_sales_class__zero_rated
+msgid "Exempt goods (Art. 343 III-IV)"
+msgstr "Bienes exentos (Art. 343 III-IV)"
+
+#. module: l10n_do_dgii_returns
+#. odoo-python
+#: code:addons/l10n_do_dgii_returns/const.py:0
+msgid "Exempt local sales"
+msgstr "Ventas locales exentas"
+
+#. module: l10n_do_dgii_returns
+#: model:ir.model.fields.selection,name:l10n_do_dgii_returns.selection__account_tax__l10n_do_dgii_it1_sales_class__exempt
+msgid "Exempt local sales (Art. 343-344)"
+msgstr "Ventas locales exentas (Art. 343-344)"
+
+#. module: l10n_do_dgii_returns
+#: model_terms:ir.ui.view,arch_db:l10n_do_dgii_returns.return_form
+msgid "Export"
+msgstr "Exportar"
+
+#. module: l10n_do_dgii_returns
+#. odoo-python
+#: code:addons/l10n_do_dgii_returns/const.py:0
+msgid "Exports (16, 46)"
+msgstr "Exportaciones (16, 46)"
+
+#. module: l10n_do_dgii_returns
+#. odoo-python
+#: code:addons/l10n_do_dgii_returns/const.py:0
+msgid "Exports of goods"
+msgstr "Exportaciones de bienes"
+
+#. module: l10n_do_dgii_returns
+#. odoo-python
+#: code:addons/l10n_do_dgii_returns/const.py:0
+msgid "Exports of services"
+msgstr "Exportaciones de servicios"
+
+#. module: l10n_do_dgii_returns
+#. odoo-python
+#: code:addons/l10n_do_dgii_returns/const.py:0
+msgid "Extraordinary income"
+msgstr "Ingresos extraordinarios"
+
+#. module: l10n_do_dgii_returns
+#. odoo-python
+#: code:addons/l10n_do_dgii_returns/const.py:0
+msgid "Fees for independent services"
+msgstr "Honorarios por servicios independientes"
+
+#. module: l10n_do_dgii_returns
+#: model:ir.model.fields.selection,name:l10n_do_dgii_returns.selection__l10n_do_dgii_return__state__filed
+msgid "Filed"
+msgstr "Presentada"
+
+#. module: l10n_do_dgii_returns
+#: model:ir.model.fields,field_description:l10n_do_dgii_returns.field_l10n_do_dgii_return__filed_at
+msgid "Filed At"
+msgstr "Presentada el"
+
+#. module: l10n_do_dgii_returns
+#: model:ir.model.fields,field_description:l10n_do_dgii_returns.field_l10n_do_dgii_return__filed_by_id
+msgid "Filed by"
+msgstr "Presentada por"
+
+#. module: l10n_do_dgii_returns
+#. odoo-python
+#: code:addons/l10n_do_dgii_returns/const.py:0
+msgid "Financial income"
+msgstr "Ingresos financieros"
+
+#. module: l10n_do_dgii_returns
+#: model:ir.model.fields,field_description:l10n_do_dgii_returns.field_l10n_do_dgii_return__finding_ids
+#: model_terms:ir.ui.view,arch_db:l10n_do_dgii_returns.return_form
+msgid "Findings"
+msgstr "Hallazgos"
+
+#. module: l10n_do_dgii_returns
+#. odoo-python
+#: code:addons/l10n_do_dgii_returns/models/l10n_do_dgii_return.py:0
+msgid "Findings of %s"
+msgstr "Hallazgos de %s"
+
+#. module: l10n_do_dgii_returns
+#: model:ir.model.fields,field_description:l10n_do_dgii_returns.field_l10n_do_dgii_return__message_follower_ids
+msgid "Followers"
+msgstr ""
+
+#. module: l10n_do_dgii_returns
+#: model:ir.model.fields,field_description:l10n_do_dgii_returns.field_l10n_do_dgii_return__message_partner_ids
+msgid "Followers (Partners)"
+msgstr ""
+
+#. module: l10n_do_dgii_returns
+#: model:ir.model.fields,field_description:l10n_do_dgii_returns.field_l10n_do_dgii_return_box__form
+#: model:ir.model.fields,field_description:l10n_do_dgii_returns.field_l10n_do_dgii_return_finding__box_form
+msgid "Form"
+msgstr "Formulario"
+
+#. module: l10n_do_dgii_returns
+#. odoo-python
+#: code:addons/l10n_do_dgii_returns/models/return_compute.py:0
+msgid ""
+"Format %(format)s of %(period)s is not marked as sent; DGII requires it "
+"before the %(kind)s."
+msgstr ""
+"El formato %(format)s de %(period)s no está marcado como enviado; la DGII lo"
+" exige antes del %(kind)s."
+
+#. module: l10n_do_dgii_returns
+#. odoo-python
+#: code:addons/l10n_do_dgii_returns/const.py:0
+msgid "Gift certificates"
+msgstr "Bonos o certificados de regalo"
+
+#. module: l10n_do_dgii_returns
+#. odoo-python
+#: code:addons/l10n_do_dgii_returns/const.py:0
+msgid "Goods on purchase receipts (16 %)"
+msgstr "Bienes con comprobante de compras (16 %)"
+
+#. module: l10n_do_dgii_returns
+#. odoo-python
+#: code:addons/l10n_do_dgii_returns/const.py:0
+msgid "Goods on purchase receipts (18 %)"
+msgstr "Bienes con comprobante de compras (18 %)"
+
+#. module: l10n_do_dgii_returns
+#. odoo-python
+#: code:addons/l10n_do_dgii_returns/const.py:0
+msgid "Goods sold on commission"
+msgstr "Bienes vendidos por comisión"
+
+#. module: l10n_do_dgii_returns
+#. odoo-python
+#: code:addons/l10n_do_dgii_returns/const.py:0
+msgid "Government (15, 45)"
+msgstr "Gubernamentales (15, 45)"
+
+#. module: l10n_do_dgii_returns
+#. odoo-python
+#: code:addons/l10n_do_dgii_returns/const.py:0
+msgid "Government service"
+msgstr "Funciones públicas"
+
+#. module: l10n_do_dgii_returns
+#. odoo-python
+#: code:addons/l10n_do_dgii_returns/const.py:0
+msgid "Grand total"
+msgstr "Total general"
+
+#. module: l10n_do_dgii_returns
+#: model:ir.model.fields,field_description:l10n_do_dgii_returns.field_l10n_do_dgii_return_box__has_counterpart
+msgid "Has Counterpart"
+msgstr "Tiene contrapartida"
+
+#. module: l10n_do_dgii_returns
+#: model:ir.model.fields,field_description:l10n_do_dgii_returns.field_l10n_do_dgii_return__has_message
+msgid "Has Message"
+msgstr ""
+
+#. module: l10n_do_dgii_returns
+#: model:ir.model.fields,field_description:l10n_do_dgii_returns.field_l10n_do_dgii_return_box__has_quantity
+msgid "Has Quantity"
+msgstr "Tiene cantidad"
+
+#. module: l10n_do_dgii_returns
+#: model:ir.model.fields,field_description:l10n_do_dgii_returns.field_l10n_do_dgii_return_box__has_rate
+msgid "Has Rate"
+msgstr "Tiene tasa"
+
+#. module: l10n_do_dgii_returns
+#: model:ir.model.fields,field_description:l10n_do_dgii_returns.field_l10n_do_dgii_return_box__has_second
+msgid "Has Second"
+msgstr "Tiene segundo monto"
+
+#. module: l10n_do_dgii_returns
+#. odoo-python
+#: code:addons/l10n_do_dgii_returns/const.py:0
+msgid "Hotel packages"
+msgstr "Paquetes de alojamiento"
+
+#. module: l10n_do_dgii_returns
+#: model:ir.model.fields,field_description:l10n_do_dgii_returns.field_account_chart_template__id
+#: model:ir.model.fields,field_description:l10n_do_dgii_returns.field_account_tax__id
+#: model:ir.model.fields,field_description:l10n_do_dgii_returns.field_l10n_do_dgii_return__id
+#: model:ir.model.fields,field_description:l10n_do_dgii_returns.field_l10n_do_dgii_return_box__id
+#: model:ir.model.fields,field_description:l10n_do_dgii_returns.field_l10n_do_dgii_return_entry__id
+#: model:ir.model.fields,field_description:l10n_do_dgii_returns.field_l10n_do_dgii_return_finding__id
+#: model:ir.model.fields,field_description:l10n_do_dgii_returns.field_l10n_do_dgii_return_source__id
+#: model:ir.model.fields,field_description:l10n_do_dgii_returns.field_res_company__id
+#: model:ir.model.fields,field_description:l10n_do_dgii_returns.field_res_config_settings__id
+msgid "ID"
+msgstr ""
+
+#. module: l10n_do_dgii_returns
+#: model:ir.model.fields.selection,name:l10n_do_dgii_returns.selection__l10n_do_dgii_return_box__form__ir17
+#: model_terms:ir.ui.view,arch_db:l10n_do_dgii_returns.return_form
+#: model_terms:ir.ui.view,arch_db:l10n_do_dgii_returns.return_search
+msgid "IR-17"
+msgstr ""
+
+#. module: l10n_do_dgii_returns
+#. odoo-python
+#: code:addons/l10n_do_dgii_returns/models/return_closing.py:0
+msgid "IR-17 %s"
+msgstr "IR-17 %s"
+
+#. module: l10n_do_dgii_returns
+#: model:ir.model.fields.selection,name:l10n_do_dgii_returns.selection__l10n_do_dgii_return__kind__ir17
+msgid "IR-17 (other ISR withholdings)"
+msgstr "IR-17 (otras retenciones de ISR)"
+
+#. module: l10n_do_dgii_returns
+#: model:ir.model.fields,field_description:l10n_do_dgii_returns.field_l10n_do_dgii_return__ir17_box_ids
+msgid "IR-17 boxes"
+msgstr "Casillas del IR-17"
+
+#. module: l10n_do_dgii_returns
+#: model_terms:ir.ui.view,arch_db:l10n_do_dgii_returns.res_config_settings_view_form_l10n_do_dgii_returns
+msgid "IR-17 closing entry"
+msgstr "Asiento de cierre del IR-17"
+
+#. module: l10n_do_dgii_returns
+#: model:ir.model.fields,field_description:l10n_do_dgii_returns.field_account_tax__l10n_do_dgii_ir17_concept
+msgid "IR-17 concept"
+msgstr "Concepto del IR-17"
+
+#. module: l10n_do_dgii_returns
+#. odoo-python
+#: code:addons/l10n_do_dgii_returns/models/return_compute.py:0
+msgid ""
+"IR-17 line %(line)s: the ISR withheld is %(withheld)s, but the form computes"
+" %(form)s at %(rate)s for %(period)s."
+msgstr ""
+"Línea %(line)s del IR-17: el ISR retenido es %(withheld)s, pero el "
+"formulario calcula %(form)s al %(rate)s para %(period)s."
+
+#. module: l10n_do_dgii_returns
+#: model:ir.model.fields,help:l10n_do_dgii_returns.field_account_tax__l10n_do_dgii_ir17_concept
+msgid ""
+"IR-17 line of this ISR withholding, or a treaty withholding for the R9C "
+"annex."
+msgstr ""
+"Línea del IR-17 de esta retención de ISR, o retención por convenio para el "
+"anexo R9C."
+
+#. module: l10n_do_dgii_returns
+#. odoo-python
+#: code:addons/l10n_do_dgii_returns/models/return_closing.py:0
+msgid "ISR credit carried forward account"
+msgstr "Cuenta de saldo a favor de ISR"
+
+#. module: l10n_do_dgii_returns
+#: model:ir.model.fields,field_description:l10n_do_dgii_returns.field_res_company__l10n_do_dgii_returns_isr_carried_account_id
+#: model:ir.model.fields,field_description:l10n_do_dgii_returns.field_res_config_settings__l10n_do_dgii_returns_isr_carried_account_id
+msgid "ISR credit carried forward account (IR-17)"
+msgstr "Cuenta de saldo a favor de ISR (IR-17)"
+
+#. module: l10n_do_dgii_returns
+#. odoo-python
+#: code:addons/l10n_do_dgii_returns/models/return_compute.py:0
+msgid "ISR withheld"
+msgstr "ISR retenido"
+
+#. module: l10n_do_dgii_returns
+#. odoo-python
+#: code:addons/l10n_do_dgii_returns/models/return_closing.py:0
+msgid "ISR withheld (IR-17 lines and R9C)"
+msgstr "ISR retenido (líneas del IR-17 y R9C)"
+
+#. module: l10n_do_dgii_returns
+#. odoo-python
+#: code:addons/l10n_do_dgii_returns/models/return_compute.py:0
+msgid ""
+"ISR withholding tax %(tax)s goes to IR-17 line %(line)s, which the form of "
+"period %(period)s does not have."
+msgstr ""
+"El impuesto de retención de ISR %(tax)s va a la línea %(line)s del IR-17, "
+"que el formulario del período %(period)s no tiene."
+
+#. module: l10n_do_dgii_returns
+#. odoo-python
+#: code:addons/l10n_do_dgii_returns/models/return_compute.py:0
+msgid "ISR withholding tax %s has no IR-17 concept: set it on the tax."
+msgstr ""
+"El impuesto de retención de ISR %s no tiene concepto del IR-17: indíquelo en"
+" el impuesto."
+
+#. module: l10n_do_dgii_returns
+#. odoo-python
+#: code:addons/l10n_do_dgii_returns/models/return_closing.py:0
+msgid "ISR withholdings payable account"
+msgstr "Cuenta de retenciones de ISR por pagar"
+
+#. module: l10n_do_dgii_returns
+#: model:ir.model.fields,field_description:l10n_do_dgii_returns.field_res_company__l10n_do_dgii_returns_isr_payable_account_id
+#: model:ir.model.fields,field_description:l10n_do_dgii_returns.field_res_config_settings__l10n_do_dgii_returns_isr_payable_account_id
+msgid "ISR withholdings payable account (IR-17)"
+msgstr "Cuenta de retenciones de ISR por pagar (IR-17)"
+
+#. module: l10n_do_dgii_returns
+#: model:ir.model.fields.selection,name:l10n_do_dgii_returns.selection__l10n_do_dgii_return_box__form__it1
+#: model_terms:ir.ui.view,arch_db:l10n_do_dgii_returns.return_form
+#: model_terms:ir.ui.view,arch_db:l10n_do_dgii_returns.return_search
+msgid "IT-1"
+msgstr ""
+
+#. module: l10n_do_dgii_returns
+#. odoo-python
+#: code:addons/l10n_do_dgii_returns/models/return_compute.py:0
+msgid ""
+"IT-1 %(box)s: the ITBIS withheld is %(withheld)s, but the form computes "
+"%(form)s at %(rate)s of the base; DGII takes the form's amount."
+msgstr ""
+"IT-1 %(box)s: el ITBIS retenido es %(withheld)s, pero el formulario calcula "
+"%(form)s al %(rate)s de la base; la DGII toma el monto del formulario."
+
+#. module: l10n_do_dgii_returns
+#. odoo-python
+#: code:addons/l10n_do_dgii_returns/models/return_closing.py:0
+msgid "IT-1 %s"
+msgstr ""
+
+#. module: l10n_do_dgii_returns
+#: model:ir.model.fields.selection,name:l10n_do_dgii_returns.selection__l10n_do_dgii_return__kind__it1
+msgid "IT-1 (ITBIS)"
+msgstr ""
+
+#. module: l10n_do_dgii_returns
+#: model:ir.model.fields.selection,name:l10n_do_dgii_returns.selection__l10n_do_dgii_return_entry__it1_class__11
+msgid "IT-1 11 - Taxed at 18 %"
+msgstr "IT-1 11 - Gravadas al 18 %"
+
+#. module: l10n_do_dgii_returns
+#. odoo-python
+#: code:addons/l10n_do_dgii_returns/models/return_compute.py:0
+msgid ""
+"IT-1 11 to 15 add up to %(classes)s but IT-1 10 is %(taxed)s; DGII requires "
+"them to be equal."
+msgstr ""
+"Las casillas 11 a 15 del IT-1 suman %(classes)s pero la casilla 10 es "
+"%(taxed)s; la DGII exige que sean iguales."
+
+#. module: l10n_do_dgii_returns
+#: model:ir.model.fields.selection,name:l10n_do_dgii_returns.selection__l10n_do_dgii_return_entry__it1_class__12
+msgid "IT-1 12 - Taxed at 16 %"
+msgstr "IT-1 12 - Gravadas al 16 %"
+
+#. module: l10n_do_dgii_returns
+#: model:ir.model.fields.selection,name:l10n_do_dgii_returns.selection__l10n_do_dgii_return_entry__it1_class__13
+msgid "IT-1 13 - Taxed at 9 %"
+msgstr "IT-1 13 - Gravadas al 9 %"
+
+#. module: l10n_do_dgii_returns
+#: model:ir.model.fields.selection,name:l10n_do_dgii_returns.selection__l10n_do_dgii_return_entry__it1_class__14
+msgid "IT-1 14 - Taxed at 8 %"
+msgstr "IT-1 14 - Gravadas al 8 %"
+
+#. module: l10n_do_dgii_returns
+#: model:ir.model.fields.selection,name:l10n_do_dgii_returns.selection__l10n_do_dgii_return_entry__it1_class__15
+msgid "IT-1 15 - Sale of depreciable assets"
+msgstr "IT-1 15 - Venta de activos depreciables"
+
+#. module: l10n_do_dgii_returns
+#: model:ir.model.fields.selection,name:l10n_do_dgii_returns.selection__l10n_do_dgii_return_entry__it1_class__2
+msgid "IT-1 2 - Exports of goods"
+msgstr "IT-1 2 - Exportaciones de bienes"
+
+#. module: l10n_do_dgii_returns
+#: model:ir.model.fields.selection,name:l10n_do_dgii_returns.selection__l10n_do_dgii_return_entry__it1_class__3
+msgid "IT-1 3 - Exports of services"
+msgstr "IT-1 3 - Exportaciones de servicios"
+
+#. module: l10n_do_dgii_returns
+#: model:ir.model.fields.selection,name:l10n_do_dgii_returns.selection__l10n_do_dgii_return_entry__it1_class__4
+msgid "IT-1 4 - Exempt local sales"
+msgstr "IT-1 4 - Ventas locales exentas"
+
+#. module: l10n_do_dgii_returns
+#: model:ir.model.fields.selection,name:l10n_do_dgii_returns.selection__l10n_do_dgii_return_entry__it1_class__5
+msgid "IT-1 5 - Exempt by destination"
+msgstr "IT-1 5 - Exentas por destino"
+
+#. module: l10n_do_dgii_returns
+#. odoo-python
+#: code:addons/l10n_do_dgii_returns/models/return_compute.py:0
+msgid ""
+"IT-1 60 (%(form)s) is smaller than the ITBIS withheld in 606 (field 12: "
+"%(sent)s); DGII refuses such a return."
+msgstr ""
+"La casilla 60 del IT-1 (%(form)s) es menor que el ITBIS retenido del 606 "
+"(campo 12: %(sent)s); la DGII rechaza esa declaración."
+
+#. module: l10n_do_dgii_returns
+#. odoo-python
+#: code:addons/l10n_do_dgii_returns/models/return_closing.py:0
+msgid "IT-1 61"
+msgstr ""
+
+#. module: l10n_do_dgii_returns
+#. odoo-python
+#: code:addons/l10n_do_dgii_returns/models/return_closing.py:0
+msgid "IT-1 63"
+msgstr ""
+
+#. module: l10n_do_dgii_returns
+#: model:ir.model.fields.selection,name:l10n_do_dgii_returns.selection__l10n_do_dgii_return_entry__it1_class__8
+msgid "IT-1 8 - Exempt goods (Art. 343 III-IV)"
+msgstr "IT-1 8 - Bienes exentos (Art. 343 III-IV)"
+
+#. module: l10n_do_dgii_returns
+#: model:ir.model.fields,help:l10n_do_dgii_returns.field_account_tax__l10n_do_dgii_it1_sales_class
+msgid "IT-1 box that receives the sales carrying this ITBIS."
+msgstr "Casilla del IT-1 que recibe las ventas con este ITBIS."
+
+#. module: l10n_do_dgii_returns
+#: model:ir.model.fields,field_description:l10n_do_dgii_returns.field_l10n_do_dgii_return__it1_box_ids
+msgid "IT-1 boxes"
+msgstr "Casillas del IT-1"
+
+#. module: l10n_do_dgii_returns
+#: model:ir.model.fields,field_description:l10n_do_dgii_returns.field_l10n_do_dgii_return_entry__it1_class
+msgid "IT-1 class"
+msgstr "Clase del IT-1"
+
+#. module: l10n_do_dgii_returns
+#: model_terms:ir.ui.view,arch_db:l10n_do_dgii_returns.res_config_settings_view_form_l10n_do_dgii_returns
+msgid "IT-1 closing entry"
+msgstr "Asiento de cierre del IT-1"
+
+#. module: l10n_do_dgii_returns
+#: model:ir.model.fields,field_description:l10n_do_dgii_returns.field_account_tax__l10n_do_dgii_it1_purchase_column
+msgid "IT-1 purchase column"
+msgstr "Columna de compras del IT-1"
+
+#. module: l10n_do_dgii_returns
+#: model:ir.model.fields,field_description:l10n_do_dgii_returns.field_account_tax__l10n_do_dgii_it1_purchase_row
+msgid "IT-1 purchase row"
+msgstr "Fila de compras del IT-1"
+
+#. module: l10n_do_dgii_returns
+#: model:ir.model.fields,field_description:l10n_do_dgii_returns.field_account_tax__l10n_do_dgii_it1_sales_class
+msgid "IT-1 sales class"
+msgstr "Clase de ventas del IT-1"
+
+#. module: l10n_do_dgii_returns
+#: model:ir.model.fields,field_description:l10n_do_dgii_returns.field_account_tax__l10n_do_dgii_it1_withholding_box
+msgid "IT-1 withholding box"
+msgstr "Casilla de retención del IT-1"
+
+#. module: l10n_do_dgii_returns
+#. odoo-python
+#: code:addons/l10n_do_dgii_returns/models/return_compute.py:0
+msgid "ITBIS carried to cost (Anexo A 48)"
+msgstr "ITBIS llevado al costo (Anexo A 48)"
+
+#. module: l10n_do_dgii_returns
+#. odoo-python
+#: code:addons/l10n_do_dgii_returns/const.py:0
+msgid "ITBIS charged (16 % of 12)"
+msgstr "ITBIS cobrado (16 % de 12)"
+
+#. module: l10n_do_dgii_returns
+#. odoo-python
+#: code:addons/l10n_do_dgii_returns/const.py:0
+msgid "ITBIS charged (18 % of 11)"
+msgstr "ITBIS cobrado (18 % de 11)"
+
+#. module: l10n_do_dgii_returns
+#. odoo-python
+#: code:addons/l10n_do_dgii_returns/const.py:0
+msgid "ITBIS charged (8 % of 14)"
+msgstr "ITBIS cobrado (8 % de 14)"
+
+#. module: l10n_do_dgii_returns
+#. odoo-python
+#: code:addons/l10n_do_dgii_returns/const.py:0
+msgid "ITBIS charged (9 % of 13)"
+msgstr "ITBIS cobrado (9 % de 13)"
+
+#. module: l10n_do_dgii_returns
+#. odoo-python
+#: code:addons/l10n_do_dgii_returns/models/return_closing.py:0
+msgid "ITBIS charged (IT-1 16-21)"
+msgstr "ITBIS cobrado (IT-1 16-21)"
+
+#. module: l10n_do_dgii_returns
+#. odoo-python
+#: code:addons/l10n_do_dgii_returns/models/return_compute.py:0
+msgid ""
+"ITBIS charged in the ledger %(ledger)s versus IT-1 21 %(form)s, explained by"
+" %(explained)s."
+msgstr ""
+"ITBIS cobrado en la contabilidad %(ledger)s frente a la casilla 21 del IT-1 "
+"%(form)s, explicado por %(explained)s."
+
+#. module: l10n_do_dgii_returns
+#. odoo-python
+#: code:addons/l10n_do_dgii_returns/models/return_compute.py:0
+msgid ""
+"ITBIS charged in the ledger %(ledger)s versus IT-1 21 %(form)s: %(rest)s is "
+"not explained (explained: %(explained)s)."
+msgstr ""
+"ITBIS cobrado en la contabilidad %(ledger)s frente a la casilla 21 del IT-1 "
+"%(form)s: %(rest)s no está explicado (explicado: %(explained)s)."
+
+#. module: l10n_do_dgii_returns
+#. odoo-python
+#: code:addons/l10n_do_dgii_returns/const.py:0
+msgid "ITBIS charged on depreciable assets"
+msgstr "ITBIS cobrado por activos depreciables"
+
+#. module: l10n_do_dgii_returns
+#: model:ir.model.fields,field_description:l10n_do_dgii_returns.field_l10n_do_dgii_return__itbis_explanation
+msgid "ITBIS charged: explanation"
+msgstr "ITBIS cobrado: explicación"
+
+#. module: l10n_do_dgii_returns
+#. odoo-python
+#: code:addons/l10n_do_dgii_returns/models/return_closing.py:0
+msgid "ITBIS credit carried forward account"
+msgstr "Cuenta de saldo a favor de ITBIS"
+
+#. module: l10n_do_dgii_returns
+#: model:ir.model.fields,field_description:l10n_do_dgii_returns.field_res_company__l10n_do_dgii_returns_itbis_carried_account_id
+#: model:ir.model.fields,field_description:l10n_do_dgii_returns.field_res_config_settings__l10n_do_dgii_returns_itbis_carried_account_id
+msgid "ITBIS credit carried forward account (IT-1 29, 34)"
+msgstr "Cuenta de saldo a favor de ITBIS (IT-1 29, 34)"
+
+#. module: l10n_do_dgii_returns
+#. odoo-python
+#: code:addons/l10n_do_dgii_returns/models/return_compute.py:0
+msgid ""
+"ITBIS not deductible this period: %s has no fiscal number (DGII allows "
+"deducting at most the ITBIS of 606)."
+msgstr ""
+"ITBIS no deducible en este período: %s no tiene número fiscal (la DGII "
+"permite deducir como máximo el ITBIS del 606)."
+
+#. module: l10n_do_dgii_returns
+#. odoo-python
+#: code:addons/l10n_do_dgii_returns/models/return_closing.py:0
+msgid "ITBIS paid (Anexo A 49-53, IT-1 22-25)"
+msgstr "ITBIS pagado (Anexo A 49-53, IT-1 22-25)"
+
+#. module: l10n_do_dgii_returns
+#. odoo-python
+#: code:addons/l10n_do_dgii_returns/const.py:0
+msgid "ITBIS paid on imports"
+msgstr "ITBIS pagado en importaciones"
+
+#. module: l10n_do_dgii_returns
+#. odoo-python
+#: code:addons/l10n_do_dgii_returns/const.py:0
+msgid "ITBIS paid on local purchases"
+msgstr "ITBIS pagado en compras locales"
+
+#. module: l10n_do_dgii_returns
+#. odoo-python
+#: code:addons/l10n_do_dgii_returns/const.py:0
+msgid "ITBIS paid on services"
+msgstr "ITBIS pagado por servicios"
+
+#. module: l10n_do_dgii_returns
+#. odoo-python
+#: code:addons/l10n_do_dgii_returns/models/return_closing.py:0
+msgid "ITBIS payable account"
+msgstr "Cuenta de ITBIS por pagar"
+
+#. module: l10n_do_dgii_returns
+#: model:ir.model.fields,field_description:l10n_do_dgii_returns.field_res_company__l10n_do_dgii_returns_itbis_payable_account_id
+#: model:ir.model.fields,field_description:l10n_do_dgii_returns.field_res_config_settings__l10n_do_dgii_returns_itbis_payable_account_id
+msgid "ITBIS payable account (IT-1 33)"
+msgstr "Cuenta de ITBIS por pagar (IT-1 33)"
+
+#. module: l10n_do_dgii_returns
+#. odoo-python
+#: code:addons/l10n_do_dgii_returns/const.py:0
+msgid "ITBIS perceived"
+msgstr "ITBIS percibido"
+
+#. module: l10n_do_dgii_returns
+#. odoo-python
+#: code:addons/l10n_do_dgii_returns/const.py:0
+msgid "ITBIS perceived on sales"
+msgstr "ITBIS percibido en ventas"
+
+#. module: l10n_do_dgii_returns
+#. odoo-python
+#: code:addons/l10n_do_dgii_returns/models/return_compute.py:0
+msgid "ITBIS to credit (Anexo A 52 and 53 with imports)"
+msgstr "ITBIS por adelantar (Anexo A 52 y 53 con importaciones)"
+
+#. module: l10n_do_dgii_returns
+#. odoo-python
+#: code:addons/l10n_do_dgii_returns/models/return_compute.py:0
+msgid "ITBIS withheld (IT-1 section A)"
+msgstr "ITBIS retenido (sección A del IT-1)"
+
+#. module: l10n_do_dgii_returns
+#. odoo-python
+#: code:addons/l10n_do_dgii_returns/models/return_closing.py:0
+msgid "ITBIS withheld by the company (IT-1 39-49)"
+msgstr "ITBIS retenido por la empresa (IT-1 39-49)"
+
+#. module: l10n_do_dgii_returns
+#. odoo-python
+#: code:addons/l10n_do_dgii_returns/models/return_closing.py:0
+msgid "ITBIS withheld from the company (Anexo A 29, 31)"
+msgstr "ITBIS retenido a la empresa (Anexo A 29, 31)"
+
+#. module: l10n_do_dgii_returns
+#. odoo-python
+#: code:addons/l10n_do_dgii_returns/models/return_closing.py:0
+msgid "ITBIS withholdings payable account"
+msgstr "Cuenta de retenciones de ITBIS por pagar"
+
+#. module: l10n_do_dgii_returns
+#: model:ir.model.fields,field_description:l10n_do_dgii_returns.field_res_company__l10n_do_dgii_returns_withholding_payable_account_id
+#: model:ir.model.fields,field_description:l10n_do_dgii_returns.field_res_config_settings__l10n_do_dgii_returns_withholding_payable_account_id
+msgid "ITBIS withholdings payable account (IT-1 62)"
+msgstr "Cuenta de retenciones de ITBIS por pagar (IT-1 62)"
+
+#. module: l10n_do_dgii_returns
+#. odoo-python
+#: code:addons/l10n_do_dgii_returns/const.py:0
+msgid "ITBIS: RST (16 %)"
+msgstr "ITBIS: RST (16 %)"
+
+#. module: l10n_do_dgii_returns
+#. odoo-python
+#: code:addons/l10n_do_dgii_returns/const.py:0
+msgid "ITBIS: RST (18 %)"
+msgstr "ITBIS: RST (18 %)"
+
+#. module: l10n_do_dgii_returns
+#. odoo-python
+#: code:addons/l10n_do_dgii_returns/const.py:0
+msgid "ITBIS: companies (02-05, 07-07)"
+msgstr "ITBIS: sociedades (02-05, 07-07)"
+
+#. module: l10n_do_dgii_returns
+#. odoo-python
+#: code:addons/l10n_do_dgii_returns/const.py:0
+msgid "ITBIS: companies (07-09)"
+msgstr "ITBIS: sociedades (07-09)"
+
+#. module: l10n_do_dgii_returns
+#. odoo-python
+#: code:addons/l10n_do_dgii_returns/const.py:0
+msgid "ITBIS: individuals and non-profit"
+msgstr "ITBIS: personas físicas y sin fines de lucro"
+
+#. module: l10n_do_dgii_returns
+#. odoo-python
+#: code:addons/l10n_do_dgii_returns/const.py:0
+msgid "ITBIS: purchase receipts (16 %)"
+msgstr "ITBIS: comprobantes de compras (16 %)"
+
+#. module: l10n_do_dgii_returns
+#. odoo-python
+#: code:addons/l10n_do_dgii_returns/const.py:0
+msgid "ITBIS: purchase receipts (18 %)"
+msgstr "ITBIS: comprobantes de compras (18 %)"
+
+#. module: l10n_do_dgii_returns
+#: model:ir.model.fields,help:l10n_do_dgii_returns.field_l10n_do_dgii_return__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr ""
+
+#. module: l10n_do_dgii_returns
+#: model:ir.model.fields,help:l10n_do_dgii_returns.field_l10n_do_dgii_return__message_has_error
+#: model:ir.model.fields,help:l10n_do_dgii_returns.field_l10n_do_dgii_return__message_has_sms_error
+msgid "If checked, some messages have a delivery error."
+msgstr ""
+
+#. module: l10n_do_dgii_returns
+#: model:ir.model.fields.selection,name:l10n_do_dgii_returns.selection__account_tax__l10n_do_dgii_it1_purchase_column__imports
+#: model:ir.model.fields.selection,name:l10n_do_dgii_returns.selection__l10n_do_dgii_return_box__column__imports
+msgid "Imports"
+msgstr "Importaciones"
+
+#. module: l10n_do_dgii_returns
+#. odoo-python
+#: code:addons/l10n_do_dgii_returns/const.py:0
+msgid "Independent professional services"
+msgstr "Servicios profesionales independientes"
+
+#. module: l10n_do_dgii_returns
+#. odoo-python
+#: code:addons/l10n_do_dgii_returns/const.py:0
+msgid "Interest"
+msgstr "Intereses"
+
+#. module: l10n_do_dgii_returns
+#. odoo-python
+#: code:addons/l10n_do_dgii_returns/const.py:0
+msgid "Interest from financial entities to companies"
+msgstr "Intereses de entidades financieras a personas jurídicas"
+
+#. module: l10n_do_dgii_returns
+#. odoo-python
+#: code:addons/l10n_do_dgii_returns/const.py:0
+msgid "Interest from financial entities to individuals"
+msgstr "Intereses de entidades financieras a personas físicas"
+
+#. module: l10n_do_dgii_returns
+#. odoo-python
+#: code:addons/l10n_do_dgii_returns/const.py:0
+msgid "Interest paid by non-financial entities to individuals"
+msgstr "Intereses pagados por entidades no financieras a personas físicas"
+
+#. module: l10n_do_dgii_returns
+#. odoo-python
+#: code:addons/l10n_do_dgii_returns/const.py:0
+msgid "Interest to non-resident companies"
+msgstr "Intereses a personas jurídicas no residentes"
+
+#. module: l10n_do_dgii_returns
+#. odoo-python
+#: code:addons/l10n_do_dgii_returns/const.py:0
+msgid "Interest to non-resident companies (Ley 57-2007)"
+msgstr "Intereses a personas jurídicas no residentes (Ley 57-2007)"
+
+#. module: l10n_do_dgii_returns
+#. odoo-python
+#: code:addons/l10n_do_dgii_returns/const.py:0
+msgid "Interest to non-resident individuals"
+msgstr "Intereses a personas físicas no residentes"
+
+#. module: l10n_do_dgii_returns
+#. odoo-python
+#: code:addons/l10n_do_dgii_returns/const.py:0
+msgid "Interest to non-resident individuals (Ley 57-2007)"
+msgstr "Intereses a personas físicas no residentes (Ley 57-2007)"
+
+#. module: l10n_do_dgii_returns
+#. odoo-python
+#: code:addons/l10n_do_dgii_returns/const.py:0
+msgid "Internet games"
+msgstr "Juegos por internet"
+
+#. module: l10n_do_dgii_returns
+#: model:ir.model.fields,field_description:l10n_do_dgii_returns.field_l10n_do_dgii_return__message_is_follower
+msgid "Is Follower"
+msgstr ""
+
+#. module: l10n_do_dgii_returns
+#: model:ir.model.fields,field_description:l10n_do_dgii_returns.field_l10n_do_dgii_return_source__move_id
+#: model:ir.model.fields.selection,name:l10n_do_dgii_returns.selection__l10n_do_dgii_return_finding__record_ref__account_move
+msgid "Journal entry"
+msgstr "Asiento contable"
+
+#. module: l10n_do_dgii_returns
+#: model:ir.model.fields,field_description:l10n_do_dgii_returns.field_l10n_do_dgii_return_source__line_id
+#: model:ir.model.fields.selection,name:l10n_do_dgii_returns.selection__l10n_do_dgii_return_finding__record_ref__account_move_line
+msgid "Journal item"
+msgstr "Apunte contable"
+
+#. module: l10n_do_dgii_returns
+#: model:ir.model.fields,help:l10n_do_dgii_returns.field_res_company__l10n_do_dgii_returns_journal_id
+#: model:ir.model.fields,help:l10n_do_dgii_returns.field_res_config_settings__l10n_do_dgii_returns_journal_id
+msgid ""
+"Journal of the closing entries. Empty: the company's first miscellaneous "
+"journal."
+msgstr ""
+"Diario de los asientos de cierre. Vacío: el primer diario de operaciones "
+"varias de la empresa."
+
+#. module: l10n_do_dgii_returns
+#: model:ir.model.fields,field_description:l10n_do_dgii_returns.field_l10n_do_dgii_return__kind
+#: model:ir.model.fields,field_description:l10n_do_dgii_returns.field_l10n_do_dgii_return_box__kind
+#: model_terms:ir.ui.view,arch_db:l10n_do_dgii_returns.return_search
+msgid "Kind"
+msgstr "Tipo"
+
+#. module: l10n_do_dgii_returns
+#: model:ir.model.fields,field_description:l10n_do_dgii_returns.field_l10n_do_dgii_return_box__label_en
+#: model_terms:ir.ui.view,arch_db:l10n_do_dgii_returns.report_return
+msgid "Label"
+msgstr "Etiqueta"
+
+#. module: l10n_do_dgii_returns
+#: model:ir.model.fields,field_description:l10n_do_dgii_returns.field_l10n_do_dgii_return__write_uid
+#: model:ir.model.fields,field_description:l10n_do_dgii_returns.field_l10n_do_dgii_return_box__write_uid
+#: model:ir.model.fields,field_description:l10n_do_dgii_returns.field_l10n_do_dgii_return_entry__write_uid
+#: model:ir.model.fields,field_description:l10n_do_dgii_returns.field_l10n_do_dgii_return_finding__write_uid
+#: model:ir.model.fields,field_description:l10n_do_dgii_returns.field_l10n_do_dgii_return_source__write_uid
+msgid "Last Updated by"
+msgstr ""
+
+#. module: l10n_do_dgii_returns
+#: model:ir.model.fields,field_description:l10n_do_dgii_returns.field_l10n_do_dgii_return__write_date
+#: model:ir.model.fields,field_description:l10n_do_dgii_returns.field_l10n_do_dgii_return_box__write_date
+#: model:ir.model.fields,field_description:l10n_do_dgii_returns.field_l10n_do_dgii_return_entry__write_date
+#: model:ir.model.fields,field_description:l10n_do_dgii_returns.field_l10n_do_dgii_return_finding__write_date
+#: model:ir.model.fields,field_description:l10n_do_dgii_returns.field_l10n_do_dgii_return_source__write_date
+msgid "Last Updated on"
+msgstr ""
+
+#. module: l10n_do_dgii_returns
+#: model:ir.model.fields,field_description:l10n_do_dgii_returns.field_l10n_do_dgii_return__layout
+msgid "Layout"
+msgstr "Formulario"
+
+#. module: l10n_do_dgii_returns
+#. odoo-python
+#: code:addons/l10n_do_dgii_returns/const.py:0
+msgid "Lease income"
+msgstr "Ingresos por arrendamientos"
+
+#. module: l10n_do_dgii_returns
+#: model:ir.model.fields.selection,name:l10n_do_dgii_returns.selection__account_tax__l10n_do_dgii_it1_purchase_column__goods
+#: model:ir.model.fields.selection,name:l10n_do_dgii_returns.selection__l10n_do_dgii_return_box__column__goods
+msgid "Local goods"
+msgstr "Compras locales"
+
+#. module: l10n_do_dgii_returns
+#: model:ir.model.fields.selection,name:l10n_do_dgii_returns.selection__l10n_do_dgii_return_box__kind__manual
+msgid "Manual"
+msgstr "Manual"
+
+#. module: l10n_do_dgii_returns
+#: model:ir.model.fields,field_description:l10n_do_dgii_returns.field_l10n_do_dgii_return_box__manual_amount
+msgid "Manual Amount"
+msgstr "Monto manual"
+
+#. module: l10n_do_dgii_returns
+#: model:ir.model.fields,field_description:l10n_do_dgii_returns.field_l10n_do_dgii_return_box__manual_second
+msgid "Manual Second"
+msgstr "Segundo monto manual"
+
+#. module: l10n_do_dgii_returns
+#: model:ir.model.fields,field_description:l10n_do_dgii_returns.field_l10n_do_dgii_return__entry_ids
+#: model_terms:ir.ui.view,arch_db:l10n_do_dgii_returns.return_form
+msgid "Manual other operations"
+msgstr "Otras operaciones manuales"
+
+#. module: l10n_do_dgii_returns
+#: model_terms:ir.ui.view,arch_db:l10n_do_dgii_returns.return_form
+msgid "Mark as filed"
+msgstr "Marcar como presentada"
+
+#. module: l10n_do_dgii_returns
+#: model:ir.model.fields,field_description:l10n_do_dgii_returns.field_l10n_do_dgii_return_finding__message
+msgid "Message"
+msgstr "Mensaje"
+
+#. module: l10n_do_dgii_returns
+#: model:ir.model.fields,field_description:l10n_do_dgii_returns.field_l10n_do_dgii_return__message_has_error
+msgid "Message Delivery error"
+msgstr ""
+
+#. module: l10n_do_dgii_returns
+#: model:ir.model.fields,field_description:l10n_do_dgii_returns.field_l10n_do_dgii_return__message_ids
+msgid "Messages"
+msgstr ""
+
+#. module: l10n_do_dgii_returns
+#. odoo-python
+#: code:addons/l10n_do_dgii_returns/models/return_compute.py:0
+msgid ""
+"NCF type %(type)s: Anexo A counts %(count)s documents for %(amount)s, the "
+"607 as sent %(sent_count)s for %(sent_amount)s."
+msgstr ""
+"Tipo de NCF %(type)s: el Anexo A cuenta %(count)s documentos por %(amount)s,"
+" el 607 enviado %(sent_count)s por %(sent_amount)s."
+
+#. module: l10n_do_dgii_returns
+#: model:ir.model.fields,field_description:l10n_do_dgii_returns.field_l10n_do_dgii_return__name
+msgid "Name"
+msgstr ""
+
+#. module: l10n_do_dgii_returns
+#: model:ir.model.fields,field_description:l10n_do_dgii_returns.field_l10n_do_dgii_return__needs_compute
+msgid "Needs Compute"
+msgstr "Necesita cálculo"
+
+#. module: l10n_do_dgii_returns
+#: model:ir.model.fields.selection,name:l10n_do_dgii_returns.selection__l10n_do_dgii_return_entry__sign__negative
+msgid "Negative (Anexo 10)"
+msgstr "Negativa (Anexo 10)"
+
+#. module: l10n_do_dgii_returns
+#. odoo-python
+#: code:addons/l10n_do_dgii_returns/const.py:0
+msgid "New credit"
+msgstr "Nuevo saldo a favor"
+
+#. module: l10n_do_dgii_returns
+#. odoo-python
+#: code:addons/l10n_do_dgii_returns/models/return_closing.py:0
+msgid "New credit (IR-17 %s)"
+msgstr "Nuevo saldo a favor (IR-17 %s)"
+
+#. module: l10n_do_dgii_returns
+#. odoo-python
+#: code:addons/l10n_do_dgii_returns/models/return_closing.py:0
+msgid "New credit (IT-1 34)"
+msgstr "Nuevo saldo a favor (IT-1 34)"
+
+#. module: l10n_do_dgii_returns
+#. odoo-python
+#: code:addons/l10n_do_dgii_returns/const.py:0
+msgid "New credit balance"
+msgstr "Nuevo saldo a favor"
+
+#. module: l10n_do_dgii_returns
+#: model_terms:ir.ui.view,arch_db:l10n_do_dgii_returns.return_form
+msgid "New version"
+msgstr "Nueva versión"
+
+#. module: l10n_do_dgii_returns
+#. odoo-python
+#: code:addons/l10n_do_dgii_returns/models/return_compute.py:0
+msgid ""
+"No filed IT-1 for the previous period %s: enter the previous credit if any."
+msgstr ""
+"No hay IT-1 presentado para el período anterior %s: indique el saldo a favor"
+" anterior si lo hay."
+
+#. module: l10n_do_dgii_returns
+#. odoo-python
+#: code:addons/l10n_do_dgii_returns/models/return_closing.py:0
+msgid "Non-admitted proportional ITBIS (Anexo A 53 - 55)"
+msgstr "ITBIS proporcional no admitido (Anexo A 53 - 55)"
+
+#. module: l10n_do_dgii_returns
+#. odoo-python
+#: code:addons/l10n_do_dgii_returns/models/return_closing.py:0
+msgid "Non-admitted proportional ITBIS account"
+msgstr "Cuenta de ITBIS proporcional no admitido"
+
+#. module: l10n_do_dgii_returns
+#: model:ir.model.fields,field_description:l10n_do_dgii_returns.field_res_company__l10n_do_dgii_returns_non_admitted_account_id
+#: model:ir.model.fields,field_description:l10n_do_dgii_returns.field_res_config_settings__l10n_do_dgii_returns_non_admitted_account_id
+msgid "Non-admitted proportional ITBIS account (Anexo 53 - 55)"
+msgstr "Cuenta de ITBIS proporcional no admitido (Anexo 53 - 55)"
+
+#. module: l10n_do_dgii_returns
+#: model:ir.model.fields.selection,name:l10n_do_dgii_returns.selection__l10n_do_dgii_return__declaration_type__normal
+msgid "Normal"
+msgstr "Normal"
+
+#. module: l10n_do_dgii_returns
+#. odoo-python
+#: code:addons/l10n_do_dgii_returns/const.py:0
+msgid "Not deductible: exempt production"
+msgstr "No deducible: producción exenta"
+
+#. module: l10n_do_dgii_returns
+#. odoo-python
+#: code:addons/l10n_do_dgii_returns/const.py:0
+msgid "Not deductible: fixed assets"
+msgstr "No deducible: activos fijos"
+
+#. module: l10n_do_dgii_returns
+#: model:ir.model.fields.selection,name:l10n_do_dgii_returns.selection__account_tax__l10n_do_dgii_it1_purchase_row__fixed_assets
+msgid "Not deductible: fixed assets (46)"
+msgstr "No deducible: activos fijos (46)"
+
+#. module: l10n_do_dgii_returns
+#. odoo-python
+#: code:addons/l10n_do_dgii_returns/const.py:0
+msgid "Not deductible: other"
+msgstr "No deducible: otros"
+
+#. module: l10n_do_dgii_returns
+#: model:ir.model.fields.selection,name:l10n_do_dgii_returns.selection__account_tax__l10n_do_dgii_it1_purchase_row__other
+msgid "Not deductible: other (47)"
+msgstr "No deducible: otros (47)"
+
+#. module: l10n_do_dgii_returns
+#: model:ir.model.fields.selection,name:l10n_do_dgii_returns.selection__account_tax__l10n_do_dgii_it1_purchase_row__exempt_production
+msgid "Not deductible: producing exempt goods or services (45)"
+msgstr "No deducible: producción de bienes o servicios exentos (45)"
+
+#. module: l10n_do_dgii_returns
+#: model_terms:ir.ui.view,arch_db:l10n_do_dgii_returns.return_search
+msgid "Not filed"
+msgstr "No presentadas"
+
+#. module: l10n_do_dgii_returns
+#. odoo-python
+#: code:addons/l10n_do_dgii_returns/const.py:0
+msgid "Not subject: commissions"
+msgstr "No sujetas: comisiones"
+
+#. module: l10n_do_dgii_returns
+#. odoo-python
+#: code:addons/l10n_do_dgii_returns/const.py:0
+msgid "Not subject: construction"
+msgstr "No sujetas: construcción"
+
+#. module: l10n_do_dgii_returns
+#. odoo-python
+#: code:addons/l10n_do_dgii_returns/const.py:0
+msgid "Not subject: construction services"
+msgstr "No sujetas: servicios de construcción"
+
+#. module: l10n_do_dgii_returns
+#: model:ir.model.fields,field_description:l10n_do_dgii_returns.field_l10n_do_dgii_return__message_needaction_counter
+msgid "Number of Actions"
+msgstr ""
+
+#. module: l10n_do_dgii_returns
+#: model:ir.model.fields,field_description:l10n_do_dgii_returns.field_l10n_do_dgii_return__message_has_error_counter
+msgid "Number of errors"
+msgstr ""
+
+#. module: l10n_do_dgii_returns
+#: model:ir.model.fields,help:l10n_do_dgii_returns.field_l10n_do_dgii_return__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr ""
+
+#. module: l10n_do_dgii_returns
+#: model:ir.model.fields,help:l10n_do_dgii_returns.field_l10n_do_dgii_return__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr ""
+
+#. module: l10n_do_dgii_returns
+#: model:ir.model.fields,help:l10n_do_dgii_returns.field_l10n_do_dgii_return__ofv_receipt_number
+msgid "Number of the receipt DGII's Oficina Virtual gives for the filing."
+msgstr ""
+"Número del acuse que da la Oficina Virtual de la DGII por la presentación."
+
+#. module: l10n_do_dgii_returns
+#: model:ir.model.fields,field_description:l10n_do_dgii_returns.field_l10n_do_dgii_return__ofv_receipt_number
+msgid "OFV receipt number"
+msgstr "Número de acuse de la OFV"
+
+#. module: l10n_do_dgii_returns
+#. odoo-python
+#: code:addons/l10n_do_dgii_returns/models/l10n_do_dgii_return.py:0
+msgid "Only a filed return can get a new version."
+msgstr "Solo una declaración presentada puede tener una nueva versión."
+
+#. module: l10n_do_dgii_returns
+#. odoo-python
+#: code:addons/l10n_do_dgii_returns/models/l10n_do_dgii_return.py:0
+msgid "Only a filed return gets a closing entry."
+msgstr "Solo una declaración presentada recibe un asiento de cierre."
+
+#. module: l10n_do_dgii_returns
+#. odoo-python
+#: code:addons/l10n_do_dgii_returns/models/l10n_do_dgii_return.py:0
+msgid "Only accounting managers may do this with DGII returns."
+msgstr ""
+"Solo los responsables de contabilidad pueden hacer esto con las "
+"declaraciones DGII."
+
+#. module: l10n_do_dgii_returns
+#: model_terms:ir.ui.view,arch_db:l10n_do_dgii_returns.return_finding_list
+#: model_terms:ir.ui.view,arch_db:l10n_do_dgii_returns.return_form
+#: model_terms:ir.ui.view,arch_db:l10n_do_dgii_returns.return_source_list
+msgid "Open"
+msgstr "Abrir"
+
+#. module: l10n_do_dgii_returns
+#. odoo-python
+#: code:addons/l10n_do_dgii_returns/const.py:0
+msgid "Operating income"
+msgstr "Ingresos por operaciones"
+
+#. module: l10n_do_dgii_returns
+#. odoo-python
+#: code:addons/l10n_do_dgii_returns/const.py:0
+msgid "Other forms of sale"
+msgstr "Otras formas de venta"
+
+#. module: l10n_do_dgii_returns
+#. odoo-python
+#: code:addons/l10n_do_dgii_returns/const.py:0
+msgid "Other income"
+msgstr "Otros ingresos"
+
+#. module: l10n_do_dgii_returns
+#. odoo-python
+#: code:addons/l10n_do_dgii_returns/const.py:0
+msgid "Other income (Art. 309 f)"
+msgstr "Otras rentas (Art. 309 f)"
+
+#. module: l10n_do_dgii_returns
+#. odoo-python
+#: code:addons/l10n_do_dgii_returns/const.py:0
+msgid "Other income (Decreto 139-98 Art. 70)"
+msgstr "Otras rentas (Decreto 139-98 Art. 70)"
+
+#. module: l10n_do_dgii_returns
+#. odoo-python
+#: code:addons/l10n_do_dgii_returns/const.py:0
+msgid "Other operations, negative"
+msgstr "Otras operaciones, negativas"
+
+#. module: l10n_do_dgii_returns
+#. odoo-python
+#: code:addons/l10n_do_dgii_returns/const.py:0
+msgid "Other operations, positive"
+msgstr "Otras operaciones, positivas"
+
+#. module: l10n_do_dgii_returns
+#. odoo-python
+#: code:addons/l10n_do_dgii_returns/const.py:0
+msgid "Other payments on account"
+msgstr "Otros pagos a cuenta"
+
+#. module: l10n_do_dgii_returns
+#. odoo-python
+#: code:addons/l10n_do_dgii_returns/const.py:0
+msgid "Other withholdings (Norma 07-2007)"
+msgstr "Otras retenciones (Norma 07-2007)"
+
+#. module: l10n_do_dgii_returns
+#. odoo-python
+#: code:addons/l10n_do_dgii_returns/const.py:0
+msgid "Other withholdings suffered (Norma 02-05)"
+msgstr "Otras retenciones sufridas (Norma 02-05)"
+
+#. module: l10n_do_dgii_returns
+#: model:ir.model.fields,field_description:l10n_do_dgii_returns.field_l10n_do_dgii_return_box__overridable
+msgid "Overridable"
+msgstr "Reemplazable"
+
+#. module: l10n_do_dgii_returns
+#: model:ir.model.fields,field_description:l10n_do_dgii_returns.field_l10n_do_dgii_return_box__overridden
+msgid "Overridden"
+msgstr "Reemplazado"
+
+#. module: l10n_do_dgii_returns
+#: model:ir.model.fields,field_description:l10n_do_dgii_returns.field_l10n_do_dgii_return_source__partner_id
+#: model:ir.model.fields.selection,name:l10n_do_dgii_returns.selection__l10n_do_dgii_return_finding__record_ref__res_partner
+msgid "Partner"
+msgstr "Contacto"
+
+#. module: l10n_do_dgii_returns
+#. odoo-python
+#: code:addons/l10n_do_dgii_returns/const.py:0
+msgid "Payments on account"
+msgstr "Pagos a cuenta"
+
+#. module: l10n_do_dgii_returns
+#. odoo-python
+#: code:addons/l10n_do_dgii_returns/const.py:0
+msgid "Payments to suppliers of the State"
+msgstr "Pagos a proveedores del Estado"
+
+#. module: l10n_do_dgii_returns
+#. odoo-python
+#: code:addons/l10n_do_dgii_returns/const.py:0
+msgid "Pensions and annuities"
+msgstr "Pensiones y anualidades"
+
+#. module: l10n_do_dgii_returns
+#: model:ir.model.fields,field_description:l10n_do_dgii_returns.field_l10n_do_dgii_return__period
+#: model_terms:ir.ui.view,arch_db:l10n_do_dgii_returns.return_search
+msgid "Period"
+msgstr "Período"
+
+#. module: l10n_do_dgii_returns
+#: model:ir.model.fields.selection,name:l10n_do_dgii_returns.selection__l10n_do_dgii_return_entry__sign__positive
+msgid "Positive (Anexo 9)"
+msgstr "Positiva (Anexo 9)"
+
+#. module: l10n_do_dgii_returns
+#: model_terms:ir.ui.view,arch_db:l10n_do_dgii_returns.return_form
+msgid "Post closing entry"
+msgstr "Asentar el cierre"
+
+#. module: l10n_do_dgii_returns
+#: model_terms:ir.ui.view,arch_db:l10n_do_dgii_returns.return_form
+msgid "Post the closing entry of this return?"
+msgstr "¿Asentar el asiento de cierre de esta declaración?"
+
+#. module: l10n_do_dgii_returns
+#: model:ir.model.fields,field_description:l10n_do_dgii_returns.field_l10n_do_dgii_return_box__previous_amount
+msgid "Previous Amount"
+msgstr "Monto anterior"
+
+#. module: l10n_do_dgii_returns
+#: model:ir.model.fields,field_description:l10n_do_dgii_returns.field_l10n_do_dgii_return_box__previous_quantity
+msgid "Previous Quantity"
+msgstr "Cantidad anterior"
+
+#. module: l10n_do_dgii_returns
+#. odoo-python
+#: code:addons/l10n_do_dgii_returns/const.py:0
+msgid "Previous credit"
+msgstr "Saldo a favor anterior"
+
+#. module: l10n_do_dgii_returns
+#. odoo-python
+#: code:addons/l10n_do_dgii_returns/models/return_closing.py:0
+msgid "Previous credit (IR-17 %s)"
+msgstr "Saldo a favor anterior (IR-17 %s)"
+
+#. module: l10n_do_dgii_returns
+#. odoo-python
+#: code:addons/l10n_do_dgii_returns/models/return_closing.py:0
+msgid "Previous credit (IT-1 29)"
+msgstr "Saldo a favor anterior (IT-1 29)"
+
+#. module: l10n_do_dgii_returns
+#: model:ir.model.fields,field_description:l10n_do_dgii_returns.field_l10n_do_dgii_return__previous_version_id
+msgid "Previous version"
+msgstr "Versión anterior"
+
+#. module: l10n_do_dgii_returns
+#: model_terms:ir.ui.view,arch_db:l10n_do_dgii_returns.return_form
+msgid "Print"
+msgstr "Imprimir"
+
+#. module: l10n_do_dgii_returns
+#. odoo-python
+#: code:addons/l10n_do_dgii_returns/const.py:0
+msgid "Prizes"
+msgstr "Premios"
+
+#. module: l10n_do_dgii_returns
+#. odoo-python
+#: code:addons/l10n_do_dgii_returns/const.py:0
+msgid "Proportionality coefficient (%)"
+msgstr "Coeficiente de proporcionalidad (%)"
+
+#. module: l10n_do_dgii_returns
+#. odoo-python
+#: code:addons/l10n_do_dgii_returns/const.py:0
+msgid "Purchases on special-regime documents (606)"
+msgstr "Compras con comprobantes de regímenes especiales (606)"
+
+#. module: l10n_do_dgii_returns
+#: model:ir.model.fields,field_description:l10n_do_dgii_returns.field_l10n_do_dgii_return_box__quantity
+#: model:ir.model.fields,field_description:l10n_do_dgii_returns.field_l10n_do_dgii_return_entry__quantity
+#: model_terms:ir.ui.view,arch_db:l10n_do_dgii_returns.report_return
+msgid "Quantity"
+msgstr "Cantidad"
+
+#. module: l10n_do_dgii_returns
+#: model:ir.model.fields.selection,name:l10n_do_dgii_returns.selection__l10n_do_dgii_return_box__form__r9c
+#: model_terms:ir.ui.view,arch_db:l10n_do_dgii_returns.return_form
+msgid "R9C"
+msgstr ""
+
+#. module: l10n_do_dgii_returns
+#: model:ir.model.fields,field_description:l10n_do_dgii_returns.field_l10n_do_dgii_return__r9c_box_ids
+msgid "R9C boxes"
+msgstr "Casillas del R9C"
+
+#. module: l10n_do_dgii_returns
+#: model:ir.model.fields,field_description:l10n_do_dgii_returns.field_l10n_do_dgii_return_box__rate
+#: model_terms:ir.ui.view,arch_db:l10n_do_dgii_returns.report_return
+msgid "Rate"
+msgstr "Tasa"
+
+#. module: l10n_do_dgii_returns
+#. odoo-python
+#: code:addons/l10n_do_dgii_returns/const.py:0
+msgid "Real-estate income"
+msgstr "Rentas inmobiliarias"
+
+#. module: l10n_do_dgii_returns
+#: model:ir.model.fields,field_description:l10n_do_dgii_returns.field_l10n_do_dgii_return_finding__record_ref
+msgid "Record to fix"
+msgstr "Registro a corregir"
+
+#. module: l10n_do_dgii_returns
+#: model:ir.model.fields.selection,name:l10n_do_dgii_returns.selection__l10n_do_dgii_return__declaration_type__rectification
+msgid "Rectificativa"
+msgstr "Rectificativa"
+
+#. module: l10n_do_dgii_returns
+#. odoo-python
+#: code:addons/l10n_do_dgii_returns/const.py:0
+msgid "Remittances abroad"
+msgstr "Remesas al exterior"
+
+#. module: l10n_do_dgii_returns
+#. odoo-python
+#: code:addons/l10n_do_dgii_returns/const.py:0
+msgid "Remittances abroad above 1,000 million"
+msgstr "Remesas al exterior mayores a 1,000 millones"
+
+#. module: l10n_do_dgii_returns
+#. odoo-python
+#: code:addons/l10n_do_dgii_returns/const.py:0
+msgid "Rent"
+msgstr "Alquileres"
+
+#. module: l10n_do_dgii_returns
+#: model:ir.model.fields,field_description:l10n_do_dgii_returns.field_l10n_do_dgii_return_box__return_id
+#: model:ir.model.fields,field_description:l10n_do_dgii_returns.field_l10n_do_dgii_return_entry__return_id
+#: model:ir.model.fields,field_description:l10n_do_dgii_returns.field_l10n_do_dgii_return_finding__return_id
+#: model:ir.model.fields,field_description:l10n_do_dgii_returns.field_l10n_do_dgii_return_source__return_id
+msgid "Return"
+msgstr "Declaración"
+
+#. module: l10n_do_dgii_returns
+#. odoo-python
+#: code:addons/l10n_do_dgii_returns/models/return_closing.py:0
+msgid "Return differences"
+msgstr "Diferencias de declaración"
+
+#. module: l10n_do_dgii_returns
+#. odoo-python
+#: code:addons/l10n_do_dgii_returns/models/return_closing.py:0
+msgid "Return differences account"
+msgstr "Cuenta de diferencias de declaración"
+
+#. module: l10n_do_dgii_returns
+#: model:ir.model.fields,field_description:l10n_do_dgii_returns.field_res_company__l10n_do_dgii_returns_difference_account_id
+#: model:ir.model.fields,field_description:l10n_do_dgii_returns.field_res_config_settings__l10n_do_dgii_returns_difference_account_id
+msgid "Return differences account (ITBIS and ISR)"
+msgstr "Cuenta de diferencias de declaración (ITBIS e ISR)"
+
+#. module: l10n_do_dgii_returns
+#. odoo-python
+#: code:addons/l10n_do_dgii_returns/models/return_closing.py:0
+msgid "Return differences: %s"
+msgstr "Diferencias de declaración: %s"
+
+#. module: l10n_do_dgii_returns
+#: model:ir.model.fields,field_description:l10n_do_dgii_returns.field_l10n_do_dgii_return_box__return_state
+msgid "Return state"
+msgstr "Estado de la declaración"
+
+#. module: l10n_do_dgii_returns
+#. odoo-python
+#: code:addons/l10n_do_dgii_returns/models/return_closing.py:0
+msgid "Reversal of %s"
+msgstr "Reversión de %s"
+
+#. module: l10n_do_dgii_returns
+#: model:ir.model.fields,field_description:l10n_do_dgii_returns.field_l10n_do_dgii_return__reversed_closing_move_id
+msgid "Reversal of the previous closing entry"
+msgstr "Reversión del asiento de cierre anterior"
+
+#. module: l10n_do_dgii_returns
+#: model:ir.model.fields,help:l10n_do_dgii_returns.field_res_company__l10n_do_dgii_returns_destination
+#: model:ir.model.fields,help:l10n_do_dgii_returns.field_res_config_settings__l10n_do_dgii_returns_destination
+msgid ""
+"Row of Anexo A section IX of deductible ITBIS whose tax names no "
+"destination."
+msgstr ""
+"Fila de la sección IX del Anexo A para el ITBIS deducible cuyo impuesto no "
+"indica destino."
+
+#. module: l10n_do_dgii_returns
+#: model:ir.model.fields,help:l10n_do_dgii_returns.field_account_tax__l10n_do_dgii_it1_purchase_row
+msgid ""
+"Row of Anexo A section IX: the reason why ITBIS carried to cost is not "
+"deductible, or the destination of deductible ITBIS. Empty: 'other' for ITBIS"
+" carried to cost, the company's default destination for deductible ITBIS."
+msgstr ""
+"Fila de la sección IX del Anexo A: el motivo por el que el ITBIS llevado al "
+"costo no es deducible, o el destino del ITBIS deducible. Vacío: 'otros' para"
+" el ITBIS llevado al costo y el destino por defecto de la empresa para el "
+"ITBIS deducible."
+
+#. module: l10n_do_dgii_returns
+#. odoo-python
+#: code:addons/l10n_do_dgii_returns/const.py:0
+msgid "Royalties"
+msgstr "Regalías"
+
+#. module: l10n_do_dgii_returns
+#. odoo-python
+#: code:addons/l10n_do_dgii_returns/const.py:0
+msgid "Royalties to non-residents"
+msgstr "Regalías a no residentes"
+
+#. module: l10n_do_dgii_returns
+#: model:ir.model.fields,field_description:l10n_do_dgii_returns.field_l10n_do_dgii_return__message_has_sms_error
+msgid "SMS Delivery error"
+msgstr ""
+
+#. module: l10n_do_dgii_returns
+#. odoo-python
+#: code:addons/l10n_do_dgii_returns/const.py:0
+msgid "Sale of depreciable assets"
+msgstr "Venta de activos depreciables"
+
+#. module: l10n_do_dgii_returns
+#. odoo-python
+#: code:addons/l10n_do_dgii_returns/const.py:0
+msgid "Sales on credit"
+msgstr "Ventas a crédito"
+
+#. module: l10n_do_dgii_returns
+#. odoo-python
+#: code:addons/l10n_do_dgii_returns/const.py:0
+msgid "Sanctions"
+msgstr "Sanciones"
+
+#. module: l10n_do_dgii_returns
+#. odoo-python
+#: code:addons/l10n_do_dgii_returns/const.py:0
+msgid "Sea and air transport"
+msgstr "Transporte marítimo y aéreo"
+
+#. module: l10n_do_dgii_returns
+#: model:ir.model.fields,field_description:l10n_do_dgii_returns.field_l10n_do_dgii_return_box__second_amount
+msgid "Second Amount"
+msgstr "Segundo monto"
+
+#. module: l10n_do_dgii_returns
+#: model_terms:ir.ui.view,arch_db:l10n_do_dgii_returns.report_return
+msgid "Second amount"
+msgstr "Segundo monto"
+
+#. module: l10n_do_dgii_returns
+#: model:ir.model.fields,field_description:l10n_do_dgii_returns.field_l10n_do_dgii_return_box__section
+msgid "Section"
+msgstr "Sección"
+
+#. module: l10n_do_dgii_returns
+#: model:ir.model.fields,field_description:l10n_do_dgii_returns.field_l10n_do_dgii_return_box__sequence
+msgid "Sequence"
+msgstr "Secuencia"
+
+#. module: l10n_do_dgii_returns
+#. odoo-python
+#: code:addons/l10n_do_dgii_returns/const.py:0
+#: model:ir.model.fields.selection,name:l10n_do_dgii_returns.selection__account_tax__l10n_do_dgii_it1_purchase_column__services
+#: model:ir.model.fields.selection,name:l10n_do_dgii_returns.selection__l10n_do_dgii_return_box__column__services
+msgid "Services"
+msgstr "Servicios"
+
+#. module: l10n_do_dgii_returns
+#. odoo-python
+#: code:addons/l10n_do_dgii_returns/const.py:0
+msgid "Services of companies (02-05, 07-07)"
+msgstr "Servicios de sociedades (02-05, 07-07)"
+
+#. module: l10n_do_dgii_returns
+#. odoo-python
+#: code:addons/l10n_do_dgii_returns/const.py:0
+msgid "Services of companies (07-09)"
+msgstr "Servicios de sociedades (07-09)"
+
+#. module: l10n_do_dgii_returns
+#. odoo-python
+#: code:addons/l10n_do_dgii_returns/const.py:0
+msgid "Services of individuals"
+msgstr "Servicios de personas físicas"
+
+#. module: l10n_do_dgii_returns
+#. odoo-python
+#: code:addons/l10n_do_dgii_returns/const.py:0
+msgid "Services of non-profit entities"
+msgstr "Servicios de entidades sin fines de lucro"
+
+#. module: l10n_do_dgii_returns
+#. odoo-python
+#: code:addons/l10n_do_dgii_returns/const.py:0
+msgid "Services sold on behalf of others"
+msgstr "Servicios vendidos en nombre de terceros"
+
+#. module: l10n_do_dgii_returns
+#: model:ir.model.fields,field_description:l10n_do_dgii_returns.field_l10n_do_dgii_return_finding__severity
+msgid "Severity"
+msgstr "Gravedad"
+
+#. module: l10n_do_dgii_returns
+#: model:ir.model.fields,field_description:l10n_do_dgii_returns.field_l10n_do_dgii_return_entry__sign
+msgid "Sign"
+msgstr "Signo"
+
+#. module: l10n_do_dgii_returns
+#. odoo-python
+#: code:addons/l10n_do_dgii_returns/const.py:0
+msgid "Simplified regime RST (16 %)"
+msgstr "Régimen simplificado RST (16 %)"
+
+#. module: l10n_do_dgii_returns
+#. odoo-python
+#: code:addons/l10n_do_dgii_returns/const.py:0
+msgid "Simplified regime RST (18 %)"
+msgstr "Régimen simplificado RST (18 %)"
+
+#. module: l10n_do_dgii_returns
+#. odoo-python
+#: code:addons/l10n_do_dgii_returns/const.py:0
+msgid "Single-income records (12)"
+msgstr "Registro único de ingresos (12)"
+
+#. module: l10n_do_dgii_returns
+#. odoo-python
+#: code:addons/l10n_do_dgii_returns/const.py:0
+msgid "Software licences, online advertising and data, to non-residents"
+msgstr "Licencias de software, publicidad en línea y datos, a no residentes"
+
+#. module: l10n_do_dgii_returns
+#: model:ir.model.fields,field_description:l10n_do_dgii_returns.field_l10n_do_dgii_return_box__source_count
+msgid "Source Count"
+msgstr "Número de orígenes"
+
+#. module: l10n_do_dgii_returns
+#: model:ir.model.fields,field_description:l10n_do_dgii_returns.field_l10n_do_dgii_return_box__source_ids
+#: model_terms:ir.ui.view,arch_db:l10n_do_dgii_returns.return_form
+msgid "Sources"
+msgstr "Orígenes"
+
+#. module: l10n_do_dgii_returns
+#. odoo-python
+#: code:addons/l10n_do_dgii_returns/models/l10n_do_dgii_return_box.py:0
+msgid "Sources of box %(number)s (%(label)s)"
+msgstr "Orígenes de la casilla %(number)s (%(label)s)"
+
+#. module: l10n_do_dgii_returns
+#: model:ir.model.fields.selection,name:l10n_do_dgii_returns.selection__account_tax__l10n_do_dgii_treaty_country__es
+msgid "Spain"
+msgstr "España"
+
+#. module: l10n_do_dgii_returns
+#. odoo-python
+#: code:addons/l10n_do_dgii_returns/const.py:0
+msgid "Special tax regimes (14, 44)"
+msgstr "Regímenes especiales (14, 44)"
+
+#. module: l10n_do_dgii_returns
+#: model:ir.model.fields,field_description:l10n_do_dgii_returns.field_l10n_do_dgii_return__state
+msgid "State"
+msgstr "Estado"
+
+#. module: l10n_do_dgii_returns
+#. odoo-python
+#: code:addons/l10n_do_dgii_returns/const.py:0
+msgid "Students"
+msgstr "Estudiantes"
+
+#. module: l10n_do_dgii_returns
+#. odoo-python
+#: code:addons/l10n_do_dgii_returns/const.py:0
+msgid "Subject to proportionality"
+msgstr "Sujeto a proporcionalidad"
+
+#. module: l10n_do_dgii_returns
+#. odoo-python
+#: code:addons/l10n_do_dgii_returns/const.py:0
+msgid "Surcharges"
+msgstr "Recargos"
+
+#. module: l10n_do_dgii_returns
+#: model:ir.model,name:l10n_do_dgii_returns.model_account_tax
+#: model:ir.model.fields.selection,name:l10n_do_dgii_returns.selection__l10n_do_dgii_return_finding__record_ref__account_tax
+msgid "Tax"
+msgstr "Impuesto"
+
+#. module: l10n_do_dgii_returns
+#. odoo-python
+#: code:addons/l10n_do_dgii_returns/models/return_compute.py:0
+msgid "Tax %s has no IT-1 sales class: set it on the tax."
+msgstr ""
+"El impuesto %s no tiene clase de ventas del IT-1: indíquela en el impuesto."
+
+#. module: l10n_do_dgii_returns
+#: model:ir.model.fields,field_description:l10n_do_dgii_returns.field_l10n_do_dgii_return_source__tax_amount
+msgid "Tax or withheld amount"
+msgstr "Impuesto o monto retenido"
+
+#. module: l10n_do_dgii_returns
+#. odoo-python
+#: code:addons/l10n_do_dgii_returns/const.py:0
+msgid "Tax to pay"
+msgstr "Impuesto a pagar"
+
+#. module: l10n_do_dgii_returns
+#. odoo-python
+#: code:addons/l10n_do_dgii_returns/const.py:0
+msgid "Tax-credit invoices (01, 31)"
+msgstr "Facturas de crédito fiscal (01, 31)"
+
+#. module: l10n_do_dgii_returns
+#. odoo-python
+#: code:addons/l10n_do_dgii_returns/const.py:0
+#: model:ir.model.fields.selection,name:l10n_do_dgii_returns.selection__account_tax__l10n_do_dgii_it1_sales_class__16
+msgid "Taxed at 16 %"
+msgstr "Gravadas al 16 %"
+
+#. module: l10n_do_dgii_returns
+#. odoo-python
+#: code:addons/l10n_do_dgii_returns/const.py:0
+#: model:ir.model.fields.selection,name:l10n_do_dgii_returns.selection__account_tax__l10n_do_dgii_it1_sales_class__18
+msgid "Taxed at 18 %"
+msgstr "Gravadas al 18 %"
+
+#. module: l10n_do_dgii_returns
+#. odoo-python
+#: code:addons/l10n_do_dgii_returns/const.py:0
+#: model:ir.model.fields.selection,name:l10n_do_dgii_returns.selection__account_tax__l10n_do_dgii_it1_sales_class__8
+msgid "Taxed at 8 %"
+msgstr "Gravadas al 8 %"
+
+#. module: l10n_do_dgii_returns
+#. odoo-python
+#: code:addons/l10n_do_dgii_returns/const.py:0
+#: model:ir.model.fields.selection,name:l10n_do_dgii_returns.selection__account_tax__l10n_do_dgii_it1_sales_class__9
+msgid "Taxed at 9 %"
+msgstr "Gravadas al 9 %"
+
+#. module: l10n_do_dgii_returns
+#. odoo-python
+#: code:addons/l10n_do_dgii_returns/const.py:0
+msgid "Taxed sales of depreciable assets"
+msgstr "Ventas gravadas de activos depreciables"
+
+#. module: l10n_do_dgii_returns
+#. odoo-python
+#: code:addons/l10n_do_dgii_returns/const.py:0
+msgid "Technical direction (Norma 07-07)"
+msgstr "Dirección técnica (Norma 07-07)"
+
+#. module: l10n_do_dgii_returns
+#. odoo-python
+#: code:addons/l10n_do_dgii_returns/const.py:0
+msgid "Telephone games"
+msgstr "Juegos telefónicos"
+
+#. module: l10n_do_dgii_returns
+#. odoo-python
+#: code:addons/l10n_do_dgii_returns/models/return_compute.py:0
+msgid ""
+"The IR-17 of %s is not filed: DGII expects the ITBIS withholdings of section"
+" A to be declared in the IR-17 first."
+msgstr ""
+"El IR-17 de %s no está presentado: la DGII espera que las retenciones de "
+"ITBIS de la sección A se declaren primero en el IR-17."
+
+#. module: l10n_do_dgii_returns
+#: model:ir.model.fields,help:l10n_do_dgii_returns.field_l10n_do_dgii_return_source__tax_amount
+msgid "The amount withheld (or ITBIS) of a withholding counted by its base."
+msgstr "El monto retenido (o el ITBIS) de una retención contada por su base."
+
+#. module: l10n_do_dgii_returns
+#. odoo-python
+#: code:addons/l10n_do_dgii_returns/models/return_closing.py:0
+msgid ""
+"The closing entry needs the setting '%s'; set it in the accounting settings "
+"(DGII returns)."
+msgstr ""
+"El asiento de cierre necesita el ajuste '%s'; indíquelo en los ajustes de "
+"contabilidad (declaraciones DGII)."
+
+#. module: l10n_do_dgii_returns
+#. odoo-python
+#: code:addons/l10n_do_dgii_returns/models/return_compute.py:0
+msgid ""
+"The closing entry will not clear these ITBIS lines, whose tax distribution "
+"is not used in tax closing: %s."
+msgstr ""
+"El asiento de cierre no saldará estas líneas de ITBIS, cuya distribución del"
+" impuesto no se usa en el cierre de impuestos: %s."
+
+#. module: l10n_do_dgii_returns
+#. odoo-python
+#: code:addons/l10n_do_dgii_returns/models/return_closing.py:0
+msgid ""
+"The closing entry would be dated %(date)s, on or before the company's lock "
+"date %(lock)s."
+msgstr ""
+"El asiento de cierre tendría fecha %(date)s, igual o anterior a la fecha de "
+"bloqueo de la empresa %(lock)s."
+
+#. module: l10n_do_dgii_returns
+#. odoo-python
+#: code:addons/l10n_do_dgii_returns/models/return_closing.py:0
+msgid "The closing entry would have no lines."
+msgstr "El asiento de cierre no tendría líneas."
+
+#. module: l10n_do_dgii_returns
+#: model:ir.model.fields,help:l10n_do_dgii_returns.field_l10n_do_dgii_return_box__value_hidden
+msgid "The form leaves this box empty (Anexo 54, R38)."
+msgstr "El formulario deja esta casilla vacía (Anexo 54, R38)."
+
+#. module: l10n_do_dgii_returns
+#. odoo-python
+#: code:addons/l10n_do_dgii_returns/models/return_compute.py:0
+msgid "The period %s has not ended yet."
+msgstr "El período %s aún no ha terminado."
+
+#. module: l10n_do_dgii_returns
+#. odoo-python
+#: code:addons/l10n_do_dgii_returns/models/l10n_do_dgii_return.py:0
+msgid ""
+"The period must be written AAAAMM (year and month), for example 202608."
+msgstr "El período se escribe AAAAMM (año y mes), por ejemplo 202608."
+
+#. module: l10n_do_dgii_returns
+#. odoo-python
+#: code:addons/l10n_do_dgii_returns/models/return_compute.py:0
+msgid ""
+"The previous credit is typed as %(typed)s; the previous period's return "
+"gives %(default)s."
+msgstr ""
+"El saldo a favor anterior se indicó como %(typed)s; la declaración del "
+"período anterior da %(default)s."
+
+#. module: l10n_do_dgii_returns
+#. odoo-python
+#: code:addons/l10n_do_dgii_returns/models/return_compute.py:0
+msgid ""
+"The proportionality coefficient cannot be computed: IT-1 1 is zero, so no "
+"ITBIS subject to proportionality is admitted."
+msgstr ""
+"No se puede calcular el coeficiente de proporcionalidad: la casilla 1 del "
+"IT-1 es cero, así que no se admite ITBIS sujeto a proporcionalidad."
+
+#. module: l10n_do_dgii_returns
+#: model:ir.model.fields,help:l10n_do_dgii_returns.field_l10n_do_dgii_return_box__overridden
+msgid ""
+"The typed amount replaces the default taken from the previous period's "
+"return."
+msgstr ""
+"El monto indicado reemplaza el valor tomado de la declaración del período "
+"anterior."
+
+#. module: l10n_do_dgii_returns
+#: model:ir.model.constraint,message:l10n_do_dgii_returns.constraint_l10n_do_dgii_return_unique_version
+msgid "This company already has this version of the return for this period."
+msgstr ""
+"Esta empresa ya tiene esta versión de la declaración para este período."
+
+#. module: l10n_do_dgii_returns
+#. odoo-python
+#: code:addons/l10n_do_dgii_returns/models/l10n_do_dgii_return.py:0
+msgid "This module supports %(kind)s returns from period %(first)s."
+msgstr "Este módulo admite declaraciones %(kind)s desde el período %(first)s."
+
+#. module: l10n_do_dgii_returns
+#. odoo-python
+#: code:addons/l10n_do_dgii_returns/models/l10n_do_dgii_return.py:0
+msgid "This return already has a closing entry."
+msgstr "Esta declaración ya tiene un asiento de cierre."
+
+#. module: l10n_do_dgii_returns
+#: model:ir.model.fields.selection,name:l10n_do_dgii_returns.selection__l10n_do_dgii_return_box__column__total
+#: model_terms:ir.ui.view,arch_db:l10n_do_dgii_returns.return_source_list
+msgid "Total"
+msgstr "Total"
+
+#. module: l10n_do_dgii_returns
+#. odoo-python
+#: code:addons/l10n_do_dgii_returns/const.py:0
+msgid "Total ITBIS charged"
+msgstr "Total ITBIS cobrado"
+
+#. module: l10n_do_dgii_returns
+#. odoo-python
+#: code:addons/l10n_do_dgii_returns/const.py:0
+msgid "Total ITBIS: RST"
+msgstr "Total ITBIS: RST"
+
+#. module: l10n_do_dgii_returns
+#. odoo-python
+#: code:addons/l10n_do_dgii_returns/const.py:0
+msgid "Total ITBIS: purchase receipts"
+msgstr "Total ITBIS: comprobantes de compras"
+
+#. module: l10n_do_dgii_returns
+#. odoo-python
+#: code:addons/l10n_do_dgii_returns/const.py:0
+msgid "Total by income type"
+msgstr "Total por tipo de ingreso"
+
+#. module: l10n_do_dgii_returns
+#. odoo-python
+#: code:addons/l10n_do_dgii_returns/const.py:0
+msgid "Total by payment type"
+msgstr "Total por tipo de venta"
+
+#. module: l10n_do_dgii_returns
+#. odoo-python
+#: code:addons/l10n_do_dgii_returns/const.py:0
+msgid "Total commission operations"
+msgstr "Total operaciones por comisión"
+
+#. module: l10n_do_dgii_returns
+#. odoo-python
+#: code:addons/l10n_do_dgii_returns/const.py:0
+msgid "Total computable payments"
+msgstr "Total pagos computables"
+
+#. module: l10n_do_dgii_returns
+#. odoo-python
+#: code:addons/l10n_do_dgii_returns/const.py:0
+msgid "Total construction operations"
+msgstr "Total operaciones de construcción"
+
+#. module: l10n_do_dgii_returns
+#. odoo-python
+#: code:addons/l10n_do_dgii_returns/const.py:0
+msgid "Total deductible ITBIS"
+msgstr "Total ITBIS deducible"
+
+#. module: l10n_do_dgii_returns
+#. odoo-python
+#: code:addons/l10n_do_dgii_returns/const.py:0
+msgid "Total goods on purchase receipts"
+msgstr "Total bienes con comprobante de compras"
+
+#. module: l10n_do_dgii_returns
+#. odoo-python
+#: code:addons/l10n_do_dgii_returns/const.py:0
+msgid "Total individuals and non-profit"
+msgstr "Total personas físicas y sin fines de lucro"
+
+#. module: l10n_do_dgii_returns
+#. odoo-python
+#: code:addons/l10n_do_dgii_returns/const.py:0
+msgid "Total not deductible"
+msgstr "Total no deducible"
+
+#. module: l10n_do_dgii_returns
+#. odoo-python
+#: code:addons/l10n_do_dgii_returns/const.py:0
+msgid "Total of the withholding lines"
+msgstr "Total de las líneas de retención"
+
+#. module: l10n_do_dgii_returns
+#. odoo-python
+#: code:addons/l10n_do_dgii_returns/const.py:0
+msgid "Total operations"
+msgstr "Total operaciones"
+
+#. module: l10n_do_dgii_returns
+#. odoo-python
+#: code:addons/l10n_do_dgii_returns/const.py:0
+msgid "Total operations of the period"
+msgstr "Total operaciones del período"
+
+#. module: l10n_do_dgii_returns
+#. odoo-python
+#: code:addons/l10n_do_dgii_returns/const.py:0
+msgid "Total other withholdings"
+msgstr "Total otras retenciones"
+
+#. module: l10n_do_dgii_returns
+#. odoo-python
+#: code:addons/l10n_do_dgii_returns/const.py:0
+msgid "Total simplified regime"
+msgstr "Total régimen simplificado"
+
+#. module: l10n_do_dgii_returns
+#. odoo-python
+#: code:addons/l10n_do_dgii_returns/const.py:0
+msgid "Total taxed operations"
+msgstr "Total operaciones gravadas"
+
+#. module: l10n_do_dgii_returns
+#. odoo-python
+#: code:addons/l10n_do_dgii_returns/const.py:0
+msgid "Total to pay"
+msgstr "Total a pagar"
+
+#. module: l10n_do_dgii_returns
+#. odoo-python
+#: code:addons/l10n_do_dgii_returns/const.py:0
+msgid "Total treaty withholdings"
+msgstr "Total retenciones por convenios"
+
+#. module: l10n_do_dgii_returns
+#. odoo-python
+#: code:addons/l10n_do_dgii_returns/const.py:0
+msgid "Total untaxed operations"
+msgstr "Total operaciones no gravadas"
+
+#. module: l10n_do_dgii_returns
+#. odoo-python
+#: code:addons/l10n_do_dgii_returns/const.py:0
+msgid "Total withheld, Canada"
+msgstr "Total retenido, Canadá"
+
+#. module: l10n_do_dgii_returns
+#. odoo-python
+#: code:addons/l10n_do_dgii_returns/const.py:0
+msgid "Total withheld, Spain"
+msgstr "Total retenido, España"
+
+#. module: l10n_do_dgii_returns
+#. odoo-python
+#: code:addons/l10n_do_dgii_returns/const.py:0
+msgid "Transfer of titles and property"
+msgstr "Transferencia de títulos y propiedades"
+
+#. module: l10n_do_dgii_returns
+#: model:ir.model.fields,field_description:l10n_do_dgii_returns.field_account_tax__l10n_do_dgii_treaty_country
+msgid "Treaty country"
+msgstr "País del convenio"
+
+#. module: l10n_do_dgii_returns
+#: model:ir.model.fields,field_description:l10n_do_dgii_returns.field_account_tax__l10n_do_dgii_treaty_income_type
+msgid "Treaty income type"
+msgstr "Tipo de renta del convenio"
+
+#. module: l10n_do_dgii_returns
+#: model:ir.model.fields.selection,name:l10n_do_dgii_returns.selection__account_tax__l10n_do_dgii_ir17_concept__treaty
+msgid "Treaty withholding (R9C)"
+msgstr "Retención por convenio (R9C)"
+
+#. module: l10n_do_dgii_returns
+#. odoo-python
+#: code:addons/l10n_do_dgii_returns/models/return_compute.py:0
+msgid "Treaty withholding tax %s needs a treaty country and income type."
+msgstr ""
+"El impuesto de retención por convenio %s necesita país y tipo de renta del "
+"convenio."
+
+#. module: l10n_do_dgii_returns
+#. odoo-python
+#: code:addons/l10n_do_dgii_returns/const.py:0
+msgid "Treaty withholdings (R9C)"
+msgstr "Retenciones por convenios (R9C)"
+
+#. module: l10n_do_dgii_returns
+#: model:ir.model.fields,help:l10n_do_dgii_returns.field_l10n_do_dgii_return_box__manual_amount
+msgid ""
+"Typed amount of a manual box (for Anexo 34, an addition to the total "
+"invoiced; for IR-17 complementary benefits, the taxable amount)."
+msgstr ""
+"Monto indicado de una casilla manual (en el Anexo 34, una adición al total "
+"facturado; en las retribuciones complementarias del IR-17, el monto "
+"imponible)."
+
+#. module: l10n_do_dgii_returns
+#: model:ir.model.fields,help:l10n_do_dgii_returns.field_l10n_do_dgii_return_box__manual_second
+msgid "Typed amount subject to ITBIS."
+msgstr "Monto indicado sujeto a ITBIS."
+
+#. module: l10n_do_dgii_returns
+#: model:ir.model.fields,field_description:l10n_do_dgii_returns.field_l10n_do_dgii_return_box__value_hidden
+msgid "Value Hidden"
+msgstr "Valor oculto"
+
+#. module: l10n_do_dgii_returns
+#: model:ir.model.fields,field_description:l10n_do_dgii_returns.field_l10n_do_dgii_return__version
+msgid "Version"
+msgstr "Versión"
+
+#. module: l10n_do_dgii_returns
+#: model:ir.model.fields.selection,name:l10n_do_dgii_returns.selection__l10n_do_dgii_return_finding__severity__warning
+msgid "Warning"
+msgstr "Aviso"
+
+#. module: l10n_do_dgii_returns
+#: model:ir.model.fields,field_description:l10n_do_dgii_returns.field_l10n_do_dgii_return__warning_count
+msgid "Warnings"
+msgstr "Avisos"
+
+#. module: l10n_do_dgii_returns
+#: model:ir.model.fields,field_description:l10n_do_dgii_returns.field_l10n_do_dgii_return__website_message_ids
+msgid "Website Messages"
+msgstr ""
+
+#. module: l10n_do_dgii_returns
+#: model:ir.model.fields,help:l10n_do_dgii_returns.field_l10n_do_dgii_return__website_message_ids
+msgid "Website communication history"
+msgstr ""
+
+#. module: l10n_do_dgii_returns
+#: model:ir.model.fields,help:l10n_do_dgii_returns.field_l10n_do_dgii_return__itbis_explanation
+msgid ""
+"Why the ITBIS charged of the ledger differs from IT-1 21 (R56); label of the"
+" closing entry's difference line."
+msgstr ""
+"Por qué el ITBIS cobrado de la contabilidad difiere de la casilla 21 del "
+"IT-1 (R56); etiqueta de la línea de diferencia del asiento de cierre."
+
+#. module: l10n_do_dgii_returns
+#: model_terms:ir.ui.view,arch_db:l10n_do_dgii_returns.return_search
+msgid "With errors"
+msgstr "Con errores"
+
+#. module: l10n_do_dgii_returns
+#. odoo-python
+#: code:addons/l10n_do_dgii_returns/models/return_compute.py:0
+msgid "Withholding tax %s has no IT-1 withholding box: set it on the tax."
+msgstr ""
+"El impuesto de retención %s no tiene casilla de retención del IT-1: "
+"indíquela en el impuesto."
+
+#. module: l10n_do_dgii_returns
+#. odoo-python
+#: code:addons/l10n_do_dgii_returns/const.py:0
+msgid "Withholdings by State entities"
+msgstr "Retenciones de entidades del Estado"
+
+#. module: l10n_do_dgii_returns
+#. odoo-python
+#: code:addons/l10n_do_dgii_returns/const.py:0
+msgid "Withholdings to pay"
+msgstr "Retenciones a pagar"
+
+#. module: l10n_do_dgii_returns
+#. odoo-python
+#: code:addons/l10n_do_dgii_returns/models/return_closing.py:0
+msgid "Withholdings to pay (IT-1 62)"
+msgstr "Retenciones a pagar (IT-1 62)"
+
+#. module: l10n_do_dgii_returns
+#: model:ir.model.fields,help:l10n_do_dgii_returns.field_l10n_do_dgii_return__period
+msgid "Year and month, AAAAMM, for example 202608."
+msgstr "Año y mes, AAAAMM, por ejemplo 202608."
+
+#. module: l10n_do_dgii_returns
+#: model:ir.model.fields,field_description:l10n_do_dgii_returns.field_l10n_do_dgii_return__zero_message
+msgid "Zero Message"
+msgstr "Mensaje de declaración en cero"
+
+#. module: l10n_do_dgii_returns
+#. odoo-python
+#: code:addons/l10n_do_dgii_returns/const.py:0
+msgid "complementary"
+msgstr ""
+
+#. module: l10n_do_dgii_returns
+#. odoo-python
+#: code:addons/l10n_do_dgii_returns/const.py:0
+msgid "difference"
+msgstr ""
+
+#. module: l10n_do_dgii_returns
+#. odoo-python
+#: code:addons/l10n_do_dgii_returns/const.py:0
+msgid "interest"
+msgstr ""
+
+#. module: l10n_do_dgii_returns
+#. odoo-python
+#: code:addons/l10n_do_dgii_returns/models/return_compute.py:0
+msgid "late credit notes %(notes)s (%(amount)s)"
+msgstr "notas de crédito tardías %(notes)s (%(amount)s)"
+
+#. module: l10n_do_dgii_returns
+#. odoo-python
+#: code:addons/l10n_do_dgii_returns/models/return_compute.py:0
+msgid "manual entries (%s)"
+msgstr "operaciones manuales (%s)"
+
+#. module: l10n_do_dgii_returns
+#. odoo-python
+#: code:addons/l10n_do_dgii_returns/const.py:0
+msgid "new_credit"
+msgstr ""
+
+#. module: l10n_do_dgii_returns
+#: model:ir.actions.report,print_report_name:l10n_do_dgii_returns.action_report_return
+msgid "object.name.replace(' ', '_')"
+msgstr ""
+
+#. module: l10n_do_dgii_returns
+#. odoo-python
+#: code:addons/l10n_do_dgii_returns/const.py:0
+msgid "offsets"
+msgstr ""
+
+#. module: l10n_do_dgii_returns
+#. odoo-python
+#: code:addons/l10n_do_dgii_returns/const.py:0
+msgid "payments"
+msgstr ""
+
+#. module: l10n_do_dgii_returns
+#. odoo-python
+#: code:addons/l10n_do_dgii_returns/const.py:0
+msgid "previous_credit"
+msgstr ""
+
+#. module: l10n_do_dgii_returns
+#. odoo-python
+#: code:addons/l10n_do_dgii_returns/models/return_closing.py:0
+msgid "rounding"
+msgstr "redondeo"
+
+#. module: l10n_do_dgii_returns
+#. odoo-python
+#: code:addons/l10n_do_dgii_returns/models/return_compute.py:0
+msgid "rounding (%s)"
+msgstr "redondeo (%s)"
+
+#. module: l10n_do_dgii_returns
+#. odoo-python
+#: code:addons/l10n_do_dgii_returns/const.py:0
+msgid "surcharges"
+msgstr ""
+
+#. module: l10n_do_dgii_returns
+#. odoo-python
+#: code:addons/l10n_do_dgii_returns/const.py:0
+msgid "tax_to_pay"
+msgstr ""
+
+#. module: l10n_do_dgii_returns
+#. odoo-python
+#: code:addons/l10n_do_dgii_returns/const.py:0
+msgid "total"
+msgstr ""
+
+#. module: l10n_do_dgii_returns
+#. odoo-python
+#: code:addons/l10n_do_dgii_returns/const.py:0
+msgid "total_withholdings"
+msgstr ""
+
+#. module: l10n_do_dgii_returns
+#. odoo-python
+#: code:addons/l10n_do_dgii_returns/const.py:0
+msgid "treaty"
+msgstr ""
