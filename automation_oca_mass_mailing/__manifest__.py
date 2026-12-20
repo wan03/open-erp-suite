@@ -4,7 +4,7 @@
     "name": "Automation OCA - SMS steps, mailing statistics and CRM figures",
     "summary": "SMS steps, mailing traces under a UTM campaign, and lead figures "
     "for OCA automations",
-    "version": "19.0.1.1.0",
+    "version": "19.0.1.2.0",
     "category": "Marketing/Automation",
     "website": "https://github.com/wan03/open-erp-suite",
     "author": "open-erp-suite contributors",
@@ -21,6 +21,7 @@
         "views/automation_configuration_views.xml",
         "views/automation_configuration_step_views.xml",
         "views/mailing_mailing_views.xml",
+        "views/automation_record_views.xml",
     ],
     "assets": {
         "web.assets_tests": [
