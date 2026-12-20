@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl.html). -->
+<odoo>
+    <record id="l10n_do_financial_statement_wizard_view_form" model="ir.ui.view">
+        <field name="model">l10n_do.financial.statement.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Dominican financial statements">
+                <group>
+                    <group>
+                        <field name="allowed_company_ids" invisible="1" />
+                        <field
+                            name="company_id"
+                            options="{'no_create': True, 'no_open': True}"
+                        />
+                        <field name="statement" />
+                        <field name="date_to" />
+                    </group>
+                    <group>
+                        <field
+                            name="comparative"
+                            invisible="statement in ('A1', 'B1')"
+                        />
+                        <field name="show_details" />
+                    </group>
+                </group>
+                <footer>
+                    <button
+                        name="action_show"
+                        string="Show"
+                        type="object"
+                        class="btn-primary"
+                        data-hotkey="q"
+                    />
+                    <button string="Cancel" special="cancel" data-hotkey="x" />
+                </footer>
+            </form>
+        </field>
+    </record>
+    <record
+        id="l10n_do_financial_statement_wizard_action"
+        model="ir.actions.act_window"
+    >
+        <field name="name">Dominican financial statements</field>
+        <field name="res_model">l10n_do.financial.statement.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+    <!-- R40: Accounting > Reporting, next to MIS Builder's "MIS Reporting" -->
+    <menuitem
+        id="l10n_do_financial_statement_menu"
+        name="Dominican financial statements"
+        parent="account.menu_finance_reports"
+        action="l10n_do_financial_statement_wizard_action"
+        sequence="100"
+        groups="account.group_account_readonly"
+    />
+</odoo>

@@ -8,3 +8,5 @@ from . import test_misc
 from . import test_trusted_signer
 from . import test_revocation
 from . import test_adjustments
+from . import test_translations
+from . import test_notes

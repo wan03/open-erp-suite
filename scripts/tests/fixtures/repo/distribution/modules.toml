@@ -1,0 +1,29 @@
+# Fixture catalogue for the tests of scripts/check-distribution.
+
+[module.base]
+source = "community"
+licence = "LGPL-3"
+
+[module.web]
+source = "community"
+licence = "LGPL-3"
+
+[module.mis_builder]
+source = "oca"
+repo = "OCA/mis-builder"
+licence = "AGPL-3"
+
+[module.date_range]
+source = "oca"
+repo = "OCA/server-ux"
+licence = "LGPL-3"
+dependency_only = true
+
+[module.automation_oca]
+source = "oca-unreleased"
+repo = "OCA/automation"
+licence = "AGPL-3"
+
+[module.suite_probe]
+source = "suite"
+licence = "LGPL-3"

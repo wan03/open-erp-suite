@@ -1,0 +1,503 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* automation_oca_mass_mailing
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-30 11:56+0000\n"
+"PO-Revision-Date: 2026-11-30 11:56+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: automation_oca_mass_mailing
+#: model_terms:ir.ui.view,arch_db:automation_oca_mass_mailing.view_mail_mass_mailing_form
+msgid ", step:"
+msgstr ""
+
+#. module: automation_oca_mass_mailing
+#: model:ir.model,name:automation_oca_mass_mailing.model_automation_record_step
+msgid "Activities done on the record"
+msgstr ""
+
+#. module: automation_oca_mass_mailing
+#: model:ir.model.fields,field_description:automation_oca_mass_mailing.field_automation_configuration_step__sms_allow_unsubscribe
+msgid "Add an opt-out link"
+msgstr ""
+
+#. module: automation_oca_mass_mailing
+#. odoo-python
+#: code:addons/automation_oca_mass_mailing/models/automation_configuration_step.py:0
+msgid "After a click"
+msgstr ""
+
+#. module: automation_oca_mass_mailing
+#. odoo-python
+#: code:addons/automation_oca_mass_mailing/models/automation_configuration_step.py:0
+msgid "After a failed delivery"
+msgstr ""
+
+#. module: automation_oca_mass_mailing
+#: model:ir.model.fields,help:automation_oca_mass_mailing.field_automation_configuration_step__sms_allow_unsubscribe
+msgid "Append Community's opt-out link to each SMS of this step."
+msgstr ""
+
+#. module: automation_oca_mass_mailing
+#: model:ir.model.fields,field_description:automation_oca_mass_mailing.field_mailing_mailing__automation_configuration_id
+msgid "Automation"
+msgstr ""
+
+#. module: automation_oca_mass_mailing
+#: model:ir.model,name:automation_oca_mass_mailing.model_automation_configuration
+msgid "Automation Configuration"
+msgstr ""
+
+#. module: automation_oca_mass_mailing
+#: model:ir.model.fields,field_description:automation_oca_mass_mailing.field_sms_composer__automation_record_step_id
+msgid "Automation Record Step"
+msgstr ""
+
+#. module: automation_oca_mass_mailing
+#: model:ir.model.fields,field_description:automation_oca_mass_mailing.field_mailing_mailing__automation_step_id
+msgid "Automation Step"
+msgstr ""
+
+#. module: automation_oca_mass_mailing
+#: model:ir.model,name:automation_oca_mass_mailing.model_automation_configuration_step
+msgid "Automation Steps"
+msgstr ""
+
+#. module: automation_oca_mass_mailing
+#: model_terms:ir.ui.view,arch_db:automation_oca_mass_mailing.view_mail_mass_mailing_search
+msgid "Automation mailings"
+msgstr ""
+
+#. module: automation_oca_mass_mailing
+#: model:ir.model.fields,help:automation_oca_mass_mailing.field_mailing_mailing__automation_configuration_id
+msgid ""
+"Automation whose messages this mailing records. It stays set when the "
+"mailing is archived and detached from its step, so the automation keeps "
+"counting its traces."
+msgstr ""
+
+#. module: automation_oca_mass_mailing
+#. odoo-python
+#: code:addons/automation_oca_mass_mailing/models/automation_record_step.py:0
+#: model_terms:ir.ui.view,arch_db:automation_oca_mass_mailing.automation_configuration_form_view
+#: model_terms:ir.ui.view,arch_db:automation_oca_mass_mailing.automation_configuration_step_form_view
+msgid "Bounced"
+msgstr ""
+
+#. module: automation_oca_mass_mailing
+#: model:ir.model.fields,field_description:automation_oca_mass_mailing.field_automation_configuration__campaign_id
+#: model_terms:ir.ui.view,arch_db:automation_oca_mass_mailing.automation_configuration_form_view
+msgid "Campaign"
+msgstr ""
+
+#. module: automation_oca_mass_mailing
+#. odoo-python
+#: code:addons/automation_oca_mass_mailing/models/automation_record_step.py:0
+#: model_terms:ir.ui.view,arch_db:automation_oca_mass_mailing.automation_configuration_form_view
+#: model_terms:ir.ui.view,arch_db:automation_oca_mass_mailing.automation_configuration_step_form_view
+msgid "Clicked"
+msgstr ""
+
+#. module: automation_oca_mass_mailing
+#: model:ir.model.fields,field_description:automation_oca_mass_mailing.field_automation_configuration__crm_conversion_rate
+msgid "Conversion Rate"
+msgstr ""
+
+#. module: automation_oca_mass_mailing
+#: model:ir.model.fields,field_description:automation_oca_mass_mailing.field_automation_configuration__crm_converted_count
+#: model_terms:ir.ui.view,arch_db:automation_oca_mass_mailing.automation_configuration_form_view
+msgid "Converted"
+msgstr ""
+
+#. module: automation_oca_mass_mailing
+#. odoo-python
+#: code:addons/automation_oca_mass_mailing/models/automation_configuration.py:0
+msgid "Converted Leads"
+msgstr ""
+
+#. module: automation_oca_mass_mailing
+#: model:ir.model.fields,field_description:automation_oca_mass_mailing.field_automation_configuration__display_name
+#: model:ir.model.fields,field_description:automation_oca_mass_mailing.field_automation_configuration_step__display_name
+#: model:ir.model.fields,field_description:automation_oca_mass_mailing.field_automation_record_step__display_name
+#: model:ir.model.fields,field_description:automation_oca_mass_mailing.field_link_tracker_click__display_name
+#: model:ir.model.fields,field_description:automation_oca_mass_mailing.field_mail_compose_message__display_name
+#: model:ir.model.fields,field_description:automation_oca_mass_mailing.field_mail_mail__display_name
+#: model:ir.model.fields,field_description:automation_oca_mass_mailing.field_mail_render_mixin__display_name
+#: model:ir.model.fields,field_description:automation_oca_mass_mailing.field_mailing_mailing__display_name
+#: model:ir.model.fields,field_description:automation_oca_mass_mailing.field_mailing_trace__display_name
+#: model:ir.model.fields,field_description:automation_oca_mass_mailing.field_sms_composer__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: automation_oca_mass_mailing
+#. odoo-python
+#: code:addons/automation_oca_mass_mailing/models/mail_mail.py:0
+msgid "Don't want these emails any more?"
+msgstr ""
+
+#. module: automation_oca_mass_mailing
+#: model_terms:ir.ui.view,arch_db:automation_oca_mass_mailing.automation_configuration_form_view
+#: model_terms:ir.ui.view,arch_db:automation_oca_mass_mailing.automation_configuration_step_form_view
+msgid "Email"
+msgstr ""
+
+#. module: automation_oca_mass_mailing
+#: model:ir.model,name:automation_oca_mass_mailing.model_mail_compose_message
+msgid "Email composition wizard"
+msgstr ""
+
+#. module: automation_oca_mass_mailing
+#: model:ir.model.fields,field_description:automation_oca_mass_mailing.field_automation_configuration__crm_enrolled_count
+#: model_terms:ir.ui.view,arch_db:automation_oca_mass_mailing.automation_configuration_form_view
+msgid "Enrolled"
+msgstr ""
+
+#. module: automation_oca_mass_mailing
+#. odoo-python
+#: code:addons/automation_oca_mass_mailing/models/automation_configuration.py:0
+msgid "Enrolled Leads"
+msgstr ""
+
+#. module: automation_oca_mass_mailing
+#: model:ir.model.fields,field_description:automation_oca_mass_mailing.field_automation_configuration__id
+#: model:ir.model.fields,field_description:automation_oca_mass_mailing.field_automation_configuration_step__id
+#: model:ir.model.fields,field_description:automation_oca_mass_mailing.field_automation_record_step__id
+#: model:ir.model.fields,field_description:automation_oca_mass_mailing.field_link_tracker_click__id
+#: model:ir.model.fields,field_description:automation_oca_mass_mailing.field_mail_compose_message__id
+#: model:ir.model.fields,field_description:automation_oca_mass_mailing.field_mail_mail__id
+#: model:ir.model.fields,field_description:automation_oca_mass_mailing.field_mail_render_mixin__id
+#: model:ir.model.fields,field_description:automation_oca_mass_mailing.field_mailing_mailing__id
+#: model:ir.model.fields,field_description:automation_oca_mass_mailing.field_mailing_trace__id
+#: model:ir.model.fields,field_description:automation_oca_mass_mailing.field_sms_composer__id
+msgid "ID"
+msgstr ""
+
+#. module: automation_oca_mass_mailing
+#. odoo-python
+#: code:addons/automation_oca_mass_mailing/models/automation_configuration.py:0
+msgid "Imported SMS template"
+msgstr ""
+
+#. module: automation_oca_mass_mailing
+#: model_terms:ir.ui.view,arch_db:automation_oca_mass_mailing.automation_configuration_form_view
+msgid "Lead conversions"
+msgstr ""
+
+#. module: automation_oca_mass_mailing
+#. odoo-python
+#: code:addons/automation_oca_mass_mailing/models/automation_configuration.py:0
+#: model:ir.model.fields,field_description:automation_oca_mass_mailing.field_automation_configuration__crm_lead_count
+#: model_terms:ir.ui.view,arch_db:automation_oca_mass_mailing.automation_configuration_form_view
+#: model_terms:ir.ui.view,arch_db:automation_oca_mass_mailing.automation_configuration_step_form_view
+msgid "Leads"
+msgstr ""
+
+#. module: automation_oca_mass_mailing
+#: model:ir.model.fields,field_description:automation_oca_mass_mailing.field_automation_configuration_step__mailing_crm_lead_count
+msgid "Leads (step mailing)"
+msgstr ""
+
+#. module: automation_oca_mass_mailing
+#: model:ir.model,name:automation_oca_mass_mailing.model_link_tracker_click
+msgid "Link Tracker Click"
+msgstr ""
+
+#. module: automation_oca_mass_mailing
+#: model:ir.model.fields,field_description:automation_oca_mass_mailing.field_automation_configuration__mail_bounced_count
+#: model:ir.model.fields,field_description:automation_oca_mass_mailing.field_automation_configuration_step__mail_bounced_count
+msgid "Mail Bounced Count"
+msgstr ""
+
+#. module: automation_oca_mass_mailing
+#: model:ir.model.fields,field_description:automation_oca_mass_mailing.field_automation_configuration__mail_bounced_rate
+#: model:ir.model.fields,field_description:automation_oca_mass_mailing.field_automation_configuration_step__mail_bounced_rate
+msgid "Mail Bounced Rate"
+msgstr ""
+
+#. module: automation_oca_mass_mailing
+#: model:ir.model.fields,field_description:automation_oca_mass_mailing.field_automation_configuration__mail_clicked_count
+#: model:ir.model.fields,field_description:automation_oca_mass_mailing.field_automation_configuration_step__mail_clicked_count
+msgid "Mail Clicked Count"
+msgstr ""
+
+#. module: automation_oca_mass_mailing
+#: model:ir.model.fields,field_description:automation_oca_mass_mailing.field_automation_configuration__mail_clicked_rate
+#: model:ir.model.fields,field_description:automation_oca_mass_mailing.field_automation_configuration_step__mail_clicked_rate
+msgid "Mail Clicked Rate"
+msgstr ""
+
+#. module: automation_oca_mass_mailing
+#: model:ir.model.fields,field_description:automation_oca_mass_mailing.field_automation_configuration__mail_opened_count
+#: model:ir.model.fields,field_description:automation_oca_mass_mailing.field_automation_configuration_step__mail_opened_count
+msgid "Mail Opened Count"
+msgstr ""
+
+#. module: automation_oca_mass_mailing
+#: model:ir.model.fields,field_description:automation_oca_mass_mailing.field_automation_configuration__mail_opened_rate
+#: model:ir.model.fields,field_description:automation_oca_mass_mailing.field_automation_configuration_step__mail_opened_rate
+msgid "Mail Opened Rate"
+msgstr ""
+
+#. module: automation_oca_mass_mailing
+#: model:ir.model,name:automation_oca_mass_mailing.model_mail_render_mixin
+msgid "Mail Render Mixin"
+msgstr ""
+
+#. module: automation_oca_mass_mailing
+#: model:ir.model.fields,field_description:automation_oca_mass_mailing.field_automation_configuration__mail_replied_count
+#: model:ir.model.fields,field_description:automation_oca_mass_mailing.field_automation_configuration_step__mail_replied_count
+msgid "Mail Replied Count"
+msgstr ""
+
+#. module: automation_oca_mass_mailing
+#: model:ir.model.fields,field_description:automation_oca_mass_mailing.field_automation_configuration__mail_replied_rate
+#: model:ir.model.fields,field_description:automation_oca_mass_mailing.field_automation_configuration_step__mail_replied_rate
+msgid "Mail Replied Rate"
+msgstr ""
+
+#. module: automation_oca_mass_mailing
+#: model:ir.model.fields,field_description:automation_oca_mass_mailing.field_automation_configuration__mail_sent_count
+#: model:ir.model.fields,field_description:automation_oca_mass_mailing.field_automation_configuration_step__mail_sent_count
+msgid "Mail Sent Count"
+msgstr ""
+
+#. module: automation_oca_mass_mailing
+#: model:ir.model,name:automation_oca_mass_mailing.model_mailing_trace
+msgid "Mailing Statistics"
+msgstr ""
+
+#. module: automation_oca_mass_mailing
+#: model:ir.model.fields,field_description:automation_oca_mass_mailing.field_automation_record_step__mailing_trace_ids
+msgid "Mailing Traces"
+msgstr ""
+
+#. module: automation_oca_mass_mailing
+#: model:ir.model.fields,help:automation_oca_mass_mailing.field_automation_configuration_step__mailing_id
+msgid ""
+"Mailing that holds the traces and statistics of this step's messages. It is "
+"never sent itself."
+msgstr ""
+
+#. module: automation_oca_mass_mailing
+#: model:ir.model,name:automation_oca_mass_mailing.model_mailing_mailing
+msgid "Mass Mailing"
+msgstr ""
+
+#. module: automation_oca_mass_mailing
+#. odoo-python
+#: code:addons/automation_oca_mass_mailing/models/automation_configuration_step.py:0
+msgid "No click within"
+msgstr ""
+
+#. module: automation_oca_mass_mailing
+#. odoo-python
+#: code:addons/automation_oca_mass_mailing/models/automation_configuration_step.py:0
+msgid "No click yet"
+msgstr ""
+
+#. module: automation_oca_mass_mailing
+#. odoo-python
+#: code:addons/automation_oca_mass_mailing/models/automation_configuration_step.py:0
+msgid "No delivery failure yet"
+msgstr ""
+
+#. module: automation_oca_mass_mailing
+#: model_terms:ir.ui.view,arch_db:automation_oca_mass_mailing.automation_configuration_step_form_view
+msgid "Open step mailing"
+msgstr ""
+
+#. module: automation_oca_mass_mailing
+#: model_terms:ir.ui.view,arch_db:automation_oca_mass_mailing.automation_configuration_form_view
+#: model_terms:ir.ui.view,arch_db:automation_oca_mass_mailing.automation_configuration_step_form_view
+msgid "Opened"
+msgstr ""
+
+#. module: automation_oca_mass_mailing
+#. odoo-python
+#: code:addons/automation_oca_mass_mailing/models/mail_mail.py:0
+msgid "Opt out here."
+msgstr ""
+
+#. module: automation_oca_mass_mailing
+#: model:ir.model,name:automation_oca_mass_mailing.model_mail_mail
+msgid "Outgoing Mails"
+msgstr ""
+
+#. module: automation_oca_mass_mailing
+#: model:ir.model.fields,field_description:automation_oca_mass_mailing.field_mailing_trace__automation_record_step_id
+msgid "Participant Step"
+msgstr ""
+
+#. module: automation_oca_mass_mailing
+#: model_terms:ir.ui.view,arch_db:automation_oca_mass_mailing.automation_configuration_form_view
+#: model_terms:ir.ui.view,arch_db:automation_oca_mass_mailing.automation_configuration_step_form_view
+msgid "Replied"
+msgstr ""
+
+#. module: automation_oca_mass_mailing
+#: model:ir.model.fields.selection,name:automation_oca_mass_mailing.selection__automation_configuration_step__step_type__sms
+#: model_terms:ir.ui.view,arch_db:automation_oca_mass_mailing.automation_configuration_form_view
+#: model_terms:ir.ui.view,arch_db:automation_oca_mass_mailing.automation_configuration_step_form_view
+msgid "SMS"
+msgstr ""
+
+#. module: automation_oca_mass_mailing
+#: model:ir.model.fields,field_description:automation_oca_mass_mailing.field_automation_configuration_step__sms_template_id
+msgid "SMS Template"
+msgstr ""
+
+#. module: automation_oca_mass_mailing
+#. odoo-python
+#: code:addons/automation_oca_mass_mailing/models/automation_configuration_step.py:0
+msgid "SMS link clicked"
+msgstr ""
+
+#. module: automation_oca_mass_mailing
+#. odoo-python
+#: code:addons/automation_oca_mass_mailing/models/automation_configuration_step.py:0
+msgid "SMS link not clicked"
+msgstr ""
+
+#. module: automation_oca_mass_mailing
+#. odoo-python
+#: code:addons/automation_oca_mass_mailing/models/automation_configuration_step.py:0
+msgid "SMS undeliverable"
+msgstr ""
+
+#. module: automation_oca_mass_mailing
+#: model:ir.model,name:automation_oca_mass_mailing.model_sms_composer
+msgid "Send SMS Wizard"
+msgstr ""
+
+#. module: automation_oca_mass_mailing
+#: model:ir.model,website_form_label:automation_oca_mass_mailing.model_mail_mail
+msgid "Send an E-mail"
+msgstr ""
+
+#. module: automation_oca_mass_mailing
+#. odoo-python
+#: code:addons/automation_oca_mass_mailing/models/automation_record_step.py:0
+#: model_terms:ir.ui.view,arch_db:automation_oca_mass_mailing.automation_configuration_form_view
+#: model_terms:ir.ui.view,arch_db:automation_oca_mass_mailing.automation_configuration_step_form_view
+msgid "Sent"
+msgstr ""
+
+#. module: automation_oca_mass_mailing
+#: model:ir.model.fields,field_description:automation_oca_mass_mailing.field_automation_configuration__sms_bounced_count
+#: model:ir.model.fields,field_description:automation_oca_mass_mailing.field_automation_configuration_step__sms_bounced_count
+msgid "Sms Bounced Count"
+msgstr ""
+
+#. module: automation_oca_mass_mailing
+#: model:ir.model.fields,field_description:automation_oca_mass_mailing.field_automation_configuration__sms_bounced_rate
+#: model:ir.model.fields,field_description:automation_oca_mass_mailing.field_automation_configuration_step__sms_bounced_rate
+msgid "Sms Bounced Rate"
+msgstr ""
+
+#. module: automation_oca_mass_mailing
+#: model:ir.model.fields,field_description:automation_oca_mass_mailing.field_automation_configuration__sms_clicked_count
+#: model:ir.model.fields,field_description:automation_oca_mass_mailing.field_automation_configuration_step__sms_clicked_count
+msgid "Sms Clicked Count"
+msgstr ""
+
+#. module: automation_oca_mass_mailing
+#: model:ir.model.fields,field_description:automation_oca_mass_mailing.field_automation_configuration__sms_clicked_rate
+#: model:ir.model.fields,field_description:automation_oca_mass_mailing.field_automation_configuration_step__sms_clicked_rate
+msgid "Sms Clicked Rate"
+msgstr ""
+
+#. module: automation_oca_mass_mailing
+#: model:ir.model.fields,field_description:automation_oca_mass_mailing.field_automation_configuration__sms_sent_count
+#: model:ir.model.fields,field_description:automation_oca_mass_mailing.field_automation_configuration_step__sms_sent_count
+msgid "Sms Sent Count"
+msgstr ""
+
+#. module: automation_oca_mass_mailing
+#: model_terms:ir.ui.view,arch_db:automation_oca_mass_mailing.automation_configuration_step_form_view
+msgid "Statistics"
+msgstr ""
+
+#. module: automation_oca_mass_mailing
+#: model:ir.model.fields,field_description:automation_oca_mass_mailing.field_automation_configuration_step__mailing_id
+msgid "Step Mailing"
+msgstr ""
+
+#. module: automation_oca_mass_mailing
+#: model:ir.model.fields,field_description:automation_oca_mass_mailing.field_automation_configuration_step__step_type
+msgid "Step Type"
+msgstr ""
+
+#. module: automation_oca_mass_mailing
+#: model:ir.model.fields,help:automation_oca_mass_mailing.field_mailing_mailing__automation_step_id
+msgid "Step of an automation whose messages this mailing records."
+msgstr ""
+
+#. module: automation_oca_mass_mailing
+#. odoo-python
+#: code:addons/automation_oca_mass_mailing/models/automation_configuration.py:0
+msgid ""
+"The campaign of this automation is locked: messages were already sent under "
+"it."
+msgstr ""
+
+#. module: automation_oca_mass_mailing
+#. odoo-python
+#: code:addons/automation_oca_mass_mailing/models/automation_configuration.py:0
+msgid "These SMS steps have no SMS template: %(steps)s"
+msgstr ""
+
+#. module: automation_oca_mass_mailing
+#. odoo-python
+#: code:addons/automation_oca_mass_mailing/models/mailing_mailing.py:0
+msgid ""
+"This mailing belongs to an automation step. It only records the messages of "
+"that step: send them from the automation."
+msgstr ""
+
+#. module: automation_oca_mass_mailing
+#: model_terms:ir.ui.view,arch_db:automation_oca_mass_mailing.view_mail_mass_mailing_form
+msgid ""
+"This mailing records the messages of an automation step and is\n"
+"                    never sent itself. Automation:"
+msgstr ""
+
+#. module: automation_oca_mass_mailing
+#: model:ir.model.fields,help:automation_oca_mass_mailing.field_automation_configuration__campaign_id
+msgid ""
+"UTM campaign of the automation's emails and SMS. A new one is created when "
+"the automation is created without one."
+msgstr ""
+
+#. module: automation_oca_mass_mailing
+#. odoo-python
+#: code:addons/automation_oca_mass_mailing/models/automation_configuration.py:0
+msgid "Unknown figure: %s"
+msgstr ""
+
+#. module: automation_oca_mass_mailing
+#: model:ir.model.fields,field_description:automation_oca_mass_mailing.field_automation_configuration__crm_win_rate
+msgid "Win Rate"
+msgstr ""
+
+#. module: automation_oca_mass_mailing
+#: model:ir.model.fields,field_description:automation_oca_mass_mailing.field_automation_configuration__crm_won_count
+#: model_terms:ir.ui.view,arch_db:automation_oca_mass_mailing.automation_configuration_form_view
+msgid "Won"
+msgstr ""
+
+#. module: automation_oca_mass_mailing
+#. odoo-python
+#: code:addons/automation_oca_mass_mailing/models/automation_configuration.py:0
+#: model:ir.model.fields,field_description:automation_oca_mass_mailing.field_automation_configuration__crm_lead_won_count
+#: model_terms:ir.ui.view,arch_db:automation_oca_mass_mailing.automation_configuration_form_view
+msgid "Won Leads"
+msgstr ""

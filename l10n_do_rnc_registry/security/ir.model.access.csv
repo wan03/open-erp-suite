@@ -1,0 +1,6 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_l10n_do_rnc_entry_user,l10n_do_rnc.entry user,model_l10n_do_rnc_entry,base.group_user,1,0,0,0
+access_l10n_do_rnc_import_manager,l10n_do_rnc.import manager,model_l10n_do_rnc_import,account.group_account_manager,1,0,0,0
+access_l10n_do_rnc_import_system,l10n_do_rnc.import system,model_l10n_do_rnc_import,base.group_system,1,0,0,0
+access_l10n_do_rnc_upload_manager,l10n_do_rnc.upload manager,model_l10n_do_rnc_upload,account.group_account_manager,1,1,1,0
+access_l10n_do_rnc_upload_system,l10n_do_rnc.upload system,model_l10n_do_rnc_upload,base.group_system,1,1,1,0

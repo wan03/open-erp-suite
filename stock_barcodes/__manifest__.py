@@ -4,7 +4,9 @@
     "name": "Stock Barcodes",
     "summary": "It provides read barcode on stock operations.",
     "version": "19.0.1.0.0",
-    "author": "Tecnativa, Odoo Community Association (OCA)",
+    "author": (
+        "Tecnativa, Odoo Community Association (OCA), open-erp-suite contributors"
+    ),
     "website": "https://github.com/wan03/open-erp-suite",
     "license": "AGPL-3",
     "maintainers": ["carlosdauden", "sergio-teruel"],
@@ -55,6 +57,6 @@
             "/stock_barcodes/static/src/**/*.scss",
         ],
     },
-    "installable": False,
+    "installable": True,
     "pre_init_hook": "pre_init_hook",
 }

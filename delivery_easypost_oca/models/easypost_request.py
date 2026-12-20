@@ -13,6 +13,20 @@ except ImportError as err:
     _logger.error("Failed to import EasyPost: %s", err)
 
 
+END_SHIPPER_FIELDS = (
+    "name",
+    "company",
+    "street1",
+    "street2",
+    "city",
+    "state",
+    "zip",
+    "country",
+    "phone",
+    "email",
+)
+
+
 class EasyPostShipment:
     def __init__(
         self,
@@ -62,10 +76,18 @@ class EasypostRequest:
         return self.carrier.easypost_oca_test_api_key
 
     def create_end_shipper(self, address):
-        """Create an end shipper using the provided address."""
+        """Create an end shipper using the provided address.
+
+        ``address`` is a dict or the library's ``Address`` object (a shipment's
+        ``from_address``); only its address fields are sent.
+        """
         try:
-            address.setdefault("street2", address["street1"])
-            return self.client.EndShipper.create(**address)
+            values = {
+                key: address.get(key) for key in END_SHIPPER_FIELDS if address.get(key)
+            }
+            if values.get("street1"):
+                values.setdefault("street2", values["street1"])
+            return self.client.EndShipper.create(**values)
         except Exception as e:
             _logger.error("Failed to create end shipper: %s", e)
             raise UserError(self._get_message_errors(e)) from e
@@ -177,7 +199,7 @@ class EasypostRequest:
 
     def create_batch(self, shipments: list):
         try:
-            created_batch = self.client.batch.create(
+            created_batch = self.client.Batch.create(
                 shipments=shipments,
             )
         except Exception as e:
@@ -186,7 +208,7 @@ class EasypostRequest:
 
     def buy_batch(self, batch_id: str):
         try:
-            bought_batch = self.client.batch.Buy(id=batch_id)
+            bought_batch = self.client.Batch.retrieve(batch_id).buy()
         except Exception as e:
             raise UserError(self._get_message_errors(e)) from e
         return bought_batch
@@ -213,7 +235,7 @@ class EasypostRequest:
     def retrieve_shipment(self, shipment_id: str):
         """Retrieve a shipment by its ID."""
         try:
-            return self.client.Shipment.retrieve(id=shipment_id)
+            return self.client.Shipment.retrieve(shipment_id)
         except Exception as e:
             _logger.error("Failed to retrieve shipment: %s", e)
             raise UserError(self._get_message_errors(e)) from e

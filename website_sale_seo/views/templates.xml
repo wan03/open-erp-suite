@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 open-erp-suite contributors
+     License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl). -->
+<odoo>
+    <!-- R50: drop website_sale's minimal Organization block from every page. -->
+    <template
+        id="website_sale_layout"
+        inherit_id="website_sale.website_sale_layout"
+        name="Shop SEO: no minimal Organization block"
+    >
+        <xpath
+            expr="//script[@type='application/ld+json'][@t-if='res_company and website']"
+            position="attributes"
+        >
+            <attribute name="t-if">False</attribute>
+        </xpath>
+    </template>
+
+    <!-- R56, R59, R64: options of the grid images, outside edit mode. -->
+    <template
+        id="products"
+        inherit_id="website_sale.products"
+        name="Shop SEO: grid image loading"
+    >
+        <xpath expr="//t[@t-call='website_sale.products_item']" position="inside">
+            <t
+                t-set="website_sale_seo_tile"
+                t-value="not editable and not translatable and website_sale_seo_grid_image and website_sale_seo_grid_image(product, td_product['x'])"
+            />
+        </xpath>
+    </template>
+
+    <template
+        id="products_item"
+        inherit_id="website_sale.products_item"
+        name="Shop SEO: grid image attributes"
+    >
+        <xpath
+            expr="//span[@t-field='primary_image_holder.image_1920']"
+            position="attributes"
+        >
+            <attribute
+                name="t-options"
+            >dict({'widget': 'image', 'preview_image': 'image_1024', 'class': 'oe_product_image_img h-100 w-100'}, **(website_sale_seo_tile and website_sale_seo_tile['primary'] or {}))</attribute>
+        </xpath>
+        <xpath
+            expr="//span[@t-field='secondary_image_holder.image_1920']"
+            position="attributes"
+        >
+            <attribute
+                name="t-options"
+            >dict({'widget': 'image', 'preview_image': 'image_1024', 'class': 'oe_product_image_img_secondary h-100 w-100'}, **(website_sale_seo_tile and website_sale_seo_tile['secondary'] or {}))</attribute>
+        </xpath>
+    </template>
+
+    <!-- R57, R64: the first image of the product page carousel loads first. -->
+    <template
+        id="shop_product_carousel"
+        inherit_id="website_sale.shop_product_carousel"
+        name="Shop SEO: main product image"
+    >
+        <xpath
+            expr="//div[hasclass('carousel-inner')]//t[@t-call='website_sale.shop_product_image']"
+            position="inside"
+        >
+            <t
+                t-set="website_sale_seo_main_image"
+                t-value="product_image_first and not editable and not translatable and {'website_sale_seo': {'loading': 'eager', 'fetchpriority': 'high'}} or {}"
+            />
+        </xpath>
+    </template>
+
+    <template
+        id="shop_product_image"
+        inherit_id="website_sale.shop_product_image"
+        name="Shop SEO: main product image attributes"
+    >
+        <xpath
+            expr="//span[@t-field='product_image.image_1920'][@name='o_img_with_max_suggested_width']"
+            position="attributes"
+        >
+            <attribute name="t-options">dict({
+                    'widget': 'image',
+                    'preview_image': 'image_1024',
+                    'class': 'oe_unmovable product_detail_img h-100 w-100',
+                    'alt-field': 'name',
+                    'zoom': product_image.can_image_1024_be_zoomed and 'image_1920',
+                }, **(website_sale_seo_main_image or {}))</attribute>
+        </xpath>
+        <xpath expr="//div[@t-field='product_image.image_1920']" position="attributes">
+            <attribute name="t-options">dict({
+                    'widget': 'image',
+                    'preview_image': 'image_1024',
+                    'class': 'oe_unmovable product_detail_img w-100 h-100',
+                    'alt-field': 'name',
+                    'zoom': product_image.can_image_1024_be_zoomed and 'image_1920',
+                }, **(website_sale_seo_main_image or {}))</attribute>
+        </xpath>
+    </template>
+
+    <!-- R58, R64: the header logo loads first; the footer logo stays lazy. -->
+    <template
+        id="option_header_brand_logo"
+        inherit_id="website.option_header_brand_logo"
+        name="Shop SEO: header logo loading"
+    >
+        <xpath expr="//span[@t-field='website.logo']" position="attributes">
+            <attribute
+                name="t-options"
+            >base_options if editable or translatable else dict(base_options, width=95, height=40, website_sale_seo={'loading': 'eager'})</attribute>
+        </xpath>
+    </template>
+</odoo>

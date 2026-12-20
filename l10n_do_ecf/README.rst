@@ -78,6 +78,16 @@ Configuration
    be reachable over HTTPS on port 443.
 8. Change environment only with *Change environment*, once no document
    waits for DGII.
+9. Decide which certification authorities may vouch for your buyers. A
+   system administrator uploads the root certificate (PEM or DER) of
+   each Dominican accredited certification authority in *Invoicing >
+   Configuration > Dominican e-CF > Trusted certification authorities*.
+   A root can be limited to one company; a root left without a company
+   is used for every company. The list starts empty, so until roots are
+   added every commercial approval or receipt from a buyer waits for
+   review unless its certificate is trusted on the buyer. System
+   administrators and accounting managers see this menu item; only
+   system administrators change the list.
 
 Usage
 =====
@@ -102,6 +112,14 @@ Usage
 - To replace a series-B NCF issued during a declared contingency, enter
   the B number and its date in the invoice's e-CF tab and use *Issue
   replacing e-CF*.
+- Global discounts and surcharges: a line added by the sales order's
+  *Discount* button, or a line whose product has *e-CF adjustment* set
+  to "Global discount" or "Global surcharge", is written in the e-CF as
+  a discount or surcharge on the whole document (one entry per ITBIS
+  rate or exempt), not as an item. A discount line has a negative amount
+  and a surcharge line a positive one. Any other negative line is
+  refused: use a discount product, a line discount or a credit note. A
+  negative line discount is sent as a line surcharge.
 
 Bug Tracker
 ===========

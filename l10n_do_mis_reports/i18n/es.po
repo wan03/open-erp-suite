@@ -1,0 +1,2157 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* l10n_do_mis_reports
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-30 11:10+0000\n"
+"PO-Revision-Date: 2026-11-30 11:10+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: l10n_do_mis_reports
+#: model:mis.report.kpi,description:l10n_do_mis_reports.kpi_cf_o4
+msgid "(Increase) decrease in inventories"
+msgstr "(Aumento) disminución en inventarios"
+
+#. module: l10n_do_mis_reports
+#: model:mis.report.kpi,description:l10n_do_mis_reports.kpi_cf_o6
+msgid "(Increase) decrease in other current assets"
+msgstr "(Aumento) disminución en otros activos corrientes"
+
+#. module: l10n_do_mis_reports
+#: model:mis.report.kpi,description:l10n_do_mis_reports.kpi_cf_o3
+msgid "(Increase) decrease in receivables"
+msgstr "(Aumento) disminución en cuentas por cobrar"
+
+#. module: l10n_do_mis_reports
+#: model:mis.report.kpi,description:l10n_do_mis_reports.kpi_cf_o5
+msgid "(Increase) decrease in tax credits and prepayments"
+msgstr "(Aumento) disminución en créditos fiscales y pagos anticipados"
+
+#. module: l10n_do_mis_reports
+#: model:mis.report.kpi,description:l10n_do_mis_reports.kpi_a1_1
+msgid "1. Activos corrientes"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:mis.report.kpi,description:l10n_do_mis_reports.kpi_b1_1
+msgid "1. Ingresos de operaciones netos"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:mis.report.kpi,description:l10n_do_mis_reports.kpi_a1_1_1
+msgid "1.1 Cajas y bancos"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:mis.report.kpi,description:l10n_do_mis_reports.kpi_b1_1_1
+msgid "1.1 Ingresos ventas locales"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:mis.report.kpi,description:l10n_do_mis_reports.kpi_a1_1_10
+msgid "1.10 Gastos pagados por adelantado"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:mis.report.kpi,description:l10n_do_mis_reports.kpi_a1_1_11
+msgid "1.11 Otros activos corrientes"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:mis.report.kpi,description:l10n_do_mis_reports.kpi_a1_1_12
+msgid "1.12 Dividendos a cuenta entregados en el ejercicio"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:mis.report.kpi,description:l10n_do_mis_reports.kpi_a1_1_2
+msgid "1.2 Cuentas por cobrar a clientes"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:mis.report.kpi,description:l10n_do_mis_reports.kpi_b1_1_2
+msgid "1.2 Ingresos exportaciones"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:mis.report.kpi,description:l10n_do_mis_reports.kpi_a1_1_3
+msgid "1.3 Cuentas por cobrar a relacionados"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:mis.report.kpi,description:l10n_do_mis_reports.kpi_b1_1_3
+msgid "1.3 Devoluciones s/venta (-)"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:mis.report.kpi,description:l10n_do_mis_reports.kpi_b1_1_4
+msgid "1.4 Descuento s/venta (-)"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:mis.report.kpi,description:l10n_do_mis_reports.kpi_a1_1_4
+msgid "1.4 Otras cuentas por cobrar"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:mis.report.kpi,description:l10n_do_mis_reports.kpi_a1_1_5
+msgid "1.5 Inventario de mercancías o productos terminados"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:mis.report.kpi,description:l10n_do_mis_reports.kpi_b1_1_5
+msgid "1.5 Otros ingresos"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:mis.report.kpi,description:l10n_do_mis_reports.kpi_a1_1_6
+msgid "1.6 Inventario de materia prima"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:mis.report.kpi,description:l10n_do_mis_reports.kpi_a1_1_7
+msgid "1.7 Inventario de productos en proceso"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:mis.report.kpi,description:l10n_do_mis_reports.kpi_a1_1_8
+msgid "1.8 Otros inventarios"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:mis.report.kpi,description:l10n_do_mis_reports.kpi_a1_1_9
+msgid "1.9 Mercancías en tránsito"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:mis.report.kpi,description:l10n_do_mis_reports.kpi_b1_10
+msgid "10. Gastos de representación"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:mis.report.kpi,description:l10n_do_mis_reports.kpi_a1_10
+msgid "10. Patrimonio"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:mis.report.kpi,description:l10n_do_mis_reports.kpi_a1_10_1
+msgid "10.1 Capital suscrito y pagado"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:mis.report.kpi,description:l10n_do_mis_reports.kpi_b1_10_1
+msgid "10.1 Relaciones públicas"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:mis.report.kpi,description:l10n_do_mis_reports.kpi_b1_10_2
+msgid "10.2 Publicidad"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:mis.report.kpi,description:l10n_do_mis_reports.kpi_a1_10_2
+msgid "10.2 Reserva legal"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:mis.report.kpi,description:l10n_do_mis_reports.kpi_a1_10_3
+msgid "10.3 Superávit revaluación de activos"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:mis.report.kpi,description:l10n_do_mis_reports.kpi_b1_10_3
+msgid "10.3 Viajes"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:mis.report.kpi,description:l10n_do_mis_reports.kpi_a1_10_4
+msgid "10.4 Beneficios (pérdidas) de ejercicios anteriores"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:mis.report.kpi,description:l10n_do_mis_reports.kpi_b1_10_4
+msgid "10.4 Donaciones"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:mis.report.kpi,description:l10n_do_mis_reports.kpi_a1_10_5
+msgid "10.5 Beneficio (pérdida) del ejercicio actual"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:mis.report.kpi,description:l10n_do_mis_reports.kpi_b1_10_5
+msgid "10.5 Donaciones a Proindustria (Ley No. 392-07)"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:mis.report.kpi,description:l10n_do_mis_reports.kpi_a1_10_6
+msgid "10.6 Otras reservas"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:mis.report.kpi,description:l10n_do_mis_reports.kpi_b1_10_6
+msgid "10.6 Otros gastos de representación"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:mis.report.kpi,description:l10n_do_mis_reports.kpi_b1_10_7
+msgid "10.7 Promociones"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:mis.report.kpi,description:l10n_do_mis_reports.kpi_b1_10_8
+msgid "10.8 ITBIS pagado en proporcionalidad"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:mis.report.kpi,description:l10n_do_mis_reports.kpi_b1_11
+msgid "11. Otras deducciones admitidas"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:mis.report.kpi,description:l10n_do_mis_reports.kpi_a1_11
+msgid "11. Total pasivos y patrimonio"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:mis.report.kpi,description:l10n_do_mis_reports.kpi_b1_11_1
+msgid "11.1 Primas de seguros"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:mis.report.kpi,description:l10n_do_mis_reports.kpi_b1_11_2
+msgid "11.2 Cuotas y otras contribuciones"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:mis.report.kpi,description:l10n_do_mis_reports.kpi_b1_11_4
+msgid "11.4 Destrucción de inventario autorizado por DGII"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:mis.report.kpi,description:l10n_do_mis_reports.kpi_b1_12
+msgid "12. Gastos financieros"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:mis.report.kpi,description:l10n_do_mis_reports.kpi_b1_12_1
+msgid "12.1 Por préstamos con instituciones financieras locales"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:mis.report.kpi,description:l10n_do_mis_reports.kpi_b1_12_10
+msgid "12.10 Otros gastos financieros"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:mis.report.kpi,description:l10n_do_mis_reports.kpi_b1_12_2
+msgid "12.2 Por préstamos con entidades del exterior"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:mis.report.kpi,description:l10n_do_mis_reports.kpi_b1_12_3
+msgid "12.3 Por préstamos con entidades relacionadas locales"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:mis.report.kpi,description:l10n_do_mis_reports.kpi_b1_12_4
+msgid "12.4 Por préstamos con entidades relacionadas del exterior"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:mis.report.kpi,description:l10n_do_mis_reports.kpi_b1_12_5
+msgid "12.5 Por préstamos con personas físicas"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:mis.report.kpi,description:l10n_do_mis_reports.kpi_b1_12_6
+msgid "12.6 Por préstamos con personas físicas relacionadas locales"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:mis.report.kpi,description:l10n_do_mis_reports.kpi_b1_12_7
+msgid "12.7 Por préstamos con personas físicas relacionadas en el exterior"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:mis.report.kpi,description:l10n_do_mis_reports.kpi_b1_12_8
+msgid ""
+"12.8 Por retención de impuesto a la emisión de cheques y pagos por "
+"transferencias electrónicas (.0020)"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:mis.report.kpi,description:l10n_do_mis_reports.kpi_b1_12_9
+msgid "12.9 Por préstamos con entidades acogidas a regímenes especiales"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:mis.report.kpi,description:l10n_do_mis_reports.kpi_b1_13
+msgid "13. Gastos extraordinarios"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:mis.report.kpi,description:l10n_do_mis_reports.kpi_b1_13_1
+msgid "13.1 Por pérdidas en ventas de activos depreciables"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:mis.report.kpi,description:l10n_do_mis_reports.kpi_b1_13_2
+msgid "13.2 Por pérdidas en ventas de bienes de capital"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:mis.report.kpi,description:l10n_do_mis_reports.kpi_b1_13_3
+msgid "13.3 Pérdidas por cuentas incobrables"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:mis.report.kpi,description:l10n_do_mis_reports.kpi_b1_13_4
+msgid "13.4 Provisión cuentas incobrables"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:mis.report.kpi,description:l10n_do_mis_reports.kpi_b1_13_5
+msgid "13.5 Por diferencias negativas cambiarias"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:mis.report.kpi,description:l10n_do_mis_reports.kpi_b1_13_6
+msgid "13.6 Otros gastos extraordinarios"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:mis.report.kpi,description:l10n_do_mis_reports.kpi_b1_13_7
+msgid "13.7 Provisión de inventario"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:mis.report.kpi,description:l10n_do_mis_reports.kpi_b1_13_8
+msgid "13.8 Otras provisiones"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:mis.report.kpi,description:l10n_do_mis_reports.kpi_b1_14
+msgid "14. Beneficio (pérdida) del ejerc. antes de imp. sobre la renta"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:mis.report.kpi,description:l10n_do_mis_reports.kpi_b1_15
+msgid "15. Total"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:mis.report.kpi,description:l10n_do_mis_reports.kpi_a1_2
+msgid "2. Activos fijos"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:mis.report.kpi,description:l10n_do_mis_reports.kpi_b1_2
+msgid "2. Ingresos financieros"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:mis.report.kpi,description:l10n_do_mis_reports.kpi_a1_2_1
+msgid "2.1 Edificaciones (categoría I)"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:mis.report.kpi,description:l10n_do_mis_reports.kpi_b1_2_1
+msgid ""
+"2.1 Intereses percibidos por inversiones financieras en instituciones "
+"reguladas por las autoridades monetarias"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:mis.report.kpi,description:l10n_do_mis_reports.kpi_a1_2_2
+msgid "2.2 Edificaciones de explotaciones agropecuarias (categoría I)"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:mis.report.kpi,description:l10n_do_mis_reports.kpi_b1_2_2
+msgid ""
+"2.2 Intereses percibidos por inversiones financieras de instituciones no "
+"reguladas por las autoridades monetarias"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:mis.report.kpi,description:l10n_do_mis_reports.kpi_a1_2_3
+msgid "2.3 Automóviles y equipos (categoría 2)"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:mis.report.kpi,description:l10n_do_mis_reports.kpi_b1_2_3
+msgid "2.3 Por dividendos"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:mis.report.kpi,description:l10n_do_mis_reports.kpi_b1_2_4
+msgid "2.4 Intereses por préstamos con entidades relacionadas"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:mis.report.kpi,description:l10n_do_mis_reports.kpi_a1_2_4
+msgid "2.4 Otros activos fijos depreciables (categoría 3)"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:mis.report.kpi,description:l10n_do_mis_reports.kpi_b1_2_5
+msgid "2.5 Intereses por préstamos con entidades no relacionadas"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:mis.report.kpi,description:l10n_do_mis_reports.kpi_a1_2_5
+msgid "2.5 Otros activos fijos no depreciables (incluye terrenos urbanos)"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:mis.report.kpi,description:l10n_do_mis_reports.kpi_a1_2_6
+msgid "2.6 Otros activos fijos no depreciables (incluye terrenos rurales)"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:mis.report.kpi,description:l10n_do_mis_reports.kpi_b1_2_6
+msgid "2.6 Otros ingresos financieros"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:mis.report.kpi,description:l10n_do_mis_reports.kpi_a1_2_7
+msgid "2.7 Revaluación de activos"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:mis.report.kpi,description:l10n_do_mis_reports.kpi_b1_3
+msgid "3. Ingresos extraordinarios"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:mis.report.kpi,description:l10n_do_mis_reports.kpi_a1_3
+msgid "3. Inversiones"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:mis.report.kpi,description:l10n_do_mis_reports.kpi_a1_3_1
+msgid "3.1 Depósitos"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:mis.report.kpi,description:l10n_do_mis_reports.kpi_b1_3_1
+msgid "3.1 Por ventas de activos depreciables"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:mis.report.kpi,description:l10n_do_mis_reports.kpi_a1_3_2
+msgid "3.2 Acciones"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:mis.report.kpi,description:l10n_do_mis_reports.kpi_b1_3_2
+msgid "3.2 Por ventas de bienes de capital"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:mis.report.kpi,description:l10n_do_mis_reports.kpi_a1_3_3
+msgid "3.3 Otras inversiones"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:mis.report.kpi,description:l10n_do_mis_reports.kpi_b1_3_3
+msgid "3.3 Por diferencias positivas cambiarias"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:mis.report.kpi,description:l10n_do_mis_reports.kpi_b1_3_4
+msgid "3.4 Ingresos correspondientes a otros ejercicios"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:mis.report.kpi,description:l10n_do_mis_reports.kpi_b1_3_5
+msgid "3.5 Otros ingresos extraordinarios"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:mis.report.kpi,description:l10n_do_mis_reports.kpi_a1_4
+msgid "4. Otros activos"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:mis.report.kpi,description:l10n_do_mis_reports.kpi_b1_4
+msgid "4. Total"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:mis.report.kpi,description:l10n_do_mis_reports.kpi_a1_4_1
+msgid "4.1 Otros activos no amortizables"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:mis.report.kpi,description:l10n_do_mis_reports.kpi_a1_4_2
+msgid "4.2 Impuesto sobre la renta diferido o anticipado"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:mis.report.kpi,description:l10n_do_mis_reports.kpi_a1_4_3
+msgid "4.3 Otros activos amortizables"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:mis.report.kpi,description:l10n_do_mis_reports.kpi_b1_5
+msgid "5. Costo de venta"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:mis.report.kpi,description:l10n_do_mis_reports.kpi_a1_5
+msgid "5. Provisiones para riesgos y gastos"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:mis.report.kpi,description:l10n_do_mis_reports.kpi_a1_5_1
+msgid "5.1 Depreciación acumulada activos fijos (categoría I)"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:mis.report.kpi,description:l10n_do_mis_reports.kpi_a1_5_2
+msgid ""
+"5.2 Depreciación acumulada activos fijos edificaciones agropecuarias "
+"(categoría I)"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:mis.report.kpi,description:l10n_do_mis_reports.kpi_a1_5_3
+msgid "5.3 Depreciación acumulada activos fijos (categoría 2)"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:mis.report.kpi,description:l10n_do_mis_reports.kpi_a1_5_4
+msgid "5.4 Depreciación acumulada activos fijos (categoría 3)"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:mis.report.kpi,description:l10n_do_mis_reports.kpi_a1_5_5
+msgid "5.5 Para cuentas incobrables"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:mis.report.kpi,description:l10n_do_mis_reports.kpi_a1_5_6
+msgid "5.6 Provisión de inventario"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:mis.report.kpi,description:l10n_do_mis_reports.kpi_a1_5_7
+msgid "5.7 Otras provisiones"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:mis.report.kpi,description:l10n_do_mis_reports.kpi_b1_6
+msgid "6. Gastos de personal"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:mis.report.kpi,description:l10n_do_mis_reports.kpi_a1_6
+msgid "6. Total activos"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:mis.report.kpi,description:l10n_do_mis_reports.kpi_b1_6_1
+msgid "6.1 Sueldos y salarios"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:mis.report.kpi,description:l10n_do_mis_reports.kpi_b1_6_2
+msgid "6.2 Retribuciones complementarias"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:mis.report.kpi,description:l10n_do_mis_reports.kpi_b1_6_3
+msgid "6.3 Seguros"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:mis.report.kpi,description:l10n_do_mis_reports.kpi_b1_6_4
+msgid "6.4 Aportación seguridad social"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:mis.report.kpi,description:l10n_do_mis_reports.kpi_b1_6_5
+msgid "6.5 Aporte INFOTEP"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:mis.report.kpi,description:l10n_do_mis_reports.kpi_b1_6_6
+msgid "6.6 Otros gastos de personal"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:mis.report.kpi,description:l10n_do_mis_reports.kpi_b1_6_7
+msgid "6.7 ITBIS pagado en proporcionalidad"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:mis.report.kpi,description:l10n_do_mis_reports.kpi_a1_7
+msgid "7. Acreedores a corto plazo"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:mis.report.kpi,description:l10n_do_mis_reports.kpi_b1_7
+msgid "7. Gastos por trabajos, suministros y servicios"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:mis.report.kpi,description:l10n_do_mis_reports.kpi_b1_7_1
+msgid "7.1 Honorarios por servicios profesionales (personas físicas)"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:mis.report.kpi,description:l10n_do_mis_reports.kpi_a1_7_1
+msgid "7.1 Préstamos"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:mis.report.kpi,description:l10n_do_mis_reports.kpi_a1_7_2
+msgid "7.2 Cuentas por pagar"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:mis.report.kpi,description:l10n_do_mis_reports.kpi_b1_7_2
+msgid "7.2 Honorarios por servicios profesionales (personas morales)"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:mis.report.kpi,description:l10n_do_mis_reports.kpi_b1_7_3
+msgid "7.3 Honorarios por servicios del exterior (Ley No. 392-07)"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:mis.report.kpi,description:l10n_do_mis_reports.kpi_a1_7_3
+msgid "7.3 Impuestos por pagar"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:mis.report.kpi,description:l10n_do_mis_reports.kpi_b1_7_4
+msgid "7.4 Honorarios por servicios del exterior (personas físicas y morales)"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:mis.report.kpi,description:l10n_do_mis_reports.kpi_a1_7_4
+msgid "7.4 Otras cuentas por pagar"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:mis.report.kpi,description:l10n_do_mis_reports.kpi_a1_7_5
+msgid "7.5 Cobros anticipados"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:mis.report.kpi,description:l10n_do_mis_reports.kpi_b1_7_5
+msgid ""
+"7.5 Seguridad, mensajería, transportes y otros servicios (personas físicas)"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:mis.report.kpi,description:l10n_do_mis_reports.kpi_a1_7_6
+msgid "7.6 Aportes para futura capitalización"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:mis.report.kpi,description:l10n_do_mis_reports.kpi_b1_7_6
+msgid ""
+"7.6 Seguridad, mensajería, transportes y otros servicios (personas morales)"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:mis.report.kpi,description:l10n_do_mis_reports.kpi_b1_7_7
+msgid "7.7 Otros gastos por trabajos, suministros y servicios"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:mis.report.kpi,description:l10n_do_mis_reports.kpi_b1_7_8
+msgid "7.8 ITBIS pagado en proporcionalidad"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:mis.report.kpi,description:l10n_do_mis_reports.kpi_a1_8
+msgid "8. Acreedores a largo plazo"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:mis.report.kpi,description:l10n_do_mis_reports.kpi_b1_8
+msgid "8. Arrendamientos"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:mis.report.kpi,description:l10n_do_mis_reports.kpi_b1_8_1
+msgid "8.1 De inmuebles (a personas físicas)"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:mis.report.kpi,description:l10n_do_mis_reports.kpi_a1_8_1
+msgid "8.1 Préstamos hipotecarios"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:mis.report.kpi,description:l10n_do_mis_reports.kpi_b1_8_2
+msgid "8.2 De inmuebles (a personas morales)"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:mis.report.kpi,description:l10n_do_mis_reports.kpi_a1_8_2
+msgid "8.2 Préstamos comerciales con instituciones financieras locales"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:mis.report.kpi,description:l10n_do_mis_reports.kpi_b1_8_3
+msgid "8.3 Otros arrendamientos"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:mis.report.kpi,description:l10n_do_mis_reports.kpi_a1_8_3
+msgid "8.3 Préstamos comerciales con instituciones financieras del exterior"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:mis.report.kpi,description:l10n_do_mis_reports.kpi_b1_8_4
+msgid "8.4 ITBIS pagado en proporcionalidad"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:mis.report.kpi,description:l10n_do_mis_reports.kpi_a1_8_4
+msgid "8.4 Préstamos con entidades relacionadas locales"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:mis.report.kpi,description:l10n_do_mis_reports.kpi_a1_8_5
+msgid "8.5 Préstamos con entidades relacionadas del exterior"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:mis.report.kpi,description:l10n_do_mis_reports.kpi_a1_8_6
+msgid "8.6 Préstamos con entidades acogidas a regímenes especiales"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:mis.report.kpi,description:l10n_do_mis_reports.kpi_a1_8_7
+msgid "8.7 Préstamos con organismos internacionales"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:mis.report.kpi,description:l10n_do_mis_reports.kpi_a1_8_8
+msgid "8.8 Préstamos con accionistas"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:mis.report.kpi,description:l10n_do_mis_reports.kpi_b1_9
+msgid "9. Gastos de activos fijos"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:mis.report.kpi,description:l10n_do_mis_reports.kpi_a1_9
+msgid "9. Otros pasivos"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:mis.report.kpi,description:l10n_do_mis_reports.kpi_b1_9_1
+msgid "9.1 Depreciación de activos fijos (categoría 1)"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:mis.report.kpi,description:l10n_do_mis_reports.kpi_b1_9_2
+msgid "9.2 Depreciación de activos fijos (categoría 2)"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:mis.report.kpi,description:l10n_do_mis_reports.kpi_b1_9_3
+msgid "9.3 Depreciación de activos fijos (categoría 3)"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:mis.report.kpi,description:l10n_do_mis_reports.kpi_b1_9_4
+msgid "9.4 Reparaciones de activos fijos (categoría 1)"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:mis.report.kpi,description:l10n_do_mis_reports.kpi_b1_9_5
+msgid "9.5 Reparaciones de activos fijos (categoría 2 y 3)"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:mis.report.kpi,description:l10n_do_mis_reports.kpi_b1_9_6
+msgid "9.6 Mantenimiento de los activos fijos"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:mis.report.kpi,description:l10n_do_mis_reports.kpi_b1_9_7
+msgid "9.7 Amortización bienes intangibles"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:mis.report.kpi,description:l10n_do_mis_reports.kpi_b1_9_8
+msgid "9.8 Amortización mejoras en propiedades arrendadas"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:mis.report.kpi,description:l10n_do_mis_reports.kpi_b1_9_9
+msgid "9.9 ITBIS pagado en proporcionalidad"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:ir.model,name:l10n_do_mis_reports.model_account_account
+msgid "Account"
+msgstr "Cuenta"
+
+#. module: l10n_do_mis_reports
+#. odoo-python
+#: code:addons/l10n_do_mis_reports/models/account_account.py:0
+msgid ""
+"Account %(account)s can go to only one box of IR-2 annex %(annex)s, but it "
+"carries the tags of boxes %(boxes)s. Remove all but one of them."
+msgstr ""
+"La cuenta %(account)s solo puede ir a una casilla del anexo %(annex)s del "
+"IR-2, pero lleva las etiquetas de las casillas %(boxes)s. Deje solo una."
+
+#. module: l10n_do_mis_reports
+#: model:ir.model,name:l10n_do_mis_reports.model_account_account_tag
+msgid "Account Tag"
+msgstr "Etiqueta de cuenta"
+
+#. module: l10n_do_mis_reports
+#: model:ir.model.fields,field_description:l10n_do_mis_reports.field_l10n_do_financial_statement_wizard__allowed_company_ids
+msgid "Allowed Company"
+msgstr "Empresas permitidas"
+
+#. module: l10n_do_mis_reports
+#: model:mis.report.kpi,description:l10n_do_mis_reports.kpi_bs_ha
+msgid "Assets"
+msgstr "Activos"
+
+#. module: l10n_do_mis_reports
+#: model:mis.report.kpi,description:l10n_do_mis_reports.kpi_bs_a13
+msgid "Balances in accounts outside the chart's classes"
+msgstr "Saldos en cuentas fuera de las clases del catálogo"
+
+#. module: l10n_do_mis_reports
+#: model:mis.report.kpi,description:l10n_do_mis_reports.kpi_cf_f1
+msgid "Borrowings, net"
+msgstr "Préstamos obtenidos (pagados), neto"
+
+#. module: l10n_do_mis_reports
+#: model:ir.model.fields,help:l10n_do_mis_reports.field_account_account_tag__l10n_do_ir2_box
+msgid ""
+"Box of the IR-2 annex A-1 or B-1 that accounts with this tag go to, written "
+"'A-1 <box>' or 'B-1 <box>'."
+msgstr ""
+"Casilla del anexo A-1 o B-1 del IR-2 a la que van las cuentas con esta "
+"etiqueta, escrita 'A-1 <casilla>' o 'B-1 <casilla>'."
+
+#. module: l10n_do_mis_reports
+#: model_terms:ir.ui.view,arch_db:l10n_do_mis_reports.l10n_do_financial_statement_wizard_view_form
+msgid "Cancel"
+msgstr "Cancelar"
+
+#. module: l10n_do_mis_reports
+#: model:mis.report.kpi,description:l10n_do_mis_reports.kpi_cf_f2
+msgid "Capital contributions and other equity movements"
+msgstr "Aportes de capital y otros movimientos de patrimonio"
+
+#. module: l10n_do_mis_reports
+#: model:mis.report.kpi,description:l10n_do_mis_reports.kpi_bs_a1
+msgid "Cash and cash equivalents"
+msgstr "Efectivo y equivalentes de efectivo"
+
+#. module: l10n_do_mis_reports
+#: model:mis.report.kpi,description:l10n_do_mis_reports.kpi_cf_c0
+msgid "Cash and cash equivalents at the beginning of the period"
+msgstr "Efectivo y equivalentes al inicio del período"
+
+#. module: l10n_do_mis_reports
+#: model:mis.report.kpi,description:l10n_do_mis_reports.kpi_cf_c1
+msgid "Cash and cash equivalents at the end of the period"
+msgstr "Efectivo y equivalentes al final del período"
+
+#. module: l10n_do_mis_reports
+#: model:mis.report.kpi,description:l10n_do_mis_reports.kpi_b1_x3
+msgid "Check (4 − 15)"
+msgstr "Comprobación (4 − 15)"
+
+#. module: l10n_do_mis_reports
+#: model:ir.model.fields,field_description:l10n_do_mis_reports.field_l10n_do_financial_statement_wizard__company_id
+msgid "Company"
+msgstr "Empresa"
+
+#. module: l10n_do_mis_reports
+#: model:ir.model.fields,field_description:l10n_do_mis_reports.field_l10n_do_financial_statement_wizard__comparative
+msgid "Comparative column"
+msgstr "Columna comparativa"
+
+#. module: l10n_do_mis_reports
+#: model:mis.report.kpi,description:l10n_do_mis_reports.kpi_pl_c1
+msgid "Cost of sales"
+msgstr "Costo de ventas"
+
+#. module: l10n_do_mis_reports
+#: model:ir.model.fields,field_description:l10n_do_mis_reports.field_l10n_do_financial_statement_wizard__create_uid
+msgid "Created by"
+msgstr "Creado por"
+
+#. module: l10n_do_mis_reports
+#: model:ir.model.fields,field_description:l10n_do_mis_reports.field_l10n_do_financial_statement_wizard__create_date
+msgid "Created on"
+msgstr "Creado el"
+
+#. module: l10n_do_mis_reports
+#: model:mis.report.kpi,description:l10n_do_mis_reports.kpi_bs_ha1
+msgid "Current assets"
+msgstr "Activos corrientes"
+
+#. module: l10n_do_mis_reports
+#: model:mis.report.kpi,description:l10n_do_mis_reports.kpi_bs_hl1
+msgid "Current liabilities"
+msgstr "Pasivos corrientes"
+
+#. module: l10n_do_mis_reports
+#: model:mis.report.kpi,description:l10n_do_mis_reports.kpi_bs_l9
+msgid "Customer advances and unidentified deposits"
+msgstr "Anticipos de clientes y depósitos por identificar"
+
+#. module: l10n_do_mis_reports
+#: model:ir.model.fields.selection,name:l10n_do_mis_reports.selection__l10n_do_financial_statement_wizard__statement__a1
+#: model:mis.report,name:l10n_do_mis_reports.mis_report_do_a1
+msgid "DO – IR-2 annex A-1, balance sheet (working paper)"
+msgstr "RD – IR-2 Anexo A-1, Balance general (papel de trabajo)"
+
+#. module: l10n_do_mis_reports
+#: model:ir.model.fields.selection,name:l10n_do_mis_reports.selection__l10n_do_financial_statement_wizard__statement__b1
+#: model:mis.report,name:l10n_do_mis_reports.mis_report_do_b1
+msgid "DO – IR-2 annex B-1, income statement (working paper)"
+msgstr "RD – IR-2 Anexo B-1, Estado de resultados (papel de trabajo)"
+
+#. module: l10n_do_mis_reports
+#: model:ir.model.fields.selection,name:l10n_do_mis_reports.selection__l10n_do_financial_statement_wizard__statement__pl
+#: model:mis.report,name:l10n_do_mis_reports.mis_report_do_pl
+msgid "DO – Income statement by nature (NIIF for SMEs)"
+msgstr "RD – Estado de resultados por naturaleza (NIIF para PYMES)"
+
+#. module: l10n_do_mis_reports
+#: model:ir.model.fields.selection,name:l10n_do_mis_reports.selection__l10n_do_financial_statement_wizard__statement__cf
+#: model:mis.report,name:l10n_do_mis_reports.mis_report_do_cf
+msgid "DO – Statement of cash flows, indirect method (NIIF for SMEs)"
+msgstr "RD – Estado de flujos de efectivo, método indirecto (NIIF para PYMES)"
+
+#. module: l10n_do_mis_reports
+#: model:ir.model.fields.selection,name:l10n_do_mis_reports.selection__l10n_do_financial_statement_wizard__statement__bs
+#: model:mis.report,name:l10n_do_mis_reports.mis_report_do_bs
+msgid "DO – Statement of financial position (NIIF for SMEs)"
+msgstr "RD – Estado de situación financiera (NIIF para PYMES)"
+
+#. module: l10n_do_mis_reports
+#: model:mis.report.kpi,description:l10n_do_mis_reports.kpi_bs_a11
+msgid "Deferred tax assets"
+msgstr "Activos por impuesto diferido"
+
+#. module: l10n_do_mis_reports
+#: model:mis.report.kpi,description:l10n_do_mis_reports.kpi_pl_g4
+msgid "Depreciation and amortisation"
+msgstr "Depreciación y amortización"
+
+#. module: l10n_do_mis_reports
+#: model:mis.report.kpi,description:l10n_do_mis_reports.kpi_cf_o2
+msgid "Depreciation, amortisation and impairment"
+msgstr "Depreciación, amortización y deterioro"
+
+#. module: l10n_do_mis_reports
+#: model:mis.report.kpi,description:l10n_do_mis_reports.kpi_cf_chk
+msgid "Difference"
+msgstr "Diferencia"
+
+#. module: l10n_do_mis_reports
+#: model:mis.report.kpi,description:l10n_do_mis_reports.kpi_a1_x2
+msgid "Difference (6 − 11)"
+msgstr "Diferencia (6 − 11)"
+
+#. module: l10n_do_mis_reports
+#: model:mis.report.kpi,description:l10n_do_mis_reports.kpi_bs_chk
+msgid "Difference (assets − liabilities and equity)"
+msgstr "Diferencia (activos − pasivos y patrimonio)"
+
+#. module: l10n_do_mis_reports
+#: model:ir.model.fields,field_description:l10n_do_mis_reports.field_account_account__display_name
+#: model:ir.model.fields,field_description:l10n_do_mis_reports.field_account_account_tag__display_name
+#: model:ir.model.fields,field_description:l10n_do_mis_reports.field_account_journal__display_name
+#: model:ir.model.fields,field_description:l10n_do_mis_reports.field_l10n_do_financial_statement_wizard__display_name
+msgid "Display Name"
+msgstr "Nombre mostrado"
+
+#. module: l10n_do_mis_reports
+#: model:mis.report.kpi,description:l10n_do_mis_reports.kpi_cf_f3
+msgid "Dividends and distributions of results"
+msgstr "Dividendos y distribuciones de resultados"
+
+#. module: l10n_do_mis_reports
+#: model:ir.actions.act_window,name:l10n_do_mis_reports.l10n_do_financial_statement_wizard_action
+#: model:ir.model,name:l10n_do_mis_reports.model_l10n_do_financial_statement_wizard
+#: model:ir.ui.menu,name:l10n_do_mis_reports.l10n_do_financial_statement_menu
+#: model_terms:ir.ui.view,arch_db:l10n_do_mis_reports.l10n_do_financial_statement_wizard_view_form
+msgid "Dominican financial statements"
+msgstr "Estados financieros RD"
+
+#. module: l10n_do_mis_reports
+#: model:mis.report.kpi,description:l10n_do_mis_reports.kpi_bs_l3
+msgid "Employee benefits payable"
+msgstr "Beneficios a empleados por pagar"
+
+#. module: l10n_do_mis_reports
+#: model:ir.model.fields,field_description:l10n_do_mis_reports.field_l10n_do_financial_statement_wizard__date_to
+msgid "End date"
+msgstr "Fecha de cierre"
+
+#. module: l10n_do_mis_reports
+#: model:ir.model.fields,help:l10n_do_mis_reports.field_account_journal__l10n_do_year_end_closing
+msgid ""
+"Entries of this journal close the fiscal year (they empty the income and "
+"expense accounts). The Dominican income statement, cash-flow statement and "
+"IR-2 annex B-1 leave them out; the balance sheet keeps them."
+msgstr ""
+"Los asientos de este diario cierran el ejercicio (saldan las cuentas de "
+"ingresos y gastos). El estado de resultados, el estado de flujos de "
+"efectivo y el anexo B-1 del IR-2 los excluyen; el balance los incluye."
+
+#. module: l10n_do_mis_reports
+#: model:mis.report.kpi,description:l10n_do_mis_reports.kpi_bs_he
+msgid "Equity"
+msgstr "Patrimonio"
+
+#. module: l10n_do_mis_reports
+#: model:mis.report.kpi,description:l10n_do_mis_reports.kpi_pl_f2
+msgid "Finance costs"
+msgstr "Costos financieros"
+
+#. module: l10n_do_mis_reports
+#: model:mis.report.kpi,description:l10n_do_mis_reports.kpi_pl_f1
+msgid "Finance income"
+msgstr "Ingresos financieros"
+
+#. module: l10n_do_mis_reports
+#: model:mis.report.kpi,description:l10n_do_mis_reports.kpi_cf_hf
+msgid "Financing activities"
+msgstr "Actividades de financiamiento"
+
+#. module: l10n_do_mis_reports
+#: model:mis.report.kpi,description:l10n_do_mis_reports.kpi_pl_g2
+msgid "General and administrative expenses"
+msgstr "Gastos generales y de administración"
+
+#. module: l10n_do_mis_reports
+#: model:mis.report.kpi,description:l10n_do_mis_reports.kpi_pl_gp
+msgid "Gross profit"
+msgstr "Utilidad bruta"
+
+#. module: l10n_do_mis_reports
+#: model:mis.report.kpi,description:l10n_do_mis_reports.kpi_a1_i
+msgid "I. Activos"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:mis.report.kpi,description:l10n_do_mis_reports.kpi_b1_i
+msgid "I. Ingresos"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:ir.model.fields,field_description:l10n_do_mis_reports.field_account_account__id
+#: model:ir.model.fields,field_description:l10n_do_mis_reports.field_account_account_tag__id
+#: model:ir.model.fields,field_description:l10n_do_mis_reports.field_account_journal__id
+#: model:ir.model.fields,field_description:l10n_do_mis_reports.field_l10n_do_financial_statement_wizard__id
+msgid "ID"
+msgstr "ID"
+
+#. module: l10n_do_mis_reports
+#: model:mis.report.kpi,description:l10n_do_mis_reports.kpi_b1_ii
+msgid "II. Costos y gastos de operaciones"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:mis.report.kpi,description:l10n_do_mis_reports.kpi_a1_ii
+msgid "II. Pasivos y patrimonio"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:account.account.tag,name:l10n_do_mis_reports.account_tag_ir2_a1_1_1
+msgid "IR-2 A-1 1.1"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:account.account.tag,name:l10n_do_mis_reports.account_tag_ir2_a1_1_10
+msgid "IR-2 A-1 1.10"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:account.account.tag,name:l10n_do_mis_reports.account_tag_ir2_a1_1_11
+msgid "IR-2 A-1 1.11"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:account.account.tag,name:l10n_do_mis_reports.account_tag_ir2_a1_1_12
+msgid "IR-2 A-1 1.12"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:account.account.tag,name:l10n_do_mis_reports.account_tag_ir2_a1_1_2
+msgid "IR-2 A-1 1.2"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:account.account.tag,name:l10n_do_mis_reports.account_tag_ir2_a1_1_3
+msgid "IR-2 A-1 1.3"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:account.account.tag,name:l10n_do_mis_reports.account_tag_ir2_a1_1_4
+msgid "IR-2 A-1 1.4"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:account.account.tag,name:l10n_do_mis_reports.account_tag_ir2_a1_1_5
+msgid "IR-2 A-1 1.5"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:account.account.tag,name:l10n_do_mis_reports.account_tag_ir2_a1_1_6
+msgid "IR-2 A-1 1.6"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:account.account.tag,name:l10n_do_mis_reports.account_tag_ir2_a1_1_7
+msgid "IR-2 A-1 1.7"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:account.account.tag,name:l10n_do_mis_reports.account_tag_ir2_a1_1_8
+msgid "IR-2 A-1 1.8"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:account.account.tag,name:l10n_do_mis_reports.account_tag_ir2_a1_1_9
+msgid "IR-2 A-1 1.9"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:account.account.tag,name:l10n_do_mis_reports.account_tag_ir2_a1_10_1
+msgid "IR-2 A-1 10.1"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:account.account.tag,name:l10n_do_mis_reports.account_tag_ir2_a1_10_2
+msgid "IR-2 A-1 10.2"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:account.account.tag,name:l10n_do_mis_reports.account_tag_ir2_a1_10_3
+msgid "IR-2 A-1 10.3"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:account.account.tag,name:l10n_do_mis_reports.account_tag_ir2_a1_10_4
+msgid "IR-2 A-1 10.4"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:account.account.tag,name:l10n_do_mis_reports.account_tag_ir2_a1_10_5
+msgid "IR-2 A-1 10.5"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:account.account.tag,name:l10n_do_mis_reports.account_tag_ir2_a1_10_6
+msgid "IR-2 A-1 10.6"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:account.account.tag,name:l10n_do_mis_reports.account_tag_ir2_a1_2_1
+msgid "IR-2 A-1 2.1"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:account.account.tag,name:l10n_do_mis_reports.account_tag_ir2_a1_2_2
+msgid "IR-2 A-1 2.2"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:account.account.tag,name:l10n_do_mis_reports.account_tag_ir2_a1_2_3
+msgid "IR-2 A-1 2.3"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:account.account.tag,name:l10n_do_mis_reports.account_tag_ir2_a1_2_4
+msgid "IR-2 A-1 2.4"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:account.account.tag,name:l10n_do_mis_reports.account_tag_ir2_a1_2_5
+msgid "IR-2 A-1 2.5"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:account.account.tag,name:l10n_do_mis_reports.account_tag_ir2_a1_2_6
+msgid "IR-2 A-1 2.6"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:account.account.tag,name:l10n_do_mis_reports.account_tag_ir2_a1_2_7
+msgid "IR-2 A-1 2.7"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:account.account.tag,name:l10n_do_mis_reports.account_tag_ir2_a1_3_1
+msgid "IR-2 A-1 3.1"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:account.account.tag,name:l10n_do_mis_reports.account_tag_ir2_a1_3_2
+msgid "IR-2 A-1 3.2"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:account.account.tag,name:l10n_do_mis_reports.account_tag_ir2_a1_3_3
+msgid "IR-2 A-1 3.3"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:account.account.tag,name:l10n_do_mis_reports.account_tag_ir2_a1_4_1
+msgid "IR-2 A-1 4.1"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:account.account.tag,name:l10n_do_mis_reports.account_tag_ir2_a1_4_2
+msgid "IR-2 A-1 4.2"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:account.account.tag,name:l10n_do_mis_reports.account_tag_ir2_a1_4_3
+msgid "IR-2 A-1 4.3"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:account.account.tag,name:l10n_do_mis_reports.account_tag_ir2_a1_5_1
+msgid "IR-2 A-1 5.1"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:account.account.tag,name:l10n_do_mis_reports.account_tag_ir2_a1_5_2
+msgid "IR-2 A-1 5.2"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:account.account.tag,name:l10n_do_mis_reports.account_tag_ir2_a1_5_3
+msgid "IR-2 A-1 5.3"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:account.account.tag,name:l10n_do_mis_reports.account_tag_ir2_a1_5_4
+msgid "IR-2 A-1 5.4"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:account.account.tag,name:l10n_do_mis_reports.account_tag_ir2_a1_5_5
+msgid "IR-2 A-1 5.5"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:account.account.tag,name:l10n_do_mis_reports.account_tag_ir2_a1_5_6
+msgid "IR-2 A-1 5.6"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:account.account.tag,name:l10n_do_mis_reports.account_tag_ir2_a1_5_7
+msgid "IR-2 A-1 5.7"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:account.account.tag,name:l10n_do_mis_reports.account_tag_ir2_a1_7_1
+msgid "IR-2 A-1 7.1"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:account.account.tag,name:l10n_do_mis_reports.account_tag_ir2_a1_7_2
+msgid "IR-2 A-1 7.2"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:account.account.tag,name:l10n_do_mis_reports.account_tag_ir2_a1_7_3
+msgid "IR-2 A-1 7.3"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:account.account.tag,name:l10n_do_mis_reports.account_tag_ir2_a1_7_4
+msgid "IR-2 A-1 7.4"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:account.account.tag,name:l10n_do_mis_reports.account_tag_ir2_a1_7_5
+msgid "IR-2 A-1 7.5"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:account.account.tag,name:l10n_do_mis_reports.account_tag_ir2_a1_7_6
+msgid "IR-2 A-1 7.6"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:account.account.tag,name:l10n_do_mis_reports.account_tag_ir2_a1_8_1
+msgid "IR-2 A-1 8.1"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:account.account.tag,name:l10n_do_mis_reports.account_tag_ir2_a1_8_2
+msgid "IR-2 A-1 8.2"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:account.account.tag,name:l10n_do_mis_reports.account_tag_ir2_a1_8_3
+msgid "IR-2 A-1 8.3"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:account.account.tag,name:l10n_do_mis_reports.account_tag_ir2_a1_8_4
+msgid "IR-2 A-1 8.4"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:account.account.tag,name:l10n_do_mis_reports.account_tag_ir2_a1_8_5
+msgid "IR-2 A-1 8.5"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:account.account.tag,name:l10n_do_mis_reports.account_tag_ir2_a1_8_6
+msgid "IR-2 A-1 8.6"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:account.account.tag,name:l10n_do_mis_reports.account_tag_ir2_a1_8_7
+msgid "IR-2 A-1 8.7"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:account.account.tag,name:l10n_do_mis_reports.account_tag_ir2_a1_8_8
+msgid "IR-2 A-1 8.8"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:account.account.tag,name:l10n_do_mis_reports.account_tag_ir2_a1_9
+msgid "IR-2 A-1 9"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:account.account.tag,name:l10n_do_mis_reports.account_tag_ir2_b1_1_1
+msgid "IR-2 B-1 1.1"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:account.account.tag,name:l10n_do_mis_reports.account_tag_ir2_b1_1_2
+msgid "IR-2 B-1 1.2"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:account.account.tag,name:l10n_do_mis_reports.account_tag_ir2_b1_1_3
+msgid "IR-2 B-1 1.3"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:account.account.tag,name:l10n_do_mis_reports.account_tag_ir2_b1_1_4
+msgid "IR-2 B-1 1.4"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:account.account.tag,name:l10n_do_mis_reports.account_tag_ir2_b1_1_5
+msgid "IR-2 B-1 1.5"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:account.account.tag,name:l10n_do_mis_reports.account_tag_ir2_b1_10_1
+msgid "IR-2 B-1 10.1"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:account.account.tag,name:l10n_do_mis_reports.account_tag_ir2_b1_10_2
+msgid "IR-2 B-1 10.2"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:account.account.tag,name:l10n_do_mis_reports.account_tag_ir2_b1_10_3
+msgid "IR-2 B-1 10.3"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:account.account.tag,name:l10n_do_mis_reports.account_tag_ir2_b1_10_4
+msgid "IR-2 B-1 10.4"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:account.account.tag,name:l10n_do_mis_reports.account_tag_ir2_b1_10_5
+msgid "IR-2 B-1 10.5"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:account.account.tag,name:l10n_do_mis_reports.account_tag_ir2_b1_10_6
+msgid "IR-2 B-1 10.6"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:account.account.tag,name:l10n_do_mis_reports.account_tag_ir2_b1_10_7
+msgid "IR-2 B-1 10.7"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:account.account.tag,name:l10n_do_mis_reports.account_tag_ir2_b1_10_8
+msgid "IR-2 B-1 10.8"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:account.account.tag,name:l10n_do_mis_reports.account_tag_ir2_b1_11_1
+msgid "IR-2 B-1 11.1"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:account.account.tag,name:l10n_do_mis_reports.account_tag_ir2_b1_11_2
+msgid "IR-2 B-1 11.2"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:account.account.tag,name:l10n_do_mis_reports.account_tag_ir2_b1_11_4
+msgid "IR-2 B-1 11.4"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:account.account.tag,name:l10n_do_mis_reports.account_tag_ir2_b1_12_1
+msgid "IR-2 B-1 12.1"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:account.account.tag,name:l10n_do_mis_reports.account_tag_ir2_b1_12_10
+msgid "IR-2 B-1 12.10"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:account.account.tag,name:l10n_do_mis_reports.account_tag_ir2_b1_12_2
+msgid "IR-2 B-1 12.2"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:account.account.tag,name:l10n_do_mis_reports.account_tag_ir2_b1_12_3
+msgid "IR-2 B-1 12.3"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:account.account.tag,name:l10n_do_mis_reports.account_tag_ir2_b1_12_4
+msgid "IR-2 B-1 12.4"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:account.account.tag,name:l10n_do_mis_reports.account_tag_ir2_b1_12_5
+msgid "IR-2 B-1 12.5"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:account.account.tag,name:l10n_do_mis_reports.account_tag_ir2_b1_12_6
+msgid "IR-2 B-1 12.6"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:account.account.tag,name:l10n_do_mis_reports.account_tag_ir2_b1_12_7
+msgid "IR-2 B-1 12.7"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:account.account.tag,name:l10n_do_mis_reports.account_tag_ir2_b1_12_8
+msgid "IR-2 B-1 12.8"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:account.account.tag,name:l10n_do_mis_reports.account_tag_ir2_b1_12_9
+msgid "IR-2 B-1 12.9"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:account.account.tag,name:l10n_do_mis_reports.account_tag_ir2_b1_13_1
+msgid "IR-2 B-1 13.1"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:account.account.tag,name:l10n_do_mis_reports.account_tag_ir2_b1_13_2
+msgid "IR-2 B-1 13.2"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:account.account.tag,name:l10n_do_mis_reports.account_tag_ir2_b1_13_3
+msgid "IR-2 B-1 13.3"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:account.account.tag,name:l10n_do_mis_reports.account_tag_ir2_b1_13_4
+msgid "IR-2 B-1 13.4"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:account.account.tag,name:l10n_do_mis_reports.account_tag_ir2_b1_13_5
+msgid "IR-2 B-1 13.5"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:account.account.tag,name:l10n_do_mis_reports.account_tag_ir2_b1_13_6
+msgid "IR-2 B-1 13.6"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:account.account.tag,name:l10n_do_mis_reports.account_tag_ir2_b1_13_7
+msgid "IR-2 B-1 13.7"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:account.account.tag,name:l10n_do_mis_reports.account_tag_ir2_b1_13_8
+msgid "IR-2 B-1 13.8"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:account.account.tag,name:l10n_do_mis_reports.account_tag_ir2_b1_2_1
+msgid "IR-2 B-1 2.1"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:account.account.tag,name:l10n_do_mis_reports.account_tag_ir2_b1_2_2
+msgid "IR-2 B-1 2.2"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:account.account.tag,name:l10n_do_mis_reports.account_tag_ir2_b1_2_3
+msgid "IR-2 B-1 2.3"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:account.account.tag,name:l10n_do_mis_reports.account_tag_ir2_b1_2_4
+msgid "IR-2 B-1 2.4"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:account.account.tag,name:l10n_do_mis_reports.account_tag_ir2_b1_2_5
+msgid "IR-2 B-1 2.5"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:account.account.tag,name:l10n_do_mis_reports.account_tag_ir2_b1_2_6
+msgid "IR-2 B-1 2.6"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:account.account.tag,name:l10n_do_mis_reports.account_tag_ir2_b1_3_1
+msgid "IR-2 B-1 3.1"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:account.account.tag,name:l10n_do_mis_reports.account_tag_ir2_b1_3_2
+msgid "IR-2 B-1 3.2"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:account.account.tag,name:l10n_do_mis_reports.account_tag_ir2_b1_3_3
+msgid "IR-2 B-1 3.3"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:account.account.tag,name:l10n_do_mis_reports.account_tag_ir2_b1_3_4
+msgid "IR-2 B-1 3.4"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:account.account.tag,name:l10n_do_mis_reports.account_tag_ir2_b1_3_5
+msgid "IR-2 B-1 3.5"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:account.account.tag,name:l10n_do_mis_reports.account_tag_ir2_b1_5
+msgid "IR-2 B-1 5"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:account.account.tag,name:l10n_do_mis_reports.account_tag_ir2_b1_6_1
+msgid "IR-2 B-1 6.1"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:account.account.tag,name:l10n_do_mis_reports.account_tag_ir2_b1_6_2
+msgid "IR-2 B-1 6.2"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:account.account.tag,name:l10n_do_mis_reports.account_tag_ir2_b1_6_3
+msgid "IR-2 B-1 6.3"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:account.account.tag,name:l10n_do_mis_reports.account_tag_ir2_b1_6_4
+msgid "IR-2 B-1 6.4"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:account.account.tag,name:l10n_do_mis_reports.account_tag_ir2_b1_6_5
+msgid "IR-2 B-1 6.5"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:account.account.tag,name:l10n_do_mis_reports.account_tag_ir2_b1_6_6
+msgid "IR-2 B-1 6.6"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:account.account.tag,name:l10n_do_mis_reports.account_tag_ir2_b1_6_7
+msgid "IR-2 B-1 6.7"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:account.account.tag,name:l10n_do_mis_reports.account_tag_ir2_b1_7_1
+msgid "IR-2 B-1 7.1"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:account.account.tag,name:l10n_do_mis_reports.account_tag_ir2_b1_7_2
+msgid "IR-2 B-1 7.2"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:account.account.tag,name:l10n_do_mis_reports.account_tag_ir2_b1_7_3
+msgid "IR-2 B-1 7.3"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:account.account.tag,name:l10n_do_mis_reports.account_tag_ir2_b1_7_4
+msgid "IR-2 B-1 7.4"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:account.account.tag,name:l10n_do_mis_reports.account_tag_ir2_b1_7_5
+msgid "IR-2 B-1 7.5"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:account.account.tag,name:l10n_do_mis_reports.account_tag_ir2_b1_7_6
+msgid "IR-2 B-1 7.6"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:account.account.tag,name:l10n_do_mis_reports.account_tag_ir2_b1_7_7
+msgid "IR-2 B-1 7.7"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:account.account.tag,name:l10n_do_mis_reports.account_tag_ir2_b1_7_8
+msgid "IR-2 B-1 7.8"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:account.account.tag,name:l10n_do_mis_reports.account_tag_ir2_b1_8_1
+msgid "IR-2 B-1 8.1"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:account.account.tag,name:l10n_do_mis_reports.account_tag_ir2_b1_8_2
+msgid "IR-2 B-1 8.2"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:account.account.tag,name:l10n_do_mis_reports.account_tag_ir2_b1_8_3
+msgid "IR-2 B-1 8.3"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:account.account.tag,name:l10n_do_mis_reports.account_tag_ir2_b1_8_4
+msgid "IR-2 B-1 8.4"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:account.account.tag,name:l10n_do_mis_reports.account_tag_ir2_b1_9_1
+msgid "IR-2 B-1 9.1"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:account.account.tag,name:l10n_do_mis_reports.account_tag_ir2_b1_9_2
+msgid "IR-2 B-1 9.2"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:account.account.tag,name:l10n_do_mis_reports.account_tag_ir2_b1_9_3
+msgid "IR-2 B-1 9.3"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:account.account.tag,name:l10n_do_mis_reports.account_tag_ir2_b1_9_4
+msgid "IR-2 B-1 9.4"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:account.account.tag,name:l10n_do_mis_reports.account_tag_ir2_b1_9_5
+msgid "IR-2 B-1 9.5"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:account.account.tag,name:l10n_do_mis_reports.account_tag_ir2_b1_9_6
+msgid "IR-2 B-1 9.6"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:account.account.tag,name:l10n_do_mis_reports.account_tag_ir2_b1_9_7
+msgid "IR-2 B-1 9.7"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:account.account.tag,name:l10n_do_mis_reports.account_tag_ir2_b1_9_8
+msgid "IR-2 B-1 9.8"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:account.account.tag,name:l10n_do_mis_reports.account_tag_ir2_b1_9_9
+msgid "IR-2 B-1 9.9"
+msgstr ""
+
+#. module: l10n_do_mis_reports
+#: model:ir.model.fields,field_description:l10n_do_mis_reports.field_account_account_tag__l10n_do_ir2_box
+msgid "IR-2 box"
+msgstr "Casilla IR-2"
+
+#. module: l10n_do_mis_reports
+#: model:mis.report.kpi,description:l10n_do_mis_reports.kpi_pl_t1
+msgid "Income tax"
+msgstr "Impuesto sobre la renta"
+
+#. module: l10n_do_mis_reports
+#: model:mis.report.kpi,description:l10n_do_mis_reports.kpi_b1_x1
+msgid "Income tax expense (not in annex B-1)"
+msgstr "Gasto de impuesto sobre la renta (no forma parte del anexo B-1)"
+
+#. module: l10n_do_mis_reports
+#: model:mis.report.kpi,description:l10n_do_mis_reports.kpi_cf_o11
+msgid "Increase (decrease) in customer advances"
+msgstr "Aumento (disminución) en anticipos de clientes"
+
+#. module: l10n_do_mis_reports
+#: model:mis.report.kpi,description:l10n_do_mis_reports.kpi_cf_o8
+msgid "Increase (decrease) in employee benefits payable"
+msgstr "Aumento (disminución) en beneficios a empleados"
+
+#. module: l10n_do_mis_reports
+#: model:mis.report.kpi,description:l10n_do_mis_reports.kpi_cf_o12
+msgid "Increase (decrease) in other liabilities"
+msgstr "Aumento (disminución) en otros pasivos"
+
+#. module: l10n_do_mis_reports
+#: model:mis.report.kpi,description:l10n_do_mis_reports.kpi_cf_o10
+msgid "Increase (decrease) in provisions"
+msgstr "Aumento (disminución) en provisiones"
+
+#. module: l10n_do_mis_reports
+#: model:mis.report.kpi,description:l10n_do_mis_reports.kpi_cf_o9
+msgid "Increase (decrease) in taxes and withholdings payable"
+msgstr "Aumento (disminución) en impuestos y retenciones por pagar"
+
+#. module: l10n_do_mis_reports
+#: model:mis.report.kpi,description:l10n_do_mis_reports.kpi_cf_o7
+msgid "Increase (decrease) in trade and other payables"
+msgstr "Aumento (disminución) en cuentas por pagar comerciales y otras"
+
+#. module: l10n_do_mis_reports
+#: model:mis.report.kpi,description:l10n_do_mis_reports.kpi_bs_a9
+#: model:mis.report.kpi,description:l10n_do_mis_reports.kpi_cf_i2
+msgid "Intangible assets"
+msgstr "Activos intangibles"
+
+#. module: l10n_do_mis_reports
+#: model:mis.report.kpi,description:l10n_do_mis_reports.kpi_bs_a4
+msgid "Inventories, net"
+msgstr "Inventarios, neto"
+
+#. module: l10n_do_mis_reports
+#: model:mis.report.kpi,description:l10n_do_mis_reports.kpi_cf_hi
+msgid "Investing activities"
+msgstr "Actividades de inversión"
+
+#. module: l10n_do_mis_reports
+#: model:mis.report.kpi,description:l10n_do_mis_reports.kpi_cf_i3
+msgid "Investments"
+msgstr "Inversiones"
+
+#. module: l10n_do_mis_reports
+#: model:ir.model,name:l10n_do_mis_reports.model_account_journal
+msgid "Journal"
+msgstr "Diario"
+
+#. module: l10n_do_mis_reports
+#: model:ir.model.fields,field_description:l10n_do_mis_reports.field_l10n_do_financial_statement_wizard__write_uid
+msgid "Last Updated by"
+msgstr "Última actualización por"
+
+#. module: l10n_do_mis_reports
+#: model:ir.model.fields,field_description:l10n_do_mis_reports.field_l10n_do_financial_statement_wizard__write_date
+msgid "Last Updated on"
+msgstr "Última actualización el"
+
+#. module: l10n_do_mis_reports
+#: model:mis.report.kpi,description:l10n_do_mis_reports.kpi_bs_e3
+msgid "Legal reserve"
+msgstr "Reserva legal"
+
+#. module: l10n_do_mis_reports
+#: model:mis.report.kpi,description:l10n_do_mis_reports.kpi_bs_hl
+msgid "Liabilities"
+msgstr "Pasivos"
+
+#. module: l10n_do_mis_reports
+#: model:mis.report.kpi,description:l10n_do_mis_reports.kpi_bs_l7
+msgid "Long-term borrowings"
+msgstr "Préstamos a largo plazo"
+
+#. module: l10n_do_mis_reports
+#: model:mis.report.kpi,description:l10n_do_mis_reports.kpi_bs_l8
+msgid "Long-term employee benefits"
+msgstr "Beneficios a empleados a largo plazo"
+
+#. module: l10n_do_mis_reports
+#: model:mis.report.kpi,description:l10n_do_mis_reports.kpi_bs_a10
+msgid "Long-term investments"
+msgstr "Inversiones a largo plazo"
+
+#. module: l10n_do_mis_reports
+#: model:mis.report.kpi,description:l10n_do_mis_reports.kpi_bs_l10
+msgid "Long-term provisions"
+msgstr "Provisiones a largo plazo"
+
+#. module: l10n_do_mis_reports
+#: model:mis.report.kpi,description:l10n_do_mis_reports.kpi_cf_x1
+msgid "Movements in accounts outside the chart's classes"
+msgstr "Movimientos en cuentas fuera de las clases del catálogo"
+
+#. module: l10n_do_mis_reports
+#: model:mis.report.kpi,description:l10n_do_mis_reports.kpi_cf_ft
+msgid "Net cash from financing activities"
+msgstr "Efectivo neto de actividades de financiamiento"
+
+#. module: l10n_do_mis_reports
+#: model:mis.report.kpi,description:l10n_do_mis_reports.kpi_cf_it
+msgid "Net cash from investing activities"
+msgstr "Efectivo neto de actividades de inversión"
+
+#. module: l10n_do_mis_reports
+#: model:mis.report.kpi,description:l10n_do_mis_reports.kpi_cf_ot
+msgid "Net cash from operating activities"
+msgstr "Efectivo neto de actividades de operación"
+
+#. module: l10n_do_mis_reports
+#: model:mis.report.kpi,description:l10n_do_mis_reports.kpi_cf_net
+msgid "Net increase (decrease) in cash and cash equivalents"
+msgstr "Aumento (disminución) neto del efectivo y equivalentes"
+
+#. module: l10n_do_mis_reports
+#: model:mis.report.kpi,description:l10n_do_mis_reports.kpi_b1_x2
+msgid "Net result"
+msgstr "Resultado neto"
+
+#. module: l10n_do_mis_reports
+#: model:mis.report.kpi,description:l10n_do_mis_reports.kpi_bs_ha2
+msgid "Non-current assets"
+msgstr "Activos no corrientes"
+
+#. module: l10n_do_mis_reports
+#: model:mis.report.kpi,description:l10n_do_mis_reports.kpi_bs_hl2
+msgid "Non-current liabilities"
+msgstr "Pasivos no corrientes"
+
+#. module: l10n_do_mis_reports
+#. odoo-python
+#: code:addons/l10n_do_mis_reports/models/account_journal.py:0
+msgid ""
+"Only general journals can be year-end closing journals (journal "
+"%(journal)s)."
+msgstr ""
+"Solo los diarios generales pueden ser diarios de cierre del ejercicio "
+"(diario %(journal)s)."
+
+#. module: l10n_do_mis_reports
+#: model:mis.report.kpi,description:l10n_do_mis_reports.kpi_cf_ho
+msgid "Operating activities"
+msgstr "Actividades de operación"
+
+#. module: l10n_do_mis_reports
+#: model:mis.report.kpi,description:l10n_do_mis_reports.kpi_pl_hg
+msgid "Operating expenses"
+msgstr "Gastos de operación"
+
+#. module: l10n_do_mis_reports
+#: model:mis.report.kpi,description:l10n_do_mis_reports.kpi_pl_op
+msgid "Operating result"
+msgstr "Resultado de operación"
+
+#. module: l10n_do_mis_reports
+#: model:mis.report.kpi,description:l10n_do_mis_reports.kpi_bs_a7
+msgid "Other current assets"
+msgstr "Otros activos corrientes"
+
+#. module: l10n_do_mis_reports
+#: model:mis.report.kpi,description:l10n_do_mis_reports.kpi_bs_l6
+msgid "Other current liabilities"
+msgstr "Otros pasivos corrientes"
+
+#. module: l10n_do_mis_reports
+#: model:mis.report.kpi,description:l10n_do_mis_reports.kpi_pl_o2
+msgid "Other expenses"
+msgstr "Otros gastos"
+
+#. module: l10n_do_mis_reports
+#: model:mis.report.kpi,description:l10n_do_mis_reports.kpi_pl_o1
+msgid "Other income"
+msgstr "Otros ingresos"
+
+#. module: l10n_do_mis_reports
+#: model:mis.report.kpi,description:l10n_do_mis_reports.kpi_bs_a12
+#: model:mis.report.kpi,description:l10n_do_mis_reports.kpi_cf_i4
+msgid "Other non-current assets"
+msgstr "Otros activos no corrientes"
+
+#. module: l10n_do_mis_reports
+#: model:mis.report.kpi,description:l10n_do_mis_reports.kpi_bs_l11
+msgid "Other non-current liabilities"
+msgstr "Otros pasivos no corrientes"
+
+#. module: l10n_do_mis_reports
+#: model:mis.report.kpi,description:l10n_do_mis_reports.kpi_pl_g7
+msgid "Other operating expenses"
+msgstr "Otros gastos de operación"
+
+#. module: l10n_do_mis_reports
+#: model:mis.report.kpi,description:l10n_do_mis_reports.kpi_bs_e4
+msgid "Other reserves and equity items"
+msgstr "Otras reservas y partidas de patrimonio"
+
+#. module: l10n_do_mis_reports
+#: model:mis.report.kpi,description:l10n_do_mis_reports.kpi_a1_x1
+msgid "Outside accounts (not in the annex)"
+msgstr "Cuentas fuera del catálogo (no forman parte del anexo)"
+
+#. module: l10n_do_mis_reports
+#: model:mis.report.kpi,description:l10n_do_mis_reports.kpi_pl_g1
+msgid "Personnel expenses"
+msgstr "Gastos de personal"
+
+#. module: l10n_do_mis_reports
+#: model:mis.report.kpi,description:l10n_do_mis_reports.kpi_bs_a6
+msgid "Prepayments"
+msgstr "Pagos anticipados"
+
+#. module: l10n_do_mis_reports
+#: model:mis.report.kpi,description:l10n_do_mis_reports.kpi_pl_g3
+msgid "Professional fees and contracted services"
+msgstr "Honorarios y servicios contratados"
+
+#. module: l10n_do_mis_reports
+#: model:mis.report.kpi,description:l10n_do_mis_reports.kpi_bs_e6
+msgid "Profit (loss) for the year"
+msgstr "Resultado del ejercicio"
+
+#. module: l10n_do_mis_reports
+#: model:mis.report.kpi,description:l10n_do_mis_reports.kpi_cf_i1
+msgid "Property, plant and equipment"
+msgstr "Propiedad, planta y equipo"
+
+#. module: l10n_do_mis_reports
+#: model:mis.report.kpi,description:l10n_do_mis_reports.kpi_bs_a8
+msgid "Property, plant and equipment, net"
+msgstr "Propiedad, planta y equipo, neto"
+
+#. module: l10n_do_mis_reports
+#: model:mis.report.kpi,description:l10n_do_mis_reports.kpi_pl_g5
+msgid "Repairs and maintenance"
+msgstr "Reparaciones y mantenimiento"
+
+#. module: l10n_do_mis_reports
+#: model:mis.report.kpi,description:l10n_do_mis_reports.kpi_pl_g6
+msgid "Representation, advertising and promotion"
+msgstr "Representación, publicidad y promoción"
+
+#. module: l10n_do_mis_reports
+#: model:mis.report.kpi,description:l10n_do_mis_reports.kpi_pl_r7
+msgid "Result before income tax"
+msgstr "Resultado antes de impuesto sobre la renta"
+
+#. module: l10n_do_mis_reports
+#: model:mis.report.kpi,description:l10n_do_mis_reports.kpi_cf_o1
+#: model:mis.report.kpi,description:l10n_do_mis_reports.kpi_pl_r8
+msgid "Result for the period"
+msgstr "Resultado del período"
+
+#. module: l10n_do_mis_reports
+#: model:mis.report.kpi,description:l10n_do_mis_reports.kpi_bs_e5
+msgid "Retained earnings"
+msgstr "Resultados acumulados"
+
+#. module: l10n_do_mis_reports
+#: model:mis.report.kpi,description:l10n_do_mis_reports.kpi_bs_e2
+msgid "Revaluation surplus"
+msgstr "Superávit por revaluación"
+
+#. module: l10n_do_mis_reports
+#: model:mis.report.kpi,description:l10n_do_mis_reports.kpi_pl_i3
+msgid "Revenue, net"
+msgstr "Ingresos de actividades ordinarias, netos"
+
+#. module: l10n_do_mis_reports
+#: model:mis.report.kpi,description:l10n_do_mis_reports.kpi_pl_i1
+msgid "Sales of goods and services"
+msgstr "Ventas de bienes y servicios"
+
+#. module: l10n_do_mis_reports
+#: model:mis.report.kpi,description:l10n_do_mis_reports.kpi_pl_i2
+msgid "Sales returns and discounts"
+msgstr "Devoluciones y descuentos sobre ventas"
+
+#. module: l10n_do_mis_reports
+#. odoo-python
+#: code:addons/l10n_do_mis_reports/wizards/l10n_do_financial_statement_wizard.py:0
+msgid "Select company %(company)s in the company switcher first."
+msgstr "Seleccione primero la empresa %(company)s en el selector de empresas."
+
+#. module: l10n_do_mis_reports
+#: model:mis.report.kpi,description:l10n_do_mis_reports.kpi_bs_e1
+msgid "Share capital"
+msgstr "Capital social"
+
+#. module: l10n_do_mis_reports
+#: model:mis.report.kpi,description:l10n_do_mis_reports.kpi_bs_l1
+msgid "Short-term borrowings and credit cards"
+msgstr "Préstamos a corto plazo y tarjetas de crédito"
+
+#. module: l10n_do_mis_reports
+#: model:mis.report.kpi,description:l10n_do_mis_reports.kpi_bs_a2
+msgid "Short-term investments"
+msgstr "Inversiones a corto plazo"
+
+#. module: l10n_do_mis_reports
+#: model:mis.report.kpi,description:l10n_do_mis_reports.kpi_bs_l5
+msgid "Short-term provisions"
+msgstr "Provisiones a corto plazo"
+
+#. module: l10n_do_mis_reports
+#: model_terms:ir.ui.view,arch_db:l10n_do_mis_reports.l10n_do_financial_statement_wizard_view_form
+msgid "Show"
+msgstr "Mostrar"
+
+#. module: l10n_do_mis_reports
+#: model:ir.model.fields,field_description:l10n_do_mis_reports.field_l10n_do_financial_statement_wizard__show_details
+msgid "Show account details"
+msgstr "Mostrar detalle por cuenta"
+
+#. module: l10n_do_mis_reports
+#: model:ir.model.fields,field_description:l10n_do_mis_reports.field_l10n_do_financial_statement_wizard__statement
+msgid "Statement"
+msgstr "Estado"
+
+#. module: l10n_do_mis_reports
+#: model:mis.report.kpi,description:l10n_do_mis_reports.kpi_bs_a5
+msgid "Tax credits and prepaid taxes"
+msgstr "Créditos fiscales e impuestos pagados por anticipado"
+
+#. module: l10n_do_mis_reports
+#: model:mis.report.kpi,description:l10n_do_mis_reports.kpi_bs_l4
+msgid "Taxes and withholdings payable"
+msgstr "Impuestos y retenciones por pagar"
+
+#. module: l10n_do_mis_reports
+#. odoo-python
+#: code:addons/l10n_do_mis_reports/wizards/l10n_do_financial_statement_wizard.py:0
+msgid ""
+"The Dominican financial statements need the Dominican chart of accounts. "
+"Company %(company)s does not use it."
+msgstr ""
+"Los estados financieros RD requieren el catálogo de cuentas dominicano. La "
+"empresa %(company)s no lo usa."
+
+#. module: l10n_do_mis_reports
+#. odoo-python
+#: code:addons/l10n_do_mis_reports/wizards/l10n_do_financial_statement_wizard.py:0
+msgid ""
+"The Dominican financial statements need the Dominican chart of accounts. "
+"None of your companies uses it."
+msgstr ""
+"Los estados financieros RD requieren el catálogo de cuentas dominicano. "
+"Ninguna de sus empresas lo usa."
+
+#. module: l10n_do_mis_reports
+#. odoo-python
+#: code:addons/l10n_do_mis_reports/wizards/l10n_do_financial_statement_wizard.py:0
+msgid ""
+"The IR-2 annexes cover a whole fiscal year: the end date must be the last "
+"day of a fiscal year of %(company)s. The nearest earlier fiscal year end is "
+"%(date)s."
+msgstr ""
+"Los anexos del IR-2 cubren un ejercicio completo: la fecha de cierre debe "
+"ser el último día de un ejercicio fiscal de %(company)s. El cierre de "
+"ejercicio anterior más cercano es el %(date)s."
+
+#. module: l10n_do_mis_reports
+#: model:mis.report.kpi,description:l10n_do_mis_reports.kpi_bs_t1
+msgid "Total assets"
+msgstr "Total activos"
+
+#. module: l10n_do_mis_reports
+#: model:mis.report.kpi,description:l10n_do_mis_reports.kpi_bs_t0
+msgid "Total current assets"
+msgstr "Total activos corrientes"
+
+#. module: l10n_do_mis_reports
+#: model:mis.report.kpi,description:l10n_do_mis_reports.kpi_bs_t2
+msgid "Total current liabilities"
+msgstr "Total pasivos corrientes"
+
+#. module: l10n_do_mis_reports
+#: model:mis.report.kpi,description:l10n_do_mis_reports.kpi_bs_t5
+msgid "Total equity"
+msgstr "Total patrimonio"
+
+#. module: l10n_do_mis_reports
+#: model:mis.report.kpi,description:l10n_do_mis_reports.kpi_bs_t3
+msgid "Total liabilities"
+msgstr "Total pasivos"
+
+#. module: l10n_do_mis_reports
+#: model:mis.report.kpi,description:l10n_do_mis_reports.kpi_bs_t6
+msgid "Total liabilities and equity"
+msgstr "Total pasivos y patrimonio"
+
+#. module: l10n_do_mis_reports
+#: model:mis.report.kpi,description:l10n_do_mis_reports.kpi_bs_t00
+msgid "Total non-current assets"
+msgstr "Total activos no corrientes"
+
+#. module: l10n_do_mis_reports
+#: model:mis.report.kpi,description:l10n_do_mis_reports.kpi_bs_t22
+msgid "Total non-current liabilities"
+msgstr "Total pasivos no corrientes"
+
+#. module: l10n_do_mis_reports
+#: model:mis.report.kpi,description:l10n_do_mis_reports.kpi_pl_gt
+msgid "Total operating expenses"
+msgstr "Total gastos de operación"
+
+#. module: l10n_do_mis_reports
+#: model:mis.report.kpi,description:l10n_do_mis_reports.kpi_bs_l2
+msgid "Trade and other payables"
+msgstr "Cuentas por pagar comerciales y otras"
+
+#. module: l10n_do_mis_reports
+#: model:mis.report.kpi,description:l10n_do_mis_reports.kpi_bs_a3
+msgid "Trade and other receivables, net"
+msgstr "Cuentas por cobrar comerciales y otras, neto"
+
+#. module: l10n_do_mis_reports
+#: model:ir.model.fields,field_description:l10n_do_mis_reports.field_account_journal__l10n_do_year_end_closing
+msgid "Year-end closing journal"
+msgstr "Diario de cierre del ejercicio"
