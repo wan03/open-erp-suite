@@ -4,6 +4,7 @@ import re
 from unittest.mock import patch
 
 from odoo.tests import new_test_user, tagged
+from odoo.tools.misc import limited_field_access_token
 
 from ..controllers.binary import WebsiteSaleSeoBinary
 from .common import WebsiteSaleSeoCase, make_png
@@ -40,6 +41,34 @@ class TestImageCache(WebsiteSaleSeoCase):
         response = self.url_open(url)
         self.assertEqual(response.status_code, 200, url)
         return response.headers.get("Cache-Control", "")
+
+    def token_url(self, record, field, unique=True):
+        """The image URL with a valid access_token, as Community signs it."""
+        token = limited_field_access_token(record, field, scope="binary")
+        url = f"/web/image/{record._name}/{record.id}/{field}?access_token={token}"
+        if unique:
+            url += f"&unique={self.unique(record)}"
+        return url
+
+    def module_off_cache_control(self, url):
+        """The Cache-Control header Community sends when both module rules are off."""
+        with (
+            patch.object(
+                WebsiteSaleSeoBinary,
+                "_website_sale_seo_is_shared_image",
+                autospec=True,
+                return_value=False,
+            ),
+            patch.object(
+                WebsiteSaleSeoBinary,
+                "_website_sale_seo_must_stay_private",
+                autospec=True,
+                return_value=False,
+            ) as rule,
+        ):
+            cache = self.cache_control(url)
+        self.assertTrue(rule.called, url)
+        return cache
 
     def assert_public(self, url):
         cache = self.cache_control(url)
@@ -209,3 +238,42 @@ class TestImageCache(WebsiteSaleSeoCase):
         variant.write({"image_variant_1920": make_png((2, 4, 6))})
         for field in ("image_variant_1920", "image_variant_512"):
             self.assert_community_headers(self.image_url(variant, field))
+
+    def test_r61_access_token_unpublished(self):
+        """R61 (#175): an unpublished product's image stays private with a token.
+
+        The token is valid, so the real image is sent rather than the placeholder.
+        With ``unique``, Community alone would mark the response public for a year.
+        """
+        self.p1.is_published = False
+        placeholder = self.url_open(self.image_url(self.p1, "image_512")).content
+        for url in (
+            self.token_url(self.p1, "image_512"),
+            self.token_url(self.p1.product_variant_id, "image_256"),
+        ):
+            self.assertNotEqual(self.url_open(url).content, placeholder, url)
+            community = self.module_off_cache_control(url)
+            for directive in ("public", "max-age=31536000"):
+                self.assertIn(directive, community, url)
+            self.assert_private(url)
+        # Without unique, R60 does not apply, but R61 still does.
+        url = self.token_url(self.p1, "image_512", unique=False)
+        self.assertNotEqual(self.url_open(url).content, placeholder, url)
+        self.assert_private(url)
+
+    def test_r61_access_token_logged_in_and_other_website(self):
+        """R61 (#175): a token does not make public what R61 keeps private."""
+        self.p2.website_id = self.other_website
+        self.assert_private(self.token_url(self.p2, "image_512"))
+        self.authenticate("cliente_portal", "cliente_portal")
+        self.assert_private(self.token_url(self.p1, "image_512"))
+        self.assert_private(self.token_url(self.website, "logo"))
+
+    def test_r60_access_token_published(self):
+        """R60 (#175): outside R61's cases, a token keeps the usual headers."""
+        # With unique, R60 applies as it does without a token.
+        url = self.token_url(self.p1, "image_512")
+        self.assertEqual(self.cache_control(url), PUBLIC)
+        # Without unique, R60 does not apply and Community's headers are kept.
+        url = self.token_url(self.p1, "image_512", unique=False)
+        self.assertEqual(self.cache_control(url), self.module_off_cache_control(url))

@@ -68,8 +68,9 @@ class WebsiteSaleSeoBinary(Binary):
             response.headers["Cache-Control"] = PUBLIC_CACHE_CONTROL
         elif not xmlid and self._website_sale_seo_must_stay_private(model, id, field):
             # Community marks a response public on its own when the visitor is
-            # the public user, whatever the record. R61 keeps these private, the
-            # way Community marks any response it does not share.
+            # the public user or the URL has an access_token, whatever the
+            # record. R61 keeps these private, the way Community marks any
+            # response it does not share.
             response.cache_control.pop("public", None)
             response.cache_control.private = True
         return response
@@ -114,15 +115,13 @@ class WebsiteSaleSeoBinary(Binary):
         """Whether R61 keeps the response private, whatever Community sends.
 
         True for a listed image field (R60) asked by a logged-in user, or of an
-        unpublished record or of another website's record. Every other response,
-        including one for a record that does not exist, keeps Community's headers.
+        unpublished record or of another website's record. This holds for a URL
+        with an ``access_token`` too, which Community marks public: a shared cache
+        must not keep a copy that outlives the share or the publication.
+        Every other response, including one for a record that does not exist,
+        keeps Community's headers.
         """
         if not record_id or not self._website_sale_seo_is_listed_image(model, field):
-            return False
-        # TODO(question 1 in the PR): a URL with an access_token is shared on
-        # purpose and Community marks it public; R61 does not say whether it
-        # overrides that, so those responses keep Community's headers.
-        if request.httprequest.args.get("access_token"):
             return False
         try:
             record_id = int(record_id)
