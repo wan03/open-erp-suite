@@ -2,6 +2,9 @@
 # The wheel bundles libxml2; it must be the same version as lxml's (2.14.6 for
 # lxml 6.1.3 in the CI image), or xmlsec refuses to load.
 xmlsec==1.3.18
+# VoIP call log and CRM (specs/voip_oca_crm.md, section 1, Q7): OCA's softphone and
+# the phone number library Community's phone_validation needs to normalise numbers.
+odoo-addon-voip_oca==19.0.1.0.2
 # WhatsApp modules (specs/mail_gateway_whatsapp_document.md, 4.1, Q9): OCA's
 # connector, released on PyPI.
 odoo-addon-mail_gateway_whatsapp==19.0.1.0.1.1
@@ -9,8 +12,23 @@ odoo-addon-mail_gateway_whatsapp==19.0.1.0.1.1
 # phone_validation normalises numbers with it, so that blocklisted numbers match whatever way
 # they are written. 8.12.57 is the version Ubuntu 24.04 ships (python3-phonenumbers).
 phonenumbers==8.12.57
+# account_cutoff_start_end_dates (#81) depends on it; the version pinned by
+# specs/oca-replacements.md §5.1 (A9, service dates on invoice lines).
+odoo-addon-account_invoice_start_end_dates==19.0.1.0.0.6
 # automation_oca 19.0 is not released yet (OCA/automation PR #58). Its pin lives in
 # test-requirements-unreleased.txt so that CI's "Detect unreleased dependencies" job stays a
 # real guard for everything else. Remove that file and pin the released package here when OCA
 # merges #58 (specs/automation_oca_mass_mailing.md, 1.2). Never upstream to OCA with it.
 -r test-requirements-unreleased.txt
+# stock_barcodes (#78) depends on web_widget_numeric_step, released for 19.0.
+odoo-addon-web_widget_numeric_step
+# l10n_do_ecf_website_sale (specs/website_storefront.md R1): OCA/e-commerce 19.0,
+# commit 1c2ab1b604e24d2b79d8f71e1e906e5ae4d93793 or later. AGPL-3, used as a module
+# dependency only.
+odoo-addon-website_sale_require_legal>=19.0.1.0.2
+# resource_booking_policy (specs/website_resource_booking.md, section 1, Q3): the OCA
+# booking engine it extends; it brings web_calendar_slot_duration.
+odoo-addon-resource_booking==19.0.1.0.2
+# currency_rate_update_bcrd (specs/currency_rate_update_bcrd.md, R1): the OCA rate
+# updater it adds a provider to, at the version the distribution pins.
+odoo-addon-currency_rate_update==19.0.1.0.1.12

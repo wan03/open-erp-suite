@@ -164,6 +164,60 @@ class TestEcfXml(EcfCommon):
             },
         )
 
+    def test_r25_email_pattern_is_dgii_xsd_pattern(self):
+        """R25 (issue #159): e-mails are checked with XML Schema's `\\w`, which,
+        unlike Python's, leaves out `_`; the 80-character limit still applies."""
+        for value, expected in (
+            ("juan.perez@example.com", "juan.perez@example.com"),
+            ("  juan.perez@example.com ", "juan.perez@example.com"),
+            ("josé+ventas@ejemplo-ficticio.do", "josé+ventas@ejemplo-ficticio.do"),
+            ("a" * 75 + "@x.do", "a" * 75 + "@x.do"),
+            ("juan_perez@example.com", None),
+            ("ventas@mi_dominio.example", None),
+            ("a" * 76 + "@x.do", None),
+            ("not an e-mail", None),
+            ("bad\x01@example.com", None),
+            ("", None),
+            (False, None),
+        ):
+            with self.subTest(value=value):
+                self.assertEqual(xmltools.clean_email(value), expected)
+
+    def test_r25_buyer_email_with_underscore(self):
+        """R25 (issue #159): a buyer e-mail with `_` does not stop the posting:
+        CorreoComprador is left out, the e-CF validates against DGII's XSD and
+        the invoice's chatter says why."""
+        self.partner_a.email = "juan_perez@example.com"
+        move = self.make_invoice()
+        self.assertEqual(move.state, "posted")
+        tree = self.xml_tree(move)
+        self.assertValidates(tree, "31")
+        self.assertXmlValues(
+            tree,
+            {
+                "Encabezado/Comprador/RNCComprador": "131000002",
+                "Encabezado/Comprador/CorreoComprador": None,
+            },
+        )
+        notes = move.message_ids.filtered(
+            lambda m: "juan_perez@example.com" in (m.body or "")
+        )
+        self.assertEqual(len(notes), 1)
+        self.assertIn("CorreoComprador", notes.body)
+
+    def test_r25_buyer_email_kept(self):
+        """R25: a buyer e-mail that fits DGII's pattern is written, with no note."""
+        self.partner_a.email = "juan.perez@example.com"
+        move = self.make_invoice()
+        tree = self.xml_tree(move)
+        self.assertValidates(tree, "31")
+        self.assertXmlValues(
+            tree, {"Encabezado/Comprador/CorreoComprador": "juan.perez@example.com"}
+        )
+        self.assertFalse(
+            move.message_ids.filtered(lambda m: "CorreoComprador" in (m.body or ""))
+        )
+
     # ------------------------------------------------------------------
     # Acceptance 7: signature
     # ------------------------------------------------------------------
@@ -419,11 +473,15 @@ class TestEcfXml(EcfCommon):
         self.assertNotIn(
             self.doc_types["34"], invoice.l10n_latam_available_document_type_ids
         )
+        # R8, R116 (spec revision of issue #50): a vendor credit note without
+        # origin is a received document unless the user sets type 34.
         bill_refund = self.make_invoice(
             move_type="in_refund", journal=self.purchase_journal, post=False
         )
-        with self.assertRaisesRegex(UserError, "not supported"):
-            bill_refund.action_post()
+        self.assertFalse(bill_refund.l10n_latam_document_type_id)
+        self.assertEqual(
+            bill_refund.l10n_latam_available_document_type_ids, self.doc_types["34"]
+        )
 
     def test_r32_r29_refusals(self):
         """R29: negative lines are refused."""
@@ -557,10 +615,11 @@ class TestEcfXml(EcfCommon):
         note = self.make_invoice(move_type="out_refund", post=False)
         with self.assertRaisesRegex(UserError, "modified document"):
             note.with_context(l10n_do_ecf_no_send=True).action_post()
+        # Within 30 days, so that the note may keep its ITBIS (R123).
         note.write(
             {
                 "l10n_do_ecf_modified_ncf": "B0100000123",
-                "l10n_do_ecf_modified_date": "2026-05-01",
+                "l10n_do_ecf_modified_date": "2026-06-01",
                 "l10n_do_ecf_modification_code": "3",
             }
         )

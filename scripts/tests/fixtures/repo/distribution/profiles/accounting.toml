@@ -1,0 +1,5 @@
+name = "accounting"
+title = "Accounting"
+description = "Fixture accounting profile."
+country = "DO"
+modules = ["automation_oca", "mis_builder", "suite_probe"]

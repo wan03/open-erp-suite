@@ -1,0 +1,4 @@
+name = "base"
+title = "Base"
+description = "Fixture base profile."
+modules = ["base", "web"]

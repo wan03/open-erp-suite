@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <!-- R45, R49, R51 -->
+    <record id="res_config_settings_view_form" model="ir.ui.view">
+        <field name="name">res.config.settings.form.l10n_do_rnc_registry</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="account.res_config_settings_view_form" />
+        <field name="arch" type="xml">
+            <xpath expr="//block[@id='account_vendor_bills']" position="after">
+                <block title="Dominican taxpayer list" id="l10n_do_rnc_registry">
+                    <setting
+                        id="l10n_do_rnc_weekly"
+                        help="Download DGII's list of all RNC taxpayers every Sunday. DGII's terms of use apply: https://dgii.gov.do/Paginas/TerminosUso.aspx"
+                    >
+                        <field name="l10n_do_rnc_weekly" />
+                        <div class="mt8" invisible="not l10n_do_rnc_weekly">
+                            <field name="l10n_do_rnc_terms_read" />
+                            <label for="l10n_do_rnc_terms_read" />
+                            <div>
+                                <a
+                                    href="https://dgii.gov.do/Paginas/TerminosUso.aspx"
+                                    target="_blank"
+                                >DGII's terms of use</a>
+                            </div>
+                            <div
+                                class="text-muted"
+                                invisible="not l10n_do_rnc_terms_info"
+                            >
+                                Confirmed: <field
+                                name="l10n_do_rnc_terms_info"
+                                class="oe_inline"
+                            />
+                            </div>
+                        </div>
+                    </setting>
+                    <setting
+                        id="l10n_do_rnc_source"
+                        string="Source and staleness"
+                        help="Which of DGII's two lists to download, and after how many days the list counts as old."
+                    >
+                        <div class="row mt8">
+                            <label for="l10n_do_rnc_source" class="col-lg-4" />
+                            <field name="l10n_do_rnc_source" class="col-lg-8" />
+                        </div>
+                        <div class="row">
+                            <label for="l10n_do_rnc_stale_days" class="col-lg-4" />
+                            <field name="l10n_do_rnc_stale_days" class="col-lg-8" />
+                        </div>
+                    </setting>
+                    <setting
+                        id="l10n_do_rnc_post_policy"
+                        company_dependent="1"
+                        string="Posting check for vendor documents"
+                        help="What happens when a vendor bill is posted while its supplier is not active in DGII's list."
+                    >
+                        <field name="l10n_do_rnc_post_policy" />
+                    </setting>
+                    <setting
+                        id="l10n_do_rnc_state"
+                        string="Registry"
+                        help="The list in use, and its imports."
+                    >
+                        <div
+                            class="text-warning"
+                            invisible="l10n_do_rnc_list_date"
+                        >The DGII taxpayer list has never been imported.</div>
+                        <div class="row" invisible="not l10n_do_rnc_list_date">
+                            <label for="l10n_do_rnc_list_date" class="col-lg-4" />
+                            <field name="l10n_do_rnc_list_date" class="col-lg-8" />
+                        </div>
+                        <div class="row">
+                            <label for="l10n_do_rnc_last_checked" class="col-lg-4" />
+                            <field name="l10n_do_rnc_last_checked" class="col-lg-8" />
+                        </div>
+                        <div class="row">
+                            <label for="l10n_do_rnc_listed_count" class="col-lg-4" />
+                            <field name="l10n_do_rnc_listed_count" class="col-lg-8" />
+                        </div>
+                        <div class="row" invisible="not l10n_do_rnc_last_run_id">
+                            <label for="l10n_do_rnc_last_run_id" class="col-lg-4" />
+                            <div class="col-lg-8">
+                                <field name="l10n_do_rnc_last_run_id" />
+                                (<field name="l10n_do_rnc_last_run_state" />)
+                            </div>
+                        </div>
+                        <div class="mt8">
+                            <button
+                                name="action_l10n_do_rnc_import_now"
+                                type="object"
+                                string="Import now"
+                                class="btn-link"
+                                icon="oi-arrow-right"
+                            />
+                            <button
+                                name="action_l10n_do_rnc_upload"
+                                type="object"
+                                string="Upload a file"
+                                class="btn-link"
+                                icon="oi-arrow-right"
+                            />
+                            <button
+                                name="action_l10n_do_rnc_open_runs"
+                                type="object"
+                                string="Imports"
+                                class="btn-link"
+                                icon="oi-arrow-right"
+                            />
+                        </div>
+                    </setting>
+                </block>
+            </xpath>
+        </field>
+    </record>
+</odoo>

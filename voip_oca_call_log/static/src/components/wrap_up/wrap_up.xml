@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!-- Copyright 2026 open-erp-suite contributors
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<templates xml:space="preserve">
+    <t t-name="voip_oca_call_log.WrapUp">
+        <div class="o_voip_wrap_up d-flex flex-column gap-2 p-3">
+            <div class="d-flex flex-column">
+                <span class="fw-bolder">Call ended</span>
+                <span
+                    t-if="call.linkedRecord"
+                    class="o_voip_wrap_up_record text-truncate"
+                    t-esc="call.linkedRecord.name"
+                />
+                <span class="small text-muted">
+                    <i class="px-1" t-att-class="call.iconTypeCall" />
+                    <t t-esc="call.phoneDisplay or call.phoneNumber" />
+                    <t t-if="call.durationDisplay"> · <t
+                        t-esc="call.durationDisplay"
+                    /></t>
+                </span>
+            </div>
+            <label class="small fw-bold mb-0">Outcome
+                <select
+                class="form-select o_voip_wrap_up_outcome"
+                t-model="state.outcome"
+            >
+                <t t-foreach="wrap.outcomes or []" t-as="option" t-key="option[0]">
+                    <option t-att-value="option[0]" t-esc="option[1]" />
+                </t>
+            </select>
+            </label>
+            <label class="small fw-bold mb-0">Note
+                <textarea
+                class="form-control o_voip_wrap_up_note"
+                rows="3"
+                t-model="state.note"
+            />
+            </label>
+            <div t-if="wrap.activityActive" class="form-check">
+                <label class="form-check-label">
+                    <input
+                    type="checkbox"
+                    class="form-check-input o_voip_wrap_up_activity_done"
+                    t-model="state.markDone"
+                />
+                    Mark the activity done
+                </label>
+            </div>
+            <t t-if="wrap.followupAllowed">
+                <div class="form-check">
+                    <label class="form-check-label">
+                        <input
+                        type="checkbox"
+                        class="form-check-input o_voip_wrap_up_followup"
+                        t-model="state.followup"
+                    />
+                        Schedule a follow-up call
+                    </label>
+                </div>
+                <t t-if="state.followup">
+                    <input
+                        type="date"
+                        class="form-control o_voip_wrap_up_followup_date"
+                        t-model="state.followupDate"
+                    />
+                    <input
+                        type="text"
+                        class="form-control o_voip_wrap_up_followup_summary"
+                        t-model="state.followupSummary"
+                    />
+                </t>
+            </t>
+            <div class="d-flex justify-content-end gap-2 pt-2">
+                <button
+                    class="btn btn-secondary o_voip_wrap_up_skip"
+                    t-on-click="onSkip"
+                >Skip</button>
+                <button
+                    class="btn btn-primary o_voip_wrap_up_save"
+                    t-att-disabled="state.saving"
+                    t-on-click="onSave"
+                >Save</button>
+            </div>
+        </div>
+    </t>
+</templates>
