@@ -2,7 +2,7 @@
     "name": "Easypost Shipping OCA",
     "version": "19.0.1.0.0",
     "summary": """ OCA Delivery Easypost """,
-    "author": "Binhex, Odoo Community Association (OCA)",
+    "author": "Binhex, Odoo Community Association (OCA), open-erp-suite contributors",
     "website": "https://github.com/wan03/open-erp-suite",
     "category": "Inventory/Delivery",
     "depends": [
@@ -14,6 +14,6 @@
         "views/stock_package_type.xml",
     ],
     "external_dependencies": {"python": ["easypost==7.15.0"]},
-    "installable": False,
+    "installable": True,
     "license": "AGPL-3",
 }

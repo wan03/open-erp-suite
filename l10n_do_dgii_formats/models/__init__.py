@@ -2,6 +2,7 @@ from . import account_account
 from . import account_chart_template
 from . import account_journal
 from . import account_move
+from . import account_payment_method_line
 from . import account_tax
 from . import product
 from . import res_company

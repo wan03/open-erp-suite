@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <!-- R48 -->
+    <record id="view_upload_form" model="ir.ui.view">
+        <field name="name">l10n_do_rnc.upload.form</field>
+        <field name="model">l10n_do_rnc.upload</field>
+        <field name="arch" type="xml">
+            <form>
+                <p>
+                    Choose DGII's ZIP file of all RNC taxpayers, or the .csv or .txt
+                    list it contains. The server limits the size of uploads; when the
+                    list is refused as too large, upload the ZIP instead.
+                </p>
+                <group>
+                    <field name="file" filename="file_name" />
+                    <field name="file_name" invisible="1" />
+                </group>
+                <footer>
+                    <button
+                        name="action_upload"
+                        type="object"
+                        string="Upload and import"
+                        class="btn-primary"
+                    />
+                    <button special="cancel" string="Cancel" />
+                </footer>
+            </form>
+        </field>
+    </record>
+    <record id="action_upload" model="ir.actions.act_window">
+        <field name="name">Upload the DGII taxpayer list</field>
+        <field name="res_model">l10n_do_rnc.upload</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+</odoo>

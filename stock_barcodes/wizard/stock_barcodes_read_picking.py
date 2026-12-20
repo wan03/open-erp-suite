@@ -17,9 +17,7 @@ class WizStockBarcodesReadPicking(models.TransientModel):
     _inherit = "wiz.stock.barcodes.read"
     _description = "Wizard to read barcode on picking"
 
-    picking_id = fields.Many2one(
-        comodel_name="stock.picking", string="Picking", readonly=True
-    )
+    picking_id = fields.Many2one(comodel_name="stock.picking", readonly=True)
     picking_state = fields.Selection(related="picking_id.state")
     picking_ids = fields.Many2many(
         comodel_name="stock.picking", string="Pickings", readonly=True

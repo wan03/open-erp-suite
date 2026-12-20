@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 open-erp-suite contributors
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <record id="res_currency_rate_provider_form_view" model="ir.ui.view">
+        <field name="name">res.currency.rate.provider.form (BCRD)</field>
+        <field name="model">res.currency.rate.provider</field>
+        <field
+            name="inherit_id"
+            ref="currency_rate_update.res_currency_rate_provider_form_view"
+        />
+        <field name="arch" type="xml">
+            <!-- R40: the two settings, below the currencies, for BCRD only. -->
+            <xpath expr="//field[@name='currency_ids']/.." position="after">
+                <group name="bcrd_settings" invisible="service != 'bcrd'">
+                    <field name="bcrd_date_rule" />
+                    <field name="bcrd_usd_side" />
+                </group>
+                <!-- R41: the source, as BCRD's terms of use ask. -->
+                <div
+                    name="bcrd_source"
+                    class="alert alert-info mb-0"
+                    role="status"
+                    colspan="2"
+                    invisible="service != 'bcrd'"
+                >
+                    Source:
+                    <a
+                    href="https://www.bancentral.gov.do/a/d/2538-mercado-cambiario"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >Banco Central de la República Dominicana</a>.
+                    BCRD publishes its rates on its business days, by 7:00 p.m.
+                    Santo Domingo time. The data belongs to BCRD and its terms of use
+                    apply to it.
+                </div>
+            </xpath>
+        </field>
+    </record>
+</odoo>

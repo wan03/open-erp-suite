@@ -8,6 +8,12 @@ from odoo.addons.account_cutoff_base.tests.common import AccountCutoffCommon
 
 
 class TestAccountCutoffStartEndDates(AccountCutoffCommon):
+    """OCA's tests of the cut-off lines (specs/oca-replacements.md A9, R15).
+
+    Kept from OCA/account-closing PR #383. The journal entries themselves are
+    checked in test_deferral_entry.
+    """
+
     @classmethod
     def setUpClass(cls):
         super().setUpClass()

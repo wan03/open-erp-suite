@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <!-- R18: read-only list of the registry. -->
+    <record id="view_entry_list" model="ir.ui.view">
+        <field name="name">l10n_do_rnc.entry.list</field>
+        <field name="model">l10n_do_rnc.entry</field>
+        <field name="arch" type="xml">
+            <list create="0" edit="0" delete="0">
+                <field name="number" />
+                <field name="legal_name" />
+                <field name="trade_name" optional="show" />
+                <field
+                    name="status"
+                    decoration-success="status_group == 'active'"
+                    decoration-warning="status_group == 'inactive'"
+                    decoration-danger="status_group in ('closed', 'other')"
+                />
+                <field name="status_group" column_invisible="1" />
+                <field name="regime" optional="show" />
+                <field name="start_date" optional="show" />
+                <field name="listed" />
+            </list>
+        </field>
+    </record>
+    <record id="view_entry_form" model="ir.ui.view">
+        <field name="name">l10n_do_rnc.entry.form</field>
+        <field name="model">l10n_do_rnc.entry</field>
+        <field name="arch" type="xml">
+            <form create="0" edit="0" delete="0">
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="number" />
+                        </h1>
+                        <h2>
+                            <field name="legal_name" />
+                        </h2>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="trade_name" />
+                            <field name="activity" />
+                            <field name="start_date" />
+                            <field name="regime" />
+                        </group>
+                        <group>
+                            <field name="status" />
+                            <field name="status_group" />
+                            <field name="status_since" />
+                            <field name="previous_status" />
+                            <field name="listed" />
+                            <field name="first_listed_on" />
+                            <field name="unlisted_on" />
+                            <field
+                                name="last_import_id"
+                                groups="account.group_account_manager"
+                            />
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="view_entry_search" model="ir.ui.view">
+        <field name="name">l10n_do_rnc.entry.search</field>
+        <field name="model">l10n_do_rnc.entry</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="display_name" string="Number or name" />
+                <field name="legal_name" />
+                <field name="trade_name" />
+                <filter
+                    name="active_group"
+                    string="Active"
+                    domain="[('status_group', '=', 'active'), ('listed', '=', True)]"
+                />
+                <filter
+                    name="inactive_group"
+                    string="Inactive"
+                    domain="[('status_group', 'in', ('inactive', 'other')), ('listed', '=', True)]"
+                />
+                <filter
+                    name="closed_group"
+                    string="Closed"
+                    domain="[('status_group', '=', 'closed'), ('listed', '=', True)]"
+                />
+                <separator />
+                <filter
+                    name="not_listed"
+                    string="Not listed"
+                    domain="[('listed', '=', False)]"
+                />
+                <group>
+                    <filter
+                        name="by_status"
+                        string="Status"
+                        context="{'group_by': 'status'}"
+                    />
+                </group>
+            </search>
+        </field>
+    </record>
+    <record id="action_entry" model="ir.actions.act_window">
+        <field name="name">DGII taxpayer list</field>
+        <field name="res_model">l10n_do_rnc.entry</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                The DGII taxpayer list has not been imported yet
+            </p>
+            <p>
+                Import it from the Invoicing settings, section "Dominican taxpayer list".
+            </p>
+        </field>
+    </record>
+</odoo>

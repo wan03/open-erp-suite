@@ -21,14 +21,15 @@ approval, and prints the representation DGII requires, with its QR code. Users a
 company's accountants and invoicing clerks; the company's accounting manager configures
 the certificate, the environment and the number ranges.
 
-Requirements are numbered R1…R130 (R104–R114, section D1, cover global discounts and
+Requirements are numbered R1…R138 (R104–R114, section D1, cover global discounts and
 surcharges; R115–R130, section D2, cover notes, references and modification codes,
-including notes on types 41, 43 and 47 and `CodigoModificacion` 5). "(our design)" marks
-behaviour that no allowed source prescribes and that we chose. Spanish terms are DGII's
-own names for protocol elements and are kept because the implementation must emit them
-literally. Appendix A holds the field-level format (which XML element each type needs,
-code lists, formulas and limits); the implementation session cannot read DGII's PDFs, so
-Appendix A is the reference for everything the XSDs do not say.
+including notes on types 41, 43 and 47 and `CodigoModificacion` 5; R131–R138, section
+D3, cover down payments and the invoice of the balance). "(our design)" marks behaviour
+that no allowed source prescribes and that we chose. Spanish terms are DGII's own names
+for protocol elements and are kept because the implementation must emit them literally.
+Appendix A holds the field-level format (which XML element each type needs, code lists,
+formulas and limits); the implementation session cannot read DGII's PDFs, so Appendix A
+is the reference for everything the XSDs do not say.
 
 ### Terms used in this spec
 
@@ -261,8 +262,9 @@ Appendix A is the reference for everything the XSDs do not say.
   foreign-currency moves (R34); and `MontoItem` = quantity × unit price − discount +
   surcharge. Section and note lines are not items, and neither are global adjustment
   lines (R104), which go to `DescuentosORecargos`. Items are numbered without gaps,
-  skipping adjustment lines. A move with more than 1,000 items, or with a product line
-  whose amount is negative and that is not a discount line under R104, is refused (our
+  skipping adjustment lines and down-payment deductions (R131). A move with more than
+  1,000 items, or with a product line whose amount is negative and that is neither a
+  discount line under R104 nor a down-payment deduction under R131, is refused (our
   design for both; DGII's XSDs cap lines at 1,000 and forbid negative amounts — see Q20,
   Q21). The refusal names the line and says that a discount must use a product marked as
   an e-CF discount (R104), a line discount, or a credit note.
@@ -365,9 +367,9 @@ Community marker.
   need no setup. (b) lets a user mark a "Descuento" or "Cargo por entrega" product once.
   A loyalty or coupon reward product can be marked the same way.) Any other product line
   is an item (R29). A line that matches (a) and whose product has the kind "surcharge"
-  is refused as contradictory. Down-payment deduction lines (`computation_key` starting
-  `down_payment`, or `is_downpayment` set) are never adjustment lines. When negative
-  they are refused under R29 (Q30).
+  is refused as contradictory. Down-payment lines (`computation_key` starting
+  `down_payment`, or `is_downpayment` set) are never adjustment lines under (a) or (b),
+  whatever their product's kind. Section D3 decides what they are (R131).
 
 - **R105. Sign and amount.** An adjustment line's DOP amount is the absolute value of
   its balance in company currency (for a DOP move, of its `price_subtotal`). It never
@@ -717,6 +719,144 @@ is the one its `NCFModificado` names.
   "A customer credit note cannot modify E410000000001 (type 41, a purchase document the
   company issued). Create the credit note from that vendor bill instead." The exact
   texts are the implementer's. Acceptance tests check the facts each message names.
+
+### D3. Down payments and the invoice of the balance
+
+A _down payment_ (deposit) is part of an order's price that the customer pays before the
+order is delivered or invoiced in full. Community 19.0 handles it in the `sale` module.
+The invoicing wizard of a sales order (`sale.advance.payment.inv`) can bill a percentage
+or a fixed amount as a down payment. It adds to the order one hidden line per tax
+combination (`is_downpayment` set, quantity 0) and creates a _deposit invoice_ with one
+positive line for each of them. Each such line carries in `extra_tax_data` a
+`computation_key` of the form `down_payment,<n>`, where `<n>` is the same for all lines
+of one down payment. When an online payment covers only part of an order, Community
+creates the same deposit invoice by itself (`payment.transaction._invoice_sale_orders`).
+The order's later invoice, with "deduct down payments" (the default), lists the order's
+lines in full. It then lists each down-payment line of the order again, after a section
+line, with quantity −1, the same taxes and the same `computation_key`. Each of those
+_deduction lines_ has a negative subtotal, so the invoice's total is what the customer
+still owes. Call it the _balance invoice_.
+
+DGII's most recent answer (help answer of May 2026, citing Reglamento 293-11 Art. 7)
+says that the ITBIS on a sale falls due at the first of invoicing, partial or full
+collection, or delivery of the service, so a partial collection must be backed by a
+fiscal document. Earlier answers differ on whether a deposit must be invoiced (§5d of
+the sources). That choice is the company's, and Community's flow invoices it. The
+deposit invoice is then an ordinary e-CF that declares the ITBIS of the deposit. The
+balance invoice must declare only the rest, or the ITBIS of the deposit is declared
+twice. DGII's format has no negative amounts (Appendix A.5, help answer CA4267). CA4267
+also says that an amount affecting the whole document goes in `DescuentosORecargos`, not
+in the items.
+
+**Decision (our design, Q38).** Each deduction is written as a global discount entry
+(`TipoAjuste` D) of the balance invoice, one per billing indicator, as in section D1.
+The alternatives were rejected for these reasons:
+
+- A negative item: DGII's XSDs refuse negative quantities and amounts (Appendix A.5).
+- A credit note (34) on the deposit's e-CF, plus a balance invoice at the full price:
+  this needs two DGII documents for one Odoo move, and Odoo's accounting would no longer
+  match either of them. After 30 days a credit note returns the price but not the ITBIS
+  (R123), so the ITBIS of any deposit older than 30 days would be paid twice. Deposits
+  on imported goods and long works often are older than that.
+- `MontoAvancePago` with `ValorPagar` (Appendix A.5): these fields lower only the amount
+  to pay. They leave the taxable totals and `MontoTotal` unchanged, so the balance e-CF
+  would declare the ITBIS of the whole order, and the ITBIS of the deposit would be
+  declared twice.
+
+With discount entries, the deposit's e-CF and the balance's e-CF together declare the
+order's ITBIS exactly once. The balance's `MontoTotal` equals Odoo's total (R31), and
+the receiver rebuilds the buyer's bill without a difference (R112).
+
+- **R131. Down-payment lines.** A product line (`display_type` `product`) of a move with
+  an e-CF type is a _down-payment line_ when its `extra_tax_data` has a
+  `computation_key` that starts with `down_payment`, or its `is_downpayment` is set.
+  That field belongs to `sale`, so it is read only when it exists. The sign of the
+  line's `price_subtotal`, in the move's own terms, decides what the line is:
+  1. positive: an ordinary item (R29–R38). This is a deposit being invoiced, or a
+     deposit being credited by a credit note. No other rule of this section applies to
+     it;
+  2. negative: a _down-payment deduction_ (R132–R137);
+  3. zero: ignored. It is neither an item nor an entry (our design, as R105).
+
+  The product's e-CF adjustment kind (R77a) is ignored on down-payment lines. A product
+  line that is not a down-payment line follows R29 and R104 as before.
+
+- **R132. How a deduction is written.** Deductions are written in `DescuentosORecargos`
+  as discounts. R105 (amount: absolute balance in DOP, without ITBIS), R106 (billing
+  indicator and its refusals), R107 (types), R108 (entries, order, numbering,
+  `TipoValor`, `MontoDescuentooRecargoOtraMoneda`, at most 20 entries in all), R109
+  (totals), R110 (checks before signing), R111 and R112 apply to deductions as they do
+  to discount lines, with these differences:
+  1. **Grouping.** All deductions that share one `computation_key` form one adjustment
+     (one down payment). A deduction without a `computation_key` is an adjustment of its
+     own. A down payment is never grouped with a global discount, even on the same
+     indicator.
+  2. **`TipoAjuste`** is always `D`.
+  3. **`DescripcionDescuentooRecargo`** is `Anticipo` followed by a space and the NCF of
+     the deposit invoice, when R134 finds exactly one deposit invoice for the entry's
+     lines and that invoice has an NCF. Otherwise it is the first line of the label of
+     the entry's first line, as in R108, or `Anticipo` when that label is empty. The
+     text is cut to 45 characters under R25 (our design and wording, after DGII's own
+     word for an advance in the help answers of §5d of the sources).
+  4. `MontoAvancePago` and `ValorPagar` are never written (Q39).
+
+- **R133. Refusals.** Posting a move with deductions is refused, naming the line, in the
+  cases of R106 and R107: indicator 0; an indicator the type does not allow (44 requires
+  4, 46 requires 3); no item with the deduction's indicator; a withholding tax on the
+  deduction (Q41); type 43 or 47. It is also refused when a header total of R109 would
+  fall below 0.00. The message then says that the down payment is larger than the
+  remaining items with that indicator, and that the way forward is a credit note on the
+  deposit invoice (our design).
+
+- **R134. Deposit invoices (needs `sale`).** When the move's lines have the field
+  `sale_line_ids`, the _deposit invoices_ of a deduction are the customer invoices
+  (`out_invoice`) other than the move itself that have a down-payment line with a
+  positive quantity linked to one of the deduction's sales-order lines. A deposit
+  invoice whose `payment_state` is `reversed` is left out. Before a customer invoice
+  with deductions is signed, posting is refused, naming the deduction and the deposit
+  invoice, when a deposit invoice:
+  1. is not posted (draft or cancelled);
+  2. has a commercial partner other than the move's (our design, after R121: one sale,
+     one acquirer);
+  3. has a latest e-CF document that is `rejected` or `annulled`. For DGII that number
+     holds no valid document, so the deposit's ITBIS was never declared (our design, as
+     R122).
+
+  A deposit invoice without an e-CF passes check 3. This covers a deposit posted before
+  the company issued e-CF, or one with a series-B NCF. A deposit whose e-CF is still
+  `to_send`, `sent` or `send_failed` passes too, because R95 sends the oldest document
+  first. When no deposit invoice can be found (`sale` not installed, or deduction lines
+  typed by hand), nothing is checked and the description falls back to the label (as
+  R121 does for references typed by hand). Credit and debit notes are not checked under
+  this requirement, but R132.3 still uses the deposit invoice's NCF when R134 finds one.
+
+- **R135. Notes on a balance invoice.** Community's reversal (R117) and its debit-note
+  wizard with copied lines keep the deduction lines, their `extra_tax_data` and their
+  `is_downpayment`. A deduction stays negative in the note's own terms, so the note
+  writes it as in R132. R105's rule for code 2 (every adjustment line 0.00) covers
+  deductions. So do R123 and R124: after 30 days, deductions lose their ITBIS taxes as
+  items do, and become exempt (indicator 4). R125's open balance is counted with
+  `MontoTotal`, which is already net of the down payments.
+
+- **R136. Down payments larger than the rest.** When a final invoice's total would be
+  negative, Community turns it into a credit note (`sale.order._create_invoices`,
+  `action_switch_move_type`). This happens when the down payments exceed what is left to
+  invoice. In that credit note the order's lines have negative subtotals and the
+  down-payment lines positive ones. The negative product lines are refused under R29,
+  and the refusal says that the deposit invoice should be credited instead (R117) (our
+  design; see Out of scope).
+
+- **R137. Printed representation.** R113 applies: each deduction entry is listed between
+  the items and the totals with its description, the billing indicator in words and its
+  amount, shown negative. The taxable and exempt subtotals are those of R109. Nothing
+  else is added (our design).
+
+- **R138. Receiver and storefront.** Nothing changes in the receiver
+  (`specs/l10n_do_ecf_receiver.md` R43). It spreads each deduction entry over the items
+  of its indicator, like any discount. The buyer's bill for the balance invoice is thus
+  net of the deposit, and its bill for the deposit invoice carries the deposit's ITBIS.
+  `website_storefront` R23 gives the deposit invoice and the balance invoice of one
+  order the same type (31 or 32). This module does not compare the two types (Q40).
 
 ### E. Signing
 
@@ -1242,7 +1382,8 @@ All names below are ours. New fields on existing models are prefixed `l10n_do_ec
 - `uom.uom`: DGII unit code (R79).
 - `product.template`: e-CF adjustment kind (none / discount / surcharge; R77a, R104).
   The global adjustments themselves are not stored: they are computed from the move's
-  lines when the XML is built (R104–R108).
+  lines when the XML is built (R104–R108). Down-payment deductions are not stored either
+  (R131).
 
 **Dependencies (Odoo Community 19.0, all LGPL-3):** `l10n_do` (chart, ITBIS and
 withholding taxes, fiscal positions), `l10n_latam_invoice_document` (document types,
@@ -1811,11 +1952,139 @@ with `lxml` against `specs/l10n_do_ecf/xsd` (types 33 and 34 against DGII's file
     LLC", "US123456789" and the 30-day text of R80. The PDF of test 43.1's note has no
     buyer block.
 
-Each of these is a `TransactionCase`, except 15, 32, 34 and 50 and the PDF check of 49
-(report rendering, checked by text extraction from the PDF), 18 (`HttpCase`, calling the
-controller) and the ACECF cases of 30 (`HttpCase`, posting to the controller with the
-clock frozen). One browser tour covers tests 4, 9 and 15 as a user journey: create an
-invoice → post → see the accepted state and the security code on the form → print.
+**Down payments (tests 51–55).** Common setup: taxes `T18` and `EX`, partners A, C and
+E, and products `DESC` and `CARGO`, all as in test 31. The pre-certification ranges of
+R93 apply, unused, so the first number of each type ends in 1. The fake DGII server
+accepts every document unless a case says otherwise. Every invoice is due on its own
+date (`TipoPago` 1). A line "with down-payment marker _n_" is created with
+`extra_tax_data` = `{"computation_key": "down_payment,n"}`, as Community's invoicing
+wizard leaves it. Tests 51, 53, 54 and 55 do not use `sale`, and their deduction lines
+are typed directly (without `sale_line_ids`, so R134 finds no deposit invoice): quantity
+−1 and a positive unit price, as Community writes them. Documents:
+
+- **D**: type-31 invoice to A dated 01-06-2026: "Anticipo 30%" 1 × 3,000.00 `T18` and
+  "Anticipo 30%" 1 × 300.00 `EX`, both with down-payment marker 7.
+- **B**: type-31 invoice to A dated 20-07-2026, 49 days after D. In sequence order:
+  "Escritorio" (goods) 2 × 5,000.00 `T18`; "Instalación" (service) 1 × 1,000.00 `EX`; a
+  section line "Anticipos"; "Anticipo 30%" −1 × 3,000.00 `T18` with down-payment marker
+  7; "Anticipo 30%" −1 × 300.00 `EX` with down-payment marker 7.
+
+The spec writer wrote by hand the e-CF expected in 51.1–51.5, 53.1, 53.2 and 54.4, and
+the RFCE of 51.5. All were validated with `lxml` against `specs/l10n_do_ecf/xsd`
+(patched copies for type 31 and the RFCE, DGII's files otherwise), with a placeholder
+`Signature`, and all are valid. A control with the deduction written as a negative
+`Item` was rejected by the type-31 XSD.
+
+51. **(R31, R109, R111, R131, R132) Deposit and balance.**
+    1. Post D → `E310000000001`. Its XML has two `Item`s: (1, indicator 1, `MontoItem`
+       3000.00) and (2, indicator 4, 300.00). It has no `DescuentosORecargos`.
+       `MontoGravadoI1` 3000.00, `MontoExento` 300.00, `TotalITBIS1` 540.00,
+       `MontoTotal` 3840.00.
+    2. Post B → `E310000000002`. Its XML has two `Item`s: (1, indicator 1,
+       `IndicadorBienoServicio` 1, `CantidadItem` 2, `PrecioUnitarioItem` 5000.00,
+       `MontoItem` 10000.00) and (2, indicator 4, `IndicadorBienoServicio` 2, 1000.00).
+       Its `DescuentosORecargos` is:
+
+       | `NumeroLinea` | `TipoAjuste` | `DescripcionDescuentooRecargo` | `TipoValor` | `ValorDescuentooRecargo` | `MontoDescuentooRecargo` | `IndicadorFacturacionDescuentooRecargo` |
+       | ------------- | ------------ | ------------------------------ | ----------- | ------------------------ | ------------------------ | --------------------------------------- |
+       | 1             | D            | Anticipo 30%                   | $           | (none)                   | 3000.00                  | 1                                       |
+       | 2             | D            | Anticipo 30%                   | $           | (none)                   | 300.00                   | 4                                       |
+
+       Totals: `IndicadorMontoGravado` 0, `MontoGravadoTotal` and `MontoGravadoI1`
+       7000.00, `MontoExento` 700.00, `ITBIS1` 18, `TotalITBIS` and `TotalITBIS1`
+       1260.00, `MontoTotal` 8960.00, which equals B's `amount_total`. There is no
+       `MontoAvancePago` and no `ValorPagar`. Together, D and B declare 12,800.00 and an
+       ITBIS of 1,800.00, which is 18 % of 10,000.00.
+
+    3. _Two down payments._ B, but its deductions are "Anticipo 10%" −1 × 1,000.00 `T18`
+       and −1 × 100.00 `EX` with marker 7, then "Anticipo 20%" −1 × 2,000.00 `T18` and
+       −1 × 200.00 `EX` with marker 8. Entries: (1, D, "Anticipo 10%", 1000.00, 1), (2,
+       D, "Anticipo 10%", 100.00, 4), (3, D, "Anticipo 20%", 2000.00, 1), (4, D,
+       "Anticipo 20%", 200.00, 4). The totals are as in 51.2.
+    4. _With a global discount._ B plus "Descuento de temporada" 1 × −500.00 `T18` with
+       the wizard marker, placed before the section line. Entries: (1, D, "Descuento de
+       temporada", 500.00, 1), (2, D, "Anticipo 30%", 3000.00, 1), (3, D, "Anticipo
+       30%", 300.00, 4). `MontoGravadoI1` 6500.00, `TotalITBIS1` 1170.00, `MontoExento`
+       700.00, `MontoTotal` 8370.00.
+    5. _Consumer invoices._ D and B posted as type 32 to C → `E320000000001` and
+       `E320000000002`. Both are under the threshold, so RFCE are built. B's full XML
+       has the entries of 51.2, and its RFCE has `MontoGravadoTotal` and
+       `MontoGravadoI1` 7000.00, `MontoExento` 700.00, `TotalITBIS` and `TotalITBIS1`
+       1260.00, and `MontoTotal` 8960.00.
+    6. _Product kind ignored._ B with `CARGO` as the product of both deduction lines →
+       posted. The XML is as in 51.2; the lines are not refused as contradictory.
+    7. _Zero deduction._ B plus "Anticipo" −1 × 0.00 `T18` with marker 9 → posted. The
+       XML is as in 51.2.
+    8. _Round trip._ When `l10n_do_ecf_receiver` is installed, B's signed XML given to
+       the receiver's bill builder as in test 40 gives no `totals_mismatch`. The bill
+       has untaxed 7700.00, tax 1260.00 and total 8960.00. When the receiver is absent,
+       this step is skipped with a message (Q31).
+
+52. **(R131–R134, R138) Through the sales order.** This test runs only when `sale` is
+    installed. Otherwise it is skipped with a message, and the PR reports it as not run
+    (Q42). A sales order to A for "Escritorio" 2 × 5,000.00 `T18` and "Instalación" 1 ×
+    1,000.00 `EX` is confirmed.
+    1. Community's invoicing wizard, down payment of 30 % → a deposit invoice with two
+       lines, `is_downpayment` set, subtotals 3,000.00 (`T18`) and 300.00 (`EX`). Dated
+       01-06-2026, type 31, posted → `E310000000001`. The XML is as in 51.1, and each
+       `NombreItem` is the first line of the line's label.
+    2. The wizard again, regular invoice with down payments deducted → a draft with the
+       two order lines and two deduction lines. Dated 20-07-2026, type 31, posted →
+       `E310000000002`, `amount_total` 8,960.00. The XML is as in 51.2, except that both
+       entries have the description "Anticipo E310000000001".
+    3. On a second, identical order: a 30 % deposit invoice left in draft, then the
+       balance invoice posted → refused, naming the draft deposit invoice (R134.1).
+    4. The same, with the deposit invoice posted but answered with code 2 (rejected) by
+       the fake server → posting the balance invoice is refused, naming the deposit's
+       e-NCF and its state (R134.3). With the deposit still `to_send` because the fake
+       server is unreachable, the balance invoice is posted.
+    5. The same, with the deposit invoice's partner changed to "Otro Comprador SRL", RNC
+       `131000003`, before posting it → posting the balance invoice to A is refused,
+       naming both partners (R134.2).
+53. **(R123–R125, R135) Credit notes on a balance invoice.** B of 51.2, posted as
+    `E310000000002`.
+    1. Community's reversal wizard, dated 10-08-2026 (21 days), _Reverse_ → a type-34
+       note with code 1, posted as `E340000000001`. Its XML has `IndicadorNotaCredito`
+       0, `InformacionReferencia` (`E310000000002`, 20-07-2026, code 1), and the items,
+       entries and totals of 51.2: `MontoTotal` 8960.00, which equals the open balance.
+    2. Instead, the reversal dated 25-08-2026 (36 days) → the draft loses `T18` on
+       "Escritorio" and on the `T18` deduction (R124), and one chatter line lists both
+       lines. The code is 3. Posting gives a 34 with `IndicadorNotaCredito` 1. Both
+       items are indicator 4 (10000.00 and 1000.00). There is one entry, (1, D,
+       "Anticipo 30%", `$`, 3300.00, 4), because both deductions now share an indicator.
+       `MontoExento` and `MontoTotal` are 7700.00. There are no ITBIS totals and no
+       `IndicadorMontoGravado`.
+54. **(R107, R133, R136) Refusals.** "Refused" means what it means in test 38. Each
+    variant changes B of 51.2 and is posted on its own.
+    1. The `T18` deduction is −1 × 12,000.00 → refused, because `MontoGravadoI1` would
+       be −2000.00. The message names the line, says that the down payment is larger
+       than the remaining items with ITBIS 18 %, and points to a credit note on the
+       deposit invoice.
+    2. Without "Instalación" → refused: the `EX` deduction has no exempt item.
+    3. The `T18` deduction also carries an ITBIS withholding tax (withholding kind
+       "ITBIS withheld") → refused (Q41).
+    4. A type-44 invoice to E with "Servicio de mantenimiento" (service) 1 × 5,000.00
+       `EX` and "Anticipo 20%" −1 × 1,000.00 `T18` with marker 7 → refused, because 44
+       requires indicator 4. With `EX` on the deduction instead, it is posted with the
+       entry (1, D, "Anticipo 20%", `$`, 1000.00, 4), and `MontoExento` and `MontoTotal`
+       are 4000.00.
+    5. A type-43 bill with "Peaje autopista" 1 × 500.00 `EX` and a deduction −1 × 50.00
+       `EX` with marker 7 → refused, naming type 43.
+    6. A type-34 credit note to A referencing D (`E310000000001`, code 3) with
+       "Escritorio" −1 × 1,000.00 `T18` and "Anticipo 30%" 1 × 3,000.00 `T18` with
+       marker 7. This is the shape Community gives a final invoice it has switched to a
+       credit note. It is refused, naming "Escritorio", and the message points to
+       crediting the deposit invoice (R136).
+55. **(R137) Printed representation.** B's PDF lists, between the items and the totals,
+    "Anticipo 30%" twice: once with "ITBIS 18 %" and the amount −3,000.00, and once with
+    "Exento" and −300.00. The taxable subtotal shown is 7,000.00, and the exempt
+    subtotal 700.00.
+
+Each of these is a `TransactionCase`, except 15, 32, 34, 50 and 55 and the PDF check of
+49 (report rendering, checked by text extraction from the PDF), 18 (`HttpCase`, calling
+the controller) and the ACECF cases of 30 (`HttpCase`, posting to the controller with
+the clock frozen). One browser tour covers tests 4, 9 and 15 as a user journey: create
+an invoice → post → see the accepted state and the security code on the form → print.
 
 ## Integrations
 
@@ -1862,8 +2131,10 @@ given, `<urlOpcional>/fe/autenticacion/api/semilla` and `…/validacioncertifica
 - The special treatments of Norma General 10-07 (`IndicadorNorma1007`, Q26) and Norma
   General 07-07 (Q27); informative `Subtotales`; the XML `Paginacion` section; export
   and transport details of type 46 beyond the mandatory fields; mining fields.
-- Down-payment deductions on final invoices (`MontoAvancePago`, Q30); early-payment
-  discounts and cash-rounding lines as e-CF fields.
+- Advances received without an invoice of their own (`MontoAvancePago`, `ValorPagar`,
+  Q39); a final invoice that Community turns into a credit note because its down
+  payments exceed the rest (R136); early-payment discounts and cash-rounding lines as
+  e-CF fields.
 - Notes that modify a credit note (34), and debit notes on credit notes (R115, Q35).
 - Rectifying a 606 already sent to DGII: the module flags it (`l10n_do_dgii_formats`
   R103) but the new version is sent by the user.
@@ -1993,11 +2264,10 @@ default this spec takes until the maintainer decides.
   adjustment line with a withholding tax is refused (R106.4). Alternative: spread its
   withheld amount over the items of the same indicator, in proportion to `MontoItem`,
   and lower each item's `MontoITBISRetenido` / `MontoISRRetenido`.
-- **Q30. Down-payment deductions.** A final invoice after a down payment deducts it with
-  a negative line (`is_downpayment`). DGII's `MontoAvancePago` and `ValorPagar`
-  (Appendix A.5) look like the place for it, but a down payment is not a discount: the
-  first invoice already declared its ITBIS. Default: such lines are refused (R29, R104),
-  as before this revision. A separate issue could specify them.
+- **Q30. Down-payment deductions. Specified (issue #160, section D3).** A final invoice
+  after a down payment deducts it with a negative line. Such a line is now written as a
+  discount entry of the balance invoice (R131–R138). See Q38 for the choice and the
+  alternatives.
 - **Q31. Where the round trip runs.** Test 40 needs both modules. The issuer's tests
   cannot depend on the receiver (it depends on the issuer). Default: the test lives in
   the issuer and is skipped, with a message, when the receiver is absent. Repository CI
@@ -2040,6 +2310,42 @@ default this spec takes until the maintainer decides.
   still `to_send`, `sent` or `send_failed`. Alternative: require the origin to be
   accepted first, at the cost of blocking the "Reverse and Create Invoice" flow until
   DGII answers.
+
+- **Q38. How a deducted down payment is shown to DGII.** No DGII document read says how
+  the invoice of the balance shows a deposit that already had its own e-CF. DGII's help
+  answers even differ on whether a deposit needs a fiscal document of its own; the
+  latest (May 2026) says a collected one does (§5d of the sources). Default (R132): one
+  discount entry (`D`) per billing indicator in `DescuentosORecargos`, described as
+  `Anticipo` plus the deposit's NCF. It is exact for the ITBIS and for `MontoTotal`, but
+  it calls a deposit a discount. Alternatives (see the decision before R131): a credit
+  note on the deposit plus a full invoice, or `MontoAvancePago`. Both declare the
+  deposit's ITBIS twice in some or all cases. The question could go to
+  `facturacionelectronica@dgii.gov.do`.
+- **Q39. `MontoAvancePago` and `ValorPagar`.** DGII's format has them for an advance
+  that lowers the amount to pay without lowering the taxable totals (Appendix A.5). That
+  fits an advance that never had a fiscal document of its own. DGII's 2026 answer (§5d)
+  says a collected advance must have one, and Community's down-payment flow always
+  invoices it. Default: never written. Should the module write them, for example from
+  customer payments reconciled before the invoice was posted?
+- **Q40. Deposit and balance of different types.** A deposit invoiced as a consumer
+  invoice (32) and a balance invoiced as a tax-credit invoice (31), or the reverse,
+  gives the buyer an ITBIS credit for only part of the sale. Default: not checked
+  (R138). `website_storefront` R23 keeps both of a web order on one type. Should posting
+  be refused, or warned about, when the types differ? A related case: a deposit line
+  without a product is an item with `IndicadorBienoServicio` 1 under R29, even when the
+  order sells services. Should it follow the order's lines instead?
+- **Q41. Withholding taxes on a deduction.** A down payment copies the order's taxes,
+  withholdings included, except those with a fixed or coded amount
+  (`account.tax._can_be_discounted`). A deduction carrying one is refused like any
+  adjustment (R106.4, R133; Q29), which blocks balance invoices for buyers who withhold.
+  DGII says that withholdings apply when the invoice is issued or at each payment, not
+  on an advance (help answers, §5d). Default: refused. Alternative: Q29's spreading of
+  the withheld amount over the items of the same indicator.
+- **Q42. Where the test through `sale` runs.** This module does not depend on `sale`.
+  Default: test 52 lives here and is skipped, with a message, when `sale` is absent, as
+  Q31 does for the receiver. Repository CI installs every addon, so it runs there.
+  Alternative: move it to a module that depends on `sale` (for example
+  `website_storefront`).
 
 ## Appendix A. DGII e-CF format reference (v1.0)
 
@@ -2946,6 +3252,14 @@ that the difference from DGII's recomputation stays within tolerance.
 | `MontoDescuentooRecargo`                | sum of the absolute `balance` of the entry's lines (DOP)                                                                                                                                          | Tax-excluded (R109)                    |
 | `MontoDescuentooRecargoOtraMoneda`      | sum of the absolute `price_subtotal` of the entry's lines in the move's currency                                                                                                                  | Only on non-DOP moves                  |
 | `IndicadorNorma1007`                    | none                                                                                                                                                                                              | Never written (Q26)                    |
+
+Down-payment deductions (R131–R132) use the same mapping. The differences: the lines are
+those with a `computation_key` starting `down_payment` (or `is_downpayment` set, when
+`sale` is installed) and a negative `price_subtotal`; they are grouped by
+`computation_key`; the description follows R132.3 (the deposit invoice is found through
+`sale_line_ids` → `sale.order.line.invoice_lines`, R134); `TipoAjuste` is always `D`.
+Community builds these lines in `account.tax._prepare_down_payment_lines` and
+`sale.order._create_invoices` (quantity −1).
 
 Community's helpers `account.tax._prepare_global_discount_lines` and
 `_dispatch_global_discount_lines` (`addons/account/models/account_tax.py`) show how

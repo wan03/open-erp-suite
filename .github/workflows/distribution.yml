@@ -11,6 +11,7 @@ on:
       - "distribution/**"
       - "scripts/**"
       - ".github/workflows/distribution.yml"
+      - ".github/compose.ci.yaml"
   push:
     branches:
       - "19.0"
@@ -18,6 +19,7 @@ on:
       - "distribution/**"
       - "scripts/**"
       - ".github/workflows/distribution.yml"
+      - ".github/compose.ci.yaml"
   schedule:
     - cron: "0 5 * * 1"
   workflow_dispatch:
@@ -33,6 +35,8 @@ env:
   IMAGE: open-erp-suite:ci
   IMAGE_CACHE_KEY: suite-image-${{ github.run_id }}-${{ github.run_attempt }}
   CI_LOGIN: ci-admin@example.com
+  # Publish the proxy on 127.0.0.1 only: see .github/compose.ci.yaml.
+  COMPOSE_FILE: compose.yaml:../.github/compose.ci.yaml
 
 jobs:
   check:
@@ -123,6 +127,7 @@ jobs:
       - name: Start db and proxy (R103 step 1)
         run: |
           docker compose up -d --wait db
+          ../scripts/ci-report-proxy-ports
           docker compose up -d --no-deps proxy
       - name: Install (R103 step 2)
         run: |
@@ -254,6 +259,7 @@ jobs:
       - name: Install with the base image
         run: |
           docker compose up -d --wait db
+          ../scripts/ci-report-proxy-ports
           docker compose up -d --no-deps proxy
           args=""
           case "${{ matrix.entry }}" in
@@ -311,6 +317,7 @@ jobs:
       - name: Install base and serve (R106 step 1)
         run: |
           docker compose up -d --wait db
+          ../scripts/ci-report-proxy-ports
           docker compose up -d --no-deps proxy
           docker compose run --rm -T odoo install --profile base
           docker compose up -d --wait --wait-timeout 900 odoo

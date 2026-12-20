@@ -3,6 +3,7 @@
 Spec references: R22-R27 and R40 of specs/l10n_do_ecf.md.
 """
 
+import copy
 import functools
 import os
 import re
@@ -19,7 +20,6 @@ XML_DECLARATION = b'<?xml version="1.0" encoding="utf-8"?>'
 # Characters that XML 1.0 does not allow at all.
 _ILLEGAL_XML_CHARS = re.compile("[\x00-\x08\x0b\x0c\x0e-\x1f￾￿]")
 PHONE_RE = re.compile(r"^\d{3}-\d{3}-\d{4}$")
-EMAIL_RE = re.compile(r"^\w+([-+.]\w+)*@\w+([-.]\w+)*\.\w+([-.]\w+)*$")
 
 
 # ---------------------------------------------------------------------------
@@ -91,10 +91,16 @@ def clean_phone(value):
     return f"{digits[:3]}-{digits[3:6]}-{digits[6:]}"
 
 
-def clean_email(value):
-    """R25: e-mails that do not match DGII's pattern (or exceed 80) are left out."""
+def clean_email(value, key="31"):
+    """R25: e-mails that do not fit DGII's `CorreoValidationType` are left out.
+
+    The type's pattern is an XML Schema regular expression, whose `\\w` is not
+    Python's: it excludes punctuation such as `_` (issue #159). The value is
+    therefore checked by libxml2, which also validates the whole document (R22),
+    against the type as the XSD of `key` declares it (pattern and 80 characters).
+    """
     value = (value or "").strip()
-    if not value or len(value) > 80 or not EMAIL_RE.match(value):
+    if not value or not matches_simple_type(value, key, "CorreoValidationType"):
         return None
     return value
 
@@ -138,6 +144,31 @@ def validate(root, key):
     if schema.validate(root):
         return []
     return [f"{error.path}: {error.message}" for error in schema.error_log]
+
+
+@functools.cache
+def _simple_type_schema(key, type_name):
+    """A schema with one element `v` of the simple type `type_name` copied from
+    the shipped XSD of `key`, to check single values the way R22 does."""
+    with open(xsd_path(key), "rb") as xsd_file:
+        source = etree.parse(xsd_file).getroot()
+    simple_type = source.find(f"{{{XS_NS}}}simpleType[@name='{type_name}']")
+    if simple_type is None:
+        raise KeyError(f"{type_name} is not in the XSD of {key}")
+    schema = etree.Element(f"{{{XS_NS}}}schema", nsmap={"xs": XS_NS})
+    schema.append(copy.deepcopy(simple_type))
+    etree.SubElement(schema, f"{{{XS_NS}}}element", name="v", type=type_name)
+    return etree.XMLSchema(schema)
+
+
+def matches_simple_type(value, key, type_name):
+    """Whether `value` is valid for the simple type `type_name` of the XSD of `key`."""
+    element = etree.Element("v")
+    try:
+        element.text = value
+    except ValueError:  # characters that XML cannot hold
+        return False
+    return _simple_type_schema(key, type_name).validate(element)
 
 
 @functools.cache

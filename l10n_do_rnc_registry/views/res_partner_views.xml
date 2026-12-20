@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <!-- R54-R57, R60: the panel under the Tax ID. -->
+    <record id="view_partner_form" model="ir.ui.view">
+        <field name="name">res.partner.form.l10n_do_rnc_registry</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base_vat.view_partner_base_vat_form" />
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='vat_vies_container']" position="after">
+                <field name="l10n_do_rnc_name_differs" invisible="1" />
+                <field
+                    name="l10n_do_rnc_panel"
+                    nolabel="1"
+                    colspan="2"
+                    readonly="1"
+                    invisible="not l10n_do_rnc_panel"
+                />
+                <div colspan="2" invisible="not l10n_do_rnc_name_differs">
+                    <button
+                        name="action_l10n_do_rnc_use_registered_name"
+                        type="object"
+                        string="Use registered name"
+                        class="btn-link p-0"
+                    />
+                </div>
+            </xpath>
+        </field>
+    </record>
+    <!-- R58 -->
+    <record id="view_partner_search" model="ir.ui.view">
+        <field name="name">res.partner.search.l10n_do_rnc_registry</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_res_partner_filter" />
+        <field name="arch" type="xml">
+            <xpath expr="//filter[@name='inactive']" position="before">
+                <filter
+                    name="l10n_do_rnc_not_active"
+                    string="DGII: not active"
+                    domain="[('l10n_do_rnc_status_group', 'in', ('inactive', 'closed', 'other'))]"
+                />
+                <filter
+                    name="l10n_do_rnc_not_listed"
+                    string="DGII: not in list"
+                    domain="[('l10n_do_rnc_status_group', '=', 'not_listed')]"
+                />
+                <separator />
+            </xpath>
+        </field>
+    </record>
+</odoo>
