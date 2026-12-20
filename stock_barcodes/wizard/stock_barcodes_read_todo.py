@@ -18,7 +18,6 @@ class WizStockBarcodesReadTodo(models.TransientModel):
     partner_id = fields.Many2one(
         comodel_name="res.partner",
         readonly=True,
-        string="Partner",
     )
     state = fields.Selection(
         [("pending", "Pending"), ("done", "Done"), ("done_forced", "Done forced")],

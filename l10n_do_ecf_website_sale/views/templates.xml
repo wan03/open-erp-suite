@@ -1,0 +1,295 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <!-- R11: "not included" notice, under the price on the product page. -->
+    <template id="product_price" inherit_id="website_sale.product_price">
+        <xpath expr="//div[@name='product_price_container']" position="after">
+            <small
+                t-if="website._l10n_do_ecf_ws_show_itbis_notice()"
+                class="o_l10n_do_ecf_itbis_notice d-block text-muted"
+            >Prices do not include ITBIS.</small>
+        </xpath>
+    </template>
+
+    <!-- R11: above the product grid on /shop. -->
+    <template id="products" inherit_id="website_sale.products">
+        <xpath
+            expr="//div[hasclass('o_wsale_products_grid_table_wrapper')]"
+            position="before"
+        >
+            <p
+                t-if="products and website._l10n_do_ecf_ws_show_itbis_notice()"
+                class="o_l10n_do_ecf_itbis_notice text-muted small mb-2"
+            >Prices do not include ITBIS.</p>
+        </xpath>
+    </template>
+
+    <!-- R12: one row per tax group. Rendered in website_sale.total and, after a
+         change of delivery method, by the delivery controller. -->
+    <template id="tax_group_rows">
+        <tr
+            t-foreach="website_sale_order._l10n_do_ecf_ws_tax_groups()"
+            t-as="tax_group"
+            name="l10n_do_ecf_tax_group"
+        >
+            <td
+                colspan="2"
+                class="text-muted border-0 p-0 pe-3 pb-2"
+                t-out="tax_group[0]"
+            />
+            <td class="text-end border-0 p-0 ps-3 pb-2">
+                <span
+                    class="monetary_field"
+                    style="white-space: nowrap;"
+                    t-out="tax_group[1]"
+                    t-options="{'widget': 'monetary', 'display_currency': website_sale_order.currency_id}"
+                />
+            </td>
+        </tr>
+    </template>
+
+    <!-- R11, R12: order summary of the cart, checkout and confirmation pages. -->
+    <template id="total" inherit_id="website_sale.total">
+        <xpath expr="//tr[@name='o_order_total_untaxed']/td[1]" position="inside">
+            <small
+                t-if="show_shorter_cart_summary and website_sale_order.website_id._l10n_do_ecf_ws_show_itbis_notice()"
+                class="o_l10n_do_ecf_itbis_notice d-block"
+            >Prices do not include ITBIS.</small>
+        </xpath>
+        <!-- Community's row stays in the page, hidden: its delivery script
+             updates it. -->
+        <xpath expr="//tr[@name='o_order_total_taxes']" position="attributes">
+            <attribute
+                name="t-att-class"
+            >'d-none' if website_sale_order.website_id._l10n_do_ecf_ws_is_do() else None</attribute>
+        </xpath>
+        <xpath expr="//tr[@name='o_order_total_taxes']" position="after">
+            <tbody
+                t-if="website_sale_order.website_id._l10n_do_ecf_ws_is_do()"
+                name="l10n_do_ecf_tax_groups"
+            >
+                <t t-call="l10n_do_ecf_website_sale.tax_group_rows" />
+            </tbody>
+        </xpath>
+    </template>
+
+    <!-- R12: an order of a DO website without any tax still shows "ITBIS". -->
+    <template
+        id="sale_order_portal_content_totals_table"
+        inherit_id="sale.sale_order_portal_content_totals_table"
+    >
+        <xpath expr="//table[@name='sale_order_totals_table']" position="inside">
+            <tr
+                t-if="sale_order.website_id and sale_order.website_id._l10n_do_ecf_ws_is_do() and not any(subtotal['tax_groups'] for subtotal in sale_order.tax_totals['subtotals'])"
+                name="l10n_do_ecf_tax_group"
+                class="o_taxes"
+            >
+                <td>ITBIS</td>
+                <td class="text-end">
+                    <span
+                        class="text-nowrap"
+                        t-out="0.0"
+                        t-options="{'widget': 'monetary', 'display_currency': sale_order.currency_id}"
+                    />
+                </td>
+            </tr>
+        </xpath>
+    </template>
+
+    <!-- R25: the receipt line on the confirmation page and the portal page. -->
+    <template id="receipt_line">
+        <p
+            t-if="order.l10n_do_ecf_receipt_kind"
+            class="o_l10n_do_ecf_receipt_line"
+            t-out="order._l10n_do_ecf_ws_receipt_line()"
+        />
+    </template>
+
+    <template id="confirmation" inherit_id="website_sale.confirmation">
+        <xpath expr="//div[@id='order_name']" position="inside">
+            <t t-call="l10n_do_ecf_website_sale.receipt_line" />
+        </xpath>
+    </template>
+
+    <template
+        id="sale_order_portal_content"
+        inherit_id="sale.sale_order_portal_content"
+    >
+        <xpath expr="//div[@id='sale_info']" position="inside">
+            <t t-call="l10n_do_ecf_website_sale.receipt_line">
+                <t t-set="order" t-value="sale_order" />
+            </t>
+        </xpath>
+    </template>
+
+    <!-- R15-R20: the fiscal receipt step. -->
+    <template id="fiscal_receipt" name="Fiscal receipt">
+        <t t-call="website_sale.checkout_layout">
+            <t t-set="additional_title">Fiscal receipt</t>
+            <t t-set="oe_structure">
+                <div
+                    class="oe_structure"
+                    id="oe_structure_l10n_do_ecf_website_sale_fiscal_receipt_1"
+                />
+            </t>
+            <section class="o_l10n_do_ecf_fiscal_receipt">
+                <h3 class="mb-3">Fiscal receipt</h3>
+                <div t-if="reconfirm" class="alert alert-warning" role="alert">
+                    Please confirm your fiscal receipt details again.
+                </div>
+                <div
+                    t-if="errors.get('receipt_kind')"
+                    class="alert alert-danger"
+                    role="alert"
+                    t-out="errors['receipt_kind']"
+                />
+                <form
+                    t-att-action="post_url"
+                    method="post"
+                    id="l10n_do_ecf_fiscal_receipt_form"
+                    class="o_l10n_do_ecf_fiscal_receipt_form"
+                >
+                    <input
+                        type="hidden"
+                        name="csrf_token"
+                        t-att-value="request.csrf_token()"
+                    />
+                    <div class="form-check mb-2">
+                        <input
+                            class="form-check-input"
+                            type="radio"
+                            name="receipt_kind"
+                            id="l10n_do_ecf_kind_32"
+                            value="32"
+                            t-att-checked="form['receipt_kind'] == '32' and 'checked'"
+                        />
+                        <label class="form-check-label" for="l10n_do_ecf_kind_32">
+                            Consumer invoice (e-CF 32)
+                        </label>
+                    </div>
+                    <div class="form-check mb-3">
+                        <input
+                            class="form-check-input"
+                            type="radio"
+                            name="receipt_kind"
+                            id="l10n_do_ecf_kind_31"
+                            value="31"
+                            t-att-checked="form['receipt_kind'] == '31' and 'checked'"
+                        />
+                        <label class="form-check-label" for="l10n_do_ecf_kind_31">
+                            Tax credit invoice (e-CF 31), for businesses and taxpayers who deduct ITBIS
+                        </label>
+                    </div>
+
+                    <!-- R17, R19: tax credit -->
+                    <div
+                        name="l10n_do_ecf_credit_fields"
+                        t-attf-class="o_l10n_do_ecf_kind_fields mb-3 #{'' if form['receipt_kind'] == '31' else 'd-none'}"
+                        data-kind="31"
+                    >
+                        <div class="mb-3">
+                            <label class="form-label" for="l10n_do_ecf_credit_vat">
+                                RNC or cédula
+                            </label>
+                            <input
+                                type="text"
+                                name="credit_vat"
+                                id="l10n_do_ecf_credit_vat"
+                                inputmode="numeric"
+                                autocomplete="off"
+                                t-attf-class="form-control #{'is-invalid' if errors.get('credit_vat') else ''}"
+                                t-att-value="form['credit_vat']"
+                                t-att-data-locked-vat="commercial_vat if credit_name_locked else None"
+                                t-att-required="form['receipt_kind'] == '31' and 'required'"
+                            />
+                            <div
+                                t-if="errors.get('credit_vat')"
+                                class="invalid-feedback d-block"
+                                t-out="errors['credit_vat']"
+                            />
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label" for="l10n_do_ecf_credit_name">
+                                Legal name
+                            </label>
+                            <input
+                                type="text"
+                                name="credit_name"
+                                id="l10n_do_ecf_credit_name"
+                                t-att-maxlength="legal_name_max"
+                                t-attf-class="form-control #{'is-invalid' if errors.get('credit_name') else ''}"
+                                t-att-value="form['credit_name']"
+                                t-att-readonly="credit_name_locked and 'readonly'"
+                                t-att-required="form['receipt_kind'] == '31' and 'required'"
+                            />
+                            <div
+                                t-if="credit_name_locked"
+                                class="form-text o_l10n_do_ecf_locked_hint"
+                            >To change it, contact us.</div>
+                            <div
+                                t-if="errors.get('credit_name')"
+                                class="invalid-feedback d-block"
+                                t-out="errors['credit_name']"
+                            />
+                        </div>
+                    </div>
+
+                    <!-- R18, R20: consumer at or above the threshold -->
+                    <div
+                        t-if="needs_buyer_id"
+                        name="l10n_do_ecf_consumer_fields"
+                        t-attf-class="o_l10n_do_ecf_kind_fields mb-3 #{'' if form['receipt_kind'] == '32' else 'd-none'}"
+                        data-kind="32"
+                    >
+                        <p class="text-muted">
+                            Purchases of RD$250,000.00 or more need the buyer's name and ID.
+                        </p>
+                        <div class="mb-3">
+                            <label class="form-label" for="l10n_do_ecf_consumer_vat">
+                                Cédula or RNC
+                            </label>
+                            <input
+                                type="text"
+                                name="consumer_vat"
+                                id="l10n_do_ecf_consumer_vat"
+                                inputmode="numeric"
+                                autocomplete="off"
+                                t-attf-class="form-control #{'is-invalid' if errors.get('consumer_vat') else ''}"
+                                t-att-value="form['consumer_vat']"
+                                t-att-readonly="consumer_vat_locked and 'readonly'"
+                                t-att-required="form['receipt_kind'] == '32' and 'required'"
+                            />
+                            <div
+                                t-if="errors.get('consumer_vat')"
+                                class="invalid-feedback d-block"
+                                t-out="errors['consumer_vat']"
+                            />
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label" for="l10n_do_ecf_consumer_name">
+                                Full name or legal name
+                            </label>
+                            <input
+                                type="text"
+                                name="consumer_name"
+                                id="l10n_do_ecf_consumer_name"
+                                t-att-maxlength="legal_name_max"
+                                t-attf-class="form-control #{'is-invalid' if errors.get('consumer_name') else ''}"
+                                t-att-value="form['consumer_name']"
+                                t-att-readonly="consumer_name_locked and 'readonly'"
+                                t-att-required="form['receipt_kind'] == '32' and 'required'"
+                            />
+                            <div
+                                t-if="errors.get('consumer_name')"
+                                class="invalid-feedback d-block"
+                                t-out="errors['consumer_name']"
+                            />
+                        </div>
+                    </div>
+                    <noscript>
+                        <button type="submit" class="btn btn-primary">Continue</button>
+                    </noscript>
+                </form>
+            </section>
+        </t>
+    </template>
+</odoo>

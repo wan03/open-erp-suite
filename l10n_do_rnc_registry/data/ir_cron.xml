@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo noupdate="1">
+    <!-- R50: weekly, Sunday 08:00 UTC; inactive until an administrator
+         switches the weekly download on (R3, R51). -->
+    <record id="ir_cron_update" model="ir.cron">
+        <field name="name">Update DGII taxpayer list</field>
+        <field name="model_id" ref="model_l10n_do_rnc_import" />
+        <field name="state">code</field>
+        <field name="code">model._cron_update()</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">weeks</field>
+        <field
+            name="nextcall"
+            eval="(DateTime.now() + relativedelta(days=1, weekday=6, hour=8, minute=0, second=0, microsecond=0)).strftime('%Y-%m-%d %H:%M:%S')"
+        />
+        <field name="active" eval="False" />
+    </record>
+    <!-- Carries on runs started by Import now, an upload, Resume or Apply
+         anyway (R46, R47, R49). It never starts a download by itself. -->
+    <record id="ir_cron_process" model="ir.cron">
+        <field name="name">Process DGII taxpayer list imports</field>
+        <field name="model_id" ref="model_l10n_do_rnc_import" />
+        <field name="state">code</field>
+        <field name="code">model._cron_process()</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
+        <field name="active" eval="True" />
+    </record>
+</odoo>

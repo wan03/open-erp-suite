@@ -36,7 +36,7 @@ class Test606(DgiiCommon):
         self.assertEqual(move.l10n_do_dgii_expense_type, "02")
         report = self.report("606", "202603")
         self.assertEqual(report.state, "generated")
-        self.assertFalse(report.finding_ids.mapped("message"))
+        self.assertFalse(self.own_findings(report).mapped("message"))
         self.assertEqual(report.file_name, "DGII_F_606_131000001_202603.TXT")
         self.assertEqual(report.attachment_id.name, "DGII_F_606_131000001_202603.TXT")
         self.assertEqual(

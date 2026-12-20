@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 open-erp-suite contributors
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<!-- R38: a second daily run for BCRD providers, at 10:30 UTC (6:30 a.m. in
+     Santo Domingo), in case the evening run found nothing new. -->
+<odoo noupdate="1">
+    <record id="ir_cron_bcrd_morning_retry" model="ir.cron">
+        <field name="name">BCRD rates: morning retry</field>
+        <field
+            name="model_id"
+            ref="currency_rate_update.model_res_currency_rate_provider"
+        />
+        <field name="state">code</field>
+        <field name="code">model._bcrd_scheduled_update()</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
+        <field name="nextcall">2026-01-01 10:30:00</field>
+        <field name="active" eval="True" />
+    </record>
+</odoo>
