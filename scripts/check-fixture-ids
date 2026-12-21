@@ -1,0 +1,157 @@
+#!/usr/bin/env python3
+"""Fail on Dominican tax IDs outside the fictional ranges (AGENTS.md 24).
+
+Usage: scripts/check-fixture-ids [--root DIR] [FILE ...]
+
+With no FILE, checks every file git tracks under DIR (default: this repository).
+Pre-commit passes the changed files. FILE names are relative to DIR.
+
+Fixtures, specs, tests and docstrings use fictional numbers only:
+
+- an RNC (9 digits, also written 1-99-00000-5 or 199-00000-5) starts with 199;
+- a cédula (11 digits, also written 999-0000000-0) starts with 999, or is
+  00100000009, the fictional cédula with a valid check digit.
+
+No RNC in DGII's taxpayer registry starts with 199 and no cédula starts with 999, so
+those ranges cannot name a real taxpayer. Any other 9- or 11-digit number is reported
+unless it is on ALLOWED (it is not a tax ID, or it is meant to be real), is a routing
+number in the bank directory, is a fictional NANP 555 phone number, or is part of a
+hash or UUID. The check reads digits only; it does not look anything up.
+"""
+
+import argparse
+import re
+import subprocess
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+
+# Paths not checked: captured public sources of the specs (spec sessions only).
+SKIP = re.compile(r"^specs/_sources/")
+
+# Files of reference data that is meant to be real. Every number in them is allowed
+# everywhere (the ACH routing numbers of real banks, spec l10n_do_bank_payment_file).
+REFERENCE_FILES = ["l10n_do_bank_payment_file/bank_directory.py"]
+
+# Numbers that are not fictional tax IDs, each with the reason it may stay.
+ALLOWED = {
+    "00000000000": "the all-zero cédula that the 606/607 check refuses on purpose",
+    "000000003": "a payment count in a fixed-width bank file example",
+    "10000000000": "an amount or a sequence bound, not an ID",
+    "101010709": "a routing number with a wrong check digit, on purpose",
+    "110302019": "an account code in a prefix-match example",
+    "123456789": "the digits of a foreign (US) tax ID",
+    "253113210": "the routing number of a real bank, quoted from the spec's source",
+    "23456789012": "a fictional bank account number",
+    "34600000102": "a fictional Spanish phone number",
+    "987654321": "the digits of a foreign (US) tax ID",
+    "999999999": "a maximum count or a missing record id, not an ID",
+}
+
+# Candidates: 9 or 11 digits, or the dashed forms of an RNC (1-99-00000-5,
+# 199-00000-5, 19900000-5) and of a cédula (999-0000000-0, 9990000000-0), not part
+# of a longer run of digits and dashes.
+CANDIDATE = re.compile(
+    r"(?<!\d)(?<!\d-)"
+    r"(\d{11}|\d{9}"
+    r"|\d-\d{2}-\d{5}-\d|\d{3}-\d{5}-\d|\d{8}-\d"
+    r"|\d{3}-\d{7}-\d|\d{10}-\d)"
+    r"(?!\d)(?!-\d)"
+)
+# Hashes (git, SHA-256, …) and UUIDs: digits inside them are not IDs.
+HEX_RUN = re.compile(r"[0-9a-fA-F]{32,}")
+UUID = re.compile(
+    r"[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}"
+)
+# Fictional North American phone numbers: 1, area code, exchange 555.
+NANP_555 = re.compile(r"1[2-9]\d\d555\d{4}")
+
+
+def reference_numbers(root=ROOT):
+    """Every 9- or 11-digit number in the reference-data files."""
+    numbers = set()
+    for name in REFERENCE_FILES:
+        path = Path(root) / name
+        if path.is_file():
+            numbers.update(re.findall(r"(?<!\d)\d{9}(?:\d\d)?(?!\d)", path.read_text()))
+    return numbers
+
+
+def is_fictional(digits):
+    """True when the digits are a fictional RNC or cédula."""
+    if len(digits) == 9:
+        return digits.startswith("199")
+    return digits.startswith("999") or digits == "00100000009"
+
+
+def problems(text, allowed):
+    """(line, number, message) for each tax ID in `text` outside the ranges."""
+    ignored = [m.span() for m in HEX_RUN.finditer(text)]
+    ignored += [m.span() for m in UUID.finditer(text)]
+    found = []
+    for match in CANDIDATE.finditer(text):
+        start, end = match.span()
+        if any(a <= start and end <= b for a, b in ignored):
+            continue
+        digits = match.group(1).replace("-", "")
+        if is_fictional(digits) or digits in allowed or NANP_555.fullmatch(digits):
+            continue
+        kind = "RNC" if len(digits) == 9 else "cédula"
+        wanted = "199…" if kind == "RNC" else "999… or 00100000009"
+        line = text.count("\n", 0, start) + 1
+        found.append(
+            (line, match.group(1), f"{kind} {match.group(1)} is not in {wanted}")
+        )
+    return found
+
+
+def check_file(path, rel, allowed):
+    """Problems of one file, as printable lines. Binary files are skipped."""
+    try:
+        text = Path(path).read_text(encoding="utf-8")
+    except (UnicodeDecodeError, IsADirectoryError, FileNotFoundError):
+        return []
+    lines = [f"{rel}:{line}: {msg}" for line, _num, msg in problems(text, allowed)]
+    # A file name can carry an RNC too (DGII's DGII_F_606_<RNC>_<period>.TXT).
+    lines += [f"{rel}: file name: {msg}" for _l, _n, msg in problems(rel, allowed)]
+    return lines
+
+
+def tracked_files(root=ROOT):
+    out = subprocess.run(
+        ["git", "ls-files", "-z"], cwd=root, check=True, capture_output=True
+    ).stdout
+    return [name for name in out.decode().split("\0") if name]
+
+
+def main(argv):
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("--root", type=Path, default=ROOT)
+    parser.add_argument("files", nargs="*")
+    args = parser.parse_args(argv[1:])
+    root = args.root
+    names = args.files or tracked_files(root)
+    allowed = set(ALLOWED) | reference_numbers(root)
+    report = []
+    for name in names:
+        if SKIP.search(name):
+            continue
+        report += check_file(root / name, name, allowed)
+    for line in report:
+        print(line)
+    if report:
+        print(
+            f"\n{len(report)} tax ID(s) outside the fictional ranges. Use an RNC "
+            "starting with 199 or a cédula starting with 999 (or 00100000009), and "
+            "keep the check digit the test expects. A number that is not a tax ID, "
+            "or is meant to be real, goes on ALLOWED in scripts/check-fixture-ids "
+            "with its reason (AGENTS.md 24).",
+            file=sys.stderr,
+        )
+        return 1
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv))
