@@ -760,6 +760,10 @@ source = "suite"
 licence = "AGPL-3"
 covers = "Booking rules: buffers, notice, horizon, seats and a slot lock"
 
+[module.l10n_do_bank_payment_file]
+source = "suite"
+licence = "AGPL-3"
+
 [module.website_sale_seo]
 source = "suite"
 licence = "LGPL-3"

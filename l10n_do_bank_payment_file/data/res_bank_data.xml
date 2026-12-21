@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 open-erp-suite contributors
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl.html). -->
+<odoo>
+    <!-- R8, R9: the Dominican bank directory, loaded on install and on every
+         upgrade without duplicating banks that already exist. -->
+    <function model="res.bank" name="_l10n_do_load_bank_directory" />
+</odoo>

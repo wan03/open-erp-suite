@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 open-erp-suite contributors
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl.html). -->
+<odoo>
+    <!-- R19 -->
+    <record id="account_payment_method_line_form" model="ir.ui.view">
+        <field name="name">account.payment.method.line.form.l10n_do</field>
+        <field name="model">account.payment.method.line</field>
+        <field
+            name="inherit_id"
+            ref="account_payment_batch_oca.account_payment_method_line_form"
+        />
+        <field name="arch" type="xml">
+            <group name="payment_order_options" position="after">
+                <group
+                    name="l10n_do_bank_file"
+                    string="Dominican Bank File"
+                    invisible="code != 'l10n_do_banesco'"
+                >
+                    <field name="l10n_do_transaction_type" />
+                    <field name="l10n_do_channel" />
+                </group>
+            </group>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 open-erp-suite contributors
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl.html). -->
+<odoo>
+    <!-- R11 -->
+    <record id="view_res_bank_form" model="ir.ui.view">
+        <field name="name">res.bank.form (l10n_do_bank_payment_file)</field>
+        <field name="model">res.bank</field>
+        <field name="inherit_id" ref="base.view_res_bank_form" />
+        <field name="arch" type="xml">
+            <field name="bic" position="after">
+                <field name="l10n_do_ach_routing" />
+                <field name="l10n_do_lbtr_code" />
+            </field>
+        </field>
+    </record>
+    <record id="view_res_bank_tree" model="ir.ui.view">
+        <field name="name">res.bank.list (l10n_do_bank_payment_file)</field>
+        <field name="model">res.bank</field>
+        <field name="inherit_id" ref="base.view_res_bank_tree" />
+        <field name="arch" type="xml">
+            <field name="bic" position="after">
+                <field name="l10n_do_ach_routing" optional="hide" />
+                <field name="l10n_do_lbtr_code" optional="hide" />
+            </field>
+        </field>
+    </record>
+    <record id="res_bank_view_search" model="ir.ui.view">
+        <field name="name">res.bank.search (l10n_do_bank_payment_file)</field>
+        <field name="model">res.bank</field>
+        <field name="inherit_id" ref="base.res_bank_view_search" />
+        <field name="arch" type="xml">
+            <field name="name" position="after">
+                <field name="bic" />
+                <field name="l10n_do_ach_routing" />
+                <field name="l10n_do_lbtr_code" />
+            </field>
+        </field>
+    </record>
+</odoo>

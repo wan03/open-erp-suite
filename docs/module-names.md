@@ -14,6 +14,7 @@ Every module of this repository, with a one-line purpose (see `standards/naming.
 | `l10n_do_bank_statement_import`     | Sheet-import mappings (templates now, bank layouts later) for Dominican bank statement files.                                   |
 | `website_crm_lead_capture`          | Website lead forms with tags, source and campaign, landing-page UTM without cookies, marketing consent and a honeypot.          |
 | `resource_booking_policy`           | Minimum notice, horizon, buffers, seats per slot and a slot lock for OCA `resource_booking` types.                              |
+| `l10n_do_bank_payment_file`         | Dominican bank directory (ACH routing, LBTR codes) and the Banesco payment file for OCA payment orders.                         |
 | `website_sale_seo`                  | Product offers for search engines, sitemap dates, faster shop images and public caching of shop images.                         |
 | `sale_commission_oca_target`        | Target plans on OCA commissions: period targets, measures, a payout curve, results settled as OCA settlements.                  |
 | `account_cutoff_start_end_dates`    | Cut-off entries from invoice lines' start and end dates: prepaid and accrued revenue and expense (port of OCA PR #383, AGPL-3). |
