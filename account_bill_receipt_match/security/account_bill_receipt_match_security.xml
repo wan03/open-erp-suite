@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 open-erp-suite contributors
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <record id="res_groups_privilege_receipt_hold" model="res.groups.privilege">
+        <field name="name">Receipt holds</field>
+        <field name="sequence">60</field>
+        <field name="category_id" ref="base.module_category_accounting" />
+    </record>
+
+    <!-- R40 -->
+    <record id="group_receipt_hold_release" model="res.groups">
+        <field name="name">Release receipt holds</field>
+        <field
+            name="comment"
+        >Release a vendor bill held because it charges more than was received, or put it back on hold.</field>
+        <field name="privilege_id" ref="res_groups_privilege_receipt_hold" />
+        <field
+            name="implied_by_ids"
+            eval="[Command.link(ref('account.group_account_manager'))]"
+        />
+    </record>
+</odoo>

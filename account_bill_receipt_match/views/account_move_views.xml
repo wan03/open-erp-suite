@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 open-erp-suite contributors
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <record id="view_move_form" model="ir.ui.view">
+        <field name="name">account.move.form.receipt.match</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_move_form" />
+        <field name="arch" type="xml">
+            <!-- R35 -->
+            <button id="account_invoice_payment_btn" position="before">
+                <button
+                    name="action_receipt_release_open"
+                    type="object"
+                    string="Release hold"
+                    groups="account_bill_receipt_match.group_receipt_hold_release"
+                    invisible="receipt_check_state != 'hold'"
+                />
+                <button
+                    name="action_receipt_hold_again"
+                    type="object"
+                    string="Hold again"
+                    groups="account_bill_receipt_match.group_receipt_hold_release"
+                    invisible="receipt_check_state != 'released'"
+                    confirm="Put this bill back on payment hold?"
+                />
+            </button>
+            <!-- R33 -->
+            <div id="alerts" position="after">
+                <div
+                    class="alert alert-danger"
+                    role="alert"
+                    name="receipt_hold_banner"
+                    invisible="receipt_check_state != 'hold'"
+                >
+                    Payment on hold: this bill charges more than has been received. See the Receipt check tab.
+                </div>
+                <div
+                    class="alert alert-warning"
+                    role="alert"
+                    name="receipt_released_banner"
+                    invisible="receipt_check_state != 'released'"
+                >
+                    <field name="receipt_release_banner" />
+                </div>
+            </div>
+            <!-- R32 -->
+            <xpath
+                expr="//group[@id='header_right_group']/field[@name='payment_reference']"
+                position="after"
+            >
+                <field
+                    name="receipt_check_state"
+                    widget="badge"
+                    decoration-success="receipt_check_state == 'matched'"
+                    decoration-danger="receipt_check_state == 'hold'"
+                    decoration-warning="receipt_check_state == 'released'"
+                    invisible="state != 'posted' or move_type != 'in_invoice' or receipt_check_state == 'none'"
+                />
+            </xpath>
+            <!-- R34 -->
+            <page id="invoice_tab" position="after">
+                <page
+                    id="receipt_check_tab"
+                    name="receipt_check_tab"
+                    string="Receipt check"
+                    invisible="move_type != 'in_invoice' or not receipt_check_line_ids"
+                >
+                    <field name="receipt_check_line_ids" readonly="1">
+                        <list
+                            create="0"
+                            delete="0"
+                            edit="0"
+                            decoration-danger="receipt_excess_qty &gt; receipt_released_qty"
+                        >
+                            <field name="purchase_order_id" />
+                            <field name="product_id" />
+                            <field name="receipt_order_status" />
+                            <field name="receipt_ordered_qty" />
+                            <field name="receipt_received_qty" />
+                            <field name="receipt_credited_qty" />
+                            <field name="receipt_billed_to_date_qty" />
+                            <field name="receipt_excess_qty" />
+                            <field name="receipt_released_qty" />
+                            <field name="receipt_uom_id" />
+                        </list>
+                    </field>
+                </page>
+            </page>
+        </field>
+    </record>
+
+    <!-- R36 -->
+    <record id="view_in_invoice_bill_tree" model="ir.ui.view">
+        <field name="name">account.move.bill.list.receipt.match</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_in_invoice_bill_tree" />
+        <field name="arch" type="xml">
+            <field name="ref" position="after">
+                <field
+                    name="receipt_check_state"
+                    widget="badge"
+                    optional="show"
+                    decoration-success="receipt_check_state == 'matched'"
+                    decoration-danger="receipt_check_state == 'hold'"
+                    decoration-warning="receipt_check_state == 'released'"
+                    invisible="receipt_check_state == 'none'"
+                />
+            </field>
+        </field>
+    </record>
+
+    <record id="view_account_bill_filter" model="ir.ui.view">
+        <field name="name">account.move.bill.search.receipt.match</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_account_bill_filter" />
+        <field name="arch" type="xml">
+            <filter name="late" position="after">
+                <separator />
+                <filter
+                    name="receipt_hold"
+                    string="On receipt hold"
+                    domain="[('receipt_check_state', '=', 'hold')]"
+                />
+                <filter
+                    name="receipt_released"
+                    string="Receipt hold released"
+                    domain="[('receipt_check_state', '=', 'released')]"
+                />
+            </filter>
+            <filter name="status" position="after">
+                <filter
+                    name="group_by_receipt_check_state"
+                    string="Receipt check"
+                    context="{'group_by': 'receipt_check_state'}"
+                />
+            </filter>
+        </field>
+    </record>
+</odoo>

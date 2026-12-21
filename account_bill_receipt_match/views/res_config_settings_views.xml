@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 open-erp-suite contributors
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <!-- R38 -->
+    <record id="res_config_settings_view_form" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.receipt.match</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="account.res_config_settings_view_form" />
+        <field name="arch" type="xml">
+            <block id="print_vendor_checks_setting_container" position="inside">
+                <setting
+                    id="receipt_match_settings"
+                    string="Hold bills that exceed receipts"
+                    company_dependent="1"
+                    groups="account.group_account_manager"
+                    help="Vendor bills that charge more than was received on their purchase orders cannot be paid until the goods arrive, a credit is posted or the hold is released."
+                >
+                    <div class="row mt-2">
+                        <label
+                            for="receipt_match_tolerance"
+                            class="col-lg-5 o_light_label"
+                        />
+                        <field name="receipt_match_tolerance" />
+                    </div>
+                    <div class="row">
+                        <label
+                            for="receipt_match_check_service"
+                            class="col-lg-5 o_light_label"
+                        />
+                        <field name="receipt_match_check_service" />
+                    </div>
+                </setting>
+            </block>
+        </field>
+    </record>
+</odoo>
