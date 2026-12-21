@@ -748,6 +748,11 @@ repo = "OCA/social"
 licence = "AGPL-3"
 dependency_only = true
 
+[module.l10n_do_bank_statement_import]
+source = "suite"
+licence = "AGPL-3"
+covers = "Sheet-import mappings for Dominican bank statement files"
+
 [module.l10n_do_dgii_returns]
 source = "suite"
 licence = "LGPL-3"
@@ -764,6 +769,10 @@ licence = "LGPL-3"
 source = "suite"
 licence = "AGPL-3"
 covers = "Booking rules: buffers, notice, horizon, seats and a slot lock"
+
+[module.l10n_do_bank_payment_file]
+source = "suite"
+licence = "AGPL-3"
 
 [module.website_sale_seo]
 source = "suite"

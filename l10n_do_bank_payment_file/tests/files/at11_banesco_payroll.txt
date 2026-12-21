@@ -1,0 +1,4 @@
+CPAGO SUPLIDORES DICIEMBRE     PN1234567890  15/12/2026DOP000002675125000000003
+DBSUPLIDORA NAME HIJOS SRL      001234567890        C            000001750050199000082      FACT 1001 FACT 1002           pagos@suplidora.example                           8095550101      
+DAJOSE PEREZ NUNEZ              0712345678          S101010708   00000082507500100000009    HONORARIOS NOV 2026                                                                             
+DAFERRETERIA LA TUERCA EIRL     9600123456          C101010106   000000100000199000031      B0100000045                                                                                     

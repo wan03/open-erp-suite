@@ -29,3 +29,5 @@ Every module of this repository, with a one-line purpose (see `standards/naming.
 | `l10n_do_rnc_registry_dgii_formats`        | Supplier-status warnings from the DGII taxpayer list on `l10n_do_dgii_formats` 606 reports.                                     |
 | `stock_barcodes`                           | OCA's barcode scanning screens for transfers and inventory counts, ported to 19.0 here (AGPL-3, survey P1).                     |
 | `stock_move_line_qty_picked`               | Picked quantity on move lines, kept apart from the reserved quantity; needed by `stock_barcodes` (OCA PR #2459, AGPL-3).        |
+| `l10n_do_bank_statement_import`            | Sheet-import mappings (templates now, bank layouts later) for Dominican bank statement files.                                   |
+| `l10n_do_bank_payment_file`                | Dominican bank directory (ACH routing, LBTR codes) and the Banesco payment file for OCA payment orders.                         |
