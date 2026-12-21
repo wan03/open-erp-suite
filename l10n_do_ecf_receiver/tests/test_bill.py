@@ -66,7 +66,7 @@ class TestBill(ReceiverCommon):
         self.assertFalse(bill.l10n_latam_document_type_id)
         self.assertFalse(bill.l10n_latam_use_documents)
         attachment = bill.message_main_attachment_id
-        self.assertEqual(attachment.name, "131000029E310000000101.xml")
+        self.assertEqual(attachment.name, "199009029E310000000101.xml")
         self.assertEqual(attachment.mimetype, "application/xml")
         self.assertEqual(
             hashlib.sha256(self.attachment_bytes(attachment)).hexdigest(),
@@ -106,7 +106,7 @@ class TestBill(ReceiverCommon):
 
     def test_14a_supplier_formatted_vat(self):
         """R35: the vat is compared on its digits."""
-        self.supplier.vat = "131-00002-9"
+        self.supplier.vat = "199-00902-9"
         self.assertEqual(self.bill_of(self.signed()).bill_id.partner_id, self.supplier)
 
     def test_14b_supplier_not_found(self):
@@ -131,12 +131,12 @@ class TestBill(ReceiverCommon):
     def test_14c_supplier_ambiguous(self):
         """R35: two commercial entities with the RNC; a contact does not count."""
         self.env["res.partner"].create(
-            {"name": "Contacto", "parent_id": self.supplier.id, "vat": "131000029"}
+            {"name": "Contacto", "parent_id": self.supplier.id, "vat": "199009029"}
         )
         record = self.bill_of(self.signed())
         self.assertEqual(record.bill_id.partner_id, self.supplier)
         other = self.env["res.partner"].create(
-            {"name": "Homónimo Ficticio SRL", "is_company": True, "vat": "131000029"}
+            {"name": "Homónimo Ficticio SRL", "is_company": True, "vat": "199009029"}
         )
         values = fixtures.f31()
         values["Encabezado"]["IdDoc"]["eNCF"] = "E310000000102"
@@ -831,7 +831,7 @@ class TestBill(ReceiverCommon):
         attachments = self.env["ir.attachment"].search(
             [("res_model", "=", "account.move"), ("res_id", "=", paper.id)]
         )
-        self.assertIn("131000029E310000000101.xml", attachments.mapped("name"))
+        self.assertIn("199009029E310000000101.xml", attachments.mapped("name"))
 
     def test_22b_test_environment(self):
         """R47: bills from test environments can never be posted."""

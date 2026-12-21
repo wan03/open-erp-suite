@@ -40,7 +40,7 @@ registry.category("web_tour.tours").add("l10n_do_dgii_formats_606_tour", {
         {
             content: "The file is attached",
             trigger:
-                'div[name="file_data"]:contains("DGII_F_606_131000001_202603.TXT")',
+                'div[name="file_data"]:contains("DGII_F_606_199009001_202603.TXT")',
         },
         {
             content: "The download button is there",

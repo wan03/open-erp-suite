@@ -28,9 +28,9 @@ APPROVAL = "/fe/aprobacioncomercial/api/ecf"
 
 
 class ReceiverCommon(EcfCommon):
-    """Acceptance tests, common data: "Receptora Ficticia SRL", RNC 131000012,
+    """Acceptance tests, common data: "Receptora Ficticia SRL", RNC 199009012,
     e-CF issuing and reception on, production; supplier "Suministros Ficticios
-    SRL", RNC 131000029. Every value is fictional."""
+    SRL", RNC 199009029. Every value is fictional."""
 
     @classmethod
     def _request_handler(cls, s, r, **kw):
@@ -86,10 +86,10 @@ class ReceiverCommon(EcfCommon):
             }
         )
         _data, cls.supplier_key, cls.supplier_cert = make_certificate(
-            serial_number="00100000029", common_name="Suministros Ficticios SRL"
+            serial_number="99920000029", common_name="Suministros Ficticios SRL"
         )
         _data, cls.wrong_key, cls.wrong_cert = make_certificate(
-            serial_number="00100000099", common_name="Otra clave ficticia"
+            serial_number="99920000099", common_name="Otra clave ficticia"
         )
         ref = cls.env["account.chart.template"].with_company(cls.company).ref
         cls.tax_18_purch = ref("tax_18_purch")
@@ -192,7 +192,7 @@ class ReceiverCommon(EcfCommon):
         data = cls.setup_other_company(name="Otra Ficticia SRL")
         company = data["company"]
         key_data, key, cert = make_certificate(
-            serial_number="00100000037", common_name="Otra Ficticia SRL"
+            serial_number="99920000037", common_name="Otra Ficticia SRL"
         )
         certificate = cls.env["certificate.certificate"].create(
             {

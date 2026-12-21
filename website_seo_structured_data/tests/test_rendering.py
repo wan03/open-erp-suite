@@ -105,7 +105,7 @@ class TestRendering(StructuredDataCommon, HttpCase):
                 "addressCountry": "DO",
             },
         )
-        self.assertEqual(store["taxID"], "130000001")
+        self.assertEqual(store["taxID"], "199007001")
         self.assertEqual(
             store["sameAs"],
             ["https://facebook.com/ejemplo", "https://instagram.com/ejemplo"],

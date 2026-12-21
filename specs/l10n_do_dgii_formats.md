@@ -450,7 +450,7 @@ requirements do not restate.
   design following it).
 - **R72.** The first line is the header: format code, company RNC/cédula (digits only),
   period `AAAAMM`, and the number of detail rows, separated by `|`
-  (`606|131000001|202603|2`). No other header fields (DGII's tools write exactly these
+  (`606|199009001|202603|2`). No other header fields (DGII's tools write exactly these
   four for periods from 2015 on).
 - **R73.** Each following line is one row: its fields in the order of Appendix A,
   separated by `|`, with no padding, no quotes and no `|` at the end. Empty fields are
@@ -734,17 +734,17 @@ the chart is loaded later; nothing else.
 ## Acceptance tests
 
 Common setup, all fictional (AGENTS.md rule 24): company "Ficticia SRL", country DO,
-currency DOP, tax ID `131000001`, Community `l10n_do` chart loaded, `l10n_do_ecf`
+currency DOP, tax ID `199009001`, Community `l10n_do` chart loaded, `l10n_do_ecf`
 installed with e-CF issuing **off** unless a test says otherwise. Partners are created
 with Community's `no_vat_validation` context key where `base_vat` would refuse the
 fictional numbers:
 
-- suppliers "Suplidor Uno SRL" (`131000002`, company), "Pedro Abogado" (cédula
-  `00100000004`, individual; this fictional number fails the cédula check digit, so
+- suppliers "Suplidor Uno SRL" (`199009002`, company), "Pedro Abogado" (cédula
+  `99920000004`, individual; this fictional number fails the cédula check digit, so
   R58's check-digit warning on his rows is expected in AT-22 to AT-29. New fixtures use
   `00100000009`, which passes Odoo's check and DGII's tool), "Foreign Cloud Inc."
   (country United States, company, `vat` `US987654321`);
-- customers "Cliente Dos SRL" (`131000003`), "Consumidor Grande" (cédula `00100000003`),
+- customers "Cliente Dos SRL" (`199009003`), "Consumidor Grande" (cédula `99920000003`),
   "Sin Documento" (no `vat`);
 - journals Cash (type cash), Bank (type bank);
 - products "Consulting" (service, expense type `02`), "Paper" (goods, category "Office"
@@ -758,32 +758,32 @@ report, Generate, read the rows and the file. Tests 1–20 and 22–30 are
 1. **(R4, R8, R11, R22–R23, R26–R28, R34–R35, R42, R71–R75) Basic 606 row.** Bill from
    Suplidor Uno, fiscal number `B0100000123`, 2026-03-10: Consulting 10,000.00 with
    `tax_18_purch_serv`, Paper 5,000.00 with `tax_18_purch`; unpaid. 606 for 202603 →
-   state generated, no findings, file `DGII_F_606_131000001_202603.TXT` whose bytes are
-   `606|131000001|202603|1` CR LF
-   `131000002|1|02|B0100000123||20260310||10000.00|5000.00|15000.00|2700.00||||2700.00||||||||04`
+   state generated, no findings, file `DGII_F_606_199009001_202603.TXT` whose bytes are
+   `606|199009001|202603|1` CR LF
+   `199009002|1|02|B0100000123||20260310||10000.00|5000.00|15000.00|2700.00||||2700.00||||||||04`
    with no trailing CR LF. (Expense type `02` wins: 10,000 > 5,000.)
 2. **(R37.1, R38, R39, R96, R100) Bill paid in a later month with withholdings.** Bill
    from Pedro Abogado, `B0100000050`, 2026-07-20: Consulting 20,000.00 with
    `tax_18_purch_serv`, `ret_100_tax_person`, `ret_15_income_person` (total 17,000.00
    after −3,600.00 ITBIS and −3,000.00 ISR withheld). Payment 17,000.00 from Bank dated
    2026-08-05, reconciled. 606 for 202607 → row
-   `00100000004|2|02|B0100000050||20260720||20000.00||20000.00|3600.00||||3600.00||||||||04`,
+   `99920000004|2|02|B0100000050||20260720||20000.00||20000.00|3600.00||||3600.00||||||||04`,
    no finding (unpaid, so R100 does not apply). 606 for 202608 → one withholding row
-   `00100000004|2|02|B0100000050||20260720|20260805|20000.00||20000.00|3600.00|3600.00|||3600.00||02|3000.00|||||02`,
+   `99920000004|2|02|B0100000050||20260720|20260805|20000.00||20000.00|3600.00|3600.00|||3600.00||02|3000.00|||||02`,
    no finding (3,000.00 is exactly the limit: 15 % of 20,000.00). 606 for 202609 → no
    row for this bill.
 3. **(R38, R42, R96) Paid in the same month.** As test 2 but `B0100000051`, dated
    2026-07-10, paid 17,000.00 from Cash on 2026-07-25. 606 for 202607 →
-   `00100000004|2|02|B0100000051||20260710|20260725|20000.00||20000.00|3600.00|3600.00|||3600.00||02|3000.00|||||01`,
+   `99920000004|2|02|B0100000051||20260710|20260725|20000.00||20000.00|3600.00|3600.00|||3600.00||02|3000.00|||||01`,
    no finding; 606 for 202608 → no row for it.
 4. **(R18, R19, R42, R64) Supplier credit note.** Bill `B0100000200` from Suplidor Uno,
    2026-03-02, Paper 10,000.00 + 18 % (11,800.00). Credit note created from it with
    Community's reversal, dated 2026-03-25, Paper 1,000.00 + 18 % → its modified fiscal
    number is pre-filled `B0100000200`; user enters fiscal number `B0400000007`; posted
    and reconciled with the bill. 606 for 202603 → rows
-   `131000002|1|09|B0100000200||20260302|||10000.00|10000.00|1800.00||||1800.00||||||||07`
+   `199009002|1|09|B0100000200||20260302|||10000.00|10000.00|1800.00||||1800.00||||||||07`
    and
-   `131000002|1|09|B0400000007|B0100000200|20260325|||1000.00|1000.00|180.00||||180.00||||||||06`;
+   `199009002|1|09|B0400000007|B0100000200|20260325|||1000.00|1000.00|180.00||||180.00||||||||06`;
    totals tab shows Total Monto Facturado 9,000.00 (credit note subtracted). Changing
    the note's modified NCF to `B0100000999` and regenerating → warning on the note's row
    (R64), file still built.
@@ -794,7 +794,7 @@ report, Generate, read the rows and the file. Tests 1–20 and 22–30 are
    1,000.00 (`02`) and Paper 1,000.00 (`09`) → `02` (tie → lowest code). (c) Bill from
    Suplidor Uno with fiscal number `E310000000077`, 2026-03-11, Paper 8,000.00 with
    `tax_18_property_cost` → row
-   `131000002|1|09|E310000000077||20260311|||8000.00|8000.00|1440.00|||1440.00|0.00||||||||04`.
+   `199009002|1|09|E310000000077||20260311|||8000.00|8000.00|1440.00|||1440.00|0.00||||||||04`.
 6. **(R57, R60, R61) Missing RNC and missing classification block the file.** Bill from
    a new supplier without `vat`, `B0100000999`, 2026-03-12, Paper 100.00; another bill
    with no expense type anywhere. 606 for 202603 → both rows have errors
@@ -828,8 +828,8 @@ report, Generate, read the rows and the file. Tests 1–20 and 22–30 are
     Customer invoice to Cliente Dos, fiscal number `B0100000001`, 2026-03-05, Consulting
     50,000.00 with `tax_18_sale` and `ret_5_income_gov` (total 56,500.00); payment
     56,500.00 to Bank on 2026-03-28. 607 for 202603 → file
-    `DGII_F_607_131000001_202603.txt` with header `607|131000001|202603|1` and row
-    `131000003|1|B0100000001||1|20260305|20260328|50000.00|9000.00|||2500.00||||||59000.00|||||`.
+    `DGII_F_607_199009001_202603.txt` with header `607|199009001|202603|1` and row
+    `199009003|1|B0100000001||1|20260305|20260328|50000.00|9000.00|||2500.00||||||59000.00|||||`.
 12. **(R5, R50) e-CF sales left out of 607.** A posted customer invoice whose e-NCF is
     `E310000000001` (posted through `l10n_do_ecf` with its fake DGII server, or with the
     e-NCF written directly in the test), 10,000.00 + 18 %. 607 for 202603 → no row for
@@ -839,19 +839,19 @@ report, Generate, read the rows and the file. Tests 1–20 and 22–30 are
     240,000.00 + 18 %; `B0200000011` to Consumidor Grande, 2026-03-18, 250,000.00 + 18
     %; `B0200000012` to Sin Documento, 2026-03-19, 260,000.00 + 18 %. 607 for 202603 →
     no row for `…010`; row
-    `00100000003|2|B0200000011||1|20260318||250000.00|45000.00||||||||295000.00||||||`;
+    `99920000003|2|B0200000011||1|20260318||250000.00|45000.00||||||||295000.00||||||`;
     row for `…012` with error "identification missing"; consumer summary below
     threshold: 1 document, 240,000.00, ITBIS 43,200.00, total 283,200.00.
 14. **(R6, R18, R43) 607 credit note.** Credit note from test 11's invoice, 2026-03-30,
     Consulting 5,000.00 + 18 %, fiscal number `B0400000002` (modified NCF pre-filled
     `B0100000001`) → row
-    `131000003|1|B0400000002|B0100000001|1|20260330||5000.00|900.00||||||||||||||`. A
+    `199009003|1|B0400000002|B0100000001|1|20260330||5000.00|900.00||||||||||||||`. A
     credit note `B0400000003` modifying `B0200000010` (below threshold) to Sin Documento
     for 1,000.00 → row with empty identification and type, no error.
 15. **(R41–R43) Payment methods.** Bill `B0100000300` from Suplidor Uno, 2026-03-05,
     Consulting 1,000.00 + 18 % (1,180.00): pay 500.00 from Cash on 2026-03-15 and 680.00
     from Bank on 2026-03-20 → 606 row
-    `131000002|1|02|B0100000300||20260305|20260320|1000.00||1000.00|180.00||||180.00||||||||07`.
+    `199009002|1|02|B0100000300||20260305|20260320|1000.00||1000.00|180.00||||180.00||||||||07`.
     Set the bill's payment method override to `05` → field 23 `05`. Customer invoice
     `B0100000020` to Cliente Dos, 10,000.00 + 18 %, 5,000.00 paid from Cash in March,
     rest unpaid → 607 cash `5000.00`, sale on credit `6800.00`.
@@ -859,16 +859,16 @@ report, Generate, read the rows and the file. Tests 1–20 and 22–30 are
     fiscal number `B1700000001`, `ref` `INV-2026-0042`, 2026-03-12, Cloud licence
     100,000.00 with `ret_15_income_foreign_royalties_technology` (−15,000.00), service
     type 8, detail 84; paid 85,000.00 from Bank on 2026-03-31. 606 for 202603 → row
-    `131000001|1|02|B1700000001||20260312|20260331|100000.00||100000.00|0.00||||0.00||||||||02`
-    (own RNC, no ISR in 606). 609 for 202603 → file `DGII_F_609_131000001_202603.txt`,
-    header `609|131000001|202603|1`, row
+    `199009001|1|02|B1700000001||20260312|20260331|100000.00||100000.00|0.00||||0.00||||||||02`
+    (own RNC, no ISR in 606). 609 for 202603 → file `DGII_F_609_199009001_202603.txt`,
+    header `609|199009001|202603|1`, row
     `Foreign Cloud Inc.|2|US987654321|840|8|84|0|INV-2026-0042|20260312|100000.00|20260331|100000.00|15000.00`.
     Changing the detail to 21 → error (detail does not belong to type 8). Changing the
     partner's country to Kosovo → error (no DGII country code).
 17. **(R81–R83) 608.** Customer invoice with fiscal number `B0100000005` posted on
     2026-03-10 and cancelled; void date set to 2026-03-15, reason `04`. Manual entry
     `B0100000006`, 2026-03-20, reason `01`. 608 for 202603 → file
-    `DGII_F_608_131000001_202603.txt`: `608|131000001|202603|2` CR LF
+    `DGII_F_608_199009001_202603.txt`: `608|199009001|202603|2` CR LF
     `B0100000005|20260315|04` CR LF `B0100000006|20260320|01`. A manual entry
     `E310000000009` → error.
 18. **(R45, R51–R53) Sent, locked, new version.** Generate test 1's 606, mark as sent as
@@ -891,7 +891,7 @@ report, Generate, read the rows and the file. Tests 1–20 and 22–30 are
 21. **(R45–R47, R79) Tour: accountant checks and downloads a 606.** As an accountant
     user: open Accounting › Reporting › DGII formats, create format 606 period 202603,
     click Generate, see the row of test 1 with its columns, open the Errors filter
-    (empty), click the download button and receive `DGII_F_606_131000001_202603.TXT`;
+    (empty), click the download button and receive `DGII_F_606_199009001_202603.TXT`;
     then with test 6's bill present, regenerate, see the error row, follow its link to
     the bill.
 
@@ -909,12 +909,12 @@ is expected.
     above the limit 2,000.00 (type 02, 10 % of field 8 20,000.00, period 202606); no
     file. (b) The same bill with "ISR 10 % fees" instead of `ret_15_income_person`
     (18,000.00, paid 18,000.00) → no finding, row
-    `00100000004|2|02|B0100000070||20260610|20260620|20000.00||20000.00|3600.00|3600.00|||3600.00||02|2000.00|||||02`.
+    `99920000004|2|02|B0100000070||20260610|20260620|20000.00||20000.00|3600.00|3600.00|||3600.00||02|2000.00|||||02`.
     (c) Bill `B0100000076` as in (a) but dated 2026-06-25 and paid 17,000.00 from Bank
     on 2026-07-03. 606 for 202606 → row
-    `00100000004|2|02|B0100000076||20260625||20000.00||20000.00|3600.00||||3600.00||||||||04`,
+    `99920000004|2|02|B0100000076||20260625||20000.00||20000.00|3600.00||||3600.00||||||||04`,
     no finding. 606 for 202607 → withholding row
-    `00100000004|2|02|B0100000076||20260625|20260703|20000.00||20000.00|3600.00|3600.00|||3600.00||02|3000.00|||||02`,
+    `99920000004|2|02|B0100000076||20260625|20260703|20000.00||20000.00|3600.00|3600.00|||3600.00||02|3000.00|||||02`,
     no finding (a June document in a July report takes July's limit).
 23. **(R27, R96) Mixed goods and services: the limit is on services only.** (a) Bill
     from Pedro Abogado, `B0100000071`, 2026-07-08: Consulting 10,000.00 and Paper
@@ -922,7 +922,7 @@ is expected.
     from Cash on 2026-07-20. 606 for 202607 → error on field 18: 2,250.00 above the
     limit 1,500.00 (15 % of field 8 10,000.00). (b) `ret_15_income_person` on the
     Consulting line only (1,500.00), paid 13,500.00 → no finding, row
-    `00100000004|2|02|B0100000071||20260708|20260720|10000.00|5000.00|15000.00|0.00||||0.00||02|1500.00|||||01`.
+    `99920000004|2|02|B0100000071||20260708|20260720|10000.00|5000.00|15000.00|0.00||||0.00||02|1500.00|||||01`.
 24. **(R98) ISR on a goods-only row.** Bill from Pedro Abogado, `B0100000072`,
     2026-07-09: Paper 5,000.00 with `ret_15_income_person` (750.00), paid 4,250.00 from
     Cash the same day. 606 for 202607 → error on field 18 saying that ISR type 02 may
@@ -931,13 +931,13 @@ is expected.
     `B0100000073`, 2026-07-10: Consulting 1,000.00, no taxes, paid 1,000.00 from Cash on
     2026-07-15. 606 for 202607 → error on field 17 (ISR required on services paid to an
     individual); no file. (b) The same bill left unpaid → row
-    `00100000004|2|02|B0100000073||20260710||1000.00||1000.00|0.00||||0.00||||||||04`,
+    `99920000004|2|02|B0100000073||20260710||1000.00||1000.00|0.00||||0.00||||||||04`,
     no finding. (c) Bill `B0100000077`, 2026-07-10: Consulting 1,000.00 with
     `tax_18_purch_serv` and `ret_100_tax_person` (ITBIS 180.00 withheld), paid 1,000.00
     from Cash on 2026-07-15 → the same error as (a). (d) Bill `B0100000074`, 2026-07-10:
     Paper 1,000.00 with `tax_18_purch` and `ret_100_tax_person`, paid 1,000.00 from Cash
     on 2026-07-15 → no finding, row
-    `00100000004|2|09|B0100000074||20260710|20260715||1000.00|1000.00|180.00|180.00|||180.00||||||||01`.
+    `99920000004|2|09|B0100000074||20260710|20260715||1000.00|1000.00|180.00|180.00|||180.00||||||||01`.
 26. **(R97) Half-even boundary.** (a) The limit function alone, per R97: base 12,345.65
     at 10 % → 1,234.56; 12,345.45 at 10 % → 1,234.54; 12,345.85 at 10 % → 1,234.58;
     12,345.75 at 10 % → 1,234.58; 12,345.10 at 15 % → 1,851.76; 12,345.30 at 15 % →
@@ -951,7 +951,7 @@ is expected.
     `B0100000080`, 2026-07-14: Consulting 6,000.00 and Paper 4,000.00, no ITBIS tax,
     "ISR 5 % State" on both lines (500.00), paid 9,500.00 from Bank on 2026-07-20. 606
     for 202607 → no finding, row
-    `131000002|1|02|B0100000080||20260714|20260720|6000.00|4000.00|10000.00|0.00||||0.00||07|500.00|||||02`
+    `199009002|1|02|B0100000080||20260714|20260720|6000.00|4000.00|10000.00|0.00||||0.00||07|500.00|||||02`
     (500.00 would be over a limit on field 8, 300.00). (b) "ISR 6 % State" instead
     (600.00) → error on field 18: 600.00 above the limit 500.00 (5 % of field 10). (c)
     Bill `B0100000081`, same date: Paper 10,000.00 only, with "ISR 5 % State", paid → no
@@ -960,7 +960,7 @@ is expected.
     `B1100000090`, 2026-07-16: Paper 50,000.00 with "ISR 1 % cattle" (500.00), expense
     type set to `02` by hand, paid 49,500.00 from Cash the same day. 606 for 202607 → no
     finding, row
-    `00100000004|2|02|B1100000090||20260716|20260716||50000.00|50000.00|0.00||||0.00||09|500.00|||||01`.
+    `99920000004|2|02|B1100000090||20260716|20260716||50000.00|50000.00|0.00||||0.00||09|500.00|||||01`.
     Each of these changes, made alone, gives one error: (b) expense type `09` → error on
     field 3; (c) fiscal number `B0100000091` → error on field 4 (type 09 needs `B11` or
     `E41`); (d) supplier Suplidor Uno, fiscal number `B1100000092` → error on field 2
@@ -970,7 +970,7 @@ is expected.
 29. **(R100, R101) Government e-CF.** (a) Bill from Pedro Abogado with fiscal number
     `E450000000001`, 2026-07-10: Consulting 1,000.00, no taxes, paid 1,000.00 from Cash
     on 2026-07-15. 606 for 202607 → no finding, row
-    `00100000004|2|02|E450000000001||20260710|20260715|1000.00||1000.00|0.00||||0.00||07||||||01`.
+    `99920000004|2|02|E450000000001||20260710|20260715|1000.00||1000.00|0.00||||0.00||07||||||01`.
     (b) The same with fiscal number `E450000000002`, dated 2026-06-10 and paid on
     2026-06-15 → 606 for 202606: error on field 17 (R100), field 17 left empty.
 30. **(R96) The limit table.** The limit function, given a row with field 8 10,000.00,
@@ -987,7 +987,7 @@ is expected.
     1. Credit note from it, dated 2026-08-10, keeping only the 150.00 line →
        `E340000000001`, not reconciled. 606 for 202608 → exactly one row for these
        documents,
-       `131000001|1|02|E430000000001||20260805||400.00||400.00|0.00||||0.00||||||||04`,
+       `199009001|1|02|E430000000001||20260805||400.00||400.00|0.00||||0.00||||||||04`,
        and no row with `E340000000001`.
     2. Debit note on the bill, dated 2026-08-12, "Toll" 1 × 100.00 `tax_0_purch` →
        `E330000000001`. Generate again → the same row with fields 8 and 10 at 500.00;

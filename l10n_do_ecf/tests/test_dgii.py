@@ -111,7 +111,7 @@ class TestDgiiFlows(EcfCommon):
             self.assertEqual(move.l10n_do_ecf_state, "sent")
             self.assertEqual(document.track_id, "abc-123")
             filename, data = self.fake.received[0]
-            self.assertEqual(filename, "131000001E310000000001.xml")
+            self.assertEqual(filename, "199009001E310000000001.xml")
             self.assertEqual(data, self.signed_xml(move))
             self.run_cron()
             self.assertEqual(self.fake.count("status"), 1, "back-off: not due yet")
@@ -353,7 +353,7 @@ class TestDgiiFlows(EcfCommon):
                 c for c in self.fake.calls if c["operation"] == "trackids"
             )
             self.assertEqual(trackids_call["query"]["encf"], ["E310000000001"])
-            self.assertEqual(trackids_call["query"]["rncemisor"], ["131000001"])
+            self.assertEqual(trackids_call["query"]["rncemisor"], ["199009001"])
 
     def test_r52_timeout_not_found_resends_once(self):
         """R52, acceptance 12: an explicit "not found" allows one re-send."""
@@ -419,7 +419,7 @@ class TestDgiiFlows(EcfCommon):
             self.assertTrue(document.is_rfce)
             self.assertEqual(move.l10n_do_ecf_state, "accepted")
             filename, rfce = self.fake.received[0]
-            self.assertEqual(filename, "131000001E320000000001.xml")
+            self.assertEqual(filename, "199009001E320000000001.xml")
             tree = etree.fromstring(rfce)
             self.assertEqual(tree.tag, "RFCE")
             self.assertEqual(
@@ -447,7 +447,7 @@ class TestDgiiFlows(EcfCommon):
             self.assertEqual(self.fake.count("rfce"), 0)
             tree = self.xml_tree(move)
             self.assertEqual(
-                tree.findtext("Encabezado/Comprador/RNCComprador"), "131000002"
+                tree.findtext("Encabezado/Comprador/RNCComprador"), "199009002"
             )
             self.assertFalse(move.l10n_do_ecf_document_id.is_rfce)
 
@@ -496,7 +496,7 @@ class TestDgiiFlows(EcfCommon):
     # Acceptance 17: delivery to electronic buyers
     # ------------------------------------------------------------------
 
-    def _list_buyer(self, rnc="131000002"):
+    def _list_buyer(self, rnc="199009002"):
         # R70a: the buyer's certificate carries its RNC and is issued under the
         # test CA, which is on the list of trusted roots.
         self.trusted_root = self.trust_ca()
@@ -528,7 +528,7 @@ class TestDgiiFlows(EcfCommon):
             )
             self.assertEqual(self.fake.buyer_received[0][1], self.fake.received[0][1])
             self.assertEqual(
-                self.fake.buyer_received[0][0], "131000001E310000000001.xml"
+                self.fake.buyer_received[0][0], "199009001E310000000001.xml"
             )
             self.assertTrue(move.l10n_do_ecf_document_id.arecf_attachment_id)
             self.make_invoice(send=True)
@@ -537,7 +537,7 @@ class TestDgiiFlows(EcfCommon):
     def test_r66_buyer_not_listed(self):
         """R66, acceptance 17: not listed -> not_electronic, nothing sent."""
         with freeze_time(START):
-            self.fake.directory["131000002"] = (200, [])
+            self.fake.directory["199009002"] = (200, [])
             move = self.make_invoice(send=True)
             self.assertEqual(move.l10n_do_ecf_delivery_state, "not_electronic")
             self.assertEqual(self.fake.count("buyer_reception"), 0)
@@ -611,7 +611,7 @@ class TestDgiiFlows(EcfCommon):
         with freeze_time(START):
             self._list_buyer()
             # 1. Self-signed, serialNumber = buyer RNC -> received_unverified.
-            _data, key, cert = make_certificate(serial_number="131000002")
+            _data, key, cert = make_certificate(serial_number="199009002")
             self.assertReceiptUnverified(self._receipt_by(key, cert), cert)
             # 2. Issued under the trusted CA -> received.
             key, cert = self.make_buyer_certificate()
@@ -739,7 +739,7 @@ class TestDgiiFlows(EcfCommon):
             self.assertEqual(xmltools.validate(tree, "ANECF"), [])
             self.assertSignatureValid(data)
             self.assertEqual(tree.findtext("Encabezado/CantidadeNCFAnulados"), "11")
-            self.assertEqual(tree.findtext("Encabezado/RncEmisor"), "131000001")
+            self.assertEqual(tree.findtext("Encabezado/RncEmisor"), "199009001")
             lines = tree.findall("DetalleAnulacion/Anulacion")
             self.assertEqual(len(lines), 1)
             self.assertXmlValues(
@@ -864,7 +864,7 @@ class TestDgiiFlows(EcfCommon):
             self.assertEqual(self.fake.count("reception"), 2)
             self.assertEqual(
                 [name for name, _data in self.fake.received],
-                ["131000001E310000000001.xml", "131000001E310000000002.xml"],
+                ["199009001E310000000001.xml", "199009001E310000000002.xml"],
             )
             self.assertEqual(moves[2].l10n_do_ecf_state, "to_send")
             frozen.tick(timedelta(minutes=1))
@@ -946,7 +946,7 @@ class TestDgiiFlows(EcfCommon):
         from odoo.exceptions import ValidationError
 
         with freeze_time(START):
-            self.assertEqual(self.company.l10n_do_ecf_certificate_serial, "00100000001")
+            self.assertEqual(self.company.l10n_do_ecf_certificate_serial, "99920000001")
             self.assertIn(
                 "Prueba Ficticia", self.company.l10n_do_ecf_certificate_subject
             )

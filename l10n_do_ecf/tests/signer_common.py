@@ -26,14 +26,14 @@ APPROVAL = "/fe/aprobacioncomercial/api/ecf"
 RECEIPT = "2026-11-15 14:00:00"
 SIGNED = "15-11-2026 09:59:00"
 ISSUED = "2026-10-01"
-BUYER_RNC = "131000002"
+BUYER_RNC = "199009002"
 SIGNING_USAGE = ("digital_signature", "content_commitment")
 
 
 class SignerCommon(EcfCommon, HttpCase):
-    """R70a, acceptance 30: company A (RNC 131000001) and company B (RNC
-    131000003) each have an accepted type-31 e-CF E310000000001 to the buyer RNC
-    131000002, MontoTotal 1280.00, issued 01-10-2026."""
+    """R70a, acceptance 30: company A (RNC 199009001) and company B (RNC
+    199009003) each have an accepted type-31 e-CF E310000000001 to the buyer RNC
+    199009002, MontoTotal 1280.00, issued 01-10-2026."""
 
     @classmethod
     def setUpClass(cls):
@@ -53,13 +53,13 @@ class SignerCommon(EcfCommon, HttpCase):
 
     @classmethod
     def _setup_company_b(cls):
-        """30, common setup: company B, "Segunda Ficticia SRL", RNC 131000003,
+        """30, common setup: company B, "Segunda Ficticia SRL", RNC 199009003,
         configured as company A."""
         data_b = cls.setup_other_company(name="Segunda Ficticia SRL")
         cls.company_b = data_b["company"]
         cls.sale_journal_b = data_b["default_journal_sale"]
         pkcs12_data, key, cert = make_certificate(
-            serial_number="00100000005", common_name="Segunda Ficticia SRL"
+            serial_number="99920000005", common_name="Segunda Ficticia SRL"
         )
         certificate = cls.env["certificate.certificate"].create(
             {
@@ -73,7 +73,7 @@ class SignerCommon(EcfCommon, HttpCase):
         cls.fake.issuer_certificates.append(cert)
         cls.company_b.with_context(no_vat_validation=True).write(
             {
-                "vat": "131000003",
+                "vat": "199009003",
                 "street": "Calle Ficticia 2",
                 "city": "Santo Domingo",
                 "state_id": cls.env.ref("base.state_DO_01").id,
@@ -99,7 +99,7 @@ class SignerCommon(EcfCommon, HttpCase):
 
     @classmethod
     def leaf(cls, common_name, issuer=None, **kwargs):
-        """A leaf like L1: issued by RA, subject serialNumber 131000002, keyUsage
+        """A leaf like L1: issued by RA, subject serialNumber 199009002, keyUsage
         digitalSignature and nonRepudiation, valid 01-01-2026 to 31-12-2027."""
         kwargs.setdefault("serial_number", BUYER_RNC)
         kwargs.setdefault("key_usage", SIGNING_USAGE)
@@ -202,7 +202,7 @@ class SignerCommon(EcfCommon, HttpCase):
         with freeze_time(clock):
             response = self.url_open(
                 APPROVAL,
-                files={"xml": ("131000002E310000000001.xml", data, "text/xml")},
+                files={"xml": ("199009002E310000000001.xml", data, "text/xml")},
             )
         self.env.invalidate_all()
         self.assertEqual(response.status_code, 200, response.text)

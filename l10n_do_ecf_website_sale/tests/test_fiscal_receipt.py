@@ -126,12 +126,12 @@ class TestFiscalReceiptStep(WebsiteSaleDoCommon):
         order = self._create_cart(self.ana, [(self.product_chair, 1)])
         self._open_session(order)
         cases = [
-            ("130000002", "Ferretería Ejemplo SRL", INVALID_ID),
+            ("199007002", "Ferretería Ejemplo SRL", INVALID_ID),
             ("13000000A", "Ferretería Ejemplo SRL", INVALID_ID),
             ("", "Ferretería Ejemplo SRL", INVALID_ID),
-            ("130000001", "", "Enter the legal name (1 to 150 characters)."),
-            ("130000001", "   ", "Enter the legal name (1 to 150 characters)."),
-            ("130000001", "x" * 151, "Enter the legal name (1 to 150 characters)."),
+            ("199007001", "", "Enter the legal name (1 to 150 characters)."),
+            ("199007001", "   ", "Enter the legal name (1 to 150 characters)."),
+            ("199007001", "x" * 151, "Enter the legal name (1 to 150 characters)."),
         ]
         for vat, name, message in cases:
             with self.subTest(vat=vat, name=name):
@@ -146,12 +146,12 @@ class TestFiscalReceiptStep(WebsiteSaleDoCommon):
         self.assertRedirectsTo(
             self._submit(
                 receipt_kind="31",
-                credit_vat="1-30-00000-1",
+                credit_vat="1-99-00700-1",
                 credit_name="Ferretería Ejemplo SRL",
             ),
             "/shop/payment",
         )
-        self.assertEqual(order.l10n_do_ecf_receipt_vat, "130000001")
+        self.assertEqual(order.l10n_do_ecf_receipt_vat, "199007001")
         self.assertEqual(order.l10n_do_ecf_receipt_name, "Ferretería Ejemplo SRL")
 
         order_2 = self._create_cart(
@@ -161,11 +161,11 @@ class TestFiscalReceiptStep(WebsiteSaleDoCommon):
         self._open_session(order_2)
         self.assertRedirectsTo(
             self._submit(
-                receipt_kind="31", credit_vat="4029999999-1", credit_name="Eva Prueba"
+                receipt_kind="31", credit_vat="9994999999-1", credit_name="Eva Prueba"
             ),
             "/shop/payment",
         )
-        self.assertEqual(order_2.l10n_do_ecf_receipt_vat, "40299999991")
+        self.assertEqual(order_2.l10n_do_ecf_receipt_vat, "99949999991")
         order_3 = self._create_cart(
             self._create_customer("Leo Prueba", "leo@cliente.test"),
             [(self.product_chair, 1)],
@@ -173,7 +173,7 @@ class TestFiscalReceiptStep(WebsiteSaleDoCommon):
         self._open_session(order_3)
         self.assertRedirectsTo(
             self._submit(
-                receipt_kind="31", credit_vat="130000001", credit_name="x" * 150
+                receipt_kind="31", credit_vat="199007001", credit_name="x" * 150
             ),
             "/shop/payment",
         )
@@ -206,25 +206,25 @@ class TestFiscalReceiptStep(WebsiteSaleDoCommon):
         """R19 case 2, R21, R30, acceptance test 10: a new company partner carries
         the RNC; it becomes the invoice address and the buyer's parent."""
         order = self._create_cart(self.ana, [(self.product_chair, 1)])
-        self._confirm_tax_credit(order, "130000001", "Ferretería Ejemplo SRL")
+        self._confirm_tax_credit(order, "199007001", "Ferretería Ejemplo SRL")
         company = order.partner_invoice_id
         self.assertEqual(company.name, "Ferretería Ejemplo SRL")
         self.assertTrue(company.is_company)
-        self.assertEqual(company.vat, "130000001")
+        self.assertEqual(company.vat, "199007001")
         self.assertEqual(company.l10n_do_ecf_fiscal_category, "taxpayer")
         for fname in ("street", "city", "state_id", "country_id", "email", "phone"):
             self.assertEqual(company[fname], self.ana[fname], fname)
         self.assertEqual(company.company_id, self.company)
         self.assertEqual(self.ana.parent_id, company)
         self.assertEqual(order.l10n_do_ecf_receipt_kind, "31")
-        self.assertEqual(order.l10n_do_ecf_receipt_vat, "130000001")
+        self.assertEqual(order.l10n_do_ecf_receipt_vat, "199007001")
         self.assertEqual(order.l10n_do_ecf_receipt_name, "Ferretería Ejemplo SRL")
         self.assertEqual(order.l10n_do_ecf_receipt_partner_id, company)
         # Back on the step, the confirmed kind and ID are shown (R16, R19 case 1).
         tree = self._step_tree()
         self.assertEqual(self._checked_kind(tree), "31")
         self.assertEqual(
-            css(tree, "input[name=credit_vat]")[0].get("value"), "130000001"
+            css(tree, "input[name=credit_vat]")[0].get("value"), "199007001"
         )
 
     def test_r19_buyer_with_posted_invoices_keeps_parent(self):
@@ -232,7 +232,7 @@ class TestFiscalReceiptStep(WebsiteSaleDoCommon):
         invoice = self.make_invoice(partner=self.ana, date=fields.Date.today())
         self.assertEqual(invoice.state, "posted")
         order = self._create_cart(self.ana, [(self.product_chair, 1)])
-        self._confirm_tax_credit(order, "130000001", "Ferretería Ejemplo SRL")
+        self._confirm_tax_credit(order, "199007001", "Ferretería Ejemplo SRL")
         self.assertFalse(self.ana.parent_id)
         self.assertEqual(order.partner_invoice_id.name, "Ferretería Ejemplo SRL")
 
@@ -243,7 +243,7 @@ class TestFiscalReceiptStep(WebsiteSaleDoCommon):
             {
                 "name": "Cliente Fijo SRL",
                 "is_company": True,
-                "vat": "130000001",
+                "vat": "199007001",
                 "country_id": self.country_do.id,
                 "street": "Avenida Ficticia 20",
                 "city": "Santiago",
@@ -282,14 +282,14 @@ class TestFiscalReceiptStep(WebsiteSaleDoCommon):
         tree = self._step_tree()
         self.assertEqual(self._checked_kind(tree), "31")
         self.assertEqual(
-            css(tree, "input[name=credit_vat]")[0].get("value"), "130000001"
+            css(tree, "input[name=credit_vat]")[0].get("value"), "199007001"
         )
         name_input = css(tree, "input[name=credit_name]")[0]
         self.assertEqual(name_input.get("value"), "Cliente Fijo SRL")
         self.assertIsNotNone(name_input.get("readonly"))
         self.assertIn("To change it, contact us.", tree.text_content())
 
-        self._confirm_tax_credit(order, "130000001", "Otro Nombre SRL", user=user)
+        self._confirm_tax_credit(order, "199007001", "Otro Nombre SRL", user=user)
         self.assertEqual(self.env["res.partner"].search_count([]), partners_before)
         self.assertEqual(order.partner_invoice_id.commercial_partner_id, client)
         self.assertEqual(client.name, "Cliente Fijo SRL")
@@ -302,7 +302,7 @@ class TestFiscalReceiptStep(WebsiteSaleDoCommon):
             {
                 "name": "Ferretería Ejemplo SRL",
                 "is_company": True,
-                "vat": "130000001",
+                "vat": "199007001",
                 "country_id": self.country_do.id,
             }
         )
@@ -310,13 +310,13 @@ class TestFiscalReceiptStep(WebsiteSaleDoCommon):
             {
                 "name": "Cliente Fijo SRL",
                 "is_company": True,
-                "vat": "130000001",
+                "vat": "199007001",
                 "country_id": self.country_do.id,
             }
         )
         guest = self._create_customer("Rosa Prueba", "rosa@cliente.test")
         order = self._create_cart(guest, [(self.product_chair, 1)])
-        self._confirm_tax_credit(order, "130000001", "Otra Empresa SRL")
+        self._confirm_tax_credit(order, "199007001", "Otra Empresa SRL")
         new = order.partner_invoice_id
         self.assertNotIn(new, existing + client)
         self.assertEqual(new.name, "Otra Empresa SRL")
@@ -349,7 +349,7 @@ class TestFiscalReceiptStep(WebsiteSaleDoCommon):
         self.assertIn(INVALID_ID, response.text)
         self.assertFalse(order.l10n_do_ecf_receipt_kind)
         response = self._submit(
-            receipt_kind="32", consumer_vat="40299999991", consumer_name=""
+            receipt_kind="32", consumer_vat="99949999991", consumer_name=""
         )
         self.assertIn(
             "Enter the full name or legal name (1 to 150 characters).", response.text
@@ -358,15 +358,15 @@ class TestFiscalReceiptStep(WebsiteSaleDoCommon):
         self.assertRedirectsTo(
             self._submit(
                 receipt_kind="32",
-                consumer_vat="40299999991",
+                consumer_vat="99949999991",
                 consumer_name="Luis Prueba",
             ),
             "/shop/payment",
         )
-        self.assertEqual(luis.vat, "40299999991")
+        self.assertEqual(luis.vat, "99949999991")
         self.assertEqual(luis.l10n_do_ecf_fiscal_category, "final_consumer")
         self.assertEqual(order.l10n_do_ecf_receipt_kind, "32")
-        self.assertEqual(order.l10n_do_ecf_receipt_vat, "40299999991")
+        self.assertEqual(order.l10n_do_ecf_receipt_vat, "99949999991")
         self.assertEqual(order.l10n_do_ecf_receipt_name, "Luis Prueba")
         self.assertEqual(order.partner_invoice_id, luis)
 
@@ -374,7 +374,7 @@ class TestFiscalReceiptStep(WebsiteSaleDoCommon):
         """R20: a buyer who already has a valid ID keeps it (shown read-only), and
         their name is read-only once they have posted invoices."""
         luis = self._create_customer(
-            "Luis Prueba", "luis@cliente.test", vat="40299999991"
+            "Luis Prueba", "luis@cliente.test", vat="99949999991"
         )
         luis.l10n_do_ecf_fiscal_category = "final_consumer"
         self.make_invoice(partner=luis, date=fields.Date.today())
@@ -382,20 +382,20 @@ class TestFiscalReceiptStep(WebsiteSaleDoCommon):
         self._open_session(order)
         tree = self._step_tree()
         vat_input = css(tree, "input[name=consumer_vat]")[0]
-        self.assertEqual(vat_input.get("value"), "40299999991")
+        self.assertEqual(vat_input.get("value"), "99949999991")
         self.assertIsNotNone(vat_input.get("readonly"))
         name_input = css(tree, "input[name=consumer_name]")[0]
         self.assertEqual(name_input.get("value"), "Luis Prueba")
         self.assertIsNotNone(name_input.get("readonly"))
         self.assertRedirectsTo(
             self._submit(
-                receipt_kind="32", consumer_vat="130000001", consumer_name="Otro"
+                receipt_kind="32", consumer_vat="199007001", consumer_name="Otro"
             ),
             "/shop/payment",
         )
-        self.assertEqual(luis.vat, "40299999991")
+        self.assertEqual(luis.vat, "99949999991")
         self.assertEqual(luis.name, "Luis Prueba")
-        self.assertEqual(order.l10n_do_ecf_receipt_vat, "40299999991")
+        self.assertEqual(order.l10n_do_ecf_receipt_vat, "99949999991")
         self.assertEqual(order.l10n_do_ecf_receipt_name, "Luis Prueba")
 
     def test_r20_name_replaced_without_posted_invoices(self):
@@ -405,7 +405,7 @@ class TestFiscalReceiptStep(WebsiteSaleDoCommon):
         order = self._create_cart(luis, [(self.product_table, 1)])
         self._open_session(order)
         self._submit(
-            receipt_kind="32", consumer_vat="40299999991", consumer_name="Luis Prueba"
+            receipt_kind="32", consumer_vat="99949999991", consumer_name="Luis Prueba"
         )
         self.assertEqual(luis.name, "Luis Prueba")
 
@@ -479,7 +479,7 @@ class TestFiscalReceiptStep(WebsiteSaleDoCommon):
         customer back to it; the transaction route creates nothing."""
         provider = self._create_test_provider()
         order = self._create_cart(self.ana, [(self.product_chair, 1)])
-        self._confirm_tax_credit(order, "130000001", "Ferretería Ejemplo SRL")
+        self._confirm_tax_credit(order, "199007001", "Ferretería Ejemplo SRL")
         other = self._create_customer(
             "Ana Prueba", "ana@cliente.test", street="Calle Otra 7", parent_id=False
         )
@@ -526,7 +526,7 @@ class TestFiscalReceiptStep(WebsiteSaleDoCommon):
         """R22: a confirmed order passes the transaction route."""
         provider = self._create_test_provider()
         order = self._create_cart(self.ana, [(self.product_chair, 1)])
-        self._confirm_tax_credit(order, "130000001", "Ferretería Ejemplo SRL")
+        self._confirm_tax_credit(order, "199007001", "Ferretería Ejemplo SRL")
         result = self._transaction_route(order, provider)
         self.assertNotIn("redirect", result)
         self.assertEqual(len(order.transaction_ids), 1)
@@ -545,7 +545,7 @@ class TestFiscalReceiptStep(WebsiteSaleDoCommon):
         self._open_session(order)
         response = self._submit(
             receipt_kind="31",
-            credit_vat="130000001",
+            credit_vat="199007001",
             credit_name="Ferretería Ejemplo SRL",
             order_id=str(other.id),
             sale_order_id=str(other.id),
@@ -562,7 +562,7 @@ class TestFiscalReceiptStep(WebsiteSaleDoCommon):
         refused."""
         order = self._create_cart(self.ana, [(self.product_chair, 1)])
         self._open_session(order)
-        self._get(STEP_URL + "?receipt_kind=31&credit_vat=130000001&credit_name=X")
+        self._get(STEP_URL + "?receipt_kind=31&credit_vat=199007001&credit_name=X")
         self.assertFalse(order.l10n_do_ecf_receipt_kind)
         self.assertNotEqual(self._get(SUBMIT_URL).status_code, 303)
         self.assertFalse(order.l10n_do_ecf_receipt_kind)
@@ -597,7 +597,7 @@ class TestFiscalReceiptStep(WebsiteSaleDoCommon):
                     f"/{lang.url_code}{SUBMIT_URL}",
                     data={
                         "receipt_kind": "31",
-                        "credit_vat": "130000002",
+                        "credit_vat": "199007002",
                         "credit_name": "X",
                         "csrf_token": self._csrf(),
                     },

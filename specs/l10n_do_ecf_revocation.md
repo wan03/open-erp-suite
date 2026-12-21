@@ -461,9 +461,9 @@ All names are ours. The implementation may choose other technical names.
 All its values are fictional, and its hosts use the reserved `.test` top-level domain
 (RFC 6761).
 
-- _Companies_, as in `l10n_do_ecf` acceptance test 30: company A (RNC `131000001`) and
-  company B "Segunda Ficticia SRL" (RNC `131000003`). Each has an accepted type-31 e-CF
-  E310000000001 to partner "Comprador Ficticio", RNC `131000002`, `MontoTotal` 1280.00.
+- _Companies_, as in `l10n_do_ecf` acceptance test 30: company A (RNC `199009001`) and
+  company B "Segunda Ficticia SRL" (RNC `199009003`). Each has an accepted type-31 e-CF
+  E310000000001 to partner "Comprador Ficticio", RNC `199009002`, `MontoTotal` 1280.00.
 - _Users_: `admin_t`, a system administrator allowed in A and B; `mgr_a`, an accounting
   manager who is not a system administrator, allowed only in A; `inv_a`, an invoicing
   user allowed only in A.
@@ -476,7 +476,7 @@ All its values are fictional, and its hosts use the reserved `.test` top-level d
   `http://crl1.ca.test/root.crl`, `http://crl2.ca.test/root.crl`. It is never added to
   any list: it travels only in responses' `KeyInfo`.
 - _Signer L_: signed by the Issuing CA, serial `0x1001`, subject `serialNumber`
-  `131000002`, keyUsage `digitalSignature` + `nonRepudiation`, valid 2026-06-01 to
+  `199009002`, keyUsage `digitalSignature` + `nonRepudiation`, valid 2026-06-01 to
   2027-12-31. Its distribution point is `http://crl1.ca.test/issuing.crl`,
   `http://crl2.ca.test/issuing.crl`.
 - _Signer M_: like L, serial `0x1002`.
@@ -514,7 +514,7 @@ run without network access (RV25).
    CA's matches the root source.
 3. **TV3 (RV1, RV4, RV14, RV16). Revoked signer.** With the cache of TV1, post an ACECF
    signed by M. Review. The review has one result line: subject with `serialNumber`
-   131000002, serial `1002`, issuer "Test Issuing CA", result `revoked`, revocation date
+   199009002, serial `1002`, issuer "Test Issuing CA", result `revoked`, revocation date
    2026-11-03 10:00, reason `keyCompromise`. The move's activity says the signer's
    certificate was revoked. Repeat with the entry's reason set to `certificateHold`: the
    result is the same.
@@ -601,7 +601,7 @@ run without network access (RV25).
     With the clock at 2026-12-02 04:00 (cache stale), an ACECF signed by L → approved,
     and the issuing source has the refresh flag set. With no cache at all (sources
     `missing`), an ACECF signed by pinned L → approved. A self-signed certificate with
-    subject `serialNumber` 131000002, keyUsage `digitalSignature`, valid 2026-06-01 to
+    subject `serialNumber` 199009002, keyUsage `digitalSignature`, valid 2026-06-01 to
     2027-12-31, pinned on the buyer → approved, with no revocation lookup and no source
     created. Pinned M with only M in `KeyInfo` → approved, because there is no path and
     so no revocation check.
@@ -645,7 +645,7 @@ run without network access (RV25).
     record has its own `root.crl` source, with company A and company B. `admin_t` adds
     the manual issuing source on `Root_A`. Run the action.
     - (a) An ACECF signed by L for company A's e-CF → approved. An ACECF signed by L for
-      company B's e-CF (`RNCEmisor` `131000003`) → review with result `missing` for L. A
+      company B's e-CF (`RNCEmisor` `199009003`) → review with result `missing` for L. A
       new source for `issuing.crl` is created on `Root_B`, with company B. `Root_A`'s
       sources are unchanged.
     - (b) `mgr_a` sees `Root_A`'s sources and none of `Root_B`'s.

@@ -7,18 +7,18 @@ from ..hooks import post_init_hook
 from .common import WebsiteSaleDoCommon, css
 
 LINE_31 = (
-    "Fiscal receipt: tax credit invoice (e-CF 31) for RNC 130000001, "
+    "Fiscal receipt: tax credit invoice (e-CF 31) for RNC 199007001, "
     "Ferretería Ejemplo SRL"
 )
 LINE_32_ID = (
-    "Fiscal receipt: consumer invoice (e-CF 32), for cédula 40299999991, Luis Prueba"
+    "Fiscal receipt: consumer invoice (e-CF 32), for cédula 99949999991, Luis Prueba"
 )
 LINE_31_ES = (
-    "Comprobante fiscal: factura de crédito fiscal (e-CF 31) para RNC 130000001, "
+    "Comprobante fiscal: factura de crédito fiscal (e-CF 31) para RNC 199007001, "
     "Ferretería Ejemplo SRL"
 )
 LINE_32_ID_ES = (
-    "Comprobante fiscal: factura de consumo (e-CF 32), para cédula 40299999991, "
+    "Comprobante fiscal: factura de consumo (e-CF 32), para cédula 99949999991, "
     "Luis Prueba"
 )
 TERMS_VIEW = "website_sale.accept_terms_and_conditions"
@@ -40,7 +40,7 @@ class TestReceiptLine(WebsiteSaleDoCommon):
 
     def _tax_credit_order(self):
         order = self._create_cart(self.ana, [(self.product_chair, 1)])
-        self._confirm_tax_credit(order, "130000001", "Ferretería Ejemplo SRL")
+        self._confirm_tax_credit(order, "199007001", "Ferretería Ejemplo SRL")
         return order
 
     def _consumer_order(self):
@@ -49,7 +49,7 @@ class TestReceiptLine(WebsiteSaleDoCommon):
         self.assertRedirectsTo(
             self._submit(
                 receipt_kind="32",
-                consumer_vat="40299999991",
+                consumer_vat="99949999991",
                 consumer_name="Luis Prueba",
             ),
             "/shop/payment",
@@ -111,10 +111,10 @@ class TestReceiptLine(WebsiteSaleDoCommon):
     def test_r25_rnc_or_cedula_label(self):
         """R25: "RNC" for 9 digits, "cédula" for 11, also on tax credit."""
         order = self._create_cart(self.ana, [(self.product_chair, 1)])
-        self._confirm_tax_credit(order, "40299999991", "Ana Prueba")
+        self._confirm_tax_credit(order, "99949999991", "Ana Prueba")
         self.assertEqual(
             order._l10n_do_ecf_ws_receipt_line(),
-            "Fiscal receipt: tax credit invoice (e-CF 31) for cédula 40299999991, "
+            "Fiscal receipt: tax credit invoice (e-CF 31) for cédula 99949999991, "
             "Ana Prueba",
         )
 
@@ -162,7 +162,7 @@ class TestReceiptLine(WebsiteSaleDoCommon):
         self.assertFalse(self._terms_view(self.website_us).active)
         provider = self._create_test_provider()
         order = self._create_cart(self.ana, [(self.product_chair, 1)])
-        self._confirm_tax_credit(order, "130000001", "Ferretería Ejemplo SRL")
+        self._confirm_tax_credit(order, "199007001", "Ferretería Ejemplo SRL")
         tree = html.fromstring(self._get("/shop/payment").text)
         self.assertTrue(css(tree, "#website_sale_tc_checkbox"))
         self._transaction_route(order, provider)

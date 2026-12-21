@@ -61,7 +61,7 @@ class TestRules(DgiiCommon):
         self.assertTrue(any("expect the supplier's cédula" in m for m in warnings))
         self.assertTrue(any("issues e-CF since" in m for m in warnings))
         self.assertIn(
-            "identification 00100000004 fails the DGII check digit",
+            "identification 99920000004 fails the DGII check digit",
             self.messages(report, pedro, "warning"),
         )
         self.assertFalse(self.messages(report, pedro, "error"))
@@ -72,7 +72,7 @@ class TestRules(DgiiCommon):
             self.pedro, "B1300000001", "2026-03-10", [(self.consulting, 100.0, False)]
         )
         report = self.report("606", "202603")
-        self.assertEqual(report.line_ids.f606_01, "131000001")
+        self.assertEqual(report.line_ids.f606_01, "199009001")
         self.assertEqual(report.line_ids.f606_02, "1")
         self.assertFalse(self.messages(report, move, "error"))
 
@@ -329,7 +329,7 @@ class TestRules(DgiiCommon):
         self.assertEqual(
             self.rows(report, move),
             [
-                "131000002|1|02|B0100000300||20260305|20260320|1000.00||1000.00|"
+                "199009002|1|02|B0100000300||20260305|20260320|1000.00||1000.00|"
                 "180.00||||180.00||||||||07"
             ],
         )

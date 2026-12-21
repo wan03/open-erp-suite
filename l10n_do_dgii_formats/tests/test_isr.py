@@ -3,7 +3,7 @@ from odoo.tests import tagged
 
 from .common import DgiiCommon
 
-CHECK_DIGIT = "identification 00100000004 fails the DGII check digit"
+CHECK_DIGIT = "identification 99920000004 fails the DGII check digit"
 R100_ERROR = (
     "DGII requires ISR on services paid to an individual: this row has services "
     "(field 8) and a payment date (field 7) but no ISR withholding type (field 17)"
@@ -59,7 +59,7 @@ class TestIsr(DgiiCommon):
 
     def assert_no_finding(self, report, move):
         """No error and no warning, except R58's check-digit warning that the
-        fictional cédula 00100000004 of Pedro Abogado always gets."""
+        fictional cédula 99920000004 of Pedro Abogado always gets."""
         self.assertFalse(self.messages(report, move, "error"))
         warnings = set(self.messages(report, move, "warning")) - {CHECK_DIGIT}
         self.assertFalse(warnings)
@@ -113,7 +113,7 @@ class TestIsr(DgiiCommon):
         self.assertEqual(
             self.rows(report, move),
             [
-                "00100000004|2|02|B0100000070||20260610|20260620|20000.00||20000.00|"
+                "99920000004|2|02|B0100000070||20260610|20260620|20000.00||20000.00|"
                 "3600.00|3600.00|||3600.00||02|2000.00|||||02"
             ],
         )
@@ -130,7 +130,7 @@ class TestIsr(DgiiCommon):
         self.assertEqual(
             self.rows(june, move),
             [
-                "00100000004|2|02|B0100000076||20260625||20000.00||20000.00|"
+                "99920000004|2|02|B0100000076||20260625||20000.00||20000.00|"
                 "3600.00||||3600.00||||||||04"
             ],
         )
@@ -140,7 +140,7 @@ class TestIsr(DgiiCommon):
         self.assertEqual(
             self.rows(july, move),
             [
-                "00100000004|2|02|B0100000076||20260625|20260703|20000.00||20000.00|"
+                "99920000004|2|02|B0100000076||20260625|20260703|20000.00||20000.00|"
                 "3600.00|3600.00|||3600.00||02|3000.00|||||02"
             ],
         )
@@ -217,7 +217,7 @@ class TestIsr(DgiiCommon):
         self.assertEqual(
             self.rows(report, move),
             [
-                "00100000004|2|02|B0100000071||20260708|20260720|10000.00|5000.00|"
+                "99920000004|2|02|B0100000071||20260708|20260720|10000.00|5000.00|"
                 "15000.00|0.00||||0.00||02|1500.00|||||01"
             ],
         )
@@ -278,7 +278,7 @@ class TestIsr(DgiiCommon):
         self.assertEqual(
             self.rows(report, move),
             [
-                "00100000004|2|02|B0100000073||20260710||1000.00||1000.00|0.00||||"
+                "99920000004|2|02|B0100000073||20260710||1000.00||1000.00|0.00||||"
                 "0.00||||||||04"
             ],
         )
@@ -321,7 +321,7 @@ class TestIsr(DgiiCommon):
         self.assertEqual(
             self.rows(report, move),
             [
-                "00100000004|2|09|B0100000074||20260710|20260715||1000.00|1000.00|"
+                "99920000004|2|09|B0100000074||20260710|20260715||1000.00|1000.00|"
                 "180.00|180.00|||180.00||||||||01"
             ],
         )
@@ -344,7 +344,7 @@ class TestIsr(DgiiCommon):
         """R100 (Q19): a type-13 row of a company identified by a cédula carries
         the company's own number with identification type 2; it gets a warning,
         not an error."""
-        self.company.with_context(no_vat_validation=True).vat = "00100000005"
+        self.company.with_context(no_vat_validation=True).vat = "99920000005"
         move = self.paid(
             self.pedro,
             "B1300000002",
@@ -353,7 +353,7 @@ class TestIsr(DgiiCommon):
         )
         report = self.report("606", "202607")
         line = report.line_ids.filtered(lambda r: r.move_id == move)
-        self.assertEqual((line.f606_01, line.f606_02), ("00100000005", "2"))
+        self.assertEqual((line.f606_01, line.f606_02), ("99920000005", "2"))
         self.assertFalse(self.messages(report, move, "error"))
         self.assertIn(
             "this row carries the company's own cédula, so no ISR is required; "
@@ -484,7 +484,7 @@ class TestIsr(DgiiCommon):
         self.assertEqual(
             self.rows(report, within),
             [
-                "131000002|1|02|B0100000080||20260714|20260720|6000.00|4000.00|"
+                "199009002|1|02|B0100000080||20260714|20260720|6000.00|4000.00|"
                 "10000.00|0.00||||0.00||07|500.00|||||02"
             ],
         )
@@ -547,7 +547,7 @@ class TestIsr(DgiiCommon):
         self.assertEqual(
             self.rows(report, valid),
             [
-                "00100000004|2|02|B1100000090||20260716|20260716||50000.00|"
+                "99920000004|2|02|B1100000090||20260716|20260716||50000.00|"
                 "50000.00|0.00||||0.00||09|500.00|||||01"
             ],
         )
@@ -657,7 +657,7 @@ class TestIsr(DgiiCommon):
         self.assertEqual(
             self.rows(report, move),
             [
-                "00100000004|2|02|E450000000001||20260710|20260715|1000.00||1000.00|"
+                "99920000004|2|02|E450000000001||20260710|20260715|1000.00||1000.00|"
                 "0.00||||0.00||07||||||01"
             ],
         )

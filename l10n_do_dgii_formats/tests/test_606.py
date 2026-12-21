@@ -37,12 +37,12 @@ class Test606(DgiiCommon):
         report = self.report("606", "202603")
         self.assertEqual(report.state, "generated")
         self.assertFalse(self.own_findings(report).mapped("message"))
-        self.assertEqual(report.file_name, "DGII_F_606_131000001_202603.TXT")
-        self.assertEqual(report.attachment_id.name, "DGII_F_606_131000001_202603.TXT")
+        self.assertEqual(report.file_name, "DGII_F_606_199009001_202603.TXT")
+        self.assertEqual(report.attachment_id.name, "DGII_F_606_199009001_202603.TXT")
         self.assertEqual(
             report.attachment_id.raw,
-            b"606|131000001|202603|1\r\n"
-            b"131000002|1|02|B0100000123||20260310||10000.00|5000.00|15000.00|"
+            b"606|199009001|202603|1\r\n"
+            b"199009002|1|02|B0100000123||20260310||10000.00|5000.00|15000.00|"
             b"2700.00||||2700.00||||||||04",
         )
         self.assert_dgii_file(report, "at01")
@@ -63,7 +63,7 @@ class Test606(DgiiCommon):
         self.assertEqual(
             self.rows(july, move),
             [
-                "00100000004|2|02|B0100000050||20260720||20000.00||20000.00|"
+                "99920000004|2|02|B0100000050||20260720||20000.00||20000.00|"
                 "3600.00||||3600.00||||||||04"
             ],
         )
@@ -74,7 +74,7 @@ class Test606(DgiiCommon):
         self.assertEqual(
             self.rows(august, move),
             [
-                "00100000004|2|02|B0100000050||20260720|20260805|20000.00||20000.00|"
+                "99920000004|2|02|B0100000050||20260720|20260805|20000.00||20000.00|"
                 "3600.00|3600.00|||3600.00||02|3000.00|||||02"
             ],
         )
@@ -93,7 +93,7 @@ class Test606(DgiiCommon):
         self.assertEqual(
             self.rows(july, move),
             [
-                "00100000004|2|02|B0100000051||20260710|20260725|20000.00||20000.00|"
+                "99920000004|2|02|B0100000051||20260710|20260725|20000.00||20000.00|"
                 "3600.00|3600.00|||3600.00||02|3000.00|||||01"
             ],
         )
@@ -125,9 +125,9 @@ class Test606(DgiiCommon):
         self.assertEqual(
             report.line_ids.mapped("line_text"),
             [
-                "131000002|1|09|B0100000200||20260302|||10000.00|10000.00|1800.00||||"
+                "199009002|1|09|B0100000200||20260302|||10000.00|10000.00|1800.00||||"
                 "1800.00||||||||07",
-                "131000002|1|09|B0400000007|B0100000200|20260325|||1000.00|1000.00|"
+                "199009002|1|09|B0400000007|B0100000200|20260325|||1000.00|1000.00|"
                 "180.00||||180.00||||||||06",
             ],
         )
@@ -198,7 +198,7 @@ class Test606(DgiiCommon):
         self.assertEqual(
             self.rows(report, cost),
             [
-                "131000002|1|09|E310000000077||20260311|||8000.00|8000.00|1440.00|||"
+                "199009002|1|09|E310000000077||20260311|||8000.00|8000.00|1440.00|||"
                 "1440.00|0.00||||||||04"
             ],
         )
@@ -231,7 +231,7 @@ class Test606(DgiiCommon):
         )
         self.assertEqual(missing_type.record_ref, second)
         self.assertFalse(report.attachment_id)
-        nobody.with_context(no_vat_validation=True).vat = "131000004"
+        nobody.with_context(no_vat_validation=True).vat = "199009004"
         second.l10n_do_dgii_expense_type = "09"
         report.action_generate()
         self.assertFalse(report.finding_ids.filtered(lambda f: f.severity == "error"))

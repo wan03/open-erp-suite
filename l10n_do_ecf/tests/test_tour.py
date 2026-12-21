@@ -25,7 +25,7 @@ class TestInvoiceJourney(EcfCommon, HttpCase):
         cls.env["res.partner"].create(
             {
                 "name": "Comprador Tour SRL",
-                "vat": "131000002",
+                "vat": "199009002",
                 "country_id": cls.env.ref("base.do").id,
                 "is_company": True,
             }

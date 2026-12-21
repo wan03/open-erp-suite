@@ -44,7 +44,7 @@ SUBMIT_URL = "/shop/fiscal_receipt/submit"
 
 class WebsiteSaleDoCommon(EcfCommon, HttpCase):
     """Data of the spec's acceptance tests (specs/website_storefront.md, "Acceptance
-    tests"). Everything is fictional: the RNC 130000001 and the cédula 40299999991 are
+    tests"). Everything is fictional: the RNC 199007001 and the cédula 99949999991 are
     checksum-valid numbers made up for these tests."""
 
     @classmethod
@@ -66,7 +66,7 @@ class WebsiteSaleDoCommon(EcfCommon, HttpCase):
         cls.company.with_context(no_vat_validation=True).write(
             {
                 "name": "Ejemplo Comercial SRL",
-                "vat": "130000001",
+                "vat": "199007001",
                 "phone": "+1 809 555 0100",
                 "email": "ventas@ejemplo.test",
                 "street": "Calle Ficticia 10",

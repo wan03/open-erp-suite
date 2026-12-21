@@ -64,12 +64,12 @@ class AdjustmentCommon(EcfCommon):
         ref = cls.env["account.chart.template"].with_company(cls.company).ref
         Partner = cls.env["res.partner"].with_context(no_vat_validation=True)
         cls.partner_c = cls.partner_b  # "Consumidor Ficticio", no tax ID
-        # The spec's RNC 131000005 fails the RNC check digit that R9 applies to
+        # The spec's RNC 199009005 fails the RNC check digit that R9 applies to
         # type 45, so G uses another fictional RNC (see the PR's questions).
         cls.partner_g = Partner.create(
             {
                 "name": "Ministerio Ficticio",
-                "vat": "131000053",
+                "vat": "199009053",
                 "country_id": cls.env.ref("base.do").id,
                 "is_company": True,
                 "property_account_position_id": ref("position_gov").id,
@@ -78,7 +78,7 @@ class AdjustmentCommon(EcfCommon):
         cls.partner_e = Partner.create(
             {
                 "name": "Embajada Ficticia",
-                "vat": "131000006",
+                "vat": "199009006",
                 "country_id": cls.env.ref("base.do").id,
                 "is_company": True,
                 "property_account_position_id": ref("position_especial").id,
@@ -190,7 +190,7 @@ class AdjustmentCommon(EcfCommon):
         )
         before = {r.id: r.next_number for r in ranges}
         attachments = self.env["ir.attachment"].search_count(
-            [("name", "=like", "131000001E%.xml")]
+            [("name", "=like", "199009001E%.xml")]
         )
         with self.assertRaisesRegex(UserError, pattern), self.env.cr.savepoint():
             move.with_context(l10n_do_ecf_no_send=True).action_post()
@@ -201,7 +201,7 @@ class AdjustmentCommon(EcfCommon):
         self.assertEqual({r.id: r.next_number for r in ranges}, before)
         self.assertEqual(
             self.env["ir.attachment"].search_count(
-                [("name", "=like", "131000001E%.xml")]
+                [("name", "=like", "199009001E%.xml")]
             ),
             attachments,
         )
@@ -1082,7 +1082,7 @@ class TestEcfAdjustmentsRoundTrip(AdjustmentCommon):
         cls.buyer_company = data["company"]
         # Receiver R1: only an e-CF issuer with a certificate may receive.
         key_data, key, cert = make_certificate(
-            serial_number="131000002", common_name="Comprador Ficticio SRL"
+            serial_number="199009002", common_name="Comprador Ficticio SRL"
         )
         certificate = cls.env["certificate.certificate"].create(
             {
@@ -1095,7 +1095,7 @@ class TestEcfAdjustmentsRoundTrip(AdjustmentCommon):
         cls.test_certificates[certificate.id] = (key, cert)
         cls.buyer_company.with_context(no_vat_validation=True).write(
             {
-                "vat": "131000002",
+                "vat": "199009002",
                 "street": "Calle Ficticia 2",
                 "l10n_do_ecf_certificate_id": certificate.id,
                 "l10n_do_ecf_start_date": "2026-01-01",
@@ -1121,7 +1121,7 @@ class TestEcfAdjustmentsRoundTrip(AdjustmentCommon):
                 "installed in this database (Q31)."
             )
 
-    def bill_of(self, move, buyer_rnc="131000002"):
+    def bill_of(self, move, buyer_rnc="199009002"):
         """Receiver R33-R45: the bill the receiver builds from `move`'s signed
         XML, received by the company whose RNC is the XML's RNCComprador."""
         data = self.signed_xml(move)
@@ -1176,7 +1176,7 @@ class TestEcfAdjustmentsRoundTrip(AdjustmentCommon):
         self.assertAlmostEqual(bill.amount_tax, 244.80)
         self.assertAlmostEqual(bill.amount_total, 1834.80)
 
-        bill = self.bill_of(self._government_invoice(), buyer_rnc="131000053")
+        bill = self.bill_of(self._government_invoice(), buyer_rnc="199009053")
         self.assertEqual(
             sorted(self.adjustment_lines(bill)),
             sorted(

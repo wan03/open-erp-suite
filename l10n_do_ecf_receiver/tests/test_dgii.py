@@ -45,9 +45,9 @@ class TestDgiiStatus(ReceiverCommon):
         self.bill.action_post()
         self.assertEqual(self.bill.state, "posted")
         query = self.fake.query_of("received_status")[0]
-        self.assertIn("rncemisor=131000029", query)
+        self.assertIn("rncemisor=199009029", query)
         self.assertIn("ncfelectronico=E310000000101", query)
-        self.assertIn("rnccomprador=131000012", query)
+        self.assertIn("rnccomprador=199009012", query)
         call = next(c for c in self.fake.calls if c["operation"] == "received_status")
         self.assertTrue(call["url"].startswith("https://ecf.dgii.gov.do/ecf/"))
         self.assertTrue(call["headers"]["Authorization"].startswith("Bearer "))

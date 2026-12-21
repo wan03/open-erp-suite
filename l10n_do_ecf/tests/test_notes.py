@@ -61,7 +61,7 @@ class TestEcfNotes(EcfCommon):
         cls.partner_s = Partner.create(
             {
                 "name": "Juan Pérez Ficticio",
-                "vat": "00100000002",
+                "vat": "99920000002",
                 "country_id": do.id,
                 "property_account_position_id": ref("position_nonformal").id,
             }
@@ -79,7 +79,7 @@ class TestEcfNotes(EcfCommon):
         cls.partner_u = Partner.create(
             {
                 "name": "Suplidor Uno SRL",
-                "vat": "131000002",
+                "vat": "199009002",
                 "country_id": do.id,
                 "is_company": True,
             }
@@ -305,7 +305,7 @@ class TestEcfNotes(EcfCommon):
                 f"{ID_DOC}/TipoPago": "1",
                 f"{ID_DOC}/FechaVencimientoSecuencia": None,
                 "Encabezado/Emisor/CodigoVendedor": None,
-                f"{BUYER}/RNCComprador": "00100000002",
+                f"{BUYER}/RNCComprador": "99920000002",
                 f"{BUYER}/RazonSocialComprador": "Juan Pérez Ficticio",
                 f"{ITEM}/IndicadorFacturacion": "1",
                 f"{ITEM}/Retencion/IndicadorAgenteRetencionoPercepcion": "1",
@@ -377,7 +377,7 @@ class TestEcfNotes(EcfCommon):
                 f"{ID_DOC}/IndicadorNotaCredito": None,
                 f"{ID_DOC}/TipoIngresos": "01",
                 "Encabezado/Emisor/CodigoVendedor": None,
-                f"{BUYER}/RNCComprador": "00100000002",
+                f"{BUYER}/RNCComprador": "99920000002",
                 f"{BUYER}/RazonSocialComprador": "Juan Pérez Ficticio",
                 f"{ITEM}/Retencion/IndicadorAgenteRetencionoPercepcion": "1",
                 f"{ITEM}/Retencion/MontoITBISRetenido": "360.00",
@@ -802,7 +802,7 @@ class TestEcfNotes(EcfCommon):
             tree,
             {
                 f"{REFERENCE}/NCFModificado": "E330000000001",
-                f"{BUYER}/RNCComprador": "131000002",
+                f"{BUYER}/RNCComprador": "199009002",
                 f"{BUYER}/RazonSocialComprador": "Comprador Ficticio SRL",
             },
         )
@@ -822,9 +822,9 @@ class TestEcfNotes(EcfCommon):
         )
         note.l10n_do_ecf_other_rnc = "13100009"
         self.assertRefused(note, "13100009")
-        note.l10n_do_ecf_other_rnc = "131000001"
-        self.assertRefused(note, "131000001")
-        note.l10n_do_ecf_other_rnc = "131000099"
+        note.l10n_do_ecf_other_rnc = "199009001"
+        self.assertRefused(note, "199009001")
+        note.l10n_do_ecf_other_rnc = "199009099"
         note.l10n_do_ecf_modified_date = "2026-08-16"
         self.assertRefused(note, "16-08-2026", "15-08-2026")
         note.l10n_do_ecf_modified_date = "2026-01-10"
@@ -844,7 +844,7 @@ class TestEcfNotes(EcfCommon):
             tree,
             {
                 f"{REFERENCE}/NCFModificado": "B0100000456",
-                f"{REFERENCE}/RNCOtroContribuyente": "131000099",
+                f"{REFERENCE}/RNCOtroContribuyente": "199009099",
                 f"{REFERENCE}/FechaNCFModificado": "10-01-2026",
                 f"{REFERENCE}/CodigoModificacion": "3",
                 f"{ID_DOC}/IndicadorNotaCredito": "1",
@@ -854,8 +854,8 @@ class TestEcfNotes(EcfCommon):
         # Not on a note whose origin is in Odoo (it is the company's own).
         invoice = self.make_invoice(date="2026-08-01")
         from_odoo = self.reverse(invoice, "2026-08-05")
-        from_odoo.l10n_do_ecf_other_rnc = "131000099"
-        self.assertRefused(from_odoo, "131000099")
+        from_odoo.l10n_do_ecf_other_rnc = "199009099"
+        self.assertRefused(from_odoo, "199009099")
 
     def test_47_6_codes_4_and_5_on_credit_notes(self):
         """R120, acceptance 47.6."""
@@ -976,7 +976,7 @@ class TestEcfNotes(EcfCommon):
                 f"{REFERENCE}/FechaNCFModificado": "10-08-2026",
                 f"{REFERENCE}/CodigoModificacion": "5",
                 f"{TOTALS}/MontoTotal": "944.00",
-                f"{BUYER}/RNCComprador": "131000002",
+                f"{BUYER}/RNCComprador": "199009002",
             },
         )
         self.assertValidates(tree, "31")

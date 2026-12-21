@@ -15,7 +15,7 @@ class TestInvoiceType(WebsiteSaleDoCommon):
 
     def _tax_credit_order(self):
         order = self._create_cart(self.ana, [(self.product_chair, 1)])
-        self._confirm_tax_credit(order, "130000001", "Ferretería Ejemplo SRL")
+        self._confirm_tax_credit(order, "199007001", "Ferretería Ejemplo SRL")
         order.action_confirm()
         return order
 
@@ -39,7 +39,7 @@ class TestInvoiceType(WebsiteSaleDoCommon):
         invoice = order._create_invoices()
         self.assertEqual(invoice.state, "draft")
         self.assertEqual(invoice.l10n_latam_document_type_id.doc_code_prefix, "E31")
-        self.assertEqual(invoice.commercial_partner_id.vat, "130000001")
+        self.assertEqual(invoice.commercial_partner_id.vat, "199007001")
         self.assertEqual(invoice.commercial_partner_id.name, "Ferretería Ejemplo SRL")
 
     def test_r23_consumer_invoice_is_e32(self):
@@ -51,7 +51,7 @@ class TestInvoiceType(WebsiteSaleDoCommon):
         self.assertRedirectsTo(
             self._submit(
                 receipt_kind="32",
-                consumer_vat="40299999991",
+                consumer_vat="99949999991",
                 consumer_name="Luis Prueba",
             ),
             "/shop/payment",
@@ -59,12 +59,12 @@ class TestInvoiceType(WebsiteSaleDoCommon):
         order.action_confirm()
         invoice = order._create_invoices()
         self.assertEqual(invoice.l10n_latam_document_type_id.doc_code_prefix, "E32")
-        self.assertEqual(invoice.commercial_partner_id.vat, "40299999991")
+        self.assertEqual(invoice.commercial_partner_id.vat, "99949999991")
 
     def test_r23_kind_overrides_partner_category(self):
         """R23: the kind wins over l10n_do_ecf R7's default from the category."""
         order = self._create_cart(self.ana, [(self.product_chair, 1)])
-        self._confirm_tax_credit(order, "130000001", "Ferretería Ejemplo SRL")
+        self._confirm_tax_credit(order, "199007001", "Ferretería Ejemplo SRL")
         order.l10n_do_ecf_receipt_kind = "32"
         order.action_confirm()
         invoice = order._create_invoices()
@@ -135,7 +135,7 @@ class TestInvoiceType(WebsiteSaleDoCommon):
             }
         )
         with Form(order.with_user(salesman)) as form:
-            self.assertEqual(form.l10n_do_ecf_receipt_vat, "130000001")
+            self.assertEqual(form.l10n_do_ecf_receipt_vat, "199007001")
             self.assertEqual(form.l10n_do_ecf_receipt_name, "Ferretería Ejemplo SRL")
             form.l10n_do_ecf_receipt_kind = "32"
         invoice = order._create_invoices()
@@ -155,7 +155,7 @@ class TestInvoiceType(WebsiteSaleDoCommon):
             {
                 "name": "Cliente Fijo SRL",
                 "is_company": True,
-                "vat": "130000001",
+                "vat": "199007001",
                 "country_id": self.env.ref("base.do").id,
             }
         )

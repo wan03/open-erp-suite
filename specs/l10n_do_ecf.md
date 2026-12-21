@@ -202,7 +202,7 @@ is the reference for everything the XSDs do not say.
   the move against R8–R12, R25–R38 and R104–R114; takes the e-NCF (R15); builds the XML
   (R22–R38); validates it against the type's XSD; signs it (R39–R44); stores the signed
   XML as an attachment of the e-CF document named `<RNC issuer><e-NCF>.xml`, e.g.
-  `101672919E310000000001.xml`; and sets the e-CF state to `to_send` (R54). If any step
+  `199009002E310000000001.xml`; and sets the e-CF state to `to_send` (R54). If any step
   fails, the posting is rolled back, no number is consumed, and the user sees the reason
   (our design: signing is part of posting so that the security code exists before any
   PDF is printed; validating before signing matters because DGII still counts the number
@@ -1415,8 +1415,8 @@ values (R93); the ten document types; DGII unit codes for common units (R79).
 ## Acceptance tests
 
 All tests run against a fake DGII server (R103) and a self-signed test certificate
-generated at test time whose subject `serialNumber` is `00100000001`. Company: "Prueba
-Ficticia SRL", RNC `131000001`, environment pre-certification, e-CF enabled, issuer
+generated at test time whose subject `serialNumber` is `99920000001`. Company: "Prueba
+Ficticia SRL", RNC `199009001`, environment pre-certification, e-CF enabled, issuer
 start date 01-01-2026. Unless stated, ITBIS 18 % = `l10n_do` tax `tax_18_sale`, exempt =
 `tax_0_sale`. Dates are in America/Santo_Domingo. Every generated e-CF, RFCE and ANECF
 in these tests is also validated against the shipped XSD.
@@ -1431,7 +1431,7 @@ in these tests is also validated against the shipped XSD.
 2. **(R15) No duplicates under concurrency.** Two transactions post a type-31 invoice at
    the same time against range 1–100 → they get `E310000000001` and `E310000000002` (one
    waits on the lock); no gap, no duplicate.
-3. **(R7, R9) Type defaulting and buyer checks.** Partner A with VAT `131000002` → new
+3. **(R7, R9) Type defaulting and buyer checks.** Partner A with VAT `199009002` → new
    invoice defaults to 31. Partner B with no VAT → 32. Setting type 31 on partner B's
    invoice and posting → refused: buyer tax ID required. Partner A with fiscal position
    `position_gov` → 45.
@@ -1485,12 +1485,12 @@ in these tests is also validated against the shipped XSD.
     → `accepted`. Same with total 250,000.00 and a buyer with RNC → full e-CF posted to
     `recepcion/api/facturaselectronicas`, nothing to `fc…`. A type-32 RFCE without buyer
     data has no `Comprador` element.
-14. **(R84) QR URL.** Signed e-CF with RNC 131000001, buyer 131000002, e-NCF
+14. **(R84) QR URL.** Signed e-CF with RNC 199009001, buyer 199009002, e-NCF
     E310000000001, issue date 10-10-2026, `MontoTotal` 1280.00, signature time
     10-10-2026 09:00:00, security code `a+B/c=` (forced in the test) →
-    `https://ecf.dgii.gov.do/testecf/ConsultaTimbre?RncEmisor=131000001&RncComprador=131000002&ENCF=E310000000001&FechaEmision=10-10-2026&MontoTotal=1280.00&FechaFirma=10-10-2026%2009:00:00&CodigoSeguridad=a%2BB%2Fc%3D`.
+    `https://ecf.dgii.gov.do/testecf/ConsultaTimbre?RncEmisor=199009001&RncComprador=199009002&ENCF=E310000000001&FechaEmision=10-10-2026&MontoTotal=1280.00&FechaFirma=10-10-2026%2009:00:00&CodigoSeguridad=a%2BB%2Fc%3D`.
     For type-32 E320000000064, total 6225.09, code `uabnyh`, production →
-    `https://fc.dgii.gov.do/ecf/ConsultaTimbreFC?RncEmisor=131000001&ENCF=E320000000064&MontoTotal=6225.09&CodigoSeguridad=uabnyh`.
+    `https://fc.dgii.gov.do/ecf/ConsultaTimbreFC?RncEmisor=199009001&ENCF=E320000000064&MontoTotal=6225.09&CodigoSeguridad=uabnyh`.
     A type-43 document has no `RncComprador` parameter.
 15. **(R80–R83, R86) Printed representation.** The PDF of test 4 contains "Factura de
     Crédito Fiscal Electrónica", "E310000000001", "31-12-2026", "Código de Seguridad:",
@@ -1505,7 +1505,7 @@ in these tests is also validated against the shipped XSD.
     entered by hand without a referenced NCF → posting refused. A second credit note
     that would bring the credited total above 1280.00 → refused.
 17. **(R63–R66) Delivery.** Directory returns
-    `{"nombre":"Comprador Ficticio","rnc":"131000002","urlRecepcion":"https://buyer.example/test","urlAceptacion":"https://buyer.example/test","urlOpcional":""}`;
+    `{"nombre":"Comprador Ficticio","rnc":"199009002","urlRecepcion":"https://buyer.example/test","urlAceptacion":"https://buyer.example/test","urlOpcional":""}`;
     after acceptance, the module posts to
     `https://buyer.example/test/fe/recepcion/api/ecf` the exact bytes sent to DGII; the
     fake buyer returns a signed ARECF with `Estado` 0 → delivery state `received`. A
@@ -1558,22 +1558,22 @@ in these tests is also validated against the shipped XSD.
     `OtrosImpuestosAdicionales` 100.00; `MontoImpuestoAdicional` 100.00; `MontoTotal`
     1280.00.
 28. **(R10, R38) Purchase from an informal supplier.** Vendor bill, type 41, supplier
-    "Juan Pérez Ficticio" with cédula `00100000002`, one service line 10,000.00 exempt,
+    "Juan Pérez Ficticio" with cédula `99920000002`, one service line 10,000.00 exempt,
     ISR withholding 10 % and ITBIS withholding mapped through R77 →
-    `Comprador/RNCComprador` 00100000002, every `Item` has
+    `Comprador/RNCComprador` 99920000002, every `Item` has
     `Retencion/IndicadorAgenteRetencionoPercepcion` 1 with `MontoISRRetenido` 1000.00;
     header `TotalISRRetencion` 1000.00; `TipoPago` present; no additional taxes.
 29. **(R22) XSD copies.** The shipped type-31 and RFCE XSDs compile with `lxml`; the
     unpatched originals are present and their sha256 equal the values in
     `specs/_sources/l10n_do_ecf.md`.
 30. **(R70a) Trusted signer of ACECF and ARECF.** Common setup. Company A is the usual
-    test company (RNC `131000001`); company B is "Segunda Ficticia SRL", RNC
-    `131000003`, configured the same way. Each has an accepted type-31 e-CF
-    E310000000001 to partner "Comprador Ficticio", RNC `131000002`, `MontoTotal`
+    test company (RNC `199009001`); company B is "Segunda Ficticia SRL", RNC
+    `199009003`, configured the same way. Each has an accepted type-31 e-CF
+    E310000000001 to partner "Comprador Ficticio", RNC `199009002`, `MontoTotal`
     1280.00, issue date 01-10-2026. All certificates are generated at test time:
     - root `RA`: self-signed, subject CN "Raiz Ficticia A", `basicConstraints` `cA`
       true, keyUsage `keyCertSign`, valid 01-01-2020 to 31-12-2035;
-    - leaf `L1`: issued by `RA`, subject `serialNumber` `131000002`, keyUsage
+    - leaf `L1`: issued by `RA`, subject `serialNumber` `199009002`, keyUsage
       `digitalSignature` and `nonRepudiation`, valid 01-01-2026 to 31-12-2027.
 
     Unless a case says otherwise: the clock (receipt time) is 15-11-2026 14:00:00 UTC,
@@ -1585,7 +1585,7 @@ in these tests is also validated against the shipped XSD.
     fingerprint, an activity is put on the move, and the move's approval state is
     unchanged.
     1. _Per-company root._ `RA` is added with company A. ACECF for company A's e-CF →
-       approved. The same ACECF for company B's e-CF (`RNCEmisor` `131000003`) → review.
+       approved. The same ACECF for company B's e-CF (`RNCEmisor` `199009003`) → review.
     2. _Shared root._ `RA` is added with no company. ACECF for A → approved; ACECF for B
        → approved. With no root at all, ACECF for A → review.
     3. _Access._ An accounting manager who is not a system administrator sees `RA` (a
@@ -1605,7 +1605,7 @@ in these tests is also validated against the shipped XSD.
        delivery state `received_unverified`, not `received`. The same ARECF with
        `15-11-2026 09:58:00` → `received`.
     6. _Expired pinned certificate._ No roots. Leaf `P1`: self-signed, subject
-       `serialNumber` `131000002`, valid 01-01-2025 to 31-10-2026; its fingerprint is
+       `serialNumber` `199009002`, valid 01-01-2025 to 31-10-2026; its fingerprint is
        pinned on the buyer. ACECF signed by `P1` with `FechaHoraAprobacionComercial`
        `30-10-2026 12:00:00` → review. Leaf `P2`, like `P1` but valid to 31-12-2027 and
        pinned → approved. `P2` with the buyer's pin removed → review.
@@ -1630,20 +1630,20 @@ in these tests is also validated against the shipped XSD.
        company → the second is refused; `RA` once with company A and once with no
        company → both stored.
     10. _Buyer identity (R70a.9)._ `RA` is shared. Leaf `L9` like `L1` but without
-        `serialNumber` and with `organizationIdentifier` `VATDO-131000002` → approved;
-        with `VAT-131000002` → approved; with `131000002` → approved; with
-        `VATDO-131000009` → review. Leaf `L10` like `L1` but with `serialNumber`
-        `IDCDO-00100000004` → review; then a user accepts the review and pins `L10`, and
+        `serialNumber` and with `organizationIdentifier` `VATDO-199009002` → approved;
+        with `VAT-199009002` → approved; with `199009002` → approved; with
+        `VATDO-199009009` → review. Leaf `L10` like `L1` but with `serialNumber`
+        `IDCDO-99920000004` → review; then a user accepts the review and pins `L10`, and
         a second ACECF signed by `L10` for the same buyer → approved. Leaf `L11` with
-        `serialNumber` `RNC131000002` (letters) → review.
+        `serialNumber` `RNC199009002` (letters) → review.
 
 31. **(R29, R104–R109, R111, R112) Global adjustments on every customer type, with XSD
     validation.** Common setup for tests 31–40: `T18` = `tax_18_sale` (indicator 1),
     `EX` = `tax_0_sale` (indicator 4), and `T16` = a sale tax the test creates, "ITBIS
     16 % prueba", 16 %, percent, billing indicator 2. Partners: A = "Comprador Ficticio
-    SRL", RNC `131000002`; C = "Consumidor Ficticio", no tax ID; G = "Ministerio
-    Ficticio", RNC `131000005`, fiscal position `position_gov`; E = "Embajada Ficticia",
-    RNC `131000006`, the special-regime fiscal position. Products: `DESC` "Descuento",
+    SRL", RNC `199009002`; C = "Consumidor Ficticio", no tax ID; G = "Ministerio
+    Ficticio", RNC `199009005`, fiscal position `position_gov`; E = "Embajada Ficticia",
+    RNC `199009006`, the special-regime fiscal position. Products: `DESC` "Descuento",
     service, adjustment kind discount; `CARGO` "Cargo por empaque", service, adjustment
     kind surcharge. A line "with the wizard marker" is created directly with
     `extra_tax_data` = `{"computation_key": "global_discount,1"}`, exactly as
@@ -1800,10 +1800,10 @@ document (code 1) unless a case says otherwise. Taxes: `P18` = `tax_18_purch_ser
 (indicator 1); `PEX` = `tax_0_purch` (indicator 4); `RIT` = `ret_100_tax_nonformal`
 (withholding kind ITBIS, −18 %); `RISR` = `ret_15_income_person` (withholding kind ISR,
 −15 %); `R27` = `ret_27_income_remittance` (withholding kind ISR, −27 %); `T18` and `EX`
-as in test 31. Partners: S = "Juan Pérez Ficticio", cédula `00100000002`, fiscal
+as in test 31. Partners: S = "Juan Pérez Ficticio", cédula `99920000002`, fiscal
 position `position_nonformal`; F = "Foreign Consulting LLC", country United States,
 `vat` `US123456789`, fiscal position `position_exterior`; P = "Peaje Ficticio", no tax
-ID; U = "Suplidor Uno SRL", RNC `131000002`, no fiscal position; A and C as in test 31.
+ID; U = "Suplidor Uno SRL", RNC `199009002`, no fiscal position; A and C as in test 31.
 Documents:
 
 - **B41**: vendor bill to S, type 41, dated 03-08-2026, one service line "Servicio de
@@ -1827,7 +1827,7 @@ with `lxml` against `specs/l10n_do_ecf/xsd` (types 33 and 34 against DGII's file
     `RIT` and `RISR`, and modification code 1. Post → `E340000000001`. The XML has:
     `IndicadorNotaCredito` 0 (17 days); `IndicadorMontoGravado` 0; `TipoIngresos` 01;
     `TipoPago` 1; no `FechaVencimientoSecuencia`; `Comprador` with exactly
-    `RNCComprador` 00100000002 and `RazonSocialComprador` "Juan Pérez Ficticio"; no
+    `RNCComprador` 99920000002 and `RazonSocialComprador` "Juan Pérez Ficticio"; no
     `CodigoVendedor`; one `Item` with `IndicadorFacturacion` 1, `Retencion` (1, 1800.00,
     1500.00), `IndicadorBienoServicio` 2, `MontoItem` 10000.00; `MontoGravadoI1`
     10000.00, `TotalITBIS1` 1800.00, `MontoTotal` 11800.00, `TotalITBISRetenido`
@@ -1911,10 +1911,10 @@ with `lxml` against `specs/l10n_do_ecf/xsd` (types 33 and 34 against DGII's file
        debit note → type 34 with `NCFModificado` = the debit note's e-NCF and buyer data
        as for a 31. Validates.
     5. Customer credit note to A entered by hand: modified NCF `B0100000456`, date
-       10-01-2026, code 3, RNC of the original issuer `131000099`, dated 15-08-2026, one
+       10-01-2026, code 3, RNC of the original issuer `199009099`, dated 15-08-2026, one
        line "Ajuste de precio" (service) 1 × 500.00 `EX` → `InformacionReferencia` =
-       (`B0100000456`, `131000099`, `10-01-2026`, 3) and `IndicadorNotaCredito` 1.
-       Validates. With RNC `13100009` (8 digits) → refused; with `131000001` (the
+       (`B0100000456`, `199009099`, `10-01-2026`, 3) and `IndicadorNotaCredito` 1.
+       Validates. With RNC `13100009` (8 digits) → refused; with `199009001` (the
        company's) → refused; on a credit note created from an invoice in Odoo → refused.
        Modified date 16-08-2026 (after the note) → refused.
     6. Code 4 or code 5 on any credit note → refused.
@@ -2039,7 +2039,7 @@ the RFCE of 51.5. All were validated with `lxml` against `specs/l10n_do_ecf/xsd`
        e-NCF and its state (R134.3). With the deposit still `to_send` because the fake
        server is unreachable, the balance invoice is posted.
     5. The same, with the deposit invoice's partner changed to "Otro Comprador SRL", RNC
-       `131000003`, before posting it → posting the balance invoice to A is refused,
+       `199009003`, before posting it → posting the balance invoice to A is refused,
        naming both partners (R134.2).
 53. **(R123–R125, R135) Credit notes on a balance invoice.** B of 51.2, posted as
     `E310000000002`.
@@ -2813,7 +2813,7 @@ Where the two differ, the safe choice is noted.
 | D17 | Currency codes                  | Tabla II (FMT p.63) uses DGII codes: `CHY` for Chinese yuan (ISO is CNY), `VEF` (ISO now VES), `SCP` (Scottish pound, not ISO), `XDR`.                                                                                                                                               | `TipoMonedaType` enum: `BRL CAD CHF CHY XDR DKK EUR GBP JPY NOK SCP SEK USD VEF HTG MXN COP`.                                                                                                                                                                    | Map Odoo `res.currency.name` to the DGII code; CNY→CHY, VES→VEF; refuse others.                                                                 |
 | D18 | Municipality code               | Tabla III row "030001 MUNICIPIO NEIBA" breaks the NN NN 00 pattern (expected 030100).                                                                                                                                                                                                | The XSD enumeration has the same 030001 (582 codes, identical in all XSDs and in FMT; verified).                                                                                                                                                                 | Use the published code.                                                                                                                         |
 | D19 | `UnidadMedidaType` base         | Codes 1–62 (FMT p.86–88)                                                                                                                                                                                                                                                             | Base `xs:integer` in most XSDs, `xs:string` in XSD-33/34/44; same values.                                                                                                                                                                                        | Emit plain integers without leading zeros.                                                                                                      |
-| D20 | File name example               | DTE p.4: `101672919E310000000001.xml` (13-char e-NCF).                                                                                                                                                                                                                               | DTS p.12/16 examples have an 11-char e-NCF (`E3100000001`).                                                                                                                                                                                                      | Follow DTE (13 characters).                                                                                                                     |
+| D20 | File name example               | DTE p.4: `<RNC><e-NCF>.xml` with a 13-char e-NCF (shown here with a fictional RNC: `199009002E310000000001.xml`).                                                                                                                                                                    | DTS p.12/16 examples have an 11-char e-NCF (`E3100000001`).                                                                                                                                                                                                      | Follow DTE (13 characters).                                                                                                                     |
 | D21 | `Comprador` in RFCE             | Area code 3, optional (RFCE p.6).                                                                                                                                                                                                                                                    | XSD-RFCE: `Comprador` minOccurs **1**, all children optional. "No empty tags" rule (DTE p.6).                                                                                                                                                                    | See Q15. Schema-valid choice: always emit `Comprador`; when no buyer data exists the element would be empty, which conflicts with DTE p.6.      |
 | D22 | `CodigoModificacion`            | Codes 1–3 only on 33/34 (FMT p.58 fn 80). Code 5 "only for issuing a Factura de Crédito Fiscal" (fn 81). Also says "conditional on code = 4", which reads like an editing slip.                                                                                                      | Enum 1–5 in all XSDs.                                                                                                                                                                                                                                            | Validate in code (R120): 34 → 1, 2 or 3; 33 → 3; other types → 4 (contingency replacement) or 5 (on 31 only).                                   |
 | D23 | e-NCF letter and type           | IT p.15: `E` + 2-digit type + 10-digit sequence.                                                                                                                                                                                                                                     | Pattern only checks 13 alphanumerics.                                                                                                                                                                                                                            | Enforce `^E(31                                                                                                                                  | 32  | 33  | 34  | 41  | 43  | 44  | 45  | 46  | 47)\d{10}$`and the prefix equal to`TipoeCF`. |

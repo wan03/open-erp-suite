@@ -57,7 +57,7 @@ def make_ca(
 
 
 def make_certificate(
-    serial_number="00100000001",
+    serial_number="99920000001",
     common_name="Prueba Ficticia SRL",
     not_before=datetime.datetime(2025, 1, 1),
     not_after=datetime.datetime(2030, 1, 1),
