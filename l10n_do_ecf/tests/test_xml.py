@@ -63,12 +63,12 @@ class TestEcfXml(EcfCommon):
                 "Encabezado/IdDoc/TipoIngresos": "01",
                 "Encabezado/IdDoc/TipoPago": "1",
                 "Encabezado/IdDoc/IndicadorServicioTodoIncluido": None,
-                "Encabezado/Emisor/RNCEmisor": "131000001",
+                "Encabezado/Emisor/RNCEmisor": "199009001",
                 "Encabezado/Emisor/RazonSocialEmisor": "Prueba Ficticia SRL",
                 "Encabezado/Emisor/Provincia": "010000",
                 "Encabezado/Emisor/TablaTelefonoEmisor/TelefonoEmisor": "809-555-0100",
                 "Encabezado/Emisor/FechaEmision": "15-06-2026",
-                "Encabezado/Comprador/RNCComprador": "131000002",
+                "Encabezado/Comprador/RNCComprador": "199009002",
                 "Encabezado/Comprador/RazonSocialComprador": "Comprador Ficticio SRL",
                 "Encabezado/Totales/MontoGravadoTotal": "1000.00",
                 "Encabezado/Totales/MontoGravadoI1": "1000.00",
@@ -99,8 +99,8 @@ class TestEcfXml(EcfCommon):
         self.assertNoEmptyElements(tree)
         self.assertValidates(tree, "31")
         document = move.l10n_do_ecf_document_ids
-        self.assertEqual(document.filename, "131000001E310000000001.xml")
-        self.assertEqual(document.xml_attachment_id.name, "131000001E310000000001.xml")
+        self.assertEqual(document.filename, "199009001E310000000001.xml")
+        self.assertEqual(document.xml_attachment_id.name, "199009001E310000000001.xml")
         self.assertEqual(move.l10n_do_ecf_state, "to_send")
 
     def test_r26_r32_rounding(self):
@@ -195,7 +195,7 @@ class TestEcfXml(EcfCommon):
         self.assertXmlValues(
             tree,
             {
-                "Encabezado/Comprador/RNCComprador": "131000002",
+                "Encabezado/Comprador/RNCComprador": "199009002",
                 "Encabezado/Comprador/CorreoComprador": None,
             },
         )
@@ -342,7 +342,7 @@ class TestEcfXml(EcfCommon):
             .create(
                 {
                     "name": "Suplidor Informal Ficticio",
-                    "vat": "00100000002",
+                    "vat": "99920000002",
                     "country_id": self.env.ref("base.do").id,
                 }
             )
@@ -383,7 +383,7 @@ class TestEcfXml(EcfCommon):
         """R65, R69, R70, issue #11: the module's verifier accepts what libxmlsec1
         signs with its own template (default namespace or `ds:` prefix, with
         xmlsec's line breaks), so signatures interoperate both ways."""
-        _data, key, certificate = make_certificate(serial_number="131000002")
+        _data, key, certificate = make_certificate(serial_number="199009002")
         sources = (
             b"<ARECF><DetalleAcusedeRecibo><Version>1.0</Version>"
             b"<eNCF>E310000000001</eNCF></DetalleAcusedeRecibo></ARECF>",
@@ -398,7 +398,7 @@ class TestEcfXml(EcfCommon):
                 )
                 self.assertTrue(xmlsec_tools.verify(signed, certificate))
                 _root, signer = xmldsig.verify(signed)
-                self.assertEqual(xmldsig.certificate_serial(signer), "131000002")
+                self.assertEqual(xmldsig.certificate_serial(signer), "199009002")
                 tampered = signed.replace(b"1.0</Version>", b"1.1</Version>").replace(
                     b"<valor>abc", b"<valor>abd"
                 )
@@ -903,7 +903,7 @@ class TestEcfXml(EcfCommon):
             .create(
                 {
                     "name": "Juan Pérez Ficticio",
-                    "vat": "00100000002",
+                    "vat": "99920000002",
                     "country_id": self.env.ref("base.do").id,
                 }
             )
@@ -929,7 +929,7 @@ class TestEcfXml(EcfCommon):
         self.assertXmlValues(
             tree,
             {
-                "Encabezado/Comprador/RNCComprador": "00100000002",
+                "Encabezado/Comprador/RNCComprador": "99920000002",
                 "Encabezado/IdDoc/TipoPago": "1",
                 "Encabezado/IdDoc/TipoIngresos": None,
                 "DetallesItems/Item/Retencion/IndicadorAgenteRetencionoPercepcion": "1",

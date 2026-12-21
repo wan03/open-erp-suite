@@ -13,7 +13,7 @@ WRITE_FILES_ENV = "L10N_DO_DGII_WRITE_FILES"
 
 class DgiiCommon(AccountTestInvoicingCommon):
     """Common setup of the spec's acceptance tests: company "Ficticia SRL", RNC
-    131000001, l10n_do chart, e-CF issuing off. Every value is fictional."""
+    199009001, l10n_do chart, e-CF issuing off. Every value is fictional."""
 
     def own_findings(self, report):
         """Findings of this module only. Other modules may add their own report
@@ -29,7 +29,7 @@ class DgiiCommon(AccountTestInvoicingCommon):
         super().setUpClass()
         cls.company = cls.company_data["company"]
         cls.company.with_context(no_vat_validation=True).write(
-            {"name": "Ficticia SRL", "vat": "131000001"}
+            {"name": "Ficticia SRL", "vat": "199009001"}
         )
         cls.do = cls.env.ref("base.do")
         ref = cls.env["account.chart.template"].with_company(cls.company).ref
@@ -41,13 +41,13 @@ class DgiiCommon(AccountTestInvoicingCommon):
         cls.suplidor = Partner.create(
             {
                 "name": "Suplidor Uno SRL",
-                "vat": "131000002",
+                "vat": "199009002",
                 "country_id": cls.do.id,
                 "is_company": True,
             }
         )
         cls.pedro = Partner.create(
-            {"name": "Pedro Abogado", "vat": "00100000004", "country_id": cls.do.id}
+            {"name": "Pedro Abogado", "vat": "99920000004", "country_id": cls.do.id}
         )
         cls.foreign = Partner.create(
             {
@@ -60,13 +60,13 @@ class DgiiCommon(AccountTestInvoicingCommon):
         cls.cliente = Partner.create(
             {
                 "name": "Cliente Dos SRL",
-                "vat": "131000003",
+                "vat": "199009003",
                 "country_id": cls.do.id,
                 "is_company": True,
             }
         )
         cls.consumidor = Partner.create(
-            {"name": "Consumidor Grande", "vat": "00100000003", "country_id": cls.do.id}
+            {"name": "Consumidor Grande", "vat": "99920000003", "country_id": cls.do.id}
         )
         cls.sin_documento = Partner.create({"name": "Sin Documento"})
         cls.office = cls.env["product.category"].create(

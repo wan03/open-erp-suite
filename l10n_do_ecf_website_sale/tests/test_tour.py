@@ -32,10 +32,10 @@ class TestCheckoutTour(WebsiteSaleDoCommon):
         )
         self.assertEqual(len(order), 1)
         self.assertEqual(order.l10n_do_ecf_receipt_kind, "31")
-        self.assertEqual(order.l10n_do_ecf_receipt_vat, "130000001")
+        self.assertEqual(order.l10n_do_ecf_receipt_vat, "199007001")
         company = order.partner_invoice_id
         self.assertEqual(company.name, "Ferretería Ejemplo SRL")
-        self.assertEqual(company.vat, "130000001")
+        self.assertEqual(company.vat, "199007001")
         self.assertEqual(company.l10n_do_ecf_fiscal_category, "taxpayer")
         self.assertEqual(order.partner_id.parent_id, company)
         # R27: OCA website_sale_require_legal recorded the acceptance.
@@ -50,4 +50,4 @@ class TestCheckoutTour(WebsiteSaleDoCommon):
         order.action_confirm()
         invoice = order._create_invoices()
         self.assertEqual(invoice.l10n_latam_document_type_id.doc_code_prefix, "E31")
-        self.assertEqual(invoice.commercial_partner_id.vat, "130000001")
+        self.assertEqual(invoice.commercial_partner_id.vat, "199007001")

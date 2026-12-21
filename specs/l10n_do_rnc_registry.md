@@ -73,8 +73,8 @@ kept because the implementation must match them.
 ### B. Numbers and check digits
 
 - **R6.** _Normalisation:_ a number is normalised by removing every character that is
-  not a digit `0`–`9` (dashes, spaces, dots, a `DO` prefix). `1-01-85004-3` becomes
-  `101850043`; `001-0000001-1` becomes `00100000011`. Leading zeros are kept.
+  not a digit `0`–`9` (dashes, spaces, dots, a `DO` prefix). `1-99-00001-3` becomes
+  `199000013`; `999-2000001-1` becomes `99920000011`. Leading zeros are kept.
 - **R7.** _Partner number:_ for a partner whose country is the Dominican Republic or
   empty, the partner number is its `vat` normalised by R6; for any other partner it is
   empty. Child contacts use their commercial partner's number (Community

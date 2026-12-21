@@ -26,8 +26,8 @@ class TestPrintedRepresentation(EcfCommon):
         Move = self.env["account.move"]
         url = Move._l10n_do_ecf_qr_url_from_values(
             "testecf",
-            "131000001",
-            "131000002",
+            "199009001",
+            "199009002",
             "E310000000001",
             date(2026, 10, 10),
             "1280.00",
@@ -37,14 +37,14 @@ class TestPrintedRepresentation(EcfCommon):
         )
         self.assertEqual(
             url,
-            "https://ecf.dgii.gov.do/testecf/ConsultaTimbre?RncEmisor=131000001"
-            "&RncComprador=131000002&ENCF=E310000000001&FechaEmision=10-10-2026"
+            "https://ecf.dgii.gov.do/testecf/ConsultaTimbre?RncEmisor=199009001"
+            "&RncComprador=199009002&ENCF=E310000000001&FechaEmision=10-10-2026"
             "&MontoTotal=1280.00&FechaFirma=10-10-2026%2009:00:00"
             "&CodigoSeguridad=a%2BB%2Fc%3D",
         )
         url = Move._l10n_do_ecf_qr_url_from_values(
             "ecf",
-            "131000001",
+            "199009001",
             False,
             "E320000000064",
             date(2026, 10, 10),
@@ -55,13 +55,13 @@ class TestPrintedRepresentation(EcfCommon):
         )
         self.assertEqual(
             url,
-            "https://fc.dgii.gov.do/ecf/ConsultaTimbreFC?RncEmisor=131000001"
+            "https://fc.dgii.gov.do/ecf/ConsultaTimbreFC?RncEmisor=199009001"
             "&ENCF=E320000000064&MontoTotal=6225.09&CodigoSeguridad=uabnyh",
         )
         url = Move._l10n_do_ecf_qr_url_from_values(
             "testecf",
-            "131000001",
-            "131000002",
+            "199009001",
+            "199009002",
             "E430000000001",
             date(2026, 10, 10),
             "10.00",

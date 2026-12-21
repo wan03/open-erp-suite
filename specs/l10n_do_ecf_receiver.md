@@ -784,14 +784,14 @@ All tests use a fake DGII and a fake supplier service (R62) and certificates mad
 test time (R63). Common data (all fictional; the RNCs pass the Dominican check-digit
 rule and were generated for this spec, AGENTS.md rule 24):
 
-- receiving company "Receptora Ficticia SRL", RNC `131000012`, e-CF issuing and
+- receiving company "Receptora Ficticia SRL", RNC `199009012`, e-CF issuing and
   reception on, environment production unless stated, purchase journal "Bills",
   responsible user "Ana Ficticia";
-- supplier partner "Suministros Ficticios SRL", `vat` `131000029`;
-- a second company "Otra Ficticia SRL", RNC `131000037` (reception off unless stated);
-- an RNC no partner has: `131000045`;
-- base e-CF fixture **F31**: type 31, `eNCF` `E310000000101`, `RNCEmisor` `131000029`,
-  `RazonSocialEmisor` "Suministros Ficticios SRL", `RNCComprador` `131000012`,
+- supplier partner "Suministros Ficticios SRL", `vat` `199009029`;
+- a second company "Otra Ficticia SRL", RNC `199009037` (reception off unless stated);
+- an RNC no partner has: `199009045`;
+- base e-CF fixture **F31**: type 31, `eNCF` `E310000000101`, `RNCEmisor` `199009029`,
+  `RazonSocialEmisor` "Suministros Ficticios SRL", `RNCComprador` `199009012`,
   `FechaEmision` `10-11-2026`, `IndicadorMontoGravado` 0, two items: (1) "Resma de
   papel" 10 × 250.00, indicator 1, goods, `MontoItem` 2500.00; (2) "Mantenimiento" 1 ×
   1000.00, indicator 4, service, `MontoItem` 1000.00; `MontoGravadoTotal` 2500.00,
@@ -803,7 +803,7 @@ Requests are made with Community's HTTP test client against the real routes.
 1. **(R4–R6, R8, R15–R17) Happy path.** POST F31 as multipart field `xml` to
    `/fe/recepcion/api/ecf` → HTTP 200, content type `application/xml`, body is an
    `ARECF` that validates against the ARECF XSD and whose signature verifies with the
-   company certificate; `RNCEmisor` 131000029, `RNCComprador` 131000012, `eNCF`
+   company certificate; `RNCEmisor` 199009029, `RNCComprador` 199009012, `eNCF`
    E310000000101, `Estado` 0, no `CodigoMotivoNoRecibido`, `FechaHoraAcuseRecibo`
    matching `dd-MM-yyyy HH:mm:ss` within 5 seconds of now in America/Santo_Domingo. One
    received record exists with verdict `received`, its XML attachment's sha256 equals
@@ -818,12 +818,12 @@ Requests are made with Community's HTTP test client against the real routes.
    `RNCEmisor` removed → 400. Every body is exactly
    `{"mensaje": "Solicitud no válida.", "referencia": "<12 chars>"}`; no record is
    created; one log line per request holds the reference and an internal reason.
-4. **(R8, R9) Wrong buyer.** F31 with `RNCComprador` `131000045`, single receiving
+4. **(R8, R9) Wrong buyer.** F31 with `RNCComprador` `199009045`, single receiving
    company → HTTP 200, ARECF `Estado` 1, `CodigoMotivoNoRecibido` 4, `RNCComprador`
-   131000012; record with verdict `not_received`; no bill after the scheduled action.
+   199009012; record with verdict `not_received`; no bill after the scheduled action.
    Switch reception on for "Otra Ficticia SRL" and post the same file → HTTP 400 with
    the generic body (cannot tell which company). Post F31 with `RNCComprador`
-   `131000037` → ARECF signed with the second company's certificate, `Estado` 0, record
+   `199009037` → ARECF signed with the second company's certificate, `Estado` 0, record
    in the second company.
 5. **(R10, R11) Specification errors.** (a) F31 with `MontoTotal` `abc` (signed after
    the change) → `Estado` 1, code 1, record's internal reason contains the XSD message,
@@ -886,17 +886,17 @@ Requests are made with Community's HTTP test client against the real routes.
     2026-11-10, currency DOP; line 1 "Resma de papel", quantity 10, price 250.00, tax
     "18% ITBIS" (`tax_18_purch`); line 2 "Mantenimiento", quantity 1, price 1000.00, tax
     "ITBIS Exempt"; untaxed 3500.00, tax 450.00, total 3950.00; not "needs review"; main
-    attachment `131000029E310000000101.xml` with the posted bytes' sha256; no e-CF type
+    attachment `199009029E310000000101.xml` with the posted bytes' sha256; no e-CF type
     on the bill. Line 1 (goods) carries the goods product of R66 and the journal's
     default account; line 2 (services) has no product. The bill's fiscal number is
     E310000000101 and read-only; its expense type is `02` (the test data gives no
     product, category, account or partner a default expense type). Running the action
     again creates nothing new.
-14. **(R35) Supplier matching.** (a) Supplier partner's `vat` written `131-00002-9` →
+14. **(R35) Supplier matching.** (a) Supplier partner's `vat` written `199-00902-9` →
     matched. (b) No partner with that RNC but a partner named "Suministros Ficticios
     SRL" → bill without partner, reason `supplier_not_found`; "Create supplier from
-    document" creates a partner with `vat` 131000029 and clears the reason. (c) Two
-    unrelated companies with `vat` 131000029 → no partner, reason `supplier_ambiguous`
+    document" creates a partner with `vat` 199009029 and clears the reason. (c) Two
+    unrelated companies with `vat` 199009029 → no partner, reason `supplier_ambiguous`
     naming both; a contact under the supplier with the same `vat` does not count as a
     second entity.
 15. **(R36, R39) Tax mapping.** (a) Item 1 changed to services (2) → tax "18% ITBIS
@@ -978,11 +978,11 @@ Requests are made with Community's HTTP test client against the real routes.
     chatter line, posting (with DGII accepted) succeeds.
 25. **(R53–R56) Approve.** DGII status accepted, supplier listed in the fake directory
     with `urlAceptacion` and no `urlOpcional`. "Approve commercially" → one ACECF that
-    validates against the patched ACECF XSD and verifies: `RNCEmisor` 131000029, `eNCF`
+    validates against the patched ACECF XSD and verifies: `RNCEmisor` 199009029, `eNCF`
     E310000000101, `FechaEmision` 10-11-2026, `MontoTotal` 3950.00, `RNCComprador`
-    131000012, `Estado` 1, no `DetalleMotivoRechazo`; the fake supplier receives it at
+    199009012, `Estado` 1, no `DetalleMotivoRechazo`; the fake supplier receives it at
     `/fe/aprobacioncomercial/api/ecf` as field `xml` with file name
-    `131000012E310000000101.xml`; fake DGII receives it at
+    `199009012E310000000101.xml`; fake DGII receives it at
     `/{env}/aprobacioncomercial/api/aprobacioncomercial` with a Bearer token and answers
     `{"mensaje": [], "estado": "...", "codigo": "01"}` → supplier state `sent`, DGII
     state `registered`; the buttons disappear.
@@ -1006,16 +1006,16 @@ Requests are made with Community's HTTP test client against the real routes.
 30. **(R65, R66) 606 row.** Receive F31, run the scheduled action, let the fake DGII
     answer accepted, and post the bill without changing it (accounting date 2026-11-10).
     Create the 606 for 202611 of "Receptora Ficticia SRL" and Generate → the file
-    `DGII_F_606_131000012_202611.TXT` starts with `606|131000012|202611|1` and holds the
+    `DGII_F_606_199009012_202611.TXT` starts with `606|199009012|202611|1` and holds the
     row
-    `131000029|1|02|E310000000101||20261110||1000.00|2500.00|3500.00|450.00||||450.00||||||||04`
+    `199009029|1|02|E310000000101||20261110||1000.00|2500.00|3500.00|450.00||||450.00||||||||04`
     (services 1000.00 from item 2, goods 2500.00 from item 1, expense type `02`
     proposed), with no error finding on it. (b) With the supplier partner's default
     expense type set to `09` before the bill is built → the bill proposes `09` and the
     row carries `09`. (c) After (a), the type-34 note of test 20 (`E340000000005`,
     `FechaEmision` 10-11-2026, 1 × 100.00 of item 1, indicator 1, goods, total 118.00),
     posted → its modified fiscal number is E310000000101 and the 606 has the row
-    `131000029|1|02|E340000000005|E310000000101|20261110|||100.00|100.00|18.00||||18.00||||||||06`
+    `199009029|1|02|E340000000005|E310000000101|20261110|||100.00|100.00|18.00||||18.00||||||||06`
     once the note is reconciled with the bill (606 spec R42: credit note → `06`). (d) A
     34 whose referenced bill does not exist (test 20, `E310000000999`) still gets
     modified fiscal number E310000000999.

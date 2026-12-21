@@ -60,7 +60,7 @@ class TestStructuredData(StructuredDataCommon, TransactionCase):
                     "addressRegion": "Distrito Nacional",
                     "addressCountry": "DO",
                 },
-                "taxID": "130000001",
+                "taxID": "199007001",
                 "sameAs": [
                     "https://facebook.com/ejemplo",
                     "https://instagram.com/ejemplo",
@@ -131,9 +131,9 @@ class TestStructuredData(StructuredDataCommon, TransactionCase):
 
     def test_r41_tax_id_digits_only_for_do(self):
         """R41: taxID is digits only for DO companies, as entered otherwise."""
-        self.company_do.vat = "1-30-00000-1"
+        self.company_do.vat = "1-99-00700-1"
         business, _site = self._blocks(self.w1)
-        self.assertEqual(business["taxID"], "130000001")
+        self.assertEqual(business["taxID"], "199007001")
         self.company_us.vat = "12-3456789"
         business, _site = self._blocks(self.w2)
         self.assertEqual(business["taxID"], "12-3456789")

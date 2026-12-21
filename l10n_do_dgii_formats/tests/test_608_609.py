@@ -35,10 +35,10 @@ class Test608(DgiiCommon):
             }
         )
         report.action_generate()
-        self.assertEqual(report.file_name, "DGII_F_608_131000001_202603.txt")
+        self.assertEqual(report.file_name, "DGII_F_608_199009001_202603.txt")
         self.assertEqual(
             report.attachment_id.raw,
-            b"608|131000001|202603|2\r\nB0100000005|20260315|04\r\nB0100000006|20260320|01",
+            b"608|199009001|202603|2\r\nB0100000005|20260315|04\r\nB0100000006|20260320|01",
         )
         self.assert_dgii_file(report, "at17")
         self.assertEqual(report.line_ids.mapped("kind"), ["first", "manual"])
@@ -141,17 +141,17 @@ class Test609(DgiiCommon):
         self.assertEqual(
             self.rows(report_606, move),
             [
-                "131000001|1|02|B1700000001||20260312|20260331|100000.00||100000.00|"
+                "199009001|1|02|B1700000001||20260312|20260331|100000.00||100000.00|"
                 "0.00||||0.00||||||||02"
             ],
         )
         self.assertFalse(self.messages(report_606, move, "error"))
         self.assert_dgii_file(report_606, "at16")
         report = self.report("609", "202603")
-        self.assertEqual(report.file_name, "DGII_F_609_131000001_202603.txt")
+        self.assertEqual(report.file_name, "DGII_F_609_199009001_202603.txt")
         self.assertEqual(
             report.attachment_id.raw,
-            b"609|131000001|202603|1\r\n"
+            b"609|199009001|202603|1\r\n"
             b"Foreign Cloud Inc.|2|US987654321|840|8|84|0|INV-2026-0042|20260312|"
             b"100000.00|20260331|100000.00|15000.00",
         )

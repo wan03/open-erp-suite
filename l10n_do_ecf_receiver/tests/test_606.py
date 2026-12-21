@@ -4,11 +4,11 @@ from . import fixtures
 from .common import ReceiverCommon
 
 F31_ROW = (
-    "131000029|1|02|E310000000101||20261110||1000.00|2500.00|3500.00|450.00"
+    "199009029|1|02|E310000000101||20261110||1000.00|2500.00|3500.00|450.00"
     "||||450.00||||||||04"
 )
 NOTE_ROW = (
-    "131000029|1|02|E340000000005|E310000000101|20261110|||100.00|100.00|18.00"
+    "199009029|1|02|E340000000005|E310000000101|20261110|||100.00|100.00|18.00"
     "||||18.00||||||||06"
 )
 
@@ -43,9 +43,9 @@ class TestPurchaseReport(ReceiverCommon):
         bill = self.accepted_bill()
         bill.action_post()
         report = self.report_606()
-        self.assertEqual(report.file_name, "DGII_F_606_131000012_202611.TXT")
+        self.assertEqual(report.file_name, "DGII_F_606_199009012_202611.TXT")
         content = report.attachment_id.raw.decode()
-        self.assertTrue(content.startswith("606|131000012|202611|1"), content)
+        self.assertTrue(content.startswith("606|199009012|202611|1"), content)
         self.assertIn(F31_ROW, content.splitlines())
         self.assertFalse(self.errors(report, bill))
 

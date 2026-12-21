@@ -56,11 +56,11 @@ class TestInboundServices(EcfCommon, HttpCase):
         detail = etree.SubElement(root, "DetalleAprobacionComercial")
         values = [
             ("Version", "1.0"),
-            ("RNCEmisor", "131000001"),
+            ("RNCEmisor", "199009001"),
             ("eNCF", encf or self.document.encf),
             ("FechaEmision", self.document.issue_date.strftime("%d-%m-%Y")),
             ("MontoTotal", total),
-            ("RNCComprador", "131000002"),
+            ("RNCComprador", "199009002"),
             ("Estado", estado),
         ]
         if estado == "2":
@@ -99,7 +99,7 @@ class TestInboundServices(EcfCommon, HttpCase):
         self.env.flush_all()
         response = self.url_open(
             path,
-            files={"xml": ("131000002E310000000001.xml", data, "text/xml")},
+            files={"xml": ("199009002E310000000001.xml", data, "text/xml")},
             headers=headers,
         )
         self.env.invalidate_all()
@@ -322,7 +322,7 @@ class TestInboundServices(EcfCommon, HttpCase):
         """R70a, issue #18 test 1: a self-signed certificate whose serialNumber is
         the buyer's RNC is not trusted, even with a trusted CA configured."""
         _data, key, cert = make_certificate(
-            serial_number="131000002", common_name="Comprador Ficticio"
+            serial_number="199009002", common_name="Comprador Ficticio"
         )
         self._post_acecf_by(key, cert)
         self.assertPendingReview(cert)
@@ -413,13 +413,13 @@ class TestInboundServices(EcfCommon, HttpCase):
     def test_r70a_trusted_chain_other_rnc_waits_for_review(self):
         """R70a: a trusted chain proves the serialNumber; another RNC than the
         e-CF's RNCComprador is still not the buyer."""
-        key, cert = self.make_buyer_certificate(serial_number="131000003")
+        key, cert = self.make_buyer_certificate(serial_number="199009003")
         self._post_acecf_by(key, cert)
         self.assertPendingReview(cert)
 
     def test_r70a_trusted_root_must_be_a_ca_root(self):
         """R70a: only self-issued CA certificates are accepted as roots."""
-        _data, _key, leaf = make_certificate(serial_number="131000002")
+        _data, _key, leaf = make_certificate(serial_number="199009002")
         intermediate = make_ca("CA Intermedia", issuer=(self.test_ca_key, self.test_ca))
         for certificate in (leaf, intermediate[1]):
             with self.assertRaises(ValidationError), self.cr.savepoint():

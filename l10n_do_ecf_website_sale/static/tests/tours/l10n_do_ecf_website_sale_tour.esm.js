@@ -67,7 +67,7 @@ registry.category("web_tour.tours").add("l10n_do_ecf_website_sale_tour", {
         {
             content: "Enter the RNC",
             trigger: "input[name=credit_vat]",
-            run: "edit 1-30-00000-1",
+            run: "edit 1-99-00700-1",
         },
         {
             content: "Enter the legal name",
@@ -103,7 +103,7 @@ registry.category("web_tour.tours").add("l10n_do_ecf_website_sale_tour", {
         {
             content: "The confirmation page names the fiscal receipt, in Spanish (R25)",
             trigger:
-                ".o_l10n_do_ecf_receipt_line:contains('Comprobante fiscal: factura de crédito fiscal (e-CF 31) para RNC 130000001, Ferretería Ejemplo SRL')",
+                ".o_l10n_do_ecf_receipt_line:contains('Comprobante fiscal: factura de crédito fiscal (e-CF 31) para RNC 199007001, Ferretería Ejemplo SRL')",
             timeout: 30000,
             run() {
                 // Leave the page, which polls the payment status.

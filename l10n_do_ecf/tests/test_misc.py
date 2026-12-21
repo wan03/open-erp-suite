@@ -23,12 +23,12 @@ class TestEcfMisc(EcfCommon):
         self.trust_ca()
         key, cert = self.make_buyer_certificate()
         self.fake.buyer_key, self.fake.buyer_certificate = key, cert
-        self.fake.directory["131000002"] = (
+        self.fake.directory["199009002"] = (
             200,
             [
                 {
                     "nombre": "Comprador Ficticio",
-                    "rnc": "131000002",
+                    "rnc": "199009002",
                     "urlRecepcion": "https://buyer.example/test/",
                     "urlAceptacion": "https://buyer.example/test",
                     "urlOpcional": url_auth,

@@ -28,11 +28,11 @@ class Test607(DgiiCommon):
         exact file."""
         self.invoice_at11()
         report = self.report("607", "202603")
-        self.assertEqual(report.file_name, "DGII_F_607_131000001_202603.txt")
+        self.assertEqual(report.file_name, "DGII_F_607_199009001_202603.txt")
         self.assertEqual(
             report.attachment_id.raw,
-            b"607|131000001|202603|1\r\n"
-            b"131000003|1|B0100000001||1|20260305|20260328|50000.00|9000.00|||"
+            b"607|199009001|202603|1\r\n"
+            b"199009003|1|B0100000001||1|20260305|20260328|50000.00|9000.00|||"
             b"2500.00||||||59000.00|||||",
         )
         self.assert_dgii_file(report, "at11")
@@ -74,7 +74,7 @@ class Test607(DgiiCommon):
         self.assertEqual(
             self.rows(report, at),
             [
-                "00100000003|2|B0200000011||1|20260318||250000.00|45000.00||||||||"
+                "99920000003|2|B0200000011||1|20260318||250000.00|45000.00||||||||"
                 "295000.00||||||"
             ],
         )
@@ -117,7 +117,7 @@ class Test607(DgiiCommon):
         self.assertEqual(
             self.rows(report, note),
             [
-                "131000003|1|B0400000002|B0100000001|1|20260330||5000.00|900.00||||||||||||||"
+                "199009003|1|B0400000002|B0100000001|1|20260330||5000.00|900.00||||||||||||||"
             ],
         )
         self.assertEqual(

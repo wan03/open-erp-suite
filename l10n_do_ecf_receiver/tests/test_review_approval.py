@@ -184,9 +184,9 @@ class TestReviewAndApproval(ReceiverCommon):
             self.attachment_bytes(record.acecf_attachment_id), "1"
         )
         self.assertIsNone(detail.find("DetalleMotivoRechazo"))
-        self.assertEqual(record.acecf_attachment_id.name, "131000012E310000000101.xml")
+        self.assertEqual(record.acecf_attachment_id.name, "199009012E310000000101.xml")
         [(filename, data, _headers)] = self.fake.supplier_approvals
-        self.assertEqual(filename, "131000012E310000000101.xml")
+        self.assertEqual(filename, "199009012E310000000101.xml")
         self.assertEqual(data, self.attachment_bytes(record.acecf_attachment_id))
         call = next(c for c in self.fake.calls if c["operation"] == "buyer_approval")
         self.assertTrue(call["url"].endswith("/fe/aprobacioncomercial/api/ecf"))

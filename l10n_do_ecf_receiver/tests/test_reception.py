@@ -264,7 +264,7 @@ class TestReception(ReceiverCommon, HttpCase):
     def test_06d_expired_signer(self):
         """R12.5: a certificate whose validity ended before FechaHoraFirma."""
         _data, key, cert = make_certificate(
-            serial_number="00100000029",
+            serial_number="99920000029",
             common_name="Suministros Ficticios SRL",
             not_before=datetime(2025, 1, 1),
             not_after=datetime(2026, 11, 9),
@@ -303,7 +303,7 @@ class TestReception(ReceiverCommon, HttpCase):
         root = make_ca("Raiz Ficticia de Prueba")
         intermediate = make_ca("CA Intermedia Ficticia", issuer=root)
         _data, key, leaf = make_certificate(
-            serial_number="00100000029",
+            serial_number="99920000029",
             common_name="Suministros Ficticios SRL",
             issuer=intermediate,
         )

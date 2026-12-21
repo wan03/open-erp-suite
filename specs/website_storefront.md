@@ -364,7 +364,7 @@ display) and `l10n_tw_edi_ecpay_website_sale` (the pattern for an extra checkout
 
 - **R25.** The order confirmation page, the order confirmation email and the portal
   order page show one line about the receipt:
-  - "Fiscal receipt: tax credit invoice (e-CF 31) for RNC 130000001, Ferretería Ejemplo
+  - "Fiscal receipt: tax credit invoice (e-CF 31) for RNC 199007001, Ferretería Ejemplo
     SRL";
   - or "Fiscal receipt: consumer invoice (e-CF 32)", with ", for cédula …, …" when a
     buyer ID was confirmed.
@@ -736,11 +736,11 @@ All names are suggestions for the implementation; behaviour is what the R-number
 ## Acceptance tests
 
 Data used throughout. All of it is fictional. The IDs are checksum-valid numbers
-generated for these tests; the RNC 130000001 and the cédula 40299999991 pass
+generated for these tests; the RNC 199007001 and the cédula 99949999991 pass
 `base_vat`'s check for DO.
 
 - **Company DO:** "Ejemplo Comercial SRL"; country Dominican Republic; chart `l10n_do`;
-  currency DOP; `vat` 130000001; phone +1 809 555 0100; email ventas@ejemplo.test;
+  currency DOP; `vat` 199007001; phone +1 809 555 0100; email ventas@ejemplo.test;
   street "Calle Ficticia 10"; city "Santo Domingo"; state "Distrito Nacional"; e-CF
   active (test environment, as in the `l10n_do_ecf` tests); a sale journal using
   documents.
@@ -780,34 +780,34 @@ generated for these tests; the RNC 130000001 and the cédula 40299999991 pass
 8. **(R15, R26)** Turn e-CF off for Company DO: `/shop/fiscal_receipt` answers 404, and
    the checkout has no such step.
 9. **(R17)** On the step, choose tax credit and enter:
-   - ID "1-30-00000-1" and legal name "Ferretería Ejemplo SRL": accepted; the order
-     stores `130000001`.
-   - ID "130000002": refused with "Enter a valid RNC (9 digits) or cédula (11 digits).",
+   - ID "1-99-00700-1" and legal name "Ferretería Ejemplo SRL": accepted; the order
+     stores `199007001`.
+   - ID "199007002": refused with "Enter a valid RNC (9 digits) or cédula (11 digits).",
      and the customer stays on the step.
-   - ID "4029999999-1": accepted as `40299999991`.
+   - ID "9994999999-1": accepted as `99949999991`.
    - Legal name empty: refused.
    - Legal name of 151 characters: refused.
 10. **(R19 case 2, R21, R23)** Guest Ana (new partner, no parent) chooses tax credit
-    with 130000001 / "Ferretería Ejemplo SRL" and pays with the demo provider.
-    - A new company partner "Ferretería Ejemplo SRL" exists with `vat` 130000001, fiscal
+    with 199007001 / "Ferretería Ejemplo SRL" and pays with the demo provider.
+    - A new company partner "Ferretería Ejemplo SRL" exists with `vat` 199007001, fiscal
       category taxpayer, and Ana's address.
     - The order's invoice address is that company, and Ana's partner has it as parent.
     - Confirming the order and creating its invoice gives a draft invoice with document
-      type E31 whose commercial partner has `vat` 130000001.
-11. **(R19 case 1)** A portal user whose company "Cliente Fijo SRL" has `vat` 130000001
+      type E31 whose commercial partner has `vat` 199007001.
+11. **(R19 case 1)** A portal user whose company "Cliente Fijo SRL" has `vat` 199007001
     and category taxpayer checks out on W1.
-    - Tax credit is pre-selected, the ID is prefilled with 130000001, and the legal name
+    - Tax credit is pre-selected, the ID is prefilled with 199007001, and the legal name
       is shown read-only as "Cliente Fijo SRL".
     - Confirming creates no partner, and the invoice address's commercial partner is
       "Cliente Fijo SRL".
-12. **(R19.3)** A second guest enters 130000001 / "Otra Empresa SRL": a new partner
+12. **(R19.3)** A second guest enters 199007001 / "Otra Empresa SRL": a new partner
     "Otra Empresa SRL" is created. "Ferretería Ejemplo SRL" and "Cliente Fijo SRL" are
     unchanged, and the order is not linked to either.
 13. **(R18, R20, R23)** Guest Luis Prueba (no ID) puts 1 × P2 (RD$354,000.00 with ITBIS)
     in the cart and keeps the consumer choice.
     - The step requires "Cédula or RNC" and a name, showing the RD$250,000.00 note.
-    - Entering 40299999991 / "Luis Prueba" saves it.
-    - Luis's partner has `vat` 40299999991 and fiscal category **final consumer**.
+    - Entering 99949999991 / "Luis Prueba" saves it.
+    - Luis's partner has `vat` 99949999991 and fiscal category **final consumer**.
     - The invoice from the order has type E32.
 14. **(R18)** Guest with 1 × P1 (RD$1,180.00), consumer: no ID fields are shown, and
     continuing to payment works.
@@ -826,15 +826,15 @@ generated for these tests; the RNC 130000001 and the cédula 40299999991 pass
 18. **(R23)** From test 10's order, create a down-payment invoice of 10%: its type is
     E31. Reverse the final invoice: the credit note's type is 34.
 19. **(R24)** In the backend, the order from test 10 shows "Fiscal receipt: Tax credit
-    invoice (31)", 130000001 and "Ferretería Ejemplo SRL". A salesperson changes it to
+    invoice (31)", 199007001 and "Ferretería Ejemplo SRL". A salesperson changes it to
     32 before invoicing: the next invoice is E32. After an invoice is posted, the field
     is read-only.
 20. **(R25)** The confirmation page and the confirmation email of test 10 contain
-    "Fiscal receipt: tax credit invoice (e-CF 31) for RNC 130000001, Ferretería Ejemplo
+    "Fiscal receipt: tax credit invoice (e-CF 31) for RNC 199007001, Ferretería Ejemplo
     SRL". For test 13 they contain "Fiscal receipt: consumer invoice (e-CF 32), for
-    cédula 40299999991, Luis Prueba". The es_DO versions use the Spanish strings.
+    cédula 99949999991, Luis Prueba". The es_DO versions use the Spanish strings.
 21. **(R26)** A quotation for P1 created in the backend for a partner with `vat`
-    130000001 has no receipt kind. Its invoice gets E31 from `l10n_do_ecf` R7,
+    199007001 has no receipt kind. Its invoice gets E31 from `l10n_do_ecf` R7,
     unchanged.
 22. **(R27)** After install, W1's payment page has the terms checkbox and the pay button
     is disabled until it is ticked. Paying with it ticked adds the OCA acceptance note
@@ -867,7 +867,7 @@ generated for these tests; the RNC 130000001 and the cédula 40299999991 pass
     - `address` with `streetAddress` "Calle Ficticia 10", `addressLocality` "Santo
       Domingo", `addressRegion` "Distrito Nacional", `addressCountry` "DO" and no
       `postalCode`;
-    - `taxID` "130000001";
+    - `taxID` "199007001";
     - `sameAs` [facebook, instagram];
     - `openingHoursSpecification` of two entries, Mon–Fri `08:00`–`18:00` and Sat
       `09:00`–`13:00`;

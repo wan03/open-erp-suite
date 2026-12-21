@@ -30,7 +30,7 @@ class StructuredDataCommon:
             {
                 "name": "Ejemplo Comercial SRL",
                 "country_id": cls.country_do.id,
-                "vat": "130000001",
+                "vat": "199007001",
                 "phone": "+1 809 555 0100",
                 "email": "ventas@ejemplo.test",
                 "street": "Calle Ficticia 10",

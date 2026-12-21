@@ -42,7 +42,7 @@ class TestTour(DgiiCommon, HttpCase):
         response = self.url_open(report.action_download()["url"])
         self.assertEqual(response.status_code, 200)
         self.assertIn(
-            "DGII_F_606_131000001_202603.TXT",
+            "DGII_F_606_199009001_202603.TXT",
             response.headers.get("Content-Disposition", ""),
         )
         self.assertEqual(response.content, report.attachment_id.raw)

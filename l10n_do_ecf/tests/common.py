@@ -38,7 +38,7 @@ def _all_lists_clear(self, company, path, at, received_after=None):
 
 
 class EcfCommon(AccountTestInvoicingCommon):
-    """Company "Prueba Ficticia SRL", RNC 131000001, pre-certification, e-CF on,
+    """Company "Prueba Ficticia SRL", RNC 199009001, pre-certification, e-CF on,
     issuer since 01-01-2026 (spec, Acceptance tests). Every value is fictional.
 
     The tests written before the revocation checks (R70a, delivery, inbound
@@ -89,7 +89,7 @@ class EcfCommon(AccountTestInvoicingCommon):
         cls.company.with_context(no_vat_validation=True).write(
             {
                 "name": "Prueba Ficticia SRL",
-                "vat": "131000001",
+                "vat": "199009001",
                 "street": "Calle Ficticia 1",
                 "city": "Santo Domingo",
                 "state_id": cls.env.ref("base.state_DO_01").id,
@@ -111,7 +111,7 @@ class EcfCommon(AccountTestInvoicingCommon):
         cls.partner_a = cls.env["res.partner"].create(
             {
                 "name": "Comprador Ficticio SRL",
-                "vat": "131000002",
+                "vat": "199009002",
                 "country_id": cls.env.ref("base.do").id,
                 "is_company": True,
             }
@@ -184,7 +184,7 @@ class EcfCommon(AccountTestInvoicingCommon):
 
     @classmethod
     def make_buyer_certificate(
-        cls, serial_number="131000002", common_name="Comprador Ficticio", **kwargs
+        cls, serial_number="199009002", common_name="Comprador Ficticio", **kwargs
     ):
         """(key, certificate) of a buyer certificate issued by the test CA."""
         kwargs.setdefault("issuer", (cls.test_ca_key, cls.test_ca))

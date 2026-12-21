@@ -467,10 +467,10 @@ class TestTrustedSigner(SignerCommon):
         RNC names the buyer when the digits are RNCComprador."""
         self.trust_ca(self.ra[1])
         for value, expected in (
-            ("VATDO-131000002", "approved"),
-            ("VAT-131000002", "approved"),
-            ("131000002", "approved"),
-            ("VATDO-131000009", "review"),
+            ("VATDO-199009002", "approved"),
+            ("VAT-199009002", "approved"),
+            ("199009002", "approved"),
+            ("VATDO-199009009", "review"),
         ):
             with self.subTest(organizationIdentifier=value):
                 l9 = self.leaf(
@@ -486,14 +486,14 @@ class TestTrustedSigner(SignerCommon):
         the buyer."""
         self.trust_ca(self.ra[1])
         for value, expected in (
-            ("VATDO-1-31-00000-2", "approved"),
-            ("VAT-131-00000-2", "approved"),
-            ("131-00000-2", "approved"),
-            ("VATDO-1-31-00000-9", "review"),
+            ("VATDO-1-99-00900-2", "approved"),
+            ("VAT-199-00900-2", "approved"),
+            ("199-00900-2", "approved"),
+            ("VATDO-1-99-00900-9", "review"),
             # Not single hyphens between digits.
-            ("VATDO-131--000002", "review"),
-            ("VATDO-131000002-", "review"),
-            ("VATDO--131000002", "review"),
+            ("VATDO-199--009002", "review"),
+            ("VATDO-199009002-", "review"),
+            ("VATDO--199009002", "review"),
         ):
             with self.subTest(organizationIdentifier=value):
                 l9 = self.leaf(
@@ -508,7 +508,7 @@ class TestTrustedSigner(SignerCommon):
         buyer; accepting the review and pinning the certificate trusts the next
         response from it."""
         self.trust_ca(self.ra[1])
-        l10 = self.leaf("Persona Ficticia L10", serial_number="IDCDO-00100000004")
+        l10 = self.leaf("Persona Ficticia L10", serial_number="IDCDO-99920000004")
         review = self.assertOutcome("review", l10)
         self.assertFalse(review.signer_trusted)
         review.action_accept_and_trust()
@@ -525,7 +525,7 @@ class TestTrustedSigner(SignerCommon):
         """R70a.9, acceptance 30.10: a serialNumber with letters never names the
         buyer, even when its digits are the buyer's RNC."""
         self.trust_ca(self.ra[1])
-        l11 = self.leaf("Comprador Ficticio L11", serial_number="RNC131000002")
+        l11 = self.leaf("Comprador Ficticio L11", serial_number="RNC199009002")
         self.assertOutcome("review", l11)
         self.assertOutcome("approved", self.l1)
 

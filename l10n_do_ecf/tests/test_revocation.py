@@ -120,7 +120,7 @@ class TestRevocation(SignerCommon):
     @classmethod
     def signer(cls, serial, common_name, distribution_points=(ISSUING_DP,), **kwargs):
         """A signer like L: issued by the Issuing CA, subject serialNumber
-        131000002, keyUsage digitalSignature + nonRepudiation, valid 2026-06-01 to
+        199009002, keyUsage digitalSignature + nonRepudiation, valid 2026-06-01 to
         2027-12-31."""
         kwargs.setdefault("issuer", cls.issuing)
         return ca.certificate(
@@ -420,7 +420,7 @@ class TestRevocation(SignerCommon):
             ],
         )
         line = review.revocation_result_ids
-        self.assertIn("131000002", line.certificate_subject)
+        self.assertIn("199009002", line.certificate_subject)
         self.assertIn("CN=Test Issuing CA", line.issuer_subject)
         self.assertIn(ISSUING_DP[0], line.source_urls)
         note = str(self.review_activity(review).note)
@@ -1442,5 +1442,5 @@ class TestRevocation(SignerCommon):
             self.assertNotIn("Authorization", request.headers)
             self.assertNotIn("Cookie", request.headers)
             agent = request.headers["User-Agent"]
-            for private in ("Prueba Ficticia", "131000001", "131000002", "Comprador"):
+            for private in ("Prueba Ficticia", "199009001", "199009002", "Comprador"):
                 self.assertNotIn(private, agent)

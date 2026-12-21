@@ -17,10 +17,10 @@ from lxml import etree
 
 from odoo.addons.l10n_do_ecf.tools import xmltools
 
-COMPANY_RNC = "131000012"
-SUPPLIER_RNC = "131000029"
-OTHER_COMPANY_RNC = "131000037"
-UNKNOWN_RNC = "131000045"
+COMPANY_RNC = "199009012"
+SUPPLIER_RNC = "199009029"
+OTHER_COMPANY_RNC = "199009037"
+UNKNOWN_RNC = "199009045"
 F31_ENCF = "E310000000101"
 XML_DECLARATION = b'<?xml version="1.0" encoding="utf-8"?>'
 DS_NS = "http://www.w3.org/2000/09/xmldsig#"

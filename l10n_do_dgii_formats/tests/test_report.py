@@ -89,9 +89,9 @@ class TestReport(DgiiCommon):
         self.company.with_context(no_vat_validation=True).vat = "1310"
         with self.assertRaisesRegex(UserError, "9-digit RNC"):
             self.report("606", "202603", generate=False)
-        self.company.with_context(no_vat_validation=True).vat = "131-00000-1"
+        self.company.with_context(no_vat_validation=True).vat = "199-00900-1"
         report = self.report("606", "202603")
-        self.assertEqual(report.company_vat, "131000001")
+        self.assertEqual(report.company_vat, "199009001")
         other = self.env["res.company"].create(
             {"name": "Otra Ficticia", "country_id": self.env.ref("base.us").id}
         )

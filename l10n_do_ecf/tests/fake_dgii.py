@@ -371,7 +371,7 @@ class FakeDgii:
         status, body = self.anecf or (
             200,
             {
-                "rnc": "131000001",
+                "rnc": "199009001",
                 "codigo": "1",
                 "nombre": "Anulacion de rangos",
                 "mensajes": ["Rangos anulados correctamente."],
