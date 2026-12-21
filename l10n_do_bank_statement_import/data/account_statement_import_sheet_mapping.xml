@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!--
+    Copyright 2026 open-erp-suite contributors
+    License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
+
+    The two Dominican templates of specs/l10n_do_bank_statement_import.md (R7).
+    Header names carry no accents (R8 item 2). The debit/credit template follows
+    the bank's point of view: the file's "Debito" (money out) goes in OCA's credit
+    amount column and its "Credito" (money in) in OCA's debit amount column
+    (R8 item 3). The crossing is deliberate.
+-->
+<odoo noupdate="1">
+    <record id="mapping_do_debit_credit" model="account.statement.import.sheet.mapping">
+        <field name="name">Plantilla RD: columnas Débito y Crédito</field>
+        <field name="delimiter">comma</field>
+        <field name="quotechar">"</field>
+        <field name="file_encoding">utf-8</field>
+        <field name="float_thousands_sep">comma</field>
+        <field name="float_decimal_sep">dot</field>
+        <field name="timestamp_format">%d/%m/%Y</field>
+        <field name="no_header" eval="False" />
+        <field name="header_lines_skip_count">1</field>
+        <field name="footer_lines_skip_count">0</field>
+        <field name="skip_empty_lines" eval="True" />
+        <field name="offset_column">0</field>
+        <field name="timestamp_column">Fecha</field>
+        <field name="description_column">Descripcion</field>
+        <field name="reference_column">Referencia</field>
+        <field name="amount_type">distinct_credit_debit</field>
+        <field name="amount_debit_column">Credito</field>
+        <field name="amount_credit_column">Debito</field>
+        <field name="balance_column">Balance</field>
+        <field name="amount_inverse_sign" eval="False" />
+    </record>
+    <record
+        id="mapping_do_signed_amount"
+        model="account.statement.import.sheet.mapping"
+    >
+        <field name="name">Plantilla RD: monto con signo</field>
+        <field name="delimiter">comma</field>
+        <field name="quotechar">"</field>
+        <field name="file_encoding">utf-8</field>
+        <field name="float_thousands_sep">comma</field>
+        <field name="float_decimal_sep">dot</field>
+        <field name="timestamp_format">%d/%m/%Y</field>
+        <field name="no_header" eval="False" />
+        <field name="header_lines_skip_count">1</field>
+        <field name="footer_lines_skip_count">0</field>
+        <field name="skip_empty_lines" eval="True" />
+        <field name="offset_column">0</field>
+        <field name="timestamp_column">Fecha</field>
+        <field name="description_column">Descripcion</field>
+        <field name="reference_column">Referencia</field>
+        <field name="amount_type">simple_value</field>
+        <field name="amount_column">Monto</field>
+        <field name="balance_column">Balance</field>
+        <field name="amount_inverse_sign" eval="False" />
+    </record>
+</odoo>
