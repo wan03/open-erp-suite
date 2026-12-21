@@ -20,6 +20,10 @@ odoo-addon-account_invoice_start_end_dates==19.0.1.0.0.6
 # real guard for everything else. Remove that file and pin the released package here when OCA
 # merges #58 (specs/automation_oca_mass_mailing.md, 1.2). Never upstream to OCA with it.
 -r test-requirements-unreleased.txt
+# l10n_do_bank_statement_import (specs/l10n_do_bank_statement_import.md, R2): the OCA
+# sheet-import releases the spec measured its acceptance tests on.
+odoo-addon-account_statement_import_sheet_file==19.0.2.0.3.4
+odoo-addon-account_statement_import_sheet_file_xlsx==19.0.2.0.0.3
 # stock_barcodes (#78) depends on web_widget_numeric_step, released for 19.0.
 odoo-addon-web_widget_numeric_step
 # l10n_do_ecf_website_sale (specs/website_storefront.md R1): OCA/e-commerce 19.0,

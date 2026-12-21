@@ -9,6 +9,7 @@ modules = [
     "l10n_do_ecf",
     "l10n_do_ecf_receiver",
     "l10n_do_dgii_formats",
+    "l10n_do_bank_statement_import",
     # OCA modules (specs/oca-replacements.md section 5)
     "account_financial_report",
     "mis_builder",
