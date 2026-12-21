@@ -139,15 +139,14 @@ def main(argv):
             continue
         report += check_file(root / name, name, allowed)
     for line in report:
-        print(line)
+        sys.stdout.write(f"{line}\n")
     if report:
-        print(
+        sys.stderr.write(
             f"\n{len(report)} tax ID(s) outside the fictional ranges. Use an RNC "
             "starting with 199 or a cédula starting with 999 (or 00100000009), and "
             "keep the check digit the test expects. A number that is not a tax ID, "
             "or is meant to be real, goes on ALLOWED in scripts/check-fixture-ids "
-            "with its reason (AGENTS.md 24).",
-            file=sys.stderr,
+            "with its reason (AGENTS.md 24).\n"
         )
         return 1
     return 0

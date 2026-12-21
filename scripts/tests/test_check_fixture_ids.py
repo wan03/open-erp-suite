@@ -27,6 +27,11 @@ CHECK = load()
 # Out-of-range numbers, assembled so that this file holds none of them whole.
 OUT_RNC = "131" + "000002"
 OUT_CEDULA = "001" + "00000004"
+# Dashed forms, built the same way so this file holds no real-looking ID itself.
+OUT_RNC_DASHED = "1-31-" + "00000-2"
+OUT_RNC_DASHED3 = "131-" + "00000-2"
+OUT_CEDULA_DASHED = "001-" + "0000000-4"
+OUT_CEDULA_SHORT = "4029999999" + "-1"
 
 
 def numbers(text, allowed=()):
@@ -56,10 +61,13 @@ def test_fictional_numbers_pass(text):
         (f"DGII_F_606_{OUT_RNC}_202603.TXT", [OUT_RNC]),
         (f"{OUT_RNC}E310000000001.xml", [OUT_RNC]),
         (f"serialNumber RNC{OUT_RNC}", [OUT_RNC]),
-        ("VATDO-1-31-00000-2 and VAT-131-00000-2", ["1-31-00000-2", "131-00000-2"]),
+        (
+            f"VATDO-{OUT_RNC_DASHED} and VAT-{OUT_RNC_DASHED3}",
+            [OUT_RNC_DASHED, OUT_RNC_DASHED3],
+        ),
         (f"cédula {OUT_CEDULA}", [OUT_CEDULA]),
-        ("written 001-0000000-4", ["001-0000000-4"]),
-        ("written 4029999999-1", ["4029999999-1"]),
+        (f"written {OUT_CEDULA_DASHED}", [OUT_CEDULA_DASHED]),
+        (f"written {OUT_CEDULA_SHORT}", [OUT_CEDULA_SHORT]),
     ],
 )
 def test_other_numbers_fail(text, found):
