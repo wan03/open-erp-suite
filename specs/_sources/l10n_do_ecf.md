@@ -413,6 +413,60 @@ No Odoo documentation was consulted for this revision. No Odoo Enterprise source
 instance or documentation of Enterprise-only features was used. No forbidden material
 was encountered.
 
+## 5e. Company settings for down payments (issue #177), 2026-12-22
+
+Spec session `3140e131-aaf6-4253-af93-5af752851fed`, 2026-12-22. This revision adds
+section D4 (R139–R145), acceptance tests 56–60, and the decisions on Q38–Q42 taken by
+the maintainer in issue #177. It changes the introduction, R29, R31, the D3 default and
+R132–R138, R75, R100, the Data section, the note on tests 51–55, Out of scope, Q29, Q30
+and Appendix A.8.4. Everything was read on 2026-12-22 (UTC).
+
+No web page was opened in this session: no Odoo documentation, no DGII page and no
+search. DGII was not contacted (the issue reserves that to the maintainer, Q38). Facts
+about DGII's format come from this spec's Appendix A and from the XSD copies in
+`specs/l10n_do_ecf/xsd/`, both recorded in §1. The receiver's behaviour comes from
+`specs/l10n_do_ecf_receiver.md` (R43, R45, R66) in this repository.
+
+### Odoo Community 19.0 source (allowed source §1.3, LGPL-3)
+
+The same checkout as §3 (19.0 FINAL, no git metadata). Some files differ from the hashes
+recorded in §5d, so the behaviour relied on was checked again in the files hashed here.
+
+| File                                    | sha256                                                             | What was taken                                                                                                                                                                                                                                                       |
+| --------------------------------------- | ------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `addons/account/models/account_move.py` | `2b29c6381b0d014387284be600964e7b9b6ba110de80616512fdd6e4768c045b` | Form alerts `alerts` / `_get_alerts()` with a level, shown on draft and posted moves (where R143 shows its warning); `_post` refuses an invoice with a negative total (R141.3); `_get_rounded_base_and_tax_lines` gives rounded per-line tax details (R140.3, R145). |
+| `addons/sale/models/sale_order_line.py` | `6a9c10384356c355c975d95631ef0a1813f9f593589ccf22d4a22d35264bc08b` | The SQL constraint lets a down-payment line have no product (R144); `_is_global_discount` (the `global_discount,` key); a combo line's display price is 0, its price is on the combo item lines (lines R144 leaves out).                                             |
+| `addons/account/models/account_tax.py`  | `a3b747a20a7668d330b82d757e78a98d3376b813cc90b0e0fe7563d7d02b1cec` | `_add_tax_details_in_base_lines` and `_round_base_lines_tax_details`: how the per-line tax amounts of R140.3 are computed and rounded so that they add up to the move's tax lines.                                                                                   |
+
+### DGII XSDs (copies recorded in §1)
+
+| File in `specs/l10n_do_ecf/xsd/` | sha256                                                             | What was taken                                                                                                                               |
+| -------------------------------- | ------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| `patched/e-CF 31 v.1.0.xsd`      | `58b1b93309fc982a5a5ca6dda8f6d626a3d7f12df0361035c030a881043ef1e0` | `MontoAvancePago` is zero or positive and `ValorPagar` may be signed (R140); `MontoITBISRetenido` and `MontoISRRetenido` accept 0.00 (R145). |
+| `dgii/e-CF 32 v.1.0.xsd`         | `151676df03c61335b4ac1eca97f99395488d57ea92793b49353602871e651f3c` | Oracle for test 56.6.                                                                                                                        |
+| `dgii/e-CF 34 v.1.0.xsd`         | `6c62ebabdea9a6f6d62ae85d9e1c2eb788f44f3f0b61945fe116700c4eaac2da` | Oracle for tests 56.8 and 56.9.                                                                                                              |
+| `patched/RFCE 32 v.1.0.xsd`      | `ce9d42eed8e36decb556b563aab15f62bc9e4019c77eb8a6ba07967ffa49f693` | The RFCE has no element for an advance or an amount to pay (R140.7); oracle for test 56.6.                                                   |
+
+**Checked by the spec writer.** The e-CF of tests 56.2, 56.3, 56.4, 56.6 (type 32), 56.8
+and 56.9 (type 34), 59.2 and 59.3, and the RFCE of 56.6, were written by hand with the
+values of the tests and validated with `lxml` against the XSDs above, with a placeholder
+`Signature`. All nine are valid. A control with `MontoAvancePago` −1.00 was rejected by
+the type-31 XSD. The script was scratch work and is not committed.
+
+**Our design in this revision** (no source): the amounts of `MontoAvancePago` (untaxed
+amount plus ITBIS and additional taxes, without withholdings) and the add-back of the
+deductions' taxes to the ITBIS totals; which R133 refusals stay under the
+advance-payment setting, and the `ValorPagar` safeguard; the "Anticipo" and "Valor a
+pagar" rows of the PDF; recording the deduction mode on each e-CF document and making
+notes follow it; the two places of the type warning (form alert and chatter message),
+and leaving deposits without an e-CF type or with another type uncompared; the order
+lines that "follow the order" ignores; spreading a withholding only over items with the
+same withholding kind, giving the remainder to the largest item, and refusing a negative
+item amount; the suggested help text of the settings form.
+
+No Odoo Enterprise source, instance or documentation of Enterprise-only features was
+used. No forbidden material was encountered.
+
 ## 6. Forbidden material
 
 None encountered. No Odoo Enterprise source was searched for or opened; no Odoo
