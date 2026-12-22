@@ -470,14 +470,228 @@ class AccountMove(models.Model):
 
     def _l10n_do_ecf_total_estimate(self):
         """R31, R125: the MontoTotal of the move as the XML states it: Odoo's
-        total in DOP plus the withholdings, which MontoTotal does not subtract."""
+        total in DOP plus the withholdings, which MontoTotal does not subtract,
+        plus the down payments under the deduction mode `advance` (R140.3)."""
         self.ensure_one()
         withheld = sum(
             abs(line.balance)
             for line in self.line_ids
             if line.tax_line_id.l10n_do_ecf_withholding_kind
         )
-        return float_round(abs(self.amount_total_signed) + withheld, precision_digits=2)
+        return float_round(
+            abs(self.amount_total_signed) + withheld + self._l10n_do_ecf_advance(),
+            precision_digits=2,
+        )
+
+    # ------------------------------------------------------------------
+    # Down payments (R131-R145)
+    # ------------------------------------------------------------------
+
+    def _l10n_do_ecf_deduction_lines(self):
+        """R131.2: the down-payment deductions of the move."""
+        self.ensure_one()
+        return self.invoice_line_ids.filtered(
+            lambda line: line._l10n_do_ecf_down_payment_role() == "deduction"
+        )
+
+    def _l10n_do_ecf_deduction_mode(self):
+        """R139, R142: how the move's deductions are written. A note whose
+        modified document is a move in Odoo writes them as that move's latest
+        e-CF document that is neither rejected nor annulled recorded; any other
+        move, or a note whose modified document recorded nothing, follows its
+        company's setting."""
+        self.ensure_one()
+        origin = self._l10n_do_ecf_note_origin()
+        if origin:
+            document = origin.l10n_do_ecf_document_ids.filtered(
+                lambda d: d.state not in VOID_STATES
+            ).sorted("id")[-1:]
+            if document.deduction_mode:
+                return document.deduction_mode
+        return self.company_id.l10n_do_ecf_deduction_mode or "discount"
+
+    def _l10n_do_ecf_advance(self):
+        """R140.4: MontoAvancePago of the move as the XML would state it: 0.00
+        unless the deduction mode is `advance`."""
+        self.ensure_one()
+        deductions = self._l10n_do_ecf_deduction_lines()
+        if not deductions or self._l10n_do_ecf_deduction_mode() != "advance":
+            return 0.0
+        base_lines, _tax_lines = self._get_rounded_base_and_tax_lines()
+        total = 0.0
+        for base_line in base_lines:
+            record = base_line.get("record")
+            if record is None or record._name != "account.move.line":
+                continue
+            if record not in deductions:
+                continue
+            total += abs(record.balance)
+            for tax_data in base_line["tax_details"]["taxes_data"]:
+                if not tax_data["tax"].l10n_do_ecf_withholding_kind:
+                    total += abs(tax_data["tax_amount"])
+        return float_round(total, precision_digits=2)
+
+    def _l10n_do_ecf_deposit_invoices(self, lines=None):
+        """R134: the deposit invoices of the deductions `lines` (default: all of
+        the move's): the customer invoices other than this move with a
+        down-payment line of positive quantity linked to one of their
+        sales-order lines, except reversed ones. Empty without `sale`."""
+        self.ensure_one()
+        lines = self._l10n_do_ecf_deduction_lines() if lines is None else lines
+        if not lines or "sale_line_ids" not in lines._fields:
+            return self.browse()
+        # Read the orders' links as superuser: invoicing users may lack access to
+        # the sales orders; the invoices found are browsed back as the user.
+        deposit_lines = lines.sudo().sale_line_ids.invoice_lines.filtered(
+            lambda line: line.move_id.move_type == "out_invoice"
+            and line.move_id.id != self._origin.id
+            and line.quantity > 0
+            and line._l10n_do_ecf_is_down_payment()
+        )
+        return self.browse(deposit_lines.move_id.ids).filtered(
+            lambda move: move.payment_state != "reversed"
+        )
+
+    def _l10n_do_ecf_checks_deposits(self, type_code):
+        """R134, R143: these checks apply to a customer invoice (not a note)."""
+        self.ensure_one()
+        return self.move_type == "out_invoice" and type_code not in NOTE_TYPES
+
+    def _l10n_do_ecf_check_deposits(self, type_code):
+        """R134: before a customer invoice with deductions is signed, each
+        deposit invoice must be posted, be for the same buyer and hold a valid
+        e-CF when it has one. R143.3: with the setting `refuse`, a deposit of
+        type 31 or 32 must have the move's type."""
+        self.ensure_one()
+        if not self._l10n_do_ecf_checks_deposits(type_code):
+            return
+        label = self._l10n_do_ecf_label(type_code)
+        for deduction in self._l10n_do_ecf_deduction_lines():
+            for deposit in self._l10n_do_ecf_deposit_invoices(deduction):
+                problem = None
+                if deposit.state != "posted":
+                    problem = self.env._(
+                        "that invoice is not posted (%s). Post it first, or remove "
+                        "the deduction",
+                        dict(deposit._fields["state"]._description_selection(self.env))[
+                            deposit.state
+                        ],
+                    )
+                elif deposit.commercial_partner_id != self.commercial_partner_id:
+                    problem = self.env._(
+                        "that invoice is for %(deposit_partner)s and this one for "
+                        "%(partner)s; the deposit and the balance of one sale go to "
+                        "the same buyer",
+                        deposit_partner=deposit.commercial_partner_id.display_name,
+                        partner=self.commercial_partner_id.display_name,
+                    )
+                else:
+                    latest = deposit.l10n_do_ecf_document_ids.sorted("id")[-1:]
+                    if latest.state in VOID_STATES:
+                        problem = self.env._(
+                            "its e-CF %(encf)s was %(state)s, so DGII holds no valid "
+                            "document under that number and the ITBIS of the deposit "
+                            "was never declared",
+                            encf=latest.encf,
+                            state=self.env._("rejected by DGII")
+                            if latest.state == "rejected"
+                            else self.env._("voided through ANECF"),
+                        )
+                if problem:
+                    raise UserError(
+                        self.env._(
+                            "%(label)s: the down payment %(line)s deducts the deposit "
+                            "invoice %(deposit)s, but %(problem)s.",
+                            label=label,
+                            line=xmltools.first_line(deduction.name),
+                            deposit=deposit.display_name,
+                            problem=problem,
+                        )
+                    )
+        if self.company_id.l10n_do_ecf_deposit_type_check != "refuse":
+            return
+        mismatches = self._l10n_do_ecf_deposit_type_mismatches(type_code)
+        if mismatches:
+            deposit, deposit_type = mismatches[0]
+            raise UserError(
+                self.env._(
+                    "%(label)s: it deducts the deposit invoice %(deposit)s, of type "
+                    "%(deposit_type)s, while this invoice is of type %(type)s. Issue "
+                    "this invoice with type %(deposit_type)s, or credit the deposit "
+                    "invoice and invoice it again with type %(type)s.",
+                    label=label,
+                    deposit=deposit.l10n_do_ecf_encf or deposit.display_name,
+                    deposit_type=deposit_type,
+                    type=type_code,
+                )
+            )
+
+    def _l10n_do_ecf_deposit_type_mismatches(self, type_code):
+        """R143: (deposit invoice, its type) for each deposit invoice that R134
+        finds whose e-CF type is 31 or 32 and differs from the move's 31 or
+        32."""
+        self.ensure_one()
+        if type_code not in ("31", "32") or not self._l10n_do_ecf_checks_deposits(
+            type_code
+        ):
+            return []
+        mismatches = []
+        for deposit in self._l10n_do_ecf_deposit_invoices():
+            deposit_type = deposit.l10n_do_ecf_type_code
+            if deposit_type in ("31", "32") and deposit_type != type_code:
+                mismatches.append((deposit, deposit_type))
+        return mismatches
+
+    def _l10n_do_ecf_deposit_type_warning(self, type_code):
+        """R143.2: the text of the form alert and of the chatter message, or
+        False when the types match or the setting is not `warn`."""
+        self.ensure_one()
+        if self.company_id.l10n_do_ecf_deposit_type_check != "warn":
+            return False
+        mismatches = self._l10n_do_ecf_deposit_type_mismatches(type_code)
+        if not mismatches:
+            return False
+        deposits = ", ".join(
+            self.env._(
+                "%(deposit)s (type %(deposit_type)s)",
+                deposit=deposit.l10n_do_ecf_encf or deposit.display_name,
+                deposit_type=deposit_type,
+            )
+            for deposit, deposit_type in mismatches
+        )
+        return self.env._(
+            "This invoice, of type %(type)s, deducts down payments invoiced with "
+            "another type: %(deposits)s. The buyer gets an ITBIS credit only for the "
+            "part invoiced as type 31.",
+            type=type_code,
+            deposits=deposits,
+        )
+
+    def _l10n_do_ecf_prebuild(self, type_code):
+        """R133, R141.3: build the e-CF of a move with deductions before
+        Community's own posting checks (which refuse a negative total first),
+        so that a down payment larger than the rest is refused with the
+        module's message. Nothing is numbered, signed or stored."""
+        self.ensure_one()
+        EcfBuilder(
+            self,
+            type_code,
+            f"E{type_code}0000000000",
+            None,
+            self._l10n_do_ecf_reference(type_code),
+        ).build()
+
+    def _get_alerts(self):
+        # EXTENDS account (R143.2): a warning on the draft's form.
+        alerts = super()._get_alerts()
+        if self.state == "draft" and self._l10n_do_ecf_is_required():
+            warning = self._l10n_do_ecf_deposit_type_warning(self.l10n_do_ecf_type_code)
+            if warning:
+                alerts["l10n_do_ecf_deposit_types"] = {
+                    "level": "warning",
+                    "message": warning,
+                }
+        return alerts
 
     def _l10n_do_ecf_total_dop(self):
         """R125: MontoTotal of the move's latest e-CF document that is not
@@ -969,6 +1183,10 @@ class AccountMove(models.Model):
                 )
             move._l10n_do_ecf_check_reference(type_code)
             move.company_id.sudo()._l10n_do_ecf_check_certificate()
+            if move._l10n_do_ecf_deduction_lines():
+                move._l10n_do_ecf_check_deposits(type_code)
+                if move.invoice_date:
+                    move._l10n_do_ecf_prebuild(type_code)
 
     @api.constrains("state", "l10n_latam_document_type_id")
     def _check_l10n_latam_documents(self):
@@ -1073,10 +1291,21 @@ class AccountMove(models.Model):
         if self.env.context.get("l10n_do_ecf_prepare_reversal"):
             self.filtered(lambda m: m.state == "draft")._l10n_do_ecf_prepare_reversal()
         self._l10n_do_ecf_check_before_post()
+        # R143.2: the type warning, read before posting changes nothing in it.
+        warnings = {
+            move: move._l10n_do_ecf_deposit_type_warning(move.l10n_do_ecf_type_code)
+            for move in self
+            if move.state == "draft"
+            and move._l10n_do_ecf_is_required()
+            and move._l10n_do_ecf_deduction_lines()
+        }
         posted = super()._post(soft)
         to_issue = posted.filtered(lambda m: m._l10n_do_ecf_is_required())
         for move in to_issue.sorted(lambda m: (m.invoice_date or m.date, m.id)):
             move._l10n_do_ecf_issue()
+        for move in posted:
+            if warnings.get(move):
+                move.message_post(body=warnings[move])
         return posted
 
     def action_post(self):
@@ -1243,6 +1472,8 @@ class AccountMove(models.Model):
                     "is_contingency": company.l10n_do_ecf_offline,
                     "is_replacement": replacement,
                     "is_rfce": type_code == "32" and builder.total < RFCE_THRESHOLD,
+                    # R142: how the deductions were written.
+                    "deduction_mode": builder.recorded_mode,
                 }
             )
         )
@@ -1465,11 +1696,16 @@ class AccountMove(models.Model):
 
     def _get_move_lines_to_report(self):
         # EXTENDS account: R113, the global adjustment lines of a signed e-CF
-        # are printed as its DescuentosORecargos entries, not as lines.
+        # are printed as its DescuentosORecargos entries, not as lines; R137,
+        # R141.6: so are its down-payment deductions (as entries, or as the
+        # advance after the total), and a 0.00 one is not printed (R131.3).
         lines = super()._get_move_lines_to_report()
         if not self.l10n_do_ecf_document_ids.filtered(lambda d: d.state != "annulled"):
             return lines
-        return lines.filtered(lambda line: not line._l10n_do_ecf_adjustment_kind())
+        return lines.filtered(
+            lambda line: not line._l10n_do_ecf_adjustment_kind()
+            and line._l10n_do_ecf_down_payment_role() not in ("deduction", "ignored")
+        )
 
     def _l10n_do_ecf_print_totals(self, document, root=None):
         """R82: the totals DGII lists, read from the signed XML (amounts in DOP)."""
@@ -1495,6 +1731,11 @@ class AccountMove(models.Model):
             label = labels.get(code, f"Otros impuestos ({code})")
             rows.append((label + suffix, tax.findtext("OtrosImpuestosAdicionales")))
         rows.append(("Total" + suffix, totals.findtext("MontoTotal")))
+        # R141.6: the advance and the amount to pay, after the total.
+        advance = totals.findtext("MontoAvancePago")
+        if advance:
+            rows.append(("Anticipo" + suffix, f"-{advance}"))
+            rows.append(("Valor a pagar" + suffix, totals.findtext("ValorPagar")))
         return rows
 
     @api.model

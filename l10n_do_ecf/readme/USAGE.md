@@ -37,3 +37,12 @@
   a negative amount and a surcharge line a positive one. Any other negative line is
   refused: use a discount product, a line discount or a credit note. A negative line
   discount is sent as a line surcharge.
+- Down payments: a deposit invoice made by the sales order's invoicing wizard is an
+  ordinary e-CF. The later invoice that deducts the down payments (the balance
+  invoice) writes each deduction, by default, as a discount on the whole document,
+  one entry per ITBIS rate or exempt, described as "Anticipo" and the e-NCF of the
+  deposit invoice. The deposit and the balance then declare the order's ITBIS once.
+  Before the balance invoice is posted, each deposit invoice it deducts must be
+  posted, be for the same buyer and not be rejected or voided. A down payment larger
+  than what is left of its ITBIS rate is refused: credit the deposit invoice instead.
+  A 0.00 down-payment line is left out.

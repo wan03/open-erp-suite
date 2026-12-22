@@ -49,3 +49,20 @@
       HTTPS (port 443), following redirects to other hosts.
     - Accounting managers can read the lists of the roots they can see under
       *Dominican e-CF > Revocation lists*. Only system administrators change them.
+11. Down payments. The group *Down payments* of the e-CF settings holds four choices,
+    kept per company; only accounting managers change them:
+    - *Deduction mode*: "Discount entry" (default) writes the deductions of a balance
+      invoice as discounts. "Advance payment" leaves the whole order in the e-CF's
+      totals and writes the down payments in MontoAvancePago and the rest in
+      ValorPagar. The ITBIS of the down payment is then declared twice, on the
+      deposit's e-CF and on the balance's; the form says so. Credit notes on a
+      balance invoice always follow the way its e-CF was written.
+    - *Deposit and balance types*: what happens when a balance invoice of type 31 or
+      32 deducts a deposit invoiced with the other of these types: nothing (default),
+      a warning on the draft and in the chatter, or a refusal.
+    - *Deposit line without product*: a deposit line without product is goods
+      (default), or follows the order: a service when every line of its sales order
+      is a service.
+    - *Withholding on a deduction*: a down-payment deduction that carries a
+      withholding tax is refused (default), or its withheld amount is spread over the
+      items of the same ITBIS rate that carry the same kind of withholding.

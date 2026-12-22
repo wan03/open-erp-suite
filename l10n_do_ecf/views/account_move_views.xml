@@ -177,6 +177,7 @@
                             <field name="security_code" />
                             <field name="track_id" />
                             <field name="is_rfce" />
+                            <field name="deduction_mode" optional="hide" />
                             <field name="delivery_state" />
                             <field name="approval_state" />
                         </list>
