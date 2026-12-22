@@ -1126,8 +1126,9 @@ class RoundTripCommon(AdjustmentCommon):
         super().setUp()
         if not self.receiver_installed:
             self.skipTest(
-                f"{self.round_trip_tests} needs l10n_do_ecf_receiver, which is "
-                "not installed in this database (Q31)."
+                f"{self.round_trip_tests}: cannot run without "
+                "l10n_do_ecf_receiver, which is not installed in this database "
+                "(Q31)."
             )
 
     def bill_of(self, move, buyer_rnc="199009002"):
