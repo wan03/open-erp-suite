@@ -1,0 +1,742 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 open-erp-suite contributors
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <!-- R27: the published types of this website. -->
+    <template id="booking_index" name="Booking: index">
+        <t t-call="website.layout">
+            <div id="wrap" class="o_wrb_page">
+                <div class="container py-4">
+                    <h1>Book a meeting</h1>
+                    <p
+                        t-if="not booking_types"
+                        class="o_wrb_no_type text-muted"
+                    >No booking is open at the moment. Please come back later.</p>
+                    <div class="row g-3">
+                        <div
+                            t-foreach="booking_types"
+                            t-as="booking_type"
+                            class="col-md-6"
+                        >
+                            <div class="card h-100 o_wrb_type_card">
+                                <div class="card-body">
+                                    <h2 class="h4 card-title">
+                                        <a
+                                            t-att-href="booking_type.website_url"
+                                            t-out="booking_type.name"
+                                        />
+                                    </h2>
+                                    <p class="text-muted mb-2">
+                                        <i class="fa fa-clock-o me-1" />
+                                        <span
+                                            t-out="env['resource.booking'].new({'duration': booking_type.duration})._booking_duration_text()"
+                                        />
+                                    </p>
+                                    <div
+                                        t-if="not is_html_empty(booking_type.public_intro)"
+                                        t-out="booking_type.public_intro"
+                                    />
+                                    <a
+                                        t-att-href="booking_type.website_url"
+                                        class="btn btn-primary mt-2"
+                                    >Choose a time</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </t>
+    </template>
+
+    <!-- R29, R30: the zone used, and a selector to change it. -->
+    <template id="booking_tz_selector" name="Booking: time zone">
+        <form
+            method="get"
+            t-att-action="tz_form_action"
+            class="o_wrb_tz_form d-flex flex-wrap align-items-center gap-2 my-3"
+            t-att-data-tz-given="'1' if tz_given else '0'"
+        >
+            <t t-foreach="tz_form_params" t-as="param">
+                <input
+                    t-if="param[1]"
+                    type="hidden"
+                    t-att-name="param[0]"
+                    t-att-value="param[1]"
+                />
+            </t>
+            <span>Times are shown in <strong
+                class="o_wrb_tz_name"
+                t-out="zone"
+            />.</span>
+            <label class="visually-hidden" for="o_wrb_tz_select">Time zone</label>
+            <select
+                id="o_wrb_tz_select"
+                name="tz"
+                class="form-select form-select-sm w-auto o_wrb_tz_select"
+            >
+                <t t-foreach="tz_choices" t-as="choice">
+                    <option
+                        t-att-value="choice"
+                        t-att-selected="choice == zone"
+                        t-out="choice"
+                    />
+                </t>
+            </select>
+            <noscript>
+                <button type="submit" class="btn btn-sm btn-secondary">Show</button>
+            </noscript>
+        </form>
+    </template>
+
+    <!-- R31-R34: month, days with slots, slots of the selected day. -->
+    <template id="booking_slot_picker" name="Booking: slot picker">
+        <div
+            t-if="error == 'slot_taken'"
+            class="alert alert-warning o_wrb_error"
+            role="alert"
+            data-error="slot_taken"
+        >This time is not free any more. Please choose another one.</div>
+        <div class="row o_wrb_calendar" t-att-data-month="month_key">
+            <div class="col-lg-6">
+                <div class="d-flex align-items-center justify-content-between mb-2">
+                    <a
+                        t-if="prev_month"
+                        t-att-href="month_url(prev_month)"
+                        class="btn btn-sm btn-light o_wrb_month_prev"
+                        title="Previous month"
+                        aria-label="Previous month"
+                    >
+                        <i class="fa fa-chevron-left" />
+                    </a>
+                    <span t-else="" />
+                    <h3 class="h5 m-0 text-capitalize" t-out="month_label" />
+                    <a
+                        t-if="next_month"
+                        t-att-href="month_url(next_month)"
+                        class="btn btn-sm btn-light o_wrb_month_next"
+                        title="Next month"
+                        aria-label="Next month"
+                    >
+                        <i class="fa fa-chevron-right" />
+                    </a>
+                    <span t-else="" />
+                </div>
+                <table class="table table-sm text-center o_wrb_month_table">
+                    <thead>
+                        <tr>
+                            <th
+                                t-foreach="weekday_names"
+                                t-as="weekday"
+                                t-out="weekday"
+                            />
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr t-foreach="weeks" t-as="week">
+                            <td t-foreach="week" t-as="cal_day">
+                                <t t-if="cal_day.month == month.month">
+                                    <a
+                                        t-if="cal_day in days_with_slots"
+                                        t-att-href="day_url(cal_day)"
+                                        t-att-data-day="cal_day.isoformat()"
+                                        t-attf-class="btn btn-sm o_wrb_day #{'btn-primary o_wrb_day_selected' if cal_day == selected_day else 'btn-outline-primary'}"
+                                        t-out="cal_day.day"
+                                    />
+                                    <span
+                                        t-else=""
+                                        class="text-muted o_wrb_plain_day"
+                                        t-out="cal_day.day"
+                                    />
+                                </t>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+                <div t-if="not days_with_slots" class="o_wrb_no_slot text-muted">
+                    <p>No time is free this month.</p>
+                    <a
+                        t-if="next_with_slot"
+                        t-att-href="month_url(next_with_slot)"
+                        class="o_wrb_next_with_slot"
+                    >See the next month with free times</a>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div
+                    t-if="selected_day"
+                    class="o_wrb_slots"
+                    t-att-data-day="selected_day.isoformat()"
+                >
+                    <h3 class="h5" t-out="selected_day_label" />
+                    <div class="d-flex flex-wrap gap-2">
+                        <span
+                            t-if="current_slot"
+                            class="btn btn-sm btn-secondary disabled o_wrb_slot_current"
+                        >
+                            <span t-out="current_slot['label']" />
+                            <small>(current time)</small>
+                        </span>
+                        <a
+                            t-foreach="day_slots"
+                            t-as="slot"
+                            t-att-href="slot_url(slot)"
+                            t-att-data-start="slot['iso']"
+                            class="btn btn-outline-primary o_wrb_slot"
+                        >
+                            <span class="o_wrb_slot_time" t-out="slot['label']" />
+                            <t t-if="has_seats">
+                                <small class="d-block"><span
+                                    class="o_wrb_seats"
+                                    t-out="slot['seats']"
+                                /> seats left</small>
+                            </t>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </template>
+
+    <!-- R27-R34: the page of a booking type. -->
+    <template id="booking_type_page" name="Booking: type page">
+        <t t-call="website.layout">
+            <div id="wrap" class="o_wrb_page o_wrb_type_page">
+                <div class="container py-4">
+                    <a href="/booking" class="small">All bookings</a>
+                    <h1 t-out="booking_type.name" />
+                    <div
+                        t-if="not is_html_empty(booking_type.public_intro)"
+                        class="o_wrb_intro"
+                        t-out="booking_type.public_intro"
+                    />
+                    <div t-if="combinations" class="o_wrb_who my-3">
+                        <span class="me-2">With:</span>
+                        <a
+                            t-att-href="who_url(False)"
+                            t-attf-class="btn btn-sm me-1 mb-1 #{'btn-primary' if not who else 'btn-outline-primary'}"
+                        >Any available</a>
+                        <a
+                            t-foreach="combinations"
+                            t-as="combination"
+                            t-att-href="who_url(combination)"
+                            t-attf-class="btn btn-sm me-1 mb-1 o_wrb_who_choice #{'btn-primary' if who == combination else 'btn-outline-primary'}"
+                            t-out="combination.name"
+                        />
+                    </div>
+                    <t t-call="website_resource_booking.booking_tz_selector">
+                        <t t-set="tz_form_action" t-value="booking_type.website_url" />
+                        <t
+                            t-set="tz_form_params"
+                            t-value="[('month', month_key), ('day', selected_day and selected_day.isoformat()), ('who', who.id if who else False)]"
+                        />
+                    </t>
+                    <t t-call="website_resource_booking.booking_slot_picker" />
+                </div>
+            </div>
+        </t>
+    </template>
+
+    <!-- What a booking is: shared by the details form and the manage pages. -->
+    <template id="booking_summary" name="Booking: summary">
+        <dl class="row o_wrb_summary">
+            <dt class="col-sm-4">What</dt>
+            <dd class="col-sm-8" t-out="booking_type.name" />
+            <dt class="col-sm-4">When</dt>
+            <dd class="col-sm-8 o_wrb_when">
+                <t t-if="when">
+                    <span t-out="when['weekday']" />, <span
+                    t-out="when['date']"
+                />, <span t-out="when['start']" /> – <span t-out="when['stop']" />
+                    (<span t-out="when['tz']" />)
+                </t>
+                <span t-else="" class="text-muted">No time chosen</span>
+            </dd>
+            <dt class="col-sm-4">Duration</dt>
+            <dd class="col-sm-8" t-out="duration" />
+            <t t-if="who_name">
+                <dt class="col-sm-4">With</dt>
+                <dd class="col-sm-8 o_wrb_who_name" t-out="who_name" />
+            </t>
+            <t t-if="location">
+                <dt class="col-sm-4">Where</dt>
+                <dd class="col-sm-8" t-out="location" />
+            </t>
+            <t t-if="videocall">
+                <dt class="col-sm-4">Meeting link</dt>
+                <dd class="col-sm-8">
+                    <a t-att-href="videocall" t-out="videocall" rel="noopener" />
+                </dd>
+            </t>
+            <t t-if="seats">
+                <dt class="col-sm-4">Seats</dt>
+                <dd class="col-sm-8 o_wrb_seat_count" t-out="seats" />
+            </t>
+        </dl>
+    </template>
+
+    <!-- R35-R37: the details form. -->
+    <template id="booking_details" name="Booking: details form">
+        <t t-call="website.layout">
+            <div id="wrap" class="o_wrb_page o_wrb_details">
+                <div class="container py-4">
+                    <a t-att-href="back_url" class="small">Choose another time</a>
+                    <h1 t-out="booking_type.name" />
+                    <t t-call="website_resource_booking.booking_summary">
+                        <t t-set="who_name" t-value="who.name if who else False" />
+                        <t t-set="location" t-value="booking_type.location" />
+                        <t
+                            t-set="videocall"
+                            t-value="booking_type.videocall_location"
+                        />
+                        <t t-set="seats" t-value="False" />
+                    </t>
+                    <p class="small text-muted">Times are shown in <span
+                        class="o_wrb_tz_name"
+                        t-out="zone"
+                    />.</p>
+                    <div
+                        t-if="form_error == 'rejected'"
+                        class="alert alert-danger o_wrb_form_error"
+                        role="alert"
+                        data-error="rejected"
+                    >Your booking could not be verified. Please try again.</div>
+                    <div
+                        t-if="form_error == 'limit'"
+                        class="alert alert-warning o_wrb_form_error"
+                        role="alert"
+                        data-error="limit"
+                    >This email address already has as many future bookings of this kind as allowed. To change one of them, use the links in the emails you received for it.</div>
+                    <form
+                        method="post"
+                        t-att-action="booking_type.website_url + '/details'"
+                        class="o_wrb_details_form"
+                    >
+                        <input
+                            type="hidden"
+                            name="csrf_token"
+                            t-att-value="request.csrf_token()"
+                        />
+                        <input type="hidden" name="start" t-att-value="start_iso" />
+                        <input type="hidden" name="tz" t-att-value="zone" />
+                        <input
+                            t-if="who"
+                            type="hidden"
+                            name="who"
+                            t-att-value="who.id"
+                        />
+                        <div class="mb-3">
+                            <label
+                                class="form-label"
+                                for="booker_name"
+                            >Your name</label>
+                            <input
+                                type="text"
+                                id="booker_name"
+                                name="booker_name"
+                                class="form-control"
+                                maxlength="128"
+                                required="required"
+                                autocomplete="name"
+                                t-att-value="form.get('booker_name')"
+                            />
+                            <div
+                                t-if="errors.get('booker_name')"
+                                class="text-danger small o_wrb_field_error"
+                                data-field="booker_name"
+                                t-out="errors['booker_name']"
+                            />
+                        </div>
+                        <div class="mb-3">
+                            <label
+                                class="form-label"
+                                for="booker_email"
+                            >Your email</label>
+                            <input
+                                type="email"
+                                id="booker_email"
+                                name="booker_email"
+                                class="form-control"
+                                required="required"
+                                autocomplete="email"
+                                t-att-readonly="'readonly' if logged_partner else None"
+                                t-att-value="form.get('booker_email')"
+                            />
+                            <div
+                                t-if="errors.get('booker_email')"
+                                class="text-danger small o_wrb_field_error"
+                                data-field="booker_email"
+                                t-out="errors['booker_email']"
+                            />
+                        </div>
+                        <div
+                            t-if="booking_type.phone_requirement != 'hidden'"
+                            class="mb-3"
+                        >
+                            <label class="form-label" for="booker_phone">
+                                Your phone
+                                <small
+                                t-if="booking_type.phone_requirement == 'optional'"
+                                class="text-muted"
+                            >(optional)</small>
+                            </label>
+                            <input
+                                type="tel"
+                                id="booker_phone"
+                                name="booker_phone"
+                                class="form-control"
+                                maxlength="32"
+                                autocomplete="tel"
+                                t-att-required="'required' if booking_type.phone_requirement == 'required' else None"
+                                t-att-value="form.get('booker_phone')"
+                            />
+                            <div
+                                t-if="errors.get('booker_phone')"
+                                class="text-danger small o_wrb_field_error"
+                                data-field="booker_phone"
+                                t-out="errors['booker_phone']"
+                            />
+                        </div>
+                        <div t-if="seat_choices" class="mb-3">
+                            <label class="form-label" for="seat_count">Seats</label>
+                            <select
+                                id="seat_count"
+                                name="seat_count"
+                                class="form-select w-auto"
+                            >
+                                <option
+                                    t-foreach="seat_choices"
+                                    t-as="seat"
+                                    t-att-value="seat"
+                                    t-att-selected="str(seat) == str(form.get('seat_count') or 1)"
+                                    t-out="seat"
+                                />
+                            </select>
+                            <div
+                                t-if="errors.get('seat_count')"
+                                class="text-danger small o_wrb_field_error"
+                                data-field="seat_count"
+                                t-out="errors['seat_count']"
+                            />
+                        </div>
+                        <div
+                            t-foreach="questions"
+                            t-as="question"
+                            class="mb-3 o_wrb_question"
+                        >
+                            <t t-set="key" t-value="'question_%s' % question.id" />
+                            <t t-set="value" t-value="form.get(key)" />
+                            <label
+                                class="form-label"
+                                t-att-for="key if question.answer_type in ('line', 'text') else None"
+                            >
+                                <span t-out="question.name" />
+                                <small
+                                    t-if="not question.required"
+                                    class="text-muted"
+                                >(optional)</small>
+                            </label>
+                            <input
+                                t-if="question.answer_type == 'line'"
+                                type="text"
+                                class="form-control"
+                                maxlength="255"
+                                t-att-id="key"
+                                t-att-name="key"
+                                t-att-value="value"
+                                t-att-required="'required' if question.required else None"
+                            />
+                            <textarea
+                                t-elif="question.answer_type == 'text'"
+                                class="form-control"
+                                rows="4"
+                                maxlength="5000"
+                                t-att-id="key"
+                                t-att-name="key"
+                                t-att-required="'required' if question.required else None"
+                            >
+                                <t t-out="value or ''" />
+                            </textarea>
+                            <t t-else="">
+                                <div
+                                    t-foreach="question.option_ids"
+                                    t-as="option"
+                                    class="form-check"
+                                >
+                                    <label class="form-check-label">
+                                        <input
+                                            class="form-check-input"
+                                            t-att-type="'radio' if question.answer_type == 'choice' else 'checkbox'"
+                                            t-att-name="key"
+                                            t-att-value="option.id"
+                                            t-att-checked="str(option.id) in (value if isinstance(value, list) else [value])"
+                                        />
+                                        <span t-out="option.name" />
+                                    </label>
+                                </div>
+                            </t>
+                            <div
+                                t-if="question.help_text"
+                                class="form-text"
+                                t-out="question.help_text"
+                            />
+                            <div
+                                t-if="errors.get(key)"
+                                class="text-danger small o_wrb_field_error"
+                                t-att-data-field="key"
+                                t-out="errors[key]"
+                            />
+                        </div>
+                        <!-- R37: left empty by people; bots fill it in. -->
+                        <div class="o_wrb_hp" aria-hidden="true">
+                            <label for="website_hp">Leave this field empty</label>
+                            <input
+                                type="text"
+                                id="website_hp"
+                                name="website_hp"
+                                value=""
+                                tabindex="-1"
+                                autocomplete="off"
+                            />
+                        </div>
+                        <button
+                            type="submit"
+                            class="btn btn-primary o_wrb_submit"
+                        >Book</button>
+                    </form>
+                </div>
+            </div>
+        </t>
+    </template>
+
+    <!-- R48: a link that does not open any booking. -->
+    <template id="booking_invalid_link" name="Booking: invalid link">
+        <t t-call="website.layout">
+            <div id="wrap" class="o_wrb_page o_wrb_invalid_link">
+                <div class="container py-5">
+                    <h1>This link is not valid any more</h1>
+                    <p
+                    >The booking may have been cancelled, or the link is incomplete.</p>
+                    <a href="/booking" class="btn btn-primary">Book a meeting</a>
+                </div>
+            </div>
+        </t>
+    </template>
+
+    <!-- R49: the closed sentence. -->
+    <template id="booking_changes_closed" name="Booking: changes closed">
+        <p class="alert alert-info o_wrb_changes_closed">
+            This booking can no longer be changed or cancelled online. To change it, please contact
+            <span t-out="contact_name" />
+            <t t-if="contact_email">(<a
+            t-att-href="'mailto:%s' % contact_email"
+            t-out="contact_email"
+        />)</t>.
+        </p>
+    </template>
+
+    <!-- R49: the booker's manage page. -->
+    <template id="booking_manage" name="Booking: manage page">
+        <t t-call="website.layout">
+            <div id="wrap" class="o_wrb_page o_wrb_manage">
+                <div class="container py-4">
+                    <t t-if="is_new">
+                        <h1
+                            class="o_wrb_confirmed_heading"
+                        >Your booking is confirmed</h1>
+                        <div
+                            t-if="not is_html_empty(booking_type.public_after_text)"
+                            class="o_wrb_after_text"
+                            t-out="booking_type.public_after_text"
+                        />
+                    </t>
+                    <h2 t-else="" class="h1">Your booking</h2>
+                    <p>
+                        Status: <strong
+                        class="o_wrb_state"
+                        t-out="booking._booking_state_text()"
+                    />
+                    </p>
+                    <t t-call="website_resource_booking.booking_summary">
+                        <t t-set="who_name" t-value="booking.combination_id.name" />
+                        <t t-set="location" t-value="booking.location" />
+                        <t t-set="videocall" t-value="booking.videocall_location" />
+                        <t
+                            t-set="seats"
+                            t-value="booking.seat_count if show_seats else False"
+                        />
+                    </t>
+                    <p class="small text-muted">Times are shown in <span
+                        class="o_wrb_tz_name"
+                        t-out="zone"
+                    />.</p>
+                    <div t-if="answers" class="o_wrb_answers mb-3">
+                        <h3 class="h5">Your answers</h3>
+                        <dl class="row">
+                            <t t-foreach="answers" t-as="answer">
+                                <dt class="col-sm-4" t-out="answer[0]" />
+                                <dd
+                                    class="col-sm-8"
+                                    style="white-space: pre-line;"
+                                    t-out="answer[1]"
+                                />
+                            </t>
+                        </dl>
+                    </div>
+                    <div class="d-flex flex-wrap gap-2">
+                        <a
+                            t-if="booking.meeting_id"
+                            t-att-href="ics_url"
+                            class="btn btn-outline-secondary o_wrb_add_to_calendar"
+                        >
+                            <i
+                            class="fa fa-calendar-plus-o me-1"
+                        />Add to my calendar</a>
+                        <t t-if="modifiable and not closed_action">
+                            <a
+                                t-att-href="reschedule_url"
+                                class="btn btn-outline-primary o_wrb_reschedule"
+                            >Choose another time</a>
+                            <a
+                                t-att-href="cancel_url"
+                                class="btn btn-outline-danger o_wrb_cancel"
+                            >Cancel the booking</a>
+                        </t>
+                    </div>
+                    <t
+                        t-if="closed_action or (booking.start and not modifiable)"
+                        t-call="website_resource_booking.booking_changes_closed"
+                    />
+                </div>
+            </div>
+        </t>
+    </template>
+
+    <!-- R51: the slot picker for a new time. -->
+    <template id="booking_reschedule" name="Booking: choose another time">
+        <t t-call="website.layout">
+            <div id="wrap" class="o_wrb_page o_wrb_reschedule_page">
+                <div class="container py-4">
+                    <a t-att-href="manage_url" class="small">Back to your booking</a>
+                    <h1>Choose another time</h1>
+                    <p>
+                        <strong t-out="booking_type.name" />
+                        <t t-if="when">
+                            – now <span t-out="when['date']" />, <span
+                            t-out="when['start']"
+                        /> (<span t-out="when['tz']" />)
+                        </t>
+                    </p>
+                    <t t-call="website_resource_booking.booking_tz_selector">
+                        <t
+                            t-set="tz_form_action"
+                            t-value="'/booking/manage/%s/reschedule' % booking.id"
+                        />
+                        <t
+                            t-set="tz_form_params"
+                            t-value="[('token', token), ('month', month_key), ('day', selected_day and selected_day.isoformat())]"
+                        />
+                    </t>
+                    <t t-call="website_resource_booking.booking_slot_picker" />
+                </div>
+            </div>
+        </t>
+    </template>
+
+    <!-- R52: confirm the new time (the POST moves the booking). -->
+    <template id="booking_reschedule_confirm" name="Booking: confirm the new time">
+        <t t-call="website.layout">
+            <div id="wrap" class="o_wrb_page o_wrb_reschedule_confirm">
+                <div class="container py-4">
+                    <h1>Move your booking?</h1>
+                    <p>
+                        <strong t-out="booking_type.name" />
+                    </p>
+                    <p class="o_wrb_old_when" t-if="when">From: <span
+                        t-out="when['weekday']"
+                    />, <span t-out="when['date']" />, <span
+                        t-out="when['start']"
+                    /></p>
+                    <p class="o_wrb_new_when">To: <span
+                        t-out="new_when['weekday']"
+                    />, <span t-out="new_when['date']" />, <span
+                        t-out="new_when['start']"
+                    /> – <span t-out="new_when['stop']" /> (<span
+                        class="o_wrb_tz_name"
+                        t-out="new_when['tz']"
+                    />)</p>
+                    <form
+                        method="post"
+                        t-att-action="'/booking/manage/%s/reschedule' % booking.id"
+                    >
+                        <input
+                            type="hidden"
+                            name="csrf_token"
+                            t-att-value="request.csrf_token()"
+                        />
+                        <input type="hidden" name="token" t-att-value="token" />
+                        <input type="hidden" name="tz" t-att-value="zone" />
+                        <input type="hidden" name="start" t-att-value="new_start_iso" />
+                        <button
+                            type="submit"
+                            class="btn btn-primary o_wrb_confirm_move"
+                        >Move my booking</button>
+                        <a
+                            t-att-href="reschedule_url"
+                            class="btn btn-link"
+                        >Choose another time</a>
+                    </form>
+                </div>
+            </div>
+        </t>
+    </template>
+
+    <!-- R53: the GET shows the booking and a button; only the POST cancels. -->
+    <template id="booking_cancel" name="Booking: cancel">
+        <t t-call="website.layout">
+            <div id="wrap" class="o_wrb_page o_wrb_cancel_page">
+                <div class="container py-4">
+                    <h1>Cancel your booking?</h1>
+                    <t t-call="website_resource_booking.booking_summary">
+                        <t t-set="who_name" t-value="booking.combination_id.name" />
+                        <t t-set="location" t-value="booking.location" />
+                        <t t-set="videocall" t-value="booking.videocall_location" />
+                        <t
+                            t-set="seats"
+                            t-value="booking.seat_count if show_seats else False"
+                        />
+                    </t>
+                    <form
+                        method="post"
+                        t-att-action="'/booking/manage/%s/cancel' % booking.id"
+                    >
+                        <input
+                            type="hidden"
+                            name="csrf_token"
+                            t-att-value="request.csrf_token()"
+                        />
+                        <input type="hidden" name="token" t-att-value="token" />
+                        <button
+                            type="submit"
+                            class="btn btn-danger o_wrb_confirm_cancel"
+                        >Cancel the booking</button>
+                        <a t-att-href="manage_url" class="btn btn-link">Keep it</a>
+                    </form>
+                </div>
+            </div>
+        </t>
+    </template>
+
+    <!-- R53: shown directly after cancelling (the token no longer works). -->
+    <template id="booking_cancelled" name="Booking: cancelled">
+        <t t-call="website.layout">
+            <div id="wrap" class="o_wrb_page o_wrb_cancelled">
+                <div class="container py-5">
+                    <h1>Your booking is cancelled</h1>
+                    <p>We have sent you an email about it.</p>
+                    <a t-att-href="rebook_url" class="btn btn-primary">Book again</a>
+                </div>
+            </div>
+        </t>
+    </template>
+</odoo>

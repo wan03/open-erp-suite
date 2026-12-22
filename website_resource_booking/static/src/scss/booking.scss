@@ -1,0 +1,22 @@
+// Copyright 2026 open-erp-suite contributors
+// License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
+
+// R37: the honeypot stays out of sight and out of the keyboard order.
+.o_wrb_hp {
+    position: absolute;
+    left: -10000px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+}
+
+.o_wrb_month_table {
+    td {
+        padding: 0.15rem;
+    }
+    .o_wrb_day,
+    .o_wrb_plain_day {
+        min-width: 2.25rem;
+        display: inline-block;
+    }
+}
