@@ -823,6 +823,11 @@ dependency_only = true
 source = "suite"
 licence = "AGPL-3"
 
+[module.website_resource_booking]
+source = "suite"
+licence = "AGPL-3"
+covers = "Public booking pages, a page to move or cancel, and booking emails"
+
 [module.stock_barcodes]
 source = "suite"
 licence = "AGPL-3"

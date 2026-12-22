@@ -1,0 +1,362 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 open-erp-suite contributors
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<!-- R56-R64: emails to the people who book. `booking_mail` is given by
+     resource.booking._booking_mail_values(). -->
+<odoo>
+    <record id="mail_template_booking_confirmation" model="mail.template">
+        <field name="name">Booking: confirmation</field>
+        <field name="model_id" ref="resource_booking.model_resource_booking" />
+        <field
+            name="subject"
+        >Your booking is confirmed: {{ booking_mail['type_name'] }}</field>
+        <field
+            name="email_from"
+        >{{ (object.user_id.email_formatted or object.type_id.company_id.email_formatted or user.email_formatted) }}</field>
+        <field name="lang">{{ object.partner_id.lang }}</field>
+        <field name="auto_delete" eval="False" />
+        <field
+            name="description"
+        >Sent to the person who booked when the booking gets a time.</field>
+        <field name="body_html" type="html">
+            <div style="margin: 0; padding: 0; font-size: 14px;">
+                <p style="margin: 0 0 16px 0;">Hello <t
+                    t-out="booking_mail['name']"
+                />,</p>
+                <p style="margin: 0 0 16px 0;">Thank you. Your booking is confirmed.</p>
+                <t t-set="when" t-value="booking_mail['when']" />
+                <table style="border-collapse: collapse; margin: 16px 0;">
+                    <tr>
+                        <td style="padding: 4px 16px 4px 0; color: #555555;">What</td>
+                        <td style="padding: 4px 0;" t-out="booking_mail['type_name']" />
+                    </tr>
+                    <tr>
+                        <td style="padding: 4px 16px 4px 0; color: #555555;">When</td>
+                        <td style="padding: 4px 0;">
+                        <t t-out="when['weekday']" />, <t t-out="when['date']" />,
+                        <t t-out="when['start']" /> – <t t-out="when['stop']" />
+                        (<t t-out="when['tz']" />)
+                    </td>
+                    </tr>
+                    <tr>
+                        <td
+                            style="padding: 4px 16px 4px 0; color: #555555;"
+                        >Duration</td>
+                        <td style="padding: 4px 0;" t-out="booking_mail['duration']" />
+                    </tr>
+                    <tr t-if="booking_mail['who']">
+                        <td style="padding: 4px 16px 4px 0; color: #555555;">With</td>
+                        <td style="padding: 4px 0;" t-out="booking_mail['who']" />
+                    </tr>
+                    <tr t-if="booking_mail['location']">
+                        <td style="padding: 4px 16px 4px 0; color: #555555;">Where</td>
+                        <td style="padding: 4px 0;" t-out="booking_mail['location']" />
+                    </tr>
+                    <tr t-if="booking_mail['videocall']">
+                        <td
+                            style="padding: 4px 16px 4px 0; color: #555555;"
+                        >Meeting link</td>
+                        <td style="padding: 4px 0;">
+                            <a
+                                t-att-href="booking_mail['videocall']"
+                                t-out="booking_mail['videocall']"
+                            />
+                        </td>
+                    </tr>
+                    <tr t-if="booking_mail['seats']">
+                        <td style="padding: 4px 16px 4px 0; color: #555555;">Seats</td>
+                        <td style="padding: 4px 0;" t-out="booking_mail['seats']" />
+                    </tr>
+                </table>
+                <t t-if="booking_mail['answers']">
+                    <p style="margin: 16px 0 4px 0;">
+                        <strong>Your answers</strong>
+                    </p>
+                    <table style="border-collapse: collapse; margin: 0 0 16px 0;">
+                        <tr t-foreach="booking_mail['answers']" t-as="answer">
+                            <td
+                                style="padding: 4px 16px 4px 0; color: #555555; vertical-align: top;"
+                                t-out="answer[0]"
+                            />
+                            <td
+                                style="padding: 4px 0; white-space: pre-line;"
+                                t-out="answer[1]"
+                            />
+                        </tr>
+                    </table>
+                </t>
+                <div
+                    t-if="booking_mail['after_text']"
+                    style="margin: 16px 0;"
+                    t-out="booking_mail['after_text']"
+                />
+                <p
+                    style="margin: 16px 0;"
+                >The attached calendar file adds the booking to your calendar.</p>
+                <p t-if="booking_mail['links']" style="margin: 16px 0;">
+                    <a
+                        t-att-href="booking_mail['links']['manage']"
+                        style="background-color: #35979c; color: #ffffff; padding: 8px 12px; text-decoration: none; border-radius: 4px;"
+                    >See my booking</a>
+                </p>
+                <p t-if="booking_mail['links']" style="margin: 16px 0;">
+                Need another time?
+                <a
+                    t-att-href="booking_mail['links']['reschedule']"
+                >Choose a new one</a>.
+                Cannot come?
+                <a t-att-href="booking_mail['links']['cancel']">Cancel the booking</a>.
+            </p>
+            </div>
+        </field>
+    </record>
+    <record id="mail_template_booking_change" model="mail.template">
+        <field name="name">Booking: change of time</field>
+        <field name="model_id" ref="resource_booking.model_resource_booking" />
+        <field
+            name="subject"
+        >Your booking has moved: {{ booking_mail['type_name'] }}</field>
+        <field
+            name="email_from"
+        >{{ (object.user_id.email_formatted or object.type_id.company_id.email_formatted or user.email_formatted) }}</field>
+        <field name="lang">{{ object.partner_id.lang }}</field>
+        <field name="auto_delete" eval="False" />
+        <field
+            name="description"
+        >Sent to the person who booked when the time of the booking changes.</field>
+        <field name="body_html" type="html">
+            <div style="margin: 0; padding: 0; font-size: 14px;">
+                <p style="margin: 0 0 16px 0;">Hello <t
+                    t-out="booking_mail['name']"
+                />,</p>
+                <t t-set="old_when" t-value="booking_mail['old_when']" />
+                <p style="margin: 0 0 16px 0;">The time of your booking has changed.</p>
+                <p t-if="old_when" style="margin: 0 0 8px 0;">
+                Before: <s><t t-out="old_when['weekday']" />, <t
+                    t-out="old_when['date']"
+                />,
+                <t t-out="old_when['start']" /> – <t t-out="old_when['stop']" />
+                (<t t-out="old_when['tz']" />)</s>
+            </p>
+                <p style="margin: 0 0 8px 0;">Now:</p>
+                <t t-set="when" t-value="booking_mail['when']" />
+                <table style="border-collapse: collapse; margin: 16px 0;">
+                    <tr>
+                        <td style="padding: 4px 16px 4px 0; color: #555555;">What</td>
+                        <td style="padding: 4px 0;" t-out="booking_mail['type_name']" />
+                    </tr>
+                    <tr>
+                        <td style="padding: 4px 16px 4px 0; color: #555555;">When</td>
+                        <td style="padding: 4px 0;">
+                        <t t-out="when['weekday']" />, <t t-out="when['date']" />,
+                        <t t-out="when['start']" /> – <t t-out="when['stop']" />
+                        (<t t-out="when['tz']" />)
+                    </td>
+                    </tr>
+                    <tr>
+                        <td
+                            style="padding: 4px 16px 4px 0; color: #555555;"
+                        >Duration</td>
+                        <td style="padding: 4px 0;" t-out="booking_mail['duration']" />
+                    </tr>
+                    <tr t-if="booking_mail['who']">
+                        <td style="padding: 4px 16px 4px 0; color: #555555;">With</td>
+                        <td style="padding: 4px 0;" t-out="booking_mail['who']" />
+                    </tr>
+                    <tr t-if="booking_mail['location']">
+                        <td style="padding: 4px 16px 4px 0; color: #555555;">Where</td>
+                        <td style="padding: 4px 0;" t-out="booking_mail['location']" />
+                    </tr>
+                    <tr t-if="booking_mail['videocall']">
+                        <td
+                            style="padding: 4px 16px 4px 0; color: #555555;"
+                        >Meeting link</td>
+                        <td style="padding: 4px 0;">
+                            <a
+                                t-att-href="booking_mail['videocall']"
+                                t-out="booking_mail['videocall']"
+                            />
+                        </td>
+                    </tr>
+                    <tr t-if="booking_mail['seats']">
+                        <td style="padding: 4px 16px 4px 0; color: #555555;">Seats</td>
+                        <td style="padding: 4px 0;" t-out="booking_mail['seats']" />
+                    </tr>
+                </table>
+                <p
+                    style="margin: 16px 0;"
+                >The attached calendar file updates the booking in your calendar.</p>
+                <p t-if="booking_mail['links']" style="margin: 16px 0;">
+                    <a
+                        t-att-href="booking_mail['links']['manage']"
+                        style="background-color: #35979c; color: #ffffff; padding: 8px 12px; text-decoration: none; border-radius: 4px;"
+                    >See my booking</a>
+                </p>
+                <p t-if="booking_mail['links']" style="margin: 16px 0;">
+                Need another time?
+                <a
+                    t-att-href="booking_mail['links']['reschedule']"
+                >Choose a new one</a>.
+                Cannot come?
+                <a t-att-href="booking_mail['links']['cancel']">Cancel the booking</a>.
+            </p>
+            </div>
+        </field>
+    </record>
+    <record id="mail_template_booking_cancellation" model="mail.template">
+        <field name="name">Booking: cancellation</field>
+        <field name="model_id" ref="resource_booking.model_resource_booking" />
+        <field
+            name="subject"
+        >Your booking is cancelled: {{ booking_mail['type_name'] }}</field>
+        <field
+            name="email_from"
+        >{{ (object.user_id.email_formatted or object.type_id.company_id.email_formatted or user.email_formatted) }}</field>
+        <field name="lang">{{ object.partner_id.lang }}</field>
+        <field name="auto_delete" eval="False" />
+        <field
+            name="description"
+        >Sent to the person who booked when the booking loses its time.</field>
+        <field name="body_html" type="html">
+            <div style="margin: 0; padding: 0; font-size: 14px;">
+                <p style="margin: 0 0 16px 0;">Hello <t
+                    t-out="booking_mail['name']"
+                />,</p>
+                <p style="margin: 0 0 16px 0;">Your booking below is cancelled.</p>
+                <t t-set="when" t-value="booking_mail['when']" />
+                <table style="border-collapse: collapse; margin: 16px 0;">
+                    <tr>
+                        <td style="padding: 4px 16px 4px 0; color: #555555;">What</td>
+                        <td style="padding: 4px 0;" t-out="booking_mail['type_name']" />
+                    </tr>
+                    <tr>
+                        <td style="padding: 4px 16px 4px 0; color: #555555;">When</td>
+                        <td style="padding: 4px 0;">
+                        <t t-out="when['weekday']" />, <t t-out="when['date']" />,
+                        <t t-out="when['start']" /> – <t t-out="when['stop']" />
+                        (<t t-out="when['tz']" />)
+                    </td>
+                    </tr>
+                    <tr>
+                        <td
+                            style="padding: 4px 16px 4px 0; color: #555555;"
+                        >Duration</td>
+                        <td style="padding: 4px 0;" t-out="booking_mail['duration']" />
+                    </tr>
+                    <tr t-if="booking_mail['who']">
+                        <td style="padding: 4px 16px 4px 0; color: #555555;">With</td>
+                        <td style="padding: 4px 0;" t-out="booking_mail['who']" />
+                    </tr>
+                    <tr t-if="booking_mail['location']">
+                        <td style="padding: 4px 16px 4px 0; color: #555555;">Where</td>
+                        <td style="padding: 4px 0;" t-out="booking_mail['location']" />
+                    </tr>
+                    <tr t-if="booking_mail['videocall']">
+                        <td
+                            style="padding: 4px 16px 4px 0; color: #555555;"
+                        >Meeting link</td>
+                        <td style="padding: 4px 0;">
+                            <a
+                                t-att-href="booking_mail['videocall']"
+                                t-out="booking_mail['videocall']"
+                            />
+                        </td>
+                    </tr>
+                    <tr t-if="booking_mail['seats']">
+                        <td style="padding: 4px 16px 4px 0; color: #555555;">Seats</td>
+                        <td style="padding: 4px 0;" t-out="booking_mail['seats']" />
+                    </tr>
+                </table>
+                <p
+                    style="margin: 16px 0;"
+                >The attached calendar file removes the booking from your calendar.</p>
+                <p t-if="booking_mail['rebook_url']" style="margin: 16px 0;">
+                    <a t-att-href="booking_mail['rebook_url']">Book another time</a>
+                </p>
+            </div>
+        </field>
+    </record>
+    <record id="mail_template_booking_reminder" model="mail.template">
+        <field name="name">Booking: reminder</field>
+        <field name="model_id" ref="resource_booking.model_resource_booking" />
+        <field
+            name="subject"
+        >Reminder of your booking: {{ booking_mail['type_name'] }}</field>
+        <field
+            name="email_from"
+        >{{ (object.user_id.email_formatted or object.type_id.company_id.email_formatted or user.email_formatted) }}</field>
+        <field name="lang">{{ object.partner_id.lang }}</field>
+        <field name="auto_delete" eval="False" />
+        <field
+            name="description"
+        >Sent to the person who booked some hours before the booking.</field>
+        <field name="body_html" type="html">
+            <div style="margin: 0; padding: 0; font-size: 14px;">
+                <p style="margin: 0 0 16px 0;">Hello <t
+                    t-out="booking_mail['name']"
+                />,</p>
+                <p
+                    style="margin: 0 0 16px 0;"
+                >This is a reminder of your coming booking.</p>
+                <t t-set="when" t-value="booking_mail['when']" />
+                <table style="border-collapse: collapse; margin: 16px 0;">
+                    <tr>
+                        <td style="padding: 4px 16px 4px 0; color: #555555;">What</td>
+                        <td style="padding: 4px 0;" t-out="booking_mail['type_name']" />
+                    </tr>
+                    <tr>
+                        <td style="padding: 4px 16px 4px 0; color: #555555;">When</td>
+                        <td style="padding: 4px 0;">
+                        <t t-out="when['weekday']" />, <t t-out="when['date']" />,
+                        <t t-out="when['start']" /> – <t t-out="when['stop']" />
+                        (<t t-out="when['tz']" />)
+                    </td>
+                    </tr>
+                    <tr>
+                        <td
+                            style="padding: 4px 16px 4px 0; color: #555555;"
+                        >Duration</td>
+                        <td style="padding: 4px 0;" t-out="booking_mail['duration']" />
+                    </tr>
+                    <tr t-if="booking_mail['who']">
+                        <td style="padding: 4px 16px 4px 0; color: #555555;">With</td>
+                        <td style="padding: 4px 0;" t-out="booking_mail['who']" />
+                    </tr>
+                    <tr t-if="booking_mail['location']">
+                        <td style="padding: 4px 16px 4px 0; color: #555555;">Where</td>
+                        <td style="padding: 4px 0;" t-out="booking_mail['location']" />
+                    </tr>
+                    <tr t-if="booking_mail['videocall']">
+                        <td
+                            style="padding: 4px 16px 4px 0; color: #555555;"
+                        >Meeting link</td>
+                        <td style="padding: 4px 0;">
+                            <a
+                                t-att-href="booking_mail['videocall']"
+                                t-out="booking_mail['videocall']"
+                            />
+                        </td>
+                    </tr>
+                    <tr t-if="booking_mail['seats']">
+                        <td style="padding: 4px 16px 4px 0; color: #555555;">Seats</td>
+                        <td style="padding: 4px 0;" t-out="booking_mail['seats']" />
+                    </tr>
+                </table>
+                <p t-if="booking_mail['links']" style="margin: 16px 0;">
+                    <a
+                        t-att-href="booking_mail['links']['manage']"
+                        style="background-color: #35979c; color: #ffffff; padding: 8px 12px; text-decoration: none; border-radius: 4px;"
+                    >See my booking</a>
+                </p>
+                <p t-if="booking_mail['links']" style="margin: 16px 0;">
+                Need another time?
+                <a
+                    t-att-href="booking_mail['links']['reschedule']"
+                >Choose a new one</a>.
+                Cannot come?
+                <a t-att-href="booking_mail['links']['cancel']">Cancel the booking</a>.
+            </p>
+            </div>
+        </field>
+    </record>
+</odoo>
