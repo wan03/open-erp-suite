@@ -4,7 +4,7 @@
     "name": "Website resource booking",
     "summary": "Public booking pages, a page to move or cancel a booking, and "
     "booking emails with calendar files",
-    "version": "19.0.1.0.0",
+    "version": "19.0.1.0.1",
     "category": "Website/Website",
     "website": "https://github.com/wan03/open-erp-suite",
     "author": "open-erp-suite contributors",
@@ -25,6 +25,7 @@
         "views/resource_booking_type_views.xml",
         "views/resource_booking_views.xml",
         "views/website_templates.xml",
+        "views/portal_templates.xml",
     ],
     "assets": {
         "web.assets_frontend": [

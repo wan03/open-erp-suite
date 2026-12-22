@@ -182,7 +182,8 @@ OCA offers public self-booking for 17.0, 18.0 or 19.0.
 
 - **U1.** `resource_booking` cancels on a plain GET of `/my/bookings/<id>/cancel` (no
   method restriction, no CSRF). Mail scanners that open links in a received email can
-  cancel the booking. Our manage page cancels only by POST (R53).
+  cancel the booking. Our manage page cancels only by POST (R53), and our module makes
+  the portal route itself cancel only by POST (R53a).
 - **U2.** The help of `modifications_deadline` says unconfirmed bookings are cancelled
   automatically after the deadline; no code or scheduled action of 19.0.1.0.2 does it.
   We rely only on what the code does: after the deadline, non-managers cannot change or
@@ -550,6 +551,20 @@ OCA offers public self-booking for 17.0, 18.0 or 19.0.
   email, and renders a "cancelled" page directly with a link to book the type again (no
   redirect, since the token no longer works). When not allowed, it shows the sentence of
   R49 and changes nothing.
+- **R53a. Portal cancel link (U1).** `website_resource_booking` overrides
+  `resource_booking`'s portal route `/my/bookings/<id>/cancel`, which otherwise cancels
+  on any request. It accepts GET and POST. Access is checked as `resource_booking` does
+  (`access_token`, or a logged-in user who may read the booking); without access, both
+  methods redirect to `/my` and change nothing. A GET (or HEAD), whatever its
+  parameters, changes nothing: it shows the booking and, when the booking is not
+  cancelled and is modifiable in portal context (R54), a button that POSTs the
+  `access_token` and the CSRF token to the same URL; otherwise it shows the sentence of
+  R49 instead of the button. Only a POST with a valid CSRF token (R83; without one the
+  answer is 400) cancels, and only under the same condition: it then cancels as
+  `resource_booking` does (`action_cancel()`, so R60's email is sent) and redirects to
+  `/my`. A POST when cancelling is not allowed shows the page with R49's sentence and
+  changes nothing. The cancel link on `resource_booking`'s own booking page keeps
+  working: it now leads to this page. (issue #132)
 - **R54. Deadline.** "Modifiable" is `resource_booking`'s `is_modifiable` computed with
   context `using_portal`: false when now is later than start minus
   `modifications_deadline`. Managers in the backend keep their bypass.
@@ -1002,6 +1017,18 @@ Tests D use the booking of test 30 (María, D 10:00) unless stated, with
     to `reschedule` and `cancel` change nothing and show the same sentence.
 46. (R83) A GET request to `/booking/manage/<id>/cancel` with any extra parameters never
     cancels; a POST without CSRF token is refused (400) and cancels nothing.
+
+    (R53a) For a booking made on the website: a GET or HEAD of
+    `/my/bookings/<id>/cancel?access_token=…`, with or without extra parameters, and the
+    cancel link found on `/my/bookings/<id>?access_token=…`, leave the booking active
+    with its meeting and token; the GET page has one form that POSTs `access_token` and
+    `csrf_token` to `/my/bookings/<id>/cancel`. A POST without a CSRF token, or with a
+    wrong one, answers 400 and cancels nothing. A POST with a valid CSRF token and the
+    token of another booking, and a GET with a wrong token, redirect to `/my` and change
+    nothing. A POST with a valid CSRF token and the right token redirects to `/my`; the
+    booking is inactive, `canceled`, without meeting or token, and María has one new
+    email. At the frozen time of test 45, for that test's booking, the GET page has no
+    form and shows Ana's name and `ana@example.com`, and a POST changes nothing.
 
 ### E. Emails (`TransactionCase`, frozen time)
 
