@@ -98,11 +98,16 @@ class TestBookingEmails(BookingCase):
         with_emails = attendee._should_notify_attendee()
         self.demo.booking_emails = False
         self.assertEqual(attendee._should_notify_attendee(), with_emails)
-        self.assertFalse(
+        # R61: other attendees still get Community's invitation.
+        self.assertTrue(
             self._mails_to(self.ana.partner_id).filtered(
-                lambda mail: mail.model == "resource.booking"
+                lambda mail: mail.model == "calendar.event"
             )
         )
+        # Staff never get the booker's emails (they keep resource_booking's
+        # and Community's own notifications).
+        for kind in SUBJECTS:
+            self.assertFalse(self._ours(self.ana.partner_id, kind), kind)
 
     @freeze_time(T0)
     def test_48_booking_emails_off(self):
@@ -282,3 +287,22 @@ class TestBookingEmails(BookingCase):
             f"{self.env['ir.config_parameter'].sudo().get_param('database.uuid')}"
             f"@{urlsplit(booking.get_base_url()).hostname}",
         )
+
+    @freeze_time(T0)
+    def test_58_without_vobject(self):
+        """R58: without `vobject` the email goes without calendar file and a
+        warning is logged."""
+        with (
+            patch(
+                "odoo.addons.website_resource_booking.models.resource_booking.vobject",
+                None,
+            ),
+            self.assertLogs(
+                "odoo.addons.website_resource_booking.models.resource_booking",
+                "WARNING",
+            ),
+        ):
+            self._website_book(local(WED, 10))
+        mail = self._ours(self.maria, "confirmation")
+        self.assertEqual(len(mail), 1)
+        self.assertFalse(self._ics(mail)[0])

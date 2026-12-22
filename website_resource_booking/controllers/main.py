@@ -18,7 +18,7 @@ from odoo.http import request
 from odoo.tools import consteq, email_normalize, single_email_re
 from odoo.tools.misc import babel_locale_parse, get_lang
 
-from odoo.addons.website_resource_booking.models.resource_booking import TIME_FORMAT
+from ..models.resource_booking import TIME_FORMAT
 
 # R45: the only error codes a page shows.
 ERROR_CODES = ("slot_taken", "rejected", "limit")
