@@ -77,7 +77,7 @@ class TestBookingTours(BookingHttpCase):
         new_day = self.day_d + timedelta(days=1)
         self.start_tour(
             f"/booking/manage/{booking.id}?token={booking.access_token}"
-            f"&tour_day={new_day}",
+            f"&tour_day={new_day}&tour_tz={SANTO_DOMINGO.zone}",
             "website_resource_booking_move",
         )
         self.assertEqual(booking.start, local(new_day, 11))

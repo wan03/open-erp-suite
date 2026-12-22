@@ -70,16 +70,34 @@ tours.add("website_resource_booking_book", {
 tours.add("website_resource_booking_move", {
     steps: () => [
         {
-            content: "Open the reschedule page, on the day the test asks for",
+            // The zone is given too: without `tz` the page would reload in the
+            // browser's zone (R30), and the times would no longer be the
+            // booker's. Whether the tour saw the page before or after that
+            // reload depended on timing.
+            content:
+                "Open the reschedule page on the day and in the zone the test asks for",
             trigger: ".o_wrb_manage a.o_wrb_reschedule",
             run() {
-                const day = new URLSearchParams(window.location.search).get("tour_day");
+                const params = new URLSearchParams(window.location.search);
                 const url = new URL(this.anchor.href, window.location.origin);
-                url.searchParams.set("day", day);
+                url.searchParams.set("day", params.get("tour_day"));
+                url.searchParams.set("tz", params.get("tour_tz"));
                 this.anchor.href = url.toString();
                 this.anchor.click();
             },
             expectUnloadPage: true,
+        },
+        {
+            content: "The page uses the zone the test asked for",
+            trigger: ".o_wrb_reschedule_page .o_wrb_tz_name",
+            run() {
+                const zone = new URLSearchParams(window.location.search).get("tz");
+                if (!zone || this.anchor.textContent.trim() !== zone) {
+                    throw new Error(
+                        `Expected the page in ${zone}, got ${this.anchor.textContent}`
+                    );
+                }
+            },
         },
         {
             content: "The current time is marked",
