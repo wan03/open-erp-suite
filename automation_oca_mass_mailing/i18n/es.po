@@ -7,7 +7,7 @@ msgstr ""
 "Project-Id-Version: Odoo Server 19.0\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-11-30 11:57+0000\n"
-"PO-Revision-Date: 2026-11-30 11:57+0000\n"
+"PO-Revision-Date: 2026-12-22 00:00+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "Language: es\n"
@@ -111,7 +111,7 @@ msgstr "Campaña"
 #: model_terms:ir.ui.view,arch_db:automation_oca_mass_mailing.automation_configuration_form_view
 #: model_terms:ir.ui.view,arch_db:automation_oca_mass_mailing.automation_configuration_step_form_view
 msgid "Clicked"
-msgstr "Clicado"
+msgstr "Con clic"
 
 #. module: automation_oca_mass_mailing
 #: model:ir.model.fields,field_description:automation_oca_mass_mailing.field_automation_configuration__crm_conversion_rate
@@ -142,7 +142,7 @@ msgstr "Leads convertidos"
 #: model:ir.model.fields,field_description:automation_oca_mass_mailing.field_mailing_trace__display_name
 #: model:ir.model.fields,field_description:automation_oca_mass_mailing.field_sms_composer__display_name
 msgid "Display Name"
-msgstr "Nombre en pantalla"
+msgstr "Nombre mostrado"
 
 #. module: automation_oca_mass_mailing
 #. odoo-python
@@ -233,13 +233,13 @@ msgstr "Tasa de correos rebotados"
 #: model:ir.model.fields,field_description:automation_oca_mass_mailing.field_automation_configuration__mail_clicked_count
 #: model:ir.model.fields,field_description:automation_oca_mass_mailing.field_automation_configuration_step__mail_clicked_count
 msgid "Mail Clicked Count"
-msgstr "Número de correos clicados"
+msgstr "Clics en correos"
 
 #. module: automation_oca_mass_mailing
 #: model:ir.model.fields,field_description:automation_oca_mass_mailing.field_automation_configuration__mail_clicked_rate
 #: model:ir.model.fields,field_description:automation_oca_mass_mailing.field_automation_configuration_step__mail_clicked_rate
 msgid "Mail Clicked Rate"
-msgstr "Tasa de correos clicados"
+msgstr "Tasa de clics"
 
 #. module: automation_oca_mass_mailing
 #: model:ir.model.fields,field_description:automation_oca_mass_mailing.field_automation_configuration__mail_opened_count
@@ -304,13 +304,13 @@ msgstr "Correo masivo"
 #. odoo-python
 #: code:addons/automation_oca_mass_mailing/models/automation_configuration_step.py:0
 msgid "No click within"
-msgstr "No clicado en"
+msgstr "Sin clic en"
 
 #. module: automation_oca_mass_mailing
 #. odoo-python
 #: code:addons/automation_oca_mass_mailing/models/automation_configuration_step.py:0
 msgid "No click yet"
-msgstr "No clicado aún"
+msgstr "Sin clic aún"
 
 #. module: automation_oca_mass_mailing
 #. odoo-python
@@ -367,13 +367,13 @@ msgstr "Plantilla de SMS"
 #. odoo-python
 #: code:addons/automation_oca_mass_mailing/models/automation_configuration_step.py:0
 msgid "SMS link clicked"
-msgstr "Enlace del SMS clicado"
+msgstr "Clic en el enlace del SMS"
 
 #. module: automation_oca_mass_mailing
 #. odoo-python
 #: code:addons/automation_oca_mass_mailing/models/automation_configuration_step.py:0
 msgid "SMS link not clicked"
-msgstr "Enlace del SMS no clicado"
+msgstr "Sin clic en el enlace del SMS"
 
 #. module: automation_oca_mass_mailing
 #. odoo-python
@@ -415,13 +415,13 @@ msgstr "Tasa de SMS rebotados"
 #: model:ir.model.fields,field_description:automation_oca_mass_mailing.field_automation_configuration__sms_clicked_count
 #: model:ir.model.fields,field_description:automation_oca_mass_mailing.field_automation_configuration_step__sms_clicked_count
 msgid "Sms Clicked Count"
-msgstr "Número de SMS clicados"
+msgstr "Clics en SMS"
 
 #. module: automation_oca_mass_mailing
 #: model:ir.model.fields,field_description:automation_oca_mass_mailing.field_automation_configuration__sms_clicked_rate
 #: model:ir.model.fields,field_description:automation_oca_mass_mailing.field_automation_configuration_step__sms_clicked_rate
 msgid "Sms Clicked Rate"
-msgstr "Tasa de SMS clicados"
+msgstr "Tasa de clics en SMS"
 
 #. module: automation_oca_mass_mailing
 #: model:ir.model.fields,field_description:automation_oca_mass_mailing.field_automation_configuration__sms_sent_count
