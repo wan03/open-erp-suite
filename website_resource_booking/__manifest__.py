@@ -25,6 +25,7 @@
         "views/resource_booking_type_views.xml",
         "views/resource_booking_views.xml",
         "views/website_templates.xml",
+        "views/portal_templates.xml",
     ],
     "assets": {
         "web.assets_frontend": [
