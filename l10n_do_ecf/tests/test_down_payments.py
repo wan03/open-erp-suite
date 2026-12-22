@@ -13,7 +13,7 @@ from odoo.tests import new_test_user, tagged
 
 from ..tools import xmltools
 from .certificates import PASSWORD, make_certificate
-from .test_adjustments import TOTALS, AdjustmentCommon, RoundTripCommon
+from .test_adjustments import ENTRY, TOTALS, AdjustmentCommon, RoundTripCommon
 
 ID_DOC = "Encabezado/IdDoc"
 ITEM = "DetallesItems/Item"
@@ -908,6 +908,65 @@ class TestEcfDownPayments(DownPaymentCommon):
             ],
         )
 
+    def usd_b(self):
+        usd = self.setup_other_currency("USD", rates=[("2026-01-01", 1 / 60.5)])
+        return self.doc_b(
+            currency=usd,
+            lines=[
+                self.line(
+                    "Escritorio",
+                    2,
+                    100.0,
+                    self.t18,
+                    product=self.escritorio,
+                    sequence=10,
+                ),
+                self.section(),
+                self.dp("Anticipo 30%", -1, 60.0, self.t18, sequence=40),
+            ],
+        )
+
+    def test_r108_r34_deduction_in_another_currency(self):
+        """R132, R108, R34: in USD at 60.5 the entry is in DOP, with its amount
+        in the move's currency."""
+        tree = self.xml_tree(self.usd_b())
+        entry = tree.find(ENTRY)
+        self.assertEqual(entry.findtext("MontoDescuentooRecargo"), "3630.00")
+        self.assertEqual(entry.findtext("MontoDescuentooRecargoOtraMoneda"), "60.00")
+        self.assertXmlValues(
+            tree,
+            {
+                f"{TOTALS}/MontoGravadoI1": "8470.00",
+                f"{TOTALS}/MontoTotal": "9994.60",
+                "Encabezado/OtraMoneda/MontoGravado1OtraMoneda": "140.00",
+                "Encabezado/OtraMoneda/MontoTotalOtraMoneda": "165.20",
+            },
+        )
+        self.assertValidates(tree, "31")
+
+    def test_r140_6_advance_in_another_currency(self):
+        """R140.4-R140.6, R34: MontoAvancePago and ValorPagar are in DOP;
+        OtraMoneda mirrors the whole order's totals and has no advance."""
+        self.settings(deduction_mode="advance")
+        move = self.usd_b()
+        tree = self.xml_tree(move)
+        self.assertXmlValues(
+            tree,
+            {
+                "DescuentosORecargos": None,
+                f"{TOTALS}/MontoGravadoI1": "12100.00",
+                f"{TOTALS}/TotalITBIS1": "2178.00",
+                f"{TOTALS}/MontoTotal": "14278.00",
+                f"{TOTALS}/MontoAvancePago": "4283.40",
+                f"{TOTALS}/ValorPagar": "9994.60",
+                "Encabezado/OtraMoneda/MontoGravado1OtraMoneda": "200.00",
+                "Encabezado/OtraMoneda/TotalITBIS1OtraMoneda": "36.00",
+                "Encabezado/OtraMoneda/MontoTotalOtraMoneda": "236.00",
+            },
+        )
+        self.assertAlmostEqual(abs(move.amount_total_signed), 9994.60)
+        self.assertValidates(tree, "31")
+
     # ------------------------------------------------------------------
     # Acceptance 58.4: kind of a deposit line without a product (R144)
     # ------------------------------------------------------------------
@@ -1418,6 +1477,18 @@ class TestEcfDownPaymentsSale(DownPaymentCommon):
         message = self.refusal(self.balance(order, post=False))
         self.assertIn("Otro Comprador SRL", message)
         self.assertIn("Comprador Ficticio SRL", message)
+
+    def test_r131_r132_1_is_downpayment_without_key(self):
+        """R131, R132.1: a line with `is_downpayment` but without
+        computation_key is a deduction too, and an adjustment of its own."""
+        order = self.order()
+        self.deposit(order)
+        balance = self.balance(order, post=False)
+        deductions = balance.invoice_line_ids.filtered("is_downpayment")
+        deductions.write({"extra_tax_data": False})
+        self.assertFalse(deductions[0]._l10n_do_ecf_computation_key())
+        self.post(balance)
+        self.assertBDiscount(balance, description="Anticipo E310000000001")
 
     def test_r134_reversed_deposit_left_out(self):
         """R134, R132.3: a reversed deposit invoice is left out, so the
