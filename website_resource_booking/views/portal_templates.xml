@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 open-erp-suite contributors
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <!-- R53a: what a GET of the portal cancel link shows. -->
+    <template id="portal_booking_cancel" name="Booking portal: cancel">
+        <t t-call="portal.portal_layout">
+            <div
+                id="booking_content"
+                class="o_portal_content col-12 o_wrb_portal_cancel"
+            >
+                <div id="card_header" data-anchor="true">
+                    <t t-call="resource_booking.resource_booking_portal_header" />
+                </div>
+                <div class="mb-1">
+                    <strong>Type:</strong>
+                    <span t-out="booking_sudo.type_id.name" />
+                </div>
+                <div t-if="booking_sudo.meeting_id" class="mb-1">
+                    <strong>When:</strong>
+                    <span t-out="booking_sudo.meeting_id.display_time" />
+                </div>
+                <div t-if="booking_sudo.location" class="mb-1">
+                    <strong>Where:</strong>
+                    <span t-out="booking_sudo.location" />
+                </div>
+                <t t-if="can_cancel">
+                    <p class="mt-3">Cancel the booking? You cannot undo this.</p>
+                    <form
+                        method="post"
+                        class="o_wrb_portal_cancel_form"
+                        t-att-action="cancel_action"
+                    >
+                        <input
+                            type="hidden"
+                            name="csrf_token"
+                            t-att-value="request.csrf_token()"
+                        />
+                        <input
+                            t-if="access_token"
+                            type="hidden"
+                            name="access_token"
+                            t-att-value="access_token"
+                        />
+                        <button
+                            type="submit"
+                            class="btn btn-danger"
+                        >Yes, cancel the booking</button>
+                        <a
+                            t-att-href="booking_sudo.get_portal_url()"
+                            class="btn btn-link"
+                        >No, keep it</a>
+                    </form>
+                </t>
+                <t t-else="">
+                    <div class="mt-3">
+                        <t t-call="website_resource_booking.booking_changes_closed" />
+                    </div>
+                </t>
+            </div>
+        </t>
+    </template>
+</odoo>
