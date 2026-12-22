@@ -524,8 +524,8 @@ OCA offers public self-booking for 17.0, 18.0 or 19.0.
   cancel when allowed (R51, R53), or, when the change deadline has passed, a sentence
   saying changes are closed and giving a contact's name and email: the first person of
   the booked combination who has an internal user, otherwise the organiser (a room, for
-  example, has no such person) (our design, issue #96). With `new=1` it
-  also shows a confirmation heading and the type's `public_after_text`.
+  example, has no such person) (our design, issue #96). With `new=1` it also shows a
+  confirmation heading and the type's `public_after_text`.
 - **R50. Calendar file.** `GET /booking/manage/<id>/booking.ics?token=…` returns
   `text/calendar` with one `VEVENT`, `METHOD:PUBLISH`, built as in R58 but without
   `ATTENDEE`. For a booking without a meeting it answers 404.
