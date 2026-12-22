@@ -109,6 +109,7 @@ odoo-addon-website_sale_wishlist_keep==19.0.*
 ./l10n_do_rnc_registry_dgii_formats
 ./mail_gateway_whatsapp_crm
 ./mail_gateway_whatsapp_document
+./resource_booking_crm_lead
 ./resource_booking_policy
 ./resource_booking_question
 ./sale_commission_oca_target

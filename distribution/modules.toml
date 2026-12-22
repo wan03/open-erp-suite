@@ -828,6 +828,11 @@ source = "suite"
 licence = "AGPL-3"
 covers = "Public booking pages, a page to move or cancel, and booking emails"
 
+[module.resource_booking_crm_lead]
+source = "suite"
+licence = "AGPL-3"
+covers = "A lead or opportunity per booking, with the answers and the visitor's origin"
+
 [module.stock_barcodes]
 source = "suite"
 licence = "AGPL-3"
