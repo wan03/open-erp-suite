@@ -4,7 +4,7 @@
     "name": "VoIP OCA - Call log",
     "summary": "Calls linked to the records they are about, number matching, "
     "outcome, wrap-up note and chatter note for the OCA softphone",
-    "version": "19.0.1.0.0",
+    "version": "19.0.1.0.1",
     "category": "Productivity/VOIP",
     "website": "https://github.com/wan03/open-erp-suite",
     "author": "open-erp-suite contributors",

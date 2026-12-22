@@ -242,9 +242,18 @@ class VoipCall(models.Model):
         found = {source["model"]: self.env[source["model"]] for source in sources}
         e164 = self._call_normalise(number)
         if e164:
+            national = phonenumbers.national_significant_number(
+                phonenumbers.parse(e164)
+            )
             for source in sources:
                 found[source["model"]] = self._call_identify_search(
-                    source, Domain("phone_sanitized", "=", e164)
+                    source,
+                    Domain("phone_sanitized", "=", e164)
+                    | self._call_unsanitized_domain(
+                        source,
+                        national,
+                        lambda record, raw: self._call_normalise(raw, record) == e164,
+                    ),
                 )
         if not any(found.values()):
             digits = re.sub(r"\D", "", number or "")
@@ -253,7 +262,13 @@ class VoipCall(models.Model):
                 suffix = digits[-match_digits:]
                 for source in sources:
                     found[source["model"]] = self._call_identify_search(
-                        source, Domain("phone_sanitized", "=like", f"%{suffix}")
+                        source,
+                        Domain("phone_sanitized", "=like", f"%{suffix}")
+                        | self._call_unsanitized_domain(
+                            source,
+                            suffix,
+                            lambda record, raw: re.sub(r"\D", "", raw).endswith(suffix),
+                        ),
                     )
         partners = found.get("res.partner", self.env["res.partner"])
         return self._call_identification_extend(
@@ -263,6 +278,49 @@ class VoipCall(models.Model):
                 "best_partner": self._call_best_partner(partners),
             }
         )
+
+    @api.model
+    def _call_unsanitized_domain(self, source, digits, matches):
+        """R9 (issue #112): records of ``source`` that have no
+        ``phone_sanitized`` and whose own number fields match.
+
+        Community computes ``phone_sanitized`` with the record's country, else
+        with the company that is current when the record is saved. A record
+        with no country saved while that company had no country (or another
+        one) keeps it empty, so searching ``phone_sanitized`` alone never finds
+        it. Here the raw numbers are read instead: candidates are the records
+        whose number, without separators, contains ``digits`` (Community's
+        ``phone_mobile_search``), kept when ``matches(record, raw)`` is true.
+        The search runs with the user's rights, like the main one (R25).
+
+        TODO(#112): R9 of specs/voip_oca_crm.md does not state this rule yet;
+        the question asked on issue #112 is for a spec session to add it.
+
+        :return: a domain on the source's model
+        """
+        Model = self.env[source["model"]]
+        # Community reads a term starting with "00" as an international
+        # prefix; leading zeros only widen the substring search, and
+        # ``matches`` checks the whole number afterwards.
+        term = digits.lstrip("0")
+        if "phone_mobile_search" not in Model._fields or len(term) < 3:
+            return Domain.FALSE
+        fnames = [
+            fname
+            for fname in Model._phone_get_number_fields()
+            if fname in Model._fields
+        ]
+        candidates = Model.search(
+            Domain("phone_sanitized", "=", False)
+            & Domain("phone_mobile_search", "like", term)
+            & Domain(source.get("domain") or [])
+        )
+        ids = [
+            record.id
+            for record in candidates
+            if any(record[fname] and matches(record, record[fname]) for fname in fnames)
+        ]
+        return Domain("id", "in", ids) if ids else Domain.FALSE
 
     @api.model
     def _call_identify_search(self, source, domain):
