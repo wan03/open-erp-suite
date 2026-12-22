@@ -283,8 +283,8 @@ source prescribes.
   **Records with no stored E.164.** Community computes `phone_sanitized` with the
   record's country, otherwise with the company that is current when the record is saved.
   A record with no country, saved while that company had no country (or another one),
-  can thus have none. In each step a source also matches records whose
-  `phone_sanitized` is empty when:
+  can thus have none. In each step a source also matches records whose `phone_sanitized`
+  is empty when:
   - exact step: one of the record's own number fields normalises (R1: the record's
     country, otherwise the receiving user's company country) to the normalised number;
   - suffix step: the digits of one of the record's own number fields end with the last N
