@@ -893,7 +893,6 @@ invoice_ and _balance invoice_ are those of section D3.
   | Deposit and balance types    | `none`: no check; `warn`: warn; `refuse`: refuse       | `none`     | R143       |
   | Deposit line without product | `goods`: goods; `order`: follow the order              | `goods`    | R144       |
   | Withholding on a deduction   | `refuse`: refuse; `spread`: spread over the items      | `refuse`   | R133, R145 |
-
   1. A setting is applied when the move is checked and signed (R21). The form alert of
      R143 also reads it while the move is a draft. Changing a setting never changes an
      e-CF that is already signed. Notes on a balance invoice follow R142, not the
@@ -1021,6 +1020,7 @@ invoice_ and _balance invoice_ are those of section D3.
      Both texts name each deposit invoice that differs (its e-NCF, or its name when it
      has none), the deposit's type and the move's type. They say that the buyer gets an
      ITBIS credit only for the part invoiced as 31 (our wording).
+
   3. `refuse`: posting is refused before a number is taken (R21). The message names the
      deposit invoice, its type and the move's type. It says that the balance invoice
      should use the deposit's type, or that the deposit invoice should be credited and
