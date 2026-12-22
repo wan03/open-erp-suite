@@ -148,3 +148,77 @@ class TestIdentification(VoipCallLogCommon):
         contacts = [s for s in sources if s["model"] == "res.partner"]
         self.assertEqual(len(contacts), 1)
         self.assertEqual(contacts[0]["sequence"], 10)
+
+    def _no_country_partner(self, phone):
+        """A C1 contact with no country whose number was stored while a
+        company without a country was the current one, so Community left its
+        `phone_sanitized` empty (issue #112)."""
+        nowhere = self.env["res.company"].create({"name": "Compañía Sin País"})
+        env = self.env(
+            context=dict(self.env.context, allowed_company_ids=[nowhere.id, self.c1.id])
+        )
+        partner = env["res.partner"].create(
+            {"name": "Eva Sin País", "phone": phone, "company_id": self.c1.id}
+        )
+        env.flush_all()
+        self.assertFalse(partner.country_id)
+        self.assertFalse(partner.phone_sanitized)
+        return partner
+
+    def test_r9_no_country_exact(self):
+        """R9 step 1 (issue #112): a contact with no stored E.164 is found
+        when its own number normalises, with the receiving user's company
+        country (R1), to the caller's number."""
+        eva = self._no_country_partner("809-555-0171")
+        for number in ("809-555-0171", "+1 809 555 0171", "18095550171"):
+            call, data = self._incoming(self.sam, number)
+            self.assertEqual(call.partner_id, eva, number)
+            self.assertEqual(
+                [p["id"] for p in data["identification"]["partners"]], [eva.id]
+            )
+        # A stored number that only contains the caller's digits is not a
+        # match: it must normalise to the same E.164 (or end with the suffix).
+        eva.phone = "809-555-01712"
+        self.assertFalse(eva.phone_sanitized)
+        call, data = self._incoming(self.sam, "809-555-0171")
+        self.assertFalse(data["identification"]["partners"])
+
+    def test_r9_no_country_with_exact_elsewhere(self):
+        """R9 step 1 (issue #112): the contact with no stored E.164 is listed
+        with the contacts that match on `phone_sanitized`."""
+        eva = self._no_country_partner("(809) 555-0100")
+        call, data = self._incoming(self.sam, "8095550100")
+        self.assertEqual(
+            {p["id"] for p in data["identification"]["partners"]},
+            {self.ana.id, eva.id},
+        )
+
+    def test_r9_no_country_suffix(self):
+        """R9 step 2 (issue #112): a number with no normalised form matches
+        the last N digits of a contact's own number when the contact has no
+        stored E.164; N = 0 still disables the step."""
+        eva = self._no_country_partner("809-555-0171")
+        call, data = self._incoming(self.sam, "018095550171")
+        self.assertEqual(call.partner_id, eva)
+        self.assertEqual(
+            [p["id"] for p in data["identification"]["partners"]], [eva.id]
+        )
+        # Last 8 digits starting with "00": still a suffix, not a prefix.
+        eva.phone = "830-055-5017"
+        self.assertFalse(eva.phone_sanitized)
+        call, data = self._incoming(self.sam, "018300555017")
+        self.assertEqual(
+            [p["id"] for p in data["identification"]["partners"]], [eva.id]
+        )
+        self.c1.call_match_digits = 0
+        call, data = self._incoming(self.sam, "018095550171")
+        self.assertFalse(data["identification"]["partners"])
+
+    def test_r9_no_country_access(self):
+        """R9, R25 (issue #112): the fallback searches with the user's rights:
+        a contact of a company the user is not allowed in is not found."""
+        eva = self._no_country_partner("809-555-0171")
+        eva.company_id = self.c2
+        call, data = self._incoming(self.sam, "8095550171")
+        self.assertFalse(call.partner_id)
+        self.assertFalse(data["identification"]["partners"])

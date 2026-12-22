@@ -119,3 +119,32 @@ class TestCrmIdentification(VoipCrmCommon):
         call.with_user(self.sam).set_linked_record("res.partner", self.bruno.id)
         self.assertEqual(call.partner_id, self.bruno)
         self.assertEqual((call.res_model, call.res_id), ("crm.lead", lead.id))
+
+    def test_r9_lead_without_country(self):
+        """R9 (issue #112): a website-style lead with no country and a local
+        number, stored while a company without a country was the current one,
+        has no `phone_sanitized`; an incoming call from that number still finds
+        it, exactly and by suffix."""
+        nowhere = self.env["res.company"].create({"name": "Compañía Sin País"})
+        env = self.env(
+            context=dict(self.env.context, allowed_company_ids=[nowhere.id, self.c1.id])
+        )
+        lead = env["crm.lead"].create(
+            {
+                "name": "Formulario web: sillas",
+                "contact_name": "Eva Sin País",
+                "phone": "809-555-0171",
+                "user_id": self.sam.id,
+                "team_id": self.team.id,
+                "stage_id": self.stage_new.id,
+                "company_id": self.c1.id,
+            }
+        )
+        env.flush_all()
+        self.assertFalse(lead.country_id)
+        self.assertFalse(lead.phone_sanitized)
+        for number in ("809-555-0171", "018095550171"):
+            call, data = self._incoming(self.sam, number)
+            self.assertEqual(self._lead_ids(data), [lead.id], number)
+            self.assertEqual((call.res_model, call.res_id), ("crm.lead", lead.id))
+            self.assertEqual(call.lead_id, lead)
