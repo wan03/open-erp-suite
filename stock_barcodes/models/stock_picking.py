@@ -29,6 +29,13 @@ class StockPicking(models.Model):
             vals["location_id"] = self.location_id.id
         if option_group.get_option_value("location_dest_id", "filled_default"):
             vals["location_dest_id"] = self.location_dest_id.id
+        if not option_group.option_ids.filtered(
+            lambda op: op.field_name == "location_dest_id"
+        ):
+            # The group gives no way to read a destination (e.g. the generic
+            # "operation" group used when the operation type has none): use the
+            # picking's, or move lines would be created without one.
+            vals.setdefault("location_dest_id", self.location_dest_id.id)
         return vals
 
     def action_barcode_scan(self, option_group=False, wiz=False):

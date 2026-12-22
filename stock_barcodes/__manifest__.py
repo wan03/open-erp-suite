@@ -3,7 +3,7 @@
 {
     "name": "Stock Barcodes",
     "summary": "It provides read barcode on stock operations.",
-    "version": "19.0.1.0.0",
+    "version": "19.0.1.0.1",
     "author": (
         "Tecnativa, Odoo Community Association (OCA), open-erp-suite contributors"
     ),

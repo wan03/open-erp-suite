@@ -19,3 +19,12 @@
 - `tests/test_js_unit.py` (new): runs the module's hoot unit tests in a browser, which
   nothing ran before.
 - `CLEANROOM.md` (new).
+
+## Changes made here (issue #133)
+
+- `models/stock_picking.py`: when the option group has no destination option (the
+  generic "operation" group used when the operation type has none), the reader's
+  destination defaults to the picking's. Before, the second reading of a product on a
+  receipt or internal transfer created a move line with no destination and failed.
+- `tests/test_stock_barcodes_picking.py`: two tests for that case.
+- `__manifest__.py`: version 19.0.1.0.1.

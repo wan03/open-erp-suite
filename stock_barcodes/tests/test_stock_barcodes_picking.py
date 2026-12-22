@@ -333,6 +333,81 @@ class TestStockBarcodesPicking(TestCommonStockBarcodes):
         wiz = self.ScanReadPicking.browse(action["res_id"])
         self.assertEqual(wiz.picking_id, picking)
 
+    def _scan_twice_without_option_group(self, code, location, location_dest):
+        """Read a product twice on a picking whose operation type has no
+        barcode option group, so the reader falls back to the generic
+        "operation" group, which has no destination option (issue #133)."""
+        picking_type = self.StockPickingType.create(
+            {
+                "name": f"Default {code} type (issue #133)",
+                "code": code,
+                "sequence_code": f"T133{code[:3].upper()}",
+                "default_location_src_id": location.id,
+                "default_location_dest_id": location_dest.id,
+                "company_id": self.company.id,
+            }
+        )
+        self.assertFalse(picking_type.barcode_option_group_id)
+        if location.usage == "internal":
+            self.env["stock.quant"]._update_available_quantity(
+                self.product_wo_tracking, location, 5
+            )
+        picking = self.StockPicking.create(
+            {
+                "location_id": location.id,
+                "location_dest_id": location_dest.id,
+                "partner_id": self.partner_agrolite.id,
+                "picking_type_id": picking_type.id,
+                "move_ids": [
+                    Command.create(
+                        {
+                            "product_id": self.product_wo_tracking.id,
+                            "product_uom_qty": 3,
+                            "product_uom": self.product_wo_tracking.uom_id.id,
+                            "location_id": location.id,
+                            "location_dest_id": location_dest.id,
+                        }
+                    )
+                ],
+            }
+        )
+        picking.action_confirm()
+        picking.action_assign()
+        action = picking.action_barcode_scan()
+        wiz = self.ScanReadPicking.browse(action["res_id"])
+        operation_group = self.env.ref(
+            "stock_barcodes.stock_barcodes_option_group_operation"
+        )
+        self.assertEqual(wiz.option_group_id, operation_group)
+        self.assertFalse(
+            operation_group.option_ids.filtered(
+                lambda op: op.field_name == "location_dest_id"
+            )
+        )
+        # No option lets the user read a destination: it is the picking's
+        self.assertEqual(wiz.location_dest_id, location_dest)
+        self.action_barcode_scanned(wiz, self.product_wo_tracking.barcode)
+        # The second reading used to create a move line without a destination
+        # (NotNullViolation on stock_move_line.location_dest_id)
+        self.action_barcode_scanned(wiz, self.product_wo_tracking.barcode)
+        read_lines = picking.move_line_ids.filtered("qty_picked")
+        self.assertEqual(sum(read_lines.mapped("qty_picked")), 2.0)
+        self.assertEqual(read_lines.location_dest_id, location_dest)
+        # Both readings go to the same line, as with the "IN" option group
+        self.assertEqual(len(read_lines), 1)
+
+    def test_receipt_without_option_group_second_scan(self):
+        # Issue #133: a receipt type left with no option group (the default)
+        self._scan_twice_without_option_group(
+            "incoming", self.supplier_location, self.stock_location
+        )
+
+    def test_internal_without_option_group_second_scan(self):
+        # Issue #133: the same fallback group is used by internal transfers
+        self._scan_twice_without_option_group(
+            "internal", self.stock_location, self.location_1
+        )
+
     def test_candidate_reuses_putaway_adjusted_line(self):
         # _get_candidate_stock_move_lines must reuse a move line routed by
         # putaway to a destination other than the picking's generic one (so a
