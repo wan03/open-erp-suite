@@ -1,5 +1,5 @@
-"""Build the e-CF values of a move (spec R22-R38, R104-R114, Appendix A.3, A.5,
-A.8).
+"""Build the e-CF values of a move (spec R22-R38, R104-R114, R131-R145,
+Appendix A.3, A.5, A.8).
 
 The result is a nested dict that `xmltools.build_document` turns into XML in the
 order of the type's XSD; elements that the type's XSD does not have are dropped
@@ -17,6 +17,7 @@ from ..const import (
     DGII_CURRENCY_CODES,
     ITBIS_RATES,
     MAX_LINES,
+    MODIFIED_NCF_RE,
     NOTE_TYPES,
     PURCHASE_TYPES,
     RFCE_THRESHOLD,
@@ -32,6 +33,11 @@ NO_ADJUSTMENT_TYPES = ("43", "47")
 NO_LINE_SURCHARGE_TYPES = ("43", "47")
 NO_LINE_DISCOUNT_TYPES = ("43", "47")
 MAX_ADJUSTMENT_ENTRIES = 20  # R108, Appendix A.6
+# R132.3: DGII's own word for an advance (our design).
+DEDUCTION_DESCRIPTION = "Anticipo"
+WITHHOLDING_KINDS = ("itbis", "isr")
+# R38, R145: the item element that carries each withholding kind.
+WITHHOLDING_ELEMENTS = {"itbis": "MontoITBISRetenido", "isr": "MontoISRRetenido"}
 # R113: billing indicators in words, as printed.
 INDICATOR_WORDS = {
     "1": "ITBIS 18 %",
@@ -90,6 +96,11 @@ class EcfBuilder:
         self.items = []
         self.line_info = []
         self.adjustments = []  # R108: the DescuentoORecargo entries
+        # R131.2: the values of each down-payment deduction other than 0.00.
+        self.deductions = []
+        # R139, R142: how the deductions are written ("discount" or "advance").
+        self.deduction_mode = move._l10n_do_ecf_deduction_mode()
+        self.advance = 0.0  # R140.4: MontoAvancePago
         self.rounding = 0.0
         self.rounding_currency = 0.0
 
@@ -271,11 +282,19 @@ class EcfBuilder:
 
     def _build_items(self):
         product_lines = self._product_lines()
+        # R131: a negative down-payment line is a deduction and one of 0.00 is
+        # ignored; neither is an item. A positive one is an item.
+        roles = {line: line._l10n_do_ecf_down_payment_role() for line in product_lines}
+        deduction_lines = product_lines.filtered(
+            lambda line: roles[line] == "deduction"
+        )
+        ignored = product_lines.filtered(lambda line: roles[line] == "ignored")
         # R29, R104: global adjustment lines are not items and are not numbered.
-        adjustment_lines = product_lines.filtered(
+        adjustment_lines = (product_lines - deduction_lines - ignored).filtered(
             lambda line: line._l10n_do_ecf_adjustment_kind()
         )
-        lines = product_lines - adjustment_lines
+        lines = product_lines - adjustment_lines - deduction_lines - ignored
+        self.down_payment_items = any(roles[line] == "item" for line in lines)
         if not lines:
             self.errors.append(self.env._("An e-CF needs at least one product line."))
         if len(lines) > MAX_LINES:
@@ -284,19 +303,36 @@ class EcfBuilder:
         for index, line in enumerate(lines, start=1):
             self.items.append(self._item(index, line, details.get(line)))
         self._collect_cash_rounding()
-        self._build_adjustments(adjustment_lines, details)
+        self._build_adjustments(adjustment_lines, deduction_lines, details)
+        self._spread_withholdings()
 
     def _item(self, index, line, taxes_data):
         precision = self.currency.rounding
         if float_compare(line.price_subtotal, 0.0, precision_rounding=precision) < 0:
-            self.errors.append(
-                self.env._(
-                    "Line %s has a negative amount. A discount must use a discount "
-                    "product (a product whose e-CF adjustment is a global discount), "
-                    "a line discount, or a credit note.",
-                    xt.first_line(line.name),
+            if self.down_payment_items and self.move.move_type in (
+                "out_refund",
+                "in_refund",
+            ):
+                # R136: Community's credit note for down payments larger than
+                # what is left to invoice.
+                self.errors.append(
+                    self.env._(
+                        "Line %s has a negative amount. This credit note deducts "
+                        "order lines from down payments: credit the deposit invoice "
+                        "instead, with a credit note made from it (R117), and invoice "
+                        "the order again.",
+                        xt.first_line(line.name),
+                    )
                 )
-            )
+            else:
+                self.errors.append(
+                    self.env._(
+                        "Line %s has a negative amount. A discount must use a "
+                        "discount product (a product whose e-CF adjustment is a "
+                        "global discount), a line discount, or a credit note.",
+                        xt.first_line(line.name),
+                    )
+                )
         quantity = float_round(line.quantity, precision_digits=2)
         if quantity <= 0:
             self.errors.append(
@@ -362,6 +398,14 @@ class EcfBuilder:
         description = xt.clean_text(line.name, 1000)
         # R29, R118.2: always a service on type 47 and on notes on a 47.
         is_service = rule == "47" or (line.product_id.type == "service")
+        if (
+            not is_service
+            and not line.product_id
+            and self.company.l10n_do_ecf_deposit_line_kind == "order"
+            and line._l10n_do_ecf_is_down_payment()
+        ):
+            # R144.2: a deposit line without product follows its order.
+            is_service = line._l10n_do_ecf_order_is_services()
         item = {
             "NumeroLinea": str(index),
             "IndicadorFacturacion": indicator,
@@ -440,6 +484,19 @@ class EcfBuilder:
                 "itbis_currency": sum(tax_amounts_currency[tax] for tax in itbis),
                 "additional": {tax: tax_amounts[tax] for tax in additional},
                 "withheld": sum(tax_amounts[tax] for tax in withholding),
+                # R145: the withheld amount per kind, and the item to lower.
+                "withheld_kinds": {
+                    kind: self.round(
+                        sum(
+                            tax_amounts[tax]
+                            for tax in withholding
+                            if tax.l10n_do_ecf_withholding_kind == kind
+                        )
+                    )
+                    for kind in withholding.mapped("l10n_do_ecf_withholding_kind")
+                },
+                "item": item,
+                "number": index,
                 "amount_currency": amount_currency,
             }
         )
@@ -449,45 +506,62 @@ class EcfBuilder:
     # Global adjustments (R104-R110)
     # ------------------------------------------------------------------
 
-    def _adjustment_line(self, line, taxes_data, item_indicators):
-        """R104-R106: the values of one adjustment line, or None when it is
-        refused or ignored (errors are collected)."""
+    def _adjustment_line(self, line, taxes_data, item_indicators, deduction=False):
+        """R104-R106, and R131.2, R133, R141.3 and R145 for a down-payment
+        deduction (`deduction`): the values of one adjustment line, or None
+        when it is refused or ignored (errors are collected)."""
         name = xt.first_line(line.name) or line.product_id.display_name or ""
-        kind = line._l10n_do_ecf_adjustment_kind()
-        marker = line._l10n_do_ecf_computation_key().startswith("global_discount")
-        if marker and line.product_id.l10n_do_ecf_adjustment_kind == "surcharge":
-            self.errors.append(
-                self.env._(
-                    "Line %s carries the global-discount marker of the sales order "
-                    "but its product is an e-CF surcharge.",
-                    name,
+        if deduction:
+            kind = "discount"  # R132.2; the product's kind is ignored (R131)
+        else:
+            kind = line._l10n_do_ecf_adjustment_kind()
+            marker = line._l10n_do_ecf_computation_key().startswith("global_discount")
+            if marker and line.product_id.l10n_do_ecf_adjustment_kind == "surcharge":
+                self.errors.append(
+                    self.env._(
+                        "Line %s carries the global-discount marker of the sales "
+                        "order but its product is an e-CF surcharge.",
+                        name,
+                    )
                 )
-            )
-            return None
+                return None
         subtotal = line.price_subtotal
         if self.currency.is_zero(subtotal):
             return None  # R105: ignored
         if self._text_correction():
-            self.errors.append(
-                self.env._(
+            if deduction:
+                message = self.env._(
+                    "Line %s: on a credit note that only corrects text (code 2) "
+                    "every down-payment deduction must be 0.00.",
+                    name,
+                )
+            else:
+                message = self.env._(
                     "Line %s: on a credit note that only corrects text (code 2) "
                     "every global discount or surcharge must be 0.00.",
                     name,
                 )
-            )
+            self.errors.append(message)
             return None
         if self._rule_type() in NO_ADJUSTMENT_TYPES:
-            # R107, R118.2: notes on 43 and 47 follow their base type.
-            self.errors.append(
-                self.env._(
+            # R107, R118.2, R133: notes on 43 and 47 follow their base type.
+            if deduction:
+                message = self.env._(
+                    "Down-payment deductions are not allowed on type %(type)s or on "
+                    "notes on it (line %(line)s).",
+                    type=self._rule_type(),
+                    line=name,
+                )
+            else:
+                message = self.env._(
                     "Global discounts and surcharges are not allowed on type "
                     "%(type)s or on notes on it (line %(line)s).",
                     type=self._rule_type(),
                     line=name,
                 )
-            )
+            self.errors.append(message)
             return None
-        if (kind == "discount") != (subtotal < 0):
+        if not deduction and (kind == "discount") != (subtotal < 0):
             self.errors.append(
                 self.env._(
                     "Line %s: a global discount must have a negative amount and a "
@@ -509,24 +583,33 @@ class EcfBuilder:
                     INDICATOR_WORDS.get(indicator, indicator),
                 )
             )
-        if withholding:
+        # R106.4; R133 and R145: a deduction's withholding may be spread.
+        spread = deduction and self._spreads_withholdings()
+        if withholding and not spread:
             problems.append(self.env._("it carries a withholding tax"))
         for problem in problems:
-            self.errors.append(
-                self.env._(
+            if deduction:
+                message = self.env._(
+                    "Line %(line)s cannot be deducted as a down payment: %(problem)s.",
+                    line=name,
+                    problem=problem,
+                )
+            else:
+                message = self.env._(
                     "Line %(line)s cannot be a global discount or surcharge: "
                     "%(problem)s.",
                     line=name,
                     problem=problem,
                 )
-            )
+            self.errors.append(message)
         if problems:
             return None
         sign = -1.0 if kind == "discount" else 1.0
         tax_amounts, tax_amounts_currency = self._line_tax_amounts(taxes_data)
-        return {
+        values = {
             "line": line,
             "kind": kind,
+            "deduction": deduction,
             "indicator": indicator,
             "codes": codes,
             "amount": abs(line.balance) if self.foreign else abs(subtotal),
@@ -535,18 +618,54 @@ class EcfBuilder:
             "itbis_currency": sign * sum(tax_amounts_currency[tax] for tax in itbis),
             "additional": {tax: sign * tax_amounts[tax] for tax in additional},
         }
+        if deduction:
+            # R140.4: untaxed balance plus ITBIS and additional taxes, in DOP;
+            # never the withholdings.
+            values["advance"] = abs(line.balance) + sum(
+                tax_amounts[tax] for tax in itbis | additional
+            )
+            # R145.2: W, per withholding kind.
+            values["withheld_kinds"] = {
+                kind: self.round(
+                    sum(
+                        tax_amounts[tax]
+                        for tax in withholding
+                        if tax.l10n_do_ecf_withholding_kind == kind
+                    )
+                )
+                for kind in withholding.mapped("l10n_do_ecf_withholding_kind")
+            }
+        return values
 
-    def _build_adjustments(self, lines, details):
-        """R105-R108: group the adjustment lines and make one entry per
-        adjustment and billing indicator."""
+    def _spreads_withholdings(self):
+        """R145: the company spreads a deduction's withholding over the items."""
+        return self.company.l10n_do_ecf_deduction_withholding == "spread"
+
+    def _build_adjustments(self, lines, deduction_lines, details):
+        """R105-R108, R132: group the adjustment lines and, under the deduction
+        mode `discount`, the down-payment deductions, and make one entry per
+        adjustment and billing indicator. Under `advance` the deductions are
+        checked but give no entry (R140.2); they make MontoAvancePago."""
         item_indicators = {info["indicator"] for info in self.line_info}
         groups = {}
-        for line in lines.sorted(lambda line: (line.sequence, line.id)):
-            values = self._adjustment_line(line, details.get(line), item_indicators)
+        candidates = [(line, False) for line in lines]
+        candidates += [(line, True) for line in deduction_lines]
+        candidates.sort(key=lambda candidate: (candidate[0].sequence, candidate[0].id))
+        for line, deduction in candidates:
+            values = self._adjustment_line(
+                line, details.get(line), item_indicators, deduction
+            )
             if values is None:
                 continue
             key = line._l10n_do_ecf_computation_key()
-            if not key.startswith("global_discount"):
+            if deduction:
+                self.deductions.append(values)
+                if self.deduction_mode == "advance":
+                    continue
+                # R132.1: one down payment, never with a global discount.
+                if not key.startswith("down_payment"):
+                    key = ("deduction", line.id)
+            elif not key.startswith("global_discount"):
                 key = ("line", line.id)
             groups.setdefault(key, []).append(values)
         for group in groups.values():
@@ -562,7 +681,11 @@ class EcfBuilder:
                 self.adjustments.append(
                     {
                         "line": parts[0]["line"],
+                        "lines": self.move.env["account.move.line"].union(
+                            *(p["line"] for p in parts)
+                        ),
                         "kind": parts[0]["kind"],
+                        "deduction": parts[0]["deduction"],
                         "indicator": indicator,
                         "amount": self.round(sum(p["amount"] for p in parts)),
                         "amount_currency": self.round(
@@ -579,6 +702,86 @@ class EcfBuilder:
                     "An e-CF carries at most 20 global discounts and surcharges; "
                     "this one would carry %s.",
                     len(self.adjustments),
+                )
+            )
+        if self.deduction_mode == "advance":
+            self.advance = self.round(sum(d["advance"] for d in self.deductions))
+
+    @property
+    def recorded_mode(self):
+        """R142: what the e-CF document records: the deduction mode when the
+        move has a deduction other than 0.00, else False."""
+        return self.deduction_mode if self.deductions else False
+
+    def _spread_withholdings(self):
+        """R145.2: share each deduction's withheld amount W of each kind over
+        the items of its billing indicator that carry a withholding of that
+        kind, in proportion to MontoItem; the receiving item with the largest
+        MontoItem (lowest NumeroLinea on a tie) takes W minus the others'
+        shares. Each item's withheld amount is lowered by its shares."""
+        if not self._spreads_withholdings():
+            return
+        lowered = defaultdict(float)
+        for deduction in self.deductions:
+            name = xt.first_line(deduction["line"].name)
+            for kind, withheld in deduction["withheld_kinds"].items():
+                receiving = [
+                    info
+                    for info in self.line_info
+                    if info["indicator"] == deduction["indicator"]
+                    and kind in info["withheld_kinds"]
+                ]
+                if not receiving:
+                    self.errors.append(
+                        self.env._(
+                            "Line %(line)s: no item with %(indicator)s carries an "
+                            "%(kind)s withholding, so the withholding of this "
+                            "down-payment deduction cannot be spread over the items.",
+                            line=name,
+                            indicator=INDICATOR_WORDS.get(
+                                deduction["indicator"], deduction["indicator"]
+                            ),
+                            kind="ITBIS" if kind == "itbis" else "ISR",
+                        )
+                    )
+                    continue
+                base = sum(info["amount"] for info in receiving)
+                largest = max(
+                    receiving, key=lambda info: (info["amount"], -info["number"])
+                )
+                shares = {
+                    info["number"]: self.round(withheld * info["amount"] / base)
+                    if base
+                    else 0.0
+                    for info in receiving
+                    if info is not largest
+                }
+                shares[largest["number"]] = self.round(withheld - sum(shares.values()))
+                for info in receiving:
+                    lowered[info["number"], kind] += shares[info["number"]]
+        below = []
+        for info in self.line_info:
+            for kind in WITHHOLDING_KINDS:
+                share = self.round(lowered.get((info["number"], kind), 0.0))
+                if not share:
+                    continue
+                amount = self.round(info["withheld_kinds"][kind] - share)
+                if amount < 0:
+                    below.append(xt.first_line(info["line"].name))
+                    continue
+                info["withheld_kinds"][kind] = amount
+                info["withheld"] -= share
+                block = info["item"].get("Retencion")
+                element = WITHHOLDING_ELEMENTS[kind]
+                if block and element in block:
+                    block[element] = xt.fmt_amount(amount)
+        if below:
+            self.errors.append(
+                self.env._(
+                    "The withholdings of the down-payment deductions are larger than "
+                    "the amount withheld on these items, whose withholding would "
+                    "fall below 0.00: %s.",
+                    ", ".join(dict.fromkeys(below)),
                 )
             )
 
@@ -617,9 +820,7 @@ class EcfBuilder:
                 {
                     "NumeroLinea": str(number),
                     "TipoAjuste": "D" if entry["kind"] == "discount" else "R",
-                    "DescripcionDescuentooRecargo": xt.clean_text(
-                        xt.first_line(entry["line"].name), 45
-                    ),
+                    "DescripcionDescuentooRecargo": self._entry_description(entry),
                     "TipoValor": "%" if percentage is not None else "$",
                     "ValorDescuentooRecargo": float_repr(percentage, 2)
                     if percentage
@@ -634,6 +835,21 @@ class EcfBuilder:
                 }
             )
         return {"DescuentoORecargo": entries} if entries else None
+
+    def _entry_description(self, entry):
+        """R108, R132.3: the first line of the label of the entry's first line;
+        for a deduction, "Anticipo" and the NCF of its deposit invoice when R134
+        finds exactly one that has an NCF, or "Anticipo" when the label is
+        empty."""
+        label = xt.clean_text(xt.first_line(entry["line"].name), 45)
+        if not entry.get("deduction"):
+            return label
+        deposits = self.move._l10n_do_ecf_deposit_invoices(entry["lines"])
+        if len(deposits) == 1:
+            ncf = deposits.l10n_do_ecf_encf or deposits.name or ""
+            if MODIFIED_NCF_RE.match(ncf):
+                return xt.clean_text(f"{DEDUCTION_DESCRIPTION} {ncf}", 45)
+        return label or DEDUCTION_DESCRIPTION
 
     def _text_correction(self):
         return self.type == "34" and self.reference.get("code") == "2"
@@ -711,20 +927,15 @@ class EcfBuilder:
                 # TODO: 0.00 when no ISR is withheld (question 8 on issue #6).
                 block["MontoISRRetenido"] = xt.fmt_amount(isr_withheld)
         elif withholding and self.type in ("31", "33", "34"):
-            block = {
-                "IndicadorAgenteRetencionoPercepcion": "1",
-                "MontoITBISRetenido": xt.fmt_amount(itbis_withheld),
-                "MontoISRRetenido": xt.fmt_amount(isr_withheld),
-            }
+            # R38: the amount of each withholding kind the line carries.
+            kinds = set(withholding.mapped("l10n_do_ecf_withholding_kind"))
+            block = {"IndicadorAgenteRetencionoPercepcion": "1"}
+            if "itbis" in kinds:
+                block["MontoITBISRetenido"] = xt.fmt_amount(itbis_withheld)
+            if "isr" in kinds:
+                block["MontoISRRetenido"] = xt.fmt_amount(isr_withheld)
         else:
             return None
-        self.line_withholdings = getattr(self, "line_withholdings", [])
-        self.line_withholdings.append(
-            (
-                itbis_withheld if "MontoITBISRetenido" in block else None,
-                isr_withheld if "MontoISRRetenido" in block else None,
-            )
-        )
         return block
 
     # ------------------------------------------------------------------
@@ -747,12 +958,31 @@ class EcfBuilder:
                 entry["amount"] += amount
         for indicator in ("1", "2", "3", "4"):
             if self.adjustments and self.round(by_indicator.get(indicator, 0.0)) < 0:
-                self.errors.append(
-                    self.env._(
-                        "The global discounts bring the total of %s below zero.",
-                        INDICATOR_WORDS[indicator],
+                deductions = [
+                    entry["line"]
+                    for entry in self.adjustments
+                    if entry["deduction"] and entry["indicator"] == indicator
+                ]
+                if deductions:
+                    # R133: our design for the way forward.
+                    self.errors.append(
+                        self.env._(
+                            "Line %(line)s: the down payment is larger than the "
+                            "remaining items with %(indicator)s. Credit the deposit "
+                            "invoice with a credit note instead.",
+                            line=", ".join(
+                                xt.first_line(line.name) for line in deductions
+                            ),
+                            indicator=INDICATOR_WORDS[indicator],
+                        )
                     )
-                )
+                else:
+                    self.errors.append(
+                        self.env._(
+                            "The global discounts bring the total of %s below zero.",
+                            INDICATOR_WORDS[indicator],
+                        )
+                    )
         totals = {}
         taxed_total = 0.0
         for indicator in ("1", "2", "3"):
@@ -791,13 +1021,32 @@ class EcfBuilder:
         totals["MontoTotal"] = xt.fmt_amount(total)
         if "0" in by_indicator:
             totals["MontoNoFacturable"] = xt.fmt_amount(by_indicator["0"])
-        withholdings = getattr(self, "line_withholdings", [])
-        itbis_values = [w[0] for w in withholdings if w[0] is not None]
-        isr_values = [w[1] for w in withholdings if w[1] is not None]
+        # R38, R145: the sums of the items' withheld amounts, as written.
+        blocks = [item["Retencion"] for item in self.items if item.get("Retencion")]
+        itbis_values = [
+            float(b["MontoITBISRetenido"]) for b in blocks if "MontoITBISRetenido" in b
+        ]
+        isr_values = [
+            float(b["MontoISRRetenido"]) for b in blocks if "MontoISRRetenido" in b
+        ]
         if itbis_values:
             totals["TotalITBISRetenido"] = xt.fmt_amount(sum(itbis_values))
         if isr_values:
             totals["TotalISRRetencion"] = xt.fmt_amount(sum(isr_values))
+        if self.advance:
+            # R140.4, R140.5: written only when MontoAvancePago is above 0.00.
+            totals["MontoAvancePago"] = xt.fmt_amount(self.advance)
+            totals["ValorPagar"] = xt.fmt_amount(total - self.advance)
+            if self.round(total - self.advance) < 0:
+                self.errors.append(
+                    self.env._(
+                        "The down payments (%(advance)s) are larger than what is left "
+                        "to invoice (MontoTotal %(total)s). Credit the deposit "
+                        "invoice with a credit note instead.",
+                        advance=xt.fmt_amount(self.advance),
+                        total=xt.fmt_amount(total),
+                    )
+                )
         self.total = total
         self.additional = additional
         self.by_indicator = by_indicator
@@ -868,8 +1117,10 @@ class EcfBuilder:
     def _expected_total(self):
         """The move's total in DOP, as MontoTotal must carry it (R31, R34): Odoo's
         total plus the withholdings, which MontoTotal does not subtract (R38), minus
-        the non-billable lines, which go to MontoNoFacturable instead."""
-        total = abs(self.move.amount_total_signed)
+        the non-billable lines, which go to MontoNoFacturable instead, plus
+        MontoAvancePago under the deduction mode `advance` (R140.3)."""
+        # R140.3: under `advance` MontoTotal is the whole order's.
+        total = abs(self.move.amount_total_signed) + self.advance
         for info in self.line_info:
             total += info["withheld"]
             if info["indicator"] == "0":

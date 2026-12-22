@@ -181,6 +181,50 @@
                         </div>
                     </setting>
                     <setting
+                        id="l10n_do_ecf_down_payments"
+                        string="Down payments"
+                        help="How the e-CF of an invoice treats the down payments it deducts."
+                        company_dependent="1"
+                    >
+                        <div class="content-group">
+                            <div class="row mt8">
+                                <label
+                                    for="l10n_do_ecf_deduction_mode"
+                                    class="col-lg-5 o_light_label"
+                                />
+                                <field name="l10n_do_ecf_deduction_mode" />
+                            </div>
+                            <!-- R139.2: shown at all times, not only in a tooltip. -->
+                            <div
+                                class="text-muted small mt-1 mb-2"
+                                name="l10n_do_ecf_deduction_mode_help"
+                            >
+                                Advance payment: the e-CF of the balance invoice declares the ITBIS of the whole order, so the ITBIS of the down payment is declared twice, once on the down-payment invoice and once on the balance invoice. To avoid both a discount entry and a double declaration, issue a credit note for the down-payment invoice and invoice the full order without deducting down payments. No setting is needed for that. A credit note issued more than 30 days after the invoice gives back the price but not the ITBIS.
+                            </div>
+                            <div class="row">
+                                <label
+                                    for="l10n_do_ecf_deposit_type_check"
+                                    class="col-lg-5 o_light_label"
+                                />
+                                <field name="l10n_do_ecf_deposit_type_check" />
+                            </div>
+                            <div class="row">
+                                <label
+                                    for="l10n_do_ecf_deposit_line_kind"
+                                    class="col-lg-5 o_light_label"
+                                />
+                                <field name="l10n_do_ecf_deposit_line_kind" />
+                            </div>
+                            <div class="row">
+                                <label
+                                    for="l10n_do_ecf_deduction_withholding"
+                                    class="col-lg-5 o_light_label"
+                                />
+                                <field name="l10n_do_ecf_deduction_withholding" />
+                            </div>
+                        </div>
+                    </setting>
+                    <setting
                         id="l10n_do_ecf_trusted_roots"
                         string="Trusted certification authorities"
                         help="Roots under which a buyer's certificate that names the buyer's RNC is trusted for receipts and commercial approvals. Empty by default; a root applies to one company, or to every company when it has none."

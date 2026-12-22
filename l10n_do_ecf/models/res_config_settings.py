@@ -62,6 +62,19 @@ class ResConfigSettings(models.TransientModel):
         related="company_id.l10n_do_ecf_service_url_warning"
     )
 
+    l10n_do_ecf_deduction_mode = fields.Selection(
+        related="company_id.l10n_do_ecf_deduction_mode", readonly=False
+    )
+    l10n_do_ecf_deposit_type_check = fields.Selection(
+        related="company_id.l10n_do_ecf_deposit_type_check", readonly=False
+    )
+    l10n_do_ecf_deposit_line_kind = fields.Selection(
+        related="company_id.l10n_do_ecf_deposit_line_kind", readonly=False
+    )
+    l10n_do_ecf_deduction_withholding = fields.Selection(
+        related="company_id.l10n_do_ecf_deduction_withholding", readonly=False
+    )
+
     def l10n_do_ecf_action_change_environment(self):
         return self.company_id.l10n_do_ecf_action_change_environment()
 

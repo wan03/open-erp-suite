@@ -4422,3 +4422,318 @@ msgstr "unspecified (0)"
 #: model:ir.model.fields.selection,name:l10n_do_ecf.selection__l10n_do_ecf_revocation_source__last_error_kind__unsupported
 msgid "unsupported"
 msgstr "no soportado"
+
+#. module: l10n_do_ecf
+#. odoo-python
+#: code:addons/l10n_do_ecf/models/account_move.py:0
+msgid "%(deposit)s (type %(deposit_type)s)"
+msgstr "%(deposit)s (tipo %(deposit_type)s)"
+
+#. module: l10n_do_ecf
+#. odoo-python
+#: code:addons/l10n_do_ecf/models/account_move.py:0
+msgid ""
+"%(label)s: it deducts the deposit invoice %(deposit)s, of type "
+"%(deposit_type)s, while this invoice is of type %(type)s. Issue this invoice "
+"with type %(deposit_type)s, or credit the deposit invoice and invoice it "
+"again with type %(type)s."
+msgstr ""
+"%(label)s: descuenta la factura de anticipo %(deposit)s, del tipo "
+"%(deposit_type)s, mientras que esta factura es del tipo %(type)s. Emita esta "
+"factura con el tipo %(deposit_type)s, o emita una nota de crédito a la "
+"factura de anticipo y factúrela de nuevo con el tipo %(type)s."
+
+#. module: l10n_do_ecf
+#. odoo-python
+#: code:addons/l10n_do_ecf/models/account_move.py:0
+msgid ""
+"%(label)s: the down payment %(line)s deducts the deposit invoice "
+"%(deposit)s, but %(problem)s."
+msgstr ""
+"%(label)s: el anticipo %(line)s descuenta la factura de anticipo "
+"%(deposit)s, pero %(problem)s."
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields.selection,name:l10n_do_ecf.selection__l10n_do_ecf_document__deduction_mode__advance
+#: model:ir.model.fields.selection,name:l10n_do_ecf.selection__res_company__l10n_do_ecf_deduction_mode__advance
+msgid "Advance payment"
+msgstr "Pago anticipado"
+
+#. module: l10n_do_ecf
+#: model_terms:ir.ui.view,arch_db:l10n_do_ecf.res_config_settings_view_form
+msgid ""
+"Advance payment: the e-CF of the balance invoice declares the ITBIS of the "
+"whole order, so the ITBIS of the down payment is declared twice, once on the "
+"down-payment invoice and once on the balance invoice. To avoid both a "
+"discount entry and a double declaration, issue a credit note for the down-"
+"payment invoice and invoice the full order without deducting down payments. "
+"No setting is needed for that. A credit note issued more than 30 days after "
+"the invoice gives back the price but not the ITBIS."
+msgstr ""
+"Pago anticipado: el e-CF de la factura del saldo declara el ITBIS de todo el "
+"pedido, por lo que el ITBIS del anticipo se declara dos veces, una en la "
+"factura de anticipo y otra en la factura del saldo. Para evitar tanto el "
+"descuento como la doble declaración, emita una nota de crédito a la factura "
+"de anticipo y facture el pedido completo sin descontar los anticipos. Para "
+"eso no hace falta ningún ajuste. Una nota de crédito emitida más de 30 días "
+"después de la factura devuelve el precio, pero no el ITBIS."
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_res_company__l10n_do_ecf_deduction_mode
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_res_config_settings__l10n_do_ecf_deduction_mode
+msgid "Deduction mode"
+msgstr "Forma de descontar los anticipos"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_res_company__l10n_do_ecf_deposit_type_check
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_res_config_settings__l10n_do_ecf_deposit_type_check
+msgid "Deposit and balance types"
+msgstr "Tipos del anticipo y del saldo"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_res_company__l10n_do_ecf_deposit_line_kind
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_res_config_settings__l10n_do_ecf_deposit_line_kind
+msgid "Deposit line without product"
+msgstr "Línea de anticipo sin producto"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields.selection,name:l10n_do_ecf.selection__l10n_do_ecf_document__deduction_mode__discount
+#: model:ir.model.fields.selection,name:l10n_do_ecf.selection__res_company__l10n_do_ecf_deduction_mode__discount
+msgid "Discount entry"
+msgstr "Descuento"
+
+#. module: l10n_do_ecf
+#: model_terms:ir.ui.view,arch_db:l10n_do_ecf.res_config_settings_view_form
+msgid "Down payments"
+msgstr "Anticipos"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_l10n_do_ecf_document__deduction_mode
+msgid "Down-payment deductions"
+msgstr "Descuento de anticipos"
+
+#. module: l10n_do_ecf
+#. odoo-python
+#: code:addons/l10n_do_ecf/tools/ecf_builder.py:0
+msgid ""
+"Down-payment deductions are not allowed on type %(type)s or on notes on it "
+"(line %(line)s)."
+msgstr ""
+"No se permite descontar anticipos en el tipo %(type)s ni en las notas sobre "
+"él (línea %(line)s)."
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields.selection,name:l10n_do_ecf.selection__res_company__l10n_do_ecf_deposit_line_kind__order
+msgid "Follow the order"
+msgstr "Según el pedido"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields.selection,name:l10n_do_ecf.selection__res_company__l10n_do_ecf_deposit_line_kind__goods
+msgid "Goods"
+msgstr "Bienes"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,help:l10n_do_ecf.field_res_company__l10n_do_ecf_deduction_mode
+#: model:ir.model.fields,help:l10n_do_ecf.field_res_config_settings__l10n_do_ecf_deduction_mode
+msgid ""
+"How the e-CF of an invoice shows the down payments it deducts: as a discount "
+"entry per billing indicator, or as an advance payment (MontoAvancePago and "
+"ValorPagar)."
+msgstr ""
+"Cómo muestra el e-CF de una factura los anticipos que descuenta: como un "
+"descuento por indicador de facturación, o como un pago anticipado "
+"(MontoAvancePago y ValorPagar)."
+
+#. module: l10n_do_ecf
+#: model_terms:ir.ui.view,arch_db:l10n_do_ecf.res_config_settings_view_form
+msgid "How the e-CF of an invoice treats the down payments it deducts."
+msgstr "Cómo trata el e-CF de una factura los anticipos que descuenta."
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,help:l10n_do_ecf.field_l10n_do_ecf_document__deduction_mode
+msgid ""
+"How this e-CF wrote the down payments its move deducts. Notes on the move "
+"write theirs the same way."
+msgstr ""
+"Cómo escribió este e-CF los anticipos que descuenta su asiento. Las notas "
+"sobre el asiento escriben los suyos de la misma forma."
+
+#. module: l10n_do_ecf
+#. odoo-python
+#: code:addons/l10n_do_ecf/tools/ecf_builder.py:0
+msgid "Line %(line)s cannot be deducted as a down payment: %(problem)s."
+msgstr "La línea %(line)s no se puede descontar como anticipo: %(problem)s."
+
+#. module: l10n_do_ecf
+#. odoo-python
+#: code:addons/l10n_do_ecf/tools/ecf_builder.py:0
+msgid ""
+"Line %(line)s: no item with %(indicator)s carries an %(kind)s withholding, "
+"so the withholding of this down-payment deduction cannot be spread over the "
+"items."
+msgstr ""
+"Línea %(line)s: ningún ítem con %(indicator)s lleva una retención de "
+"%(kind)s, por lo que la retención de este anticipo no se puede repartir "
+"entre los ítems."
+
+#. module: l10n_do_ecf
+#. odoo-python
+#: code:addons/l10n_do_ecf/tools/ecf_builder.py:0
+msgid ""
+"Line %(line)s: the down payment is larger than the remaining items with "
+"%(indicator)s. Credit the deposit invoice with a credit note instead."
+msgstr ""
+"Línea %(line)s: el anticipo es mayor que los ítems restantes con "
+"%(indicator)s. En su lugar, emita una nota de crédito a la factura de "
+"anticipo."
+
+#. module: l10n_do_ecf
+#. odoo-python
+#: code:addons/l10n_do_ecf/tools/ecf_builder.py:0
+msgid ""
+"Line %s has a negative amount. This credit note deducts order lines from "
+"down payments: credit the deposit invoice instead, with a credit note made "
+"from it (R117), and invoice the order again."
+msgstr ""
+"La línea %s tiene un monto negativo. Esta nota de crédito descuenta líneas "
+"del pedido de los anticipos: en su lugar, emita una nota de crédito a partir "
+"de la factura de anticipo (R117) y facture el pedido de nuevo."
+
+#. module: l10n_do_ecf
+#. odoo-python
+#: code:addons/l10n_do_ecf/tools/ecf_builder.py:0
+msgid ""
+"Line %s: on a credit note that only corrects text (code 2) every down-"
+"payment deduction must be 0.00."
+msgstr ""
+"Línea %s: en una nota de crédito que solo corrige textos (código 2), todo "
+"anticipo descontado debe ser 0.00."
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields.selection,name:l10n_do_ecf.selection__res_company__l10n_do_ecf_deposit_type_check__none
+msgid "No check"
+msgstr "Sin verificación"
+
+#. module: l10n_do_ecf
+#. odoo-python
+#: code:addons/l10n_do_ecf/models/res_company.py:0
+msgid "Only accounting managers can change the down-payment settings of e-CF."
+msgstr ""
+"Solo los administradores de contabilidad pueden cambiar los ajustes de "
+"anticipos del e-CF."
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields.selection,name:l10n_do_ecf.selection__res_company__l10n_do_ecf_deduction_withholding__refuse
+#: model:ir.model.fields.selection,name:l10n_do_ecf.selection__res_company__l10n_do_ecf_deposit_type_check__refuse
+msgid "Refuse"
+msgstr "Rechazar"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields.selection,name:l10n_do_ecf.selection__res_company__l10n_do_ecf_deduction_withholding__spread
+msgid "Spread over the items"
+msgstr "Repartir entre los ítems"
+
+#. module: l10n_do_ecf
+#. odoo-python
+#: code:addons/l10n_do_ecf/tools/ecf_builder.py:0
+msgid ""
+"The down payments (%(advance)s) are larger than what is left to invoice "
+"(MontoTotal %(total)s). Credit the deposit invoice with a credit note "
+"instead."
+msgstr ""
+"Los anticipos (%(advance)s) son mayores que lo que queda por facturar "
+"(MontoTotal %(total)s). En su lugar, emita una nota de crédito a la factura "
+"de anticipo."
+
+#. module: l10n_do_ecf
+#. odoo-python
+#: code:addons/l10n_do_ecf/tools/ecf_builder.py:0
+msgid ""
+"The withholdings of the down-payment deductions are larger than the amount "
+"withheld on these items, whose withholding would fall below 0.00: %s."
+msgstr ""
+"Las retenciones de los anticipos descontados son mayores que el monto "
+"retenido en estos ítems, cuya retención quedaría por debajo de 0.00: %s."
+
+#. module: l10n_do_ecf
+#. odoo-python
+#: code:addons/l10n_do_ecf/models/account_move.py:0
+msgid ""
+"This invoice, of type %(type)s, deducts down payments invoiced with another "
+"type: %(deposits)s. The buyer gets an ITBIS credit only for the part "
+"invoiced as type 31."
+msgstr ""
+"Esta factura, del tipo %(type)s, descuenta anticipos facturados con otro "
+"tipo: %(deposits)s. El comprador obtiene crédito de ITBIS solo por la parte "
+"facturada con el tipo 31."
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields.selection,name:l10n_do_ecf.selection__res_company__l10n_do_ecf_deposit_type_check__warn
+msgid "Warn"
+msgstr "Advertir"
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,help:l10n_do_ecf.field_res_company__l10n_do_ecf_deduction_withholding
+#: model:ir.model.fields,help:l10n_do_ecf.field_res_config_settings__l10n_do_ecf_deduction_withholding
+msgid ""
+"What happens to a withholding tax on a down-payment deduction: posting is "
+"refused, or the withheld amount is spread over the items of the same billing "
+"indicator that carry the same kind of withholding."
+msgstr ""
+"Qué ocurre con una retención en un anticipo descontado: se rechaza la "
+"validación, o el monto retenido se reparte entre los ítems del mismo "
+"indicador de facturación que llevan el mismo tipo de retención."
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,help:l10n_do_ecf.field_res_company__l10n_do_ecf_deposit_type_check
+#: model:ir.model.fields,help:l10n_do_ecf.field_res_config_settings__l10n_do_ecf_deposit_type_check
+msgid ""
+"What happens when a balance invoice of type 31 or 32 deducts a down-payment "
+"invoice issued with the other of these two types."
+msgstr ""
+"Qué ocurre cuando una factura del saldo de tipo 31 o 32 descuenta una "
+"factura de anticipo emitida con el otro de estos dos tipos."
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,help:l10n_do_ecf.field_res_company__l10n_do_ecf_deposit_line_kind
+#: model:ir.model.fields,help:l10n_do_ecf.field_res_config_settings__l10n_do_ecf_deposit_line_kind
+msgid ""
+"Whether a down-payment line without product is written as goods, or as a "
+"service when every line of its sales order is a service."
+msgstr ""
+"Si una línea de anticipo sin producto se escribe como bien, o como servicio "
+"cuando todas las líneas de su pedido de venta son servicios."
+
+#. module: l10n_do_ecf
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_res_company__l10n_do_ecf_deduction_withholding
+#: model:ir.model.fields,field_description:l10n_do_ecf.field_res_config_settings__l10n_do_ecf_deduction_withholding
+msgid "Withholding on a deduction"
+msgstr "Retención en un anticipo descontado"
+
+#. module: l10n_do_ecf
+#. odoo-python
+#: code:addons/l10n_do_ecf/models/account_move.py:0
+msgid ""
+"its e-CF %(encf)s was %(state)s, so DGII holds no valid document under that "
+"number and the ITBIS of the deposit was never declared"
+msgstr ""
+"su e-CF %(encf)s fue %(state)s, por lo que la DGII no tiene un documento "
+"válido con ese número y el ITBIS del anticipo nunca se declaró"
+
+#. module: l10n_do_ecf
+#. odoo-python
+#: code:addons/l10n_do_ecf/models/account_move.py:0
+msgid ""
+"that invoice is for %(deposit_partner)s and this one for %(partner)s; the "
+"deposit and the balance of one sale go to the same buyer"
+msgstr ""
+"esa factura es para %(deposit_partner)s y esta para %(partner)s; el anticipo "
+"y el saldo de una venta van al mismo comprador"
+
+#. module: l10n_do_ecf
+#. odoo-python
+#: code:addons/l10n_do_ecf/models/account_move.py:0
+msgid "that invoice is not posted (%s). Post it first, or remove the deduction"
+msgstr ""
+"esa factura no está validada (%s). Valídela primero, o quite el descuento "
+"del anticipo"

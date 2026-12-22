@@ -39,9 +39,19 @@
 - Spec sources: specs/\_sources/l10n_do_ecf.md @
   09374db1439a54c64a7d3f06b710a762043b88ab (not read by the implementation sessions, as
   `standards/role-impl.md` requires)
+- Spec: specs/l10n_do_ecf.md @ c9c7c481013ba14b64ada97ba1b236f5f6cfb737 (section D3,
+  R131-R138: down-payment deductions, spec issue #162 merged in b2be2c6; section D4,
+  R139-R145: the company's down-payment settings, spec #181 with the maintainer's
+  decisions on issue #177 for Q38-Q41; R75 and the Data section as changed there;
+  acceptance tests 51-60; Q42 at its decided default)
+- Spec sources: specs/\_sources/l10n_do_ecf.md @
+  c9c7c481013ba14b64ada97ba1b236f5f6cfb737 (not read by the implementation session)
 - Spec session: 88ed2b2c-cb9d-4748-947c-51374164f92b, 2026-11-23; section D1 (R104-R114)
   was written for spec issue #47 and merged in PR #59, and section D2 (R115-R130) for
-  spec issue #50 and merged in PR #93; neither merge commit records its session id
+  spec issue #50 and merged in PR #93; neither merge commit records its session id.
+  Section D3 (R131-R138) was merged for spec issue #162 and section D4 (R139-R145) in
+  #181; their merge commits do not record a session id either. This implementation
+  session wrote none of them.
 - Implementation session(s): 5486d9bf-796d-488e-a257-d0a6d8a8b7cb, 2026-11-24;
   75545eec-5b86-4eec-b2da-de85bd091345, 2026-11-26 (fixes of issue #11: signatures,
   R70a/R70b, sending after commit, transport errors, MontoTotal);
@@ -58,7 +68,10 @@
   #145: Spanish translations in `i18n/es.po`, written from the module's own strings and
   the DGII terms its spec cites; no Odoo translation or documentation was copied);
   f187cc1f-5c97-4b09-989b-a4ecdbc40393, 2026-11-30 (issue #159: e-mails checked against
-  DGII's XSD pattern, R25)
+  DGII's XSD pattern, R25);
+  711e9058-5587-415f-9420-25ea660f3a1e, 2026-12-22 (issue #184: down payments, R131-R145;
+  the Community down-payment flow was read in the `sale` module's source, LGPL-3,
+  nothing copied)
 - Reused code: none. The signing approach (lxml C14N plus the `certificate` module's
   `_sign`) follows the pattern of Odoo Community's `l10n_es_edi_facturae/xml_utils.py`,
   and the chart-template presets and post-init hook follow `l10n_es_edi_verifactu` (both

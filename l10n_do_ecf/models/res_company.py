@@ -8,12 +8,17 @@ from cryptography import x509
 from cryptography.x509.oid import NameOID
 
 from odoo import api, fields, models
-from odoo.exceptions import UserError, ValidationError
+from odoo.exceptions import AccessError, UserError, ValidationError
 from odoo.tools import file_open
 
 from ..const import (
+    DEDUCTION_MODES,
+    DEDUCTION_WITHHOLDINGS,
+    DEPOSIT_LINE_KINDS,
+    DEPOSIT_TYPE_CHECKS,
     DGII_ECF_HOST,
     DGII_FC_HOST,
+    DOWN_PAYMENT_SETTINGS,
     ENVIRONMENTS,
     INBOUND_PATH_APPROVAL,
     INBOUND_PATH_RECEPTION,
@@ -103,6 +108,41 @@ class ResCompany(models.Model):
     )
     l10n_do_ecf_service_url_warning = fields.Char(
         compute="_compute_l10n_do_ecf_service_urls"
+    )
+    # R139: down payments (section D4). The defaults are section D3's behaviour.
+    l10n_do_ecf_deduction_mode = fields.Selection(
+        DEDUCTION_MODES,
+        string="Deduction mode",
+        default="discount",
+        required=True,
+        help="How the e-CF of an invoice shows the down payments it deducts: as a "
+        "discount entry per billing indicator, or as an advance payment "
+        "(MontoAvancePago and ValorPagar).",
+    )
+    l10n_do_ecf_deposit_type_check = fields.Selection(
+        DEPOSIT_TYPE_CHECKS,
+        string="Deposit and balance types",
+        default="none",
+        required=True,
+        help="What happens when a balance invoice of type 31 or 32 deducts a "
+        "down-payment invoice issued with the other of these two types.",
+    )
+    l10n_do_ecf_deposit_line_kind = fields.Selection(
+        DEPOSIT_LINE_KINDS,
+        string="Deposit line without product",
+        default="goods",
+        required=True,
+        help="Whether a down-payment line without product is written as goods, or "
+        "as a service when every line of its sales order is a service.",
+    )
+    l10n_do_ecf_deduction_withholding = fields.Selection(
+        DEDUCTION_WITHHOLDINGS,
+        string="Withholding on a deduction",
+        default="refuse",
+        required=True,
+        help="What happens to a withholding tax on a down-payment deduction: posting "
+        "is refused, or the withheld amount is spread over the items of the same "
+        "billing indicator that carry the same kind of withholding.",
     )
 
     # ------------------------------------------------------------------
@@ -370,6 +410,23 @@ class ResCompany(models.Model):
                 )
 
     def write(self, vals):
+        # R100, R139: only accounting managers change the down-payment settings.
+        changed = [
+            name
+            for name in DOWN_PAYMENT_SETTINGS
+            if name in vals and any(company[name] != vals[name] for company in self)
+        ]
+        if (
+            changed
+            and not self.env.su
+            and not self.env.user.has_group("account.group_account_manager")
+        ):
+            raise AccessError(
+                self.env._(
+                    "Only accounting managers can change the down-payment settings "
+                    "of e-CF."
+                )
+            )
         if "l10n_do_ecf_environment" in vals and not self.env.context.get(
             "l10n_do_ecf_environment_change"
         ):

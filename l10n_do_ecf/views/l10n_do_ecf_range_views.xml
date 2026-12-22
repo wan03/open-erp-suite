@@ -104,6 +104,7 @@
                             <field name="xml_attachment_id" />
                             <field name="rfce_attachment_id" invisible="not is_rfce" />
                             <field name="is_rfce" />
+                            <field name="deduction_mode" />
                         </group>
                         <group>
                             <field name="signed_at" />

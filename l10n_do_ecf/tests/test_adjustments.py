@@ -1169,7 +1169,6 @@ class RoundTripCommon(AdjustmentCommon):
         ]
 
 
-
 @tagged("post_install_l10n", "post_install", "-at_install")
 @freeze_time("2026-06-15 12:00:00")
 class TestEcfAdjustmentsRoundTrip(RoundTripCommon):

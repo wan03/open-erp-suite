@@ -14,6 +14,7 @@ from odoo.tools import SQL
 from ..const import (
     ACCEPTED_STATES,
     APPROVAL_STATES,
+    DEDUCTION_MODES,
     DELIVERED_TYPES,
     DELIVERY_STATES,
     DO_TZ,
@@ -115,6 +116,15 @@ class L10nDoEcfDocument(models.Model):
         "or that document's own base type when it is a debit note.",
     )
     issue_date = fields.Date(readonly=True)
+    # R75, R142: how the move's down-payment deductions were written; empty when
+    # it has none.
+    deduction_mode = fields.Selection(
+        DEDUCTION_MODES,
+        string="Down-payment deductions",
+        readonly=True,
+        help="How this e-CF wrote the down payments its move deducts. Notes on the "
+        "move write theirs the same way.",
+    )
     track_id = fields.Char(string="TrackId", readonly=True, index=True)
     sent_at = fields.Datetime(readonly=True)
     last_check_at = fields.Datetime(readonly=True)

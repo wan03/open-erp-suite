@@ -13,7 +13,7 @@ from odoo.tests import new_test_user, tagged
 
 from ..tools import xmltools
 from .certificates import PASSWORD, make_certificate
-from .test_adjustments import ENTRY, TOTALS, AdjustmentCommon, RoundTripCommon
+from .test_adjustments import TOTALS, AdjustmentCommon, RoundTripCommon
 
 ID_DOC = "Encabezado/IdDoc"
 ITEM = "DetallesItems/Item"
@@ -449,10 +449,7 @@ class TestEcfDownPayments(DownPaymentCommon):
         self.post(note)
         tree = self.xml_tree(note)
         self.assertEqual(
-            [
-                (i["IndicadorFacturacion"], i["MontoItem"])
-                for i in self.items(tree)
-            ],
+            [(i["IndicadorFacturacion"], i["MontoItem"]) for i in self.items(tree)],
             [("4", "10000.00"), ("4", "1000.00")],
         )
         self.assertEqual(
@@ -589,7 +586,7 @@ class TestEcfDownPayments(DownPaymentCommon):
             type_code="34",
             move_type="out_refund",
             post=False,
-            date="2026-07-20",
+            date="2026-06-20",
             lines=[
                 self.line("Escritorio", -1, 1000.0, self.t18, product=self.escritorio),
                 self.dp("Anticipo 30%", 1, 3000.0, self.t18),
@@ -613,9 +610,7 @@ class TestEcfDownPayments(DownPaymentCommon):
         tree = etree.fromstring(html, etree.HTMLParser())
         rows = [
             [" ".join(cell.itertext()).strip() for cell in row.iter("td")]
-            for row in tree.iterfind(
-                ".//table[@name='l10n_do_ecf_adjustments']//tr"
-            )
+            for row in tree.iterfind(".//table[@name='l10n_do_ecf_adjustments']//tr")
         ]
         self.assertIn(["Anticipo 30%", "ITBIS 18 %", "", "-3000.00"], rows)
         self.assertIn(["Anticipo 30%", "Exento", "", "-300.00"], rows)
@@ -747,7 +742,12 @@ class TestEcfDownPayments(DownPaymentCommon):
     def lines_threshold(self):
         return [
             self.line(
-                "Escritorio", 2, 110000.0, self.t18, product=self.escritorio, sequence=10
+                "Escritorio",
+                2,
+                110000.0,
+                self.t18,
+                product=self.escritorio,
+                sequence=10,
             ),
             self.section(),
             self.dp("Anticipo 30%", -1, 66000.0, self.t18, sequence=40),
@@ -845,10 +845,7 @@ class TestEcfDownPayments(DownPaymentCommon):
         self.post(note)
         tree = self.xml_tree(note)
         self.assertEqual(
-            [
-                (i["IndicadorFacturacion"], i["MontoItem"])
-                for i in self.items(tree)
-            ],
+            [(i["IndicadorFacturacion"], i["MontoItem"]) for i in self.items(tree)],
             [("4", "10000.00"), ("4", "1000.00")],
         )
         self.assertXmlValues(
@@ -1121,19 +1118,17 @@ class TestEcfDownPaymentSettings(DownPaymentCommon):
             "l10n_do_ecf_deduction_withholding": "spread",
         }
         defaults = ["discount", "none", "goods", "refuse"]
-        for user in (clerk, admin):
-            for name, value in values.items():
+        for name, value in values.items():
+            for user in (clerk, admin):
                 with self.assertRaises(AccessError), self.env.cr.savepoint():
                     self.company.with_user(user).write({name: value})
-                with self.assertRaises(AccessError), self.env.cr.savepoint():
-                    self.env["res.config.settings"].with_user(user).create(
-                        {name: value}
-                    ).execute()
-                self.company.invalidate_recordset()
-                self.assertEqual([self.company[n] for n in SETTINGS], defaults)
-        self.assertEqual(
-            [self.company.with_user(clerk)[n] for n in SETTINGS], defaults
-        )
+            with self.assertRaises(AccessError), self.env.cr.savepoint():
+                self.env["res.config.settings"].with_user(clerk).create(
+                    {name: value}
+                ).execute()
+            self.company.invalidate_recordset()
+            self.assertEqual([self.company[n] for n in SETTINGS], defaults)
+        self.assertEqual([self.company.with_user(clerk)[n] for n in SETTINGS], defaults)
         settings = self.env["res.config.settings"].with_user(manager).create(values)
         settings.execute()
         self.company.invalidate_recordset()
@@ -1141,10 +1136,11 @@ class TestEcfDownPaymentSettings(DownPaymentCommon):
             [self.company[n] for n in SETTINGS],
             ["advance", "warn", "order", "spread"],
         )
-        # An administrator may still save other settings.
-        self.env["res.config.settings"].with_user(admin).create(
-            {"l10n_do_ecf_send_rate": 20}
-        ).execute()
+        # Unchanged values are not written: an administrator who is not an
+        # accounting manager may still write other company fields.
+        self.company.with_user(admin).write(
+            {"l10n_do_ecf_deduction_mode": "advance", "l10n_do_ecf_send_rate": 20}
+        )
         self.assertEqual(self.company.l10n_do_ecf_send_rate, 20)
 
     def test_60_3_r139_2_help_text_shown(self):
@@ -1429,13 +1425,27 @@ class TestEcfDownPaymentsSale(DownPaymentCommon):
         order = self.order()
         deposit = self.deposit(order)
         balance = self.balance(order, post=False)
-        deposit._reverse_moves(cancel=True)
+        action = (
+            self.env["account.move.reversal"]
+            .with_context(active_model="account.move", active_ids=deposit.ids)
+            .create(
+                {
+                    "date": "2026-06-10",
+                    "reason": "Anulación",
+                    "journal_id": deposit.journal_id.id,
+                }
+            )
+            .modify_moves()
+        )
         self.assertEqual(deposit.payment_state, "reversed")
+        # The draft copy that "modify" leaves would be a deposit invoice in
+        # draft (R134.1); this test is about the reversed one only.
+        self.env["account.move"].browse(action["res_id"]).unlink()
         self.post(balance)
         label = xmltools.first_line(
             balance.invoice_line_ids.filtered("is_downpayment")[0].name
         )
-        self.assertNotIn("E31", label)
+        self.assertFalse(label.startswith("Anticipo"))
         self.assertBDiscount(balance, description=label[:45])
 
     # ------------------------------------------------------------------

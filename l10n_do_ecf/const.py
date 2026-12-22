@@ -228,3 +228,18 @@ CONTINGENCY_LEGEND = (
 # R51: progressive back-off in minutes, then hourly, up to 72 hours.
 STATUS_BACKOFF_MINUTES = (1, 2, 4, 8, 16, 32)
 STATUS_STOP_HOURS = 72
+
+# R139: the down-payment settings of a company (section D4), with their values.
+DEDUCTION_MODES = [("discount", "Discount entry"), ("advance", "Advance payment")]
+DEPOSIT_TYPE_CHECKS = [("none", "No check"), ("warn", "Warn"), ("refuse", "Refuse")]
+DEPOSIT_LINE_KINDS = [("goods", "Goods"), ("order", "Follow the order")]
+DEDUCTION_WITHHOLDINGS = [
+    ("refuse", "Refuse"),
+    ("spread", "Spread over the items"),
+]
+DOWN_PAYMENT_SETTINGS = (
+    "l10n_do_ecf_deduction_mode",
+    "l10n_do_ecf_deposit_type_check",
+    "l10n_do_ecf_deposit_line_kind",
+    "l10n_do_ecf_deduction_withholding",
+)
