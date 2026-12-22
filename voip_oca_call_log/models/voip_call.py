@@ -293,8 +293,7 @@ class VoipCall(models.Model):
         ``phone_mobile_search``), kept when ``matches(record, raw)`` is true.
         The search runs with the user's rights, like the main one (R25).
 
-        TODO(#112): R9 of specs/voip_oca_crm.md does not state this rule yet;
-        the question asked on issue #112 is for a spec session to add it.
+        R9 of specs/voip_oca_crm.md ("Records with no stored E.164").
 
         :return: a domain on the source's model
         """

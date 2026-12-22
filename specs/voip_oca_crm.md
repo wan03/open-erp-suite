@@ -280,6 +280,19 @@ source prescribes.
      is the company's "digits to match" setting (R39, default 8). Skipped when N is 0 or
      the number has fewer than N digits.
 
+  **Records with no stored E.164.** Community computes `phone_sanitized` with the
+  record's country, otherwise with the company that is current when the record is saved.
+  A record with no country, saved while that company had no country (or another one),
+  can thus have none. In each step a source also matches records whose
+  `phone_sanitized` is empty when:
+  - exact step: one of the record's own number fields normalises (R1: the record's
+    country, otherwise the receiving user's company country) to the normalised number;
+  - suffix step: the digits of one of the record's own number fields end with the last N
+    digits of the number.
+
+  Records that do have a `phone_sanitized` are still compared on it alone (our design,
+  issue #112).
+
   The search runs with the user's own access rights: record rules and the user's allowed
   companies apply, so a record the user cannot read is never found or named (our
   design).
@@ -846,6 +859,10 @@ Installation:
     when both are present; `voip_oca`'s own tests still pass with our modules installed;
     the "Calls" menu under CRM opens the list of R40; in the user form and the
     preferences form `voip_password` is rendered as a password input.
+41. (R9, R10, R11) In C1, a lead with no country and phone `809-555-0171`, saved while a
+    company without a country is current, so its `phone_sanitized` is empty. As Sam,
+    incoming `809-555-0171` and incoming `018095550171` each list the lead, and the call
+    is linked to it.
 
 ## Integrations
 
