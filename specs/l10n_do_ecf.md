@@ -340,7 +340,8 @@ reference for everything the XSDs do not say.
   withholding or ISR withholding, R77), `MontoITBISRetenido` (41 only) and
   `MontoISRRetenido` (required on 47; on 41 for service lines with ISR withheld), as
   positive amounts. On 31, 33 and 34 the block is written only for lines that carry a
-  withholding tax, except on a 33 or 34 whose base type is 41 or 47, which follows the
+  withholding tax, and holds `MontoITBISRetenido` or `MontoISRRetenido` only for the
+  kinds of withholding the line carries (issue #184), except on a 33 or 34 whose base type is 41 or 47, which follows the
   rule of its base type (R118). Header `TotalITBISRetenido` and `TotalISRRetencion` are
   the sums. Perception fields are never written (that regime is not in force).
 
@@ -885,7 +886,9 @@ invoice_ and _balance invoice_ are those of section D3.
 - **R139. The settings.** The company's e-CF settings (R3) have a group "Down payments"
   (our wording) with four settings. Each one is kept per company, and a move uses the
   settings of its own company. Only users of Community's accounting-manager group can
-  change them (R100). Invoicing users can read them.
+  change them (R100). Community's settings form is open to administrators only, so a
+  user changes them there when they are both, as for the other e-CF settings (issue
+  #184). Invoicing users can read them.
 
   | Setting                      | Values (key: meaning)                                  | Default    | Applied by |
   | ---------------------------- | ------------------------------------------------------ | ---------- | ---------- |
@@ -2264,7 +2267,7 @@ the RFCE of 51.5. All were validated with `lxml` against `specs/l10n_do_ecf/xsd`
        e-NCF and its state (R134.3). With the deposit still `to_send` because the fake
        server is unreachable, the balance invoice is posted.
     5. The same, with the deposit invoice's partner changed to "Otro Comprador SRL", RNC
-       `199009003`, before posting it → posting the balance invoice to A is refused,
+       `199009037`, before posting it → posting the balance invoice to A is refused,
        naming both partners (R134.2).
 53. **(R123–R125, R135) Credit notes on a balance invoice.** B of 51.2, posted as
     `E310000000002`.
@@ -2295,7 +2298,7 @@ the RFCE of 51.5. All were validated with `lxml` against `specs/l10n_do_ecf/xsd`
        are 4000.00.
     5. A type-43 bill with "Peaje autopista" 1 × 500.00 `EX` and a deduction −1 × 50.00
        `EX` with marker 7 → refused, naming type 43.
-    6. A type-34 credit note to A referencing D (`E310000000001`, code 3) with
+    6. A type-34 credit note to A dated 20-06-2026, referencing D (`E310000000001`, code 3), with
        "Escritorio" −1 × 1,000.00 `T18` and "Anticipo 30%" 1 × 3,000.00 `T18` with
        marker 7. This is the shape Community gives a final invoice it has switched to a
        credit note. It is refused, naming "Escritorio", and the message points to
