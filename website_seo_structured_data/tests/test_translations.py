@@ -43,3 +43,23 @@ class TestTranslations(TransactionCase):
         po = PoFileReader(file_path("website_seo_structured_data/i18n/es.po")).pofile
         self.assertFalse([entry.msgid for entry in po.untranslated_entries()])
         self.assertFalse([entry.msgid for entry in po.fuzzy_entries()])
+
+    def test_issue_158_terms(self):
+        """Issue #158: "Opening hours" is "Horario de atención" and "Display
+        Name" is "Nombre mostrado"."""
+        self.env["res.lang"]._activate_lang("es_DO")
+        self.env["ir.module.module"]._load_module_terms(
+            ["website_seo_structured_data"], ["es_DO"], overwrite=True
+        )
+        env_es = self.env(context={"lang": "es_DO"})
+        field = env_es["website"].fields_get(["seo_opening_hours_ids"], ["string"])
+        self.assertEqual(
+            field["seo_opening_hours_ids"]["string"], "Horario de atención"
+        )
+        self.assertEqual(
+            env_es._("Opening hours of %(website)s", website="Demo"),
+            "Horario de atención de Demo",
+        )
+        po = PoFileReader(file_path("website_seo_structured_data/i18n/es.po")).pofile
+        self.assertEqual(po.find("Display Name").msgstr, "Nombre mostrado")
+        self.assertFalse([entry.msgid for entry in po if "apertura de" in entry.msgstr])

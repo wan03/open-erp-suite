@@ -6,6 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0\n"
 "Report-Msgid-Bugs-To: \n"
+"PO-Revision-Date: 2026-12-22 00:00+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "Language: es\n"
@@ -564,13 +565,13 @@ msgstr "Aceptado"
 #. odoo-python
 #: code:addons/mail_gateway_whatsapp_document/models/mail_whatsapp_consent.py:0
 msgid "Opted in on %(date)s"
-msgstr "Aceptado el %(date)s"
+msgstr "Aceptó el %(date)s"
 
 #. module: mail_gateway_whatsapp_document
 #. odoo-python
 #: code:addons/mail_gateway_whatsapp_document/models/mail_whatsapp_consent.py:0
 msgid "Opted in on %(date)s (%(origin)s)"
-msgstr "Aceptado el %(date)s (%(origin)s)"
+msgstr "Aceptó el %(date)s (%(origin)s)"
 
 #. module: mail_gateway_whatsapp_document
 #: model:ir.model.fields.selection,name:mail_gateway_whatsapp_document.selection__mail_whatsapp_consent__state__opt_out
