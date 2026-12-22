@@ -6,6 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0\n"
 "Report-Msgid-Bugs-To: \n"
+"PO-Revision-Date: 2026-12-22 00:00+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "Language: es\n"
@@ -65,7 +66,7 @@ msgstr "Crear una oportunidad"
 #: model:ir.model.fields,field_description:website_crm_lead_capture.field_ir_qweb_field_html__display_name
 #: model:ir.model.fields,field_description:website_crm_lead_capture.field_website__display_name
 msgid "Display Name"
-msgstr "Nombre en pantalla"
+msgstr "Nombre mostrado"
 
 #. module: website_crm_lead_capture
 #. odoo-python
@@ -118,7 +119,7 @@ msgstr "Origen"
 #. odoo-javascript
 #: code:addons/website_crm_lead_capture/static/src/website_builder/lead_capture_form_option.esm.js:0
 msgid "Lead tags"
-msgstr "Etiquetas del cliente potencial"
+msgstr "Etiquetas del lead"
 
 #. module: website_crm_lead_capture
 #: model:ir.model.fields,field_description:website_crm_lead_capture.field_crm_lead__marketing_consent

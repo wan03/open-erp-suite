@@ -5,7 +5,9 @@ sales and support work:
   chatter) and keeps that record's name;
 - phone numbers are normalised to the international E.164 form with Odoo Community's
   phone validation, so that `809-555-0100` and `+1 809 555 0100` find the same contact;
-  when a number cannot be read in full, contacts are matched on its last digits;
+  when a number cannot be read in full, contacts are matched on its last digits; a
+  contact whose stored number has no E.164 form (for example one saved without a
+  country) is matched on the number as written;
 - incoming callers are identified, and the softphone shows who is calling, or the list
   of contacts when several share the number, or "Unknown caller";
 - each PBX gets a dial format (international with or without `+`, or as dialled from the

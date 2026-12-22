@@ -36,9 +36,11 @@ class TestTranslations(TransactionCase):
             "Agregar un enlace para darse de baja",
         )
         trigger_types = step_model._trigger_types()
-        self.assertEqual(trigger_types["sms_click"]["name"], "Enlace del SMS clicado")
         self.assertEqual(
-            trigger_types["sms_not_clicked"]["name"], "Enlace del SMS no clicado"
+            trigger_types["sms_click"]["name"], "Clic en el enlace del SMS"
+        )
+        self.assertEqual(
+            trigger_types["sms_not_clicked"]["name"], "Sin clic en el enlace del SMS"
         )
         self.assertEqual(trigger_types["sms_bounce"]["name"], "SMS no entregable")
 
@@ -58,3 +60,37 @@ class TestTranslations(TransactionCase):
         )
         self.assertIn("¿Ya no desea recibir estos correos?", paragraph)
         self.assertIn("Dese de baja aquí.", paragraph)
+
+    def test_issue_158_click_terms(self):
+        """Issue #158: clicks read "Sin clic en", "Sin clic aún", "Clics en
+        correos" and "Tasa de clics"; no term uses "clicado"."""
+        step_model = self.env_es["automation.configuration.step"]
+        trigger_types = step_model._trigger_types()
+        self.assertEqual(trigger_types["sms_click"]["message"], "Sin clic aún")
+        self.assertEqual(
+            trigger_types["sms_not_clicked"]["message_configuration"], "Sin clic en"
+        )
+        expected = {
+            "mail_clicked_count": "Clics en correos",
+            "mail_clicked_rate": "Tasa de clics",
+            "sms_clicked_count": "Clics en SMS",
+            "sms_clicked_rate": "Tasa de clics en SMS",
+        }
+        for model in ("automation.configuration", "automation.configuration.step"):
+            descriptions = self.env_es[model].fields_get(list(expected), ["string"])
+            strings = {name: desc["string"] for name, desc in descriptions.items()}
+            self.assertEqual(strings, expected)
+        self.assertEqual(self.env_es._("Clicked"), "Con clic")
+        arch = self.env_es.ref(
+            "automation_oca_mass_mailing.automation_configuration_form_view"
+        ).arch
+        self.assertIn("Con clic", arch)
+        po = PoFileReader(file_path("automation_oca_mass_mailing/i18n/es.po")).pofile
+        self.assertFalse(
+            [entry.msgid for entry in po if "clicad" in entry.msgstr.lower()]
+        )
+
+    def test_issue_158_display_name(self):
+        """Issue #158: "Display Name" is "Nombre mostrado"."""
+        po = PoFileReader(file_path("automation_oca_mass_mailing/i18n/es.po")).pofile
+        self.assertEqual(po.find("Display Name").msgstr, "Nombre mostrado")

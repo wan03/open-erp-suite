@@ -9,7 +9,7 @@ from lxml import etree
 
 from odoo.tests import TransactionCase, tagged
 from odoo.tools.misc import file_path
-from odoo.tools.translate import PoFileReader
+from odoo.tools.translate import PoFileReader, code_translations
 
 from odoo.addons.mail.tests.common import mail_new_test_user
 
@@ -225,3 +225,15 @@ class TestSpanish(TransactionCase):
         po = PoFileReader(file_path("website_crm_lead_capture/i18n/es.po")).pofile
         self.assertFalse([entry.msgid for entry in po.untranslated_entries()])
         self.assertFalse([entry.msgid for entry in po.fuzzy_entries()])
+
+    def test_issue_158_terms(self):
+        """Issue #158: the form option reads "Etiquetas del lead", like the
+        "Leads" of the marketing module, and "Display Name" is "Nombre
+        mostrado"."""
+        web = code_translations.get_web_translations(
+            "website_crm_lead_capture", "es_DO"
+        )
+        strings = {message["id"]: message["string"] for message in web["messages"]}
+        self.assertEqual(strings["Lead tags"], "Etiquetas del lead")
+        po = PoFileReader(file_path("website_crm_lead_capture/i18n/es.po")).pofile
+        self.assertEqual(po.find("Display Name").msgstr, "Nombre mostrado")

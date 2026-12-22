@@ -67,3 +67,14 @@ class TestTranslations(WhatsAppCommon):
         with self.assertNoCall(), self.assertRaises(UserError) as error:
             composer.action_send_whatsapp()
         self.assertIn("no ha aceptado", str(error.exception))
+
+    def test_issue_158_opted_in_on(self):
+        """Issue #158: the consent summary reads "Aceptó el <date>"."""
+        consent = self.k1.with_env(self.env_es)
+        summary = consent._whatsapp_summary()
+        self.assertTrue(summary.startswith("Aceptó el "), summary)
+        self.assertTrue(summary.endswith(" (Formulario web)"), summary)
+        consent.source = False
+        summary = consent._whatsapp_summary()
+        self.assertTrue(summary.startswith("Aceptó el "), summary)
+        self.assertNotIn("(", summary)
