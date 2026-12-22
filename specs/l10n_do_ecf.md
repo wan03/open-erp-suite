@@ -341,9 +341,10 @@ reference for everything the XSDs do not say.
   `MontoISRRetenido` (required on 47; on 41 for service lines with ISR withheld), as
   positive amounts. On 31, 33 and 34 the block is written only for lines that carry a
   withholding tax, and holds `MontoITBISRetenido` or `MontoISRRetenido` only for the
-  kinds of withholding the line carries (issue #184), except on a 33 or 34 whose base type is 41 or 47, which follows the
-  rule of its base type (R118). Header `TotalITBISRetenido` and `TotalISRRetencion` are
-  the sums. Perception fields are never written (that regime is not in force).
+  kinds of withholding the line carries (issue #184), except on a 33 or 34 whose base
+  type is 41 or 47, which follows the rule of its base type (R118). Header
+  `TotalITBISRetenido` and `TotalISRRetencion` are the sums. Perception fields are never
+  written (that regime is not in force).
 
 ### D1. Global discounts and surcharges (`DescuentosORecargos`)
 
@@ -2298,10 +2299,10 @@ the RFCE of 51.5. All were validated with `lxml` against `specs/l10n_do_ecf/xsd`
        are 4000.00.
     5. A type-43 bill with "Peaje autopista" 1 × 500.00 `EX` and a deduction −1 × 50.00
        `EX` with marker 7 → refused, naming type 43.
-    6. A type-34 credit note to A dated 20-06-2026, referencing D (`E310000000001`, code 3), with
-       "Escritorio" −1 × 1,000.00 `T18` and "Anticipo 30%" 1 × 3,000.00 `T18` with
-       marker 7. This is the shape Community gives a final invoice it has switched to a
-       credit note. It is refused, naming "Escritorio", and the message points to
+    6. A type-34 credit note to A dated 20-06-2026, referencing D (`E310000000001`, code
+       3), with "Escritorio" −1 × 1,000.00 `T18` and "Anticipo 30%" 1 × 3,000.00 `T18`
+       with marker 7. This is the shape Community gives a final invoice it has switched
+       to a credit note. It is refused, naming "Escritorio", and the message points to
        crediting the deposit invoice (R136).
 55. **(R137) Printed representation.** B's PDF lists, between the items and the totals,
     "Anticipo 30%" twice: once with "ITBIS 18 %" and the amount −3,000.00, and once with
