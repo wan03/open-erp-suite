@@ -958,21 +958,29 @@ class TestEcfAdjustments(AdjustmentCommon):
         self.assertValidates(tree, "31")
 
     def test_r104_down_payment_is_never_an_adjustment(self):
-        """R104, Q30: a negative down-payment deduction is refused under R29,
-        also when its product is marked as a discount."""
-        self.assertRefused(
-            self.draft(
-                self.line(
-                    "Anticipo",
-                    1,
-                    -50.0,
-                    self.tax_18,
-                    product=self.desc,
-                    marker={"computation_key": "down_payment,3"},
-                )
-            ),
-            "Anticipo",
+        """R104, R131: a down-payment line is never a global adjustment, also
+        when its product is marked as a surcharge. A negative one is a
+        deduction (R132), written as a discount entry whatever the product's
+        kind; before section D3 it was refused under R29 (Q30)."""
+        move = self.draft(
+            self.line(
+                "Anticipo",
+                1,
+                -50.0,
+                self.tax_18,
+                product=self.cargo,
+                marker={"computation_key": "down_payment,3"},
+            )
         )
+        line = move.invoice_line_ids.filtered(lambda line: line.name == "Anticipo")
+        self.assertFalse(line._l10n_do_ecf_adjustment_kind())
+        move.with_context(l10n_do_ecf_no_send=True).action_post()
+        tree = self.xml_tree(move)
+        self.assertEqual(self.item_numbers(tree), ["1"])
+        self.assertEqual(
+            self.entries(tree), [self.entry(1, "D", "50.00", "1", "Anticipo")]
+        )
+        self.assertValidates(tree, "31")
 
     # ------------------------------------------------------------------
     # Percentages (R108, Q28) and R110
@@ -1065,12 +1073,13 @@ class TestEcfAdjustments(AdjustmentCommon):
         self.assertValidates(tree, "31")
 
 
-@tagged("post_install_l10n", "post_install", "-at_install")
-@freeze_time("2026-06-15 12:00:00")
-class TestEcfAdjustmentsRoundTrip(AdjustmentCommon):
-    """Acceptance 40 (R112, Q31): the receiver turns what this module sends into
-    a bill without totals_mismatch. Runs only where l10n_do_ecf_receiver is
-    installed."""
+class RoundTripCommon(AdjustmentCommon):
+    """Setup of the round trips through the receiver (Q31): a buyer company,
+    RNC 199009002, that receives e-CF. The tests run only where
+    l10n_do_ecf_receiver is installed; `round_trip_tests` names them in the
+    skip message."""
+
+    round_trip_tests = "Acceptance test 40"
 
     @classmethod
     def setUpClass(cls):
@@ -1117,8 +1126,8 @@ class TestEcfAdjustmentsRoundTrip(AdjustmentCommon):
         super().setUp()
         if not self.receiver_installed:
             self.skipTest(
-                "Acceptance test 40 needs l10n_do_ecf_receiver, which is not "
-                "installed in this database (Q31)."
+                f"{self.round_trip_tests} needs l10n_do_ecf_receiver, which is "
+                "not installed in this database (Q31)."
             )
 
     def bill_of(self, move, buyer_rnc="199009002"):
@@ -1158,6 +1167,15 @@ class TestEcfAdjustmentsRoundTrip(AdjustmentCommon):
                 )
             ).sorted("sequence")
         ]
+
+
+
+@tagged("post_install_l10n", "post_install", "-at_install")
+@freeze_time("2026-06-15 12:00:00")
+class TestEcfAdjustmentsRoundTrip(RoundTripCommon):
+    """Acceptance 40 (R112, Q31): the receiver turns what this module sends into
+    a bill without totals_mismatch. Runs only where l10n_do_ecf_receiver is
+    installed."""
 
     def test_40_r112_round_trip_through_the_receiver(self):
         """R112, acceptance 40: tests 31 (type 31), 34, 35 and 36."""

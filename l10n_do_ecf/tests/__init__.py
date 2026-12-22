@@ -10,3 +10,4 @@ from . import test_revocation
 from . import test_adjustments
 from . import test_translations
 from . import test_notes
+from . import test_down_payments
