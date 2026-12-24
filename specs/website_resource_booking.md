@@ -157,7 +157,8 @@ OCA offers public self-booking for 17.0, 18.0 or 19.0.
   the requester and the person resources; reminders from the type; `event_tz` from the
   type calendar; attendee `mail_tz` forced to the type calendar's zone.
 - Portal: `/my/bookings`, `/my/bookings/<id>` with token, `/my/bookings/<id>/schedule`
-  (month calendar in the type time zone), confirm by POST, cancel by GET.
+  (month calendar in the type time zone), confirm by a POST form (the route also
+  confirms on GET, U5), cancel by GET.
 - Groups `group_user` and `group_manager`; record rules (company of the type; users see
   bookings they attend, follow or are booked as a resource; managers see all; portal
   users see their own).
@@ -196,6 +197,17 @@ OCA offers public self-booking for 17.0, 18.0 or 19.0.
   that method returns nothing and raises `UserError` or `ValidationError` on failure
   (`google_recaptcha`, `website_cf_turnstile`), so the branch never runs and a failed
   check shows an error page. Our module catches the exception (R37).
+- **U5.** `resource_booking`'s `/my/bookings/<id>/confirm` also writes on a plain GET
+  (no method restriction): with `access_token` and `when` in the address, it sets the
+  booking's start and confirms it. Its own schedule page sends a POST with a CSRF token,
+  but a link to the route (in an email, for example) opened by a mail scanner schedules
+  and confirms, or moves, the booking. Our module makes the route confirm only by POST
+  (R53b). (issue #186)
+- **U6.** When the start sent to `/my/bookings/<id>/confirm` cannot be booked (outside
+  the calendars, or taken), `resource_booking` catches the `ValidationError` and
+  redirects to the schedule page with the error, but the request's transaction is then
+  committed: the booking keeps the rejected start. R53b does not change it. (found while
+  testing R53b, issue #186)
 
 ### 0.6 How Community 19.0 can host the public page
 
@@ -565,6 +577,24 @@ OCA offers public self-booking for 17.0, 18.0 or 19.0.
   `/my`. A POST when cancelling is not allowed shows the page with R49's sentence and
   changes nothing. The cancel link on `resource_booking`'s own booking page keeps
   working: it now leads to this page. (issue #132)
+- **R53b. Portal confirm link (U5).** `website_resource_booking` overrides
+  `resource_booking`'s portal route `/my/bookings/<id>/confirm`, which otherwise sets
+  the start and confirms on any request. It accepts GET and POST. Access is checked as
+  in R53a; without access, both methods redirect to `/my` and change nothing. When
+  `when` is missing or is not an ISO 8601 date and time with a UTC offset, both methods
+  redirect to the booking's schedule page (`/my/bookings/<id>/schedule`, keeping the
+  `access_token`) and change nothing. A GET (or HEAD), whatever its other parameters,
+  changes nothing: it shows the booking and the requested time (date and time in the
+  type's time zone, with the zone name) and, when the booking is not cancelled and is
+  modifiable in portal context (R54), a button that POSTs the `access_token`, `when` and
+  the CSRF token to the same URL; otherwise it shows the sentence of R49 instead of the
+  button. Only a POST with a valid CSRF token (R83; without one the answer is 400)
+  confirms, and only under the same condition: it then sets the start and confirms as
+  `resource_booking` does (a time that cannot be booked redirects to the schedule page
+  with the error, see U6; otherwise `action_confirm()` and a redirect to the booking's
+  portal page). A POST when the condition fails shows the page with R49's sentence and
+  changes nothing. The form of `resource_booking`'s schedule page, which already POSTs
+  these fields, keeps working. (issue #186)
 - **R54. Deadline.** "Modifiable" is `resource_booking`'s `is_modifiable` computed with
   context `using_portal`: false when now is later than start minus
   `modifications_deadline`. Managers in the backend keep their bypass.
@@ -1030,6 +1060,26 @@ Tests D use the booking of test 30 (María, D 10:00) unless stated, with
     email. At the frozen time of test 45, for that test's booking, the GET page has no
     form and shows Ana's name and `ana@example.com`, and a POST changes nothing.
 
+    (R53b) For a pending Product demo booking for María created by Marta in the backend
+    (no start), with `W` = D 11:00 in ISO 8601 with offset: a GET or HEAD of
+    `/my/bookings/<id>/confirm?access_token=…&when=W`, with or without extra parameters,
+    leaves the booking pending without start or meeting; the GET page shows the date of
+    D, 11:00 and `America/Santo_Domingo`, and has one form that POSTs `access_token`,
+    `when` (W) and `csrf_token` to `/my/bookings/<id>/confirm`. For a booking made on
+    the website (D 10:00), the same GET with `when` = W leaves the start at D 10:00. A
+    GET without `when`, with `when=tomorrow` or with W without its offset, and a POST
+    with a valid CSRF token and no `when` or `when=tomorrow`, redirect to
+    `/my/bookings/<id>/schedule` and change nothing. A POST without a CSRF token, or
+    with a wrong one, answers 400 and changes nothing. A POST with a valid CSRF token
+    and the token of another booking, and a GET with a wrong token, redirect to `/my`
+    and change nothing. A POST with a valid CSRF token, the right token and D 20:00
+    (outside office hours) redirects to the schedule page of D's month with an `error`
+    (what it keeps is U6). The form for W on that schedule page, posted with its fields,
+    redirects to `/my/bookings/<id>`; the booking then starts at D 11:00 and is
+    `confirmed`. At the frozen time of test 45, for that test's booking, a GET with
+    `when` = 2027-03-12 10:00 local has no form and shows Ana's name and
+    `ana@example.com`, and a POST changes nothing.
+
 ### E. Emails (`TransactionCase`, frozen time)
 
 47. (R56, R57, R61, R64, R65) At T0, with language `es_DO` activated
@@ -1169,8 +1219,8 @@ file.
 7. **Q7. Anonymous bookers and existing contacts.** Default: reuse the existing contact
    with the same email in the same company, never modify it (R41). Alternative: always
    create a new contact, or require a login when the email is known.
-8. **Q8. Upstream reports.** Default: the defects U1–U4 are reported to OCA by the
-   maintainer (they need a GitHub account); our modules work around U1 and U3.
+8. **Q8. Upstream reports.** Default: the defects U1–U6 are reported to OCA by the
+   maintainer (they need a GitHub account); our modules work around U1, U3 and U5.
 9. **Q9. Defaults.** Default limits: 3 future bookings per email (R25), reminder cron
    every 15 minutes (R63), 12 months of navigation without horizon (R31), `line` answers
    ≤ 255 and `text` ≤ 5,000 characters (R20).
