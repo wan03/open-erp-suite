@@ -123,6 +123,8 @@ odoo-addon-website_sale_wishlist_keep==19.0.*
 ./voip_oca_crm
 ./website_crm_lead_capture
 ./website_resource_booking
+./website_sale_contract
+./website_sale_contract_demo_test
 ./website_sale_seo
 ./website_seo_structured_data
 -r requirements-unreleased.txt

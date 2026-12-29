@@ -36,3 +36,5 @@ Every module of this repository, with a one-line purpose (see `standards/naming.
 | `contract_payment_token`                   | Charge a contract's saved payment method when its invoices are issued: retries, holds, emails, portal choice.                   |
 | `contract_revenue_report`                  | Monthly recurring revenue of OCA customer contracts: new, expansion, reactivation, contraction, churn, rates.                   |
 | `mrp_multi_level_schedule`                 | A period-by-product demand schedule on OCA multi-level MRP: forecasts, plan figures, recompute, ordering.                       |
+| `website_sale_contract`                    | Sell OCA contract products in the shop: sign-in, saved payment method, contract and paid first invoice.                         |
+| `website_sale_contract_demo_test`          | Test-only: the payment tests of `website_sale_contract`, with the demo and wire transfer providers.                             |
