@@ -96,6 +96,7 @@ odoo-addon-website_sale_wishlist_keep==19.0.*
 ./account_loan
 ./automation_oca_mass_mailing
 ./contract_payment_token
+./contract_payment_token_demo_test
 ./currency_rate_update_bcrd
 ./delivery_easypost_oca
 ./l10n_do_bank_payment_file

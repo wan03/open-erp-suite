@@ -6,6 +6,7 @@ R50). The tests with payment methods are in contract_payment_token_demo_test."""
 
 from odoo import Command
 from odoo.exceptions import AccessError, ValidationError
+from odoo.modules.module import get_manifest
 from odoo.tests import new_test_user, tagged
 
 from .common import ATTEMPT, ContractChargeCommon
@@ -13,6 +14,20 @@ from .common import ATTEMPT, ContractChargeCommon
 
 @tagged("post_install", "-at_install")
 class TestChargeSetup(ContractChargeCommon):
+    def test_00_demo_provider_not_a_dependency(self):
+        """Module facts (spec 0.5, issue #191): `payment_demo` is for tests
+        only, so installing this module does not install the demo provider."""
+        seen = set()
+        todo = ["contract_payment_token"]
+        while todo:
+            name = todo.pop()
+            if name in seen:
+                continue
+            seen.add(name)
+            todo.extend(get_manifest(name)["depends"])
+        self.assertIn("account_payment", seen)
+        self.assertNotIn("payment_demo", seen)
+
     def test_18_settings_defaults_and_ranges(self):
         """Test 22 (R18): defaults, and values outside the ranges are refused
         when the settings are saved."""

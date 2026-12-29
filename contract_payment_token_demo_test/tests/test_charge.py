@@ -254,7 +254,91 @@ class TestChargeFlow(ContractChargeDemoCommon):
         self.assertIn("resumed", body)
         self.assertIn("Laura Cobros", body)
 
-    def test_14b_user_puts_contract_on_hold(self):
+    def _unknown_outcome(self):
+        """Test 14's first step: the May charge raises ConnectionError, so its
+        transaction stays in draft and the attempt's outcome is unknown."""
+        provider_tx = type(self.env["payment.transaction"])
+
+        def broken(tx):
+            raise ConnectionError("provider unreachable")
+
+        may = self._may_invoice()
+        with (
+            patch.object(provider_tx, "_send_payment_request", broken),
+            mute_logger(ATTEMPT_LOGGER),
+        ):
+            self.charge_job("2026-05-01 08:00:00")
+        unknown = self.attempts()
+        self.assertEqual(unknown.outcome, "unknown")
+        self.assertEqual(unknown.transaction_id.state, "draft")
+        self.assertTrue(self.ca.charge_on_hold)
+        return may, unknown
+
+    def _resume(self, moment):
+        """A billing user clicks Resume automatic charges and confirms (R32)."""
+        with self.at(moment):
+            action = self.ca.with_user(self.laura).action_charge_resume()
+            wizard = (
+                self.env[action["res_model"]]
+                .with_user(self.laura)
+                .with_context(**action["context"])
+                .create({})
+            )
+            message = str(wizard.message)
+            self.assertIn("checked at the payment provider", message)
+            self.assertIn("register the payment on the invoice", message)
+            wizard.action_confirm()
+
+    def test_14b_resume_charges_unknown_invoice_again(self):
+        """Test 14b (R28 unknown, R32; our design, issue #191): resuming cancels
+        the draft transaction of the unknown attempt, so that the next run
+        charges the still-open invoice, once."""
+        may, unknown = self._unknown_outcome()
+        draft_tx = unknown.transaction_id
+        self._resume("2026-05-02 09:00:00")
+        self.assertFalse(self.ca.charge_on_hold)
+        self.assertEqual(draft_tx.state, "cancel")
+        self.assertEqual(unknown.outcome, "unknown")
+        queued = self.attempts(invoice=may) - unknown
+        self.assertEqual(len(queued), 1)
+        self.assertEqual(queued.outcome, "queued")
+        self.assertEqual(queued.origin, "resume")
+        self.assertEqual(queued.attempt_number, 2)
+
+        self.charge_job("2026-05-02 09:05:00")
+        self.assertEqual(queued.outcome, "paid")
+        self.assertEqual(may.amount_residual, 0.0)
+        done = self._transactions(may).filtered(lambda tx: tx.state == "done")
+        self.assertEqual(len(done), 1)
+        self.assertEqual(done, queued.transaction_id)
+        self.assertEqual(done.provider_id.code, "demo")
+        self.assertEqual(done.token_id, self.t_ok)
+        self.assertEqual(done.amount, 3540.0)
+        self.assertEqual(self._transactions(may), draft_tx | done)
+        # A second run charges nothing more.
+        self.charge_job("2026-05-02 10:00:00")
+        self.assertEqual(self.attempts(invoice=may), unknown | queued)
+        self.assertEqual(self._transactions(may), draft_tx | done)
+
+    def test_14b_resume_skips_paid_unknown_invoice(self):
+        """Test 14b, second case: the money of the unknown charge was taken and
+        the user registered the payment before resuming, so the invoice is not
+        charged again."""
+        may, unknown = self._unknown_outcome()
+        draft_tx = unknown.transaction_id
+        with self.at("2026-05-02 08:00:00"):
+            self._register_payment(may, payment_date="2026-05-02")
+        self.assertEqual(may.amount_residual, 0.0)
+        self._resume("2026-05-02 09:00:00")
+        self.assertFalse(self.ca.charge_on_hold)
+        self.assertEqual(draft_tx.state, "cancel")
+        self.assertEqual(self.attempts(invoice=may), unknown)
+        self.charge_job("2026-05-02 09:05:00")
+        self.assertEqual(self.attempts(invoice=may), unknown)
+        self.assertEqual(self._transactions(may), draft_tx)
+        self.assertEqual(may.amount_residual, 0.0)
+
+    def test_32_user_puts_contract_on_hold(self):
         """R32: a billing user puts charges on hold with a reason; no retry runs
         while on hold."""
         self.t_ok.demo_simulated_state = "error"

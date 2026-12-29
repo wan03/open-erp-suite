@@ -387,7 +387,7 @@ names uses "Odoo" or an Enterprise app's name (`standards/naming.md`).
   | `done`                                                                                                                       | **paid**     | The job runs Community's post-processing of the transaction at once. That creates and posts the payment and reconciles it with the invoice, so the amount due becomes 0. A message goes on the contract. If R18's email setting is on, the invoice goes to the customer through Community's standard invoice sending (the same process as the invoice's Send action with its default options, so localisation attachments such as the e-CF are included). |
   | `pending` (or `authorized`)                                                                                                  | **pending**  | Nothing more for now: no retry and no email. The outcome follows the transaction. When the provider later reports `done` and the transaction is post-processed, the attempt becomes paid, as above. When it reports `error` or `cancel`, the attempt becomes declined (R29), counted from the time of that report.                                                                                                                                        |
   | `error` or `cancel`                                                                                                          | **declined** | R29. The provider's message (`state_message`) becomes the reason.                                                                                                                                                                                                                                                                                                                                                                                         |
-  | Still `draft`, or the request raised an exception other than the provider's refusal (`ValidationError` handled by Community) | **unknown**  | R32 puts the contract on hold. An activity goes to the responsible user, asking them to check at the provider whether money was taken. No retry and no email.                                                                                                                                                                                                                                                                                             |
+  | Still `draft`, or the request raised an exception other than the provider's refusal (`ValidationError` handled by Community) | **unknown**  | R32 puts the contract on hold. An activity goes to the responsible user, asking them to check at the provider whether money was taken. No retry and no email. The attempt's transaction stays in `draft` until R32's resume cancels it (our design, issue #191).                                                                                                                                                                                          |
 
 - **R29.** **Declined.** If the invoice's declined attempts so far number no more than
   R18's retries, the next retry time is the declined attempt's time plus R18's days. The
@@ -420,12 +420,19 @@ names uses "Odoo" or an Enterprise app's name (`standards/naming.md`).
   - the manual button is hidden.
 
   A billing user releases the hold with **Resume automatic charges**. First a
-  confirmation reminds them to check at the provider whether any unknown attempt took
-  money, and to register that payment before going on. On confirmation, the hold clears.
-  One attempt (origin "resumed after hold") is queued for each posted invoice of the
-  contract that still has an amount due and no open transaction, oldest invoice first,
-  and the charge job is triggered. Holding and resuming each post a message on the
-  contract, with the user and the reason.
+  confirmation says that by confirming they state they checked at the provider the
+  charges whose outcome is unknown, and that for any charge where money was taken they
+  must register the payment on the invoice first. On confirmation, the hold clears. The
+  transactions of the contract's unknown attempts that are still in `draft` are
+  cancelled, so that the invoices they were for no longer count as having a payment in
+  progress (R25 step 4) and can be charged again: by the attempts queued below, by later
+  runs of R25, and by the manual button (R31). The attempts themselves stay unknown.
+  (Our design, issue #191.) Then one attempt (origin "resumed after hold") is queued for
+  each posted invoice of the contract that still has an amount due and no open
+  transaction, oldest invoice first, and the charge job is triggered. An invoice that
+  was paid, for example by the payment the user registered, is skipped as before.
+  Holding and resuming each post a message on the contract, with the user and the
+  reason.
 
 - **R33.** An attempt still pending 5 days after its request creates one activity for
   the responsible user, asking them to check with the provider. The attempt does not
@@ -836,6 +843,22 @@ Times are in the company's time zone.
       invoice, then clicks Resume automatic charges and confirms. Exactly one attempt is
       queued (June invoice, origin "resumed after hold"). The triggered charge job makes
       it paid. CA is no longer on hold. Hold and resume are both in CA's messages.
+
+    **Test 14b (R28 unknown, R32; our design, issue #191).** As the first step of test
+    14: the May invoice (I1) has an unknown attempt whose transaction is in `draft`, and
+    CA is on hold.
+    - On 2026-05-02 09:00 a billing user clicks Resume automatic charges. The
+      confirmation says they checked at the provider and must register the payment on
+      the invoice for any charge where money was taken. They confirm. CA is no longer on
+      hold, I1's draft transaction is cancelled, the unknown attempt stays unknown, and
+      one attempt is queued for I1 (number 2, origin "resumed after hold").
+    - The charge job at 09:05 makes it paid: I1 has exactly one `done` transaction, of
+      the Demo provider with T-ok, for 3,540.00, and its amount due is 0.00. A second
+      run charges nothing more.
+    - Second case: on 2026-05-02 08:00, before resuming, the user registers a payment of
+      3,540.00 on I1. On resuming, I1's draft transaction is still cancelled, but no
+      attempt is queued for I1, and the charge job creates no transaction for it.
+
 15. **(R22, R34, R37)**
     - On 2026-05-20 Ferretería Alfa's portal user deletes T-ok at `/my/payment_method`.
       Community's dialog listed CA as using it (R21). CA's form shows the payment method
