@@ -300,9 +300,9 @@ msgstr "Volver al contrato"
 #. odoo-python
 #: code:addons/contract_payment_token/wizards/contract_charge_wizard.py:0
 msgid ""
-"Before resuming, check at the payment provider whether a charge with an unknown outcome took money. If it did, register that payment on the invoice first, so that it is not charged twice."
+"By confirming, you state that you checked at the payment provider every charge of this contract whose outcome is unknown. For any charge where money was taken, register the payment on the invoice first, so that it is not charged twice. The unknown charges are then cancelled, and the invoices that are still open are charged again."
 msgstr ""
-"Antes de reanudar, verifique con el proveedor de pagos si un cobro de resultado desconocido llegó a cobrar dinero. Si fue así, registre primero ese pago en la factura para que no se cobre dos veces."
+"Al confirmar, declara que verificó con el proveedor de pagos cada cobro de este contrato cuyo resultado es desconocido. Si en algún cobro se tomó dinero, registre primero el pago en la factura, para que no se cobre dos veces. Luego se cancelan los cobros desconocidos y las facturas que siguen abiertas se cobran de nuevo."
 
 #. module: contract_payment_token
 #: model_terms:ir.ui.view,arch_db:contract_payment_token.contract_charge_wizard_form_view
@@ -313,6 +313,14 @@ msgstr "Cancelar"
 #: model:ir.model.fields.selection,name:contract_payment_token.selection__contract_charge_attempt__outcome__cancelled
 msgid "Cancelled"
 msgstr "Cancelado"
+
+#. module: contract_payment_token
+#. odoo-python
+#: code:addons/contract_payment_token/models/contract_contract.py:0
+msgid ""
+"Cancelled when %(user)s resumed the automatic charges of contract %(contract)s, after checking the charge at the provider."
+msgstr ""
+"Cancelado cuando %(user)s reanudó los cobros automáticos del contrato %(contract)s, tras verificar el cobro con el proveedor."
 
 #. module: contract_payment_token
 #: model_terms:ir.ui.view,arch_db:contract_payment_token.contract_contract_form_view
@@ -1022,6 +1030,14 @@ msgstr "Esta factura no se puede cobrar ahora al método de pago del contrato."
 #: model:ir.model.fields,field_description:contract_payment_token.field_contract_charge_attempt__transaction_id
 msgid "Transaction"
 msgstr "Transacción"
+
+#. module: contract_payment_token
+#. odoo-python
+#: code:addons/contract_payment_token/models/contract_contract.py:0
+msgid ""
+"Transactions of charges with an unknown outcome cancelled: %(references)s."
+msgstr ""
+"Transacciones de cobros de resultado desconocido canceladas: %(references)s."
 
 #. module: contract_payment_token
 #: model:ir.model.fields.selection,name:contract_payment_token.selection__contract_charge_attempt__outcome__unknown

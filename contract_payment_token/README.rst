@@ -90,8 +90,9 @@ Usage
 4. If the outcome of a charge is unknown (no answer from the provider),
    the contract's charges are put on hold. Check at the provider whether
    money was taken, register the payment if it was, then click **Resume
-   automatic charges**. Billing users can also put charges on hold by
-   hand.
+   automatic charges** and confirm. Resuming cancels the unanswered
+   charges and charges again the invoices that are still open. Billing
+   users can also put charges on hold by hand.
 5. On a posted invoice of a contract with a usable payment method,
    **Charge saved payment method** queues a charge at once. Invoices
    made with the contract's manual *Create invoices* button are not

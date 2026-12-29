@@ -247,9 +247,11 @@ msgstr ""
 #. odoo-python
 #: code:addons/contract_payment_token/wizards/contract_charge_wizard.py:0
 msgid ""
-"Before resuming, check at the payment provider whether a charge with an "
-"unknown outcome took money. If it did, register that payment on the invoice "
-"first, so that it is not charged twice."
+"By confirming, you state that you checked at the payment provider every "
+"charge of this contract whose outcome is unknown. For any charge where "
+"money was taken, register the payment on the invoice first, so that it is "
+"not charged twice. The unknown charges are then cancelled, and the "
+"invoices that are still open are charged again."
 msgstr ""
 
 #. module: contract_payment_token
@@ -260,6 +262,14 @@ msgstr ""
 #. module: contract_payment_token
 #: model:ir.model.fields.selection,name:contract_payment_token.selection__contract_charge_attempt__outcome__cancelled
 msgid "Cancelled"
+msgstr ""
+
+#. module: contract_payment_token
+#. odoo-python
+#: code:addons/contract_payment_token/models/contract_contract.py:0
+msgid ""
+"Cancelled when %(user)s resumed the automatic charges of contract "
+"%(contract)s, after checking the charge at the provider."
 msgstr ""
 
 #. module: contract_payment_token
@@ -968,6 +978,14 @@ msgstr ""
 #. module: contract_payment_token
 #: model:ir.model.fields,field_description:contract_payment_token.field_contract_charge_attempt__transaction_id
 msgid "Transaction"
+msgstr ""
+
+#. module: contract_payment_token
+#. odoo-python
+#: code:addons/contract_payment_token/models/contract_contract.py:0
+msgid ""
+"Transactions of charges with an unknown outcome cancelled: "
+"%(references)s."
 msgstr ""
 
 #. module: contract_payment_token

@@ -284,6 +284,37 @@ class ContractContract(models.Model):
                 )
             )
 
+    def _charge_cancel_unknown_drafts(self):
+        """R32 (our design, issue #191): the user confirmed that they checked
+        the unknown attempts at the provider and registered any payment taken.
+        Their transactions still in draft are cancelled, so that the invoices
+        no longer count as having a payment in progress (R25 step 4, R31) and
+        can be charged again. The attempts stay unknown."""
+        self.ensure_one()
+        txs = (
+            self.env["contract.charge.attempt"]
+            .sudo()
+            .search(
+                [
+                    ("contract_id", "=", self.id),
+                    ("outcome", "=", "unknown"),
+                    ("transaction_id.state", "=", "draft"),
+                ]
+            )
+            .transaction_id
+        )
+        if txs:
+            txs._set_canceled(
+                state_message=self.env._(
+                    "Cancelled when %(user)s resumed the automatic charges of "
+                    "contract %(contract)s, after checking the charge at the "
+                    "provider.",
+                    user=self.env.user.name,
+                    contract=self.display_name,
+                )
+            )
+        return txs
+
     def _charge_resume(self):
         attempt_model = self.env["contract.charge.attempt"].sudo()
         for contract in self.sudo():
@@ -294,6 +325,7 @@ class ContractContract(models.Model):
                     "charge_hold_date": False,
                 }
             )
+            cancelled = contract._charge_cancel_unknown_drafts()
             # Retries planned before the hold would double the attempts below.
             attempt_model.search(
                 [
@@ -306,13 +338,23 @@ class ContractContract(models.Model):
             invoices = contract._charge_open_invoices()
             for invoice in invoices:
                 contract._charge_queue(invoice, "resume")
-            contract.message_post(
-                body=self.env._(
-                    "Automatic charges resumed by %(user)s. Charges queued: %(count)s.",
-                    user=self.env.user.name,
-                    count=len(invoices),
-                )
+            body = self.env._(
+                "Automatic charges resumed by %(user)s. Charges queued: %(count)s.",
+                user=self.env.user.name,
+                count=len(invoices),
             )
+            if cancelled:
+                body = " ".join(
+                    (
+                        body,
+                        self.env._(
+                            "Transactions of charges with an unknown outcome "
+                            "cancelled: %(references)s.",
+                            references=", ".join(cancelled.mapped("reference")),
+                        ),
+                    )
+                )
+            contract.message_post(body=body)
         self.env.ref("contract_payment_token.ir_cron_contract_charge")._trigger()
 
     def _charge_wizard_action(self, mode, name):

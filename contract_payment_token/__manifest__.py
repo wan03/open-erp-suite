@@ -10,7 +10,7 @@
     "author": "open-erp-suite contributors",
     "license": "AGPL-3",
     "development_status": "Beta",
-    "depends": ["contract_termination", "account_payment", "payment_demo"],
+    "depends": ["contract_termination", "account_payment"],
     "data": [
         "security/ir.model.access.csv",
         "security/contract_charge_security.xml",

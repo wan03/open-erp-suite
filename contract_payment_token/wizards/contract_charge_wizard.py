@@ -46,11 +46,14 @@ class ContractChargeWizard(models.TransientModel):
     def _compute_message(self):
         for wizard in self:
             if wizard.mode == "resume":
+                # R32 (our design, issue #191): what the user confirms.
                 wizard.message = self.env._(
-                    "Before resuming, check at the payment provider whether a "
-                    "charge with an unknown outcome took money. If it did, "
-                    "register that payment on the invoice first, so that it is "
-                    "not charged twice."
+                    "By confirming, you state that you checked at the payment "
+                    "provider every charge of this contract whose outcome is "
+                    "unknown. For any charge where money was taken, register "
+                    "the payment on the invoice first, so that it is not "
+                    "charged twice. The unknown charges are then cancelled, and "
+                    "the invoices that are still open are charged again."
                 )
             else:
                 wizard.message = False
