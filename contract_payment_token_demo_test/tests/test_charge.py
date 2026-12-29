@@ -296,6 +296,11 @@ class TestChargeFlow(ContractChargeDemoCommon):
         may, unknown = self._unknown_outcome()
         draft_tx = unknown.transaction_id
         self._resume("2026-05-02 09:00:00")
+        # R32: the resume message names the cancelled transaction.
+        self.assertIn(
+            f"with an unknown outcome cancelled: {draft_tx.reference}.",
+            self.messages(),
+        )
         self.assertFalse(self.ca.charge_on_hold)
         self.assertEqual(draft_tx.state, "cancel")
         self.assertEqual(unknown.outcome, "unknown")
