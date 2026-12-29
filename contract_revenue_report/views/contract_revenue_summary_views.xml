@@ -68,7 +68,7 @@
                     invisible="not rates_available"
                     optional="show"
                 />
-                <field name="computed_at" optional="hide" />
+                <field name="computed_at" optional="show" />
             </list>
         </field>
     </record>

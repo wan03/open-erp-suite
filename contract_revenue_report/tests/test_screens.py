@@ -93,6 +93,10 @@ class TestRevenueScreens(RevenueDataMixin, TransactionCase):
         self.assertTrue(list_arch.xpath("//field[@name='month_status']"))
         self.assertEqual(lines[0].month_status, "in_progress")
         self.assertEqual(lines[1].month_status, "closed")
+        # R10: when the company was last computed is shown.
+        self.assertTrue(lines[0].computed_at)
+        computed = list_arch.xpath("//field[@name='computed_at']")
+        self.assertEqual(computed[0].get("optional"), "show")
         self.assertIn("in_progress", list_arch.get("decoration-info", ""))
         billing_arch = self._arch("contract.revenue.summary", "list", self.billing_user)
         self.assertFalse(billing_arch.xpath("//button[@name='action_recompute']"))
