@@ -833,6 +833,11 @@ source = "suite"
 licence = "AGPL-3"
 covers = "A lead or opportunity per booking, with the answers and the visitor's origin"
 
+[module.contract_revenue_report]
+source = "suite"
+licence = "AGPL-3"
+covers = "Monthly recurring revenue of customer contracts, its movements and churn rates"
+
 # Optional manufacturing add-on (specs/mrp_multi_level_schedule.md section 1): in no profile
 [module.mrp_multi_level_schedule]
 source = "suite"
