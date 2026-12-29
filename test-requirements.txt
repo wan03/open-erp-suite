@@ -36,3 +36,7 @@ odoo-addon-resource_booking==19.0.1.0.2
 # currency_rate_update_bcrd (specs/currency_rate_update_bcrd.md, R1): the OCA rate
 # updater it adds a provider to, at the version the distribution pins.
 odoo-addon-currency_rate_update==19.0.1.0.1.12
+# mrp_multi_level_schedule (specs/mrp_multi_level_schedule.md, 0.1 and 1): the OCA planning
+# engine the demand schedule sits on, at the versions the distribution lock pins. It brings
+# mrp_multi_level, stock_demand_estimate and mrp_warehouse_calendar.
+odoo-addon-mrp_multi_level_estimate==19.0.1.0.0.2
