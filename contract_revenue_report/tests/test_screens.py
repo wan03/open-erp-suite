@@ -66,8 +66,12 @@ class TestRevenueScreens(RevenueDataMixin, TransactionCase):
             visible = self._visible_menus(user)
             self.assertIn(summary_menu.id, visible, user.login)
             self.assertIn(rows_menu.id, visible, user.login)
-        portal = new_test_user(self.env, "crr_portal", groups="base.group_portal")
-        self.assertNotIn(summary_menu.id, self._visible_menus(portal))
+            # The summary menu's server action runs for them and opens the list.
+            action = summary_menu.action.with_user(user).run()
+            self.assertEqual(action["res_model"], "contract.revenue.summary")
+        billing = self.env.ref("account.group_account_invoice")
+        self.assertEqual(summary_menu.group_ids, billing)
+        self.assertEqual(rows_menu.group_ids, billing)
 
     def test_02_summary_screen(self):
         """R14 (acceptance tests 8, 9): latest month first, the month in progress
@@ -83,6 +87,7 @@ class TestRevenueScreens(RevenueDataMixin, TransactionCase):
             [D("2026-04-01"), D("2026-03-01"), D("2026-02-01"), D("2026-01-01")],
         )
         self.assertTrue(lines[0].in_progress)
+        self.assertEqual(lines[0].month_label, "2026-04")
         list_arch = self._arch("contract.revenue.summary", "list", self.manager)
         self.assertTrue(list_arch.xpath("//button[@name='action_recompute']"))
         self.assertTrue(list_arch.xpath("//field[@name='month_status']"))
@@ -93,7 +98,9 @@ class TestRevenueScreens(RevenueDataMixin, TransactionCase):
         self.assertFalse(billing_arch.xpath("//button[@name='action_recompute']"))
         graph = self._arch("contract.revenue.summary", "graph", self.manager)
         self.assertEqual(graph.get("type"), "line")
-        self.assertEqual(graph.xpath("//field[@name='month']")[0].get("interval"), "month")
+        self.assertEqual(
+            graph.xpath("//field[@name='month']")[0].get("interval"), "month"
+        )
         self.assertEqual(
             graph.xpath("//field[@type='measure']")[0].get("name"), "closing_mrr"
         )
@@ -121,9 +128,7 @@ class TestRevenueScreens(RevenueDataMixin, TransactionCase):
         self.assertIn("graph", action["view_mode"])
         self.assertIn("list", action["view_mode"])
         pivot = self._arch("contract.revenue.month", "pivot", self.manager)
-        self.assertEqual(
-            pivot.xpath("//field[@type='row']")[0].get("name"), "month"
-        )
+        self.assertEqual(pivot.xpath("//field[@type='row']")[0].get("name"), "month")
         self.assertEqual(pivot.xpath("//field[@type='col']")[0].get("name"), "kind")
         self.assertEqual(
             [f.get("name") for f in pivot.xpath("//field[@type='measure']")],
@@ -198,8 +203,19 @@ class TestRevenueScreens(RevenueDataMixin, TransactionCase):
         rows = self.env["contract.revenue.month"].search(action["domain"])
         self.assertEqual(len(rows), 4)
         self.assertEqual(rows.contract_id, self.c2)
-        form = self.env["contract.contract"].with_user(self.billing_user).get_views(
-            [(self.env.ref("contract.contract_contract_customer_form_view").id, "form")]
+        form = (
+            self.env["contract.contract"]
+            .with_user(self.billing_user)
+            .get_views(
+                [
+                    (
+                        self.env.ref(
+                            "contract.contract_contract_customer_form_view"
+                        ).id,
+                        "form",
+                    )
+                ]
+            )
         )
         arch = etree.fromstring(form["views"]["form"]["arch"])
         self.assertTrue(arch.xpath("//button[@name='action_view_revenue_months']"))

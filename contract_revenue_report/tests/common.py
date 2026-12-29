@@ -106,9 +106,7 @@ class RevenueDataMixin:
     def _create_main_scenario(cls):
         """Contracts C1-C8 of acceptance test 2 (C9 has its own test, 6)."""
         basico, pro, soporte = cls.plan_basico, cls.plan_pro, cls.soporte
-        cls.c1 = cls._contract(
-            "C1", cls.alfa, [cls._line(basico, "2026-01-10", qty=2)]
-        )
+        cls.c1 = cls._contract("C1", cls.alfa, [cls._line(basico, "2026-01-10", qty=2)])
         cls.c2 = cls._contract(
             "C2",
             cls.beta,

@@ -33,3 +33,4 @@ Every module of this repository, with a one-line purpose (see `standards/naming.
 | `l10n_do_bank_payment_file`                | Dominican bank directory (ACH routing, LBTR codes) and the Banesco payment file for OCA payment orders.                         |
 | `website_resource_booking`                 | Public booking pages for OCA `resource_booking` types: time zones, booking form, a page to move or cancel, booking emails.      |
 | `resource_booking_crm_lead`                | A lead or opportunity per OCA `resource_booking` booking, with its answers, the visitor's origin and notes on later changes.    |
+| `contract_revenue_report`                  | Monthly recurring revenue of OCA customer contracts: new, expansion, reactivation, contraction, churn, rates.                   |

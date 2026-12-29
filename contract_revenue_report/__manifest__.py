@@ -11,6 +11,19 @@
     "license": "AGPL-3",
     "development_status": "Beta",
     "depends": ["contract"],
-    "data": [],
+    "data": [
+        "security/ir.model.access.csv",
+        "security/contract_revenue_security.xml",
+        "data/ir_cron.xml",
+        "views/contract_revenue_month_views.xml",
+        "views/contract_revenue_summary_views.xml",
+        "views/contract_contract_views.xml",
+        "views/res_config_settings_views.xml",
+    ],
+    "assets": {
+        "web.assets_tests": [
+            "contract_revenue_report/static/tests/tours/*.js",
+        ],
+    },
     "installable": True,
 }

@@ -8,13 +8,19 @@ registry.category("web_tour.tours").add("contract_revenue_report_tour", {
     url: "/odoo",
     steps: () => [
         {
+            content: "Open the apps menu",
+            trigger: ".o_navbar_apps_menu button",
+            run: "click",
+        },
+        {
             content: "Open Invoicing",
             trigger: ".o_app[data-menu-xmlid='account.menu_finance']",
             run: "click",
         },
         {
             content: "Open Reporting",
-            trigger: ".o_main_navbar button:contains('Reporting')",
+            trigger:
+                ".o_menu_sections button[data-menu-xmlid='account.menu_finance_reports']",
             run: "click",
         },
         {
@@ -26,20 +32,21 @@ registry.category("web_tour.tours").add("contract_revenue_report_tour", {
         {
             content: "The month summary lists April 2026 first, marked in progress",
             trigger:
-                ".o_list_renderer .o_data_row:first-child:contains('04/01/2026'):contains('In progress')",
+                ".o_list_renderer .o_data_row:first-child:contains('2026-04'):contains('In progress')",
         },
         {
             content: "March is listed after it with its closing MRR",
             trigger:
-                ".o_list_renderer .o_data_row:nth-child(2):contains('03/01/2026'):contains('11,200.00')",
+                ".o_list_renderer .o_data_row:nth-child(2):contains('2026-03'):contains('11,200.00')",
         },
         {
             content: "Managers see the Recompute button",
             trigger: ".o_control_panel button[name='action_recompute']",
         },
         {
-            content: "Open Invoicing > Reporting",
-            trigger: ".o_main_navbar button:contains('Reporting')",
+            content: "Open Reporting again",
+            trigger:
+                ".o_menu_sections button[data-menu-xmlid='account.menu_finance_reports']",
             run: "click",
         },
         {

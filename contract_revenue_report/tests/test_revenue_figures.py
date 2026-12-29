@@ -471,8 +471,9 @@ class TestRevenueFigures(RevenueDataMixin, TransactionCase):
         self.company._contract_revenue_compute()
         rows = self._rows()
         self.assertEqual(set(rows.mapped("month")), {D("2026-01-01"), D("2026-02-01")})
-        self.assertTrue(all(rows.filtered(lambda r: r.month.month == 2).in_progress))
-        self.assertFalse(any(rows.filtered(lambda r: r.month.month == 1).in_progress))
+        february = rows.filtered(lambda r: r.month.month == 2)
+        self.assertTrue(all(february.mapped("in_progress")))
+        self.assertFalse(any((rows - february).mapped("in_progress")))
 
     def test_12_cancelled_line_removes_rows(self):
         """R1, R10: a line cancelled after a computation disappears from the next
@@ -504,6 +505,17 @@ class TestRevenueFigures(RevenueDataMixin, TransactionCase):
         self.assertEqual(cron.interval_type, "days")
         self.assertEqual(cron.interval_number, 1)
         self._create_main_scenario()
+        other = self.env["res.company"].create({"name": "Otra Empresa SRL"})
+        c11 = self._contract(
+            "C11",
+            self.alfa,
+            [self._line(self.plan_basico, "2026-01-01")],
+            company=other,
+        )
+        # The cron's own trigger opens a new cursor, which cannot see this test's
+        # data: run its server action (the cron's code) in the test transaction.
         with freeze_time("2026-04-15"):
-            cron.method_direct_trigger()
+            cron.ir_actions_server_id.with_user(cron.user_id).run()
         self.assertEqual(len(self._rows()), 19)
+        self.assertEqual(len(self._rows(company=other)), 4)
+        self.assertEqual(self._rows(company=other).contract_id, c11)

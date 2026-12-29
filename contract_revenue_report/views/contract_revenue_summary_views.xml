@@ -1,0 +1,158 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 open-erp-suite contributors
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <!-- R14, R17: the month summary, with the rates. -->
+    <record id="contract_revenue_summary_list" model="ir.ui.view">
+        <field name="name">contract.revenue.summary list</field>
+        <field name="model">contract.revenue.summary</field>
+        <field name="arch" type="xml">
+            <list
+                create="0"
+                edit="0"
+                delete="0"
+                open_form_view="0"
+                decoration-info="in_progress"
+            >
+                <header>
+                    <button
+                        name="action_recompute"
+                        type="object"
+                        string="Recompute"
+                        class="btn-primary"
+                        display="always"
+                        groups="account.group_account_manager"
+                    />
+                </header>
+                <field name="month" column_invisible="True" />
+                <field name="month_label" />
+                <field
+                    name="month_status"
+                    widget="badge"
+                    decoration-info="month_status == 'in_progress'"
+                />
+                <field name="in_progress" column_invisible="True" />
+                <field name="rates_available" column_invisible="True" />
+                <field
+                    name="company_id"
+                    groups="base.group_multi_company"
+                    optional="show"
+                />
+                <field name="currency_id" column_invisible="True" />
+                <field name="opening_mrr" />
+                <field name="new_mrr" />
+                <field name="expansion_mrr" />
+                <field name="reactivation_mrr" />
+                <field name="contraction_mrr" />
+                <field name="churn_mrr" />
+                <field name="currency_effect" optional="show" />
+                <field name="closing_mrr" />
+                <field name="arr" optional="show" />
+                <field name="active_opening_count" optional="hide" />
+                <field name="new_count" optional="show" />
+                <field name="reactivated_count" optional="hide" />
+                <field name="churned_count" optional="show" />
+                <field name="active_closing_count" optional="show" />
+                <field
+                    name="gross_mrr_churn_rate"
+                    invisible="not rates_available"
+                    optional="show"
+                />
+                <field
+                    name="contract_churn_rate"
+                    invisible="not rates_available"
+                    optional="show"
+                />
+                <field
+                    name="net_retention_rate"
+                    invisible="not rates_available"
+                    optional="show"
+                />
+                <field name="computed_at" optional="hide" />
+            </list>
+        </field>
+    </record>
+
+    <record id="contract_revenue_summary_graph" model="ir.ui.view">
+        <field name="name">contract.revenue.summary graph</field>
+        <field name="model">contract.revenue.summary</field>
+        <field name="arch" type="xml">
+            <graph string="Recurring revenue" type="line">
+                <field name="month" interval="month" />
+                <field name="closing_mrr" type="measure" />
+            </graph>
+        </field>
+    </record>
+
+    <record id="contract_revenue_summary_search" model="ir.ui.view">
+        <field name="name">contract.revenue.summary search</field>
+        <field name="model">contract.revenue.summary</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="company_id" />
+                <filter name="filter_month" string="Month" date="month" />
+                <filter
+                    name="filter_in_progress"
+                    string="Month in progress"
+                    domain="[('in_progress', '=', True)]"
+                />
+                <group>
+                    <filter
+                        name="group_company"
+                        string="Company"
+                        context="{'group_by': 'company_id'}"
+                    />
+                    <filter
+                        name="group_month"
+                        string="Month"
+                        context="{'group_by': 'month:month'}"
+                    />
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="contract_revenue_summary_action" model="ir.actions.act_window">
+        <field name="name">Recurring revenue</field>
+        <field name="res_model">contract.revenue.summary</field>
+        <field name="view_mode">list,graph</field>
+        <field name="search_view_id" ref="contract_revenue_summary_search" />
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No recurring revenue yet</p>
+            <p>
+                The figures are computed every day from customer contracts. An
+                accounting administrator can also click Recompute.
+            </p>
+        </field>
+    </record>
+
+    <!-- R14: grouped by company only when the user works in several. -->
+    <record id="contract_revenue_summary_server_action" model="ir.actions.server">
+        <field name="name">Recurring revenue</field>
+        <field name="model_id" ref="model_contract_revenue_summary" />
+        <field name="state">code</field>
+        <field name="path">recurring-revenue</field>
+        <field
+            name="group_ids"
+            eval="[Command.link(ref('account.group_account_invoice'))]"
+        />
+        <field name="code">action = model.action_open_summary()</field>
+    </record>
+
+    <menuitem
+        id="menu_contract_revenue"
+        name="Recurring revenue"
+        parent="account.menu_finance_reports"
+        action="contract_revenue_summary_server_action"
+        groups="account.group_account_invoice"
+        sequence="60"
+    />
+    <menuitem
+        id="menu_contract_revenue_by_contract"
+        name="Recurring revenue by contract"
+        parent="account.menu_finance_reports"
+        action="contract_revenue_month_action"
+        groups="account.group_account_invoice"
+        sequence="61"
+    />
+</odoo>
