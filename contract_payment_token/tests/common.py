@@ -1,9 +1,13 @@
 # Copyright 2026 open-erp-suite contributors
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
-"""Shared data of specs/contract_recurring_revenue.md, acceptance tests 10-23.
+"""Shared data of specs/contract_recurring_revenue.md, acceptance tests 10-23,
+without a payment provider.
 
-All names, RNCs and emails are fictional (RNCs in the 199... range). Charges use
-Community's demo provider (`payment_demo`) only; no test reaches the network.
+`payment_demo` is not a dependency of this module, so the provider "Demo", the
+token T-ok and the charges that use them are added by the test-only addon
+`contract_payment_token_demo_test`. Here contract CA has no payment method.
+
+All names, RNCs and emails are fictional (RNCs in the 199... range).
 """
 
 from contextlib import contextmanager
@@ -54,15 +58,6 @@ class ContractChargeCommon(AccountTestInvoicingCommon, MockEmail):
                 "company_id": cls.company.id,
             }
         )
-        cls.bank_journal = cls.env["account.journal"].create(
-            {
-                "name": "Banco Demo",
-                "code": "BDEMO",
-                "type": "bank",
-                "company_id": cls.company.id,
-            }
-        )
-        cls.provider = cls._demo_provider(cls.company, cls.bank_journal)
 
         partner_model = cls.env["res.partner"]
         cls.alfa = partner_model.create(
@@ -130,56 +125,9 @@ class ContractChargeCommon(AccountTestInvoicingCommon, MockEmail):
                 "company_id": cls.company.id,
             }
         )
-        cls.t_ok = cls._token(cls.alfa, "4242", "done")
-        cls.ca = cls._create_contract("CA", cls.alfa, token=cls.t_ok)
+        cls.ca = cls._create_contract("CA", cls.alfa)
 
     # ------------------------------------------------------------------ helpers
-
-    @classmethod
-    def _demo_provider(cls, company, journal, **values):
-        provider = (
-            cls.env["payment.provider"]
-            .sudo()
-            .search([("code", "=", "demo"), ("company_id", "=", company.id)], limit=1)
-        )
-        if not provider:
-            provider = (
-                cls.env.ref("payment.payment_provider_demo")
-                .sudo()
-                .copy({"company_id": company.id})
-            )
-        provider.write(
-            {
-                "state": "test",
-                "allow_tokenization": True,
-                "capture_manually": False,
-                "available_currency_ids": [Command.clear()],
-                **values,
-            }
-        )
-        provider.journal_id = journal
-        return provider
-
-    @classmethod
-    def _token(cls, partner, details, state, provider=None, **values):
-        provider = provider or cls.provider
-        return (
-            cls.env["payment.token"]
-            .sudo()
-            .create(
-                {
-                    "provider_id": provider.id,
-                    "payment_method_id": cls.env.ref(
-                        "payment_demo.payment_method_demo"
-                    ).id,
-                    "payment_details": details,
-                    "partner_id": partner.id,
-                    "provider_ref": f"demo-{details}",
-                    "demo_simulated_state": state,
-                    **values,
-                }
-            )
-        )
 
     @classmethod
     def _create_contract(
@@ -251,6 +199,17 @@ class ContractChargeCommon(AccountTestInvoicingCommon, MockEmail):
         if invoice:
             domain.append(("invoice_id", "=", invoice.id))
         return self.env[ATTEMPT].search(domain, order="id")
+
+    def _may_invoice(self):
+        self.invoice_job("2026-05-01 06:00:00")
+        invoice = self.invoices()
+        self.assertEqual(len(invoice), 1)
+        return invoice
+
+    def _transactions(self, invoice):
+        return self.env["payment.transaction"].search(
+            [("invoice_ids", "in", invoice.ids)]
+        )
 
     def invoices(self, contract=None):
         return (contract or self.ca)._get_related_invoices().sorted("id")
