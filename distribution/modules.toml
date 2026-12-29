@@ -833,6 +833,11 @@ source = "suite"
 licence = "AGPL-3"
 covers = "A lead or opportunity per booking, with the answers and the visitor's origin"
 
+[module.contract_payment_token]
+source = "suite"
+licence = "AGPL-3"
+covers = "Automatic charges of contract invoices to a saved payment method"
+
 [module.stock_barcodes]
 source = "suite"
 licence = "AGPL-3"

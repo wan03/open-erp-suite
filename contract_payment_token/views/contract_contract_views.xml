@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 open-erp-suite contributors
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <record id="contract_contract_form_view" model="ir.ui.view">
+        <field name="name">contract.contract form (contract_payment_token)</field>
+        <field name="model">contract.contract</field>
+        <field name="inherit_id" ref="contract.contract_contract_form_view" />
+        <field name="arch" type="xml">
+            <header position="inside">
+                <button
+                    name="action_charge_hold"
+                    type="object"
+                    string="Put automatic charges on hold"
+                    groups="account.group_account_invoice"
+                    invisible="contract_type != 'sale' or charge_on_hold or not charge_automatically"
+                />
+                <button
+                    name="action_charge_resume"
+                    type="object"
+                    string="Resume automatic charges"
+                    class="btn-primary"
+                    groups="account.group_account_invoice"
+                    invisible="not charge_on_hold"
+                />
+                <button
+                    name="action_charge_set_token"
+                    type="object"
+                    string="Change payment method"
+                    groups="account.group_account_invoice"
+                    invisible="contract_type != 'sale'"
+                />
+            </header>
+            <div name="button_box" position="before">
+                <!-- R22 -->
+                <div
+                    class="alert alert-warning"
+                    role="alert"
+                    invisible="not payment_token_unusable"
+                >
+                    The payment method of this contract can no longer be used: it was removed, or its provider cannot charge it any more.
+                </div>
+                <div
+                    class="alert alert-warning"
+                    role="alert"
+                    invisible="not charge_on_hold"
+                >
+                    Automatic charges are on hold: <field
+                    name="charge_hold_reason"
+                    class="d-inline"
+                />
+                </div>
+                <div
+                    class="alert alert-danger"
+                    role="alert"
+                    invisible="not charge_failing"
+                >
+                    An invoice of this contract is unpaid after its last automatic charge was declined.
+                </div>
+            </div>
+            <div name="button_box" position="inside">
+                <button
+                    name="action_view_charge_attempts"
+                    type="object"
+                    icon="fa-credit-card"
+                    class="oe_stat_button"
+                    groups="account.group_account_invoice"
+                    invisible="contract_type != 'sale'"
+                >
+                    <field
+                        string="Charges"
+                        name="charge_attempt_count"
+                        widget="statinfo"
+                    />
+                </button>
+            </div>
+            <field name="payment_term_id" position="after">
+                <field
+                    name="charge_automatically"
+                    invisible="contract_type != 'sale'"
+                />
+                <field
+                    name="payment_token_id"
+                    invisible="contract_type != 'sale'"
+                    options="{'no_create': True}"
+                />
+                <field name="payment_token_unusable" invisible="1" />
+                <field name="charge_on_hold" invisible="1" />
+                <field name="charge_failing" invisible="1" />
+            </field>
+        </field>
+    </record>
+
+    <record id="contract_contract_search_view" model="ir.ui.view">
+        <field name="name">contract.contract search (contract_payment_token)</field>
+        <field name="model">contract.contract</field>
+        <field name="inherit_id" ref="contract.contract_contract_search_view" />
+        <field name="arch" type="xml">
+            <search position="inside">
+                <filter
+                    name="charge_on_hold"
+                    string="Charges on hold"
+                    domain="[('charge_on_hold', '=', True)]"
+                />
+                <filter
+                    name="charge_failing"
+                    string="Charge failing"
+                    domain="[('charge_failing', '=', True)]"
+                />
+            </search>
+        </field>
+    </record>
+
+    <record id="contract_template_form_view" model="ir.ui.view">
+        <field name="name">contract.template form (contract_payment_token)</field>
+        <field name="model">contract.template</field>
+        <field name="inherit_id" ref="contract.contract_template_form_view" />
+        <field name="arch" type="xml">
+            <field name="contract_type" position="after">
+                <field
+                    name="charge_automatically"
+                    invisible="contract_type != 'sale'"
+                />
+            </field>
+        </field>
+    </record>
+</odoo>

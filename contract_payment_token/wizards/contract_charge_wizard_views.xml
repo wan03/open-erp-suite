@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 open-erp-suite contributors
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <record id="contract_charge_wizard_form_view" model="ir.ui.view">
+        <field name="name">contract.charge.wizard form</field>
+        <field name="model">contract.charge.wizard</field>
+        <field name="arch" type="xml">
+            <form>
+                <field name="mode" invisible="1" />
+                <field name="contract_id" invisible="1" />
+                <field name="allowed_token_ids" invisible="1" />
+                <div
+                    class="alert alert-warning"
+                    role="alert"
+                    invisible="mode != 'resume'"
+                >
+                    <field name="message" nolabel="1" />
+                </div>
+                <group>
+                    <field
+                        name="reason"
+                        invisible="mode != 'hold'"
+                        required="mode == 'hold'"
+                    />
+                    <field
+                        name="payment_token_id"
+                        invisible="mode != 'token'"
+                        options="{'no_create': True}"
+                    />
+                </group>
+                <footer>
+                    <button
+                        name="action_confirm"
+                        type="object"
+                        string="Confirm"
+                        class="btn-primary"
+                    />
+                    <button special="cancel" string="Cancel" />
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

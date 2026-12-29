@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 open-erp-suite contributors
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <!-- R37 -->
+    <template
+        id="portal_contract_page"
+        name="Contract payment method"
+        inherit_id="contract.portal_contract_page"
+    >
+        <xpath expr="//div[@id='item_details']" position="before">
+            <t
+                t-if="contract.contract_type == 'sale' and contract.charge_automatically"
+            >
+                <t t-set="charge_contract" t-value="contract.sudo()" />
+                <t t-set="charge_token" t-value="charge_contract.payment_token_id" />
+                <t
+                    t-set="charge_token_ok"
+                    t-value="charge_token and charge_contract._charge_token_usable()"
+                />
+                <t
+                    t-set="charge_tokens"
+                    t-value="charge_contract._charge_usable_tokens()"
+                />
+                <t
+                    t-set="charge_status"
+                    t-value="charge_contract._charge_portal_status()"
+                />
+                <t
+                    t-set="charge_open"
+                    t-value="charge_contract._charge_open_amount()"
+                />
+                <div id="contract_payment_method" class="row mt-4 mb-4">
+                    <div class="col-12">
+                        <h5>Payment method</h5>
+                        <p class="mb-2">
+                            <t t-if="charge_token_ok">
+                                Your invoices are charged to <strong
+                                t-out="charge_token.display_name"
+                            />.
+                            </t>
+                            <t t-else="">No payment method</t>
+                        </p>
+                        <div
+                            t-if="charge_status"
+                            class="alert alert-warning"
+                            role="alert"
+                            t-out="charge_status"
+                        />
+                        <p t-if="charge_open" class="mb-2">
+                            Open amount: <strong
+                            t-out="charge_open"
+                            t-options="{'widget': 'monetary', 'display_currency': charge_contract.currency_id}"
+                        />
+                        </p>
+                        <form
+                            t-if="charge_tokens"
+                            t-attf-action="/my/contracts/#{charge_contract.id}/payment_method"
+                            method="post"
+                            class="d-flex flex-wrap gap-2 align-items-center"
+                        >
+                            <input
+                                type="hidden"
+                                name="csrf_token"
+                                t-att-value="request.csrf_token()"
+                            />
+                            <select
+                                name="token_id"
+                                class="form-select w-auto"
+                                aria-label="Payment method"
+                            >
+                                <t t-foreach="charge_tokens" t-as="charge_option">
+                                    <option
+                                        t-att-value="charge_option.id"
+                                        t-att-selected="charge_option == charge_token"
+                                        t-out="charge_option.display_name"
+                                    />
+                                </t>
+                            </select>
+                            <button type="submit" class="btn btn-primary">Save</button>
+                        </form>
+                        <p class="mt-2 mb-0">
+                            <a href="/my/payment_method">Add a new payment method</a>
+                        </p>
+                    </div>
+                </div>
+            </t>
+        </xpath>
+    </template>
+
+    <template id="portal_payment_method_error" name="Payment method not saved">
+        <t t-call="portal.portal_layout">
+            <div class="alert alert-danger mt-4" role="alert">
+                <p class="mb-1">
+                    <strong>The payment method was not saved.</strong>
+                </p>
+                <p class="mb-0" t-out="error" />
+            </div>
+            <a t-if="contract" t-att-href="contract.access_url">Back to the contract</a>
+        </t>
+    </template>
+</odoo>

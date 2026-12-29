@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 open-erp-suite contributors
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo noupdate="1">
+    <!-- R25 -->
+    <record id="ir_cron_contract_charge" model="ir.cron">
+        <field name="name">Contracts: charge saved payment methods</field>
+        <field name="model_id" ref="model_contract_charge_attempt" />
+        <field name="state">code</field>
+        <field name="code">model._cron_charge()</field>
+        <field name="user_id" ref="base.user_root" />
+        <field name="interval_number">1</field>
+        <field name="interval_type">hours</field>
+    </record>
+    <!-- R33, R35 -->
+    <record id="ir_cron_contract_charge_followup" model="ir.cron">
+        <field name="name">Contracts: pending charges and unpaid contracts</field>
+        <field name="model_id" ref="model_contract_charge_attempt" />
+        <field name="state">code</field>
+        <field name="code">model._cron_charge_followup()</field>
+        <field name="user_id" ref="base.user_root" />
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
+    </record>
+</odoo>

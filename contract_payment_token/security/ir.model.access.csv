@@ -1,0 +1,3 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_contract_charge_attempt_billing,contract.charge.attempt billing,model_contract_charge_attempt,account.group_account_invoice,1,0,0,0
+access_contract_charge_wizard_billing,contract.charge.wizard billing,model_contract_charge_wizard,account.group_account_invoice,1,1,1,0
