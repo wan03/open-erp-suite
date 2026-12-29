@@ -60,4 +60,70 @@
             </div>
         </t>
     </template>
+    <!-- R53b: what a GET of the portal confirm link shows. -->
+    <template id="portal_booking_confirm" name="Booking portal: confirm">
+        <t t-call="portal.portal_layout">
+            <div
+                id="booking_content"
+                class="o_portal_content col-12 o_wrb_portal_confirm"
+            >
+                <div id="card_header" data-anchor="true">
+                    <t t-call="resource_booking.resource_booking_portal_header" />
+                </div>
+                <div class="mb-1">
+                    <strong>Type:</strong>
+                    <span t-out="booking_sudo.type_id.name" />
+                </div>
+                <div t-if="booking_sudo.meeting_id" class="mb-1">
+                    <strong>Booked for:</strong>
+                    <span t-out="booking_sudo.meeting_id.display_time" />
+                </div>
+                <div class="mb-1 o_wrb_portal_confirm_when">
+                    <strong>Requested time:</strong>
+                    <span t-out="when_text['weekday']" />
+                    <span t-out="when_text['date']" />
+                    <span t-out="when_text['start']" />
+                    (<span t-out="when_text['tz']" />)
+                </div>
+                <div t-if="booking_sudo.location" class="mb-1">
+                    <strong>Where:</strong>
+                    <span t-out="booking_sudo.location" />
+                </div>
+                <t t-if="can_confirm">
+                    <p class="mt-3">Book this time and confirm the booking?</p>
+                    <form
+                        method="post"
+                        class="o_wrb_portal_confirm_form"
+                        t-att-action="confirm_action"
+                    >
+                        <input
+                            type="hidden"
+                            name="csrf_token"
+                            t-att-value="request.csrf_token()"
+                        />
+                        <input
+                            t-if="access_token"
+                            type="hidden"
+                            name="access_token"
+                            t-att-value="access_token"
+                        />
+                        <input type="hidden" name="when" t-att-value="when" />
+                        <button
+                            type="submit"
+                            class="btn btn-primary"
+                        >Yes, confirm this time</button>
+                        <a
+                            t-att-href="booking_sudo.get_portal_url(suffix='/schedule')"
+                            class="btn btn-link"
+                        >Pick another time</a>
+                    </form>
+                </t>
+                <t t-else="">
+                    <div class="mt-3">
+                        <t t-call="website_resource_booking.booking_changes_closed" />
+                    </div>
+                </t>
+            </div>
+        </t>
+    </template>
 </odoo>
