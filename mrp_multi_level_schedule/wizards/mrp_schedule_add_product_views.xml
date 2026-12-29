@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 open-erp-suite contributors
+     License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl). -->
+<odoo>
+    <record id="mrp_schedule_add_product_form" model="ir.ui.view">
+        <field name="name">mrp.schedule.add.product.form</field>
+        <field name="model">mrp.schedule.add.product</field>
+        <field name="arch" type="xml">
+            <form string="Add products">
+                <group>
+                    <field name="mrp_area_id" readonly="1" />
+                    <field
+                        name="product_ids"
+                        widget="many2many_tags"
+                        options="{'no_create': True}"
+                    />
+                    <field name="with_components" />
+                </group>
+                <footer>
+                    <button
+                        name="action_apply"
+                        string="Add"
+                        type="object"
+                        class="btn-primary"
+                        data-hotkey="q"
+                    />
+                    <button string="Cancel" special="cancel" data-hotkey="x" />
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

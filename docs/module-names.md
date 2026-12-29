@@ -35,3 +35,4 @@ Every module of this repository, with a one-line purpose (see `standards/naming.
 | `resource_booking_crm_lead`                | A lead or opportunity per OCA `resource_booking` booking, with its answers, the visitor's origin and notes on later changes.    |
 | `contract_payment_token`                   | Charge a contract's saved payment method when its invoices are issued: retries, holds, emails, portal choice.                   |
 | `contract_revenue_report`                  | Monthly recurring revenue of OCA customer contracts: new, expansion, reactivation, contraction, churn, rates.                   |
+| `mrp_multi_level_schedule`                 | A period-by-product demand schedule on OCA multi-level MRP: forecasts, plan figures, recompute, ordering.                       |

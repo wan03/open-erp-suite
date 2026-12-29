@@ -38,6 +38,10 @@ odoo-addon-resource_booking==19.0.1.0.2
 odoo-addon-currency_rate_update==19.0.1.0.1.12
 # contract_payment_token (specs/contract_recurring_revenue.md, 0.5): the OCA contract
 # family at the releases the spec was read from.
+# mrp_multi_level_schedule (specs/mrp_multi_level_schedule.md, 0.1 and 1): the OCA planning
+# engine the demand schedule sits on, at the versions the distribution lock pins. It brings
+# mrp_multi_level, stock_demand_estimate and mrp_warehouse_calendar.
+odoo-addon-mrp_multi_level_estimate==19.0.1.0.0.2
 # contract_revenue_report (specs/contract_recurring_revenue.md, 0.5): OCA's contract
 # family at the releases the spec was read from. AGPL-3, used as module dependencies.
 odoo-addon-contract==19.0.1.7.1.4
