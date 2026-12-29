@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 open-erp-suite contributors
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo noupdate="1">
+    <!-- R50: users see only the rows and summary lines of their companies. -->
+    <record id="rule_contract_revenue_month_company" model="ir.rule">
+        <field name="name">Recurring revenue rows: allowed companies</field>
+        <field name="model_id" ref="model_contract_revenue_month" />
+        <field name="global" eval="True" />
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_contract_revenue_summary_company" model="ir.rule">
+        <field name="name">Recurring revenue summary: allowed companies</field>
+        <field name="model_id" ref="model_contract_revenue_summary" />
+        <field name="global" eval="True" />
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+</odoo>

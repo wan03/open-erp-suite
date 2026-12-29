@@ -1,0 +1,3 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_contract_revenue_month_user,contract.revenue.month billing,model_contract_revenue_month,account.group_account_invoice,1,0,0,0
+access_contract_revenue_summary_user,contract.revenue.summary billing,model_contract_revenue_summary,account.group_account_invoice,1,0,0,0

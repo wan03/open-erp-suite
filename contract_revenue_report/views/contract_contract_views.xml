@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 open-erp-suite contributors
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <!-- R16: the Revenue history smart button. -->
+    <record id="contract_contract_form_view" model="ir.ui.view">
+        <field name="name">contract.contract form (contract_revenue_report)</field>
+        <field name="model">contract.contract</field>
+        <field name="inherit_id" ref="contract.contract_contract_form_view" />
+        <field name="arch" type="xml">
+            <div name="button_box" position="inside">
+                <button
+                    name="action_view_revenue_months"
+                    type="object"
+                    icon="fa-line-chart"
+                    class="oe_stat_button"
+                    invisible="contract_type != 'sale'"
+                    groups="account.group_account_invoice"
+                >
+                    <field
+                        name="revenue_month_count"
+                        string="Revenue history"
+                        widget="statinfo"
+                    />
+                </button>
+            </div>
+        </field>
+    </record>
+</odoo>
