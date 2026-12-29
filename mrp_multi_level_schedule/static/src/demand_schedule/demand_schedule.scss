@@ -1,0 +1,46 @@
+// Copyright 2026 open-erp-suite contributors
+// License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl).
+.o_mrp_schedule {
+    background-color: $o-view-background-color;
+
+    .o_schedule_table {
+        width: auto;
+        min-width: 100%;
+
+        thead th {
+            position: sticky;
+            top: 0;
+            background-color: $o-view-background-color;
+            z-index: 1;
+        }
+        .o_schedule_row_header {
+            min-width: 14rem;
+        }
+        .o_schedule_row_first > * {
+            border-top-width: 2px;
+        }
+        .o_schedule_cell {
+            min-width: 5.5rem;
+        }
+        .o_schedule_editable {
+            cursor: pointer;
+            background-color: rgba($info, 0.08);
+        }
+        .o_schedule_mixed {
+            background-color: rgba($secondary, 0.12);
+        }
+        .o_schedule_exceeded {
+            box-shadow: inset 0 -2px 0 $warning;
+        }
+        .o_schedule_state_to_release .o_schedule_state {
+            color: $danger;
+            font-weight: bold;
+        }
+        .o_schedule_state_planned .o_schedule_state {
+            color: $info;
+        }
+        .o_schedule_input {
+            min-width: 5rem;
+        }
+    }
+}
