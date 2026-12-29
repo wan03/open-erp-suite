@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 open-erp-suite contributors
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo noupdate="1">
+    <!-- R35 -->
+    <record id="terminate_reason_payment_failed" model="contract.terminate.reason">
+        <field name="name">Automatic payment failed</field>
+        <field name="terminate_comment_required" eval="False" />
+    </record>
+</odoo>

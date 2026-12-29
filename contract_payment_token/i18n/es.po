@@ -1,0 +1,1115 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* contract_payment_token
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+
+#. module: contract_payment_token
+#. odoo-python
+#: code:addons/contract_payment_token/models/contract_charge_attempt.py:0
+msgid "%(invoice)s, attempt %(number)s"
+msgstr "%(invoice)s, intento %(number)s"
+
+#. module: contract_payment_token
+#. odoo-python
+#: code:addons/contract_payment_token/models/res_company.py:0
+msgid ""
+"%(setting)s must be between %(low)s and %(high)s (%(value)s was given)."
+msgstr ""
+"%(setting)s debe estar entre %(low)s y %(high)s (se indicó %(value)s)."
+
+#. module: contract_payment_token
+#. odoo-python
+#: code:addons/contract_payment_token/models/contract_charge_attempt.py:0
+msgid "(deleted)"
+msgstr "(eliminada)"
+
+#. module: contract_payment_token
+#: model:mail.template,body_html:contract_payment_token.mail_template_charge_add_method
+msgid ""
+"<div style=\"margin: 0px; padding: 0px;\">\n"
+"                <t t-set=\"contract\" t-value=\"object.contract_charge_contract_id\"/>\n"
+"                <p>\n"
+"        Hello <t t-out=\"contract.invoice_partner_id.name or ''\"/>,\n"
+"    </p>\n"
+"                <p>\n"
+"        Invoice <strong t-out=\"object.name\"/> of your contract <strong t-out=\"contract.name\"/> could not be charged because the contract has no payment method we can use. The amount due is <strong t-out=\"format_amount(object.amount_residual, object.currency_id)\"/>.\n"
+"    </p>\n"
+"                <p>\n"
+"        Please choose a payment method on the page of your contract. We will then charge the invoice.\n"
+"    </p>\n"
+"                <p>\n"
+"                    <a t-att-href=\"object.get_base_url() + contract.access_url\" style=\"background-color: #875A7B; padding: 8px 16px; color: #fff; border-radius: 5px;\">Choose a payment method</a>\n"
+"                </p>\n"
+"            </div>\n"
+"        "
+msgstr ""
+"<div style=\"margin: 0px; padding: 0px;\">\n"
+"                <t t-set=\"contract\" t-value=\"object.contract_charge_contract_id\"/>\n"
+"                <p>\n"
+"        Hola <t t-out=\"contract.invoice_partner_id.name or ''\"/>,\n"
+"    </p>\n"
+"                <p>\n"
+"        No se pudo cobrar la factura <strong t-out=\"object.name\"/> de su contrato <strong t-out=\"contract.name\"/> porque el contrato no tiene un método de pago que podamos usar. El importe pendiente es <strong t-out=\"format_amount(object.amount_residual, object.currency_id)\"/>.\n"
+"    </p>\n"
+"                <p>\n"
+"        Por favor elija un método de pago en la página de su contrato. Luego cobraremos la factura.\n"
+"    </p>\n"
+"                <p>\n"
+"                    <a t-att-href=\"object.get_base_url() + contract.access_url\" style=\"background-color: #875A7B; padding: 8px 16px; color: #fff; border-radius: 5px;\">Elegir un método de pago</a>\n"
+"                </p>\n"
+"            </div>\n"
+"        "
+
+#. module: contract_payment_token
+#: model:mail.template,body_html:contract_payment_token.mail_template_charge_pay
+msgid ""
+"<div style=\"margin: 0px; padding: 0px;\">\n"
+"                <t t-set=\"contract\" t-value=\"object.contract_charge_contract_id\"/>\n"
+"                <p>\n"
+"        Hello <t t-out=\"contract.invoice_partner_id.name or ''\"/>,\n"
+"    </p>\n"
+"                <p>\n"
+"        We could not charge your payment method for invoice <strong t-out=\"object.name\"/> of your contract <strong t-out=\"contract.name\"/>, and we will not try again. The amount due is <strong t-out=\"format_amount(object.amount_residual, object.currency_id)\"/>.\n"
+"    </p>\n"
+"                <p>\n"
+"        Please pay the invoice online, or choose another payment method on the page of your contract.\n"
+"    </p>\n"
+"                <p>\n"
+"                    <a t-att-href=\"object.get_base_url() + object.get_portal_url()\" style=\"background-color: #875A7B; padding: 8px 16px; color: #fff; border-radius: 5px;\">Pay the invoice</a>\n"
+"                    <a t-att-href=\"object.get_base_url() + contract.access_url\" style=\"padding: 8px 16px;\">View your contract</a>\n"
+"                </p>\n"
+"            </div>\n"
+"        "
+msgstr ""
+"<div style=\"margin: 0px; padding: 0px;\">\n"
+"                <t t-set=\"contract\" t-value=\"object.contract_charge_contract_id\"/>\n"
+"                <p>\n"
+"        Hola <t t-out=\"contract.invoice_partner_id.name or ''\"/>,\n"
+"    </p>\n"
+"                <p>\n"
+"        No pudimos cobrar a su método de pago la factura <strong t-out=\"object.name\"/> de su contrato <strong t-out=\"contract.name\"/> y no lo volveremos a intentar. El importe pendiente es <strong t-out=\"format_amount(object.amount_residual, object.currency_id)\"/>.\n"
+"    </p>\n"
+"                <p>\n"
+"        Por favor pague la factura en línea o elija otro método de pago en la página de su contrato.\n"
+"    </p>\n"
+"                <p>\n"
+"                    <a t-att-href=\"object.get_base_url() + object.get_portal_url()\" style=\"background-color: #875A7B; padding: 8px 16px; color: #fff; border-radius: 5px;\">Pagar la factura</a>\n"
+"                    <a t-att-href=\"object.get_base_url() + contract.access_url\" style=\"padding: 8px 16px;\">Ver su contrato</a>\n"
+"                </p>\n"
+"            </div>\n"
+"        "
+
+#. module: contract_payment_token
+#: model:mail.template,body_html:contract_payment_token.mail_template_charge_retry
+msgid ""
+"<div style=\"margin: 0px; padding: 0px;\">\n"
+"                <t t-set=\"contract\" t-value=\"object.contract_charge_contract_id\"/>\n"
+"                <t t-set=\"attempt\" t-value=\"object.contract_charge_last_attempt_id\"/>\n"
+"                <p>\n"
+"        Hello <t t-out=\"contract.invoice_partner_id.name or ''\"/>,\n"
+"    </p>\n"
+"                <p>\n"
+"        The charge of <t t-out=\"format_amount(attempt.amount or object.amount_residual, attempt.currency_id or object.currency_id)\"/> (<t t-out=\"(attempt.currency_id or object.currency_id).name\"/>) for invoice <strong t-out=\"object.name\"/> of your contract <strong t-out=\"contract.name\"/> to your payment method <t t-out=\"attempt.token_id.display_name or ''\"/> was declined.\n"
+"    </p>\n"
+"                <p>\n"
+"        We will try again on <strong t-out=\"format_date(attempt.next_retry_date, date_format='d MMMM y')\"/>. You can choose another payment method on the page of your contract.\n"
+"    </p>\n"
+"                <p>\n"
+"                    <a t-att-href=\"object.get_base_url() + contract.access_url\" style=\"background-color: #875A7B; padding: 8px 16px; color: #fff; border-radius: 5px;\">View your contract</a>\n"
+"                </p>\n"
+"            </div>\n"
+"        "
+msgstr ""
+"<div style=\"margin: 0px; padding: 0px;\">\n"
+"                <t t-set=\"contract\" t-value=\"object.contract_charge_contract_id\"/>\n"
+"                <t t-set=\"attempt\" t-value=\"object.contract_charge_last_attempt_id\"/>\n"
+"                <p>\n"
+"        Hola <t t-out=\"contract.invoice_partner_id.name or ''\"/>,\n"
+"    </p>\n"
+"                <p>\n"
+"        El cobro de <t t-out=\"format_amount(attempt.amount or object.amount_residual, attempt.currency_id or object.currency_id)\"/> (<t t-out=\"(attempt.currency_id or object.currency_id).name\"/>) de la factura <strong t-out=\"object.name\"/> de su contrato <strong t-out=\"contract.name\"/> a su método de pago <t t-out=\"attempt.token_id.display_name or ''\"/> fue rechazado.\n"
+"    </p>\n"
+"                <p>\n"
+"        Lo intentaremos de nuevo el <strong t-out=\"format_date(attempt.next_retry_date, date_format='d MMMM y')\"/>. Puede elegir otro método de pago en la página de su contrato.\n"
+"    </p>\n"
+"                <p>\n"
+"                    <a t-att-href=\"object.get_base_url() + contract.access_url\" style=\"background-color: #875A7B; padding: 8px 16px; color: #fff; border-radius: 5px;\">Ver su contrato</a>\n"
+"                </p>\n"
+"            </div>\n"
+"        "
+
+#. module: contract_payment_token
+#: model_terms:ir.ui.view,arch_db:contract_payment_token.res_config_settings_view_form
+msgid "<span> days</span>"
+msgstr "<span> días</span>"
+
+#. module: contract_payment_token
+#: model_terms:ir.ui.view,arch_db:contract_payment_token.res_config_settings_view_form
+msgid "<span>days apart</span>"
+msgstr "<span>días entre reintentos</span>"
+
+#. module: contract_payment_token
+#: model_terms:ir.ui.view,arch_db:contract_payment_token.res_config_settings_view_form
+msgid "<span>retries,</span>"
+msgstr "<span>reintentos,</span>"
+
+#. module: contract_payment_token
+#: model_terms:ir.ui.view,arch_db:contract_payment_token.portal_payment_method_error
+msgid "<strong>The payment method was not saved.</strong>"
+msgstr "<strong>No se guardó el método de pago.</strong>"
+
+#. module: contract_payment_token
+#: model_terms:ir.ui.view,arch_db:contract_payment_token.view_move_form
+msgid ""
+"A charge of the contract's saved payment method is queued for this invoice."
+msgstr ""
+"Hay un cobro al método de pago guardado del contrato en cola para esta factura."
+
+#. module: contract_payment_token
+#: model_terms:ir.ui.view,arch_db:contract_payment_token.portal_contract_page
+msgid "Add a new payment method"
+msgstr "Agregar un método de pago nuevo"
+
+#. module: contract_payment_token
+#: model:mail.template,subject:contract_payment_token.mail_template_charge_add_method
+msgid "Add a payment method to pay {{ object.name }}"
+msgstr "Agregue un método de pago para pagar {{ object.name }}"
+
+#. module: contract_payment_token
+#: model:ir.model.fields,field_description:contract_payment_token.field_contract_charge_wizard__allowed_token_ids
+msgid "Allowed Token"
+msgstr "Métodos de pago permitidos"
+
+#. module: contract_payment_token
+#: model:ir.model.fields,field_description:contract_payment_token.field_contract_charge_attempt__amount
+msgid "Amount"
+msgstr "Importe"
+
+#. module: contract_payment_token
+#: model_terms:ir.ui.view,arch_db:contract_payment_token.contract_contract_form_view
+msgid ""
+"An invoice of this contract is unpaid after its last automatic charge was declined."
+msgstr ""
+"Una factura de este contrato sigue sin pagar después de que se rechazara su último cobro automático."
+
+#. module: contract_payment_token
+#: model:ir.model.fields,help:contract_payment_token.field_contract_contract__charge_failing
+msgid "An invoice whose automatic charges have run out is still unpaid."
+msgstr "Una factura cuyos cobros automáticos se agotaron sigue sin pagar."
+
+#. module: contract_payment_token
+#: model:ir.model.fields,field_description:contract_payment_token.field_contract_charge_attempt__attempt_number
+msgid "Attempt Number"
+msgstr "Número de intento"
+
+#. module: contract_payment_token
+#. odoo-python
+#: code:addons/contract_payment_token/models/contract_charge_attempt.py:0
+msgid "Automatic charge not possible"
+msgstr "No se puede hacer el cobro automático"
+
+#. module: contract_payment_token
+#. odoo-python
+#: code:addons/contract_payment_token/models/contract_charge_attempt.py:0
+msgid ""
+"Automatic charge of invoice %(invoice)s (%(amount)s), attempt %(number)s: %(outcome)s."
+msgstr ""
+"Cobro automático de la factura %(invoice)s (%(amount)s), intento %(number)s: %(outcome)s."
+
+#. module: contract_payment_token
+#. odoo-python
+#: code:addons/contract_payment_token/models/contract_charge_attempt.py:0
+msgid "Automatic charge still pending"
+msgstr "Cobro automático todavía pendiente"
+
+#. module: contract_payment_token
+#: model:ir.actions.act_window,name:contract_payment_token.contract_charge_attempt_action
+#: model:ir.ui.menu,name:contract_payment_token.contract_charge_attempt_menu
+msgid "Automatic charges"
+msgstr "Cobros automáticos"
+
+#. module: contract_payment_token
+#: model_terms:ir.ui.view,arch_db:contract_payment_token.contract_contract_form_view
+msgid "Automatic charges are on hold:"
+msgstr "Los cobros automáticos están en espera:"
+
+#. module: contract_payment_token
+#. odoo-python
+#: code:addons/contract_payment_token/models/contract_contract.py:0
+msgid ""
+"Automatic charges are paused. We will contact you before charging your payment method again."
+msgstr ""
+"Los cobros automáticos están detenidos. Le contactaremos antes de volver a cobrar a su método de pago."
+
+#. module: contract_payment_token
+#: model:ir.model,name:contract_payment_token.model_contract_charge_wizard
+msgid "Automatic charges of a contract"
+msgstr "Cobros automáticos de un contrato"
+
+#. module: contract_payment_token
+#: model:ir.model.fields,field_description:contract_payment_token.field_contract_contract__charge_on_hold
+msgid "Automatic charges on hold"
+msgstr "Cobros automáticos en espera"
+
+#. module: contract_payment_token
+#. odoo-python
+#: code:addons/contract_payment_token/models/contract_contract.py:0
+msgid "Automatic charges put on hold by %(user)s. Reason: %(reason)s"
+msgstr "%(user)s puso en espera los cobros automáticos. Motivo: %(reason)s"
+
+#. module: contract_payment_token
+#. odoo-python
+#: code:addons/contract_payment_token/models/contract_charge_attempt.py:0
+msgid "Automatic charges ran out"
+msgstr "Se agotaron los cobros automáticos"
+
+#. module: contract_payment_token
+#. odoo-python
+#: code:addons/contract_payment_token/models/contract_contract.py:0
+msgid "Automatic charges resumed by %(user)s. Charges queued: %(count)s."
+msgstr "%(user)s reanudó los cobros automáticos. Cobros en cola: %(count)s."
+
+#. module: contract_payment_token
+#: model_terms:ir.ui.view,arch_db:contract_payment_token.res_config_settings_view_form
+msgid "Automatic contract charges"
+msgstr "Cobros automáticos de contratos"
+
+#. module: contract_payment_token
+#: model:ir.model.fields,field_description:contract_payment_token.field_res_company__contract_charge_retries
+#: model:ir.model.fields,field_description:contract_payment_token.field_res_config_settings__contract_charge_retries
+msgid "Automatic retries after a declined charge"
+msgstr "Reintentos automáticos tras un cobro rechazado"
+
+#. module: contract_payment_token
+#: model_terms:ir.ui.view,arch_db:contract_payment_token.portal_payment_method_error
+msgid "Back to the contract"
+msgstr "Volver al contrato"
+
+#. module: contract_payment_token
+#. odoo-python
+#: code:addons/contract_payment_token/wizards/contract_charge_wizard.py:0
+msgid ""
+"By confirming, you state that you checked at the payment provider every charge of this contract whose outcome is unknown. For any charge where money was taken, register the payment on the invoice first, so that it is not charged twice. The unknown charges are then cancelled, and the invoices that are still open are charged again."
+msgstr ""
+"Al confirmar, declara que verificó con el proveedor de pagos cada cobro de este contrato cuyo resultado es desconocido. Si en algún cobro se tomó dinero, registre primero el pago en la factura, para que no se cobre dos veces. Luego se cancelan los cobros desconocidos y las facturas que siguen abiertas se cobran de nuevo."
+
+#. module: contract_payment_token
+#: model_terms:ir.ui.view,arch_db:contract_payment_token.contract_charge_wizard_form_view
+msgid "Cancel"
+msgstr "Cancelar"
+
+#. module: contract_payment_token
+#: model:ir.model.fields.selection,name:contract_payment_token.selection__contract_charge_attempt__outcome__cancelled
+msgid "Cancelled"
+msgstr "Cancelado"
+
+#. module: contract_payment_token
+#. odoo-python
+#: code:addons/contract_payment_token/models/contract_contract.py:0
+msgid ""
+"Cancelled when %(user)s resumed the automatic charges of contract %(contract)s, after checking the charge at the provider."
+msgstr ""
+"Cancelado cuando %(user)s reanudó los cobros automáticos del contrato %(contract)s, tras verificar el cobro con el proveedor."
+
+#. module: contract_payment_token
+#: model_terms:ir.ui.view,arch_db:contract_payment_token.contract_contract_form_view
+msgid "Change payment method"
+msgstr "Cambiar método de pago"
+
+#. module: contract_payment_token
+#. odoo-python
+#: code:addons/contract_payment_token/models/contract_contract.py:0
+msgid "Change the payment method"
+msgstr "Cambiar el método de pago"
+
+#. module: contract_payment_token
+#: model:ir.model.fields,field_description:contract_payment_token.field_contract_contract__charge_attempt_count
+msgid "Charge Attempt Count"
+msgstr "Número de cobros"
+
+#. module: contract_payment_token
+#: model:ir.model.fields,field_description:contract_payment_token.field_contract_contract__charge_automatically
+#: model:ir.model.fields,field_description:contract_payment_token.field_contract_template__charge_automatically
+msgid "Charge Automatically"
+msgstr "Cobrar automáticamente"
+
+#. module: contract_payment_token
+#: model:ir.model.fields,field_description:contract_payment_token.field_contract_contract__charge_failing
+msgid "Charge Failing"
+msgstr "Cobro fallido"
+
+#. module: contract_payment_token
+#: model:ir.model.fields,field_description:contract_payment_token.field_contract_contract__charge_hold_date
+msgid "Charge Hold Date"
+msgstr "Fecha de la espera"
+
+#. module: contract_payment_token
+#: model:ir.model.fields,field_description:contract_payment_token.field_contract_contract__charge_hold_reason
+msgid "Charge Hold Reason"
+msgstr "Motivo de la espera"
+
+#. module: contract_payment_token
+#: model:ir.model.fields,field_description:contract_payment_token.field_contract_contract__charge_attempt_ids
+msgid "Charge attempts"
+msgstr "Intentos de cobro"
+
+#. module: contract_payment_token
+#: model_terms:ir.ui.view,arch_db:contract_payment_token.contract_contract_search_view
+msgid "Charge failing"
+msgstr "Cobro fallido"
+
+#. module: contract_payment_token
+#: model:ir.model.fields,field_description:contract_payment_token.field_account_bank_statement_line__contract_charge_queued
+#: model:ir.model.fields,field_description:contract_payment_token.field_account_move__contract_charge_queued
+msgid "Charge queued"
+msgstr "Cobro en cola"
+
+#. module: contract_payment_token
+#: model_terms:ir.ui.view,arch_db:contract_payment_token.view_move_form
+msgid "Charge saved payment method"
+msgstr "Cobrar al método de pago guardado"
+
+#. module: contract_payment_token
+#: model:ir.model.fields,help:contract_payment_token.field_contract_contract__charge_automatically
+#: model:ir.model.fields,help:contract_payment_token.field_contract_template__charge_automatically
+msgid ""
+"Charge the contract's saved payment method when its scheduled invoicing issues an invoice."
+msgstr ""
+"Cobrar al método de pago guardado del contrato cuando su facturación programada emite una factura."
+
+#. module: contract_payment_token
+#: model:ir.model.fields,field_description:contract_payment_token.field_account_bank_statement_line__contract_charge_contract_id
+#: model:ir.model.fields,field_description:contract_payment_token.field_account_move__contract_charge_contract_id
+msgid "Charged contract"
+msgstr "Contrato cobrado"
+
+#. module: contract_payment_token
+#: model_terms:ir.ui.view,arch_db:contract_payment_token.contract_contract_form_view
+msgid "Charges"
+msgstr "Cobros"
+
+#. module: contract_payment_token
+#: model_terms:ir.ui.view,arch_db:contract_payment_token.contract_contract_search_view
+msgid "Charges on hold"
+msgstr "Cobros en espera"
+
+#. module: contract_payment_token
+#. odoo-python
+#: code:addons/contract_payment_token/models/contract_charge_attempt.py:0
+msgid "Check an automatic charge at the provider"
+msgstr "Verificar un cobro automático con el proveedor"
+
+#. module: contract_payment_token
+#. odoo-python
+#: code:addons/contract_payment_token/controllers/portal.py:0
+msgid "Choose one of your payment methods."
+msgstr "Elija uno de sus métodos de pago."
+
+#. module: contract_payment_token
+#: model:ir.model,name:contract_payment_token.model_res_company
+msgid "Companies"
+msgstr "Empresas"
+
+#. module: contract_payment_token
+#: model:ir.model.fields,field_description:contract_payment_token.field_contract_charge_attempt__company_id
+msgid "Company"
+msgstr "Empresa"
+
+#. module: contract_payment_token
+#: model:ir.model,name:contract_payment_token.model_res_config_settings
+msgid "Config Settings"
+msgstr "Ajustes de configuración"
+
+#. module: contract_payment_token
+#: model_terms:ir.ui.view,arch_db:contract_payment_token.contract_charge_wizard_form_view
+msgid "Confirm"
+msgstr "Confirmar"
+
+#. module: contract_payment_token
+#. odoo-python
+#: code:addons/contract_payment_token/models/payment_token.py:0
+#: model:ir.model,name:contract_payment_token.model_contract_contract
+#: model:ir.model.fields,field_description:contract_payment_token.field_contract_charge_attempt__contract_id
+#: model:ir.model.fields,field_description:contract_payment_token.field_contract_charge_wizard__contract_id
+#: model_terms:ir.ui.view,arch_db:contract_payment_token.contract_charge_attempt_search_view
+msgid "Contract"
+msgstr "Contrato"
+
+#. module: contract_payment_token
+#: model:ir.model.fields,field_description:contract_payment_token.field_account_bank_statement_line__contract_charge_available
+#: model:ir.model.fields,field_description:contract_payment_token.field_account_move__contract_charge_available
+msgid "Contract Charge Available"
+msgstr "Cobro del contrato disponible"
+
+#. module: contract_payment_token
+#: model:ir.model.fields,field_description:contract_payment_token.field_account_bank_statement_line__contract_charge_last_attempt_id
+#: model:ir.model.fields,field_description:contract_payment_token.field_account_move__contract_charge_last_attempt_id
+msgid "Contract Charge Last Attempt"
+msgstr "Último intento de cobro del contrato"
+
+#. module: contract_payment_token
+#: model:ir.model,name:contract_payment_token.model_contract_template
+msgid "Contract Template"
+msgstr "Plantilla de contrato"
+
+#. module: contract_payment_token
+#: model:ir.model,name:contract_payment_token.model_contract_charge_attempt
+msgid "Contract charge attempt"
+msgstr "Intento de cobro de contrato"
+
+#. module: contract_payment_token
+#. odoo-python
+#: code:addons/contract_payment_token/models/contract_charge_attempt.py:0
+msgid ""
+"Contract terminated because its automatic charges ran out. Unpaid invoices: %(invoices)s"
+msgstr ""
+"Contrato terminado porque se agotaron sus cobros automáticos. Facturas sin pagar: %(invoices)s"
+
+#. module: contract_payment_token
+#: model:mail.template,name:contract_payment_token.mail_template_charge_add_method
+msgid "Contract: add a payment method"
+msgstr "Contrato: agregar un método de pago"
+
+#. module: contract_payment_token
+#: model:mail.template,name:contract_payment_token.mail_template_charge_pay
+msgid "Contract: charge declined, please pay"
+msgstr "Contrato: cobro rechazado, favor de pagar"
+
+#. module: contract_payment_token
+#: model:mail.template,name:contract_payment_token.mail_template_charge_retry
+msgid "Contract: charge declined, will retry"
+msgstr "Contrato: cobro rechazado, se reintentará"
+
+#. module: contract_payment_token
+#: model:ir.actions.server,name:contract_payment_token.ir_cron_contract_charge_ir_actions_server
+msgid "Contracts: charge saved payment methods"
+msgstr "Contratos: cobrar a los métodos de pago guardados"
+
+#. module: contract_payment_token
+#: model:ir.actions.server,name:contract_payment_token.ir_cron_contract_charge_followup_ir_actions_server
+msgid "Contracts: pending charges and unpaid contracts"
+msgstr "Contratos: cobros pendientes y contratos sin pagar"
+
+#. module: contract_payment_token
+#: model:ir.model.fields,field_description:contract_payment_token.field_contract_charge_attempt__create_uid
+#: model:ir.model.fields,field_description:contract_payment_token.field_contract_charge_wizard__create_uid
+msgid "Created by"
+msgstr "Creado por"
+
+#. module: contract_payment_token
+#: model:ir.model.fields,field_description:contract_payment_token.field_contract_charge_attempt__create_date
+#: model:ir.model.fields,field_description:contract_payment_token.field_contract_charge_wizard__create_date
+msgid "Created on"
+msgstr "Creado el"
+
+#. module: contract_payment_token
+#: model:ir.model.fields,field_description:contract_payment_token.field_contract_charge_attempt__currency_id
+msgid "Currency"
+msgstr "Moneda"
+
+#. module: contract_payment_token
+#: model:ir.model.fields,field_description:contract_payment_token.field_contract_charge_attempt__partner_id
+msgid "Customer"
+msgstr "Cliente"
+
+#. module: contract_payment_token
+#: model:ir.model.fields,field_description:contract_payment_token.field_res_company__contract_charge_retry_days
+#: model:ir.model.fields,field_description:contract_payment_token.field_res_config_settings__contract_charge_retry_days
+msgid "Days between retries"
+msgstr "Días entre reintentos"
+
+#. module: contract_payment_token
+#: model:ir.model.fields,help:contract_payment_token.field_res_company__contract_charge_retry_days
+#: model:ir.model.fields,help:contract_payment_token.field_res_config_settings__contract_charge_retry_days
+msgid "Days to wait after a declined charge before trying again (1 to 30)."
+msgstr ""
+"Días de espera después de un cobro rechazado antes de volver a intentar (1 a 30)."
+
+#. module: contract_payment_token
+#: model:ir.model.fields.selection,name:contract_payment_token.selection__contract_charge_attempt__outcome__declined
+#: model:ir.model.fields.selection,name:contract_payment_token.selection__contract_charge_attempt__reason_code__declined
+msgid "Declined"
+msgstr "Rechazado"
+
+#. module: contract_payment_token
+#: model_terms:ir.ui.view,arch_db:contract_payment_token.contract_charge_attempt_search_view
+msgid "Declined or unknown"
+msgstr "Rechazado o desconocido"
+
+#. module: contract_payment_token
+#: model:ir.model.fields,field_description:contract_payment_token.field_account_move__display_name
+#: model:ir.model.fields,field_description:contract_payment_token.field_contract_charge_attempt__display_name
+#: model:ir.model.fields,field_description:contract_payment_token.field_contract_charge_wizard__display_name
+#: model:ir.model.fields,field_description:contract_payment_token.field_contract_contract__display_name
+#: model:ir.model.fields,field_description:contract_payment_token.field_contract_template__display_name
+#: model:ir.model.fields,field_description:contract_payment_token.field_payment_token__display_name
+#: model:ir.model.fields,field_description:contract_payment_token.field_payment_transaction__display_name
+#: model:ir.model.fields,field_description:contract_payment_token.field_res_company__display_name
+#: model:ir.model.fields,field_description:contract_payment_token.field_res_config_settings__display_name
+msgid "Display Name"
+msgstr "Nombre mostrado"
+
+#. module: contract_payment_token
+#: model_terms:ir.ui.view,arch_db:contract_payment_token.res_config_settings_view_form
+msgid "Email the paid invoice"
+msgstr "Enviar la factura pagada por correo"
+
+#. module: contract_payment_token
+#: model:ir.model.fields,field_description:contract_payment_token.field_res_company__contract_charge_send_invoice
+#: model:ir.model.fields,field_description:contract_payment_token.field_res_config_settings__contract_charge_send_invoice
+msgid "Email the paid invoice after a successful charge"
+msgstr "Enviar la factura pagada por correo tras un cobro exitoso"
+
+#. module: contract_payment_token
+#: model:ir.model.fields.selection,name:contract_payment_token.selection__contract_charge_attempt__reason_code__error
+msgid "Error"
+msgstr "Error"
+
+#. module: contract_payment_token
+#. odoo-python
+#: code:addons/contract_payment_token/wizards/contract_charge_wizard.py:0
+msgid "Give a reason for the hold."
+msgstr "Indique un motivo para la espera."
+
+#. module: contract_payment_token
+#: model:ir.model.fields,help:contract_payment_token.field_res_company__contract_charge_retries
+#: model:ir.model.fields,help:contract_payment_token.field_res_config_settings__contract_charge_retries
+msgid "How many more times a declined automatic charge is tried (0 to 10)."
+msgstr "Cuántas veces más se intenta un cobro automático rechazado (0 a 10)."
+
+#. module: contract_payment_token
+#: model_terms:ir.ui.view,arch_db:contract_payment_token.res_config_settings_view_form
+msgid ""
+"How many more times a declined charge is tried (0 to 10), and the days between tries (1 to 30)."
+msgstr ""
+"Cuántas veces más se intenta un cobro rechazado (0 a 10) y los días entre intentos (1 a 30)."
+
+#. module: contract_payment_token
+#: model:ir.model.fields,field_description:contract_payment_token.field_account_move__id
+#: model:ir.model.fields,field_description:contract_payment_token.field_contract_charge_attempt__id
+#: model:ir.model.fields,field_description:contract_payment_token.field_contract_charge_wizard__id
+#: model:ir.model.fields,field_description:contract_payment_token.field_contract_contract__id
+#: model:ir.model.fields,field_description:contract_payment_token.field_contract_template__id
+#: model:ir.model.fields,field_description:contract_payment_token.field_payment_token__id
+#: model:ir.model.fields,field_description:contract_payment_token.field_payment_transaction__id
+#: model:ir.model.fields,field_description:contract_payment_token.field_res_company__id
+#: model:ir.model.fields,field_description:contract_payment_token.field_res_config_settings__id
+msgid "ID"
+msgstr "ID"
+
+#. module: contract_payment_token
+#: model:ir.model.fields,field_description:contract_payment_token.field_contract_charge_attempt__invoice_id
+msgid "Invoice"
+msgstr "Factura"
+
+#. module: contract_payment_token
+#. odoo-python
+#: code:addons/contract_payment_token/models/contract_charge_attempt.py:0
+msgid ""
+"Invoice %(invoice)s of contract %(contract)s is still unpaid after its last automatic charge was declined."
+msgstr ""
+"La factura %(invoice)s del contrato %(contract)s sigue sin pagar después de que se rechazara su último cobro automático."
+
+#. module: contract_payment_token
+#. odoo-python
+#: code:addons/contract_payment_token/models/contract_charge_attempt.py:0
+msgid "Invoice %(invoice)s of contract %(contract)s: %(error)s"
+msgstr "Factura %(invoice)s del contrato %(contract)s: %(error)s"
+
+#. module: contract_payment_token
+#: model:ir.model.fields.selection,name:contract_payment_token.selection__contract_charge_attempt__reason_code__invoice_cancelled
+msgid "Invoice cancelled"
+msgstr "Factura cancelada"
+
+#. module: contract_payment_token
+#. odoo-python
+#: code:addons/contract_payment_token/models/contract_charge_attempt.py:0
+msgid "Invoice could not be posted for its automatic charge"
+msgstr "No se pudo validar la factura para su cobro automático"
+
+#. module: contract_payment_token
+#: model:ir.model,name:contract_payment_token.model_account_move
+msgid "Journal Entry"
+msgstr "Asiento contable"
+
+#. module: contract_payment_token
+#: model:ir.model.fields,field_description:contract_payment_token.field_contract_charge_attempt__write_uid
+#: model:ir.model.fields,field_description:contract_payment_token.field_contract_charge_wizard__write_uid
+msgid "Last Updated by"
+msgstr "Última actualización por"
+
+#. module: contract_payment_token
+#: model:ir.model.fields,field_description:contract_payment_token.field_contract_charge_attempt__write_date
+#: model:ir.model.fields,field_description:contract_payment_token.field_contract_charge_wizard__write_date
+msgid "Last Updated on"
+msgstr "Última actualización el"
+
+#. module: contract_payment_token
+#: model:ir.model.fields,field_description:contract_payment_token.field_contract_charge_attempt__is_last
+msgid "Last automatic attempt"
+msgstr "Último intento automático"
+
+#. module: contract_payment_token
+#: model:ir.model.fields.selection,name:contract_payment_token.selection__contract_charge_attempt__origin__manual
+msgid "Manual request"
+msgstr "Solicitud manual"
+
+#. module: contract_payment_token
+#: model:ir.model.fields,field_description:contract_payment_token.field_contract_charge_wizard__message
+msgid "Message"
+msgstr "Mensaje"
+
+#. module: contract_payment_token
+#: model:ir.model.fields,field_description:contract_payment_token.field_contract_charge_wizard__mode
+msgid "Mode"
+msgstr "Modo"
+
+#. module: contract_payment_token
+#: model:ir.model.fields.selection,name:contract_payment_token.selection__contract_charge_attempt__origin__new_token
+msgid "New payment method"
+msgstr "Método de pago nuevo"
+
+#. module: contract_payment_token
+#: model:ir.model.fields,field_description:contract_payment_token.field_contract_charge_attempt__next_retry_date
+msgid "Next retry"
+msgstr "Próximo reintento"
+
+#. module: contract_payment_token
+#: model:ir.model.fields,field_description:contract_payment_token.field_contract_charge_attempt__no_token_notified
+msgid "No Token Notified"
+msgstr "Aviso de falta de método de pago enviado"
+
+#. module: contract_payment_token
+#: model_terms:ir.ui.view,arch_db:contract_payment_token.portal_contract_page
+msgid "No payment method"
+msgstr "Sin método de pago"
+
+#. module: contract_payment_token
+#: model:ir.model.fields.selection,name:contract_payment_token.selection__contract_charge_attempt__reason_code__no_token
+msgid "No usable payment method"
+msgstr "Sin método de pago utilizable"
+
+#. module: contract_payment_token
+#: model:ir.model.fields.selection,name:contract_payment_token.selection__contract_charge_attempt__outcome__not_attempted
+msgid "Not attempted"
+msgstr "No intentado"
+
+#. module: contract_payment_token
+#: model:ir.model.fields.selection,name:contract_payment_token.selection__contract_charge_attempt__reason_code__nothing_due
+msgid "Nothing to charge"
+msgstr "Nada que cobrar"
+
+#. module: contract_payment_token
+#: model:ir.model.fields.selection,name:contract_payment_token.selection__contract_charge_attempt__reason_code__on_hold
+msgid "On hold"
+msgstr "En espera"
+
+#. module: contract_payment_token
+#. odoo-python
+#: code:addons/contract_payment_token/models/contract_contract.py:0
+msgid "Only billing users can manage automatic charges."
+msgstr ""
+"Solo los usuarios de facturación pueden gestionar los cobros automáticos."
+
+#. module: contract_payment_token
+#: model_terms:ir.ui.view,arch_db:contract_payment_token.portal_contract_page
+msgid "Open amount:"
+msgstr "Importe pendiente:"
+
+#. module: contract_payment_token
+#: model:ir.model.fields,field_description:contract_payment_token.field_contract_charge_attempt__origin
+msgid "Origin"
+msgstr "Origen"
+
+#. module: contract_payment_token
+#: model:ir.model.fields,field_description:contract_payment_token.field_contract_charge_attempt__outcome
+#: model_terms:ir.ui.view,arch_db:contract_payment_token.contract_charge_attempt_search_view
+msgid "Outcome"
+msgstr "Resultado"
+
+#. module: contract_payment_token
+#: model:ir.model.fields,field_description:contract_payment_token.field_contract_charge_attempt__date_outcome
+msgid "Outcome on"
+msgstr "Resultado el"
+
+#. module: contract_payment_token
+#: model:ir.model.fields.selection,name:contract_payment_token.selection__contract_charge_attempt__outcome__paid
+msgid "Paid"
+msgstr "Pagado"
+
+#. module: contract_payment_token
+#: model:ir.model,name:contract_payment_token.model_payment_token
+msgid "Payment Token"
+msgstr "Método de pago"
+
+#. module: contract_payment_token
+#: model:ir.model.fields,field_description:contract_payment_token.field_contract_contract__payment_token_unusable
+msgid "Payment Token Unusable"
+msgstr "Método de pago no utilizable"
+
+#. module: contract_payment_token
+#: model:ir.model,name:contract_payment_token.model_payment_transaction
+msgid "Payment Transaction"
+msgstr "Transacción de pago"
+
+#. module: contract_payment_token
+#: model:ir.model.fields.selection,name:contract_payment_token.selection__contract_charge_attempt__reason_code__in_progress
+msgid "Payment in progress"
+msgstr "Pago en curso"
+
+#. module: contract_payment_token
+#: model:ir.model.fields,field_description:contract_payment_token.field_contract_charge_attempt__token_id
+#: model:ir.model.fields,field_description:contract_payment_token.field_contract_charge_wizard__payment_token_id
+#: model:ir.model.fields,field_description:contract_payment_token.field_contract_contract__payment_token_id
+#: model:ir.model.fields.selection,name:contract_payment_token.selection__contract_charge_wizard__mode__token
+#: model_terms:ir.ui.view,arch_db:contract_payment_token.portal_contract_page
+msgid "Payment method"
+msgstr "Método de pago"
+
+#. module: contract_payment_token
+#: model:ir.model.fields.selection,name:contract_payment_token.selection__contract_charge_attempt__outcome__pending
+#: model_terms:ir.ui.view,arch_db:contract_payment_token.contract_charge_attempt_search_view
+msgid "Pending"
+msgstr "Pendiente"
+
+#. module: contract_payment_token
+#: model:ir.model.fields,field_description:contract_payment_token.field_contract_charge_attempt__pending_reminded
+msgid "Pending Reminded"
+msgstr "Recordatorio de pendiente enviado"
+
+#. module: contract_payment_token
+#: model:ir.model.fields.selection,name:contract_payment_token.selection__contract_charge_attempt__reason_code__posting
+msgid "Posting error"
+msgstr "Error al validar"
+
+#. module: contract_payment_token
+#: model:ir.model.fields.selection,name:contract_payment_token.selection__contract_charge_attempt__reason_code__provider
+msgid "Provider set-up"
+msgstr "Configuración del proveedor"
+
+#. module: contract_payment_token
+#. odoo-python
+#: code:addons/contract_payment_token/models/contract_contract.py:0
+#: model_terms:ir.ui.view,arch_db:contract_payment_token.contract_contract_form_view
+msgid "Put automatic charges on hold"
+msgstr "Poner en espera los cobros automáticos"
+
+#. module: contract_payment_token
+#: model:ir.model.fields.selection,name:contract_payment_token.selection__contract_charge_wizard__mode__hold
+msgid "Put on hold"
+msgstr "Poner en espera"
+
+#. module: contract_payment_token
+#: model:ir.model.fields.selection,name:contract_payment_token.selection__contract_charge_attempt__outcome__queued
+#: model_terms:ir.ui.view,arch_db:contract_payment_token.contract_charge_attempt_search_view
+msgid "Queued"
+msgstr "En cola"
+
+#. module: contract_payment_token
+#: model:ir.model.fields,field_description:contract_payment_token.field_contract_charge_attempt__date_queued
+msgid "Queued on"
+msgstr "En cola desde"
+
+#. module: contract_payment_token
+#: model:ir.model.fields,field_description:contract_payment_token.field_contract_charge_attempt__reason
+#: model:ir.model.fields,field_description:contract_payment_token.field_contract_charge_wizard__reason
+msgid "Reason"
+msgstr "Motivo"
+
+#. module: contract_payment_token
+#: model:ir.model.fields,field_description:contract_payment_token.field_contract_charge_attempt__reason_code
+msgid "Reason Code"
+msgstr "Código del motivo"
+
+#. module: contract_payment_token
+#: model:ir.model.fields,field_description:contract_payment_token.field_contract_charge_attempt__date_sent
+msgid "Request sent on"
+msgstr "Solicitud enviada el"
+
+#. module: contract_payment_token
+#: model:ir.model.fields.selection,name:contract_payment_token.selection__contract_charge_wizard__mode__resume
+msgid "Resume"
+msgstr "Reanudar"
+
+#. module: contract_payment_token
+#. odoo-python
+#: code:addons/contract_payment_token/models/contract_contract.py:0
+#: model_terms:ir.ui.view,arch_db:contract_payment_token.contract_contract_form_view
+msgid "Resume automatic charges"
+msgstr "Reanudar los cobros automáticos"
+
+#. module: contract_payment_token
+#: model:ir.model.fields.selection,name:contract_payment_token.selection__contract_charge_attempt__origin__resume
+msgid "Resumed after hold"
+msgstr "Reanudado tras una espera"
+
+#. module: contract_payment_token
+#: model_terms:ir.ui.view,arch_db:contract_payment_token.res_config_settings_view_form
+msgid "Retries after a declined charge"
+msgstr "Reintentos tras un cobro rechazado"
+
+#. module: contract_payment_token
+#: model:ir.model.fields.selection,name:contract_payment_token.selection__contract_charge_attempt__origin__retry
+msgid "Retry"
+msgstr "Reintento"
+
+#. module: contract_payment_token
+#: model:ir.model.fields,field_description:contract_payment_token.field_contract_charge_attempt__retry_queued
+msgid "Retry Queued"
+msgstr "Reintento en cola"
+
+#. module: contract_payment_token
+#: model_terms:ir.ui.view,arch_db:contract_payment_token.portal_contract_page
+msgid "Save"
+msgstr "Guardar"
+
+#. module: contract_payment_token
+#: model:ir.model.fields.selection,name:contract_payment_token.selection__contract_charge_attempt__origin__scheduled
+msgid "Scheduled invoicing"
+msgstr "Facturación programada"
+
+#. module: contract_payment_token
+#: model_terms:ir.ui.view,arch_db:contract_payment_token.res_config_settings_view_form
+msgid "Send the invoice to the customer after a successful automatic charge."
+msgstr "Enviar la factura al cliente después de un cobro automático exitoso."
+
+#. module: contract_payment_token
+#: model_terms:ir.ui.view,arch_db:contract_payment_token.res_config_settings_view_form
+msgid "Stop unpaid contracts"
+msgstr "Detener contratos sin pagar"
+
+#. module: contract_payment_token
+#: model:ir.model.fields,field_description:contract_payment_token.field_res_company__contract_charge_stop_days
+#: model:ir.model.fields,field_description:contract_payment_token.field_res_config_settings__contract_charge_stop_days
+msgid "Stop unpaid contracts after (days)"
+msgstr "Detener contratos sin pagar después de (días)"
+
+#. module: contract_payment_token
+#: model_terms:ir.ui.view,arch_db:contract_payment_token.res_config_settings_view_form
+msgid ""
+"Terminate a contract this many days after its last automatic charge was declined, if the invoice is still unpaid (0 to 365; 0 = never)."
+msgstr ""
+"Terminar un contrato esta cantidad de días después de que se rechazara su último cobro automático, si la factura sigue sin pagar (0 a 365; 0 = nunca)."
+
+#. module: contract_payment_token
+#: model:ir.model.fields,help:contract_payment_token.field_res_company__contract_charge_stop_days
+#: model:ir.model.fields,help:contract_payment_token.field_res_config_settings__contract_charge_stop_days
+msgid ""
+"Terminate a contract whose automatic charges have run out and whose invoice is still unpaid this many days after the last try (0 to 365). 0 never stops contracts."
+msgstr ""
+"Terminar un contrato cuyos cobros automáticos se agotaron y cuya factura sigue sin pagar esta cantidad de días después del último intento (0 a 365). Con 0 nunca se detienen contratos."
+
+#. module: contract_payment_token
+#. odoo-python
+#: code:addons/contract_payment_token/models/contract_charge_attempt.py:0
+msgid ""
+"The charge of invoice %(invoice)s has been pending since %(date)s. Check its status with the provider."
+msgstr ""
+"El cobro de la factura %(invoice)s está pendiente desde %(date)s. Verifique su estado con el proveedor."
+
+#. module: contract_payment_token
+#. odoo-python
+#: code:addons/contract_payment_token/models/contract_contract.py:0
+msgid "The customer changed the payment method to %s."
+msgstr "El cliente cambió el método de pago a %s."
+
+#. module: contract_payment_token
+#. odoo-python
+#: code:addons/contract_payment_token/models/contract_charge_attempt.py:0
+msgid ""
+"The outcome of the charge of invoice %(invoice)s is unknown. Check at the provider whether money was taken, register the payment if it was, then resume automatic charges."
+msgstr ""
+"Se desconoce el resultado del cobro de la factura %(invoice)s. Verifique con el proveedor si se cobró dinero, registre el pago si fue así y luego reanude los cobros automáticos."
+
+#. module: contract_payment_token
+#. odoo-python
+#: code:addons/contract_payment_token/models/contract_charge_attempt.py:0
+msgid "The paid invoice %(invoice)s could not be sent: %(error)s"
+msgstr "No se pudo enviar la factura pagada %(invoice)s: %(error)s"
+
+#. module: contract_payment_token
+#. odoo-python
+#: code:addons/contract_payment_token/models/contract_contract.py:0
+msgid ""
+"The payment method %(token)s belongs to another company than the contract's."
+msgstr ""
+"El método de pago %(token)s pertenece a otra empresa distinta a la del contrato."
+
+#. module: contract_payment_token
+#. odoo-python
+#: code:addons/contract_payment_token/models/contract_contract.py:0
+msgid ""
+"The payment method %(token)s belongs to another customer than the contract's."
+msgstr ""
+"El método de pago %(token)s pertenece a otro cliente distinto al del contrato."
+
+#. module: contract_payment_token
+#. odoo-python
+#: code:addons/contract_payment_token/models/contract_contract.py:0
+msgid "The payment method %(token)s is archived."
+msgstr "El método de pago %(token)s está archivado."
+
+#. module: contract_payment_token
+#: model_terms:ir.ui.view,arch_db:contract_payment_token.contract_contract_form_view
+msgid ""
+"The payment method of this contract can no longer be used: it was removed, or its provider cannot charge it any more."
+msgstr ""
+"El método de pago de este contrato ya no se puede usar: se eliminó o su proveedor ya no puede cobrarlo."
+
+#. module: contract_payment_token
+#: model:ir.model.fields,help:contract_payment_token.field_contract_contract__payment_token_unusable
+msgid ""
+"The payment method was removed, or its provider can no longer charge it."
+msgstr "El método de pago se eliminó o su proveedor ya no puede cobrarlo."
+
+#. module: contract_payment_token
+#. odoo-python
+#: code:addons/contract_payment_token/models/contract_charge_attempt.py:0
+msgid "The provider %(provider)s does not accept the currency %(currency)s."
+msgstr "El proveedor %(provider)s no acepta la moneda %(currency)s."
+
+#. module: contract_payment_token
+#. odoo-python
+#: code:addons/contract_payment_token/models/contract_charge_attempt.py:0
+msgid "The provider %(provider)s has no payment journal."
+msgstr "El proveedor %(provider)s no tiene diario de pagos."
+
+#. module: contract_payment_token
+#. odoo-python
+#: code:addons/contract_payment_token/models/contract_contract.py:0
+msgid ""
+"The provider %(provider)s of the payment method %(token)s captures payments manually."
+msgstr ""
+"El proveedor %(provider)s del método de pago %(token)s captura los pagos de forma manual."
+
+#. module: contract_payment_token
+#. odoo-python
+#: code:addons/contract_payment_token/models/contract_contract.py:0
+msgid ""
+"The provider %(provider)s of the payment method %(token)s is disabled or does not allow saved payment methods."
+msgstr ""
+"El proveedor %(provider)s del método de pago %(token)s está desactivado o no permite guardar métodos de pago."
+
+#. module: contract_payment_token
+#: model:ir.model.fields,help:contract_payment_token.field_contract_contract__payment_token_id
+msgid ""
+"The saved card or account that automatic charges of this contract's invoices use."
+msgstr ""
+"La tarjeta o cuenta guardada que usan los cobros automáticos de las facturas de este contrato."
+
+#. module: contract_payment_token
+#. odoo-python
+#: code:addons/contract_payment_token/controllers/portal.py:0
+msgid "This contract does not exist."
+msgstr "Este contrato no existe."
+
+#. module: contract_payment_token
+#. odoo-python
+#: code:addons/contract_payment_token/controllers/portal.py:0
+msgid "This contract is not charged automatically."
+msgstr "Este contrato no se cobra automáticamente."
+
+#. module: contract_payment_token
+#. odoo-python
+#: code:addons/contract_payment_token/models/account_move.py:0
+msgid "This invoice cannot be charged to the contract's payment method now."
+msgstr "Esta factura no se puede cobrar ahora al método de pago del contrato."
+
+#. module: contract_payment_token
+#: model:ir.model.fields,field_description:contract_payment_token.field_contract_charge_attempt__transaction_id
+msgid "Transaction"
+msgstr "Transacción"
+
+#. module: contract_payment_token
+#. odoo-python
+#: code:addons/contract_payment_token/models/contract_contract.py:0
+msgid ""
+"Transactions of charges with an unknown outcome cancelled: %(references)s."
+msgstr ""
+"Transacciones de cobros de resultado desconocido canceladas: %(references)s."
+
+#. module: contract_payment_token
+#: model:ir.model.fields.selection,name:contract_payment_token.selection__contract_charge_attempt__outcome__unknown
+msgid "Unknown"
+msgstr "Desconocido"
+
+#. module: contract_payment_token
+#: model:ir.model.fields.selection,name:contract_payment_token.selection__contract_charge_attempt__reason_code__unknown
+msgid "Unknown outcome"
+msgstr "Resultado desconocido"
+
+#. module: contract_payment_token
+#. odoo-python
+#: code:addons/contract_payment_token/models/contract_contract.py:0
+msgid ""
+"We could not charge your payment method. Please pay the open amount or choose another payment method."
+msgstr ""
+"No pudimos cobrar a su método de pago. Por favor pague el importe pendiente o elija otro método de pago."
+
+#. module: contract_payment_token
+#: model:mail.template,subject:contract_payment_token.mail_template_charge_pay
+msgid "We could not collect the payment for {{ object.name }}"
+msgstr "No pudimos cobrar el pago de {{ object.name }}"
+
+#. module: contract_payment_token
+#: model_terms:ir.ui.view,arch_db:contract_payment_token.portal_contract_page
+msgid "Your invoices are charged to"
+msgstr "Sus facturas se cobran a"
+
+#. module: contract_payment_token
+#: model:mail.template,subject:contract_payment_token.mail_template_charge_retry
+msgid "Your payment for {{ object.name }} was declined"
+msgstr "Se rechazó su pago de {{ object.name }}"
+
+#. module: contract_payment_token
+#. odoo-python
+#: code:addons/contract_payment_token/models/contract_charge_attempt.py:0
+msgid "a payment is already in progress"
+msgstr "ya hay un pago en curso"
+
+#. module: contract_payment_token
+#. odoo-python
+#: code:addons/contract_payment_token/models/contract_charge_attempt.py:0
+msgid "automatic charges on hold"
+msgstr "cobros automáticos en espera"
+
+#. module: contract_payment_token
+#. odoo-python
+#: code:addons/contract_payment_token/models/contract_charge_attempt.py:0
+msgid "invoice cancelled"
+msgstr "factura cancelada"
+
+#. module: contract_payment_token
+#. odoo-python
+#: code:addons/contract_payment_token/models/contract_charge_attempt.py:0
+msgid "no usable payment method"
+msgstr "sin método de pago utilizable"
+
+#. module: contract_payment_token
+#. odoo-python
+#: code:addons/contract_payment_token/models/contract_charge_attempt.py:0
+msgid "nothing to charge"
+msgstr "nada que cobrar"
+
+#. module: contract_payment_token
+#. odoo-python
+#: code:addons/contract_payment_token/models/contract_charge_attempt.py:0
+msgid "the provider gave no answer to the request"
+msgstr "el proveedor no respondió a la solicitud"
+
+#. module: contract_payment_token
+#. odoo-python
+#: code:addons/contract_payment_token/models/contract_charge_attempt.py:0
+msgid "unknown outcome of a charge request"
+msgstr "resultado desconocido de una solicitud de cobro"

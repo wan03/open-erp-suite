@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 open-erp-suite contributors
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <!-- R38. Rendered on the invoice; sent to the contract's invoicing contact
+         and logged on the contract. -->
+    <record id="mail_template_charge_retry" model="mail.template">
+        <field name="name">Contract: charge declined, will retry</field>
+        <field name="model_id" ref="account.model_account_move" />
+        <field name="subject">Your payment for {{ object.name }} was declined</field>
+        <field
+            name="partner_to"
+        >{{ object.contract_charge_contract_id.invoice_partner_id.id }}</field>
+        <field
+            name="lang"
+        >{{ object.contract_charge_contract_id.invoice_partner_id.lang }}</field>
+        <field name="auto_delete" eval="True" />
+        <field name="body_html" type="html">
+            <div style="margin: 0px; padding: 0px;">
+                <t t-set="contract" t-value="object.contract_charge_contract_id" />
+                <t t-set="attempt" t-value="object.contract_charge_last_attempt_id" />
+                <p>
+        Hello <t t-out="contract.invoice_partner_id.name or ''" />,
+    </p>
+                <p>
+        The charge of <t
+                    t-out="format_amount(attempt.amount or object.amount_residual, attempt.currency_id or object.currency_id)"
+                /> (<t
+                    t-out="(attempt.currency_id or object.currency_id).name"
+                />) for invoice <strong t-out="object.name" /> of your contract <strong
+                    t-out="contract.name"
+                /> to your payment method <t
+                    t-out="attempt.token_id.display_name or ''"
+                /> was declined.
+    </p>
+                <p>
+        We will try again on <strong
+                    t-out="format_date(attempt.next_retry_date, date_format='d MMMM y')"
+                />. You can choose another payment method on the page of your contract.
+    </p>
+                <p>
+                    <a
+                        t-att-href="object.get_base_url() + contract.access_url"
+                        style="background-color: #875A7B; padding: 8px 16px; color: #fff; border-radius: 5px;"
+                    >View your contract</a>
+                </p>
+            </div>
+        </field>
+    </record>
+
+    <record id="mail_template_charge_pay" model="mail.template">
+        <field name="name">Contract: charge declined, please pay</field>
+        <field name="model_id" ref="account.model_account_move" />
+        <field
+            name="subject"
+        >We could not collect the payment for {{ object.name }}</field>
+        <field
+            name="partner_to"
+        >{{ object.contract_charge_contract_id.invoice_partner_id.id }}</field>
+        <field
+            name="lang"
+        >{{ object.contract_charge_contract_id.invoice_partner_id.lang }}</field>
+        <field name="auto_delete" eval="True" />
+        <field name="body_html" type="html">
+            <div style="margin: 0px; padding: 0px;">
+                <t t-set="contract" t-value="object.contract_charge_contract_id" />
+                <p>
+        Hello <t t-out="contract.invoice_partner_id.name or ''" />,
+    </p>
+                <p>
+        We could not charge your payment method for invoice <strong
+                    t-out="object.name"
+                /> of your contract <strong
+                    t-out="contract.name"
+                />, and we will not try again. The amount due is <strong
+                    t-out="format_amount(object.amount_residual, object.currency_id)"
+                />.
+    </p>
+                <p>
+        Please pay the invoice online, or choose another payment method on the page of your contract.
+    </p>
+                <p>
+                    <a
+                        t-att-href="object.get_base_url() + object.get_portal_url()"
+                        style="background-color: #875A7B; padding: 8px 16px; color: #fff; border-radius: 5px;"
+                    >Pay the invoice</a>
+                    <a
+                        t-att-href="object.get_base_url() + contract.access_url"
+                        style="padding: 8px 16px;"
+                    >View your contract</a>
+                </p>
+            </div>
+        </field>
+    </record>
+
+    <record id="mail_template_charge_add_method" model="mail.template">
+        <field name="name">Contract: add a payment method</field>
+        <field name="model_id" ref="account.model_account_move" />
+        <field name="subject">Add a payment method to pay {{ object.name }}</field>
+        <field
+            name="partner_to"
+        >{{ object.contract_charge_contract_id.invoice_partner_id.id }}</field>
+        <field
+            name="lang"
+        >{{ object.contract_charge_contract_id.invoice_partner_id.lang }}</field>
+        <field name="auto_delete" eval="True" />
+        <field name="body_html" type="html">
+            <div style="margin: 0px; padding: 0px;">
+                <t t-set="contract" t-value="object.contract_charge_contract_id" />
+                <p>
+        Hello <t t-out="contract.invoice_partner_id.name or ''" />,
+    </p>
+                <p>
+        Invoice <strong t-out="object.name" /> of your contract <strong
+                    t-out="contract.name"
+                /> could not be charged because the contract has no payment method we can use. The amount due is <strong
+                    t-out="format_amount(object.amount_residual, object.currency_id)"
+                />.
+    </p>
+                <p>
+        Please choose a payment method on the page of your contract. We will then charge the invoice.
+    </p>
+                <p>
+                    <a
+                        t-att-href="object.get_base_url() + contract.access_url"
+                        style="background-color: #875A7B; padding: 8px 16px; color: #fff; border-radius: 5px;"
+                    >Choose a payment method</a>
+                </p>
+            </div>
+        </field>
+    </record>
+</odoo>
