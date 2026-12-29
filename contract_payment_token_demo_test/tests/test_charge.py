@@ -20,7 +20,8 @@ ATTEMPT_LOGGER = "odoo.addons.contract_payment_token.models.contract_charge_atte
 class TestChargeFlow(ContractChargeDemoCommon):
     def test_10_scheduled_invoice_is_charged(self):
         """Test 10 (R19, R23, R24, R25, R28, R36): the scheduled invoice is queued,
-        then posted, charged, paid and sent."""
+        then posted, charged, paid and sent. Payments are booked as Community
+        books them (issue #199, see common.py)."""
         # R19: the template's option came over when the template was chosen.
         self.assertTrue(self.ca.charge_automatically)
         invoice = self._may_invoice()
@@ -71,6 +72,52 @@ class TestChargeFlow(ContractChargeDemoCommon):
         self.charge_job("2026-05-01 09:00:00")
         self.assertEqual(self.attempts(), attempt)
         self.assertEqual(self._transactions(invoice), tx)
+
+    def test_10b_scheduled_charge_with_outstanding_account(self):
+        """Test 10 (R25, R28) in a database with bank reconciliation, issue #199:
+        the provider's payment method line names the Outstanding Receipts
+        account. The payment is booked on it and waits for the bank statement
+        ("in process", the invoice "in payment"); the invoice's amount due is 0,
+        so the attempt is paid and no later run charges it again."""
+        self._book_payments_as("in_payment")
+        outstanding = (
+            self.env["account.chart.template"]
+            .with_context(allowed_company_ids=self.company.ids)
+            .ref("account_journal_payment_debit_account_id")
+        )
+        self.assertTrue(outstanding.reconcile)
+        line = self._provider_method_line()
+        line.payment_account_id = outstanding
+        invoice = self._may_invoice()
+        attempt = self.attempts()
+        self.assertEqual(attempt.outcome, "queued")
+
+        self.charge_job("2026-05-01 08:00:00")
+        self.assertEqual(invoice.state, "posted")
+        tx = self._transactions(invoice)
+        self.assertEqual(len(tx), 1)
+        self.assertEqual(tx.state, "done")
+        self.assertEqual(tx.amount, 3540.0)
+        payment = tx.payment_id
+        self.assertTrue(payment)
+        self.assertEqual(payment.payment_method_line_id, line)
+        self.assertEqual(payment.outstanding_account_id, outstanding)
+        self.assertEqual(payment.state, "in_process")
+        self.assertEqual(payment.amount, 3540.0)
+        self.assertEqual(payment.move_id.state, "posted")
+        self.assertIn(outstanding, payment.move_id.line_ids.account_id)
+        self.assertEqual(invoice.amount_residual, 0.0)
+        self.assertEqual(invoice.payment_state, "in_payment")
+        self.assertEqual(attempt.outcome, "paid")
+        self.assertEqual(attempt.transaction_id, tx)
+
+        # Later runs of the charge job do not charge the invoice again.
+        self.charge_job("2026-05-01 09:00:00")
+        self.charge_job("2026-05-04 09:00:00")
+        self.assertEqual(self.attempts(), attempt)
+        self.assertEqual(self._transactions(invoice), tx)
+        self.assertEqual(attempt.outcome, "paid")
+        self.assertEqual(invoice.amount_residual, 0.0)
 
     def test_11_declined_then_retried_then_last(self):
         """Test 11 (R29, R30, R38): retries, their emails, the last attempt and
