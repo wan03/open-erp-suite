@@ -14,7 +14,7 @@ class ProductMrpArea(models.Model):
         copy=False,
         help="Show this product as a row of its area's demand schedule.",
     )
-    schedule_sequence = fields.Integer(string="Schedule Sequence", default=10)
+    schedule_sequence = fields.Integer(default=10)
     schedule_opening_qty = fields.Float(
         string="Schedule Opening Quantity",
         digits="Product Unit",
@@ -39,7 +39,6 @@ class ProductMrpArea(models.Model):
             ("push", "Push To"),
             ("pull_push", "Pull & Push"),
         ],
-        string="Schedule Supply Method",
         copy=False,
         readonly=True,
     )

@@ -63,9 +63,7 @@ class TestScheduleTour(HttpCase):
 
     def test_34_planner_journey(self):
         """Acceptance 34: type a forecast, recompute, order, filter."""
-        self.start_tour(
-            "/odoo", "mrp_multi_level_schedule_planner_tour", login="admin"
-        )
+        self.start_tour("/odoo", "mrp_multi_level_schedule_planner_tour", login="admin")
         estimate = self.env["stock.demand.estimate"].search(
             [("product_id", "=", self.top.id)]
         )
@@ -87,7 +85,5 @@ class TestScheduleTour(HttpCase):
             "/odoo", "mrp_multi_level_schedule_user_tour", login="ft_mrp_user"
         )
         self.assertFalse(
-            self.env["stock.demand.estimate"].search(
-                [("product_id", "=", self.top.id)]
-            )
+            self.env["stock.demand.estimate"].search([("product_id", "=", self.top.id)])
         )

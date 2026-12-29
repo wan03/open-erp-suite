@@ -149,8 +149,7 @@ export class DemandSchedule extends Component {
     showCounted(row, index) {
         const counted = row.lines.forecast_counted[index];
         return (
-            counted !== null &&
-            Math.abs(counted - row.lines.forecast[index]) > 0.000001
+            counted !== null && Math.abs(counted - row.lines.forecast[index]) > 0.000001
         );
     }
 

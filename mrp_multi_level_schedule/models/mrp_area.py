@@ -42,7 +42,6 @@ class MrpArea(models.Model):
 
     schedule_period = fields.Selection(
         selection=[("week", "Week"), ("month", "Month"), ("quarter", "Quarter")],
-        string="Schedule Period",
         default="month",
         required=True,
         help="Length of each column of the demand schedule.",
@@ -86,8 +85,7 @@ class MrpArea(models.Model):
         if not self.env.user.has_group(MANAGER_GROUP):
             raise AccessError(
                 self.env._(
-                    "Only Manufacturing administrators can change the demand "
-                    "schedule."
+                    "Only Manufacturing administrators can change the demand schedule."
                 )
             )
 
@@ -226,7 +224,8 @@ class MrpArea(models.Model):
             and estimates.date_from == start
             and estimates.date_to == end
             and estimates.location_id == self.location_id
-            and estimates.product_uom in (product.uom_id, estimates.product_uom.browse())
+            and estimates.product_uom
+            in (product.uom_id, estimates.product_uom.browse())
         ):
             return False, estimates
         return True, estimates.browse()
@@ -463,7 +462,9 @@ class MrpArea(models.Model):
     @api.model
     def schedule_get_areas(self):
         """R24: areas the user may open, and the default one."""
-        areas = self.search([], order="name, id")
+        areas = self.search(
+            [("company_id", "in", self.env.companies.ids)], order="name, id"
+        )
         default = areas.filtered(lambda a: a.company_id == self.env.company)[:1]
         return {
             "areas": [{"id": a.id, "name": a.display_name} for a in areas],
@@ -531,7 +532,10 @@ class MrpArea(models.Model):
         self.check_access("read")
         if product_mrp_area_ids:
             rows = self.env["product.mrp.area"].search(
-                [("id", "in", list(product_mrp_area_ids)), ("mrp_area_id", "=", self.id)]
+                [
+                    ("id", "in", list(product_mrp_area_ids)),
+                    ("mrp_area_id", "=", self.id),
+                ]
             )
         else:
             rows = self._schedule_rows()

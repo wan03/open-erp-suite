@@ -24,9 +24,7 @@ class TestForecastCells(ScheduleCase):
         values, cells = self.forecast(self.top)
         self.assertEqual(values, [160, 140, 62])
         self.assertEqual([c["forecast_mixed"] for c in cells], [True, True, False])
-        self.assertEqual(
-            [c["forecast_editable"] for c in cells], [False, False, True]
-        )
+        self.assertEqual([c["forecast_editable"] for c in cells], [False, False, True])
 
     def test_14_locations_and_archived(self):
         """Acceptance 14 (R9, R10): sub-locations count, other areas not."""
@@ -144,7 +142,9 @@ class TestForecastCells(ScheduleCase):
         self.done_move(self.top, self.stock, self.customers, 70, "2026-05-02 12:00:00")
         self.done_move(self.top, self.stock, self.customers, 60, "2027-02-20 12:00:00")
         self.done_move(self.top, self.customers, self.stock, 10, "2026-04-25 12:00:00")
-        self.done_move(self.top, self.stock2, self.customers, 500, "2026-04-10 12:00:00")
+        self.done_move(
+            self.top, self.stock2, self.customers, 500, "2026-04-10 12:00:00"
+        )
         self.fill(self.pma_top, 2, 2, "last_year", percentage=110)
         self.assertEqual(self.forecast(self.top)[0], [0, 154, 0])
         self.fill(self.pma_top, 3, 3, "last_year")

@@ -4,14 +4,20 @@
 <templates xml:space="preserve">
     <t t-name="mrp_multi_level_schedule.DemandSchedule">
         <div class="o_action o_mrp_schedule h-100 overflow-auto p-3" t-ref="root">
-            <div class="o_mrp_schedule_header d-flex flex-wrap gap-2 align-items-center mb-2">
+            <div
+                class="o_mrp_schedule_header d-flex flex-wrap gap-2 align-items-center mb-2"
+            >
                 <h4 class="me-2 mb-0">Demand schedule</h4>
                 <select
                     class="form-select w-auto o_schedule_area"
                     aria-label="MRP area"
                     t-on-change="onAreaChange"
                 >
-                    <t t-foreach="state.areas" t-as="area_choice" t-key="area_choice.id">
+                    <t
+                        t-foreach="state.areas"
+                        t-as="area_choice"
+                        t-key="area_choice.id"
+                    >
                         <option
                             t-att-value="area_choice.id"
                             t-att-selected="area_choice.id === state.areaId"
@@ -63,7 +69,9 @@
                 </t>
             </div>
             <t t-if="area">
-                <div class="o_mrp_schedule_toolbar d-flex flex-wrap gap-2 align-items-center mb-2">
+                <div
+                    class="o_mrp_schedule_toolbar d-flex flex-wrap gap-2 align-items-center mb-2"
+                >
                     <button
                         t-if="area.may_edit"
                         type="button"
@@ -106,16 +114,17 @@
                     class="alert alert-info o_schedule_empty"
                     role="status"
                 >No product of this area is on the schedule yet.</div>
-                <table
-                    t-else=""
-                    class="table table-sm table-bordered o_schedule_table"
-                >
+                <table t-else="" class="table table-sm table-bordered o_schedule_table">
                     <thead>
                         <tr>
                             <th class="o_schedule_select" />
                             <th>Product</th>
                             <th>Line</th>
-                            <t t-foreach="state.data.periods" t-as="period" t-key="period.index">
+                            <t
+                                t-foreach="state.data.periods"
+                                t-as="period"
+                                t-key="period.index"
+                            >
                                 <th
                                     class="text-end o_schedule_period"
                                     t-att-data-period="period.index"
@@ -127,7 +136,11 @@
                         </tr>
                     </thead>
                     <tbody>
-                        <t t-foreach="state.data.rows" t-as="row" t-key="row.product_mrp_area_id">
+                        <t
+                            t-foreach="state.data.rows"
+                            t-as="row"
+                            t-key="row.product_mrp_area_id"
+                        >
                             <t t-set="defs" t-value="lineDefs(row)" />
                             <t t-foreach="defs" t-as="line" t-key="line.name">
                                 <tr
@@ -154,7 +167,9 @@
                                             <div class="fw-bold" t-esc="row.name" />
                                             <div class="small text-muted">
                                                 <span t-esc="row.uom" /> ·
-                                                Safety stock <span t-esc="format(row.safety_stock)" /> ·
+                                                Safety stock <span
+                                                t-esc="format(row.safety_stock)"
+                                            /> ·
                                                 <span t-esc="row.supply_method_label" />
                                             </div>
                                             <div
@@ -172,31 +187,54 @@
                                                     class="btn btn-link o_schedule_row_settings"
                                                     title="Row settings"
                                                     t-on-click="() => this.rowAction(row, 'schedule_action_settings')"
-                                                ><i class="fa fa-cog" aria-hidden="true" /> Settings</button>
+                                                ><i
+                                                    class="fa fa-cog"
+                                                    aria-hidden="true"
+                                                /> Settings</button>
                                                 <button
                                                     type="button"
                                                     class="btn btn-link o_schedule_row_orders"
                                                     t-on-click="() => this.rowAction(row, 'schedule_action_open_planned_orders')"
-                                                ><i class="fa fa-list" aria-hidden="true" /> Planned orders</button>
+                                                ><i
+                                                    class="fa fa-list"
+                                                    aria-hidden="true"
+                                                /> Planned orders</button>
                                                 <button
                                                     type="button"
                                                     class="btn btn-link o_schedule_row_projection"
                                                     t-on-click="() => this.rowAction(row, 'schedule_action_open_projection')"
-                                                ><i class="fa fa-line-chart" aria-hidden="true" /> Projection</button>
+                                                ><i
+                                                    class="fa fa-line-chart"
+                                                    aria-hidden="true"
+                                                /> Projection</button>
                                                 <button
                                                     t-if="area.may_edit"
                                                     type="button"
                                                     class="btn btn-link text-danger o_schedule_row_remove"
                                                     t-on-click="() => this.onRemove(row)"
-                                                ><i class="fa fa-times" aria-hidden="true" /> Remove</button>
+                                                ><i
+                                                    class="fa fa-times"
+                                                    aria-hidden="true"
+                                                /> Remove</button>
                                             </div>
                                         </td>
                                     </t>
-                                    <th scope="row" class="fw-normal text-nowrap" t-esc="line.label" />
-                                    <t t-foreach="state.data.periods" t-as="period" t-key="period.index">
+                                    <th
+                                        scope="row"
+                                        class="fw-normal text-nowrap"
+                                        t-esc="line.label"
+                                    />
+                                    <t
+                                        t-foreach="state.data.periods"
+                                        t-as="period"
+                                        t-key="period.index"
+                                    >
                                         <t t-set="index" t-value="period_index" />
                                         <t t-set="cell" t-value="row.cells[index]" />
-                                        <t t-set="value" t-value="row.lines[line.name][index]" />
+                                        <t
+                                            t-set="value"
+                                            t-value="row.lines[line.name][index]"
+                                        />
                                         <td
                                             t-if="line.name === 'forecast'"
                                             t-attf-class="text-end o_schedule_cell o_schedule_forecast {{ cell.forecast_editable ? 'o_schedule_editable' : 'o_schedule_readonly' }} {{ cell.forecast_mixed ? 'o_schedule_mixed' : '' }} {{ cell.exceeded ? 'o_schedule_exceeded' : '' }}"
@@ -214,7 +252,10 @@
                                                 t-on-blur="() => this.onEditBlur(row, index)"
                                             />
                                             <t t-else="">
-                                                <span class="o_schedule_value" t-esc="format(value)" />
+                                                <span
+                                                    class="o_schedule_value"
+                                                    t-esc="format(value)"
+                                                />
                                                 <i
                                                     t-if="cell.exceeded"
                                                     class="fa fa-exclamation-triangle text-warning ms-1"
@@ -228,12 +269,20 @@
                                                     class="ms-1 o_schedule_mixed_link"
                                                     title="Estimates that do not match this period exist; open them"
                                                     t-on-click.prevent.stop="() => this.onOpenEstimates(row, period)"
-                                                ><i class="fa fa-random" role="img" aria-label="Estimates not matching the period" /></a>
+                                                >
+                                                    <i
+                                                        class="fa fa-random"
+                                                        role="img"
+                                                        aria-label="Estimates not matching the period"
+                                                    />
+                                                </a>
                                                 <div
                                                     t-if="showCounted(row, index)"
                                                     class="small text-muted o_schedule_counted"
                                                     title="Forecast the last MRP run counted"
-                                                >run: <t t-esc="format(row.lines.forecast_counted[index])" /></div>
+                                                >run: <t
+                                                    t-esc="format(row.lines.forecast_counted[index])"
+                                                /></div>
                                             </t>
                                         </td>
                                         <td
@@ -241,9 +290,15 @@
                                             t-attf-class="text-end o_schedule_cell o_schedule_planned o_schedule_state_{{ cell.planned_state }}"
                                             t-att-data-period="period.index"
                                         >
-                                            <span class="o_schedule_value" t-esc="format(value)" />
+                                            <span
+                                                class="o_schedule_value"
+                                                t-esc="format(value)"
+                                            />
                                             <t t-if="cell.planned_state !== 'none'">
-                                                <div class="small o_schedule_state" t-esc="plannedStateText(cell.planned_state)" />
+                                                <div
+                                                    class="small o_schedule_state"
+                                                    t-esc="plannedStateText(cell.planned_state)"
+                                                />
                                                 <button
                                                     type="button"
                                                     class="btn btn-sm btn-link p-0 o_schedule_order"
@@ -263,18 +318,27 @@
                                                 aria-label="Below safety stock"
                                                 title="Below safety stock"
                                             />
-                                            <span class="o_schedule_value" t-esc="format(value)" />
+                                            <span
+                                                class="o_schedule_value"
+                                                t-esc="format(value)"
+                                            />
                                         </td>
                                         <td
                                             t-else=""
                                             t-attf-class="text-end o_schedule_cell o_schedule_{{ line.name }}"
                                             t-att-data-period="period.index"
                                         >
-                                            <span class="o_schedule_value" t-esc="format(value)" />
+                                            <span
+                                                class="o_schedule_value"
+                                                t-esc="format(value)"
+                                            />
                                         </td>
                                     </t>
                                     <td class="text-end o_schedule_total">
-                                        <t t-if="hasTotal(line.name)" t-esc="format(row.totals[line.name])" />
+                                        <t
+                                            t-if="hasTotal(line.name)"
+                                            t-esc="format(row.totals[line.name])"
+                                        />
                                     </td>
                                 </tr>
                             </t>

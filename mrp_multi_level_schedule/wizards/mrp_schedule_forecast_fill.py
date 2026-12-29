@@ -153,9 +153,7 @@ class MrpScheduleForecastFill(models.TransientModel):
             products, today - timedelta(days=days), today - timedelta(days=1)
         )
         period_days = (period["end"] - period["start"]).days + 1
-        return {
-            row.id: history[row.product_id.id] / days * period_days for row in rows
-        }
+        return {row.id: history[row.product_id.id] / days * period_days for row in rows}
 
     # Apply ----------------------------------------------------------------
 

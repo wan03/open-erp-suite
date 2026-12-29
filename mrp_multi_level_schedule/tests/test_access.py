@@ -64,9 +64,7 @@ class TestAccess(ScheduleCase):
         self.assertTrue(data["area"]["may_edit"])
         self.assertFalse(data["area"]["may_recompute"])
         self.assertTrue(all(c["forecast_editable"] for c in data["rows"][0]["cells"]))
-        self.pma_top.with_user(planner).schedule_set_forecast(
-            self.d("2027-04-01"), 10
-        )
+        self.pma_top.with_user(planner).schedule_set_forecast(self.d("2027-04-01"), 10)
         self.assertEqual(self.estimates_of(self.top).product_uom_qty, 10)
         self.area.with_user(planner).schedule_set_period("week", 4)
         self.assertEqual(self.area.schedule_period, "week")
@@ -84,7 +82,11 @@ class TestAccess(ScheduleCase):
                 {"name": "Branch", "code": "BR", "company_id": company2.id}
             )
         area_b = self.env["mrp.area"].create(
-            {"name": "Branch area", "warehouse_id": wh.id, "location_id": wh.lot_stock_id.id}
+            {
+                "name": "Branch area",
+                "warehouse_id": wh.id,
+                "location_id": wh.lot_stock_id.id,
+            }
         )
         user = new_test_user(
             self.env,

@@ -16,12 +16,15 @@ class MultiLevelMrp(models.TransientModel):
         areas' "needs a run" flag. An empty set of areas means all of them, as
         for the run itself."""
         Area = self.env["mrp.area"].sudo()
-        areas = mrp_areas.sudo() if mrp_areas else Area.search([])
+        # No areas means every active area, as in the OCA run.
+        areas = mrp_areas.sudo() if mrp_areas else Area.search([("active", "=", True)])
         if not areas:
             return
         now = fields.Datetime.now()
-        rows = self.env["product.mrp.area"].sudo().search(
-            [("mrp_area_id", "in", areas.ids)]
+        rows = (
+            self.env["product.mrp.area"]
+            .sudo()
+            .search([("mrp_area_id", "in", areas.ids)])
         )
         for row in rows:
             opening = 0.0 if row.supply_method == "phantom" else row.qty_available
