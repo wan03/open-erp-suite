@@ -165,6 +165,8 @@ class TestSnapshot(ScheduleCase):
         self.done_move(self.top, self.stock, self.customers, 30, now)
         row = self.row(self.area.schedule_get_data(), self.top)
         self.assertEqual(row["lines"]["opening"][0], 100)
+        # A later run happens in a new request, with fresh caches.
+        self.env.invalidate_all()
         self.run_area(self.area)
         row = self.row(self.area.schedule_get_data(), self.top)
         self.assertEqual(row["lines"]["opening"][0], 70)

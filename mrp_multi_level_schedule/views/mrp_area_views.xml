@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 open-erp-suite contributors
+     License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl). -->
+<odoo>
+    <record id="mrp_area_form" model="ir.ui.view">
+        <field name="name">mrp.area.form - demand schedule</field>
+        <field name="model">mrp.area</field>
+        <field name="inherit_id" ref="mrp_multi_level.mrp_area_form" />
+        <field name="arch" type="xml">
+            <xpath expr="//sheet" position="inside">
+                <group string="Demand schedule" name="demand_schedule">
+                    <group>
+                        <field name="schedule_period" />
+                        <field name="schedule_period_count" />
+                    </group>
+                    <group>
+                        <field name="schedule_run_at" />
+                        <field name="schedule_needs_run" readonly="1" />
+                    </group>
+                </group>
+            </xpath>
+        </field>
+    </record>
+</odoo>

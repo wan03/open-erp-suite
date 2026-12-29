@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 open-erp-suite contributors
+     License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl). -->
+<odoo>
+    <record id="product_mrp_area_form" model="ir.ui.view">
+        <field name="name">product.mrp.area.form - demand schedule</field>
+        <field name="model">product.mrp.area</field>
+        <field name="inherit_id" ref="mrp_multi_level.product_mrp_area_form" />
+        <field name="arch" type="xml">
+            <field name="mrp_area_id" position="after">
+                <field name="schedule_active" groups="mrp.group_mrp_manager" />
+                <field
+                    name="schedule_sequence"
+                    groups="mrp.group_mrp_manager"
+                    invisible="not schedule_active"
+                />
+            </field>
+        </field>
+    </record>
+    <record id="product_mrp_area_list" model="ir.ui.view">
+        <field name="name">product.mrp.area.list - demand schedule</field>
+        <field name="model">product.mrp.area</field>
+        <field name="inherit_id" ref="mrp_multi_level.product_mrp_area_list" />
+        <field name="arch" type="xml">
+            <field name="mrp_exclude" position="before">
+                <field name="schedule_active" optional="hide" />
+            </field>
+        </field>
+    </record>
+</odoo>

@@ -11,5 +11,22 @@
     "license": "LGPL-3",
     "development_status": "Alpha",
     "depends": ["mrp_multi_level_estimate"],
+    "data": [
+        "security/ir.model.access.csv",
+        "views/mrp_area_views.xml",
+        "views/product_mrp_area_views.xml",
+        "wizards/mrp_schedule_add_product_views.xml",
+        "wizards/mrp_schedule_forecast_fill_views.xml",
+        "wizards/mrp_schedule_row_settings_views.xml",
+        "views/demand_schedule_action.xml",
+    ],
+    "assets": {
+        "web.assets_backend": [
+            "mrp_multi_level_schedule/static/src/demand_schedule/*",
+        ],
+        "web.assets_tests": [
+            "mrp_multi_level_schedule/static/tests/tours/*.esm.js",
+        ],
+    },
     "installable": True,
 }
