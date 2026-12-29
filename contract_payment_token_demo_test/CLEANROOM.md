@@ -1,9 +1,10 @@
 # Clean-room record: contract_payment_token_demo_test
 
 - Spec: specs/contract_recurring_revenue.md @ 4e1be49c808dd84792d96e6afa76ee51a195e0fe,
-  with R28, R32 and acceptance test 14b amended for issue #191 (the maintainer's answers,
-  issue #198). The addon holds the tests of `contract_payment_token` (section D and E,
-  acceptance tests 10-19, 21-23, 40 and 41) that need Community's demo payment provider.
+  with R28, R32 and acceptance test 14b amended for issue #191 (the maintainer's
+  answers, issue #198). The addon holds the tests of `contract_payment_token` (sections
+  D and E, acceptance tests 10-19, 21-23, 40 and 41) that need Community's demo payment
+  provider.
 - Spec sources: specs/\_sources/contract_recurring_revenue.md @
   4e1be49c808dd84792d96e6afa76ee51a195e0fe (not read by the implementation session, as
   `standards/role-impl.md` requires)
