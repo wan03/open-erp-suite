@@ -846,6 +846,11 @@ covers = "Automatic charges of contract invoices to a saved payment method"
 source = "suite"
 licence = "AGPL-3"
 
+[module.contract_revenue_report]
+source = "suite"
+licence = "AGPL-3"
+covers = "Monthly recurring revenue of customer contracts, its movements and churn rates"
+
 [module.stock_barcodes]
 source = "suite"
 licence = "AGPL-3"

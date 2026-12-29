@@ -38,6 +38,8 @@ odoo-addon-resource_booking==19.0.1.0.2
 odoo-addon-currency_rate_update==19.0.1.0.1.12
 # contract_payment_token (specs/contract_recurring_revenue.md, 0.5): the OCA contract
 # family at the releases the spec was read from.
+# contract_revenue_report (specs/contract_recurring_revenue.md, 0.5): OCA's contract
+# family at the releases the spec was read from. AGPL-3, used as module dependencies.
 odoo-addon-contract==19.0.1.7.1.4
 odoo-addon-contract_termination==19.0.1.0.2
 odoo-addon-contract_line_successor==19.0.1.0.2

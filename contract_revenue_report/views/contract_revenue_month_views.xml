@@ -1,0 +1,178 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 open-erp-suite contributors
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <!-- R15: revenue rows, by contract and month. -->
+    <record id="contract_revenue_month_list" model="ir.ui.view">
+        <field name="name">contract.revenue.month list</field>
+        <field name="model">contract.revenue.month</field>
+        <field name="arch" type="xml">
+            <list
+                create="0"
+                edit="0"
+                delete="0"
+                decoration-info="in_progress"
+                decoration-success="kind in ('new', 'expansion', 'reactivation')"
+                decoration-danger="kind in ('contraction', 'churn')"
+            >
+                <field name="month" />
+                <field name="in_progress" optional="show" />
+                <field name="contract_id" />
+                <field name="commercial_partner_id" />
+                <field name="country_id" optional="hide" />
+                <field name="user_id" optional="hide" widget="many2one_avatar_user" />
+                <field name="contract_template_id" optional="hide" />
+                <field
+                    name="company_id"
+                    groups="base.group_multi_company"
+                    optional="show"
+                />
+                <field name="kind" widget="badge" />
+                <field name="currency_id" column_invisible="True" />
+                <field name="company_currency_id" column_invisible="True" />
+                <field name="opening_mrr" optional="hide" />
+                <field name="closing_mrr" optional="hide" />
+                <field name="movement" optional="hide" />
+                <field name="opening_mrr_company" sum="Total" />
+                <field name="movement_company" sum="Total" />
+                <field name="currency_effect" sum="Total" optional="show" />
+                <field name="closing_mrr_company" sum="Total" />
+            </list>
+        </field>
+    </record>
+
+    <record id="contract_revenue_month_pivot" model="ir.ui.view">
+        <field name="name">contract.revenue.month pivot</field>
+        <field name="model">contract.revenue.month</field>
+        <field name="arch" type="xml">
+            <pivot string="Recurring revenue by contract" disable_linking="1">
+                <field name="month" interval="month" type="row" />
+                <field name="kind" type="col" />
+                <field name="movement_company" type="measure" />
+            </pivot>
+        </field>
+    </record>
+
+    <record id="contract_revenue_month_graph" model="ir.ui.view">
+        <field name="name">contract.revenue.month graph</field>
+        <field name="model">contract.revenue.month</field>
+        <field name="arch" type="xml">
+            <graph string="Recurring revenue by contract" type="bar" stacked="1">
+                <field name="month" interval="month" />
+                <field name="kind" />
+                <field name="movement_company" type="measure" />
+            </graph>
+        </field>
+    </record>
+
+    <record id="contract_revenue_month_search" model="ir.ui.view">
+        <field name="name">contract.revenue.month search</field>
+        <field name="model">contract.revenue.month</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="contract_id" />
+                <field name="commercial_partner_id" />
+                <field name="country_id" />
+                <field name="user_id" />
+                <field name="contract_template_id" />
+                <field name="kind" />
+                <field name="company_id" />
+                <filter name="filter_month" string="Month" date="month" />
+                <separator />
+                <filter
+                    name="filter_new"
+                    string="New"
+                    domain="[('kind', '=', 'new')]"
+                />
+                <filter
+                    name="filter_expansion"
+                    string="Expansion"
+                    domain="[('kind', '=', 'expansion')]"
+                />
+                <filter
+                    name="filter_reactivation"
+                    string="Reactivation"
+                    domain="[('kind', '=', 'reactivation')]"
+                />
+                <filter
+                    name="filter_contraction"
+                    string="Contraction"
+                    domain="[('kind', '=', 'contraction')]"
+                />
+                <filter
+                    name="filter_churn"
+                    string="Churn"
+                    domain="[('kind', '=', 'churn')]"
+                />
+                <filter
+                    name="filter_unchanged"
+                    string="Unchanged"
+                    domain="[('kind', '=', 'unchanged')]"
+                />
+                <separator />
+                <filter
+                    name="filter_in_progress"
+                    string="Month in progress"
+                    domain="[('in_progress', '=', True)]"
+                />
+                <group>
+                    <filter
+                        name="group_month"
+                        string="Month"
+                        context="{'group_by': 'month:month'}"
+                    />
+                    <filter
+                        name="group_kind"
+                        string="Movement kind"
+                        context="{'group_by': 'kind'}"
+                    />
+                    <filter
+                        name="group_customer"
+                        string="Customer"
+                        context="{'group_by': 'commercial_partner_id'}"
+                    />
+                    <filter
+                        name="group_country"
+                        string="Customer country"
+                        context="{'group_by': 'country_id'}"
+                    />
+                    <filter
+                        name="group_user"
+                        string="Salesperson"
+                        context="{'group_by': 'user_id'}"
+                    />
+                    <filter
+                        name="group_template"
+                        string="Contract template"
+                        context="{'group_by': 'contract_template_id'}"
+                    />
+                    <filter
+                        name="group_contract"
+                        string="Contract"
+                        context="{'group_by': 'contract_id'}"
+                    />
+                    <filter
+                        name="group_company"
+                        string="Company"
+                        context="{'group_by': 'company_id'}"
+                    />
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="contract_revenue_month_action" model="ir.actions.act_window">
+        <field name="name">Recurring revenue by contract</field>
+        <field name="res_model">contract.revenue.month</field>
+        <field name="view_mode">pivot,graph,list</field>
+        <field name="path">recurring-revenue-by-contract</field>
+        <field name="search_view_id" ref="contract_revenue_month_search" />
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No recurring revenue yet</p>
+            <p>
+                Rows appear after the daily computation, or after an accounting
+                administrator clicks Recompute on the Recurring revenue screen.
+            </p>
+        </field>
+    </record>
+</odoo>

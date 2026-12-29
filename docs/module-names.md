@@ -34,3 +34,4 @@ Every module of this repository, with a one-line purpose (see `standards/naming.
 | `website_resource_booking`                 | Public booking pages for OCA `resource_booking` types: time zones, booking form, a page to move or cancel, booking emails.      |
 | `resource_booking_crm_lead`                | A lead or opportunity per OCA `resource_booking` booking, with its answers, the visitor's origin and notes on later changes.    |
 | `contract_payment_token`                   | Charge a contract's saved payment method when its invoices are issued: retries, holds, emails, portal choice.                   |
+| `contract_revenue_report`                  | Monthly recurring revenue of OCA customer contracts: new, expansion, reactivation, contraction, churn, rates.                   |
