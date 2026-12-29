@@ -13,11 +13,12 @@
   and `payment` through their public hooks (`sale.order._verify_updated_quantity`,
   `_allow_express_checkout`, `_check_cart_is_ready_to_be_paid`,
   `_force_lines_to_invoice_policy_order`, `payment.provider._is_tokenization_required`
-  and `_get_compatible_providers`, `payment.transaction._check_amount_and_confirm_order`,
-  `_invoice_sale_orders` and `_post_process`, the `WebsiteSale._check_cart` controller
-  method) and QWeb template inheritance. It extends OCA `product_contract`
-  19.0.2.0.1.1 and `contract` 19.0.1.7.1.4 (AGPL-3, installed from PyPI) through their
-  methods (`sale.order.action_create_contract`, `contract.contract._recurring_create_invoice`)
+  and `_get_compatible_providers`,
+  `payment.transaction._check_amount_and_confirm_order`, `_invoice_sale_orders` and
+  `_post_process`, the `WebsiteSale._check_cart` controller method) and QWeb template
+  inheritance. It extends OCA `product_contract` 19.0.2.0.1.1 and `contract`
+  19.0.1.7.1.4 (AGPL-3, installed from PyPI) through their methods
+  (`sale.order.action_create_contract`, `contract.contract._recurring_create_invoice`)
   only; no code was copied from them.
 - Licence: AGPL-3, because the module depends on the AGPL-3 OCA contract modules
   (`standards/licences.md`), as the spec's module table says.

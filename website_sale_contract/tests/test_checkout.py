@@ -56,9 +56,7 @@ class TestSignIn(ShopContractCommon, HttpCase):
         """R41: the server refuses to pay a public cart with a contract
         product, even if the payment step is reached by other means."""
         public = self.website.user_id
-        order = self._website_order(
-            [(self.plan_mensual, 1)], partner=public.partner_id
-        )
+        order = self._website_order([(self.plan_mensual, 1)], partner=public.partner_id)
         with self.assertRaises(ValidationError):
             order.with_user(public).sudo()._check_cart_is_ready_to_be_paid()
         order.partner_id = self.alfa
@@ -105,7 +103,9 @@ class TestTokenizationRequired(ShopContractCommon):
         self.assertFalse(
             self._website_order([(self.plan_flexible, 1)])._allow_express_checkout()
         )
-        self.assertTrue(self._website_order([(self.router, 1)])._allow_express_checkout())
+        self.assertTrue(
+            self._website_order([(self.router, 1)])._allow_express_checkout()
+        )
 
 
 @tagged("post_install", "-at_install")

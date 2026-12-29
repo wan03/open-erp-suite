@@ -88,7 +88,10 @@ class TestPurchase(ShopContractDemoCommon):
         self.assertAlmostEqual(order_invoice.amount_residual, 0.0)
         self.assertAlmostEqual(contract_invoice.amount_residual, 0.0)
         plan_lines = self.env["account.move.line"].search(
-            [("product_id", "=", self.plan_mensual.id), ("display_type", "=", "product")]
+            [
+                ("product_id", "=", self.plan_mensual.id),
+                ("display_type", "=", "product"),
+            ]
         )
         self.assertEqual(plan_lines.move_id, contract_invoice)
         # R47: the amounts agree, so no message.
@@ -129,6 +132,10 @@ class TestPurchase(ShopContractDemoCommon):
         tx = self.pay(order, provider=transfer)
         self.assertEqual(tx.state, "pending")
         self.assertFalse(self.contracts(order))
+        # The transfer is confirmed later, in another request. Community's
+        # `sale.order.amount_paid` depends on the transactions but not on their
+        # state, so the cache of the pending step is dropped first.
+        self.env.invalidate_all()
         tx._set_done()
         tx._post_process()
         self.assertEqual(order.state, "sale")
@@ -198,7 +205,7 @@ class TestPurchase(ShopContractDemoCommon):
 
         def action_post(moves):
             if moves.invoice_line_ids.contract_line_id:
-                raise UserError("Prueba de contabilización")
+                raise UserError(moves.env._("Prueba de contabilización"))
             return original(moves)
 
         self.patch(self.registry["account.move"], "action_post", action_post)
@@ -215,3 +222,27 @@ class TestPurchase(ShopContractDemoCommon):
         self.assertFalse(tx.invoice_ids)
         self.assertAlmostEqual(tx.payment_id.amount, 1770.0)
         self.assertFalse(tx.payment_id.reconciled_invoice_ids)
+
+    def test_r43_two_templates(self):
+        """R43-R46: contract products of two templates make two contracts, each
+        with its first invoice; the payment is reconciled with both, and only
+        the contract whose template charges automatically keeps the payment
+        method."""
+        order = self._website_order([(self.plan_mensual, 1), (self.plan_flexible, 2)])
+        self.assertAlmostEqual(order.amount_total, 5310.0)
+        tx = self.pay(order)
+        contracts = self.contracts(order)
+        self.assertEqual(len(contracts), 2)
+        charged = contracts.filtered("charge_automatically")
+        self.assertEqual(charged.contract_template_id, self.template_online)
+        self.assertEqual(charged.payment_token_id, tx.token_id)
+        other = contracts - charged
+        self.assertEqual(other.contract_template_id, self.template_no_charge)
+        self.assertFalse(other.payment_token_id)
+        invoices = charged._get_related_invoices() | other._get_related_invoices()
+        self.assertEqual(sorted(invoices.mapped("amount_total")), [1770.0, 3540.0])
+        self.assertEqual(tx.invoice_ids, invoices)
+        self.assertFalse(order.invoice_ids - invoices)
+        for invoice in invoices:
+            self.assertAlmostEqual(invoice.amount_residual, 0.0)
+        self.assertNotIn(DIFFERENCE_TEXT, self.order_messages(order))

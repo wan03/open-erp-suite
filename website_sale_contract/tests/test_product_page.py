@@ -46,7 +46,9 @@ class TestRecurrenceText(ShopContractCommon):
             recurrence_number=12,
         )
         self.assertEqual(self.lines(product), ["every 2 months", "Runs for 12 months"])
-        self.assertEqual(self.lines(product, "es_ES"), ["cada 2 meses", "Dura 12 meses"])
+        self.assertEqual(
+            self.lines(product, "es_ES"), ["cada 2 meses", "Dura 12 meses"]
+        )
 
     def test_r39_units(self):
         """R39: each invoicing rule; "month last day" reads as month."""
@@ -77,9 +79,7 @@ class TestRecurrenceText(ShopContractCommon):
         the term line from recurrence_number and recurrence_interval."""
         product = self.plan_flexible
         product.write({"auto_renew_interval": 2, "auto_renew_rule_type": "yearly"})
-        self.assertEqual(
-            self.lines(product)[1], "Renews automatically every 2 years"
-        )
+        self.assertEqual(self.lines(product)[1], "Renews automatically every 2 years")
         product.write({"auto_renew_interval": 1, "auto_renew_rule_type": "weekly"})
         self.assertEqual(self.lines(product)[1], "Renews automatically every 1 week")
         product.write(
@@ -133,4 +133,3 @@ class TestProductPage(ShopContractCommon, HttpCase):
         self.assertGreater(len(summary), 1, "no checkout summary on the page")
         for text in LINES_EN:
             self.assertIn(text, summary[1])
-

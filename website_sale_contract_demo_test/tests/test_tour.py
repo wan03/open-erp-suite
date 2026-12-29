@@ -18,6 +18,10 @@ class TestShopTour(ShopContractDemoCommon, HttpCase):
         # Express checkout is allowed by the provider, so that the tour can show
         # that the cart does not offer it (R42).
         self.provider.allow_express_checkout = True
+        # Test 31: the customer pays with a new card, so the shared data's saved
+        # card T-ok is put away (a saved card folds the other payment methods
+        # away on the payment step).
+        self.t_ok.action_archive()
 
     def test_31_37_tour(self):
         """R39, R41-R45, R48 (acceptance tests 31 and 37, tour). The browser
@@ -37,12 +41,16 @@ class TestShopTour(ShopContractDemoCommon, HttpCase):
             ]
         )
         self.assertEqual(len(order), 1)
-        today = fields.Date.context_today(self.env["sale.order"].with_user(self.alfa_portal))
+        today = fields.Date.context_today(
+            self.env["sale.order"].with_user(self.alfa_portal)
+        )
         cart_day = today - timedelta(days=2)
         order.order_line.date_start = cart_day
         self.assertEqual(order.order_line.date_start, cart_day)
 
-        self.start_tour("/shop/payment", "website_sale_contract_pay_tour", login="alfa.portal")
+        self.start_tour(
+            "/shop/checkout", "website_sale_contract_pay_tour", login="alfa.portal"
+        )
 
         self.assertEqual(order.state, "sale")
         tx = order.transaction_ids
@@ -61,6 +69,8 @@ class TestShopTour(ShopContractDemoCommon, HttpCase):
         self.assertTrue(line.is_auto_renew)
         self.assertEqual(line.last_date_invoiced, end)
         self.assertTrue(contract.charge_automatically)
+        self.assertTrue(tx.token_id)
+        self.assertNotEqual(tx.token_id, self.t_ok)
         self.assertEqual(contract.payment_token_id, tx.token_id)
         self.assertEqual(contract.payment_token_id.payment_details, "4242")
         invoice = self.contract_invoice(contract)

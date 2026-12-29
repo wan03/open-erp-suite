@@ -54,10 +54,7 @@ class TestPaymentStep(ShopContractDemoCommon, HttpCase):
         return response.text
 
     def offered(self, page):
-        return {
-            int(value)
-            for value in re.findall(r'data-provider-id="(\d+)"', page)
-        }
+        return {int(value) for value in re.findall(r'data-provider-id="(\d+)"', page)}
 
     def compatible(self, order):
         """The providers the payment step offers to alfa.portal for the order

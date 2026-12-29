@@ -14,7 +14,9 @@ class TestOrderInvoice(ShopContractCommon):
         order = self._website_order([(self.plan_mensual, 1), (self.router, 1)])
         order.action_confirm()
         order._force_lines_to_invoice_policy_order()
-        plan_line = order.order_line.filtered(lambda l: l.product_id == self.plan_mensual)
+        plan_line = order.order_line.filtered(
+            lambda line: line.product_id == self.plan_mensual
+        )
         self.assertEqual(plan_line.qty_to_invoice, 0.0)
         invoice = order._create_invoices(final=True)
         self.assertEqual(invoice.invoice_line_ids.product_id, self.router)
@@ -26,9 +28,9 @@ class TestOrderInvoice(ShopContractCommon):
         order = self._website_order([(self.plan_mensual, 1)])
         order.action_confirm()
         order._force_lines_to_invoice_policy_order()
-        invoices = order.with_context(raise_if_nothing_to_invoice=False)._create_invoices(
-            final=True
-        )
+        invoices = order.with_context(
+            raise_if_nothing_to_invoice=False
+        )._create_invoices(final=True)
         self.assertFalse(invoices)
 
     def test_36_backend_order_follows_company_option(self):

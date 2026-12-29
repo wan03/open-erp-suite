@@ -38,7 +38,8 @@ registry.category("web_tour.tours").add("website_sale_contract_cart_tour", {
         tourUtils.goToCart(),
         {
             content: "The cart shows the recurrence under the product name (R39)",
-            trigger: "#cart_products .o_website_sale_contract_recurrence:contains('per month')",
+            trigger:
+                "#cart_products .o_website_sale_contract_recurrence:contains('per month')",
         },
         {
             content: "No express checkout for this cart (R42)",
@@ -99,6 +100,12 @@ registry.category("web_tour.tours").add("website_sale_contract_cart_tour", {
 
 registry.category("web_tour.tours").add("website_sale_contract_pay_tour", {
     steps: () => [
+        {
+            content: "From checkout, go on to the payment step",
+            trigger: "a[name='website_sale_main_button']",
+            run: "click",
+            expectUnloadPage: true,
+        },
         {
             content: "The payment method will be saved (R42)",
             trigger: ".o_website_sale_contract_token_notice",
