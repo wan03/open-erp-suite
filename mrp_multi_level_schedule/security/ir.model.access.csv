@@ -1,0 +1,5 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_stock_demand_estimate_mrp_manager,stock.demand.estimate mrp manager,stock_demand_estimate.model_stock_demand_estimate,mrp.group_mrp_manager,1,1,1,1
+access_mrp_schedule_add_product_manager,mrp.schedule.add.product manager,model_mrp_schedule_add_product,mrp.group_mrp_manager,1,1,1,1
+access_mrp_schedule_forecast_fill_manager,mrp.schedule.forecast.fill manager,model_mrp_schedule_forecast_fill,mrp.group_mrp_manager,1,1,1,1
+access_mrp_schedule_row_settings_manager,mrp.schedule.row.settings manager,model_mrp_schedule_row_settings,mrp.group_mrp_manager,1,1,1,1

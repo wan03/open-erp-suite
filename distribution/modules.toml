@@ -838,6 +838,12 @@ source = "suite"
 licence = "AGPL-3"
 covers = "Monthly recurring revenue of customer contracts, its movements and churn rates"
 
+# Optional manufacturing add-on (specs/mrp_multi_level_schedule.md section 1): in no profile
+[module.mrp_multi_level_schedule]
+source = "suite"
+licence = "LGPL-3"
+covers = "Demand schedule: forecasts by product and period on OCA multi-level MRP"
+
 [module.stock_barcodes]
 source = "suite"
 licence = "AGPL-3"

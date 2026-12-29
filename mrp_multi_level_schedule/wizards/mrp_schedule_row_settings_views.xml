@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 open-erp-suite contributors
+     License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl). -->
+<odoo>
+    <record id="mrp_schedule_row_settings_form" model="ir.ui.view">
+        <field name="name">mrp.schedule.row.settings.form</field>
+        <field name="model">mrp.schedule.row.settings</field>
+        <field name="arch" type="xml">
+            <form string="Row settings">
+                <field name="product_mrp_area_id" invisible="1" />
+                <group>
+                    <group string="Stock and quantities">
+                        <field name="product_id" />
+                        <field name="mrp_area_id" />
+                        <field name="mrp_minimum_stock" />
+                        <field name="mrp_minimum_order_qty" />
+                        <field name="mrp_maximum_order_qty" />
+                        <field name="mrp_qty_multiple" />
+                    </group>
+                    <group string="Grouping">
+                        <field name="mrp_nbr_days" />
+                        <field name="group_estimate_days" />
+                        <field name="schedule_sequence" />
+                    </group>
+                    <group string="Supply">
+                        <field name="supply_method" />
+                        <field name="main_supplier_id" />
+                        <field name="mrp_lead_time" />
+                    </group>
+                </group>
+                <footer>
+                    <button
+                        name="action_save"
+                        string="Save"
+                        type="object"
+                        class="btn-primary"
+                        data-hotkey="q"
+                    />
+                    <button string="Cancel" special="cancel" data-hotkey="x" />
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>
