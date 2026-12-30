@@ -399,6 +399,94 @@ class TestSendTime(SendTimeCase):
         self.assertTrue(waiting.send_time_moved)
         self.assertTrue(self.step_job_triggers(datetime(2026, 3, 3, 9, 0)))
 
+    def test_r61_record_date(self):
+        """R61: a date taken from the record (expected closing on Saturday
+        2026-03-07) moves to the next window start, Monday 09:00."""
+        self.lead_1.date_deadline = "2026-03-07"
+        s3 = self._create_configuration(
+            "Closing reminder", domain=f"[('id', '=', {self.lead_1.id})]"
+        )
+        q1 = self._create_step(
+            s3,
+            "Reminder",
+            "mail",
+            trigger_date_kind="date",
+            trigger_date_field_id=self.env["ir.model.fields"]
+            ._get("crm.lead", "date_deadline")
+            .id,
+            **WINDOW,
+        )
+        with self.at(T0):
+            self.enrol(s3)
+        record_step = self.record_step(q1, self.lead_1)
+        self.assertEqual(record_step.scheduled_date, datetime(2026, 3, 9, 9, 0))
+        self.assertTrue(record_step.send_time_moved)
+
+    def _create_partner_traces(self, partner, values_list):
+        mailing = self.env["mailing.mailing"].create(
+            {
+                "name": "Newsletter",
+                "subject": "Newsletter",
+                "mailing_type": "mail",
+                "mailing_model_id": self.model_partner.id,
+                "state": "done",
+            }
+        )
+        return self.env["mailing.trace"].create(
+            [
+                {
+                    "mass_mailing_id": mailing.id,
+                    "trace_type": "mail",
+                    "model": "res.partner",
+                    "res_id": partner.id,
+                    "email": partner.email,
+                    "trace_status": "open",
+                    **values,
+                }
+                for values in values_list
+            ]
+        )
+
+    def test_r63_clicks_count(self):
+        """R63: click times count as interactions: three clicks at 15:00 New
+        York time make 15:00 P4's best hour (20:00 UTC on 2026-03-02)."""
+        self._create_partner_traces(
+            self.partner_4,
+            [
+                {"links_click_datetime": datetime(2026, 2, day, 20, 30)}
+                for day in (10, 11, 12)
+            ],
+        )
+        s4, q1 = self._create_s1(
+            name="Best hour", emails=["hal@example.com"], send_time_mode="best_hour"
+        )
+        with self.at(T0):
+            self.enrol(s4)
+        self.assertEqual(
+            self.record_step(q1, self.partner_4).scheduled_date,
+            datetime(2026, 3, 2, 20, 0),
+        )
+
+    def test_r63_ninety_days(self):
+        """R63: interactions more than 90 days before the date do not count:
+        three opens in November 2025 leave P3 at the window start."""
+        self._create_partner_traces(
+            self.partner_3,
+            [
+                {"open_datetime": datetime(2025, 11, day, 18, 30)}
+                for day in (20, 21, 22)
+            ],
+        )
+        s4, q1 = self._create_s1(
+            name="Best hour", emails=["gil@example.com"], send_time_mode="best_hour"
+        )
+        with self.at(T0):
+            self.enrol(s4)
+        self.assertEqual(
+            self.record_step(q1, self.partner_3).scheduled_date,
+            datetime(2026, 3, 2, 13, 0),
+        )
+
     def test_r62_at_once_outside_window(self):
         """R62: a step that runs at once and whose date lies in the window,
         but at a time outside it, is not run: it moves to the next start."""
