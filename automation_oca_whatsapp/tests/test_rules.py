@@ -133,6 +133,10 @@ class TestRules(AutomationWhatsAppCase):
         self.assertEqual(form_data[0]["whatsapp_gateway_id"]["display_name"], "Ventas")
         with self.at(NOON):
             w1.start_automation()
-            w1.run_automation()
+            self.assertEqual(w1.state, "ondemand")
+            # Enrolment as superuser: automation_oca's run_automation creates
+            # ir.cron.trigger records, which only administrators may create,
+            # whatever the step kind (not a WhatsApp matter).
+            w1.sudo().run_automation()
             self.run_step_job()
         self.assertEqual(self.traces(ws1, self.p1).trace_status, "outgoing")

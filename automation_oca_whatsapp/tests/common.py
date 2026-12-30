@@ -39,7 +39,9 @@ class AutomationWhatsAppCase(WhatsAppCommon):
             login="wa_automation_manager",
             name="Mara Manager",
             email="mara.manager@example.com",
-            groups="base.group_user,automation_oca.group_automation_manager",
+            # automation_oca checks write access to the documents it enrols
+            groups="base.group_user,base.group_partner_manager,"
+            "automation_oca.group_automation_manager",
             company_id=cls.c1.id,
             company_ids=[(6, 0, cls.c1.ids)],
         )

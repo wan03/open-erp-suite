@@ -4,7 +4,7 @@
 (opted in) and P2 (no consent), from the start to the reply."""
 
 from odoo.exceptions import UserError
-from odoo.tests import tagged
+from odoo.tests import new_test_user, tagged
 from odoo.tools.safe_eval import safe_eval
 
 from .common import DAY, NOON, SEND_JOB, AutomationWhatsAppCase, timestamp
@@ -277,8 +277,16 @@ class TestJourney(AutomationWhatsAppCase):
         arch = w1_manager.get_views([(False, "form")])["views"]["form"]["arch"]
         self.assertIn('name="whatsapp_read_count"', arch)
         self.assertNotIn("'automation_figure': 'whatsapp_read'", arch)
-        admin_arch = self.w1.get_views([(False, "form")])["views"]["form"]["arch"]
-        self.assertIn("'automation_figure': 'whatsapp_read'", admin_arch)
+        marketer = new_test_user(
+            self.env,
+            login="wa_automation_marketer",
+            groups="base.group_user,automation_oca.group_automation_manager,"
+            "mass_mailing.group_mass_mailing_user",
+        )
+        marketer_arch = self.w1.with_user(marketer).get_views([(False, "form")])
+        self.assertIn(
+            "'automation_figure': 'whatsapp_read'", marketer_arch["views"]["form"]["arch"]
+        )
 
     def test_44_test_participant_sends_nothing(self):
         """Test 44 (R85): a test participant sends, posts and traces nothing;

@@ -14,6 +14,12 @@
         "automation_oca_mass_mailing",
         "mail_gateway_whatsapp_document",
     ],
-    "data": [],
+    "data": [
+        "data/ir_cron.xml",
+        "views/automation_configuration_views.xml",
+        "views/automation_configuration_step_views.xml",
+        "views/mailing_mailing_views.xml",
+        "views/mail_gateway_views.xml",
+    ],
     "installable": True,
 }

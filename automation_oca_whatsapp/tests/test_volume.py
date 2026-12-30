@@ -6,6 +6,7 @@ job's time budget (R88)."""
 from unittest.mock import patch
 
 from odoo.tests import tagged
+from odoo.tools import mute_logger
 
 from .common import DAY, MINUTE, NOON, SEND_JOB, AutomationWhatsAppCase, timestamp
 
@@ -191,3 +192,33 @@ class TestVolume(AutomationWhatsAppCase):
             self.assertTrue(self.send_job_triggers(call_at=NOON))
             self.assertEqual(self._calls_per_run([NOON]), [4])
         self.assertEqual(self.env.ref(SEND_JOB).interval_type, "minutes")
+
+    def test_r88_one_failure_does_not_block_the_queue(self):
+        """R88 (our design): a message that cannot be handed over fails alone,
+        with its trace; the others of the queue still leave."""
+        Notification = self.registry["mail.notification"]
+        original = Notification._automation_whatsapp_hand
+        first = []
+
+        def hand(notification, *args, **kwargs):
+            if not first:
+                first.append(notification.id)
+                raise ValueError("simulated failure")
+            return original(notification, *args, **kwargs)
+
+        with self.at(NOON):
+            self.enrol(self.w2)
+            self.run_step_job()
+            with (
+                patch.object(Notification, "_automation_whatsapp_hand", hand),
+                mute_logger("odoo.addons.automation_oca_whatsapp.models.mail_notification"),
+            ):
+                self.assertEqual(self._calls_per_run([NOON]), [4])
+        failed = self.env["mail.notification"].browse(first)
+        self.assertEqual(failed.notification_status, "exception")
+        self.assertFalse(failed.whatsapp_queued_date)
+        traces = self.traces(self.ws1)
+        self.assertEqual(
+            sorted(traces.mapped("trace_status")),
+            ["error", "pending", "pending", "pending", "pending"],
+        )

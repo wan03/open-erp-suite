@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 open-erp-suite contributors
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <record id="mail_gateway_form_view" model="ir.ui.view">
+        <field name="name">mail.gateway.form (in automation_oca_whatsapp)</field>
+        <field name="model">mail.gateway</field>
+        <field
+            name="inherit_id"
+            ref="mail_gateway_whatsapp_document.mail_gateway_form_view"
+        />
+        <field name="arch" type="xml">
+            <xpath expr="//group[@name='whatsapp_documents']" position="after">
+                <!-- R89 -->
+                <group name="whatsapp_automations" string="Automations">
+                    <field name="whatsapp_automation_rate" />
+                    <field name="whatsapp_automation_daily_limit" />
+                </group>
+            </xpath>
+        </field>
+    </record>
+</odoo>
