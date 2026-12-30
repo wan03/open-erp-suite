@@ -115,8 +115,6 @@ source = "suite"
 licence = "AGPL-3"
 covers = "Sending windows for marketing journey steps: days, hours, time zones, best hour"
 
-# OCA modules of profile do-accounting (oca-replacements 5.1) ------------------------
-
 [module.automation_oca_goal]
 source = "suite"
 licence = "AGPL-3"
