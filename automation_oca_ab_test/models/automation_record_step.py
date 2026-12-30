@@ -57,7 +57,9 @@ class AutomationRecordStep(models.Model):
             self.sudo().write({"ab_variant_id": step.ab_winner_id.id, "ab_held": False})
             return step.ab_winner_id
         if self.ab_held:
-            # Run before the decision: it stays held.
+            # Run before the decision (the run button, or the event that
+            # activated it happening again): it stays held, with its date.
+            self._ab_hold()
             return Variant
         variant = step._ab_next_group()
         if variant:

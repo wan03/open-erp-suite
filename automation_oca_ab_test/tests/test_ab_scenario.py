@@ -272,6 +272,42 @@ class TestABScenario(ABTestCase):
             lead = self.env["crm.lead"].browse(lead)
             self.assertEqual(self.subjects_of(lead)[lead], ["Welcome"])
 
+    def test_r45_event_repeated_while_held(self):
+        """R45: a held step in manual mode keeps waiting with no date when
+        the event that activated it happens again; the step job does not take
+        it up at every call."""
+        lead = self.lead(1)
+        automation = self._create_configuration(
+            "Open test", domain=repr([("id", "=", lead.id)])
+        )
+        first = self._create_step(automation, "First", "mail")
+        tested = self._create_step(
+            automation,
+            "Tested",
+            "mail",
+            parent=first,
+            trigger_type="mail_open",
+            **self._ab_values(ab_decision="manual"),
+        )
+        with self.mock_mail_gateway():
+            self.enrol(automation, T0)
+            self.run_steps_at(T0)
+            parent = self.record_step(first, lead)
+            held = self.record_step(tested, lead)
+            for hours in (1, 2):
+                with self.at(T0 + hours * HOUR):
+                    parent._set_mail_open()
+                self.run_steps_at(T0 + hours * HOUR)
+                self.assertTrue(held.ab_held)
+                self.assertEqual(held.state, "scheduled")
+                self.assertFalse(held.scheduled_date)
+            self.assertEqual(tested.ab_assigned_count, 1)
+            with self.at(T0 + 3 * HOUR):
+                self.variant(tested, "B").action_ab_use_variant()
+            self.run_steps_at(T0 + 3 * HOUR)
+        self.assertEqual(held.state, "done")
+        self.assertEqual(self.group_of(held), "B")
+
     def test_ab17_locked_after_start(self):
         """Test 17 (R48): variants, test share and the option are locked once
         the test started; the period can change and moves the held steps."""

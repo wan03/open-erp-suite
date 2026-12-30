@@ -43,7 +43,6 @@ class AutomationStepVariant(models.Model):
 
     step_id = fields.Many2one(
         "automation.configuration.step",
-        string="Step",
         required=True,
         index=True,
         ondelete="cascade",
