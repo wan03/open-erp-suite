@@ -745,7 +745,11 @@ class AutomationConfiguration(models.Model):
     def _goal_revenue_sql(self, group_field, ids, attributed):
         """R32: the sum of hit amounts by ``group_field``, where each goal
         record counts once within a group, with the amount of its earliest
-        hit (ties: lowest hit id). One query."""
+        hit (ties: lowest hit id). One query.
+
+        With ``attributed``, the earliest hit is taken among attributed hits
+        only. TODO(issue #201, question 1): confirm this reading of "the same
+        over attributed hits only"."""
         self.env["automation.goal.hit"].flush_model()
         self.env.cr.execute(
             SQL(

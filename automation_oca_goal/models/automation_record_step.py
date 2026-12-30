@@ -68,7 +68,11 @@ class AutomationRecordStep(models.Model):
     def _run_locked(self, trigger_activity=True):
         """Any other way a step runs (the run button, a step run at once, a
         child activated by an event): check the participant's goal first
-        (R14)."""
+        (R14).
+
+        The check runs in its own savepoint just before phase 1's savepoint
+        of the step, in the same transaction and batch (R3). TODO(issue #201,
+        question 2): confirm this is acceptable."""
         self.ensure_one()
         if self.id not in self.env.context.get(GOAL_CHECKED_KEY, ()):
             if self._goal_steps_to_check():
