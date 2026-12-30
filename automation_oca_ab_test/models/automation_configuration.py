@@ -28,6 +28,12 @@ class AutomationConfiguration(models.Model):
                     )
         return super().start_automation()
 
+    def _get_automation_records_to_create(self):
+        """R43: versions are assigned in the order of the participants, so the
+        documents are enrolled in the order of their ids. automation_oca's
+        query has no order, and the database may return them in any."""
+        return super()._get_automation_records_to_create().sorted("id")
+
     # ------------------------------------------------------------
     # JSON export and import (R58, R4)
     # ------------------------------------------------------------
