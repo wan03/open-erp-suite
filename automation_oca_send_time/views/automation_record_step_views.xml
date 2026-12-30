@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 open-erp-suite contributors
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <!-- R64: a participant step moved by its sending window says so. The
+         participant form shows it among the step's indicators. -->
+    <record id="automation_record_step_form_view" model="ir.ui.view">
+        <field name="model">automation.record.step</field>
+        <field
+            name="inherit_id"
+            ref="automation_oca.automation_record_step_form_view"
+        />
+        <field name="arch" type="xml">
+            <field name="scheduled_date" position="after">
+                <field name="send_time_moved" invisible="not send_time_moved" />
+            </field>
+        </field>
+    </record>
+</odoo>
