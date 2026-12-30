@@ -1,0 +1,7 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_automation_template_user,automation.template user,model_automation_template,automation_oca.group_automation_user,1,0,0,0
+access_automation_template_manager,automation.template manager,model_automation_template,automation_oca.group_automation_manager,1,1,1,1
+access_automation_template_save_manager,automation.template.save manager,model_automation_template_save,automation_oca.group_automation_manager,1,1,1,1
+access_automation_template_use_manager,automation.template.use manager,model_automation_template_use,automation_oca.group_automation_manager,1,1,1,1
+access_automation_template_file_user,automation.template.file user,model_automation_template_file,automation_oca.group_automation_user,1,1,1,1
+access_automation_template_start_manager,automation.template.start manager,model_automation_template_start,automation_oca.group_automation_manager,1,1,1,1

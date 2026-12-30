@@ -1,0 +1,612 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* automation_oca_template
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-30 16:52+0000\n"
+"PO-Revision-Date: 2026-12-30 16:52+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+
+#. module: automation_oca_template
+#. odoo-python
+#: code:addons/automation_oca_template/models/automation_template.py:0
+msgid "%(name)s (copy)"
+msgstr "%(name)s (copia)"
+
+#. module: automation_oca_template
+#. odoo-python
+#: code:addons/automation_oca_template/models/builtin_content.py:0
+msgid ""
+"<p>Hello <t t-out=\"object.contact_name or object.partner_name or "
+"''\"/>,</p><p>Thank you for getting in touch. Reply to this email if you "
+"would like us to call you.</p>"
+msgstr ""
+"<p>Hola <t t-out=\"object.contact_name or object.partner_name or "
+"''\"/>,</p><p>Gracias por ponerse en contacto. Responda a este correo si "
+"quiere que le llamemos.</p>"
+
+#. module: automation_oca_template
+#. odoo-python
+#: code:addons/automation_oca_template/models/builtin_content.py:0
+msgid ""
+"<p>Hello <t t-out=\"object.name\"/>,</p><p>It has been a while. Here is what"
+" is new with us.</p>"
+msgstr ""
+"<p>Hola <t t-out=\"object.name\"/>,</p><p>Hace tiempo que no sabemos de "
+"usted. Estas son nuestras novedades.</p>"
+
+#. module: automation_oca_template
+#. odoo-python
+#: code:addons/automation_oca_template/models/builtin_content.py:0
+msgid ""
+"<p>Hello <t t-out=\"object.name\"/>,</p><p>We have news we think you will "
+"like.</p>"
+msgstr ""
+"<p>Hola <t t-out=\"object.name\"/>,</p><p>Tenemos novedades que creemos que "
+"le gustarán.</p>"
+
+#. module: automation_oca_template
+#. odoo-python
+#: code:addons/automation_oca_template/models/builtin_content.py:0
+msgid ""
+"<p>Hello <t t-out=\"object.partner_id.name\"/>,</p><p>Do you have any "
+"questions about quotation <t t-out=\"object.name\"/>? Just reply to this "
+"email.</p>"
+msgstr ""
+"<p>Hola <t t-out=\"object.partner_id.name\"/>,</p><p>¿Tiene alguna pregunta "
+"sobre el presupuesto <t t-out=\"object.name\"/>? Basta con responder a este "
+"correo.</p>"
+
+#. module: automation_oca_template
+#: model_terms:ir.ui.view,arch_db:automation_oca_template.automation_template_gallery_kanban
+msgid "<span> steps</span>"
+msgstr "<span> pasos</span>"
+
+#. module: automation_oca_template
+#. odoo-python
+#: code:addons/automation_oca_template/models/builtin_content.py:0
+msgid "About your quotation"
+msgstr "Sobre su presupuesto"
+
+#. module: automation_oca_template
+#: model:ir.model.fields,field_description:automation_oca_template.field_automation_template__active
+msgid "Active"
+msgstr "Activo"
+
+#. module: automation_oca_template
+#: model_terms:ir.ui.view,arch_db:automation_oca_template.automation_template_form
+#: model_terms:ir.ui.view,arch_db:automation_oca_template.automation_template_search
+msgid "Archived"
+msgstr "Archivado"
+
+#. module: automation_oca_template
+#: model:ir.model,name:automation_oca_template.model_automation_template
+msgid "Automation Campaign Template"
+msgstr "Plantilla de campaña de automatización"
+
+#. module: automation_oca_template
+#: model:ir.model,name:automation_oca_template.model_automation_configuration
+msgid "Automation Configuration"
+msgstr "Automatización"
+
+#. module: automation_oca_template
+#: model:ir.model.fields,field_description:automation_oca_template.field_automation_template_use__name
+msgid "Automation Name"
+msgstr "Nombre de la automatización"
+
+#. module: automation_oca_template
+#: model:ir.model.fields,field_description:automation_oca_template.field_automation_template__available
+msgid "Available"
+msgstr "Disponible"
+
+#. module: automation_oca_template
+#: model_terms:ir.ui.view,arch_db:automation_oca_template.automation_template_start_form
+msgid "Blank automation"
+msgstr "Automatización en blanco"
+
+#. module: automation_oca_template
+#. odoo-python
+#: code:addons/automation_oca_template/models/builtin_content.py:0
+#: model:automation.template,name:automation_oca_template.template_bring_back_quiet_contacts
+msgid "Bring back quiet contacts"
+msgstr "Recuperar contactos inactivos"
+
+#. module: automation_oca_template
+#: model_terms:ir.ui.view,arch_db:automation_oca_template.automation_template_start_form
+msgid ""
+"Build the automation step by step, or start from a campaign template and "
+"adapt it."
+msgstr ""
+"Construya la automatización paso a paso, o parta de una plantilla de campaña"
+" y adáptela."
+
+#. module: automation_oca_template
+#: model:ir.model.fields,field_description:automation_oca_template.field_automation_template__is_builtin
+#: model_terms:ir.ui.view,arch_db:automation_oca_template.automation_template_gallery_kanban
+#: model_terms:ir.ui.view,arch_db:automation_oca_template.automation_template_search
+msgid "Built-in"
+msgstr "Incluida"
+
+#. module: automation_oca_template
+#. odoo-python
+#: code:addons/automation_oca_template/models/builtin_content.py:0
+msgid "Call about the quotation"
+msgstr "Llamar por el presupuesto"
+
+#. module: automation_oca_template
+#. odoo-python
+#: code:addons/automation_oca_template/models/builtin_content.py:0
+msgid "Call the contact"
+msgstr "Llamar al contacto"
+
+#. module: automation_oca_template
+#: model:ir.actions.act_window,name:automation_oca_template.automation_template_action
+#: model:ir.ui.menu,name:automation_oca_template.automation_template_menu
+msgid "Campaign Templates"
+msgstr "Plantillas de campaña"
+
+#. module: automation_oca_template
+#: model:ir.model,name:automation_oca_template.model_automation_template_file
+msgid "Campaign template file"
+msgstr "Archivo de plantilla de campaña"
+
+#. module: automation_oca_template
+#: model_terms:ir.ui.view,arch_db:automation_oca_template.automation_template_file_upload_form
+#: model_terms:ir.ui.view,arch_db:automation_oca_template.automation_template_save_form
+#: model_terms:ir.ui.view,arch_db:automation_oca_template.automation_template_start_form
+#: model_terms:ir.ui.view,arch_db:automation_oca_template.automation_template_use_form
+msgid "Cancel"
+msgstr "Cancelar"
+
+#. module: automation_oca_template
+#: model:ir.model.fields,field_description:automation_oca_template.field_automation_template__category
+#: model:ir.model.fields,field_description:automation_oca_template.field_automation_template_save__category
+#: model_terms:ir.ui.view,arch_db:automation_oca_template.automation_template_search
+msgid "Category"
+msgstr "Categoría"
+
+#. module: automation_oca_template
+#: model_terms:ir.ui.view,arch_db:automation_oca_template.automation_template_file_download_form
+msgid "Close"
+msgstr "Cerrar"
+
+#. module: automation_oca_template
+#: model:ir.model.fields,field_description:automation_oca_template.field_automation_template__company_id
+msgid "Company"
+msgstr "Compañía"
+
+#. module: automation_oca_template
+#: model:ir.model.fields,field_description:automation_oca_template.field_automation_template_save__configuration_id
+msgid "Configuration"
+msgstr "Configuración"
+
+#. module: automation_oca_template
+#: model:ir.model.fields.selection,name:automation_oca_template.selection__automation_template__category__contacts
+#: model:ir.model.fields.selection,name:automation_oca_template.selection__automation_template_save__category__contacts
+msgid "Contacts"
+msgstr "Contactos"
+
+#. module: automation_oca_template
+#: model:ir.model.fields,field_description:automation_oca_template.field_automation_template__content
+msgid "Content"
+msgstr "Contenido"
+
+#. module: automation_oca_template
+#: model_terms:ir.ui.view,arch_db:automation_oca_template.automation_template_form
+msgid "Create an automation"
+msgstr "Crear una automatización"
+
+#. module: automation_oca_template
+#: model:ir.model,name:automation_oca_template.model_automation_template_use
+msgid "Create an automation from a campaign template"
+msgstr "Crear una automatización a partir de una plantilla de campaña"
+
+#. module: automation_oca_template
+#: model_terms:ir.ui.view,arch_db:automation_oca_template.automation_template_use_form
+msgid "Create the automation"
+msgstr "Crear la automatización"
+
+#. module: automation_oca_template
+#: model:ir.model.fields,field_description:automation_oca_template.field_automation_template__create_uid
+#: model:ir.model.fields,field_description:automation_oca_template.field_automation_template_file__create_uid
+#: model:ir.model.fields,field_description:automation_oca_template.field_automation_template_save__create_uid
+#: model:ir.model.fields,field_description:automation_oca_template.field_automation_template_start__create_uid
+#: model:ir.model.fields,field_description:automation_oca_template.field_automation_template_use__create_uid
+msgid "Created by"
+msgstr "Creado por"
+
+#. module: automation_oca_template
+#: model:ir.model.fields,field_description:automation_oca_template.field_automation_template__create_date
+#: model:ir.model.fields,field_description:automation_oca_template.field_automation_template_file__create_date
+#: model:ir.model.fields,field_description:automation_oca_template.field_automation_template_save__create_date
+#: model:ir.model.fields,field_description:automation_oca_template.field_automation_template_start__create_date
+#: model:ir.model.fields,field_description:automation_oca_template.field_automation_template_use__create_date
+msgid "Created on"
+msgstr "Creado el"
+
+#. module: automation_oca_template
+#: model:ir.model.fields.selection,name:automation_oca_template.selection__automation_template__category__customers
+#: model:ir.model.fields.selection,name:automation_oca_template.selection__automation_template_save__category__customers
+msgid "Customers"
+msgstr "Clientes"
+
+#. module: automation_oca_template
+#: model:ir.model.fields,field_description:automation_oca_template.field_automation_template__description
+#: model:ir.model.fields,field_description:automation_oca_template.field_automation_template_save__description
+#: model:ir.model.fields,field_description:automation_oca_template.field_automation_template_use__description
+msgid "Description"
+msgstr "Descripción"
+
+#. module: automation_oca_template
+#: model:ir.model.fields,field_description:automation_oca_template.field_automation_configuration__display_name
+#: model:ir.model.fields,field_description:automation_oca_template.field_automation_template__display_name
+#: model:ir.model.fields,field_description:automation_oca_template.field_automation_template_file__display_name
+#: model:ir.model.fields,field_description:automation_oca_template.field_automation_template_save__display_name
+#: model:ir.model.fields,field_description:automation_oca_template.field_automation_template_start__display_name
+#: model:ir.model.fields,field_description:automation_oca_template.field_automation_template_use__display_name
+msgid "Display Name"
+msgstr "Nombre mostrado"
+
+#. module: automation_oca_template
+#: model_terms:ir.ui.view,arch_db:automation_oca_template.automation_template_form
+msgid "Download"
+msgstr "Descargar"
+
+#. module: automation_oca_template
+#. odoo-python
+#: code:addons/automation_oca_template/models/automation_template.py:0
+msgid "Download the template"
+msgstr "Descargar la plantilla"
+
+#. module: automation_oca_template
+#: model:ir.model.fields,field_description:automation_oca_template.field_automation_template_file__file_content
+msgid "File"
+msgstr "Archivo"
+
+#. module: automation_oca_template
+#: model:ir.model.fields,field_description:automation_oca_template.field_automation_template_file__file_name
+msgid "File Name"
+msgstr "Nombre del archivo"
+
+#. module: automation_oca_template
+#. odoo-python
+#: code:addons/automation_oca_template/models/builtin_content.py:0
+msgid ""
+"Hello, we wrote to you a few days ago. Reply here or call us if you have any"
+" questions."
+msgstr ""
+"Hola, le escribimos hace unos días. Responda aquí o llámenos si tiene alguna"
+" pregunta."
+
+#. module: automation_oca_template
+#: model:ir.model.fields,field_description:automation_oca_template.field_automation_configuration__id
+#: model:ir.model.fields,field_description:automation_oca_template.field_automation_template__id
+#: model:ir.model.fields,field_description:automation_oca_template.field_automation_template_file__id
+#: model:ir.model.fields,field_description:automation_oca_template.field_automation_template_save__id
+#: model:ir.model.fields,field_description:automation_oca_template.field_automation_template_start__id
+#: model:ir.model.fields,field_description:automation_oca_template.field_automation_template_use__id
+msgid "ID"
+msgstr "ID"
+
+#. module: automation_oca_template
+#. odoo-python
+#: code:addons/automation_oca_template/models/automation_template.py:0
+msgid "It needs modules that are not installed: %(modules)s."
+msgstr "Necesita módulos que no están instalados: %(modules)s."
+
+#. module: automation_oca_template
+#. odoo-python
+#: code:addons/automation_oca_template/models/automation_template.py:0
+msgid "Its model %(model)s does not exist in this database."
+msgstr "Su modelo %(model)s no existe en esta base de datos."
+
+#. module: automation_oca_template
+#: model:ir.model.fields,field_description:automation_oca_template.field_automation_template__write_uid
+#: model:ir.model.fields,field_description:automation_oca_template.field_automation_template_file__write_uid
+#: model:ir.model.fields,field_description:automation_oca_template.field_automation_template_save__write_uid
+#: model:ir.model.fields,field_description:automation_oca_template.field_automation_template_start__write_uid
+#: model:ir.model.fields,field_description:automation_oca_template.field_automation_template_use__write_uid
+msgid "Last Updated by"
+msgstr "Última actualización por"
+
+#. module: automation_oca_template
+#: model:ir.model.fields,field_description:automation_oca_template.field_automation_template__write_date
+#: model:ir.model.fields,field_description:automation_oca_template.field_automation_template_file__write_date
+#: model:ir.model.fields,field_description:automation_oca_template.field_automation_template_save__write_date
+#: model:ir.model.fields,field_description:automation_oca_template.field_automation_template_start__write_date
+#: model:ir.model.fields,field_description:automation_oca_template.field_automation_template_use__write_date
+msgid "Last Updated on"
+msgstr "Última actualización el"
+
+#. module: automation_oca_template
+#: model:ir.model.fields.selection,name:automation_oca_template.selection__automation_template__category__leads
+#: model:ir.model.fields.selection,name:automation_oca_template.selection__automation_template_save__category__leads
+msgid "Leads"
+msgstr "Leads"
+
+#. module: automation_oca_template
+#: model:ir.model.fields,field_description:automation_oca_template.field_automation_template__name
+#: model:ir.model.fields,field_description:automation_oca_template.field_automation_template_save__name
+msgid "Name"
+msgstr "Nombre"
+
+#. module: automation_oca_template
+#: model:ir.model.fields,field_description:automation_oca_template.field_automation_template__module_names
+msgid "Needed Modules"
+msgstr "Módulos necesarios"
+
+#. module: automation_oca_template
+#: model:ir.actions.act_window,name:automation_oca_template.automation_template_start_action
+msgid "New automation"
+msgstr "Nueva automatización"
+
+#. module: automation_oca_template
+#. odoo-python
+#: code:addons/automation_oca_template/models/builtin_content.py:0
+#: model:automation.template,name:automation_oca_template.template_new_lead_follow_up
+msgid "New lead follow-up"
+msgstr "Seguimiento de nuevos leads"
+
+#. module: automation_oca_template
+#: model_terms:ir.actions.act_window,help:automation_oca_template.automation_template_gallery_action
+msgid "No campaign template is offered"
+msgstr "No se ofrece ninguna plantilla de campaña"
+
+#. module: automation_oca_template
+#: model_terms:ir.ui.view,arch_db:automation_oca_template.automation_template_search
+msgid "Offered"
+msgstr "Ofrecidas"
+
+#. module: automation_oca_template
+#: model:ir.model.fields,help:automation_oca_template.field_automation_template__available
+msgid ""
+"Offered in the gallery: its model exists and the modules it needs are "
+"installed."
+msgstr ""
+"Se ofrece en la galería: su modelo existe y los módulos que necesita están "
+"instalados."
+
+#. module: automation_oca_template
+#. odoo-python
+#: code:addons/automation_oca_template/models/automation_template.py:0
+msgid "Only the module's own data can make a built-in template."
+msgstr "Solo los datos del propio módulo pueden crear una plantilla incluida."
+
+#. module: automation_oca_template
+#: model:ir.model.fields.selection,name:automation_oca_template.selection__automation_template__category__other
+#: model:ir.model.fields.selection,name:automation_oca_template.selection__automation_template_save__category__other
+msgid "Other"
+msgstr "Otros"
+
+#. module: automation_oca_template
+#. odoo-python
+#: code:addons/automation_oca_template/models/builtin_content.py:0
+msgid "Quick reminder"
+msgstr "Un recordatorio rápido"
+
+#. module: automation_oca_template
+#. odoo-python
+#: code:addons/automation_oca_template/models/builtin_content.py:0
+#: model:automation.template,name:automation_oca_template.template_quotation_follow_up
+msgid "Quotation follow-up"
+msgstr "Seguimiento de presupuestos"
+
+#. module: automation_oca_template
+#. odoo-python
+#: code:addons/automation_oca_template/models/builtin_content.py:0
+msgid "Raise priority"
+msgstr "Subir la prioridad"
+
+#. module: automation_oca_template
+#: model:ir.model.fields,field_description:automation_oca_template.field_automation_template__model_name
+msgid "Runs On"
+msgstr "Se aplica a"
+
+#. module: automation_oca_template
+#: model:ir.model,name:automation_oca_template.model_automation_template_save
+msgid "Save an automation as a campaign template"
+msgstr "Guardar una automatización como plantilla de campaña"
+
+#. module: automation_oca_template
+#: model_terms:ir.actions.act_window,help:automation_oca_template.automation_template_gallery_action
+msgid ""
+"Save an automation as a template, or upload a template file, to see it here."
+msgstr ""
+"Guarde una automatización como plantilla, o suba un archivo de plantilla, "
+"para verla aquí."
+
+#. module: automation_oca_template
+#. odoo-python
+#: code:addons/automation_oca_template/models/automation_configuration.py:0
+#: model_terms:ir.ui.view,arch_db:automation_oca_template.automation_configuration_form_view
+#: model_terms:ir.ui.view,arch_db:automation_oca_template.automation_template_save_form
+msgid "Save as template"
+msgstr "Guardar como plantilla"
+
+#. module: automation_oca_template
+#: model:ir.model.fields,help:automation_oca_template.field_automation_template__is_builtin
+msgid ""
+"Shipped with the module: it cannot be changed or deleted, but it can be "
+"archived or duplicated."
+msgstr ""
+"Viene con el módulo: no se puede cambiar ni eliminar, pero se puede archivar"
+" o duplicar."
+
+#. module: automation_oca_template
+#. odoo-python
+#: code:addons/automation_oca_template/models/builtin_content.py:0
+msgid "Something new for you"
+msgstr "Algo nuevo para usted"
+
+#. module: automation_oca_template
+#: model:ir.model,name:automation_oca_template.model_automation_template_start
+msgid "Start a new automation"
+msgstr "Empezar una automatización nueva"
+
+#. module: automation_oca_template
+#. odoo-python
+#: code:addons/automation_oca_template/models/automation_template.py:0
+#: model:ir.actions.act_window,name:automation_oca_template.automation_template_gallery_action
+#: model_terms:ir.ui.view,arch_db:automation_oca_template.automation_template_start_form
+msgid "Start from a template"
+msgstr "Partir de una plantilla"
+
+#. module: automation_oca_template
+#: model:ir.model.fields,field_description:automation_oca_template.field_automation_template__step_count
+msgid "Steps"
+msgstr "Pasos"
+
+#. module: automation_oca_template
+#: model:ir.model.fields,field_description:automation_oca_template.field_automation_template__model
+msgid "Target Model"
+msgstr "Modelo de destino"
+
+#. module: automation_oca_template
+#: model:ir.model.fields,help:automation_oca_template.field_automation_template__model
+msgid ""
+"Technical name of the model the automations made from this template run on."
+msgstr ""
+"Nombre técnico del modelo al que se aplican las automatizaciones creadas con"
+" esta plantilla."
+
+#. module: automation_oca_template
+#: model:ir.model.fields,help:automation_oca_template.field_automation_template__module_names
+msgid "Technical names of the modules the content needs, separated by commas."
+msgstr ""
+"Nombres técnicos de los módulos que necesita el contenido, separados por "
+"comas."
+
+#. module: automation_oca_template
+#: model:ir.model.fields,field_description:automation_oca_template.field_automation_template_file__template_id
+#: model:ir.model.fields,field_description:automation_oca_template.field_automation_template_use__template_id
+msgid "Template"
+msgstr "Plantilla"
+
+#. module: automation_oca_template
+#: model:automation.template,description:automation_oca_template.template_new_lead_follow_up
+msgid ""
+"Thanks each new lead by email on a weekday, during office hours in the "
+"lead's time zone. Leads who do not open the email get a short text message "
+"three days later; leads who click a link in it get a higher priority. The "
+"goal is a won lead, with its expected revenue, within 30 days."
+msgstr ""
+"Agradece a cada lead nuevo por correo un día laborable, en horario de "
+"oficina en la zona horaria del lead. Los leads que no abren el correo "
+"reciben un SMS breve tres días después; los que hacen clic en un enlace "
+"suben de prioridad. El objetivo es un lead ganado, con su ingreso esperado, "
+"en un plazo de 30 días."
+
+#. module: automation_oca_template
+#. odoo-python
+#: code:addons/automation_oca_template/models/builtin_content.py:0
+msgid "Thanks for your interest"
+msgstr "Gracias por su interés"
+
+#. module: automation_oca_template
+#: model:ir.model.fields,help:automation_oca_template.field_automation_template__content
+msgid ""
+"The automation, as the JSON export of automation_oca with the settings of "
+"the installed modules."
+msgstr ""
+"La automatización, como la exportación JSON de automation_oca con los "
+"ajustes de los módulos instalados."
+
+#. module: automation_oca_template
+#. odoo-python
+#: code:addons/automation_oca_template/models/automation_template.py:0
+msgid ""
+"The built-in template %(name)s cannot be changed or deleted. Duplicate it to"
+" make a version of your own, or archive it."
+msgstr ""
+"La plantilla incluida %(name)s no se puede cambiar ni eliminar. Duplíquela "
+"para hacer su propia versión, o archívela."
+
+#. module: automation_oca_template
+#. odoo-python
+#: code:addons/automation_oca_template/models/automation_template.py:0
+msgid "The campaign template file has no model or no content."
+msgstr ""
+"El archivo de plantilla de campaña no tiene modelo o no tiene contenido."
+
+#. module: automation_oca_template
+#. odoo-python
+#: code:addons/automation_oca_template/models/automation_template.py:0
+msgid "The campaign template file is not a JSON file."
+msgstr "El archivo de plantilla de campaña no es un archivo JSON."
+
+#. module: automation_oca_template
+#. odoo-python
+#: code:addons/automation_oca_template/models/automation_template.py:0
+msgid ""
+"This file is not a campaign template this database can read: it needs "
+"\"format\" \"%(format)s\" and \"version\" %(version)s."
+msgstr ""
+"Este archivo no es una plantilla de campaña que esta base de datos pueda "
+"leer: necesita \"format\" \"%(format)s\" y \"version\" %(version)s."
+
+#. module: automation_oca_template
+#: model_terms:ir.ui.view,arch_db:automation_oca_template.automation_template_form
+msgid "This template comes with the module: duplicate it to change it."
+msgstr "Esta plantilla viene con el módulo: duplíquela para cambiarla."
+
+#. module: automation_oca_template
+#: model:automation.template,description:automation_oca_template.template_quotation_follow_up
+msgid ""
+"Two days after a quotation is sent, asks the customer whether they have "
+"questions about it. When there is no reply within three days, the "
+"salesperson gets a call to make. The goal is a confirmed order, with its "
+"untaxed amount, within 14 days."
+msgstr ""
+"Dos días después de enviar un presupuesto, pregunta al cliente si tiene "
+"dudas sobre él. Si no responde en tres días, el comercial recibe una llamada"
+" que hacer. El objetivo es un pedido confirmado, con su importe sin "
+"impuestos, en un plazo de 14 días."
+
+#. module: automation_oca_template
+#: model_terms:ir.ui.view,arch_db:automation_oca_template.automation_template_file_upload_form
+#: model_terms:ir.ui.view,arch_db:automation_oca_template.automation_template_list
+msgid "Upload"
+msgstr "Subir"
+
+#. module: automation_oca_template
+#: model:ir.actions.act_window,name:automation_oca_template.automation_template_upload_action
+msgid "Upload a campaign template"
+msgstr "Subir una plantilla de campaña"
+
+#. module: automation_oca_template
+#. odoo-python
+#: code:addons/automation_oca_template/models/builtin_content.py:0
+msgid "We miss you"
+msgstr "Le echamos de menos"
+
+#. module: automation_oca_template
+#: model_terms:ir.ui.view,arch_db:automation_oca_template.automation_template_form
+#: model_terms:ir.ui.view,arch_db:automation_oca_template.automation_template_save_form
+msgid "What the automation does, and for whom."
+msgstr "Qué hace la automatización, y para quién."
+
+#. module: automation_oca_template
+#: model:ir.model.fields,field_description:automation_oca_template.field_automation_template__unavailable_reason
+msgid "Why Not Offered"
+msgstr "Por qué no se ofrece"
+
+#. module: automation_oca_template
+#: model:automation.template,description:automation_oca_template.template_bring_back_quiet_contacts
+msgid ""
+"Writes to contacts with an email address. Two subjects are tried on a fifth "
+"of them for two days, and the one with more clicks goes to everyone else. "
+"Contacts who reply get a call planned by their salesperson."
+msgstr ""
+"Escribe a los contactos con dirección de correo. Se prueban dos asuntos con "
+"una quinta parte de ellos durante dos días, y el que recibe más clics se "
+"envía a todos los demás. A los contactos que responden, su comercial les "
+"planifica una llamada."

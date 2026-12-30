@@ -396,3 +396,22 @@ class TestABScenario(ABTestCase):
         )
         self.assertEqual(self.group_counts(x1), {"A": 10, "B": 10, HELD: 79, None: 1})
         self.assertFalse(self.emails_to(lead_007.email_from))
+
+    def test_r43_participants_enrolled_oldest_first(self):
+        """R43: the assignment follows the participants' ids, so documents are
+        enrolled in the order of their ids, whatever order the database
+        returns them in (here: their rows are stored in reverse)."""
+        self.env.flush_all()
+        for lead in reversed(self.fab_leads):
+            self.env.cr.execute(
+                "UPDATE crm_lead SET color = 7 WHERE id = %s", [lead.id]
+            )
+        self.env.cr.execute("SET LOCAL enable_indexscan = off")
+        self.env.cr.execute("SET LOCAL enable_bitmapscan = off")
+        self.env.cr.execute("SET LOCAL enable_hashjoin = off")
+        self.env.cr.execute("SET LOCAL enable_mergejoin = off")
+        ab1, _x1, _x2 = self._create_ab1()
+        self.assertEqual(ab1._get_automation_records_to_create(), self.fab_leads)
+        self.assertEqual(
+            ab1._get_automation_records_to_create().ids, self.fab_leads.ids
+        )

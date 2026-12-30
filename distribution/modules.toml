@@ -132,6 +132,11 @@ source = "suite"
 licence = "AGPL-3"
 covers = "A/B tests of email and SMS steps in marketing journeys, with a winner picked by metric"
 
+[module.automation_oca_template]
+source = "suite"
+licence = "AGPL-3"
+covers = "Campaign templates for marketing journeys: save, share, start from one, built-in examples"
+
 # OCA modules of profile do-accounting (oca-replacements 5.1) ------------------------
 
 # A1
