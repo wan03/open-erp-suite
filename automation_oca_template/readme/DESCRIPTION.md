@@ -17,10 +17,10 @@ new automations are made.
 - **Files.** A template can be downloaded as a JSON file and uploaded into another
   database.
 - **Built-in templates.** Three examples come with the module, in English and Spanish:
-  _New lead follow-up_ (leads: a welcome email in office hours, a text reminder, a higher
-  priority for those who click, with a "won lead" goal), _Bring back quiet contacts_
-  (contacts: an email with two subjects tested against each other, and a call for those
-  who reply) and _Quotation follow-up_ (sent quotations: an email after two days and a
-  call when there is no reply, with a "confirmed order" goal; it needs the Sales app).
-  Built-in templates cannot be changed or deleted, but they can be archived or
-  duplicated.
+  _New lead follow-up_ (leads: a welcome email in office hours, a text reminder, a
+  higher priority for those who click, with a "won lead" goal), _Bring back quiet
+  contacts_ (contacts: an email with two subjects tested against each other, and a call
+  for those who reply) and _Quotation follow-up_ (sent quotations: an email after two
+  days and a call when there is no reply, with a "confirmed order" goal; it needs the
+  Sales app). Built-in templates cannot be changed or deleted, but they can be archived
+  or duplicated.

@@ -5,7 +5,10 @@
     <!-- R72 -->
     <record id="automation_configuration_form_view" model="ir.ui.view">
         <field name="model">automation.configuration</field>
-        <field name="inherit_id" ref="automation_oca.automation_configuration_form_view" />
+        <field
+            name="inherit_id"
+            ref="automation_oca.automation_configuration_form_view"
+        />
         <field name="arch" type="xml">
             <xpath expr="//header/field[@name='state']" position="before">
                 <button

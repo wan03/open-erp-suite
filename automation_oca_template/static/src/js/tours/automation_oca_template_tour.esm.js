@@ -5,7 +5,7 @@
  * its A/B test with two versions. */
 import {registry} from "@web/core/registry";
 
-registry.category("web_tour.tours").add("automation_oca_template_start_from_template_tour", {
+registry.category("web_tour.tours").add("automation_oca_template_tour", {
     steps: () => [
         {
             content: "Click New",
@@ -53,11 +53,13 @@ registry.category("web_tour.tours").add("automation_oca_template_start_from_temp
         },
         {
             content: "Version A is listed",
-            trigger: ".modal div[name='ab_variant_ids'] .o_data_row td[name='code']:text(A)",
+            trigger:
+                ".modal div[name='ab_variant_ids'] .o_data_row td[name='code']:text(A)",
         },
         {
             content: "Version B is listed",
-            trigger: ".modal div[name='ab_variant_ids'] .o_data_row td[name='code']:text(B)",
+            trigger:
+                ".modal div[name='ab_variant_ids'] .o_data_row td[name='code']:text(B)",
         },
     ],
 });

@@ -112,12 +112,15 @@ class TestBuiltinTemplates(TemplateCase):
             (n2["name"], n2["step_type"], n2["trigger_type"]),
             ("Quick reminder", "sms", "mail_not_open"),
         )
-        self.assertEqual((n2["trigger_interval"], n2["trigger_interval_type"]), (3, "days"))
+        self.assertEqual(
+            (n2["trigger_interval"], n2["trigger_interval_type"]), (3, "days")
+        )
         self.assertEqual(
             (n3["name"], n3["step_type"], n3["trigger_type"], n3["trigger_interval"]),
             ("Raise priority", "action", "mail_click", 0),
         )
-        self.assertIn("'priority': '2'", lead["server_actions"][n3["server_action_id"]]["code"])
+        action = lead["server_actions"][n3["server_action_id"]]
+        self.assertIn("'priority': '2'", action["code"])
         self.assertEqual(
             lead["goal"],
             {
@@ -159,7 +162,12 @@ class TestBuiltinTemplates(TemplateCase):
         (q2,) = q1["steps"]
         self.assertEqual(
             (q2["name"], q2["step_type"], q2["trigger_type"], q2["activity_type_id"]),
-            ("Call the contact", "activity", "mail_reply", "mail.mail_activity_data_call"),
+            (
+                "Call the contact",
+                "activity",
+                "mail_reply",
+                "mail.mail_activity_data_call",
+            ),
         )
         self.assertNotIn("goal", quiet)
 
@@ -179,7 +187,9 @@ class TestBuiltinTemplates(TemplateCase):
         goal = quotation["goal"]
         self.assertEqual(goal["domain"], "[('state', '=', 'sale')]")
         self.assertFalse(goal["date_field_id"])
-        self.assertEqual(goal["amount_field_id"], "sale.field_sale_order__amount_untaxed")
+        self.assertEqual(
+            goal["amount_field_id"], "sale.field_sale_order__amount_untaxed"
+        )
         self.assertEqual((goal["attribution_days"], goal["stop"]), (14, True))
 
     def test_33_builtin_cannot_be_edited_or_deleted(self):
@@ -253,7 +263,9 @@ class TestBuiltinTemplates(TemplateCase):
         spring = Template.browse(self.new_lead.id)._create_automation("Spring leads")
         self.assertEqual(len(spring.automation_step_ids), 3)
         reminder = spring.automation_step_ids.filtered(lambda s: s.step_type == "sms")
-        self.assertEqual(reminder.sudo().sms_template_id.name, "Quick reminder (Spring leads)")
+        self.assertEqual(
+            reminder.sudo().sms_template_id.name, "Quick reminder (Spring leads)"
+        )
         action_step = spring.automation_step_ids.filtered(
             lambda s: s.step_type == "action"
         )

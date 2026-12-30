@@ -21,6 +21,6 @@ can:
 - duplicate a built-in template to adapt it, or archive the ones you do not use;
 - see why a template is not offered (a missing model or module).
 
-Automation users can see the templates; only automation managers can save, upload, change
-or delete them and create automations from them. A template with a company is seen in that
-company only, and the automations made from it belong to that company.
+Automation users can see the templates; only automation managers can save, upload,
+change or delete them and create automations from them. A template with a company is
+seen in that company only, and the automations made from it belong to that company.

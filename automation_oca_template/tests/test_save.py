@@ -161,7 +161,8 @@ class TestSaveTemplate(TemplateCase):
         self.assertEqual(uploaded.category, "leads")
         self.assertEqual(uploaded.model, "crm.lead")
         self.assertEqual(uploaded._get_module_list(), template._get_module_list())
-        self.assertEqual(len(uploaded._create_automation("Uploaded").automation_step_ids), 5)
+        automation = uploaded._create_automation("Uploaded")
+        self.assertEqual(len(automation.automation_step_ids), 5)
 
         Template = self.env["automation.template"]
         for wrong in ({**data, "format": "other"}, {**data, "version": 2}):

@@ -93,7 +93,9 @@ class TestUseTemplate(TemplateCase):
         self.assertEqual(n1.mailing_id.mailing_type, "mail")
         self.assertEqual(n2.mailing_id.mailing_type, "sms")
         # New copies of the messages.
-        self.assertEqual(n1.mail_template_id.name, "Thanks for your interest (Spring leads)")
+        self.assertEqual(
+            n1.mail_template_id.name, "Thanks for your interest (Spring leads)"
+        )
         self.assertEqual(n1.mail_template_id.subject, "Thanks for your interest")
         self.assertIn(
             "Thank you for getting in touch", str(n1.mail_template_id.body_html)
@@ -116,7 +118,9 @@ class TestUseTemplate(TemplateCase):
         self.assertNotEqual(a2.sms_template_id, n2.sms_template_id)
         self.assertNotEqual(a3.server_action_id, n3.server_action_id)
         self.assertNotEqual(autumn.campaign_id, spring.campaign_id)
-        self.assertEqual(a1.mail_template_id.name, "Thanks for your interest (Autumn leads)")
+        self.assertEqual(
+            a1.mail_template_id.name, "Thanks for your interest (Autumn leads)"
+        )
         autumn_body = a1.mail_template_id.body_html
         n1.mail_template_id.body_html = "<p>Spring is here.</p>"
         self.assertEqual(a1.mail_template_id.body_html, autumn_body)
@@ -135,7 +139,9 @@ class TestUseTemplate(TemplateCase):
         call = self.env.ref("mail.mail_activity_data_call")
         activity_types = self.env["mail.activity.type"].search_count([])
         automation = self.quiet_contacts._create_automation("Quiet ones")
-        self.assertEqual(self.env["mail.activity.type"].search_count([]), activity_types)
+        self.assertEqual(
+            self.env["mail.activity.type"].search_count([]), activity_types
+        )
         self.assertEqual(automation.state, "draft")
         self.assertEqual(automation.model, "res.partner")
         self.assertEqual(automation.goal_kind, "none")
@@ -160,7 +166,9 @@ class TestUseTemplate(TemplateCase):
         self.assertEqual(q1.ab_metric, "click_rate")
         self.assertEqual(q1.ab_variant_ids.mapped("code"), ["A", "B"])
         variant_b = q1.ab_variant_ids.filtered(lambda v: v.code == "B")
-        self.assertEqual(variant_b.mail_template_id.name, "Something new for you (Quiet ones)")
+        self.assertEqual(
+            variant_b.mail_template_id.name, "Something new for you (Quiet ones)"
+        )
         self.assertEqual(variant_b.mail_template_id.model, "res.partner")
         self.assertEqual(q1.mail_template_id.name, "We miss you (Quiet ones)")
         self.assertFalse(q1.ab_started_on)

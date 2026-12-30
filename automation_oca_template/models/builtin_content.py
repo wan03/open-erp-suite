@@ -161,9 +161,9 @@ NEW_LEAD_FOLLOW_UP = {
         LEAD_MAIL: _mail_template(
             _lt("Thanks for your interest"),
             _lt(
-                "<p>Hello <t t-out=\"object.contact_name or object.partner_name or ''\"/>"
-                ",</p><p>Thank you for getting in touch. Reply to this email if you "
-                "would like us to call you.</p>"
+                "<p>Hello <t t-out=\"object.contact_name or object.partner_name "
+                "or ''\"/>,</p><p>Thank you for getting in touch. Reply to this email "
+                "if you would like us to call you.</p>"
             ),
             "crm.model_crm_lead",
         ),
@@ -326,7 +326,12 @@ QUOTATION_FOLLOW_UP = {
     },
     "sms_templates": {},
     "server_actions": {},
-    "goal": _goal("[('state', '=', 'sale')]", False, "sale.field_sale_order__amount_untaxed", 14),
+    "goal": _goal(
+        "[('state', '=', 'sale')]",
+        False,
+        "sale.field_sale_order__amount_untaxed",
+        14,
+    ),
 }
 
 # The built-in templates of data/automation_template_data.xml, by external id.

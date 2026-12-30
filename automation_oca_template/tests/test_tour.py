@@ -33,7 +33,7 @@ class TestTour(HttpCase):
         before = Configuration.search([])
         self.start_tour(
             "/odoo/action-automation_oca.automation_configuration_act_window",
-            "automation_oca_template_start_from_template_tour",
+            "automation_oca_template_tour",
             login="template_tour",
         )
         automation = Configuration.search([]) - before
