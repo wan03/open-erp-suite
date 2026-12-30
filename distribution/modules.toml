@@ -127,6 +127,11 @@ source = "suite"
 licence = "AGPL-3"
 covers = "Goals, stop when reached, conversion and revenue figures for marketing journeys"
 
+[module.automation_oca_ab_test]
+source = "suite"
+licence = "AGPL-3"
+covers = "A/B tests of email and SMS steps in marketing journeys, with a winner picked by metric"
+
 # OCA modules of profile do-accounting (oca-replacements 5.1) ------------------------
 
 # A1

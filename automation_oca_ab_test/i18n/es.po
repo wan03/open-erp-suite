@@ -1,0 +1,700 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* automation_oca_ab_test
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-30 14:22+0000\n"
+"PO-Revision-Date: 2026-12-30 00:00+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+
+#. module: automation_oca_ab_test
+#: model_terms:ir.ui.view,arch_db:automation_oca_ab_test.automation_step_variant_form_view
+msgid ""
+"<span class=\"badge text-bg-success ms-2\" invisible=\"not is_winner\">Winner</span>\n"
+"                            <span class=\"badge text-bg-info ms-2\" invisible=\"is_winner or not is_leading\">Leading</span>"
+msgstr ""
+"<span class=\"badge text-bg-success ms-2\" invisible=\"not is_winner\">Ganadora</span>\n"
+"                            <span class=\"badge text-bg-info ms-2\" invisible=\"is_winner or not is_leading\">En cabeza</span>"
+
+#. module: automation_oca_ab_test
+#: model_terms:ir.ui.view,arch_db:automation_oca_ab_test.automation_step_variant_form_view
+msgid "<span>Version </span>"
+msgstr "<span>Versión </span>"
+
+#. module: automation_oca_ab_test
+#: model:ir.model.fields.selection,name:automation_oca_ab_test.selection__automation_step_variant__code__a
+msgid "A"
+msgstr "A"
+
+#. module: automation_oca_ab_test
+#. odoo-python
+#: code:addons/automation_oca_ab_test/models/automation_configuration_step.py:0
+#: code:addons/automation_oca_ab_test/models/automation_step_variant.py:0
+msgid "A step has at most five versions, A to E."
+msgstr "Un paso tiene como máximo cinco versiones, de la A a la E."
+
+#. module: automation_oca_ab_test
+#. odoo-python
+#: code:addons/automation_oca_ab_test/models/automation_configuration_step.py:0
+msgid "A winner was already picked for the A/B test of step %s."
+msgstr "Ya se eligió una ganadora para la prueba A/B del paso %s."
+
+#. module: automation_oca_ab_test
+#: model:ir.model.fields,field_description:automation_oca_ab_test.field_automation_configuration_step__ab_mode
+#: model:ir.model.fields,field_description:automation_oca_ab_test.field_automation_step_variant__ab_mode
+msgid "A/B Mode"
+msgstr "Modo de la prueba A/B"
+
+#. module: automation_oca_ab_test
+#: model:ir.model.fields,field_description:automation_oca_ab_test.field_automation_configuration_step__ab_enabled
+msgid "A/B Test"
+msgstr "Prueba A/B"
+
+#. module: automation_oca_ab_test
+#: model:ir.model.fields,field_description:automation_oca_ab_test.field_mailing_mailing__automation_variant_id
+#: model_terms:ir.ui.view,arch_db:automation_oca_ab_test.automation_step_variant_form_view
+msgid "A/B Test Version"
+msgstr "Versión de la prueba A/B"
+
+#. module: automation_oca_ab_test
+#: model_terms:ir.ui.view,arch_db:automation_oca_ab_test.automation_step_variant_list_view
+msgid "A/B Test Versions"
+msgstr "Versiones de la prueba A/B"
+
+#. module: automation_oca_ab_test
+#: model:ir.model.fields,field_description:automation_oca_ab_test.field_automation_record_step__ab_variant_id
+msgid "A/B Version"
+msgstr "Versión A/B"
+
+#. module: automation_oca_ab_test
+#: model_terms:ir.ui.view,arch_db:automation_oca_ab_test.automation_configuration_step_form_view
+msgid "A/B test"
+msgstr "Prueba A/B"
+
+#. module: automation_oca_ab_test
+#: model:ir.model,name:automation_oca_ab_test.model_automation_record_step
+msgid "Activities done on the record"
+msgstr "Actividades realizadas en el registro"
+
+#. module: automation_oca_ab_test
+#: model:ir.model.fields,field_description:automation_oca_ab_test.field_automation_configuration_step__ab_assigned_count
+#: model:ir.model.fields,field_description:automation_oca_ab_test.field_automation_step_variant__ab_test_count
+msgid "Assigned During the Test"
+msgstr "Asignados durante la prueba"
+
+#. module: automation_oca_ab_test
+#: model:ir.model.fields,field_description:automation_oca_ab_test.field_automation_step_variant__goal_revenue
+msgid "Attributed Revenue"
+msgstr "Ingresos atribuidos"
+
+#. module: automation_oca_ab_test
+#: model:ir.model.fields.selection,name:automation_oca_ab_test.selection__automation_configuration_step__ab_decision__auto
+msgid "Automatic, after the test period"
+msgstr "Automática, al terminar el periodo de prueba"
+
+#. module: automation_oca_ab_test
+#: model:ir.model.fields.selection,name:automation_oca_ab_test.selection__automation_configuration_step__ab_decided_by__auto
+msgid "Automatically"
+msgstr "Automáticamente"
+
+#. module: automation_oca_ab_test
+#: model:ir.model,name:automation_oca_ab_test.model_automation_configuration
+msgid "Automation Configuration"
+msgstr "Configuración de automatización"
+
+#. module: automation_oca_ab_test
+#: model:ir.model,name:automation_oca_ab_test.model_automation_step_variant
+msgid "Automation Step A/B Test Version"
+msgstr "Versión de prueba A/B de un paso de automatización"
+
+#. module: automation_oca_ab_test
+#: model:ir.model,name:automation_oca_ab_test.model_automation_configuration_step
+msgid "Automation Steps"
+msgstr "Pasos de automatización"
+
+#. module: automation_oca_ab_test
+#: model:ir.model.fields.selection,name:automation_oca_ab_test.selection__automation_step_variant__code__b
+msgid "B"
+msgstr "B"
+
+#. module: automation_oca_ab_test
+#: model:ir.model.fields,field_description:automation_oca_ab_test.field_automation_step_variant__mail_bounced_rate
+msgid "Bounce Rate"
+msgstr "Tasa de rebote"
+
+#. module: automation_oca_ab_test
+#: model:ir.model.fields,field_description:automation_oca_ab_test.field_automation_step_variant__mail_bounced_count
+msgid "Bounced"
+msgstr "Rebotado"
+
+#. module: automation_oca_ab_test
+#: model:ir.model.fields.selection,name:automation_oca_ab_test.selection__automation_step_variant__code__c
+msgid "C"
+msgstr "C"
+
+#. module: automation_oca_ab_test
+#: model:ir.model.fields,field_description:automation_oca_ab_test.field_automation_step_variant__mail_clicked_rate
+msgid "Click Rate"
+msgstr "Tasa de clics"
+
+#. module: automation_oca_ab_test
+#: model:ir.model.fields.selection,name:automation_oca_ab_test.selection__automation_configuration_step__ab_metric__click_rate
+msgid "Click rate"
+msgstr "Tasa de clics"
+
+#. module: automation_oca_ab_test
+#: model:ir.model.fields,field_description:automation_oca_ab_test.field_automation_step_variant__mail_clicked_count
+msgid "Clicked"
+msgstr "Con clic"
+
+#. module: automation_oca_ab_test
+#: model:ir.model.fields,field_description:automation_oca_ab_test.field_automation_step_variant__configuration_id
+msgid "Configuration"
+msgstr "Configuración"
+
+#. module: automation_oca_ab_test
+#: model:ir.model.fields,field_description:automation_oca_ab_test.field_automation_step_variant__goal_conversion_rate
+msgid "Conversion Rate"
+msgstr "Tasa de conversión"
+
+#. module: automation_oca_ab_test
+#: model:ir.model.fields.selection,name:automation_oca_ab_test.selection__automation_configuration_step__ab_metric__conversion_rate
+msgid "Conversion rate"
+msgstr "Tasa de conversión"
+
+#. module: automation_oca_ab_test
+#: model:ir.model.fields,field_description:automation_oca_ab_test.field_automation_step_variant__goal_conversion_count
+msgid "Conversions"
+msgstr "Conversiones"
+
+#. module: automation_oca_ab_test
+#: model:ir.model.fields,field_description:automation_oca_ab_test.field_automation_step_variant__create_uid
+msgid "Created by"
+msgstr "Creado por"
+
+#. module: automation_oca_ab_test
+#: model:ir.model.fields,field_description:automation_oca_ab_test.field_automation_step_variant__create_date
+msgid "Created on"
+msgstr "Creado el"
+
+#. module: automation_oca_ab_test
+#: model:ir.model.fields,help:automation_oca_ab_test.field_automation_step_variant__goal_currency_id
+msgid "Currency of the automation's company, or of the main company."
+msgstr "Moneda de la empresa de la automatización, o de la empresa principal."
+
+#. module: automation_oca_ab_test
+#: model:ir.model.fields,field_description:automation_oca_ab_test.field_automation_step_variant__metric_value
+msgid "Current Value"
+msgstr "Valor actual"
+
+#. module: automation_oca_ab_test
+#: model:ir.model.fields.selection,name:automation_oca_ab_test.selection__automation_step_variant__code__d
+msgid "D"
+msgstr "D"
+
+#. module: automation_oca_ab_test
+#: model:ir.model.fields.selection,name:automation_oca_ab_test.selection__automation_configuration_step__ab_period_type__days
+msgid "Day(s)"
+msgstr "Día(s)"
+
+#. module: automation_oca_ab_test
+#: model:ir.model.fields,field_description:automation_oca_ab_test.field_automation_configuration_step__ab_decided_by
+msgid "Decided"
+msgstr "Decidida"
+
+#. module: automation_oca_ab_test
+#: model:ir.model.fields,field_description:automation_oca_ab_test.field_automation_configuration_step__ab_decided_on
+msgid "Decided On"
+msgstr "Decidida el"
+
+#. module: automation_oca_ab_test
+#: model:ir.model.fields,field_description:automation_oca_ab_test.field_automation_configuration_step__ab_decision_date
+msgid "Decision Time"
+msgstr "Momento de la decisión"
+
+#. module: automation_oca_ab_test
+#: model:ir.model.fields,field_description:automation_oca_ab_test.field_automation_configuration__display_name
+#: model:ir.model.fields,field_description:automation_oca_ab_test.field_automation_configuration_step__display_name
+#: model:ir.model.fields,field_description:automation_oca_ab_test.field_automation_record_step__display_name
+#: model:ir.model.fields,field_description:automation_oca_ab_test.field_automation_step_variant__display_name
+#: model:ir.model.fields,field_description:automation_oca_ab_test.field_mail_compose_message__display_name
+#: model:ir.model.fields,field_description:automation_oca_ab_test.field_mail_render_mixin__display_name
+#: model:ir.model.fields,field_description:automation_oca_ab_test.field_mailing_mailing__display_name
+msgid "Display Name"
+msgstr "Nombre mostrado"
+
+#. module: automation_oca_ab_test
+#: model:ir.model.fields.selection,name:automation_oca_ab_test.selection__automation_step_variant__code__e
+msgid "E"
+msgstr "E"
+
+#. module: automation_oca_ab_test
+#: model:ir.model.constraint,message:automation_oca_ab_test.constraint_automation_step_variant_code_unique
+msgid "Each version of a step has its own letter."
+msgstr "Cada versión de un paso tiene su propia letra."
+
+#. module: automation_oca_ab_test
+#: model_terms:ir.ui.view,arch_db:automation_oca_ab_test.automation_step_variant_form_view
+msgid "Email"
+msgstr "Correo electrónico"
+
+#. module: automation_oca_ab_test
+#: model:ir.model.fields,field_description:automation_oca_ab_test.field_automation_step_variant__mail_template_id
+msgid "Email Template"
+msgstr "Plantilla de correo"
+
+#. module: automation_oca_ab_test
+#: model:ir.model,name:automation_oca_ab_test.model_mail_compose_message
+msgid "Email composition wizard"
+msgstr "Asistente de composición de correo electrónico"
+
+#. module: automation_oca_ab_test
+#: model:ir.model.fields.selection,name:automation_oca_ab_test.selection__automation_configuration_step__ab_mode__split
+msgid "Fixed split"
+msgstr "Reparto fijo"
+
+#. module: automation_oca_ab_test
+#: model:ir.model.fields,field_description:automation_oca_ab_test.field_automation_step_variant__goal_kind
+msgid "Goal"
+msgstr "Objetivo"
+
+#. module: automation_oca_ab_test
+#: model_terms:ir.ui.view,arch_db:automation_oca_ab_test.automation_step_variant_form_view
+msgid "Goal and revenue"
+msgstr "Objetivo e ingresos"
+
+#. module: automation_oca_ab_test
+#: model:ir.model.fields,field_description:automation_oca_ab_test.field_automation_configuration_step__ab_held_count
+msgid "Held"
+msgstr "Retenidos"
+
+#. module: automation_oca_ab_test
+#: model:ir.model.fields,field_description:automation_oca_ab_test.field_automation_record_step__ab_held
+msgid "Held for the A/B Test"
+msgstr "Retenido para la prueba A/B"
+
+#. module: automation_oca_ab_test
+#. odoo-python
+#: code:addons/automation_oca_ab_test/models/automation_record_step.py:0
+msgid "Held for the A/B test"
+msgstr "Retenido para la prueba A/B"
+
+#. module: automation_oca_ab_test
+#: model:ir.model.fields.selection,name:automation_oca_ab_test.selection__automation_configuration_step__ab_period_type__hours
+msgid "Hour(s)"
+msgstr "Hora(s)"
+
+#. module: automation_oca_ab_test
+#: model:ir.model.fields,field_description:automation_oca_ab_test.field_automation_configuration__id
+#: model:ir.model.fields,field_description:automation_oca_ab_test.field_automation_configuration_step__id
+#: model:ir.model.fields,field_description:automation_oca_ab_test.field_automation_record_step__id
+#: model:ir.model.fields,field_description:automation_oca_ab_test.field_automation_step_variant__id
+#: model:ir.model.fields,field_description:automation_oca_ab_test.field_mail_compose_message__id
+#: model:ir.model.fields,field_description:automation_oca_ab_test.field_mail_render_mixin__id
+#: model:ir.model.fields,field_description:automation_oca_ab_test.field_mailing_mailing__id
+msgid "ID"
+msgstr "ID"
+
+#. module: automation_oca_ab_test
+#. odoo-python
+#: code:addons/automation_oca_ab_test/models/automation_configuration_step.py:0
+msgid ""
+"In a fixed split, each version gets 1 to 99 % of the participants, and the "
+"shares add up to 100 %."
+msgstr ""
+"En un reparto fijo, cada versión recibe del 1 al 99 % de los participantes, "
+"y los porcentajes suman 100 %."
+
+#. module: automation_oca_ab_test
+#: model:ir.model.fields,field_description:automation_oca_ab_test.field_automation_step_variant__write_uid
+msgid "Last Updated by"
+msgstr "Última actualización por"
+
+#. module: automation_oca_ab_test
+#: model:ir.model.fields,field_description:automation_oca_ab_test.field_automation_step_variant__write_date
+msgid "Last Updated on"
+msgstr "Última actualización el"
+
+#. module: automation_oca_ab_test
+#: model:ir.model.fields,field_description:automation_oca_ab_test.field_automation_step_variant__is_leading
+msgid "Leading"
+msgstr "En cabeza"
+
+#. module: automation_oca_ab_test
+#: model:ir.model,name:automation_oca_ab_test.model_mail_render_mixin
+msgid "Mail Render Mixin"
+msgstr "Mixin de renderización de correo"
+
+#. module: automation_oca_ab_test
+#: model:ir.model.fields.selection,name:automation_oca_ab_test.selection__automation_configuration_step__ab_decision__manual
+msgid "Manual"
+msgstr "Manual"
+
+#. module: automation_oca_ab_test
+#: model:ir.model.fields.selection,name:automation_oca_ab_test.selection__automation_configuration_step__ab_decided_by__manual
+msgid "Manually"
+msgstr "Manualmente"
+
+#. module: automation_oca_ab_test
+#: model:ir.model,name:automation_oca_ab_test.model_mailing_mailing
+msgid "Mass Mailing"
+msgstr "Correo masivo"
+
+#. module: automation_oca_ab_test
+#: model:ir.model.fields,field_description:automation_oca_ab_test.field_automation_step_variant__metric_values
+msgid "Metric Values"
+msgstr "Valores de la métrica"
+
+#. module: automation_oca_ab_test
+#: model:ir.model.fields,field_description:automation_oca_ab_test.field_automation_step_variant__model
+msgid "Model"
+msgstr "Modelo"
+
+#. module: automation_oca_ab_test
+#: model:ir.model.fields.selection,name:automation_oca_ab_test.selection__automation_configuration_step__ab_decided_by__no_results
+msgid "No results"
+msgstr "Sin resultados"
+
+#. module: automation_oca_ab_test
+#. odoo-python
+#: code:addons/automation_oca_ab_test/models/automation_configuration_step.py:0
+msgid "Only email and SMS steps can have an A/B test (step %s)."
+msgstr ""
+"Solo los pasos de correo electrónico y de SMS pueden tener una prueba A/B "
+"(paso %s)."
+
+#. module: automation_oca_ab_test
+#: model:ir.model.fields,field_description:automation_oca_ab_test.field_automation_step_variant__mail_opened_rate
+msgid "Open Rate"
+msgstr "Tasa de apertura"
+
+#. module: automation_oca_ab_test
+#: model:ir.model.fields.selection,name:automation_oca_ab_test.selection__automation_configuration_step__ab_metric__open_rate
+msgid "Open rate"
+msgstr "Tasa de apertura"
+
+#. module: automation_oca_ab_test
+#: model:ir.model.fields,field_description:automation_oca_ab_test.field_automation_step_variant__mail_opened_count
+msgid "Opened"
+msgstr "Abierto"
+
+#. module: automation_oca_ab_test
+#: model:ir.model.fields,field_description:automation_oca_ab_test.field_automation_step_variant__variant_mail_template_id
+msgid "Own Email Template"
+msgstr "Plantilla de correo propia"
+
+#. module: automation_oca_ab_test
+#: model:ir.model.fields,field_description:automation_oca_ab_test.field_automation_step_variant__variant_sms_template_id
+msgid "Own SMS Template"
+msgstr "Plantilla de SMS propia"
+
+#. module: automation_oca_ab_test
+#: model:ir.model.fields,field_description:automation_oca_ab_test.field_automation_step_variant__variant_mailing_id
+msgid "Own Step Mailing"
+msgstr "Envío del paso propio"
+
+#. module: automation_oca_ab_test
+#: model:ir.model.fields,field_description:automation_oca_ab_test.field_automation_step_variant__assigned_count
+msgid "Participants"
+msgstr "Participantes"
+
+#. module: automation_oca_ab_test
+#: model:ir.model.fields,help:automation_oca_ab_test.field_automation_step_variant__share
+msgid ""
+"Percentage of the participants that get this version when the test shares "
+"participants at fixed percentages."
+msgstr ""
+"Porcentaje de los participantes que reciben esta versión cuando la prueba "
+"reparte a los participantes en porcentajes fijos."
+
+#. module: automation_oca_ab_test
+#: model:ir.model.fields,help:automation_oca_ab_test.field_automation_configuration_step__ab_test_share
+msgid ""
+"Percentage of the participants that try the versions while the test runs. "
+"The others wait for the winning version."
+msgstr ""
+"Porcentaje de los participantes que prueban las versiones mientras dura la "
+"prueba. Los demás esperan a la versión ganadora."
+
+#. module: automation_oca_ab_test
+#: model:ir.model.fields.selection,name:automation_oca_ab_test.selection__automation_configuration_step__ab_mode__winner
+msgid "Pick a winner"
+msgstr "Elegir una ganadora"
+
+#. module: automation_oca_ab_test
+#: model:ir.model.fields,help:automation_oca_ab_test.field_automation_configuration_step__ab_mode
+#: model:ir.model.fields,help:automation_oca_ab_test.field_automation_step_variant__ab_mode
+msgid ""
+"Pick a winner: a share of the participants tries the versions, the others wait for the winning version.\n"
+"Fixed split: participants are shared among the versions at fixed percentages, for as long as the step runs."
+msgstr ""
+"Elegir una ganadora: una parte de los participantes prueba las versiones y los demás esperan a la versión ganadora.\n"
+"Reparto fijo: los participantes se reparten entre las versiones en porcentajes fijos mientras el paso esté activo."
+
+#. module: automation_oca_ab_test
+#: model:ir.model.fields,field_description:automation_oca_ab_test.field_automation_step_variant__mail_replied_count
+msgid "Replied"
+msgstr "Contestado"
+
+#. module: automation_oca_ab_test
+#: model:ir.model.fields,field_description:automation_oca_ab_test.field_automation_step_variant__mail_replied_rate
+msgid "Reply Rate"
+msgstr "Tasa de respuesta"
+
+#. module: automation_oca_ab_test
+#: model:ir.model.fields.selection,name:automation_oca_ab_test.selection__automation_configuration_step__ab_metric__reply_rate
+msgid "Reply rate"
+msgstr "Tasa de respuesta"
+
+#. module: automation_oca_ab_test
+#: model:ir.model.fields,field_description:automation_oca_ab_test.field_automation_step_variant__goal_currency_id
+msgid "Reporting Currency"
+msgstr "Moneda de informes"
+
+#. module: automation_oca_ab_test
+#: model:ir.model.fields.selection,name:automation_oca_ab_test.selection__automation_configuration_step__ab_metric__revenue
+msgid "Revenue"
+msgstr "Ingresos"
+
+#. module: automation_oca_ab_test
+#: model_terms:ir.ui.view,arch_db:automation_oca_ab_test.automation_step_variant_form_view
+msgid "SMS"
+msgstr "SMS"
+
+#. module: automation_oca_ab_test
+#: model:ir.model.fields,field_description:automation_oca_ab_test.field_automation_step_variant__sms_bounced_rate
+msgid "SMS Bounce Rate"
+msgstr "Tasa de rebote de SMS"
+
+#. module: automation_oca_ab_test
+#: model:ir.model.fields,field_description:automation_oca_ab_test.field_automation_step_variant__sms_bounced_count
+msgid "SMS Bounced"
+msgstr "SMS rebotados"
+
+#. module: automation_oca_ab_test
+#: model:ir.model.fields,field_description:automation_oca_ab_test.field_automation_step_variant__sms_clicked_rate
+msgid "SMS Click Rate"
+msgstr "Tasa de clics de SMS"
+
+#. module: automation_oca_ab_test
+#: model:ir.model.fields,field_description:automation_oca_ab_test.field_automation_step_variant__sms_clicked_count
+msgid "SMS Clicked"
+msgstr "SMS con clic"
+
+#. module: automation_oca_ab_test
+#: model:ir.model.fields,field_description:automation_oca_ab_test.field_automation_step_variant__sms_sent_count
+msgid "SMS Sent"
+msgstr "SMS enviados"
+
+#. module: automation_oca_ab_test
+#: model:ir.model.fields,field_description:automation_oca_ab_test.field_automation_step_variant__sms_template_id
+msgid "SMS Template"
+msgstr "Plantilla de SMS"
+
+#. module: automation_oca_ab_test
+#: model:ir.model.fields,help:automation_oca_ab_test.field_automation_configuration_step__ab_enabled
+msgid ""
+"Send different versions of this message to the participants, and compare how"
+" each one does."
+msgstr ""
+"Envía distintas versiones de este mensaje a los participantes y compara los "
+"resultados de cada una."
+
+#. module: automation_oca_ab_test
+#: model_terms:ir.ui.view,arch_db:automation_oca_ab_test.automation_configuration_step_form_view
+#: model_terms:ir.ui.view,arch_db:automation_oca_ab_test.automation_step_variant_form_view
+msgid ""
+"Send this version to every participant that is waiting or still to come?"
+msgstr ""
+"¿Enviar esta versión a todos los participantes que esperan o que lleguen "
+"después?"
+
+#. module: automation_oca_ab_test
+#: model:ir.model.fields,field_description:automation_oca_ab_test.field_automation_step_variant__mail_sent_count
+msgid "Sent"
+msgstr "Enviado"
+
+#. module: automation_oca_ab_test
+#: model:ir.model.fields,field_description:automation_oca_ab_test.field_automation_step_variant__sequence
+msgid "Sequence"
+msgstr "Secuencia"
+
+#. module: automation_oca_ab_test
+#: model:ir.model.fields,field_description:automation_oca_ab_test.field_automation_step_variant__share
+msgid "Share"
+msgstr "Porcentaje"
+
+#. module: automation_oca_ab_test
+#: model:ir.model.fields,field_description:automation_oca_ab_test.field_automation_step_variant__step_id
+msgid "Step"
+msgstr "Paso"
+
+#. module: automation_oca_ab_test
+#. odoo-python
+#: code:addons/automation_oca_ab_test/models/automation_configuration.py:0
+msgid "Step %(step)s: version %(version)s of its A/B test has no template."
+msgstr ""
+"Paso %(step)s: la versión %(version)s de su prueba A/B no tiene plantilla."
+
+#. module: automation_oca_ab_test
+#: model:ir.model.fields,field_description:automation_oca_ab_test.field_automation_step_variant__mailing_id
+msgid "Step Mailing"
+msgstr "Envío del paso"
+
+#. module: automation_oca_ab_test
+#: model:ir.model.fields,field_description:automation_oca_ab_test.field_automation_step_variant__step_type
+msgid "Step Type"
+msgstr "Tipo de paso"
+
+#. module: automation_oca_ab_test
+#: model:ir.model.fields,field_description:automation_oca_ab_test.field_automation_configuration_step__ab_period
+msgid "Test Period"
+msgstr "Periodo de prueba"
+
+#. module: automation_oca_ab_test
+#: model:ir.model.fields,field_description:automation_oca_ab_test.field_automation_configuration_step__ab_period_type
+msgid "Test Period Unit"
+msgstr "Unidad del periodo de prueba"
+
+#. module: automation_oca_ab_test
+#: model:ir.model.fields,field_description:automation_oca_ab_test.field_automation_configuration_step__ab_test_share
+msgid "Test Share (%)"
+msgstr "Parte en prueba (%)"
+
+#. module: automation_oca_ab_test
+#: model:ir.model.fields,field_description:automation_oca_ab_test.field_automation_configuration_step__ab_started_on
+msgid "Test Started On"
+msgstr "Prueba iniciada el"
+
+#. module: automation_oca_ab_test
+#. odoo-python
+#: code:addons/automation_oca_ab_test/models/automation_configuration_step.py:0
+msgid ""
+"The A/B test of step %s has started: its versions, their templates, the mode"
+" and the shares can no longer change. Pick a winner instead."
+msgstr ""
+"La prueba A/B del paso %s ya empezó: sus versiones, sus plantillas, el modo "
+"y los porcentajes ya no pueden cambiar. Elija una ganadora en su lugar."
+
+#. module: automation_oca_ab_test
+#. odoo-python
+#: code:addons/automation_oca_ab_test/models/automation_configuration_step.py:0
+msgid "The A/B test of step %s is decided: its settings can no longer change."
+msgstr ""
+"La prueba A/B del paso %s ya está decidida: su configuración ya no puede "
+"cambiar."
+
+#. module: automation_oca_ab_test
+#. odoo-python
+#: code:addons/automation_oca_ab_test/models/automation_configuration_step.py:0
+msgid "The conversion rate and the revenue need a goal on the automation."
+msgstr ""
+"La tasa de conversión y los ingresos necesitan un objetivo en la "
+"automatización."
+
+#. module: automation_oca_ab_test
+#. odoo-python
+#: code:addons/automation_oca_ab_test/models/automation_configuration_step.py:0
+msgid "The test period must be at least one hour or day."
+msgstr "El periodo de prueba debe ser de al menos una hora o un día."
+
+#. module: automation_oca_ab_test
+#. odoo-python
+#: code:addons/automation_oca_ab_test/models/automation_configuration_step.py:0
+msgid "The test share must be between 2 and 100 %."
+msgstr "La parte en prueba debe estar entre el 2 y el 100 %."
+
+#. module: automation_oca_ab_test
+#. odoo-python
+#: code:addons/automation_oca_ab_test/models/automation_configuration_step.py:0
+msgid "This step has no such A/B test version."
+msgstr "Este paso no tiene esa versión de prueba A/B."
+
+#. module: automation_oca_ab_test
+#. odoo-python
+#: code:addons/automation_oca_ab_test/models/automation_configuration_step.py:0
+msgid "This winner metric is not available for this kind of step."
+msgstr ""
+"Esta métrica para elegir la ganadora no está disponible para este tipo de "
+"paso."
+
+#. module: automation_oca_ab_test
+#: model_terms:ir.ui.view,arch_db:automation_oca_ab_test.automation_configuration_step_form_view
+#: model_terms:ir.ui.view,arch_db:automation_oca_ab_test.automation_step_variant_form_view
+msgid "Use this version"
+msgstr "Usar esta versión"
+
+#. module: automation_oca_ab_test
+#: model:ir.model.fields,field_description:automation_oca_ab_test.field_automation_step_variant__decision_value
+msgid "Value at Decision"
+msgstr "Valor en la decisión"
+
+#. module: automation_oca_ab_test
+#: model:ir.model.fields,field_description:automation_oca_ab_test.field_automation_step_variant__code
+msgid "Version"
+msgstr "Versión"
+
+#. module: automation_oca_ab_test
+#. odoo-python
+#: code:addons/automation_oca_ab_test/models/automation_record_step.py:0
+msgid "Version %s"
+msgstr "Versión %s"
+
+#. module: automation_oca_ab_test
+#: model:ir.model.fields,help:automation_oca_ab_test.field_mailing_mailing__automation_variant_id
+msgid ""
+"Version of an A/B-tested automation step whose messages this mailing "
+"records."
+msgstr ""
+"Versión de un paso de automatización con prueba A/B cuyos mensajes registra "
+"este envío."
+
+#. module: automation_oca_ab_test
+#: model:ir.model.fields,field_description:automation_oca_ab_test.field_automation_configuration_step__ab_variant_ids
+msgid "Versions"
+msgstr "Versiones"
+
+#. module: automation_oca_ab_test
+#: model:ir.model.fields,help:automation_oca_ab_test.field_automation_step_variant__goal_kind
+msgid ""
+"What the participants of this automation should do. The document itself: the"
+" participant's own record matches a filter (for example a lead is won). A "
+"related record: a record of another model, linked to the participant's "
+"record or to its contact, matches a filter (for example a won deal of the "
+"contact)."
+msgstr ""
+"Lo que deben hacer los participantes de esta automatización. El propio "
+"documento: el registro del participante cumple un filtro (por ejemplo, un "
+"lead ganado). Un registro relacionado: un registro de otro modelo, enlazado "
+"con el registro del participante o con su contacto, cumple un filtro (por "
+"ejemplo, una oportunidad ganada del contacto)."
+
+#. module: automation_oca_ab_test
+#: model:ir.model.fields,field_description:automation_oca_ab_test.field_automation_configuration_step__ab_winner_id
+#: model:ir.model.fields,field_description:automation_oca_ab_test.field_automation_step_variant__is_winner
+msgid "Winner"
+msgstr "Ganadora"
+
+#. module: automation_oca_ab_test
+#: model:ir.model.fields,field_description:automation_oca_ab_test.field_automation_configuration_step__ab_decision
+msgid "Winner Choice"
+msgstr "Elección de la ganadora"
+
+#. module: automation_oca_ab_test
+#: model:ir.model.fields,field_description:automation_oca_ab_test.field_automation_configuration_step__ab_metric
+msgid "Winner Metric"
+msgstr "Métrica de la ganadora"
+
+#. module: automation_oca_ab_test
+#: model:ir.model.fields,field_description:automation_oca_ab_test.field_automation_step_variant__step_winner_id
+msgid "Winner of the Step"
+msgstr "Ganadora del paso"

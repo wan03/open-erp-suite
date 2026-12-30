@@ -1,0 +1,295 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 open-erp-suite contributors
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <!-- R40, R41, R47, R53: one version of an A/B step, with its figures. -->
+    <record id="automation_step_variant_form_view" model="ir.ui.view">
+        <field name="model">automation.step.variant</field>
+        <field name="arch" type="xml">
+            <form string="A/B Test Version">
+                <header>
+                    <button
+                        name="action_ab_use_variant"
+                        type="object"
+                        string="Use this version"
+                        class="btn-primary"
+                        invisible="not id or step_winner_id"
+                        groups="automation_oca.group_automation_manager"
+                        confirm="Send this version to every participant that is waiting or still to come?"
+                    />
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <span>Version </span>
+                            <field name="code" class="oe_inline" force_save="1" />
+                            <span
+                                class="badge text-bg-success ms-2"
+                                invisible="not is_winner"
+                            >Winner</span>
+                            <span
+                                class="badge text-bg-info ms-2"
+                                invisible="is_winner or not is_leading"
+                            >Leading</span>
+                        </h1>
+                    </div>
+                    <field name="is_winner" invisible="1" />
+                    <field name="is_leading" invisible="1" />
+                    <field name="step_type" invisible="1" />
+                    <field name="ab_mode" invisible="1" />
+                    <field name="step_winner_id" invisible="1" />
+                    <field name="model" invisible="1" />
+                    <field name="goal_kind" invisible="1" />
+                    <group>
+                        <group>
+                            <field
+                                name="mail_template_id"
+                                invisible="step_type != 'mail'"
+                                required="step_type == 'mail' and code != 'A'"
+                                context="{'default_model': model}"
+                            />
+                            <field
+                                name="sms_template_id"
+                                invisible="step_type != 'sms'"
+                                required="step_type == 'sms' and code != 'A'"
+                                context="{'default_model': model}"
+                            />
+                            <field name="share" invisible="ab_mode != 'split'" />
+                            <field
+                                name="mailing_id"
+                                groups="mass_mailing.group_mass_mailing_user"
+                                invisible="not mailing_id"
+                            />
+                        </group>
+                        <group>
+                            <field name="assigned_count" />
+                            <field name="metric_value" />
+                            <field
+                                name="decision_value"
+                                invisible="not metric_values"
+                            />
+                            <field name="metric_values" invisible="1" />
+                        </group>
+                    </group>
+                    <group invisible="not id">
+                        <group
+                            name="variant_mail_figures"
+                            string="Email"
+                            invisible="step_type != 'mail'"
+                        >
+                            <label for="mail_sent_count" />
+                            <div>
+                                <button
+                                    name="action_view_traces"
+                                    type="object"
+                                    class="btn btn-link p-0"
+                                    context="{'automation_figure': 'mail_sent'}"
+                                    groups="mass_mailing.group_mass_mailing_user"
+                                >
+                                    <field name="mail_sent_count" class="oe_inline" />
+                                </button>
+                                <field
+                                    name="mail_sent_count"
+                                    class="oe_inline"
+                                    groups="!mass_mailing.group_mass_mailing_user"
+                                />
+                            </div>
+                            <label for="mail_opened_count" />
+                            <div>
+                                <button
+                                    name="action_view_traces"
+                                    type="object"
+                                    class="btn btn-link p-0"
+                                    context="{'automation_figure': 'mail_opened'}"
+                                    groups="mass_mailing.group_mass_mailing_user"
+                                >
+                                    <field name="mail_opened_count" class="oe_inline" />
+                                </button>
+                                <field
+                                    name="mail_opened_count"
+                                    class="oe_inline"
+                                    groups="!mass_mailing.group_mass_mailing_user"
+                                />
+                                <span class="ms-2">(<field
+                                    name="mail_opened_rate"
+                                    class="oe_inline"
+                                /> %)</span>
+                            </div>
+                            <label for="mail_clicked_count" />
+                            <div>
+                                <button
+                                    name="action_view_traces"
+                                    type="object"
+                                    class="btn btn-link p-0"
+                                    context="{'automation_figure': 'mail_clicked'}"
+                                    groups="mass_mailing.group_mass_mailing_user"
+                                >
+                                    <field
+                                        name="mail_clicked_count"
+                                        class="oe_inline"
+                                    />
+                                </button>
+                                <field
+                                    name="mail_clicked_count"
+                                    class="oe_inline"
+                                    groups="!mass_mailing.group_mass_mailing_user"
+                                />
+                                <span class="ms-2">(<field
+                                    name="mail_clicked_rate"
+                                    class="oe_inline"
+                                /> %)</span>
+                            </div>
+                            <label for="mail_replied_count" />
+                            <div>
+                                <button
+                                    name="action_view_traces"
+                                    type="object"
+                                    class="btn btn-link p-0"
+                                    context="{'automation_figure': 'mail_replied'}"
+                                    groups="mass_mailing.group_mass_mailing_user"
+                                >
+                                    <field
+                                        name="mail_replied_count"
+                                        class="oe_inline"
+                                    />
+                                </button>
+                                <field
+                                    name="mail_replied_count"
+                                    class="oe_inline"
+                                    groups="!mass_mailing.group_mass_mailing_user"
+                                />
+                                <span class="ms-2">(<field
+                                    name="mail_replied_rate"
+                                    class="oe_inline"
+                                /> %)</span>
+                            </div>
+                            <label for="mail_bounced_count" />
+                            <div>
+                                <button
+                                    name="action_view_traces"
+                                    type="object"
+                                    class="btn btn-link p-0"
+                                    context="{'automation_figure': 'mail_bounced'}"
+                                    groups="mass_mailing.group_mass_mailing_user"
+                                >
+                                    <field
+                                        name="mail_bounced_count"
+                                        class="oe_inline"
+                                    />
+                                </button>
+                                <field
+                                    name="mail_bounced_count"
+                                    class="oe_inline"
+                                    groups="!mass_mailing.group_mass_mailing_user"
+                                />
+                                <span class="ms-2">(<field
+                                    name="mail_bounced_rate"
+                                    class="oe_inline"
+                                /> %)</span>
+                            </div>
+                        </group>
+                        <group
+                            name="variant_sms_figures"
+                            string="SMS"
+                            invisible="step_type != 'sms'"
+                        >
+                            <label for="sms_sent_count" />
+                            <div>
+                                <button
+                                    name="action_view_traces"
+                                    type="object"
+                                    class="btn btn-link p-0"
+                                    context="{'automation_figure': 'sms_sent'}"
+                                    groups="mass_mailing.group_mass_mailing_user"
+                                >
+                                    <field name="sms_sent_count" class="oe_inline" />
+                                </button>
+                                <field
+                                    name="sms_sent_count"
+                                    class="oe_inline"
+                                    groups="!mass_mailing.group_mass_mailing_user"
+                                />
+                            </div>
+                            <label for="sms_clicked_count" />
+                            <div>
+                                <button
+                                    name="action_view_traces"
+                                    type="object"
+                                    class="btn btn-link p-0"
+                                    context="{'automation_figure': 'sms_clicked'}"
+                                    groups="mass_mailing.group_mass_mailing_user"
+                                >
+                                    <field name="sms_clicked_count" class="oe_inline" />
+                                </button>
+                                <field
+                                    name="sms_clicked_count"
+                                    class="oe_inline"
+                                    groups="!mass_mailing.group_mass_mailing_user"
+                                />
+                                <span class="ms-2">(<field
+                                    name="sms_clicked_rate"
+                                    class="oe_inline"
+                                /> %)</span>
+                            </div>
+                            <label for="sms_bounced_count" />
+                            <div>
+                                <button
+                                    name="action_view_traces"
+                                    type="object"
+                                    class="btn btn-link p-0"
+                                    context="{'automation_figure': 'sms_bounced'}"
+                                    groups="mass_mailing.group_mass_mailing_user"
+                                >
+                                    <field name="sms_bounced_count" class="oe_inline" />
+                                </button>
+                                <field
+                                    name="sms_bounced_count"
+                                    class="oe_inline"
+                                    groups="!mass_mailing.group_mass_mailing_user"
+                                />
+                                <span class="ms-2">(<field
+                                    name="sms_bounced_rate"
+                                    class="oe_inline"
+                                /> %)</span>
+                            </div>
+                        </group>
+                        <group
+                            name="variant_goal_figures"
+                            string="Goal and revenue"
+                            invisible="goal_kind == 'none'"
+                        >
+                            <field name="goal_conversion_count" />
+                            <field name="goal_conversion_rate" />
+                            <field
+                                name="goal_revenue"
+                                groups="automation_oca.group_automation_manager"
+                            />
+                            <field
+                                name="goal_currency_id"
+                                invisible="1"
+                                groups="automation_oca.group_automation_manager"
+                            />
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="automation_step_variant_list_view" model="ir.ui.view">
+        <field name="model">automation.step.variant</field>
+        <field name="arch" type="xml">
+            <list string="A/B Test Versions">
+                <field name="code" />
+                <field name="step_type" column_invisible="1" />
+                <field name="mail_template_id" />
+                <field name="sms_template_id" />
+                <field name="share" />
+                <field name="assigned_count" />
+                <field name="metric_value" />
+                <field name="is_leading" />
+                <field name="is_winner" />
+            </list>
+        </field>
+    </record>
+</odoo>
