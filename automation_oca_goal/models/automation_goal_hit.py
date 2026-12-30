@@ -143,6 +143,11 @@ class AutomationGoalHit(models.Model):
         no stored computed field and no default to apply; the values are
         complete (see ``automation.configuration._goal_find_hits``).
 
+        A hit already recorded is left as it is. When a concurrent transaction
+        (the goal job and the step job) has just recorded the same hit,
+        PostgreSQL raises a serialization error instead of a duplicate key
+        error: the job is then retried, and no step is put in error.
+
         :return: the new hits
         """
         if not values_list:
@@ -161,7 +166,9 @@ class AutomationGoalHit(models.Model):
             rows.append(SQL("(%s)", SQL(", ".join(["%s"] * len(row)), *row)))
         self.env.cr.execute(
             SQL(
-                "INSERT INTO automation_goal_hit (%s) VALUES %s RETURNING id",
+                "INSERT INTO automation_goal_hit (%s) VALUES %s "
+                "ON CONFLICT (record_id, res_model, res_id) DO NOTHING "
+                "RETURNING id",
                 SQL(", ").join(SQL.identifier(column) for column in columns),
                 SQL(", ").join(rows),
             )

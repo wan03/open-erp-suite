@@ -236,3 +236,30 @@ class TestGoalRules(GoalCase):
         with self.at(T0 + HOUR):
             record_step.action_run()
         self.assertEqual(record_step.state, "error")
+
+    def test_r11_hit_already_recorded(self):
+        """R11: recording a hit again adds nothing and raises no duplicate key
+        error, which would put the participant's steps in error."""
+        with self.mock_mail_gateway(), self.mockSMSGateway():
+            g1, _e1, _e2, _e3, _lead_5 = self.run_scenario_1()
+        Hit = self.env["automation.goal.hit"].sudo()
+        hits = Hit.search([("configuration_id", "=", g1.id)])
+        self.assertTrue(hits)
+        self.assertFalse(
+            Hit._create_hits(
+                [
+                    {
+                        "configuration_id": hit.configuration_id.id,
+                        "record_id": hit.record_id.id,
+                        "res_model": hit.res_model,
+                        "res_id": hit.res_id,
+                        "goal_date": hit.goal_date,
+                        "currency_id": hit.currency_id.id,
+                        "amount": hit.amount,
+                        "attributed": False,
+                    }
+                    for hit in hits
+                ]
+            )
+        )
+        self.assertEqual(Hit.search([("configuration_id", "=", g1.id)]), hits)
