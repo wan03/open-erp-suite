@@ -851,6 +851,19 @@ source = "suite"
 licence = "AGPL-3"
 covers = "Monthly recurring revenue of customer contracts, its movements and churn rates"
 
+[module.website_sale_contract]
+source = "suite"
+licence = "AGPL-3"
+covers = "Contract products in the web shop: contract, saved payment method and first invoice at checkout"
+
+# Test-only: holds the website_sale_contract tests that need Community's demo and
+# wire transfer payment providers. It is in no profile and must not be installed on a
+# database in use. It is listed only because every installable addon at the
+# repository root needs a catalogue entry (R20).
+[module.website_sale_contract_demo_test]
+source = "suite"
+licence = "AGPL-3"
+
 # Optional manufacturing add-on (specs/mrp_multi_level_schedule.md section 1): in no profile
 [module.mrp_multi_level_schedule]
 source = "suite"

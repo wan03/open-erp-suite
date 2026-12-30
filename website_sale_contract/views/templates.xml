@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 open-erp-suite contributors
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <!-- R39: the recurrence of a contract product, one line each. -->
+    <template id="recurrence_lines" name="Contract product: recurrence">
+        <div
+            t-if="recurrence_lines"
+            class="o_website_sale_contract_recurrence text-muted small"
+        >
+            <div t-foreach="recurrence_lines" t-as="recurrence_line">
+                <span t-out="recurrence_line" />
+            </div>
+        </div>
+    </template>
+
+    <template
+        id="product"
+        inherit_id="website_sale.product"
+        name="Contract product: recurrence below the price"
+    >
+        <xpath
+            expr="//div[hasclass('o_wsale_product_details_content_section_price')]"
+            position="inside"
+        >
+            <t t-call="website_sale_contract.recurrence_lines">
+                <t
+                    t-set="recurrence_lines"
+                    t-value="product.with_company(website.company_id)._website_contract_recurrence_lines()"
+                />
+            </t>
+        </xpath>
+    </template>
+
+    <template
+        id="cart_lines"
+        inherit_id="website_sale.cart_lines"
+        name="Contract product: recurrence in the cart"
+    >
+        <xpath
+            expr="//t[@t-call='website_sale.cart_line_description_following_lines']"
+            position="after"
+        >
+            <t t-call="website_sale_contract.recurrence_lines">
+                <t
+                    t-set="recurrence_lines"
+                    t-value="line._website_contract_recurrence_lines()"
+                />
+            </t>
+        </xpath>
+    </template>
+
+    <template
+        id="cart_summary_content"
+        inherit_id="website_sale.cart_summary_content"
+        name="Contract product: recurrence in the checkout summary"
+    >
+        <xpath
+            expr="//td[@name='website_sale_cart_summary_product_name']"
+            position="inside"
+        >
+            <t t-call="website_sale_contract.recurrence_lines">
+                <t
+                    t-set="recurrence_lines"
+                    t-value="line._website_contract_recurrence_lines()"
+                />
+            </t>
+        </xpath>
+    </template>
+
+    <!-- R42: the payment method of the cart will be saved. -->
+    <template
+        id="payment"
+        inherit_id="website_sale.payment"
+        name="Contract product: the payment method will be saved"
+    >
+        <xpath expr="//div[@id='payment_method']" position="before">
+            <div
+                t-if="website_sale_order._website_contract_requires_token()"
+                class="alert alert-info o_website_sale_contract_token_notice"
+                role="status"
+            >
+                Your payment method will be saved and used to pay the later invoices of your contract.
+            </div>
+        </xpath>
+    </template>
+
+    <!-- R48: the contracts created from the order, with links to their portal
+         pages. -->
+    <template id="contract_links" name="Contracts of the order">
+        <div t-if="contracts" class="o_website_sale_contract_links mb-4">
+            <h5>Your contracts</h5>
+            <ul class="list-unstyled mb-0">
+                <li t-foreach="contracts" t-as="contract">
+                    <a t-att-href="contract.access_url" t-out="contract.display_name" />
+                </li>
+            </ul>
+        </div>
+    </template>
+
+    <template
+        id="confirmation"
+        inherit_id="website_sale.confirmation"
+        name="Contract product: contracts on the confirmation page"
+    >
+        <xpath expr="//div[@id='order_name']" position="after">
+            <t t-call="website_sale_contract.contract_links">
+                <t t-set="contracts" t-value="order.sudo()._website_contracts()" />
+            </t>
+        </xpath>
+    </template>
+
+    <template
+        id="sale_order_portal_content"
+        inherit_id="sale.sale_order_portal_content"
+        name="Contract product: contracts on the order's portal page"
+    >
+        <xpath expr="//div[@id='informations']" position="after">
+            <t t-call="website_sale_contract.contract_links">
+                <t t-set="contracts" t-value="sale_order.sudo()._website_contracts()" />
+            </t>
+        </xpath>
+    </template>
+</odoo>
