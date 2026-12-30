@@ -1,0 +1,171 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 open-erp-suite contributors
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <record id="automation_configuration_step_form_view" model="ir.ui.view">
+        <field name="model">automation.configuration.step</field>
+        <field
+            name="inherit_id"
+            ref="automation_oca_mass_mailing.automation_configuration_step_form_view"
+        />
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside">
+                <!-- R40, R41, R47, R48, R53 -->
+                <page
+                    string="A/B test"
+                    name="automation_step_ab_test"
+                    invisible="step_type not in ('mail', 'sms')"
+                >
+                    <group>
+                        <group name="ab_settings">
+                            <field name="ab_enabled" readonly="ab_started_on" />
+                            <field
+                                name="ab_mode"
+                                invisible="not ab_enabled"
+                                readonly="ab_started_on"
+                                widget="radio"
+                            />
+                            <field
+                                name="ab_test_share"
+                                invisible="not ab_enabled or ab_mode != 'winner'"
+                                readonly="ab_started_on"
+                            />
+                            <field
+                                name="ab_decision"
+                                invisible="not ab_enabled or ab_mode != 'winner'"
+                                readonly="ab_winner_id"
+                                widget="radio"
+                            />
+                            <label
+                                for="ab_period"
+                                invisible="not ab_enabled or ab_mode != 'winner' or ab_decision != 'auto'"
+                            />
+                            <div
+                                class="o_row"
+                                invisible="not ab_enabled or ab_mode != 'winner' or ab_decision != 'auto'"
+                            >
+                                <field
+                                    name="ab_period"
+                                    class="oe_inline"
+                                    readonly="ab_winner_id"
+                                />
+                                <field
+                                    name="ab_period_type"
+                                    class="oe_inline"
+                                    readonly="ab_winner_id"
+                                />
+                            </div>
+                            <field
+                                name="ab_metric"
+                                invisible="not ab_enabled"
+                                readonly="ab_winner_id"
+                            />
+                        </group>
+                        <group name="ab_status" invisible="not ab_enabled">
+                            <field name="ab_started_on" invisible="not ab_started_on" />
+                            <field
+                                name="ab_decision_date"
+                                invisible="not ab_decision_date"
+                            />
+                            <field name="ab_held_count" invisible="not ab_started_on" />
+                            <field name="ab_winner_id" invisible="not ab_winner_id" />
+                            <field name="ab_decided_by" invisible="not ab_winner_id" />
+                            <field name="ab_decided_on" invisible="not ab_winner_id" />
+                        </group>
+                    </group>
+                    <field
+                        name="ab_variant_ids"
+                        invisible="not ab_enabled"
+                        readonly="ab_started_on"
+                        context="{'form_view_ref': 'automation_oca_ab_test.automation_step_variant_form_view'}"
+                    >
+                        <list>
+                            <field name="code" force_save="1" />
+                            <field name="step_type" column_invisible="1" />
+                            <field name="model" column_invisible="1" />
+                            <field name="ab_mode" column_invisible="1" />
+                            <field
+                                name="mail_template_id"
+                                column_invisible="parent.step_type != 'mail'"
+                            />
+                            <field
+                                name="sms_template_id"
+                                column_invisible="parent.step_type != 'sms'"
+                            />
+                            <field
+                                name="share"
+                                column_invisible="parent.ab_mode != 'split'"
+                            />
+                            <field name="assigned_count" />
+                            <field
+                                name="mail_sent_count"
+                                column_invisible="parent.step_type != 'mail'"
+                            />
+                            <field
+                                name="mail_opened_rate"
+                                column_invisible="parent.step_type != 'mail'"
+                            />
+                            <field
+                                name="mail_clicked_rate"
+                                column_invisible="parent.step_type != 'mail'"
+                            />
+                            <field
+                                name="mail_replied_rate"
+                                column_invisible="parent.step_type != 'mail'"
+                            />
+                            <field
+                                name="mail_bounced_count"
+                                column_invisible="parent.step_type != 'mail'"
+                            />
+                            <field
+                                name="sms_sent_count"
+                                column_invisible="parent.step_type != 'sms'"
+                            />
+                            <field
+                                name="sms_clicked_rate"
+                                column_invisible="parent.step_type != 'sms'"
+                            />
+                            <field
+                                name="sms_bounced_count"
+                                column_invisible="parent.step_type != 'sms'"
+                            />
+                            <field name="goal_kind" column_invisible="1" />
+                            <field
+                                name="goal_conversion_count"
+                                column_invisible="parent.goal_kind == 'none'"
+                            />
+                            <field
+                                name="goal_revenue"
+                                column_invisible="parent.goal_kind == 'none'"
+                                groups="automation_oca.group_automation_manager"
+                            />
+                            <field
+                                name="goal_currency_id"
+                                column_invisible="1"
+                                groups="automation_oca.group_automation_manager"
+                            />
+                            <field name="metric_value" />
+                            <field name="is_leading" widget="boolean" />
+                            <field name="is_winner" column_invisible="1" />
+                            <field name="step_winner_id" column_invisible="1" />
+                            <field
+                                name="decision_value"
+                                column_invisible="not parent.ab_winner_id"
+                            />
+                            <button
+                                name="action_ab_use_variant"
+                                type="object"
+                                string="Use this version"
+                                icon="fa-trophy"
+                                invisible="not id or step_winner_id"
+                                groups="automation_oca.group_automation_manager"
+                                confirm="Send this version to every participant that is waiting or still to come?"
+                            />
+                        </list>
+                    </field>
+                    <field name="goal_kind" invisible="1" />
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

@@ -114,6 +114,14 @@ class ABTestCase(GoalCase):
     # Tools
     # ------------------------------------------------------------
 
+    def record_step(self, configuration_step, record):
+        """The participant step of a real (not test) participant."""
+        return (
+            super()
+            .record_step(configuration_step, record)
+            .filtered(lambda record_step: not record_step.is_test)
+        )
+
     def variant(self, step, code):
         variant = step.ab_variant_ids.filtered(lambda v: v.code == code)
         self.assertEqual(len(variant), 1, f"one variant {code} expected")

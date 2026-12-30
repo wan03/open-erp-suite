@@ -73,7 +73,9 @@ class TestABScenario(ABTestCase):
             self.assertEqual(self.subjects_of(lead)[lead], ["Welcome, take two"])
             trace = self.mailing_traces(mailing_b, res_id=lead.id)
             self.assertEqual(len(trace), 1)
-            self.assertEqual(trace.automation_record_step_id, self.record_step(x1, lead))
+            self.assertEqual(
+                trace.automation_record_step_id, self.record_step(x1, lead)
+            )
         self.assertEqual(len(self.mailing_traces(x1.mailing_id)), 10)
         self.assertEqual(len(self.mailing_traces(mailing_b)), 10)
         # R45: held steps are scheduled at the decision time, with nothing sent.

@@ -13,6 +13,16 @@
     "depends": [
         "automation_oca_goal",
     ],
-    "data": [],
+    "data": [
+        "security/ir.model.access.csv",
+        "security/automation_ab_test_security.xml",
+        "views/automation_step_variant_views.xml",
+        "views/automation_configuration_step_views.xml",
+    ],
+    "assets": {
+        "web.assets_tests": [
+            "automation_oca_ab_test/static/src/js/tours/*.esm.js",
+        ],
+    },
     "installable": True,
 }

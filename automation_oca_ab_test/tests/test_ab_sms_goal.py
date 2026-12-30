@@ -19,6 +19,9 @@ class TestABSmsAndGoal(ABTestCase):
         """Test 14 (R41 split, R43, R44, R47, SMS): two SMS versions shared
         50/50 with nothing held; "Use this version" on B ends the split."""
         four = ["AB 001", "AB 002", "AB 003", "AB 004"]
+        # FAB has no numbers; these leads get fictional ones to receive SMS.
+        for number in range(1, 6):
+            self.lead(number).phone = f"+1 201 555 01{10 + number}"
         ab3 = self._create_configuration(
             "SMS split", domain=f"[('name', 'in', {four!r})]"
         )

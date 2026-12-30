@@ -37,7 +37,9 @@ class TestTranslations(TransactionCase):
         """R40, R41, R45, R47: the A/B settings, the held indicator and the
         winner button are in Spanish."""
         Step = self.env_es["automation.configuration.step"]
-        descriptions = Step.fields_get(["ab_enabled", "ab_mode"], ["string", "selection"])
+        descriptions = Step.fields_get(
+            ["ab_enabled", "ab_mode"], ["string", "selection"]
+        )
         self.assertEqual(descriptions["ab_enabled"]["string"], "Prueba A/B")
         self.assertEqual(
             dict(descriptions["ab_mode"]["selection"])["winner"], "Elegir una ganadora"

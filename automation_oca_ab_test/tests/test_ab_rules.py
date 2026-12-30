@@ -136,7 +136,9 @@ class TestABRules(ABTestCase):
         )
         self.assertEqual(step.ab_variant_ids.mapped("share"), [50, 25, 25])
         with self.assertRaises(ValidationError):
-            step.write({"ab_variant_ids": [Command.update(variant_a.id, {"share": 60})]})
+            step.write(
+                {"ab_variant_ids": [Command.update(variant_a.id, {"share": 60})]}
+            )
         with self.assertRaises(ValidationError):
             step.write(
                 {
