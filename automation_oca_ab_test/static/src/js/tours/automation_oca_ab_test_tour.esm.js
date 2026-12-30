@@ -3,6 +3,9 @@
  * gives version B its own template and saves. */
 import {registry} from "@web/core/registry";
 
+// The dialog of a version: the step's dialog has a template field too.
+const VERSION_DIALOG = ".modal:has(div[name='metric_value'])";
+
 registry.category("web_tour.tours").add("automation_oca_ab_test_tour", {
     steps: () => [
         {
@@ -32,8 +35,12 @@ registry.category("web_tour.tours").add("automation_oca_ab_test_tour", {
             run: "click",
         },
         {
+            content: "The form of version B is open",
+            trigger: `${VERSION_DIALOG} h1:contains(B)`,
+        },
+        {
             content: "Choose the template of version B",
-            trigger: ".modal:last div[name='mail_template_id'] input",
+            trigger: `${VERSION_DIALOG} div[name='mail_template_id'] input`,
             run: "edit MT5",
         },
         {
@@ -43,8 +50,12 @@ registry.category("web_tour.tours").add("automation_oca_ab_test_tour", {
         },
         {
             content: "Keep version B",
-            trigger: ".modal:last .o_form_button_save",
+            trigger: `${VERSION_DIALOG} .o_form_button_save`,
             run: "click",
+        },
+        {
+            content: "The form of version B is closed",
+            trigger: "body:not(:has(.modal div[name='metric_value']))",
         },
         {
             content: "Version B uses MT5",

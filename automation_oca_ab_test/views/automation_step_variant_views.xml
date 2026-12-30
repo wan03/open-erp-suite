@@ -67,7 +67,10 @@
                         <group>
                             <field name="assigned_count" />
                             <field name="metric_value" />
-                            <field name="decision_value" invisible="not metric_values" />
+                            <field
+                                name="decision_value"
+                                invisible="not metric_values"
+                            />
                             <field name="metric_values" invisible="1" />
                         </group>
                     </group>
@@ -111,9 +114,9 @@
                                     groups="!mass_mailing.group_mass_mailing_user"
                                 />
                                 <span class="ms-2">(<field
-                                        name="mail_opened_rate"
-                                        class="oe_inline"
-                                    /> %)</span>
+                                    name="mail_opened_rate"
+                                    class="oe_inline"
+                                /> %)</span>
                             </div>
                             <label for="mail_clicked_count" />
                             <div>
@@ -124,7 +127,10 @@
                                     context="{'automation_figure': 'mail_clicked'}"
                                     groups="mass_mailing.group_mass_mailing_user"
                                 >
-                                    <field name="mail_clicked_count" class="oe_inline" />
+                                    <field
+                                        name="mail_clicked_count"
+                                        class="oe_inline"
+                                    />
                                 </button>
                                 <field
                                     name="mail_clicked_count"
@@ -132,9 +138,9 @@
                                     groups="!mass_mailing.group_mass_mailing_user"
                                 />
                                 <span class="ms-2">(<field
-                                        name="mail_clicked_rate"
-                                        class="oe_inline"
-                                    /> %)</span>
+                                    name="mail_clicked_rate"
+                                    class="oe_inline"
+                                /> %)</span>
                             </div>
                             <label for="mail_replied_count" />
                             <div>
@@ -145,7 +151,10 @@
                                     context="{'automation_figure': 'mail_replied'}"
                                     groups="mass_mailing.group_mass_mailing_user"
                                 >
-                                    <field name="mail_replied_count" class="oe_inline" />
+                                    <field
+                                        name="mail_replied_count"
+                                        class="oe_inline"
+                                    />
                                 </button>
                                 <field
                                     name="mail_replied_count"
@@ -153,9 +162,9 @@
                                     groups="!mass_mailing.group_mass_mailing_user"
                                 />
                                 <span class="ms-2">(<field
-                                        name="mail_replied_rate"
-                                        class="oe_inline"
-                                    /> %)</span>
+                                    name="mail_replied_rate"
+                                    class="oe_inline"
+                                /> %)</span>
                             </div>
                             <label for="mail_bounced_count" />
                             <div>
@@ -166,7 +175,10 @@
                                     context="{'automation_figure': 'mail_bounced'}"
                                     groups="mass_mailing.group_mass_mailing_user"
                                 >
-                                    <field name="mail_bounced_count" class="oe_inline" />
+                                    <field
+                                        name="mail_bounced_count"
+                                        class="oe_inline"
+                                    />
                                 </button>
                                 <field
                                     name="mail_bounced_count"
@@ -174,9 +186,9 @@
                                     groups="!mass_mailing.group_mass_mailing_user"
                                 />
                                 <span class="ms-2">(<field
-                                        name="mail_bounced_rate"
-                                        class="oe_inline"
-                                    /> %)</span>
+                                    name="mail_bounced_rate"
+                                    class="oe_inline"
+                                /> %)</span>
                             </div>
                         </group>
                         <group
@@ -218,9 +230,9 @@
                                     groups="!mass_mailing.group_mass_mailing_user"
                                 />
                                 <span class="ms-2">(<field
-                                        name="sms_clicked_rate"
-                                        class="oe_inline"
-                                    /> %)</span>
+                                    name="sms_clicked_rate"
+                                    class="oe_inline"
+                                /> %)</span>
                             </div>
                             <label for="sms_bounced_count" />
                             <div>
@@ -239,9 +251,9 @@
                                     groups="!mass_mailing.group_mass_mailing_user"
                                 />
                                 <span class="ms-2">(<field
-                                        name="sms_bounced_rate"
-                                        class="oe_inline"
-                                    /> %)</span>
+                                    name="sms_bounced_rate"
+                                    class="oe_inline"
+                                /> %)</span>
                             </div>
                         </group>
                         <group

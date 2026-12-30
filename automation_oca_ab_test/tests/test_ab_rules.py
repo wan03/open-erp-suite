@@ -255,6 +255,26 @@ class TestABRules(ABTestCase):
         with self.assertRaisesRegex(UserError, "decided"):
             x1.ab_period = 48
 
+    def test_r48_winner_choice_until_decision(self):
+        """R45, R48: the winner choice can change until the decision; the held
+        steps follow it (question 2 of issue #204)."""
+        with self.mock_mail_gateway():
+            ab1, x1, _x2 = self._create_ab1()
+            self.enrol(ab1, T0)
+            self.run_steps_at(T0)
+        held = self.env["automation.record.step"].search(
+            [("configuration_step_id", "=", x1.id), ("ab_held", "=", True)]
+        )
+        self.assertEqual(len(held), 80)
+        x1.ab_decision = "manual"
+        self.assertFalse(x1.ab_decision_date)
+        self.assertEqual(set(held.mapped("scheduled_date")), {False})
+        with self.at(T0 + HOUR):
+            x1.write({"ab_decision": "auto", "ab_period": 2})
+        self.assertEqual(x1.ab_decision_date, T0 + 2 * HOUR)
+        self.assertEqual(set(held.mapped("scheduled_date")), {T0 + 2 * HOUR})
+        self.assertTrue(self.step_job_triggers(call_at=T0 + 2 * HOUR))
+
     # ------------------------------------------------------------
     # R58, R4: acceptance test 19
     # ------------------------------------------------------------

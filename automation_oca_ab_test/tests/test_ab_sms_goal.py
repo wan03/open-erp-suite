@@ -20,6 +20,8 @@ class TestABSmsAndGoal(ABTestCase):
         50/50 with nothing held; "Use this version" on B ends the split."""
         four = ["AB 001", "AB 002", "AB 003", "AB 004"]
         # FAB has no numbers; these leads get fictional ones to receive SMS.
+        # TODO(issue #204, question 1): confirm this reading of test 14, and
+        # that "enrol AB 005" means widening AB3's filter to it.
         for number in range(1, 6):
             self.lead(number).phone = f"+1 201 555 01{10 + number}"
         ab3 = self._create_configuration(

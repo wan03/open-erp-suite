@@ -33,6 +33,9 @@ LOCKED_AT_START = (
     "mail_template_id",
     "sms_template_id",
 )
+# TODO(issue #204, question 2): R48 does not say whether the winner choice
+# (automatic or manual) may change once the test started; it is treated like
+# the period: it can change until the decision and moves the held steps.
 LOCKED_AT_DECISION = ("ab_period", "ab_period_type", "ab_metric", "ab_decision")
 
 
