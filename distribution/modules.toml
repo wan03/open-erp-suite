@@ -119,6 +119,13 @@ covers = "WhatsApp template steps in marketing journeys"
 
 # OCA modules of profile do-accounting (oca-replacements 5.1) ------------------------
 
+[module.automation_oca_goal]
+source = "suite"
+licence = "AGPL-3"
+covers = "Goals, stop when reached, conversion and revenue figures for marketing journeys"
+
+# OCA modules of profile do-accounting (oca-replacements 5.1) ------------------------
+
 # A1
 [module.account_financial_report]
 source = "oca"
