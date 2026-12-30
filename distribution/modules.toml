@@ -110,6 +110,11 @@ source = "suite"
 licence = "AGPL-3"
 covers = "SMS steps, mailing traces and CRM figures for marketing journeys"
 
+[module.automation_oca_goal]
+source = "suite"
+licence = "AGPL-3"
+covers = "Goals, stop when reached, conversion and revenue figures for marketing journeys"
+
 # OCA modules of profile do-accounting (oca-replacements 5.1) ------------------------
 
 # A1
