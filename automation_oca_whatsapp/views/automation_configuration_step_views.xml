@@ -30,18 +30,12 @@
                     <field name="mail_author_id" string="Author" />
                 </group>
             </xpath>
-            <xpath
-                expr="//page[@name='automation_step_figures']"
-                position="attributes"
-            >
+            <xpath expr="//page[@name='automation_step_figures']" position="attributes">
                 <attribute
                     name="invisible"
                 >step_type not in ('mail', 'sms', 'whatsapp')</attribute>
             </xpath>
-            <xpath
-                expr="//group[@name='automation_step_sms_figures']"
-                position="after"
-            >
+            <xpath expr="//group[@name='automation_step_sms_figures']" position="after">
                 <!-- R95 -->
                 <group
                     name="automation_step_whatsapp_figures"

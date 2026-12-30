@@ -57,9 +57,7 @@ class _Pacing:
             ["gateway_channel_id"],
             ["whatsapp_handed_date:max"],
         )
-        self.daily_channels[gateway.id] = {
-            channel.id: last for channel, last in groups
-        }
+        self.daily_channels[gateway.id] = {channel.id: last for channel, last in groups}
 
     def held_until(self, gateway, channel, window_open, now):
         """The moment pacing frees a place for this message, or None if it

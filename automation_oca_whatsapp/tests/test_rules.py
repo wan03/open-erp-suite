@@ -43,9 +43,7 @@ class TestRules(AutomationWhatsAppCase):
             "Mail",
             "mail",
             mail_template_id=self.env["mail.template"]
-            .create(
-                {"name": "M", "model_id": self.model_partner.id, "subject": "Hola"}
-            )
+            .create({"name": "M", "model_id": self.model_partner.id, "subject": "Hola"})
             .id,
         )
         with self.assertRaises(ValidationError):
@@ -54,9 +52,7 @@ class TestRules(AutomationWhatsAppCase):
             )
         for trigger in ("mail_open", "sms_click"):
             with self.assertRaises(ValidationError):
-                self.create_step(
-                    w1, "Bad", "action", parent=ws1, trigger_type=trigger
-                )
+                self.create_step(w1, "Bad", "action", parent=ws1, trigger_type=trigger)
         triggers = self.env["automation.configuration.step"]._trigger_types()
         for name in ("whatsapp_read", "whatsapp_replied", "whatsapp_failed"):
             self.assertTrue(triggers[name].get("allow_expiry"), name)
@@ -123,9 +119,7 @@ class TestRules(AutomationWhatsAppCase):
             "Ventas", {"display_name": {}}
         )
         self.assertEqual([g["id"] for g in found], self.g1.ids)
-        w1, ws1, _ws2, _ws3, _ws4 = self.create_w1(
-            self.p1, env=self.env(user=manager)
-        )
+        w1, ws1, _ws2, _ws3, _ws4 = self.create_w1(self.p1, env=self.env(user=manager))
         self.assertEqual(ws1.env.user, manager)
         form_data = ws1.web_read(
             {"whatsapp_gateway_id": {"fields": {"display_name": {}}}}

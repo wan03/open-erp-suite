@@ -42,9 +42,7 @@ class MailGatewayWhatsappService(models.AbstractModel):
                     "failure_type": False,
                     "failure_reason": False,
                     "whatsapp_queued_date": fields.Datetime.now(),
-                    "whatsapp_template_id": self._whatsapp_template_of(
-                        notification
-                    ).id
+                    "whatsapp_template_id": self._whatsapp_template_of(notification).id
                     or False,
                 }
             )
@@ -94,9 +92,12 @@ class MailGatewayWhatsappService(models.AbstractModel):
         elif status == "read":
             traces._whatsapp_set_read(_timestamp(info.get("timestamp")))
         else:
-            sending = notifications.filtered(
-                lambda n: n.mail_message_id.model == "discuss.channel"
-            )[:1] or notifications[:1]
+            sending = (
+                notifications.filtered(
+                    lambda n: n.mail_message_id.model == "discuss.channel"
+                )[:1]
+                or notifications[:1]
+            )
             traces._whatsapp_set_failed(
                 sending.whatsapp_error_code, sending.failure_reason
             )

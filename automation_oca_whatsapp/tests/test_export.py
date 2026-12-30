@@ -58,9 +58,7 @@ class TestExport(AutomationWhatsAppCase):
         w1, _ws1, _ws2, _ws3, _ws4 = self.create_w1()
         data = json.loads(json.dumps(w1._export_configuration()))
         self.t1.language = "en"
-        imported = self.env["automation.configuration"]._create_document_from_data(
-            data
-        )
+        imported = self.env["automation.configuration"]._create_document_from_data(data)
         step = self._whatsapp_step(imported)
         self.assertEqual(step.whatsapp_gateway_id, self.g1)
         self.assertFalse(step.whatsapp_template_id)

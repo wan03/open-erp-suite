@@ -135,9 +135,7 @@ class TestVolume(AutomationWhatsAppCase):
         )
         # the job wakes itself when the daily limit frees a place
         self.assertTrue(self.send_job_triggers(call_at=NOON + DAY))
-        self.assertEqual(
-            self._calls_per_run([NOON + DAY + MINUTE / 60]), [2]
-        )
+        self.assertEqual(self._calls_per_run([NOON + DAY + MINUTE / 60]), [2])
         self.assertEqual(set(traces.mapped("trace_status")), {"pending"})
         self.assertEqual(
             self._numbers_called(),
