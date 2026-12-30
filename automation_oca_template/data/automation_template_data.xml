@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 open-erp-suite contributors
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo noupdate="1">
+    <!-- R74: the built-in templates. Their content (steps, messages, goal, A/B
+         test and sending window) is in models/builtin_content.py, so that its
+         texts are translated with the module. -->
+    <record id="template_new_lead_follow_up" model="automation.template">
+        <field name="name">New lead follow-up</field>
+        <field name="category">leads</field>
+        <field name="model">crm.lead</field>
+        <field
+            name="module_names"
+        >crm,automation_oca,automation_oca_mass_mailing,automation_oca_goal,automation_oca_send_time</field>
+        <field name="is_builtin" eval="True" />
+        <field
+            name="description"
+        >Thanks each new lead by email on a weekday, during office hours in the lead's time zone. Leads who do not open the email get a short text message three days later; leads who click a link in it get a higher priority. The goal is a won lead, with its expected revenue, within 30 days.</field>
+    </record>
+
+    <record id="template_bring_back_quiet_contacts" model="automation.template">
+        <field name="name">Bring back quiet contacts</field>
+        <field name="category">contacts</field>
+        <field name="model">res.partner</field>
+        <field
+            name="module_names"
+        >base,automation_oca,automation_oca_ab_test</field>
+        <field name="is_builtin" eval="True" />
+        <field
+            name="description"
+        >Writes to contacts with an email address. Two subjects are tried on a fifth of them for two days, and the one with more clicks goes to everyone else. Contacts who reply get a call planned by their salesperson.</field>
+    </record>
+
+    <record id="template_quotation_follow_up" model="automation.template">
+        <field name="name">Quotation follow-up</field>
+        <field name="category">customers</field>
+        <field name="model">sale.order</field>
+        <field name="module_names">sale,automation_oca,automation_oca_goal</field>
+        <field name="is_builtin" eval="True" />
+        <field
+            name="description"
+        >Two days after a quotation is sent, asks the customer whether they have questions about it. When there is no reply within three days, the salesperson gets a call to make. The goal is a confirmed order, with its untaxed amount, within 14 days.</field>
+    </record>
+
+    <function model="automation.template" name="_load_builtin_contents" />
+</odoo>

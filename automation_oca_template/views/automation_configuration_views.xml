@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 open-erp-suite contributors
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <!-- R72 -->
+    <record id="automation_configuration_form_view" model="ir.ui.view">
+        <field name="model">automation.configuration</field>
+        <field name="inherit_id" ref="automation_oca.automation_configuration_form_view" />
+        <field name="arch" type="xml">
+            <xpath expr="//header/field[@name='state']" position="before">
+                <button
+                    type="object"
+                    name="action_save_as_template"
+                    string="Save as template"
+                    class="btn-secondary"
+                    groups="automation_oca.group_automation_manager"
+                    invisible="not id"
+                />
+            </xpath>
+        </field>
+    </record>
+
+    <!-- R73: "New" offers a blank automation or a campaign template. -->
+    <record id="automation_configuration_kanban_view" model="ir.ui.view">
+        <field name="model">automation.configuration</field>
+        <field
+            name="inherit_id"
+            ref="automation_oca.automation_configuration_kanban_view"
+        />
+        <field name="arch" type="xml">
+            <xpath expr="/kanban" position="attributes">
+                <attribute
+                    name="on_create"
+                >automation_oca_template.automation_template_start_action</attribute>
+            </xpath>
+        </field>
+    </record>
+</odoo>

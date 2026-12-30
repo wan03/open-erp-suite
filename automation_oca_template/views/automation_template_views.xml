@@ -1,0 +1,217 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 open-erp-suite contributors
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <record id="automation_template_list" model="ir.ui.view">
+        <field name="model">automation.template</field>
+        <field name="arch" type="xml">
+            <list decoration-muted="not available">
+                <header>
+                    <button
+                        name="%(automation_template_upload_action)d"
+                        type="action"
+                        string="Upload"
+                        display="always"
+                        groups="automation_oca.group_automation_manager"
+                    />
+                </header>
+                <field name="name" />
+                <field name="category" />
+                <field name="model_name" />
+                <field name="step_count" />
+                <field name="is_builtin" />
+                <field name="company_id" groups="base.group_multi_company" />
+                <field name="available" column_invisible="True" />
+                <field name="unavailable_reason" />
+            </list>
+        </field>
+    </record>
+
+    <record id="automation_template_form" model="ir.ui.view">
+        <field name="model">automation.template</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button
+                        name="action_use_template"
+                        type="object"
+                        string="Create an automation"
+                        class="btn-primary"
+                        invisible="not available or not id"
+                        groups="automation_oca.group_automation_manager"
+                    />
+                    <button
+                        name="action_download"
+                        type="object"
+                        string="Download"
+                        invisible="not id"
+                    />
+                </header>
+                <sheet>
+                    <widget
+                        name="web_ribbon"
+                        title="Archived"
+                        bg_color="text-bg-danger"
+                        invisible="active"
+                    />
+                    <div
+                        class="alert alert-warning"
+                        role="alert"
+                        invisible="available or not id"
+                    >
+                        <field name="unavailable_reason" />
+                    </div>
+                    <div
+                        class="alert alert-info"
+                        role="alert"
+                        invisible="not is_builtin"
+                    >
+                        This template comes with the module: duplicate it to change it.
+                    </div>
+                    <div class="oe_title">
+                        <label for="name" />
+                        <h1>
+                            <field name="name" readonly="is_builtin" />
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="category" readonly="is_builtin" />
+                            <field name="model" readonly="is_builtin" />
+                            <field name="model_name" />
+                            <field name="step_count" />
+                        </group>
+                        <group>
+                            <field name="module_names" readonly="is_builtin" />
+                            <field name="is_builtin" />
+                            <field
+                                name="company_id"
+                                groups="base.group_multi_company"
+                                readonly="is_builtin"
+                            />
+                            <field name="available" invisible="1" />
+                            <field name="active" invisible="1" />
+                        </group>
+                    </group>
+                    <field
+                        name="description"
+                        readonly="is_builtin"
+                        placeholder="What the automation does, and for whom."
+                    />
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="automation_template_search" model="ir.ui.view">
+        <field name="model">automation.template</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name" />
+                <field name="model" />
+                <filter
+                    name="filter_available"
+                    string="Offered"
+                    domain="[('available', '=', True)]"
+                />
+                <filter
+                    name="filter_builtin"
+                    string="Built-in"
+                    domain="[('is_builtin', '=', True)]"
+                />
+                <separator />
+                <filter
+                    name="filter_archived"
+                    string="Archived"
+                    domain="[('active', '=', False)]"
+                />
+                <group>
+                    <filter
+                        name="group_category"
+                        string="Category"
+                        context="{'group_by': 'category'}"
+                    />
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- R70, R73: the gallery. A click on a template asks for the new
+         automation's name. -->
+    <record id="automation_template_gallery_kanban" model="ir.ui.view">
+        <field name="model">automation.template</field>
+        <field name="priority">20</field>
+        <field name="arch" type="xml">
+            <kanban
+                action="action_use_template"
+                type="object"
+                create="false"
+                default_group_by="category"
+                group_create="false"
+                group_delete="false"
+                group_edit="false"
+                records_draggable="false"
+                quick_create="false"
+            >
+                <field name="is_builtin" />
+                <templates>
+                    <t t-name="card">
+                        <div class="d-flex justify-content-between">
+                            <field name="name" class="fw-bold fs-5" />
+                            <span
+                                t-if="record.is_builtin.raw_value"
+                                class="badge text-bg-info"
+                            >Built-in</span>
+                        </div>
+                        <div class="text-muted">
+                            <field name="model_name" />
+                            -
+                            <field name="step_count" />
+                            <span> steps</span>
+                        </div>
+                        <field name="description" class="mt-2" />
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="automation_template_action" model="ir.actions.act_window">
+        <field name="name">Campaign Templates</field>
+        <field name="res_model">automation.template</field>
+        <field name="view_mode">list,form</field>
+        <field
+            name="view_ids"
+            eval="[Command.clear(),
+                Command.create({'view_mode': 'list', 'view_id': ref('automation_template_list')}),
+                Command.create({'view_mode': 'form', 'view_id': ref('automation_template_form')})]"
+        />
+    </record>
+
+    <record id="automation_template_gallery_action" model="ir.actions.act_window">
+        <field name="name">Start from a template</field>
+        <field name="res_model">automation.template</field>
+        <field name="view_mode">kanban,form</field>
+        <field name="domain">[('available', '=', True)]</field>
+        <field
+            name="view_ids"
+            eval="[Command.clear(),
+                Command.create({'view_mode': 'kanban', 'view_id': ref('automation_template_gallery_kanban')}),
+                Command.create({'view_mode': 'form', 'view_id': ref('automation_template_form')})]"
+        />
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No campaign template is offered</p>
+            <p>
+                Save an automation as a template, or upload a template file, to see it here.
+            </p>
+        </field>
+    </record>
+
+    <menuitem
+        id="automation_template_menu"
+        name="Campaign Templates"
+        parent="automation_oca.automation_root_menu"
+        action="automation_template_action"
+        sequence="20"
+    />
+</odoo>
