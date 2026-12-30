@@ -21,5 +21,10 @@
         "views/mailing_mailing_views.xml",
         "views/mail_gateway_views.xml",
     ],
+    "assets": {
+        "web.assets_tests": [
+            "automation_oca_whatsapp/static/src/js/tours/*.esm.js",
+        ],
+    },
     "installable": True,
 }
