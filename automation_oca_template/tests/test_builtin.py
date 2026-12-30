@@ -2,6 +2,8 @@
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
 
 import ast
+import base64
+import json
 
 from odoo.exceptions import AccessError, UserError
 from odoo.tests import tagged
@@ -308,3 +310,49 @@ class TestBuiltinTemplates(TemplateCase):
         self.user_automation.company_ids += company_2
         Template = Template.with_context(allowed_company_ids=company_2.ids)
         self.assertIn(template, Template.search([]))
+
+    def test_r78_trust_cannot_be_claimed_by_a_client(self):
+        """R78: the context comes from the client, so a manager who sends the
+        module's own context keys gets no more rights: they cannot import a
+        server action, forge an external id or edit a built-in template."""
+        manager = self.user_automation
+        manager.group_ids += self.env.ref("sales_team.group_sale_salesman_all_leads")
+        self.assertFalse(manager.has_group("base.group_system"))
+        claimed = {
+            "automation_template_trusted_content": True,
+            "automation_template_xmlid_sudo": True,
+            "automation_template_builtin_load": True,
+            "install_mode": True,
+        }
+        data = {
+            "name": "Forged",
+            "model_id": "crm.model_crm_lead",
+            "server_actions": {
+                "__export__.forged_action": {
+                    "name": {"en_US": "Forged"},
+                    "state": "code",
+                    "model_id": "crm.model_crm_lead",
+                    "binding_type": "action",
+                    "code": "records.unlink()",
+                }
+            },
+        }
+        Configuration = (
+            self.env["automation.configuration"]
+            .with_user(manager)
+            .with_context(**claimed)
+        )
+        with self.assertRaises(AccessError), self.cr.savepoint():
+            Configuration.create_document_from_attachment(
+                base64.b64encode(json.dumps(data).encode())
+            )
+        self.assertFalse(
+            self.env["ir.actions.server"].search([("name", "=", "Forged")])
+        )
+        with self.assertRaises(AccessError), self.cr.savepoint():
+            Configuration._get_external_xmlid(
+                self.mail_template, module="base", name="forged"
+            )
+        template = self.new_lead.with_user(manager).with_context(**claimed)
+        with self.assertRaises(UserError):
+            template.name = "Changed"

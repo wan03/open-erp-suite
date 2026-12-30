@@ -10,7 +10,7 @@ from odoo import api, fields, models
 from odoo.exceptions import UserError
 from odoo.tools.translate import code_translations
 
-from .automation_configuration import TRUSTED_CONTENT, XMLID_AS_SUPERUSER
+from .automation_configuration import GRANTED, TRUSTED_CONTENT, XMLID_AS_SUPERUSER
 from .builtin_content import BUILTIN_CONTENTS, MODULE, plain
 
 # R75: the file of a downloaded template.
@@ -145,7 +145,8 @@ class AutomationTemplate(models.Model):
             values, positive = {bool(item) for item in value}, operator == "in"
         else:
             return NotImplemented
-        templates = self.with_context(active_test=False).search([])
+        # Campaign templates are few, and availability is not stored.
+        templates = self.with_context(active_test=False).search([])  # pylint: disable=no-search-all
         ids = [t.id for t in templates if t.available in values]
         return [("id", "in" if positive else "not in", ids)]
 
@@ -154,7 +155,10 @@ class AutomationTemplate(models.Model):
     # ------------------------------------------------------------
 
     def _check_builtin_edit(self, vals=None):
-        if self.env.context.get(BUILTIN_LOAD) or self.env.context.get("install_mode"):
+        # Only as superuser, as module data is loaded: a client chooses the
+        # context of its calls.
+        context = self.env.context
+        if self.env.su and (context.get(BUILTIN_LOAD) or context.get("install_mode")):
             return
         if vals is not None and vals.get("is_builtin"):
             raise UserError(
@@ -238,7 +242,7 @@ class AutomationTemplate(models.Model):
         self.ensure_one()
         content = copy.deepcopy(self.content or {})
         Step = self.env["automation.configuration.step"].with_context(
-            **{XMLID_AS_SUPERUSER: True}
+            **{XMLID_AS_SUPERUSER: GRANTED}
         )
         exporters = {
             "mail_templates": Step._export_mail_template_values,
@@ -300,7 +304,7 @@ class AutomationTemplate(models.Model):
             xmlid = step.get("mail_author_id")
             if not xmlid or not self.env.ref(xmlid, raise_if_not_found=False):
                 author = author or self.env["automation.configuration"].with_context(
-                    **{XMLID_AS_SUPERUSER: True}
+                    **{XMLID_AS_SUPERUSER: GRANTED}
                 )._get_external_xmlid(self.env.user.partner_id)
                 step["mail_author_id"] = author
         if self.is_builtin:
@@ -317,9 +321,9 @@ class AutomationTemplate(models.Model):
         if not self.available:
             raise UserError(self.unavailable_reason)
         content = self._prepare_content_for_use(name)
-        context = {XMLID_AS_SUPERUSER: True}
+        context = {XMLID_AS_SUPERUSER: GRANTED}
         if self._is_unchanged_builtin():
-            context[TRUSTED_CONTENT] = True
+            context[TRUSTED_CONTENT] = GRANTED
         automation = (
             self.env["automation.configuration"]
             .with_context(**context)

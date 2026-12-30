@@ -13,18 +13,24 @@ XMLID_AS_SUPERUSER = "automation_template_xmlid_sudo"
 # manager can use the built-in templates (R78). Anything else is created with
 # the user's own rights.
 TRUSTED_CONTENT = "automation_template_trusted_content"
+# The value of both keys. A client chooses the context of its calls, and
+# automation_oca's import is a public method, so a plain True would let any
+# manager create server actions as superuser. No client can send this object.
+GRANTED = object()
 
 
 class AutomationConfiguration(models.Model):
     _inherit = "automation.configuration"
 
     def _get_external_xmlid(self, record, module="__export__", name=None):
-        if record and not self.env.su and self.env.context.get(XMLID_AS_SUPERUSER):
+        granted = self.env.context.get(XMLID_AS_SUPERUSER) is GRANTED
+        if record and granted and not self.env.su:
             return self.sudo()._get_external_xmlid(record, module=module, name=name)
         return super()._get_external_xmlid(record, module=module, name=name)
 
     def _trusted_or_self(self):
-        if self.env.context.get(TRUSTED_CONTENT) and not self.env.su:
+        granted = self.env.context.get(TRUSTED_CONTENT) is GRANTED
+        if granted and not self.env.su:
             return self.sudo()
         return self
 
@@ -70,7 +76,7 @@ class AutomationConfiguration(models.Model):
                 "model": self.model,
                 "module_names": ",".join(self._get_template_modules()),
                 "content": self.with_context(
-                    **{XMLID_AS_SUPERUSER: True}
+                    **{XMLID_AS_SUPERUSER: GRANTED}
                 )._export_configuration(),
                 "company_id": self.company_id.id,
             }

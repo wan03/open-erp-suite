@@ -13,6 +13,10 @@ Message bodies use QWeb's ``t-out``, because Community renders the body of a
 mail template with QWeb (``mail.template.body_html``).
 """
 
+# These texts are constants of the module: no environment exists yet to
+# translate them with.
+# pylint: disable=prefer-env-translation
+
 from odoo.tools.translate import LazyGettext, LazyTranslate
 
 _lt = LazyTranslate(__name__)
