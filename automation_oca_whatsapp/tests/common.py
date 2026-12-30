@@ -153,7 +153,7 @@ class AutomationWhatsAppCase(WhatsAppCommon):
             [
                 {
                     "company_id": self.c1.id,
-                    "phone_sanitized": f"+180955501{11 + index}",
+                    "phone_sanitized": f"+1809555{111 + index:04}",
                     "state": "opt_in",
                     "source": "web_form",
                 }

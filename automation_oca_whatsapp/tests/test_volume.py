@@ -93,7 +93,7 @@ class TestVolume(AutomationWhatsAppCase):
         self.assertEqual(len(self._steps("done")), 5)
         self.assertEqual(
             self._numbers_called(),
-            [f"+180955501{11 + index}" for index in range(5)],
+            [f"+1809555{111 + index:04}" for index in range(5)],
         )
         traces = self.traces(self.ws1)
         self.assertEqual(len(traces), 5)
@@ -139,7 +139,7 @@ class TestVolume(AutomationWhatsAppCase):
         self.assertEqual(set(traces.mapped("trace_status")), {"pending"})
         self.assertEqual(
             self._numbers_called(),
-            [f"+180955501{11 + index}" for index in range(5)],
+            [f"+1809555{111 + index:04}" for index in range(5)],
         )
 
     def test_43_pacing_open_window(self):
@@ -165,7 +165,7 @@ class TestVolume(AutomationWhatsAppCase):
         self.assertEqual(self._calls_per_run(moments), [2, 2, 0, 0])
         self.assertEqual(
             self._numbers_called(),
-            [f"+180955501{11 + index}" for index in range(4)],
+            [f"+1809555{111 + index:04}" for index in range(4)],
         )
 
     def test_43_rate_trigger(self):

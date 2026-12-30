@@ -16,8 +16,7 @@ class TestExport(AutomationWhatsAppCase):
         data = json.loads(json.dumps(configuration._export_configuration()))
         if before_import:
             before_import(data)
-        Configuration = self.env["automation.configuration"]
-        return Configuration._create_document_from_data(data)
+        return configuration.browse()._create_document_from_data(data)
 
     def _whatsapp_step(self, configuration):
         return configuration.automation_step_ids.filtered(
@@ -106,3 +105,26 @@ class TestExport(AutomationWhatsAppCase):
         step = self._whatsapp_step(imported)
         self.assertFalse(step.whatsapp_gateway_id)
         self.assertFalse(step.whatsapp_template_id)
+
+    def test_r97_gateway_of_another_company(self):
+        """R97: a gateway of a company the user is not working in is never
+        used, even with the same phone number ID."""
+        w1, _ws1, _ws2, _ws3, _ws4 = self.create_w1()
+        other_company = self.env["res.company"].create({"name": "Otra Empresa"})
+        self.g1.copy(
+            {
+                "name": "Otra",
+                "token": "TEST-TOKEN-9",
+                "webhook_key": "wa-test-key-9",
+                "whatsapp_from_phone": "100000000000009",
+                "company_id": other_company.id,
+            }
+        )
+
+        def other_number(data):
+            data["steps"][0]["whatsapp_gateway"]["phone_number_id"] = "100000000000009"
+
+        # Creating a company adds it to the user's companies; work in C1 only.
+        w1 = w1.with_context(allowed_company_ids=self.c1.ids)
+        imported = self._export_import(w1, before_import=other_number)
+        self.assertEqual(self._whatsapp_step(imported).whatsapp_gateway_id, self.g1)

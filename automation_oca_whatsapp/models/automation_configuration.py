@@ -194,7 +194,11 @@ class AutomationConfiguration(models.Model):
         """R97: the gateway of the same phone number ID, else the only
         WhatsApp gateway of the automation's company."""
         Gateway = self.env["mail.gateway"].sudo()
-        base = [("gateway_type", "=", "whatsapp")]
+        companies = self.company_id or self.env.companies
+        base = [
+            ("gateway_type", "=", "whatsapp"),
+            ("company_id", "in", companies.ids + [False]),
+        ]
         phone_number_id = gateway_data.get("phone_number_id")
         if phone_number_id:
             gateway = Gateway.search(

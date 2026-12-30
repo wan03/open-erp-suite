@@ -3,7 +3,6 @@
 
 from odoo import api, fields, models
 from odoo.exceptions import ValidationError
-from odoo.fields import Domain
 
 STEP_CONTEXT_KEY = "automation_whatsapp_step"
 
@@ -50,20 +49,9 @@ class MailGateway(models.Model):
             self.env.context.get(STEP_CONTEXT_KEY)
             and self.env.user.has_group("automation_oca.group_automation_manager")
             and not self.has_access("read")
+            and self._whatsapp_picker_domain_allowed(domain)
         ):
             return super().web_name_search(
                 name, specification, domain=domain, operator=operator, limit=limit
             )
-        # sudo: only the names of the WhatsApp gateways of the user's companies
-        allowed = self.sudo().search(
-            [
-                ("gateway_type", "=", "whatsapp"),
-                ("company_id", "in", self.env.companies.ids + [False]),
-            ]
-        )
-        domain = Domain.AND([domain or [], [("id", "in", allowed.ids)]])
-        pairs = self.sudo().name_search(name, domain, operator, limit)
-        return [
-            {"id": gateway_id, "display_name": label, "__formatted_display_name": label}
-            for gateway_id, label in pairs
-        ]
+        return self._whatsapp_picker_search(name, domain, operator, limit)

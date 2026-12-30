@@ -2,7 +2,7 @@
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
 """Step settings, triggers and rights (R5, R80, R89, R92)."""
 
-from odoo.exceptions import ValidationError
+from odoo.exceptions import AccessError, ValidationError
 from odoo.tests import tagged
 
 from .common import NOON, AutomationWhatsAppCase
@@ -107,6 +107,24 @@ class TestRules(AutomationWhatsAppCase):
         ]
         self.assertIn('name="whatsapp_automation_rate"', arch)
         self.assertIn('name="whatsapp_automation_daily_limit"', arch)
+
+    def test_r5_picker_does_not_reveal_secrets(self):
+        """R5: a domain of the client on a field the automation manager may
+        not read is refused, whether it matches or not."""
+        Gateway = (
+            self.env["mail.gateway"]
+            .with_user(self.manager)
+            .with_context(automation_whatsapp_step=True)
+        )
+        for value in (self.g1.token, "no such token"):
+            with self.assertRaises(AccessError):
+                Gateway.web_name_search(
+                    "", {"display_name": {}}, domain=[("token", "=", value)]
+                )
+        found = Gateway.web_name_search(
+            "", {"display_name": {}}, domain=[("gateway_type", "=", "whatsapp")]
+        )
+        self.assertIn(self.g1.id, [item["id"] for item in found])
 
     def test_r5_automation_manager(self):
         """R5, R83: an automation manager without WhatsApp or Email Marketing
