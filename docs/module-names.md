@@ -39,4 +39,5 @@ Every module of this repository, with a one-line purpose (see `standards/naming.
 | `mrp_multi_level_schedule`                 | A period-by-product demand schedule on OCA multi-level MRP: forecasts, plan figures, recompute, ordering.                       |
 | `website_sale_contract`                    | Sell OCA contract products in the shop: sign-in, saved payment method, contract and paid first invoice.                         |
 | `website_sale_contract_demo_test`          | Test-only: the payment tests of `website_sale_contract`, with the demo and wire transfer providers.                             |
+| `automation_oca_whatsapp`                  | WhatsApp template steps in OCA automations: queued, paced sending, statuses, replies, triggers and figures.                     |
 | `automation_oca_send_time`                 | Sending windows for OCA automation steps: days and hours, recipient's time zone, best hour from past opens and clicks.          |

@@ -1,0 +1,527 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* automation_oca_whatsapp
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-30 12:27+0000\n"
+"PO-Revision-Date: 2026-12-30 12:27+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: automation_oca_whatsapp
+#: model:ir.model.fields,help:automation_oca_whatsapp.field_automation_configuration_step__whatsapp_create_contact
+msgid ""
+"A lead without contact gets one, made from the lead, before its message is "
+"sent. When off, the message to such a lead is blocked."
+msgstr ""
+
+#. module: automation_oca_whatsapp
+#: model:ir.model,name:automation_oca_whatsapp.model_automation_record_step
+msgid "Activities done on the record"
+msgstr ""
+
+#. module: automation_oca_whatsapp
+#. odoo-python
+#: code:addons/automation_oca_whatsapp/models/automation_configuration_step.py:0
+msgid "After the failure"
+msgstr ""
+
+#. module: automation_oca_whatsapp
+#. odoo-python
+#: code:addons/automation_oca_whatsapp/models/automation_configuration_step.py:0
+msgid "After the read"
+msgstr ""
+
+#. module: automation_oca_whatsapp
+#. odoo-python
+#: code:addons/automation_oca_whatsapp/models/automation_configuration_step.py:0
+msgid "After the reply"
+msgstr ""
+
+#. module: automation_oca_whatsapp
+#. odoo-python
+#: code:addons/automation_oca_whatsapp/models/automation_record_step.py:0
+msgid ""
+"An authentication template needs a phone number; this WhatsApp user is known"
+" only by their user ID."
+msgstr ""
+
+#. module: automation_oca_whatsapp
+#: model_terms:ir.ui.view,arch_db:automation_oca_whatsapp.automation_configuration_step_form_view
+msgid "Author"
+msgstr ""
+
+#. module: automation_oca_whatsapp
+#: model:ir.model,name:automation_oca_whatsapp.model_automation_configuration
+msgid "Automation Configuration"
+msgstr ""
+
+#. module: automation_oca_whatsapp
+#: model:ir.model,name:automation_oca_whatsapp.model_automation_configuration_step
+msgid "Automation Steps"
+msgstr ""
+
+#. module: automation_oca_whatsapp
+#: model:ir.model.fields,field_description:automation_oca_whatsapp.field_mail_gateway__whatsapp_automation_rate
+msgid "Automation messages per minute"
+msgstr ""
+
+#. module: automation_oca_whatsapp
+#: model:ir.model.fields,help:automation_oca_whatsapp.field_mail_gateway__whatsapp_automation_daily_limit
+msgid ""
+"Automation messages reach at most this many different people whose service "
+"window is closed in any 24 hours; the others wait in the queue. 250 is "
+"Meta's starting messaging limit. 0 means no limit."
+msgstr ""
+
+#. module: automation_oca_whatsapp
+#: model:ir.actions.server,name:automation_oca_whatsapp.ir_cron_automation_whatsapp_send_ir_actions_server
+msgid "Automation: send WhatsApp messages"
+msgstr ""
+
+#. module: automation_oca_whatsapp
+#: model_terms:ir.ui.view,arch_db:automation_oca_whatsapp.mail_gateway_form_view
+msgid "Automations"
+msgstr ""
+
+#. module: automation_oca_whatsapp
+#: model_terms:ir.ui.view,arch_db:automation_oca_whatsapp.automation_configuration_form_view
+#: model_terms:ir.ui.view,arch_db:automation_oca_whatsapp.automation_configuration_step_form_view
+#: model_terms:ir.ui.view,arch_db:automation_oca_whatsapp.mailing_mailing_view_form_whatsapp
+msgid "Blocked"
+msgstr ""
+
+#. module: automation_oca_whatsapp
+#: model:ir.model.fields,field_description:automation_oca_whatsapp.field_automation_configuration_step__whatsapp_create_contact
+msgid "Create a contact for leads that have none"
+msgstr ""
+
+#. module: automation_oca_whatsapp
+#. odoo-python
+#: code:addons/automation_oca_whatsapp/models/automation_record_step.py:0
+#: model_terms:ir.ui.view,arch_db:automation_oca_whatsapp.automation_configuration_form_view
+#: model_terms:ir.ui.view,arch_db:automation_oca_whatsapp.automation_configuration_step_form_view
+#: model_terms:ir.ui.view,arch_db:automation_oca_whatsapp.mailing_mailing_view_form_whatsapp
+msgid "Delivered"
+msgstr ""
+
+#. module: automation_oca_whatsapp
+#: model:ir.model.fields,field_description:automation_oca_whatsapp.field_automation_configuration__display_name
+#: model:ir.model.fields,field_description:automation_oca_whatsapp.field_automation_configuration_step__display_name
+#: model:ir.model.fields,field_description:automation_oca_whatsapp.field_automation_record_step__display_name
+#: model:ir.model.fields,field_description:automation_oca_whatsapp.field_mail_gateway__display_name
+#: model:ir.model.fields,field_description:automation_oca_whatsapp.field_mail_gateway_whatsapp__display_name
+#: model:ir.model.fields,field_description:automation_oca_whatsapp.field_mail_message__display_name
+#: model:ir.model.fields,field_description:automation_oca_whatsapp.field_mail_notification__display_name
+#: model:ir.model.fields,field_description:automation_oca_whatsapp.field_mailing_mailing__display_name
+#: model:ir.model.fields,field_description:automation_oca_whatsapp.field_mailing_trace__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: automation_oca_whatsapp
+#. odoo-python
+#: code:addons/automation_oca_whatsapp/models/automation_record_step.py:0
+#: model_terms:ir.ui.view,arch_db:automation_oca_whatsapp.automation_configuration_form_view
+#: model_terms:ir.ui.view,arch_db:automation_oca_whatsapp.automation_configuration_step_form_view
+#: model_terms:ir.ui.view,arch_db:automation_oca_whatsapp.mailing_mailing_view_form_whatsapp
+msgid "Failed"
+msgstr ""
+
+#. module: automation_oca_whatsapp
+#: model:ir.model.fields,field_description:automation_oca_whatsapp.field_mailing_trace__failure_type
+msgid "Failure type"
+msgstr ""
+
+#. module: automation_oca_whatsapp
+#: model:ir.model.fields,field_description:automation_oca_whatsapp.field_mail_notification__whatsapp_handed_date
+msgid "Handed to WhatsApp"
+msgstr ""
+
+#. module: automation_oca_whatsapp
+#: model:ir.model.fields,field_description:automation_oca_whatsapp.field_automation_configuration__whatsapp_used
+msgid "Has WhatsApp steps"
+msgstr ""
+
+#. module: automation_oca_whatsapp
+#: model:ir.model.fields,field_description:automation_oca_whatsapp.field_automation_configuration__id
+#: model:ir.model.fields,field_description:automation_oca_whatsapp.field_automation_configuration_step__id
+#: model:ir.model.fields,field_description:automation_oca_whatsapp.field_automation_record_step__id
+#: model:ir.model.fields,field_description:automation_oca_whatsapp.field_mail_gateway__id
+#: model:ir.model.fields,field_description:automation_oca_whatsapp.field_mail_gateway_whatsapp__id
+#: model:ir.model.fields,field_description:automation_oca_whatsapp.field_mail_message__id
+#: model:ir.model.fields,field_description:automation_oca_whatsapp.field_mail_notification__id
+#: model:ir.model.fields,field_description:automation_oca_whatsapp.field_mailing_mailing__id
+#: model:ir.model.fields,field_description:automation_oca_whatsapp.field_mailing_trace__id
+msgid "ID"
+msgstr ""
+
+#. module: automation_oca_whatsapp
+#: model:ir.model.fields.selection,name:automation_oca_whatsapp.selection__mailing_trace__failure_type__whatsapp_number_format
+msgid "Invalid WhatsApp number"
+msgstr ""
+
+#. module: automation_oca_whatsapp
+#: model:ir.model,name:automation_oca_whatsapp.model_mail_gateway
+msgid "Mail Gateway"
+msgstr ""
+
+#. module: automation_oca_whatsapp
+#: model:ir.model,name:automation_oca_whatsapp.model_mailing_trace
+msgid "Mailing Statistics"
+msgstr ""
+
+#. module: automation_oca_whatsapp
+#: model:ir.model.fields,field_description:automation_oca_whatsapp.field_mailing_mailing__mailing_type
+msgid "Mailing Type"
+msgstr ""
+
+#. module: automation_oca_whatsapp
+#: model:ir.model,name:automation_oca_whatsapp.model_mailing_mailing
+msgid "Mass Mailing"
+msgstr ""
+
+#. module: automation_oca_whatsapp
+#: model:ir.model,name:automation_oca_whatsapp.model_mail_message
+msgid "Message"
+msgstr ""
+
+#. module: automation_oca_whatsapp
+#: model:ir.model,name:automation_oca_whatsapp.model_mail_notification
+msgid "Message Notifications"
+msgstr ""
+
+#. module: automation_oca_whatsapp
+#: model:ir.model.fields,field_description:automation_oca_whatsapp.field_mail_gateway__whatsapp_automation_daily_limit
+msgid "New recipients per 24 hours"
+msgstr ""
+
+#. module: automation_oca_whatsapp
+#: model:ir.model.fields.selection,name:automation_oca_whatsapp.selection__mailing_trace__failure_type__whatsapp_number_missing
+msgid "No WhatsApp number"
+msgstr ""
+
+#. module: automation_oca_whatsapp
+#: model:ir.model.fields.selection,name:automation_oca_whatsapp.selection__mailing_trace__failure_type__whatsapp_no_consent
+msgid "No WhatsApp opt-in"
+msgstr ""
+
+#. module: automation_oca_whatsapp
+#: model:ir.model.fields.selection,name:automation_oca_whatsapp.selection__mailing_trace__failure_type__whatsapp_no_contact
+msgid "No contact for WhatsApp"
+msgstr ""
+
+#. module: automation_oca_whatsapp
+#. odoo-python
+#: code:addons/automation_oca_whatsapp/models/automation_configuration_step.py:0
+msgid "No failure yet"
+msgstr ""
+
+#. module: automation_oca_whatsapp
+#. odoo-python
+#: code:addons/automation_oca_whatsapp/models/automation_configuration_step.py:0
+msgid "No reply within"
+msgstr ""
+
+#. module: automation_oca_whatsapp
+#. odoo-python
+#: code:addons/automation_oca_whatsapp/models/automation_configuration_step.py:0
+msgid "No reply yet"
+msgstr ""
+
+#. module: automation_oca_whatsapp
+#. odoo-python
+#: code:addons/automation_oca_whatsapp/models/automation_configuration_step.py:0
+msgid "Not read within"
+msgstr ""
+
+#. module: automation_oca_whatsapp
+#. odoo-python
+#: code:addons/automation_oca_whatsapp/models/automation_configuration_step.py:0
+msgid "Not read yet"
+msgstr ""
+
+#. module: automation_oca_whatsapp
+#: model:ir.model.fields,help:automation_oca_whatsapp.field_mailing_trace__whatsapp_notification_id
+msgid "Notification of the WhatsApp conversation message that Meta gets."
+msgstr ""
+
+#. module: automation_oca_whatsapp
+#: model:ir.model.fields,help:automation_oca_whatsapp.field_automation_configuration_step__whatsapp_template_id
+msgid ""
+"Only templates approved by Meta are sent; a WhatsApp step never sends free "
+"text."
+msgstr ""
+
+#. module: automation_oca_whatsapp
+#: model:ir.model.fields.selection,name:automation_oca_whatsapp.selection__mailing_trace__failure_type__whatsapp_opt_out
+msgid "Opted out of WhatsApp"
+msgstr ""
+
+#. module: automation_oca_whatsapp
+#: model:ir.model.fields,field_description:automation_oca_whatsapp.field_mail_notification__whatsapp_queued_date
+msgid "Queued for WhatsApp"
+msgstr ""
+
+#. module: automation_oca_whatsapp
+#. odoo-python
+#: code:addons/automation_oca_whatsapp/models/automation_record_step.py:0
+#: model_terms:ir.ui.view,arch_db:automation_oca_whatsapp.automation_configuration_form_view
+#: model_terms:ir.ui.view,arch_db:automation_oca_whatsapp.automation_configuration_step_form_view
+#: model_terms:ir.ui.view,arch_db:automation_oca_whatsapp.mailing_mailing_view_form_whatsapp
+msgid "Read"
+msgstr ""
+
+#. module: automation_oca_whatsapp
+#. odoo-python
+#: code:addons/automation_oca_whatsapp/models/automation_record_step.py:0
+#: model_terms:ir.ui.view,arch_db:automation_oca_whatsapp.automation_configuration_form_view
+#: model_terms:ir.ui.view,arch_db:automation_oca_whatsapp.automation_configuration_step_form_view
+#: model_terms:ir.ui.view,arch_db:automation_oca_whatsapp.mailing_mailing_view_form_whatsapp
+msgid "Replied"
+msgstr ""
+
+#. module: automation_oca_whatsapp
+#. odoo-python
+#: code:addons/automation_oca_whatsapp/models/automation_record_step.py:0
+#: model_terms:ir.ui.view,arch_db:automation_oca_whatsapp.automation_configuration_form_view
+#: model_terms:ir.ui.view,arch_db:automation_oca_whatsapp.automation_configuration_step_form_view
+#: model_terms:ir.ui.view,arch_db:automation_oca_whatsapp.mailing_mailing_view_form_whatsapp
+msgid "Sent"
+msgstr ""
+
+#. module: automation_oca_whatsapp
+#: model:ir.model.fields,field_description:automation_oca_whatsapp.field_mail_notification__whatsapp_window_closed
+msgid "Sent outside the service window"
+msgstr ""
+
+#. module: automation_oca_whatsapp
+#: model:ir.model.fields,help:automation_oca_whatsapp.field_mail_notification__whatsapp_queued_date
+msgid "Set while the message waits for the automation send job."
+msgstr ""
+
+#. module: automation_oca_whatsapp
+#: model:ir.model.fields,field_description:automation_oca_whatsapp.field_automation_configuration_step__step_type
+msgid "Step Type"
+msgstr ""
+
+#. module: automation_oca_whatsapp
+#. odoo-python
+#: code:addons/automation_oca_whatsapp/models/mail_notification.py:0
+msgid "The WhatsApp conversation of this message is gone."
+msgstr ""
+
+#. module: automation_oca_whatsapp
+#. odoo-python
+#: code:addons/automation_oca_whatsapp/models/automation_record_step.py:0
+msgid "The WhatsApp step %(step)s has no gateway or no template."
+msgstr ""
+
+#. module: automation_oca_whatsapp
+#. odoo-python
+#: code:addons/automation_oca_whatsapp/models/automation_configuration_step.py:0
+msgid ""
+"The WhatsApp template of step %(step)s must belong to its gateway and to the"
+" automation's model."
+msgstr ""
+
+#. module: automation_oca_whatsapp
+#. odoo-python
+#: code:addons/automation_oca_whatsapp/models/mail_gateway.py:0
+msgid "The automation messages per minute must be at least 1."
+msgstr ""
+
+#. module: automation_oca_whatsapp
+#: model:ir.model.fields,help:automation_oca_whatsapp.field_mail_gateway__whatsapp_automation_rate
+msgid ""
+"The automation send job hands at most this many messages of this gateway to "
+"Meta in any 60 seconds."
+msgstr ""
+
+#. module: automation_oca_whatsapp
+#. odoo-python
+#: code:addons/automation_oca_whatsapp/models/automation_record_step.py:0
+msgid "The document has no contact to write to on WhatsApp."
+msgstr ""
+
+#. module: automation_oca_whatsapp
+#. odoo-python
+#: code:addons/automation_oca_whatsapp/models/automation_record_step.py:0
+msgid "The document has no phone number for WhatsApp."
+msgstr ""
+
+#. module: automation_oca_whatsapp
+#. odoo-python
+#: code:addons/automation_oca_whatsapp/models/mail_gateway.py:0
+msgid "The new recipients per 24 hours cannot be negative."
+msgstr ""
+
+#. module: automation_oca_whatsapp
+#. odoo-python
+#: code:addons/automation_oca_whatsapp/models/automation_configuration.py:0
+msgid ""
+"These WhatsApp steps need a gateway and an approved template of that gateway"
+" for the automation's model: %(steps)s"
+msgstr ""
+
+#. module: automation_oca_whatsapp
+#: model_terms:ir.ui.view,arch_db:automation_oca_whatsapp.mailing_mailing_view_form_whatsapp
+msgid ""
+"This mailing records the WhatsApp messages of an automation\n"
+"                        step. It is never sent itself."
+msgstr ""
+
+#. module: automation_oca_whatsapp
+#. odoo-python
+#: code:addons/automation_oca_whatsapp/models/automation_record_step.py:0
+msgid "This phone number is not valid for WhatsApp."
+msgstr ""
+
+#. module: automation_oca_whatsapp
+#: model:ir.model.fields,field_description:automation_oca_whatsapp.field_mailing_trace__trace_type
+msgid "Type"
+msgstr ""
+
+#. module: automation_oca_whatsapp
+#: model:ir.model.fields.selection,name:automation_oca_whatsapp.selection__automation_configuration_step__step_type__whatsapp
+#: model:ir.model.fields.selection,name:automation_oca_whatsapp.selection__mailing_mailing__mailing_type__whatsapp
+#: model:ir.model.fields.selection,name:automation_oca_whatsapp.selection__mailing_trace__trace_type__whatsapp
+#: model_terms:ir.ui.view,arch_db:automation_oca_whatsapp.automation_configuration_form_view
+#: model_terms:ir.ui.view,arch_db:automation_oca_whatsapp.automation_configuration_step_form_view
+#: model_terms:ir.ui.view,arch_db:automation_oca_whatsapp.mailing_mailing_view_form_whatsapp
+msgid "WhatsApp"
+msgstr ""
+
+#. module: automation_oca_whatsapp
+#: model:ir.model.fields,field_description:automation_oca_whatsapp.field_automation_configuration__whatsapp_blocked_count
+#: model:ir.model.fields,field_description:automation_oca_whatsapp.field_automation_configuration_step__whatsapp_blocked_count
+#: model:ir.model.fields,field_description:automation_oca_whatsapp.field_mailing_mailing__whatsapp_blocked_count
+msgid "WhatsApp blocked"
+msgstr ""
+
+#. module: automation_oca_whatsapp
+#: model:ir.model.fields,field_description:automation_oca_whatsapp.field_mailing_trace__whatsapp_channel_id
+msgid "WhatsApp conversation"
+msgstr ""
+
+#. module: automation_oca_whatsapp
+#: model:ir.model.fields,field_description:automation_oca_whatsapp.field_automation_configuration__whatsapp_delivered_count
+#: model:ir.model.fields,field_description:automation_oca_whatsapp.field_automation_configuration_step__whatsapp_delivered_count
+#: model:ir.model.fields,field_description:automation_oca_whatsapp.field_mailing_mailing__whatsapp_delivered_count
+msgid "WhatsApp delivered"
+msgstr ""
+
+#. module: automation_oca_whatsapp
+#: model:ir.model.fields,field_description:automation_oca_whatsapp.field_automation_configuration__whatsapp_delivered_rate
+#: model:ir.model.fields,field_description:automation_oca_whatsapp.field_automation_configuration_step__whatsapp_delivered_rate
+#: model:ir.model.fields,field_description:automation_oca_whatsapp.field_mailing_mailing__whatsapp_delivered_rate
+msgid "WhatsApp delivered rate"
+msgstr ""
+
+#. module: automation_oca_whatsapp
+#. odoo-python
+#: code:addons/automation_oca_whatsapp/models/automation_configuration_step.py:0
+#: model:ir.model.fields,field_description:automation_oca_whatsapp.field_automation_configuration__whatsapp_failed_count
+#: model:ir.model.fields,field_description:automation_oca_whatsapp.field_automation_configuration_step__whatsapp_failed_count
+#: model:ir.model.fields,field_description:automation_oca_whatsapp.field_mailing_mailing__whatsapp_failed_count
+msgid "WhatsApp failed"
+msgstr ""
+
+#. module: automation_oca_whatsapp
+#: model:ir.model.fields,field_description:automation_oca_whatsapp.field_automation_configuration__whatsapp_failed_rate
+#: model:ir.model.fields,field_description:automation_oca_whatsapp.field_automation_configuration_step__whatsapp_failed_rate
+#: model:ir.model.fields,field_description:automation_oca_whatsapp.field_mailing_mailing__whatsapp_failed_rate
+msgid "WhatsApp failed rate"
+msgstr ""
+
+#. module: automation_oca_whatsapp
+#: model:ir.model.fields,field_description:automation_oca_whatsapp.field_automation_configuration_step__whatsapp_gateway_id
+msgid "WhatsApp gateway"
+msgstr ""
+
+#. module: automation_oca_whatsapp
+#: model:ir.model.fields.selection,name:automation_oca_whatsapp.selection__mailing_trace__failure_type__whatsapp_marketing_stopped
+msgid "WhatsApp marketing stopped"
+msgstr ""
+
+#. module: automation_oca_whatsapp
+#. odoo-python
+#: code:addons/automation_oca_whatsapp/models/automation_configuration_step.py:0
+msgid "WhatsApp not read"
+msgstr ""
+
+#. module: automation_oca_whatsapp
+#. odoo-python
+#: code:addons/automation_oca_whatsapp/models/automation_configuration_step.py:0
+msgid "WhatsApp not replied"
+msgstr ""
+
+#. module: automation_oca_whatsapp
+#: model:ir.model.fields,field_description:automation_oca_whatsapp.field_mailing_trace__whatsapp_notification_id
+msgid "WhatsApp notification"
+msgstr ""
+
+#. module: automation_oca_whatsapp
+#. odoo-python
+#: code:addons/automation_oca_whatsapp/models/automation_configuration_step.py:0
+#: model:ir.model.fields,field_description:automation_oca_whatsapp.field_automation_configuration__whatsapp_read_count
+#: model:ir.model.fields,field_description:automation_oca_whatsapp.field_automation_configuration_step__whatsapp_read_count
+#: model:ir.model.fields,field_description:automation_oca_whatsapp.field_mailing_mailing__whatsapp_read_count
+msgid "WhatsApp read"
+msgstr ""
+
+#. module: automation_oca_whatsapp
+#: model:ir.model.fields,field_description:automation_oca_whatsapp.field_automation_configuration__whatsapp_read_rate
+#: model:ir.model.fields,field_description:automation_oca_whatsapp.field_automation_configuration_step__whatsapp_read_rate
+#: model:ir.model.fields,field_description:automation_oca_whatsapp.field_mailing_mailing__whatsapp_read_rate
+msgid "WhatsApp read rate"
+msgstr ""
+
+#. module: automation_oca_whatsapp
+#. odoo-python
+#: code:addons/automation_oca_whatsapp/models/automation_configuration_step.py:0
+#: model:ir.model.fields,field_description:automation_oca_whatsapp.field_automation_configuration__whatsapp_replied_count
+#: model:ir.model.fields,field_description:automation_oca_whatsapp.field_automation_configuration_step__whatsapp_replied_count
+#: model:ir.model.fields,field_description:automation_oca_whatsapp.field_mailing_mailing__whatsapp_replied_count
+msgid "WhatsApp replied"
+msgstr ""
+
+#. module: automation_oca_whatsapp
+#: model:ir.model.fields,field_description:automation_oca_whatsapp.field_automation_configuration__whatsapp_replied_rate
+#: model:ir.model.fields,field_description:automation_oca_whatsapp.field_automation_configuration_step__whatsapp_replied_rate
+#: model:ir.model.fields,field_description:automation_oca_whatsapp.field_mailing_mailing__whatsapp_replied_rate
+msgid "WhatsApp replied rate"
+msgstr ""
+
+#. module: automation_oca_whatsapp
+#: model:ir.model.fields,field_description:automation_oca_whatsapp.field_automation_configuration__whatsapp_sent_count
+#: model:ir.model.fields,field_description:automation_oca_whatsapp.field_automation_configuration_step__whatsapp_sent_count
+#: model:ir.model.fields,field_description:automation_oca_whatsapp.field_mailing_mailing__whatsapp_sent_count
+msgid "WhatsApp sent"
+msgstr ""
+
+#. module: automation_oca_whatsapp
+#: model_terms:ir.ui.view,arch_db:automation_oca_whatsapp.mailing_mailing_view_form_whatsapp
+msgid "WhatsApp step mailing"
+msgstr ""
+
+#. module: automation_oca_whatsapp
+#: model:ir.model.fields,field_description:automation_oca_whatsapp.field_automation_configuration_step__whatsapp_template_id
+msgid "WhatsApp template"
+msgstr ""
+
+#. module: automation_oca_whatsapp
+#: model:ir.model.fields.selection,name:automation_oca_whatsapp.selection__mailing_trace__failure_type__whatsapp_bsuid
+msgid "WhatsApp user known only by user ID"
+msgstr ""
+
+#. module: automation_oca_whatsapp
+#: model:ir.model,name:automation_oca_whatsapp.model_mail_gateway_whatsapp
+msgid "Whatsapp Gateway services"
+msgstr ""

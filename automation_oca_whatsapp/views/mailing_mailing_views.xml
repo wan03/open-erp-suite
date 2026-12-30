@@ -1,0 +1,171 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 open-erp-suite contributors
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <!-- R82 (Q16): the reduced form of WhatsApp step mailings -->
+    <record id="mailing_mailing_view_form_whatsapp" model="ir.ui.view">
+        <field name="name">mailing.mailing.form.whatsapp</field>
+        <field name="model">mailing.mailing</field>
+        <field name="priority">100</field>
+        <field name="arch" type="xml">
+            <form string="WhatsApp step mailing" create="false" edit="false">
+                <sheet>
+                    <div class="alert alert-info" role="alert">
+                        This mailing records the WhatsApp messages of an automation
+                        step. It is never sent itself.
+                    </div>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" readonly="1" />
+                        </h1>
+                    </div>
+                    <group>
+                        <group name="whatsapp_mailing_utm">
+                            <field name="campaign_id" readonly="1" />
+                            <field name="medium_id" readonly="1" />
+                            <field name="source_id" readonly="1" />
+                        </group>
+                        <group name="whatsapp_mailing_figures" string="WhatsApp">
+                            <label for="whatsapp_sent_count" string="Sent" />
+                            <div name="whatsapp_sent">
+                                <button
+                                    name="action_view_whatsapp_traces"
+                                    type="object"
+                                    class="btn btn-link p-0"
+                                    context="{'automation_figure': 'whatsapp_sent'}"
+                                    groups="mass_mailing.group_mass_mailing_user"
+                                >
+                                    <field
+                                        name="whatsapp_sent_count"
+                                        class="oe_inline"
+                                    />
+                                </button>
+                                <field
+                                    name="whatsapp_sent_count"
+                                    class="oe_inline"
+                                    groups="!mass_mailing.group_mass_mailing_user"
+                                />
+                            </div>
+                            <label for="whatsapp_delivered_count" string="Delivered" />
+                            <div name="whatsapp_delivered">
+                                <button
+                                    name="action_view_whatsapp_traces"
+                                    type="object"
+                                    class="btn btn-link p-0"
+                                    context="{'automation_figure': 'whatsapp_delivered'}"
+                                    groups="mass_mailing.group_mass_mailing_user"
+                                >
+                                    <field
+                                        name="whatsapp_delivered_count"
+                                        class="oe_inline"
+                                    />
+                                </button>
+                                <field
+                                    name="whatsapp_delivered_count"
+                                    class="oe_inline"
+                                    groups="!mass_mailing.group_mass_mailing_user"
+                                />
+                                <span class="ms-2">(<field
+                                    name="whatsapp_delivered_rate"
+                                    class="oe_inline"
+                                /> %)</span>
+                            </div>
+                            <label for="whatsapp_read_count" string="Read" />
+                            <div name="whatsapp_read">
+                                <button
+                                    name="action_view_whatsapp_traces"
+                                    type="object"
+                                    class="btn btn-link p-0"
+                                    context="{'automation_figure': 'whatsapp_read'}"
+                                    groups="mass_mailing.group_mass_mailing_user"
+                                >
+                                    <field
+                                        name="whatsapp_read_count"
+                                        class="oe_inline"
+                                    />
+                                </button>
+                                <field
+                                    name="whatsapp_read_count"
+                                    class="oe_inline"
+                                    groups="!mass_mailing.group_mass_mailing_user"
+                                />
+                                <span class="ms-2">(<field
+                                    name="whatsapp_read_rate"
+                                    class="oe_inline"
+                                /> %)</span>
+                            </div>
+                            <label for="whatsapp_replied_count" string="Replied" />
+                            <div name="whatsapp_replied">
+                                <button
+                                    name="action_view_whatsapp_traces"
+                                    type="object"
+                                    class="btn btn-link p-0"
+                                    context="{'automation_figure': 'whatsapp_replied'}"
+                                    groups="mass_mailing.group_mass_mailing_user"
+                                >
+                                    <field
+                                        name="whatsapp_replied_count"
+                                        class="oe_inline"
+                                    />
+                                </button>
+                                <field
+                                    name="whatsapp_replied_count"
+                                    class="oe_inline"
+                                    groups="!mass_mailing.group_mass_mailing_user"
+                                />
+                                <span class="ms-2">(<field
+                                    name="whatsapp_replied_rate"
+                                    class="oe_inline"
+                                /> %)</span>
+                            </div>
+                            <label for="whatsapp_failed_count" string="Failed" />
+                            <div name="whatsapp_failed">
+                                <button
+                                    name="action_view_whatsapp_traces"
+                                    type="object"
+                                    class="btn btn-link p-0"
+                                    context="{'automation_figure': 'whatsapp_failed'}"
+                                    groups="mass_mailing.group_mass_mailing_user"
+                                >
+                                    <field
+                                        name="whatsapp_failed_count"
+                                        class="oe_inline"
+                                    />
+                                </button>
+                                <field
+                                    name="whatsapp_failed_count"
+                                    class="oe_inline"
+                                    groups="!mass_mailing.group_mass_mailing_user"
+                                />
+                                <span class="ms-2">(<field
+                                    name="whatsapp_failed_rate"
+                                    class="oe_inline"
+                                /> %)</span>
+                            </div>
+                            <label for="whatsapp_blocked_count" string="Blocked" />
+                            <div name="whatsapp_blocked">
+                                <button
+                                    name="action_view_whatsapp_traces"
+                                    type="object"
+                                    class="btn btn-link p-0"
+                                    context="{'automation_figure': 'whatsapp_blocked'}"
+                                    groups="mass_mailing.group_mass_mailing_user"
+                                >
+                                    <field
+                                        name="whatsapp_blocked_count"
+                                        class="oe_inline"
+                                    />
+                                </button>
+                                <field
+                                    name="whatsapp_blocked_count"
+                                    class="oe_inline"
+                                    groups="!mass_mailing.group_mass_mailing_user"
+                                />
+                            </div>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+</odoo>
