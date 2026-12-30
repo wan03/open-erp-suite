@@ -13,10 +13,7 @@
                 <field name="configuration_step_id" optional="show" />
                 <field name="attributed" />
                 <!-- R36, R39: no total; groups by automation sum it. -->
-                <field
-                    name="amount"
-                    groups="automation_oca.group_automation_manager"
-                />
+                <field name="amount" groups="automation_oca.group_automation_manager" />
                 <field name="currency_id" column_invisible="1" />
                 <field name="res_model" column_invisible="1" />
                 <field name="res_id" column_invisible="1" />

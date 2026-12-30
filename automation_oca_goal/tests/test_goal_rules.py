@@ -51,7 +51,9 @@ class TestGoalRules(GoalCase):
         g1_user.invalidate_recordset()
         self.assertEqual(g1_user.goal_reached_count, 2)
         self.assertEqual(g1_user.goal_conversion_rate, 66.67)
-        self.assertEqual(e1.with_user(self.user_automation_reader).goal_conversion_count, 1)
+        self.assertEqual(
+            e1.with_user(self.user_automation_reader).goal_conversion_count, 1
+        )
         with self.assertRaises(AccessError):
             g1_user.read(["goal_revenue"])
         with self.assertRaises(AccessError):
@@ -66,9 +68,11 @@ class TestGoalRules(GoalCase):
         self.assertNotIn('name="goal_revenue"', arch)
         self.assertNotIn('name="goal_attributed_revenue"', arch)
         self.assertNotIn('name="action_check_goals"', arch)
-        manager_arch = self.env["automation.configuration"].with_user(
-            self.user_automation
-        ).get_view(view_type="form")["arch"]
+        manager_arch = (
+            self.env["automation.configuration"]
+            .with_user(self.user_automation)
+            .get_view(view_type="form")["arch"]
+        )
         self.assertIn('name="goal_revenue"', manager_arch)
         self.assertIn('name="action_check_goals"', manager_arch)
 

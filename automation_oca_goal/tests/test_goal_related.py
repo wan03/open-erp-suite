@@ -214,9 +214,7 @@ class TestGoalRelated(GoalCase):
             self.set_won(self.lead_1, T0 + DAY)
             self.run_goal_job(T0 + DAY + HOUR)
         self.assertRecordValues(self.hits(g1, self.lead_1), [{"amount": 100.0}])
-        self.assertRecordValues(
-            self.hits(g1_no_amount, self.lead_1), [{"amount": 0.0}]
-        )
+        self.assertRecordValues(self.hits(g1_no_amount, self.lead_1), [{"amount": 0.0}])
 
     def test_r12_date_field(self):
         """R12: a date field's day counts until 23:59:59 UTC, so a goal dated

@@ -23,8 +23,7 @@ class TestTour(GoalCase):
         g1.run_automation()
         self.lead_1.action_set_won()
         self.start_tour(
-            f"/odoo/action-automation_oca.automation_configuration_act_window/"
-            f"{g1.id}",
+            f"/odoo/action-automation_oca.automation_configuration_act_window/{g1.id}",
             "automation_oca_goal_tour",
             login="automation_manager",
         )

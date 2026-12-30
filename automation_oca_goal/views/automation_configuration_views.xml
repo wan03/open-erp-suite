@@ -64,7 +64,10 @@
                             options="{'no_create': True, 'no_open': True}"
                         />
                     </group>
-                    <group name="automation_goal_options" invisible="goal_kind == 'none'">
+                    <group
+                        name="automation_goal_options"
+                        invisible="goal_kind == 'none'"
+                    >
                         <field name="goal_stop" />
                         <field name="attribution_days" />
                         <field name="attribution_basis" widget="radio" />
@@ -122,9 +125,9 @@
                                 <field name="goal_reached_count" class="oe_inline" />
                             </button>
                             <span class="ms-2">(<field
-                                    name="goal_reach_rate"
-                                    class="oe_inline"
-                                /> %)</span>
+                                name="goal_reach_rate"
+                                class="oe_inline"
+                            /> %)</span>
                         </div>
                         <label for="goal_attributed_count" />
                         <div name="goal_attributed">
@@ -134,15 +137,12 @@
                                 class="btn btn-link p-0"
                                 context="{'automation_goal_figure': 'attributed'}"
                             >
-                                <field
-                                    name="goal_attributed_count"
-                                    class="oe_inline"
-                                />
+                                <field name="goal_attributed_count" class="oe_inline" />
                             </button>
                             <span class="ms-2">(<field
-                                    name="goal_conversion_rate"
-                                    class="oe_inline"
-                                /> %)</span>
+                                name="goal_conversion_rate"
+                                class="oe_inline"
+                            /> %)</span>
                         </div>
                     </group>
                     <!-- R39: revenue for automation managers only -->

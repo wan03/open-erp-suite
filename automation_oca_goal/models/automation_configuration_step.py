@@ -26,9 +26,7 @@ class AutomationConfigurationStep(models.Model):
     )
 
     def _goal_step_ids(self):
-        return tuple(
-            step.id for step in self if step.id and step.goal_kind != "none"
-        )
+        return tuple(step.id for step in self if step.id and step.goal_kind != "none")
 
     @api.depends()
     def _compute_goal_conversion_count(self):

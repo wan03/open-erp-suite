@@ -86,7 +86,6 @@ class AutomationConfiguration(models.Model):
     )
     goal_model_id = fields.Many2one(
         "ir.model",
-        string="Goal Model",
         ondelete="set null",
         help="Model of the related records that show the goal.",
     )
@@ -112,14 +111,12 @@ class AutomationConfiguration(models.Model):
     )
     goal_date_field_id = fields.Many2one(
         "ir.model.fields",
-        string="Goal Date Field",
         ondelete="set null",
         help="When the record reached the goal. Without it, a record of the "
         "automation's model reaches the goal when the check finds it.",
     )
     goal_amount_field_id = fields.Many2one(
         "ir.model.fields",
-        string="Goal Amount Field",
         ondelete="set null",
         help="The revenue a goal brings. Amounts in another currency are "
         "converted to the reporting currency at the goal date.",
@@ -171,7 +168,6 @@ class AutomationConfiguration(models.Model):
         string="Conversions", compute="_compute_goal_counts"
     )
     goal_conversion_rate = fields.Float(
-        string="Goal Conversion Rate",
         compute="_compute_goal_counts",
         digits=(16, 2),
     )
@@ -482,7 +478,9 @@ class AutomationConfiguration(models.Model):
             latest = now
         goal_records = GoalRecords.search_fetch(
             domain
-            & Domain(link_fname, "in", [target for target in targets.values() if target])
+            & Domain(
+                link_fname, "in", [target for target in targets.values() if target]
+            )
             & Domain(date_fname, ">=", earliest)
             & Domain(date_fname, "<=", latest),
             fnames,

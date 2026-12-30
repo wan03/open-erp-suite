@@ -220,7 +220,9 @@ class GoalCase(AutomationMassMailingCase):
     def hits(self, configuration, document=None):
         domain = [("configuration_id", "=", configuration.id)]
         if document:
-            domain.append(("record_id", "=", self.participant(configuration, document).id))
+            domain.append(
+                ("record_id", "=", self.participant(configuration, document).id)
+            )
         return self.env["automation.goal.hit"].search(domain, order="id")
 
     def emails_to(self, email):
