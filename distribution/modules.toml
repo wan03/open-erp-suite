@@ -117,8 +117,6 @@ source = "suite"
 licence = "AGPL-3"
 covers = "WhatsApp template steps in marketing journeys"
 
-# OCA modules of profile do-accounting (oca-replacements 5.1) ------------------------
-
 [module.automation_oca_send_time]
 source = "suite"
 licence = "AGPL-3"
