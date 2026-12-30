@@ -211,6 +211,7 @@ class TestGoalRules(GoalCase):
             self.enrol(g1, T0)
             self.enrol(other, T0)
             # A goal filter on a field that does not exist fails when used.
+            self.env.flush_all()
             self.env.cr.execute(
                 "UPDATE automation_configuration SET goal_domain = %s WHERE id = %s",
                 ["[('no_such_field', '=', 1)]", g1.id],

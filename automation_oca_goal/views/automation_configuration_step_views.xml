@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 open-erp-suite contributors
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <record id="automation_configuration_step_form_view" model="ir.ui.view">
+        <field name="model">automation.configuration.step</field>
+        <field
+            name="inherit_id"
+            ref="automation_oca_mass_mailing.automation_configuration_step_form_view"
+        />
+        <field name="arch" type="xml">
+            <xpath
+                expr="//group[@name='automation_step_crm_figures']"
+                position="after"
+            >
+                <!-- R34, R35, R39 -->
+                <group
+                    name="automation_step_goal_figures"
+                    string="Goal and revenue"
+                    invisible="goal_kind == 'none'"
+                >
+                    <field name="goal_kind" invisible="1" />
+                    <field name="goal_conversion_count" />
+                    <field
+                        name="goal_revenue"
+                        groups="automation_oca.group_automation_manager"
+                    />
+                    <field
+                        name="goal_currency_id"
+                        invisible="1"
+                        groups="automation_oca.group_automation_manager"
+                    />
+                </group>
+            </xpath>
+        </field>
+    </record>
+</odoo>

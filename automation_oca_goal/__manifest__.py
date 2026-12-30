@@ -13,6 +13,19 @@
     "depends": [
         "automation_oca_mass_mailing",
     ],
-    "data": [],
+    "data": [
+        "security/ir.model.access.csv",
+        "security/automation_goal_security.xml",
+        "data/ir_cron.xml",
+        "views/automation_goal_hit_views.xml",
+        "views/automation_configuration_views.xml",
+        "views/automation_configuration_step_views.xml",
+        "views/automation_record_views.xml",
+    ],
+    "assets": {
+        "web.assets_tests": [
+            "automation_oca_goal/static/src/js/tours/*.esm.js",
+        ],
+    },
     "installable": True,
 }

@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 open-erp-suite contributors
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <record id="automation_goal_hit_list_view" model="ir.ui.view">
+        <field name="model">automation.goal.hit</field>
+        <field name="arch" type="xml">
+            <list create="0" edit="0" delete="0">
+                <field name="goal_date" />
+                <field name="configuration_id" />
+                <field name="record_id" />
+                <field name="goal_record_name" />
+                <field name="configuration_step_id" optional="show" />
+                <field name="attributed" />
+                <!-- R36, R39: no total; groups by automation sum it. -->
+                <field
+                    name="amount"
+                    groups="automation_oca.group_automation_manager"
+                />
+                <field name="currency_id" column_invisible="1" />
+                <field name="res_model" column_invisible="1" />
+                <field name="res_id" column_invisible="1" />
+                <button
+                    name="action_open_goal_record"
+                    type="object"
+                    icon="fa-external-link"
+                    title="Open the goal record"
+                />
+            </list>
+        </field>
+    </record>
+    <record id="automation_goal_hit_form_view" model="ir.ui.view">
+        <field name="model">automation.goal.hit</field>
+        <field name="arch" type="xml">
+            <form create="0" edit="0" delete="0">
+                <header>
+                    <button
+                        name="action_open_goal_record"
+                        type="object"
+                        string="Open the goal record"
+                    />
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="configuration_id" />
+                            <field name="record_id" />
+                            <field name="goal_record_name" />
+                            <field name="goal_date" />
+                            <field
+                                name="amount"
+                                groups="automation_oca.group_automation_manager"
+                            />
+                            <field name="currency_id" invisible="1" />
+                        </group>
+                        <group>
+                            <field name="attributed" />
+                            <field name="configuration_step_id" />
+                            <field name="record_step_id" />
+                            <field
+                                name="trace_id"
+                                groups="mass_mailing.group_mass_mailing_user"
+                            />
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="automation_goal_hit_search_view" model="ir.ui.view">
+        <field name="model">automation.goal.hit</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="configuration_id" />
+                <field name="configuration_step_id" />
+                <field name="record_id" />
+                <filter
+                    name="attributed"
+                    string="Attributed"
+                    domain="[('attributed', '=', True)]"
+                />
+                <filter
+                    name="not_attributed"
+                    string="Not attributed"
+                    domain="[('attributed', '=', False)]"
+                />
+                <separator />
+                <filter name="goal_date" date="goal_date" />
+                <group>
+                    <filter
+                        name="group_configuration"
+                        string="Automation"
+                        context="{'group_by': 'configuration_id'}"
+                    />
+                    <filter
+                        name="group_step"
+                        string="Credited step"
+                        context="{'group_by': 'configuration_step_id'}"
+                    />
+                    <filter
+                        name="group_month"
+                        string="Month of goal time"
+                        context="{'group_by': 'goal_date:month'}"
+                    />
+                </group>
+            </search>
+        </field>
+    </record>
+    <record id="automation_goal_hit_act_window" model="ir.actions.act_window">
+        <field name="name">Goal Hits</field>
+        <field name="res_model">automation.goal.hit</field>
+        <field name="view_mode">list,form</field>
+        <field name="context">{'search_default_group_configuration': 1}</field>
+    </record>
+    <!-- R36 -->
+    <record id="automation_goal_hit_menu" model="ir.ui.menu">
+        <field name="name">Goal Hits</field>
+        <field name="parent_id" ref="automation_oca.automation_root_menu" />
+        <field name="action" ref="automation_goal_hit_act_window" />
+        <field
+            name="group_ids"
+            eval="[(4, ref('automation_oca.group_automation_user'))]"
+        />
+        <field name="sequence" eval="30" />
+    </record>
+</odoo>

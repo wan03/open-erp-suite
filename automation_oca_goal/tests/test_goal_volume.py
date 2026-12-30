@@ -66,14 +66,18 @@ class TestGoalVolume(GoalCase):
     def test_ag07_many_leads(self):
         """AG-7 (R16, R6): 2,000 participants, 300 hits, as many queries as
         20 participants and 3 hits."""
+        warm_up = self._create_many("Warm", 5, 1)
         g6 = self._create_many("Goal", 2000, 300)
         small = self._create_many("Small", 20, 3)
         with self.at(T0 + DAY + HOUR):
+            # The first check fills the caches (external ids, defaults).
+            self._count_queries(warm_up._check_goals)
             many_queries = self._count_queries(g6._check_goals)
             small_queries = self._count_queries(small._check_goals)
         self.assertEqual(len(self.hits(g6)), 300)
         self.assertEqual(len(self.hits(small)), 3)
         self.assertEqual(many_queries, small_queries)
+        self._count_queries(lambda: self._read_figures(warm_up))
         many_queries = self._count_queries(lambda: self._read_figures(g6))
         small_queries = self._count_queries(lambda: self._read_figures(small))
         self.assertEqual(many_queries, small_queries)

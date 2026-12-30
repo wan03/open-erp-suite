@@ -254,8 +254,11 @@ class TestGoalRelated(GoalCase):
     def test_r32_goal_record_counted_once(self):
         """R32: one goal record of two participants counts once in revenue,
         with the amount of its earliest hit."""
-        self.lead_1.partner_id = self.partner_1
-        self.lead_2.partner_id = self.partner_1
+        # A contact with no email, so that the leads keep their own addresses
+        # (two leads with one address would get one email between them).
+        household = self.env["res.partner"].create({"name": "Soto household"})
+        (self.lead_1 | self.lead_2).partner_id = household
+        self.assertEqual(self.lead_2.email_from, "ben@example.com")
         g7 = self._create_configuration(
             "Leads to deals",
             domain=f"[('type', '=', 'lead'), ('id', 'in', {self.leads[:2].ids})]",
@@ -271,7 +274,7 @@ class TestGoalRelated(GoalCase):
             self.enrol(g7, T0)
             self.run_steps_at(T0)
             deal = self._won_lead(
-                "Deal for Eva", self.partner_1, 900, T0 + DAY, type="opportunity"
+                "Deal for the Sotos", household, 900, T0 + DAY, type="opportunity"
             )
             self.run_goal_job(T0 + DAY + HOUR)
         hits = self.hits(g7)

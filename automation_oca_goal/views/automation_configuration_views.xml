@@ -1,0 +1,191 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 open-erp-suite contributors
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <record id="automation_configuration_form_view" model="ir.ui.view">
+        <field name="model">automation.configuration</field>
+        <field
+            name="inherit_id"
+            ref="automation_oca_mass_mailing.automation_configuration_form_view"
+        />
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <!-- R16 -->
+                <button
+                    name="action_check_goals"
+                    type="object"
+                    string="Check goals now"
+                    invisible="goal_kind == 'none' or state == 'draft'"
+                    groups="automation_oca.group_automation_manager"
+                />
+            </xpath>
+            <field name="automation_step_ids" position="before">
+                <!-- R10 -->
+                <group name="automation_goal" string="Goal">
+                    <group name="automation_goal_target">
+                        <field name="goal_kind" widget="radio" />
+                        <field name="model_id" invisible="1" />
+                        <field name="goal_model" invisible="1" />
+                        <field
+                            name="goal_domain"
+                            widget="domain"
+                            invisible="goal_kind != 'document'"
+                            options="{'model': 'model', 'foldable': True}"
+                        />
+                        <field
+                            name="goal_model_id"
+                            invisible="goal_kind != 'related'"
+                            required="goal_kind == 'related'"
+                            options="{'no_create': True, 'no_open': True}"
+                        />
+                        <field
+                            name="goal_related_domain"
+                            widget="domain"
+                            invisible="goal_kind != 'related' or not goal_model_id"
+                            options="{'model': 'goal_model', 'foldable': True}"
+                        />
+                        <field
+                            name="goal_link_field_id"
+                            invisible="goal_kind != 'related'"
+                            required="goal_kind == 'related'"
+                            options="{'no_create': True, 'no_open': True}"
+                        />
+                        <field
+                            name="goal_date_field_id"
+                            invisible="goal_kind == 'none'"
+                            required="goal_kind == 'related'"
+                            domain="[('model_id', '=', goal_model_id if goal_kind == 'related' else model_id), ('ttype', 'in', ('date', 'datetime')), ('store', '=', True)]"
+                            options="{'no_create': True, 'no_open': True}"
+                        />
+                        <field
+                            name="goal_amount_field_id"
+                            invisible="goal_kind == 'none'"
+                            domain="[('model_id', '=', goal_model_id if goal_kind == 'related' else model_id), ('ttype', 'in', ('monetary', 'integer', 'float'))]"
+                            options="{'no_create': True, 'no_open': True}"
+                        />
+                    </group>
+                    <group name="automation_goal_options" invisible="goal_kind == 'none'">
+                        <field name="goal_stop" />
+                        <field name="attribution_days" />
+                        <field name="attribution_basis" widget="radio" />
+                        <field
+                            name="reporting_currency_id"
+                            groups="base.group_multi_currency"
+                        />
+                    </group>
+                </group>
+            </field>
+            <xpath
+                expr="//group[@name='automation_crm_participant_figures']"
+                position="after"
+            >
+                <!-- R33, R35 -->
+                <group
+                    name="automation_goal_figures"
+                    string="Goal and revenue"
+                    invisible="goal_kind == 'none'"
+                >
+                    <group name="automation_goal_counts">
+                        <label for="goal_enrolled_count" />
+                        <div name="goal_enrolled">
+                            <button
+                                name="action_view_goal_participants"
+                                type="object"
+                                class="btn btn-link p-0"
+                                context="{'automation_goal_figure': 'enrolled'}"
+                            >
+                                <field name="goal_enrolled_count" class="oe_inline" />
+                            </button>
+                        </div>
+                        <label for="goal_met_at_entry_count" />
+                        <div name="goal_met_at_entry">
+                            <button
+                                name="action_view_goal_participants"
+                                type="object"
+                                class="btn btn-link p-0"
+                                context="{'automation_goal_figure': 'met_at_entry'}"
+                            >
+                                <field
+                                    name="goal_met_at_entry_count"
+                                    class="oe_inline"
+                                />
+                            </button>
+                        </div>
+                        <label for="goal_reached_count" />
+                        <div name="goal_reached">
+                            <button
+                                name="action_view_goal_participants"
+                                type="object"
+                                class="btn btn-link p-0"
+                                context="{'automation_goal_figure': 'reached'}"
+                            >
+                                <field name="goal_reached_count" class="oe_inline" />
+                            </button>
+                            <span class="ms-2">(<field
+                                    name="goal_reach_rate"
+                                    class="oe_inline"
+                                /> %)</span>
+                        </div>
+                        <label for="goal_attributed_count" />
+                        <div name="goal_attributed">
+                            <button
+                                name="action_view_goal_participants"
+                                type="object"
+                                class="btn btn-link p-0"
+                                context="{'automation_goal_figure': 'attributed'}"
+                            >
+                                <field
+                                    name="goal_attributed_count"
+                                    class="oe_inline"
+                                />
+                            </button>
+                            <span class="ms-2">(<field
+                                    name="goal_conversion_rate"
+                                    class="oe_inline"
+                                /> %)</span>
+                        </div>
+                    </group>
+                    <!-- R39: revenue for automation managers only -->
+                    <group
+                        name="automation_goal_revenue"
+                        groups="automation_oca.group_automation_manager"
+                    >
+                        <label for="goal_revenue" />
+                        <div name="goal_revenue">
+                            <button
+                                name="action_view_goal_hits"
+                                type="object"
+                                class="btn btn-link p-0"
+                                context="{'automation_goal_figure': 'revenue'}"
+                            >
+                                <field
+                                    name="goal_revenue"
+                                    class="oe_inline"
+                                    widget="monetary"
+                                    options="{'currency_field': 'reporting_currency_id'}"
+                                />
+                            </button>
+                        </div>
+                        <label for="goal_attributed_revenue" />
+                        <div name="goal_attributed_revenue">
+                            <button
+                                name="action_view_goal_hits"
+                                type="object"
+                                class="btn btn-link p-0"
+                                context="{'automation_goal_figure': 'attributed_revenue'}"
+                            >
+                                <field
+                                    name="goal_attributed_revenue"
+                                    class="oe_inline"
+                                    widget="monetary"
+                                    options="{'currency_field': 'reporting_currency_id'}"
+                                />
+                            </button>
+                        </div>
+                        <field name="reporting_currency_id" invisible="1" />
+                    </group>
+                </group>
+            </xpath>
+        </field>
+    </record>
+</odoo>

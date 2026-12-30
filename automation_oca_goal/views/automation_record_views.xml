@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 open-erp-suite contributors
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <record id="automation_record_form_view" model="ir.ui.view">
+        <field name="model">automation.record</field>
+        <field name="inherit_id" ref="automation_oca.automation_record_form_view" />
+        <field name="arch" type="xml">
+            <field name="configuration_id" position="after">
+                <!-- R19 -->
+                <field name="goal_kind" invisible="1" />
+                <field name="goal_reached" invisible="goal_kind == 'none'" />
+                <field
+                    name="goal_met_at_entry"
+                    invisible="goal_kind == 'none' or not goal_met_at_entry"
+                />
+                <field
+                    name="goal_reached_date"
+                    invisible="goal_kind == 'none' or not goal_reached"
+                />
+            </field>
+            <xpath expr="//sheet" position="inside">
+                <group
+                    name="automation_goal_hits"
+                    string="Goal hits"
+                    invisible="goal_kind == 'none' or not goal_hit_ids"
+                >
+                    <field name="goal_hit_ids" nolabel="1" colspan="2">
+                        <list create="0" edit="0" delete="0">
+                            <field name="goal_record_name" />
+                            <field name="goal_date" />
+                            <field
+                                name="amount"
+                                groups="automation_oca.group_automation_manager"
+                            />
+                            <field name="currency_id" column_invisible="1" />
+                            <field name="attributed" />
+                            <field name="configuration_step_id" />
+                            <field name="res_model" column_invisible="1" />
+                            <field name="res_id" column_invisible="1" />
+                            <button
+                                name="action_open_goal_record"
+                                type="object"
+                                icon="fa-external-link"
+                                title="Open the goal record"
+                            />
+                        </list>
+                    </field>
+                </group>
+            </xpath>
+        </field>
+    </record>
+    <record id="automation_record_search_view" model="ir.ui.view">
+        <field name="model">automation.record</field>
+        <field name="inherit_id" ref="automation_oca.automation_record_search_view" />
+        <field name="arch" type="xml">
+            <xpath expr="//search" position="inside">
+                <filter
+                    name="goal_reached"
+                    string="Goal reached"
+                    domain="[('goal_reached', '=', True)]"
+                />
+                <filter
+                    name="goal_met_at_entry"
+                    string="Goal met at entry"
+                    domain="[('goal_met_at_entry', '=', True)]"
+                />
+            </xpath>
+        </field>
+    </record>
+</odoo>
