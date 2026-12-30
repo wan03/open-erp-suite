@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 open-erp-suite contributors
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <record id="automation_configuration_step_form_view" model="ir.ui.view">
+        <field name="model">automation.configuration.step</field>
+        <field
+            name="inherit_id"
+            ref="automation_oca.automation_configuration_step_form_view"
+        />
+        <field name="arch" type="xml">
+            <!-- R64: the one-line summary -->
+            <xpath expr="//div[hasclass('oe_title')]" position="after">
+                <div
+                    name="send_time_summary"
+                    class="text-muted mb-2"
+                    invisible="send_time_mode == 'any'"
+                >
+                    <i class="fa fa-clock-o me-1" title="Timing" />
+                    <field name="send_time_summary" class="oe_inline" />
+                </div>
+            </xpath>
+            <!-- R60: the timing settings -->
+            <xpath expr="//page[@name='specific_domain']" position="before">
+                <page string="Timing" name="send_time">
+                    <group>
+                        <group name="send_time_mode">
+                            <field name="send_time_mode" widget="radio" />
+                            <field
+                                name="send_tz_source"
+                                widget="radio"
+                                invisible="send_time_mode == 'any'"
+                            />
+                            <field
+                                name="send_tz"
+                                invisible="send_time_mode == 'any'"
+                                required="send_time_mode != 'any'"
+                            />
+                        </group>
+                        <group name="send_window" invisible="send_time_mode == 'any'">
+                            <label for="send_hour_from" string="Hours" />
+                            <div class="o_row" name="send_hours">
+                                <field
+                                    name="send_hour_from"
+                                    widget="float_time"
+                                    nolabel="1"
+                                />
+                                <span>to</span>
+                                <field
+                                    name="send_hour_to"
+                                    widget="float_time"
+                                    nolabel="1"
+                                />
+                            </div>
+                            <field name="send_monday" />
+                            <field name="send_tuesday" />
+                            <field name="send_wednesday" />
+                            <field name="send_thursday" />
+                            <field name="send_friday" />
+                            <field name="send_saturday" />
+                            <field name="send_sunday" />
+                        </group>
+                    </group>
+                    <div
+                        name="send_time_summary_page"
+                        class="text-muted"
+                        invisible="send_time_mode != 'any'"
+                    >
+                        <field name="send_time_summary" class="oe_inline" />
+                    </div>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

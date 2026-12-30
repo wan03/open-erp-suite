@@ -110,6 +110,11 @@ source = "suite"
 licence = "AGPL-3"
 covers = "SMS steps, mailing traces and CRM figures for marketing journeys"
 
+[module.automation_oca_send_time]
+source = "suite"
+licence = "AGPL-3"
+covers = "Sending windows for marketing journey steps: days, hours, time zones, best hour"
+
 # OCA modules of profile do-accounting (oca-replacements 5.1) ------------------------
 
 # A1
