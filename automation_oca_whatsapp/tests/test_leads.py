@@ -85,7 +85,9 @@ class TestLeads(AutomationWhatsAppCase):
         self.assertEqual(trace.sms_number, "+18095550121")
         message = self.whatsapp_messages(self.l7)
         self.assertEqual(len(message), 1)
-        self.assertEqual(self.text(message.body), "Hola Rosa Díaz, gracias por escribirnos.")
+        self.assertEqual(
+            self.text(message.body), "Hola Rosa Díaz, gracias por escribirnos."
+        )
         self.assertEqual(self.meta.calls, [])
         with self.at(NOON):
             self.run_send_job()

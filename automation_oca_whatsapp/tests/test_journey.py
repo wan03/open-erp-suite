@@ -99,7 +99,9 @@ class TestJourney(AutomationWhatsAppCase):
     def test_35_reduced_mailing_form(self):
         """R82 (Q16): a WhatsApp step mailing opens in a reduced form."""
         _w1, ws1, _ws2, _ws3, _ws4 = self.create_w1()
-        view = self.env.ref("automation_oca_whatsapp.mailing_mailing_view_form_whatsapp")
+        view = self.env.ref(
+            "automation_oca_whatsapp.mailing_mailing_view_form_whatsapp"
+        )
         self.assertEqual(ws1.mailing_id.get_formview_id(), view.id)
         self.assertEqual(ws1.action_open_step_mailing()["views"][0][0], view.id)
         arch = ws1.mailing_id.get_views([(view.id, "form")])["views"]["form"]["arch"]
@@ -118,7 +120,9 @@ class TestJourney(AutomationWhatsAppCase):
 
         message = self.whatsapp_messages(p1)
         self.assertEqual(len(message), 1)
-        self.assertEqual(self.text(message.body), "Hola Ana Pérez, su pedido está listo.")
+        self.assertEqual(
+            self.text(message.body), "Hola Ana Pérez, su pedido está listo."
+        )
         self.assertEqual(message.gateway_type, "whatsapp")
         document, conversation = self.notification_pair(message)
         self.assertEqual(len(document), 1)
@@ -285,7 +289,8 @@ class TestJourney(AutomationWhatsAppCase):
         )
         marketer_arch = self.w1.with_user(marketer).get_views([(False, "form")])
         self.assertIn(
-            "'automation_figure': 'whatsapp_read'", marketer_arch["views"]["form"]["arch"]
+            "'automation_figure': 'whatsapp_read'",
+            marketer_arch["views"]["form"]["arch"],
         )
 
     def test_44_test_participant_sends_nothing(self):

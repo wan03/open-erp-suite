@@ -66,16 +66,24 @@ class AutomationConfigurationStep(models.Model):
         string="WhatsApp blocked", compute="_compute_whatsapp_figures"
     )
     whatsapp_delivered_rate = fields.Float(
-        string="WhatsApp delivered rate", compute="_compute_whatsapp_figures", digits=(16, 2)
+        string="WhatsApp delivered rate",
+        compute="_compute_whatsapp_figures",
+        digits=(16, 2),
     )
     whatsapp_read_rate = fields.Float(
-        string="WhatsApp read rate", compute="_compute_whatsapp_figures", digits=(16, 2)
+        string="WhatsApp read rate",
+        compute="_compute_whatsapp_figures",
+        digits=(16, 2),
     )
     whatsapp_replied_rate = fields.Float(
-        string="WhatsApp replied rate", compute="_compute_whatsapp_figures", digits=(16, 2)
+        string="WhatsApp replied rate",
+        compute="_compute_whatsapp_figures",
+        digits=(16, 2),
     )
     whatsapp_failed_rate = fields.Float(
-        string="WhatsApp failed rate", compute="_compute_whatsapp_figures", digits=(16, 2)
+        string="WhatsApp failed rate",
+        compute="_compute_whatsapp_figures",
+        digits=(16, 2),
     )
 
     # ------------------------------------------------------------

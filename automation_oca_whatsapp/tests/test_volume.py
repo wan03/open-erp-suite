@@ -11,6 +11,7 @@ from odoo.tools import mute_logger
 from .common import DAY, MINUTE, NOON, SEND_JOB, AutomationWhatsAppCase, timestamp
 
 BATCH_SIZE = "automation_oca_mass_mailing.step_batch_size"
+LOGGER = "odoo.addons.automation_oca_whatsapp.models.mail_notification"
 
 
 class SimulatedKill(BaseException):
@@ -127,8 +128,11 @@ class TestVolume(AutomationWhatsAppCase):
         traces = self.traces(self.ws1)
         waiting = traces.filtered(lambda t: t.trace_status == "outgoing")
         self.assertEqual(len(waiting), 2)
-        self.assertTrue(all(waiting.whatsapp_notification_id.mapped("whatsapp_queued_date")))
-        self.assertFalse(traces.filtered(lambda t: t.trace_status in ("error", "bounce", "cancel")))
+        queued = waiting.whatsapp_notification_id.mapped("whatsapp_queued_date")
+        self.assertTrue(all(queued))
+        self.assertFalse(
+            traces.filtered(lambda t: t.trace_status in ("error", "bounce", "cancel"))
+        )
         # the job wakes itself when the daily limit frees a place
         self.assertTrue(self.send_job_triggers(call_at=NOON + DAY))
         self.assertEqual(
@@ -175,7 +179,9 @@ class TestVolume(AutomationWhatsAppCase):
             self.run_step_job()
         self.assertEqual(self._calls_per_run([NOON]), [2])
         self.assertTrue(self.send_job_triggers(call_at=NOON + MINUTE))
-        self.assertEqual(self._calls_per_run([NOON + MINUTE, NOON + 2 * MINUTE]), [2, 1])
+        self.assertEqual(
+            self._calls_per_run([NOON + MINUTE, NOON + 2 * MINUTE]), [2, 1]
+        )
 
     def test_r88_time_budget(self):
         """R88: past its time budget the job stops and wakes itself for now."""
@@ -211,7 +217,7 @@ class TestVolume(AutomationWhatsAppCase):
             self.run_step_job()
             with (
                 patch.object(Notification, "_automation_whatsapp_hand", hand),
-                mute_logger("odoo.addons.automation_oca_whatsapp.models.mail_notification"),
+                mute_logger(LOGGER),
             ):
                 self.assertEqual(self._calls_per_run([NOON]), [4])
         failed = self.env["mail.notification"].browse(first)

@@ -112,7 +112,9 @@ class AutomationRecordStep(models.Model):
         return partner.phone if partner else False
 
     def _whatsapp_blocked_send(self, send, failure_type):
-        send.update(failure_type=failure_type, reason=self._whatsapp_reason(failure_type))
+        send.update(
+            failure_type=failure_type, reason=self._whatsapp_reason(failure_type)
+        )
         return send
 
     @api.model
@@ -199,8 +201,10 @@ class AutomationRecordStep(models.Model):
                 }
             ],
         )
-        notification = message.sudo().gateway_message_ids.notification_ids.filtered(
-            lambda n: n.notification_type == "gateway" and n.gateway_channel_id == channel
+        notifications = message.sudo().gateway_message_ids.notification_ids
+        notification = notifications.filtered(
+            lambda n: n.notification_type == "gateway"
+            and n.gateway_channel_id == channel
         )[:1]
         self._whatsapp_create_trace(
             config_step,

@@ -31,7 +31,9 @@ class TestTranslations(TransactionCase):
         """R92: the WhatsApp triggers are in Spanish."""
         triggers = self.env_es["automation.configuration.step"]._trigger_types()
         self.assertEqual(triggers["whatsapp_read"]["name"], "WhatsApp leído")
-        self.assertEqual(triggers["whatsapp_not_replied"]["name"], "WhatsApp sin respuesta")
+        self.assertEqual(
+            triggers["whatsapp_not_replied"]["name"], "WhatsApp sin respuesta"
+        )
 
     def test_r84_reason_in_spanish(self):
         """R84: a block reason of this module is in Spanish."""
