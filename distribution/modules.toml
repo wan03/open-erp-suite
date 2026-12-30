@@ -110,6 +110,18 @@ source = "suite"
 licence = "AGPL-3"
 covers = "SMS steps, mailing traces and CRM figures for marketing journeys"
 
+# Optional WhatsApp add-on of the marketing journeys (specs/automation_oca_phase2.md
+# section F): in no profile
+[module.automation_oca_whatsapp]
+source = "suite"
+licence = "AGPL-3"
+covers = "WhatsApp template steps in marketing journeys"
+
+[module.automation_oca_send_time]
+source = "suite"
+licence = "AGPL-3"
+covers = "Sending windows for marketing journey steps: days, hours, time zones, best hour"
+
 [module.automation_oca_goal]
 source = "suite"
 licence = "AGPL-3"

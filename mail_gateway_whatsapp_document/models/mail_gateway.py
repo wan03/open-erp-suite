@@ -12,6 +12,9 @@ GRAPH_API_END_DATES = {
 }
 GRAPH_API_FIRST_SAFE_VERSION = 24
 
+# Fields a gateway picker's domain may use when it runs as superuser.
+PICKER_DOMAIN_FIELDS = {"id", "name", "display_name", "gateway_type"}
+
 
 class MailGateway(models.Model):
     _inherit = "mail.gateway"
@@ -111,10 +114,27 @@ class MailGateway(models.Model):
             self.env.context.get("whatsapp_composer")
             and self.env.user.has_group("mail_gateway.gateway_user")
             and not self.has_access("read")
+            and self._whatsapp_picker_domain_allowed(domain)
         ):
             return super().web_name_search(
                 name, specification, domain=domain, operator=operator, limit=limit
             )
+        return self._whatsapp_picker_search(name, domain, operator, limit)
+
+    @api.model
+    def _whatsapp_picker_domain_allowed(self, domain):
+        """Whether a gateway picker may evaluate the client's domain as
+        superuser. A domain on any other field, such as the token, would tell
+        the user about values they may not read."""
+        return all(
+            condition.field_expr in PICKER_DOMAIN_FIELDS
+            for condition in Domain(domain or []).iter_conditions()
+        )
+
+    @api.model
+    def _whatsapp_picker_search(self, name, domain, operator, limit):
+        """The gateways of ``_whatsapp_gateways_for_user`` for a picker. The
+        caller checks the user's group and the domain first."""
         allowed = self._whatsapp_gateways_for_user()
         domain = Domain.AND([domain or [], [("id", "in", allowed.ids)]])
         # sudo: only the names of the gateways the user may send with

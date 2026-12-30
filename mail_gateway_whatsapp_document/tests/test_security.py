@@ -62,6 +62,24 @@ class TestSecurity(WhatsAppCommon):
         self.assertNotIn(g2.id, ids)
         self.assertTrue(self.composer(self.p1).find_gateway)
 
+    def test_r70_picker_does_not_reveal_secrets(self):
+        """R70: the picker's domain comes from the client; one on a field the
+        agent may not read is refused, whether it matches or not."""
+        Gateway = (
+            self.env["mail.gateway"]
+            .with_user(self.agent)
+            .with_context(whatsapp_composer=True)
+        )
+        for value in (self.g1.token, "no such token"):
+            with self.assertRaises(AccessError):
+                Gateway.web_name_search(
+                    "", {"display_name": {}}, domain=[("token", "=", value)]
+                )
+        found = Gateway.web_name_search(
+            "", {"display_name": {}}, domain=[("id", "in", self.g1.ids)]
+        )
+        self.assertEqual([item["id"] for item in found], self.g1.ids)
+
     def test_39_tour_record_opt_in(self):
         """Test 39 (R33, R35): record an opt-in from the composer."""
         self.start_tour(
