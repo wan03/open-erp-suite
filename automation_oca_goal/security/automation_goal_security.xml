@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 open-erp-suite contributors
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo noupdate="1">
+    <!-- As automation_oca's rule on automations: hits of the user's companies. -->
+    <record id="automation_goal_hit_company_rule" model="ir.rule">
+        <field name="name">Automation goal hits: companies of the user</field>
+        <field name="model_id" ref="model_automation_goal_hit" />
+        <field name="global" eval="True" />
+        <field
+            name="domain_force"
+        >['|', ('configuration_id.company_id', 'in', company_ids), ('configuration_id.company_id', '=', False)]</field>
+    </record>
+</odoo>

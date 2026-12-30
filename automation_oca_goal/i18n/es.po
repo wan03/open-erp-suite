@@ -1,0 +1,550 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* automation_oca_goal
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-30 12:27+0000\n"
+"PO-Revision-Date: 2026-12-30 00:00+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+
+#. module: automation_oca_goal
+#. odoo-python
+#: code:addons/automation_oca_goal/models/automation_configuration.py:0
+msgid ""
+"A goal on a related record needs its model, a link field and a date field."
+msgstr ""
+"Un objetivo en un registro relacionado necesita su modelo, un campo de "
+"enlace y un campo de fecha."
+
+#. module: automation_oca_goal
+#: model:ir.model.fields,help:automation_oca_goal.field_automation_configuration__attribution_days
+msgid ""
+"A goal reached up to this many days after a message of the automation counts"
+" as a conversion of that message (0 to 365)."
+msgstr ""
+"Un objetivo alcanzado hasta esta cantidad de días después de un mensaje de "
+"la automatización cuenta como conversión de ese mensaje (de 0 a 365)."
+
+#. module: automation_oca_goal
+#: model:ir.model.constraint,message:automation_oca_goal.constraint_automation_goal_hit_record_goal_unique
+msgid "A goal record gives at most one hit to a participant."
+msgstr "Un registro de objetivo da como máximo un logro a cada participante."
+
+#. module: automation_oca_goal
+#: model:ir.model.fields.selection,name:automation_oca_goal.selection__automation_configuration__goal_kind__related
+msgid "A related record"
+msgstr "Un registro relacionado"
+
+#. module: automation_oca_goal
+#: model:ir.model,name:automation_oca_goal.model_automation_record_step
+msgid "Activities done on the record"
+msgstr "Actividades realizadas en el registro"
+
+#. module: automation_oca_goal
+#: model:ir.model.fields,field_description:automation_oca_goal.field_automation_goal_hit__amount
+msgid "Amount"
+msgstr "Importe"
+
+#. module: automation_oca_goal
+#: model:ir.model.fields,help:automation_oca_goal.field_automation_goal_hit__amount
+msgid ""
+"Amount of the goal record when the hit was found, in the automation's "
+"reporting currency."
+msgstr ""
+"Importe del registro de objetivo cuando se encontró el logro, en la moneda "
+"de informes de la automatización."
+
+#. module: automation_oca_goal
+#: model:ir.model.fields,field_description:automation_oca_goal.field_automation_goal_hit__attributed
+#: model_terms:ir.ui.view,arch_db:automation_oca_goal.automation_goal_hit_search_view
+msgid "Attributed"
+msgstr "Atribuido"
+
+#. module: automation_oca_goal
+#: model:ir.model.fields,field_description:automation_oca_goal.field_automation_configuration__goal_attributed_revenue
+#: model:ir.model.fields,field_description:automation_oca_goal.field_automation_configuration_step__goal_revenue
+msgid "Attributed Revenue"
+msgstr "Ingresos atribuidos"
+
+#. module: automation_oca_goal
+#: model:ir.model.fields,field_description:automation_oca_goal.field_automation_configuration__attribution_basis
+msgid "Attribution Basis"
+msgstr "Base de atribución"
+
+#. module: automation_oca_goal
+#: model:ir.model.fields,field_description:automation_oca_goal.field_automation_configuration__attribution_days
+msgid "Attribution Window (Days)"
+msgstr "Ventana de atribución (días)"
+
+#. module: automation_oca_goal
+#: model:ir.model.fields,field_description:automation_oca_goal.field_automation_goal_hit__configuration_id
+#: model_terms:ir.ui.view,arch_db:automation_oca_goal.automation_goal_hit_search_view
+msgid "Automation"
+msgstr "Automatización"
+
+#. module: automation_oca_goal
+#: model:ir.model,name:automation_oca_goal.model_automation_configuration
+msgid "Automation Configuration"
+msgstr "Configuración de automatización"
+
+#. module: automation_oca_goal
+#: model:ir.model,name:automation_oca_goal.model_automation_goal_hit
+msgid "Automation Goal Hit"
+msgstr "Logro de objetivo de automatización"
+
+#. module: automation_oca_goal
+#: model:ir.model,name:automation_oca_goal.model_automation_record
+msgid "Automation Record"
+msgstr "Registro de automatización"
+
+#. module: automation_oca_goal
+#: model:ir.model,name:automation_oca_goal.model_automation_configuration_step
+msgid "Automation Steps"
+msgstr "Pasos de automatización"
+
+#. module: automation_oca_goal
+#: model:ir.actions.server,name:automation_oca_goal.ir_cron_check_goals_ir_actions_server
+msgid "Automation: check goals"
+msgstr "Automatización: comprobar objetivos"
+
+#. module: automation_oca_goal
+#: model:ir.model.fields,help:automation_oca_goal.field_automation_configuration__goal_stop
+msgid ""
+"Cancel the remaining steps of a participant once it reaches the goal, and of"
+" a participant whose record has already reached it when it enters the "
+"automation."
+msgstr ""
+"Cancela los pasos pendientes de un participante cuando alcanza el objetivo, "
+"y los de un participante cuyo registro ya lo había alcanzado al entrar en la"
+" automatización."
+
+#. module: automation_oca_goal
+#: model_terms:ir.ui.view,arch_db:automation_oca_goal.automation_configuration_form_view
+msgid "Check goals now"
+msgstr "Comprobar objetivos ahora"
+
+#. module: automation_oca_goal
+#: model:ir.model.fields.selection,name:automation_oca_goal.selection__automation_configuration__attribution_basis__click
+msgid "Clicked"
+msgstr "Con clic"
+
+#. module: automation_oca_goal
+#. odoo-python
+#: code:addons/automation_oca_goal/models/automation_configuration.py:0
+#: model:ir.model.fields,field_description:automation_oca_goal.field_automation_configuration__goal_attributed_count
+#: model:ir.model.fields,field_description:automation_oca_goal.field_automation_configuration_step__goal_conversion_count
+msgid "Conversions"
+msgstr "Conversiones"
+
+#. module: automation_oca_goal
+#: model:ir.model.fields,field_description:automation_oca_goal.field_automation_goal_hit__create_uid
+msgid "Created by"
+msgstr "Creado por"
+
+#. module: automation_oca_goal
+#: model:ir.model.fields,field_description:automation_oca_goal.field_automation_goal_hit__create_date
+msgid "Created on"
+msgstr "Creado el"
+
+#. module: automation_oca_goal
+#: model:ir.model.fields,field_description:automation_oca_goal.field_automation_goal_hit__trace_id
+msgid "Credited Message"
+msgstr "Mensaje acreditado"
+
+#. module: automation_oca_goal
+#: model:ir.model.fields,field_description:automation_oca_goal.field_automation_goal_hit__record_step_id
+msgid "Credited Participant Step"
+msgstr "Paso del participante acreditado"
+
+#. module: automation_oca_goal
+#: model:ir.model.fields,field_description:automation_oca_goal.field_automation_goal_hit__configuration_step_id
+msgid "Credited Step"
+msgstr "Paso acreditado"
+
+#. module: automation_oca_goal
+#: model_terms:ir.ui.view,arch_db:automation_oca_goal.automation_goal_hit_search_view
+msgid "Credited step"
+msgstr "Paso acreditado"
+
+#. module: automation_oca_goal
+#: model:ir.model.fields,field_description:automation_oca_goal.field_automation_goal_hit__currency_id
+msgid "Currency"
+msgstr "Moneda"
+
+#. module: automation_oca_goal
+#: model:ir.model.fields,help:automation_oca_goal.field_automation_configuration__reporting_currency_id
+#: model:ir.model.fields,help:automation_oca_goal.field_automation_configuration_step__goal_currency_id
+msgid "Currency of the automation's company, or of the main company."
+msgstr "Moneda de la empresa de la automatización, o de la empresa principal."
+
+#. module: automation_oca_goal
+#: model:ir.model.fields,field_description:automation_oca_goal.field_automation_configuration__display_name
+#: model:ir.model.fields,field_description:automation_oca_goal.field_automation_configuration_step__display_name
+#: model:ir.model.fields,field_description:automation_oca_goal.field_automation_goal_hit__display_name
+#: model:ir.model.fields,field_description:automation_oca_goal.field_automation_record__display_name
+#: model:ir.model.fields,field_description:automation_oca_goal.field_automation_record_step__display_name
+msgid "Display Name"
+msgstr "Nombre mostrado"
+
+#. module: automation_oca_goal
+#: model:ir.model.fields,help:automation_oca_goal.field_automation_configuration__goal_link_field_id
+msgid ""
+"Field of the related record that points at the participant's record, or at "
+"its contact."
+msgstr ""
+"Campo del registro relacionado que apunta al registro del participante o a "
+"su contacto."
+
+#. module: automation_oca_goal
+#: model:ir.model.fields,field_description:automation_oca_goal.field_automation_record__goal_reached_date
+msgid "First Goal Time"
+msgstr "Primer momento del objetivo"
+
+#. module: automation_oca_goal
+#: model:ir.model.fields,field_description:automation_oca_goal.field_automation_configuration__goal_kind
+#: model:ir.model.fields,field_description:automation_oca_goal.field_automation_configuration_step__goal_kind
+#: model:ir.model.fields,field_description:automation_oca_goal.field_automation_record__goal_kind
+#: model_terms:ir.ui.view,arch_db:automation_oca_goal.automation_configuration_form_view
+msgid "Goal"
+msgstr "Objetivo"
+
+#. module: automation_oca_goal
+#: model:ir.model.fields,field_description:automation_oca_goal.field_automation_configuration__goal_amount_field_id
+msgid "Goal Amount Field"
+msgstr "Campo de importe del objetivo"
+
+#. module: automation_oca_goal
+#: model:ir.model.fields,field_description:automation_oca_goal.field_automation_configuration__goal_conversion_rate
+msgid "Goal Conversion Rate"
+msgstr "Tasa de conversión del objetivo"
+
+#. module: automation_oca_goal
+#: model:ir.model.fields,field_description:automation_oca_goal.field_automation_configuration__goal_date_field_id
+msgid "Goal Date Field"
+msgstr "Campo de fecha del objetivo"
+
+#. module: automation_oca_goal
+#: model:ir.model.fields,field_description:automation_oca_goal.field_automation_configuration__goal_domain
+msgid "Goal Filter"
+msgstr "Filtro del objetivo"
+
+#. module: automation_oca_goal
+#: model:ir.actions.act_window,name:automation_oca_goal.automation_goal_hit_act_window
+#: model:ir.model.fields,field_description:automation_oca_goal.field_automation_record__goal_hit_ids
+#: model:ir.ui.menu,name:automation_oca_goal.automation_goal_hit_menu
+msgid "Goal Hits"
+msgstr "Logros de objetivos"
+
+#. module: automation_oca_goal
+#: model:ir.model.fields,field_description:automation_oca_goal.field_automation_configuration__goal_model_id
+msgid "Goal Model"
+msgstr "Modelo del objetivo"
+
+#. module: automation_oca_goal
+#: model:ir.model.fields,field_description:automation_oca_goal.field_automation_configuration__goal_model
+msgid "Goal Model Name"
+msgstr "Nombre del modelo del objetivo"
+
+#. module: automation_oca_goal
+#: model:ir.model.fields,field_description:automation_oca_goal.field_automation_record__goal_reached
+msgid "Goal Reached"
+msgstr "Objetivo alcanzado"
+
+#. module: automation_oca_goal
+#: model:ir.model.fields,field_description:automation_oca_goal.field_automation_goal_hit__goal_record_name
+msgid "Goal Record"
+msgstr "Registro de objetivo"
+
+#. module: automation_oca_goal
+#: model:ir.model.fields,field_description:automation_oca_goal.field_automation_goal_hit__res_id
+msgid "Goal Record ID"
+msgstr "ID del registro de objetivo"
+
+#. module: automation_oca_goal
+#: model:ir.model.fields,field_description:automation_oca_goal.field_automation_goal_hit__res_model
+msgid "Goal Record Model"
+msgstr "Modelo del registro de objetivo"
+
+#. module: automation_oca_goal
+#: model:ir.model.fields,field_description:automation_oca_goal.field_automation_configuration__goal_target_model_id
+msgid "Goal Target Model"
+msgstr "Modelo que alcanza el objetivo"
+
+#. module: automation_oca_goal
+#: model:ir.model.fields,field_description:automation_oca_goal.field_automation_goal_hit__goal_date
+msgid "Goal Time"
+msgstr "Momento del objetivo"
+
+#. module: automation_oca_goal
+#: model_terms:ir.ui.view,arch_db:automation_oca_goal.automation_configuration_form_view
+#: model_terms:ir.ui.view,arch_db:automation_oca_goal.automation_configuration_step_form_view
+msgid "Goal and revenue"
+msgstr "Objetivo e ingresos"
+
+#. module: automation_oca_goal
+#: model_terms:ir.ui.view,arch_db:automation_oca_goal.automation_record_form_view
+msgid "Goal hits"
+msgstr "Logros del objetivo"
+
+#. module: automation_oca_goal
+#: model_terms:ir.ui.view,arch_db:automation_oca_goal.automation_record_search_view
+msgid "Goal met at entry"
+msgstr "Objetivo cumplido al entrar"
+
+#. module: automation_oca_goal
+#: model_terms:ir.ui.view,arch_db:automation_oca_goal.automation_record_search_view
+msgid "Goal reached"
+msgstr "Objetivo alcanzado"
+
+#. module: automation_oca_goal
+#: model:ir.model.fields,field_description:automation_oca_goal.field_automation_configuration__id
+#: model:ir.model.fields,field_description:automation_oca_goal.field_automation_configuration_step__id
+#: model:ir.model.fields,field_description:automation_oca_goal.field_automation_goal_hit__id
+#: model:ir.model.fields,field_description:automation_oca_goal.field_automation_record__id
+#: model:ir.model.fields,field_description:automation_oca_goal.field_automation_record_step__id
+msgid "ID"
+msgstr "ID"
+
+#. module: automation_oca_goal
+#: model:ir.model.fields,field_description:automation_oca_goal.field_automation_goal_hit__write_uid
+msgid "Last Updated by"
+msgstr "Última actualización por"
+
+#. module: automation_oca_goal
+#: model:ir.model.fields,field_description:automation_oca_goal.field_automation_goal_hit__write_date
+msgid "Last Updated on"
+msgstr "Última actualización el"
+
+#. module: automation_oca_goal
+#: model:ir.model.fields,field_description:automation_oca_goal.field_automation_configuration__goal_link_field_id
+msgid "Link Field"
+msgstr "Campo de enlace"
+
+#. module: automation_oca_goal
+#. odoo-python
+#: code:addons/automation_oca_goal/models/automation_configuration.py:0
+#: model:ir.model.fields,field_description:automation_oca_goal.field_automation_configuration__goal_met_at_entry_count
+#: model:ir.model.fields,field_description:automation_oca_goal.field_automation_record__goal_met_at_entry
+msgid "Met at Entry"
+msgstr "Cumplido al entrar"
+
+#. module: automation_oca_goal
+#: model:ir.model.fields,help:automation_oca_goal.field_automation_configuration__goal_model_id
+msgid "Model of the related records that show the goal."
+msgstr "Modelo de los registros relacionados que muestran el objetivo."
+
+#. module: automation_oca_goal
+#: model_terms:ir.ui.view,arch_db:automation_oca_goal.automation_goal_hit_search_view
+msgid "Month of goal time"
+msgstr "Mes del momento del objetivo"
+
+#. module: automation_oca_goal
+#: model:ir.model.fields.selection,name:automation_oca_goal.selection__automation_configuration__goal_kind__none
+msgid "No goal"
+msgstr "Sin objetivo"
+
+#. module: automation_oca_goal
+#: model_terms:ir.ui.view,arch_db:automation_oca_goal.automation_goal_hit_search_view
+msgid "Not attributed"
+msgstr "No atribuido"
+
+#. module: automation_oca_goal
+#: model_terms:ir.ui.view,arch_db:automation_oca_goal.automation_goal_hit_form_view
+#: model_terms:ir.ui.view,arch_db:automation_oca_goal.automation_goal_hit_list_view
+#: model_terms:ir.ui.view,arch_db:automation_oca_goal.automation_record_form_view
+msgid "Open the goal record"
+msgstr "Abrir el registro de objetivo"
+
+#. module: automation_oca_goal
+#: model:ir.model.fields.selection,name:automation_oca_goal.selection__automation_configuration__attribution_basis__open
+msgid "Opened"
+msgstr "Abierto"
+
+#. module: automation_oca_goal
+#: model:ir.model.fields,field_description:automation_oca_goal.field_automation_goal_hit__record_id
+msgid "Participant"
+msgstr "Participante"
+
+#. module: automation_oca_goal
+#. odoo-python
+#: code:addons/automation_oca_goal/models/automation_configuration.py:0
+#: model:ir.model.fields,field_description:automation_oca_goal.field_automation_configuration__goal_enrolled_count
+msgid "Participants"
+msgstr "Participantes"
+
+#. module: automation_oca_goal
+#: model:ir.model.fields,field_description:automation_oca_goal.field_automation_configuration__goal_reach_rate
+msgid "Reach Rate"
+msgstr "Tasa de alcance"
+
+#. module: automation_oca_goal
+#. odoo-python
+#: code:addons/automation_oca_goal/models/automation_configuration.py:0
+#: model:ir.model.fields,field_description:automation_oca_goal.field_automation_configuration__goal_reached_count
+msgid "Reached"
+msgstr "Alcanzados"
+
+#. module: automation_oca_goal
+#: model:ir.model.fields,help:automation_oca_goal.field_automation_configuration__goal_domain
+msgid "Records of the automation's model that have reached the goal."
+msgstr ""
+"Registros del modelo de la automatización que han alcanzado el objetivo."
+
+#. module: automation_oca_goal
+#: model:ir.model.fields,help:automation_oca_goal.field_automation_configuration__goal_related_domain
+msgid "Records of the goal model that have reached the goal."
+msgstr "Registros del modelo del objetivo que han alcanzado el objetivo."
+
+#. module: automation_oca_goal
+#: model:ir.model.fields,field_description:automation_oca_goal.field_automation_configuration__goal_related_domain
+msgid "Related Record Filter"
+msgstr "Filtro del registro relacionado"
+
+#. module: automation_oca_goal
+#: model:ir.model.fields,field_description:automation_oca_goal.field_automation_configuration__reporting_currency_id
+#: model:ir.model.fields,field_description:automation_oca_goal.field_automation_configuration_step__goal_currency_id
+msgid "Reporting Currency"
+msgstr "Moneda de informes"
+
+#. module: automation_oca_goal
+#: model:ir.model.fields,field_description:automation_oca_goal.field_automation_configuration__goal_revenue
+msgid "Revenue"
+msgstr "Ingresos"
+
+#. module: automation_oca_goal
+#: model:ir.model.fields.selection,name:automation_oca_goal.selection__automation_configuration__attribution_basis__sent
+msgid "Sent"
+msgstr "Enviado"
+
+#. module: automation_oca_goal
+#: model:ir.model.fields,field_description:automation_oca_goal.field_automation_configuration__goal_stop
+msgid "Stop When Reached"
+msgstr "Detener al alcanzarlo"
+
+#. module: automation_oca_goal
+#. odoo-python
+#: code:addons/automation_oca_goal/models/automation_configuration.py:0
+msgid "The attribution window is from 0 to %(days)s days."
+msgstr "La ventana de atribución va de 0 a %(days)s días."
+
+#. module: automation_oca_goal
+#: model:ir.model.fields.selection,name:automation_oca_goal.selection__automation_configuration__goal_kind__document
+msgid "The document itself"
+msgstr "El propio documento"
+
+#. module: automation_oca_goal
+#. odoo-python
+#: code:addons/automation_oca_goal/models/automation_configuration.py:0
+msgid "The goal amount field must be a number or amount field of %(model)s."
+msgstr ""
+"El campo de importe del objetivo debe ser un campo numérico o de importe de "
+"%(model)s."
+
+#. module: automation_oca_goal
+#. odoo-python
+#: code:addons/automation_oca_goal/models/automation_configuration.py:0
+msgid ""
+"The goal date field must be a date or date and time field of %(model)s."
+msgstr ""
+"El campo de fecha del objetivo debe ser un campo de fecha o de fecha y hora "
+"de %(model)s."
+
+#. module: automation_oca_goal
+#. odoo-python
+#: code:addons/automation_oca_goal/models/automation_configuration.py:0
+msgid "The goal filter is not valid: %(error)s"
+msgstr "El filtro del objetivo no es válido: %(error)s"
+
+#. module: automation_oca_goal
+#. odoo-python
+#: code:addons/automation_oca_goal/models/automation_configuration.py:0
+msgid ""
+"The link field %(field)s must point at a record of the automation's model "
+"or, when that model has a contact, at a contact."
+msgstr ""
+"El campo de enlace %(field)s debe apuntar a un registro del modelo de la "
+"automatización o, cuando ese modelo tiene un contacto, a un contacto."
+
+#. module: automation_oca_goal
+#: model:ir.model.fields,help:automation_oca_goal.field_automation_configuration__goal_target_model_id
+msgid "The model whose records reach the goal."
+msgstr "El modelo cuyos registros alcanzan el objetivo."
+
+#. module: automation_oca_goal
+#: model:ir.model.fields,help:automation_oca_goal.field_automation_record__goal_reached
+msgid "The participant has reached the automation's goal at least once."
+msgstr ""
+"El participante ha alcanzado el objetivo de la automatización al menos una "
+"vez."
+
+#. module: automation_oca_goal
+#: model:ir.model.fields,help:automation_oca_goal.field_automation_goal_hit__attributed
+msgid ""
+"The participant received a message of the automation within the attribution "
+"window before the goal time."
+msgstr ""
+"El participante recibió un mensaje de la automatización dentro de la ventana"
+" de atribución antes del momento del objetivo."
+
+#. module: automation_oca_goal
+#: model:ir.model.fields,help:automation_oca_goal.field_automation_record__goal_met_at_entry
+msgid ""
+"The participant's record had already reached the goal when it entered the "
+"automation; it is counted apart and gets no hit."
+msgstr ""
+"El registro del participante ya había alcanzado el objetivo cuando entró en "
+"la automatización; se cuenta aparte y no recibe logros."
+
+#. module: automation_oca_goal
+#: model:ir.model.fields,help:automation_oca_goal.field_automation_configuration__goal_amount_field_id
+msgid ""
+"The revenue a goal brings. Amounts in another currency are converted to the "
+"reporting currency at the goal date."
+msgstr ""
+"Los ingresos que aporta un objetivo. Los importes en otra moneda se "
+"convierten a la moneda de informes en la fecha del objetivo."
+
+#. module: automation_oca_goal
+#: model:ir.model.fields,help:automation_oca_goal.field_automation_configuration__goal_kind
+#: model:ir.model.fields,help:automation_oca_goal.field_automation_configuration_step__goal_kind
+#: model:ir.model.fields,help:automation_oca_goal.field_automation_record__goal_kind
+msgid ""
+"What the participants of this automation should do. The document itself: the"
+" participant's own record matches a filter (for example a lead is won). A "
+"related record: a record of another model, linked to the participant's "
+"record or to its contact, matches a filter (for example a won deal of the "
+"contact)."
+msgstr ""
+"Lo que deben hacer los participantes de esta automatización. El propio "
+"documento: el registro del participante cumple un filtro (por ejemplo, un "
+"lead ganado). Un registro relacionado: un registro de otro modelo, enlazado "
+"con el registro del participante o con su contacto, cumple un filtro (por "
+"ejemplo, una oportunidad ganada del contacto)."
+
+#. module: automation_oca_goal
+#: model:ir.model.fields,help:automation_oca_goal.field_automation_configuration__goal_date_field_id
+msgid ""
+"When the record reached the goal. Without it, a record of the automation's "
+"model reaches the goal when the check finds it."
+msgstr ""
+"Cuándo alcanzó el registro el objetivo. Sin este campo, un registro del "
+"modelo de la automatización alcanza el objetivo cuando la comprobación lo "
+"encuentra."
+
+#. module: automation_oca_goal
+#: model:ir.model.fields,help:automation_oca_goal.field_automation_configuration__attribution_basis
+msgid ""
+"Which messages count for the attribution window: those sent, those opened "
+"(clicked for SMS), or those clicked."
+msgstr ""
+"Qué mensajes cuentan para la ventana de atribución: los enviados, los "
+"abiertos (con clic en el caso de los SMS) o los que tienen clic."
