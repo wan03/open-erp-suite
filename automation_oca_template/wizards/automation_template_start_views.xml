@@ -7,7 +7,8 @@
         <field name="model">automation.template.start</field>
         <field name="arch" type="xml">
             <form>
-                <p>Build the automation step by step, or start from a campaign template and adapt it.</p>
+                <p
+                >Build the automation step by step, or start from a campaign template and adapt it.</p>
                 <footer>
                     <button
                         name="action_gallery"

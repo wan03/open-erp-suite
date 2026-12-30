@@ -238,9 +238,7 @@ class TestUseTemplate(TemplateCase):
         self.assertEqual(n1.name, "Gracias por su interés")
         mail_es = n1.mail_template_id.with_context(lang="es_DO")
         self.assertEqual(mail_es.subject, "Gracias por su interés")
-        self.assertEqual(
-            mail_es.name, "Gracias por su interés (Leads de primavera)"
-        )
+        self.assertEqual(mail_es.name, "Gracias por su interés (Leads de primavera)")
         self.assertIn("Gracias por ponerse en contacto", str(mail_es.body_html))
         mail_en = n1.mail_template_id.with_context(lang="en_US")
         self.assertEqual(mail_en.subject, "Thanks for your interest")

@@ -22,9 +22,7 @@
         <field name="name">Bring back quiet contacts</field>
         <field name="category">contacts</field>
         <field name="model">res.partner</field>
-        <field
-            name="module_names"
-        >base,automation_oca,automation_oca_ab_test</field>
+        <field name="module_names">base,automation_oca,automation_oca_ab_test</field>
         <field name="is_builtin" eval="True" />
         <field
             name="description"

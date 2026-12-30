@@ -16,9 +16,7 @@ class AutomationTemplateFile(models.TransientModel):
 
     def action_upload(self):
         self.ensure_one()
-        template = self.env["automation.template"]._create_from_file(
-            self.file_content
-        )
+        template = self.env["automation.template"]._create_from_file(self.file_content)
         return {
             "type": "ir.actions.act_window",
             "res_model": "automation.template",

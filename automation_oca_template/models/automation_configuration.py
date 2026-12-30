@@ -83,14 +83,21 @@ class AutomationConfiguration(models.Model):
         self.ensure_one()
         steps = self.automation_step_ids
         modules = [self.env[self.model]._original_module]
-        step_type_field = self.env["ir.model.fields"].sudo()._get(
-            "automation.configuration.step", "step_type")
+        step_type_field = (
+            self.env["ir.model.fields"]
+            .sudo()
+            ._get("automation.configuration.step", "step_type")
+        )
         # Technical metadata, read as superuser: managers may not read it.
-        step_kinds = self.env["ir.model.fields.selection"].sudo().search(
-            [
-                ("field_id", "=", step_type_field.id),
-                ("value", "in", list(set(steps.mapped("step_type")))),
-            ]
+        step_kinds = (
+            self.env["ir.model.fields.selection"]
+            .sudo()
+            .search(
+                [
+                    ("field_id", "=", step_type_field.id),
+                    ("value", "in", list(set(steps.mapped("step_type")))),
+                ]
+            )
         )
         used_fields = self.field_id | steps.activity_user_field_id
         if self.goal_kind != "none":

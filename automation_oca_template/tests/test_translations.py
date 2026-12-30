@@ -31,9 +31,7 @@ class TestTranslations(TemplateCase):
         ).pofile
         self.assertFalse([entry.msgid for entry in po.untranslated_entries()])
         self.assertFalse([entry.msgid for entry in po.fuzzy_entries()])
-        self.assertEqual(
-            {entry.msgid for entry in po}, {entry.msgid for entry in pot}
-        )
+        self.assertEqual({entry.msgid for entry in po}, {entry.msgid for entry in pot})
 
     def test_r74_builtin_texts_es(self):
         """R74: every text of the built-in templates' steps and messages has a

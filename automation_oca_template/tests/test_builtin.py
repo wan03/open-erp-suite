@@ -74,9 +74,12 @@ class TestBuiltinTemplates(TemplateCase):
         """R70: categories are Leads, Contacts, Customers and Other; the
         gallery is a kanban grouped by category."""
         self.assertEqual(
-            [key for key, _label in self.env["automation.template"]._fields[
-                "category"
-            ].selection],
+            [
+                key
+                for key, _label in self.env["automation.template"]
+                ._fields["category"]
+                .selection
+            ],
             ["leads", "contacts", "customers", "other"],
         )
         self.assertEqual(self.new_lead.category, "leads")
