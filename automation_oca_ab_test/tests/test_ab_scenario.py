@@ -412,4 +412,6 @@ class TestABScenario(ABTestCase):
         self.env.cr.execute("SET LOCAL enable_mergejoin = off")
         ab1, _x1, _x2 = self._create_ab1()
         self.assertEqual(ab1._get_automation_records_to_create(), self.fab_leads)
-        self.assertEqual(ab1._get_automation_records_to_create().ids, self.fab_leads.ids)
+        self.assertEqual(
+            ab1._get_automation_records_to_create().ids, self.fab_leads.ids
+        )
