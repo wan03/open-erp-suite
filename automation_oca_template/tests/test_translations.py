@@ -82,7 +82,7 @@ class TestTranslations(TemplateCase):
         self.assertEqual(
             dict(description["selection"]),
             {
-                "leads": "Iniciativas",
+                "leads": "Leads",
                 "contacts": "Contactos",
                 "customers": "Clientes",
                 "other": "Otros",

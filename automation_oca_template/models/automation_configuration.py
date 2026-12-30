@@ -3,9 +3,45 @@
 
 from odoo import models
 
+# Context keys of the template flows (R72, R73, R78).
+# automation_oca's export and import give every record they describe an
+# external id; managers may not create ir.model.data, so the template flows
+# create those as superuser.
+XMLID_AS_SUPERUSER = "automation_template_xmlid_sudo"
+# The messages and server actions of an unchanged built-in template are the
+# module's own: they are created as superuser, so that every automation
+# manager can use the built-in templates (R78). Anything else is created with
+# the user's own rights.
+TRUSTED_CONTENT = "automation_template_trusted_content"
+
 
 class AutomationConfiguration(models.Model):
     _inherit = "automation.configuration"
+
+    def _get_external_xmlid(self, record, module="__export__", name=None):
+        if record and not self.env.su and self.env.context.get(XMLID_AS_SUPERUSER):
+            return self.sudo()._get_external_xmlid(record, module=module, name=name)
+        return super()._get_external_xmlid(record, module=module, name=name)
+
+    def _trusted_or_self(self):
+        if self.env.context.get(TRUSTED_CONTENT) and not self.env.su:
+            return self.sudo()
+        return self
+
+    def _create_document_add_server_action(self, server_action_id, data, langs):
+        return super(
+            AutomationConfiguration, self._trusted_or_self()
+        )._create_document_add_server_action(server_action_id, data, langs)
+
+    def _create_document_add_sms_template(self, xmlid, template_data, langs):
+        return super(
+            AutomationConfiguration, self._trusted_or_self()
+        )._create_document_add_sms_template(xmlid, template_data, langs)
+
+    def _create_document_add_activity_type(self, activity_type_id, data, langs):
+        return super(
+            AutomationConfiguration, self._trusted_or_self()
+        )._create_document_add_activity_type(activity_type_id, data, langs)
 
     def action_save_as_template(self):
         """R72: ask for the template's name, description and category."""
@@ -33,7 +69,9 @@ class AutomationConfiguration(models.Model):
                 "category": category,
                 "model": self.model,
                 "module_names": ",".join(self._get_template_modules()),
-                "content": self._export_configuration(),
+                "content": self.with_context(
+                    **{XMLID_AS_SUPERUSER: True}
+                )._export_configuration(),
                 "company_id": self.company_id.id,
             }
         )
@@ -45,9 +83,10 @@ class AutomationConfiguration(models.Model):
         self.ensure_one()
         steps = self.automation_step_ids
         modules = [self.env[self.model]._original_module]
-        step_type_field = self.env["ir.model.fields"]._get(
+        step_type_field = self.env["ir.model.fields"].sudo()._get(
             "automation.configuration.step", "step_type")
-        step_kinds = self.env["ir.model.fields.selection"].search(
+        # Technical metadata, read as superuser: managers may not read it.
+        step_kinds = self.env["ir.model.fields.selection"].sudo().search(
             [
                 ("field_id", "=", step_type_field.id),
                 ("value", "in", list(set(steps.mapped("step_type")))),

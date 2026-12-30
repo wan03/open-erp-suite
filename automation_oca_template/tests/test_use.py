@@ -205,12 +205,12 @@ class TestUseTemplate(TemplateCase):
             {"active": False}
         )
         automation = self.new_lead._create_automation("Spring leads")
-        with self.at(T0):
+        with self.mock_mail_gateway(), self.at(T0):
             automation.start_automation()
             automation.run_automation()
             self.run_step_job()
             self.process_mail_queue()
-        email = self.sent_email("ana@example.com")
+            email = self.sent_email("ana@example.com")
         self.assertEqual(email["subject"], "Thanks for your interest")
         self.assertIn("Hello Ana Ruiz,", email["body"])
         self.assertIn("Thank you for getting in touch", email["body"])
@@ -224,14 +224,14 @@ class TestUseTemplate(TemplateCase):
             ["automation_oca_template"], ["es_DO"], overwrite=True
         )
         template = self.new_lead.with_context(lang="es_DO")
-        self.assertEqual(template.name, "Seguimiento de nuevas iniciativas")
-        automation = template._create_automation("Iniciativas de primavera")
+        self.assertEqual(template.name, "Seguimiento de nuevos leads")
+        automation = template._create_automation("Leads de primavera")
         n1 = automation.automation_step_ids.filtered(lambda s: not s.parent_id)
         self.assertEqual(n1.name, "Gracias por su interés")
         mail_es = n1.mail_template_id.with_context(lang="es_DO")
         self.assertEqual(mail_es.subject, "Gracias por su interés")
         self.assertEqual(
-            mail_es.name, "Gracias por su interés (Iniciativas de primavera)"
+            mail_es.name, "Gracias por su interés (Leads de primavera)"
         )
         self.assertIn("Gracias por ponerse en contacto", str(mail_es.body_html))
         mail_en = n1.mail_template_id.with_context(lang="en_US")

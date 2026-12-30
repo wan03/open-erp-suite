@@ -89,7 +89,7 @@ class TestSaveTemplate(TemplateCase):
         a1, s1, s2, *_others = self._create_a1_ab()
         self.env.flush_all()
         before = a1.read(["name", "state", "editable_domain", "write_date"])
-        steps_before = a1.automation_step_ids.read(
+        steps_before = a1.automation_step_ids.sorted("id").read(
             ["name", "mail_template_id", "sms_template_id", "write_date"]
         )
         a1._create_template("Snapshot")
@@ -100,7 +100,7 @@ class TestSaveTemplate(TemplateCase):
             a1.read(["name", "state", "editable_domain", "write_date"]), before
         )
         self.assertEqual(
-            a1.automation_step_ids.read(
+            a1.automation_step_ids.sorted("id").read(
                 ["name", "mail_template_id", "sms_template_id", "write_date"]
             ),
             steps_before,

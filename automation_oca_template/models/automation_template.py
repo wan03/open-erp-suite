@@ -10,6 +10,7 @@ from odoo import api, fields, models
 from odoo.exceptions import UserError
 from odoo.tools.translate import code_translations
 
+from .automation_configuration import TRUSTED_CONTENT, XMLID_AS_SUPERUSER
 from .builtin_content import BUILTIN_CONTENTS, MODULE, plain
 
 # R75: the file of a downloaded template.
@@ -236,7 +237,9 @@ class AutomationTemplate(models.Model):
         a built-in template have their texts in every installed language."""
         self.ensure_one()
         content = copy.deepcopy(self.content or {})
-        Step = self.env["automation.configuration.step"]
+        Step = self.env["automation.configuration.step"].with_context(
+            **{XMLID_AS_SUPERUSER: True}
+        )
         exporters = {
             "mail_templates": Step._export_mail_template_values,
             "sms_templates": Step._export_sms_template_values,
@@ -289,6 +292,17 @@ class AutomationTemplate(models.Model):
             # A record the content cannot describe is left out: the step
             # shows that it has none, as an import without it would.
             holder[key] = new_ids.get((kind, holder[key]), False)
+        # automation_oca requires an author on every step, and its import
+        # takes the one of the file: a step without one, or with one this
+        # database does not have, gets the current user (our design).
+        author = False
+        for step in self._iter_steps(content.get("steps")):
+            xmlid = step.get("mail_author_id")
+            if not xmlid or not self.env.ref(xmlid, raise_if_not_found=False):
+                author = author or self.env["automation.configuration"].with_context(
+                    **{XMLID_AS_SUPERUSER: True}
+                )._get_external_xmlid(self.env.user.partner_id)
+                step["mail_author_id"] = author
         if self.is_builtin:
             lang = self.env.lang or "en_US"
             for step in self._iter_steps(content.get("steps")):
@@ -303,12 +317,27 @@ class AutomationTemplate(models.Model):
         if not self.available:
             raise UserError(self.unavailable_reason)
         content = self._prepare_content_for_use(name)
-        automation = self.env["automation.configuration"]._create_document_from_data(
-            content
+        context = {XMLID_AS_SUPERUSER: True}
+        if self._is_unchanged_builtin():
+            context[TRUSTED_CONTENT] = True
+        automation = (
+            self.env["automation.configuration"]
+            .with_context(**context)
+            ._create_document_from_data(content)
+            .with_env(self.env)
         )
         if self.company_id:
             automation.company_id = self.company_id
         return automation
+
+    def _is_unchanged_builtin(self):
+        """A built-in template whose content is still the module's own."""
+        self.ensure_one()
+        if not self.is_builtin:
+            return False
+        xmlid = self.get_external_id().get(self.id)
+        shipped = BUILTIN_CONTENTS.get(xmlid)
+        return shipped is not None and self.content == plain(shipped)
 
     # ------------------------------------------------------------
     # Files (R75)

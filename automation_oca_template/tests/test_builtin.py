@@ -238,6 +238,49 @@ class TestBuiltinTemplates(TemplateCase):
         template.unlink()
         self.assertFalse(template.exists())
 
+    def test_r78_manager_uses_templates(self):
+        """R78, R72, R73: an automation manager who is not an administrator
+        saves an automation as a template and creates automations from the
+        built-in templates, messages and server action included. Server
+        actions of a template the module did not ship are created with the
+        manager's own rights only."""
+        manager = self.user_automation
+        # Community checks that a new email template of leads can be rendered
+        # on a lead, so the manager also reads leads.
+        manager.group_ids += self.env.ref("sales_team.group_sale_salesman_all_leads")
+        self.assertFalse(manager.has_group("base.group_system"))
+        Template = self.env["automation.template"].with_user(manager)
+        spring = Template.browse(self.new_lead.id)._create_automation("Spring leads")
+        self.assertEqual(len(spring.automation_step_ids), 3)
+        reminder = spring.automation_step_ids.filtered(lambda s: s.step_type == "sms")
+        self.assertEqual(reminder.sudo().sms_template_id.name, "Quick reminder (Spring leads)")
+        action_step = spring.automation_step_ids.filtered(
+            lambda s: s.step_type == "action"
+        )
+        self.assertEqual(
+            action_step.sudo().server_action_id.code,
+            "records.write({'priority': '2'})",
+        )
+        quiet = Template.browse(self.quiet_contacts.id)._create_automation("Quiet")
+        self.assertEqual(len(quiet.automation_step_ids), 2)
+
+        conf = self._create_configuration(
+            "Mine", domain="[('type', '=', 'lead')]", user=manager
+        )
+        self._create_step(conf, "Hello", "mail")
+        saved = conf._create_template("Mine")
+        self.assertEqual(saved.create_uid, manager)
+        copy = saved.with_user(manager)._create_automation("Mine again")
+        self.assertEqual(len(copy.automation_step_ids), 1)
+
+        # The same content, once changed, is no longer the module's own.
+        data = self.new_lead._get_file_data()
+        action_id = data["content"]["steps"][0]["steps"][1]["server_action_id"]
+        data["content"]["server_actions"][action_id]["code"] = "records.unlink()"
+        uploaded = self.env["automation.template"]._create_from_file_data(data)
+        with self.assertRaises(AccessError):
+            uploaded.with_user(manager)._create_automation("Not mine")
+
     def test_r78_company_rule(self):
         """R78: a template with a company is seen in that company only."""
         company_2 = self.env["res.company"].create({"name": "Second Company"})
