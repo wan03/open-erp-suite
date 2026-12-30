@@ -54,10 +54,7 @@
                                 required="step_type == 'sms' and code != 'A'"
                                 context="{'default_model': model}"
                             />
-                            <field
-                                name="share"
-                                invisible="ab_mode != 'split'"
-                            />
+                            <field name="share" invisible="ab_mode != 'split'" />
                             <field
                                 name="mailing_id"
                                 groups="mass_mailing.group_mass_mailing_user"

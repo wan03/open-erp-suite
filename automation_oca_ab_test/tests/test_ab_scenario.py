@@ -236,9 +236,7 @@ class TestABScenario(ABTestCase):
                     }
                 ],
             )
-            self.assertEqual(
-                self.subjects_of(self.lead(1))[self.lead(1)], ["Welcome"]
-            )
+            self.assertEqual(self.subjects_of(self.lead(1))[self.lead(1)], ["Welcome"])
 
     def test_ab15_manual_decision(self):
         """Test 15 (R45, R47 manual): held steps wait with no date until a

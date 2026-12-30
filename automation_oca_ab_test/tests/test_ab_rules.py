@@ -66,12 +66,15 @@ class TestABRules(ABTestCase):
             ],
         )
         self.assertEqual(step.ab_variant_ids.mapped("code"), ["A", "B", "C", "D", "E"])
-        self.assertEqual(step.ab_variant_ids.mapped("mailing_id.subject")[1:], [
-            "Hello [B]",
-            "Hello [C]",
-            "Hello [D]",
-            "Hello [E]",
-        ])
+        self.assertEqual(
+            step.ab_variant_ids.mapped("mailing_id.subject")[1:],
+            [
+                "Hello [B]",
+                "Hello [C]",
+                "Hello [D]",
+                "Hello [E]",
+            ],
+        )
         with self.assertRaises(ValidationError):
             step.write(
                 {"ab_variant_ids": [Command.create({"mail_template_id": self.mt5.id})]}

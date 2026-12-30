@@ -29,9 +29,7 @@ class TestTranslations(TransactionCase):
         po = PoFileReader(file_path("automation_oca_ab_test/i18n/es.po")).pofile
         self.assertFalse([entry.msgid for entry in po.untranslated_entries()])
         self.assertFalse([entry.msgid for entry in po.fuzzy_entries()])
-        self.assertEqual(
-            {entry.msgid for entry in pot}, {entry.msgid for entry in po}
-        )
+        self.assertEqual({entry.msgid for entry in pot}, {entry.msgid for entry in po})
 
     def test_ab_terms(self):
         """R40, R41, R45, R47: the A/B settings, the held indicator and the

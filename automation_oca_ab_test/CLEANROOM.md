@@ -2,8 +2,8 @@
 
 - Spec: specs/automation_oca_phase2.md @ 9c569e8bf02135fb9f7f240ea12284680967e75f
   (sections 1 and 2, R1 to R6 as they apply to this module; section C, R40 to R58;
-  "Data" for `automation_oca_ab_test`; acceptance tests 10 to 20 of "C: A/B tests";
-  spec issue #51, PR #194)
+  "Data" for `automation_oca_ab_test`; acceptance tests 10 to 20 of "C: A/B tests"; spec
+  issue #51, PR #194)
 - Spec sources: specs/\_sources/automation_oca_phase2.md @
   9c569e8bf02135fb9f7f240ea12284680967e75f (not read by the implementation session, as
   `standards/role-impl.md` requires)
