@@ -28,6 +28,12 @@ class TestOrders(BTCPayCoinsHttpCommon):
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
+        # The test user sells; confirming an order also needs manufacturing
+        # rights when a module with bills of materials is installed.
+        groups = cls.env.ref("sales_team.group_sale_manager")
+        if "mrp.bom" in cls.env:
+            groups |= cls.env.ref("mrp.group_mrp_user")
+        cls.env.user.group_ids |= groups
         cls.order = cls.env["sale.order"].create(
             {
                 "partner_id": cls.p1.id,
@@ -56,10 +62,12 @@ class TestOrders(BTCPayCoinsHttpCommon):
                 "currency_id": self.dop.id,
                 "partner_id": self.p1.id,
                 "reference": self.order.name,
+                "operation": "online_redirect",
                 "sale_order_ids": [Command.set(self.order.ids)],
             }
         )
         self.assertEqual(self.tx.btcpay_place_id.code, "quotation")
+        self.authenticate(None, None)
         response = self.checkout(self.tx._get_processing_values())
         self.assertEqual(response.status_code, 303, response.text[:500])
         self.env.invalidate_all()
