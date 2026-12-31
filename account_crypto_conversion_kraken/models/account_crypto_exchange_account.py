@@ -212,7 +212,8 @@ class AccountCryptoExchangeAccount(models.Model):
             self._crypto_http_request("POST", path)
         until = self._crypto_kraken_paused_until()
         if until:
-            # nothing is sent: an order cannot exist, so this is final
+            # nothing is sent: an order cannot exist, so this is final.
+            # TODO: question 2 of the PR (R55 calls rate_limit retryable)
             raise CryptoConnectorError(
                 "rate_limit",
                 self.env._(
@@ -280,7 +281,7 @@ class AccountCryptoExchangeAccount(models.Model):
         failures = [error for error in errors if not error.startswith("W")]
         if warnings:
             text = self._crypto_scrub(", ".join(warnings))
-            _logger.warning("Kraken warning on %s: %s", path, text)
+            _logger.info("Kraken warning on %s: %s", path, text)
             self.env["account.crypto.log"]._crypto_log(
                 "status",
                 self.env._(
@@ -796,7 +797,8 @@ class AccountCryptoExchangeAccount(models.Model):
             state = "partially_filled" if filled else "open"
         elif status == "closed":
             # with IOC, a closed order that did not fill entirely had the
-            # rest cancelled: final, with what it filled (R59 step 6)
+            # rest cancelled: final, with what it filled (R59 step 6).
+            # TODO: question 1 of the PR (R71 says partially_filled, final)
             state = "filled" if filled and executed >= volume else "cancelled"
         elif status == "canceled":
             state = "cancelled"
