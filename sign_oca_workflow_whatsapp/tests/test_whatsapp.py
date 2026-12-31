@@ -452,7 +452,7 @@ class TestWhatsAppCode(WhatsAppSignCommon):
                 self.send_code(self.s1)
                 self.post_status("wamid.OTP1", "failed", UNDELIVERABLE)
                 with freeze_time("2027-03-01 13:01:00"):
-                    self.meta.queue_error(131026, "Message undeliverable", "482913")
+                    self.meta.queue_error(131026, "Message undeliverable", "105577")
                     self.send_code(self.s1)
                 with freeze_time("2027-03-01 13:02:00"):
                     self.route(self.s1, "code/email")

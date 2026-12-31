@@ -123,6 +123,12 @@ source = "suite"
 licence = "AGPL-3"
 covers = "Signing order, consent, evidence record and safer signer links on OCA Sign"
 
+# Signing codes by WhatsApp (specs/sign_oca_workflow.md section N): in no profile
+[module.sign_oca_workflow_whatsapp]
+source = "suite"
+licence = "AGPL-3"
+covers = "One-time signing codes by WhatsApp, with Meta's delivery status"
+
 [module.automation_oca_send_time]
 source = "suite"
 licence = "AGPL-3"

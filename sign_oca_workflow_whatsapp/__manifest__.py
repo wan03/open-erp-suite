@@ -11,6 +11,16 @@
     "license": "AGPL-3",
     "development_status": "Alpha",
     "depends": ["sign_oca_workflow", "mail_gateway_whatsapp_document"],
-    "data": [],
+    "data": [
+        "views/res_config_settings_views.xml",
+        "views/sign_oca_request_views.xml",
+    ],
+    "assets": {
+        "oca_sign.assets_frontend_sign": [
+            "sign_oca_workflow_whatsapp/static/src/signer_page/whatsapp.xml",
+            "sign_oca_workflow_whatsapp/static/src/signer_page/whatsapp.esm.js",
+        ],
+    },
+    "uninstall_hook": "uninstall_hook",
     "installable": True,
 }
