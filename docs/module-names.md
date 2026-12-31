@@ -48,3 +48,5 @@ Every module of this repository, with a one-line purpose (see `standards/naming.
 | `rental_pricelist`                         | Rental prices by hour, day, week and month with bulk prices; the rented product on order lines (OCA, ported, AGPL-3).           |
 | `website_sale_resource_booking`            | OCA's shop booking step, ported here: visitors pick a time for each bookable product before paying (AGPL-3, survey P14).        |
 | `rental_return`                            | Rental returns: due moments, overdue list and reminders, damaged and lost items, charges and their invoices, legal settings.    |
+| `rental_deposit`                           | Security deposits on rentals: how much, collecting, blocks, receipts, settlement against charges, refunds.                      |
+| `rental_deposit_demo_test`                 | Test-only: the online payment and refund tests of `rental_deposit`, with the demo provider.                                     |

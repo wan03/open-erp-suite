@@ -945,6 +945,16 @@ source = "suite"
 licence = "AGPL-3"
 covers = "Rental returns: due moments, overdue list and reminders, damage, loss, charges and their invoices"
 
+# Rentals: security deposits, step 3 (spec issue #220, issue #269). In no profile.
+[module.rental_deposit]
+source = "suite"
+licence = "AGPL-3"
+covers = "Security deposits on rentals: request, collection, blocks, receipts, settlement and refund"
+
+[module.rental_deposit_demo_test]
+source = "suite"
+licence = "AGPL-3"
+
 [module.sale_start_end_dates]
 source = "oca"
 repo = "OCA/sale-workflow"

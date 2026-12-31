@@ -127,11 +127,12 @@ registry.category("web_tour.tours").add("rental_deposit_settings_tour", {
             content: "Create",
             trigger: ".modal button[name='action_confirm']",
             run: "click",
+            expectUnloadPage: true,
         },
         {
             content: "The account is chosen",
             trigger:
-                "#rental_deposit_account_setting div[name='rental_deposit_account_id'] input:value(/21059777/)",
+                "#rental_deposit_account_setting div[name='rental_deposit_account_id'] input:value(Customer security deposits)",
         },
     ],
 });
@@ -154,6 +155,7 @@ registry.category("web_tour.tours").add("rental_deposit_portal_tour", {
             content: "Pay the rest of the deposit",
             trigger: "#rental_deposit a.o_rental_deposit_pay",
             run: "click",
+            expectUnloadPage: true,
         },
         {
             content: "The payment page asks for the outstanding amount",
