@@ -61,6 +61,7 @@ class SaleOrder(models.Model):
         return lines
 
     def _sign_workflow_watched_fields(self):
+        """R123: what the signer agreed to. The salesperson is not part of it."""
         return [
             "order_line",
             "partner_id",
@@ -69,7 +70,21 @@ class SaleOrder(models.Model):
             "currency_id",
             "note",
             "validity_date",
+            "client_order_ref",
+            "date_order",
+            "partner_invoice_id",
+            "partner_shipping_id",
+            "fiscal_position_id",
         ]
+
+    def _sign_workflow_watched_in(self, vals):
+        """R123: confirming the order sets its date to the confirmation time
+        (Community); that is not a change to what the signer agreed to, for
+        example when the customer pays while the request waits (R127)."""
+        watched = super()._sign_workflow_watched_in(vals)
+        if vals.get("state") == "sale":
+            watched.discard("date_order")
+        return watched
 
     def _sign_workflow_document_name(self):
         """R122: «Presupuesto %(nombre)s», in the signers' language (R146)."""

@@ -4,7 +4,7 @@
     "name": "Quotations signed with the signing workflow",
     "summary": "Send a quotation to sign with its own signature page; on completion "
     "the order keeps the signature and can be confirmed",
-    "version": "19.0.1.0.0",
+    "version": "19.0.1.1.0",
     "category": "Sales/Sales",
     "website": "https://github.com/wan03/open-erp-suite",
     "author": "open-erp-suite contributors",

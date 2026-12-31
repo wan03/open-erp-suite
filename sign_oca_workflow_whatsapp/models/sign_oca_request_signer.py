@@ -29,6 +29,10 @@ class SignOcaRequestSigner(models.Model):
             ("whatsapp", self.env._("By WhatsApp"))
         ]
 
+    def _sign_workflow_channel_name_whatsapp(self):
+        """R50: the channel's name in sentences."""
+        return self.env._("WhatsApp")
+
     @api.model
     def _sign_workflow_delivery_statuses(self):
         field = self.env["sign.oca.otp"]._fields["delivery_status"]

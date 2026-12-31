@@ -2961,6 +2961,12 @@ msgstr ""
 
 #. module: sign_oca_workflow
 #. odoo-python
+#: code:addons/sign_oca_workflow/models/sign_oca_request_signer.py:0
+msgid "e-mail"
+msgstr ""
+
+#. module: sign_oca_workflow
+#. odoo-python
 #: code:addons/sign_oca_workflow/models/sign_oca_request.py:0
 msgid ""
 "for at least %(years)s years from when the request is completed or closed"

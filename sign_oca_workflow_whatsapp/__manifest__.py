@@ -4,7 +4,7 @@
     "name": "Signing codes by WhatsApp",
     "summary": "Send the one-time signing code of sign_oca_workflow by WhatsApp, "
     "with Meta's delivery status and an optional fallback to e-mail",
-    "version": "19.0.1.0.0",
+    "version": "19.0.1.1.0",
     "category": "Productivity",
     "website": "https://github.com/wan03/open-erp-suite",
     "author": "open-erp-suite contributors",

@@ -27,6 +27,9 @@ class MailGatewayWhatsappService(models.AbstractModel):
                 otp.company_id,
                 self.env["res.company"],
             ):
+                # R78, R140: the address and browser of this call are Meta's,
+                # not the signer's: events written now leave them empty.
+                otp = otp.with_context(sign_workflow_webhook=True)
                 otp._sign_workflow_whatsapp_status(
                     info.get("status"), info.get("errors") or []
                 )

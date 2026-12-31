@@ -148,6 +148,34 @@ class TestContractSign(ContractSignCommon):
         k1.with_user(self.u1).write({"note": "Incluye dos visitas al año."})
         self.assertEqual(request.state, "3_cancel")
 
+    def test_r130_agreed_header_fields_cancel(self):
+        """R119, R130 (#311): the contract's name, reference and date are part of
+        what the signer agreed to: changing any of them cancels the waiting
+        request."""
+        changes = {
+            "name": "Mantenimiento anual ampliado",
+            "code": "K-PRUEBA-2",
+            "date": date(2027, 3, 15),
+        }
+        k1 = self.make_k1(code="K-PRUEBA-1")
+        for field, value in changes.items():
+            with self.subTest(field=field):
+                self.assertIn(field, k1._sign_workflow_watched_fields())
+                request = self.send_contract(k1)
+                k1.with_user(self.u1).write({field: value})
+                self.assertEqual(request.state, "3_cancel")
+                self.assertEqual(request.cancel_reason, CHANGED)
+
+    def test_r130_responsible_keeps_the_request(self):
+        """R130 (#311): another responsible for the contract is not something the
+        customer agreed to: the request keeps waiting."""
+        k1 = self.make_k1()
+        request = self.send_contract(k1)
+        k1.with_user(self.u1).write({"user_id": self.u2.id})
+        self.assertEqual(k1.user_id, self.u2)
+        self.assertEqual(request.state, "0_sent")
+        self.assertNotIn("user_id", k1._sign_workflow_watched_fields())
+
     def test_r131_renewal_after_signing(self):
         """R131: a signed contract that renews (its line extended, then a new line
         for the following term) keeps its signature date and request; sent and

@@ -474,6 +474,51 @@ class TestCodes(SignerPageCommon):
         )
         self.assertEqual(self.env.cr.fetchone()[0], 0)
 
+    def test_25b_failed_code_starts_no_wait(self):
+        """R45, R47 (#311): a code that was not delivered does not start the
+        60-second wait, so the signer can ask again at once; it still counts for
+        the limit of five codes an hour."""
+        server = self.env.registry["ir.mail_server"]
+
+        def failing():
+            return patch.object(
+                server,
+                "send_email",
+                side_effect=ConnectionRefusedError("servidor de prueba caído"),
+            )
+
+        with (
+            self.patch_codes(),
+            mute_logger("odoo.addons.mail.models.mail_mail"),
+            self.mock_mail_gateway(),
+        ):
+            # A delivered code, then a failed one a minute later: the failure
+            # does not make the signer wait for the next one.
+            self.assertTrue(self.send_code(self.s1).get("ok"))
+            with freeze_time("2027-03-01 13:01:00"), failing():
+                self.assertIn("error", self.send_code(self.s1))
+            with freeze_time("2027-03-01 13:01:05"):
+                result = self.send_code(self.s1)
+            self.assertTrue(result.get("ok"), result)
+            # A delivered code still makes the signer wait.
+            with freeze_time("2027-03-01 13:01:20"):
+                result = self.send_code(self.s1)
+            self.assertEqual(
+                result, {"error": "Espere 45 segundos para pedir otro código."}
+            )
+            # Two more failures, one second apart: five codes in the hour.
+            for second in ("2027-03-01 13:02:10", "2027-03-01 13:02:11"):
+                with freeze_time(second), failing():
+                    self.assertIn("error", self.send_code(self.s1))
+            with freeze_time("2027-03-01 13:02:12"):
+                result = self.send_code(self.s1)
+        self.assertEqual(
+            result,
+            {"error": "Ha pedido demasiados códigos. Inténtelo de nuevo a las 10:00."},
+        )
+        states = self.otps(self.s1).mapped("state")
+        self.assertEqual((len(states), states.count("failed")), (5, 3))
+
     def test_26_default_channel(self):
         """R37 (test 26): the partner of an internal user of the company signs
         without a code by default; others get the company's default (e-mail)."""

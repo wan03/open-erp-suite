@@ -4,6 +4,7 @@
 
 import base64
 from datetime import datetime
+from unittest.mock import patch
 
 from odoo import Command
 from odoo.exceptions import AccessError, UserError, ValidationError
@@ -68,6 +69,32 @@ class TestSetup(SignWorkflowCommon):
             "Cliente Ficticio SRL aparece dos veces con el mismo rol.",
         )
         self.assertEqual(q1.state, "1_draft")
+
+    def test_r50_channel_in_the_sentence(self):
+        """R50 (#311): the refusal names the channel by its short name
+        («correo electrónico»), not by its label («Por correo electrónico»), which
+        stays as it is."""
+        q1 = self.make_q1()
+        Signer = type(self.env["sign.oca.request.signer"])
+        with (
+            patch.object(
+                Signer,
+                "_sign_workflow_channel_available_email",
+                lambda signer: "motivo de prueba",
+            ),
+            self.assertRaises(UserError) as error,
+        ):
+            self.send(self.es(q1))
+        self.assertEqual(
+            str(error.exception),
+            "No se puede enviar el código a Cliente Ficticio SRL por correo "
+            "electrónico: motivo de prueba.",
+        )
+        self.assertEqual(q1.state, "1_draft")
+        signer = self.es(self.signer(q1, self.p1))
+        self.assertEqual(signer.otp_channel, "email")
+        label = signer._sign_workflow_channel_label()
+        self.assertEqual(label, "Por correo electrónico")
 
     def test_02_send_reference_original_fingerprints(self):
         """R1, R8, R16, R17, R52, R53 (test 2): the reference, the original and its

@@ -110,8 +110,13 @@ class SignOcaWorkflowSourceMixin(models.AbstractModel):
         }
 
     # Changes after sending (R119) -----------------------------------------------------
+    def _sign_workflow_watched_in(self, vals):
+        """R119: the watched fields that `vals` changes; a model may leave out
+        values it writes itself that do not change what was signed."""
+        return set(self._sign_workflow_watched_fields()) & set(vals)
+
     def write(self, vals):
-        watched = set(self._sign_workflow_watched_fields()) & set(vals)
+        watched = self._sign_workflow_watched_in(vals)
         result = super().write(vals)
         if watched:
             self.env["sign.oca.request"]._sign_workflow_source_changed(self)

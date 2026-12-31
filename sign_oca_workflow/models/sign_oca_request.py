@@ -205,7 +205,10 @@ class SignOcaRequest(models.Model):
 
     @api.model
     def _sign_workflow_http_meta(self):
-        """R78: the client's address and browser, or empty outside HTTP."""
+        """R78: the client's address and browser, or empty outside HTTP and
+        while handling a webhook (the caller is the provider, not a signer)."""
+        if self.env.context.get("sign_workflow_webhook"):
+            return "", ""
         if not http_request or not getattr(http_request, "httprequest", None):
             return "", ""
         httprequest = http_request.httprequest
@@ -392,7 +395,7 @@ class SignOcaRequest(models.Model):
                         "The code cannot be sent to %(name)s by %(channel)s: "
                         "%(reason)s.",
                         name=signer.partner_id.name,
-                        channel=signer._sign_workflow_channel_label(),
+                        channel=signer._sign_workflow_channel_name(),
                         reason=reason,
                     )
                 )

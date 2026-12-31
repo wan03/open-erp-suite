@@ -152,6 +152,12 @@ msgid "We will send a 6-digit code to %(destination)s."
 msgstr ""
 
 #. module: sign_oca_workflow_whatsapp
+#. odoo-python
+#: code:addons/sign_oca_workflow_whatsapp/models/sign_oca_request_signer.py:0
+msgid "WhatsApp"
+msgstr ""
+
+#. module: sign_oca_workflow_whatsapp
 #: model_terms:ir.ui.view,arch_db:sign_oca_workflow_whatsapp.res_config_settings_view_form
 msgid "WhatsApp account and template"
 msgstr ""

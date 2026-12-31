@@ -168,6 +168,19 @@ class SignOcaRequestSigner(models.Model):
         labels = dict(self._fields["otp_channel"]._description_selection(self.env))
         return labels.get(self.otp_channel, self.otp_channel or "")
 
+    def _sign_workflow_channel_name(self):
+        """R50: the channel's short name, for sentences («correo electrónico»,
+        «WhatsApp»); the labels of the field («Por correo electrónico») stay for
+        lists and forms. Channel modules add `_sign_workflow_channel_name_<channel>`
+        (R49)."""
+        self.ensure_one()
+        channel = self.otp_channel or "none"
+        method = getattr(self, f"_sign_workflow_channel_name_{channel}", None)
+        return method() if method else self._sign_workflow_channel_label()
+
+    def _sign_workflow_channel_name_email(self):
+        return self.env._("e-mail")
+
     def _sign_workflow_channel_unavailable(self):
         """R49, R50: an error message when the signer's channel cannot be used."""
         self.ensure_one()
@@ -780,10 +793,11 @@ class SignOcaRequestSigner(models.Model):
         codes = Otp.search(
             [("signer_id", "=", self.id)], order="created_on desc, id desc"
         )
-        if codes and now < codes[0].created_on + RESEND_WAIT:
-            seconds = math.ceil(
-                (codes[0].created_on + RESEND_WAIT - now).total_seconds()
-            )
+        # R45, R47: a code that was not delivered starts no wait (the signer may
+        # ask again at once, for example by e-mail), but counts for the limit.
+        last = codes.filtered(lambda c: c.state != "failed")[:1]
+        if last and now < last.created_on + RESEND_WAIT:
+            seconds = math.ceil((last.created_on + RESEND_WAIT - now).total_seconds())
             return {
                 "error": env._(
                     "Wait %(seconds)s seconds to ask for another code.",

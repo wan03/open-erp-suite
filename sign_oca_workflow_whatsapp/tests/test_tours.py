@@ -196,3 +196,42 @@ class TestWhatsAppJourneys(WhatsAppSignCommon):
         changed = self.events(q1, "otp_channel_changed")
         self.assertEqual((len(changed), changed.actor), (1, "signer"))
         self.assertEqual(len(self.events(q1, "otp_verified")), 1)
+
+    def test_tour_fallback_at_once_on_a_phone(self):
+        """R45, R47, R141 (#311) on a phone-sized screen: Meta refuses P1's
+        WhatsApp code; without waiting, P1 asks for the code by e-mail on the
+        same page and verifies it. A code that was not delivered starts no
+        wait."""
+        self.browser_size = "390x844"
+        self.touch_enabled = True
+        self.company.sign_workflow_whatsapp_email_fallback = True
+        q1 = self.make_wa_q1()
+        self.send(q1)
+        p1 = self.signer(q1, self.p1)
+        steps = [
+            {"selector": "#o_sign_workflow_consent_check", "click": True},
+            {"selector": ".o_sign_workflow_accept", "click": True},
+            {"selector": ".o_sign_workflow_send_code", "click": True},
+            {
+                "selector": ".o_sign_workflow_error",
+                "contains": "No pudimos enviar el código.",
+            },
+            {"selector": ".o_sign_workflow_email_fallback", "click": True},
+            {
+                "selector": ".o_sign_workflow_message",
+                "contains": "Le enviamos un código de 6 dígitos a c*****e@example.com.",
+            },
+            {"absent": ".o_sign_workflow_email_fallback"},
+            {"selector": "#o_sign_workflow_code_input", "type": "105577"},
+            {"selector": ".o_sign_workflow_verify", "click": True},
+            {"selector": ".o_sign_workflow_message", "contains": "Código verificado."},
+        ]
+        self.meta.queue_error(131026, "Message undeliverable", "Message undeliverable")
+        with self.patch_codes(), self.mock_mail_gateway():
+            self.browser_js(self.page_url(p1), journey(steps), timeout=120)
+        p1.invalidate_recordset()
+        self.assertEqual(p1.otp_channel, "email")
+        self.assertEqual(
+            self.otps(p1).mapped("state"), ["failed", "used"], "WhatsApp, then e-mail"
+        )
+        self.assertEqual(len(self.events(q1, "otp_verified")), 1)

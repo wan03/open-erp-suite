@@ -181,6 +181,8 @@ class WhatsAppSignCommon(SignerPageCommon):
         return body, {
             "Content-Type": "application/json",
             "X-Hub-Signature-256": f"sha256={digest}",
+            # What a webhook from Meta carries; not the signer's browser.
+            "User-Agent": "facebookexternalua",
         }
 
     def post_status(self, wamid, status, errors=None):

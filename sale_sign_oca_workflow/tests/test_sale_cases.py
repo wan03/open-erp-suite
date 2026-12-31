@@ -42,14 +42,59 @@ class TestSaleCases(SaleSignCommon):
         self.assertEqual(third.state, "3_cancel")
 
     def test_r123_other_changes_keep_the_request(self):
-        """R123: a change to something the quotation does not depend on (the
-        customer's reference, the tags) keeps the request waiting."""
+        """R123 (#311): a change to something the signer did not agree to (the
+        salesperson, the tags) keeps the request waiting."""
         so1 = self.make_so1()
         request = self.send_order(so1)
-        so1.with_user(self.u3).write({"client_order_ref": "OC-PRUEBA-1"})
+        tag = self.env["crm.tag"].create({"name": "Etiqueta de prueba"})
+        so1.with_user(self.u3).write(
+            {"user_id": self.u1.id, "tag_ids": [Command.link(tag.id)]}
+        )
+        self.assertEqual(so1.user_id, self.u1)
         self.assertEqual(request.state, "0_sent")
         for field in ("partner_id", "note", "validity_date"):
             self.assertIn(field, so1._sign_workflow_watched_fields())
+        self.assertNotIn("user_id", so1._sign_workflow_watched_fields())
+
+    def test_r123_agreed_header_fields_cancel(self):
+        """R119, R123 (#311): the customer's reference, the order date, the
+        invoicing and delivery addresses and the fiscal position are part of what
+        the signer agreed to: changing any of them cancels the waiting request."""
+        Partner = self.env["res.partner"]
+        invoicing = Partner.create(
+            {
+                "name": "Facturación Ficticia",
+                "type": "invoice",
+                "parent_id": self.p1.id,
+                "email": "facturacion@example.com",
+            }
+        )
+        delivery = Partner.create(
+            {
+                "name": "Almacén Ficticio",
+                "type": "delivery",
+                "parent_id": self.p1.id,
+                "street": "Calle Inventada 1",
+            }
+        )
+        position = self.env["account.fiscal.position"].create(
+            {"name": "Posición fiscal de prueba", "company_id": self.company.id}
+        )
+        changes = {
+            "client_order_ref": "OC-PRUEBA-1",
+            "date_order": "2027-03-02 10:00:00",
+            "partner_invoice_id": invoicing.id,
+            "partner_shipping_id": delivery.id,
+            "fiscal_position_id": position.id,
+        }
+        so1 = self.make_so1()
+        for field, value in changes.items():
+            with self.subTest(field=field):
+                self.assertIn(field, so1._sign_workflow_watched_fields())
+                request = self.send_order(so1)
+                so1.with_user(self.u3).write({field: value})
+                self.assertEqual(request.state, "3_cancel")
+                self.assertEqual(request.cancel_reason, CHANGED)
 
     def test_r123_watched_header_field(self):
         """R123: changing the payment terms of the quotation cancels."""

@@ -18,7 +18,7 @@ from odoo.addons.sign_oca_workflow.tests.test_flow import mails_to
 
 from .common import FAILED, MASKED_PHONE, PHONE_NUMBER_ID, WhatsAppSignCommon, answer
 
-REFUSED = "No se puede enviar el código a Cliente Ficticio SRL por "
+REFUSED = "No se puede enviar el código a Cliente Ficticio SRL por WhatsApp: "
 UNDELIVERABLE = [
     {
         "code": 131026,
@@ -78,6 +78,13 @@ class TestAvailability(WhatsAppSignCommon):
         self.assertIn("codigo_firma", message)
         self.assertIn("Pendiente", message)
         self.assertEqual(q1.state, "1_draft")
+
+    def test_r50_channel_name(self):
+        """R50, R133 (#311): sentences name the channel «WhatsApp»; its label
+        stays «Por WhatsApp»."""
+        signer = self.es(self.signer(self.make_wa_q1(), self.p1))
+        self.assertEqual(signer._sign_workflow_channel_name(), "WhatsApp")
+        self.assertEqual(signer._sign_workflow_channel_label(), "Por WhatsApp")
 
     def test_71_opted_out(self):
         """R136, R50 (test 71): P1 opted out: the WhatsApp module's reason is
@@ -305,6 +312,43 @@ class TestWhatsAppCode(WhatsAppSignCommon):
         self.post_status("wamid.OTP1", "failed", UNDELIVERABLE)
         self.assertEqual(len(self.events(self.q1, "otp_delivery_failed")), 1)
 
+    def test_r140_webhook_event_without_client_data(self):
+        """R78, R140 (#311): the event written from Meta's webhook leaves the
+        address and the browser empty: they are Meta's, not the signer's. The
+        signer's own events keep theirs."""
+        self.meta.queue.append(answer("wamid.OTP1"))
+        with self.patch_codes():
+            self.send_code(self.s1)
+        sent = self.events(self.q1, "otp_sent")
+        self.assertTrue(sent.ip)
+        self.assertTrue(sent.user_agent)
+        self.post_status("wamid.OTP1", "failed", UNDELIVERABLE)
+        event = self.events(self.q1, "otp_delivery_failed")
+        self.assertEqual(len(event), 1)
+        self.assertEqual((event.ip, event.user_agent), ("", ""))
+        self.assertEqual(event.actor, "system")
+
+    def test_r45_failed_status_starts_no_wait(self):
+        """R45, R140 (#311): once Meta reports that the code was not delivered,
+        the signer can ask for another at once; the failed code still counts for
+        the limit of five an hour."""
+        self.meta.queue.append(answer("wamid.OTP1"))
+        with self.patch_codes():
+            self.send_code(self.s1)
+            with freeze_time("2027-03-01 13:00:05"):
+                early = self.send_code(self.s1)
+            self.assertEqual(
+                early["error"], "Espere 55 segundos para pedir otro código."
+            )
+            self.post_status("wamid.OTP1", "failed", UNDELIVERABLE)
+            self.meta.queue.append(answer("wamid.OTP2"))
+            with freeze_time("2027-03-01 13:00:10"):
+                result = self.send_code(self.s1)
+        self.assertTrue(result.get("ok"), result)
+        first, second = self.otps(self.s1)
+        self.assertEqual(first.state, "failed")
+        self.assertEqual(second.provider_message_id, "wamid.OTP2")
+
     def test_74_delivered_and_read(self):
         """R140 (test 74): `delivered` and `read` set the delivery status, with
         no event; a status never goes back; the page and the request form show
@@ -359,16 +403,10 @@ class TestWhatsAppCode(WhatsAppSignCommon):
             )
             info = self.info(self.s1)["workflow"]["code"]["whatsapp"]
             self.assertTrue(info["fallback"])
-            # The waiting time between two codes still applies; nothing changes.
-            with freeze_time("2027-03-01 13:00:10"):
-                early = self.route(self.s1, "code/email")
-            self.assertEqual(
-                early, {"error": "Espere 50 segundos para pedir otro código."}
-            )
-            self.assertEqual(self.s1.otp_channel, "whatsapp")
-            self.assertFalse(self.events(self.q1, "otp_channel_changed"))
+            # The code that failed does not start the waiting time (#311): the
+            # signer asks for the e-mail at once.
             with (
-                freeze_time("2027-03-01 13:01:00"),
+                freeze_time("2027-03-01 13:00:10"),
                 self.mock_mail_gateway(mail_unlink_sent=True),
             ):
                 result = self.route(self.s1, "code/email")

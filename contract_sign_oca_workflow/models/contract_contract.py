@@ -54,6 +54,7 @@ class ContractContract(models.Model):
         return lines
 
     def _sign_workflow_watched_fields(self):
+        """R130: what the signer agreed to. The responsible is not part of it."""
         return [
             "partner_id",
             "invoice_partner_id",
@@ -63,6 +64,9 @@ class ContractContract(models.Model):
             "currency_id",
             "note",
             "date_end",
+            "name",
+            "code",
+            "date",
         ]
 
     def _sign_workflow_document_name(self):
