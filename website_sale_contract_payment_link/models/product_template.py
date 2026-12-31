@@ -11,8 +11,7 @@ class ProductTemplate(models.Model):
         paid by a link sent with each invoice (R120)."""
         self.ensure_one()
         return bool(
-            self.is_contract
-            and self.sudo()._website_contract_template().charge_by_link
+            self.is_contract and self.sudo()._website_contract_template().charge_by_link
         )
 
     def _website_contract_recurrence_lines(self):

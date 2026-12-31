@@ -112,6 +112,4 @@ class TestLinkPurchase(ShopContractLinkDemoCommon):
         self.assertTrue(charged.charge_automatically)
         self.assertEqual(charged.payment_token_id, tx.token_id)
         for contract in contracts:
-            self.assertAlmostEqual(
-                self.contract_invoice(contract).amount_residual, 0.0
-            )
+            self.assertAlmostEqual(self.contract_invoice(contract).amount_residual, 0.0)
