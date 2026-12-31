@@ -74,3 +74,45 @@ invitation or on the request:
 - Linux: `sha256sum documento.pdf`
 - macOS: `shasum -a 256 documento.pdf`
 - Windows: `certutil -hashfile documento.pdf SHA256`
+
+**When everyone has signed**
+
+- The request is stamped: every page gets a footer line with the reference, the address
+  of the check page and a verification code (the company setting "Stamp the pages"
+  turns this off). The fingerprint of this final document is kept.
+- The request gets the evidence package (`Evidencia <reference>.json`) and the
+  completion certificate (`Certificado <reference>.pdf`). Each signer and the
+  responsible receive the signed document and the certificate by e-mail. Under the
+  legal choice "masked", the certificate sent to a signer masks the other signers'
+  e-mail and IP address and leaves out their browser and location.
+- For the number of days set in the settings, the signer's link offers both files for
+  download; afterwards it asks the signer to request a copy from the company.
+
+**How a third party checks a signed document**
+
+1. Compute the SHA-256 fingerprint of the signed PDF (see above) and compare it with
+   "Signed document fingerprint" on the certificate, or open `/verificar-firma` on the
+   company's server and enter the verification code, or choose the PDF: the browser
+   computes its fingerprint and sends only that.
+2. Ask the company for the evidence package and run the script shipped with the module:
+
+   ```
+   python3 tools/verificar_evidencia.py Evidencia-FIRMA-2027-00001.json documento.pdf
+   ```
+
+   It needs only Python 3. It recomputes the hash of every event and the last hash of
+   the record and, when a PDF is given, compares its fingerprint with the signed and
+   the original document. It ends with code 0 when everything matches and 1 otherwise.
+   Anyone can also recompute the hashes with another SHA-256 tool: each event is the
+   JSON object of its fields `seq`, `type`, `at`, `request`, `signer`, `actor`, `ip`,
+   `user_agent`, `doc_sha256` and `data`, written with sorted keys, no spaces and
+   UTF-8 characters as they are; its hash is the SHA-256 of the previous hash, a newline
+   and that JSON. The first previous hash is 64 zeros.
+3. Compare the last hash of the record in the package with the one printed on a copy of
+   the certificate that the signers received by e-mail.
+
+The fingerprints show whether a file is the one recorded. The chain of events shows
+that the record was not changed after the certificate went out, as long as someone
+outside the company keeps that certificate. Times come from the company's server clock,
+and a code shows control of an e-mail box or phone number at that time, not who the
+person is.

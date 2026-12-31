@@ -38,4 +38,72 @@
             </div>
         </t>
     </template>
+
+    <!-- R92: the signer link after completion, with the two downloads. -->
+    <template id="portal_completed" name="Signing workflow: signed document">
+        <t t-call="sign_oca_workflow.portal_message">
+            <div class="d-flex flex-wrap gap-2 mt-3 o_sign_workflow_downloads">
+                <a
+                    t-foreach="downloads"
+                    t-as="download"
+                    class="btn btn-primary"
+                    t-att-href="download[1]"
+                    t-out="download[0]"
+                />
+            </div>
+        </t>
+    </template>
+
+    <!-- R82: the public check page. The file chosen never leaves the browser:
+         only its SHA-256 is sent, computed with the Web Crypto API, which works
+         only in a secure context (HTTPS or localhost). -->
+    <template id="check_page" name="Signing workflow: check a signed document">
+        <t t-call="sign_oca_workflow.portal_message">
+            <form class="o_sign_workflow_check mt-3" autocomplete="off">
+                <div class="mb-3">
+                    <label
+                        class="form-label"
+                        for="o_sign_workflow_check_code"
+                    >Verification code</label>
+                    <input
+                        type="text"
+                        class="form-control"
+                        id="o_sign_workflow_check_code"
+                        maxlength="20"
+                        placeholder="XXXX-XXXX-XXXX"
+                    />
+                </div>
+                <div class="mb-3 d-none o_sign_workflow_check_file">
+                    <label
+                        class="form-label"
+                        for="o_sign_workflow_check_pdf"
+                    >Or choose the PDF file</label>
+                    <input
+                        type="file"
+                        class="form-control"
+                        id="o_sign_workflow_check_pdf"
+                        accept="application/pdf,.pdf"
+                    />
+                </div>
+                <div class="mb-3">
+                    <label
+                        class="form-label"
+                        for="o_sign_workflow_check_sha256"
+                    >SHA-256 fingerprint</label>
+                    <input
+                        type="text"
+                        class="form-control"
+                        id="o_sign_workflow_check_sha256"
+                        maxlength="64"
+                    />
+                </div>
+                <button
+                    type="submit"
+                    class="btn btn-primary o_sign_workflow_check_submit"
+                >Check the document</button>
+            </form>
+            <div class="alert d-none mt-3 o_sign_workflow_check_result" role="status" />
+            <t t-call-assets="sign_oca_workflow.assets_check" t-css="false" />
+        </t>
+    </template>
 </odoo>

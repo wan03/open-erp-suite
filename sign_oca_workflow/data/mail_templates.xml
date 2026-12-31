@@ -128,4 +128,28 @@
             </div>
         </field>
     </record>
+    <!-- R91: the signed document and the certificate, to each signer and to the
+         responsible. Recipients and attachments are given when sending. -->
+    <record id="mail_template_completed" model="mail.template">
+        <field name="name">Signature: signed document</field>
+        <field name="model_id" ref="sign_oca.model_sign_oca_request" />
+        <field
+            name="subject"
+        >{{ object._sign_workflow_completed_mail_values()['subject'] }}</field>
+        <field
+            name="email_from"
+        >{{ object.company_id.email_formatted or user.email_formatted }}</field>
+        <field name="lang">{{ object._sign_workflow_lang() }}</field>
+        <field name="auto_delete" eval="False" />
+        <field name="use_default_to" eval="False" />
+        <field name="body_html" type="html">
+            <div style="margin: 0px; padding: 0px; font-size: 14px;">
+                <t
+                    t-set="values"
+                    t-value="object._sign_workflow_completed_mail_values()"
+                />
+                <p t-foreach="values['paragraphs']" t-as="line" t-out="line" />
+            </div>
+        </field>
+    </record>
 </odoo>

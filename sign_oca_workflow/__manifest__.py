@@ -18,6 +18,7 @@
         "data/mail_templates.xml",
         "data/ir_cron.xml",
         "reports/report_evidence.xml",
+        "reports/report_certificate.xml",
         "templates/portal_templates.xml",
         "views/sign_oca_request_views.xml",
         "views/sign_oca_texts_views.xml",
@@ -26,6 +27,9 @@
         "wizards/sign_oca_workflow_manage_views.xml",
     ],
     "assets": {
+        "sign_oca_workflow.assets_check": [
+            "sign_oca_workflow/static/src/check_page/check_page.js",
+        ],
         "oca_sign.assets_frontend_sign": [
             "sign_oca_workflow/static/src/signer_page/signer_page.xml",
             "sign_oca_workflow/static/src/signer_page/signer_page.scss",

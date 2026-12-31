@@ -6,7 +6,10 @@ protection, evidence, retention, cancellation, completion and the source record
 
 import base64
 import io
+import json
 import logging
+import re
+import secrets
 from datetime import date, datetime, time, timedelta
 
 import pytz
@@ -21,12 +24,15 @@ from odoo.http import request as http_request
 from odoo.tools import format_date
 from odoo.tools.pdf import PdfReader, PdfWriter
 
-from .evidence_format import sha256_hex
+from .evidence_format import mask_email, mask_ip, sha256_hex
 from .internal import internal, is_internal
 
 _logger = logging.getLogger(__name__)
 
 BLOCKS_PER_PAGE = 4
+# R86: verification codes, without I, O, 0 and 1.
+VERIFICATION_ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"
+PACKAGE_FORMAT = "sign_oca_workflow.evidence/1"
 SIGNATURE_SIZE = (60 * mm, 20 * mm)
 NAME_FIELD_HEIGHT = 7 * mm
 
@@ -90,6 +96,18 @@ class SignOcaRequest(models.Model):
     )
     evidence_event_count = fields.Integer(compute="_compute_evidence_event_count")
     cancel_reason = fields.Text(readonly=True, copy=False)
+    # Completion (R80, R86, R88, R110)
+    final_sha256 = fields.Char(string="Final SHA-256", readonly=True, copy=False)
+    verification_code = fields.Char(readonly=True, copy=False, index=True)
+    package_sha256 = fields.Char(
+        string="Evidence package SHA-256", readonly=True, copy=False
+    )
+    statement_id = fields.Many2one(
+        "sign.oca.certificate.statement",
+        string="Certificate statement",
+        readonly=True,
+        copy=False,
+    )
     # Flow (R20, R23, R11)
     expiry_date = fields.Date(string="Deadline", copy=False)
     reminder_interval_days = fields.Integer(string="Remind every (days)")
@@ -101,6 +119,9 @@ class SignOcaRequest(models.Model):
     _sign_workflow_reminders_positive = models.Constraint(
         "CHECK(reminder_interval_days >= 0 AND reminder_limit >= 0)",
         "Reminder days and number cannot be negative.",
+    )
+    _sign_workflow_verification_code_unique = models.Constraint(
+        "UNIQUE(verification_code)", "A verification code is used once."
     )
 
     @api.model_create_multi
@@ -906,11 +927,442 @@ class SignOcaRequest(models.Model):
         self._sign_workflow_run_source_hook()
 
     def _sign_workflow_finalize(self):
-        """R86-R92: hook for the final document, evidence and certificate."""
+        """R86-R91: final document, `completed` event, evidence package,
+        certificate, `certificate_issued` event and completion e-mails."""
+        self.ensure_one()
+        company = self.company_id
+        code = self._sign_workflow_new_verification_code()
+        raw = self._sign_workflow_data_raw()
+        if company.sign_workflow_stamp_pages:
+            raw = self._sign_workflow_stamp(raw, code)
+            internal(self).write({"data": base64.b64encode(raw)})
+        final = sha256_hex(raw)
+        internal(self).write(
+            {
+                "verification_code": code,
+                "final_sha256": final,
+                "current_sha256": final,
+                "statement_id": company.sign_workflow_statement_id.id,
+            }
+        )
         self._sign_workflow_event(
             "completed",
-            data={"signers": len(self._sign_workflow_signers())},
+            data={
+                "final_sha256": final,
+                "verification_code": code,
+                "signers": len(self._sign_workflow_signers()),
+            },
+            doc_sha256=final,
         )
+        package = self._sign_workflow_package_bytes()
+        package_sha256 = sha256_hex(package)
+        internal(self).write({"package_sha256": package_sha256})
+        Attachment = self.env["ir.attachment"].sudo()
+        reference = self.workflow_ref
+        Attachment.create(
+            {
+                "name": f"Evidencia {reference}.json",
+                "raw": package,
+                "mimetype": "application/json",
+                "res_model": self._name,
+                "res_id": self.id,
+            }
+        )
+        certificate = self._sign_workflow_certificate_pdf()
+        certificate_name = f"Certificado {reference}.pdf"
+        internal_certificate = Attachment.create(
+            {
+                "name": certificate_name,
+                "raw": certificate,
+                "mimetype": "application/pdf",
+                "res_model": self._name,
+                "res_id": self.id,
+            }
+        )
+        self._sign_workflow_event(
+            "certificate_issued",
+            data={
+                "certificate_sha256": sha256_hex(certificate),
+                "package_sha256": package_sha256,
+            },
+            doc_sha256=final,
+        )
+        final_document = Attachment.create(
+            {
+                "name": self._sign_workflow_final_filename(),
+                "raw": raw,
+                "mimetype": "application/pdf",
+                "res_model": self._name,
+                "res_id": self.id,
+            }
+        )
+        # R92, R109: each signer's own version of the certificate.
+        for signer in self._sign_workflow_signers():
+            Attachment.create(
+                {
+                    "name": certificate_name,
+                    "raw": self._sign_workflow_certificate_pdf(viewer=signer),
+                    "mimetype": "application/pdf",
+                    "res_model": signer._name,
+                    "res_id": signer.id,
+                }
+            )
+        self._sign_workflow_send_completion(final_document, internal_certificate)
+
+    def _sign_workflow_final_filename(self):
+        name = self.filename or self.name or self.workflow_ref or "documento"
+        return name if name.lower().endswith(".pdf") else f"{name}.pdf"
+
+    # Final stamp (R86) ----------------------------------------------------------------
+    @api.model
+    def _sign_workflow_new_verification_code(self):
+        """R86: 12 characters without I, O, 0 and 1, in groups of four, unique."""
+        while True:
+            chars = "".join(secrets.choice(VERIFICATION_ALPHABET) for _i in range(12))
+            code = "-".join(chars[i : i + 4] for i in range(0, 12, 4))
+            if not self.sudo().search_count([("verification_code", "=", code)]):
+                return code
+
+    @api.model
+    def _sign_workflow_normalize_code(self, value):
+        chars = "".join(c for c in (value or "").upper() if c.isalnum())
+        if len(chars) != 12:
+            return False
+        return "-".join(chars[i : i + 4] for i in range(0, 12, 4))
+
+    def _sign_workflow_stamp_line(self, code):
+        self.ensure_one()
+        return self._sign_workflow_es().env._(
+            "Signed electronically · %(ref)s · Verification: %(url)s/verificar-firma "
+            "· Code %(code)s",
+            ref=self.workflow_ref,
+            url=self.get_base_url(),
+            code=code,
+        )
+
+    def _sign_workflow_stamp(self, raw, code):
+        """R86: a 7-point footer line, 12 points above the bottom of each page."""
+        self.ensure_one()
+        line = self._sign_workflow_stamp_line(code)
+        reader = PdfReader(io.BytesIO(raw), strict=False)
+        writer = PdfWriter()
+        for page in reader.pages:
+            box = page.mediaBox
+            left, bottom = float(box.getLowerLeft_x()), float(box.getLowerLeft_y())
+            width, height = float(box.getWidth()), float(box.getHeight())
+            buffer = io.BytesIO()
+            overlay = canvas.Canvas(buffer, pagesize=(left + width, bottom + height))
+            overlay.setFont("Helvetica", 7)
+            overlay.drawCentredString(left + width / 2, bottom + 12, line)
+            overlay.save()
+            page.mergePage(PdfReader(io.BytesIO(buffer.getvalue())).pages[0])
+            writer.addPage(page)
+        output = io.BytesIO()
+        writer.write(output)
+        return output.getvalue()
+
+    # Evidence package (R80) -----------------------------------------------------------
+    @api.model
+    def _sign_workflow_utc(self, value):
+        return value.strftime("%Y-%m-%dT%H:%M:%SZ") if value else None
+
+    def _sign_workflow_signed_event(self, signer):
+        return self.evidence_event_ids.filtered(
+            lambda e: e.type == "signed" and e.signer_id == signer
+        )[-1:]
+
+    def _sign_workflow_package_signer(self, signer):
+        signed = self._sign_workflow_signed_event(signer)
+        signed_data = json.loads(signed.data or "{}") if signed else {}
+        acceptance = signer.sudo().consent_acceptance_ids[:1]
+        channel = signer.otp_channel or "none"
+        values = {
+            "key": signer.workflow_key,
+            "step": signer.sign_step,
+            "role": signer.role_id.name or "",
+            "name": signer.partner_id.name or "",
+            "email": signer.partner_id.email or "",
+            "state": signer.workflow_state or "",
+            "invited_at": self._sign_workflow_utc(signer.invited_on),
+            "signed_at": self._sign_workflow_utc(signer.signed_on),
+            "sha256_before": signer.sha256_before or None,
+            "sha256_after": signer.sha256_after or None,
+            "ip": signed.ip or "" if signed else "",
+            "user_agent": signed.user_agent or "" if signed else "",
+            "consent": {
+                "version": acceptance.text_id.version or None,
+                "lang": acceptance.lang or None,
+                "body_sha256": acceptance.text_id.body_sha256 or None,
+                "rendered_sha256": acceptance.rendered_sha256 or None,
+                "rendered_html": acceptance.rendered_html or None,
+                "accepted_at": self._sign_workflow_utc(acceptance.accepted_on),
+            },
+            "code": {
+                "channel": channel,
+                "destination": signer.otp_destination_masked or None
+                if channel != "none"
+                else None,
+                "verified_at": self._sign_workflow_utc(signer.otp_verified_on),
+            },
+        }
+        if signed_data.get("location"):
+            values["location"] = signed_data["location"]
+        # R80: a channel module adds what its code was sent to (the phone).
+        values.update(signer._sign_workflow_package_contact())
+        return values
+
+    def _sign_workflow_evidence_package(self):
+        """R80: everything needed to check the signature later, events included."""
+        self.ensure_one()
+        company = self.company_id
+        events = self.evidence_event_ids.sorted("seq")
+        sent = events.filtered(lambda e: e.type == "sent")[:1]
+        completed = events.filtered(lambda e: e.type == "completed")[-1:]
+        signers = self.signer_ids.filtered("workflow_key").sorted(
+            lambda s: (len(s.workflow_key), s.workflow_key)
+        )
+        event_values = []
+        for event in events:
+            values = event._canonical_values()
+            values.update({"prev_hash": event.prev_hash, "hash": event.hash})
+            event_values.append(values)
+        return {
+            "format": PACKAGE_FORMAT,
+            "request": {
+                "reference": self.workflow_ref,
+                "name": self.name or "",
+                "company": company.name or "",
+                "company_vat": company.vat or "",
+                "responsible": self.user_id.name or "",
+                "sent_at": self._sign_workflow_utc(sent.at),
+                "completed_at": self._sign_workflow_utc(completed.at),
+                "expiry_date": self.expiry_date.isoformat()
+                if self.expiry_date
+                else None,
+                "time_zone": str(self._sign_workflow_tz()),
+            },
+            "documents": {
+                "original_filename": self.original_filename or "",
+                "original_sha256": self.original_sha256,
+                "final_sha256": self.final_sha256,
+                "pages": self._sign_workflow_page_count(),
+                "verification_code": self.verification_code,
+            },
+            "signers": [self._sign_workflow_package_signer(s) for s in signers],
+            "events": event_values,
+            "chain_head": events[-1:].hash or None,
+        }
+
+    def _sign_workflow_package_bytes(self):
+        return json.dumps(
+            self._sign_workflow_evidence_package(),
+            sort_keys=True,
+            ensure_ascii=False,
+            indent=2,
+        ).encode("utf-8")
+
+    def _sign_workflow_page_count(self):
+        try:
+            return len(
+                PdfReader(
+                    io.BytesIO(self._sign_workflow_data_raw()), strict=False
+                ).pages
+            )
+        except Exception:  # noqa: BLE001 - a count is informative only
+            return None
+
+    # Certificate (R88-R90, R109) ------------------------------------------------------
+    def _sign_workflow_certificate_pdf(self, viewer=None):
+        report = self.env["ir.actions.report"].sudo()
+        context = {"sign_workflow_viewer": viewer.id if viewer else False}
+        content, _type = report.with_context(**context)._render_qweb_pdf(
+            "sign_oca_workflow.action_report_certificate", self.ids
+        )
+        return content
+
+    def _sign_workflow_certificate_viewer(self):
+        viewer_id = self.env.context.get("sign_workflow_viewer")
+        return self.env["sign.oca.request.signer"].sudo().browse(viewer_id or [])
+
+    def _sign_workflow_certificate_signers(self):
+        """R88, R109: one row per signer in step order; for the version sent to a
+        signer under L3 `masked`, the other signers' data is masked."""
+        self.ensure_one()
+        viewer = self._sign_workflow_certificate_viewer()
+        masked = bool(viewer) and (
+            self.company_id.sign_workflow_certificate_party_data != "full"
+        )
+        rows = []
+        signers = self._sign_workflow_signers().sorted(
+            lambda s: (s.sign_step, len(s.workflow_key or ""), s.workflow_key or "")
+        )
+        for signer in signers:
+            values = self._sign_workflow_package_signer(signer)
+            hide = masked and signer != viewer
+            acceptance = signer.sudo().consent_acceptance_ids[:1]
+            rows.append(
+                {
+                    "name": values["name"],
+                    "email": mask_email(values["email"]) if hide else values["email"],
+                    "role": values["role"],
+                    "step": values["step"],
+                    "invited": self._sign_workflow_format_datetime(signer.invited_on),
+                    "viewed": self._sign_workflow_format_datetime(
+                        signer.first_viewed_on
+                    ),
+                    "consent_version": acceptance.text_id.version or "",
+                    "consent_accepted": self._sign_workflow_format_datetime(
+                        acceptance.accepted_on
+                    ),
+                    "consent_sha256": acceptance.rendered_sha256 or "",
+                    "code_channel": values["code"]["channel"],
+                    "code_destination": values["code"]["destination"] or "",
+                    "code_verified": self._sign_workflow_format_datetime(
+                        signer.otp_verified_on
+                    ),
+                    "signed_utc": values["signed_at"] or "",
+                    "signed_local": self._sign_workflow_format_datetime(
+                        signer.signed_on, with_seconds=True
+                    ),
+                    "ip": mask_ip(values["ip"]) if hide else values["ip"],
+                    "user_agent": "" if hide else values["user_agent"],
+                    "location": ""
+                    if hide or not values.get("location")
+                    else "{latitude}, {longitude}".format(**values["location"]),
+                    "sha256_after": values["sha256_after"] or "",
+                }
+            )
+        return rows
+
+    def _sign_workflow_certificate_summary(self):
+        self.ensure_one()
+        events = self.evidence_event_ids.sorted("seq")
+        completed = events.filtered(lambda e: e.type == "completed")[-1:]
+        sent = events.filtered(lambda e: e.type == "sent")[:1]
+        return {
+            "events": len(events),
+            "chain_head": completed.hash or events[-1:].hash or "",
+            "sent": self._sign_workflow_format_datetime(sent.at),
+            "completed": self._sign_workflow_format_datetime(completed.at),
+            "pages": self._sign_workflow_page_count() or "",
+        }
+
+    # Completion e-mails (R91) ---------------------------------------------------------
+    def _sign_workflow_completed_mail_values(self):
+        self.ensure_one()
+        env = self.env
+        return {
+            "subject": env._(
+                "Signed document: %(document)s (%(ref)s)",
+                document=self.name or "",
+                ref=self.workflow_ref or "",
+            ),
+            "paragraphs": [
+                env._(
+                    "Every signer signed «%(document)s». The signed document and the "
+                    "completion certificate are attached. Keep both files: the "
+                    "certificate lets you check later that the document did not "
+                    "change.",
+                    document=self.name or "",
+                )
+            ],
+        }
+
+    def _sign_workflow_send_completion(self, final_document, internal_certificate):
+        """R91: one e-mail to each active signer (when the company sends copies)
+        and one to the responsible, with the final document and the certificate."""
+        self.ensure_one()
+        template = self.env.ref("sign_oca_workflow.mail_template_completed").sudo()
+        recipients = []
+        if self.company_id.sign_oca_send_sign_request_copy:
+            Attachment = self.env["ir.attachment"].sudo()
+            for signer in self._sign_workflow_signers():
+                if not signer.partner_id.email:
+                    continue
+                certificate = Attachment.search(
+                    [
+                        ("res_model", "=", signer._name),
+                        ("res_id", "=", signer.id),
+                    ],
+                    order="id desc",
+                    limit=1,
+                )
+                recipients.append((signer.partner_id.email, certificate))
+        if self.user_id.email:
+            recipients.append((self.user_id.email, internal_certificate))
+        mails = self.env["mail.mail"].sudo()
+        for address, certificate in recipients:
+            mail_id = template.send_mail(
+                self.id,
+                email_values={
+                    "model": False,
+                    "res_id": False,
+                    "recipient_ids": [],
+                    "email_to": address,
+                    "attachment_ids": [(6, 0, (final_document | certificate).ids)],
+                },
+            )
+            mails |= mails.browse(mail_id)
+        return mails
+
+    # Downloads (R92) ------------------------------------------------------------------
+    def _sign_workflow_downloads_open(self):
+        self.ensure_one()
+        if self.state != "2_signed" or not self.closed_on:
+            return False
+        days = self.company_id.sign_workflow_download_days
+        return fields.Datetime.now() <= self.closed_on + timedelta(days=days)
+
+    # Public check (R82) ---------------------------------------------------------------
+    @api.model
+    def _sign_workflow_check_lookup(self, code=None, fingerprint=None):
+        """R82: a completed workflow request by verification code or by the
+        fingerprint of its final document; never by the original's."""
+        env = self.env
+        not_found = {
+            "found": False,
+            "message": env._(
+                "We did not find a signed document with that code or that "
+                "fingerprint. This does not prove that the document is false: check "
+                "that you chose the file you received by e-mail, without opening it "
+                "and saving it again."
+            ),
+        }
+        code = self._sign_workflow_normalize_code(code if isinstance(code, str) else "")
+        fingerprint = (fingerprint if isinstance(fingerprint, str) else "").strip()
+        fingerprint = fingerprint.lower()
+        if not re.fullmatch(r"[0-9a-f]{64}", fingerprint):
+            fingerprint = False
+        criteria = []
+        if code:
+            criteria.append(("verification_code", "=", code))
+        if fingerprint:
+            criteria.append(("final_sha256", "=", fingerprint))
+        if not criteria:
+            return not_found
+        domain = [("workflow_enabled", "=", True), ("state", "=", "2_signed")]
+        if len(criteria) == 2:
+            domain.append("|")
+        found = self.sudo().search(domain + criteria, limit=1)
+        if not found:
+            return not_found
+        completed = found.evidence_event_ids.filtered(lambda e: e.type == "completed")
+        when = completed[-1:].at or found.closed_on
+        return {
+            "found": True,
+            "message": env._(
+                "Matches the signed document %(ref)s of %(company)s, completed on "
+                "%(date)s. Signers: %(count)s. Fingerprint of the signed document: "
+                "%(fingerprint)s.",
+                ref=found.workflow_ref,
+                company=found.company_id.name,
+                date=found._sign_workflow_format_date(
+                    found._sign_workflow_local(when).date()
+                ),
+                count=len(found._sign_workflow_signers()),
+                fingerprint=found.final_sha256,
+            ),
+        }
 
     def _sign_workflow_run_source_hook(self):
         """R121: tell the source record; a failure does not undo the completion."""

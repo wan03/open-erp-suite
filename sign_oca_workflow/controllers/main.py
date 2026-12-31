@@ -13,7 +13,7 @@ import base64
 
 from odoo import http
 from odoo.exceptions import UserError
-from odoo.http import request
+from odoo.http import content_disposition, request
 from odoo.tools import consteq
 
 from odoo.addons.sign_oca.controllers.main import PortalSign
@@ -174,6 +174,31 @@ class SignWorkflowPortal(PortalSign):
                 )
         if sign_request._sign_workflow_can_act() and signer.workflow_state == "invited":
             return None
+        if (
+            sign_request.state == "2_signed"
+            and sign_request._sign_workflow_downloads_open()
+        ):
+            # R92: the signed document and the certificate, for a while.
+            mark_response()
+            return request.render(
+                "sign_oca_workflow.portal_completed",
+                {
+                    "title": env._("Signed document"),
+                    "message": signer._sign_workflow_state_message(),
+                    "company": company,
+                    "lang": request.env.lang,
+                    "downloads": [
+                        (
+                            env._("Download the signed document"),
+                            self._sign_workflow_download_url(signer, "document"),
+                        ),
+                        (
+                            env._("Download the certificate"),
+                            self._sign_workflow_download_url(signer, "certificate"),
+                        ),
+                    ],
+                },
+            )
         return self._sign_workflow_message_page(
             env._("Signature request"),
             signer._sign_workflow_state_message(),
@@ -302,3 +327,103 @@ class SignWorkflowPortal(PortalSign):
             return {"ok": True, "message": message}
 
         return self._sign_workflow_step(signer_id, access_token, refuse)
+
+    # Downloads after completion (R92) ------------------------------------------------
+    def _sign_workflow_download_url(self, signer, kind):
+        return f"/sign_oca_workflow/download/{signer.id}/{signer.access_token}/{kind}"
+
+    @http.route(
+        "/sign_oca_workflow/download/<int:signer_id>/<string:access_token>"
+        "/<any(document,certificate):kind>",
+        type="http",
+        auth="public",
+        methods=["GET"],
+    )
+    def sign_workflow_download(self, signer_id, access_token, kind):
+        signer, status = self._sign_workflow_signer(signer_id, access_token)
+        if status:
+            return self._sign_workflow_error_page(status)
+        sign_request = signer.request_id
+        company = sign_request.company_id
+        self._sign_workflow_lang(company)
+        env = request.env
+        if not (
+            sign_request.workflow_enabled
+            and sign_request._sign_workflow_downloads_open()
+        ):
+            return self._sign_workflow_message_page(
+                env._("Signed document"),
+                signer._sign_workflow_state_message(),
+                status=403,
+                company=company,
+            )
+        if kind == "document":
+            raw = sign_request._sign_workflow_data_raw()
+            filename = sign_request._sign_workflow_final_filename()
+        else:
+            attachment = (
+                request.env["ir.attachment"]
+                .sudo()
+                .search(
+                    [("res_model", "=", signer._name), ("res_id", "=", signer.id)],
+                    order="id desc",
+                    limit=1,
+                )
+            )
+            raw, filename = attachment.raw, attachment.name
+        if not raw:
+            return self._sign_workflow_error_page(404)
+        sign_request._sign_workflow_event(
+            "downloaded", signer=signer, actor="signer", data={"file": kind}
+        )
+        mark_response()
+        return request.make_response(
+            raw,
+            headers=[
+                ("Content-Type", "application/pdf"),
+                ("Content-Disposition", content_disposition(filename)),
+            ],
+        )
+
+    # Public check page (R82, R83) ----------------------------------------------------
+    def _sign_workflow_check_company(self):
+        return request.env.ref("base.main_company").sudo()
+
+    @http.route("/verificar-firma", type="http", auth="public", methods=["GET"])
+    def sign_workflow_check_page(self, **kwargs):
+        company = self._sign_workflow_check_company()
+        self._sign_workflow_lang(company)
+        env = request.env
+        mark_response()
+        return request.render(
+            "sign_oca_workflow.check_page",
+            {
+                "title": env._("Check a signed document"),
+                "message": env._(
+                    "Enter the verification code printed on the certificate, or "
+                    "choose the signed PDF: its fingerprint is computed in your "
+                    "browser and only the fingerprint is sent."
+                ),
+                "company": company,
+                "lang": request.env.lang,
+            },
+        )
+
+    @http.route("/verificar-firma/consulta", type="jsonrpc", auth="public")
+    def sign_workflow_check(self, code="", sha256="", **kwargs):
+        company = self._sign_workflow_check_company()
+        self._sign_workflow_lang(company)
+        env = request.env
+        Throttle = env["sign.oca.workflow.throttle"].sudo()
+        address = client_address()
+        if Throttle._is_blocked("check", address):
+            mark_response(429)
+            return {
+                "found": False,
+                "message": env._("Too many lookups. Wait a minute."),
+            }
+        Throttle._hit("check", address)
+        mark_response()
+        return env["sign.oca.request"]._sign_workflow_check_lookup(
+            code=code, fingerprint=sha256
+        )

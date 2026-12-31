@@ -89,14 +89,44 @@ msgid "%(value)s (%(years)s years, «%(rule)s»)"
 msgstr "%(value)s (%(years)s años, «%(rule)s»)"
 
 #. module: sign_oca_workflow
+#: model:ir.actions.report,print_report_name:sign_oca_workflow.action_report_certificate
+msgid "'Certificado %s' % (object.workflow_ref or object.name)"
+msgstr "'Certificado %s' % (object.workflow_ref or object.name)"
+
+#. module: sign_oca_workflow
 #: model:ir.actions.report,print_report_name:sign_oca_workflow.action_report_evidence
 msgid "'Registro %s' % (object.workflow_ref or object.name)"
 msgstr "'Registro %s' % (object.workflow_ref or object.name)"
 
 #. module: sign_oca_workflow
+#: model_terms:ir.ui.view,arch_db:sign_oca_workflow.report_certificate_document
+msgid "(UTC) ·"
+msgstr "(UTC) ·"
+
+#. module: sign_oca_workflow
+#: model_terms:ir.ui.view,arch_db:sign_oca_workflow.report_certificate_document
+msgid "/verificar-firma."
+msgstr "/verificar-firma."
+
+#. module: sign_oca_workflow
 #: model:ir.model.fields.selection,name:sign_oca_workflow.selection__res_company__sign_workflow_retention__10
 msgid "10 years"
 msgstr "10 años"
+
+#. module: sign_oca_workflow
+#: model:mail.template,body_html:sign_oca_workflow.mail_template_completed
+msgid ""
+"<div style=\"margin: 0px; padding: 0px; font-size: 14px;\">\n"
+"                <t t-set=\"values\" t-value=\"object._sign_workflow_completed_mail_values()\"/>\n"
+"                <p t-foreach=\"values['paragraphs']\" t-as=\"line\" t-out=\"line\"/>\n"
+"            </div>\n"
+"        "
+msgstr ""
+"<div style=\"margin: 0px; padding: 0px; font-size: 14px;\">\n"
+"                <t t-set=\"values\" t-value=\"object._sign_workflow_completed_mail_values()\"/>\n"
+"                <p t-foreach=\"values['paragraphs']\" t-as=\"line\" t-out=\"line\"/>\n"
+"            </div>\n"
+"        "
 
 #. module: sign_oca_workflow
 #: model:mail.template,body_html:sign_oca_workflow.mail_template_invitation
@@ -255,6 +285,21 @@ msgstr ""
 "versión."
 
 #. module: sign_oca_workflow
+#: model:ir.model.constraint,message:sign_oca_workflow.constraint_sign_oca_request_sign_workflow_verification_code_unique
+msgid "A verification code is used once."
+msgstr "Cada código de verificación se usa una sola vez."
+
+#. module: sign_oca_workflow
+#: model_terms:ir.ui.view,arch_db:sign_oca_workflow.report_certificate_document
+msgid ""
+"A verification code shows that someone could read that e-mail\n"
+"                        box or phone number at that time. It does not show who the\n"
+"                        person is."
+msgstr ""
+"Un código de verificación muestra que alguien podía leer ese correo o ese "
+"número de teléfono en ese momento. No muestra quién es la persona."
+
+#. module: sign_oca_workflow
 #. odoo-python
 #: code:addons/sign_oca_workflow/models/sign_oca_request_signer.py:0
 msgid "Accept and continue"
@@ -343,6 +388,11 @@ msgid "Another period, under the rule your adviser names"
 msgstr "Otro plazo, según la norma que indique su asesor"
 
 #. module: sign_oca_workflow
+#: model_terms:ir.ui.view,arch_db:sign_oca_workflow.report_certificate_document
+msgid "Ask"
+msgstr "Pida a"
+
+#. module: sign_oca_workflow
 #: model:ir.model.fields,field_description:sign_oca_workflow.field_sign_oca_workflow_throttle__at
 msgid "At"
 msgstr "Momento"
@@ -377,6 +427,7 @@ msgstr "SHA-256 del cuerpo"
 
 #. module: sign_oca_workflow
 #: model:ir.model.fields,field_description:sign_oca_workflow.field_sign_oca_evidence_event__user_agent
+#: model_terms:ir.ui.view,arch_db:sign_oca_workflow.report_certificate_document
 #: model_terms:ir.ui.view,arch_db:sign_oca_workflow.report_evidence_document
 msgid "Browser"
 msgstr "Navegador"
@@ -425,6 +476,7 @@ msgstr "Certificado emitido"
 #: model:ir.model,name:sign_oca_workflow.model_sign_oca_certificate_statement
 #: model:ir.model.fields,field_description:sign_oca_workflow.field_res_company__sign_workflow_statement_id
 #: model:ir.model.fields,field_description:sign_oca_workflow.field_res_config_settings__sign_workflow_statement_id
+#: model:ir.model.fields,field_description:sign_oca_workflow.field_sign_oca_request__statement_id
 #: model:ir.model.fields.selection,name:sign_oca_workflow.selection__sign_oca_workflow_legal_decision__setting__statement
 msgid "Certificate statement"
 msgstr "Declaración del certificado"
@@ -465,9 +517,20 @@ msgid "Check"
 msgstr "Consulta"
 
 #. module: sign_oca_workflow
+#. odoo-python
+#: code:addons/sign_oca_workflow/controllers/main.py:0
+msgid "Check a signed document"
+msgstr "Comprobar un documento firmado"
+
+#. module: sign_oca_workflow
 #: model_terms:ir.ui.view,arch_db:sign_oca_workflow.sign_oca_request_form_view
 msgid "Check evidence"
 msgstr "Comprobar evidencias"
+
+#. module: sign_oca_workflow
+#: model_terms:ir.ui.view,arch_db:sign_oca_workflow.check_page
+msgid "Check the document"
+msgstr "Comprobar"
 
 #. module: sign_oca_workflow
 #: model:ir.model.fields,field_description:sign_oca_workflow.field_sign_oca_consent_acceptance__checkbox_label
@@ -572,9 +635,20 @@ msgstr "Empresas"
 #: model:ir.model.fields,field_description:sign_oca_workflow.field_sign_oca_otp__company_id
 #: model:ir.model.fields,field_description:sign_oca_workflow.field_sign_oca_versioned_text_mixin__company_id
 #: model:ir.model.fields,field_description:sign_oca_workflow.field_sign_oca_workflow_legal_decision__company_id
+#: model_terms:ir.ui.view,arch_db:sign_oca_workflow.report_certificate_document
 #: model_terms:ir.ui.view,arch_db:sign_oca_workflow.report_evidence_document
 msgid "Company"
 msgstr "Empresa"
+
+#. module: sign_oca_workflow
+#: model_terms:ir.ui.view,arch_db:sign_oca_workflow.report_certificate_document
+msgid ""
+"Compare the last hash of the record in the package with the one\n"
+"                        printed on a copy of this certificate that the signers received\n"
+"                        by e-mail."
+msgstr ""
+"Compare el último hash del registro del paquete con el que aparece en una "
+"copia de este certificado que los firmantes recibieron por correo."
 
 #. module: sign_oca_workflow
 #. odoo-python
@@ -593,10 +667,35 @@ msgid "Completed"
 msgstr "Completada"
 
 #. module: sign_oca_workflow
+#: model_terms:ir.ui.view,arch_db:sign_oca_workflow.report_certificate_document
+msgid "Completed on"
+msgstr "Completado el"
+
+#. module: sign_oca_workflow
 #. odoo-python
 #: code:addons/sign_oca_workflow/models/sign_oca_request.py:0
 msgid "Completed: every signer signed (%(ref)s)."
 msgstr "Completada: firmaron todos los firmantes (%(ref)s)."
+
+#. module: sign_oca_workflow
+#: model:ir.actions.report,name:sign_oca_workflow.action_report_certificate
+#: model_terms:ir.ui.view,arch_db:sign_oca_workflow.report_certificate_document
+msgid "Completion certificate"
+msgstr "Certificado de finalización"
+
+#. module: sign_oca_workflow
+#: model_terms:ir.ui.view,arch_db:sign_oca_workflow.report_certificate_document
+msgid ""
+"Compute the SHA-256 fingerprint of the signed PDF you were given\n"
+"                        and compare it with \"Signed document fingerprint\" on this\n"
+"                        certificate. Tools: sha256sum (Linux), shasum -a 256 (macOS),\n"
+"                        certutil -hashfile &lt;file&gt; SHA256 (Windows). You can also\n"
+"                        enter the verification code or the fingerprint at"
+msgstr ""
+"Calcule la huella SHA-256 del PDF firmado que recibió y compárela con "
+"«Huella del documento firmado» de este certificado. Herramientas: sha256sum "
+"(Linux), shasum -a 256 (macOS), certutil -hashfile &lt;archivo&gt; SHA256 "
+"(Windows). También puede escribir el código de verificación o la huella en"
 
 #. module: sign_oca_workflow
 #: model:ir.model,name:sign_oca_workflow.model_res_config_settings
@@ -606,6 +705,7 @@ msgstr "Ajustes de configuración"
 #. module: sign_oca_workflow
 #. odoo-python
 #: code:addons/sign_oca_workflow/models/sign_oca_request_signer.py:0
+#: model_terms:ir.ui.view,arch_db:sign_oca_workflow.report_certificate_document
 msgid "Consent"
 msgstr "Consentimiento"
 
@@ -746,6 +846,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:sign_oca_workflow.field_sign_oca_request__expiry_date
 #: model:ir.model.fields,field_description:sign_oca_workflow.field_sign_oca_workflow_expiry__current_expiry_date
 #: model:ir.model.fields,field_description:sign_oca_workflow.field_sign_oca_workflow_send__expiry_date
+#: model_terms:ir.ui.view,arch_db:sign_oca_workflow.report_certificate_document
 msgid "Deadline"
 msgstr "Fecha límite"
 
@@ -843,6 +944,7 @@ msgstr "Nombre mostrado"
 #. module: sign_oca_workflow
 #: model:ir.model.fields,field_description:sign_oca_workflow.field_sign_oca_prior_agreement__attachment_id
 #: model:ir.model.fields,field_description:sign_oca_workflow.field_sign_oca_workflow_send__document
+#: model_terms:ir.ui.view,arch_db:sign_oca_workflow.report_certificate_document
 #: model_terms:ir.ui.view,arch_db:sign_oca_workflow.report_evidence_document
 msgid "Document"
 msgstr "Documento"
@@ -883,6 +985,18 @@ msgid "Download days after completion"
 msgstr "Días de descarga después de completarse"
 
 #. module: sign_oca_workflow
+#. odoo-python
+#: code:addons/sign_oca_workflow/controllers/main.py:0
+msgid "Download the certificate"
+msgstr "Descargar el certificado"
+
+#. module: sign_oca_workflow
+#. odoo-python
+#: code:addons/sign_oca_workflow/controllers/main.py:0
+msgid "Download the signed document"
+msgstr "Descargar el documento firmado"
+
+#. module: sign_oca_workflow
 #: model:ir.model.fields.selection,name:sign_oca_workflow.selection__sign_oca_evidence_event__type__downloaded
 msgid "Downloaded"
 msgstr "Descargado"
@@ -893,6 +1007,11 @@ msgstr "Descargado"
 #: model:ir.model.fields.selection,name:sign_oca_workflow.selection__sign_oca_versioned_text_mixin__state__draft
 msgid "Draft"
 msgstr "Borrador"
+
+#. module: sign_oca_workflow
+#: model_terms:ir.ui.view,arch_db:sign_oca_workflow.report_certificate_document
+msgid "E-mail"
+msgstr "Correo electrónico"
 
 #. module: sign_oca_workflow
 #: model:ir.model.fields,field_description:sign_oca_workflow.field_sign_oca_request_signer__partner_email_masked
@@ -960,9 +1079,43 @@ msgid "Enter the reason for the replacement."
 msgstr "Indique el motivo del reemplazo."
 
 #. module: sign_oca_workflow
+#. odoo-python
+#: code:addons/sign_oca_workflow/controllers/main.py:0
+msgid ""
+"Enter the verification code printed on the certificate, or choose the signed"
+" PDF: its fingerprint is computed in your browser and only the fingerprint "
+"is sent."
+msgstr ""
+"Escriba el código de verificación impreso en el certificado, o elija el PDF "
+"firmado: su huella se calcula en su navegador y solo se envía la huella."
+
+#. module: sign_oca_workflow
+#: model_terms:ir.ui.view,arch_db:sign_oca_workflow.report_certificate_document
 #: model_terms:ir.ui.view,arch_db:sign_oca_workflow.sign_oca_request_form_view
 msgid "Events"
 msgstr "Eventos"
+
+#. module: sign_oca_workflow
+#. odoo-python
+#: code:addons/sign_oca_workflow/models/sign_oca_request.py:0
+msgid ""
+"Every signer signed «%(document)s». The signed document and the completion "
+"certificate are attached. Keep both files: the certificate lets you check "
+"later that the document did not change."
+msgstr ""
+"Todos los firmantes firmaron «%(document)s». Adjuntamos el documento firmado"
+" y el certificado de finalización. Guarde ambos archivos: el certificado le "
+"permite comprobar más adelante que el documento no cambió."
+
+#. module: sign_oca_workflow
+#. odoo-python
+#: code:addons/sign_oca_workflow/models/sign_oca_request_signer.py:0
+msgid ""
+"Every signer signed. Download the signed document and the certificate, and "
+"keep both files."
+msgstr ""
+"Todos los firmantes firmaron. Descargue el documento firmado y el "
+"certificado, y guarde ambos archivos."
 
 #. module: sign_oca_workflow
 #. odoo-python
@@ -1008,7 +1161,18 @@ msgid "Evidence events cannot be deleted."
 msgstr "Los eventos de evidencia no se pueden eliminar."
 
 #. module: sign_oca_workflow
+#: model:ir.model.fields,field_description:sign_oca_workflow.field_sign_oca_request__package_sha256
+msgid "Evidence package SHA-256"
+msgstr "SHA-256 del paquete de evidencias"
+
+#. module: sign_oca_workflow
+#: model_terms:ir.ui.view,arch_db:sign_oca_workflow.report_certificate_document
+msgid "Evidence package fingerprint (SHA-256)"
+msgstr "Huella del paquete de evidencias (SHA-256)"
+
+#. module: sign_oca_workflow
 #: model:ir.actions.report,name:sign_oca_workflow.action_report_evidence
+#: model_terms:ir.ui.view,arch_db:sign_oca_workflow.report_certificate_document
 #: model_terms:ir.ui.view,arch_db:sign_oca_workflow.report_evidence_document
 #: model_terms:ir.ui.view,arch_db:sign_oca_workflow.sign_oca_request_form_view
 msgid "Evidence record"
@@ -1081,12 +1245,23 @@ msgid "Failure Reason"
 msgstr "Motivo del fallo"
 
 #. module: sign_oca_workflow
+#: model:ir.model.fields,field_description:sign_oca_workflow.field_sign_oca_request__final_sha256
+msgid "Final SHA-256"
+msgstr "SHA-256 final"
+
+#. module: sign_oca_workflow
+#: model_terms:ir.ui.view,arch_db:sign_oca_workflow.report_certificate_document
+msgid "Fingerprint after signing (SHA-256)"
+msgstr "Huella después de firmar (SHA-256)"
+
+#. module: sign_oca_workflow
 #: model_terms:ir.ui.view,arch_db:sign_oca_workflow.sign_oca_request_form_view
 msgid "Fingerprints"
 msgstr "Huellas"
 
 #. module: sign_oca_workflow
 #: model:ir.model.fields,field_description:sign_oca_workflow.field_sign_oca_request_signer__first_viewed_on
+#: model_terms:ir.ui.view,arch_db:sign_oca_workflow.report_certificate_document
 msgid "First viewed on"
 msgstr "Visto por primera vez el"
 
@@ -1119,6 +1294,11 @@ msgstr "Hash"
 #: model_terms:ir.ui.view,arch_db:sign_oca_workflow.res_config_settings_view_form
 msgid "History of decisions"
 msgstr "Historial de decisiones"
+
+#. module: sign_oca_workflow
+#: model_terms:ir.ui.view,arch_db:sign_oca_workflow.report_certificate_document
+msgid "How to check this document"
+msgstr "Cómo comprobar este documento"
 
 #. module: sign_oca_workflow
 #. odoo-python
@@ -1157,6 +1337,7 @@ msgstr "ID"
 #. module: sign_oca_workflow
 #: model:ir.model.fields,field_description:sign_oca_workflow.field_sign_oca_consent_acceptance__ip
 #: model:ir.model.fields,field_description:sign_oca_workflow.field_sign_oca_evidence_event__ip
+#: model_terms:ir.ui.view,arch_db:sign_oca_workflow.report_certificate_document
 #: model_terms:ir.ui.view,arch_db:sign_oca_workflow.report_evidence_document
 msgid "IP address"
 msgstr "Dirección IP"
@@ -1206,6 +1387,11 @@ msgstr "Invitado"
 #. module: sign_oca_workflow
 #: model:ir.model.fields,field_description:sign_oca_workflow.field_sign_oca_request_signer__invited_on
 msgid "Invited On"
+msgstr "Invitado el"
+
+#. module: sign_oca_workflow
+#: model_terms:ir.ui.view,arch_db:sign_oca_workflow.report_certificate_document
+msgid "Invited on"
 msgstr "Invitado el"
 
 #. module: sign_oca_workflow
@@ -1298,6 +1484,11 @@ msgid "Last Updated on"
 msgstr "Última actualización el"
 
 #. module: sign_oca_workflow
+#: model_terms:ir.ui.view,arch_db:sign_oca_workflow.report_certificate_document
+msgid "Last hash of the record"
+msgstr "Último hash del registro"
+
+#. module: sign_oca_workflow
 #: model:ir.model.fields,field_description:sign_oca_workflow.field_sign_oca_request_signer__last_reminder_on
 msgid "Last reminder"
 msgstr "Último recordatorio"
@@ -1373,6 +1564,11 @@ msgid "Link not valid"
 msgstr "Enlace no válido"
 
 #. module: sign_oca_workflow
+#: model_terms:ir.ui.view,arch_db:sign_oca_workflow.report_certificate_document
+msgid "Location"
+msgstr "Ubicación"
+
+#. module: sign_oca_workflow
 #: model:ir.model.fields.selection,name:sign_oca_workflow.selection__sign_oca_otp__state__locked
 msgid "Locked after wrong entries"
 msgstr "Bloqueado por intentos fallidos"
@@ -1381,6 +1577,17 @@ msgstr "Bloqueado por intentos fallidos"
 #: model:ir.model.fields.selection,name:sign_oca_workflow.selection__res_company__sign_workflow_certificate_party_data__masked
 msgid "Masked: part of the e-mail and of the IP address"
 msgstr "Enmascarados: parte del correo y de la dirección IP"
+
+#. module: sign_oca_workflow
+#. odoo-python
+#: code:addons/sign_oca_workflow/models/sign_oca_request.py:0
+msgid ""
+"Matches the signed document %(ref)s of %(company)s, completed on %(date)s. "
+"Signers: %(count)s. Fingerprint of the signed document: %(fingerprint)s."
+msgstr ""
+"Coincide con el documento firmado %(ref)s de %(company)s, completado el "
+"%(date)s. Firmantes: %(count)s. Huella del documento firmado: "
+"%(fingerprint)s."
 
 #. module: sign_oca_workflow
 #: model:ir.model.fields,field_description:sign_oca_workflow.field_res_company__sign_workflow_reminder_limit
@@ -1415,6 +1622,11 @@ msgid "Minimum retention period"
 msgstr "Plazo mínimo de conservación"
 
 #. module: sign_oca_workflow
+#: model_terms:ir.ui.view,arch_db:sign_oca_workflow.report_certificate_document
+msgid "Name"
+msgstr "Nombre"
+
+#. module: sign_oca_workflow
 #. odoo-python
 #: code:addons/sign_oca_workflow/models/sign_oca_request.py:0
 msgid "Name and position"
@@ -1444,6 +1656,7 @@ msgstr "Nueva versión"
 #. module: sign_oca_workflow
 #. odoo-python
 #: code:addons/sign_oca_workflow/models/sign_oca_request_signer.py:0
+#: model_terms:ir.ui.view,arch_db:sign_oca_workflow.report_certificate_document
 msgid "No code"
 msgstr "Sin código"
 
@@ -1564,6 +1777,11 @@ msgid "Options and sources"
 msgstr "Opciones y fuentes"
 
 #. module: sign_oca_workflow
+#: model_terms:ir.ui.view,arch_db:sign_oca_workflow.check_page
+msgid "Or choose the PDF file"
+msgstr "O elija el archivo PDF"
+
+#. module: sign_oca_workflow
 #: model:ir.model.fields,field_description:sign_oca_workflow.field_sign_oca_request__original_filename
 msgid "Original Filename"
 msgstr "Nombre del archivo original"
@@ -1580,6 +1798,12 @@ msgid "Original document"
 msgstr "Documento original"
 
 #. module: sign_oca_workflow
+#: model_terms:ir.ui.view,arch_db:sign_oca_workflow.report_certificate_document
+msgid "Original document fingerprint (SHA-256)"
+msgstr "Huella del documento original (SHA-256)"
+
+#. module: sign_oca_workflow
+#: model_terms:ir.ui.view,arch_db:sign_oca_workflow.report_certificate_document
 #: model_terms:ir.ui.view,arch_db:sign_oca_workflow.report_evidence_document
 msgid "Original file"
 msgstr "Archivo original"
@@ -1593,6 +1817,11 @@ msgstr "Resumen de la sesión verificada"
 #: model:ir.model.fields,field_description:sign_oca_workflow.field_sign_oca_request_signer__otp_verified_until
 msgid "Otp Verified Until"
 msgstr "Código verificado hasta"
+
+#. module: sign_oca_workflow
+#: model_terms:ir.ui.view,arch_db:sign_oca_workflow.report_certificate_document
+msgid "Pages"
+msgstr "Páginas"
 
 #. module: sign_oca_workflow
 #: model_terms:ir.ui.view,arch_db:sign_oca_workflow.sign_oca_consent_text_form_view
@@ -1666,6 +1895,7 @@ msgstr "Registrado el"
 
 #. module: sign_oca_workflow
 #: model:ir.model.fields,field_description:sign_oca_workflow.field_sign_oca_request__workflow_ref
+#: model_terms:ir.ui.view,arch_db:sign_oca_workflow.report_certificate_document
 msgid "Reference"
 msgstr "Referencia"
 
@@ -1793,6 +2023,7 @@ msgstr "Reemplaza a"
 #: model:ir.model.fields,field_description:sign_oca_workflow.field_sign_oca_workflow_cancel__request_id
 #: model:ir.model.fields,field_description:sign_oca_workflow.field_sign_oca_workflow_expiry__request_id
 #: model:ir.model.fields,field_description:sign_oca_workflow.field_sign_oca_workflow_replace__request_id
+#: model_terms:ir.ui.view,arch_db:sign_oca_workflow.report_certificate_document
 msgid "Request"
 msgstr "Solicitud"
 
@@ -1819,6 +2050,7 @@ msgid "Res Model"
 msgstr "Modelo del registro"
 
 #. module: sign_oca_workflow
+#: model_terms:ir.ui.view,arch_db:sign_oca_workflow.report_certificate_document
 #: model_terms:ir.ui.view,arch_db:sign_oca_workflow.report_evidence_document
 msgid "Responsible"
 msgstr "Responsable"
@@ -1844,6 +2076,11 @@ msgid "Role"
 msgstr "Rol"
 
 #. module: sign_oca_workflow
+#: model_terms:ir.ui.view,arch_db:sign_oca_workflow.report_certificate_document
+msgid "Role and step"
+msgstr "Rol y paso"
+
+#. module: sign_oca_workflow
 #: model:ir.model.fields,field_description:sign_oca_workflow.field_res_company__sign_workflow_retention_rule
 #: model:ir.model.fields,field_description:sign_oca_workflow.field_res_config_settings__sign_workflow_retention_rule
 msgid "Rule that sets the period"
@@ -1858,6 +2095,11 @@ msgstr "SHA-256 después"
 #: model:ir.model.fields,field_description:sign_oca_workflow.field_sign_oca_request_signer__sha256_before
 msgid "SHA-256 before"
 msgstr "SHA-256 antes"
+
+#. module: sign_oca_workflow
+#: model_terms:ir.ui.view,arch_db:sign_oca_workflow.check_page
+msgid "SHA-256 fingerprint"
+msgstr "Huella SHA-256"
 
 #. module: sign_oca_workflow
 #. odoo-python
@@ -1927,6 +2169,11 @@ msgstr ""
 #: model:ir.model.fields.selection,name:sign_oca_workflow.selection__sign_oca_evidence_event__type__sent
 msgid "Sent"
 msgstr "Enviada"
+
+#. module: sign_oca_workflow
+#: model_terms:ir.ui.view,arch_db:sign_oca_workflow.report_certificate_document
+msgid "Sent on"
+msgstr "Enviado el"
 
 #. module: sign_oca_workflow
 #: model:ir.model.fields,field_description:sign_oca_workflow.field_sign_oca_otp__destination_masked
@@ -2051,6 +2298,11 @@ msgid "Signature: reminder"
 msgstr "Firma: recordatorio"
 
 #. module: sign_oca_workflow
+#: model:mail.template,name:sign_oca_workflow.mail_template_completed
+msgid "Signature: signed document"
+msgstr "Firma: documento firmado"
+
+#. module: sign_oca_workflow
 #. odoo-python
 #: code:addons/sign_oca_workflow/models/sign_oca_workflow_source_mixin.py:0
 #: model:ir.model.fields,field_description:sign_oca_workflow.field_sign_oca_workflow_source_mixin__sign_workflow_request_count
@@ -2062,6 +2314,38 @@ msgstr "Firmas"
 #: model:ir.model.fields.selection,name:sign_oca_workflow.selection__sign_oca_request_signer__workflow_state__signed
 msgid "Signed"
 msgstr "Firmó"
+
+#. module: sign_oca_workflow
+#. odoo-python
+#: code:addons/sign_oca_workflow/controllers/main.py:0
+msgid "Signed document"
+msgstr "Documento firmado"
+
+#. module: sign_oca_workflow
+#: model_terms:ir.ui.view,arch_db:sign_oca_workflow.report_certificate_document
+msgid "Signed document fingerprint (SHA-256)"
+msgstr "Huella del documento firmado (SHA-256)"
+
+#. module: sign_oca_workflow
+#. odoo-python
+#: code:addons/sign_oca_workflow/models/sign_oca_request.py:0
+msgid "Signed document: %(document)s (%(ref)s)"
+msgstr "Documento firmado: %(document)s (%(ref)s)"
+
+#. module: sign_oca_workflow
+#. odoo-python
+#: code:addons/sign_oca_workflow/models/sign_oca_request.py:0
+msgid ""
+"Signed electronically · %(ref)s · Verification: %(url)s/verificar-firma · "
+"Code %(code)s"
+msgstr ""
+"Firmado electrónicamente · %(ref)s · Verificación: %(url)s/verificar-firma ·"
+" Código %(code)s"
+
+#. module: sign_oca_workflow
+#: model_terms:ir.ui.view,arch_db:sign_oca_workflow.report_certificate_document
+msgid "Signed on"
+msgstr "Firmado el"
 
 #. module: sign_oca_workflow
 #: model:ir.model.fields,field_description:sign_oca_workflow.field_sign_oca_consent_acceptance__signer_id
@@ -2094,6 +2378,7 @@ msgstr "Firmante al que se envía un registro"
 
 #. module: sign_oca_workflow
 #: model:ir.model.fields,field_description:sign_oca_workflow.field_sign_oca_workflow_send__line_ids
+#: model_terms:ir.ui.view,arch_db:sign_oca_workflow.report_certificate_document
 msgid "Signers"
 msgstr "Firmantes"
 
@@ -2163,6 +2448,11 @@ msgstr "Estado"
 #: code:addons/sign_oca_workflow/models/sign_oca_certificate_statement.py:0
 msgid "Statement v%(version)s"
 msgstr "Declaración v%(version)s"
+
+#. module: sign_oca_workflow
+#: model_terms:ir.ui.view,arch_db:sign_oca_workflow.report_certificate_document
+msgid "Statement version"
+msgstr "Versión de la declaración"
 
 #. module: sign_oca_workflow
 #: model:ir.model.fields,field_description:sign_oca_workflow.field_sign_oca_request_signer__sign_step
@@ -2238,6 +2528,18 @@ msgstr ""
 " el navegador y la ubicación de cada firmante."
 
 #. module: sign_oca_workflow
+#: model_terms:ir.ui.view,arch_db:sign_oca_workflow.report_certificate_document
+msgid ""
+"The chain of events shows that the record did not change after\n"
+"                        this certificate was sent, as long as someone outside the\n"
+"                        company keeps a copy of it: the last hash of the record is\n"
+"                        printed here."
+msgstr ""
+"La cadena de eventos muestra que el registro no cambió después de enviarse "
+"este certificado, siempre que alguien fuera de la empresa conserve una "
+"copia: el último hash del registro está impreso aquí."
+
+#. module: sign_oca_workflow
 #. odoo-python
 #: code:addons/sign_oca_workflow/models/sign_oca_otp.py:0
 msgid "The channel %(channel)s is not installed."
@@ -2280,6 +2582,19 @@ msgid ""
 msgstr ""
 "El documento cambió después de enviarse y no se puede firmar. Avisamos a "
 "%(company)s."
+
+#. module: sign_oca_workflow
+#. odoo-python
+#: code:addons/sign_oca_workflow/models/sign_oca_request_signer.py:0
+msgid "The download link has expired. Ask %(email)s for a copy."
+msgstr "El enlace para descargar venció. Pida una copia a %(email)s."
+
+#. module: sign_oca_workflow
+#: model_terms:ir.ui.view,arch_db:sign_oca_workflow.report_certificate_document
+msgid ""
+"The fingerprints show whether a file is or is not the one that\n"
+"                        was recorded."
+msgstr "Las huellas muestran si un archivo es o no es el que se registró."
 
 #. module: sign_oca_workflow
 #. odoo-python
@@ -2407,6 +2722,15 @@ msgid "The step is a number from 1."
 msgstr "El paso es un número a partir de 1."
 
 #. module: sign_oca_workflow
+#: model_terms:ir.ui.view,arch_db:sign_oca_workflow.report_certificate_document
+msgid ""
+"The times come from the company's own server clock. No\n"
+"                        time-stamping authority certifies them."
+msgstr ""
+"Las horas vienen del reloj del servidor de la empresa. Ninguna autoridad de "
+"sellado de tiempo las certifica."
+
+#. module: sign_oca_workflow
 #. odoo-python
 #: code:addons/sign_oca_workflow/models/sign_oca_request_signer.py:0
 msgid "There is no consent text to accept. Tell %(company)s."
@@ -2524,6 +2848,12 @@ msgid "Too many attempts. Try again later."
 msgstr "Demasiados intentos. Inténtelo más tarde."
 
 #. module: sign_oca_workflow
+#. odoo-python
+#: code:addons/sign_oca_workflow/controllers/main.py:0
+msgid "Too many lookups. Wait a minute."
+msgstr "Demasiadas consultas. Espere un minuto."
+
+#. module: sign_oca_workflow
 #: model:ir.model.fields,field_description:sign_oca_workflow.field_sign_oca_evidence_event__type
 #: model_terms:ir.ui.view,arch_db:sign_oca_workflow.report_evidence_document
 msgid "Type"
@@ -2550,6 +2880,11 @@ msgid "Validity (days)"
 msgstr "Validez (días)"
 
 #. module: sign_oca_workflow
+#: model:ir.model.fields,field_description:sign_oca_workflow.field_sign_oca_request__verification_code
+msgid "Verification Code"
+msgstr "Código de verificación"
+
+#. module: sign_oca_workflow
 #: model:ir.model.fields,field_description:sign_oca_workflow.field_sign_oca_request_signer__otp_blocked
 #: model:ir.model.fields.selection,name:sign_oca_workflow.selection__sign_oca_evidence_event__type__otp_blocked
 msgid "Verification blocked"
@@ -2561,6 +2896,8 @@ msgstr "Verificación bloqueada"
 #: model:ir.model.fields,field_description:sign_oca_workflow.field_sign_oca_request_signer__otp_channel
 #: model:ir.model.fields,field_description:sign_oca_workflow.field_sign_oca_workflow_replace__otp_channel
 #: model:ir.model.fields,field_description:sign_oca_workflow.field_sign_oca_workflow_send_line__otp_channel
+#: model_terms:ir.ui.view,arch_db:sign_oca_workflow.check_page
+#: model_terms:ir.ui.view,arch_db:sign_oca_workflow.report_certificate_document
 msgid "Verification code"
 msgstr "Código de verificación"
 
@@ -2631,6 +2968,18 @@ msgstr ""
 
 #. module: sign_oca_workflow
 #. odoo-python
+#: code:addons/sign_oca_workflow/models/sign_oca_request.py:0
+msgid ""
+"We did not find a signed document with that code or that fingerprint. This "
+"does not prove that the document is false: check that you chose the file you"
+" received by e-mail, without opening it and saving it again."
+msgstr ""
+"No encontramos un documento firmado con ese código o esa huella. Esto no "
+"prueba que el documento sea falso: compruebe que eligió el archivo que "
+"recibió por correo, sin abrirlo y guardarlo de nuevo."
+
+#. module: sign_oca_workflow
+#. odoo-python
 #: code:addons/sign_oca_workflow/models/sign_oca_request_signer.py:0
 msgid "We sent a 6-digit code to %(destination)s."
 msgstr "Le enviamos un código de 6 dígitos a %(destination)s."
@@ -2640,6 +2989,11 @@ msgstr "Le enviamos un código de 6 dígitos a %(destination)s."
 #: code:addons/sign_oca_workflow/models/sign_oca_request_signer.py:0
 msgid "We will send a 6-digit code to %(destination)s."
 msgstr "Le enviaremos un código de 6 dígitos a %(destination)s."
+
+#. module: sign_oca_workflow
+#: model_terms:ir.ui.view,arch_db:sign_oca_workflow.report_certificate_document
+msgid "What this certificate proves and what it does not"
+msgstr "Qué prueba este certificado y qué no"
 
 #. module: sign_oca_workflow
 #. odoo-python
@@ -2665,6 +3019,11 @@ msgstr "Código incorrecto"
 #: model:ir.model.fields,field_description:sign_oca_workflow.field_sign_oca_request_signer__otp_failures
 msgid "Wrong codes in a row"
 msgstr "Códigos incorrectos seguidos"
+
+#. module: sign_oca_workflow
+#: model_terms:ir.ui.view,arch_db:sign_oca_workflow.check_page
+msgid "XXXX-XXXX-XXXX"
+msgstr "XXXX-XXXX-XXXX"
 
 #. module: sign_oca_workflow
 #: model:ir.model.fields,field_description:sign_oca_workflow.field_res_company__sign_workflow_retention_years
@@ -2746,6 +3105,18 @@ msgid ""
 msgstr "al menos %(years)s años desde que se complete o cierre la solicitud"
 
 #. module: sign_oca_workflow
+#: model_terms:ir.ui.view,arch_db:sign_oca_workflow.report_certificate_document
+msgid ""
+"for the evidence package\n"
+"                        and check it with the script verificar_evidencia.py, or\n"
+"                        recompute its hashes with any SHA-256 tool following the\n"
+"                        published rules of the record."
+msgstr ""
+"el paquete de evidencias y compruébelo con el programa "
+"verificar_evidencia.py, o recalcule sus hashes con cualquier herramienta "
+"SHA-256 siguiendo las reglas publicadas del registro."
+
+#. module: sign_oca_workflow
 #. odoo-python
 #: code:addons/sign_oca_workflow/models/sign_oca_request.py:0
 msgid "the IP address and the browser you act from"
@@ -2772,6 +3143,16 @@ msgstr "el contacto no tiene correo electrónico"
 #: code:addons/sign_oca_workflow/models/sign_oca_request_signer.py:0
 msgid "this channel is not installed"
 msgstr "este canal no está instalado"
+
+#. module: sign_oca_workflow
+#: model_terms:ir.ui.view,arch_db:sign_oca_workflow.report_certificate_document
+msgid "v"
+msgstr "v"
+
+#. module: sign_oca_workflow
+#: model:mail.template,subject:sign_oca_workflow.mail_template_completed
+msgid "{{ object._sign_workflow_completed_mail_values()['subject'] }}"
+msgstr "{{ object._sign_workflow_completed_mail_values()['subject'] }}"
 
 #. module: sign_oca_workflow
 #: model:mail.template,subject:sign_oca_workflow.mail_template_invitation

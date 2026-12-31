@@ -10,3 +10,4 @@ from . import test_static
 from . import test_templates
 from . import test_signer_page
 from . import test_tours
+from . import test_completion

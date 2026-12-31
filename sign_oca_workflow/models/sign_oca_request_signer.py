@@ -175,6 +175,11 @@ class SignOcaRequestSigner(models.Model):
         method = getattr(self, f"_sign_workflow_destination_{channel}", None)
         return method() if method else ""
 
+    def _sign_workflow_package_contact(self):
+        """R80: contact data of the code channel for the evidence package; channel
+        modules add theirs (the bridge adds the phone)."""
+        return {}
+
     @api.model
     def _sign_workflow_mask_destination(self, channel, destination):
         """R42: e-mail addresses and phone numbers, masked."""
@@ -388,8 +393,21 @@ class SignOcaRequestSigner(models.Model):
         return self._sign_workflow_completed_message()
 
     def _sign_workflow_completed_message(self):
-        """R92: hook of the completion phase; until then, the closed message."""
-        return self._sign_workflow_closed_message()
+        """R92: after completion, the downloads for a while, then their end."""
+        self.ensure_one()
+        request = self.request_id
+        env = self._sign_workflow_texts()
+        if request.state != "2_signed":
+            return self._sign_workflow_closed_message()
+        if request._sign_workflow_downloads_open():
+            return env._(
+                "Every signer signed. Download the signed document and the "
+                "certificate, and keep both files."
+            )
+        return env._(
+            "The download link has expired. Ask %(email)s for a copy.",
+            email=request.company_id.email or request.company_id.name,
+        )
 
     def _sign_workflow_gate_consent(self):
         """R35: no signature without the signer's own acceptance."""
