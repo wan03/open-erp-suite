@@ -1,0 +1,180 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 open-erp-suite contributors
+     License GPL-3.0 or later (https://www.gnu.org/licenses/gpl). -->
+<odoo noupdate="1">
+    <!-- R80: the claim link of a refund that BTCPay pays. -->
+    <record id="mail_template_refund_claim" model="mail.template">
+        <field name="name">Crypto refund: claim link</field>
+        <field name="model_id" ref="payment.model_payment_transaction" />
+        <field
+            name="subject"
+        >Claim your refund {{ object.source_transaction_id.btcpay_document_names or object.reference or '' }}</field>
+        <field
+            name="email_from"
+        >{{ (object.company_id.email_formatted or user.email_formatted or '') }}</field>
+        <field name="partner_to">{{ object.partner_id.id or '' }}</field>
+        <field
+            name="lang"
+        >{{ object.partner_lang or object.partner_id.lang or '' }}</field>
+        <field name="auto_delete" eval="True" />
+        <field name="body_html" type="html">
+            <div>
+                <p>Hello <t
+                    t-out="object.partner_name or object.partner_id.name or ''"
+                />,</p>
+                <p>We are returning <t
+                    t-out="format_amount(-object.amount, object.currency_id) if object.currency_id else ''"
+                /> to you<t t-if="object.source_transaction_id.btcpay_document_names">
+                        for <t
+                        t-out="object.source_transaction_id.btcpay_document_names or ''"
+                    /></t>.</p>
+                <p>
+                    Open the link and enter a Bitcoin address or a Lightning invoice.
+                </p>
+                <p t-if="object.btcpay_refund_link">
+                    <a t-att-href="object.btcpay_refund_link">Claim the refund</a>
+                    <br />
+                    <t t-out="object.btcpay_refund_link or ''" />
+                </p>
+            </div>
+        </field>
+    </record>
+
+    <!-- R88: the claim link of money that was not accepted. -->
+    <record id="mail_template_review_refund_claim" model="mail.template">
+        <field name="name">Crypto refund of a review: claim link</field>
+        <field name="model_id" ref="payment_btcpay_coins.model_payment_btcpay_review" />
+        <field
+            name="subject"
+        >Claim your refund {{ object.document_names or object.name or '' }}</field>
+        <field
+            name="email_from"
+        >{{ (object.company_id.email_formatted or user.email_formatted or '') }}</field>
+        <field name="partner_to">{{ object.partner_id.id or '' }}</field>
+        <field
+            name="lang"
+        >{{ object.transaction_id.partner_lang or object.partner_id.lang or '' }}</field>
+        <field name="auto_delete" eval="True" />
+        <field name="body_html" type="html">
+            <div>
+                <p>Hello <t t-out="object.partner_id.name or ''" />,</p>
+                <p>We are returning the crypto you sent<t
+                        t-if="object.payment_method_id"
+                    > in <t t-out="object.payment_method_id.name or ''" /></t>, worth <t
+                        t-out="format_amount(object.btcpay_refund_amount, object.currency_id) if object.currency_id else ''"
+                    /> when it was received.</p>
+                <p>
+                    Open the link and enter a Bitcoin address or a Lightning invoice.
+                </p>
+                <p t-if="object.btcpay_refund_link">
+                    <a t-att-href="object.btcpay_refund_link">Claim the refund</a>
+                    <br />
+                    <t t-out="object.btcpay_refund_link or ''" />
+                </p>
+            </div>
+        </field>
+    </record>
+
+    <!-- R80, R88: ask the customer where to send a refund sent by hand. -->
+    <record id="mail_template_refund_address_request" model="mail.template">
+        <field name="name">Crypto refund: ask for the address</field>
+        <field name="model_id" ref="model_payment_btcpay_refund_task" />
+        <field
+            name="subject"
+        >Tell us where to return your money {{ object.name or '' }}</field>
+        <field
+            name="email_from"
+        >{{ (object.company_id.email_formatted or user.email_formatted or '') }}</field>
+        <field name="partner_to">{{ object.partner_id.id or '' }}</field>
+        <field name="lang">{{ object.partner_id.lang or '' }}</field>
+        <field name="auto_delete" eval="True" />
+        <field name="body_html" type="html">
+            <div>
+                <p>Hello <t t-out="object.partner_id.name or ''" />,</p>
+                <p>We will return <t
+                        t-out="format_amount(object.amount, object.currency_id) if object.currency_id else ''"
+                    /><t t-if="object.payment_method_id"> in <t
+                            t-out="object.payment_method_id.name or ''"
+                        /></t><t t-if="object.network"> on the <t
+                            t-out="object.network or ''"
+                        /> network</t>.</p>
+                <p>
+                    Tell us the address of your wallet on this page. Give only an address of that network: if it belongs to another network, the money is lost.
+                </p>
+                <p t-if="object.btcpay_portal_link">
+                    <a t-att-href="object.btcpay_portal_link">Give the address</a>
+                </p>
+            </div>
+        </field>
+    </record>
+
+    <!-- R90: reminder when the address has not been given yet. -->
+    <record id="mail_template_refund_address_reminder" model="mail.template">
+        <field name="name">Crypto refund: address reminder</field>
+        <field name="model_id" ref="model_payment_btcpay_refund_task" />
+        <field
+            name="subject"
+        >Reminder: tell us where to return your money {{ object.name or '' }}</field>
+        <field
+            name="email_from"
+        >{{ (object.company_id.email_formatted or user.email_formatted or '') }}</field>
+        <field name="partner_to">{{ object.partner_id.id or '' }}</field>
+        <field name="lang">{{ object.partner_id.lang or '' }}</field>
+        <field name="auto_delete" eval="True" />
+        <field name="body_html" type="html">
+            <div>
+                <p>Hello <t t-out="object.partner_id.name or ''" />,</p>
+                <p>We still need the address of your wallet to return <t
+                        t-out="format_amount(object.amount, object.currency_id) if object.currency_id else ''"
+                    /><t t-if="object.payment_method_id"> in <t
+                            t-out="object.payment_method_id.name or ''"
+                        /></t>.</p>
+                <p t-if="object.btcpay_portal_link">
+                    <a t-att-href="object.btcpay_portal_link">Give the address</a>
+                </p>
+            </div>
+        </field>
+    </record>
+
+    <!-- R86: the refund was sent. -->
+    <record id="mail_template_refund_sent" model="mail.template">
+        <field name="name">Crypto refund: sent</field>
+        <field name="model_id" ref="model_payment_btcpay_refund_task" />
+        <field name="subject">We sent your refund {{ object.name or '' }}</field>
+        <field
+            name="email_from"
+        >{{ (object.company_id.email_formatted or user.email_formatted or '') }}</field>
+        <field name="partner_to">{{ object.partner_id.id or '' }}</field>
+        <field name="lang">{{ object.partner_id.lang or '' }}</field>
+        <field name="auto_delete" eval="True" />
+        <field name="body_html" type="html">
+            <div>
+                <p>Hello <t t-out="object.partner_id.name or ''" />,</p>
+                <p>We sent your refund.</p>
+                <ul>
+                    <li>Amount: <t
+                            t-out="format_amount(object.amount, object.currency_id) if object.currency_id else ''"
+                        /> (<t t-out="object.crypto_amount_sent_display or ''" />)</li>
+                    <li t-if="object.payment_method_id">Coin: <t
+                            t-out="object.payment_method_id.name or ''"
+                        /></li>
+                    <li t-if="object.network">Network: <t
+                            t-out="object.network or ''"
+                        /></li>
+                    <li t-if="object.masked_address">Address: <t
+                            t-out="object.masked_address or ''"
+                        /></li>
+                    <li t-if="object.network_txid">Transaction id: <t
+                            t-out="object.network_txid or ''"
+                        /></li>
+                    <li t-if="object.monero_tx_key">Transaction key: <t
+                            t-out="object.monero_tx_key or ''"
+                        /></li>
+                </ul>
+                <p t-if="object.monero_tx_key">
+                    To check the transfer, open the option to check a transaction in your Monero wallet and enter the transaction id, this key and your address.
+                </p>
+            </div>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 open-erp-suite contributors
+     License GPL-3.0 or later (https://www.gnu.org/licenses/gpl). -->
+<odoo>
+    <template id="portal_refund_address" name="Crypto refund address">
+        <t t-call="portal.frontend_layout">
+            <div class="wrap" />
+        </t>
+    </template>
+</odoo>
