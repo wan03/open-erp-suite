@@ -481,17 +481,12 @@ class PaymentTransaction(models.Model):
             payment_data.get("invoice"), dict
         ):
             return super()._apply_updates(payment_data)
-        if not payment_data.get("reference"):
-            raise ValidationError(
-                self.env._("BTCPay: Received payment data with missing reference.")
-            )
-        if not self._btcpay_amount_matches(payment_data):
-            _logger.warning(
-                "BTCPay: ignored the status of invoice %s for transaction %s: its "
-                "amount or currency does not match the transaction",
-                payment_data.get("invoiceID"),
-                self.reference,
-            )
+        if not payment_data.get("reference") or not self._btcpay_amount_matches(
+            payment_data
+        ):
+            # The base refuses data without a reference and ignores, with a
+            # warning, an invoice whose amount or currency differs (A4, R65).
+            super()._apply_updates(payment_data)
             self._btcpay_log_delivery()
             return
         invoice = payment_data["invoice"]
