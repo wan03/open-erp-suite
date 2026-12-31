@@ -11,13 +11,24 @@ class MailTemplate(models.Model):
     _inherit = "mail.template"
 
     def _booking_mail_kind(self):
-        """The kind of booking email (R56) this template is, or None."""
+        """The kind of booking email (R56) this template is, or None.
+
+        A template that uses ``booking_mail`` and is not one of the four, such
+        as a duplicate, counts as a confirmation. So does each of the four on a
+        first install: Community checks it when it is created, before it gets
+        its XML id (issue #242).
+        """
         self.ensure_one()
         if self.model != "resource.booking":
             return None
         for kind, xmlid in TEMPLATES.items():
             if self == self.env.ref(xmlid, raise_if_not_found=False):
                 return kind
+        if any(
+            "booking_mail" in str(self[fname] or "")
+            for fname in self._get_dynamic_field_names()
+        ):
+            return "confirmation"
         return None
 
     def _render_field(self, field, res_ids, *args, add_context=None, **kwargs):

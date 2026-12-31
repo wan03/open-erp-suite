@@ -87,3 +87,27 @@ class TestBookingTemplatesRender(BookingCase):
         self.templates._check_can_be_rendered()
         for template in self.templates:
             template.write({"body_html": template.body_html})
+
+    def test_new_template(self):
+        """Issue #242: a template that has no XML id yet renders too. On a
+        first install the check runs when the template is created, before its
+        XML id is; a duplicated template never has one."""
+        for template in self.templates:
+            with self.subTest(template=template.name):
+                duplicate = template.copy()
+                subject = duplicate._render_field("subject", self.empty.ids)
+                self.assertIn("Room hire", subject[self.empty.id])
+
+    def test_other_template(self):
+        """A template on bookings that does not use `booking_mail` renders as
+        Community does."""
+        other = self.env["mail.template"].create(
+            {
+                "name": "Plantilla propia",
+                "model_id": self.env.ref("resource_booking.model_resource_booking").id,
+                "subject": "Reserva {{ object.type_id.name }}",
+            }
+        )
+        self.assertIsNone(other._booking_mail_kind())
+        subject = other._render_field("subject", self.empty.ids)
+        self.assertEqual(subject[self.empty.id], "Reserva Room hire")
