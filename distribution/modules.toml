@@ -956,3 +956,10 @@ dependency_only = true
 source = "suite"
 licence = "LGPL-3"
 covers = "Crypto assets held by place: lots, cost, remeasurement, gains and their journal entries"
+
+# Crypto treasury, step 2b (issue #273, specs/payment_crypto_treasury.md M3). In no
+# profile.
+[module.account_crypto_conversion]
+source = "suite"
+licence = "LGPL-3"
+covers = "Sales of received crypto assets on an exchange: rules, limits, safety switches, approvals, simulator"

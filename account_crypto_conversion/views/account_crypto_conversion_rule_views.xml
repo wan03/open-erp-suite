@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 open-erp-suite contributors
+     License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl). -->
+<odoo>
+    <record id="account_crypto_conversion_rule_view_list" model="ir.ui.view">
+        <field name="model">account.crypto.conversion.rule</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="coin_id" />
+                <field name="exchange_account_id" />
+                <field name="target_kind" />
+                <field name="target_currency_id" />
+                <field name="target_coin_id" optional="hide" />
+                <field name="share_pct" />
+                <field name="trigger" />
+                <field name="queue_display" />
+                <field name="status_message" />
+                <field name="active" widget="boolean_toggle" readonly="1" />
+                <field name="company_id" groups="base.group_multi_company" />
+            </list>
+        </field>
+    </record>
+    <record id="account_crypto_conversion_rule_view_form" model="ir.ui.view">
+        <field name="model">account.crypto.conversion.rule</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button
+                        name="action_run_now"
+                        type="object"
+                        string="Run now"
+                        invisible="not id or not active"
+                        groups="account_crypto_ledger.group_crypto_manager"
+                    />
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button
+                            name="action_open_change_requests"
+                            type="object"
+                            class="oe_stat_button"
+                            icon="fa-user-plus"
+                            invisible="not pending_request_count"
+                        >
+                            <field
+                                name="pending_request_count"
+                                widget="statinfo"
+                                string="Pending requests"
+                            />
+                        </button>
+                    </div>
+                    <div
+                        class="alert alert-warning o_crypto_rule_status"
+                        role="alert"
+                        invisible="not status_message"
+                    >
+                        <field name="status_message" readonly="1" />
+                    </div>
+                    <group>
+                        <group>
+                            <field name="coin_id" />
+                            <field name="exchange_account_id" />
+                            <field name="target_kind" widget="radio" />
+                            <field
+                                name="target_currency_id"
+                                invisible="target_kind != 'money'"
+                                required="target_kind == 'money'"
+                            />
+                            <field
+                                name="target_coin_id"
+                                invisible="target_kind != 'coin'"
+                                required="target_kind == 'coin'"
+                            />
+                            <field name="share_pct" />
+                            <field name="min_keep_text" />
+                            <field name="active" />
+                            <field name="company_id" groups="base.group_multi_company" />
+                        </group>
+                        <group>
+                            <field name="trigger" widget="radio" />
+                            <field
+                                name="threshold_unit"
+                                invisible="trigger != 'threshold'"
+                            />
+                            <field name="currency_id" invisible="1" />
+                            <field
+                                name="threshold_amount"
+                                invisible="trigger != 'threshold' or threshold_unit != 'amount'"
+                            />
+                            <field
+                                name="threshold_quantity_text"
+                                invisible="trigger != 'threshold' or threshold_unit != 'quantity'"
+                            />
+                            <label for="interval_number" invisible="trigger != 'schedule'" />
+                            <div invisible="trigger != 'schedule'" class="o_row">
+                                <field name="interval_number" />
+                                <field name="interval_unit" />
+                            </div>
+                            <field
+                                name="time_of_day"
+                                widget="float_time"
+                                invisible="trigger != 'schedule'"
+                            />
+                            <field name="next_run" invisible="trigger != 'schedule'" />
+                            <field name="queue_display" />
+                            <field name="last_run_at" />
+                        </group>
+                    </group>
+                    <field name="conversion_ids" readonly="1">
+                        <list>
+                            <field name="name" />
+                            <field name="create_date" />
+                            <field name="quantity_display" />
+                            <field name="state" />
+                            <field name="filled_display" />
+                        </list>
+                    </field>
+                </sheet>
+                <chatter />
+            </form>
+        </field>
+    </record>
+    <record id="account_crypto_conversion_rule_action" model="ir.actions.act_window">
+        <field name="name">Conversion rules</field>
+        <field name="res_model">account.crypto.conversion.rule</field>
+        <field name="view_mode">list,form</field>
+        <field name="context">{'active_test': False}</field>
+    </record>
+</odoo>
