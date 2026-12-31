@@ -10,24 +10,48 @@ from odoo.tools.translate import PoFileReader, TranslationModuleReader
 
 @tagged("post_install", "-at_install")
 class TestTranslations(TransactionCase):
+    def _defined_elsewhere(self, name, res_id):
+        """Whether an exported term is the label, help or selection of a
+        field that another installed module adds to a model of this module
+        (``rating`` adds its ratings to every model with a chatter, #295)."""
+        if not name.startswith("ir.model.fields"):
+            return False
+        record = self.env.ref(res_id, raise_if_not_found=False)
+        if record is None:
+            return False
+        if record._name == "ir.model.fields.selection":
+            record = record.field_id
+        if record._name != "ir.model.fields" or record.model not in self.env:
+            return False
+        field = self.env[record.model]._fields.get(record.name)
+        return bool(field) and field._module != "payment_btcpay_coins"
+
     def test_every_term_in_spanish(self):
-        """Every term the module exports (models, views, data, Python code,
-        JavaScript) has a non-empty, non-fuzzy translation in es.po."""
+        """Every term of the module's own .pot, and every term the module
+        exports for its own code (models, views, data, Python code,
+        JavaScript), has a non-empty, non-fuzzy translation in es.po. Fields
+        that other installed modules add to its models are theirs to
+        translate."""
         exported = {
             source
-            for _module, _type, _name, _res_id, source, _value, _comments in (
+            for _module, _type, name, res_id, source, _value, _comments in (
                 TranslationModuleReader(self.env.cr, ["payment_btcpay_coins"])
             )
-            if source and source.strip()
+            if source and source.strip() and not self._defined_elsewhere(name, res_id)
         }
         self.assertTrue(exported)
+        pot = PoFileReader(
+            file_path("payment_btcpay_coins/i18n/payment_btcpay_coins.pot")
+        ).pofile
+        own = {entry.msgid for entry in pot if entry.msgid.strip()}
+        self.assertTrue(own)
         po = PoFileReader(file_path("payment_btcpay_coins/i18n/es.po")).pofile
         translated = {
             entry.msgid
             for entry in po
             if entry.msgstr.strip() and "fuzzy" not in entry.flags
         }
-        self.assertFalse(sorted(exported - translated))
+        self.assertFalse(sorted((exported | own) - translated))
 
     def test_spanish_labels(self):
         """R46, R51: statuses, review kinds and states read in Spanish."""

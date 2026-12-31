@@ -325,6 +325,12 @@ class BTCPayCoinsCommon(AccountPaymentCommon):
             )
         )
         cls.env["res.lang"]._activate_lang("es_DO")
+        if "website" in cls.env:
+            # With a website installed, portal pages speak the website's
+            # languages: the business publishes it in Spanish too (#295).
+            cls.env["website"].get_current_website().language_ids |= cls.env[
+                "res.lang"
+            ]._lang_get("es_DO")
         cls.env["ir.module.module"]._load_module_terms(
             ["payment", "payment_btcpayserver", "payment_btcpay_coins"],
             ["es_DO"],
