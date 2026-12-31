@@ -65,7 +65,12 @@ class TestFailures(CryptoReceiptCommon):
                 ("1102.01", 0.0, company, -amount),
             ],
         )
-        self.assertEqual(invoice.payment_state, "paid")
+        # "paid", or "in_payment" where a module turns on bank reconciliation
+        # (issue #199): what Community gives a payment not yet matched
+        self.assertEqual(
+            invoice.payment_state,
+            self.env["account.move"]._get_invoice_in_payment_state(),
+        )
         self.assertIn(payment, invoice._get_reconciled_payments())
         outstanding = self.outstanding_line(payment)
         self.assertFalse(outstanding.reconciled)

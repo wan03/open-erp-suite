@@ -104,6 +104,29 @@ class TestReceipts(CryptoReceiptCommon):
         self.assertEqual(tx.payment_id, payment)
         self.assertFalse(tx.crypto_pending)
 
+    def test_17b_bank_reconciliation_booking(self):
+        """R43, test 17 with the booking of a database where a module turns
+        on bank reconciliation (Community's "in payment", issue #199): the
+        receipt entry is what matches the payment, so the invoice ends paid."""
+        self.patch(
+            self.registry["account.move"],
+            "_get_invoice_in_payment_state",
+            lambda move: "in_payment",
+        )
+        self.make_policy()
+        invoice = self.w1_invoice()
+        self.fake_lines["BTCPAY-INV-0001"] = self.w1_lines()
+        tx = self.transaction(self.btcpay, invoice, "BTCPAY-INV-0001")
+        self.settle(tx, TX_DONE)
+        self.assertEntry(
+            tx.crypto_movement_ids.move_id,
+            [("1105.01", 6100.00, 0.0, None), ("1109.01", 0.0, 6100.00, -100.00)],
+        )
+        self.assertTrue(self.outstanding_line(tx.payment_id).reconciled)
+        self.assertEqual(tx.payment_id.state, "paid")
+        self.assertEqual(invoice.payment_state, "paid")
+        self.assertLedgerAgrees()
+
     def test_18_processor_fee(self):
         """Test 18 (R42, W2): a Binance Pay order of 250.00 USDT with a
         commission of 2.50 USDT: the lot holds 247.500000 USDT at 15,097.50 and
@@ -448,7 +471,10 @@ class TestReceipts(CryptoReceiptCommon):
         invoice = self.w1_invoice()
         tx = self.transaction(self.btcpay, invoice, "CARD-0001")
         self.settle(tx, TX_DONE)
-        self.assertEqual(invoice.payment_state, "paid")
+        self.assertEqual(
+            invoice.payment_state,
+            self.env["account.move"]._get_invoice_in_payment_state(),
+        )
         self.assertFalse(tx.crypto_movement_ids)
         self.assertFalse(tx.crypto_pending)
         self.assertFalse(self.crypto_moves())
