@@ -10,7 +10,8 @@
 - Implementation session(s): 611dda30-5674-4447-8179-6db0c0e0a00c, 2026-12-31 (issue
   #87: port from 18.0 to 19.0, fixed bugs, added tests including a normal sale and
   delivery with the three rental modules installed, regenerated the template and added
-  Spanish)
+  Spanish); 687ec299-595f-49ec-9362-d15e4888a6b1, 2026-12-31 (issue #279: the quantity
+  of a sale of rented items follows sale_rental's rule)
 - Reused code: the whole module is OCA code, AGPL-3, authors elego Software Solutions
   GmbH and the Odoo Community Association, from OCA/vertical-rental PR #96 (18.0
   migration), commit `5652db0f8ec8989da6a43b4a982f1d880c543072` (see `VENDORED.md`). Its
