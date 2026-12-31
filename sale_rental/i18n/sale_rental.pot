@@ -6,6 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0\n"
 "Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-31 17:37+0000\n"
+"PO-Revision-Date: 2026-12-31 17:37+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -97,6 +99,14 @@ msgid "Cannot sell the rental %(name)s because it has not been delivered"
 msgstr ""
 
 #. module: sale_rental
+#. odoo-python
+#: code:addons/sale_rental/models/sale_order.py:0
+msgid ""
+"Cannot sell the rental %(name)s because none of its items is still out: they"
+" have all been returned, sold or scrapped."
+msgstr ""
+
+#. module: sale_rental
 #: model:ir.model.fields,field_description:sale_rental.field_sale_rental__company_id
 msgid "Company"
 msgstr ""
@@ -153,9 +163,28 @@ msgid "Default Code"
 msgstr ""
 
 #. module: sale_rental
+#: model:ir.model.fields,field_description:sale_rental.field_sale_rental__qty_delivered
+msgid "Delivered"
+msgstr ""
+
+#. module: sale_rental
+#: model:ir.model.fields,help:sale_rental.field_sale_rental__qty_with_customer
+msgid "Delivered items not yet returned, sold or scrapped."
+msgstr ""
+
+#. module: sale_rental
+#: model:ir.model.fields,field_description:sale_rental.field_sale_rental__out_picking_ids
+msgid "Deliveries"
+msgstr ""
+
+#. module: sale_rental
 #: model_terms:ir.ui.view,arch_db:sale_rental.sale_rental_form
-#: model_terms:ir.ui.view,arch_db:sale_rental.sale_rental_tree
 msgid "Delivery"
+msgstr ""
+
+#. module: sale_rental
+#: model:ir.model.fields,field_description:sale_rental.field_sale_rental__out_move_ids
+msgid "Delivery Moves"
 msgstr ""
 
 #. module: sale_rental
@@ -219,6 +248,21 @@ msgstr ""
 #: model:ir.model.fields,help:sale_rental.field_sale_order_line__rental_qty
 #: model:ir.model.fields,help:sale_rental.field_sale_rental__rental_qty
 msgid "Indicate the number of items that will be rented."
+msgstr ""
+
+#. module: sale_rental
+#: model:ir.model.fields,help:sale_rental.field_sale_rental__qty_delivered
+msgid "Items of the rental delivered to the customer."
+msgstr ""
+
+#. module: sale_rental
+#: model:ir.model.fields,help:sale_rental.field_sale_rental__qty_to_deliver
+msgid "Items of the rental not delivered yet."
+msgstr ""
+
+#. module: sale_rental
+#: model:ir.model.fields,help:sale_rental.field_sale_rental__qty_returned
+msgid "Items the customer brought back."
 msgstr ""
 
 #. module: sale_rental
@@ -511,9 +555,38 @@ msgid "Rented Product"
 msgstr ""
 
 #. module: sale_rental
+#: model:ir.model.fields,help:sale_rental.field_sale_rental__qty_scrapped
+msgid "Rented items scrapped from a delivery or return of the rental."
+msgstr ""
+
+#. module: sale_rental
+#: model:ir.model.fields,help:sale_rental.field_sale_rental__qty_sold
+msgid "Rented items sold to the customer and delivered as sold."
+msgstr ""
+
+#. module: sale_rental
 #: model_terms:ir.ui.view,arch_db:sale_rental.sale_rental_form
-#: model_terms:ir.ui.view,arch_db:sale_rental.sale_rental_tree
 msgid "Return"
+msgstr ""
+
+#. module: sale_rental
+#: model:ir.model.fields,field_description:sale_rental.field_sale_rental__in_move_ids
+msgid "Return Moves"
+msgstr ""
+
+#. module: sale_rental
+#: model:ir.model.fields,field_description:sale_rental.field_sale_rental__qty_returned
+msgid "Returned"
+msgstr ""
+
+#. module: sale_rental
+#: model:ir.model.fields,field_description:sale_rental.field_sale_rental__in_picking_ids
+msgid "Returns"
+msgstr ""
+
+#. module: sale_rental
+#: model:ir.model.fields,field_description:sale_rental.field_sale_rental__sell_picking_ids
+msgid "Sale Deliveries"
 msgstr ""
 
 #. module: sale_rental
@@ -534,6 +607,11 @@ msgstr ""
 #. module: sale_rental
 #: model_terms:ir.ui.view,arch_db:sale_rental.sale_rental_form
 msgid "Sales Rentals"
+msgstr ""
+
+#. module: sale_rental
+#: model:ir.model.fields,field_description:sale_rental.field_sale_rental__qty_scrapped
+msgid "Scrapped"
 msgstr ""
 
 #. module: sale_rental
@@ -577,6 +655,11 @@ msgid "Selling Move"
 msgstr ""
 
 #. module: sale_rental
+#: model:ir.model.fields,field_description:sale_rental.field_sale_rental__sell_move_ids
+msgid "Selling Moves"
+msgstr ""
+
+#. module: sale_rental
 #: model_terms:ir.ui.view,arch_db:sale_rental.sale_rental_form
 msgid "Selling Order Line"
 msgstr ""
@@ -593,6 +676,7 @@ msgid ""
 msgstr ""
 
 #. module: sale_rental
+#: model:ir.model.fields,field_description:sale_rental.field_sale_rental__qty_sold
 #: model:ir.model.fields.selection,name:sale_rental.selection__sale_rental__state__sold
 #: model_terms:ir.ui.view,arch_db:sale_rental.sale_rental_search
 msgid "Sold"
@@ -661,6 +745,11 @@ msgid "The unit of measure of the rental product '%s' must be 'Day'."
 msgstr ""
 
 #. module: sale_rental
+#: model:ir.model.fields,field_description:sale_rental.field_sale_rental__qty_to_deliver
+msgid "To Deliver"
+msgstr ""
+
+#. module: sale_rental
 #: model_terms:ir.ui.view,arch_db:sale_rental.sale_rental_form
 msgid "Total"
 msgstr ""
@@ -673,6 +762,11 @@ msgstr ""
 #. module: sale_rental
 #: model:ir.model,name:sale_rental.model_stock_warehouse
 msgid "Warehouse"
+msgstr ""
+
+#. module: sale_rental
+#: model:ir.model.fields,field_description:sale_rental.field_sale_rental__qty_with_customer
+msgid "With the Customer"
 msgstr ""
 
 #. module: sale_rental

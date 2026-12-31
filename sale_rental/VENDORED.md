@@ -48,3 +48,28 @@
   location in a delivery or return picking of the rental, and only if that picking holds
   no other order line's moves for the same product. Tests in
   `tests/test_rental_state.py`.
+- 19.0.1.1.0, issue #260: selling, extending and showing a rental delivered or returned
+  in several parts uses every move of the rental, with quantities, instead of one
+  delivery move and one return move.
+  - Selling the rented items cancels every open return move of the rental. Before, it
+    cancelled one return move only, the others stayed open, and the sale failed when
+    that move was already done (after a partial return). The sale is refused only when
+    nothing has been delivered yet, or when every delivered item has been returned,
+    sold or scrapped and nothing is left to deliver. Before, it was refused while a
+    delivery backorder was open, although some items were with the customer. Items
+    delivered after the sale is confirmed are no longer expected back: no return move
+    is created for them while the sale is confirmed.
+  - An extension, and the cancellation of an extension, moves the date of every open
+    return move of the rental, not of one move only (which could be a done move). A
+    return move created later, when the rest of the rental is delivered, takes the end
+    date of the rental with its extensions, instead of the end date of the first order.
+  - The rental shows the quantities delivered, still to deliver, returned, scrapped,
+    sold and still with the customer, and every delivery, return and sale transfer, on
+    its form and list, instead of the state of one delivery, return and sale move. The
+    name of the rental follows its state again within a transaction. The fields of the
+    single moves (`out_move_id`, `in_move_id`, `sell_move_id` and their states and
+    transfers) are kept for the modules that use them, but no longer shown.
+  - Tests in `tests/test_rental_split.py`, a browser tour on a desktop and a phone-sized
+    screen in `tests/test_tours.py`, and the Spanish strings in
+    `tests/test_translations.py`. The helpers of the #230 tests moved to
+    `tests/common.py`.

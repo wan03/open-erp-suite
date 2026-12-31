@@ -20,7 +20,7 @@ class SaleOrder(models.Model):
     def action_cancel(self):
         """
         When the user cancels a rental extension, Odoo writes the initial
-        end date on the return picking
+        end date on every open return move of the rental
         """
         res = super().action_cancel()
         for order in self:
@@ -29,9 +29,9 @@ class SaleOrder(models.Model):
                 and lin.extension_rental_id
             ):
                 initial_end_date = line.extension_rental_id.end_date
-                line.extension_rental_id.in_move_id.write(
+                line.extension_rental_id.sudo()._get_rental_open_return_moves().write(
                     {
-                        "date": initial_end_date,
+                        "date": fields.Datetime.to_datetime(initial_end_date),
                     }
                 )
         return res
@@ -220,24 +220,18 @@ class SaleOrderLine(models.Model):
                 line.rental_type == "rental_extension"
                 and line.product_id.rented_product_id
                 and line.extension_rental_id
-                and line.extension_rental_id.in_move_id
             ):
+                # Every return still to come, whatever part of the rental
+                # it brings back. Returns created later take the rental's
+                # end date (see stock.rule).
                 end_datetime = fields.Datetime.to_datetime(line.end_date)
-                line.extension_rental_id.in_move_id.write(
+                line.extension_rental_id.sudo()._get_rental_open_return_moves().write(
                     {
                         "date": end_datetime,
                     }
                 )
             elif line.sell_rental_id:
-                if line.sell_rental_id.out_move_id.state != "done":
-                    raise UserError(
-                        self.env._(
-                            "Cannot sell the rental %(name)s because it has "
-                            "not been delivered",
-                            name=line.sell_rental_id.display_name,
-                        )
-                    )
-                line.sell_rental_id.in_move_id._action_cancel()
+                line._sell_rented_items()
 
         if errors:
             raise UserError("\n".join(errors))
@@ -247,6 +241,32 @@ class SaleOrderLine(models.Model):
             previous_product_uom_qty=previous_product_uom_qty
         )
         return res
+
+    def _sell_rented_items(self):
+        """Check that some items of the rental to sell are with the customer
+        or on their way, and stop waiting for the return of any of them."""
+        self.ensure_one()
+        rental = self.sell_rental_id
+        uom = rental.rented_product_id.uom_id
+        # The order of the rental may be another salesperson's.
+        qties = rental.sudo()._get_rental_quantities()
+        if uom.is_zero(qties["delivered"]):
+            raise UserError(
+                self.env._(
+                    "Cannot sell the rental %(name)s because it has not been delivered",
+                    name=rental.display_name,
+                )
+            )
+        if uom.is_zero(qties["with_customer"]) and uom.is_zero(qties["to_deliver"]):
+            raise UserError(
+                self.env._(
+                    "Cannot sell the rental %(name)s because none of its items "
+                    "is still out: they have all been returned, sold or "
+                    "scrapped.",
+                    name=rental.display_name,
+                )
+            )
+        rental.sudo()._get_rental_open_return_moves()._action_cancel()
 
     def _prepare_procurement_values(self):
         """
