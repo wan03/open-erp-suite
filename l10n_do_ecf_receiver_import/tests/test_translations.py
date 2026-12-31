@@ -28,7 +28,24 @@ class TestSpanish(ImportCommon):
             if module == MODULE and source.strip()
         }
         self.assertGreater(len(sources), 100)
-        missing = sorted(source for source in sources if not spanish.get(source))
+        # Other installed modules add fields to the models we inherit from (a
+        # chatter's ratings, for example) and the export counts them as ours.
+        # Our own terms are those of the template that ships with the module.
+        template = polib.pofile(file_path(f"{MODULE}/i18n/{MODULE}.pot"))
+        ours = {entry.msgid for entry in template}
+        missing = sorted(source for source in ours if not spanish.get(source))
+        self.assertEqual(missing, [], "template terms without a Spanish translation")
+        foreign = {
+            field.string
+            for model in self.env.registry.values()
+            for field in model._fields.values()
+            if field._modules and MODULE not in field._modules
+        }
+        missing = sorted(
+            source
+            for source in sources - foreign
+            if not spanish.get(source) and source not in ours
+        )
         self.assertEqual(missing, [], "terms without a Spanish translation")
 
     def test_29_batch_and_banner_in_spanish(self):
