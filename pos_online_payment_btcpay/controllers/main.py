@@ -49,30 +49,36 @@ class PosOnlinePaymentBTCPay(PaymentPortal):
     ):
         """R111: while the network confirms a BTCPay payment, the customer's
         phone shows a page that waits and reloads itself, instead of
-        Community's error page."""
+        Community's error page.
+
+        Community's method is called in every case: for a payment that is not
+        done it only builds its error page, and other modules that extend this
+        route (the self-order kiosk's status, R113) must run whatever the order
+        in which Odoo combines the controllers."""
         tx_sudo = self._btcpay_pending_transaction(pos_order_id, tx_id, access_token)
-        if tx_sudo:
-            order_sudo = tx_sudo.pos_order_id
-            return self._render_btcpay_waiting(
-                {
-                    "tx": tx_sudo,
-                    "pos_order_id": order_sudo.id,
-                    "order_reference": order_sudo.pos_reference,
-                    "tx_reference": tx_sudo.reference,
-                    "amount": tx_sudo.amount,
-                    "currency": tx_sudo.currency_id,
-                    "exit_route": exit_route,
-                    "status_message": tx_sudo.with_context(
-                        lang=request.env.lang
-                    )._btcpay_customer_message(),
-                }
-            )
-        return super().pos_order_pay_confirmation(
+        response = super().pos_order_pay_confirmation(
             pos_order_id,
             tx_id=tx_id,
             access_token=access_token,
             exit_route=exit_route,
             **kwargs,
+        )
+        if not tx_sudo:
+            return response
+        order_sudo = tx_sudo.pos_order_id
+        return self._render_btcpay_waiting(
+            {
+                "tx": tx_sudo,
+                "pos_order_id": order_sudo.id,
+                "order_reference": order_sudo.pos_reference,
+                "tx_reference": tx_sudo.reference,
+                "amount": tx_sudo.amount,
+                "currency": tx_sudo.currency_id,
+                "exit_route": exit_route,
+                "status_message": tx_sudo.with_context(
+                    lang=request.env.lang
+                )._btcpay_customer_message(),
+            }
         )
 
     def _btcpay_pending_transaction(self, pos_order_id, tx_id, access_token):
