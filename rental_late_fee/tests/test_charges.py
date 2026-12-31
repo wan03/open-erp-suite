@@ -23,7 +23,9 @@ class TestLateFeeCharges(RentalLateFeeCommon):
         late = self._return(order, "2027-03-05 10:00", good=0, lost=1)
         loss = rental.loss_ids
         self.assertEqual(rental.return_status, "closed_loss")
-        self.assertEqual(rental.charge_ids.filtered(lambda c: c.kind == "loss").amount, 60000.0)
+        self.assertEqual(
+            rental.charge_ids.filtered(lambda c: c.kind == "loss").amount, 60000.0
+        )
         self.assertEqual(late.loss_id, loss)
         self.assertFalse(late.picking_id)
         self.assertEqual(late.quantity, 1)
@@ -136,23 +138,25 @@ class TestLateFeeCharges(RentalLateFeeCommon):
             }
         )
         self.s_gen.taxes_id = [Command.set(tax.ids)]
+        mgr = self.env(user=self.user_mgr)
         order, _rental = self._rental_ra()
-        first = self._return(order, "2027-03-04 10:00", good=1)
+        first = self._return(order, "2027-03-04 10:00")
         self.assertEqual(first.tax_treatment, "additional_rent")
         self.assertEqual(first.tax_ids, tax)
+        first.with_env(mgr).action_confirm()
+        first.with_env(mgr).action_invoice()
+        self.assertEqual(first.invoice_id.amount_untaxed, 1600.0)
+        self.assertEqual(first.invoice_id.amount_total, 1888.0)
         self.company.with_user(self.user_acc).sudo().write(
             {"rental_tax_treatment_late": "compensation"}
         )
-        second = self._return(order, "2027-03-04 11:00", good=1)
+        order, _rental = self._rental_ra()
+        second = self._return(order, "2027-03-04 10:00")
         self.assertEqual(second.tax_treatment, "compensation")
         self.assertFalse(second.tax_ids)
-        mgr = self.env(user=self.user_mgr)
-        first.with_env(mgr).action_confirm()
-        first.with_env(mgr).action_invoice()
-        self.assertEqual(first.invoice_id.amount_total, 1888.0)
         second.with_env(mgr).action_confirm()
         second.with_env(mgr).action_invoice()
-        self.assertEqual(second.invoice_id.amount_total, 800.0)
+        self.assertEqual(second.invoice_id.amount_total, 1600.0)
 
     def test_t12_invoice(self):
         """T12 (R25, R3, R74): test 4's charge confirmed and invoiced: one
@@ -234,3 +238,72 @@ class TestLateFeeCharges(RentalLateFeeCommon):
         self.assertEqual(
             rental.charge_ids.filtered(lambda c: c.kind == "damage").amount, 3500.0
         )
+
+    def test_r8_order_in_another_currency(self):
+        """R8, R72: policy amounts are in the company's currency and the
+        charge in the order's: RA priced in a currency worth half the
+        company's (3,000.00 a day, 18,000.00) is 1 period late: 800.00 per
+        item, cap 50 % × 9,000.00 / 2 = 2,250.00 in the company's currency,
+        charge 1,600.00 × 2 = 3,200.00 in the order's currency."""
+        company_currency = self.company.currency_id
+        other = (self.env.ref("base.EUR") | self.env.ref("base.CHF")).filtered(
+            lambda c: c != company_currency
+        )[:1]
+        other.active = True
+        Rate = self.env["res.currency.rate"]
+        Rate.create(
+            {
+                "name": "2027-01-01",
+                "currency_id": company_currency.id,
+                "company_id": self.company.id,
+                "rate": 1.0,
+            }
+        )
+        Rate.create(
+            {
+                "name": "2027-01-01",
+                "currency_id": other.id,
+                "company_id": self.company.id,
+                "rate": 2.0,
+            }
+        )
+        pricelist = self.env["product.pricelist"].create(
+            {
+                "name": "Tarifa en otra moneda",
+                "currency_id": other.id,
+                "company_id": self.company.id,
+            }
+        )
+        with freeze_time(local("2027-02-25 10:00")):
+            order = self.env["sale.order"].create(
+                {
+                    "partner_id": self.customer.id,
+                    "company_id": self.company.id,
+                    "warehouse_id": self.warehouse.id,
+                    "pricelist_id": pricelist.id,
+                    "type_id": self.env.ref("rental_base.rental_sale_type").id,
+                    "order_line": [
+                        Command.create(
+                            {
+                                "product_id": self.s_gen.id,
+                                "rental": True,
+                                "rental_type": "new_rental",
+                                "rental_qty": 2,
+                                "start_date": "2027-03-01",
+                                "end_date": "2027-03-03",
+                                "product_uom_qty": 6,
+                                "price_unit": 3000.0,
+                            }
+                        )
+                    ],
+                }
+            )
+            order.action_confirm()
+        self.assertEqual(order.currency_id, other)
+        self.assertEqual(order.amount_untaxed, 18000.0)
+        self._deliver(order, "2027-03-01 09:00")
+        charge = self._return(order, "2027-03-04 10:00")
+        self.assertEqual(charge.currency_id, other)
+        self.assertEqual(charge.late_rate, 800.0)
+        self.assertEqual(charge.late_cap_per_item, 2250.0)
+        self.assertEqual(charge.amount, 3200.0)

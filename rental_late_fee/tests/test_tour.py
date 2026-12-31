@@ -27,9 +27,7 @@ class TestTours(HttpCase):
             [("company_id", "=", cls.company.id)], limit=1
         )
         cls.warehouse.rental_allowed = True
-        cls.categ = cls.env["product.category"].create(
-            {"name": "Categoría de tour"}
-        )
+        cls.categ = cls.env["product.category"].create({"name": "Categoría de tour"})
         cls.gen = cls.env["product.product"].create(
             {
                 "name": "Generador de tour",
@@ -100,7 +98,7 @@ class TestTours(HttpCase):
             user.group_ids += cls.env.ref("mrp.group_mrp_user")
         return user
 
-    def _late_order(self, customer_name, qty=2):
+    def _late_order(self, customer_name, qty=2, user=None):
         """A rental of ``qty`` items, delivered, that ended two days ago."""
         today = fields.Date.context_today(self.env.user)
         start = today - timedelta(days=5)
@@ -111,7 +109,7 @@ class TestTours(HttpCase):
                 "partner_id": customer.id,
                 "warehouse_id": self.warehouse.id,
                 "type_id": self.env.ref("rental_base.rental_sale_type").id,
-                "user_id": self.user_sal.id,
+                "user_id": (user or self.user_sal).id,
                 "order_line": [
                     Command.create(
                         {
@@ -181,7 +179,10 @@ class TestTours(HttpCase):
     def test_tour_waive_in_wizard(self):
         """T11 (R77): a manager ticks "do not charge lateness" in the
         wizard: the charge is created waived."""
-        order, rental = self._late_order("Cliente de Tour Condonado")
+        # salespeople see their own orders only
+        order, rental = self._late_order(
+            "Cliente de Tour Condonado", user=self.user_mgr
+        )
         self.start_tour(
             f"/odoo/action-rental_base.action_rental_orders/{order.id}",
             "rental_late_fee_waive_tour",

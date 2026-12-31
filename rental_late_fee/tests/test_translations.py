@@ -24,9 +24,7 @@ class TestTranslations(RentalLateFeeCommon):
         """T27 (R6): every term of the module's POT has a Spanish translation
         in es.po, none fuzzy, and both files have the same terms."""
         po = PoFileReader(file_path("rental_late_fee/i18n/es.po")).pofile
-        pot = PoFileReader(
-            file_path("rental_late_fee/i18n/rental_late_fee.pot")
-        ).pofile
+        pot = PoFileReader(file_path("rental_late_fee/i18n/rental_late_fee.pot")).pofile
         self.assertFalse([entry.msgid for entry in po.untranslated_entries()])
         self.assertFalse([entry.msgid for entry in po.fuzzy_entries()])
         self.assertEqual({entry.msgid for entry in po}, {entry.msgid for entry in pot})
@@ -55,8 +53,16 @@ class TestTranslations(RentalLateFeeCommon):
         rental's estimate and the wizard's checkbox are in Spanish."""
         Policy = self.env["rental.late.fee.policy"].with_context(lang=LANG)
         fields = Policy.fields_get(
-            ["period", "rate", "grace_hours", "grace_mode", "rounding", "cap_type",
-             "cap_value", "product_id"]
+            [
+                "period",
+                "rate",
+                "grace_hours",
+                "grace_mode",
+                "rounding",
+                "cap_type",
+                "cap_value",
+                "product_id",
+            ]
         )
         self.assertEqual(fields["period"]["string"], "Periodo")
         self.assertEqual(fields["rate"]["string"], "Tarifa")
@@ -115,12 +121,12 @@ class TestTranslations(RentalLateFeeCommon):
         currency = self.company.currency_id
         env = order.env
 
-        def money(amount):
-            return formatLang(env, amount, currency_obj=currency)
+        def money(amount, other=None):
+            return formatLang(env, amount, currency_obj=other or currency)
 
         self.assertEqual(
             order._rental_terms_placeholders()["late_fees"],
             f"Generador eléctrico 5 kW: {money(800)} por día y unidad a partir "
             f"de 18:00 del día de fin, con 2 hora(s) de tolerancia, hasta un "
-            f"máximo de {money(2250)} por unidad",
+            f"máximo de {money(2250, order.currency_id)} por unidad",
         )

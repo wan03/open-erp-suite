@@ -21,7 +21,10 @@
                             <field name="late_due_at" />
                             <field name="late_returned_at" />
                             <field name="late_duration" />
-                            <field name="late_sale_line_id" invisible="not late_sale_line_id" />
+                            <field
+                                name="late_sale_line_id"
+                                invisible="not late_sale_line_id"
+                            />
                         </group>
                         <group name="late_amount">
                             <field name="company_currency_id" invisible="1" />

@@ -10,8 +10,10 @@ from .common import RentalLateFeeCommon, local
 
 @tagged("post_install", "-at_install")
 class TestTermsAndReminders(RentalLateFeeCommon):
-    def _money(self, amount):
-        return formatLang(self.env, amount, currency_obj=self.company.currency_id)
+    def _money(self, amount, currency=None):
+        return formatLang(
+            self.env, amount, currency_obj=currency or self.company.currency_id
+        )
 
     def test_r78_terms_on_documents(self):
         """R78, R34: the terms block lists the policy of each rented product
@@ -36,15 +38,17 @@ class TestTermsAndReminders(RentalLateFeeCommon):
             late_fees,
             f"Generador eléctrico 5 kW: {self._money(800)} per day and item from "
             f"18:00 of the end date, with 2 hour(s) of grace, up to "
-            f"{self._money(2250)} per item; "
+            f"{self._money(2250, order.currency_id)} per item; "
             f"Andamio modular: {self._money(100)} per hour and item from 18:00 "
             f"of the end date, with 1 hour(s) of grace, up to "
             f"{self._money(1000)} per item",
         )
         self.assertIn(late_fees, order._rental_terms_text())
-        html = self.env["ir.actions.report"]._render_qweb_html(
-            "sale.action_report_saleorder", order.ids
-        )[0].decode()
+        html = (
+            self.env["ir.actions.report"]
+            ._render_qweb_html("sale.action_report_saleorder", order.ids)[0]
+            .decode()
+        )
         self.assertIn("Generador eléctrico 5 kW", html)
         self.assertIn("per day and item", html)
 

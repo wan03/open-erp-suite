@@ -213,9 +213,7 @@ class TestLateFee(RentalLateFeeCommon):
         minute later 2 periods."""
         self._month_policy()
         order, rental = self._rental_rc()
-        self.assertEqual(
-            self._return(order, "2027-02-28 18:00").late_periods, 1
-        )
+        self.assertEqual(self._return(order, "2027-02-28 18:00").late_periods, 1)
         order, rental = self._rental_rc()
         charge = self._return(order, "2027-02-28 18:01")
         self.assertEqual(charge.late_periods, 2)
@@ -305,7 +303,9 @@ class TestLateFee(RentalLateFeeCommon):
             wizard.moment = local("2027-03-05 08:00")
             self.assertEqual(wizard.line_ids.late_fee_estimate, 3200.0)
         wizard.unlink()
-        self.assertFalse(self.env["rental.charge"].search([("rental_id", "=", rental.id)]))
+        self.assertFalse(
+            self.env["rental.charge"].search([("rental_id", "=", rental.id)])
+        )
         self.assertEqual(rental.qty_pending, 2)
 
     def test_r76_estimate_only_for_items_being_returned(self):

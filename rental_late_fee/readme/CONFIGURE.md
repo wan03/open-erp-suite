@@ -3,8 +3,7 @@ policies, then sets them:
 
 - on a product (rental section of the product form) for that item only;
 - on a product category, for every item in it and in its sub-categories;
-- as the company's default, in Rentals > Configuration > Settings, for every other
-  item.
+- as the company's default, in Rentals > Configuration > Settings, for every other item.
 
 The settings also say whether the estimated charge is written in the overdue reminders.
 The tax treatment of late-fee charges is the legal setting "Late-return charges" of

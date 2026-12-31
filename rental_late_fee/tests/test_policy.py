@@ -179,12 +179,12 @@ class TestPolicy(RentalLateFeeCommon):
     def test_r67_product_form_fields(self):
         """R67, R4: the product and category fields are per company."""
         self.assertTrue(
-            self.env["product.template"]._fields[
-                "rental_late_fee_policy_id"
-            ].company_dependent
+            self.env["product.template"]
+            ._fields["rental_late_fee_policy_id"]
+            .company_dependent
         )
         self.assertTrue(
-            self.env["product.category"]._fields[
-                "rental_late_fee_policy_id"
-            ].company_dependent
+            self.env["product.category"]
+            ._fields["rental_late_fee_policy_id"]
+            .company_dependent
         )

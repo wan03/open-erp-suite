@@ -29,9 +29,7 @@ class RentalLateFeeCommon(RentalReturnCommon):
                 "cap_value": 50.0,
             }
         )
-        cls.categ_power.with_company(
-            cls.company
-        ).rental_late_fee_policy_id = cls.lp_day
+        cls.categ_power.with_company(cls.company).rental_late_fee_policy_id = cls.lp_day
         # T0: LP-HOUR on the product AND
         cls.lp_hour = Policy.create(
             {

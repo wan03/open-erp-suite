@@ -19,8 +19,13 @@ registry.category("web_tour.tours").add("rental_late_fee_policy_tour", {
         },
         {
             content: "Per hour",
-            trigger: ".o_form_view div[name='period'] select",
-            run: "select \"hour\"",
+            trigger: ".o_form_view div[name='period'] .o_select_menu_toggler",
+            run: "click",
+        },
+        {
+            content: "Per hour",
+            trigger: ".o_select_menu_menu .o_select_menu_item:contains('Per hour')",
+            run: "click",
         },
         {
             content: "Rate",
@@ -29,8 +34,14 @@ registry.category("web_tour.tours").add("rental_late_fee_policy_tour", {
         },
         {
             content: "A cap per item",
-            trigger: ".o_form_view div[name='cap_type'] select",
-            run: "select \"amount\"",
+            trigger: ".o_form_view div[name='cap_type'] .o_select_menu_toggler",
+            run: "click",
+        },
+        {
+            content: "Amount per item",
+            trigger:
+                ".o_select_menu_menu .o_select_menu_item:contains('Amount per item')",
+            run: "click",
         },
         {
             content: "Cap value",
@@ -44,7 +55,7 @@ registry.category("web_tour.tours").add("rental_late_fee_policy_tour", {
         },
         {
             content: "Saved",
-            trigger: ".o_form_view:not(:has(.o_form_status_indicator_dirty))",
+            trigger: ".o_form_saved",
         },
         {
             content: "The breadcrumb shows the new policy",
@@ -72,7 +83,7 @@ registry.category("web_tour.tours").add("rental_late_fee_category_tour", {
         },
         {
             content: "Saved",
-            trigger: ".o_form_view:not(:has(.o_form_status_indicator_dirty))",
+            trigger: ".o_form_saved",
         },
     ],
 });
@@ -101,7 +112,7 @@ registry.category("web_tour.tours").add("rental_late_fee_wizard_tour", {
         },
         {
             content: "Leave the field",
-            trigger: ".modal .o_data_row td[name='note']",
+            trigger: ".modal .o_data_row td[name='qty_pending']",
             run: "click",
         },
         {
@@ -163,7 +174,8 @@ registry.category("web_tour.tours").add("rental_late_fee_waive_tour", {
         },
         {
             content: "The waiver is in the order's chatter",
-            trigger: ".o-mail-Message:contains('Retraso causado por nuestro transporte')",
+            trigger:
+                ".o-mail-Message:contains('Retraso causado por nuestro transporte')",
         },
     ],
 });
@@ -177,7 +189,8 @@ registry.category("web_tour.tours").add("rental_late_fee_overdue_tour", {
         },
         {
             content: "Open the rental",
-            trigger: ".o_data_row:contains('Cliente de Tour Lista') td[name='partner_id']",
+            trigger:
+                ".o_data_row:contains('Cliente de Tour Lista') td[name='partner_id']",
             run: "click",
         },
         {
@@ -201,7 +214,8 @@ registry.category("web_tour.tours").add("rental_late_fee_charge_tour", {
         },
         {
             content: "The policy is shown",
-            trigger: ".o_form_view div[name='late_policy_id']:contains('Política de tour')",
+            trigger:
+                ".o_form_view div[name='late_policy_id']:contains('Política de tour')",
         },
         {
             content: "and the cap per item, applied",

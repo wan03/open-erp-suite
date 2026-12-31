@@ -50,34 +50,45 @@ class TestRecompute(RentalLateFeeCommon):
         self.assertEqual(second.amount, 800.0)
         self.assertEqual(self._late_charges(rental), second)
 
-    def test_r79_update_times(self):
-        """R79: rental_base's "Update Times" moving the end date to 03-02
-        recomputes the draft charge of the return at 03-04 10:00: 40 h, 2
-        periods, 1,600.00 for 1 item."""
+    def _lose_one(self, moment="2027-03-05 10:00"):
+        """RA with 1 GEN declared lost at ``moment``. rental_base refuses
+        "Update Times" once a return transfer is done, so the event here is a
+        loss declaration (R20), whose late fee runs until the declaration."""
         order, rental = self._rental_ra()
-        charge = self._return(order, "2027-03-04 10:00", good=1)
-        self.assertEqual(charge.amount, 800.0)
-        rental.start_order_line_id.update_start_end_date("2027-03-01", "2027-03-02")
-        self.assertEqual(rental.due_at, local("2027-03-02 18:00"))
-        self.assertTrue(charge.exists())
-        self.assertEqual(charge.late_due_at, local("2027-03-02 18:00"))
-        self.assertEqual(charge.late_seconds, 40 * 3600)
-        self.assertEqual(charge.late_periods, 2)
+        charge = self._return(order, moment, good=0, lost=1)
+        self.assertEqual(charge.loss_id, rental.loss_ids)
+        return order, rental, charge
+
+    def test_r79_update_times(self):
+        """R79: rental_base's "Update Times" moving the end date to 03-04
+        recomputes the draft charge of the loss declared at 03-05 10:00: 16 h,
+        1 period, 800.00 instead of 1,600.00. Moving it to 03-06 makes the
+        declaration on time: the charge is deleted."""
+        _order, rental, charge = self._lose_one()
         self.assertEqual(charge.amount, 1600.0)
-        self.assertEqual(charge.amount_computed, 1600.0)
-        self.assertIn("2 day(s)", charge.description)
-        self.assertIn("02/03/2027 18:00", charge.description)
+        rental.start_order_line_id.update_start_end_date("2027-03-01", "2027-03-04")
+        self.assertEqual(rental.due_at, local("2027-03-04 18:00"))
+        self.assertTrue(charge.exists())
+        self.assertEqual(charge.state, "draft")
+        self.assertEqual(charge.late_due_at, local("2027-03-04 18:00"))
+        self.assertEqual(charge.late_seconds, 16 * 3600)
+        self.assertEqual(charge.late_periods, 1)
+        self.assertEqual(charge.amount, 800.0)
+        self.assertEqual(charge.amount_computed, 800.0)
+        self.assertIn("1 day(s)", charge.description)
+        self.assertIn("04/03/2027 18:00", charge.description)
+        rental.start_order_line_id.update_start_end_date("2027-03-01", "2027-03-06")
+        self.assertFalse(charge.exists())
 
     def test_r79_confirmed_charges_left_alone(self):
         """R79: a confirmed late-fee charge is not recomputed; the order
         shows a warning that lists it, until the due moment is back."""
-        order, rental = self._rental_ra()
-        charge = self._return(order, "2027-03-04 10:00", good=1)
+        order, rental, charge = self._lose_one()
         charge.with_user(self.user_mgr).action_confirm()
         self.assertFalse(order.rental_late_fee_warning)
-        rental.start_order_line_id.update_start_end_date("2027-03-01", "2027-03-05")
+        rental.start_order_line_id.update_start_end_date("2027-03-01", "2027-03-04")
         self.assertEqual(charge.state, "confirmed")
-        self.assertEqual(charge.amount, 800.0)
+        self.assertEqual(charge.amount, 1600.0)
         order.invalidate_recordset(["rental_late_fee_warning"])
         self.assertIn(charge.description, order.rental_late_fee_warning)
         rental.start_order_line_id.update_start_end_date("2027-03-01", "2027-03-03")
@@ -112,12 +123,11 @@ class TestRecompute(RentalLateFeeCommon):
 
     def test_r79_waived_charge_left_alone(self):
         """R79: only charges to review are recomputed: a waived one stays."""
-        order, rental = self._rental_ra()
-        charge = self._return(order, "2027-03-04 10:00", good=1)
+        _order, rental, charge = self._lose_one()
         charge.with_user(self.user_mgr)._rental_waive(
             "full", "goodwill", "Primer retraso del cliente"
         )
-        rental.start_order_line_id.update_start_end_date("2027-03-01", "2027-03-05")
+        rental.start_order_line_id.update_start_end_date("2027-03-01", "2027-03-06")
         self.assertTrue(charge.exists())
         self.assertEqual(charge.state, "waived")
-        self.assertEqual(charge.amount_original, 800.0)
+        self.assertEqual(charge.amount_original, 1600.0)

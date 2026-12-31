@@ -5,10 +5,7 @@
     <record id="rental_return_wizard_form" model="ir.ui.view">
         <field name="name">rental.return.wizard.form.rental_late_fee</field>
         <field name="model">rental.return.wizard</field>
-        <field
-            name="inherit_id"
-            ref="rental_return.rental_return_wizard_form"
-        />
+        <field name="inherit_id" ref="rental_return.rental_return_wizard_form" />
         <field name="arch" type="xml">
             <!-- R67: which policy applies -->
             <field name="late_fee_estimate" position="before">

@@ -23,9 +23,7 @@ class RentalCharge(models.Model):
         readonly=True,
         index="btree_not_null",
     )
-    late_policy_origin = fields.Selection(
-        ORIGINS, string="Policy found", readonly=True
-    )
+    late_policy_origin = fields.Selection(ORIGINS, string="Policy found", readonly=True)
     late_policy_categ_id = fields.Many2one(
         "product.category", string="Policy category", readonly=True
     )
@@ -53,9 +51,7 @@ class RentalCharge(models.Model):
         string="Period",
         readonly=True,
     )
-    late_periods = fields.Float(
-        string="Periods", digits=(16, 2), readonly=True
-    )
+    late_periods = fields.Float(string="Periods", digits=(16, 2), readonly=True)
     late_rate = fields.Monetary(
         string="Rate", currency_field="company_currency_id", readonly=True
     )
@@ -70,15 +66,66 @@ class RentalCharge(models.Model):
         string="Sale of the item",
         readonly=True,
         index="btree_not_null",
-        help="The order line that sold the late items (R73).",
+        help="The order line that sold the late items.",
     )
 
     @api.depends("late_policy_origin", "late_policy_categ_id")
     def _compute_late_policy_origin_label(self):
+        Policy = self.env["rental.late.fee.policy"]
         for charge in self:
-            charge.late_policy_origin_label = False
+            charge.late_policy_origin_label = Policy._rental_late_fee_origin_label(
+                charge.late_policy_origin, charge.late_policy_categ_id
+            )
 
-    @api.depends("late_seconds")
+    @api.depends("late_seconds", "late_policy_id")
     def _compute_late_duration(self):
         for charge in self:
-            charge.late_duration = False
+            charge.late_duration = (
+                self.env["sale.rental"]._rental_late_fee_format_duration(
+                    charge.late_seconds
+                )
+                if charge.late_policy_id
+                else False
+            )
+
+    # ------------------------------------------------------------------
+    # R79: recompute
+    # ------------------------------------------------------------------
+
+    def _rental_late_fee_event_moment(self):
+        """The moment of the event a late-fee charge was made for."""
+        self.ensure_one()
+        if self.picking_id:
+            return self.picking_id.date_done
+        if self.loss_id:
+            return self.loss_id.moment
+        return self.late_returned_at
+
+    def _rental_late_fee_recompute(self):
+        """R79: compute late-fee charges to review again, with the current
+        due moment of their rental and the moment of their event. A charge
+        whose new amount is 0 is deleted."""
+        for charge in self.sudo().filtered(
+            lambda c: c.kind == "late" and c.state == "draft" and c.late_policy_id
+        ):
+            rental = charge.rental_id
+            moment = charge._rental_late_fee_event_moment()
+            policy = charge.late_policy_id
+            values = rental._rental_late_fee_values(moment, charge.quantity, policy)
+            if not values or charge.currency_id.is_zero(values["amount"]):
+                charge.unlink()
+                continue
+            vals = rental._rental_late_fee_charge_vals(
+                values,
+                moment,
+                charge.quantity,
+                policy,
+                charge.late_policy_origin,
+                charge.late_policy_categ_id,
+            )
+            vals.pop("product_id", None)
+            vals.update(
+                {"amount_computed": values["amount"], "amount": values["amount"]}
+            )
+            charge.with_context(rental_charge_internal=True).write(vals)
+        return True

@@ -1,8 +1,8 @@
 # Clean-room record: rental_late_fee
 
-- Spec: specs/rental_deposit_late_fee.md @ d0ccb8f7 (step 2 of section 1: sections 2
-  and D, R1 to R8 and R65 to R79, "Data" for `rental_late_fee`, acceptance tests 2 to 13
-  and 16, 25 to 27 as they apply to this module; spec issue #220)
+- Spec: specs/rental_deposit_late_fee.md @ d0ccb8f7 (step 2 of section 1: sections 2 and
+  D, R1 to R8 and R65 to R79, "Data" for `rental_late_fee`, acceptance tests 2 to 13 and
+  16, 25 to 27 as they apply to this module; spec issue #220)
 - Spec sources: specs/\_sources/rental_deposit_late_fee.md @ d0ccb8f7 (not read by the
   implementation session, as `standards/role-impl.md` requires)
 - Spec session: ededb69d-62ba-47e6-a869-7cce04d8c7b2, 2026-12-31

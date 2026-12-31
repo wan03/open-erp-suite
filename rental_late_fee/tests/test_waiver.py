@@ -51,9 +51,7 @@ class TestWaiver(RentalLateFeeCommon):
         self.assertEqual(charge.amount_original, 1600.0)
         self.assertEqual(charge.amount, 0.0)
         self.assertEqual(charge.waived_by_id, self.user_mgr)
-        self.assertEqual(
-            charge.waive_reason, "Retraso causado por nuestro transporte"
-        )
+        self.assertEqual(charge.waive_reason, "Retraso causado por nuestro transporte")
         self.assertTrue(
             any(
                 "Retraso causado por nuestro transporte" in message.body
@@ -65,6 +63,10 @@ class TestWaiver(RentalLateFeeCommon):
     def test_r77_waive_on_loss(self):
         """R77: the checkbox also covers the late fee of items declared
         lost in the same wizard."""
+        # the order is U-SAL's: the manager sees it with "all documents"
+        self.user_mgr.group_ids += self.env.ref(
+            "sales_team.group_sale_salesman_all_leads"
+        )
         order, _rental = self._rental_ra()
         charge = self._return(
             order,
