@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 open-erp-suite contributors
+     License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl). -->
+<odoo>
+    <!-- R33, R34 -->
+    <record id="res_partner_view_form" model="ir.ui.view">
+        <field name="name">res.partner.form.language.model</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form" />
+        <field name="arch" type="xml">
+            <group name="misc" position="after">
+                <group
+                    name="language_model"
+                    string="Language models"
+                    groups="base.group_user"
+                >
+                    <field name="language_model_excluded" />
+                    <field
+                        name="language_model_consent_date"
+                        invisible="not language_model_consent_date"
+                    />
+                    <field
+                        name="language_model_consent_user_id"
+                        invisible="not language_model_consent_date"
+                    />
+                    <div colspan="2" groups="base.group_partner_manager">
+                        <button
+                            name="action_language_model_consent_register"
+                            type="object"
+                            string="Record consent"
+                            class="btn-secondary me-2"
+                            invisible="language_model_consent_date"
+                        />
+                        <button
+                            name="action_language_model_consent_withdraw"
+                            type="object"
+                            string="Withdraw consent"
+                            class="btn-secondary"
+                            invisible="not language_model_consent_date"
+                        />
+                    </div>
+                </group>
+            </group>
+        </field>
+    </record>
+</odoo>

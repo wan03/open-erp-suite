@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 open-erp-suite contributors
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <!-- R20.3, R97: "Send by WhatsApp" on the "Share" step. -->
+    <record id="payment_charge_request_wizard_view_form" model="ir.ui.view">
+        <field name="name">payment.charge.request.wizard.form (WhatsApp)</field>
+        <field name="model">payment.charge.request.wizard</field>
+        <field
+            name="inherit_id"
+            ref="payment_charge_request.payment_charge_request_wizard_view_form"
+        />
+        <field name="arch" type="xml">
+            <xpath
+                expr="//div[hasclass('o_charge_share_buttons')]/button[@name='action_send_email']"
+                position="after"
+            >
+                <field name="whatsapp_charge_available" invisible="1" />
+                <button
+                    name="action_send_whatsapp"
+                    type="object"
+                    string="Send by WhatsApp"
+                    icon="fa-whatsapp"
+                    class="btn-secondary"
+                    groups="mail_gateway.gateway_user"
+                    invisible="not whatsapp_charge_available"
+                />
+            </xpath>
+        </field>
+    </record>
+</odoo>
