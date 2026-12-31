@@ -638,6 +638,12 @@ repo = "OCA/sale-workflow"
 licence = "AGPL-3"
 covers = "Bookings sold through sale orders"
 
+# W4: OCA's module, ported here (survey P14, issue #92); see its VENDORED.md
+[module.website_sale_resource_booking]
+source = "suite"
+licence = "AGPL-3"
+covers = "Bookings sold in the web shop: the visitor picks a time before paying"
+
 # Dependencies of the modules above, named by no profile ------------------------
 
 [module.account_payment_base_oca]
