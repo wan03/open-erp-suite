@@ -28,7 +28,16 @@ CODES_WINDOW = timedelta(minutes=60)
 CODES_PER_WINDOW = 5
 ATTEMPTS_PER_CODE = 5
 FAILURES_TO_BLOCK = 15
-PROTECTED_SIGNER_FIELDS = {"partner_id", "role_id", "sign_step", "request_id"}
+PROTECTED_SIGNER_FIELDS = {
+    "partner_id",
+    "role_id",
+    "sign_step",
+    "request_id",
+    # R31, R34: the consent text as it was first shown to the signer.
+    "consent_shown_html",
+    "consent_shown_sha256",
+    "consent_shown_on",
+}
 WORKFLOW_STATES = [
     ("waiting", "Waiting"),
     ("invited", "Invited"),
@@ -83,6 +92,17 @@ class SignOcaRequestSigner(models.Model):
     )
     consent_acceptance_ids = fields.One2many(
         "sign.oca.consent.acceptance", "signer_id", readonly=True
+    )
+    # R31, R34: the consent text exactly as it was first shown; what the page
+    # shows afterwards and what an acceptance records.
+    consent_shown_html = fields.Text(
+        string="Consent text shown", readonly=True, copy=False
+    )
+    consent_shown_sha256 = fields.Char(
+        string="SHA-256 of the consent text shown", readonly=True, copy=False
+    )
+    consent_shown_on = fields.Datetime(
+        string="Consent text first shown on", readonly=True, copy=False
     )
     otp_destination_masked = fields.Char(
         string="Code sent to", compute="_compute_otp_destination_masked"
@@ -220,7 +240,7 @@ class SignOcaRequestSigner(models.Model):
         page."""
         self.ensure_one()
         if self.request_id.workflow_enabled and self.workflow_state == "invited":
-            self._sign_workflow_consent_text()
+            self._sign_workflow_consent_html()
         return True
 
     def _sign_workflow_viewed(self, digest):
@@ -639,12 +659,25 @@ class SignOcaRequestSigner(models.Model):
         return signer.consent_text_id
 
     def _sign_workflow_consent_html(self):
-        """R32: the text as shown to this signer."""
+        """R31, R32: the text as shown to this signer. It is rendered and kept the
+        first time it is shown; afterwards the kept text is shown, so a later change
+        of what the placeholders say does not change it (answer 6 of #275)."""
         self.ensure_one()
+        signer = self.sudo()
+        if signer.consent_shown_html:
+            return signer.consent_shown_html
         text = self._sign_workflow_consent_text()
         if not text:
             return ""
-        return str(text._sign_workflow_render(self.sudo()))
+        html = str(text._sign_workflow_render(signer))
+        internal(signer).write(
+            {
+                "consent_shown_html": html,
+                "consent_shown_sha256": sha256_hex(html.encode()),
+                "consent_shown_on": fields.Datetime.now(),
+            }
+        )
+        return html
 
     def _sign_workflow_consent_label(self):
         return self._sign_workflow_texts()._("I have read this text and I accept it")
@@ -670,8 +703,9 @@ class SignOcaRequestSigner(models.Model):
                     company=request.company_id.name,
                 )
             }
+        # The acceptance refers to the text kept when it was first shown.
         html = self._sign_workflow_consent_html()
-        rendered_sha256 = sha256_hex(html.encode())
+        rendered_sha256 = signer.consent_shown_sha256 or sha256_hex(html.encode())
         ip, user_agent = request._sign_workflow_http_meta()
         internal(self.env["sign.oca.consent.acceptance"]).sudo().create(
             {

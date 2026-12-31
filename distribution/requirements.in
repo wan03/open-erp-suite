@@ -106,6 +106,7 @@ odoo-addon-website_sale_wishlist_keep==19.0.*
 ./contract_payment_token
 ./contract_payment_token_demo_test
 ./contract_revenue_report
+./contract_sign_oca_workflow
 ./currency_rate_update_bcrd
 ./delivery_easypost_oca
 ./l10n_do_bank_payment_file
@@ -121,6 +122,8 @@ odoo-addon-website_sale_wishlist_keep==19.0.*
 ./mail_gateway_whatsapp_crm
 ./mail_gateway_whatsapp_document
 ./mrp_multi_level_schedule
+./payment_btcpayserver
+./payment_btcpayserver_flow_test
 ./rental_base
 ./rental_pricelist
 ./resource_booking_crm_lead
@@ -128,7 +131,9 @@ odoo-addon-website_sale_wishlist_keep==19.0.*
 ./resource_booking_question
 ./sale_commission_oca_target
 ./sale_rental
+./sale_sign_oca_workflow
 ./sign_oca_workflow
+./sign_oca_workflow_whatsapp
 ./stock_barcodes
 ./stock_move_line_qty_picked
 ./voip_oca_call_log

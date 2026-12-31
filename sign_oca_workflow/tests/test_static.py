@@ -79,7 +79,10 @@ class TestStatic(TransactionCase):
             return result
 
         ours, theirs = index(ours_root), index(theirs_root)
-        self.assertFalse(set(ours) & set(theirs))
+        # Every OCA module has a description page generated from its own readme
+        # by OCA's tools under the same name; its content is still compared.
+        generated = {os.path.join("description", "index.html")}
+        self.assertFalse((set(ours) & set(theirs)) - generated)
         self.assertFalse(set(ours.values()) & set(theirs.values()))
 
     def test_76_no_whatsapp_code(self):

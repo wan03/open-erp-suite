@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 open-erp-suite contributors
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <!-- R116, R129, R132: «Enviar a firmar», the smart button «Firmas» and when
+         the contract was signed. -->
+    <record id="contract_contract_form_view" model="ir.ui.view">
+        <field
+            name="name"
+        >contract.contract form view (in contract_sign_oca_workflow)</field>
+        <field name="model">contract.contract</field>
+        <field name="inherit_id" ref="contract.contract_contract_form_view" />
+        <field name="arch" type="xml">
+            <xpath
+                expr="//header/button[@name='action_contract_send']"
+                position="after"
+            >
+                <field name="sign_workflow_can_send" invisible="1" />
+                <button
+                    name="action_sign_workflow_send"
+                    type="object"
+                    string="Send to sign"
+                    invisible="not active or not sign_workflow_can_send"
+                    groups="sign_oca.sign_oca_group_user"
+                />
+            </xpath>
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button
+                    name="action_sign_workflow_requests"
+                    type="object"
+                    class="oe_stat_button"
+                    icon="fa-pencil"
+                    invisible="sign_workflow_request_count == 0"
+                    groups="sign_oca.sign_oca_group_user"
+                >
+                    <field
+                        name="sign_workflow_request_count"
+                        widget="statinfo"
+                        string="Signatures"
+                    />
+                </button>
+            </xpath>
+            <xpath
+                expr="//group[@name='main']/group/field[@name='date']"
+                position="after"
+            >
+                <field name="signed_on" readonly="1" invisible="not signed_on" />
+                <field
+                    name="sign_request_id"
+                    readonly="1"
+                    invisible="not sign_request_id"
+                    groups="sign_oca.sign_oca_group_user"
+                />
+            </xpath>
+        </field>
+    </record>
+    <!-- R132: signed and unsigned contracts. -->
+    <record id="contract_contract_search_view" model="ir.ui.view">
+        <field
+            name="name"
+        >contract.contract search view (in contract_sign_oca_workflow)</field>
+        <field name="model">contract.contract</field>
+        <field name="inherit_id" ref="contract.contract_contract_search_view" />
+        <field name="arch" type="xml">
+            <xpath expr="//filter[@name='invoice_generation_error']" position="before">
+                <filter
+                    name="sign_workflow_signed"
+                    string="Signed"
+                    domain="[('signed_on', '!=', False)]"
+                />
+                <filter
+                    name="sign_workflow_unsigned"
+                    string="Not signed"
+                    domain="[('signed_on', '=', False)]"
+                />
+                <separator />
+            </xpath>
+        </field>
+    </record>
+</odoo>

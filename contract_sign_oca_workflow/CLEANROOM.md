@@ -1,0 +1,15 @@
+# Clean-room record: contract_sign_oca_workflow
+
+- Spec: specs/sign_oca_workflow.md @ 820c240e36a3e9ed82e0fe4c289e9cf3098bdfa7
+  (implementation phase I7: requirements R129 to R132, and R115 to R121 of the generic
+  part as they apply to contracts; acceptance tests 69 and 70)
+- Spec sources: specs/\_sources/sign_oca_workflow.md @
+  820c240e36a3e9ed82e0fe4c289e9cf3098bdfa7 (not read by the implementation session, as
+  `standards/role-impl.md` requires)
+- Spec session: 6ecebdb2-2e02-4882-9f0c-c7c0bc4f13f4, 2026-12-31
+- Implementation session(s): f594e6bd-3fa8-481c-a0d7-01c7dbf6b18e, 2026-12-31
+- Reused code: none copied. The module extends OCA's `contract` (AGPL-3) and our
+  `sign_oca_workflow` (AGPL-3) by inheritance only, and prints OCA's contract report.
+- Licence: AGPL-3, because the module depends on and extends OCA's `contract` and
+  `sign_oca_workflow`, both AGPL-3.
+- Encountered forbidden material: none

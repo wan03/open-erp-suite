@@ -129,6 +129,18 @@ source = "suite"
 licence = "AGPL-3"
 covers = "One-time signing codes by WhatsApp, with Meta's delivery status"
 
+# Quotations sent to sign (specs/sign_oca_workflow.md, I6): in no profile
+[module.sale_sign_oca_workflow]
+source = "suite"
+licence = "AGPL-3"
+covers = "Quotations sent to sign with the signing workflow, confirmed on completion"
+
+# OCA contracts sent to sign (specs/sign_oca_workflow.md, I7): in no profile
+[module.contract_sign_oca_workflow]
+source = "suite"
+licence = "AGPL-3"
+covers = "OCA contracts sent to sign with the signing workflow, with their signing date"
+
 [module.automation_oca_send_time]
 source = "suite"
 licence = "AGPL-3"
@@ -967,3 +979,19 @@ source = "oca"
 repo = "OCA/sign"
 licence = "AGPL-3"
 dependency_only = true
+
+# Crypto payments (issue #222, base of #216): the BTCPay Server team's provider, ported
+# here from its 20.0 branch. GPL-3, so only GPL-3 or AGPL-3 modules may depend on it
+# (standards/licences.md). In no profile yet.
+[module.payment_btcpayserver]
+source = "suite"
+licence = "GPL-3"
+covers = "Payments in cryptocurrencies through a BTCPay Server store, with refunds"
+
+# Test-only: holds the payment_btcpayserver tests of the shop, online quotation, portal
+# invoice and payment link flows, which need website_sale. It is in no profile and must
+# not be installed on a database in use. It is listed only because every installable
+# addon at the repository root needs a catalogue entry (R20).
+[module.payment_btcpayserver_flow_test]
+source = "suite"
+licence = "GPL-3"

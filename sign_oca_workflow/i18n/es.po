@@ -3179,3 +3179,18 @@ msgstr ""
 "{{ "
 "object.with_context(sign_workflow_reminder=True)._sign_workflow_mail_values()['subject']"
 " }}"
+
+#. module: sign_oca_workflow
+#: model:ir.model.fields,field_description:sign_oca_workflow.field_sign_oca_request_signer__consent_shown_on
+msgid "Consent text first shown on"
+msgstr "Texto de consentimiento mostrado por primera vez el"
+
+#. module: sign_oca_workflow
+#: model:ir.model.fields,field_description:sign_oca_workflow.field_sign_oca_request_signer__consent_shown_html
+msgid "Consent text shown"
+msgstr "Texto de consentimiento mostrado"
+
+#. module: sign_oca_workflow
+#: model:ir.model.fields,field_description:sign_oca_workflow.field_sign_oca_request_signer__consent_shown_sha256
+msgid "SHA-256 of the consent text shown"
+msgstr "SHA-256 del texto de consentimiento mostrado"

@@ -159,6 +159,36 @@ class TestConsentPage(SignerPageCommon):
         self.accept(p1)
         self.assertEqual(p1.consent_acceptance_ids.text_id, v1)
 
+    def test_16b_text_kept_as_first_shown(self):
+        """R31, R34 (answer 6 of #275): the text is kept as it was first shown to
+        the signer; a later change of what its placeholders say (here the
+        company's name and e-mail) changes neither the page nor what the
+        acceptance records."""
+        q1 = self.make_q1()
+        self.send(q1)
+        p1 = self.signer(q1, self.p1)
+        self.open_page(p1)
+        first = self.info(p1)["workflow"]["consent"]["html"]
+        self.assertIn("Firmas de Prueba SRL le pide firmar", first)
+        self.company.write(
+            {"name": "Empresa Renombrada SRL", "email": "nueva@example.com"}
+        )
+        again = self.info(p1)["workflow"]["consent"]["html"]
+        self.assertEqual(again, first)
+        self.assertTrue(self.accept(p1).get("ok"))
+        acceptance = p1.consent_acceptance_ids
+        self.assertEqual(acceptance.rendered_html, first)
+        self.assertNotIn("Empresa Renombrada SRL", acceptance.rendered_html)
+        self.assertEqual(acceptance.rendered_sha256, sha256(first.encode()))
+        data = self.event_data(self.events(q1, "consent_accepted"))
+        self.assertEqual(data["rendered_sha256"], sha256(first.encode()))
+        self.assertEqual(p1.consent_shown_html, first)
+        self.assertEqual(p1.consent_shown_sha256, sha256(first.encode()))
+        self.assertEqual(p1.consent_shown_on, fields.Datetime.now())
+        # Only the module's own code writes what was shown.
+        with self.assertRaises(UserError):
+            p1.with_user(self.u1).write({"consent_shown_html": "<p>Otro</p>"})
+
     def test_17_consent_required_to_sign(self):
         """R35 (test 17): with the code verified but no consent, signing is
         refused."""
