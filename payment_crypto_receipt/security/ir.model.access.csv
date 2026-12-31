@@ -1,0 +1,4 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_payment_provider_crypto_place_system,payment.provider.crypto.place system,model_payment_provider_crypto_place,base.group_system,1,1,1,1
+access_payment_provider_crypto_place_manager,payment.provider.crypto.place manager,model_payment_provider_crypto_place,account_crypto_ledger.group_crypto_manager,1,1,1,1
+access_payment_provider_crypto_place_accountant,payment.provider.crypto.place accountant,model_payment_provider_crypto_place,account_crypto_ledger.group_crypto_accountant,1,0,0,0

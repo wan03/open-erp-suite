@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 open-erp-suite contributors
+     License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl). -->
+<odoo>
+    <record id="account_crypto_coin_view_list" model="ir.ui.view">
+        <field name="model">account.crypto.coin</field>
+        <field name="arch" type="xml">
+            <list editable="bottom">
+                <field name="code" />
+                <field name="name" />
+                <field name="decimals" />
+                <field name="active" widget="boolean_toggle" />
+            </list>
+        </field>
+    </record>
+    <record id="account_crypto_coin_action" model="ir.actions.act_window">
+        <field name="name">Crypto assets</field>
+        <field name="res_model">account.crypto.coin</field>
+        <field name="view_mode">list</field>
+        <field name="context">{'active_test': False}</field>
+    </record>
+    <record id="account_crypto_coin_setting_view_list" model="ir.ui.view">
+        <field name="model">account.crypto.coin.setting</field>
+        <field name="arch" type="xml">
+            <list editable="bottom">
+                <field name="company_id" groups="base.group_multi_company" />
+                <field name="coin_id" />
+                <field name="on_receipt" />
+            </list>
+        </field>
+    </record>
+    <record id="account_crypto_coin_setting_action" model="ir.actions.act_window">
+        <field name="name">Crypto asset settings</field>
+        <field name="res_model">account.crypto.coin.setting</field>
+        <field name="view_mode">list</field>
+    </record>
+</odoo>
