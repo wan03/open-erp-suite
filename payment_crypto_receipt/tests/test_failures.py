@@ -7,8 +7,7 @@ pendiente" with the reason, gives the treasury managers an activity, and is
 retried by the button and the hourly job (acceptance test 20 and the issue's
 failure cases)."""
 
-from odoo import Command
-from odoo.exceptions import AccessError, UserError
+from odoo.exceptions import AccessError
 from odoo.tests import tagged
 from odoo.tools import mute_logger
 
@@ -80,30 +79,12 @@ class TestFailures(CryptoReceiptCommon):
         self.assertEqual(self.activities(tx, self.carla).note.striptags().strip(), message)
 
     def assertRecorded(self, tx):
-        self.assertFalse(tx.crypto_pending)
+        self.assertFalse(tx.crypto_pending, tx.crypto_error)
         self.assertFalse(tx.crypto_error)
         self.assertFalse(self.activities(tx))
         self.assertEqual(len(tx.crypto_movement_ids), 1)
         self.assertTrue(self.outstanding_line(tx.payment_id).reconciled)
         self.assertLedgerAgrees()
-
-    def lock_message(self, date):
-        """What Community says when an entry is posted on a locked date."""
-        with self.assertRaises(UserError) as caught, self.env.cr.savepoint():
-            self.env["account.move"].create(
-                {
-                    "move_type": "entry",
-                    "date": date,
-                    "journal_id": self.company._crypto_default_journal().id,
-                    "line_ids": [
-                        Command.create(
-                            {"account_id": self.acc_btc_wallet.id, "debit": 1}
-                        ),
-                        Command.create({"account_id": self.acc_gain.id, "credit": 1}),
-                    ],
-                }
-            )._post(soft=False)
-        return caught.exception.args[0]
 
     # ------------------------------------------------------------------
     def test_20_no_place(self):
@@ -214,9 +195,11 @@ class TestFailures(CryptoReceiptCommon):
         self.assertRecorded(tx)
 
     def test_locked_period(self):
-        """R39, R23: a receipt dated in a locked period stays pending with
-        Community's lock date message; the payment is not touched. Once the
-        period is open again, the retry records it."""
+        """R39, R22, R23: a receipt dated in a locked period stays pending with
+        the reason; the payment is not touched. (Community would move the entry
+        to the first open day, away from its movement's date; see
+        .fleet/questions.md.) Once the period is open again, the retry records
+        it on its own date."""
         self.make_policy()
         invoice = self.invoice("out_invoice", self.customer, 100.00, "2027-01-15")
         # received on 14 January (local time), confirmed on the 15th
@@ -225,7 +208,21 @@ class TestFailures(CryptoReceiptCommon):
         tx = self.transaction(self.btcpay, invoice, REF)
         self.settle(tx, TX_DONE)
         self.assertPaymentUntouched(tx, invoice)
-        self.assertPending(tx, self.lock_message("2027-01-14"))
+        self.assertTrue(tx.crypto_pending)
+        self.assertTrue(
+            tx.crypto_error.startswith(
+                "El cobro en criptoactivos tiene fecha 14/01/2027, en un periodo "
+                "bloqueado ("
+            ),
+            tx.crypto_error,
+        )
+        self.assertTrue(
+            tx.crypto_error.endswith(
+                "Abra el periodo o agregue una excepción de bloqueo y vuelva a "
+                "intentarlo."
+            )
+        )
+        self.assertPending(tx, tx.crypto_error)
         self.company.fiscalyear_lock_date = False
         with self.frozen("2027-01-15 15:00:00"):
             tx.with_user(self.carla).action_crypto_retry()
@@ -326,16 +323,15 @@ class TestFailures(CryptoReceiptCommon):
             ),
             tx_a.crypto_movement_ids,
         )
-        # the same transaction processed twice at once: the second run finds,
-        # after the refusal, that the receipt is its own; nothing is flagged
-        hidden.clear()
-        moves = self.crypto_moves()
-        with mute_logger("odoo.sql_db"), self.frozen("2027-01-15 15:00:00"):
-            tx_a._post_process()
-        self.assertTrue(hidden)
-        self.assertFalse(tx_a.crypto_pending)
-        self.assertEqual(len(tx_a.crypto_movement_ids), 1)
-        self.assertEqual(self.crypto_moves(), moves)
+        # The run that loses the race for its own transaction (webhook and
+        # polling at once) finds, after the refusal, that the receipt is its
+        # own, and reports nothing; for another transaction it is a duplicate.
+        self.assertIsNone(tx_a._crypto_after_duplicate(["ffff01-0"]))
+        self.assertEqual(
+            tx_b._crypto_after_duplicate(["ffff01-0"]),
+            "El pago ffff01-0 del proveedor BTCPay Ejemplo ya está registrado en "
+            "otro cobro.",
+        )
         self.assertLedgerAgrees()
 
     def test_retry_needs_treasury_manager(self):

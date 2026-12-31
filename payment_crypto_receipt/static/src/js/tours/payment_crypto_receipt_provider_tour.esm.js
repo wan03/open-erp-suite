@@ -29,9 +29,15 @@ registry.category("web_tour.tours").add("payment_crypto_receipt_provider_tour", 
             run: "click",
         },
         {
-            content: "Pick the network",
-            trigger: "div[name='crypto_place_ids'] .o_selected_row div[name='network'] select",
-            run: "select \"bitcoin\"",
+            content: "Open the networks",
+            trigger:
+                "div[name='crypto_place_ids'] .o_selected_row div[name='network'] .o_select_menu_toggler",
+            run: "click",
+        },
+        {
+            content: "Choose the bitcoin network",
+            trigger: ".o_select_menu_item:contains('Bitcoin')",
+            run: "click",
         },
         {
             content: "Pick the place",

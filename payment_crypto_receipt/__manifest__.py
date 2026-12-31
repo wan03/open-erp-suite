@@ -11,6 +11,19 @@
     "license": "LGPL-3",
     "development_status": "Alpha",
     "depends": ["account_payment", "account_crypto_ledger"],
-    "data": [],
+    "data": [
+        "security/ir.model.access.csv",
+        "security/payment_crypto_receipt_security.xml",
+        "data/payment_crypto_receipt_data.xml",
+        "views/payment_provider_views.xml",
+        "views/payment_transaction_views.xml",
+        "views/account_payment_views.xml",
+        "views/account_crypto_movement_views.xml",
+    ],
+    "assets": {
+        "web.assets_tests": [
+            "payment_crypto_receipt/static/src/js/tours/*.esm.js",
+        ],
+    },
     "installable": True,
 }
