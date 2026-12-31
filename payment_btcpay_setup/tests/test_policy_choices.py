@@ -31,6 +31,13 @@ _LOGGERS = (
     "odoo.http",
 )
 BANNER = "Modo de prueba: faltan decisiones de configuración"
+# The identification message with its link to the customer's account. With a
+# website installed, links of portal pages carry the language of the page
+# (/es/my/account).
+MY_ACCOUNT_LINK = (
+    r'o_btcpay_identification"[^>]*>\s*<span>[^<]*</span>\s*'
+    r'<a\s+href="(/[A-Za-z_@-]+)?/my/account"'
+)
 ID_NEEDED = (
     "Para pagos con cripto de más de RD$ 2,000.00 necesitamos su nombre completo "
     "y su cédula o RNC."
@@ -256,7 +263,7 @@ class TestPolicyPaymentForm(BTCPaySetupHttpCommon):
         f5 = self._post_invoice(self.p2, 2000.0, taxes=self.itbis)
         page = self.page(f5, login="u2")
         self.assertIn(ID_NEEDED, page)
-        self.assertIn('href="/my/account"', page)
+        self.assertRegex(page, MY_ACCOUNT_LINK)
         self.assertIn("Puede completarlos en Mi cuenta.", page)
         self.assertNotIn(f'data-provider-id="{self.b1.id}"', page)
         self.assertTrue(self.offered_coins(self.f3, login="u2"))
@@ -269,7 +276,7 @@ class TestPolicyPaymentForm(BTCPaySetupHttpCommon):
         f5 = self._post_invoice(self.p2, 2000.0, taxes=self.itbis)
         page = self.page(f5, login=None)
         self.assertIn("o_btcpay_identification", page)
-        self.assertNotIn('href="/my/account"', page)
+        self.assertNotRegex(page, MY_ACCOUNT_LINK)
 
     def test_49_notice(self):
         """Test 49 (R72): notice `show` puts the default text on F1's form;
