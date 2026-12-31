@@ -52,6 +52,11 @@ class LanguageModelProvider(models.Model):
             }
         return super()._kind_defaults(kind)
 
+    def _kind_sends_key(self):
+        """R70, R71: this kind never sends a key."""
+        self.ensure_one()
+        return self.kind != "ollama" and super()._kind_sends_key()
+
     @api.constrains("ollama_num_ctx")
     def _check_ollama_num_ctx(self):
         for provider in self:

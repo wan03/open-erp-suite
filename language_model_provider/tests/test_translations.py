@@ -120,7 +120,9 @@ class TestTranslations(TransactionCase):
             selection = dict(
                 self.es[model]._fields[field]._description_selection(self.es)
             )
-            self.assertEqual(selection, labels, field)
+            # Other modules add provider kinds (R10): only ours are checked here.
+            ours = {value: selection.get(value) for value in labels}
+            self.assertEqual(ours, labels, field)
         help_text = self.es["res.company"].fields_get(
             ["language_model_personal_data_basis"], ["help"]
         )["language_model_personal_data_basis"]["help"]

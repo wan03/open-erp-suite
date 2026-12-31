@@ -8,6 +8,7 @@ import logging
 
 import requests
 
+from odoo.exceptions import ValidationError
 from odoo.tests import Form, tagged
 
 from odoo.addons.language_model_provider.tests.common import (
@@ -184,6 +185,17 @@ class TestOllama(OllamaCommon):
             self.assertNotIn("clave-prueba", json.dumps(call, default=str))
 
     # -- test 22 ---------------------------------------------------------------
+
+    def test_r11_saved_key_does_not_block_a_local_address(self):
+        """R11, R70: a key saved before the kind was changed is never sent, so
+        it does not block an http:// address of the business's network. It
+        blocks it again if the kind goes back to one that sends keys."""
+        provider = self.po.sudo()
+        provider.write({"base_url": "https://localhost:11434", "api_key": "clave"})
+        provider.base_url = "http://ollama.ejemplo.test:11434"
+        self.assertIsNone(provider._address_problem())
+        with self.assertRaises(ValidationError), self.env.cr.savepoint():
+            provider.kind = "fake"
 
     def test_22_answer(self):
         """Test 22 (R72): text, token counts and finish reason; the model's
