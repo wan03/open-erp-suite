@@ -9,5 +9,4 @@ from . import sale_rental
 from . import account_move
 from . import account_payment
 from . import payment_transaction
-from . import payment_link_wizard
 from . import stock_picking

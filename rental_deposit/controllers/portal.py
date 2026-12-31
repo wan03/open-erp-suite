@@ -1,7 +1,7 @@
 # Copyright 2026 open-erp-suite contributors
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
 
-from odoo import Command, _
+from odoo import Command
 from odoo.exceptions import ValidationError
 from odoo.http import request, route
 from odoo.tools import consteq, float_compare
@@ -24,7 +24,7 @@ class RentalDepositPaymentPortal(account_payment.PaymentPortal):
             or not access_token
             or not consteq(deposit.access_token, access_token)
         ):
-            raise ValidationError(_("The provided parameters are invalid."))
+            raise ValidationError(request.env._("The provided parameters are invalid."))
         return deposit
 
     @route()
@@ -112,7 +112,7 @@ class RentalDepositPaymentPortal(account_payment.PaymentPortal):
             > 0
             or deposit.state in ("draft", "settled", "cancel")
         ):
-            raise ValidationError(_("The amount to pay is not valid."))
+            raise ValidationError(request.env._("The amount to pay is not valid."))
         logged_in = not request.env.user._is_public()
         # As Community's invoice payments, a signed-in user pays as their
         # own partner (confirmed by the maintainer on #269).

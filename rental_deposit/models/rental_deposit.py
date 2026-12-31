@@ -30,7 +30,6 @@ class RentalDeposit(models.Model):
     )
     order_id = fields.Many2one(
         "sale.order",
-        string="Order",
         required=True,
         readonly=True,
         index=True,
@@ -306,9 +305,10 @@ class RentalDeposit(models.Model):
             deposit.rental_ids = deposit.order_id._rental_return_rentals()
 
     def _compute_access_url(self):
-        super()._compute_access_url()
+        res = super()._compute_access_url()
         for deposit in self:
             deposit.access_url = deposit.order_id.access_url or "/my/orders"
+        return res
 
     def _get_report_base_filename(self):
         self.ensure_one()
@@ -336,7 +336,8 @@ class RentalDeposit(models.Model):
                 )
         return super().create(vals_list)
 
-    def unlink(self):
+    @api.ondelete(at_uninstall=False)
+    def _unlink_except_requested(self):
         for deposit in self:
             if deposit.payment_ids or deposit.move_ids or deposit.requested_at:
                 raise UserError(
@@ -345,7 +346,6 @@ class RentalDeposit(models.Model):
                         "order instead."
                     )
                 )
-        return super().unlink()
 
     def _rental_deposit_lock(self):
         """Serialise operations that move money on the same deposit.

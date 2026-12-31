@@ -56,7 +56,8 @@ class PaymentTransaction(models.Model):
         return payment
 
     def _log_message_on_linked_documents(self, message):
-        super()._log_message_on_linked_documents(message)
+        res = super()._log_message_on_linked_documents(message)
         deposit = (self.source_transaction_id or self).rental_deposit_id
         if deposit:
             deposit.sudo().message_post(body=message)
+        return res
