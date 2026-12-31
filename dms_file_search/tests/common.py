@@ -187,16 +187,23 @@ class ContentSearchCase(BaseCommon):
             {"name": name, "directory_id": directory.id, "content": b64(data)}
         )
 
-    def search_content(self, user, text, fields=()):
-        """The direct call a client can make over RPC."""
+    def search_content(self, user, text, fields=(), include_unread=False):
+        """The direct call a client can make over RPC. `include_unread` is
+        what the filter "Incluir los no indexados" adds to the search."""
+        context = {"dms_content_search": text}
+        if include_unread:
+            context["dms_include_not_indexed"] = True
         return (
             self.File.with_user(user)
-            .with_context(dms_content_search=text)
+            .with_context(**context)
             .search_read(
                 [("content_search", "ilike", text)],
                 ["name", "index_state", *fields],
             )
         )
+
+    def names(self, rows):
+        return sorted(row["name"] for row in rows)
 
     def matched(self, rows):
         """Names of the indexed files a search found by their text."""

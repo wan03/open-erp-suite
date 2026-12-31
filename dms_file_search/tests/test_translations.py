@@ -45,7 +45,11 @@ class TestTranslations(ContentSearchCase):
         # The search field shows the field's label (above); the filters
         # carry their own.
         arch = File.get_view(view_type="search")["arch"]
-        for label in ('string="Indexados"', 'string="Sin indexar"'):
+        for label in (
+            'string="Indexados"',
+            'string="Sin indexar"',
+            'string="Incluir los no indexados"',
+        ):
             self.assertIn(label, arch)
         arch = File.get_view(view_type="form")["arch"]
         self.assertIn('string="Volver a leer el texto"', arch)

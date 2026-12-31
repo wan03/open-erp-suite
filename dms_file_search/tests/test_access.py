@@ -44,7 +44,9 @@ class TestContentSearchAccess(ContentSearchCase):
         """Counting and grouping the results count only readable files."""
         domain = [("content_search", "ilike", "confidencial")]
         File = self.File.with_user(self.ana)
-        # Only her two unread files (listed, never matched).
+        self.assertEqual(File.search_count(domain), 0)
+        # With the unread files: only her two, never Gema's.
+        File = File.with_context(dms_include_not_indexed=True)
         self.assertEqual(File.search_count(domain), 2)
         self.assertEqual(
             sum(
@@ -56,6 +58,22 @@ class TestContentSearchAccess(ContentSearchCase):
             2,
         )
         self.assertEqual(self.File.with_user(self.pedro).search_count(domain), 0)
+
+    def test_unread_count_only_readable(self):
+        """Issue #309: the number of files a search could not read counts
+        only the files the user may open."""
+        domain = [("content_search", "ilike", "mantenimiento")]
+        self.assertEqual(self.File.with_user(self.ana).get_not_indexed_count(domain), 2)
+        self.assertEqual(
+            self.File.with_user(self.gema).get_not_indexed_count(domain), 1
+        )
+        self.assertEqual(
+            self.File.with_user(self.pedro).get_not_indexed_count(domain), 0
+        )
+        # Not a content search: nothing to report.
+        self.assertFalse(
+            self.File.with_user(self.ana).get_not_indexed_count([("name", "!=", False)])
+        )
 
     def test_reading_by_id_is_refused(self):
         """Ana cannot read the name, the indexed text or the excerpt of a
@@ -85,13 +103,9 @@ class TestContentSearchAccess(ContentSearchCase):
         self.assertEqual(rows, [])
 
     def test_unread_files_listed_only_when_readable(self):
-        """Files that could not be indexed are listed to users who can open
-        them, and only to them."""
-        self.assertEqual(
-            self.unread(self.search_content(self.ana, "mantenimiento")),
-            ["foto.png", "roto.pdf"],
-        )
-        self.assertEqual(
-            self.unread(self.search_content(self.gema, "mantenimiento")),
-            ["foto-gerencia.png"],
-        )
+        """With "Incluir los no indexados", the files that could not be
+        indexed are listed to users who can open them, and only to them."""
+        rows = self.search_content(self.ana, "mantenimiento", include_unread=True)
+        self.assertEqual(self.unread(rows), ["foto.png", "roto.pdf"])
+        rows = self.search_content(self.gema, "mantenimiento", include_unread=True)
+        self.assertEqual(self.unread(rows), ["foto-gerencia.png"])

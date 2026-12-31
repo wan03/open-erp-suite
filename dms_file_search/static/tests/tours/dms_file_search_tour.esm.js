@@ -48,21 +48,36 @@ registry.category("web_tour.tours").add("dms_file_search_tour", {
             trigger:
                 ".o_list_view:not(:has(.o_data_row td[name='name']:contains(acta.pdf)))",
         },
-        rowsAre(["contrato.pdf", "foto.png", "roto.pdf"]),
+        rowsAre(["contrato.pdf"]),
         {
             content: "The match shows a piece of its text",
             trigger:
                 ".o_data_row:has(td[name='name']:contains(contrato.pdf)) td[name='content_excerpt']:contains(servicio de mantenimiento 2027)",
         },
         {
-            content: "A file that could not be read is listed as not indexed",
+            content: "The screen says how many of her files could not be read",
             trigger:
-                ".o_data_row:has(td[name='name']:contains(roto.pdf)) td[name='index_state']:contains(Sin indexar)",
+                ".o_dms_file_search_unread:contains(2 archivos que puede abrir no se pudieron leer)",
         },
         {
             content: "Open the search options",
             trigger: ".o_control_panel .o_searchview_dropdown_toggler",
             run: "click",
+        },
+        {
+            content: "Add the files that could not be read",
+            trigger: ".o_filter_menu .o-dropdown-item:contains(Incluir los no indexados)",
+            run: "click",
+        },
+        {
+            content: "The unread files are listed",
+            trigger: ".o_list_view .o_data_row td[name='name']:contains(roto.pdf)",
+        },
+        rowsAre(["contrato.pdf", "foto.png", "roto.pdf"]),
+        {
+            content: "A file that could not be read is listed as not indexed",
+            trigger:
+                ".o_data_row:has(td[name='name']:contains(roto.pdf)) td[name='index_state']:contains(Sin indexar)",
         },
         {
             content: "Keep only the indexed files",
@@ -75,5 +90,30 @@ registry.category("web_tour.tours").add("dms_file_search_tour", {
                 ".o_list_view:not(:has(.o_data_row td[name='name']:contains(roto.pdf)))",
         },
         rowsAre(["contrato.pdf"]),
+        {
+            content: "Switch to the kanban view",
+            trigger: ".o_switch_view.o_kanban",
+            run: "click",
+        },
+        {
+            content: "Drop the filter on indexed files",
+            trigger: ".o_searchview_facet:contains(Indexados) .o_facet_remove",
+            run: "click",
+        },
+        {
+            content: "The kanban view also says how many files could not be read",
+            trigger:
+                ".o_kanban_view .o_dms_file_search_unread:contains(2 archivos que puede abrir no se pudieron leer)",
+        },
+        {
+            content: "and never shows the management files",
+            trigger: ".o_kanban_view .o_kanban_record:contains(roto.pdf)",
+            run() {
+                const text = document.querySelector(".o_kanban_view").textContent;
+                if (text.includes("secreto") || text.includes("gerencia")) {
+                    throw new Error("A management file is shown");
+                }
+            },
+        },
     ],
 });

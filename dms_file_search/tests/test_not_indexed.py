@@ -34,19 +34,35 @@ class TestNotIndexed(ContentSearchCase):
             (in_file | in_attachment).mapped("index_state"),
             ["not_indexed", "not_indexed"],
         )
-        rows = self.search_content(self.ana, "cualquier texto")
+        rows = self.search_content(self.ana, "cualquier texto", include_unread=True)
         self.assertEqual(
             self.unread(rows), ["dañado.pdf", "foto.png", "plano.png", "roto.pdf"]
         )
         self.assertFalse(self.matched(rows))
 
-    def test_listed_with_every_search(self):
-        """A content search lists the files it could not read next to the
-        matches, so the user knows what it could not look into."""
+    def test_search_returns_only_matches(self):
+        """Issue #309: a content search returns only the files whose text
+        matches."""
         rows = self.search_content(self.env.user, "mantenimiento 2027")
+        self.assertEqual(self.names(rows), ["contrato.pdf"])
+        self.assertEqual(self.unread(rows), [])
+
+    def test_include_not_indexed(self):
+        """Issue #309: the filter "Incluir los no indexados" adds the files
+        that could not be read to the matches."""
+        rows = self.search_content(
+            self.env.user, "mantenimiento 2027", include_unread=True
+        )
         self.assertEqual(self.matched(rows), ["contrato.pdf"])
         self.assertEqual(
             self.unread(rows), ["foto-gerencia.png", "foto.png", "roto.pdf"]
+        )
+
+    def test_include_not_indexed_alone(self):
+        """The filter changes nothing without a content search."""
+        File = self.File.with_context(dms_include_not_indexed=True)
+        self.assertEqual(
+            File.search([("id", "in", self.all_files.ids)]), self.all_files
         )
 
     def test_filters(self):
