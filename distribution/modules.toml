@@ -963,6 +963,14 @@ source = "suite"
 licence = "GPL-3"
 covers = "Bitcoin, Lightning, USDT and Monero per place on a BTCPay provider, with payment reviews"
 
+# Test-only: holds the payment_btcpay_coins tests for places contract and donation,
+# which need OCA's contract and Community's website_payment. It is in no profile and
+# must not be installed on a database in use. It is listed only because every
+# installable addon at the repository root needs a catalogue entry (R20).
+[module.payment_btcpay_coins_contract_test]
+source = "suite"
+licence = "AGPL-3"
+
 # Test-only: holds the payment_btcpayserver tests of the shop, online quotation, portal
 # invoice and payment link flows, which need website_sale. It is in no profile and must
 # not be installed on a database in use. It is listed only because every installable

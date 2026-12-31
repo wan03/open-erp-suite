@@ -5,6 +5,7 @@ from datetime import datetime, timedelta, timezone
 
 from odoo import api, fields, models
 from odoo.exceptions import ValidationError
+from odoo.http import request
 from odoo.tools import float_repr, format_amount, urls
 
 from odoo.addons.payment.logging import get_payment_logger
@@ -38,6 +39,9 @@ ADDITIONAL_STATUSES = [
     ("Invalid", "Invalid"),
 ]
 STALE_CHECKOUT = timedelta(hours=24)
+# Community's donation route (website_payment) creates the transaction first and
+# flags it as a donation afterwards.
+DONATION_ROUTE = "/donation/transaction/"
 STUCK_PENDING = timedelta(days=1)
 
 
@@ -199,7 +203,10 @@ class PaymentTransaction(models.Model):
             if "sale_order_ids" in self._fields
             else None,
             "pos_orders": self.pos_order_id if "pos_order_id" in self._fields else None,
-            "is_donation": self.is_donation if "is_donation" in self._fields else False,
+            "is_donation": (
+                self.is_donation if "is_donation" in self._fields else False
+            )
+            or self.env.context.get("btcpay_donation", False),
         }
 
     def _btcpay_compute_place(self):
@@ -248,9 +255,22 @@ class PaymentTransaction(models.Model):
             and not self.env.context.get("btcpay_skip_offer_check")
         )
 
+    @api.model
+    def _btcpay_on_donation_route(self):
+        """Whether the server is answering Community's donation route, which
+        flags its transaction as a donation only after creating it (R16)."""
+        return bool(
+            request
+            and getattr(request, "httprequest", None)
+            and request.httprequest.path.startswith(DONATION_ROUTE)
+        )
+
     @api.model_create_multi
     def create(self, vals_list):
-        txs = super().create(vals_list)
+        records = super().create(vals_list)
+        txs = records
+        if self._btcpay_on_donation_route():
+            txs = records.with_context(btcpay_donation=True)
         for tx in txs.filtered(lambda t: t.provider_code == "btcpayserver"):
             if tx.operation in ("refund", "validation"):
                 continue
@@ -259,7 +279,17 @@ class PaymentTransaction(models.Model):
                 raise ValidationError(
                     tx.env._("This coin is not available for this payment.")
                 )
-        return txs
+        return records
+
+    def write(self, vals):
+        res = super().write(vals)
+        if vals.get("is_donation"):
+            # R16: a transaction flagged as a donation after its creation.
+            for tx in self.filtered(lambda t: t.provider_code == "btcpayserver"):
+                if tx.operation not in ("refund", "validation"):
+                    place = tx._btcpay_compute_place()
+                    tx.btcpay_place_id = tx._btcpay_place_record(place)
+        return res
 
     # === LANGUAGES === #
 
@@ -626,13 +656,22 @@ class PaymentTransaction(models.Model):
 
     def _btcpay_send_confirmed_mail(self):
         """R43: «Pago confirmado» when a pending payment is confirmed."""
-        for tx in self.filtered(lambda t: t.partner_id.email):
-            template = self.env.ref(
-                "payment_btcpay_coins.mail_template_payment_confirmed",
-                raise_if_not_found=False,
-            )
-            if template:
+        template = self.env.ref(
+            "payment_btcpay_coins.mail_template_payment_confirmed",
+            raise_if_not_found=False,
+        )
+        if not template:
+            return
+        for tx in self:
+            if tx.partner_id.email:
                 template.sudo().send_mail(tx.id)
+            elif tx.partner_email:
+                # A visitor's payment (a donation, for example) is made by the
+                # website's public partner: write to the address they gave.
+                template.sudo().send_mail(
+                    tx.id,
+                    email_values={"email_to": tx.partner_email, "recipient_ids": []},
+                )
 
     # === CUSTOMER MESSAGES (R41) === #
 
