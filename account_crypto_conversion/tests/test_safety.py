@@ -258,7 +258,7 @@ class TestSafety(CryptoConversionCommon):
         def post_once(movements, *args, **kwargs):
             if not failures:
                 failures.append(1)
-                raise UserError("Fecha bloqueada")
+                raise UserError(movements.env._("Fecha bloqueada"))
             return original(movements, *args, **kwargs)
 
         self.patch(Movement, "_crypto_post", post_once)

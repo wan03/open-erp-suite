@@ -89,7 +89,7 @@ class ResCompany(models.Model):
         "field_id",
         string="Opportunity data that is sent",
         domain=[("model", "=", "crm.lead"), ("name", "in", SENDABLE_FIELDS)],
-        default=_default_lead_suggestion_fields,
+        default=lambda self: self._default_lead_suggestion_fields(),
     )
     lead_suggestion_personal_field_ids = fields.Many2many(
         "ir.model.fields",

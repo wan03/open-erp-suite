@@ -117,7 +117,10 @@ class CrmLeadSuggestion(models.Model):
         their feedback (kept on the suggestion itself)."""
         now = fields.Datetime.now()
         companies = (
-            self.env["res.company"].sudo().with_context(active_test=False).search([])
+            self.env["res.company"]
+            .sudo()
+            .with_context(active_test=False)
+            .search([("id", "!=", False)])
         )
         for company in companies:
             days = max(company.lead_suggestion_retention_days or 180, 7)

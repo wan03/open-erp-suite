@@ -164,7 +164,6 @@ class PayrollDecisionAnswer(models.Model):
     decision_option_ids = fields.One2many(related="decision_id.option_ids")
     option_id = fields.Many2one(
         "l10n_do.payroll.decision.option",
-        string="Option",
         required=True,
         ondelete="restrict",
         domain="[('decision_id', '=', decision_id)]",
@@ -243,12 +242,14 @@ class PayrollDecisionAnswer(models.Model):
         }
 
     def write(self, vals):
-        raise UserError(
-            self.env._(
-                "Answers to legal decisions are not edited. Record a new answer "
-                "from the date it applies."
+        if self:
+            raise UserError(
+                self.env._(
+                    "Answers to legal decisions are not edited. Record a new answer "
+                    "from the date it applies."
+                )
             )
-        )
+        return super().write(vals)
 
     @api.ondelete(at_uninstall=False)
     def _unlink_never(self):

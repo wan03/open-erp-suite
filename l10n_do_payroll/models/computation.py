@@ -109,11 +109,11 @@ class DoComputation:
         ``reembolsar`` (R52)."""
         if self._refund is None:
             self._refund = ZERO
-            credits = self._credits("gastos_educativos_ir18")
-            if credits:
+            open_credits = self._credits("gastos_educativos_ir18")
+            if open_credits:
                 self._d8 = self.decide("D8")
                 if self._d8 == "reembolsar":
-                    for credit in credits:
+                    for credit in open_credits:
                         balance = money(credit.balance)
                         self.credit_uses.append((credit, balance, "refund"))
                         self._refund += balance

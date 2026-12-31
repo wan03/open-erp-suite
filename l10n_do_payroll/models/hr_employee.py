@@ -202,7 +202,8 @@ class HrVersion(models.Model):
             .sorted("date_start")
         )
         start = version.date_start
-        for previous in reversed(versions.filtered(lambda v: v.date_start < start)):
+        earlier = versions.filtered(lambda v: v.date_start < version.date_start)
+        for previous in reversed(earlier):
             if previous.date_end and previous.date_end + timedelta(days=1) < start:
                 break
             start = min(start, previous.date_start)

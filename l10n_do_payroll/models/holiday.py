@@ -31,7 +31,7 @@ class PayrollHoliday(models.Model):
             holiday.year = holiday.date.year if holiday.date else 0
 
 
-class PayrollHolidayLoad(models.TransientModel):
+class PayrollHolidayLoad(models.TransientModel):  # pylint: disable=no-wizard-in-models
     _name = "l10n_do.payroll.holiday.load"
     _description = "Load public holidays"
 
