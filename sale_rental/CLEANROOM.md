@@ -12,8 +12,8 @@
   double delivery, added tests, regenerated the template and completed Spanish);
   574d8863-2297-473b-b4bf-a5ff47af8a47, 2026-12-31 (issue #230: rental state after
   partial deliveries, returns, sales and scraps; written from the issue and Odoo
-  Community's stock code); 44af3a7c-7507-4999-8c9e-444103ecfb01, 2026-12-31 (issue
-  #260: selling, extending and showing a rental delivered or returned in several parts;
+  Community's stock code); 44af3a7c-7507-4999-8c9e-444103ecfb01, 2026-12-31 (issue #260:
+  selling, extending and showing a rental delivered or returned in several parts;
   written from the issue and Odoo Community's stock code)
 - Reused code: the whole module is OCA code, AGPL-3, authors Akretion, Sodexis and the
   Odoo Community Association, from OCA/vertical-rental PR #88, commit

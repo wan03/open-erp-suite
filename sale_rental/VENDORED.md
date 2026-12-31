@@ -54,11 +54,11 @@
   - Selling the rented items cancels every open return move of the rental. Before, it
     cancelled one return move only, the others stayed open, and the sale failed when
     that move was already done (after a partial return). The sale is refused only when
-    nothing has been delivered yet, or when every delivered item has been returned,
-    sold or scrapped and nothing is left to deliver. Before, it was refused while a
-    delivery backorder was open, although some items were with the customer. Items
-    delivered after the sale is confirmed are no longer expected back: no return move
-    is created for them while the sale is confirmed.
+    nothing has been delivered yet, or when every delivered item has been returned, sold
+    or scrapped and nothing is left to deliver. Before, it was refused while a delivery
+    backorder was open, although some items were with the customer. Items delivered
+    after the sale is confirmed are no longer expected back: no return move is created
+    for them while the sale is confirmed.
   - An extension, and the cancellation of an extension, moves the date of every open
     return move of the rental, not of one move only (which could be a done move). A
     return move created later, when the rest of the rental is delivered, takes the end
