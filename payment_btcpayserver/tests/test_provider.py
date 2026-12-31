@@ -15,8 +15,14 @@ from .common import API_KEY, FAKE_HOST, STORE_ID, BTCPayCommon
 _PROVIDER_LOGGER = "odoo.addons.payment_btcpayserver.models.payment_provider"
 
 
-@tagged("post_install", "-at_install")
-class TestBTCPayProvider(BTCPayCommon):
+@tagged("at_install", "-post_install")
+class TestBTCPayProviderOwnDefaults(BTCPayCommon):
+    """This module's own default payment method, which a module built on it
+    may replace on purpose (payment_btcpay_coins links its coins instead,
+    its spec's R7). These tests run at install, which Odoo does right after
+    loading this module and before any module that depends on it: they check
+    this module's behaviour whatever else is installed (#295)."""
+
     def test_feature_support_and_default_method(self):
         """#222 (3): full and partial refunds are offered; enabling the provider
         enables its payment method."""
@@ -27,6 +33,9 @@ class TestBTCPayProvider(BTCPayCommon):
         )
         self.assertTrue(self.btcpay.payment_method_ids.active)
 
+
+@tagged("post_install", "-at_install")
+class TestBTCPayProvider(BTCPayCommon):
     def test_credentials_register_the_webhook(self):
         """#222 (3): saving the credentials registers one webhook on the store,
         for our endpoint and the invoice and payout events, and keeps its

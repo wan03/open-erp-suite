@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 open-erp-suite contributors
+     License GPL-3.0 or later (https://www.gnu.org/licenses/gpl). -->
+<odoo>
+    <!-- R102: no pay button while a crypto payment is being confirmed, and why. -->
+    <template
+        id="sale_order_portal_template"
+        inherit_id="sale.sale_order_portal_template"
+    >
+        <xpath expr="//t[@t-set='current_tx']" position="before">
+            <div
+                t-if="sale_order._btcpay_confirming_transactions()"
+                class="alert alert-info o_btcpay_order_confirming d-print-none"
+                role="status"
+            >
+                We already received a crypto payment for this order and the network is confirming it. You do not need to pay again.
+            </div>
+        </xpath>
+    </template>
+</odoo>

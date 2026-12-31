@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 open-erp-suite contributors
+     License GPL-3.0 or later (https://www.gnu.org/licenses/gpl). -->
+<odoo noupdate="1">
+    <!-- R84: refund task numbers. -->
+    <record id="seq_payment_btcpay_refund_task" model="ir.sequence">
+        <field name="name">Crypto refunds sent by hand</field>
+        <field name="code">payment.btcpay.refund.task</field>
+        <field name="prefix">CRF/%(year)s/</field>
+        <field name="padding">5</field>
+        <field name="company_id" eval="False" />
+    </record>
+</odoo>

@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 open-erp-suite contributors
+     License GPL-3.0 or later (https://www.gnu.org/licenses/gpl). -->
+<odoo>
+    <menuitem
+        id="menu_payment_btcpay_settings"
+        name="Crypto payments"
+        parent="base.menu_administration"
+        groups="base.group_system"
+        sequence="90"
+    />
+    <menuitem
+        id="menu_payment_btcpay_policy_choice"
+        name="Legal and tax choices"
+        parent="menu_payment_btcpay_settings"
+        action="action_payment_btcpay_policy_choice"
+        groups="base.group_system"
+        sequence="10"
+    />
+    <menuitem
+        id="menu_payment_btcpay_setup_guide"
+        name="Setup guide"
+        parent="menu_payment_btcpay_settings"
+        action="action_payment_btcpay_setup_guide"
+        groups="base.group_system"
+        sequence="20"
+    />
+</odoo>

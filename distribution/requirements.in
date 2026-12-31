@@ -122,6 +122,8 @@ odoo-addon-website_sale_wishlist_keep==19.0.*
 ./mrp_multi_level_schedule
 ./payment_btcpay_coins
 ./payment_btcpay_coins_contract_test
+./payment_btcpay_refund
+./payment_btcpay_setup
 ./payment_btcpayserver
 ./payment_btcpayserver_flow_test
 ./pos_online_payment_btcpay
@@ -132,6 +134,7 @@ odoo-addon-website_sale_wishlist_keep==19.0.*
 ./resource_booking_policy
 ./resource_booking_question
 ./sale_commission_oca_target
+./sale_payment_btcpay
 ./sale_rental
 ./stock_barcodes
 ./stock_move_line_qty_picked
@@ -141,6 +144,7 @@ odoo-addon-website_sale_wishlist_keep==19.0.*
 ./website_resource_booking
 ./website_sale_contract
 ./website_sale_contract_demo_test
+./website_sale_payment_btcpay
 ./website_sale_resource_booking
 ./website_sale_seo
 ./website_seo_structured_data

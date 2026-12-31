@@ -53,3 +53,7 @@ Every module of this repository, with a one-line purpose (see `standards/naming.
 | `payment_btcpayserver_flow_test`            | Test-only: `payment_btcpayserver` paid in the shop, on a quotation, on a portal invoice and by payment link.                    |
 | `pos_online_payment_btcpay`                 | BTCPay coins at the point of sale and self-order: waiting screens, payments without an open order, coins fit for a counter.     |
 | `pos_online_payment_btcpay_self_order_test` | Test-only: `pos_online_payment_btcpay` with self-order online payments (kiosk and phone orders).                                |
+| `payment_btcpay_refund`                     | Crypto refunds per coin: BTCPay claim links, refunds sent by hand with the customer's address and proof, no double refund.      |
+| `payment_btcpay_setup`                      | BTCPay setup: connection test with a diagnosis per check, checklist, guide, legal and tax choices, gate before going live.      |
+| `sale_payment_btcpay`                       | Crypto payments of online quotations and down payments: no second payment while one confirms.                                   |
+| `website_sale_payment_btcpay`               | Crypto payments in the web shop: coins of the shop place, the payment's status on the order page.                               |

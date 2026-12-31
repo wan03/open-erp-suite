@@ -1,0 +1,161 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 open-erp-suite contributors
+     License GPL-3.0 or later (https://www.gnu.org/licenses/gpl). -->
+<odoo>
+    <record id="payment_provider_form" model="ir.ui.view">
+        <field name="name">payment.provider.form.btcpay.setup</field>
+        <field name="model">payment.provider</field>
+        <field name="inherit_id" ref="payment_btcpay_coins.payment_provider_form" />
+        <field name="arch" type="xml">
+            <!-- R96: the connection test runs the twelve checks. -->
+            <xpath
+                expr="//button[@name='action_btcpay_test_connection']"
+                position="attributes"
+            >
+                <attribute name="invisible">True</attribute>
+            </xpath>
+            <xpath
+                expr="//button[@name='action_btcpay_test_connection']"
+                position="after"
+            >
+                <button
+                    name="action_btcpay_run_connection_test"
+                    type="object"
+                    string="Run the connection test"
+                    icon="fa-check-circle"
+                    class="btn-secondary"
+                    invisible="not btcpay_location"
+                />
+            </xpath>
+            <xpath
+                expr="//button[@name='action_btcpay_reregister_webhook']"
+                position="attributes"
+            >
+                <attribute name="string">Register the webhook again</attribute>
+            </xpath>
+            <!-- R73: the refund variant follows the legal and tax choice. -->
+            <field name="btcpay_refund_variant" position="attributes">
+                <attribute name="readonly">code == 'btcpayserver'</attribute>
+            </field>
+            <!-- R97, R98: checklist and guide. -->
+            <group name="payment_state" position="after">
+                <group
+                    name="btcpay_setup_checklist"
+                    string="Getting started"
+                    invisible="code != 'btcpayserver'"
+                    groups="base.group_system"
+                >
+                    <field name="btcpay_step_address" />
+                    <field name="btcpay_step_connected" />
+                    <field name="btcpay_step_webhook" />
+                    <field name="btcpay_step_coins" />
+                    <field name="btcpay_step_rates" />
+                    <field name="btcpay_step_policies" />
+                    <field name="btcpay_step_test_payment" />
+                    <field name="btcpay_step_enabled" />
+                    <div colspan="2">
+                        <button
+                            name="action_btcpay_open_guide"
+                            type="object"
+                            string="Guide"
+                            icon="fa-book"
+                            class="btn-secondary o_btcpay_open_guide"
+                        />
+                        <button
+                            name="action_btcpay_open_policy_choices"
+                            type="object"
+                            string="Legal and tax choices"
+                            icon="fa-balance-scale"
+                            class="btn-secondary ms-2"
+                        />
+                    </div>
+                </group>
+            </group>
+            <!-- R99: Monero and USDT warnings on the coins tab. -->
+            <xpath
+                expr="//page[@name='btcpay_coins']/field[@name='btcpay_availability_ids']"
+                position="before"
+            >
+                <div
+                    class="alert alert-warning o_btcpay_monero_warning"
+                    role="alert"
+                    invisible="not btcpay_monero_warning"
+                >
+                    <field name="btcpay_monero_warning" readonly="1" />
+                </div>
+                <div
+                    class="alert alert-warning o_btcpay_usdt_warning"
+                    role="alert"
+                    invisible="not btcpay_usdt_warning"
+                >
+                    <field name="btcpay_usdt_warning" readonly="1" />
+                </div>
+            </xpath>
+            <xpath expr="//page[@name='btcpay_coins']" position="after">
+                <!-- R96: results of the last connection test. -->
+                <page
+                    string="Diagnosis"
+                    name="btcpay_diagnosis"
+                    invisible="code != 'btcpayserver'"
+                    groups="base.group_system"
+                >
+                    <group>
+                        <field name="btcpay_checked_at" />
+                        <field name="btcpay_checked_by_id" />
+                    </group>
+                    <field
+                        name="btcpay_check_ids"
+                        readonly="1"
+                        class="o_btcpay_check_results"
+                    >
+                        <list
+                            decoration-success="result == 'ok'"
+                            decoration-warning="result == 'warning'"
+                            decoration-danger="result == 'error'"
+                            decoration-muted="result == 'skipped'"
+                        >
+                            <field name="check" />
+                            <field name="result" widget="badge" />
+                            <field name="message" />
+                        </list>
+                    </field>
+                </page>
+                <!-- Section 8: legal and tax choices of the company. -->
+                <page
+                    string="Legal and tax choices"
+                    name="btcpay_policies"
+                    invisible="code != 'btcpayserver'"
+                    groups="base.group_system"
+                >
+                    <div
+                        class="alert alert-warning"
+                        role="alert"
+                        invisible="not btcpay_missing_policies"
+                    >
+                        <span>
+                            Crypto payments cannot be enabled until a choice is made in:
+                        </span>
+                        <field name="btcpay_missing_policies" readonly="1" />
+                    </div>
+                    <group>
+                        <field name="btcpay_crypto_identification" />
+                        <field
+                            name="btcpay_identification_amount"
+                            invisible="btcpay_crypto_identification != 'threshold'"
+                        />
+                        <field name="btcpay_crypto_notice" />
+                        <field name="btcpay_notice_text" />
+                        <field name="btcpay_refund_basis" />
+                        <field name="btcpay_network_fee" />
+                    </group>
+                    <button
+                        name="action_btcpay_open_policy_choices"
+                        type="object"
+                        string="Make or see the choices"
+                        class="btn-primary"
+                    />
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>
