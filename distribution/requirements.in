@@ -108,6 +108,7 @@ odoo-addon-website_sale_wishlist_keep==19.0.*
 ./contract_payment_token
 ./contract_payment_token_demo_test
 ./contract_revenue_report
+./crm_lead_suggestion
 ./currency_rate_update_bcrd
 ./delivery_easypost_oca
 ./l10n_do_bank_payment_file
@@ -121,9 +122,14 @@ odoo-addon-website_sale_wishlist_keep==19.0.*
 ./l10n_do_payroll
 ./l10n_do_rnc_registry
 ./l10n_do_rnc_registry_dgii_formats
+./language_model_provider
+./language_model_provider_ollama
+./language_model_provider_openai
 ./mail_gateway_whatsapp_crm
 ./mail_gateway_whatsapp_document
 ./mrp_multi_level_schedule
+./payment_btcpayserver
+./payment_btcpayserver_flow_test
 ./payroll_rule_time_parameter
 ./payroll_worked_days_fix
 ./rental_base
