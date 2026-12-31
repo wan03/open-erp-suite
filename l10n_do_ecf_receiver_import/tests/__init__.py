@@ -4,3 +4,4 @@ from . import test_duplicates
 from . import test_refusals
 from . import test_dgii
 from . import test_settings
+from . import test_bills

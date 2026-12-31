@@ -65,7 +65,13 @@ class L10nDoEcfImportLine(models.Model):
         "ir.attachment", string="Stored file", readonly=True
     )
     content_purged = fields.Boolean(readonly=True)
-    error_text = fields.Text(readonly=True, groups="account.group_account_user")
+    # R46, test 26: the error text is for accountants: accounting managers and
+    # users of the full accounting features (Luis, an invoicing user, does not
+    # see it).
+    error_text = fields.Text(
+        readonly=True,
+        groups="account.group_account_manager,account.group_account_user",
+    )
     waiting_setting = fields.Selection(SETTING_NAMES, readonly=True)
     # R43: the file counts against the company's daily e-mail limit.
     counted = fields.Boolean(readonly=True)

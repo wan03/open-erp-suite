@@ -26,7 +26,11 @@
                 <field name="received_id" optional="hide" />
                 <field name="bill_id" />
                 <field name="existing_bill_ids" widget="many2many_tags" optional="show" />
-                <field name="error_text" optional="show" />
+                <field
+                    name="error_text"
+                    optional="show"
+                    groups="account.group_account_manager,account.group_account_user"
+                />
                 <field name="can_retry" column_invisible="1" />
                 <field name="can_link" column_invisible="1" />
                 <field name="can_create_bill" column_invisible="1" />
