@@ -109,6 +109,27 @@ class TestBills(ImportCommon):
         line = batch.line_ids
         self.assertEqual((line.state, line.reason_code), ("refused", "buyer_missing"))
 
+    def test_r34_contingency_replacement(self):
+        """R34, receiver R46: a replacement of a contingency NCF gets no bill;
+        the line ends imported with the receiver's note and no bill link."""
+        self.hand_typed("B0100000123")
+        values = imp.f31()
+        values["InformacionReferencia"] = {
+            "NCFModificado": "B0100000123",
+            "FechaNCFModificado": "01-11-2026",
+            "CodigoModificacion": "4",
+        }
+        moves = self.env["account.move"].search_count([])
+        _action, batch = self.upload([(F31_NAME, self.ecf(values))])
+        line = batch.line_ids
+        self.assertEqual(line.state, "imported")
+        self.assertFalse(line.bill_id)
+        record = line.received_id
+        self.assertEqual(record.receipt_state, "imported")
+        self.assertEqual(record.bill_state, "not_applicable")
+        self.assertIn("B0100000123", record.bill_note)
+        self.assertEqual(self.env["account.move"].search_count([]), moves)
+
     # ------------------------------------------------------------------
     # 20: a file posted on a bill
     # ------------------------------------------------------------------
