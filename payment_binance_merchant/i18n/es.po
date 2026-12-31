@@ -87,8 +87,8 @@ msgstr ""
 
 #. module: payment_binance_merchant
 #: model:ir.model.fields,field_description:payment_binance_merchant.field_payment_provider__binance_api_key
-msgid "API Key"
-msgstr "Clave de API"
+msgid "Binance API Key"
+msgstr "Clave de API de Binance"
 
 #. module: payment_binance_merchant
 #: model:ir.model.fields,field_description:payment_binance_merchant.field_payment_provider__binance_api_url

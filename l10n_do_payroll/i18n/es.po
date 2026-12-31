@@ -15,16 +15,6 @@ msgstr ""
 
 #. module: l10n_do_payroll
 #. odoo-python
-#: code:addons/l10n_do_payroll/models/figure.py:0
-msgid ""
-"%(count)s confirmed payslips of periods ending on or after this date used "
-"this figure. They will not change; correct them if needed."
-msgstr ""
-"%(count)s nóminas confirmadas de períodos que terminan en esta fecha o "
-"después usaron esta cifra. No cambiarán; corríjalas si hace falta."
-
-#. module: l10n_do_payroll
-#. odoo-python
 #: code:addons/l10n_do_payroll/models/computation.py:0
 msgid ""
 "%(employee)s does not contribute to Social Security (foreign worker without "

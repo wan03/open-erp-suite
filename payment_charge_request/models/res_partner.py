@@ -16,8 +16,14 @@ class ResPartner(models.Model):
             self.charge_request_count = 0
             return
         for partner in self:
-            partner.charge_request_count = charge_model.search_count(
-                [("commercial_partner_id", "=", partner.commercial_partner_id.id)]
+            # A contact that is not saved yet has no charges
+            commercial = partner.commercial_partner_id._origin
+            partner.charge_request_count = (
+                charge_model.search_count(
+                    [("commercial_partner_id", "=", commercial.id)]
+                )
+                if commercial
+                else 0
             )
 
     def action_open_charge_wizard(self):
