@@ -50,3 +50,9 @@ Every module of this repository, with a one-line purpose (see `standards/naming.
 | `base_time_parameter`                      | Figures that change on dates, per company, read by date from any model (OCA, ported from 18.0, LGPL-3, survey H2).                 |
 | `payroll_rule_time_parameter`              | Dated figures for OCA payroll's salary rules, valid on the payslip's start date (OCA, ported from 18.0, LGPL-3, survey H2).        |
 | `payroll_worked_days_fix`                  | Fixes OCA payroll's worked days (public holidays, employment dates) and payslip email until OCA releases them (LGPL-3, survey H1). |
+| `language_model_provider`                  | Language models the business chooses: providers, legal choices, consent, masking, a request log without content, limits.           |
+| `crm_lead_suggestion`                      | A next step, a summary and a draft reply on opportunities, from a language model; a person sends.                                  |
+| `language_model_provider_ollama`           | Provider kind for language models on the business's own server, through Ollama's HTTP API.                                         |
+| `language_model_provider_openai`           | Provider kind for paid hosted language models through the OpenAI-compatible API, own key.                                          |
+| `payment_btcpayserver`                     | Payment provider for a BTCPay Server store: crypto checkout, signed webhook, refunds (BTCPay team, ported, GPL-3).                 |
+| `payment_btcpayserver_flow_test`           | Test-only: `payment_btcpayserver` paid in the shop, on a quotation, on a portal invoice and by payment link.                       |
