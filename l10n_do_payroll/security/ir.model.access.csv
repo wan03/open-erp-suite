@@ -8,3 +8,8 @@ access_decision_answer_user,decision answer user,model_l10n_do_payroll_decision_
 access_decision_answer_manager,decision answer manager,model_l10n_do_payroll_decision_answer,payroll.group_payroll_manager,1,1,1,0
 access_payslip_decision_user,payslip decision user,model_l10n_do_payroll_payslip_decision,payroll.group_payroll_user,1,1,1,1
 access_setup_manager,setup manager,model_l10n_do_payroll_setup,payroll.group_payroll_manager,1,1,1,1
+access_dependant_user,dependant user,model_l10n_do_payroll_dependant,payroll.group_payroll_user,1,1,1,1
+access_withholding_agent_user,withholding agent user,model_l10n_do_payroll_withholding_agent,payroll.group_payroll_user,1,1,1,1
+access_other_employer_user,other employer user,model_l10n_do_payroll_other_employer,payroll.group_payroll_user,1,1,1,1
+access_isr_credit_user,isr credit user,model_l10n_do_payroll_isr_credit,payroll.group_payroll_user,1,1,1,1
+access_payslip_credit_user,payslip credit user,model_l10n_do_payroll_payslip_credit,payroll.group_payroll_user,1,1,1,1

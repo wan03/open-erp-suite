@@ -8,4 +8,28 @@
         <field name="global" eval="True" />
         <field name="domain_force">[('company_id', 'in', company_ids)]</field>
     </record>
+    <record id="rule_dependant_company" model="ir.rule">
+        <field name="name">Additional dependants: multi-company</field>
+        <field name="model_id" ref="model_l10n_do_payroll_dependant" />
+        <field name="global" eval="True" />
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_withholding_agent_company" model="ir.rule">
+        <field name="name">ISR withholding agents: multi-company</field>
+        <field name="model_id" ref="model_l10n_do_payroll_withholding_agent" />
+        <field name="global" eval="True" />
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_other_employer_company" model="ir.rule">
+        <field name="name">Other employers: multi-company</field>
+        <field name="model_id" ref="model_l10n_do_payroll_other_employer" />
+        <field name="global" eval="True" />
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_isr_credit_company" model="ir.rule">
+        <field name="name">ISR credits: multi-company</field>
+        <field name="model_id" ref="model_l10n_do_payroll_isr_credit" />
+        <field name="global" eval="True" />
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
 </odoo>

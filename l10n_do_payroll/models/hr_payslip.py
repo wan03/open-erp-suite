@@ -22,6 +22,13 @@ class HrPayslip(models.Model):
         readonly=True,
     )
 
+    l10n_do_credit_use_ids = fields.One2many(
+        "l10n_do.payroll.payslip.credit",
+        "payslip_id",
+        string="ISR credits used",
+        readonly=True,
+    )
+
     @api.model
     def _l10n_do_stopped_by_decisions(self, company):
         """Count of the company's draft payslips stopped by each unanswered

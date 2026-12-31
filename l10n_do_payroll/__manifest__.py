@@ -26,6 +26,7 @@
         "views/figure_views.xml",
         "views/decision_views.xml",
         "views/setup_views.xml",
+        "views/hr_employee_views.xml",
     ],
     "installable": True,
 }
