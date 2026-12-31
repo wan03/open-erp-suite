@@ -1014,3 +1014,19 @@ covers = "BTCPay coins on point of sale and self-order online payments, with wai
 [module.pos_online_payment_btcpay_self_order_test]
 source = "suite"
 licence = "GPL-3"
+
+# Test-only: holds the payment_btcpay_refund tests that need payment_btcpay_setup (the
+# refund basis of the legal and tax choices and the refunds agree). It is in no profile
+# and must not be installed on a database in use. It is listed only because every
+# installable addon at the repository root needs a catalogue entry (R20).
+[module.payment_btcpay_refund_setup_test]
+source = "suite"
+licence = "GPL-3"
+
+# Test-only: holds the pos_online_payment_btcpay tests that need payment_btcpay_setup
+# (the notice about crypto currencies on the point of sale pay page). It is in no
+# profile and must not be installed on a database in use. It is listed only because
+# every installable addon at the repository root needs a catalogue entry (R20).
+[module.pos_online_payment_btcpay_setup_test]
+source = "suite"
+licence = "GPL-3"
