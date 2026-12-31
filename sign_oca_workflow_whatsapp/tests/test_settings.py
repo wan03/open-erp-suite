@@ -38,7 +38,12 @@ class TestSettings(WhatsAppSignCommon):
         company; the template is an authentication template of that account."""
         c2 = self._make_company_c2()
         other = self.g1.copy(
-            {"name": "Otra cuenta", "webhook_key": "otra-clave", "company_id": c2.id}
+            {
+                "name": "Otra cuenta",
+                "token": "OTRO-TOKEN",
+                "webhook_key": "otra-clave",
+                "company_id": c2.id,
+            }
         )
         with self.assertRaises(ValidationError):
             self.company.sign_workflow_whatsapp_gateway_id = other

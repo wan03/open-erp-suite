@@ -109,7 +109,7 @@ class SignOcaRequestSigner(models.Model):
             return str(reason).rstrip(".")
         return False
 
-    # Evidence package (R80) ------------------------------------------------------------
+    # Evidence package (R80) -----------------------------------------------------------
     def _sign_workflow_package_contact(self):
         values = super()._sign_workflow_package_contact()
         events = self.request_id.sudo().evidence_event_ids.filtered(
@@ -121,7 +121,7 @@ class SignOcaRequestSigner(models.Model):
                 break
         return values
 
-    # What the signer page shows (R140, R141) -------------------------------------------
+    # What the signer page shows (R140, R141) ------------------------------------------
     def _sign_workflow_whatsapp_failed(self):
         """The last WhatsApp code was not delivered, or none can be sent now."""
         self.ensure_one()

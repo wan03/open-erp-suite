@@ -74,7 +74,8 @@ class TestAvailability(WhatsAppSignCommon):
         self.wa_template.state = "pending"
         q1 = self.make_wa_q1()
         with self.assertRaises(UserError) as error:
-            self.send(q1)
+            # The web client sends the user's language in the context.
+            self.send(self.es(q1))
         message = str(error.exception)
         self.assertTrue(message.startswith(REFUSED), message)
         self.assertIn("codigo_firma", message)
@@ -87,7 +88,8 @@ class TestAvailability(WhatsAppSignCommon):
         self.consent.state = "opt_out"
         q1 = self.make_wa_q1()
         with self.assertRaises(UserError) as error:
-            self.send(q1)
+            # The web client sends the user's language in the context.
+            self.send(self.es(q1))
         message = str(error.exception)
         self.assertTrue(message.startswith(REFUSED), message)
         self.assertIn(
@@ -321,7 +323,8 @@ class TestWhatsAppCode(WhatsAppSignCommon):
         self.assertEqual(len(self.events(self.q1)), events)
         status = self.route(self.s1, "code/status")["whatsapp"]
         self.assertEqual(
-            status["status_text"], "WhatsApp informa que el mensaje llegó a su teléfono."
+            status["status_text"],
+            "WhatsApp informa que el mensaje llegó a su teléfono.",
         )
         self.assertFalse(status["failed"])
         self.assertEqual(self.s1.otp_delivery_status, "delivered")
@@ -375,7 +378,8 @@ class TestWhatsAppCode(WhatsAppSignCommon):
                 mails = mails_to(self._mails, "cliente@example.com")
         self.assertTrue(result.get("ok"), result)
         self.assertEqual(
-            result["message"], "Le enviamos un código de 6 dígitos a c*****e@example.com."
+            result["message"],
+            "Le enviamos un código de 6 dígitos a c*****e@example.com.",
         )
         self.assertFalse(result["whatsapp"])
         self.assertEqual(

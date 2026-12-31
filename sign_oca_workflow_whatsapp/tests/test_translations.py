@@ -43,13 +43,14 @@ class TestTranslations(TransactionCase):
     def test_r146_labels_in_spanish(self):
         """R133, R134, R141, R146: labels the users see, in Spanish."""
         self.env["res.lang"]._activate_lang(LANG)
-        self.env["ir.module.module"]._load_module_terms([MODULE], [LANG], overwrite=True)
+        self.env["ir.module.module"]._load_module_terms(
+            [MODULE], [LANG], overwrite=True
+        )
         env = self.env(context=dict(self.env.context, lang=LANG))
         Company = env["res.company"]
+        fallback = Company._fields["sign_workflow_whatsapp_email_fallback"]
         self.assertEqual(
-            Company._fields["sign_workflow_whatsapp_email_fallback"]._description_string(
-                env
-            ),
+            fallback._description_string(env),
             "Permitir pedir el código por correo si WhatsApp falla",
         )
         self.assertEqual(

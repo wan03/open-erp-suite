@@ -132,7 +132,7 @@ class TestWhatsAppJourneys(WhatsAppSignCommon):
         self.assertEqual(len(self.events(q1, "otp_verified")), 1)
 
     def test_tour_fallback_to_email(self):
-        """R139, R141: Meta refused P1's WhatsApp code; a minute later the page
+        """R139, R141: Meta refused P1's WhatsApp code; minutes later the page
         says that WhatsApp could not deliver it and offers the e-mail; P1 gets the
         code by e-mail and verifies it."""
         self.company.sign_workflow_whatsapp_email_fallback = True
@@ -175,7 +175,8 @@ class TestWhatsAppJourneys(WhatsAppSignCommon):
             },
             {
                 "selector": ".o_sign_workflow_code",
-                "contains": "Le enviaremos un código de 6 dígitos a c*****e@example.com.",
+                "contains": "Le enviaremos un código de 6 dígitos a "
+                "c*****e@example.com.",
             },
             {"absent": ".o_sign_workflow_email_fallback"},
             {"selector": "#o_sign_workflow_code_input", "type": "105577"},
@@ -183,7 +184,9 @@ class TestWhatsAppJourneys(WhatsAppSignCommon):
             {"selector": ".o_sign_workflow_message", "contains": "Código verificado."},
         ]
         with (
-            freeze_time("2027-03-01 13:01:05", tick=True),
+            # Past the wait between two codes (R45), whatever the first browser
+            # run took.
+            freeze_time("2027-03-01 13:05:00", tick=True),
             self.patch_codes(["105577"]),
             self.mock_mail_gateway(),
         ):
