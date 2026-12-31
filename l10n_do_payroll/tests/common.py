@@ -55,11 +55,9 @@ class DoPayrollData:
         cls._company_figure("DO_COMPANY_SIZE", "mediana", D(2025, 1, 1))
         cls._company_figure("DO_SRL_RATE", 1.10, D(2025, 1, 1))
         cls.env["l10n_do.payroll.setup"]._ensure_partners(cls.company)
-        cls.calendar = cls.env.ref(
-            "l10n_do_payroll.calendar_rd_44", False
-        ) or cls.env["resource.calendar"].create(
-            {"name": "Horario de prueba", "tz": TZ, "company_id": cls.company.id}
-        )
+        cls.calendar = cls.env.ref("l10n_do_payroll.calendar_rd_44", False) or cls.env[
+            "resource.calendar"
+        ].create({"name": "Horario de prueba", "tz": TZ, "company_id": cls.company.id})
         Department = cls.env["hr.department"]
         cls.ventas = Department.create({"name": "Ventas", "company_id": cls.company.id})
         cls.administracion = Department.create(
@@ -269,4 +267,3 @@ class DoPayrollCase(DoPayrollData, TransactionCase):
         return self.figure(code, company).version_ids.filtered(
             lambda v: v.date_from == start
         )
-

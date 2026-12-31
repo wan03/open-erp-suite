@@ -47,9 +47,7 @@ class PayrollSetup(models.TransientModel):
         string="Source of the SRL rate", default="Tasa asignada por la TSS"
     )
     sector = fields.Selection(SECTORS, string="Salary sector", required=True)
-    min_wage_company = fields.Float(
-        string="Sector minimum wage", digits=(16, 2)
-    )
+    min_wage_company = fields.Float(string="Sector minimum wage", digits=(16, 2))
     min_wage_source = fields.Char(string="Source of the sector minimum wage")
     tss_partner_id = fields.Many2one("res.partner", string="TSS partner")
     dgii_partner_id = fields.Many2one("res.partner", string="DGII partner")
@@ -58,9 +56,7 @@ class PayrollSetup(models.TransientModel):
         string="Payroll journal",
         domain="[('type', '=', 'general'), ('company_id', '=', company_id)]",
     )
-    posting_mode = fields.Selection(
-        POSTING_MODES, string="Posting mode", required=True
-    )
+    posting_mode = fields.Selection(POSTING_MODES, string="Posting mode", required=True)
     fortnight_answer_id = fields.Many2one(
         "l10n_do.payroll.decision.answer",
         string="Fortnightly method (D10)",
@@ -153,8 +149,13 @@ class PayrollSetup(models.TransientModel):
             )
 
     @api.depends(
-        "size", "srl_rate", "sector", "min_wage_company", "tss_partner_id",
-        "dgii_partner_id", "journal_id",
+        "size",
+        "srl_rate",
+        "sector",
+        "min_wage_company",
+        "tss_partner_id",
+        "dgii_partner_id",
+        "journal_id",
     )
     def _compute_missing_items(self):
         parameter_names = {
@@ -178,9 +179,9 @@ class PayrollSetup(models.TransientModel):
                 missing.append(f"{parameter_names[code]} ({code})")
             for field in ("tss_partner_id", "dgii_partner_id", "journal_id"):
                 if not setup[field]:
-                    missing.append(self._fields[field].get_description(self.env)[
-                        "string"
-                    ])
+                    missing.append(
+                        self._fields[field].get_description(self.env)["string"]
+                    )
             if not setup.fortnight_answer_id:
                 missing.append(self.env._("Fortnightly method (decision D10)"))
             setup.missing_items = "\n".join(f"- {item}" for item in missing)

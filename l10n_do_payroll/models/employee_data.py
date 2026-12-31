@@ -95,9 +95,7 @@ class PayrollWithholdingAgent(models.Model):
         for row in self:
             if row.kind == "otro_agente" and not row.agent_rnc:
                 raise ValidationError(
-                    self.env._(
-                        "Give the RNC of the employer that withholds the ISR."
-                    )
+                    self.env._("Give the RNC of the employer that withholds the ISR.")
                 )
 
 
@@ -158,9 +156,9 @@ class PayrollIsrCredit(models.Model):
     def _compute_balance(self):
         for credit in self:
             used = sum(
-                credit.use_ids.filtered(
-                    lambda u: u.payslip_id.state == "done"
-                ).mapped("amount")
+                credit.use_ids.filtered(lambda u: u.payslip_id.state == "done").mapped(
+                    "amount"
+                )
             )
             credit.balance = credit.amount - used
 

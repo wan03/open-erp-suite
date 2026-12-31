@@ -93,9 +93,7 @@ class HrSalaryRule(models.Model):
         ]
         if self.l10n_do_tss_field == "exempt" and not self.l10n_do_exempt_code:
             missing.append(
-                self._fields["l10n_do_exempt_code"].get_description(self.env)[
-                    "string"
-                ]
+                self._fields["l10n_do_exempt_code"].get_description(self.env)["string"]
             )
         return missing
 

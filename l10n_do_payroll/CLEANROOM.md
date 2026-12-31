@@ -12,11 +12,11 @@
   recording its id (I1 and I2, commits dcce0ea to 74ad00b), and
   6d351494-7a4a-472f-bed5-e17e408c7c86, 2026-12-31 (issue #253: review of I1 and I2, I3,
   I4, Spanish texts and tours)
-- Reused code: none copied. The module inherits OCA `payroll` and `payroll_account`
-  19.0 (LGPL-3, read from their released wheels), this repository's
-  `base_time_parameter`, `payroll_rule_time_parameter` and `payroll_worked_days_fix`
-  (LGPL-3), and Odoo Community 19.0 (LGPL-3). Cédula check digits use `python-stdnum`
-  (LGPL-2.1+), already required by Odoo Community.
+- Reused code: none copied. The module inherits OCA `payroll` and `payroll_account` 19.0
+  (LGPL-3, read from their released wheels), this repository's `base_time_parameter`,
+  `payroll_rule_time_parameter` and `payroll_worked_days_fix` (LGPL-3), and Odoo
+  Community 19.0 (LGPL-3). Cédula check digits use `python-stdnum` (LGPL-2.1+), already
+  required by Odoo Community.
 - Licence: AGPL-3, as issue #253 asks (the spec said LGPL-3; the issue overrides it).
   Every dependency is LGPL-3, which an AGPL-3 module may use.
 - Encountered forbidden material: none

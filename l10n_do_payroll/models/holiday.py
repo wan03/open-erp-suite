@@ -19,9 +19,7 @@ class PayrollHoliday(models.Model):
     date = fields.Date(required=True)
     name = fields.Char(required=True)
     year = fields.Integer(compute="_compute_year", store=True, index=True)
-    source = fields.Char(
-        required=True, help="The publication that lists this holiday."
-    )
+    source = fields.Char(required=True, help="The publication that lists this holiday.")
 
     _date_unique = models.Constraint(
         "unique (date)", "There is already a holiday on this date."

@@ -184,12 +184,10 @@ class TestEmployeeData(DoPayrollCase):
         version = self.ana.version_id
         self.assertFalse(version.l10n_do_min_wage_exception)
         self.assertFalse(version.l10n_do_tss_income_type)
-        version.with_user(self.manager).l10n_do_min_wage_exception = (
-            "Contrato de aprendizaje"
-        )
-        self.assertEqual(
-            version.l10n_do_min_wage_exception, "Contrato de aprendizaje"
-        )
+        version.with_user(
+            self.manager
+        ).l10n_do_min_wage_exception = "Contrato de aprendizaje"
+        self.assertEqual(version.l10n_do_min_wage_exception, "Contrato de aprendizaje")
 
     def test_r36_officer_cannot_set_exception(self):
         """R36, R92 (test 31, 41): only payroll managers set the exception

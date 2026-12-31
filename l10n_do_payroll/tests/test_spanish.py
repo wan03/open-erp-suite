@@ -57,9 +57,7 @@ class TestSpanish(DoPayrollCase):
             label(version, "l10n_do_min_wage_exception"),
             "Motivo de excepción al salario mínimo",
         )
-        self.assertEqual(
-            label(setup, "size"), "Tamaño de la empresa (CNS)"
-        )
+        self.assertEqual(label(setup, "size"), "Tamaño de la empresa (CNS)")
         self.assertEqual(label(company, "l10n_do_payroll_sector"), "Sector salarial")
         self.assertIn("Tasa SRL", label(setup, "srl_rate"))
         self.assertEqual(label(payslip, "l10n_do_check_ids"), "Comprobaciones")

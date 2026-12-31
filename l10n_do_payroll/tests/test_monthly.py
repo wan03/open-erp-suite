@@ -630,9 +630,7 @@ class TestStructure(DoMonthlyCase):
         hours = sum(a.hour_to - a.hour_from for a in attendances)
         self.assertEqual(hours, 44)
         saturday = attendances.filtered(lambda a: a.dayofweek == "5")
-        self.assertEqual(
-            [(a.hour_from, a.hour_to) for a in saturday], [(8.0, 12.0)]
-        )
+        self.assertEqual([(a.hour_from, a.hour_to) for a in saturday], [(8.0, 12.0)])
         self.assertFalse(attendances.filtered(lambda a: a.dayofweek == "6"))
         self.assertEqual(self.ana.version_id.l10n_do_weekly_hours(), 44)
 

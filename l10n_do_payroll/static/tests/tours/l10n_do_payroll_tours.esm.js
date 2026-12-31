@@ -106,8 +106,7 @@ registry.category("web_tour.tours").add("l10n_do_payroll_setup_tour", {
         },
         {
             content: "Ninguna opción está elegida",
-            trigger:
-                ".modal .o_field_widget[name=option_id]:not(:has(input:checked))",
+            trigger: ".modal .o_field_widget[name=option_id]:not(:has(input:checked))",
         },
         {
             content: "Elegir «horas»",
@@ -246,8 +245,7 @@ registry.category("web_tour.tours").add("l10n_do_payroll_payslip_tour", {
         },
         {
             content: "Elegir a Darío",
-            trigger:
-                ".o-autocomplete--dropdown-item a:contains(Darío Muestra Peña)",
+            trigger: ".o-autocomplete--dropdown-item a:contains(Darío Muestra Peña)",
             run: "click",
         },
         {

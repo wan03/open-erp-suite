@@ -124,10 +124,9 @@ class HrPayslip(models.Model):
         """R2, D-E1: Dominican companies in DOP only."""
         for payslip in self:
             company = payslip.company_id
-            if (
-                company.currency_id != self.env.ref("base.DOP")
-                or company.country_id != self.env.ref("base.do")
-            ):
+            if company.currency_id != self.env.ref(
+                "base.DOP"
+            ) or company.country_id != self.env.ref("base.do"):
                 raise UserError(
                     self.env._(
                         "Dominican payroll is computed only for companies of the "

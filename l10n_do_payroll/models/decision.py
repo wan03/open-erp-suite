@@ -55,15 +55,13 @@ class PayrollDecision(models.Model):
             answer = decision._answer_in_force(day, self.env.company)
             decision.answer_in_force_id = answer
             decision.option_in_force_id = answer.option_id
-            decision.answered = bool(decision.answer_ids.filtered(
-                lambda a: a.company_id == self.env.company
-            ))
+            decision.answered = bool(
+                decision.answer_ids.filtered(lambda a: a.company_id == self.env.company)
+            )
 
     @api.depends_context("company")
     def _compute_stopped_payslip_count(self):
-        counts = self.env["hr.payslip"]._l10n_do_stopped_by_decisions(
-            self.env.company
-        )
+        counts = self.env["hr.payslip"]._l10n_do_stopped_by_decisions(self.env.company)
         for decision in self:
             decision.stopped_payslip_count = counts.get(decision.code, 0)
 
@@ -256,8 +254,7 @@ class PayrollDecisionAnswer(models.Model):
     def _unlink_never(self):
         raise UserError(
             self.env._(
-                "Answers to legal decisions are kept as history and cannot be "
-                "deleted."
+                "Answers to legal decisions are kept as history and cannot be deleted."
             )
         )
 

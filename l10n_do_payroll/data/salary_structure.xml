@@ -221,7 +221,9 @@
         <field name="company_id" eval="False" />
         <field name="amount_select">code</field>
         <field name="condition_select">none</field>
-        <field name="amount_python_compute">result = do.amount("DO_BASE_INFOTEP")</field>
+        <field
+            name="amount_python_compute"
+        >result = do.amount("DO_BASE_INFOTEP")</field>
     </record>
     <record id="rule_do_sfs" model="hr.salary.rule">
         <field name="name">SFS (employee)</field>
@@ -347,7 +349,9 @@ result_qty = do.dependants()</field>
         <field name="company_id" eval="False" />
         <field name="amount_select">code</field>
         <field name="condition_select">none</field>
-        <field name="amount_python_compute">result = do.money(DO_BRUTO - DO_TOTAL_DESC)</field>
+        <field
+            name="amount_python_compute"
+        >result = do.money(DO_BRUTO - DO_TOTAL_DESC)</field>
     </record>
     <record id="rule_do_sfs_pat" model="hr.salary.rule">
         <field name="name">SFS (employer)</field>
@@ -454,6 +458,9 @@ result_qty = do.dependants()</field>
         <field name="code">DO_MENSUAL</field>
         <field name="company_id" ref="base.main_company" />
         <field name="l10n_do_kind">monthly</field>
-        <field name="rule_ids" eval="[Command.set([ref('rule_do_sal'), ref('rule_do_com'), ref('rule_do_inc'), ref('rule_do_hex'), ref('rule_do_vac'), ref('rule_do_bvac'), ref('rule_do_otr'), ref('rule_do_viat'), ref('rule_do_reemb'), ref('rule_do_bruto'), ref('rule_do_base_tss'), ref('rule_do_base_infotep'), ref('rule_do_sfs'), ref('rule_do_afp'), ref('rule_do_dep'), ref('rule_do_base_isr'), ref('rule_do_isr_bruto'), ref('rule_do_cred_ir13'), ref('rule_do_cred_ir18'), ref('rule_do_isr'), ref('rule_do_ant'), ref('rule_do_desc'), ref('rule_do_total_desc'), ref('rule_do_neto'), ref('rule_do_sfs_pat'), ref('rule_do_afp_pat'), ref('rule_do_srl'), ref('rule_do_infotep'), ref('rule_do_costo_pat')])]" />
+        <field
+            name="rule_ids"
+            eval="[Command.set([ref('rule_do_sal'), ref('rule_do_com'), ref('rule_do_inc'), ref('rule_do_hex'), ref('rule_do_vac'), ref('rule_do_bvac'), ref('rule_do_otr'), ref('rule_do_viat'), ref('rule_do_reemb'), ref('rule_do_bruto'), ref('rule_do_base_tss'), ref('rule_do_base_infotep'), ref('rule_do_sfs'), ref('rule_do_afp'), ref('rule_do_dep'), ref('rule_do_base_isr'), ref('rule_do_isr_bruto'), ref('rule_do_cred_ir13'), ref('rule_do_cred_ir18'), ref('rule_do_isr'), ref('rule_do_ant'), ref('rule_do_desc'), ref('rule_do_total_desc'), ref('rule_do_neto'), ref('rule_do_sfs_pat'), ref('rule_do_afp_pat'), ref('rule_do_srl'), ref('rule_do_infotep'), ref('rule_do_costo_pat')])]"
+        />
     </record>
 </odoo>
