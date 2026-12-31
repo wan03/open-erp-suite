@@ -35,6 +35,9 @@ class TestTours(LanguageModelCommon, HttpCase):
         user = self._es_user(
             "gerencia.prueba", "Gerencia Prueba", "base.group_system", company
         )
+        # The groups of the standard administrator, so that settings fields that
+        # other installed modules restrict to their own managers can be saved.
+        user.group_ids |= self.env.ref("base.user_admin").group_ids
         self.assertFalse(company.language_model_enabled)
         with fake_language_model() as fake:
             fake.answer("ok")
