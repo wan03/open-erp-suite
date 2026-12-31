@@ -44,6 +44,9 @@ class SaleOrder(models.Model):
         calendar was booked. The booking type of `resource_booking` has no
         responsible user of its own (question in the PR)."""
         self.ensure_one()
+        # TODO: question 1 on issue #248 (R109, "the booking type's
+        # responsible user"): the fallbacks below are this module's default
+        # until the maintainer decides.
         candidates = (
             self.user_id
             | bookings.user_id
