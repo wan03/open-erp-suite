@@ -615,6 +615,7 @@ class TestKraken(KrakenCommon):
                 self.subTest(error=error),
                 contextlib.closing(self.env.cr.savepoint()),
             ):
+                self.env.invalidate_all()  # the previous case was rolled back
                 self.tick(start + timedelta(minutes=20 * index))
                 self.fake.requests.clear()
                 self.fake.last_nonce = 0
@@ -651,10 +652,16 @@ class TestKraken(KrakenCommon):
                     )
                     self.assertEqual(conversion.state, "submitted", "still unknown")
                 else:
-                    # refused: never looked up; the queue may go out again
-                    # only as a new conversion with its own reference
+                    # refused: never looked up, and the next run sends
+                    # nothing new (#292): a refused key or permission puts
+                    # the account back in dry run, another refusal holds the
+                    # queue, insufficient funds wait for funds
                     self.assertNotIn(conversion.client_ref, looked_up)
                     self.assertNotEqual(conversion.state, "submitted")
+                    self.assertEqual(len(sent), 1, "nothing new is sent")
+                    self.assertEqual(
+                        self.kraken.dry_run, code in ("auth", "permission")
+                    )
 
     def test_45_timeout_then_found(self):
         """R60 (test 45): AddOrder times out; no second AddOrder; the next
