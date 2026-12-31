@@ -14,7 +14,6 @@ class PaymentChargeRefund(models.Model):
 
     charge_id = fields.Many2one(
         "payment.charge.request",
-        string="Charge",
         required=True,
         readonly=True,
         index=True,

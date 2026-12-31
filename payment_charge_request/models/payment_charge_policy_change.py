@@ -1,6 +1,6 @@
 # Copyright 2026 open-erp-suite contributors
 # License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl).
-from odoo import fields, models
+from odoo import api, fields, models
 from odoo.exceptions import AccessError
 
 POLICIES = [
@@ -30,7 +30,7 @@ class PaymentChargePolicyChange(models.Model):
             raise AccessError(self.env._("The policy history cannot be changed."))
         return super().write(vals)
 
-    def unlink(self):
+    @api.ondelete(at_uninstall=False)
+    def _unlink_except_superuser(self):
         if not self.env.su:
             raise AccessError(self.env._("The policy history cannot be deleted."))
-        return super().unlink()

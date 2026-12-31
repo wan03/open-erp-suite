@@ -17,7 +17,6 @@ class PaymentChargeRefundSelect(models.TransientModel):
     )
     payment_id = fields.Many2one(
         "account.payment",
-        string="Payment",
         required=True,
         domain="[('id', 'in', allowed_payment_ids)]",
     )
