@@ -128,6 +128,15 @@ class ResourceBooking(models.Model):
         """Write this module's bookkeeping fields, without starting a sync."""
         return self.with_context(**{SYNC_GUARD_KEY: True}).sudo().write(vals)
 
+    def _booking_is_cart_hold(self):
+        """Whether the booking is only held for an unpaid shop cart.
+
+        `website_sale_resource_booking` (not a dependency) sets `expiration`
+        on the bookings of a cart and clears it when the order is confirmed.
+        """
+        self.ensure_one()
+        return "expiration" in self._fields and bool(self.expiration)
+
     def _booking_emails_sync(self):
         """Tell the requesters what changed about the meeting of their booking.
 
@@ -137,12 +146,16 @@ class ResourceBooking(models.Model):
         - a booking that gets a meeting gets a confirmation (R57);
         - a booking whose meeting moved gets a change email (R59);
         - a booking that lost its meeting other than by `action_unschedule`
-          gets a cancellation (R60).
+          gets a cancellation (R60);
+        - a booking held for an unpaid shop cart gets nothing until the order
+          is confirmed.
         """
         if self.env.context.get(DEFER_KEY) or self.env.context.get(SYNC_GUARD_KEY):
             return
         now = fields.Datetime.now()
         for booking in self.sudo().with_context(active_test=False).exists():
+            if not booking.notified_start and booking._booking_is_cart_hold():
+                continue
             scheduled = booking.active and booking.meeting_id and booking.start
             if scheduled and not booking.notified_start:
                 vals = {
@@ -498,6 +511,8 @@ class ResourceBooking(models.Model):
         self.ensure_one()
         scheduled_at = self.scheduled_at or self.create_date
         due = self.env["resource.booking.reminder"]
+        if self._booking_is_cart_hold():
+            return due
         for reminder in self.type_id.reminder_ids - self.sent_reminder_ids:
             send_at = self.start - timedelta(hours=reminder.hours_before)
             if send_at <= now < self.start and send_at >= scheduled_at:

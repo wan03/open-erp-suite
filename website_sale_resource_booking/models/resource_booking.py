@@ -33,10 +33,8 @@ class ResourceBooking(models.Model):
             lambda booking: booking.prereserved_name and booking.prereserved_email
         )
         for booking in affected:
-            company_id = self.env.context.get(
-                "force_company",
-                self.env.user.company_id.id,
-            )
+            # The order's company: the cart sync calls this with it
+            company_id = self.env.company.id
             # Match the whole address, never as a pattern: "_" and "%" are
             # valid in an email but wildcards for "=ilike".
             partner = self.env["res.partner"]
@@ -64,7 +62,6 @@ class ResourceBooking(models.Model):
                 )
         affected.write(
             {
-                "expiration": False,
                 # Partners are already created, so this data is irrelevant now
                 "prereserved_email": False,
                 "prereserved_name": False,
@@ -72,6 +69,12 @@ class ResourceBooking(models.Model):
                 "access_token": False,
             }
         )
+        for booking in affected:
+            booking._portal_ensure_token()
+        # Last, once the attendee and the new token are set: without an
+        # expiration this is no longer a hold, and website_resource_booking
+        # (when installed) sends the confirmation with them.
+        affected.write({"expiration": False})
         # You're confirming some eCommerce sale, so confirm bookings directly
         affected.action_confirm()
         # Notify them
@@ -127,7 +130,10 @@ class ResourceBooking(models.Model):
         Keeping this information without a clear purpose would incur into legal
         obligations in some countries, so it's better to just dump it.
         """
+        # Cancel first: while the expiration is set, the booking is known as a
+        # hold that was never announced, so nobody is told about it.
+        result = super().action_cancel()
         self.write(
             {"prereserved_name": False, "prereserved_email": False, "expiration": False}
         )
-        return super().action_cancel()
+        return result

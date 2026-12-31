@@ -10,6 +10,7 @@ the portal invitation with that token and the type's advice.
 
 from datetime import datetime
 
+from odoo import Command
 from odoo.tests import TransactionCase, new_test_user, tagged
 
 from .common import ShopBookingMixin, at
@@ -196,3 +197,72 @@ class TestPrereservationConfirm(ShopBookingMixin, TransactionCase):
         self.assertFalse(booking.prereserved_name)
         self.assertFalse(booking.prereserved_email)
         self.assertEqual(order.state, "draft")
+
+    def test_new_partner_gets_the_company_of_the_order(self):
+        """The attendee's partner belongs to the order's company, whatever the
+        main company of the user who confirms the order."""
+        order, booking = self._prereserved_cart(
+            "Fictional Attendee", "attendee@example.com"
+        )
+        other = self.env["res.company"].create({"name": "Fictional Other Company"})
+        user = new_test_user(
+            self.env,
+            login="fictional_other_manager",
+            groups="sales_team.group_sale_manager",
+            company_id=other.id,
+            company_ids=[Command.set((other | order.company_id).ids)],
+        )
+        order.with_user(user).with_context(
+            allowed_company_ids=(other | order.company_id).ids
+        ).action_confirm()
+        self.assertEqual(booking.partner_id.email, "attendee@example.com")
+        self.assertEqual(booking.partner_id.company_id, order.company_id)
+
+    # With website_resource_booking, which sends its own booking emails
+
+    def _booking_emails(self, booking):
+        """Messages sent about the booking, except the portal invitation."""
+        return (
+            self.env["mail.message"].search(
+                [
+                    ("model", "=", booking._name),
+                    ("res_id", "=", booking.id),
+                    ("message_type", "=", "comment"),
+                    ("partner_ids", "!=", False),
+                ]
+            )
+            - self._invitations(booking)
+        )
+
+    def _require_booking_emails(self):
+        if "booking_emails" not in self.rbt._fields:
+            self.skipTest("website_resource_booking is not installed")
+        self.rbt.booking_emails = True
+
+    def test_booking_email_only_once_paid(self):
+        """A booking held in a cart is not announced as confirmed. Its
+        attendee gets the confirmation, with working links, when the order is
+        confirmed."""
+        self._require_booking_emails()
+        order, booking = self._prereserved_cart(
+            "Fictional Attendee", "attendee@example.com"
+        )
+        booking.start = at(self.monday, 11)
+        self.assertFalse(self._booking_emails(booking))
+        order.action_confirm()
+        email = self._booking_emails(booking)
+        self.assertEqual(len(email), 1)
+        self.assertEqual(email.partner_ids, booking.partner_id)
+        self.assertEqual(email.partner_ids.email, "attendee@example.com")
+        self.assertIn(f"token={booking.access_token}", str(email.body))
+
+    def test_no_booking_email_for_an_abandoned_cart(self):
+        """A hold that expires was never announced: nobody is told about it."""
+        self._require_booking_emails()
+        order, booking = self._prereserved_cart(
+            "Fictional Attendee", "attendee@example.com"
+        )
+        booking.expiration = datetime(2000, 1, 3, 9)
+        self.env["resource.booking"]._cron_cancel_expired()
+        self.assertEqual(booking.state, "canceled")
+        self.assertFalse(self._booking_emails(booking))

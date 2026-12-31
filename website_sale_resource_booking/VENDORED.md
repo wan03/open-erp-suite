@@ -44,6 +44,12 @@
   `sale_resource_booking`'s own sync does. It ran with the rights of whoever edited the
   order, so a salesperson without access to bookings could not create or change any
   website order, even without bookable products (seen when CI installs every module).
+- `models/resource_booking.py`: the partner created for the attendee belongs to the
+  order's company; it got the main company of the user who confirmed the order. A
+  confirmed booking gets its new token before its expiration is cleared, and a cancelled
+  one keeps its expiration until it is cancelled, so that `website_resource_booking`,
+  when installed, sends its confirmation once the order is confirmed and says nothing
+  about abandoned carts.
 - `tests/test_ui.py`: when `website_resource_booking` is installed too, the test turns
   off that module's booking emails on its booking type, since they replace the calendar
   invitations the test checks.
