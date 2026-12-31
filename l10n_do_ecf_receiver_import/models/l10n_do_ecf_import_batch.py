@@ -474,7 +474,7 @@ class L10nDoEcfImportBatch(models.Model):
         Community puts them; the others are attached to the batch."""
         self.ensure_one()
         Attachment = self.env["ir.attachment"].sudo()
-        attachment = entry.get("attachment") or Attachment
+        attachment = (entry.get("attachment") or Attachment).sudo()
         raw = entry.get("raw")
         if raw is not None:
             entry["sha256"] = files.sha256(raw)
