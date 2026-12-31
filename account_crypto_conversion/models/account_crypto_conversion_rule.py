@@ -610,8 +610,7 @@ class AccountCryptoConversionRule(models.Model):
                 self.env["account.crypto.log"]._crypto_log(
                     "retry",
                     self.env._(
-                        "%(user)s retried the queue the exchange refused in "
-                        "%(name)s.",
+                        "%(user)s retried the queue the exchange refused in %(name)s.",
                         user=self.env.user.name,
                         name=refused.name,
                     ),
@@ -792,9 +791,7 @@ class AccountCryptoConversionRule(models.Model):
                 "queue_atomic": str(queue),
                 "reference_price": decimal_text(reference),
                 "market": market.get("market"),
-                "market_data": {
-                    str(key): str(value) for key, value in market.items()
-                },
+                "market_data": {str(key): str(value) for key, value in market.items()},
             }
         )
         return self._crypto_quote_and_reserve(
