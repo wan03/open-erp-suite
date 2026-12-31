@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!-- Copyright 2026 open-erp-suite contributors
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <record id="rental_legal_settings_wizard_form" model="ir.ui.view">
+        <field name="name">rental.legal.settings.wizard.form</field>
+        <field name="model">rental.legal.settings.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Legal settings of rentals">
+                <p class="text-muted">
+                    These questions are open to interpretation. No option is chosen
+                    by default, and actions that need a setting are refused until it
+                    is chosen. Every choice is logged.
+                </p>
+                <group>
+                    <field name="company_id" />
+                </group>
+                <group name="deposit" string="L1">
+                    <field name="deposit" widget="radio" />
+                    <field name="deposit_chosen" string="Last choice" />
+                    <field name="deposit_help" string="Options and sources" />
+                </group>
+                <group name="late" string="L2">
+                    <field name="late" widget="radio" />
+                    <field name="late_chosen" string="Last choice" />
+                    <field name="late_help" string="Options and sources" />
+                </group>
+                <group name="damage" string="L3">
+                    <field name="damage" widget="radio" />
+                    <field name="damage_chosen" string="Last choice" />
+                    <field name="damage_help" string="Options and sources" />
+                </group>
+                <group name="loss" string="L4">
+                    <field name="loss" widget="radio" />
+                    <field name="loss_chosen" string="Last choice" />
+                    <field name="loss_help" string="Options and sources" />
+                </group>
+                <group name="compensation_tax" string="L5">
+                    <field name="compensation_tax_mode" widget="radio" />
+                    <field
+                        name="compensation_tax_id"
+                        invisible="compensation_tax_mode != 'tax'"
+                        required="compensation_tax_mode == 'tax'"
+                    />
+                    <field name="compensation_tax_chosen" string="Last choice" />
+                    <field name="compensation_tax_help" string="Options and sources" />
+                </group>
+                <separator string="Decision history" />
+                <field name="choice_ids" readonly="1" />
+                <footer>
+                    <button
+                        name="action_save"
+                        type="object"
+                        string="Save"
+                        class="btn-primary"
+                        data-hotkey="q"
+                    />
+                    <button special="cancel" string="Cancel" data-hotkey="x" />
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

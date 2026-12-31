@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!-- Copyright 2026 open-erp-suite contributors
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <record id="product_template_only_form_view" model="ir.ui.view">
+        <field name="name">product.template.form.rental_return</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="sale_rental.product_template_only_form_view" />
+        <field name="arch" type="xml">
+            <button
+                name="%(sale_rental.create_rental_product_action)d"
+                position="after"
+            >
+                <field
+                    name="rental_replacement_value"
+                    invisible="type == 'service'"
+                    widget="monetary"
+                    options="{'currency_field': 'currency_id'}"
+                />
+            </button>
+        </field>
+    </record>
+
+    <record id="product_normal_form_view" model="ir.ui.view">
+        <field name="name">product.product.form.rental_return</field>
+        <field name="model">product.product</field>
+        <field name="inherit_id" ref="sale_rental.product_normal_form_view" />
+        <field name="arch" type="xml">
+            <group name="rental_services" position="inside">
+                <field
+                    name="rental_replacement_value"
+                    widget="monetary"
+                    options="{'currency_field': 'currency_id'}"
+                />
+            </group>
+        </field>
+    </record>
+</odoo>

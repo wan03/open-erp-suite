@@ -15,7 +15,10 @@
   AGPL-3 source); bf397252-f6d3-4f83-9fca-0dc2c3b4950c, 2026-12-24 (issue #186: R53b, U5
   and the third paragraph of acceptance test 46, written into the spec by the same
   issue, which allows it; the rule describes `resource_booking`'s own portal confirm
-  route, read from its AGPL-3 source)
+  route, read from its AGPL-3 source); 19005924-aa2b-4c41-833e-f6ba5307698c, 2026-12-31
+  (issue #242: the four email templates render without `booking_mail`, which
+  `mail.template` now computes, so that install and update work on a database with
+  bookings; no new requirement)
 - Reused code: none. The module extends OCA's `resource_booking` 19.0.1.0.2 (AGPL-3,
   installed from PyPI as `odoo-addon-resource_booking`) and our
   `resource_booking_policy` and `resource_booking_question` by model and view
