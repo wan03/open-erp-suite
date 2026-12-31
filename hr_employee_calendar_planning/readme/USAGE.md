@@ -9,3 +9,7 @@ schedule):
 The planning lines of each employee that overlap the period are cut, and the
 line covering the whole period is split, so each employee recovers its own
 working time after the period.
+
+Before its start date, the first planning line of an employee applies; after its end
+date, the last one does. An employee whose contract has ended therefore keeps the
+working time of the last line, as in Odoo Community without this module.

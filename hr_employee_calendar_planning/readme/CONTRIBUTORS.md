@@ -12,3 +12,4 @@
 - `Heliconia Solutions Pvt. Ltd. <https://www.heliconia.io>`_
 - [Studio73](https://www.studio73.es):
   - Vicent Castells Donat \<<vicent@studio73.es>\>
+- open-erp-suite contributors

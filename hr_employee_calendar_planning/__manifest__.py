@@ -2,10 +2,13 @@
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
 {
     "name": "Employee Calendar Planning",
-    "version": "19.0.1.4.3",
+    "version": "19.0.1.4.4",
+    "development_status": "Beta",
     "category": "Human Resources",
-    "website": "https://github.com/OCA/hr",
-    "author": "Tecnativa,Odoo Community Association (OCA)",
+    "website": "https://github.com/wan03/open-erp-suite",
+    "author": (
+        "Tecnativa,Odoo Community Association (OCA),open-erp-suite contributors"
+    ),
     "license": "AGPL-3",
     "installable": True,
     "depends": ["hr"],

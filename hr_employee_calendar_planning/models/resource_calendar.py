@@ -1,5 +1,6 @@
 # Copyright 2019 Tecnativa - Pedro M. Baeza
 # Copyright 2021-2026 Tecnativa - Víctor Martínez
+# Copyright 2026 open-erp-suite contributors
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
 
 from datetime import date, datetime, time
@@ -385,7 +386,11 @@ class ResourceCalendar(models.Model):
             # The auto generated calendar only has the attendances of the current
             # planning line, so use the calendar of each line within its dates.
             # The first line also applies before its start, like the first version
-            # of the employee does in core (`hr.employee._get_version`).
+            # of the employee does in core (`hr.employee._get_version`), and the
+            # last line applies after its end, like core keeps the employee's
+            # calendar once the last contract has ended (open-erp-suite #299:
+            # otherwise a time off after the end of a contract lasts zero days,
+            # and Community's hr_holidays demo data fails in December).
             tz_dates = tz or timezone(employee.tz or self.tz)
             lines = employee.calendar_ids.sorted(lambda x: x.date_start or date.min)
             result = {}
@@ -395,8 +400,10 @@ class ResourceCalendar(models.Model):
                     and line.date_start
                     and tz_dates.localize(datetime.combine(line.date_start, time.min))
                 )
-                line_end = line.date_end and tz_dates.localize(
-                    datetime.combine(line.date_end, time.max)
+                line_end = (
+                    line != lines[-1]
+                    and line.date_end
+                    and tz_dates.localize(datetime.combine(line.date_end, time.max))
                 )
                 line_result = line.calendar_id.with_env(
                     self.env
