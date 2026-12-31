@@ -164,7 +164,7 @@ class TestBTCPayRefund(BTCPayCommon, PaymentHttpCommon):
         """#222 (6): a payout webhook signed for another provider does not
         complete this provider's refund."""
         refund = self._refund()
-        company_b = self.env["res.company"].create({"name": "Compañía B"})
+        company_b = self._create_company_with_bank("Compañía B")
         provider_b = self._btcpay_provider_for(company_b, "StoreFakeB3", "key-b3")
         self._payout_webhook(refund, "Completed", provider=provider_b)
         self.assertEqual(refund.state, "pending")

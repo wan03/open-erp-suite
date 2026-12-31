@@ -234,6 +234,21 @@ class BTCPayCommon(PaymentCommon):
         self.fake.calls = []
 
     @classmethod
+    def _create_company_with_bank(cls, name):
+        """A second company as in real use, with a bank journal: OCA's
+        account_payment_base_oca refuses a provider without a journal."""
+        company = cls.env["res.company"].create({"name": name})
+        cls.env["account.journal"].with_company(company).create(
+            {
+                "name": f"Banco {name}",
+                "type": "bank",
+                "code": "BNKB",
+                "company_id": company.id,
+            }
+        )
+        return company
+
+    @classmethod
     def _btcpay_provider_for(cls, company, store_id, api_key, store_name="Otra"):
         """A second BTCPay provider, for ``company``, connected to ``store_id``."""
         if store_id not in cls.fake.stores:

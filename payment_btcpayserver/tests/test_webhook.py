@@ -297,7 +297,7 @@ class TestBTCPayWebhook(BTCPayCommon, PaymentHttpCommon):
         with a BTCPay server its administrator controls) cannot confirm a
         transaction of this provider, even when it names its invoice. Bug found
         in the port: the transaction was searched among all providers."""
-        company_b = self.env["res.company"].create({"name": "Compañía B"})
+        company_b = self._create_company_with_bank("Compañía B")
         provider_b = self._btcpay_provider_for(company_b, "StoreFakeB2", "key-b")
         # The fake server of company B answers whatever its owner wants.
         self.fake.invoices[self.invoice["id"]].update(
@@ -314,7 +314,7 @@ class TestBTCPayWebhook(BTCPayCommon, PaymentHttpCommon):
         own webhook; each webhook updates only its own provider's
         transactions. Bug found in the port: only the first provider of the
         store was tried, so the second one's webhooks were always refused."""
-        company_b = self.env["res.company"].create({"name": "Compañía B"})
+        company_b = self._create_company_with_bank("Compañía B")
         provider_b = self._btcpay_provider_for(
             company_b, self.btcpay.btcpay_store_id, "key-b2"
         )
