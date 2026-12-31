@@ -104,7 +104,7 @@ class CrmLeadSuggestion(models.Model):
     def _set_feedback(self, feedback, reason=False, note=False):
         """R154: replaces any earlier feedback. Never sent to the provider."""
         self.ensure_one()
-        self.lead_id.check_access("read")
+        self.lead_id._suggestion_check_use()
         self.sudo().write(
             {
                 "feedback": feedback,

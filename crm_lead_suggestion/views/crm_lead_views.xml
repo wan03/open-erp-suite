@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 open-erp-suite contributors
+     License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl). -->
+<odoo>
+    <!-- R110, R151: the page "Suggestions" on opportunities. The texts are plain
+         text fields (R135): never an html widget. -->
+    <record id="crm_lead_view_form" model="ir.ui.view">
+        <field name="name">crm.lead.form.suggestion</field>
+        <field name="model">crm.lead</field>
+        <field name="inherit_id" ref="crm.crm_lead_view_form" />
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside">
+                <page
+                    name="lead_suggestion"
+                    string="Suggestions"
+                    invisible="not suggestion_visible"
+                    groups="crm_lead_suggestion.group_lead_suggestion_user"
+                >
+                    <field name="suggestion_visible" invisible="1" />
+                    <field name="suggestion_id" invisible="1" />
+                    <field name="suggestion_stale" invisible="1" />
+                    <field name="suggestion_can_regenerate" invisible="1" />
+                    <div class="o_lead_suggestion_header text-muted mb-2">
+                        <field name="suggestion_header" nolabel="1" />
+                    </div>
+                    <div
+                        class="o_lead_suggestion_stale alert alert-warning"
+                        role="alert"
+                        invisible="not suggestion_stale"
+                    >The opportunity's data changed since this suggestion.</div>
+                    <group name="lead_suggestion_texts" invisible="not suggestion_id">
+                        <label for="suggestion_next_step" />
+                        <div class="o_lead_suggestion_next_step">
+                            <field
+                                name="suggestion_next_step"
+                                widget="text"
+                                nolabel="1"
+                            />
+                            <button
+                                name="action_suggestion_create_activity"
+                                type="object"
+                                string="Create activity"
+                                class="btn btn-secondary btn-sm"
+                            />
+                        </div>
+                        <label for="suggestion_summary" />
+                        <div class="o_lead_suggestion_summary">
+                            <field name="suggestion_summary" widget="text" nolabel="1" />
+                        </div>
+                        <label for="suggestion_reply" />
+                        <div class="o_lead_suggestion_reply">
+                            <field name="suggestion_reply" widget="text" nolabel="1" />
+                            <button
+                                name="action_suggestion_use_reply"
+                                type="object"
+                                string="Use in a reply"
+                                class="btn btn-secondary btn-sm"
+                            />
+                        </div>
+                    </group>
+                    <div class="o_lead_suggestion_buttons d-flex flex-wrap gap-1 mt-2">
+                        <button
+                            name="action_suggestion_generate"
+                            type="object"
+                            string="Generate suggestions"
+                            class="btn btn-primary"
+                        />
+                        <button
+                            name="action_suggestion_regenerate"
+                            type="object"
+                            string="Generate again"
+                            class="btn btn-secondary"
+                            invisible="not suggestion_can_regenerate"
+                        />
+                        <button
+                            name="action_suggestion_preview"
+                            type="object"
+                            string="Preview what will be sent"
+                            class="btn btn-secondary"
+                        />
+                        <button
+                            name="action_suggestion_useful"
+                            type="object"
+                            string="Useful"
+                            class="btn btn-secondary"
+                            invisible="not suggestion_id"
+                        />
+                        <button
+                            name="action_suggestion_not_useful"
+                            type="object"
+                            string="Not useful"
+                            class="btn btn-secondary"
+                            invisible="not suggestion_id"
+                        />
+                    </div>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

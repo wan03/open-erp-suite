@@ -120,6 +120,17 @@ class ResConfigSettings(models.TransientModel):
     lead_suggestion_disclosure_chosen = fields.Char(
         compute="_compute_lead_suggestion_disclosure_chosen"
     )
+    # R120, R31: masking is forced on, and read-only, under L1 "dissociated".
+    lead_suggestion_mask_forced = fields.Boolean(
+        compute="_compute_lead_suggestion_mask_forced"
+    )
+
+    @api.depends("language_model_personal_data_basis")
+    def _compute_lead_suggestion_mask_forced(self):
+        for settings in self:
+            settings.lead_suggestion_mask_forced = (
+                settings.language_model_personal_data_basis == "dissociated"
+            )
 
     @api.depends("company_id")
     def _compute_lead_suggestion_settings(self):
