@@ -13,7 +13,7 @@
     "open-erp-suite contributors",
     "maintainers": ["alexis-via"],
     "development_status": "Beta",
-    "website": "https://github.com/OCA/vertical-rental",
+    "website": "https://github.com/wan03/open-erp-suite",
     "depends": ["sale_start_end_dates", "sale_stock", "sales_team"],
     "data": [
         "security/ir.model.access.csv",

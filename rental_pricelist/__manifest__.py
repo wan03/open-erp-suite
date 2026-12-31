@@ -44,7 +44,7 @@ Please also see the usage section of sale_rental and rental_base module.
     "category": "Rental",
     "author": "elego Software Solutions GmbH, Odoo Community Association (OCA), "
     "open-erp-suite contributors",
-    "website": "https://github.com/OCA/vertical-rental",
+    "website": "https://github.com/wan03/open-erp-suite",
     "development_status": "Beta",
     "depends": [
         "rental_base",
