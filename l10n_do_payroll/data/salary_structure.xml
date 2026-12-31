@@ -56,6 +56,23 @@
         <field name="l10n_do_ordinary">yes</field>
         <field name="l10n_do_tss_field">salary</field>
     </record>
+    <record id="rule_do_sal_lm" model="hr.salary.rule">
+        <field name="name">Salary during maternity leave (50 %)</field>
+        <field name="code">DO_SAL_LM</field>
+        <field name="sequence">105</field>
+        <field name="category_id" ref="category_earnings" />
+        <field name="company_id" eval="False" />
+        <field name="amount_select">code</field>
+        <field name="condition_select">python</field>
+        <field name="condition_python">result = do.maternity_half() != 0</field>
+        <field name="amount_python_compute">result = do.maternity_half()</field>
+        <field name="l10n_do_tss_base">yes</field>
+        <field name="l10n_do_infotep_base">yes</field>
+        <field name="l10n_do_isr">taxable</field>
+        <field name="l10n_do_irregular">no</field>
+        <field name="l10n_do_ordinary">yes</field>
+        <field name="l10n_do_tss_field">salary</field>
+    </record>
     <record id="rule_do_com" model="hr.salary.rule">
         <field name="name">Commissions</field>
         <field name="code">DO_COM</field>
@@ -460,7 +477,7 @@ result_qty = do.dependants()</field>
         <field name="l10n_do_kind">monthly</field>
         <field
             name="rule_ids"
-            eval="[Command.set([ref('rule_do_sal'), ref('rule_do_com'), ref('rule_do_inc'), ref('rule_do_hex'), ref('rule_do_vac'), ref('rule_do_bvac'), ref('rule_do_otr'), ref('rule_do_viat'), ref('rule_do_reemb'), ref('rule_do_bruto'), ref('rule_do_base_tss'), ref('rule_do_base_infotep'), ref('rule_do_sfs'), ref('rule_do_afp'), ref('rule_do_dep'), ref('rule_do_base_isr'), ref('rule_do_isr_bruto'), ref('rule_do_cred_ir13'), ref('rule_do_cred_ir18'), ref('rule_do_isr'), ref('rule_do_ant'), ref('rule_do_desc'), ref('rule_do_total_desc'), ref('rule_do_neto'), ref('rule_do_sfs_pat'), ref('rule_do_afp_pat'), ref('rule_do_srl'), ref('rule_do_infotep'), ref('rule_do_costo_pat')])]"
+            eval="[Command.set([ref('rule_do_sal'), ref('rule_do_sal_lm'), ref('rule_do_com'), ref('rule_do_inc'), ref('rule_do_hex'), ref('rule_do_vac'), ref('rule_do_bvac'), ref('rule_do_otr'), ref('rule_do_viat'), ref('rule_do_reemb'), ref('rule_do_bruto'), ref('rule_do_base_tss'), ref('rule_do_base_infotep'), ref('rule_do_sfs'), ref('rule_do_afp'), ref('rule_do_dep'), ref('rule_do_base_isr'), ref('rule_do_isr_bruto'), ref('rule_do_cred_ir13'), ref('rule_do_cred_ir18'), ref('rule_do_isr'), ref('rule_do_ant'), ref('rule_do_desc'), ref('rule_do_total_desc'), ref('rule_do_neto'), ref('rule_do_sfs_pat'), ref('rule_do_afp_pat'), ref('rule_do_srl'), ref('rule_do_infotep'), ref('rule_do_costo_pat')])]"
         />
     </record>
 </odoo>

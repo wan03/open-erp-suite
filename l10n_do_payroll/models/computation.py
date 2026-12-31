@@ -14,12 +14,15 @@ collecting, a missing value counts as nothing so that the computation can go on
 and find the others; :meth:`finish` then stops the payslip with all of them in
 one message, so that no amount computed that way is ever stored (R69)."""
 
+import calendar
 from decimal import Decimal
 
+from . import paid_time
 from .engine import HUNDRED, TWELVE, ZERO, dec, isr_tax, money
 from .lookup import Collector
 
 FORTY_FOUR = Decimal("44")
+ONE = Decimal("1")
 
 
 class DoComputation:
@@ -38,7 +41,7 @@ class DoComputation:
         self.values = {}
         self._refund = None
         self._d8 = None
-        self._partial = None
+        self._paid = None
 
     # Figures and decisions -------------------------------------------------------
 
@@ -83,22 +86,18 @@ class DoComputation:
         return bool(self.input(code))
 
     def salary(self):
-        """``DO_SAL``: the version's monthly wage for a full month (R43)."""
-        if self._part_of_month():
-            # TODO(I5, R61-R63): prorate with D1. Until then a payslip of part of a
-            # month needs D1 and stops instead of paying the whole month.
-            option = self.decide("D1")
-            if option:
-                self.collector.error(
-                    self.env._(
-                        "The payslip of %(employee)s covers part of a month or "
-                        "more than one version. Paying part of a month is not "
-                        "available yet in this version of the module.",
-                        employee=self.employee.name,
-                    )
-                )
-            return 0.0
-        return self.money(dec(self.version.wage))
+        """``DO_SAL``: the version's monthly wage for a full month (R43), prorated
+        with D1 for part of a month (R61-R63), one part per version (R62)."""
+        return float(sum((amount for _v, amount in self.salary_parts()), ZERO))
+
+    def salary_parts(self):
+        """(version, amount) of each version's part of ``DO_SAL`` (R62)."""
+        return self._pay()["parts"]
+
+    def maternity_half(self):
+        """``DO_SAL_LM``: half the salary of the time of maternity leave when D4
+        is ``mitad`` (R66)."""
+        return float(self._pay()["maternity"])
 
     def dependants(self):
         """The number of additional dependants on the lookup date (R33)."""
@@ -127,21 +126,67 @@ class DoComputation:
 
     # The computation -------------------------------------------------------------
 
-    def _part_of_month(self):
-        """Whether the employee's versions leave out part of the month, or more
-        than one version is in force in it (R61, R62)."""
-        if self._partial is None:
-            start, end = self.slip.date_from, self.slip.date_to
-            versions = self.employee.version_ids.filtered(
-                lambda v: v.contract_date_start
-                and v.date_start <= end
-                and (not v.date_end or v.date_end >= start)
-            )
-            self._partial = len(versions) != 1 or not (
-                versions.date_start <= start
-                and (not versions.date_end or versions.date_end >= end)
-            )
-        return self._partial
+    def _frame(self):
+        """The period whose salary the payslip pays, and the part of the monthly
+        wage that a whole period pays: the calendar month, all of it."""
+        start = self.day
+        end = start.replace(day=calendar.monthrange(start.year, start.month)[1])
+        return start, end, ONE
+
+    def _pay(self):
+        if self._paid is None:
+            self._paid = self._prorate(*self._frame())
+        return self._paid
+
+    def _prorate(self, start, end, share):
+        """The salary of the period [start, end] (section H): each version's wage
+        times ``share`` for the time it is paid, by the method of D1 when the
+        period is not paid whole; the half paid during maternity leave (D4); and
+        the part of the scheduled hours paid, for D2 (R67)."""
+        parts = paid_time.parts(self.employee, start, end)
+        leaves = paid_time.leaves(self.employee, start, end)
+        codes = set(leaves.holiday_status_id.mapped("l10n_do_work_entry_code"))
+        d3 = self.decide("D3") if paid_time.SICK in codes else None
+        d4 = self.decide("D4") if paid_time.MATERNITY in codes else None
+        for part in parts:
+            part.measure(leaves, d3, d4)
+        result = {"parts": [], "maternity": ZERO, "paid_share": ONE, "versions": []}
+        if not parts:
+            return result
+        result["versions"] = [part.version for part in parts]
+        whole = (
+            len(parts) == 1
+            and parts[0].start == start
+            and parts[0].end == end
+            and not parts[0].reduced
+        )
+        if whole:
+            version = parts[0].version
+            result["parts"] = [(version, money(dec(version.wage) * share))]
+            return result
+        method = self.decide("D1")
+        divisor = self.fig("DO_DIVISOR_DIARIO") if method == "dias_2383" else None
+        maternity = scheduled = paid_hours = ZERO
+        for part in parts:
+            wage = dec(part.version.wage)
+            period_wage = wage * share
+            paid = half = ZERO
+            if method == "horas" and part.frame_hours:
+                paid = period_wage * part.hours / part.frame_hours
+                half = period_wage * part.maternity_hours / part.frame_hours
+            elif method == "dias_calendario":
+                paid = period_wage * part.calendar_days / part.frame_days
+                half = period_wage * part.maternity_calendar_days / part.frame_days
+            elif method == "dias_2383" and divisor:
+                paid = min(wage / divisor * part.working_days, period_wage)
+                half = wage / divisor * part.maternity_working_days
+            result["parts"].append((part.version, money(paid)))
+            maternity += half / 2
+            scheduled = part.frame_hours
+            paid_hours += part.hours
+        result["maternity"] = money(maternity)
+        result["paid_share"] = min(paid_hours / scheduled, ONE) if scheduled else ZERO
+        return result
 
     def _credits(self, credit_type):
         """The employee's credits of a type with a balance, notified by the end of
@@ -155,7 +200,8 @@ class DoComputation:
         ).sorted(lambda c: (c.date_notified, c.id))
 
     def _weekly_hours(self):
-        return dec(self.version.l10n_do_weekly_hours())
+        versions = self._pay()["versions"] or self.version
+        return dec(versions[-1].l10n_do_weekly_hours())
 
     def _compute(self):
         employee = self.employee
@@ -391,11 +437,8 @@ class DoComputation:
         if option == "siempre":
             return minimum
         if option == "proporcional":
-            # TODO(I5, R67): times paid scheduled hours ÷ scheduled hours of the
-            # month; a payslip of part of a month stops for now (R61), so the
-            # month is whole here.
-            part_time = min(self._weekly_hours() / FORTY_FOUR, Decimal("1"))
-            return max(base, money(minimum * part_time))
+            part_time = min(self._weekly_hours() / FORTY_FOUR, ONE)
+            return max(base, money(minimum * part_time * self._pay()["paid_share"]))
         return base
 
     def _other_employers(self, agent, caps):

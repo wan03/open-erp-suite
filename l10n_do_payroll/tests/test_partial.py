@@ -204,9 +204,7 @@ class TestPartOfMonth(DoPartialCase):
                 self.use("D1", option)
                 slip.compute_sheet()
                 lines = self.salary_lines(slip)
-                self.assertEqual(
-                    [round(line.total, 2) for line in lines], parts
-                )
+                self.assertEqual([round(line.total, 2) for line in lines], parts)
                 self.assertEqual(
                     lines.contract_id, self.ana.version_ids, "one line per version"
                 )

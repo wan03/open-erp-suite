@@ -168,7 +168,6 @@ class TestExamples(DoMonthlyCase):
         the 2027 scale. Carla's TSS base is below the medium company's minimum
         wage, so her payslip needs D2 (R21, R67): it stops until D2 is answered,
         and the amounts of test 4 are those of D2 = ninguno."""
-        # TODO(question 1 of the PR): is D2 = ninguno the answer test 4 means?
         carla = self.new_payslip(self.carla, 2026, 3)
         self.assertIn("D2", self.compute_error(carla))
         self.answer("D2", "ninguno", D(2026, 1, 1))
@@ -716,6 +715,7 @@ class TestStructure(DoMonthlyCase):
             codes,
             [
                 "DO_SAL",
+                "DO_SAL_LM",
                 "DO_COM",
                 "DO_INC",
                 "DO_HEX",
@@ -759,6 +759,7 @@ class TestStructure(DoMonthlyCase):
         expected = {
             # code: (TSS base, INFOTEP base, ISR, irregular, ordinary, TSS field)
             "DO_SAL": ("yes", "yes", "taxable", "no", "yes", "salary"),
+            "DO_SAL_LM": ("yes", "yes", "taxable", "no", "yes", "salary"),
             "DO_COM": ("yes", "yes", "taxable", "no", "yes", "salary"),
             "DO_INC": ("no", "no", "taxable", "yes", "no", "other"),
             "DO_HEX": ("no", "no", "taxable", "yes", "no", "other"),
@@ -857,14 +858,14 @@ class TestStructure(DoMonthlyCase):
         self.compute_error(self.new_payslip(self.ana, 2026, 4))
 
     def test_r61_part_of_month_not_silent(self):
-        """R61, R21: a version that covers only part of the month needs D1;
-        this version of the module does not prorate yet (I5), so the payslip
-        stops instead of paying the whole month."""
+        """R61, R21: a version that covers only part of the month needs D1, and
+        is then prorated (128 of 192 hours to 2026-03-20), never paid whole."""
         self.ana.version_id.contract_date_end = D(2026, 3, 20)
         slip = self.new_payslip(self.ana, 2026, 3)
         self.assertIn("D1", self.compute_error(slip))
         self.answer("D1", "horas", D(2026, 1, 1))
-        self.compute_error(slip)
+        slip.compute_sheet()
+        self.assertAmounts(slip, {"DO_SAL": 40000.00})
 
     def test_r68_rule_order_net(self):
         """R53: net = earnings - SFS - AFP - dependants - ISR - other

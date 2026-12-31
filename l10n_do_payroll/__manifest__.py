@@ -25,6 +25,7 @@
         "data/decisions.xml",
         "data/calendar.xml",
         "data/holidays.xml",
+        "data/leave_types.xml",
         "data/salary_structure.xml",
         "views/figure_views.xml",
         "views/decision_views.xml",

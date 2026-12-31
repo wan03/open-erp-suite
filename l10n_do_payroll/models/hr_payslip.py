@@ -226,7 +226,64 @@ class HrPayslip(models.Model):
             computation = stash.get(payslip.id)
             if computation is not None:
                 computation.finish()
+                payslip._l10n_do_split_salary(lines, computation.salary_parts())
         return lines
+
+    def _l10n_do_split_salary(self, lines, parts):
+        """R62: one ``DO_SAL`` line per version of the month."""
+        self.ensure_one()
+        if len(parts) < 2:
+            return
+        key = next(
+            (
+                key
+                for key, line in lines.items()
+                if line["code"] == "DO_SAL"
+                and line["employee_id"] == self.employee_id.id
+            ),
+            None,
+        )
+        if key is None:
+            return
+        line = lines.pop(key)
+        for version, amount in parts:
+            lines[f"DO_SAL-{version.id}"] = dict(
+                line,
+                contract_id=version.id,
+                amount=float(amount),
+                quantity=1.0,
+                rate=100.0,
+                total=float(amount),
+            )
+
+    def _get_employee_contracts(self):
+        """A Dominican payslip runs its rules once, on one version: the
+        computation reads every version of the period itself (R62)."""
+        contracts = self.env["hr.version"]
+        for payslip in self:
+            found = super(HrPayslip, payslip)._get_employee_contracts()
+            if found and payslip._l10n_do_applies():
+                found = (payslip.contract_id & found) or found.sorted("date_version")[
+                    -1:
+                ]
+            contracts |= found
+        return contracts
+
+    def _compute_leave_days(self, contract, day_from, day_to):
+        """R64: the leave types of the Dominican structures carry their own code
+        in the worked days."""
+        leaves = list(super()._compute_leave_days(contract, day_from, day_to))
+        codes = {
+            leave_type.name: leave_type.l10n_do_work_entry_code
+            for leave_type in self.env["hr.leave.type"]
+            .sudo()
+            .with_context(active_test=False)
+            .search([("l10n_do_work_entry_code", "!=", False)])
+        }
+        for leave in leaves:
+            if leave.get("name") in codes:
+                leave["code"] = codes[leave["name"]]
+        return leaves
 
     def _l10n_do_store(self, computation):
         """Keep what the computation used and found (R18, R22, R74, R98)."""

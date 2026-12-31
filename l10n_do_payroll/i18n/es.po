@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-31 17:17+0000\n"
+"POT-Creation-Date: 2026-12-31 20:01+0000\n"
 "PO-Revision-Date: 2026-12-31 17:17+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -561,6 +561,7 @@ msgstr "Descripción"
 #: model:ir.model.fields,field_description:l10n_do_payroll.field_base_time_parameter__display_name
 #: model:ir.model.fields,field_description:l10n_do_payroll.field_base_time_parameter_version__display_name
 #: model:ir.model.fields,field_description:l10n_do_payroll.field_hr_employee__display_name
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_hr_leave_type__display_name
 #: model:ir.model.fields,field_description:l10n_do_payroll.field_hr_payroll_structure__display_name
 #: model:ir.model.fields,field_description:l10n_do_payroll.field_hr_payslip__display_name
 #: model:ir.model.fields,field_description:l10n_do_payroll.field_hr_salary_rule__display_name
@@ -608,6 +609,11 @@ msgstr "Cifra legal dominicana"
 #: model_terms:ir.ui.view,arch_db:l10n_do_payroll.hr_salary_rule_view_form
 msgid "Dominican payroll"
 msgstr "Nómina dominicana"
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_hr_leave_type__l10n_do_work_entry_code
+msgid "Dominican payroll code"
+msgstr "Código de nómina dominicana"
 
 #. module: l10n_do_payroll
 #. odoo-python
@@ -857,6 +863,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:l10n_do_payroll.field_base_time_parameter__id
 #: model:ir.model.fields,field_description:l10n_do_payroll.field_base_time_parameter_version__id
 #: model:ir.model.fields,field_description:l10n_do_payroll.field_hr_employee__id
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_hr_leave_type__id
 #: model:ir.model.fields,field_description:l10n_do_payroll.field_hr_payroll_structure__id
 #: model:ir.model.fields,field_description:l10n_do_payroll.field_hr_payslip__id
 #: model:ir.model.fields,field_description:l10n_do_payroll.field_hr_salary_rule__id
@@ -1169,6 +1176,11 @@ msgid ""
 msgstr ""
 "Marginal: se anualiza el pago regular; los pagos irregulares suman "
 "impuesto(12 × regular + irregular) − impuesto(12 × regular) en el mes"
+
+#. module: l10n_do_payroll
+#: model:hr.leave.type,name:l10n_do_payroll.leave_type_maternity
+msgid "Maternity leave"
+msgstr "Licencia por maternidad"
 
 #. module: l10n_do_payroll
 #: model:ir.model.fields.selection,name:l10n_do_payroll.selection__l10n_do_payroll_setup__size__mediana
@@ -1747,6 +1759,11 @@ msgid "Salary advance"
 msgstr "Anticipo de salario"
 
 #. module: l10n_do_payroll
+#: model:hr.salary.rule,name:l10n_do_payroll.rule_do_sal_lm
+msgid "Salary during maternity leave (50 %)"
+msgstr "Salario durante licencia de maternidad (50 %)"
+
+#. module: l10n_do_payroll
 #: model:ir.model.fields,field_description:l10n_do_payroll.field_l10n_do_payroll_setup__sector
 #: model:ir.model.fields,field_description:l10n_do_payroll.field_res_company__l10n_do_payroll_sector
 msgid "Salary sector"
@@ -1792,6 +1809,11 @@ msgstr "Compartidas"
 #: model:ir.model.fields,field_description:l10n_do_payroll.field_base_time_parameter_version__l10n_do_shipped
 msgid "Shipped"
 msgstr "Incluida en el módulo"
+
+#. module: l10n_do_payroll
+#: model:hr.leave.type,name:l10n_do_payroll.leave_type_sick
+msgid "Sick leave"
+msgstr "Licencia médica"
 
 #. module: l10n_do_payroll
 #: model:ir.model.fields,field_description:l10n_do_payroll.field_l10n_do_payroll_withholding_agent__kind
@@ -1873,6 +1895,11 @@ msgid "TSS base"
 msgstr "Base TSS"
 
 #. module: l10n_do_payroll
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_hr_leave_type__l10n_do_tss_change_code
+msgid "TSS change code"
+msgstr "Código de novedad TSS"
+
+#. module: l10n_do_payroll
 #: model:l10n_do.payroll.decision.option,basis:l10n_do_payroll.decision_d7_no
 msgid ""
 "TSS frequently asked questions, definition of other remuneration, which also"
@@ -1952,6 +1979,27 @@ msgstr ""
 #: model:ir.model.fields,help:l10n_do_payroll.field_hr_salary_rule__l10n_do_exempt_code
 msgid "The code of the exempt income in the TSS file, for example 02."
 msgstr "El código del ingreso exento en el archivo de la TSS, por ejemplo 02."
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields,help:l10n_do_payroll.field_hr_leave_type__l10n_do_tss_change_code
+msgid ""
+"The code of this leave in the changes reported to the TSS, for example LV, "
+"LD or LM."
+msgstr ""
+"El código de esta licencia en las novedades que se informan a la TSS, por "
+"ejemplo LV, LD o LM."
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields,help:l10n_do_payroll.field_hr_leave_type__l10n_do_work_entry_code
+msgid ""
+"The code of this leave in the worked days of Dominican payslips: DO_LV "
+"unpaid leave, DO_LD sick leave, DO_LM maternity leave. The Dominican "
+"structures read the leave by this code."
+msgstr ""
+"El código de esta licencia en los días trabajados de las nóminas "
+"dominicanas: DO_LV licencia sin disfrute de sueldo, DO_LD licencia médica, "
+"DO_LM licencia por maternidad. Las estructuras dominicanas leen la licencia "
+"por este código."
 
 #. module: l10n_do_payroll
 #. odoo-python
@@ -2121,17 +2169,6 @@ msgid "The payslip has the vacation pay item."
 msgstr "La nómina tiene el concepto de vacaciones."
 
 #. module: l10n_do_payroll
-#. odoo-python
-#: code:addons/l10n_do_payroll/models/computation.py:0
-msgid ""
-"The payslip of %(employee)s covers part of a month or more than one version."
-" Paying part of a month is not available yet in this version of the module."
-msgstr ""
-"La nómina de %(employee)s cubre una parte del mes o más de una versión. El "
-"pago de una parte del mes todavía no está disponible en esta versión del "
-"módulo."
-
-#. module: l10n_do_payroll
 #: model:l10n_do.payroll.decision,condition:l10n_do_payroll.decision_d10
 msgid "The payslip uses the fortnightly structure."
 msgstr "La nómina usa la estructura quincenal."
@@ -2279,6 +2316,11 @@ msgstr ""
 "nóminas."
 
 #. module: l10n_do_payroll
+#: model:ir.model,name:l10n_do_payroll.model_hr_leave_type
+msgid "Time Off Type"
+msgstr "Tipo de ausencia"
+
+#. module: l10n_do_payroll
 #: model:ir.model,name:l10n_do_payroll.model_base_time_parameter
 msgid "Time Parameter"
 msgstr "Parámetro con fechas"
@@ -2318,6 +2360,11 @@ msgstr "Viáticos"
 #: model:ir.model.fields,field_description:l10n_do_payroll.field_l10n_do_payroll_payslip_credit__credit_type
 msgid "Type"
 msgstr "Tipo"
+
+#. module: l10n_do_payroll
+#: model:hr.leave.type,name:l10n_do_payroll.leave_type_unpaid
+msgid "Unpaid leave"
+msgstr "Licencia sin disfrute de sueldo"
 
 #. module: l10n_do_payroll
 #: model:ir.model.fields,field_description:l10n_do_payroll.field_l10n_do_payroll_payslip_credit__use
