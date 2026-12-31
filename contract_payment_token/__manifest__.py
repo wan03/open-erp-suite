@@ -4,7 +4,7 @@
     "name": "Contract payment token",
     "summary": "Charge a contract's saved payment method when its invoices are "
     "issued, with retries, holds and customer emails",
-    "version": "19.0.1.0.0",
+    "version": "19.0.1.0.1",
     "category": "Contract Management",
     "website": "https://github.com/wan03/open-erp-suite",
     "author": "open-erp-suite contributors",

@@ -1,0 +1,4 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_payment_provider_decision_system,payment.provider.decision system,model_payment_provider_decision,base.group_system,1,0,0,0
+access_payment_provider_decision_wizard_system,payment.provider.decision.wizard system,model_payment_provider_decision_wizard,base.group_system,1,1,1,0
+access_payment_provider_decision_wizard_line_system,payment.provider.decision.wizard.line system,model_payment_provider_decision_wizard_line,base.group_system,1,1,1,0

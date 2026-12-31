@@ -5,7 +5,7 @@
 
 {
     "name": "Sale Rental",
-    "version": "19.0.1.0.0",
+    "version": "19.0.1.2.0",
     "category": "Sales",
     "license": "AGPL-3",
     "summary": "Manage Rental of Products",
@@ -29,5 +29,8 @@
         "views/res_config_settings_views.xml",
     ],
     "demo": ["demo/rental_demo.xml"],
+    "assets": {
+        "web.assets_tests": ["sale_rental/static/tests/tours/*.esm.js"],
+    },
     "installable": True,
 }
