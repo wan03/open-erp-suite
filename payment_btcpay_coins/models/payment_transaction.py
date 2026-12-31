@@ -481,17 +481,13 @@ class PaymentTransaction(models.Model):
             payment_data.get("invoice"), dict
         ):
             return super()._apply_updates(payment_data)
-        if not payment_data.get("reference"):
-            raise ValidationError(
-                self.env._("BTCPay: Received payment data with missing reference.")
-            )
-        if not self._btcpay_amount_matches(payment_data):
-            _logger.warning(
-                "BTCPay: ignored the status of invoice %s for transaction %s: its "
-                "amount or currency does not match the transaction",
-                payment_data.get("invoiceID"),
-                self.reference,
-            )
+        if not payment_data.get("reference") or not self._btcpay_amount_matches(
+            payment_data
+        ):
+            # The base refuses data without a reference and ignores, with a
+            # warning, an invoice whose amount or currency differs (A4, R65).
+            super()._apply_updates(payment_data)
+            self._btcpay_log_delivery()
             return
         invoice = payment_data["invoice"]
         facts, paid_methods = self._btcpay_read_facts(invoice)
@@ -512,6 +508,14 @@ class PaymentTransaction(models.Model):
                 self._btcpay_send_confirmed_mail()
         if self.state == "done":
             self._btcpay_sync_order_payment_method()
+        self._btcpay_log_delivery()
+
+    def _btcpay_log_delivery(self):
+        """R62: log the webhook delivery processed here, in the same database
+        transaction. A delivery the base refuses never gets here (#295)."""
+        delivery = self.env.context.get("btcpay_delivery")
+        if delivery:
+            self.env["payment.btcpay.delivery"]._btcpay_log(delivery)
 
     def _btcpay_apply_invoice(self, status, additional, paid_methods):
         """Move the transaction for the BTCPay status (R31-R39). ``self`` is in

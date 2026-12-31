@@ -40,6 +40,26 @@ class PaymentBtcpayDelivery(models.Model):
     )
 
     @api.model
+    def _btcpay_log(self, delivery):
+        """Log a processed delivery.
+
+        :param tuple delivery: as the webhook route puts it in the context:
+            provider id, original delivery id, delivery id, event type and
+            BTCPay invoice id.
+        """
+        provider_id, original_id, delivery_id, event_type, invoice_id = delivery
+        return self.sudo().create(
+            {
+                "provider_id": provider_id,
+                "original_delivery_id": original_id,
+                "delivery_id": delivery_id,
+                "event_type": event_type,
+                "btcpay_invoice_id": invoice_id,
+                "result": "processed",
+            }
+        )
+
+    @api.model
     def _cron_cleanup(self):
         limit = fields.Datetime.now() - timedelta(days=KEEP_DAYS)
         self.sudo().search([("received_at", "<", limit)]).unlink()
