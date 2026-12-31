@@ -963,3 +963,10 @@ covers = "Crypto assets held by place: lots, cost, remeasurement, gains and thei
 source = "suite"
 licence = "LGPL-3"
 covers = "Sales of received crypto assets on an exchange: rules, limits, safety switches, approvals, simulator"
+
+# Crypto treasury, step 3a (issue #283, specs/payment_crypto_treasury.md M4). In no
+# profile.
+[module.account_crypto_conversion_kraken]
+source = "suite"
+licence = "LGPL-3"
+covers = "Kraken connector for crypto asset conversions: markets, limit sell orders, fills, ledger"

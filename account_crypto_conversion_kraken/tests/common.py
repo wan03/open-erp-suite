@@ -388,7 +388,7 @@ class KrakenCommon(CryptoConversionCommon):
             return fake(account, method, url, **kwargs)
 
         self.patch(self.Account, "_crypto_http_send", send)
-        self.kraken._crypto_kraken_clear_pause()
+        self.kraken._crypto_kraken_forget()
 
     # ------------------------------------------------------------------
     def receipt_kraken(self, quantity="0.00200000", when="2027-01-15 13:00:00"):

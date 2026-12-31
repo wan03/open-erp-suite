@@ -49,3 +49,4 @@ Every module of this repository, with a one-line purpose (see `standards/naming.
 | `website_sale_resource_booking`            | OCA's shop booking step, ported here: visitors pick a time for each bookable product before paying (AGPL-3, survey P14).        |
 | `account_crypto_ledger`                    | Crypto assets held by place: exact quantities, lots, cost, policies, remeasurement, gains, entries and reports.                 |
 | `account_crypto_conversion`                | Sells received crypto assets on an exchange by rules, with limits, safety switches, two-person approval and a simulator.        |
+| `account_crypto_conversion_kraken`         | Kraken connector for crypto conversions: markets, limit sell orders, fills, errors that never resend, the ledger.               |

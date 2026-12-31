@@ -94,6 +94,8 @@ odoo-addon-website_sale_vat_required==19.0.*
 odoo-addon-website_sale_wishlist_keep==19.0.*
 ./account_bill_receipt_match
 ./account_bill_receipt_match_payment_batch
+./account_crypto_conversion
+./account_crypto_conversion_kraken
 ./account_crypto_ledger
 ./account_cutoff_start_end_dates
 ./account_loan

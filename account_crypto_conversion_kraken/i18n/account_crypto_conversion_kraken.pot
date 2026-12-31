@@ -1,0 +1,339 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* account_crypto_conversion_kraken
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-31 20:26+0000\n"
+"PO-Revision-Date: 2026-12-31 20:26+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: account_crypto_conversion_kraken
+#: model:ir.model.fields,help:account_crypto_conversion_kraken.field_account_crypto_exchange_account__kraken_paused_until
+msgid "After a rate limit, no private call is made for five minutes."
+msgstr ""
+
+#. module: account_crypto_conversion_kraken
+#: model:ir.model.fields,help:account_crypto_conversion_kraken.field_account_crypto_conversion__kraken_sent_at
+msgid ""
+"An order Kraken does not know ten minutes after this time never reached its "
+"book."
+msgstr ""
+
+#. module: account_crypto_conversion_kraken
+#: model:ir.model.fields,field_description:account_crypto_conversion_kraken.field_account_crypto_kraken_market__company_id
+msgid "Company"
+msgstr ""
+
+#. module: account_crypto_conversion_kraken
+#: model:ir.model.fields,field_description:account_crypto_conversion_kraken.field_account_crypto_exchange_account__connector
+msgid "Connector"
+msgstr ""
+
+#. module: account_crypto_conversion_kraken
+#: model:ir.model,name:account_crypto_conversion_kraken.model_account_crypto_conversion_rule
+msgid "Conversion rule"
+msgstr ""
+
+#. module: account_crypto_conversion_kraken
+#: model:ir.model.fields,field_description:account_crypto_conversion_kraken.field_account_crypto_kraken_market__create_uid
+msgid "Created by"
+msgstr ""
+
+#. module: account_crypto_conversion_kraken
+#: model:ir.model.fields,field_description:account_crypto_conversion_kraken.field_account_crypto_kraken_market__create_date
+msgid "Created on"
+msgstr ""
+
+#. module: account_crypto_conversion_kraken
+#: model:ir.model.fields,field_description:account_crypto_conversion_kraken.field_account_crypto_kraken_market__coin_id
+msgid "Crypto asset"
+msgstr ""
+
+#. module: account_crypto_conversion_kraken
+#: model:ir.model,name:account_crypto_conversion_kraken.model_account_crypto_place
+msgid "Crypto asset place"
+msgstr ""
+
+#. module: account_crypto_conversion_kraken
+#: model:ir.model,name:account_crypto_conversion_kraken.model_account_crypto_conversion
+msgid "Crypto conversion"
+msgstr ""
+
+#. module: account_crypto_conversion_kraken
+#: model:ir.model.fields,field_description:account_crypto_conversion_kraken.field_account_crypto_conversion__display_name
+#: model:ir.model.fields,field_description:account_crypto_conversion_kraken.field_account_crypto_conversion_rule__display_name
+#: model:ir.model.fields,field_description:account_crypto_conversion_kraken.field_account_crypto_exchange_account__display_name
+#: model:ir.model.fields,field_description:account_crypto_conversion_kraken.field_account_crypto_kraken_market__display_name
+#: model:ir.model.fields,field_description:account_crypto_conversion_kraken.field_account_crypto_place__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: account_crypto_conversion_kraken
+#: model:ir.model.fields,field_description:account_crypto_conversion_kraken.field_account_crypto_kraken_market__exchange_account_id
+msgid "Exchange Account"
+msgstr ""
+
+#. module: account_crypto_conversion_kraken
+#: model:ir.model,name:account_crypto_conversion_kraken.model_account_crypto_exchange_account
+msgid "Exchange account"
+msgstr ""
+
+#. module: account_crypto_conversion_kraken
+#: model:ir.model.fields,field_description:account_crypto_conversion_kraken.field_account_crypto_conversion__id
+#: model:ir.model.fields,field_description:account_crypto_conversion_kraken.field_account_crypto_conversion_rule__id
+#: model:ir.model.fields,field_description:account_crypto_conversion_kraken.field_account_crypto_exchange_account__id
+#: model:ir.model.fields,field_description:account_crypto_conversion_kraken.field_account_crypto_kraken_market__id
+#: model:ir.model.fields,field_description:account_crypto_conversion_kraken.field_account_crypto_place__id
+msgid "ID"
+msgstr ""
+
+#. module: account_crypto_conversion_kraken
+#: model:ir.model.fields.selection,name:account_crypto_conversion_kraken.selection__account_crypto_exchange_account__connector__kraken
+msgid "Kraken"
+msgstr ""
+
+#. module: account_crypto_conversion_kraken
+#: model:ir.model.fields,field_description:account_crypto_conversion_kraken.field_account_crypto_exchange_account__kraken_fees_cache
+msgid "Kraken Fees Cache"
+msgstr ""
+
+#. module: account_crypto_conversion_kraken
+#. odoo-python
+#: code:addons/account_crypto_conversion_kraken/models/account_crypto_exchange_account.py:0
+msgid "Kraken answered %(path)s with HTTP %(status)s."
+msgstr ""
+
+#. module: account_crypto_conversion_kraken
+#: model:ir.model.fields,field_description:account_crypto_conversion_kraken.field_account_crypto_kraken_market__kraken_asset
+#: model:ir.model.fields,field_description:account_crypto_conversion_kraken.field_account_crypto_place__kraken_asset
+msgid "Kraken asset"
+msgstr ""
+
+#. module: account_crypto_conversion_kraken
+#: model:ir.model.fields,field_description:account_crypto_conversion_kraken.field_account_crypto_exchange_account__kraken_paused_until
+msgid "Kraken calls paused until"
+msgstr ""
+
+#. module: account_crypto_conversion_kraken
+#. odoo-python
+#: code:addons/account_crypto_conversion_kraken/models/account_crypto_exchange_account.py:0
+#: code:addons/account_crypto_conversion_kraken/tests/test_translations.py:0
+msgid "Kraken does not offer %(coin)s/%(target)s for this account."
+msgstr ""
+
+#. module: account_crypto_conversion_kraken
+#. odoo-python
+#: code:addons/account_crypto_conversion_kraken/models/account_crypto_exchange_account.py:0
+msgid "Kraken gave no fee for %s."
+msgstr ""
+
+#. module: account_crypto_conversion_kraken
+#. odoo-python
+#: code:addons/account_crypto_conversion_kraken/models/account_crypto_exchange_account.py:0
+msgid "Kraken gave no price for %s."
+msgstr ""
+
+#. module: account_crypto_conversion_kraken
+#. odoo-python
+#: code:addons/account_crypto_conversion_kraken/models/account_crypto_exchange_account.py:0
+msgid ""
+"Kraken has no order with the reference %s ten minutes after it was sent: it "
+"never reached the book."
+msgstr ""
+
+#. module: account_crypto_conversion_kraken
+#. odoo-python
+#: code:addons/account_crypto_conversion_kraken/models/account_crypto_exchange_account.py:0
+msgid ""
+"Kraken limited the calls of this account; nothing is sent to Kraken until %s"
+" (UTC)."
+msgstr ""
+
+#. module: account_crypto_conversion_kraken
+#: model:ir.model,name:account_crypto_conversion_kraken.model_account_crypto_kraken_market
+msgid "Kraken market"
+msgstr ""
+
+#. module: account_crypto_conversion_kraken
+#: model:ir.model.fields,field_description:account_crypto_conversion_kraken.field_account_crypto_exchange_account__kraken_market_ids
+#: model_terms:ir.ui.view,arch_db:account_crypto_conversion_kraken.account_crypto_exchange_account_view_form
+msgid "Kraken markets"
+msgstr ""
+
+#. module: account_crypto_conversion_kraken
+#: model_terms:ir.ui.view,arch_db:account_crypto_conversion_kraken.account_crypto_exchange_account_view_form
+msgid ""
+"Kraken serves the United States except Maine and New York, and does not "
+"offer XMR in the European Economic Area, the United Kingdom, Canada, "
+"Australia or the United Arab Emirates (as published on 2026-12-31). Check "
+"that the business is eligible."
+msgstr ""
+
+#. module: account_crypto_conversion_kraken
+#. odoo-python
+#: code:addons/account_crypto_conversion_kraken/models/account_crypto_exchange_account.py:0
+msgid ""
+"Kraken takes a client reference of at most 18 ASCII characters; %s is not "
+"sent."
+msgstr ""
+
+#. module: account_crypto_conversion_kraken
+#. odoo-python
+#: code:addons/account_crypto_conversion_kraken/models/account_crypto_exchange_account.py:0
+msgid "Kraken warning on %(path)s: %(warnings)s"
+msgstr ""
+
+#. module: account_crypto_conversion_kraken
+#. odoo-python
+#: code:addons/account_crypto_conversion_kraken/models/account_crypto_exchange_account.py:0
+msgid "Kraken's answer to %s has no result."
+msgstr ""
+
+#. module: account_crypto_conversion_kraken
+#. odoo-python
+#: code:addons/account_crypto_conversion_kraken/models/account_crypto_exchange_account.py:0
+msgid "Kraken's answer to %s is not JSON."
+msgstr ""
+
+#. module: account_crypto_conversion_kraken
+#: model:ir.model.fields,help:account_crypto_conversion_kraken.field_account_crypto_place__kraken_asset
+msgid ""
+"Kraken's asset id for this place's crypto asset, as the connector resolved "
+"it."
+msgstr ""
+
+#. module: account_crypto_conversion_kraken
+#. odoo-python
+#: code:addons/account_crypto_conversion_kraken/models/account_crypto_exchange_account.py:0
+msgid "Kraken's order %s is on a market this account does not use."
+msgstr ""
+
+#. module: account_crypto_conversion_kraken
+#: model:ir.model.fields,field_description:account_crypto_conversion_kraken.field_account_crypto_kraken_market__write_uid
+msgid "Last Updated by"
+msgstr ""
+
+#. module: account_crypto_conversion_kraken
+#: model:ir.model.fields,field_description:account_crypto_conversion_kraken.field_account_crypto_kraken_market__write_date
+msgid "Last Updated on"
+msgstr ""
+
+#. module: account_crypto_conversion_kraken
+#: model:ir.model.fields,field_description:account_crypto_conversion_kraken.field_account_crypto_exchange_account__kraken_last_nonce
+msgid "Last nonce sent to Kraken"
+msgstr ""
+
+#. module: account_crypto_conversion_kraken
+#: model:ir.model.fields.selection,name:account_crypto_conversion_kraken.selection__account_crypto_kraken_market__status__limited
+msgid "Limited"
+msgstr ""
+
+#. module: account_crypto_conversion_kraken
+#: model:ir.model.fields,field_description:account_crypto_conversion_kraken.field_account_crypto_kraken_market__market
+msgid "Market"
+msgstr ""
+
+#. module: account_crypto_conversion_kraken
+#: model:ir.model.fields,field_description:account_crypto_conversion_kraken.field_account_crypto_exchange_account__kraken_markets_at
+msgid "Markets updated on"
+msgstr ""
+
+#. module: account_crypto_conversion_kraken
+#: model:ir.model.fields,field_description:account_crypto_conversion_kraken.field_account_crypto_kraken_market__cost_min
+msgid "Minimum amount"
+msgstr ""
+
+#. module: account_crypto_conversion_kraken
+#: model:ir.model.fields,field_description:account_crypto_conversion_kraken.field_account_crypto_kraken_market__min_quantity
+msgid "Minimum quantity"
+msgstr ""
+
+#. module: account_crypto_conversion_kraken
+#. odoo-python
+#: code:addons/account_crypto_conversion_kraken/models/account_crypto_exchange_account.py:0
+msgid "No API key is saved for this account."
+msgstr ""
+
+#. module: account_crypto_conversion_kraken
+#: model:ir.model.fields.selection,name:account_crypto_conversion_kraken.selection__account_crypto_kraken_market__status__offline
+msgid "Offline"
+msgstr ""
+
+#. module: account_crypto_conversion_kraken
+#: model:ir.model.fields.selection,name:account_crypto_conversion_kraken.selection__account_crypto_kraken_market__status__online
+msgid "Online"
+msgstr ""
+
+#. module: account_crypto_conversion_kraken
+#. odoo-python
+#: code:addons/account_crypto_conversion_kraken/models/account_crypto_exchange_account.py:0
+msgid "Permissions of the key: %s."
+msgstr ""
+
+#. module: account_crypto_conversion_kraken
+#: model:ir.model.fields,field_description:account_crypto_conversion_kraken.field_account_crypto_kraken_market__place_id
+msgid "Place"
+msgstr ""
+
+#. module: account_crypto_conversion_kraken
+#. odoo-python
+#: code:addons/account_crypto_conversion_kraken/models/account_crypto_exchange_account.py:0
+#: code:addons/account_crypto_conversion_kraken/tests/test_translations.py:0
+msgid "Recommended: limit the key to the server's IP address."
+msgstr ""
+
+#. module: account_crypto_conversion_kraken
+#: model:ir.model.fields,field_description:account_crypto_conversion_kraken.field_account_crypto_conversion__kraken_sent_at
+msgid "Sent to Kraken at"
+msgstr ""
+
+#. module: account_crypto_conversion_kraken
+#: model:ir.model.fields,field_description:account_crypto_conversion_kraken.field_account_crypto_kraken_market__status
+msgid "Status"
+msgstr ""
+
+#. module: account_crypto_conversion_kraken
+#: model:ir.model.fields,field_description:account_crypto_conversion_kraken.field_account_crypto_kraken_market__target
+msgid "Target"
+msgstr ""
+
+#. module: account_crypto_conversion_kraken
+#. odoo-python
+#: code:addons/account_crypto_conversion_kraken/models/account_crypto_exchange_account.py:0
+msgid "The API secret is not the base64 text Kraken gives."
+msgstr ""
+
+#. module: account_crypto_conversion_kraken
+#. odoo-python
+#: code:addons/account_crypto_conversion_kraken/models/account_crypto_exchange_account.py:0
+msgid ""
+"The quantity %(quantity)s %(coin)s does not fit the steps of the market "
+"%(market)s."
+msgstr ""
+
+#. module: account_crypto_conversion_kraken
+#. odoo-python
+#: code:addons/account_crypto_conversion_kraken/models/account_crypto_exchange_account.py:0
+msgid ""
+"The sale is worth less than the minimum of %(minimum)s %(target)s of the "
+"market %(market)s."
+msgstr ""
+
+#. module: account_crypto_conversion_kraken
+#. odoo-python
+#: code:addons/account_crypto_conversion_kraken/models/account_crypto_exchange_account.py:0
+msgid "There is no price to sell at."
+msgstr ""
+
+#. module: account_crypto_conversion_kraken
+#: model_terms:ir.ui.view,arch_db:account_crypto_conversion_kraken.account_crypto_exchange_account_view_form
+msgid "Update markets"
+msgstr ""

@@ -11,6 +11,15 @@
     "license": "LGPL-3",
     "development_status": "Alpha",
     "depends": ["account_crypto_conversion"],
-    "data": [],
+    "data": [
+        "security/ir.model.access.csv",
+        "security/account_crypto_conversion_kraken_security.xml",
+        "views/account_crypto_exchange_account_views.xml",
+    ],
+    "assets": {
+        "web.assets_tests": [
+            "account_crypto_conversion_kraken/static/src/js/tours/*.esm.js",
+        ],
+    },
     "installable": True,
 }

@@ -86,9 +86,7 @@ ERRORS = [
 @tagged("post_install", "-at_install")
 class TestKraken(KrakenCommon):
     def conversion(self):
-        return self.Conversion.search([("rule_id", "=", self.rule.id)], order="id")[
-            -1:
-        ]
+        return self.Conversion.search([("rule_id", "=", self.rule.id)], order="id")[-1:]
 
     # ------------------------------------------------------------------
     # test 39 and R68: requests and signature
@@ -130,7 +128,9 @@ class TestKraken(KrakenCommon):
         self.assertEqual(public["method"], "GET")
         self.assertEqual(public["timeout"], 15)
         self.assertNotIn("API-Key", public["headers"])
-        self.assertIn("account_crypto_conversion_kraken", public["headers"]["User-Agent"])
+        self.assertIn(
+            "account_crypto_conversion_kraken", public["headers"]["User-Agent"]
+        )
 
     def test_r66_log_without_secrets(self):
         """R63, R66, R69: the log of every call keeps the path and the
@@ -174,7 +174,8 @@ class TestKraken(KrakenCommon):
     def test_41_access_check(self):
         """R71, R64, R73 (test 41): permissions read from GetApiKeyInfo."""
         access = self.kraken._crypto_check_access()
-        self.assertEqual(self.fake.calls("GetApiKeyInfo")[0]["fields"].keys(), {"nonce"})
+        sent = self.fake.calls("GetApiKeyInfo")[0]["fields"]
+        self.assertEqual(sent.keys(), {"nonce"})
         self.assertTrue(access["can_read"])
         self.assertTrue(access["can_trade"])
         self.assertIs(access["can_withdraw"], False)
@@ -211,7 +212,9 @@ class TestKraken(KrakenCommon):
         self.fake.ip_allowlist = []
         access = self.kraken._crypto_check_access()
         self.assertIs(access["can_withdraw"], False)
-        self.assertIn("Recomendado: limite la clave a la IP del servidor.", access["detail"])
+        self.assertIn(
+            "Recomendado: limite la clave a la IP del servidor.", access["detail"]
+        )
         self.kraken.action_check_access()
         self.kraken.dry_run = False
         self.assertFalse(self.kraken.dry_run)
@@ -347,9 +350,7 @@ class TestKraken(KrakenCommon):
         )
         self.assertEqual(conversion.client_ref, f"oes{self.company.id}-{conversion.id}")
         self.assertFalse(self.Movement.search([("kind", "=", "conversion_out")]))
-        self.assertEqual(
-            self.fake.calls("TradeVolume")[0]["fields"]["pair"], "XBTUSD"
-        )
+        self.assertEqual(self.fake.calls("TradeVolume")[0]["fields"]["pair"], "XBTUSD")
         self.assertFalse(self.fake.calls("QueryOrders"))
 
     def test_44_live(self):
@@ -540,7 +541,8 @@ class TestKraken(KrakenCommon):
         self.assertEqual(self.status_of(order("closed"))["fills"], [])
         # an order Kraken does not return: unknown, asked again later
         self.fake.answers["QueryOrders"] = {}
-        self.assertEqual(self.kraken._crypto_status(ORDER, "oes1-7")["state"], "unknown")
+        status = self.kraken._crypto_status(ORDER, "oes1-7")
+        self.assertEqual(status["state"], "unknown")
 
     def test_r71_cancel(self):
         """R71: CancelOrder with the order's txid; count >= 1 is true."""
@@ -677,15 +679,13 @@ class TestKraken(KrakenCommon):
         self.assertEqual(open_call["cl_ord_id"], conversion.client_ref)
         closed_call = self.fake.calls("ClosedOrders")[0]["fields"]
         self.assertEqual(closed_call["cl_ord_id"], conversion.client_ref)
-        created = int(
-            (conversion.create_date - datetime(1970, 1, 1)).total_seconds()
-        )
+        created = int((conversion.create_date - datetime(1970, 1, 1)).total_seconds())
         self.assertEqual(closed_call["start"], str(created - 60))
         self.assertEqual(conversion.state, "filled")
         self.assertEqual(conversion.order_ref, ORDER)
+        document = f"{conversion._name},{conversion.id}"
         self.assertEqual(
-            len(self.Movement.search([("document_ref", "=", f"{conversion._name},{conversion.id}")])),
-            1,
+            len(self.Movement.search([("document_ref", "=", document)])), 1
         )
         self.tick("2027-01-15 14:10:00")
         self.run_kraken()
@@ -747,7 +747,8 @@ class TestKraken(KrakenCommon):
 
     def test_70_rate_limit_pause(self):
         """R70: after rate_limit, no private call for that account for five
-        minutes; public calls still go."""
+        minutes; public calls still go. During the pause nothing reaches
+        Kraken, so the error is final: there is no order to look up."""
         self.fake.answers["Balance"] = Errors("EAPI:Rate limit exceeded")
         with self.assertRaises(CryptoConnectorError):
             self.kraken._crypto_balances()
@@ -757,7 +758,7 @@ class TestKraken(KrakenCommon):
         with self.assertRaises(CryptoConnectorError) as caught:
             self.kraken._crypto_balances()
         self.assertEqual(caught.exception.code, "rate_limit")
-        self.assertTrue(caught.exception.retryable)
+        self.assertFalse(caught.exception.retryable)
         self.assertEqual(len(self.fake.calls("Balance")), 1, "nothing sent")
         self.kraken._crypto_markets(["BTC"])
         self.tick("2027-01-15 14:05:01")
@@ -861,7 +862,12 @@ class TestKraken(KrakenCommon):
         source = self.p_btc_x._crypto_source_rows(since, until)
         self.assertEqual(
             {row["ref"] for row in source},
-            {"L4UESK-KG3EQ-UFO4T5", "LTRADE-BTC-00001", "LTRADE-USD-00001", "LSTAKE-00001"},
+            {
+                "L4UESK-KG3EQ-UFO4T5",
+                "LTRADE-BTC-00001",
+                "LTRADE-USD-00001",
+                "LSTAKE-00001",
+            },
         )
         self.assertIsNone(self.p_btc_w._crypto_source_rows(since, until))
 
@@ -950,7 +956,7 @@ class TestKraken(KrakenCommon):
         self.assertFalse(self.fake.requests)
         self.assertEqual(self.kraken._crypto_base_url(), "https://api.kraken.com")
         self.assertTrue(self.kraken._crypto_supports_validation())
-        self.assertFalse(self.account._crypto_supports_validation())
+        self.assertEqual(self.account._crypto_allowed_paths(), set())
 
     def test_r63_no_key(self):
         """R63, R70: without a saved key, a private call fails as auth and
@@ -960,6 +966,17 @@ class TestKraken(KrakenCommon):
             self.kraken._crypto_balances()
         self.assertEqual(caught.exception.code, "auth")
         self.assertFalse(self.fake.requests)
+
+    def test_r69_nonce_survives_rollback(self):
+        """R69: a call made in a step that is then rolled back has still
+        reached Kraken; the next nonce is larger all the same."""
+        with contextlib.suppress(RuntimeError), self.env.cr.savepoint():
+            self.kraken._crypto_balances()
+            raise RuntimeError("step rolled back")
+        self.kraken._crypto_balances()
+        nonces = [call["fields"]["nonce"] for call in self.fake.calls("Balance")]
+        self.assertEqual(nonces, [str(NOW_MS), str(NOW_MS + 1)])
+        self.assertEqual(len(self.fake.calls("Balance")), 2)
 
     def test_r69_stored_nonce_ahead(self):
         """R69: the nonce is taken under a row lock from the stored value,
@@ -984,6 +1001,4 @@ class TestKraken(KrakenCommon):
         lines = self.env["account.crypto.kraken.market"].with_user(user)
         self.assertEqual(len(lines.search([])), 1)
         user.write({"company_ids": [(6, 0, other.ids)], "company_id": other.id})
-        self.assertFalse(
-            lines.with_context(allowed_company_ids=other.ids).search([])
-        )
+        self.assertFalse(lines.with_context(allowed_company_ids=other.ids).search([]))
