@@ -34,7 +34,8 @@ class DmsDirectory(models.Model):
                 )
             if not directory.res_id:
                 continue
-            if self.search(
+            # Folders the user cannot see count too.
+            if self.sudo().search(
                 [
                     ("storage_id", "=", directory.storage_id.id),
                     ("id", "!=", directory.id),

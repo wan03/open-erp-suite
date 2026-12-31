@@ -17,6 +17,24 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
 #. module: dms_file_search
+#. odoo-javascript
+#: code:addons/dms_file_search/static/src/unread_notice/unread_notice.esm.js:0
+msgid ""
+"%s files you can open could not be read: the search cannot look inside them."
+msgstr ""
+"%s archivos que puede abrir no se pudieron leer: la búsqueda no puede mirar "
+"su contenido."
+
+#. module: dms_file_search
+#. odoo-javascript
+#: code:addons/dms_file_search/static/src/unread_notice/unread_notice.esm.js:0
+msgid ""
+"1 file you can open could not be read: the search cannot look inside it."
+msgstr ""
+"1 archivo que puede abrir no se pudo leer: la búsqueda no puede mirar su "
+"contenido."
+
+#. module: dms_file_search
 #: model:ir.model.fields,field_description:dms_file_search.field_dms_file__display_name
 msgid "Display Name"
 msgstr "Nombre mostrado"
@@ -35,6 +53,11 @@ msgstr "Archivo"
 #: model:ir.model.fields,field_description:dms_file_search.field_dms_file__id
 msgid "ID"
 msgstr "ID"
+
+#. module: dms_file_search
+#: model_terms:ir.ui.view,arch_db:dms_file_search.search_dms_file
+msgid "Include not indexed"
+msgstr "Incluir los no indexados"
 
 #. module: dms_file_search
 #: model:ir.model.fields.selection,name:dms_file_search.selection__dms_file__index_state__indexed
@@ -89,12 +112,14 @@ msgstr "Texto del archivo"
 #. module: dms_file_search
 #: model:ir.model.fields,help:dms_file_search.field_dms_file__index_text
 msgid ""
-"Text read from a file kept in the database. Files kept in the filestore or "
-"as attachments use the attachment's own index."
+"Text read by this module: from a file kept in the database, and from plain-"
+"text files in any storage. Other files kept in the filestore or as "
+"attachments use the attachment's own index."
 msgstr ""
-"Texto leído de un archivo guardado en la base de datos. Los archivos "
-"guardados en el almacén de archivos o como adjuntos usan el índice del "
-"propio adjunto."
+"Texto que lee este módulo: el de los archivos guardados en la base de datos "
+"y el de los archivos de texto plano en cualquier almacenamiento. Los demás "
+"archivos guardados en el disco o como adjuntos usan el índice del propio "
+"adjunto."
 
 #. module: dms_file_search
 #: model:ir.model.fields,help:dms_file_search.field_dms_file__content_excerpt

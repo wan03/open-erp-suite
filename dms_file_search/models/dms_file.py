@@ -13,6 +13,11 @@ Where the text comes from mirrors how `dms` reads a file's content
   `index_text`;
 - a record's attachment shown as a file (storage "attachment") is indexed by
   Community: its text is that attachment's `index_content`.
+
+Plain-text files are the exception (issue #309): Community keeps only their
+ASCII characters, so this module reads them itself, in every storage, into
+`index_text`, which comes first when present. Words are matched with and
+without accents (see `text.py`).
 """
 
 import re
@@ -21,6 +26,16 @@ from odoo import api, fields, models
 from odoo.fields import Domain
 from odoo.tools import SQL, escape_psql
 from odoo.tools.mimetypes import guess_mimetype
+
+from .text import (
+    ACCENTED,
+    MARKS,
+    PLAIN,
+    decode_text,
+    fold,
+    fold_with_positions,
+    is_text_file,
+)
 
 EXCERPT_RADIUS = 80
 
@@ -35,7 +50,8 @@ class DmsFile(models.Model):
         readonly=True,
         prefetch=False,
         copy=False,
-        help="Text read from a file kept in the database. Files kept in the "
+        help="Text read by this module: from a file kept in the database, and "
+        "from plain-text files in any storage. Other files kept in the "
         "filestore or as attachments use the attachment's own index.",
     )
     index_state = fields.Selection(
@@ -63,15 +79,32 @@ class DmsFile(models.Model):
 
     # Reading the text --------------------------------------------------------
 
-    @api.depends("content_binary")
+    @api.depends(
+        "content_binary",
+        "content_file",
+        "attachment_id",
+        "attachment_id.checksum",
+        "mimetype",
+        "extension",
+    )
     def _compute_index_text(self):
         Attachment = self.env["ir.attachment"]
+        file_attachments = self.filtered("id")._get_content_file_attachments()
         for record in self:
             binary = record._without_bin_size().content_binary
-            if not binary:
-                record.index_text = False
-                continue
-            text = Attachment._index(binary, guess_mimetype(binary))
+            text_file = is_text_file(record.mimetype, record.extension)
+            if binary:
+                if text_file:
+                    text = decode_text(binary)
+                else:
+                    text = Attachment._index(binary, guess_mimetype(binary))
+            elif text_file:
+                attachment = file_attachments.get(record.id) or (
+                    record.sudo().attachment_id
+                )
+                text = decode_text(attachment.sudo().raw) if attachment else ""
+            else:
+                text = False
             record.index_text = text or False
 
     def _without_bin_size(self):
@@ -119,10 +152,12 @@ class DmsFile(models.Model):
         texts = {}
         for record in self.sudo():
             attachment = file_attachments.get(record.id)
-            if attachment:
+            if record.index_text:
+                texts[record.id] = record.index_text
+            elif attachment:
                 texts[record.id] = attachment.index_content or ""
             elif record.with_context(bin_size=True).content_binary:
-                texts[record.id] = record.index_text or ""
+                texts[record.id] = ""
             elif record.attachment_id:
                 texts[record.id] = record.attachment_id.index_content or ""
             else:
@@ -135,9 +170,12 @@ class DmsFile(models.Model):
         self.content_search = False
 
     def _search_content_search(self, operator, value):
-        """Files whose text contains `value`, and every file that could not
-        be indexed, so that the search lists them instead of skipping them
-        (issue #300). `not ilike` is the framework's negation of this.
+        """Files whose text contains `value`, with or without accents and
+        in any case (issue #309). With the context key
+        `dms_include_not_indexed` (the filter "Include not indexed"), also
+        every file that could not be indexed, so that the search lists them
+        instead of skipping them. `not ilike` is the framework's negation of
+        this.
 
         Only ids come out of the query: the caller's search applies the DMS
         access rules on top, so files the user cannot open never come back.
@@ -146,7 +184,7 @@ class DmsFile(models.Model):
             return NotImplemented
         if not value.strip():
             return Domain.TRUE
-        pattern = f"%{escape_psql(value)}%"
+        pattern = f"%{escape_psql(fold(value))}%"
         query = SQL(
             """
             SELECT file.id
@@ -157,14 +195,21 @@ class DmsFile(models.Model):
                AND stored.res_id = file.id
               LEFT JOIN ir_attachment AS linked
                 ON linked.id = file.attachment_id
-             WHERE (
-                    CASE
-                        WHEN stored.id IS NOT NULL THEN stored.index_content
-                        WHEN file.content_binary IS NOT NULL THEN file.index_text
-                        ELSE linked.index_content
-                    END
+             WHERE translate(
+                    COALESCE(
+                        file.index_text,
+                        CASE
+                            WHEN stored.id IS NOT NULL THEN stored.index_content
+                            WHEN file.content_binary IS NOT NULL THEN NULL
+                            ELSE linked.index_content
+                        END
+                    ),
+                    %s,
+                    %s
                    ) ILIKE %s
             """,
+            ACCENTED + MARKS,
+            PLAIN,
             pattern,
         )
         self.env["dms.file"].flush_model(
@@ -175,7 +220,25 @@ class DmsFile(models.Model):
         )
         self.env.cr.execute(query)
         ids = [row[0] for row in self.env.cr.fetchall()]
-        return Domain("id", "in", ids) | Domain("index_state", "=", "not_indexed")
+        domain = Domain("id", "in", ids)
+        if self.env.context.get("dms_include_not_indexed"):
+            domain |= Domain("index_state", "=", "not_indexed")
+        return domain
+
+    @api.model
+    def get_not_indexed_count(self, domain):
+        """How many files of a content search could not be read, counting
+        only files the user may open (issue #309). False when `domain` does
+        not search the files' text."""
+        domain = Domain(domain)
+        if not any(
+            condition.field_expr == "content_search"
+            for condition in domain.iter_conditions()
+        ):
+            return False
+        return self.with_context(dms_include_not_indexed=True).search_count(
+            domain & Domain("index_state", "=", "not_indexed")
+        )
 
     @api.depends_context("dms_content_search")
     def _compute_content_excerpt(self):
@@ -201,11 +264,15 @@ class DmsFile(models.Model):
     def _make_excerpt(self, text, terms):
         if not text:
             return False
+        folded, positions = fold_with_positions(text)
         for term in terms:
-            match = re.search(re.escape(term.strip()), text, re.IGNORECASE)
+            needle = fold(term.strip())
+            match = needle and re.search(re.escape(needle), folded, re.IGNORECASE)
             if match:
-                start = max(match.start() - EXCERPT_RADIUS, 0)
-                end = min(match.end() + EXCERPT_RADIUS, len(text))
+                first = positions[match.start()]
+                last = positions[match.end() - 1] + 1
+                start = max(first - EXCERPT_RADIUS, 0)
+                end = min(last + EXCERPT_RADIUS, len(text))
                 excerpt = " ".join(text[start:end].split())
                 prefix = "… " if start else ""
                 suffix = " …" if end < len(text) else ""

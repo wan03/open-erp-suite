@@ -25,6 +25,14 @@
                     domain="[('index_state', '=', 'not_indexed')]"
                 />
                 <separator />
+                <!-- A text search returns only the files that match; this
+                     adds the ones whose text could not be read (#309). -->
+                <filter
+                    string="Include not indexed"
+                    name="filter_include_not_indexed"
+                    context="{'dms_include_not_indexed': True}"
+                />
+                <separator />
             </filter>
         </field>
     </record>

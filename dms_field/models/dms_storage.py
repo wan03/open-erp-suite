@@ -38,12 +38,14 @@ class DmsStorage(models.Model):
     @api.constrains("model_ids", "save_type")
     def _constrain_model_ids(self):
         for storage in self:
-            if storage.save_type == "attachment":
+            if storage.save_type == "attachment" or not storage.model_ids:
+                # A storage open to every model holds any folder (#309).
                 continue
-            if self.env["dms.directory"].search(
+            if self.env["dms.directory"].sudo().search(
                 [
                     ("storage_id", "=", storage.id),
                     ("is_root_directory", "=", True),
+                    ("res_model", "!=", False),
                     (
                         "res_model",
                         "not in",
@@ -56,7 +58,7 @@ class DmsStorage(models.Model):
                         "Some directories are inconsistent with the storage models"
                     )
                 )
-            if storage.model_ids and self.env["dms.directory"].search(
+            if self.env["dms.directory"].sudo().search(
                 [
                     ("storage_id", "=", storage.id),
                     ("is_root_directory", "=", True),

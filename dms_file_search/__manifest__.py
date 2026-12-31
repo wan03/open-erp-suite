@@ -14,6 +14,9 @@
     "external_dependencies": {"python": ["pdfminer.six"]},
     "data": ["views/dms_file_views.xml"],
     "assets": {
+        "web.assets_backend": [
+            "dms_file_search/static/src/**/*",
+        ],
         "web.assets_tests": [
             "dms_file_search/static/tests/tours/*",
         ],
