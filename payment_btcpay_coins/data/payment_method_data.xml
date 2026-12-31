@@ -7,7 +7,11 @@
         <field name="code">btcpay_btc</field>
         <field name="sequence">500</field>
         <field name="active" eval="True" />
-        <field name="image" type="base64" file="payment_btcpay_coins/static/img/coin_btc.png" />
+        <field
+            name="image"
+            type="base64"
+            file="payment_btcpay_coins/static/img/coin_btc.png"
+        />
         <field name="is_primary" eval="True" />
         <field name="support_tokenization" eval="False" />
         <field name="support_express_checkout" eval="False" />
@@ -26,7 +30,11 @@
         <field name="code">btcpay_btc_ln</field>
         <field name="sequence">501</field>
         <field name="active" eval="True" />
-        <field name="image" type="base64" file="payment_btcpay_coins/static/img/coin_btc_ln.png" />
+        <field
+            name="image"
+            type="base64"
+            file="payment_btcpay_coins/static/img/coin_btc_ln.png"
+        />
         <field name="is_primary" eval="True" />
         <field name="support_tokenization" eval="False" />
         <field name="support_express_checkout" eval="False" />
@@ -45,7 +53,11 @@
         <field name="code">btcpay_usdt_tron</field>
         <field name="sequence">502</field>
         <field name="active" eval="True" />
-        <field name="image" type="base64" file="payment_btcpay_coins/static/img/coin_usdt_tron.png" />
+        <field
+            name="image"
+            type="base64"
+            file="payment_btcpay_coins/static/img/coin_usdt_tron.png"
+        />
         <field name="is_primary" eval="True" />
         <field name="support_tokenization" eval="False" />
         <field name="support_express_checkout" eval="False" />
@@ -65,7 +77,11 @@
         <field name="code">btcpay_usdt_eth</field>
         <field name="sequence">503</field>
         <field name="active" eval="True" />
-        <field name="image" type="base64" file="payment_btcpay_coins/static/img/coin_usdt_eth.png" />
+        <field
+            name="image"
+            type="base64"
+            file="payment_btcpay_coins/static/img/coin_usdt_eth.png"
+        />
         <field name="is_primary" eval="True" />
         <field name="support_tokenization" eval="False" />
         <field name="support_express_checkout" eval="False" />
@@ -85,7 +101,11 @@
         <field name="code">btcpay_usdt_polygon</field>
         <field name="sequence">504</field>
         <field name="active" eval="True" />
-        <field name="image" type="base64" file="payment_btcpay_coins/static/img/coin_usdt_polygon.png" />
+        <field
+            name="image"
+            type="base64"
+            file="payment_btcpay_coins/static/img/coin_usdt_polygon.png"
+        />
         <field name="is_primary" eval="True" />
         <field name="support_tokenization" eval="False" />
         <field name="support_express_checkout" eval="False" />
@@ -105,7 +125,11 @@
         <field name="code">btcpay_usdt_bsc</field>
         <field name="sequence">505</field>
         <field name="active" eval="False" />
-        <field name="image" type="base64" file="payment_btcpay_coins/static/img/coin_usdt_bsc.png" />
+        <field
+            name="image"
+            type="base64"
+            file="payment_btcpay_coins/static/img/coin_usdt_bsc.png"
+        />
         <field name="is_primary" eval="True" />
         <field name="support_tokenization" eval="False" />
         <field name="support_express_checkout" eval="False" />
@@ -125,7 +149,11 @@
         <field name="code">btcpay_usdt_liquid</field>
         <field name="sequence">506</field>
         <field name="active" eval="True" />
-        <field name="image" type="base64" file="payment_btcpay_coins/static/img/coin_usdt_liquid.png" />
+        <field
+            name="image"
+            type="base64"
+            file="payment_btcpay_coins/static/img/coin_usdt_liquid.png"
+        />
         <field name="is_primary" eval="True" />
         <field name="support_tokenization" eval="False" />
         <field name="support_express_checkout" eval="False" />
@@ -145,7 +173,11 @@
         <field name="code">btcpay_xmr</field>
         <field name="sequence">507</field>
         <field name="active" eval="True" />
-        <field name="image" type="base64" file="payment_btcpay_coins/static/img/coin_xmr.png" />
+        <field
+            name="image"
+            type="base64"
+            file="payment_btcpay_coins/static/img/coin_xmr.png"
+        />
         <field name="is_primary" eval="True" />
         <field name="support_tokenization" eval="False" />
         <field name="support_express_checkout" eval="False" />

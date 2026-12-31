@@ -1,4 +1,3 @@
-/** @odoo-module **/
 /* Copyright 2026 open-erp-suite contributors
  * License GPL-3.0 or later (https://www.gnu.org/licenses/gpl). */
 import {registry} from "@web/core/registry";
@@ -48,7 +47,8 @@ registry.category("web_tour.tours").add("payment_btcpay_coins_invoice", {
         },
         {
             content: "Back on the invoice, the payment is being confirmed",
-            trigger: ".o_account_payment_tx_status:contains('La red lo está confirmando')",
+            trigger:
+                ".o_account_payment_tx_status:contains('La red lo está confirmando')",
             timeout: 60000,
         },
         {

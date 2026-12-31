@@ -9,8 +9,8 @@
   (tests and base hooks saved in the `[WIP]` commit of issue #254), 2026-12-31;
   edf994ab-cae8-489d-a4c0-a9e972f21150, 2026-12-31
 - Reused code: none copied. The module extends Odoo Community 19.0 (`payment`,
-  `account_payment`; LGPL-3) and `payment_btcpayserver` (GPL-3) through inheritance.
-  The Spanish of the generic chatter and activity fields that `mail.thread` adds to the
+  `account_payment`; LGPL-3) and `payment_btcpayserver` (GPL-3) through inheritance. The
+  Spanish of the generic chatter and activity fields that `mail.thread` adds to the
   review model ("Followers", "Activities"...) is taken from Odoo Community's own `mail`
   and `base` translations (LGPL-3).
 - Licence: GPL-3, because it depends on the GPL-3 `payment_btcpayserver`

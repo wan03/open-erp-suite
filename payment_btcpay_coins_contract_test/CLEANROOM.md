@@ -13,5 +13,6 @@
   their source (`/donation/pay`, `/donation/transaction/<minimum_amount>`,
   `payment.transaction._send_donation_email`, `contract.contract`,
   `account.move.line.contract_line_id`).
-- Licence: AGPL-3, because it depends on the AGPL-3 `contract` (`standards/licences.md`).
+- Licence: AGPL-3, because it depends on the AGPL-3 `contract`
+  (`standards/licences.md`).
 - Encountered forbidden material: none

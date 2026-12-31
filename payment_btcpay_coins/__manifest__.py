@@ -28,7 +28,7 @@
     ],
     "assets": {
         "web.assets_frontend": [
-            "payment_btcpay_coins/static/src/interactions/post_processing.js",
+            "payment_btcpay_coins/static/src/interactions/post_processing.esm.js",
         ],
         "web.assets_tests": [
             "payment_btcpay_coins/static/tests/tours/*.js",
