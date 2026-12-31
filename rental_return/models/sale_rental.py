@@ -439,6 +439,12 @@ class SaleRental(models.Model):
         (``date_done`` of a done return transfer)."""
         return True
 
+    def _rental_reminder_extra_body(self):
+        """R76: HTML added at the end of an overdue reminder, rendered in the
+        customer's language (rental_late_fee adds the estimated charge)."""
+        self.ensure_one()
+        return Markup()
+
     # ------------------------------------------------------------------
     # Actions
     # ------------------------------------------------------------------
@@ -638,8 +644,12 @@ class SaleRental(models.Model):
         values = template.with_context(lang=lang)._generate_template(
             self.ids, ["subject", "body_html"]
         )[self.id]
+        body = (
+            Markup(values.get("body_html") or "")
+            + self.with_context(lang=lang)._rental_reminder_extra_body()
+        )
         return order.with_context(lang=lang).message_post(
-            body=Markup(values.get("body_html") or ""),
+            body=body,
             subject=values.get("subject"),
             partner_ids=order.partner_id.ids,
             message_type="comment",
