@@ -11,6 +11,9 @@
     "license": "GPL-3",
     "development_status": "Alpha",
     "depends": ["website_sale", "sale_payment_btcpay"],
+    "data": [
+        "views/website_sale_templates.xml",
+    ],
     "assets": {
         "web.assets_tests": [
             "website_sale_payment_btcpay/static/tests/tours/*.js",
