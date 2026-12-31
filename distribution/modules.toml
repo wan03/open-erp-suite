@@ -965,3 +965,12 @@ covers = "Payments in cryptocurrencies through a BTCPay Server store, with refun
 [module.payment_btcpayserver_flow_test]
 source = "suite"
 licence = "GPL-3"
+
+# Field service worksheets (specs/fieldservice_worksheet.md, step I1, issue #307):
+# templates of checks, readings and photos copied into OCA field service orders, required
+# answers that block completion, the report and retention. AGPL-3 because it extends
+# OCA's fieldservice. In no profile yet.
+[module.fieldservice_worksheet]
+source = "suite"
+licence = "AGPL-3"
+covers = "Worksheets on field service orders: required checks, readings and photos"

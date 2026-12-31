@@ -56,3 +56,7 @@ odoo-addon-sale_order_type==19.0.1.6.2.1
 # website_sale_resource_booking (#92, specs/oca-replacements.md §6 P14, W4): the OCA
 # module it extends, at the release the distribution lock resolves for 19.0.
 odoo-addon-sale_resource_booking==19.0.1.0.0.3
+# fieldservice_worksheet (specs/fieldservice_worksheet.md, 0.1, issue #307): OCA's field
+# service orders it extends, at the release its tests ran on. AGPL-3, used as a module
+# dependency only.
+odoo-addon-fieldservice==19.0.1.5.1.3
