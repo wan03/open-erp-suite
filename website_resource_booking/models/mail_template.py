@@ -41,9 +41,7 @@ class MailTemplate(models.Model):
         for booking in bookings:
             lang = langs.get(booking.id) or get_lang(self.env).code
             values = (
-                booking.sudo()
-                .with_context(lang=lang)
-                ._booking_mail_values(kind, lang)
+                booking.sudo().with_context(lang=lang)._booking_mail_values(kind, lang)
             )
             result.update(
                 super()._render_field(
