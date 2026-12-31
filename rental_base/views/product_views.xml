@@ -10,11 +10,6 @@
                     <label for="rental" />
                 </div>
             </xpath>
-            <xpath expr="//page[@name='sales']" position="attributes">
-                <attribute
-                    name="invisible"
-                >sale_ok == False and rental == False</attribute>
-            </xpath>
         </field>
     </record>
 
@@ -23,7 +18,7 @@
         <field name="mode">primary</field>
         <field name="inherit_id" ref="product.product_search_form_view" />
         <field name="arch" type="xml">
-            <xpath expr="//filter[@name='filter_to_purchase']" position="after">
+            <xpath expr="//filter[@name='filter_to_sell']" position="after">
                 <filter
                     name="rental"
                     string="Can be Rented"

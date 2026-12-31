@@ -1,31 +1,5 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <odoo>
-    <record id="sale.action_orders" model="ir.actions.act_window">
-        <field name="name">Sales Orders</field>
-        <field name="path">orders</field>
-        <field
-            name="context"
-            eval="{'default_type_id': ref('sale_order_type.normal_sale_type'), 'search_default_is_normal_order': 1}"
-        />
-        <field
-            name="domain"
-            eval="[('is_rental_order', '=', False), ('state', 'not in', ('draft', 'sent'))]"
-        />
-    </record>
-
-    <record id="sale.action_quotations" model="ir.actions.act_window">
-        <field name="name">Sales Quotations</field>
-        <field name="path">quotations</field>
-        <field
-            name="context"
-            eval="{'search_default_my_quotation': 1, 'default_type_id': ref('sale_order_type.normal_sale_type'), 'search_default_is_normal_order': 1}"
-        />
-        <field
-            name="domain"
-            eval="[('is_rental_order', '=', False), ('state', 'in', ('draft', 'sent', 'cancel'))]"
-        />
-    </record>
-
     <record id="action_rental_orders" model="ir.actions.act_window">
         <field name="name">Rental Orders</field>
         <field name="path">rental_orders</field>

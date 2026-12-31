@@ -28,42 +28,32 @@ class SaleOrder(models.Model):
         store=True,
     )
 
-    @api.depends("order_line.start_date")
+    # Rental orders take their default dates from their lines. Other orders
+    # keep sale_start_end_dates' behaviour (dates set by the user).
+    @api.depends("order_line.start_date", "default_end_date", "is_rental_order")
     def _compute_default_start_date(self):
-        for order in self:
-            dates = []
-            so_lines = order.order_line
-            if so_lines:
-                for line in so_lines:
-                    if line.start_date:
-                        dates.append(line.start_date)
+        rental_orders = self.filtered("is_rental_order")
+        res = super(SaleOrder, self - rental_orders)._compute_default_start_date()
+        for order in rental_orders:
+            dates = [line.start_date for line in order.order_line if line.start_date]
             if dates:
-                order.update(
-                    {
-                        "default_start_date": min(dates),
-                    }
-                )
+                order.default_start_date = min(dates)
+        return res
 
-    @api.depends("order_line.end_date")
+    @api.depends("order_line.end_date", "default_start_date", "is_rental_order")
     def _compute_default_end_date(self):
-        for order in self:
-            dates = []
-            so_lines = order.order_line
-            if so_lines:
-                for line in so_lines:
-                    if line.end_date:
-                        dates.append(line.end_date)
+        rental_orders = self.filtered("is_rental_order")
+        res = super(SaleOrder, self - rental_orders)._compute_default_end_date()
+        for order in rental_orders:
+            dates = [line.end_date for line in order.order_line if line.end_date]
             if dates:
-                order.update(
-                    {
-                        "default_end_date": max(dates),
-                    }
-                )
+                order.default_end_date = max(dates)
+        return res
 
     @api.depends("partner_id", "company_id")
     @api.depends_context("partner_id", "company_id", "company")
     def _compute_sale_type_id(self):
-        """Keep the order type sticky when dependencies change.
+        """Keep the order type of rental orders sticky when dependencies change.
 
         sale_order_type recomputes ``type_id`` from ``partner_id`` /
         ``company_id`` and always assigns a value, which silently replaces
@@ -72,8 +62,14 @@ class SaleOrder(models.Model):
         the v12 behavior: the type is only determined while it is not set
         yet (action context default first, then partner sale type, then
         the first configured type) and is not overwritten afterwards.
+
+        This applies only to orders started from a rental menu (a rental
+        type as ``default_type_id``) or whose type is a rental type. Other
+        orders keep sale_order_type's behaviour.
         """
-        for record in self:
+        sticky = self.filtered(lambda order: order._is_rental_type_sticky())
+        res = super(SaleOrder, self - sticky)._compute_sale_type_id()
+        for record in sticky:
             if record.type_id:
                 continue
             sale_type = record.default_get(["type_id"]).get("type_id", False)
@@ -87,6 +83,17 @@ class SaleOrder(models.Model):
             if not sale_type:
                 sale_type = record._default_type_id()
             record.type_id = sale_type
+        return res
+
+    def _is_rental_type_sticky(self):
+        self.ensure_one()
+        default_type = self.env["sale.order.type"].browse(
+            self.env.context.get("default_type_id")
+        )
+        return bool(
+            self.type_id.is_rental_type
+            or (default_type.exists() and default_type.is_rental_type)
+        )
 
     @api.depends("type_id", "type_id.is_rental_type")
     def _compute_is_rental_order(self):
@@ -174,23 +181,22 @@ class SaleOrderLine(models.Model):
                     raise ValidationError(
                         self.env._(
                             'Missing "Rental to Extend" on the sale order line '
-                            "with rental service %s."
+                            "with rental service %s.",
+                            line.product_id.name,
                         )
-                        % line.product_id.name
                     )
 
                 if line.rental_qty != line.extension_rental_id.rental_qty:
                     raise ValidationError(
                         self.env._(
-                            "On the sale order line with rental service %s, "
+                            "On the sale order line with rental service %(product)s, "
                             "you are trying to extend a rental with a rental "
-                            "quantity (%s) that is different from the quantity "
-                            "of the original rental (%s). This is not supported."
-                        )
-                        % (
-                            line.product_id.name,
-                            line.rental_qty,
-                            line.extension_rental_id.rental_qty,
+                            "quantity (%(qty)s) that is different from the quantity "
+                            "of the original rental (%(rental_qty)s). "
+                            "This is not supported.",
+                            product=line.product_id.name,
+                            qty=line.rental_qty,
+                            rental_qty=line.extension_rental_id.rental_qty,
                         )
                     )
             if line.rental_type in ("new_rental", "rental_extension"):
@@ -198,12 +204,12 @@ class SaleOrderLine(models.Model):
                     raise ValidationError(
                         self.env._(
                             'On the "new rental" sale order line with product '
-                            '"%s", we should have a rental service product!'
+                            '"%s", we should have a rental service product!',
+                            line.product_id.name,
                         )
-                        % (line.product_id.name)
                     )
                 if (
-                    not self._context.get("allow_write", False)
+                    not self.env.context.get("allow_write", False)
                     and line.start_date
                     and line.end_date
                     and line.start_date <= line.end_date
@@ -216,31 +222,27 @@ class SaleOrderLine(models.Model):
                     ):
                         raise ValidationError(
                             self.env._(
-                                "On the sale order line with product '%s' "
-                                "the Product Quantity (%s) should be the "
-                                "number of time units (%s) "
-                                "multiplied by the Rental Quantity (%s)."
-                            )
-                            % (
-                                line.product_id.name,
-                                line.product_uom_qty,
-                                number_of_time_unit,
-                                line.rental_qty,
+                                "On the sale order line with product '%(product)s' "
+                                "the Product Quantity (%(qty)s) should be the "
+                                "number of time units (%(units)s) "
+                                "multiplied by the Rental Quantity (%(rental_qty)s).",
+                                product=line.product_id.name,
+                                qty=line.product_uom_qty,
+                                units=number_of_time_unit,
+                                rental_qty=line.rental_qty,
                             )
                         )
             elif line.sell_rental_id:
                 if line.product_uom_qty != line.sell_rental_id.rental_qty:
                     raise ValidationError(
                         self.env._(
-                            "On the sale order line with product %s "
+                            "On the sale order line with product %(product)s "
                             "you are trying to sell a rented product with a "
-                            "quantity (%s) that is different from the rented "
-                            "quantity (%s). This is not supported."
-                        )
-                        % (
-                            line.product_id.name,
-                            line.product_uom_qty,
-                            line.sell_rental_id.rental_qty,
+                            "quantity (%(qty)s) that is different from the rented "
+                            "quantity (%(rental_qty)s). This is not supported.",
+                            product=line.product_id.name,
+                            qty=line.product_uom_qty,
+                            rental_qty=line.sell_rental_id.rental_qty,
                         )
                     )
 
@@ -266,13 +268,15 @@ class SaleOrderLine(models.Model):
 
     @api.model
     def _search_time_uom(self, factor_low, factor_high):
-        """Fallback when this module's own Month/Week uoM records are not present
+        """Fallback when this module's own Month/Week uoMs are not present
         (deployment dedupes them against migrated customer uoMs). The migrated
-        uoMs keep the same factor windows; smallest id wins to prefer first-created."""
+        uoMs keep the same factor windows; smallest id wins to prefer first-created.
+
+        Since 19.0 units have no category: time units are the units derived
+        from the hour, and their factor is a number of hours."""
         return self.env["uom.uom"].search(
             [
-                ("category_id", "=", self.env.ref("uom.uom_categ_wtime").id),
-                ("uom_type", "=", "bigger"),
+                ("id", "child_of", self.env.ref("uom.product_uom_hour").id),
                 ("factor", ">", factor_low),
                 ("factor", "<", factor_high),
             ],
@@ -282,26 +286,15 @@ class SaleOrderLine(models.Model):
 
     @api.model
     def _get_time_uom(self):
-        def _time_uom_by_factor(factor_low, factor_high):
-            return self.env["uom.uom"].search(
-                [
-                    ("category_id", "=", self.env.ref("uom.uom_categ_wtime").id),
-                    ("uom_type", "=", "bigger"),
-                    ("factor", ">", factor_low),
-                    ("factor", "<", factor_high),
-                ],
-                order="id",
-                limit=1,
-            )
-
         # The deployment may keep migrated customer UoMs (same factor, different
         # id) instead of this module's records. Resolve by factor within the
         # expected window so the migrated UoMs are found; fall back to the
-        # module's own records. (issue #7190, staging data check 2026-10-27)
-        uom_month = self._search_time_uom(0.02, 0.05) or self.env.ref(
+        # module's own records. The windows are those of the former versions
+        # (20 to 50 days for a month, 5 to 10 days for a week), in hours.
+        uom_month = self._search_time_uom(160, 400) or self.env.ref(
             "rental_base.product_uom_month", raise_if_not_found=False
         )
-        uom_week = self._search_time_uom(0.1, 0.2) or self.env.ref(
+        uom_week = self._search_time_uom(40, 80) or self.env.ref(
             "rental_base.product_uom_week", raise_if_not_found=False
         )
         uom_day = self.env.ref("uom.product_uom_day")
@@ -319,43 +312,39 @@ class SaleOrderLine(models.Model):
         if not self.start_date or not self.end_date:
             return number
         time_uoms = self._get_time_uom()
-        # Compare by factor instead of record id: deployments may keep migrated
-        # customer UoMs (same factor, different id) next to this module's records.
-        # (issue #7190, staging data check 2026-10-27)
-        if (
-            float_compare(
-                self.product_uom.factor, time_uoms["day"].factor, precision_digits=2
+        uom = self.product_uom_id
+        # Since 19.0 the factor of a unit is only comparable with the factors of
+        # units of the same kind (a unit and an hour both have the factor 1).
+        if not uom or not uom._has_common_reference(time_uoms["hour"]):
+            return number
+
+        def same_factor(time_uom):
+            # Compare by factor instead of record id: deployments may keep
+            # migrated customer UoMs (same factor, different id) next to this
+            # module's records.
+            return (
+                time_uom
+                and float_compare(uom.factor, time_uom.factor, precision_digits=2) == 0
             )
-            == 0
-        ):
-            number = (self.end_date - self.start_date).days + 1
-        elif (
-            float_compare(
-                self.product_uom.factor, time_uoms["hour"].factor, precision_digits=2
-            )
-            == 0
-        ):
-            number = ((self.end_date - self.start_date).days + 1) * 8
-        elif (
-            float_compare(
-                self.product_uom.factor, time_uoms["month"].factor, precision_digits=2
-            )
-            == 0
-        ):
-            number = ((self.end_date - self.start_date).days + 1) / 30.4167
-            number = float_round(number, precision_rounding=1)
-        elif (
-            float_compare(
-                self.product_uom.factor, time_uoms["week"].factor, precision_digits=2
-            )
-            == 0
-        ):
-            number = ceil(((self.end_date - self.start_date).days + 1) / 7)
+
+        days = (self.end_date - self.start_date).days + 1
+        if same_factor(time_uoms["day"]):
+            number = days
+        elif same_factor(time_uoms["hour"]):
+            number = days * 8
+        elif same_factor(time_uoms["month"]):
+            number = float_round(days / 30.4167, precision_rounding=1)
+        elif same_factor(time_uoms["week"]):
+            number = ceil(days / 7)
         return number
 
     def update_start_end_date(self, date_start, date_end):
         for line in self:
             # update sale order lines
+            date_start = fields.Date.to_date(date_start)
+            date_end = fields.Date.to_date(date_end)
+            start_changed = date_start != line.start_date
+            end_changed = date_end != line.end_date
             update_date_start_later = False
             if date_start > line.end_date:
                 update_date_start_later = True
@@ -368,18 +357,29 @@ class SaleOrderLine(models.Model):
             datetime_end = fields.Datetime.to_datetime(date_end)
             # update rental
             if line.rental:
-                rentals = self.env["sale.rental"].search(
-                    [
-                        ("start_order_line_id", "=", line.id),
-                        ("state", "!=", "cancel"),
-                        ("out_move_id.state", "!=", "cancel"),
-                        ("in_move_id.state", "!=", "cancel"),
-                    ]
+                # The return move only exists once the items are delivered
+                # (sale_rental's push rule gives it the line's end date then).
+                rentals = (
+                    self.env["sale.rental"]
+                    .search(
+                        [
+                            ("start_order_line_id", "=", line.id),
+                            ("state", "!=", "cancel"),
+                        ]
+                    )
+                    .filtered(
+                        lambda rental: rental.out_move_id.state != "cancel"
+                        and rental.in_move_id.state != "cancel"
+                    )
                 )
-                if rentals and date_start:
+                if rentals and date_start and rentals[0].out_move_id:
                     rental = rentals[0]
                     date_move_out = fields.Date.to_date(rental.out_move_id.date)
-                    if date_start != date_move_out:
+                    # Once delivered, the move's date is the delivery date: only
+                    # a new start date of the line is refused.
+                    if date_start != date_move_out and (
+                        start_changed or rental.out_move_id.state != "done"
+                    ):
                         if rental.out_move_id.state not in [
                             "draft",
                             "confirmed",
@@ -389,15 +389,17 @@ class SaleOrderLine(models.Model):
                             raise exceptions.UserError(
                                 self.env._(
                                     "Outgoing shipment is in state %s. You "
-                                    "cannot change the start date anymore."
+                                    "cannot change the start date anymore.",
+                                    rental.out_move_id.state,
                                 )
-                                % rental.out_move_id.state
                             )
                         rental.out_move_id.date = datetime_start
-                if rentals and date_end:
+                if rentals and date_end and rentals[0].in_move_id:
                     rental = rentals[0]
                     date_move_in = fields.Date.to_date(rental.in_move_id.date)
-                    if date_end != date_move_in:
+                    if date_end != date_move_in and (
+                        end_changed or rental.in_move_id.state != "done"
+                    ):
                         if rental.in_move_id.state not in [
                             "draft",
                             "confirmed",
@@ -407,9 +409,9 @@ class SaleOrderLine(models.Model):
                             raise exceptions.UserError(
                                 self.env._(
                                     "Incoming shipment is in state %s. You "
-                                    "cannot change the end date anymore."
+                                    "cannot change the end date anymore.",
+                                    rental.in_move_id.state,
                                 )
-                                % rental.in_move_id.state
                             )
                         rental.in_move_id.date = datetime_end
 
@@ -426,9 +428,11 @@ class SaleOrderLine(models.Model):
         :return: Boolean
         """
         for sol in self:
-            if sol.order_id.state not in ("draft", "sent"):
+            # Only rental lines: the dates of other lines (services with start
+            # and end dates of sale_start_end_dates) stay editable.
+            if sol.rental and sol.order_id.state not in ("draft", "sent"):
                 messages = []
-                if "start_date" in values and not self._context.get(
+                if "start_date" in values and not self.env.context.get(
                     "allow_write", False
                 ):
                     if (
@@ -447,7 +451,9 @@ class SaleOrderLine(models.Model):
                                 "in an order line of a confirmed order."
                             )
                         )
-                if "end_date" in values and not self._context.get("allow_write", False):
+                if "end_date" in values and not self.env.context.get(
+                    "allow_write", False
+                ):
                     if (
                         isinstance(values["end_date"], str)
                         and sol.end_date
@@ -467,14 +473,15 @@ class SaleOrderLine(models.Model):
                 if messages:
                     messages.append(
                         self.env._(
-                            "\nOrder: %s\n"
-                            "Line with product: '%s'\n\n"
+                            "\nOrder: %(order)s\n"
+                            "Line with product: '%(product)s'\n\n"
                             "Please use instead the button 'Update Times' "
                             "in the order to correctly update the order "
                             "line's times, its timeline entry, contract and "
-                            "its stock moves and pickings as required."
+                            "its stock moves and pickings as required.",
+                            order=sol.order_id.name,
+                            product=sol.product_id.display_name,
                         )
-                        % (sol.order_id.name, sol.product_id.display_name)
                     )
                     raise exceptions.UserError("\n".join(messages))
         return super().write(values)

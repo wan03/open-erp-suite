@@ -1,5 +1,7 @@
 # Part of rental-vertical See LICENSE file for full copyright and licensing details.
 
+from markupsafe import Markup
+
 from odoo import api, exceptions, fields, models
 
 
@@ -25,10 +27,20 @@ class UpdateSaleLineDateLine(models.TransientModel):
 
     product_id = fields.Many2one(
         comodel_name="product.product",
-        string="Product",
     )
 
     change = fields.Boolean()
+
+    def _change_message(self):
+        self.ensure_one()
+        return self.env._(
+            "%(product)s: %(old_start)s - %(old_end)s -> %(new_start)s - %(new_end)s",
+            product=self.order_line_id.product_id.name,
+            old_start=self.order_line_id.start_date,
+            old_end=self.order_line_id.end_date,
+            new_start=self.date_start,
+            new_end=self.date_end,
+        )
 
 
 class UpdateSaleLineDate(models.TransientModel):
@@ -50,13 +62,12 @@ class UpdateSaleLineDate(models.TransientModel):
 
     date_in_line = fields.Boolean(
         string="Date in Lines",
-        help="If set, you can set an individual date in " "every selected position.",
+        help="If set, you can set an individual date in every selected position.",
     )
 
     all_line = fields.Boolean(
         string="All Lines",
-        help="If set, all order lines of this order are "
-        "updated with the given dates.",
+        help="If set, all order lines of this order are updated with the given dates.",
     )
 
     from_line = fields.Integer(
@@ -137,30 +148,26 @@ class UpdateSaleLineDate(models.TransientModel):
 
     def action_confirm(self):
         self.ensure_one()
-        subject = self.env._("Update Date of Sale Order Lines<ul>")
-        message_body = ""
-        message_body += subject
+        subject = self.env._("Update Date of Sale Order Lines")
+        # The changes are listed as HTML: the texts are escaped, the tags are not.
+        items = []
         if self.all_line:
             if self.date_in_line:
                 for line in self.line_ids:
-                    message_body += self.env._("<li>%s: %s - %s -> %s - %s</li>") % (
-                        line.order_line_id.product_id.name,
-                        line.order_line_id.start_date,
-                        line.order_line_id.end_date,
-                        line.date_start,
-                        line.date_end,
-                    )
+                    items.append(line._change_message())
                     line.order_line_id.update_start_end_date(
                         line.date_start, line.date_end
                     )
             else:
-                message_body += self.env._(
-                    "<li>(All lines): %s - %s -> %s - %s</li>"
-                ) % (
-                    self.order_id.default_start_date,
-                    self.order_id.default_end_date,
-                    self.date_start,
-                    self.date_end,
+                items.append(
+                    self.env._(
+                        "(All lines): %(old_start)s - %(old_end)s -> "
+                        "%(new_start)s - %(new_end)s",
+                        old_start=self.order_id.default_start_date,
+                        old_end=self.order_id.default_end_date,
+                        new_start=self.date_start,
+                        new_end=self.date_end,
+                    )
                 )
                 self.order_id.order_line.filtered(
                     lambda x: x.start_date and x.end_date
@@ -173,35 +180,32 @@ class UpdateSaleLineDate(models.TransientModel):
             if self.date_in_line:
                 for line in self.line_ids:
                     if self.from_line <= line.sequence <= self.to_line:
-                        message_body += self.env._(
-                            "<li>%s: %s - %s -> %s - %s</li>"
-                        ) % (
-                            line.order_line_id.product_id.name,
-                            line.order_line_id.start_date,
-                            line.order_line_id.end_date,
-                            line.date_start,
-                            line.date_end,
-                        )
+                        items.append(line._change_message())
                         line.order_line_id.update_start_end_date(
                             line.date_start, line.date_end
                         )
             else:
-                message_body += self.env._(
-                    "<li>(Lines: %s - %s): %s - %s -> %s - %s</li>"
-                ) % (
-                    self.from_line,
-                    self.to_line,
-                    self.order_id.default_start_date,
-                    self.order_id.default_end_date,
-                    self.date_start,
-                    self.date_end,
+                items.append(
+                    self.env._(
+                        "(Lines: %(from_line)s - %(to_line)s): %(old_start)s - "
+                        "%(old_end)s -> %(new_start)s - %(new_end)s",
+                        from_line=self.from_line,
+                        to_line=self.to_line,
+                        old_start=self.order_id.default_start_date,
+                        old_end=self.order_id.default_end_date,
+                        new_start=self.date_start,
+                        new_end=self.date_end,
+                    )
                 )
                 for line in self.line_ids:
                     if self.from_line <= line.sequence <= self.to_line:
                         line.order_line_id.update_start_end_date(
                             self.date_start, self.date_end
                         )
-        message_body += "</ul>"
+        message_body = Markup("%s<ul>%s</ul>") % (
+            subject,
+            Markup().join(Markup("<li>%s</li>") % item for item in items),
+        )
         self.order_id.message_post(
             body=message_body, subject=subject, message_type="comment"
         )

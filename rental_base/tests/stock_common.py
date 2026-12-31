@@ -16,7 +16,7 @@ class RentalStockCommon(BaseCommon):
         )
 
         # Rental Type, Picking Type, Locations and Uoms
-        cls.category_all = cls.env.ref("product.product_category_all")
+        cls.category_all = cls.env.ref("product.product_category_goods")
         cls.rental_sale_type = cls.env.ref("rental_base.rental_sale_type")
         cls.picking_type_in = cls.env.ref("stock.picking_type_in")
         cls.picking_type_out = cls.env.ref("stock.picking_type_out")
@@ -71,29 +71,11 @@ class RentalStockCommon(BaseCommon):
         rental_service = cls.env["product.product"].browse(res["res_id"])
         rental_service_values = {
             "uom_id": cls.uom_day.id,
-            "uom_po_id": cls.uom_day.id,
             "list_price": 100,
         }
         rental_service.write(rental_service_values)
 
         return rental_service
-
-    def _create_move(self, product, src_location, dst_location, **values):
-        Move = self.env["stock.move"]
-        move = Move.new(
-            {
-                "product_id": product.id,
-                "product_uom": product.uom_id.id,
-                "name": product.display_name,
-                "location_id": src_location.id,
-                "location_dest_id": dst_location.id,
-            }
-        )
-
-        move._onchange_product_id()
-        move_values = move._convert_to_write(move._cache)
-        move_values.update(**values)
-        return Move.create(move_values)
 
     def _create_rental_order(self, partner_id, date_start, date_end, qty=1):
         """
@@ -124,7 +106,7 @@ class RentalStockCommon(BaseCommon):
                             "start_date": date_start,
                             "end_date": date_end,
                             "price_unit": 100,
-                            "product_uom": self.uom_day.id,
+                            "product_uom_id": self.uom_day.id,
                         },
                     )
                 ],

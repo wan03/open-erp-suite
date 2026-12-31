@@ -17,7 +17,6 @@ class TestSaleRentalExt(RentalStockCommon):
                 "type": "consu",
                 "categ_id": cls.category_all.id,
                 "uom_id": cls.uom_unit.id,
-                "uom_po_id": cls.uom_unit.id,
             }
         )
         cls.service_rental = cls._create_rental_service_day(cls.product_rental)
@@ -55,7 +54,7 @@ class TestSaleRentalExt(RentalStockCommon):
                             "start_date": date_start,
                             "end_date": date_end,
                             "price_unit": 100,
-                            "product_uom": self.uom_day.id,
+                            "product_uom_id": self.uom_day.id,
                         },
                     )
                 ],
@@ -175,7 +174,7 @@ class TestSaleRentalExt(RentalStockCommon):
                                 "start_date": date_start,
                                 "end_date": date_end,
                                 "price_unit": 100,
-                                "product_uom": self.uom_day.id,
+                                "product_uom_id": self.uom_day.id,
                             },
                         )
                     ],
@@ -229,7 +228,7 @@ class TestSaleRentalExt(RentalStockCommon):
                             "name": "Sell rental",
                             "product_id": self.product_rental.id,
                             "product_uom_qty": 1,
-                            "product_uom": self.uom_unit.id,
+                            "product_uom_id": self.uom_unit.id,
                             "sell_rental_id": rental.id,
                             "price_unit": 50,
                         },
@@ -347,7 +346,7 @@ class TestSaleRentalExt(RentalStockCommon):
                             "name": "Sell rental",
                             "product_id": self.product_rental.id,
                             "product_uom_qty": 1,
-                            "product_uom": self.uom_unit.id,
+                            "product_uom_id": self.uom_unit.id,
                             "sell_rental_id": rental.id,
                             "price_unit": 50,
                         },
@@ -357,7 +356,7 @@ class TestSaleRentalExt(RentalStockCommon):
         )
         sell_order.action_confirm()
         line = sell_order.order_line[0]
-        vals = line._prepare_procurement_values(group_id=False)
+        vals = line._prepare_procurement_values()
         self.assertIn(
             self.warehouse0.sell_rented_product_route_id,
             vals.get("route_ids", []),

@@ -20,39 +20,42 @@ msgstr ""
 #: code:addons/rental_base/models/sale.py:0
 msgid ""
 "\n"
-"Order: %s\n"
-"Line with product: '%s'\n"
+"Order: %(order)s\n"
+"Line with product: '%(product)s'\n"
 "\n"
 "Please use instead the button 'Update Times' in the order to correctly update the order line's times, its timeline entry, contract and its stock moves and pickings as required."
 msgstr ""
 "\n"
-"Auftrag: %s\n"
-"Position mit Produkt: '%s'\n"
+"Auftrag: %(order)s\n"
+"Position mit Produkt: '%(product)s'\n"
 "\n"
 "Bitte stattdessen den Button 'Zeitraum ändern' verwenden, um die Zeiten in den Auftragszeilen, den dazugehörigen Zeitachsen-Eintrag, den Vertrag und die Lagerbewegungen bzw. Lieferscheinen (wenn nötig) korrekt zu aktualisieren."
 
 #. module: rental_base
 #. odoo-python
 #: code:addons/rental_base/wizard/update_sale_line_date.py:0
-msgid "<li>%s: %s - %s -> %s - %s</li>"
+msgid ""
+"%(product)s: %(old_start)s - %(old_end)s -> %(new_start)s - %(new_end)s"
 msgstr ""
 
 #. module: rental_base
 #. odoo-python
 #: code:addons/rental_base/wizard/update_sale_line_date.py:0
-msgid "<li>(All lines): %s - %s -> %s - %s</li>"
-msgstr "<li>(Alle Positionen): %s - %s -> %s - %s</li>"
+msgid ""
+"(All lines): %(old_start)s - %(old_end)s -> %(new_start)s - %(new_end)s"
+msgstr ""
+"(Alle Positionen): %(old_start)s - %(old_end)s -> %(new_start)s - "
+"%(new_end)s"
 
 #. module: rental_base
 #. odoo-python
 #: code:addons/rental_base/wizard/update_sale_line_date.py:0
-msgid "<li>(Lines: %s - %s): %s - %s -> %s - %s</li>"
-msgstr "<li>(Positionen: %s - %s): %s - %s -> %s - %s</li>"
-
-#. module: rental_base
-#: model_terms:ir.ui.view,arch_db:rental_base.sale_start_end_dates
-msgid "<span class=\"o_form_label font-weight-bold\">Service Period</span>"
-msgstr "<span class=\"o_form_label font-weight-bold\">Dienstzeit</span>"
+msgid ""
+"(Lines: %(from_line)s - %(to_line)s): %(old_start)s - %(old_end)s -> "
+"%(new_start)s - %(new_end)s"
+msgstr ""
+"(Positionen: %(from_line)s - %(to_line)s): %(old_start)s - %(old_end)s -> "
+"%(new_start)s - %(new_end)s"
 
 #. module: rental_base
 #: model_terms:ir.ui.view,arch_db:rental_base.view_order_form
@@ -162,11 +165,6 @@ msgid "Date in Lines"
 msgstr "Einzelne Positionen"
 
 #. module: rental_base
-#: model_terms:ir.ui.view,arch_db:rental_base.view_order_form
-msgid "Day(s)"
-msgstr "Tag(e)"
-
-#. module: rental_base
 #: model:ir.model.fields,field_description:rental_base.field_sale_order__default_end_date
 msgid "Default End Date"
 msgstr "Vorgabe-Enddatum"
@@ -199,16 +197,16 @@ msgid "Delivery"
 msgstr "Lieferungen"
 
 #. module: rental_base
-#: model_terms:ir.ui.view,arch_db:rental_base.view_order_form
-msgid "Description"
-msgstr "Beschreibung"
-
-#. module: rental_base
 #: model:ir.model,name:rental_base.model_update_sale_line_date_line
 msgid "Details for updating sale order line dates"
 msgstr "Details für das Aktualisieren der Datumsangaben in Auftragszeilen"
 
 #. module: rental_base
+#: model:ir.model.fields,field_description:rental_base.field_ir_sequence__display_name
+#: model:ir.model.fields,field_description:rental_base.field_product_template__display_name
+#: model:ir.model.fields,field_description:rental_base.field_sale_order__display_name
+#: model:ir.model.fields,field_description:rental_base.field_sale_order_line__display_name
+#: model:ir.model.fields,field_description:rental_base.field_sale_order_type__display_name
 #: model:ir.model.fields,field_description:rental_base.field_update_sale_line_date__display_name
 #: model:ir.model.fields,field_description:rental_base.field_update_sale_line_date_line__display_name
 msgid "Display Name"
@@ -225,6 +223,11 @@ msgid "From"
 msgstr "Von"
 
 #. module: rental_base
+#: model:ir.model.fields,field_description:rental_base.field_ir_sequence__id
+#: model:ir.model.fields,field_description:rental_base.field_product_template__id
+#: model:ir.model.fields,field_description:rental_base.field_sale_order__id
+#: model:ir.model.fields,field_description:rental_base.field_sale_order_line__id
+#: model:ir.model.fields,field_description:rental_base.field_sale_order_type__id
 #: model:ir.model.fields,field_description:rental_base.field_update_sale_line_date__id
 #: model:ir.model.fields,field_description:rental_base.field_update_sale_line_date_line__id
 msgid "ID"
@@ -274,11 +277,8 @@ msgstr "Eingehende Lieferungen"
 #. odoo-python
 #: code:addons/rental_base/models/sale.py:0
 msgid ""
-"Incoming shipment is in state %s. You cannot change"
-"                                         the end date anymore."
+"Incoming shipment is in state %s. You cannot change the end date anymore."
 msgstr ""
-"Die eingehende Lieferung ist im Status %s. Das Enddatum kann nicht mehr "
-"geändert werden."
 
 #. module: rental_base
 #: model_terms:ir.ui.view,arch_db:rental_base.view_order_form
@@ -292,9 +292,14 @@ msgid "Invoices"
 msgstr "Rechnungen"
 
 #. module: rental_base
-#: model_terms:ir.ui.view,arch_db:rental_base.view_order_form
-msgid "Invoicing"
-msgstr "Abrechnung"
+#: model:ir.model.fields,field_description:rental_base.field_sale_order__is_can_sell_rental
+msgid "Is Can Sell Rental"
+msgstr ""
+
+#. module: rental_base
+#: model:ir.model.fields,field_description:rental_base.field_sale_order__is_rental_line
+msgid "Is Rental Line"
+msgstr ""
 
 #. module: rental_base
 #: model:ir.model.fields,field_description:rental_base.field_sale_order__is_rental_order
@@ -328,6 +333,11 @@ msgid "Month(s)"
 msgstr "Monat(e)"
 
 #. module: rental_base
+#: model:ir.model.fields.selection,name:rental_base.selection__sale_order__is_of_rental_type__new_rental
+msgid "New Rental"
+msgstr ""
+
+#. module: rental_base
 #: model:ir.model.fields.selection,name:rental_base.selection__sale_order_line__order_type__normal
 msgid "Normal"
 msgstr "Normal"
@@ -351,25 +361,35 @@ msgstr ""
 #. odoo-python
 #: code:addons/rental_base/models/sale.py:0
 msgid ""
-"On the sale order line with product %s you are trying to sell a rented "
-"product with a quantity (%s) that is different from the rented quantity "
-"(%s). This is not supported."
+"On the sale order line with product %(product)s you are trying to sell a "
+"rented product with a quantity (%(qty)s) that is different from the rented "
+"quantity (%(rental_qty)s). This is not supported."
 msgstr ""
-"In der Verkaufsauftragszeile mit dem Produkt %s versuchen Sie, ein "
-"gemietetes Produkt mit einer Menge (%s) zu verkaufen, die von der gemieteten"
-" Menge (%s) abweicht. Dies wird nicht unterstützt."
+"In der Verkaufsauftragszeile mit dem Produkt %(product)s versuchen Sie, ein "
+"gemietetes Produkt mit einer Menge (%(qty)s) zu verkaufen, die von der "
+"gemieteten Menge (%(rental_qty)s) abweicht. Dies wird nicht unterstützt."
 
 #. module: rental_base
 #. odoo-python
 #: code:addons/rental_base/models/sale.py:0
 msgid ""
-"On the sale order line with rental service %s, you are trying to extend a "
-"rental with a rental quantity (%s) that is different from the quantity of "
-"the original rental (%s). This is not supported."
+"On the sale order line with product '%(product)s' the Product Quantity "
+"(%(qty)s) should be the number of time units (%(units)s) multiplied by the "
+"Rental Quantity (%(rental_qty)s)."
 msgstr ""
-"In der Verkaufsauftragszeile mit Mietservice %s versuchen Sie, eine Miete "
-"mit einer Mietmenge (%s) zu verlängern, die sich von der Menge "
-"derursprünglichen Miete (%s) unterscheidet. Dies wird nicht unterstützt."
+
+#. module: rental_base
+#. odoo-python
+#: code:addons/rental_base/models/sale.py:0
+msgid ""
+"On the sale order line with rental service %(product)s, you are trying to "
+"extend a rental with a rental quantity (%(qty)s) that is different from the "
+"quantity of the original rental (%(rental_qty)s). This is not supported."
+msgstr ""
+"In der Verkaufsauftragszeile mit Mietservice %(product)s versuchen Sie, eine"
+" Miete mit einer Mietmenge (%(qty)s) zu verlängern, die sich von der Menge "
+"derursprünglichen Miete (%(rental_qty)s) unterscheidet. Dies wird nicht "
+"unterstützt."
 
 #. module: rental_base
 #: model_terms:ir.actions.act_window,help:rental_base.action_rental_orders
@@ -382,23 +402,12 @@ msgstr ""
 "können eine Rechnung erstellen und die Zahlung einziehen."
 
 #. module: rental_base
-#: model_terms:ir.ui.view,arch_db:rental_base.view_order_form
-msgid "Order Information"
-msgstr "Auftragsinformation"
-
-#. module: rental_base
 #: model:ir.model.fields,field_description:rental_base.field_update_sale_line_date_line__order_line_id
 msgid "Order Line"
 msgstr "Auftragsposition"
 
 #. module: rental_base
-#: model_terms:ir.ui.view,arch_db:rental_base.view_order_form
-msgid "Order Reference"
-msgstr "Bestellnummer"
-
-#. module: rental_base
 #: model:ir.model.fields,field_description:rental_base.field_sale_order_line__order_type
-#: model_terms:ir.ui.view,arch_db:rental_base.view_order_form
 msgid "Order Type"
 msgstr "Auftragstyp"
 
@@ -408,14 +417,14 @@ msgid "Ordered Rental Time"
 msgstr "Mietzeit"
 
 #. module: rental_base
-#: model:ir.model.fields,help:rental_base.field_sale_order_type__is_rental_type
-msgid "Orders of this type are considered rental orders."
-msgstr "Aufträge dieser Art gelten als Mietaufträge."
-
-#. module: rental_base
 #: model:ir.ui.menu,name:rental_base.menu_customer_orders
 msgid "Orders"
 msgstr "Aufträge"
+
+#. module: rental_base
+#: model:ir.model.fields,help:rental_base.field_sale_order_type__is_rental_type
+msgid "Orders of this type are considered rental orders."
+msgstr "Aufträge dieser Art gelten als Mietaufträge."
 
 #. module: rental_base
 #: model:ir.actions.act_window,name:rental_base.stock_picking_action_picking_type_out
@@ -428,11 +437,8 @@ msgstr "Ausgehende Lieferungen"
 #. odoo-python
 #: code:addons/rental_base/models/sale.py:0
 msgid ""
-"Outgoing shipment is in state %s. You cannot change"
-"                                         the start date anymore."
+"Outgoing shipment is in state %s. You cannot change the start date anymore."
 msgstr ""
-"Die ausgehende Lieferung ist im Status %s. Das Startdatum kann nicht mehr "
-"geändert werden."
 
 #. module: rental_base
 #: model:ir.model.fields,field_description:rental_base.field_update_sale_line_date__line_ids
@@ -476,6 +482,11 @@ msgid "Rental"
 msgstr "Vermietung"
 
 #. module: rental_base
+#: model:ir.model.fields.selection,name:rental_base.selection__sale_order__is_of_rental_type__rental_extension
+msgid "Rental Extension"
+msgstr ""
+
+#. module: rental_base
 #: model:sale.order.type,name:rental_base.rental_sale_type
 #: model_terms:ir.ui.view,arch_db:rental_base.view_sales_order_filter
 msgid "Rental Order"
@@ -491,11 +502,6 @@ msgstr "Mietaufträge"
 #: model:ir.ui.menu,name:rental_base.menu_rental_positions
 msgid "Rental Positions"
 msgstr "Mietpositionen"
-
-#. module: rental_base
-#: model:ir.model.fields,field_description:rental_base.field_sale_order_type__is_rental_type
-msgid "Rental Type"
-msgstr "Mietart"
 
 #. module: rental_base
 #: model_terms:ir.ui.view,arch_db:rental_base.view_order_form
@@ -529,6 +535,16 @@ msgid "Rental Times"
 msgstr "Mietzeiten"
 
 #. module: rental_base
+#: model:ir.model.fields,field_description:rental_base.field_sale_order_type__is_rental_type
+msgid "Rental Type"
+msgstr "Mietart"
+
+#. module: rental_base
+#: model:ir.model.fields,field_description:rental_base.field_sale_order__is_of_rental_type
+msgid "Rental Type (Mirror)"
+msgstr ""
+
+#. module: rental_base
 #: model:ir.ui.menu,name:rental_base.menu_rental_root
 msgid "Rentals"
 msgstr "Vermietungen"
@@ -560,11 +576,6 @@ msgid "Sequence"
 msgstr "Sequenz"
 
 #. module: rental_base
-#: model_terms:ir.ui.view,arch_db:rental_base.sale_start_end_dates
-msgid "Service Period"
-msgstr "Leistungszeitraum"
-
-#. module: rental_base
 #: model:ir.actions.act_window,name:rental_base.action_rental_configuration
 #: model:ir.ui.menu,name:rental_base.menu_settings
 msgid "Settings"
@@ -587,9 +598,9 @@ msgid "To"
 msgstr "Bis"
 
 #. module: rental_base
-#: model_terms:ir.ui.view,arch_db:rental_base.view_order_form
-msgid "Transport"
-msgstr "Transport"
+#: model:ir.model,name:rental_base.model_sale_order_type
+msgid "Type of sale order"
+msgstr ""
 
 #. module: rental_base
 #: model_terms:ir.ui.view,arch_db:rental_base.update_sale_line_date_form
@@ -599,8 +610,8 @@ msgstr "Aktualisieren"
 #. module: rental_base
 #. odoo-python
 #: code:addons/rental_base/wizard/update_sale_line_date.py:0
-msgid "Update Date of Sale Order Lines<lu>"
-msgstr "Zeitraum der Auftragszeilen aktualisieren<lu>"
+msgid "Update Date of Sale Order Lines"
+msgstr ""
 
 #. module: rental_base
 #: model:ir.actions.act_window,name:rental_base.action_update_sale_line_date
@@ -659,8 +670,3 @@ msgid ""
 msgstr ""
 "Es ist nicht erlaubt, das 'Startdatum' in einer Auftragszeile eines "
 "bestätigten Auftrags zu ändern."
-
-#. module: rental_base
-#: model_terms:ir.ui.view,arch_db:rental_base.sale_start_end_dates
-msgid "to"
-msgstr "bis"

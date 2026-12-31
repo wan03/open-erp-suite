@@ -93,7 +93,7 @@ class TestRentalBase(RentalStockCommon):
                             "start_date": self.date_0101,
                             "end_date": self.date_0110,
                             "price_unit": 100,
-                            "product_uom": self.uom_day.id,
+                            "product_uom_id": self.uom_day.id,
                         },
                     ),
                     (
@@ -108,7 +108,7 @@ class TestRentalBase(RentalStockCommon):
                             "start_date": self.date_0101,
                             "end_date": self.date_0115,
                             "price_unit": 100,
-                            "product_uom": self.uom_day.id,
+                            "product_uom_id": self.uom_day.id,
                         },
                     ),
                 ],
@@ -168,7 +168,7 @@ class TestRentalBase(RentalStockCommon):
                     "start_date": self.date_0101,
                     "end_date": self.date_0110,
                     "price_unit": 100,
-                    "product_uom": self.uom_day.id,
+                    "product_uom_id": self.uom_day.id,
                     "order_id": self._create_rental_order(
                         self.partnerA.id, self.date_0101, self.date_0110
                     ).id,
@@ -188,7 +188,7 @@ class TestRentalBase(RentalStockCommon):
                     "start_date": self.date_0101,
                     "end_date": self.date_0110,
                     "price_unit": 100,
-                    "product_uom": self.uom_day.id,
+                    "product_uom_id": self.uom_day.id,
                     "order_id": self._create_rental_order(
                         self.partnerA.id, self.date_0101, self.date_0110
                     ).id,
@@ -227,7 +227,7 @@ class TestRentalBase(RentalStockCommon):
                             "start_date": self.date_0101,
                             "end_date": self.date_0110,
                             "price_unit": 100,
-                            "product_uom": self.uom_hour.id,
+                            "product_uom_id": self.uom_hour.id,
                         },
                     )
                 ],
@@ -260,7 +260,7 @@ class TestRentalBase(RentalStockCommon):
                             "start_date": self.date_0101,
                             "end_date": self.date_0120,
                             "price_unit": 100,
-                            "product_uom": self.uom_month.id,
+                            "product_uom_id": self.uom_month.id,
                         },
                     )
                 ],
@@ -293,7 +293,7 @@ class TestRentalBase(RentalStockCommon):
                             "start_date": self.date_0101,
                             "end_date": self.date_0120,
                             "price_unit": 100,
-                            "product_uom": self.uom_week.id,
+                            "product_uom_id": self.uom_week.id,
                         },
                     )
                 ],

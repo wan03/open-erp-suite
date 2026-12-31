@@ -1,15 +1,17 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <odoo>
+    <!-- Since 19.0 units have no category: a unit is defined relative to another
+         one. Hours are the reference unit of working time and a day is 8 hours;
+         a week is 7 days and a month 30 days (the factors 0.143 and 0.033 of
+         the former category, whose reference unit was the day). -->
     <record id="product_uom_month" model="uom.uom">
         <field name="name">Month(s)</field>
-        <field name="uom_type">bigger</field>
-        <field ref="uom.uom_categ_wtime" name="category_id" />
-        <field name="factor" eval="0.033" />
+        <field name="relative_factor" eval="30" />
+        <field name="relative_uom_id" ref="uom.product_uom_day" />
     </record>
     <record id="product_uom_week" model="uom.uom">
         <field name="name">Week(s)</field>
-        <field name="uom_type">bigger</field>
-        <field ref="uom.uom_categ_wtime" name="category_id" />
-        <field name="factor" eval="0.143" />
+        <field name="relative_factor" eval="7" />
+        <field name="relative_uom_id" ref="uom.product_uom_day" />
     </record>
 </odoo>
