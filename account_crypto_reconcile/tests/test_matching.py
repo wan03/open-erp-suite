@@ -101,7 +101,9 @@ class TestMatching(CryptoReconcileCommon):
             "missing_in_books",
         )
         at_edge = self.line(statement, quantity_atomic=400000)
-        self.assertEqual((at_edge.match_state, at_edge.movement_id), ("suggested", edge))
+        self.assertEqual(
+            (at_edge.match_state, at_edge.movement_id), ("suggested", edge)
+        )
         self.assertEqual(at_edge.match_by, "amount_time")
         self.assertEqual(
             self.line(statement, quantity_atomic=500000).match_state,

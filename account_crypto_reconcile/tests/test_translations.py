@@ -51,7 +51,9 @@ class TestTranslations(CryptoReconcileCommon):
             {"receipt", "deposit", "withdrawal", "trade", "fee", "transfer", "other"},
         )
         menu = self.env.ref("account_crypto_reconcile.menu_crypto_statement")
-        self.assertEqual(menu.with_context(lang="es_DO").name, "Conciliación con la fuente")
+        self.assertEqual(
+            menu.with_context(lang="es_DO").name, "Conciliación con la fuente"
+        )
         arch = (
             self.env.ref("account_crypto_reconcile.account_crypto_statement_view_form")
             .with_context(lang="es_DO")
@@ -62,6 +64,17 @@ class TestTranslations(CryptoReconcileCommon):
             "Importar archivo",
             "Falta en la fuente",
             "Dinero",
+            "Marcar como conciliado",
+        ):
+            self.assertIn(label, arch)
+        arch = (
+            self.env.ref(
+                "account_crypto_reconcile.account_crypto_statement_line_view_list"
+            )
+            .with_context(lang="es_DO")
+            .arch
+        )
+        for label in (
             "Crear movimiento",
             "Explicar",
             "Corregir",

@@ -12,13 +12,14 @@ const TEST_38_FILE = [
     "",
 ].join("\n");
 
-const LINES = ".o_field_widget[name='line_ids']";
+const LINES = ".o_field_widget[name='coin_line_ids']";
 
 registry.category("web_tour.tours").add("account_crypto_reconcile_statement_tour", {
     steps: () => [
         {
             content: "Import a file",
-            trigger: ".o_form_view button[name='action_open_import']:contains('Importar archivo')",
+            trigger:
+                ".o_form_view button[name='action_open_import']:contains('Importar archivo')",
             run: "click",
         },
         {
@@ -28,7 +29,8 @@ registry.category("web_tour.tours").add("account_crypto_reconcile_statement_tour
         },
         {
             content: "Choose the template",
-            trigger: ".o-autocomplete--dropdown-item:contains('Exportación de ejemplo')",
+            trigger:
+                ".o-autocomplete--dropdown-item:contains('Exportación de ejemplo')",
             run: "click",
         },
         {
@@ -48,7 +50,8 @@ registry.category("web_tour.tours").add("account_crypto_reconcile_statement_tour
         },
         {
             content: "The file is loaded",
-            trigger: ".modal div[name='data_file']:contains('extracto.csv'), .modal div[name='data_file'] input:value(extracto.csv)",
+            trigger:
+                ".modal div[name='data_file']:contains('extracto.csv'), .modal div[name='data_file'] input:value(extracto.csv)",
         },
         {
             content: "Import",
@@ -57,15 +60,18 @@ registry.category("web_tour.tours").add("account_crypto_reconcile_statement_tour
         },
         {
             content: "The first row is reconciled",
-            trigger: `${LINES} .o_data_row:contains('PAGO-0001'):contains('Conciliado')`,
+            trigger:
+                `${LINES} .o_data_row:contains('PAGO-0001'):contains('Conciliado')`,
         },
         {
             content: "The row with a different quantity is shown",
-            trigger: `${LINES} .o_data_row:contains('PAGO-0003'):contains('Cantidad diferente')`,
+            trigger:
+                `${LINES} .o_data_row:contains('PAGO-0003'):contains('Cantidad diferente')`,
         },
         {
             content: "Confirm the suggested row",
-            trigger: `${LINES} .o_data_row:contains('Sugerido') button[name='action_confirm']:contains('Confirmar')`,
+            trigger:
+                `${LINES} .o_data_row:contains('Sugerido') button[name='action_confirm']:contains('Confirmar')`,
             run: "click",
         },
         {
@@ -74,7 +80,8 @@ registry.category("web_tour.tours").add("account_crypto_reconcile_statement_tour
         },
         {
             content: "Explain the row with a different quantity",
-            trigger: `${LINES} .o_data_row:contains('PAGO-0003') button[name='action_explain']:contains('Explicar')`,
+            trigger:
+                `${LINES} .o_data_row:contains('PAGO-0003') button[name='action_explain']:contains('Explicar')`,
             run: "click",
         },
         {
@@ -93,12 +100,14 @@ registry.category("web_tour.tours").add("account_crypto_reconcile_statement_tour
         },
         {
             content: "Mark the statement as reconciled",
-            trigger: ".o_form_view button[name='action_done']:contains('Marcar como conciliado')",
+            trigger:
+                ".o_form_view button[name='action_done']:contains('Marcar como conciliado')",
             run: "click",
         },
         {
             content: "The statement is reconciled",
-            trigger: ".o_statusbar_status .o_arrow_button_current:contains('Conciliado')",
+            trigger:
+                ".o_statusbar_status .o_arrow_button_current:contains('Conciliado')",
         },
     ],
 });

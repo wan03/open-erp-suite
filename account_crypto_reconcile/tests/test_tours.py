@@ -44,7 +44,9 @@ class TestTours(CryptoReconcileCommon, HttpCase):
             sorted(statement.line_ids.mapped("match_state")),
             ["explained", "matched", "matched"],
         )
-        self.assertEqual(self.line(statement, "PAGO-0003").note, "Un satoshi de más en el archivo")
+        self.assertEqual(
+            self.line(statement, "PAGO-0003").note, "Un satoshi de más en el archivo"
+        )
         self.assertEqual(
             (mov_a | mov_b | mov_c).mapped("reconcile_state"),
             ["reconciled", "reconciled", "none"],

@@ -3,7 +3,7 @@
 """R85: what a person does with a line: create the missing movement,
 explain, correct, confirm or reject."""
 
-from odoo.exceptions import AccessError, UserError
+from odoo.exceptions import UserError
 from odoo.tests import tagged
 
 from .common import CSV_HEADER, CryptoReconcileCommon
@@ -52,7 +52,8 @@ class TestActions(CryptoReconcileCommon):
         self.opening(self.p_btc_w, "0.01000000", 6000.00, "2027-01-02 12:00:00")
         statement = self.statement()
         self.import_csv(
-            statement, CSV_HEADER + "HASH-9;20/01/2027 10:00;BTC;-0,00050000;0;Traslado;\n"
+            statement,
+            CSV_HEADER + "HASH-9;20/01/2027 10:00;BTC;-0,00050000;0;Traslado;\n",
         )
         line = self.line(statement, "HASH-9")
         self.assertEqual(line.match_state, "missing_in_books")
@@ -83,7 +84,8 @@ class TestActions(CryptoReconcileCommon):
         self.opening(self.p_btc_x, "0.01000000", 6000.00, "2027-01-02 12:00:00")
         statement = self.statement()
         self.import_csv(
-            statement, CSV_HEADER + "DEP-1;20/01/2027 10:00;BTC;0,00100000;0;Deposito;\n"
+            statement,
+            CSV_HEADER + "DEP-1;20/01/2027 10:00;BTC;0,00100000;0;Deposito;\n",
         )
         line = self.line(statement, "DEP-1")
         purchase = line.action_create_purchase()
@@ -106,7 +108,8 @@ class TestActions(CryptoReconcileCommon):
         self.opening(self.p_btc_x, "0.01000000", 6000.00, "2027-01-02 12:00:00")
         statement = self.statement(place=self.p_btc_x)
         self.import_csv(
-            statement, CSV_HEADER + "FEE-1;20/01/2027 10:00;BTC;-0,00001000;0;Comision;\n"
+            statement,
+            CSV_HEADER + "FEE-1;20/01/2027 10:00;BTC;-0,00001000;0;Comision;\n",
         )
         line = self.line(statement, "FEE-1")
         action = line.action_create_movement()
@@ -125,7 +128,8 @@ class TestActions(CryptoReconcileCommon):
         reference; when there is none the user is told what to do."""
         statement = self.statement()
         self.import_csv(
-            statement, CSV_HEADER + "PAGO-7;20/01/2027 10:00;BTC;0,001;0;Cobro;\n"
+            statement,
+            CSV_HEADER + "PAGO-7;20/01/2027 10:00;BTC;0,001;0;Cobro;\n",
         )
         line = self.line(statement, "PAGO-7")
         with self.assertRaisesRegex(UserError, "PAGO-7"):
@@ -136,12 +140,13 @@ class TestActions(CryptoReconcileCommon):
         explanation is logged."""
         statement = self.statement()
         self.import_csv(
-            statement, CSV_HEADER + "X-1;20/01/2027 10:00;BTC;0,001;0;Deposito;\n"
+            statement,
+            CSV_HEADER + "X-1;20/01/2027 10:00;BTC;0,001;0;Deposito;\n",
         )
         line = self.line(statement, "X-1")
         Wizard = self.env["account.crypto.statement.explain.wizard"]
         context = {"active_id": line.id, "active_model": line._name}
-        with self.assertRaises((AccessError, UserError)):
+        with self.assertRaises(UserError):  # AccessError is a UserError
             Wizard.with_user(self.dario).with_context(**context).create(
                 {"note": "No"}
             ).action_apply()
@@ -167,7 +172,8 @@ class TestActions(CryptoReconcileCommon):
         )
         statement = self.statement(place=self.p_btc_x)
         self.import_csv(
-            statement, CSV_HEADER + "LED-1;20/01/2027 10:00;BTC;0,00110000;0;Deposito;\n"
+            statement,
+            CSV_HEADER + "LED-1;20/01/2027 10:00;BTC;0,00110000;0;Deposito;\n",
         )
         line = self.line(statement, "LED-1")
         self.assertEqual(line.match_state, "quantity_differs")
@@ -196,7 +202,8 @@ class TestActions(CryptoReconcileCommon):
         self.transfer(self.p_btc_x, self.p_btc_w, "0.00050000", "2027-01-21 14:00:00")
         statement = self.statement(place=self.p_btc_x)
         self.import_csv(
-            statement, CSV_HEADER + "LED-2;20/01/2027 10:00;BTC;0,00110000;0;Deposito;\n"
+            statement,
+            CSV_HEADER + "LED-2;20/01/2027 10:00;BTC;0,00110000;0;Deposito;\n",
         )
         line = self.line(statement, "LED-2")
         with self.assertRaisesRegex(UserError, "no se puede anular"):
@@ -212,7 +219,8 @@ class TestActions(CryptoReconcileCommon):
         )
         statement = self.statement()
         self.import_csv(
-            statement, CSV_HEADER + "PAY-2;20/01/2027 10:00;BTC;0,0011;0;Cobro;\n"
+            statement,
+            CSV_HEADER + "PAY-2;20/01/2027 10:00;BTC;0,0011;0;Cobro;\n",
         )
         with self.assertRaises(UserError):
             self.line(statement, "PAY-2").action_correct()
@@ -221,11 +229,12 @@ class TestActions(CryptoReconcileCommon):
         """R85: the accountant reads statements but does not change them."""
         statement = self.statement()
         self.import_csv(
-            statement, CSV_HEADER + "X-2;20/01/2027 10:00;BTC;0,001;0;Deposito;\n"
+            statement,
+            CSV_HEADER + "X-2;20/01/2027 10:00;BTC;0,001;0;Deposito;\n",
         )
         as_dario = statement.with_user(self.dario)
         self.assertEqual(as_dario.line_ids.reference, "X-2")
-        with self.assertRaises((AccessError, UserError)):
+        with self.assertRaises(UserError):  # AccessError is a UserError
             as_dario.action_done()
-        with self.assertRaises((AccessError, UserError)):
+        with self.assertRaises(UserError):  # AccessError is a UserError
             as_dario.line_ids.action_create_movement()

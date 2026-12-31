@@ -11,7 +11,15 @@
     "license": "LGPL-3",
     "development_status": "Alpha",
     "depends": ["account_crypto_ledger"],
-    "data": [],
+    "data": [
+        "security/account_crypto_reconcile_security.xml",
+        "security/ir.model.access.csv",
+        "data/ir_sequence_data.xml",
+        "views/account_crypto_statement_views.xml",
+        "views/account_crypto_movement_views.xml",
+        "wizards/account_crypto_reconcile_wizard_views.xml",
+        "views/menus.xml",
+    ],
     "assets": {
         "web.assets_tests": [
             "account_crypto_reconcile/static/src/js/tours/*.esm.js",

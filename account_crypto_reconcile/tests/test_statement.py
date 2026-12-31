@@ -169,7 +169,8 @@ class TestStatement(CryptoReconcileCommon):
                     },
                     {"reference": "BROKEN", "kind": "receipt", "quantity": "1"},
                 ],
-                "balance": "0.00050000",
+                "balance": "0.0005",
+                "money_balances": {"USD": "12.50"},
             }
 
         self.patch(AccountCryptoPlace, "_crypto_source_rows", source_rows)
@@ -182,15 +183,16 @@ class TestStatement(CryptoReconcileCommon):
         self.assertEqual(self.line(statement, "TX1-0").movement_id, on_chain)
         self.assertEqual(self.line(statement, "LN-PAY-1").movement_id, lightning)
         self.assertEqual(self.line(statement, "TX1").movement_id, on_chain)
-        self.assertEqual(
-            set((self.line(statement, "TX1-0") | self.line(statement, "TX1"))
-                .mapped("match_state")),
-            {"matched"},
-        )
+        on_chain_lines = self.line(statement, "TX1-0") | self.line(statement, "TX1")
+        self.assertEqual(set(on_chain_lines.mapped("match_state")), {"matched"})
         unknown = self.line(statement, "TX-UNKNOWN")
         self.assertEqual(unknown.match_state, "missing_in_books")
         self.assertIn("BROKEN", statement.message_ids[0].body)
         self.assertEqual(statement.reported_balance_text, "0.00050000")
+        # R84: a money balance the source gives goes to the tab "Dinero"
+        self.assertEqual(statement.money_ids.currency_id, self.usd)
+        self.assertEqual(statement.money_ids.reported_text, "12.5")
+        self.assertEqual(statement.money_ids.journal_id, self.kraken_usd)
         self.assertEqual(statement.books_balance_display, "0.00120000 BTC")
         self.assertEqual(statement.balance_difference_display, "0.00070000 BTC")
         action = unknown.action_create_movement()

@@ -105,7 +105,10 @@ class TestImport(CryptoReconcileCommon):
         """R82: a file without a column the template names is refused as a
         whole."""
         statement = self.statement()
-        text = "Referencia;Fecha;Moneda;Comision;Tipo;Orden\nX;15/01/2027 10:00;BTC;0;Cobro;\n"
+        text = (
+            "Referencia;Fecha;Moneda;Comision;Tipo;Orden\n"
+            "X;15/01/2027 10:00;BTC;0;Cobro;\n"
+        )
         with self.assertRaisesRegex(UserError, "Cantidad"):
             self.import_csv(statement, text)
         self.assertFalse(statement.line_ids)
@@ -126,7 +129,11 @@ class TestImport(CryptoReconcileCommon):
             self.line(statement, "TZ-1").time, self.utc("2027-01-15 14:00:00")
         )
         offset = self.template.copy(
-            {"name": "Con desfase", "tz": "Asia/Tokyo", "date_format": "%Y-%m-%dT%H:%M:%S%z"}
+            {
+                "name": "Con desfase",
+                "tz": "Asia/Tokyo",
+                "date_format": "%Y-%m-%dT%H:%M:%S%z",
+            }
         )
         self.import_csv(
             statement,
