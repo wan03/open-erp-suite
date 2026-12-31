@@ -10,6 +10,7 @@ from odoo import fields
 from odoo.exceptions import AccessError
 from odoo.tests import HttpCase, tagged
 
+from ..utils import loads
 from .common import BinanceCommon, fail, ok
 
 QUERY = "/binancepay/openapi/v2/order/query"
@@ -136,6 +137,18 @@ class TestStates(BinanceCommon):
         payload.pop("bizId")
         self.env["payment.transaction"]._binance_handle_notification(payload)
         self.assertEqual(tx.state, "pending")
+
+    def test_56_parsing(self):
+        """R56: ``data`` as an object and the prepay id from ``bizId`` alone are
+        accepted; amounts are exact decimals."""
+        tx = self.pay()
+        payload = self.webhook_payload(tx)
+        payload["data"] = loads(payload["data"])
+        payload.pop("bizIdStr")
+        self.assertEqual(str(payload["bizId"]), "390000000000000017")
+        self.env["payment.transaction"]._binance_handle_notification(payload)
+        self.assertEqual(tx.state, "done")
+        self.assertAlmostEqual(tx.binance_commission, 0.19186992, places=8)
 
     def test_14_closed_after_paid(self):
         """Test 14 (R64): a done transaction that gets PAY_CLOSED stays done."""

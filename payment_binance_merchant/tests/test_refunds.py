@@ -8,6 +8,7 @@ import requests
 from odoo.exceptions import UserError
 from odoo.tests import tagged
 
+from ..utils import dumps, loads
 from .common import H4, BinanceCommon, fail
 
 REFUND = "/binancepay/openapi/order/refund"
@@ -294,6 +295,19 @@ class TestRefunds(BinanceCommon):
         self.assertNotIn("390000000000000017", payload["data"])
         self.notify(payload)
         self.assertEqual(child.state, "pending")
+
+    def test_56_refund_info_as_string(self):
+        """R56: ``refundInfo`` given as a JSON string is read like an object."""
+
+        tx = self.make_paid_tx()
+        self.fake.set(REFUND, self.refund_answer("PENDING"))
+        child = self.refund(tx, 295.0)
+        payload = self.refund_payload(tx, child)
+        data = loads(payload["data"])
+        data["refundInfo"] = dumps(data["refundInfo"])
+        payload["data"] = dumps(data)
+        self.notify(payload)
+        self.assertEqual(child.state, "done")
 
     def test_r75_payment_webhook_cannot_touch_refund(self):
         """A PAY webhook naming a refund child's request id finds nothing."""
