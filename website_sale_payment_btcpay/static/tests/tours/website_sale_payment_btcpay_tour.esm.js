@@ -60,6 +60,11 @@ registry.category("web_tour.tours").add("website_sale_payment_btcpay_shop", {
             run: "edit Santiago",
         },
         {
+            content: "Postal code",
+            trigger: "form.address_autoformat input[name=zip]",
+            run: "edit 51000",
+        },
+        {
             content: "Save the address",
             trigger: "a[name='website_sale_main_button']",
             run: "click",

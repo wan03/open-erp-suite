@@ -1,7 +1,9 @@
 # Copyright 2026 open-erp-suite contributors
 # License GPL-3.0 or later (https://www.gnu.org/licenses/gpl).
-"""Every user-visible string of the module has a Spanish translation (spec
-section 1)."""
+"""Spanish for every user-visible string (spec section 1). The module adds no
+text of its own: the shop's confirmation page shows the messages of
+`payment_btcpay_coins` (checked in Spanish by ``test_shop``). This test keeps
+it so: any new term must come with its .pot entry and its Spanish."""
 
 from odoo.tests import TransactionCase, tagged
 from odoo.tools.misc import file_path
@@ -19,7 +21,6 @@ class TestTranslations(TransactionCase):
         """Every term of the module's own .pot has a non-empty, non-fuzzy
         Spanish translation in es.po."""
         template = {entry.msgid for entry in self._po_entries(f"{MODULE}.pot")}
-        self.assertTrue(template)
         translated = {
             entry.msgid
             for entry in self._po_entries("es.po")
@@ -37,6 +38,5 @@ class TestTranslations(TransactionCase):
             )
             if source and source.strip() and kind in ("code", "model_terms")
         }
-        self.assertTrue(exported)
         template = {entry.msgid for entry in self._po_entries(f"{MODULE}.pot")}
         self.assertFalse(sorted(exported - template))

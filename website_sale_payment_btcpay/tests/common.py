@@ -40,6 +40,7 @@ class ShopBTCPayCommon(SaleBTCPayCommon):
                 "list_price": 590.0,
                 "taxes_id": [Command.clear()],
                 "is_published": True,
+                "company_id": cls.c1.id,
                 "website_id": cls.website.id,
             }
         )
@@ -48,6 +49,7 @@ class ShopBTCPayCommon(SaleBTCPayCommon):
             {
                 "street": "Calle Ficticia 1",
                 "city": "Santo Domingo",
+                "zip": "10101",
                 "phone": "+1 809 555 0101",
             }
         )
@@ -119,7 +121,8 @@ class ShopBTCPayCommon(SaleBTCPayCommon):
         )
 
     def webhook_aside(self, event, invoice_id, delivery):
-        response = self.send_webhook(event, invoice_id, delivery)
+        with self.allow_requests():
+            response = self.send_webhook(event, invoice_id, delivery)
         self.assertEqual(response.status_code, 200, response.text[:300])
         self.env.invalidate_all()
 
