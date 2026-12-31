@@ -11,7 +11,14 @@
     "license": "AGPL-3",
     "development_status": "Alpha",
     "depends": ["contract_payment_token"],
-    "data": [],
+    "data": [
+        "data/mail_templates.xml",
+        "views/contract_views.xml",
+        "views/contract_charge_attempt_views.xml",
+        "views/account_move_views.xml",
+        "views/res_config_settings_views.xml",
+        "views/portal_templates.xml",
+    ],
     "assets": {
         "web.assets_tests": [
             "contract_payment_link/static/tests/tours/*.esm.js",

@@ -10,8 +10,7 @@ from odoo.tests import Form, tagged
 from .common import LANG, SPEC_NOW, ContractLinkCommon
 
 BOTH = (
-    "Elija cobrar con el método de pago guardado o enviar un enlace de pago, "
-    "no ambos."
+    "Elija cobrar con el método de pago guardado o enviar un enlace de pago, no ambos."
 )
 
 
@@ -90,6 +89,8 @@ class TestContractLink(ContractLinkCommon):
         self.assertEqual(
             mail.subject, f"Su factura {invoice.name} está lista para pagar"
         )
+        self.assertTrue(mail.email_from)
+        self.assertNotEqual(mail.state, "exception")
         link = invoice._get_portal_payment_link()
         self.assertEqual(attempt.payment_link, link)
         self.assertIn("amount=1180.0", link)
@@ -101,7 +102,8 @@ class TestContractLink(ContractLinkCommon):
         # No payment was requested from any provider.
         self.assertFalse(self._transactions(invoice))
         # The R36 message on the contract names the new outcome.
-        self.assertIn("Enlace enviado", self.messages(self.k1.with_context(lang=LANG)))
+        label = dict(attempt._fields["outcome"]._description_selection(self.env))
+        self.assertIn(label["link_sent"], self.messages(self.k1))
 
     def test_92b_preparation_rules(self):
         """R122: the preparation rules of saved-method charges apply: a
@@ -202,6 +204,8 @@ class TestContractLink(ContractLinkCommon):
         first = self.to_p1(self.followup("2026-12-04 12:00:00"))
         self.assertEqual(len(first), 1)
         self.assertEqual(first.subject, subject)
+        self.assertTrue(first.email_from)
+        self.assertNotEqual(first.state, "exception")
         self.assertIn(attempt.payment_link, self.text(first))
         self.assertTrue(attempt.link_reminder_1_sent)
         self.assertFalse(self.to_p1(self.followup("2026-12-05 12:00:00")))
@@ -216,8 +220,14 @@ class TestContractLink(ContractLinkCommon):
         """R125 (test 94): with a pending transaction on 2026-12-04, no
         reminder."""
         invoice, __ = self.k1_link_sent()
-        self.tx(invoice)._set_pending()
+        tx = self.tx(invoice)
+        tx._set_pending()
         self.assertFalse(self.to_p1(self.followup("2026-12-04 12:00:00")))
+        # Once that payment fails, the reminder goes out.
+        tx._set_canceled()
+        reminder = self.to_p1(self.followup("2026-12-05 12:00:00"))
+        self.assertEqual(len(reminder), 1)
+        self.assertTrue(reminder.subject.startswith("Recordatorio"))
 
     def test_94c_reminder_days_setting(self):
         """R125: the company chooses the reminder days."""
@@ -382,7 +392,7 @@ class TestContractLink(ContractLinkCommon):
         self.assertEqual(self.env.company.contract_link_reminder_days_1, 3)
         self.assertEqual(self.env.company.contract_link_reminder_days_2, 7)
         self.assertEqual(self.env.company.contract_link_unpaid_days, 15)
-        settings = Form(self.env["res.config.settings"])
-        settings.contract_link_unpaid_days = 20
-        settings.save().execute()
+        self.env["res.config.settings"].create(
+            {"contract_link_unpaid_days": 20}
+        ).execute()
         self.assertEqual(self.env.company.contract_link_unpaid_days, 20)

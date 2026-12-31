@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 open-erp-suite contributors
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <record id="res_config_settings_view_form" model="ir.ui.view">
+        <field name="name">res.config.settings (contract_payment_link)</field>
+        <field name="model">res.config.settings</field>
+        <field
+            name="inherit_id"
+            ref="contract_payment_token.res_config_settings_view_form"
+        />
+        <field name="arch" type="xml">
+            <block id="contract_charge_settings" position="inside">
+                <!-- R125 -->
+                <setting
+                    id="contract_link_reminders"
+                    string="Payment link reminders (days after sending)"
+                    help="For contracts paid by link: email the customer again this many days after the link was sent, while the invoice is unpaid and no payment is under way (0 = no reminder)."
+                >
+                    <div class="d-flex gap-2">
+                        <field name="contract_link_reminder_days_1" class="oe_inline" />
+                        <span>and</span>
+                        <field name="contract_link_reminder_days_2" class="oe_inline" />
+                        <span>days</span>
+                    </div>
+                </setting>
+                <!-- R126 -->
+                <setting
+                    id="contract_link_unpaid"
+                    string="Consider the invoice unpaid after (days)"
+                    help="For contracts paid by link: an invoice still open this many days after its link was sent counts as unpaid, and the rule that stops unpaid contracts applies."
+                >
+                    <field name="contract_link_unpaid_days" class="oe_inline" />
+                    <span> days</span>
+                </setting>
+            </block>
+        </field>
+    </record>
+</odoo>

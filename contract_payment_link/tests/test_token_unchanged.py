@@ -92,11 +92,11 @@ class TestTokenUnchanged(ContractLinkCommon):
         attempts."""
         invoice = self._may_invoice()
         invoice.action_post()
-        self.attempts().unlink()
+        self.attempts().sudo().unlink()
         invoice.invalidate_recordset()
         invoice.with_user(self.laura).action_contract_charge()
         self.assertEqual(self.attempts().charge_mode, "token")
-        self.attempts().unlink()
+        self.attempts().sudo().unlink()
         self.ca._charge_put_on_hold("Prueba")
         self.ca._charge_resume()
         self.assertEqual(self.attempts().origin, "resume")

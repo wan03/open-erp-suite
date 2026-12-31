@@ -65,9 +65,7 @@ class TestTranslations(ContractLinkCommon):
         view = env["res.config.settings"].get_view(
             self.env.ref("account.res_config_settings_view_form").id
         )["arch"]
-        self.assertIn(
-            "Recordatorios del enlace de pago (días después del envío)", view
-        )
+        self.assertIn("Recordatorios del enlace de pago (días después del envío)", view)
         view = env["contract.contract"].get_view(
             self.env.ref("contract.contract_contract_form_view").id
         )["arch"]

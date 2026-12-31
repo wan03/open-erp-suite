@@ -24,8 +24,8 @@ tours.add("contract_payment_link_portal", {
             expectUnloadPage: true,
         },
         {
-            content: "The invoice's payment form offers the provider",
-            trigger: ".o_payment_form:contains(Proveedor de prueba)",
+            content: "The invoice's payment form offers the company's provider",
+            trigger: "#pay_with .o_payment_form:has([data-provider-code=none])",
         },
     ],
 });
@@ -33,9 +33,13 @@ tours.add("contract_payment_link_portal", {
 tours.add("contract_payment_link_backend", {
     steps: () => [
         {
+            content: "Open the invoicing tab",
+            trigger: ".o_notebook .nav-link[name=invoicing]",
+            run: "click",
+        },
+        {
             content: "The contract is paid by link",
-            trigger:
-                ".o_form_view .o_field_widget[name=charge_by_link] input:checked",
+            trigger: ".o_form_view .o_field_widget[name=charge_by_link] input:checked",
         },
         {
             content: "The option has its Spanish label",

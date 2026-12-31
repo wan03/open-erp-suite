@@ -871,6 +871,11 @@ source = "suite"
 licence = "AGPL-3"
 covers = "Automatic charges of contract invoices to a saved payment method"
 
+[module.contract_payment_link]
+source = "suite"
+licence = "AGPL-3"
+covers = "Contracts paid by a payment link emailed with each invoice, with reminders and the unpaid rule"
+
 # Test-only: holds the contract_payment_token tests that need Community's demo
 # payment provider. It is in no profile and must not be installed on a database in
 # use. It is listed only because every installable addon at the repository root needs

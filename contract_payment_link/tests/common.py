@@ -54,6 +54,7 @@ class ContractLinkCommon(ContractChargeCommon):
             login="ana.portal",
             password="ana.portal",
             name="Ana Pérez",
+            email="ana@ejemplo.test",
             groups="base.group_portal",
             partner_id=cls.p1.id,
         )

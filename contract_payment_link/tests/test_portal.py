@@ -29,7 +29,7 @@ class TestContractLinkPortal(ContractLinkCommon, HttpCase):
         self.assertEqual(page.status_code, 200)
         self.assertIn(f"/my/invoices/{invoice.id}", page.url)
         self.assertIn("o_payment_form", page.text)
-        self.assertIn("Proveedor de prueba", page.text)
+        self.assertIn(f'data-provider-id="{self.provider.id}"', page.text)
 
     def test_97_portal_section(self):
         """R129 (test 97): K1's portal page says how it is paid and lists the

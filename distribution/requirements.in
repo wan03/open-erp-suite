@@ -102,6 +102,7 @@ odoo-addon-website_sale_wishlist_keep==19.0.*
 ./automation_oca_send_time
 ./automation_oca_template
 ./automation_oca_whatsapp
+./contract_payment_link
 ./contract_payment_token
 ./contract_payment_token_demo_test
 ./contract_revenue_report
