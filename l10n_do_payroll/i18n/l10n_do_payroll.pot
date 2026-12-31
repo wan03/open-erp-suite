@@ -1,0 +1,429 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* l10n_do_payroll
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-31 17:00+0000\n"
+"PO-Revision-Date: 2026-12-31 17:00+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: l10n_do_payroll
+#. odoo-python
+#: code:addons/l10n_do_payroll/models/figure.py:0
+msgid ""
+"%(count)s confirmed payslips of periods ending on or after this date used "
+"this figure. They will not change; correct them if needed."
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields,help:l10n_do_payroll.field_base_time_parameter__l10n_do_figure
+#: model:ir.model.fields,help:l10n_do_payroll.field_base_time_parameter_version__l10n_do_figure
+msgid ""
+"A legal figure of Dominican payroll: each version needs a source, and only "
+"payroll managers change it."
+msgstr ""
+
+#. module: l10n_do_payroll
+#. odoo-python
+#: code:addons/l10n_do_payroll/models/figure.py:0
+msgid "A pending version has no value yet (%(code)s)."
+msgstr ""
+
+#. module: l10n_do_payroll
+#. odoo-python
+#: code:addons/l10n_do_payroll/models/figure.py:0
+msgid ""
+"A provisional figure was used: «%(name)s» from %(date)s (%(src)s). Check "
+"whether the final figure has been published."
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_base_time_parameter_version__l10n_do_bracket_ids
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll.figure_version_view_form
+msgid "Brackets"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_l10n_do_payroll_payslip_figure__code
+msgid "Code"
+msgstr ""
+
+#. module: l10n_do_payroll
+#. odoo-python
+#: code:addons/l10n_do_payroll/models/figure.py:0
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_base_time_parameter_version__l10n_do_payslip_count
+msgid "Confirmed payslips"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_base_time_parameter_version__l10n_do_affected_payslip_count
+msgid "Confirmed payslips in later periods"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields,help:l10n_do_payroll.field_base_time_parameter_version__l10n_do_payslip_count
+msgid "Confirmed payslips that used this version."
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_l10n_do_payroll_isr_bracket__create_uid
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_l10n_do_payroll_payslip_figure__create_uid
+msgid "Created by"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_l10n_do_payroll_isr_bracket__create_date
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_l10n_do_payroll_payslip_figure__create_date
+msgid "Created on"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll.figure_view_form
+msgid "Description"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_base_time_parameter__display_name
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_base_time_parameter_version__display_name
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_hr_payslip__display_name
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_l10n_do_payroll_isr_bracket__display_name
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_l10n_do_payroll_payslip_figure__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_base_time_parameter__l10n_do_figure
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_base_time_parameter_version__l10n_do_figure
+msgid "Dominican legal figure"
+msgstr ""
+
+#. module: l10n_do_payroll
+#. odoo-python
+#: code:addons/l10n_do_payroll/models/figure.py:0
+msgid "Each version of a legal figure needs its source (%(code)s)."
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_base_time_parameter_version__parameter_name
+msgid "Figure"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model,name:l10n_do_payroll.model_l10n_do_payroll_payslip_figure
+msgid "Figure used by a payslip"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll.figure_version_view_form
+msgid "Figure version"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_hr_payslip__l10n_do_figure_ids
+msgid "Figures used"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_l10n_do_payroll_isr_bracket__fixed_amount
+msgid "Fixed amount"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_l10n_do_payroll_isr_bracket__amount_from
+msgid "From"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_base_time_parameter__id
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_base_time_parameter_version__id
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_hr_payslip__id
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_l10n_do_payroll_isr_bracket__id
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_l10n_do_payroll_payslip_figure__id
+msgid "ID"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model,name:l10n_do_payroll.model_l10n_do_payroll_isr_bracket
+msgid "ISR scale bracket"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_l10n_do_payroll_isr_bracket__write_uid
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_l10n_do_payroll_payslip_figure__write_uid
+msgid "Last Updated by"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_l10n_do_payroll_isr_bracket__write_date
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_l10n_do_payroll_payslip_figure__write_date
+msgid "Last Updated on"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields,help:l10n_do_payroll.field_l10n_do_payroll_isr_bracket__amount_to
+msgid "Leave at zero for the last bracket."
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields,help:l10n_do_payroll.field_base_time_parameter_version__l10n_do_date_to
+msgid ""
+"Leave empty when the figure stays until a new version replaces it. Yearly "
+"figures end on 31 December, so that a later payslip never takes them "
+"silently."
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll.figure_view_form
+msgid "Legal figure"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.actions.act_window,name:l10n_do_payroll.action_figures
+#: model:ir.ui.menu,name:l10n_do_payroll.menu_figures
+msgid "Legal figures"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll.figure_version_view_form
+msgid "List them"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_l10n_do_payroll_payslip_figure__name
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll.figure_view_form
+msgid "Name"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_base_time_parameter_version__l10n_do_note
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll.figure_version_view_form
+msgid "Note"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll.figure_view_search
+msgid "Of the company"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields.selection,name:l10n_do_payroll.selection__base_time_parameter_version__l10n_do_state__oficial
+#: model:ir.model.fields.selection,name:l10n_do_payroll.selection__l10n_do_payroll_payslip_figure__state__oficial
+msgid "Official"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields,help:l10n_do_payroll.field_base_time_parameter_version__l10n_do_state
+msgid ""
+"Official: published by the authority. Provisional: expected to change; used "
+"with a warning. Pending: a change is known but its value is not published; "
+"payslips that need it stop."
+msgstr ""
+
+#. module: l10n_do_payroll
+#. odoo-python
+#: code:addons/l10n_do_payroll/models/figure.py:0
+msgid "Only payroll managers can change legal figures."
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_l10n_do_payroll_isr_bracket__amount_over
+msgid "Over"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model,name:l10n_do_payroll.model_hr_payslip
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_l10n_do_payroll_payslip_figure__payslip_id
+msgid "Payslip"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields,help:l10n_do_payroll.field_base_time_parameter_version__l10n_do_review_date
+msgid "Payslips from this date on warn that the figure should be checked."
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields.selection,name:l10n_do_payroll.selection__base_time_parameter_version__l10n_do_state__pendiente
+#: model:ir.model.fields.selection,name:l10n_do_payroll.selection__l10n_do_payroll_payslip_figure__state__pendiente
+msgid "Pending"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields.selection,name:l10n_do_payroll.selection__base_time_parameter_version__l10n_do_state__provisional
+#: model:ir.model.fields.selection,name:l10n_do_payroll.selection__l10n_do_payroll_payslip_figure__state__provisional
+msgid "Provisional"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_l10n_do_payroll_isr_bracket__rate
+msgid "Rate (%)"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_base_time_parameter_version__l10n_do_review_date
+msgid "Review from"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_l10n_do_payroll_isr_bracket__sequence
+msgid "Sequence"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll.figure_view_search
+msgid "Shared"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_base_time_parameter_version__l10n_do_shipped
+msgid "Shipped"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_base_time_parameter_version__l10n_do_source
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_l10n_do_payroll_payslip_figure__source
+msgid "Source"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_base_time_parameter_version__l10n_do_source_url
+msgid "Source URL"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_base_time_parameter_version__l10n_do_state
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_l10n_do_payroll_payslip_figure__state
+msgid "State"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_base_time_parameter__l10n_do_scale
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_base_time_parameter_version__l10n_do_scale
+msgid "Tax scale"
+msgstr ""
+
+#. module: l10n_do_payroll
+#. odoo-python
+#: code:addons/l10n_do_payroll/models/figure.py:0
+msgid ""
+"The brackets of the scale must be ascending, each one starting where the "
+"previous one ends, and only the last one without a top."
+msgstr ""
+
+#. module: l10n_do_payroll
+#. odoo-python
+#: code:addons/l10n_do_payroll/models/figure.py:0
+msgid ""
+"The figure «%(name)s» (%(code)s) from %(date)s is waiting to be published "
+"(%(src)s). Enter the published value before computing this payslip."
+msgstr ""
+
+#. module: l10n_do_payroll
+#. odoo-python
+#: code:addons/l10n_do_payroll/models/figure.py:0
+msgid ""
+"The figure «%(name)s» (%(code)s) in force on %(date)s is missing. A payroll "
+"administrator can add it, with its source, in Payroll › Configuration › "
+"Legal figures."
+msgstr ""
+
+#. module: l10n_do_payroll
+#. odoo-python
+#: code:addons/l10n_do_payroll/models/figure.py:0
+msgid ""
+"The figure «%(name)s» has not been reviewed since %(date)s. Check that it is"
+" still in force."
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields,help:l10n_do_payroll.field_base_time_parameter_version__l10n_do_source
+msgid "The publication the value comes from."
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields,help:l10n_do_payroll.field_l10n_do_payroll_isr_bracket__amount_over
+msgid "The rate applies to the income above this amount."
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields,help:l10n_do_payroll.field_base_time_parameter__l10n_do_scale
+#: model:ir.model.fields,help:l10n_do_payroll.field_base_time_parameter_version__l10n_do_scale
+msgid "The value is an income tax scale, entered one row per bracket."
+msgstr ""
+
+#. module: l10n_do_payroll
+#. odoo-python
+#: code:addons/l10n_do_payroll/models/figure.py:0
+msgid "The value «%(value)s» is not valid for the figure %(code)s."
+msgstr ""
+
+#. module: l10n_do_payroll
+#. odoo-python
+#: code:addons/l10n_do_payroll/models/figure.py:0
+msgid ""
+"This version of «%(name)s» was used by %(count)s confirmed payslips and "
+"cannot be changed or deleted. Add a new version and correct the payslips "
+"instead."
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model,name:l10n_do_payroll.model_base_time_parameter
+msgid "Time Parameter"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model,name:l10n_do_payroll.model_base_time_parameter_version
+msgid "Time Parameter Version"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_l10n_do_payroll_isr_bracket__amount_to
+msgid "To"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_base_time_parameter_version__l10n_do_date_to
+msgid "Valid until"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_l10n_do_payroll_payslip_figure__value
+msgid "Value"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_l10n_do_payroll_isr_bracket__version_id
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_l10n_do_payroll_payslip_figure__version_id
+msgid "Version"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_l10n_do_payroll_payslip_figure__date_from
+msgid "Version start"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll.figure_version_view_form
+msgid ""
+"confirmed payslips of periods ending on or after this start date used this "
+"figure. They do not change."
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll.figure_version_view_form
+msgid ""
+"confirmed payslips used this version: its value cannot change. Add a new "
+"version instead."
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll.figure_version_view_form
+msgid "e.g. resolution, notice or article"
+msgstr ""

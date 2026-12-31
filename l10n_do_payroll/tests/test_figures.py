@@ -35,7 +35,7 @@ class TestShippedFigures(DoPayrollCase):
     """Appendix A: the shipped figures, with no company."""
 
     def lookup(self, code, day):
-        return self.Parameter.l10n_do_figure(code, day, company=self.company)
+        return self.Parameter.l10n_do_get_figure(code, day, company=self.company)
 
     def test_appendix_a1_values(self):
         """Appendix A.1: social security and INFOTEP figures and their states."""
@@ -163,7 +163,10 @@ class TestShippedFigures(DoPayrollCase):
         self.assertEqual(user_version.value, "2000.0")
         self.assertIn("DO_DEP_ADIC", "\n".join(logs.output))
         count = self.Version.search_count([])
-        self.Parameter._l10n_do_load_figures()
+        with self.assertLogs(
+            "odoo.addons.l10n_do_payroll.models.figure", level="WARNING"
+        ):
+            self.Parameter._l10n_do_load_figures()
         self.assertEqual(self.Version.search_count([]), count, "nothing duplicated")
 
 
@@ -200,7 +203,7 @@ class TestLookup(DoPayrollCase):
 
     def lookup(self, day, code="DO_PRUEBA"):
         collector = Collector()
-        value = self.Parameter.with_context(lang="es_DO").l10n_do_figure(
+        value = self.Parameter.with_context(lang="es_DO").l10n_do_get_figure(
             code, day, company=self.company, collector=collector
         )
         return value, collector
@@ -238,7 +241,7 @@ class TestLookup(DoPayrollCase):
             ],
         )
         with self.assertRaisesRegex(UserError, "DO_PRUEBA"):
-            self.Parameter.l10n_do_figure("DO_PRUEBA", D(2025, 12, 1), self.company)
+            self.Parameter.l10n_do_get_figure("DO_PRUEBA", D(2025, 12, 1), self.company)
 
     def test_r11_unknown_code(self):
         """R11.3: a figure that does not exist at all is missing too."""
@@ -311,7 +314,7 @@ class TestLookup(DoPayrollCase):
         """R13: several missing figures are reported together."""
         collector = Collector()
         for code in ("DO_UNO", "DO_DOS"):
-            self.Parameter.l10n_do_figure(
+            self.Parameter.l10n_do_get_figure(
                 code, D(2026, 1, 1), self.company, collector=collector
             )
         with self.assertRaises(UserError) as error:
@@ -328,7 +331,7 @@ class TestLookup(DoPayrollCase):
         self.assertEqual(value, 15.0)
         other = self.env["res.company"].create({"name": "Otra Empresa de Prueba"})
         self.assertEqual(
-            self.Parameter.l10n_do_figure("DO_PRUEBA", D(2026, 3, 1), other), 10.0
+            self.Parameter.l10n_do_get_figure("DO_PRUEBA", D(2026, 3, 1), other), 10.0
         )
 
     def test_r31_company_figures_by_company(self):

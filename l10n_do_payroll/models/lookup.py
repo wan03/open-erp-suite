@@ -1,0 +1,39 @@
+# Copyright 2026 open-erp-suite contributors
+# License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
+"""What a computation looked up: figures and decisions used, and the errors,
+warnings and information it found (R11, R13, R21, R74)."""
+
+from odoo.exceptions import UserError
+
+
+class Collector:
+    """Gathers every missing figure and decision of one computation, so that one
+    message names all of them (R13), and what was used, for the payslip's
+    snapshot (R18, R22)."""
+
+    def __init__(self):
+        self.errors = []
+        # (code, message) of warnings (D-W1, D-W2) and information (D-I1...)
+        self.warnings = []
+        self.infos = []
+        # code -> base.time.parameter.version used
+        self.figures = {}
+        # code -> l10n_do.payroll.decision.answer used
+        self.decisions = {}
+
+    def error(self, message):
+        if message not in self.errors:
+            self.errors.append(message)
+
+    def warning(self, code, message):
+        if (code, message) not in self.warnings:
+            self.warnings.append((code, message))
+
+    def info(self, code, message):
+        if (code, message) not in self.infos:
+            self.infos.append((code, message))
+
+    def raise_if_errors(self):
+        """Stop the computation with every error found, in one message."""
+        if self.errors:
+            raise UserError("\n".join(self.errors))

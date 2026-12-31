@@ -18,6 +18,10 @@
         "l10n_do",
         "hr_holidays",
     ],
-    "data": [],
+    "data": [
+        "security/ir.model.access.csv",
+        "data/figures.xml",
+        "views/figure_views.xml",
+    ],
     "installable": True,
 }
