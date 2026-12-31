@@ -110,10 +110,8 @@ class TestTours(DoPayrollData, HttpCase):
         )
 
     def test_run_checks_and_confirmation(self):
-        """R75 (test 44): a run with Ana and Carla, Carla with an advance that
-        makes her net negative, confirmed in the browser. OCA payroll opens
-        pay runs to payroll managers only, so the manager takes the officer's
-        part of test 44 here."""
+        """R75: the payroll manager confirms a prepared run with Ana and Carla,
+        Carla with an advance that makes her net negative."""
         self._setup_people()
         self._officer_manages_ventas()
         self._answer("D2", "ninguno")
@@ -135,6 +133,68 @@ class TestTours(DoPayrollData, HttpCase):
             login="nomina_admin",
         )
         self.assertEqual((ana.state, carla.state), ("done", "verify"))
+
+    def test_44_run_by_the_officer(self):
+        """Test 44 (R75, R79, R92): the payroll officer creates the run of March
+        2026 with Ana and Carla in the browser, types Carla's advance of test
+        32, sees one payslip with errors and confirms the run: Ana's payslip is
+        confirmed and posted, Carla's stays with D-C7. The payroll manager
+        then reverses Ana's payslip and creates the corrected one."""
+        self._setup_people()
+        self._officer_manages_ventas()
+        self._answer("D2", "ninguno")
+        self.start_tour(
+            "/odoo/action-payroll.hr_payslip_run_action",
+            "l10n_do_payroll_officer_run_tour",
+            login="nomina_oficial",
+        )
+        run = self.env["hr.payslip.run"].search([("name", "=", "Nómina marzo 2026")])
+        self.assertEqual(run.create_uid, self.officer)
+        self.assertEqual(
+            (run.date_start, run.date_end), (D(2026, 3, 1), D(2026, 3, 31))
+        )
+        ana = run.slip_ids.filtered(lambda p: p.employee_id == self.ana)
+        carla = run.slip_ids.filtered(lambda p: p.employee_id == self.carla)
+        self.assertEqual((ana.state, carla.state), ("done", "verify"))
+        self.assertTrue(ana.move_id)
+        self.assertIn("D-C7", carla.l10n_do_check_ids.mapped("code"))
+        self.start_tour(
+            f"/odoo/action-payroll.hr_payslip_action/{ana.id}",
+            "l10n_do_payroll_reverse_tour",
+            login="nomina_admin",
+        )
+        self.assertTrue(ana.l10n_do_reversed)
+        self.assertEqual(ana.l10n_do_correction_ids.state, "verify")
+
+    def test_document_sent_by_the_officer(self):
+        """R94 (I9): the payroll officer sends Ana's pay stub by email from her
+        payslip; the email carries the document."""
+        self._setup_people()
+        self._officer_manages_ventas()
+        self.ana.work_email = "ana.ficticia@example.com"
+        self.ana.work_contact_id.lang = "es_DO"
+        slip = self.payslip(self.ana, 2026, 3)
+        slip.action_payslip_done()
+        self.start_tour(
+            f"/odoo/action-payroll.hr_payslip_action/{slip.id}",
+            "l10n_do_payroll_document_tour",
+            login="nomina_oficial",
+        )
+        message = slip.message_ids.filtered(
+            lambda m: m.message_type == "comment" and m.attachment_ids
+        )[:1]
+        self.assertIn("Volante de pago", message.subject)
+        self.assertIn(self.ana.work_contact_id, message.partner_ids)
+
+    def test_department_analytic_account(self):
+        """R84 (I8): the payroll manager sees the department's payroll
+        analytic account on its form, in Spanish."""
+        self._setup_people()
+        self.start_tour(
+            f"/odoo/action-hr.hr_department_kanban_action/{self.ventas.id}",
+            "l10n_do_payroll_department_tour",
+            login="nomina_admin",
+        )
 
     def test_reverse_and_correct(self):
         """R79 (test 44): the payroll manager reverses Ana's confirmed payslip
