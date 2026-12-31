@@ -202,16 +202,30 @@ class PaymentBtcpayReview(models.Model):
                     user or self.env.ref("base.user_admin", False) or self.env.user
                 ).id,
             )
-            if kind in CUSTOMER_MAIL_KINDS and tx.partner_id.email:
-                template = self.env.ref(
-                    "payment_btcpay_coins.mail_template_review_customer",
-                    raise_if_not_found=False,
-                )
-                if template:
-                    template.sudo().send_mail(review.id)
+            if kind in CUSTOMER_MAIL_KINDS:
+                review._btcpay_send_customer_mail()
         if message:
             review.message_post(body=message)
         return review
+
+    def _btcpay_send_customer_mail(self):
+        """R57: «Estamos revisando su pago» to the customer."""
+        self.ensure_one()
+        tx = self.transaction_id
+        template = self.env.ref(
+            "payment_btcpay_coins.mail_template_review_customer",
+            raise_if_not_found=False,
+        )
+        if not template:
+            return
+        if tx.partner_id.email:
+            template.sudo().send_mail(self.id)
+        elif tx.partner_email:
+            # A visitor's payment, made by the website's public partner.
+            template.sudo().send_mail(
+                self.id,
+                email_values={"email_to": tx.partner_email, "recipient_ids": []},
+            )
 
     # === DECISIONS (R52-R54, R60) === #
 

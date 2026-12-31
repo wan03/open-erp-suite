@@ -205,3 +205,26 @@ class TestPlaces(BTCPayCoinsHttpCommon):
         self.assertEqual(tx.btcpay_place_id.code, "link")
         tx.is_donation = True
         self.assertEqual(tx.btcpay_place_id.code, "donation")
+
+    @mute_logger(*_LOGGERS)
+    def test_21d_donation_underpaid(self):
+        """R34, R57: a donor who pays too little is told at the address they
+        gave, as the donation is made by the website's public partner."""
+        values = self.donate(self.coin_btc)
+        tx = self.env["payment.transaction"].search(
+            [("reference", "=", values["reference"])]
+        )
+        self.assertFalse(tx.partner_id.email)
+        response = self.checkout(values)
+        self.assertEqual(response.status_code, 303, response.text[:500])
+        self.env.invalidate_all()
+        self.fake.paid[tx.btcpay_invoiceId] = {"BTC-CHAIN": "0.00005"}
+        self.fake.set_invoice(
+            tx.btcpay_invoiceId,
+            status="Expired",
+            additionalStatus="PaidPartial",
+            paidAmount="295.00",
+        )
+        self.W("InvoiceExpired", tx.btcpay_invoiceId)
+        self.assertEqual(tx.state, "cancel")
+        self.assertEqual(len(self.donor_mails("Estamos revisando su pago")), 1)
