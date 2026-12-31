@@ -125,25 +125,19 @@ Common facts for all of them (our design unless noted):
   product shared by two companies can have different rules in each. (T25)
 - **R5. Rights.** A new group `rental_return.group_rental_charge_manager`, "Alquiler:
   gestor de cargos y depósitos", implies `sales_team.group_sale_salesman`. On install it
-  is given to `base.user_admin` only. | Action | Who | |
+  is given to `base.user_admin` only.
 
-  ***
-
-  ## |
-
-  | | See rentals, the overdue list, charges and deposits of orders they can read |
-  Salespeople (`sales_team.group_sale_salesman`) and stock users
-  (`stock.group_stock_user`) | | Record a return, damage or loss; create a draft charge
-  | Salespeople and stock users | | Confirm, waive or reduce a charge; edit policies and
-  reminder steps; stop reminders | Charges and deposits managers | | Make a charge
-  invoice | Charges and deposits managers who also have `account.group_account_invoice`
-  | | Register a deposit received | Users with `account.group_account_invoice` | |
-  Change a deposit's amount after confirmation; exempt an order or partner; hand over
-  without a deposit | Charges and deposits managers | | Settle a deposit (apply, refund)
-  | Charges and deposits managers who also have `account.group_account_invoice` | |
-  Choose a legal setting | `account.group_account_manager` | | See their own deposits,
-  receipts and settlements, and pay a deposit online | The customer, in the portal and
-  by the emailed link |
+  | Action                                                                                                | Who                                                                                       |
+  | ----------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------- |
+  | See rentals, the overdue list, charges and deposits of orders they can read                           | Salespeople (`sales_team.group_sale_salesman`) and stock users (`stock.group_stock_user`) |
+  | Record a return, damage or loss; create a draft charge                                                | Salespeople and stock users                                                               |
+  | Confirm, waive or reduce a charge; edit policies and reminder steps; stop reminders                   | Charges and deposits managers                                                             |
+  | Make a charge invoice                                                                                 | Charges and deposits managers who also have `account.group_account_invoice`               |
+  | Register a deposit received                                                                           | Users with `account.group_account_invoice`                                                |
+  | Change a deposit's amount after confirmation; exempt an order or partner; hand over without a deposit | Charges and deposits managers                                                             |
+  | Settle a deposit (apply, refund)                                                                      | Charges and deposits managers who also have `account.group_account_invoice`               |
+  | Choose a legal setting                                                                                | `account.group_account_manager`                                                           |
+  | See their own deposits, receipts and settlements, and pay a deposit online                            | The customer, in the portal and by the emailed link                                       |
 
   A forbidden action raises `AccessError`, or is hidden in the form. (T26)
 
@@ -270,6 +264,13 @@ Common facts for all of them (our design unless noted):
     step, due moment, date, mail message);
   - when the step asks for it, a "To Do" activity "Devolución atrasada" is created for
     the order's salesperson, due today.
+
+  **Rentals already overdue at installation get no email** (our design): the module
+  records its installation time, and the job skips every rental whose due moment is
+  before it, until that due moment changes. Those rentals still show in the overdue
+  list, and a user can send a reminder by hand from the rental. The acceptance test: a
+  rental due the day before installation gets no email from the job, and one due the day
+  after gets its first reminder. (T14)
 
   When the due moment changes (an extension, R18), steps already sent do not count for
   the new due moment. A manager may tick "No enviar avisos" on a rental (for example in
@@ -425,22 +426,18 @@ Common facts for all of them (our design unless noted):
 ## D. Late fees (`rental_late_fee`)
 
 - **R65. Policies.** A late-fee policy (`rental.late.fee.policy`, "Política de cargos
-  por retraso") has: name, company (required), active, and: | Field (Spanish) | Values |
-  Default | | ------------------------ |
+  por retraso") has a name, a company (required), active, and:
 
-  ***
-
-  | ------------------ | | Periodo | `hour` (por hora), `day` (por día), `month` (por
-  mes) | `day` | | Tarifa | amount per period per item, in the company's currency, > 0 |
-  — | | Tolerancia (horas) | grace, ≥ 0, two decimals | 0 | | Uso de la tolerancia |
-  `tolerance` (if lateness is within the grace, no fee; otherwise the whole lateness
-  counts), `deducted` (the grace is subtracted from the lateness) | `tolerance` | |
-  Redondeo | `started` (each started period counts in full), `exact` (fraction of
-  periods, two decimals, half up; not allowed with `month`) | `started` | | Tope |
-  `none`, `amount` (maximum per item, company currency), `percent_rental` (maximum per
-  item = % of the rental amount per item, R72) | `none` | | Valor del tope | amount or
-  percent (> 0, percent ≤ 1000) when the cap is not `none` | — | | Producto del cargo |
-  optional service product; empty = the company's late-fee product (R26) | empty |
+  | Field (Spanish)      | Values                                                                                                                                             | Default     |
+  | -------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- | ----------- |
+  | Periodo              | `hour` (por hora), `day` (por día), `month` (por mes)                                                                                              | `day`       |
+  | Tarifa               | amount per period per item, in the company's currency, > 0                                                                                         | —           |
+  | Tolerancia (horas)   | grace, ≥ 0, two decimals                                                                                                                           | 0           |
+  | Uso de la tolerancia | `tolerance` (if lateness is within the grace, no fee; otherwise the whole lateness counts), `deducted` (the grace is subtracted from the lateness) | `tolerance` |
+  | Redondeo             | `started` (each started period counts in full), `exact` (fraction of periods, two decimals, half up; not allowed with `month`)                     | `started`   |
+  | Tope                 | `none`, `amount` (maximum per item, company currency), `percent_rental` (maximum per item = % of the rental amount per item, R72)                  | `none`      |
+  | Valor del tope       | amount or percent (> 0, percent ≤ 1000) when the cap is not `none`                                                                                 | —           |
+  | Producto del cargo   | optional service product; empty = the company's late-fee product (R26)                                                                             | empty       |
 
   A constraint refuses `exact` with `month`, and a cap value missing or ≤ 0 when the cap
   is not `none`.
