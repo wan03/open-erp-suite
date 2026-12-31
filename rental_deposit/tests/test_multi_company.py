@@ -36,7 +36,9 @@ class TestMultiCompany(RentalDepositCommon):
         )
         self.assertFalse(env_c2["rental.deposit"].search([]))
         self.assertFalse(env_c2["rental.deposit.application"].search([]))
-        self.assertFalse(env_c2["account.payment"].search([("rental_deposit_id", "!=", False)]))
+        self.assertFalse(
+            env_c2["account.payment"].search([("rental_deposit_id", "!=", False)])
+        )
         self.assertEqual(
             self.env["rental.deposit"].search([("id", "=", deposit.id)]), deposit
         )
@@ -67,8 +69,12 @@ class TestMultiCompany(RentalDepositCommon):
         self.s_gen.product_tmpl_id.company_id = False
         self._set_deposit_rule(self.gen, "fixed", 800.0, company=self.company2)
         template = self.gen.product_tmpl_id
-        self.assertEqual(template.with_company(self.company).rental_deposit_value, 5000.0)
-        self.assertEqual(template.with_company(self.company2).rental_deposit_value, 800.0)
+        self.assertEqual(
+            template.with_company(self.company).rental_deposit_value, 5000.0
+        )
+        self.assertEqual(
+            template.with_company(self.company2).rental_deposit_value, 800.0
+        )
         self.assertEqual(self._quotation().rental_deposit_required, 10000.0)
 
     def test_r87_partner_exemption_per_company(self):

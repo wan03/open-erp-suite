@@ -96,7 +96,9 @@ class TestSettle(RentalDepositCommon):
         self.assertIn(self.customer, message.partner_ids)
         # The required amount is kept once settled
         self.assertEqual(deposit.amount_required, 10000.0)
-        self.assertEqual(deposit._rental_deposit_last_return().date().isoformat(), "2027-03-03")
+        self.assertEqual(
+            deposit._rental_deposit_last_return().date().isoformat(), "2027-03-03"
+        )
 
     def test_t21_charge_to_review_blocks(self):
         """T21 (R101): with a charge still to review, settling is refused."""
@@ -142,7 +144,9 @@ class TestSettle(RentalDepositCommon):
         with freeze_time(local("2027-03-04 09:00")):
             order_invoice = order._create_invoices()
             order_invoice.action_post()
-        _charge, charge_invoice = self._charge_invoice(order, 1600.0, "2027-03-04 11:00")
+        _charge, charge_invoice = self._charge_invoice(
+            order, 1600.0, "2027-03-04 11:00"
+        )
         wizard = self._settle_wizard(deposit)
         self.assertEqual(wizard.line_ids.move_id, order_invoice | charge_invoice)
         first, second = wizard.line_ids.sorted(lambda line: line.move_id.id)
@@ -207,7 +211,10 @@ class TestSettle(RentalDepositCommon):
             deposit.with_user(self.user_sal).action_settle()
         with self.assertRaises(AccessError):
             deposit.with_user(self.user_sal)._rental_deposit_settle(
-                "2027-03-05", [], self.bank, self.bank.outbound_payment_method_line_ids[:1]
+                "2027-03-05",
+                [],
+                self.bank,
+                self.bank.outbound_payment_method_line_ids[:1],
             )
         self.user_mgr.group_ids -= self.env.ref("account.group_account_invoice")
         with self.assertRaises(AccessError):

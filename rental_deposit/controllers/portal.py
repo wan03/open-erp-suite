@@ -28,7 +28,14 @@ class RentalDepositPaymentPortal(account_payment.PaymentPortal):
         return deposit
 
     @route()
-    def payment_pay(self, *args, amount=None, rental_deposit_id=None, access_token=None, **kwargs):
+    def payment_pay(
+        self,
+        *args,
+        amount=None,
+        rental_deposit_id=None,
+        access_token=None,
+        **kwargs,
+    ):
         if not rental_deposit_id:
             return super().payment_pay(
                 *args, amount=amount, access_token=access_token, **kwargs
@@ -72,7 +79,9 @@ class RentalDepositPaymentPortal(account_payment.PaymentPortal):
     ):
         form_values = super()._get_extra_payment_form_values(**kwargs)
         if rental_deposit_id:
-            deposit = self._rental_deposit_check(rental_deposit_id, rental_deposit_token)
+            deposit = self._rental_deposit_check(
+                rental_deposit_id, rental_deposit_token
+            )
             order = deposit.order_id
             form_values.update(
                 {

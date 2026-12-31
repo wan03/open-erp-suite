@@ -140,7 +140,9 @@ class TestTours(HttpCase):
         )
 
     def _deliver_and_return(self, order):
-        picking = order.picking_ids.filtered(lambda p: p.picking_type_code == "outgoing")
+        picking = order.picking_ids.filtered(
+            lambda p: p.picking_type_code == "outgoing"
+        )
         picking.action_assign()
         for move in picking.move_ids:
             move.write({"quantity": move.product_uom_qty, "picked": True})

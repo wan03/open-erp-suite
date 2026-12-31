@@ -401,7 +401,9 @@ class RentalDeposit(models.Model):
                 body=self.env._(
                     "Security deposit of %(amount)s requested for %(order)s.",
                     amount=formatLang(
-                        self.env, deposit.amount_required, currency_obj=deposit.currency_id
+                        self.env,
+                        deposit.amount_required,
+                        currency_obj=deposit.currency_id,
                     ),
                     order=deposit.order_id.name,
                 )
@@ -507,9 +509,9 @@ class RentalDeposit(models.Model):
     def _rental_deposit_set_total(self, move, total):
         """R97: set the unit price of the deposit line so that the document's
         total is ``total``, its taxes computed as included."""
-        line = move.invoice_line_ids.filtered(lambda line: line.display_type == "product")[
-            :1
-        ]
+        line = move.invoice_line_ids.filtered(
+            lambda line: line.display_type == "product"
+        )[:1]
         currency = move.currency_id
         rate = sum(
             tax.amount
@@ -770,7 +772,8 @@ class RentalDeposit(models.Model):
     def _rental_deposit_payment_link(self, amount):
         self.ensure_one()
         base_url = self.get_base_url()
-        return f"{base_url}/payment/pay?{url_encode(self._rental_deposit_payment_query(amount))}"
+        query = url_encode(self._rental_deposit_payment_query(amount))
+        return f"{base_url}/payment/pay?{query}"
 
     def _get_default_payment_link_values(self):
         """R94: the payment link asks for the outstanding amount, at most."""
@@ -1061,7 +1064,9 @@ class RentalDeposit(models.Model):
             (move, amount)
             for move, amount in applications
             if float_compare(
-                amount, move.amount_residual, precision_rounding=self.currency_id.rounding
+                amount,
+                move.amount_residual,
+                precision_rounding=self.currency_id.rounding,
             )
             < 0
         ]
@@ -1110,7 +1115,9 @@ class RentalDeposit(models.Model):
                     self._rental_deposit_receivable_lines(sources)
                     | self._rental_deposit_receivable_lines(move)
                 ).reconcile()
-            self._rental_deposit_record_application(move, amount, date, credit_note, done)
+            self._rental_deposit_record_application(
+                move, amount, date, credit_note, done
+            )
 
     def _rental_deposit_prepare_credit_note(self, credit_note, date):
         """Hook: a localisation may adapt the draft settlement credit note
@@ -1130,7 +1137,8 @@ class RentalDeposit(models.Model):
                     company=company.name,
                 )
             )
-        receivable = self.partner_id.with_company(company).property_account_receivable_id
+        partner = self.partner_id.with_company(company)
+        receivable = partner.property_account_receivable_id
         balance = self._rental_deposit_balance(difference, date)
         entry = (
             self.env["account.move"]

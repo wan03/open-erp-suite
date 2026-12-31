@@ -10,7 +10,11 @@ from odoo.tools.misc import formatLang
 from .res_company import DEPOSIT_DUE, DEPOSIT_MODES
 
 MANAGER_GROUP = "rental_return.group_rental_charge_manager"
-DEPOSIT_FIELDS = ("rental_deposit_mode", "rental_deposit_fixed", "rental_deposit_percent")
+DEPOSIT_FIELDS = (
+    "rental_deposit_mode",
+    "rental_deposit_fixed",
+    "rental_deposit_percent",
+)
 
 
 class SaleOrder(models.Model):
@@ -200,7 +204,9 @@ class SaleOrder(models.Model):
             if lines:
                 mode = order.rental_deposit_mode or "products"
                 if mode == "products":
-                    amount = sum(order._rental_deposit_line_amount(line) for line in lines)
+                    amount = sum(
+                        order._rental_deposit_line_amount(line) for line in lines
+                    )
                 elif mode == "fixed":
                     amount = order.rental_deposit_fixed
                 elif mode == "percent":

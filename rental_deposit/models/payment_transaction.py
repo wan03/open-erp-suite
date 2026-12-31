@@ -25,7 +25,9 @@ class PaymentTransaction(models.Model):
                 return deposit.name
         return super()._compute_reference_prefix(separator, **values)
 
-    def _create_child_transaction(self, amount, is_refund=False, **custom_create_values):
+    def _create_child_transaction(
+        self, amount, is_refund=False, **custom_create_values
+    ):
         """R104: a refund of a deposit transaction belongs to the deposit."""
         if self.rental_deposit_id and "rental_deposit_id" not in custom_create_values:
             custom_create_values["rental_deposit_id"] = self.rental_deposit_id.id

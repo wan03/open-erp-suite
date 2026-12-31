@@ -57,7 +57,9 @@ class RentalDepositCommon(RentalReturnCommon):
         )
         # A charges and deposits manager handles the deposits of every
         # salesperson's orders.
-        cls.user_mgr.group_ids += cls.env.ref("sales_team.group_sale_salesman_all_leads")
+        cls.user_mgr.group_ids += cls.env.ref(
+            "sales_team.group_sale_salesman_all_leads"
+        )
         company.write(
             {
                 "rental_deposit_account_id": cls.deposit_account.id,
@@ -215,7 +217,9 @@ class RentalDepositCommon(RentalReturnCommon):
         """SO-A, confirmed on 2027-02-25: deposit 10,000.00 requested."""
         return self._confirm(self._quotation(**kwargs))
 
-    def _register(self, deposit, amount=None, journal=None, at="2027-02-28 10:00", user=None):
+    def _register(
+        self, deposit, amount=None, journal=None, at="2027-02-28 10:00", user=None
+    ):
         """U-MGR registers ``amount`` in "Caja" (T20)."""
         user = user or self.user_mgr
         journal = journal or self.cash

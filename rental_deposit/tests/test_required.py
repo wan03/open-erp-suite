@@ -42,7 +42,11 @@ class TestRequiredDeposit(RentalDepositCommon):
             rental_qty=1,
             extra_lines=[
                 Command.create(
-                    {"product_id": self.cable.id, "product_uom_qty": 1, "price_unit": 500}
+                    {
+                        "product_id": self.cable.id,
+                        "product_uom_qty": 1,
+                        "price_unit": 500,
+                    }
                 )
             ],
         )

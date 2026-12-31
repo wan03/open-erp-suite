@@ -29,7 +29,9 @@ class AccountPayment(models.Model):
         "Two receipts of a deposit cannot have the same number.",
     )
 
-    def _prepare_move_line_default_vals(self, write_off_line_vals=None, force_balance=None):
+    def _prepare_move_line_default_vals(
+        self, write_off_line_vals=None, force_balance=None
+    ):
         """R92: the deposit's line of the payment carries the deposit."""
         lines = super()._prepare_move_line_default_vals(
             write_off_line_vals=write_off_line_vals, force_balance=force_balance

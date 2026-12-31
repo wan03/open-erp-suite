@@ -167,7 +167,9 @@ class TestFiscalDocument(RentalDepositCommon):
             lambda m: m.rental_deposit_role == "settlement"
         )
         self.assertEqual(credit_note.amount_total, 8474.58)
-        entry = deposit.move_ids.filtered(lambda m: m.rental_deposit_role == "difference")
+        entry = deposit.move_ids.filtered(
+            lambda m: m.rental_deposit_role == "difference"
+        )
         dr = entry.line_ids.filtered("debit")
         self.assertEqual((dr.account_id, dr.debit), (self.difference_account, 1525.42))
         self.assertEqual(deposit.amount_difference, 1525.42)
@@ -203,7 +205,9 @@ class TestFiscalDocument(RentalDepositCommon):
         order.with_user(self.user_mgr).write(
             {"rental_deposit_mode": "fixed", "rental_deposit_fixed": 12000.0}
         )
-        invoices = deposit.move_ids.filtered(lambda m: m.rental_deposit_role == "invoice")
+        invoices = deposit.move_ids.filtered(
+            lambda m: m.rental_deposit_role == "invoice"
+        )
         self.assertEqual(len(invoices), 2)
         self.assertEqual((invoices - invoice).amount_total, 2000.0)
         order.with_user(self.user_mgr).write({"rental_deposit_fixed": 9000.0})
