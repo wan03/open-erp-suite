@@ -12,7 +12,7 @@
   `account_crypto_ledger` of this repository through their documented extension points.
   The signature uses Python's standard `hmac`, `hashlib` and `base64`; requests go
   through `account_crypto_conversion`'s `_crypto_http_request`. Kraken's request and
-  answer shapes, error strings, permission names and the signature test vector come
-  from the spec only. `pyproject.toml` follows the other modules of this repository.
+  answer shapes, error strings, permission names and the signature test vector come from
+  the spec only. `pyproject.toml` follows the other modules of this repository.
 - Licence: LGPL-3; the only dependency is `account_crypto_conversion` (LGPL-3).
 - Encountered forbidden material: none
