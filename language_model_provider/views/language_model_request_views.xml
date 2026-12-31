@@ -1,0 +1,276 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 open-erp-suite contributors
+     License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl). -->
+<odoo>
+    <!-- R50, R54 -->
+    <record id="language_model_request_view_list" model="ir.ui.view">
+        <field name="name">language.model.request.list</field>
+        <field name="model">language.model.request</field>
+        <field name="arch" type="xml">
+            <list string="Request log" create="0" edit="0" delete="0">
+                <field name="date" />
+                <field name="user_id" widget="many2one_avatar_user" />
+                <field name="company_id" groups="base.group_multi_company" />
+                <field name="purpose" />
+                <field name="provider_id" />
+                <field name="model_name" optional="hide" />
+                <field name="status" />
+                <field name="error_kind" optional="show" />
+                <field name="reason" optional="hide" />
+                <field name="http_status" optional="hide" />
+                <field name="sent" optional="show" />
+                <field name="input_tokens" sum="Total" />
+                <field name="output_tokens" sum="Total" />
+                <field name="cost_company" sum="Total" />
+                <field name="duration_ms" optional="hide" />
+            </list>
+        </field>
+    </record>
+
+    <record id="language_model_request_view_form" model="ir.ui.view">
+        <field name="name">language.model.request.form</field>
+        <field name="model">language.model.request</field>
+        <field name="arch" type="xml">
+            <form string="Request" create="0" edit="0" delete="0">
+                <sheet>
+                    <group>
+                        <group name="who">
+                            <field name="date" />
+                            <field name="user_id" />
+                            <field
+                                name="company_id"
+                                groups="base.group_multi_company"
+                            />
+                            <field name="purpose" />
+                            <field name="res_model" />
+                            <field name="res_id" />
+                        </group>
+                        <group name="provider">
+                            <field name="provider_id" />
+                            <field name="provider_kind" />
+                            <field name="model_name" />
+                            <field name="location" />
+                        </group>
+                        <group name="outcome">
+                            <field name="status" />
+                            <field name="error_kind" />
+                            <field name="reason" />
+                            <field name="http_status" />
+                            <field name="error_code" />
+                            <field name="duration_ms" />
+                        </group>
+                        <group name="content">
+                            <field name="sent" />
+                            <field name="fields_sent" />
+                            <field name="message_count" />
+                            <field name="chars_sent" />
+                            <field name="masked" />
+                            <field name="request_hash" />
+                        </group>
+                        <group name="tokens">
+                            <field name="input_tokens" />
+                            <field name="output_tokens" />
+                            <field name="tokens_estimated" />
+                        </group>
+                        <group name="cost">
+                            <field name="cost_currency_id" invisible="1" />
+                            <field name="company_currency_id" invisible="1" />
+                            <field name="cost" />
+                            <field name="cost_company" />
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="language_model_request_view_pivot" model="ir.ui.view">
+        <field name="name">language.model.request.pivot</field>
+        <field name="model">language.model.request</field>
+        <field name="arch" type="xml">
+            <pivot string="Request log" sample="1">
+                <field name="user_id" type="row" />
+                <field name="date" interval="month" type="col" />
+                <field name="input_tokens" type="measure" />
+                <field name="output_tokens" type="measure" />
+                <field name="cost_company" type="measure" />
+            </pivot>
+        </field>
+    </record>
+
+    <record id="language_model_request_view_graph" model="ir.ui.view">
+        <field name="name">language.model.request.graph</field>
+        <field name="model">language.model.request</field>
+        <field name="arch" type="xml">
+            <graph string="Request log" type="bar" sample="1">
+                <field name="date" interval="month" />
+                <field name="status" />
+            </graph>
+        </field>
+    </record>
+
+    <record id="language_model_request_view_search" model="ir.ui.view">
+        <field name="name">language.model.request.search</field>
+        <field name="model">language.model.request</field>
+        <field name="arch" type="xml">
+            <search string="Request log">
+                <field name="user_id" />
+                <field name="provider_id" />
+                <field name="purpose" />
+                <filter
+                    name="this_month"
+                    string="This month"
+                    domain="[('date', '&gt;=', (context_today() + relativedelta(day=1)).strftime('%Y-%m-%d'))]"
+                />
+                <filter
+                    name="last_month"
+                    string="Last month"
+                    domain="[('date', '&gt;=', (context_today() + relativedelta(months=-1, day=1)).strftime('%Y-%m-%d')), ('date', '&lt;', (context_today() + relativedelta(day=1)).strftime('%Y-%m-%d'))]"
+                />
+                <separator />
+                <filter
+                    name="errors"
+                    string="Errors"
+                    domain="[('status', '=', 'error')]"
+                />
+                <filter
+                    name="refused"
+                    string="Refused requests"
+                    domain="[('status', 'in', ('refused', 'excluded'))]"
+                />
+                <filter
+                    name="reused"
+                    string="Reused answers"
+                    domain="[('status', '=', 'cache')]"
+                />
+                <separator />
+                <filter
+                    name="mine"
+                    string="My requests"
+                    domain="[('user_id', '=', uid)]"
+                />
+                <group>
+                    <filter
+                        name="group_user"
+                        string="User"
+                        context="{'group_by': 'user_id'}"
+                    />
+                    <filter
+                        name="group_provider"
+                        string="Provider"
+                        context="{'group_by': 'provider_id'}"
+                    />
+                    <filter
+                        name="group_purpose"
+                        string="Purpose"
+                        context="{'group_by': 'purpose'}"
+                    />
+                    <filter
+                        name="group_status"
+                        string="Status"
+                        context="{'group_by': 'status'}"
+                    />
+                    <filter
+                        name="group_month"
+                        string="Month"
+                        context="{'group_by': 'date:month'}"
+                    />
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="language_model_request_action" model="ir.actions.act_window">
+        <field name="name">Request log</field>
+        <field name="res_model">language.model.request</field>
+        <field name="view_mode">list,pivot,graph,form</field>
+        <field
+            name="context"
+        >{'pivot_row_groupby': ['user_id'], 'pivot_column_groupby': ['date:month'], 'pivot_measures': ['__count', 'input_tokens', 'output_tokens', 'cost_company']}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_empty_folder">No requests yet</p>
+            <p>
+                Each attempt to use a language model writes one row here, without the
+                texts sent or received.
+            </p>
+        </field>
+    </record>
+
+    <!-- R32 -->
+    <record id="language_model_legal_choice_view_list" model="ir.ui.view">
+        <field name="name">language.model.legal.choice.list</field>
+        <field name="model">language.model.legal.choice</field>
+        <field name="arch" type="xml">
+            <list string="History of decisions" create="0" edit="0" delete="0">
+                <field name="date" />
+                <field name="company_id" groups="base.group_multi_company" />
+                <field name="setting_label" />
+                <field name="value_label" />
+                <field name="source" />
+                <field name="user_id" widget="many2one_avatar_user" />
+                <field name="setting" optional="hide" />
+                <field name="value" optional="hide" />
+            </list>
+        </field>
+    </record>
+
+    <record id="language_model_legal_choice_view_search" model="ir.ui.view">
+        <field name="name">language.model.legal.choice.search</field>
+        <field name="model">language.model.legal.choice</field>
+        <field name="arch" type="xml">
+            <search string="History of decisions">
+                <field name="setting_label" />
+                <field name="user_id" />
+                <field name="company_id" groups="base.group_multi_company" />
+                <group>
+                    <filter
+                        name="group_setting"
+                        string="Setting"
+                        context="{'group_by': 'setting'}"
+                    />
+                    <filter
+                        name="group_company"
+                        string="Company"
+                        context="{'group_by': 'company_id'}"
+                    />
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="language_model_legal_choice_action" model="ir.actions.act_window">
+        <field name="name">History of decisions</field>
+        <field name="res_model">language.model.legal.choice</field>
+        <field name="view_mode">list</field>
+    </record>
+
+    <!-- Settings > Technical > Language models -->
+    <menuitem
+        id="menu_language_model_root"
+        name="Language models"
+        parent="base.menu_custom"
+        sequence="60"
+        groups="base.group_system"
+    />
+    <menuitem
+        id="menu_language_model_provider"
+        name="Providers"
+        parent="menu_language_model_root"
+        action="language_model_provider_action"
+        sequence="10"
+    />
+    <menuitem
+        id="menu_language_model_request"
+        name="Request log"
+        parent="menu_language_model_root"
+        action="language_model_request_action"
+        sequence="20"
+    />
+    <menuitem
+        id="menu_language_model_legal_choice"
+        name="History of decisions"
+        parent="menu_language_model_root"
+        action="language_model_legal_choice_action"
+        sequence="30"
+    />
+</odoo>
