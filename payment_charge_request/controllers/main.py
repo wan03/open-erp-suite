@@ -295,7 +295,12 @@ class PaymentChargeRequestController(http.Controller):
         if flow not in ("direct", "redirect"):
             raise ChargeRequestError(400, "Bad Request: flow")
         # Two payments at once: lock the charge's row until the end of the
-        # transaction, then read fresh amounts.
+        # transaction. Starts on the same charge run one after the other, and
+        # if another transaction changed the charge meanwhile (a payment
+        # confirmed, for example), the lock fails with a serialization error
+        # and Odoo retries the whole request on fresh data. Two customers who
+        # both complete a payment are still possible; R84 flags the
+        # over-payment.
         env.cr.execute(
             "SELECT id FROM payment_charge_request WHERE id = %s FOR UPDATE",
             (charge.id,),
