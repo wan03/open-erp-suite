@@ -279,6 +279,22 @@ class TestRefunds(BinanceCommon):
         self.assertEqual(tx.binance_remaining_attempts, 10)
         self.assertEqual(tx.binance_refunded_total, 0)
 
+    def test_r75_no_prepay_id(self):
+        """R57, R75: a refund webhook that names no prepay id at all changes
+        nothing."""
+        tx = self.make_paid_tx()
+        self.fake.set(REFUND, self.refund_answer("PENDING"))
+        child = self.refund(tx, 295.0)
+        payload = self.refund_payload(tx, child)
+        payload.pop("bizIdStr")
+        payload.pop("bizId")
+        payload["data"] = payload["data"].replace(
+            '"prepayId":"390000000000000017",', ""
+        )
+        self.assertNotIn("390000000000000017", payload["data"])
+        self.notify(payload)
+        self.assertEqual(child.state, "pending")
+
     def test_r75_payment_webhook_cannot_touch_refund(self):
         """A PAY webhook naming a refund child's request id finds nothing."""
         tx = self.make_paid_tx()

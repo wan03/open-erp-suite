@@ -128,6 +128,15 @@ class TestStates(BinanceCommon):
             tx.action_binance_query()
             self.assertEqual(tx.state, "done", status)
 
+    def test_57_no_prepay_id(self):
+        """R57: a payment webhook that names no prepay id changes nothing."""
+        tx = self.pay()
+        payload = self.webhook_payload(tx)
+        payload.pop("bizIdStr")
+        payload.pop("bizId")
+        self.env["payment.transaction"]._binance_handle_notification(payload)
+        self.assertEqual(tx.state, "pending")
+
     def test_14_closed_after_paid(self):
         """Test 14 (R64): a done transaction that gets PAY_CLOSED stays done."""
         tx = self.make_paid_tx()

@@ -506,7 +506,7 @@ class PaymentTransaction(models.Model):
         facts = self._binance_refund_facts(info)
         child = self._binance_find_refund(facts["request_id"])
         if not child:
-            _logger.info(
+            _logger.warning(
                 "Binance refund notification for unknown refund %s; nothing changed.",
                 facts["request_id"],
             )
@@ -538,7 +538,9 @@ class PaymentTransaction(models.Model):
             return self._binance_apply_refund(payment_data)
         status = payment_data.get("status")
         prepay_id = payment_data.get("prepay_id")
-        if prepay_id and str(prepay_id) != (self.provider_reference or ""):
+        if (prepay_id or payment_data.get("source") == "webhook") and str(
+            prepay_id or ""
+        ) != (self.provider_reference or ""):
             _logger.warning(
                 "Binance order %(trade_no)s: prepay id %(got)s is not the stored "
                 "%(stored)s; nothing changed.",
@@ -816,7 +818,12 @@ class PaymentTransaction(models.Model):
         """R72, R75, R76: the status mapping of a refund child."""
         source = self.source_transaction_id
         stored = source.provider_reference or ""
-        if any(prepay != stored for prepay in facts.get("prepay_ids") or []):
+        prepay_ids = facts.get("prepay_ids") or []
+        if (
+            (not prepay_ids and facts.get("source") == "webhook")
+            or not stored
+            or any(prepay != stored for prepay in prepay_ids)
+        ):
             _logger.warning(
                 "Binance refund %(request)s names prepay id %(got)s, not the stored "
                 "%(stored)s; nothing changed.",
