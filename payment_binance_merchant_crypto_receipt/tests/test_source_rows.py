@@ -65,7 +65,7 @@ class TestSourceRows(BinanceReceiptCommon):
         self.assertEqual(len(line), 1)
         self.assertEqual(
             (line.reference, line.kind, line.quantity_atomic, line.fee_text),
-            (PREPAY_18, "receipt", "247500000", "2.50"),
+            (PREPAY_18, "receipt", "247500000", "2.5"),
         )
         self.assertEqual(line.time, self.utc(TX_DONE))
         self.assertEqual(

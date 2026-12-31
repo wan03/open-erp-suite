@@ -165,8 +165,10 @@ class TestBTCPayReceipts(BTCPayReceiptCommon):
         self.assertFalse(movement.fee_quantity_atomic)
 
     def test_50_only_settled_payments(self):
-        """R49, R50: payments ``Processing`` or ``Invalid`` give no line; a
-        transaction with nothing settled yet waits (R39, R43)."""
+        """R40, R49, R50: an ``Invalid`` payment gives no line; one still
+        ``Processing`` gives a line that is not final, so a transaction with
+        nothing settled yet waits (R39, R43) and is recorded once BTCPay
+        settles it."""
         server = self.server
         server.add_invoice(
             INVOICE_17,
@@ -185,10 +187,22 @@ class TestBTCPayReceipts(BTCPayReceiptCommon):
         )
         invoice = self.w1_invoice()
         tx = self.transaction(self.btcpay, invoice, INVOICE_17)
-        self.assertEqual(tx._crypto_receipt_lines(), [])
+        lines = tx._crypto_receipt_lines()
+        self.assertEqual(
+            [(line["refs"]["payment"], line["final"]) for line in lines],
+            [("dddd01-0", False)],
+        )
         self.settle(tx, TX_DONE)
         self.assertEqual(invoice.payment_state, "paid")
         self.assertFalse(tx.crypto_movement_ids)
+        self.assertTrue(tx.crypto_pending)
+        self.assertEqual(
+            tx.crypto_error, "El valor recibido en BTC no cubre el pago registrado."
+        )
+        server.methods[INVOICE_17][0]["payments"][0]["status"] = "Settled"
+        tx.with_user(self.carla).action_crypto_retry()
+        self.assertFalse(tx.crypto_pending)
+        self.assertEqual(tx.crypto_movement_ids.crypto_payment_ref, "dddd01-0")
 
     def test_19_surcharge_and_overpayment(self):
         """Test 19 (R43, R49): ``paymentMethodFee`` 0.00000200 is the
