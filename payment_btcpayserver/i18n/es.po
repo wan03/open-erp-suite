@@ -1,0 +1,772 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* payment_btcpayserver
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-31 14:53+0000\n"
+"PO-Revision-Date: 2026-12-31 14:53+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: payment_btcpayserver
+#. odoo-python
+#: code:addons/payment_btcpayserver/models/payment_provider.py:0
+msgid ""
+"(the previous manual webhook must be removed in the BTCPay UI if still "
+"present)"
+msgstr "(si el webhook manual anterior sigue existiendo, elimínelo en la interfaz de BTCPay)"
+
+#. module: payment_btcpayserver
+#: model_terms:ir.ui.view,arch_db:payment_btcpayserver.payment_provider_form
+msgid "<span class=\"o_form_label\">BTCPay Store Name</span>"
+msgstr "<span class=\"o_form_label\">Nombre de la tienda en BTCPay</span>"
+
+#. module: payment_btcpayserver
+#: model_terms:ir.ui.view,arch_db:payment_btcpayserver.payment_provider_form
+msgid "<span class=\"o_form_label\">Connection Status</span>"
+msgstr "<span class=\"o_form_label\">Estado de la conexión</span>"
+
+#. module: payment_btcpayserver
+#: model_terms:ir.ui.view,arch_db:payment_btcpayserver.payment_provider_form
+msgid "<span class=\"o_form_label\">Webhook Endpoint</span>"
+msgstr "<span class=\"o_form_label\">Dirección del webhook</span>"
+
+#. module: payment_btcpayserver
+#: model_terms:ir.ui.view,arch_db:payment_btcpayserver.payment_provider_form
+msgid "<span class=\"o_form_label\">Webhook Status</span>"
+msgstr "<span class=\"o_form_label\">Estado del webhook</span>"
+
+#. module: payment_btcpayserver
+#: model:ir.model.fields,field_description:payment_btcpayserver.field_payment_provider__btcpay_api_key
+msgid "API Key"
+msgstr "Clave de API"
+
+#. module: payment_btcpayserver
+#. odoo-python
+#: code:addons/payment_btcpayserver/models/payment_provider.py:0
+#: model:ir.model.fields.selection,name:payment_btcpayserver.selection__payment_provider__code__btcpayserver
+msgid "BTCPay"
+msgstr "BTCPay"
+
+#. module: payment_btcpayserver
+#: model:ir.model.fields,field_description:payment_btcpayserver.field_payment_provider__btcpay_authorize_url
+msgid "BTCPay Authorization URL"
+msgstr "URL de autorización de BTCPay"
+
+#. module: payment_btcpayserver
+#: model:ir.model.fields,field_description:payment_btcpayserver.field_payment_transaction__btcpay_txid
+msgid "BTCPay Reference"
+msgstr "Referencia de BTCPay"
+
+#. module: payment_btcpayserver
+#: model_terms:ir.ui.view,arch_db:payment_btcpayserver.payment_provider_form
+msgid "BTCPay Refunds"
+msgstr "Reembolsos de BTCPay"
+
+#. module: payment_btcpayserver
+#: model_terms:ir.ui.view,arch_db:payment_btcpayserver.payment_provider_form
+msgid "BTCPay Server (Greenfield API)"
+msgstr "BTCPay Server (API Greenfield)"
+
+#. module: payment_btcpayserver
+#: model:ir.model.fields,field_description:payment_btcpayserver.field_payment_provider__btcpay_location
+msgid "BTCPay Server URL"
+msgstr "URL de BTCPay Server"
+
+#. module: payment_btcpayserver
+#. odoo-python
+#: code:addons/payment_btcpayserver/controllers/main.py:0
+msgid "BTCPay Server connected!"
+msgstr "¡BTCPay Server conectado!"
+
+#. module: payment_btcpayserver
+#: model:payment.provider,name:payment_btcpayserver.payment_provider_btcpayserver
+msgid "BTCPay Server payments"
+msgstr "Pagos con BTCPay Server"
+
+#. module: payment_btcpayserver
+#: model:ir.model.fields,field_description:payment_btcpayserver.field_payment_provider__btcpay_store_name
+msgid "BTCPay Store Name"
+msgstr "Nombre de la tienda en BTCPay"
+
+#. module: payment_btcpayserver
+#. odoo-python
+#: code:addons/payment_btcpayserver/models/payment_provider.py:0
+msgid "BTCPay connection test failed: %(error)s"
+msgstr "Falló la prueba de conexión con BTCPay: %(error)s"
+
+#. module: payment_btcpayserver
+#. odoo-python
+#: code:addons/payment_btcpayserver/models/payment_provider.py:0
+msgid "BTCPay did not return a webhook secret."
+msgstr "BTCPay no devolvió el secreto del webhook."
+
+#. module: payment_btcpayserver
+#: model:ir.model.fields,help:payment_btcpayserver.field_payment_provider__btcpay_authorize_url
+msgid ""
+"BTCPay page where the user authorizes this database to create invoices on "
+"one store and manage the webhook. Redirects back with the API key."
+msgstr "Página de BTCPay donde el usuario autoriza a esta base de datos a crear facturas en una tienda y a gestionar el webhook. Al terminar, vuelve aquí con la clave de API."
+
+#. module: payment_btcpayserver
+#: model:ir.model.fields,help:payment_btcpayserver.field_payment_transaction__btcpay_refund_link
+msgid ""
+"BTCPay refunds are pull payments: the customer must open this link and enter"
+" a destination (on-chain address or Lightning) to claim the refund. Send the"
+" link to the customer after creating the refund."
+msgstr "Los reembolsos de BTCPay son pagos a reclamar: el cliente debe abrir este enlace e indicar un destino (dirección en cadena o Lightning) para reclamar el reembolso. Envíe el enlace al cliente después de crear el reembolso."
+
+#. module: payment_btcpayserver
+#. odoo-python
+#: code:addons/payment_btcpayserver/models/payment_provider.py:0
+msgid "BTCPay webhook"
+msgstr "Webhook de BTCPay"
+
+#. module: payment_btcpayserver
+#. odoo-python
+#: code:addons/payment_btcpayserver/models/payment_transaction.py:0
+msgid "BTCPay: Invoice settled (manually marked as settled in BTCPay)."
+msgstr "BTCPay: Factura liquidada (marcada como liquidada a mano en BTCPay)."
+
+#. module: payment_btcpayserver
+#. odoo-python
+#: code:addons/payment_btcpayserver/models/payment_transaction.py:0
+msgid ""
+"BTCPay: Invoice settled, but the customer overpaid - manual review required."
+msgstr "BTCPay: Factura liquidada, pero el cliente pagó de más; requiere revisión manual."
+
+#. module: payment_btcpayserver
+#. odoo-python
+#: code:addons/payment_btcpayserver/models/payment_transaction.py:0
+msgid "BTCPay: Invoice status: Expired."
+msgstr "BTCPay: Estado de la factura: vencida."
+
+#. module: payment_btcpayserver
+#. odoo-python
+#: code:addons/payment_btcpayserver/controllers/main.py:0
+msgid "BTCPay: Missing invoice ID in notification data."
+msgstr "BTCPay: Falta el ID de la factura en los datos de la notificación."
+
+#. module: payment_btcpayserver
+#. odoo-python
+#: code:addons/payment_btcpayserver/controllers/main.py:0
+msgid "BTCPay: No transaction found matching reference %(ref)s."
+msgstr "BTCPay: No se encontró ninguna transacción con la referencia %(ref)s."
+
+#. module: payment_btcpayserver
+#. odoo-python
+#: code:addons/payment_btcpayserver/controllers/main.py:0
+msgid "BTCPay: No unique transaction found matching the invoice ID."
+msgstr "BTCPay: No se encontró una única transacción con ese ID de factura."
+
+#. module: payment_btcpayserver
+#. odoo-python
+#: code:addons/payment_btcpayserver/models/payment_transaction.py:0
+msgid "BTCPay: Payment seen in mempool, waiting for confirmations."
+msgstr "BTCPay: Pago visto en la mempool, a la espera de confirmaciones."
+
+#. module: payment_btcpayserver
+#. odoo-python
+#: code:addons/payment_btcpayserver/controllers/main.py:0
+msgid "BTCPay: Received an invalid invoice response."
+msgstr "BTCPay: Se recibió una respuesta de factura no válida."
+
+#. module: payment_btcpayserver
+#. odoo-python
+#: code:addons/payment_btcpayserver/models/payment_transaction.py:0
+msgid "BTCPay: Received data with invalid payment status: Invalid."
+msgstr "BTCPay: Se recibieron datos con un estado de pago no válido: Invalid."
+
+#. module: payment_btcpayserver
+#. odoo-python
+#: code:addons/payment_btcpayserver/models/payment_transaction.py:0
+msgid "BTCPay: Received data with unknown payment status: %(status)s."
+msgstr "BTCPay: Se recibieron datos con un estado de pago desconocido: %(status)s."
+
+#. module: payment_btcpayserver
+#. odoo-python
+#: code:addons/payment_btcpayserver/models/payment_transaction.py:0
+msgid "BTCPay: Received payment data with missing reference."
+msgstr "BTCPay: Se recibieron datos de pago sin referencia."
+
+#. module: payment_btcpayserver
+#. odoo-python
+#: code:addons/payment_btcpayserver/controllers/main.py:0
+msgid ""
+"BTCPay: Refund payout completed - the money was sent to the customer's "
+"claimed destination."
+msgstr "BTCPay: Pago del reembolso completado; el dinero se envió al destino que indicó el cliente."
+
+#. module: payment_btcpayserver
+#. odoo-python
+#: code:addons/payment_btcpayserver/controllers/main.py:0
+msgid "BTCPay: Refund payout state update: %(state)s (%(event)s)."
+msgstr "BTCPay: Cambio de estado del pago del reembolso: %(state)s (%(event)s)."
+
+#. module: payment_btcpayserver
+#. odoo-python
+#: code:addons/payment_btcpayserver/models/payment_transaction.py:0
+msgid ""
+"BTCPay: Refund pull payment created, waiting for the customer to claim it "
+"via the refund link (see the Refund Claim Link field)."
+msgstr "BTCPay: Reembolso creado como pago a reclamar; se espera a que el cliente lo reclame con el enlace de reembolso (vea el campo Enlace para reclamar el reembolso)."
+
+#. module: payment_btcpayserver
+#. odoo-python
+#: code:addons/payment_btcpayserver/controllers/main.py:0
+msgid "BTCPay: The created invoice response is incomplete."
+msgstr "BTCPay: La respuesta de la factura creada está incompleta."
+
+#. module: payment_btcpayserver
+#. odoo-python
+#: code:addons/payment_btcpayserver/controllers/main.py:0
+msgid ""
+"BTCPay: The existing invoice amount or currency does not match the "
+"transaction."
+msgstr "BTCPay: El importe o la moneda de la factura existente no coinciden con la transacción."
+
+#. module: payment_btcpayserver
+#. odoo-python
+#: code:addons/payment_btcpayserver/controllers/main.py:0
+msgid "BTCPay: The existing invoice response is incomplete."
+msgstr "BTCPay: La respuesta de la factura existente está incompleta."
+
+#. module: payment_btcpayserver
+#. odoo-python
+#: code:addons/payment_btcpayserver/models/payment_transaction.py:0
+msgid ""
+"BTCPay: The invoice expired but a payment was received (%(status)s) - manual"
+" review required."
+msgstr "BTCPay: La factura venció pero se recibió un pago (%(status)s); requiere revisión manual."
+
+#. module: payment_btcpayserver
+#. odoo-python
+#: code:addons/payment_btcpayserver/controllers/main.py:0
+msgid "BTCPay: The invoice is already linked to another transaction."
+msgstr "BTCPay: La factura ya está vinculada a otra transacción."
+
+#. module: payment_btcpayserver
+#. odoo-python
+#: code:addons/payment_btcpayserver/controllers/main.py:0
+msgid "BTCPay: The notification invoice does not match the transaction."
+msgstr "BTCPay: La factura de la notificación no corresponde a la transacción."
+
+#. module: payment_btcpayserver
+#. odoo-python
+#: code:addons/payment_btcpayserver/controllers/main.py:0
+msgid "BTCPay: The notification order does not match the transaction."
+msgstr "BTCPay: El pedido de la notificación no corresponde a la transacción."
+
+#. module: payment_btcpayserver
+#. odoo-python
+#: code:addons/payment_btcpayserver/models/payment_transaction.py:0
+msgid "BTCPay: The original transaction has no BTCPay invoice to refund."
+msgstr "BTCPay: La transacción original no tiene una factura de BTCPay que reembolsar."
+
+#. module: payment_btcpayserver
+#. odoo-python
+#: code:addons/payment_btcpayserver/controllers/main.py:0
+msgid ""
+"BTCPay: The payment invoice could not be created. Please try again shortly."
+msgstr "BTCPay: No se pudo crear la factura de pago. Inténtelo de nuevo en unos momentos."
+
+#. module: payment_btcpayserver
+#. odoo-python
+#: code:addons/payment_btcpayserver/models/payment_transaction.py:0
+msgid ""
+"BTCPay: The refund cannot be created: only %(amount)s remain refundable on "
+"this transaction (other refunds are already pending or completed)."
+msgstr "BTCPay: No se puede crear el reembolso: solo quedan %(amount)s por reembolsar en esta transacción (otros reembolsos ya están pendientes o completados)."
+
+#. module: payment_btcpayserver
+#. odoo-python
+#: code:addons/payment_btcpayserver/controllers/main.py:0
+msgid ""
+"BTCPay: The refund payout was cancelled in BTCPay - handle it manually (e.g."
+" recreate the payout on the store)."
+msgstr "BTCPay: El pago del reembolso se canceló en BTCPay; gestiónelo a mano (por ejemplo, vuelva a crear el pago en la tienda)."
+
+#. module: payment_btcpayserver
+#. odoo-python
+#: code:addons/payment_btcpayserver/models/payment_transaction.py:0
+msgid "BTCPay: The refund request failed: %(error)s"
+msgstr "BTCPay: Falló la solicitud de reembolso: %(error)s"
+
+#. module: payment_btcpayserver
+#. odoo-python
+#: code:addons/payment_btcpayserver/models/payment_transaction.py:0
+msgid ""
+"BTCPay: The refund response is missing the pull payment id or claim link."
+msgstr "BTCPay: A la respuesta del reembolso le falta el ID del pago a reclamar o el enlace para reclamarlo."
+
+#. module: payment_btcpayserver
+#. odoo-python
+#: code:addons/payment_btcpayserver/controllers/main.py:0
+msgid ""
+"BTCPay: The stored invoice could not be retrieved. Please try again shortly."
+msgstr "BTCPay: No se pudo obtener la factura guardada. Inténtelo de nuevo en unos momentos."
+
+#. module: payment_btcpayserver
+#. odoo-python
+#: code:addons/payment_btcpayserver/controllers/main.py:0
+msgid "Back to the payment provider"
+msgstr "Volver al proveedor de pago"
+
+#. module: payment_btcpayserver
+#: model:ir.model.fields,field_description:payment_btcpayserver.field_payment_provider__code
+msgid "Code"
+msgstr "Código"
+
+#. module: payment_btcpayserver
+#: model_terms:ir.ui.view,arch_db:payment_btcpayserver.payment_provider_form
+msgid "Connect BTCPay Server"
+msgstr "Conectar BTCPay Server"
+
+#. module: payment_btcpayserver
+#. odoo-python
+#: code:addons/payment_btcpayserver/models/payment_provider.py:0
+msgid "Connected to store \"%(store)s\"."
+msgstr "Conectado a la tienda «%(store)s»."
+
+#. module: payment_btcpayserver
+#. odoo-python
+#: code:addons/payment_btcpayserver/models/payment_provider.py:0
+msgid "Connection OK: store \"%(store)s\". %(webhook)s"
+msgstr "Conexión correcta: tienda «%(store)s». %(webhook)s"
+
+#. module: payment_btcpayserver
+#: model:ir.model.fields,field_description:payment_btcpayserver.field_payment_provider__btcpay_connection_status
+msgid "Connection Status"
+msgstr "Estado de la conexión"
+
+#. module: payment_btcpayserver
+#. odoo-python
+#: code:addons/payment_btcpayserver/models/payment_provider.py:0
+msgid "Could not build the BTCPay authorization URL."
+msgstr "No se pudo construir la URL de autorización de BTCPay."
+
+#. module: payment_btcpayserver
+#. odoo-python
+#: code:addons/payment_btcpayserver/models/payment_provider.py:0
+msgid "Credentials incomplete (URL, API key, store id)."
+msgstr "Credenciales incompletas (URL, clave de API, ID de tienda)."
+
+#. module: payment_btcpayserver
+#: model:ir.model.fields.selection,name:payment_btcpayserver.selection__payment_provider__btcpay_refund_variant__currentrate
+msgid "CurrentRate - crypto amount at the current rate"
+msgstr "CurrentRate: importe en criptomoneda al tipo de cambio actual"
+
+#. module: payment_btcpayserver
+#: model:ir.model.fields,help:payment_btcpayserver.field_payment_transaction__btcpay_txid
+msgid ""
+"Currently holds the checkout link of the BTCPay invoice, not an on-chain "
+"transaction id."
+msgstr "Contiene el enlace de pago de la factura de BTCPay, no un ID de transacción en cadena."
+
+#. module: payment_btcpayserver
+#: model_terms:ir.ui.view,arch_db:payment_btcpayserver.payment_provider_form
+msgid "Disconnect"
+msgstr "Desconectar"
+
+#. module: payment_btcpayserver
+#: model:ir.model.fields,field_description:payment_btcpayserver.field_payment_provider__display_name
+#: model:ir.model.fields,field_description:payment_btcpayserver.field_payment_transaction__display_name
+msgid "Display Name"
+msgstr "Nombre a mostrar"
+
+#. module: payment_btcpayserver
+#. odoo-python
+#: code:addons/payment_btcpayserver/models/payment_provider.py:0
+msgid ""
+"Enter the BTCPay Server URL and click \"Connect BTCPay Server\", or enable "
+"Manual Setup and enter the credentials by hand."
+msgstr "Introduzca la URL de BTCPay Server y pulse «Conectar BTCPay Server», o active Configuración manual e introduzca las credenciales a mano."
+
+#. module: payment_btcpayserver
+#: model:ir.model.fields.selection,name:payment_btcpayserver.selection__payment_provider__btcpay_refund_variant__fiat
+msgid "Fiat - invoice currency, current rate at payout time"
+msgstr "Fiat: moneda de la factura, al tipo de cambio del momento del pago"
+
+#. module: payment_btcpayserver
+#: model:ir.model.fields,help:payment_btcpayserver.field_payment_provider__btcpay_api_key
+msgid ""
+"Greenfield API key scoped to a single store, with the permissions: "
+"btcpay.store.canviewinvoices, btcpay.store.cancreateinvoice, "
+"btcpay.store.canmodifyinvoices, btcpay.store.webhooks.canmodifywebhooks, "
+"btcpay.store.canviewstoresettings, "
+"btcpay.store.cancreatenonapprovedpullpayments"
+msgstr "Clave de la API Greenfield limitada a una sola tienda, con los permisos: btcpay.store.canviewinvoices, btcpay.store.cancreateinvoice, btcpay.store.canmodifyinvoices, btcpay.store.webhooks.canmodifywebhooks, btcpay.store.canviewstoresettings, btcpay.store.cancreatenonapprovedpullpayments"
+
+#. module: payment_btcpayserver
+#: model:ir.model.fields,field_description:payment_btcpayserver.field_payment_provider__id
+#: model:ir.model.fields,field_description:payment_btcpayserver.field_payment_transaction__id
+msgid "ID"
+msgstr "ID"
+
+#. module: payment_btcpayserver
+#: model:ir.model.fields,help:payment_btcpayserver.field_payment_provider__btcpay_store_id
+msgid "ID of the BTCPay Server store invoices are created for."
+msgstr "ID de la tienda de BTCPay Server en la que se crean las facturas."
+
+#. module: payment_btcpayserver
+#: model:ir.model.fields,help:payment_btcpayserver.field_payment_provider__btcpay_webhook_id
+msgid ""
+"ID of the webhook registered on the BTCPay store. The literal value 'manual'"
+" means the webhook was created in the BTCPay UI and its secret was pasted "
+"here by hand."
+msgstr "ID del webhook registrado en la tienda de BTCPay. El valor literal 'manual' indica que el webhook se creó en la interfaz de BTCPay y su secreto se copió aquí a mano."
+
+#. module: payment_btcpayserver
+#: model:ir.model.fields,field_description:payment_btcpayserver.field_payment_transaction__btcpay_invoiceId
+msgid "Invoice Id"
+msgstr "ID de factura"
+
+#. module: payment_btcpayserver
+#: model:ir.model.fields,field_description:payment_btcpayserver.field_payment_provider__btcpay_show_manual
+msgid "Manual Setup"
+msgstr "Configuración manual"
+
+#. module: payment_btcpayserver
+#: model:ir.model.fields,help:payment_btcpayserver.field_payment_provider__btcpay_store_name
+msgid ""
+"Name of the configured store as returned by BTCPay (filled by the connection"
+" test)."
+msgstr "Nombre de la tienda configurada, tal como lo devuelve BTCPay (lo rellena la prueba de conexión)."
+
+#. module: payment_btcpayserver
+#. odoo-python
+#: code:addons/payment_btcpayserver/models/payment_provider.py:0
+msgid "No webhook registered yet."
+msgstr "Aún no hay ningún webhook registrado."
+
+#. module: payment_btcpayserver
+#. odoo-python
+#: code:addons/payment_btcpayserver/models/payment_provider.py:0
+msgid "No webhook was registered."
+msgstr "No había ningún webhook registrado."
+
+#. module: payment_btcpayserver
+#: model_terms:ir.ui.view,arch_db:payment_btcpayserver.payment_provider_form
+msgid ""
+"Opens BTCPay in a new tab to authorize this database on one of your stores. "
+"Returns automatically and completes the setup."
+msgstr "Abre BTCPay en una pestaña nueva para autorizar a esta base de datos en una de sus tiendas. Vuelve automáticamente y completa la configuración."
+
+#. module: payment_btcpayserver
+#: model:payment.method,name:payment_btcpayserver.payment_method_btcpayserver
+msgid "Pay with Bitcoin / Lightning Network"
+msgstr "Pagar con Bitcoin / Lightning Network"
+
+#. module: payment_btcpayserver
+#: model:ir.model,name:payment_btcpayserver.model_payment_provider
+msgid "Payment Provider"
+msgstr "Proveedor de pago"
+
+#. module: payment_btcpayserver
+#: model:ir.model,name:payment_btcpayserver.model_payment_transaction
+msgid "Payment Transaction"
+msgstr "Transacción de pago"
+
+#. module: payment_btcpayserver
+#. odoo-python
+#: code:addons/payment_btcpayserver/models/payment_provider.py:0
+msgid "Provider disconnected."
+msgstr "Proveedor desconectado."
+
+#. module: payment_btcpayserver
+#: model:ir.model.fields.selection,name:payment_btcpayserver.selection__payment_provider__btcpay_refund_variant__ratethen
+msgid "RateThen - crypto amount at the rate when the invoice was paid"
+msgstr "RateThen: importe en criptomoneda al tipo de cambio del momento en que se pagó la factura"
+
+#. module: payment_btcpayserver
+#: model_terms:ir.ui.view,arch_db:payment_btcpayserver.payment_provider_form
+msgid "Re-register Webhook"
+msgstr "Volver a registrar el webhook"
+
+#. module: payment_btcpayserver
+#: model:ir.model.fields,field_description:payment_btcpayserver.field_payment_transaction__btcpay_refund_link
+msgid "Refund Claim Link"
+msgstr "Enlace para reclamar el reembolso"
+
+#. module: payment_btcpayserver
+#: model:ir.model.fields,field_description:payment_btcpayserver.field_payment_provider__btcpay_refund_variant
+msgid "Refund Variant"
+msgstr "Modalidad de reembolso"
+
+#. module: payment_btcpayserver
+#. odoo-python
+#: code:addons/payment_btcpayserver/models/payment_provider.py:0
+msgid "Registered (manual webhook, created in the BTCPay UI)."
+msgstr "Registrado (webhook manual, creado en la interfaz de BTCPay)."
+
+#. module: payment_btcpayserver
+#. odoo-python
+#: code:addons/payment_btcpayserver/models/payment_provider.py:0
+msgid "Registered (webhook id: %(webhook)s)."
+msgstr "Registrado (ID del webhook: %(webhook)s)."
+
+#. module: payment_btcpayserver
+#: model:ir.model.fields,help:payment_btcpayserver.field_payment_provider__btcpay_show_manual
+msgid ""
+"Reveal the API key / store id / webhook secret fields to enter the "
+"credentials by hand instead of using the setup wizard."
+msgstr "Muestra los campos de clave de API, ID de tienda y secreto del webhook para introducir las credenciales a mano en lugar de usar el asistente de configuración."
+
+#. module: payment_btcpayserver
+#: model:ir.model.fields,help:payment_btcpayserver.field_payment_provider__btcpay_webhook_secret
+msgid ""
+"Secret returned when the webhook was registered; used to verify incoming "
+"webhook signatures."
+msgstr "Secreto devuelto al registrar el webhook; sirve para verificar la firma de los webhooks recibidos."
+
+#. module: payment_btcpayserver
+#. odoo-python
+#: code:addons/payment_btcpayserver/models/payment_provider.py:0
+msgid "Set the BTCPay Server URL first."
+msgstr "Indique primero la URL de BTCPay Server."
+
+#. module: payment_btcpayserver
+#. odoo-python
+#: code:addons/payment_btcpayserver/models/payment_provider.py:0
+msgid "Set the BTCPay Server URL, an API key and a store id first."
+msgstr "Indique primero la URL de BTCPay Server, una clave de API y un ID de tienda."
+
+#. module: payment_btcpayserver
+#: model:ir.model.fields,field_description:payment_btcpayserver.field_payment_provider__btcpay_store_id
+msgid "Store ID"
+msgstr "ID de tienda"
+
+#. module: payment_btcpayserver
+#. odoo-python
+#: code:addons/payment_btcpayserver/controllers/main.py:0
+msgid "Store: %(store)s"
+msgstr "Tienda: %(store)s"
+
+#. module: payment_btcpayserver
+#: model_terms:ir.ui.view,arch_db:payment_btcpayserver.payment_provider_form
+msgid "Test Connection"
+msgstr "Probar la conexión"
+
+#. module: payment_btcpayserver
+#. odoo-python
+#: code:addons/payment_btcpayserver/models/payment_provider.py:0
+msgid ""
+"The API key is missing permissions: %(permissions)s. Create a new key with "
+"all six permissions listed in the API Key field help, bound to store "
+"%(store)s."
+msgstr "A la clave de API le faltan permisos: %(permissions)s. Cree una clave nueva con los seis permisos que indica la ayuda del campo Clave de API, limitada a la tienda %(store)s."
+
+#. module: payment_btcpayserver
+#. odoo-python
+#: code:addons/payment_btcpayserver/models/payment_provider.py:0
+msgid ""
+"The API key resolves to store %(found)s, but store %(expected)s is "
+"configured."
+msgstr "La clave de API corresponde a la tienda %(found)s, pero la tienda configurada es %(expected)s."
+
+#. module: payment_btcpayserver
+#. odoo-python
+#: code:addons/payment_btcpayserver/controllers/main.py:0
+msgid "The BTCPay Server setup was not completed"
+msgstr "No se completó la configuración de BTCPay Server"
+
+#. module: payment_btcpayserver
+#. odoo-python
+#: code:addons/payment_btcpayserver/controllers/main.py:0
+msgid ""
+"The BTCPay authorization callback is incomplete. Please start the setup "
+"again from the payment provider settings."
+msgstr "La respuesta de autorización de BTCPay está incompleta. Vuelva a empezar la configuración desde los ajustes del proveedor de pago."
+
+#. module: payment_btcpayserver
+#. odoo-python
+#: code:addons/payment_btcpayserver/models/payment_provider.py:0
+msgid ""
+"The BTCPay authorization did not return exactly one store (got: %(stores)s)."
+" Run the setup again and pick a single store."
+msgstr "La autorización de BTCPay no devolvió exactamente una tienda (se recibió: %(stores)s). Repita la configuración y elija una sola tienda."
+
+#. module: payment_btcpayserver
+#. odoo-python
+#: code:addons/payment_btcpayserver/controllers/main.py:0
+msgid ""
+"The authorization could not be verified (invalid or expired signature). "
+"Please start the setup again from the payment provider settings."
+msgstr "No se pudo verificar la autorización (firma no válida o vencida). Vuelva a empezar la configuración desde los ajustes del proveedor de pago."
+
+#. module: payment_btcpayserver
+#. odoo-python
+#: code:addons/payment_btcpayserver/controllers/main.py:0
+msgid ""
+"The authorization refers to an unknown payment provider. Please start the "
+"setup again from the payment provider settings."
+msgstr "La autorización se refiere a un proveedor de pago desconocido. Vuelva a empezar la configuración desde los ajustes del proveedor de pago."
+
+#. module: payment_btcpayserver
+#. odoo-python
+#: code:addons/payment_btcpayserver/models/payment_provider.py:0
+msgid "The authorized API key is missing permissions: %(permissions)s"
+msgstr "A la clave de API autorizada le faltan permisos: %(permissions)s"
+
+#. module: payment_btcpayserver
+#. odoo-python
+#: code:addons/payment_btcpayserver/models/payment_provider.py:0
+msgid "The authorized API key resolves to store %(found)s, not %(expected)s."
+msgstr "La clave de API autorizada corresponde a la tienda %(found)s, no a %(expected)s."
+
+#. module: payment_btcpayserver
+#. odoo-python
+#: code:addons/payment_btcpayserver/models/payment_provider.py:0
+msgid "The configured webhook no longer exists on the BTCPay store."
+msgstr "El webhook configurado ya no existe en la tienda de BTCPay."
+
+#. module: payment_btcpayserver
+#. odoo-python
+#: code:addons/payment_btcpayserver/models/payment_provider.py:0
+msgid ""
+"The previous webhook %(webhook)s could not be deleted on store %(store)s "
+"(%(error)s) - remove it manually in the store settings."
+msgstr "No se pudo eliminar el webhook anterior %(webhook)s en la tienda %(store)s (%(error)s); elimínelo a mano en los ajustes de la tienda."
+
+#. module: payment_btcpayserver
+#: model:ir.model.fields,help:payment_btcpayserver.field_payment_provider__code
+msgid "The technical code of this payment provider."
+msgstr "El código técnico de este proveedor de pagos."
+
+#. module: payment_btcpayserver
+#. odoo-python
+#: code:addons/payment_btcpayserver/models/payment_provider.py:0
+msgid ""
+"The webhook %(webhook)s could not be deleted on BTCPay (%(error)s) - remove "
+"it manually in the store settings."
+msgstr "No se pudo eliminar el webhook %(webhook)s en BTCPay (%(error)s); elimínelo a mano en los ajustes de la tienda."
+
+#. module: payment_btcpayserver
+#. odoo-python
+#: code:addons/payment_btcpayserver/models/payment_provider.py:0
+msgid "The webhook on the BTCPay store points to a different URL: %(url)s"
+msgstr "El webhook de la tienda de BTCPay apunta a otra URL: %(url)s"
+
+#. module: payment_btcpayserver
+#. odoo-python
+#: code:addons/payment_btcpayserver/models/payment_provider.py:0
+msgid "This action is specific to the BTCPay provider."
+msgstr "Esta acción es exclusiva del proveedor BTCPay."
+
+#. module: payment_btcpayserver
+#: model_terms:ir.ui.view,arch_db:payment_btcpayserver.payment_provider_form
+msgid ""
+"This deletes the webhook on the BTCPay store (if possible) and clears all "
+"stored credentials. Continue?"
+msgstr "Esto elimina el webhook de la tienda de BTCPay (si es posible) y borra todas las credenciales guardadas. ¿Continuar?"
+
+#. module: payment_btcpayserver
+#: model:ir.model.fields,field_description:payment_btcpayserver.field_payment_transaction__btcpay_status
+msgid "Transaction Status"
+msgstr "Estado de la transacción"
+
+#. module: payment_btcpayserver
+#: model:ir.model.fields,help:payment_btcpayserver.field_payment_provider__btcpay_webhook_url
+msgid ""
+"URL that will be registered on the BTCPay store to receive invoice status "
+"webhooks. Must be reachable over public https."
+msgstr "URL que se registra en la tienda de BTCPay para recibir los webhooks de estado de las facturas. Debe ser accesible por https pública."
+
+#. module: payment_btcpayserver
+#: model:ir.model.fields,help:payment_btcpayserver.field_payment_provider__btcpay_location
+msgid ""
+"URL where your BTCPay Server instance is reachable (where you log into your "
+"BTCPay Server)."
+msgstr "URL donde está disponible su instancia de BTCPay Server (donde inicia sesión en BTCPay Server)."
+
+#. module: payment_btcpayserver
+#: model:ir.model.fields,field_description:payment_btcpayserver.field_payment_provider__btcpay_webhook_url
+msgid "Webhook Endpoint"
+msgstr "Dirección del webhook"
+
+#. module: payment_btcpayserver
+#: model:ir.model.fields,field_description:payment_btcpayserver.field_payment_provider__btcpay_webhook_id
+msgid "Webhook ID"
+msgstr "ID del webhook"
+
+#. module: payment_btcpayserver
+#: model:ir.model.fields,field_description:payment_btcpayserver.field_payment_provider__btcpay_webhook_secret
+msgid "Webhook Secret"
+msgstr "Secreto del webhook"
+
+#. module: payment_btcpayserver
+#: model:ir.model.fields,field_description:payment_btcpayserver.field_payment_provider__btcpay_webhook_status
+msgid "Webhook Status"
+msgstr "Estado del webhook"
+
+#. module: payment_btcpayserver
+#. odoo-python
+#: code:addons/payment_btcpayserver/models/payment_provider.py:0
+msgid "Webhook deleted on the BTCPay store."
+msgstr "Webhook eliminado en la tienda de BTCPay."
+
+#. module: payment_btcpayserver
+#: model:ir.model.fields,help:payment_btcpayserver.field_payment_provider__btcpay_refund_variant
+msgid ""
+"What a full refund pays out. Fiat refunds the invoice currency (e.g. EUR "
+"100) at the rate when the refund is sent - the customer carries the rate "
+"risk. RateThen/CurrentRate refund the crypto amount the invoice was paid in."
+" Partial refunds always use a custom amount in the transaction currency."
+msgstr "Qué paga un reembolso total. Fiat reembolsa en la moneda de la factura (por ejemplo, 100 EUR) al tipo de cambio del momento en que se envía el reembolso: el cliente asume el riesgo del tipo de cambio. RateThen/CurrentRate reembolsan el importe en la criptomoneda con que se pagó la factura. Los reembolsos parciales siempre usan un importe personalizado en la moneda de la transacción."
+
+#. module: payment_btcpayserver
+#. odoo-python
+#: code:addons/payment_btcpayserver/controllers/main.py:0
+msgid ""
+"You may need to log in again: the session cookie is not sent across the "
+"BTCPay redirect."
+msgstr "Puede que tenga que volver a iniciar sesión: la cookie de sesión no se envía en la redirección desde BTCPay."
+
+#. module: payment_btcpayserver
+#: model_terms:payment.provider,auth_msg:payment_btcpayserver.payment_provider_btcpayserver
+msgid "Your payment has been authorized."
+msgstr "Tu pago ha sido autorizado."
+
+#. module: payment_btcpayserver
+#: model_terms:payment.provider,cancel_msg:payment_btcpayserver.payment_provider_btcpayserver
+msgid "Your payment has been cancelled."
+msgstr "Su pago ha sido cancelado."
+
+#. module: payment_btcpayserver
+#: model_terms:payment.provider,pending_msg:payment_btcpayserver.payment_provider_btcpayserver
+msgid "Your payment has been processed but is waiting for approval."
+msgstr "Tu pago se ha procesado, pero está pendiente de aprobación."
+
+#. module: payment_btcpayserver
+#: model_terms:payment.provider,done_msg:payment_btcpayserver.payment_provider_btcpayserver
+msgid "Your payment has been processed."
+msgstr "Tu pago se ha procesado."
+
+#. module: payment_btcpayserver
+#. odoo-python
+#: code:addons/payment_btcpayserver/models/payment_provider.py:0
+msgid "none"
+msgstr "ninguna"
+
+#. module: payment_btcpayserver
+#. odoo-python
+#: code:addons/payment_btcpayserver/models/payment_provider.py:0
+msgid ""
+"⚠️ Connected, but the API key is not scoped to the store: %(permissions)s "
+"(works server-wide). For least exposure create a key bound to store "
+"%(store)s."
+msgstr "⚠️ Conectado, pero la clave de API no está limitada a la tienda: %(permissions)s (vale para todo el servidor). Para exponer lo mínimo, cree una clave limitada a la tienda %(store)s."
+
+#. module: payment_btcpayserver
+#. odoo-python
+#: code:addons/payment_btcpayserver/models/payment_provider.py:0
+msgid "✅ Connected with the setup assistant: store \"%(store)s\"."
+msgstr "✅ Conectado con el asistente de configuración: tienda «%(store)s»."
