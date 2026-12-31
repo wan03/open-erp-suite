@@ -13,3 +13,7 @@ class ResPartner(models.Model):
         copy=False,
         help="Created when an unknown number wrote to a support number.",
     )
+    # R55
+    whatsapp_auto_created_date = fields.Datetime(
+        string="Created by WhatsApp on", readonly=True, copy=False
+    )

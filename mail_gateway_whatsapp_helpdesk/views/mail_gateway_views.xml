@@ -25,6 +25,10 @@
                     />
                     <field name="whatsapp_reopen_days" />
                     <field name="whatsapp_reopen_stage_id" />
+                    <!-- R53-R55 -->
+                    <field name="whatsapp_unknown_policy" />
+                    <field name="whatsapp_ticket_limit_per_day" />
+                    <field name="whatsapp_unknown_limit_per_hour" />
                 </group>
                 <!-- R40-R44 -->
                 <group

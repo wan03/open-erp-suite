@@ -379,3 +379,70 @@ class TestTranslations(WhatsAppHelpdeskCommon):
             "Recibimos su mensaje. Su número de caso es {numero}. Le responderemos "
             "por esta vía.",
         )
+
+    # ------------------------------------------------------------------
+    # Step 4: unknown numbers, limits, blocking (R53-R56; test 43)
+    # ------------------------------------------------------------------
+    def test_43_spam_labels(self):
+        """Test 43 and section 11: the unknown-number policy, the limits and
+        the blocking fields."""
+        self.assertEqual(
+            self.label("mail.gateway", "whatsapp_unknown_policy"),
+            "Números desconocidos",
+        )
+        self.assertEqual(
+            self.selection("mail.gateway", "whatsapp_unknown_policy"),
+            {
+                "create_contact": "Crear contacto y ticket",
+                "conversation_only": "Solo conversación; un agente decide",
+            },
+        )
+        self.assertEqual(
+            self.label("mail.gateway", "whatsapp_ticket_limit_per_day"),
+            "Tickets por número en 24 horas",
+        )
+        self.assertEqual(
+            self.label("mail.gateway", "whatsapp_unknown_limit_per_hour"),
+            "Contactos nuevos por hora",
+        )
+        self.assertEqual(
+            self.label("mail.whatsapp.consent", "support_blocked"),
+            "Bloqueado para soporte",
+        )
+        self.assertEqual(self.label("whatsapp.support.block", "reason"), "Motivo")
+        action = self.env.ref(
+            "mail_gateway_whatsapp_helpdesk.helpdesk_ticket_action_whatsapp_block"
+        )
+        self.assertEqual(action.with_env(self.env_es).name, "Bloquear número")
+        form = self.env_es["mail.whatsapp.consent"].get_view(
+            self.env.ref(
+                "mail_gateway_whatsapp_document.mail_whatsapp_consent_view_form"
+            ).id,
+            "form",
+        )["arch"]
+        button = etree.fromstring(form).xpath(
+            "//button[@name='action_whatsapp_support_unblock']"
+        )[0]
+        self.assertEqual(button.get("string"), "Desbloquear número")
+
+    def test_54_limit_note(self):
+        """R54: the note of the ticket limit, in the webhook user's language."""
+        self.g1.whatsapp_reopen_days = 0
+        channel = self.env["mail.gateway.whatsapp"]._whatsapp_conversation(
+            self.g1, "18095550101", self.p1
+        )
+        for hour in (15, 18, 21):
+            ticket = self.ticket()
+            ticket.sudo().write(
+                {
+                    "whatsapp_channel_id": channel.id,
+                    "whatsapp_created_by_route": True,
+                    "whatsapp_route_date": datetime(2027, 1, 3, hour),
+                }
+            )
+            self.close(ticket, datetime(2027, 1, 3, hour))
+        self.post_webhook(self.M())
+        self.assertEqual(
+            text_of(channel.message_ids.sorted("id")[-1]),
+            "No se creó un ticket: este número ya abrió 3 tickets en 24 horas.",
+        )

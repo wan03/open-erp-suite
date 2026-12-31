@@ -35,3 +35,11 @@
    a minute, and a failure never stops the change on the ticket. A template variable of
    kind _Rating link_ gives the address of the rating page, with the neutral score
    chosen.
+10. _Unknown numbers_: _Create a contact and a ticket_ (default), or _Conversation only;
+    an agent decides_ with `/soporte`. _Tickets per number in 24 hours_ (default 3) and
+    _New contacts per hour_ (default 20) stop floods; 0 is no limit. Over the first, the
+    conversation gets a note; over the second, the server log names the number once an
+    hour.
+11. _Block number_, in the action menu of a ticket, keeps a number's messages in its
+    conversation only (no ticket, no copy, no automatic message), with a reason. Only a
+    helpdesk manager unblocks it, from the number's WhatsApp consent.

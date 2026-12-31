@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 open-erp-suite contributors
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <!-- R56, R72 -->
+    <record id="mail_whatsapp_consent_view_form" model="ir.ui.view">
+        <field
+            name="name"
+        >mail.whatsapp.consent.form (in mail_gateway_whatsapp_helpdesk)</field>
+        <field name="model">mail.whatsapp.consent</field>
+        <field
+            name="inherit_id"
+            ref="mail_gateway_whatsapp_document.mail_whatsapp_consent_view_form"
+        />
+        <field name="arch" type="xml">
+            <xpath expr="//sheet" position="before">
+                <header>
+                    <button
+                        name="action_whatsapp_support_unblock"
+                        type="object"
+                        string="Unblock number"
+                        groups="helpdesk_mgmt.group_helpdesk_manager"
+                        invisible="not support_blocked"
+                        confirm="Messages of this number will open and join tickets again."
+                    />
+                </header>
+            </xpath>
+            <group name="consent" position="after">
+                <group name="support" string="Support">
+                    <field name="support_blocked" />
+                    <field name="support_block_reason" invisible="not support_blocked" />
+                    <field name="support_block_date" invisible="not support_blocked" />
+                    <field
+                        name="support_block_user_id"
+                        invisible="not support_blocked"
+                    />
+                    <field name="privacy_notice_date" />
+                </group>
+            </group>
+        </field>
+    </record>
+    <record id="mail_whatsapp_consent_view_search" model="ir.ui.view">
+        <field
+            name="name"
+        >mail.whatsapp.consent.search (in mail_gateway_whatsapp_helpdesk)</field>
+        <field name="model">mail.whatsapp.consent</field>
+        <field
+            name="inherit_id"
+            ref="mail_gateway_whatsapp_document.mail_whatsapp_consent_view_search"
+        />
+        <field name="arch" type="xml">
+            <field name="whatsapp_user_id" position="after">
+                <filter
+                    name="support_blocked"
+                    string="Blocked for support"
+                    domain="[('support_blocked', '=', True)]"
+                />
+            </field>
+        </field>
+    </record>
+</odoo>

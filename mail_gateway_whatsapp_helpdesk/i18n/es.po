@@ -95,6 +95,7 @@ msgstr "Canal de conversación"
 #: model:ir.model.fields,field_description:mail_gateway_whatsapp_helpdesk.field_res_partner__display_name
 #: model:ir.model.fields,field_description:mail_gateway_whatsapp_helpdesk.field_res_users__display_name
 #: model:ir.model.fields,field_description:mail_gateway_whatsapp_helpdesk.field_whatsapp_composer__display_name
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_helpdesk.field_whatsapp_support_block__display_name
 msgid "Display Name"
 msgstr "Nombre mostrado"
 
@@ -130,6 +131,7 @@ msgstr "Ticket de soporte"
 #: model:ir.model.fields,field_description:mail_gateway_whatsapp_helpdesk.field_res_partner__id
 #: model:ir.model.fields,field_description:mail_gateway_whatsapp_helpdesk.field_res_users__id
 #: model:ir.model.fields,field_description:mail_gateway_whatsapp_helpdesk.field_whatsapp_composer__id
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_helpdesk.field_whatsapp_support_block__id
 msgid "ID"
 msgstr "ID"
 
@@ -206,6 +208,7 @@ msgstr "Etapa al reabrir"
 
 #. module: mail_gateway_whatsapp_helpdesk
 #: model_terms:ir.ui.view,arch_db:mail_gateway_whatsapp_helpdesk.mail_gateway_form_view
+#: model_terms:ir.ui.view,arch_db:mail_gateway_whatsapp_helpdesk.mail_whatsapp_consent_view_form
 msgid "Support"
 msgstr "Soporte"
 
@@ -399,11 +402,13 @@ msgstr "Texto del plazo de reclamación"
 
 #. module: mail_gateway_whatsapp_helpdesk
 #: model:ir.model.fields,field_description:mail_gateway_whatsapp_helpdesk.field_mail_gateway_legal_choice__create_uid
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_helpdesk.field_whatsapp_support_block__create_uid
 msgid "Created by"
 msgstr "Creado por"
 
 #. module: mail_gateway_whatsapp_helpdesk
 #: model:ir.model.fields,field_description:mail_gateway_whatsapp_helpdesk.field_mail_gateway_legal_choice__create_date
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_helpdesk.field_whatsapp_support_block__create_date
 msgid "Created on"
 msgstr "Creado el"
 
@@ -460,11 +465,13 @@ msgstr ""
 
 #. module: mail_gateway_whatsapp_helpdesk
 #: model:ir.model.fields,field_description:mail_gateway_whatsapp_helpdesk.field_mail_gateway_legal_choice__write_uid
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_helpdesk.field_whatsapp_support_block__write_uid
 msgid "Last Updated by"
 msgstr "Última actualización por"
 
 #. module: mail_gateway_whatsapp_helpdesk
 #: model:ir.model.fields,field_description:mail_gateway_whatsapp_helpdesk.field_mail_gateway_legal_choice__write_date
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_helpdesk.field_whatsapp_support_block__write_date
 msgid "Last Updated on"
 msgstr "Última actualización el"
 
@@ -756,3 +763,182 @@ msgstr "Variable de plantilla de WhatsApp"
 #: model:ir.model.fields,field_description:mail_gateway_whatsapp_helpdesk.field_helpdesk_ticket__whatsapp_update_log
 msgid "WhatsApp notices sent"
 msgstr "Avisos de WhatsApp enviados"
+
+#. module: mail_gateway_whatsapp_helpdesk
+#. odoo-python
+#: code:addons/mail_gateway_whatsapp_helpdesk/models/mail_whatsapp_consent.py:0
+msgid ""
+"A number is blocked from its ticket and unblocked by a helpdesk manager."
+msgstr ""
+"Un número se bloquea desde su ticket y lo desbloquea un responsable de "
+"soporte."
+
+#. module: mail_gateway_whatsapp_helpdesk
+#: model:ir.model,name:mail_gateway_whatsapp_helpdesk.model_whatsapp_support_block
+msgid "Block a WhatsApp number for support"
+msgstr "Bloquear un número de WhatsApp para soporte"
+
+#. module: mail_gateway_whatsapp_helpdesk
+#. odoo-python
+#: code:addons/mail_gateway_whatsapp_helpdesk/models/helpdesk_ticket.py:0
+#: model:ir.actions.server,name:mail_gateway_whatsapp_helpdesk.helpdesk_ticket_action_whatsapp_block
+#: model_terms:ir.ui.view,arch_db:mail_gateway_whatsapp_helpdesk.whatsapp_support_block_view_form
+msgid "Block number"
+msgstr "Bloquear número"
+
+#. module: mail_gateway_whatsapp_helpdesk
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_helpdesk.field_mail_whatsapp_consent__support_block_user_id
+msgid "Blocked by"
+msgstr "Bloqueado por"
+
+#. module: mail_gateway_whatsapp_helpdesk
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_helpdesk.field_mail_whatsapp_consent__support_blocked
+#: model_terms:ir.ui.view,arch_db:mail_gateway_whatsapp_helpdesk.mail_whatsapp_consent_view_search
+msgid "Blocked for support"
+msgstr "Bloqueado para soporte"
+
+#. module: mail_gateway_whatsapp_helpdesk
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_helpdesk.field_mail_whatsapp_consent__support_block_date
+msgid "Blocked on"
+msgstr "Bloqueado el"
+
+#. module: mail_gateway_whatsapp_helpdesk
+#: model_terms:ir.ui.view,arch_db:mail_gateway_whatsapp_helpdesk.whatsapp_support_block_view_form
+msgid "Cancel"
+msgstr "Cancelar"
+
+#. module: mail_gateway_whatsapp_helpdesk
+#: model:ir.model.fields,help:mail_gateway_whatsapp_helpdesk.field_mail_gateway__whatsapp_unknown_limit_per_hour
+msgid ""
+"Contacts that messages of unknown numbers may create in one hour; over it, "
+"new numbers stay in their conversation and the server log says so. 0: no "
+"limit."
+msgstr ""
+"Contactos que pueden crear en una hora los mensajes de números desconocidos;"
+" por encima, los números nuevos se quedan en su conversación y el registro "
+"del servidor lo indica. 0: sin límite."
+
+#. module: mail_gateway_whatsapp_helpdesk
+#: model:ir.model.fields.selection,name:mail_gateway_whatsapp_helpdesk.selection__mail_gateway__whatsapp_unknown_policy__conversation_only
+msgid "Conversation only; an agent decides"
+msgstr "Solo conversación; un agente decide"
+
+#. module: mail_gateway_whatsapp_helpdesk
+#: model:ir.model.fields.selection,name:mail_gateway_whatsapp_helpdesk.selection__mail_gateway__whatsapp_unknown_policy__create_contact
+msgid "Create a contact and a ticket"
+msgstr "Crear contacto y ticket"
+
+#. module: mail_gateway_whatsapp_helpdesk
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_helpdesk.field_res_partner__whatsapp_auto_created_date
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_helpdesk.field_res_users__whatsapp_auto_created_date
+msgid "Created by WhatsApp on"
+msgstr "Creado por WhatsApp el"
+
+#. module: mail_gateway_whatsapp_helpdesk
+#. odoo-python
+#: code:addons/mail_gateway_whatsapp_helpdesk/models/mail_gateway.py:0
+msgid "Limits cannot be negative."
+msgstr "Los límites no pueden ser negativos."
+
+#. module: mail_gateway_whatsapp_helpdesk
+#: model_terms:ir.ui.view,arch_db:mail_gateway_whatsapp_helpdesk.mail_whatsapp_consent_view_form
+msgid "Messages of this number will open and join tickets again."
+msgstr ""
+"Los mensajes de este número volverán a abrir tickets y a unirse a ellos."
+
+#. module: mail_gateway_whatsapp_helpdesk
+#: model_terms:ir.ui.view,arch_db:mail_gateway_whatsapp_helpdesk.whatsapp_support_block_view_form
+msgid ""
+"Messages of this number will stay in its conversation: no ticket, no copy "
+"and no automatic message. Only a helpdesk manager can unblock it."
+msgstr ""
+"Los mensajes de este número se quedarán en su conversación: sin ticket, sin "
+"copia y sin mensajes automáticos. Solo un responsable de soporte puede "
+"desbloquearlo."
+
+#. module: mail_gateway_whatsapp_helpdesk
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_helpdesk.field_mail_gateway__whatsapp_unknown_limit_per_hour
+msgid "New contacts per hour"
+msgstr "Contactos nuevos por hora"
+
+#. module: mail_gateway_whatsapp_helpdesk
+#. odoo-python
+#: code:addons/mail_gateway_whatsapp_helpdesk/models/mail_gateway_whatsapp.py:0
+msgid ""
+"No ticket was created: this number already opened %(count)s tickets in 24 "
+"hours."
+msgstr ""
+"No se creó un ticket: este número ya abrió %(count)s tickets en 24 horas."
+
+#. module: mail_gateway_whatsapp_helpdesk
+#. odoo-python
+#: code:addons/mail_gateway_whatsapp_helpdesk/models/helpdesk_ticket.py:0
+#: code:addons/mail_gateway_whatsapp_helpdesk/wizards/whatsapp_support_block.py:0
+msgid "Only WhatsApp agents can block a WhatsApp number."
+msgstr "Solo los agentes de WhatsApp pueden bloquear un número de WhatsApp."
+
+#. module: mail_gateway_whatsapp_helpdesk
+#. odoo-python
+#: code:addons/mail_gateway_whatsapp_helpdesk/models/mail_whatsapp_consent.py:0
+msgid "Only helpdesk managers can unblock a number."
+msgstr "Solo los responsables de soporte pueden desbloquear un número."
+
+#. module: mail_gateway_whatsapp_helpdesk
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_helpdesk.field_helpdesk_ticket__whatsapp_route_date
+msgid "Opened by WhatsApp on"
+msgstr "Abierto por WhatsApp el"
+
+#. module: mail_gateway_whatsapp_helpdesk
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_helpdesk.field_mail_whatsapp_consent__support_block_reason
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_helpdesk.field_whatsapp_support_block__reason
+msgid "Reason"
+msgstr "Motivo"
+
+#. module: mail_gateway_whatsapp_helpdesk
+#. odoo-python
+#: code:addons/mail_gateway_whatsapp_helpdesk/wizards/whatsapp_support_block.py:0
+msgid "This ticket has no WhatsApp conversation."
+msgstr "Este ticket no tiene conversación de WhatsApp."
+
+#. module: mail_gateway_whatsapp_helpdesk
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_helpdesk.field_whatsapp_support_block__ticket_id
+msgid "Ticket"
+msgstr "Ticket"
+
+#. module: mail_gateway_whatsapp_helpdesk
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_helpdesk.field_mail_gateway__whatsapp_ticket_limit_per_day
+msgid "Tickets per number in 24 hours"
+msgstr "Tickets por número en 24 horas"
+
+#. module: mail_gateway_whatsapp_helpdesk
+#: model:ir.model.fields,help:mail_gateway_whatsapp_helpdesk.field_mail_gateway__whatsapp_ticket_limit_per_day
+msgid ""
+"Tickets that messages of one contact may open in 24 hours; over it, messages"
+" stay in the conversation. 0: no limit."
+msgstr ""
+"Tickets que pueden abrir en 24 horas los mensajes de un contacto; por "
+"encima, los mensajes se quedan en la conversación. 0: sin límite."
+
+#. module: mail_gateway_whatsapp_helpdesk
+#: model_terms:ir.ui.view,arch_db:mail_gateway_whatsapp_helpdesk.mail_whatsapp_consent_view_form
+msgid "Unblock number"
+msgstr "Desbloquear número"
+
+#. module: mail_gateway_whatsapp_helpdesk
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_helpdesk.field_mail_gateway__whatsapp_unknown_policy
+msgid "Unknown numbers"
+msgstr "Números desconocidos"
+
+#. module: mail_gateway_whatsapp_helpdesk
+#: model:ir.model.fields,help:mail_gateway_whatsapp_helpdesk.field_mail_gateway__whatsapp_unknown_policy
+msgid ""
+"What a message from a number of no contact makes. With conversation only, an"
+" agent uses /soporte when it deserves a ticket."
+msgstr ""
+"Qué produce un mensaje de un número sin contacto. Con solo conversación, un "
+"agente usa /soporte cuando merece un ticket."
+
+#. module: mail_gateway_whatsapp_helpdesk
+#: model_terms:ir.ui.view,arch_db:mail_gateway_whatsapp_helpdesk.whatsapp_support_block_view_form
+msgid "Why is this number blocked?"
+msgstr "¿Por qué se bloquea este número?"

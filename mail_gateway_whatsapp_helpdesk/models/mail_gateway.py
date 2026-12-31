@@ -62,6 +62,43 @@ class MailGateway(models.Model):
     )
 
     # ------------------------------------------------------------------
+    # Unknown numbers and spam (R53-R55)
+    # ------------------------------------------------------------------
+    whatsapp_unknown_policy = fields.Selection(
+        [
+            ("create_contact", "Create a contact and a ticket"),
+            ("conversation_only", "Conversation only; an agent decides"),
+        ],
+        string="Unknown numbers",
+        default="create_contact",
+        required=True,
+        help="What a message from a number of no contact makes. With "
+        "conversation only, an agent uses /soporte when it deserves a ticket.",
+    )
+    whatsapp_ticket_limit_per_day = fields.Integer(
+        string="Tickets per number in 24 hours",
+        default=3,
+        help="Tickets that messages of one contact may open in 24 hours; over "
+        "it, messages stay in the conversation. 0: no limit.",
+    )
+    whatsapp_unknown_limit_per_hour = fields.Integer(
+        string="New contacts per hour",
+        default=20,
+        help="Contacts that messages of unknown numbers may create in one hour; "
+        "over it, new numbers stay in their conversation and the server log "
+        "says so. 0: no limit.",
+    )
+
+    @api.constrains("whatsapp_ticket_limit_per_day", "whatsapp_unknown_limit_per_hour")
+    def _check_whatsapp_limits(self):
+        if any(
+            gateway.whatsapp_ticket_limit_per_day < 0
+            or gateway.whatsapp_unknown_limit_per_hour < 0
+            for gateway in self
+        ):
+            raise ValidationError(self.env._("Limits cannot be negative."))
+
+    # ------------------------------------------------------------------
     # Ticket updates to the customer (R40-R46)
     # ------------------------------------------------------------------
     whatsapp_ack_text = fields.Text(

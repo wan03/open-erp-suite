@@ -6,7 +6,7 @@ from datetime import timedelta
 
 from markupsafe import Markup, escape
 
-from odoo import fields, models
+from odoo import api, fields, models
 from odoo.exceptions import AccessError, UserError
 from odoo.tools import html2plaintext
 
@@ -29,6 +29,8 @@ TYPE_LABELS = {
 # R20 item 3: messages that only join an open ticket
 NO_NEW_TICKET_TYPES = ("reaction", "sticker", "system")
 SUMMARY_LENGTH = 60
+# R55: when each gateway last warned of its hourly limit, per database
+UNKNOWN_LIMIT_WARNED = {}
 # R44: placeholders of the texts of this module
 PLACEHOLDER = re.compile(r"\{(\w+)\}")
 
@@ -73,9 +75,50 @@ class MailGatewayWhatsappService(models.AbstractModel):
         return self._whatsapp_support_rights(gateway, "res.partner")
 
     def _whatsapp_support_may_create_contact(self, gateway, phone, bsuid):
-        """Extension point for the unknown-number policy and its hourly limit
-        (R53 ``conversation_only``, R55, step 4 of the spec)."""
-        return True
+        """R53: no contact under the policy ``conversation_only``. R55: at
+        most ``whatsapp_unknown_limit_per_hour`` contacts made for unknown
+        numbers of the gateway in the hour before the message; over it, a
+        warning naming the gateway, once per hour."""
+        if gateway.whatsapp_unknown_policy == "conversation_only":
+            return False
+        limit = gateway.whatsapp_unknown_limit_per_hour
+        if not limit:
+            return True
+        incoming = self.env.context.get("whatsapp_incoming")
+        date = incoming.date if incoming is not None else fields.Datetime.now()
+        count = (
+            self.env["res.partner"]
+            .sudo()
+            .with_context(active_test=False)
+            .search_count(
+                [
+                    ("whatsapp_auto_created", "=", True),
+                    ("gateway_channel_ids.gateway_id", "=", gateway.id),
+                    ("whatsapp_auto_created_date", ">", date - timedelta(hours=1)),
+                    ("whatsapp_auto_created_date", "<=", date),
+                ]
+            )
+        )
+        if count < limit:
+            return True
+        key = (self.env.cr.dbname, gateway.id)
+        now = fields.Datetime.now()
+        last = UNKNOWN_LIMIT_WARNED.get(key)
+        if not last or now - last >= timedelta(hours=1):
+            UNKNOWN_LIMIT_WARNED[key] = now
+            _logger.warning(
+                "WhatsApp gateway %s: %s contacts were made for unknown numbers in "
+                "the last hour; new numbers stay in their conversation",
+                gateway.name,
+                count,
+            )
+        return False
+
+    @api.model
+    def _whatsapp_unknown_warned_reset(self):
+        """Forget when R55 last warned (for tests)."""
+        for key in [k for k in UNKNOWN_LIMIT_WARNED if k[0] == self.env.cr.dbname]:
+            del UNKNOWN_LIMIT_WARNED[key]
 
     def _whatsapp_support_rights(self, gateway, model):
         """R60: the webhook user must be a helpdesk user and may create
@@ -112,6 +155,7 @@ class MailGatewayWhatsappService(models.AbstractModel):
                         "phone": number,
                         "company_id": False,
                         "whatsapp_auto_created": True,
+                        "whatsapp_auto_created_date": self._whatsapp_message_date(),
                     }
                 )
         except (AccessError, UserError) as error:
@@ -129,9 +173,14 @@ class MailGatewayWhatsappService(models.AbstractModel):
     # Which document gets the message (R20-R25)
     # ------------------------------------------------------------------
     def _whatsapp_support_blocked(self, gateway, phone, bsuid):
-        """Extension point for blocked identities (R56, step 4 of the spec):
-        their messages stay in the conversation only."""
-        return False
+        """R56: a number blocked for support in the gateway's company; its
+        messages stay in the conversation only."""
+        if not phone and not bsuid:
+            return False
+        consent = self.env["mail.whatsapp.consent"]._whatsapp_find(
+            gateway.company_id, f"+{phone}" if phone else False, bsuid
+        )
+        return bool(consent.support_blocked)
 
     def _whatsapp_reply_document(
         self, gateway, channel, quoted, author, phone, bsuid, contact
@@ -228,7 +277,7 @@ class MailGatewayWhatsappService(models.AbstractModel):
             self._whatsapp_note_event(incoming, "reopened", closed)
             return closed
         if incoming is not None and not self._whatsapp_may_create_ticket(
-            gateway, partner, incoming
+            gateway, channel, partner, incoming
         ):
             return None
         values = self._whatsapp_ticket_values(
@@ -245,9 +294,45 @@ class MailGatewayWhatsappService(models.AbstractModel):
             self._whatsapp_continuation_notes(ticket, closed)
         return ticket
 
-    def _whatsapp_may_create_ticket(self, gateway, partner, incoming):
-        """Extension point for the ticket limit (R54, step 4 of the spec)."""
-        return True
+    def _whatsapp_may_create_ticket(self, gateway, channel, partner, incoming):
+        """R54: at most ``whatsapp_ticket_limit_per_day`` tickets opened by
+        messages of the contact on the gateway in the 24 hours before the
+        message; over it, a note in the conversation says why."""
+        limit = gateway.whatsapp_ticket_limit_per_day
+        if not limit:
+            return True
+        count = (
+            self.env["helpdesk.ticket"]
+            .sudo()
+            .with_context(active_test=False)
+            .search_count(
+                [
+                    ("partner_id", "=", partner.id),
+                    ("whatsapp_created_by_route", "=", True),
+                    ("whatsapp_channel_id.gateway_id", "=", gateway.id),
+                    ("whatsapp_route_date", ">", incoming.date - timedelta(hours=24)),
+                    ("whatsapp_route_date", "<=", incoming.date),
+                ]
+            )
+        )
+        if count < limit:
+            return True
+        service = self._whatsapp_in_user_lang()
+        channel.sudo().with_context(no_gateway_notification=True).message_post(
+            body=service.env._(
+                "No ticket was created: this number already opened %(count)s "
+                "tickets in 24 hours.",
+                count=count,
+            ),
+            message_type="notification",
+            subtype_xmlid="mail.mt_note",
+        )
+        return False
+
+    def _whatsapp_message_date(self):
+        """The time of the message being received, else now."""
+        incoming = self.env.context.get("whatsapp_incoming")
+        return incoming.date if incoming is not None else fields.Datetime.now()
 
     @staticmethod
     def _whatsapp_note_event(incoming, event, ticket, previous=None):
@@ -290,6 +375,7 @@ class MailGatewayWhatsappService(models.AbstractModel):
             ).id,
             "whatsapp_channel_id": channel.id,
             "whatsapp_created_by_route": incoming is not None,
+            "whatsapp_route_date": incoming.date if incoming is not None else False,
         }
 
     @staticmethod

@@ -23,6 +23,8 @@
         "views/mail_gateway_views.xml",
         "views/helpdesk_ticket_views.xml",
         "views/res_partner_views.xml",
+        "views/mail_whatsapp_consent_views.xml",
+        "wizards/whatsapp_support_block_views.xml",
     ],
     "demo": ["demo/mail_whatsapp_template_demo.xml"],
     "assets": {

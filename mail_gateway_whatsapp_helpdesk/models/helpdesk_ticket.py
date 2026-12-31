@@ -6,6 +6,7 @@ from datetime import timedelta
 from markupsafe import Markup
 
 from odoo import api, fields, models
+from odoo.exceptions import AccessError
 from odoo.tools import plaintext2html
 
 _logger = logging.getLogger(__name__)
@@ -51,6 +52,10 @@ class HelpdeskTicket(models.Model):
     # R24, used by the ticket limit of step 4 (R54)
     whatsapp_created_by_route = fields.Boolean(
         string="Opened by a WhatsApp message", readonly=True, copy=False
+    )
+    # R54: the time of the message that opened the ticket
+    whatsapp_route_date = fields.Datetime(
+        string="Opened by WhatsApp on", readonly=True, copy=False
     )
 
     # R42: when each update (event and template) was last sent
@@ -330,3 +335,25 @@ class HelpdeskTicket(models.Model):
         log[key] = fields.Datetime.to_string(now)
         ticket.whatsapp_update_log = log
         return True
+
+    # ------------------------------------------------------------------
+    # Blocking (R56)
+    # ------------------------------------------------------------------
+    def action_whatsapp_support_block(self):
+        """R56, R61: the agent gives the reason for blocking the number of
+        the ticket's conversation."""
+        self.ensure_one()
+        if not self.env.user.has_group("mail_gateway.gateway_user"):
+            raise AccessError(
+                self.env._("Only WhatsApp agents can block a WhatsApp number.")
+            )
+        self.check_access("read")
+        return {
+            "type": "ir.actions.act_window",
+            "name": self.env._("Block number"),
+            "res_model": "whatsapp.support.block",
+            "view_mode": "form",
+            "views": [(False, "form")],
+            "target": "new",
+            "context": {"default_ticket_id": self.id},
+        }

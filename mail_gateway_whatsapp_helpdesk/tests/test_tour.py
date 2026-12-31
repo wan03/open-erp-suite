@@ -90,6 +90,28 @@ class TestTour(WhatsAppHelpdeskCommon):
         self.assertEqual(self.g1.whatsapp_privacy_notice_mode_by, self.admin2)
         self.assertEqual(self.g1.whatsapp_update_assigned_template_id, self.ta)
 
+    def test_block_and_unblock(self):
+        """Section 6, test 37 (R56): an agent blocks the number of a ticket
+        from its action menu; a manager unblocks it on the consent."""
+        self.post_webhook(self.M())
+        ticket = self.tickets_of(self.p1)
+        self.start_tour(
+            f"/odoo/action-helpdesk_mgmt.helpdesk_ticket_action/{ticket.id}",
+            "whatsapp_helpdesk_block",
+            login="wa_agent",
+        )
+        self.assertTrue(self.k1.support_blocked)
+        self.assertEqual(self.k1.support_block_reason, "Mensajes ofensivos")
+        self.assertEqual(self.k1.support_block_user_id, self.agent)
+        self.manager.lang = "es_DO"
+        self.start_tour(
+            "/odoo/action-mail_gateway_whatsapp_document.mail_whatsapp_consent_action/"
+            f"{self.k1.id}",
+            "whatsapp_helpdesk_unblock",
+            login="wa_manager",
+        )
+        self.assertFalse(self.k1.support_blocked)
+
     def test_ticket_views(self):
         """Section 6: the ticket list shows the last WhatsApp message, filters
         the WhatsApp tickets, and the kanban card has the icon (R13, R15)."""

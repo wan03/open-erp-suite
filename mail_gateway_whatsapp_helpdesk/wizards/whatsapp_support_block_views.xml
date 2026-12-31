@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 open-erp-suite contributors
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <!-- R56 -->
+    <record id="whatsapp_support_block_view_form" model="ir.ui.view">
+        <field name="name">whatsapp.support.block.form</field>
+        <field name="model">whatsapp.support.block</field>
+        <field name="arch" type="xml">
+            <form>
+                <p>
+                    Messages of this number will stay in its conversation: no ticket, no copy and no automatic message. Only a helpdesk manager can unblock it.
+                </p>
+                <group>
+                    <field name="ticket_id" invisible="1" />
+                    <field name="reason" placeholder="Why is this number blocked?" />
+                </group>
+                <footer>
+                    <button
+                        name="action_block"
+                        type="object"
+                        string="Block number"
+                        class="btn-primary"
+                    />
+                    <button string="Cancel" special="cancel" class="btn-secondary" />
+                </footer>
+            </form>
+        </field>
+    </record>
+    <!-- R56, section 6: in the action menu of tickets -->
+    <record id="helpdesk_ticket_action_whatsapp_block" model="ir.actions.server">
+        <field name="name">Block number</field>
+        <field name="model_id" ref="helpdesk_mgmt.model_helpdesk_ticket" />
+        <field name="binding_model_id" ref="helpdesk_mgmt.model_helpdesk_ticket" />
+        <field name="binding_view_types">form</field>
+        <field name="group_ids" eval="[Command.link(ref('mail_gateway.gateway_user'))]" />
+        <field name="state">code</field>
+        <field name="code">action = record.action_whatsapp_support_block()</field>
+    </record>
+</odoo>
