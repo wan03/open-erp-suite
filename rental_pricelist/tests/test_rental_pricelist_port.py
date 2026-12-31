@@ -147,3 +147,25 @@ class TestRentalPricelistPort(BaseCommon):
         order_form = Form(order)
         order_form.note = "Revisado"
         order_form.save()
+
+    def test_default_pricelist_of_the_current_company(self):
+        """Bug: the pricelist that holds a product's bulk rental prices was
+        the first pricelist of any company, so with several companies it
+        could belong to a company other than the current one."""
+        pricelists = self.env["product.pricelist"]
+        other_company = self.env["res.company"].create({"name": "Otra Ficticia"})
+        current_company = self.env["res.company"].create({"name": "Actual Ficticia"})
+        pricelists.create(
+            {"name": "Tarifa ajena", "sequence": 0, "company_id": other_company.id}
+        )
+        pricelists.create(
+            {"name": "Tarifa propia", "sequence": 1, "company_id": current_company.id}
+        )
+        product = (
+            self.env["product.product"]
+            .with_company(current_company)
+            .create({"name": "Carpa de prueba", "type": "consu"})
+        )
+        self.assertTrue(product.def_pricelist_id)
+        # Shared (no company) or of the current company.
+        self.assertFalse(product.def_pricelist_id.company_id - current_company)
