@@ -50,3 +50,5 @@ Every module of this repository, with a one-line purpose (see `standards/naming.
 | `sign_oca_workflow`                        | Signing workflow on OCA `sign_oca`: legal choices, consent, evidence record with hash chain, integrity checks, safer links.     |
 | `sale_sign_oca_workflow`                   | Send quotations to sign with the signing workflow; the order keeps the signature and can be confirmed.                          |
 | `contract_sign_oca_workflow`               | Send OCA contracts to sign with the signing workflow; the contract records when it was signed.                                  |
+| `payment_btcpayserver`                     | Payment provider for a BTCPay Server store: crypto checkout, signed webhook, refunds (BTCPay team, ported, GPL-3).              |
+| `payment_btcpayserver_flow_test`           | Test-only: `payment_btcpayserver` paid in the shop, on a quotation, on a portal invoice and by payment link.                    |
