@@ -49,3 +49,4 @@ Every module of this repository, with a one-line purpose (see `standards/naming.
 | `website_sale_resource_booking`            | OCA's shop booking step, ported here: visitors pick a time for each bookable product before paying (AGPL-3, survey P14).        |
 | `sign_oca_workflow`                        | Signing workflow on OCA `sign_oca`: legal choices, consent, evidence record with hash chain, integrity checks, safer links.     |
 | `sale_sign_oca_workflow`                   | Send quotations to sign with the signing workflow; the order keeps the signature and can be confirmed.                          |
+| `contract_sign_oca_workflow`               | Send OCA contracts to sign with the signing workflow; the contract records when it was signed.                                  |

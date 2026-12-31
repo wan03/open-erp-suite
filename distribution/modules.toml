@@ -129,6 +129,12 @@ source = "suite"
 licence = "AGPL-3"
 covers = "Quotations sent to sign with the signing workflow, confirmed on completion"
 
+# OCA contracts sent to sign (specs/sign_oca_workflow.md, I7): in no profile
+[module.contract_sign_oca_workflow]
+source = "suite"
+licence = "AGPL-3"
+covers = "OCA contracts sent to sign with the signing workflow, with their signing date"
+
 [module.automation_oca_send_time]
 source = "suite"
 licence = "AGPL-3"
