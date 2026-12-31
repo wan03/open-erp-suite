@@ -47,8 +47,25 @@
                     required="rental"
                 />
             </label>
+            <!-- The list stays editable, as for every order; a line can be
+                 opened in its full form. -->
             <xpath expr="//field[@name='order_line']/list" position="attributes">
-                <attribute name="editable" />
+                <attribute name="open_form_view">1</attribute>
+            </xpath>
+            <!-- What a rental line needs to be saved from the list. -->
+            <xpath
+                expr="//field[@name='order_line']/list/field[@name='product_uom_qty']"
+                position="before"
+            >
+                <field name="rental" column_invisible="1" />
+                <field name="rental_type" column_invisible="1" />
+                <field name="can_sell_rental" column_invisible="1" />
+                <field
+                    name="rental_qty"
+                    readonly="state != 'draft'"
+                    invisible="not rental"
+                    required="rental"
+                />
             </xpath>
         </field>
     </record>

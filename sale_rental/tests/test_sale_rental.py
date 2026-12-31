@@ -7,6 +7,8 @@ from odoo.exceptions import UserError
 from odoo.tests import Form
 from odoo.tests.common import TransactionCase
 
+from .common import order_lines_as_cards_view
+
 
 class TestSaleRental(TransactionCase):
     @classmethod
@@ -145,8 +147,9 @@ class TestSaleRental(TransactionCase):
         rental = self.env["sale.rental"].search([("start_order_line_id", "=", sol.id)])
         self.assertTrue(rental)
 
-        # Sell the same product/rental
-        so_form = Form(self.env["sale.order"])
+        # Sell the same product/rental. "Rental to Sell" is in the line form,
+        # not in the editable list: enter the line in the line form.
+        so_form = Form(self.env["sale.order"], view=order_lines_as_cards_view(self.env))
         so_form.partner_id = self.test_partner
         with so_form.order_line.new() as line:
             line.product_id = self.test_rental_prod.rented_product_id

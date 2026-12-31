@@ -21,7 +21,10 @@
         <field name="sequence">100</field>
     </record>
 
-    <record id="stock.warehouse0" model="stock.warehouse">
-        <field name="rental_allowed" eval="True" />
-    </record>
+    <!-- Only at installation: an update keeps what the user chose. -->
+    <data noupdate="1">
+        <record id="stock.warehouse0" model="stock.warehouse">
+            <field name="rental_allowed" eval="True" />
+        </record>
+    </data>
 </odoo>

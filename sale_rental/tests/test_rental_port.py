@@ -3,9 +3,12 @@
 """Tests added by the 19.0 port (issue #87): bugs found in the vendored code,
 access rights and multi-company behaviour."""
 
+from lxml import etree
+
 from odoo import Command
 from odoo.exceptions import AccessError
 from odoo.tests import tagged
+from odoo.tools import convert_file
 
 from .common import RentalCommon
 
@@ -221,3 +224,62 @@ class TestCreateRentalProduct(RentalCommon):
         self.assertEqual(service.type, "service")
         self.assertEqual(service.list_price, 4.0)
         self.assertEqual(service.uom_id, self.env.ref("uom.product_uom_day"))
+
+
+@tagged("post_install", "-at_install")
+class TestOrderLineList(RentalCommon):
+    """Maintainer review, round 2, point 1: ordinary orders keep Odoo's
+    editable order-line list."""
+
+    def _order_line_list(self):
+        view = self.env.ref("sale.view_order_form")
+        arch = self.env["sale.order"].get_views([(view.id, "form")])["views"]["form"][
+            "arch"
+        ]
+        [order_lines] = etree.fromstring(arch).xpath("//field[@name='order_line']/list")
+        return order_lines
+
+    def test_order_line_list_stays_editable(self):
+        """Bug: sale_rental removed `editable` from the order-line list of
+        every order, so ordinary sales lost inline entry and the product
+        configurator. A line can still be opened in its full form."""
+        order_lines = self._order_line_list()
+        self.assertEqual(order_lines.get("editable"), "bottom")
+        self.assertEqual(order_lines.get("open_form_view"), "1")
+        self.assertTrue(order_lines.xpath("field[@name='product_template_id']"))
+
+    def test_order_line_list_has_rental_fields(self):
+        """The fields a rental line needs to be saved from the list are in the
+        list: the technical ones hidden, the rental quantity shown only on
+        rental lines."""
+        order_lines = self._order_line_list()
+        for name in ("rental", "rental_type", "can_sell_rental"):
+            [field] = order_lines.xpath(f"field[@name='{name}']")
+            self.assertEqual(field.get("column_invisible"), "1", name)
+        [rental_qty] = order_lines.xpath("field[@name='rental_qty']")
+        self.assertFalse(rental_qty.get("column_invisible"))
+        self.assertEqual(rental_qty.get("invisible"), "not rental")
+        self.assertEqual(rental_qty.get("required"), "rental")
+
+
+@tagged("post_install", "-at_install")
+class TestRentalDataUpdate(RentalCommon):
+    """Maintainer review, round 2, point 6."""
+
+    def _load_rental_data(self, mode):
+        convert_file(self.env, "sale_rental", "data/rental_data.xml", {}, mode=mode)
+
+    def test_update_keeps_rentals_off(self):
+        """Bug: every update of the module allowed rentals again on the main
+        warehouse, overriding a user who had turned them off."""
+        warehouse = self.env.ref("stock.warehouse0")
+        warehouse.rental_allowed = False
+        self._load_rental_data("update")
+        self.assertFalse(warehouse.rental_allowed)
+
+    def test_installation_allows_rentals(self):
+        """At installation the main warehouse allows rentals."""
+        warehouse = self.env.ref("stock.warehouse0")
+        warehouse.rental_allowed = False
+        self._load_rental_data("init")
+        self.assertTrue(warehouse.rental_allowed)

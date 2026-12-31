@@ -6,6 +6,25 @@ from odoo import Command
 from odoo.addons.base.tests.common import BaseCommon
 
 
+def order_lines_as_cards_view(env):
+    """An order form whose lines are shown as cards, as the web client shows
+    them on small screens: a line is then entered in the order's line form
+    (``Form`` uses the list when it is editable)."""
+    return env["ir.ui.view"].create(
+        {
+            "name": "sale_rental.test.order_lines_as_cards",
+            "model": "sale.order",
+            "inherit_id": env.ref("sale.view_order_form").id,
+            "mode": "primary",
+            "arch": """
+                <field name="order_line" position="attributes">
+                    <attribute name="mode">kanban</attribute>
+                </field>
+            """,
+        }
+    )
+
+
 class RentalCommon(BaseCommon):
     """Fictional data for the tests added by the 19.0 port.
 
