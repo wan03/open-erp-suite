@@ -2,7 +2,6 @@
 # Copyright 2026 open-erp-suite contributors
 # License GPL-3.0 or later (https://www.gnu.org/licenses/gpl).
 
-import hashlib
 import hmac
 import time
 from urllib.parse import urlencode
@@ -216,22 +215,13 @@ class PaymentProvider(models.Model):
         """Return what the wizard state signs for this provider.
 
         Besides the provider, the time and the callback, it covers the
-        provider's ``write_date`` and a digest of the credentials in place,
-        so that a state stops verifying once credentials are applied: it is
-        single-use even when two callbacks share a database timestamp.
+        provider's ``write_date``: applying credentials writes the provider,
+        which moves ``write_date`` and invalidates the state at once, so a
+        captured or replayed state is worthless after the first successful
+        callback (or after any other save of the provider).
         """
         self.ensure_one()
-        provider = self.sudo()
-        credentials = hashlib.sha256(
-            "|".join(
-                (
-                    provider.btcpay_api_key or "",
-                    provider.btcpay_store_id or "",
-                    provider.btcpay_webhook_id or "",
-                )
-            ).encode()
-        ).hexdigest()
-        return f"{self.id}|{ts}|{callback_base}|{self.write_date or ''}|{credentials}"
+        return f"{self.id}|{ts}|{callback_base}|{self.write_date or ''}"
 
     def _btcpay_wizard_state_sign(self, callback_base):
         """Build the signed wizard state for this provider.

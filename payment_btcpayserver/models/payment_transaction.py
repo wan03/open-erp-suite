@@ -58,14 +58,14 @@ class PaymentTransaction(models.Model):
         return {
             "api_url": "/btcpay/checkout",
             "reference": self.reference,
-            "access_token": self._btcpay_checkout_access_token(env=self.env),
+            "access_token": self._btcpay_checkout_access_token(),
         }
 
-    def _btcpay_checkout_access_token(self, env=None):
+    def _btcpay_checkout_access_token(self):
         """Return the token that allows the checkout of this transaction."""
         self.ensure_one()
         return payment_utils.generate_access_token(
-            "btcpay_checkout", self.id, self.reference, env=env
+            "btcpay_checkout", self.id, self.reference, env=self.env
         )
 
     @api.model

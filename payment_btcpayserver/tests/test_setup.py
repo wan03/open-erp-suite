@@ -159,7 +159,12 @@ class TestBTCPaySetup(BTCPayCommon, PaymentHttpCommon):
             form = self._extract_values_from_html_form(
                 processing_values["redirect_form_html"]
             )
-            self.url_open(form["action"], data=form["inputs"], method="POST")
+            self.url_open(
+                form["action"],
+                data=form["inputs"],
+                method="POST",
+                allow_redirects=False,
+            )
             self.env.invalidate_all()
             self.fake.set_invoice(tx.btcpay_invoiceId, status="Settled")
             body = self._webhook_body(tx.btcpay_invoiceId)
