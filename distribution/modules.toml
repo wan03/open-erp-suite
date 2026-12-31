@@ -143,6 +143,12 @@ source = "suite"
 licence = "LGPL-3"
 covers = "Charges from contacts and invoices: a payment link and QR code paid through any provider"
 
+# Charges by WhatsApp (specs/payment_charge_request.md, step 4): in no profile
+[module.payment_charge_request_whatsapp]
+source = "suite"
+licence = "AGPL-3"
+covers = "Sending a charge's payment link and its reminders by WhatsApp"
+
 # OCA modules of profile do-accounting (oca-replacements 5.1) ------------------------
 
 # A1

@@ -33,11 +33,15 @@ class TestWhatsAppSettings(ChargeWhatsAppCommon):
         )
         self.assertEqual(self.company.charge_reminder_channel, "both")
         # Ana changes it in the settings form.
-        settings = self.env["res.config.settings"].with_user(self.ana).create(
-            {
-                "charge_reminder_channel": "whatsapp",
-                "charge_reminder_whatsapp_template_id": self.reminder_template.id,
-            }
+        settings = (
+            self.env["res.config.settings"]
+            .with_user(self.ana)
+            .create(
+                {
+                    "charge_reminder_channel": "whatsapp",
+                    "charge_reminder_whatsapp_template_id": self.reminder_template.id,
+                }
+            )
         )
         settings.execute()
         self.assertEqual(self.company.charge_reminder_channel, "whatsapp")
@@ -103,9 +107,9 @@ class TestWhatsAppTranslations(ChargeWhatsAppCommon):
         for model in ("payment.charge.request", "payment.charge.request.wizard"):
             arch = env[model].get_views([(False, "form")])["views"]["form"]["arch"]
             self.assertIn("Enviar por WhatsApp", arch, model)
-        arch = env["res.config.settings"].get_views([(False, "form")])["views"][
-            "form"
-        ]["arch"]
+        arch = env["res.config.settings"].get_views([(False, "form")])["views"]["form"][
+            "arch"
+        ]
         for label in (
             "Canal de los recordatorios",
             "Plantilla de WhatsApp para recordatorios",

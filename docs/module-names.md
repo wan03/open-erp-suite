@@ -48,6 +48,7 @@ Every module of this repository, with a one-line purpose (see `standards/naming.
 | `rental_pricelist`                         | Rental prices by hour, day, week and month with bulk prices; the rented product on order lines (OCA, ported, AGPL-3).           |
 | `website_sale_resource_booking`            | OCA's shop booking step, ported here: visitors pick a time for each bookable product before paying (AGPL-3, survey P14).        |
 | `payment_charge_request`                   | Charges from contacts and invoices: a payment link and QR code, a public page for any provider, tracking and reminders.         |
+| `payment_charge_request_whatsapp`          | Send a charge's payment link and reminders by WhatsApp, under the WhatsApp module's window, consent and template rules.        |
 | `payment_charge_request_sale`              | Charges from quotations and orders: confirm on payment, advance invoices, assign a payment on account to an order.              |
 | `payment_charge_request_crm`               | Charges from opportunities: contact from the lead, amount collected, chatter, activity and stage on payment.                    |
 | `payment_charge_request_whatsapp`          | Send charge links and reminders by WhatsApp through `mail_gateway_whatsapp_document` (AGPL-3).                                  |

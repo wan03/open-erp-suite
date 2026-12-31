@@ -37,9 +37,7 @@ class TestWhatsAppReminders(ChargeWhatsAppCommon):
         )
 
     def _template_sends(self):
-        return [
-            body for body in self.meta.bodies() if body.get("type") == "template"
-        ]
+        return [body for body in self.meta.bodies() if body.get("type") == "template"]
 
     def _notes(self, charge):
         return [body for body in self.bodies(charge) if "WhatsApp" in body]
@@ -77,9 +75,7 @@ class TestWhatsAppReminders(ChargeWhatsAppCommon):
         # R72: posted on the charge.
         message = self.whatsapp_messages(charge)
         self.assertEqual(len(message), 1)
-        self.assertEqual(
-            self.gateway_notification(message).notification_status, "sent"
-        )
+        self.assertEqual(self.gateway_notification(message).notification_status, "sent")
         # The share note of R99 is for sharing, not for reminders.
         self.assertFalse(
             [b for b in self.bodies(self.juan) if "enviado por WhatsApp" in b]
@@ -186,7 +182,9 @@ class TestWhatsAppReminders(ChargeWhatsAppCommon):
         """R99a: the default channel is email; WhatsApp is not used."""
         self.assertEqual(self.company.charge_reminder_channel, "email")
         self.assertFalse(self.company.charge_reminder_whatsapp_template_id)
-        self.set_settings(charge_reminder_whatsapp_template_id=self.reminder_template.id)
+        self.set_settings(
+            charge_reminder_whatsapp_template_id=self.reminder_template.id
+        )
         charge = self._shared_charge()
         with self.assertNoCall():
             mails = self._run(DUE)

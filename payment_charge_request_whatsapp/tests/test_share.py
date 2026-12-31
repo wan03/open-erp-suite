@@ -120,7 +120,9 @@ class TestWhatsAppShare(ChargeWhatsAppCommon):
         # and later statuses).
         self.assertEqual(len(self._juan_notes()), 1)
         # WA R41, R42: the reply lands on the charge.
-        self.incoming("2027-01-04 14:00:00", text="Gracias, pago hoy", wamid="wamid.IN2")
+        self.incoming(
+            "2027-01-04 14:00:00", text="Gracias, pago hoy", wamid="wamid.IN2"
+        )
         self.assertIn("Gracias, pago hoy", "\n".join(self.bodies(charge)))
 
     def test_98_customer_language(self):

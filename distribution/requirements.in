@@ -121,6 +121,7 @@ odoo-addon-website_sale_wishlist_keep==19.0.*
 ./mail_gateway_whatsapp_document
 ./mrp_multi_level_schedule
 ./payment_charge_request
+./payment_charge_request_whatsapp
 ./rental_base
 ./rental_pricelist
 ./resource_booking_crm_lead
