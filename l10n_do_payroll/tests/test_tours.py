@@ -188,13 +188,16 @@ class TestTours(DoPayrollData, HttpCase):
 
     def test_department_analytic_account(self):
         """R84 (I8): the payroll manager sees the department's payroll
-        analytic account on its form, in Spanish."""
+        analytic account on its form, in Spanish, and sets it."""
         self._setup_people()
+        self._analytic_departments()
+        self.ventas.l10n_do_analytic_account_id = False
         self.start_tour(
             f"/odoo/action-hr.hr_department_kanban_action/{self.ventas.id}",
             "l10n_do_payroll_department_tour",
             login="nomina_admin",
         )
+        self.assertEqual(self.ventas.l10n_do_analytic_account_id, self.analytic_ventas)
 
     def test_reverse_and_correct(self):
         """R79 (test 44): the payroll manager reverses Ana's confirmed payslip

@@ -988,4 +988,4 @@ covers = "Payslips in months with public holidays, payslip emails that reach the
 [module.l10n_do_payroll]
 source = "suite"
 licence = "AGPL-3"
-covers = "Dominican payroll: dated legal figures, legal decisions, employee TSS and ISR data, monthly and fortnightly payslips with TSS, INFOTEP and ISR, part months and leave, locked payslips with reversal and correction"
+covers = "Dominican payroll: dated legal figures, legal decisions, employee TSS and ISR data, monthly and fortnightly payslips with TSS, INFOTEP and ISR, part months and leave, locked payslips with reversal and correction, entries on the l10n_do chart, payroll-only access, the pay stub"

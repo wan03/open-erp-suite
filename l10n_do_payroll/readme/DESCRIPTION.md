@@ -21,6 +21,15 @@ This first part covers:
 - the fortnightly structure "Nómina quincenal RD", whose two fortnights always add up to
   the month;
 - checks that stop a payslip before confirmation, payslips locked once confirmed with a
-  fingerprint verified every day, and reversal followed by a corrected payslip.
+  fingerprint verified every day, and reversal followed by a corrected payslip;
+- accounting on the `l10n_do` chart: each pay item posts to its account, withholdings
+  and contributions to the TSS or DGII partner, net pay to the employee, the analytic
+  account of the version or department on expense lines only; one entry per payslip,
+  or one per pay run;
+- payroll officers and managers only: other HR users, accountants and employees see no
+  payslip, pay run or employee payroll data; officers run pay runs for the payslips they
+  may see;
+- the pay stub "Volante de pago" in Spanish, printed or sent by email.
 
-The TSS and IR-3 files, accounting mapping and payslip report come in later parts.
+The TSS and IR-3 files, the payment of net pay and the employee's own access to their
+payslips come in later modules.

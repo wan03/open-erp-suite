@@ -50,4 +50,4 @@ Every module of this repository, with a one-line purpose (see `standards/naming.
 | `base_time_parameter`                      | Figures that change on dates, per company, read by date from any model (OCA, ported from 18.0, LGPL-3, survey H2).                 |
 | `payroll_rule_time_parameter`              | Dated figures for OCA payroll's salary rules, valid on the payslip's start date (OCA, ported from 18.0, LGPL-3, survey H2).        |
 | `payroll_worked_days_fix`                  | Fixes OCA payroll's worked days (public holidays, employment dates) and payslip email until OCA releases them (LGPL-3, survey H1). |
-| `l10n_do_payroll`                          | Dominican payroll on OCA payroll: legal figures and decisions, TSS, ISR, monthly and fortnightly pay (AGPL-3, survey H3).          |
+| `l10n_do_payroll`                          | Dominican payroll on OCA payroll: figures, decisions, TSS, ISR, entries, pay stub; monthly or fortnightly (AGPL-3, survey H3).     |

@@ -18,3 +18,11 @@
    month): the second settles the month.
 7. A confirmed payslip cannot be changed. To correct it, a payroll manager uses
    **Reversar** with a reason, then **Crear nómina corregida** on the reversed payslip.
+8. The setup page gives the company's salary rules the accounts of the Dominican chart.
+   Check the account of salary advances, flagged there, and choose between one entry per
+   payslip and one per pay run. Give each department its analytic account in its form.
+9. A payroll officer creates a pay run, generates its payslips, and confirms them with
+   **Confirmar nóminas**: those without errors are confirmed and posted, the others are
+   listed.
+10. Print the pay stub from the payslip's print menu (**Volante de pago**) or send it
+    with **Enviar volante**.
