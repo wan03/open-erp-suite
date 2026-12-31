@@ -8,6 +8,7 @@ from odoo.tests import tagged
 from .common import ChargeCommon, text
 
 REMINDER = "recordatorio de pago"
+CUSTOMER_EMAIL = "juan@cliente.test"
 
 
 @tagged("post_install", "-at_install")
@@ -22,7 +23,11 @@ class TestReminders(ChargeCommon):
         self.move_to(moment)
         with self.mock_mail_gateway():
             self.env["payment.charge.request"]._cron_expire_and_remind()
-        return self._new_mails.filtered(lambda m: REMINDER in (m.subject or ""))
+        # Reminders that reach the customer (followers get their usual copy).
+        return self._new_mails.filtered(
+            lambda m: REMINDER in (m.subject or "")
+            and CUSTOMER_EMAIL in m.recipient_ids.mapped("email")
+        )
 
     def test_50_schedule(self):
         """R72, R73 (test 50): three days after sharing, and one day before
@@ -31,7 +36,7 @@ class TestReminders(ChargeCommon):
         self.assertFalse(self._run("2027-01-07 13:00:00"))
         mails = self._run("2027-01-07 14:00:00")
         self.assertEqual(len(mails), 1)
-        self.assertIn("juan@cliente.test", mails.mapped("recipient_ids.email"))
+        self.assertEqual(mails.recipient_ids.email, CUSTOMER_EMAIL)
         self.assertIn(charge.public_url, mails.body_html)
         self.assertEqual(charge.reminder_count, 1)
         self.assertEqual(charge.last_reminder_date, self.utc("2027-01-07 14:00:00"))
@@ -64,7 +69,7 @@ class TestReminders(ChargeCommon):
         self._run("2027-01-10 00:00:00")
         self.assertEqual(lucia.reminder_count, 0)
         # The setting off: no reminder.
-        self.company.charge_reminder_auto = False
+        self.set_settings(charge_reminder_auto=False)
         other = self._shared_charge(amount=200.0)
         self._run("2027-01-10 01:00:00")
         self.assertEqual(other.reminder_count, 0)
@@ -101,7 +106,7 @@ class TestReminders(ChargeCommon):
         self.assertEqual(activity.activity_type_id, self.env.ref("mail.mail_activity_data_todo"))
         self.assertEqual(str(activity.date_deadline), "2027-01-04")
         # With the receipt off, no receipt.
-        self.company.charge_customer_receipt = False
+        self.set_settings(charge_customer_receipt=False)
         other = self.create_charge(amount=100.0)
         with self.mock_mail_gateway():
             self.pay(other)

@@ -39,7 +39,7 @@ tours.add("payment_charge_request_wizard_tour", {
         {
             content: "Concept",
             trigger: '.modal .o_field_widget[name="description"] input',
-            run: "edit Juego de sillas (anticipo)",
+            run: (helpers) => helpers.edit("Juego de sillas (anticipo)"),
         },
         {
             content: "Every field fits the screen",
@@ -67,7 +67,7 @@ tours.add("payment_charge_request_wizard_tour", {
         },
         {
             content: "The link is shown",
-            trigger: '.modal .o_charge_link_field input:value("/cobro/")',
+            trigger: '.modal .o_charge_link_field:contains("/cobro/")',
         },
         {
             content: "The QR code is shown",
@@ -77,7 +77,15 @@ tours.add("payment_charge_request_wizard_tour", {
         {
             content: "Copy the link",
             trigger: ".modal .o_charge_link_field button",
-            run: "click",
+            async run(helpers) {
+                // Headless browsers refuse clipboard writes; keep what was copied.
+                const copied = [];
+                navigator.clipboard.writeText = async (value) => copied.push(value);
+                await helpers.click();
+                if (!copied.length || !copied[0].includes("/cobro/")) {
+                    throw new Error("The link was not copied");
+                }
+            },
         },
         {
             content: "Done",
@@ -90,7 +98,8 @@ tours.add("payment_charge_request_wizard_tour", {
         },
         {
             content: "Shared by link",
-            trigger: '.o_field_widget[name="state"] [aria-checked="true"]:contains("Enviado"), .o_field_widget[name="state"] .o_arrow_button_current:contains("Enviado")',
+            // On a phone the status bar shows the current state in its menu button.
+            trigger: '.o_field_widget[name="state"] [aria-checked="true"]:contains("Enviado"), .o_field_widget[name="state"] .dropdown-toggle:contains("Enviado")',
         },
     ],
 });

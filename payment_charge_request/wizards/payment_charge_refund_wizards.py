@@ -32,7 +32,7 @@ class PaymentChargeRefundSelect(models.TransientModel):
         self.charge_id._check_invoicing_user()
         if self.payment_id not in self.charge_id.refundable_payment_ids:
             raise UserError(self.env._("This payment cannot be refunded."))
-        return self.payment_id.action_refund_wizard()
+        return self.charge_id._refund_wizard_action(self.payment_id)
 
 
 class PaymentChargeRefundRequest(models.TransientModel):

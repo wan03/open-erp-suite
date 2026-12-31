@@ -117,7 +117,7 @@ class TestPayments(ChargeCommon):
         self.assertEqual(invoice.amount_untaxed, 5900.0)
         self.assertEqual(invoice.amount_tax, 0.0)
         # No product at all: no invoice, a task (R60).
-        self.company.charge_product_id = False
+        self.set_settings(charge_product_id=False)
         charge = self.create_charge(partner=self.brisa, amount=100.0)
         self.pay(charge)
         self.assertFalse(charge.charge_invoice_ids)
@@ -128,7 +128,7 @@ class TestPayments(ChargeCommon):
 
     def test_35_auto_draft(self):
         """R58 (test 35): a draft invoice; posting it reconciles."""
-        self.company.charge_accounting_user_id = self.carlos
+        self.set_settings(charge_accounting_user_id=self.carlos.id)
         charge = self._brisa_charge("auto_draft")
         tx = self.pay(charge)
         invoice = charge.charge_invoice_ids
@@ -353,7 +353,7 @@ class TestPayments(ChargeCommon):
 
     def test_56_refunds(self):
         """R81, R82, R86 (test 56)."""
-        self.company.charge_accounting_user_id = self.carlos
+        self.set_settings(charge_accounting_user_id=self.carlos.id)
         charge = self._brisa_charge("auto_post")
         tx = self.pay(charge)
         arch = charge.with_user(self.rosa).get_views([(False, "form")])["views"]["form"][
@@ -439,7 +439,7 @@ class TestPayments(ChargeCommon):
         self.assertEqual(charge.refund_line_ids.user_id, self.carlos)
         other = self.create_charge(amount=50.0, currency_id=self.usd.id, provider_ids=[(6, 0, self.p_cripto.ids)])
         self.pay(other, self.p_cripto)
-        with self.assertRaises((UserError, ValidationError)):
+        with self.assertRaises(ValidationError):
             self.env["payment.charge.external.refund"].with_user(self.carlos).create(
                 {"charge_id": other.id, "payment_id": outbound.id, "amount": 10.0}
             ).action_confirm()
@@ -454,7 +454,7 @@ class TestPayments(ChargeCommon):
         t2 = self.env["payment.transaction"].sudo().create(
             {
                 "provider_id": self.p_tarjeta.id,
-                "payment_method_id": self.pm_unknown.id,
+                "payment_method_id": self.p_tarjeta.payment_method_ids.id,
                 "reference": f"{charge.name}-x",
                 "amount": 5900.0,
                 "currency_id": self.dop.id,

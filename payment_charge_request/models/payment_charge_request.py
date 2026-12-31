@@ -1494,7 +1494,7 @@ class PaymentChargeRequest(models.Model):
         if not payments:
             raise UserError(self.env._("No payment of this charge can be refunded."))
         if len(payments) == 1:
-            return payments.action_refund_wizard()
+            return self._refund_wizard_action(payments)
         return {
             "type": "ir.actions.act_window",
             "res_model": "payment.charge.refund.select",
@@ -1502,6 +1502,17 @@ class PaymentChargeRequest(models.Model):
             "target": "new",
             "context": {"default_charge_id": self.id},
         }
+
+    def _refund_wizard_action(self, payment):
+        """Community's refund wizard, which reads the payment from the
+        active record."""
+        action = payment.action_refund_wizard()
+        action["context"] = {
+            "active_model": "account.payment",
+            "active_id": payment.id,
+            "active_ids": payment.ids,
+        }
+        return action
 
     def action_request_refund(self):
         """R82."""

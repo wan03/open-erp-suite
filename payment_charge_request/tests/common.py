@@ -221,7 +221,6 @@ class ChargeCommon(AccountTestInvoicingCommon, MockEmail, HttpCase):
         )
 
         # Providers (Community's dummy provider; no network).
-        cls.pm_unknown = cls.env.ref("payment.payment_method_unknown")
         with cls.mocked_get_payment_method_information(cls, "none"):
             cls.env["account.payment.method"].sudo().create(
                 {"name": "Dummy method", "code": "none", "payment_type": "inbound"}
@@ -239,15 +238,33 @@ class ChargeCommon(AccountTestInvoicingCommon, MockEmail, HttpCase):
                 company=cls.company_b,
                 journal=cls.company_b_data["default_journal_bank"],
             )
-        # Activated once a provider uses it, as Community's own tests do.
-        cls.pm_unknown.write(
-            {"active": True, "support_refund": "partial", "support_tokenization": False}
-        )
+        # Activated once a provider uses them, as Community's own tests do.
+        cls.env["payment.method"].sudo().search(
+            [("code", "=like", "pcr_%"), ("active", "=", False)]
+        ).active = True
         outstanding = cls.inbound_payment_method_line.payment_account_id
         lines = cls.env["account.payment.method.line"].search(
             [("payment_provider_id", "in", (cls.p_tarjeta + cls.p_transfer + cls.p_cripto + cls.p_prueba).ids)]
         )
         lines.payment_account_id = outstanding
+
+    @classmethod
+    def _create_method(cls, provider_name):
+        """One method per provider: Community's form lists each method once,
+        under the first provider that offers it."""
+        return (
+            cls.env["payment.method"]
+            .sudo()
+            .create(
+                {
+                    "name": f"Método {provider_name}",
+                    "code": f"pcr_{provider_name.lower().replace('-', '_')}",
+                    "active": False,
+                    "support_refund": "partial",
+                    "support_tokenization": False,
+                }
+            )
+        )
 
     @classmethod
     def _create_provider(cls, name, company=None, journal=None, **values):
@@ -262,7 +279,7 @@ class ChargeCommon(AccountTestInvoicingCommon, MockEmail, HttpCase):
                     "state": "enabled",
                     "is_published": True,
                     "company_id": company.id,
-                    "payment_method_ids": [Command.set(cls.pm_unknown.ids)],
+                    "payment_method_ids": [Command.set(cls._create_method(name).ids)],
                     **values,
                 }
             )
@@ -290,9 +307,12 @@ class ChargeCommon(AccountTestInvoicingCommon, MockEmail, HttpCase):
     # ------------------------------------------------------------------ helpers
 
     def set_policy(self, policy):
-        self.company.with_user(self.ana).sudo(False).write(
-            {"charge_invoice_policy": policy}
-        )
+        self.set_settings(charge_invoice_policy=policy)
+
+    def set_settings(self, **values):
+        """Change company settings as Ana, who holds both managers' rights
+        (R100)."""
+        self.company.with_user(self.ana).sudo(False).write(values)
 
     def wizard(self, source, user=None):
         """Open the wizard on `source` as `user` (Rosa by default)."""
@@ -363,7 +383,7 @@ class ChargeCommon(AccountTestInvoicingCommon, MockEmail, HttpCase):
         charge = charge.sudo()
         params = {
             "provider_id": provider.id,
-            "payment_method_id": self.pm_unknown.id,
+            "payment_method_id": provider.payment_method_ids[:1].id,
             "token_id": None,
             "flow": "redirect",
             "tokenization_requested": False,
@@ -409,7 +429,10 @@ class ChargeCommon(AccountTestInvoicingCommon, MockEmail, HttpCase):
     def seen(self, charge, agent=None):
         headers = {"User-Agent": agent} if agent else {}
         return self.url_open(
-            f"/cobro/{charge.sudo().access_key}/visto", data=b"", headers=headers
+            f"/cobro/{charge.sudo().access_key}/visto",
+            data=b"",
+            headers=headers,
+            method="POST",
         )
 
     # ------------------------------------------------------------------ reading

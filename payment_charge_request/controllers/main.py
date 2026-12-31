@@ -185,7 +185,9 @@ class PaymentChargeRequestController(http.Controller):
                 "reference_prefix": charge.name,
                 "amount": charge.amount_payable,
                 "currency": currency,
-                "partner_id": charge.partner_id.id,
+                # R34: nothing about the customer on the page; the server
+                # takes the partner from the charge.
+                "partner_id": False,
                 "providers_sudo": providers,
                 "payment_methods_sudo": methods,
                 "tokens_sudo": request.env["payment.token"],

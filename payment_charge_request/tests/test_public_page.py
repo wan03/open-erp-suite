@@ -43,7 +43,8 @@ class TestPublicPage(ChargeCommon):
         self.assertIn("Modo de prueba: este pago no es real.", html)
         # A signed-in user sees the same page (R31).
         self.authenticate("luis.ventas", "luis.ventas")
-        response = self.page(charge.sudo().access_key)
+        # (Community's routing may first send them to their language's URL.)
+        response = self.url_open(f"/cobro/{charge.sudo().access_key}")
         self.assertEqual(response.status_code, 200)
         self.assertIn("Juego de sillas (anticipo)", response.text)
 
@@ -64,7 +65,7 @@ class TestPublicPage(ChargeCommon):
         self.assertEqual(self.page(charge.sudo().access_key).status_code, 200)
         # Other routes of an unknown key answer 404 too, and count nothing.
         self.assertEqual(self.seen(charge.with_context()).status_code, 204)
-        response = self.url_open(f"/cobro/{old}/visto", data=b"")
+        response = self.url_open(f"/cobro/{old}/visto", data=b"", method="POST")
         self.assertEqual(response.status_code, 404)
         response = self.url_open(
             f"/cobro/{old}/pagar",
@@ -81,7 +82,9 @@ class TestPublicPage(ChargeCommon):
             self.page("x"),
             self.seen(charge),
         ):
-            self.assertEqual(response.headers.get("Cache-Control"), "no-store")
+            self.assertEqual(
+                response.headers.get("Cache-Control"), "no-store", response.url
+            )
             self.assertEqual(response.headers.get("Referrer-Policy"), "no-referrer")
             self.assertEqual(
                 response.headers.get("X-Robots-Tag"), "noindex, nofollow"
@@ -135,7 +138,12 @@ class TestPublicPage(ChargeCommon):
             "amount text": {"amount": "lots"},
             "amount huge": {"amount": 1e300},
             "unpublished provider": {"provider_id": self.p_prueba.id},
-            "method": {"payment_method_id": self.pm_unknown.id + 100000},
+            "method": {
+                "payment_method_id": self.p_tarjeta.payment_method_ids.id + 100000
+            },
+            "method of another provider": {
+                "payment_method_id": self.p_transfer.payment_method_ids.id
+            },
         }
         for name, extra in attacks.items():
             with self.subTest(attack=name):
@@ -220,10 +228,13 @@ class TestPublicPage(ChargeCommon):
         charge.invalidate_recordset()
         self.assertEqual(charge.open_count, 2)
         self.assertEqual(self.bodies(charge).count(f"{opened}"), 1)
+        # Neither the visitor's browser nor address is kept (the link's own
+        # host, in base_url and public_url, is the server's).
         values = charge.read()[0]
-        for value in values.values():
-            self.assertNotIn("Chrome", str(value))
-            self.assertNotIn("127.0.0.1", str(value))
+        for name, value in values.items():
+            self.assertNotIn("Chrome", str(value), name)
+            if name not in ("base_url", "public_url"):
+                self.assertNotIn("127.0.0.1", str(value), name)
 
     def test_26_payment_in_progress(self):
         """R44, R45 (test 26): a pending payment, then confirmed."""

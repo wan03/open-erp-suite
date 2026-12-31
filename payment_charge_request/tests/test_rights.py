@@ -29,7 +29,7 @@ class TestRights(ChargeCommon):
             with self.subTest(method=method), self.assertRaises(AccessError):
                 getattr(r1.with_user(self.rosa), method)()
         for user in (self.rosa, self.marta, self.carlos, self.ana):
-            with self.subTest(user=user.name), self.assertRaises((AccessError, UserError)):
+            with self.subTest(user=user.name), self.assertRaises(UserError):
                 l1.with_user(user).unlink()
         # Rosa sees refund lines of her own charges only, and cannot make one.
         self.assertFalse(
