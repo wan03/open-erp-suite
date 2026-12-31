@@ -14,7 +14,9 @@ class TestLinkShopTour(ShopContractLinkDemoCommon, HttpCase):
         self.transfer = self._wire_transfer_provider()
         # The demo provider stays published, so that the tour shows that the
         # customer is not asked to save a payment method even where one could
-        # be saved.
+        # be saved. The shared data's saved card T-ok is put away: a saved
+        # card folds the other payment methods away on the payment step.
+        self.t_ok.action_archive()
 
     def test_105_tour(self):
         """R132, R134, R135 (acceptance test 105): as the customer's portal
