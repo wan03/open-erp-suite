@@ -6,7 +6,10 @@ portal with Bitcoin in a real browser."""
 import threading
 import time
 
+import requests
+
 from odoo.tests import tagged
+from odoo.tests.common import TEST_CURSOR_COOKIE_NAME
 
 from .common import BTCPayCoinsHttpCommon, sign
 
@@ -26,14 +29,16 @@ class TestTour(BTCPayCoinsHttpCommon):
                     paidAmount=invoice["amount"],
                 )
                 body = self.webhook_body("InvoiceProcessing", "INV1", "D1")
-                # The test session's opener carries the test cursor cookie.
-                self.opener.post(
+                # Sent like the browser's requests, with the test cursor cookie
+                # (the test lock belongs to the test's thread).
+                requests.post(
                     f"{self.base_url()}/payment/btcpay/webhook",
                     data=body,
                     headers={
                         "Content-Type": "application/json",
                         "BTCPay-Sig": sign(body),
                     },
+                    cookies={TEST_CURSOR_COOKIE_NAME: self.http_request_key},
                     timeout=30,
                 )
                 return
