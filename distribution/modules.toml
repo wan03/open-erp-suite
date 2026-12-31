@@ -902,6 +902,19 @@ covers = "Contract products in the web shop: contract, saved payment method and 
 source = "suite"
 licence = "AGPL-3"
 
+[module.website_sale_contract_payment_link]
+source = "suite"
+licence = "AGPL-3"
+covers = "Contract products in the web shop paid by a link with each invoice, without a saved payment method"
+
+# Test-only: holds the website_sale_contract_payment_link tests that need Community's
+# wire transfer and demo payment providers. It is in no profile and must not be
+# installed on a database in use. It is listed only because every installable addon at
+# the repository root needs a catalogue entry (R20).
+[module.website_sale_contract_payment_link_demo_test]
+source = "suite"
+licence = "AGPL-3"
+
 # Optional manufacturing add-on (specs/mrp_multi_level_schedule.md section 1): in no profile
 [module.mrp_multi_level_schedule]
 source = "suite"
