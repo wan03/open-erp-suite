@@ -3,6 +3,27 @@
 from odoo import api, fields, models
 from odoo.exceptions import ValidationError
 
+# Section 7.2: the legal choices, by the name of their log setting (R71)
+LEGAL_SETTINGS = (
+    "update_consent_basis",
+    "privacy_notice_mode",
+    "complaint_notice_mode",
+)
+# R72: default text of the privacy notice (R75: purpose and recipients, the
+# file, who is responsible and where, the rights). Texts sent to customers
+# are Spanish field values (R74).
+PRIVACY_NOTICE_TEXT = (
+    "{empresa} usará los datos de esta conversación para atender su solicitud y "
+    "los guardará en su sistema de atención al cliente. Responsable: {empresa}, "
+    "{direccion}. Puede pedir acceso, corrección o eliminación de sus datos "
+    "respondiendo a este chat."
+)
+# R73
+COMPLAINT_TEXT = (
+    "Si desea presentar una reclamación, puede hacerlo por este mismo medio "
+    "dentro de {dias} días."
+)
+
 
 class MailGateway(models.Model):
     _inherit = "mail.gateway"
@@ -34,6 +55,312 @@ class MailGateway(models.Model):
         domain="[('closed', '=', False)]",
         help="Empty: the first open stage of the support team.",
     )
+
+    # ------------------------------------------------------------------
+    # Legal choices (R70-R73), without default (section 7.2)
+    # ------------------------------------------------------------------
+    whatsapp_update_consent_basis = fields.Selection(
+        [
+            ("recorded_opt_in", "Only with a recorded opt-in"),
+            ("service_relationship", "The customer wrote about this case"),
+        ],
+        string="Basis for ticket notices",
+        help="Does a customer who writes to the support number about a problem "
+        "agree, by doing so, to receive notices about that problem?",
+    )
+    whatsapp_update_consent_basis_by = fields.Many2one(
+        "res.users", string="Basis chosen by", readonly=True, copy=False
+    )
+    whatsapp_update_consent_basis_date = fields.Datetime(
+        string="Basis chosen on", readonly=True, copy=False
+    )
+    whatsapp_update_consent_basis_chosen = fields.Char(
+        string="Basis choice", compute="_compute_whatsapp_legal_display"
+    )
+    whatsapp_update_consent_basis_sources = fields.Text(
+        string="Basis sources", compute="_compute_whatsapp_legal_display"
+    )
+    whatsapp_privacy_notice_mode = fields.Selection(
+        [
+            ("first_contact", "Send a notice with the first message"),
+            ("elsewhere", "Do not send: the notice is given another way"),
+        ],
+        string="Privacy notice",
+        help="Is a WhatsApp support conversation a collection of data that needs "
+        "the notice of the data protection law, or is it covered by an exception "
+        "or by a notice the business gives elsewhere?",
+    )
+    whatsapp_privacy_notice_mode_by = fields.Many2one(
+        "res.users", string="Privacy notice chosen by", readonly=True, copy=False
+    )
+    whatsapp_privacy_notice_mode_date = fields.Datetime(
+        string="Privacy notice chosen on", readonly=True, copy=False
+    )
+    whatsapp_privacy_notice_mode_chosen = fields.Char(
+        string="Privacy notice choice", compute="_compute_whatsapp_legal_display"
+    )
+    whatsapp_privacy_notice_mode_sources = fields.Text(
+        string="Privacy notice sources", compute="_compute_whatsapp_legal_display"
+    )
+    whatsapp_privacy_notice_text = fields.Text(
+        string="Privacy notice text",
+        default=PRIVACY_NOTICE_TEXT,
+        help="Placeholders: {empresa} company, {direccion} company address.",
+    )
+    whatsapp_complaint_notice_mode = fields.Selection(
+        [
+            ("in_ack", "State the period in the acknowledgement"),
+            ("not_in_ack", "Do not state it on WhatsApp"),
+        ],
+        string="Complaint period",
+        help="When support is given by WhatsApp for something sold at a "
+        "distance, must the business state the period for complaints there?",
+    )
+    whatsapp_complaint_notice_mode_by = fields.Many2one(
+        "res.users", string="Complaint period chosen by", readonly=True, copy=False
+    )
+    whatsapp_complaint_notice_mode_date = fields.Datetime(
+        string="Complaint period chosen on", readonly=True, copy=False
+    )
+    whatsapp_complaint_notice_mode_chosen = fields.Char(
+        string="Complaint period choice", compute="_compute_whatsapp_legal_display"
+    )
+    whatsapp_complaint_notice_mode_sources = fields.Text(
+        string="Complaint period sources", compute="_compute_whatsapp_legal_display"
+    )
+    whatsapp_complaint_days = fields.Integer(string="Days to complain")
+    whatsapp_complaint_text = fields.Text(
+        string="Complaint period text",
+        default=COMPLAINT_TEXT,
+        help="Added after the acknowledgement. Placeholder: {dias} days.",
+    )
+    whatsapp_legal_missing = fields.Boolean(
+        string="Legal choices missing", compute="_compute_whatsapp_legal_missing"
+    )
+
+    @api.model
+    def _whatsapp_legal_field(self, setting):
+        return f"whatsapp_{setting}"
+
+    def _whatsapp_legal_sources(self, setting):
+        """Section 7.2: the source shown next to each option."""
+        return {
+            "update_consent_basis": {
+                "recorded_opt_in": self.env._(
+                    "Law 172-13, art. 5, numeral 4 (express consent); Meta's "
+                    "policy on prior opt-in."
+                ),
+                "service_relationship": self.env._(
+                    "Law 172-13, art. 27, numeral 4 (data of a commercial or "
+                    "contractual relationship, needed to fulfil it); Meta's "
+                    "policy: the opt-in may be general if it complies with local "
+                    "law."
+                ),
+            },
+            "privacy_notice_mode": {
+                "first_contact": self.env._("Law 172-13, art. 5, numeral 3."),
+                "elsewhere": self.env._(
+                    "Law 172-13, art. 27, numeral 4; the company's own notice."
+                ),
+            },
+            "complaint_notice_mode": {
+                "in_ack": self.env._("Law 358-05, art. 62, literal d)."),
+                "not_in_ack": self.env._(
+                    "Law 358-05, art. 62 (distance sales; the period may be given "
+                    "in another document of the sale)."
+                ),
+            },
+        }[setting]
+
+    def _whatsapp_legal_options(self, setting):
+        """Section 7.2: (value, label, source) of each option, in order."""
+        field = self._fields[self._whatsapp_legal_field(setting)]
+        sources = self._whatsapp_legal_sources(setting)
+        return [
+            (value, label, sources[value])
+            for value, label in field._description_selection(self.env)
+        ]
+
+    @api.depends(
+        "whatsapp_update_consent_basis_by",
+        "whatsapp_update_consent_basis_date",
+        "whatsapp_privacy_notice_mode_by",
+        "whatsapp_privacy_notice_mode_date",
+        "whatsapp_complaint_notice_mode_by",
+        "whatsapp_complaint_notice_mode_date",
+    )
+    @api.depends_context("uid", "tz", "lang")
+    def _compute_whatsapp_legal_display(self):
+        """R71 and section 6: who chose and when, in the user's time zone,
+        and each option with its source."""
+        sources = {
+            setting: "\n".join(
+                f"{label}: {source}"
+                for _value, label, source in self._whatsapp_legal_options(setting)
+            )
+            for setting in LEGAL_SETTINGS
+        }
+        for gateway in self:
+            for setting in LEGAL_SETTINGS:
+                field = self._whatsapp_legal_field(setting)
+                user = gateway[f"{field}_by"]
+                date = gateway[f"{field}_date"]
+                chosen = False
+                if user and date:
+                    local = fields.Datetime.context_timestamp(gateway, date)
+                    chosen = self.env._(
+                        "Chosen by %(user)s on %(date)s",
+                        user=user.sudo().name,
+                        date=local.strftime("%d/%m/%Y %H:%M"),
+                    )
+                gateway[f"{field}_chosen"] = chosen
+                gateway[f"{field}_sources"] = sources[setting]
+
+    @api.depends(
+        "whatsapp_route",
+        "whatsapp_update_consent_basis",
+        "whatsapp_privacy_notice_mode",
+        "whatsapp_complaint_notice_mode",
+    )
+    def _compute_whatsapp_legal_missing(self):
+        """Section 12: a support gateway without its choices sends nothing."""
+        for gateway in self:
+            gateway.whatsapp_legal_missing = (
+                gateway.whatsapp_route == "support"
+                and not gateway._whatsapp_legal_ready()
+            )
+
+    def _whatsapp_legal_ready(self):
+        """Section 12: whether the three legal choices are made, so that
+        notices, acknowledgements and updates may be sent."""
+        self.ensure_one()
+        gateway = self.sudo()
+        return all(
+            gateway[self._whatsapp_legal_field(setting)] for setting in LEGAL_SETTINGS
+        )
+
+    @api.model
+    def _whatsapp_legal_lang(self):
+        """R71: the log keeps the Spanish label and source of a choice; the
+        user's language when no Spanish is installed."""
+        codes = (
+            self.env["res.lang"]
+            .sudo()
+            .search([("code", "=like", "es%")])
+            .mapped("code")
+        )
+        if "es_DO" in codes:
+            return "es_DO"
+        return codes[0] if codes else self.env.lang
+
+    @api.model_create_multi
+    def create(self, vals_list):
+        vals_list = [self._whatsapp_legal_stamp(vals) for vals in vals_list]
+        gateways = super().create(vals_list)
+        for gateway, vals in zip(gateways, vals_list, strict=True):
+            gateway._whatsapp_legal_log(vals)
+        return gateways
+
+    def write(self, vals):
+        vals = self._whatsapp_legal_stamp(vals)
+        result = super().write(vals)
+        for gateway in self:
+            gateway._whatsapp_legal_log(vals)
+        return result
+
+    def _whatsapp_legal_stamp(self, vals):
+        """R71: who made each choice of ``vals``, and when."""
+        vals = dict(vals)
+        now = fields.Datetime.now()
+        for setting in LEGAL_SETTINGS:
+            field = self._whatsapp_legal_field(setting)
+            if field in vals:
+                chosen = bool(vals[field])
+                vals[f"{field}_by"] = self.env.uid if chosen else False
+                vals[f"{field}_date"] = now if chosen else False
+        return vals
+
+    def _whatsapp_legal_log(self, vals):
+        """R71: a log line per choice made, which nobody may change (R62)."""
+        self.ensure_one()
+        lines = []
+        lang = self._whatsapp_legal_lang()
+        in_lang = self.with_context(lang=lang)
+        for setting in LEGAL_SETTINGS:
+            field = self._whatsapp_legal_field(setting)
+            value = vals.get(field)
+            if not value:
+                continue
+            options = {
+                option: (label, source)
+                for option, label, source in in_lang._whatsapp_legal_options(setting)
+            }
+            label, source = options.get(value, (value, ""))
+            lines.append(
+                {
+                    "gateway_id": self.id,
+                    "setting": setting,
+                    "value": value,
+                    "value_label": label,
+                    "source": source,
+                    "user_id": vals[f"{field}_by"],
+                    "date": vals[f"{field}_date"],
+                }
+            )
+        if lines:
+            # sudo: nobody but the superuser writes the log (R62)
+            self.env["mail.gateway.legal.choice"].sudo().create(lines)
+
+    def action_whatsapp_legal_history(self):
+        """Section 6: the log of the gateway's legal choices."""
+        self.ensure_one()
+        return {
+            "type": "ir.actions.act_window",
+            "name": self.env._("Legal choices"),
+            "res_model": "mail.gateway.legal.choice",
+            "view_mode": "list,form",
+            "views": [(False, "list"), (False, "form")],
+            "domain": [("gateway_id", "=", self.id)],
+            "context": {"create": False, "edit": False, "delete": False},
+        }
+
+    @api.constrains(
+        "whatsapp_route",
+        "whatsapp_update_consent_basis",
+        "whatsapp_privacy_notice_mode",
+        "whatsapp_complaint_notice_mode",
+    )
+    def _check_whatsapp_legal_choices(self):
+        """R5: a gateway serves support only once the legal choices are
+        made; each missing one is named."""
+        for gateway in self.filtered(lambda g: g.whatsapp_route == "support"):
+            missing = [
+                gateway._fields[
+                    self._whatsapp_legal_field(setting)
+                ]._description_string(self.env)
+                for setting in LEGAL_SETTINGS
+                if not gateway[self._whatsapp_legal_field(setting)]
+            ]
+            if missing:
+                raise ValidationError(
+                    self.env._(
+                        "Make the legal choices before this number serves "
+                        "support: %(choices)s.",
+                        choices=", ".join(missing),
+                    )
+                )
+
+    @api.constrains("whatsapp_complaint_notice_mode", "whatsapp_complaint_days")
+    def _check_whatsapp_complaint_days(self):
+        """R73: the period stated in the acknowledgement has days."""
+        for gateway in self:
+            if (
+                gateway.whatsapp_complaint_notice_mode == "in_ack"
+                and gateway.whatsapp_complaint_days <= 0
+            ):
+                raise ValidationError(
+                    self.env._("Give the number of days customers have to complain.")
+                )
 
     @api.constrains("whatsapp_route", "whatsapp_ticket_team_id")
     def _check_whatsapp_ticket_team(self):

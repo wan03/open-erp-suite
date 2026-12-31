@@ -17,3 +17,14 @@
    messages; type `/soporte HT00042` (a ticket number) to link it to that ticket, which
    is reopened if it was closed. Nothing is sent to the customer.
 6. Tickets list: the column _Last WhatsApp_ and the filter _By WhatsApp_.
+7. _Legal choices_: before a number serves support, an administrator answers three
+   questions whose answer depends on how the business reads Dominican law, each option
+   shown with its source: the basis for ticket notices, whether a privacy notice is sent
+   with a customer's first message, and whether the complaint period is stated in the
+   acknowledgement. The module never picks an answer. Each choice keeps who made it and
+   when, and its _History_ lists every choice; nobody can change or delete that list. A
+   support number whose choices are missing still makes tickets but sends no automatic
+   message, and its form says so.
+8. Automatic messages: a customer gets at most one automatic text for one message,
+   joining in this order the privacy notice, the acknowledgement and the out-of-hours
+   reply, and none after opting out.

@@ -5,7 +5,7 @@
 from odoo.exceptions import AccessError
 from odoo.tests import freeze_time, new_test_user, tagged
 
-from .common import NOW, WhatsAppHelpdeskCommon, text_of
+from .common import LEGAL, NOW, WhatsAppHelpdeskCommon, text_of
 
 SERVICE = "odoo.addons.mail_gateway_whatsapp_helpdesk.models.mail_gateway_whatsapp"
 
@@ -83,6 +83,7 @@ class TestRights(WhatsAppHelpdeskCommon):
                 "company_id": self.c2.id,
                 "webhook_user_id": self.hook.id,
                 "whatsapp_route": "support",
+                **LEGAL,
                 "whatsapp_ticket_team_id": ts2.id,
             }
         )

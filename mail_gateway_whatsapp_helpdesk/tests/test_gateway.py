@@ -7,7 +7,7 @@ from lxml import etree
 from odoo.exceptions import ValidationError
 from odoo.tests import freeze_time, tagged
 
-from .common import NOW, WhatsAppHelpdeskCommon
+from .common import LEGAL, NOW, WhatsAppHelpdeskCommon
 
 
 @tagged("post_install", "-at_install")
@@ -51,6 +51,7 @@ class TestGateway(WhatsAppHelpdeskCommon):
                 "token": "OTHER",
                 "company_id": self.c1.id,
                 "whatsapp_route": "support",
+                **LEGAL,
                 "whatsapp_ticket_team_id": self.ts.id,
             }
         )

@@ -18,6 +18,7 @@
     ],
     "data": [
         "security/ir.model.access.csv",
+        "security/security.xml",
         "data/helpdesk_ticket_channel_data.xml",
         "views/mail_gateway_views.xml",
         "views/helpdesk_ticket_views.xml",

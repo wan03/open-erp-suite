@@ -7,7 +7,7 @@ import requests
 from odoo.tests import freeze_time, tagged
 from odoo.tools import mute_logger
 
-from .common import NOW, WhatsAppHelpdeskCommon, text_of
+from .common import LEGAL, NOW, WhatsAppHelpdeskCommon, text_of
 
 BASE_SERVICE = "odoo.addons.mail_gateway_whatsapp_document.models.mail_gateway_whatsapp"
 MEDIA_URL = "https://lookaside.fbsbx.com/whatsapp_business/attachments/?mid={}"
@@ -153,6 +153,7 @@ class TestReplies(WhatsAppHelpdeskCommon):
                 "company_id": self.c1.id,
                 "whatsapp_from_phone": "100000000000005",
                 "whatsapp_route": "support",
+                **LEGAL,
                 "whatsapp_ticket_team_id": self.tv.id,
             }
         )

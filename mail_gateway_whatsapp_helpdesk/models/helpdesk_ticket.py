@@ -1,6 +1,13 @@
 # Copyright 2026 open-erp-suite contributors
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
+import logging
+
+from markupsafe import Markup
+
 from odoo import api, fields, models
+from odoo.tools import plaintext2html
+
+_logger = logging.getLogger(__name__)
 
 
 class HelpdeskTicket(models.Model):
@@ -127,3 +134,105 @@ class HelpdeskTicket(models.Model):
                 and partner not in ticket.message_partner_ids
             ):
                 ticket.message_subscribe(partner_ids=partner.ids)
+
+    # ------------------------------------------------------------------
+    # Messages the module sends by itself (R41, R72)
+    # ------------------------------------------------------------------
+    def _whatsapp_customer_wrote(self, channel):
+        """R70: ``channel`` is this WhatsApp ticket's conversation, and the
+        customer wrote there at least once."""
+        self.ensure_one()
+        ticket = self.sudo()
+        if not channel or ticket.whatsapp_channel_id != channel:
+            return False
+        return bool(
+            self.env["mail.message"]
+            .sudo()
+            .search_count(
+                [
+                    ("model", "=", "discuss.channel"),
+                    ("res_id", "=", channel.id),
+                    ("whatsapp_wamid", "!=", False),
+                ],
+                limit=1,
+            )
+        )
+
+    def _whatsapp_auto_link(self):
+        """The contact link of the ticket's conversation, which a message sent
+        from the ticket goes through; None if there is none."""
+        self.ensure_one()
+        channel = self.sudo().whatsapp_channel_id
+        if not channel or channel.gateway_id.gateway_type != "whatsapp":
+            return None
+        link = (
+            self.env["res.partner.gateway.channel"]
+            .sudo()
+            .search(
+                [
+                    ("gateway_id", "=", channel.gateway_id.id),
+                    ("gateway_token", "=", channel.gateway_channel_token),
+                ],
+                limit=1,
+            )
+        )
+        return link or None
+
+    def _whatsapp_auto_send(self, text=None, template=None):
+        """R41: a message the module sends by itself, posted on the ticket
+        and sent through its conversation and gateway like a message of the
+        composer (statuses, failures and retries as in the base). Never raises
+        (R43): the user's action must always work. Returns whether it was
+        posted."""
+        self.ensure_one()
+        link = self._whatsapp_auto_link()
+        if not link:
+            return False
+        ticket = self.sudo()
+        try:
+            with self.env.cr.savepoint():
+                if template:
+                    lang = link.partner_id.lang
+                    rendered = (
+                        template.sudo()
+                        .with_context(lang=lang or self.env.lang)
+                        .with_context(default_res_id=ticket.id)
+                        .render_body_message()
+                    )
+                    body = Markup(plaintext2html(rendered))
+                else:
+                    body = Markup(plaintext2html(text))
+                context = {
+                    key: value
+                    for key, value in self.env.context.items()
+                    if not key.startswith("default_")
+                }
+                context.update(
+                    whatsapp_document_send=True,
+                    res_id=ticket.id,
+                    whatsapp_template_id=template.id if template else False,
+                    mail_post_autofollow_author_skip=True,
+                    # the webhook keeps its own posts from being sent; this
+                    # one is meant for the customer
+                    no_gateway_notification=False,
+                )
+                ticket.with_context(**context).message_post(
+                    body=body,
+                    author_id=self.env.user.partner_id.id,
+                    subtype_xmlid="mail.mt_comment",
+                    message_type="comment",
+                    gateway_type="whatsapp",
+                    gateway_notifications=[
+                        {
+                            "channel_type": "gateway",
+                            "gateway_channel_id": link.id,
+                            "partner_id": link.partner_id.id,
+                        }
+                    ],
+                )
+        except Exception:
+            _logger.exception(
+                "WhatsApp message of ticket %s could not be sent", ticket.number
+            )
+            return False
+        return True

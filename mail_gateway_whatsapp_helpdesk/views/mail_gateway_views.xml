@@ -26,7 +26,135 @@
                     <field name="whatsapp_reopen_days" />
                     <field name="whatsapp_reopen_stage_id" />
                 </group>
+                <!-- Section 12: no automatic text until the choices are made -->
+                <div
+                    name="whatsapp_legal_missing"
+                    class="alert alert-warning"
+                    role="alert"
+                    invisible="not whatsapp_legal_missing"
+                >
+                    Legal choices are missing: this number will send no notices until they are made.
+                </div>
+                <!-- R70-R73, section 6 -->
+                <group
+                    name="whatsapp_legal"
+                    string="Legal choices"
+                    invisible="whatsapp_route != 'support' and not whatsapp_ticket_team_id"
+                >
+                    <field
+                        name="whatsapp_update_consent_basis"
+                        widget="radio"
+                        required="whatsapp_route == 'support'"
+                    />
+                    <field
+                        name="whatsapp_update_consent_basis_sources"
+                        nolabel="1"
+                        colspan="2"
+                        class="text-muted small"
+                    />
+                    <field
+                        name="whatsapp_update_consent_basis_chosen"
+                        nolabel="1"
+                        colspan="2"
+                        class="fst-italic"
+                        invisible="not whatsapp_update_consent_basis_chosen"
+                    />
+                    <field
+                        name="whatsapp_privacy_notice_mode"
+                        widget="radio"
+                        required="whatsapp_route == 'support'"
+                    />
+                    <field
+                        name="whatsapp_privacy_notice_mode_sources"
+                        nolabel="1"
+                        colspan="2"
+                        class="text-muted small"
+                    />
+                    <field
+                        name="whatsapp_privacy_notice_mode_chosen"
+                        nolabel="1"
+                        colspan="2"
+                        class="fst-italic"
+                        invisible="not whatsapp_privacy_notice_mode_chosen"
+                    />
+                    <field
+                        name="whatsapp_privacy_notice_text"
+                        invisible="whatsapp_privacy_notice_mode != 'first_contact'"
+                    />
+                    <field
+                        name="whatsapp_complaint_notice_mode"
+                        widget="radio"
+                        required="whatsapp_route == 'support'"
+                    />
+                    <field
+                        name="whatsapp_complaint_notice_mode_sources"
+                        nolabel="1"
+                        colspan="2"
+                        class="text-muted small"
+                    />
+                    <field
+                        name="whatsapp_complaint_notice_mode_chosen"
+                        nolabel="1"
+                        colspan="2"
+                        class="fst-italic"
+                        invisible="not whatsapp_complaint_notice_mode_chosen"
+                    />
+                    <field
+                        name="whatsapp_complaint_days"
+                        invisible="whatsapp_complaint_notice_mode != 'in_ack'"
+                        required="whatsapp_complaint_notice_mode == 'in_ack'"
+                    />
+                    <field
+                        name="whatsapp_complaint_text"
+                        invisible="whatsapp_complaint_notice_mode != 'in_ack'"
+                    />
+                    <div colspan="2">
+                        <button
+                            name="action_whatsapp_legal_history"
+                            type="object"
+                            string="History"
+                            icon="fa-history"
+                            class="btn-link"
+                        />
+                    </div>
+                </group>
             </group>
+        </field>
+    </record>
+    <!-- R71: the log, read only -->
+    <record id="mail_gateway_legal_choice_view_list" model="ir.ui.view">
+        <field name="name">mail.gateway.legal.choice.list</field>
+        <field name="model">mail.gateway.legal.choice</field>
+        <field name="arch" type="xml">
+            <list create="0" edit="0" delete="0">
+                <field name="date" />
+                <field name="gateway_id" />
+                <field name="setting" />
+                <field name="value_label" />
+                <field name="source" />
+                <field name="user_id" />
+                <field name="company_id" groups="base.group_multi_company" />
+            </list>
+        </field>
+    </record>
+    <record id="mail_gateway_legal_choice_view_form" model="ir.ui.view">
+        <field name="name">mail.gateway.legal.choice.form</field>
+        <field name="model">mail.gateway.legal.choice</field>
+        <field name="arch" type="xml">
+            <form create="0" edit="0" delete="0">
+                <sheet>
+                    <group>
+                        <field name="gateway_id" />
+                        <field name="setting" />
+                        <field name="value" />
+                        <field name="value_label" />
+                        <field name="source" />
+                        <field name="user_id" />
+                        <field name="date" />
+                        <field name="company_id" groups="base.group_multi_company" />
+                    </group>
+                </sheet>
+            </form>
         </field>
     </record>
 </odoo>

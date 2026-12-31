@@ -8,7 +8,7 @@ from datetime import datetime
 
 from lxml import etree, html
 
-from odoo.tests import new_test_user
+from odoo.tests import freeze_time, new_test_user
 from odoo.tools import html2plaintext
 
 from odoo.addons.mail_gateway_whatsapp_document.tests.common import (
@@ -18,6 +18,14 @@ from odoo.addons.mail_gateway_whatsapp_document.tests.common import (
 )
 
 NOW = "2027-01-04 14:00:00"  # Monday, 10:00 in America/Santo_Domingo
+CHOSEN = "2027-01-01 12:00:00"  # when the admin made G1's legal choices
+# Section 10.1: G1's legal choices (R70, R72, R73); a support gateway needs
+# them (R5)
+LEGAL = {
+    "whatsapp_update_consent_basis": "service_relationship",
+    "whatsapp_privacy_notice_mode": "elsewhere",
+    "whatsapp_complaint_notice_mode": "not_in_ack",
+}
 TS = "1799070900"  # 2027-01-04 13:55:00 UTC
 TS_DATE = datetime(2027, 1, 4, 13, 55)
 
@@ -94,14 +102,16 @@ class WhatsAppHelpdeskCommon(WhatsAppCommon):
                 "user_ids": [(6, 0, cls.agent.ids)],
             }
         )
-        cls.g1.write(
-            {
-                "name": "Soporte",
-                "whatsapp_route": "support",
-                "whatsapp_ticket_team_id": cls.ts.id,
-                "whatsapp_reopen_days": 7,
-            }
-        )
+        with freeze_time(CHOSEN):
+            cls.g1.with_user(cls.env.ref("base.user_admin")).write(
+                {
+                    "name": "Soporte",
+                    "whatsapp_route": "support",
+                    "whatsapp_ticket_team_id": cls.ts.id,
+                    "whatsapp_reopen_days": 7,
+                    **LEGAL,
+                }
+            )
         ref = cls.env.ref
         cls.stage_new = ref("helpdesk_mgmt.helpdesk_ticket_stage_new")
         cls.stage_progress = ref("helpdesk_mgmt.helpdesk_ticket_stage_in_progress")
@@ -157,4 +167,13 @@ class WhatsAppHelpdeskCommon(WhatsAppCommon):
         ).sorted("id")
 
 
-__all__ = ["BSUID_P1", "NOW", "PHONE_P1", "TS", "TS_DATE", "WhatsAppHelpdeskCommon"]
+__all__ = [
+    "BSUID_P1",
+    "CHOSEN",
+    "LEGAL",
+    "NOW",
+    "PHONE_P1",
+    "TS",
+    "TS_DATE",
+    "WhatsAppHelpdeskCommon",
+]

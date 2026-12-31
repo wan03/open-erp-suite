@@ -24,3 +24,17 @@ class WhatsappComposer(models.TransientModel):
             if support:
                 return support[:1].sudo(False)
         return super()._whatsapp_default_gateway(gateways, record)
+
+    def _whatsapp_block_reason(self):
+        """R70: the consent check knows the ticket and the conversation the
+        template is sent from."""
+        record = self._whatsapp_record()
+        if record and record._name == "helpdesk.ticket":
+            return super(
+                WhatsappComposer,
+                self.with_context(
+                    whatsapp_ticket_id=record.id,
+                    whatsapp_ticket_channel_id=self.channel_id.id,
+                ),
+            )._whatsapp_block_reason()
+        return super()._whatsapp_block_reason()

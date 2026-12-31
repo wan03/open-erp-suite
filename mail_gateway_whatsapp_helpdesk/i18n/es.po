@@ -88,7 +88,9 @@ msgstr "Canal de conversación"
 #: model:ir.model.fields,field_description:mail_gateway_whatsapp_helpdesk.field_discuss_channel__display_name
 #: model:ir.model.fields,field_description:mail_gateway_whatsapp_helpdesk.field_helpdesk_ticket__display_name
 #: model:ir.model.fields,field_description:mail_gateway_whatsapp_helpdesk.field_mail_gateway__display_name
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_helpdesk.field_mail_gateway_legal_choice__display_name
 #: model:ir.model.fields,field_description:mail_gateway_whatsapp_helpdesk.field_mail_gateway_whatsapp__display_name
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_helpdesk.field_mail_whatsapp_consent__display_name
 #: model:ir.model.fields,field_description:mail_gateway_whatsapp_helpdesk.field_res_partner__display_name
 #: model:ir.model.fields,field_description:mail_gateway_whatsapp_helpdesk.field_res_users__display_name
 #: model:ir.model.fields,field_description:mail_gateway_whatsapp_helpdesk.field_whatsapp_composer__display_name
@@ -120,7 +122,9 @@ msgstr "Ticket de soporte"
 #: model:ir.model.fields,field_description:mail_gateway_whatsapp_helpdesk.field_discuss_channel__id
 #: model:ir.model.fields,field_description:mail_gateway_whatsapp_helpdesk.field_helpdesk_ticket__id
 #: model:ir.model.fields,field_description:mail_gateway_whatsapp_helpdesk.field_mail_gateway__id
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_helpdesk.field_mail_gateway_legal_choice__id
 #: model:ir.model.fields,field_description:mail_gateway_whatsapp_helpdesk.field_mail_gateway_whatsapp__id
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_helpdesk.field_mail_whatsapp_consent__id
 #: model:ir.model.fields,field_description:mail_gateway_whatsapp_helpdesk.field_res_partner__id
 #: model:ir.model.fields,field_description:mail_gateway_whatsapp_helpdesk.field_res_users__id
 #: model:ir.model.fields,field_description:mail_gateway_whatsapp_helpdesk.field_whatsapp_composer__id
@@ -273,6 +277,7 @@ msgstr "Conversación de WhatsApp"
 
 #. module: mail_gateway_whatsapp_helpdesk
 #: model:ir.model.fields,field_description:mail_gateway_whatsapp_helpdesk.field_helpdesk_ticket__whatsapp_gateway_id
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_helpdesk.field_mail_gateway_legal_choice__gateway_id
 msgid "WhatsApp number"
 msgstr "Número de WhatsApp"
 
@@ -301,3 +306,331 @@ msgstr ""
 "Con la ruta que crea tickets, un mensaje que no llega a ningún documento va "
 "al ticket abierto de su contacto en este equipo, reabre uno cerrado hace "
 "poco o crea un ticket. Con otra ruta solo sirve para el comando /soporte."
+
+#. module: mail_gateway_whatsapp_helpdesk
+#: model:ir.model.fields,help:mail_gateway_whatsapp_helpdesk.field_mail_gateway__whatsapp_complaint_text
+msgid "Added after the acknowledgement. Placeholder: {dias} days."
+msgstr "Se añade después del acuse de recibo. Marcador: {dias} días."
+
+#. module: mail_gateway_whatsapp_helpdesk
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_helpdesk.field_mail_gateway__whatsapp_update_consent_basis_chosen
+msgid "Basis choice"
+msgstr "Elección de la base"
+
+#. module: mail_gateway_whatsapp_helpdesk
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_helpdesk.field_mail_gateway__whatsapp_update_consent_basis_by
+msgid "Basis chosen by"
+msgstr "Base elegida por"
+
+#. module: mail_gateway_whatsapp_helpdesk
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_helpdesk.field_mail_gateway__whatsapp_update_consent_basis_date
+msgid "Basis chosen on"
+msgstr "Base elegida el"
+
+#. module: mail_gateway_whatsapp_helpdesk
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_helpdesk.field_mail_gateway__whatsapp_update_consent_basis
+#: model:ir.model.fields.selection,name:mail_gateway_whatsapp_helpdesk.selection__mail_gateway_legal_choice__setting__update_consent_basis
+msgid "Basis for ticket notices"
+msgstr "Base para enviar avisos de tickets"
+
+#. module: mail_gateway_whatsapp_helpdesk
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_helpdesk.field_mail_gateway__whatsapp_update_consent_basis_sources
+msgid "Basis sources"
+msgstr "Fuentes de la base"
+
+#. module: mail_gateway_whatsapp_helpdesk
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_helpdesk.field_mail_gateway_legal_choice__value_label
+msgid "Choice"
+msgstr "Opción"
+
+#. module: mail_gateway_whatsapp_helpdesk
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_helpdesk.field_mail_gateway_legal_choice__user_id
+msgid "Chosen by"
+msgstr "Elegido por"
+
+#. module: mail_gateway_whatsapp_helpdesk
+#. odoo-python
+#: code:addons/mail_gateway_whatsapp_helpdesk/models/mail_gateway.py:0
+msgid "Chosen by %(user)s on %(date)s"
+msgstr "Elegido por %(user)s el %(date)s"
+
+#. module: mail_gateway_whatsapp_helpdesk
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_helpdesk.field_mail_gateway_legal_choice__date
+msgid "Chosen on"
+msgstr "Elegido el"
+
+#. module: mail_gateway_whatsapp_helpdesk
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_helpdesk.field_mail_gateway_legal_choice__company_id
+msgid "Company"
+msgstr "Empresa"
+
+#. module: mail_gateway_whatsapp_helpdesk
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_helpdesk.field_mail_gateway__whatsapp_complaint_notice_mode
+#: model:ir.model.fields.selection,name:mail_gateway_whatsapp_helpdesk.selection__mail_gateway_legal_choice__setting__complaint_notice_mode
+msgid "Complaint period"
+msgstr "Plazo de reclamación"
+
+#. module: mail_gateway_whatsapp_helpdesk
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_helpdesk.field_mail_gateway__whatsapp_complaint_notice_mode_chosen
+msgid "Complaint period choice"
+msgstr "Elección del plazo de reclamación"
+
+#. module: mail_gateway_whatsapp_helpdesk
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_helpdesk.field_mail_gateway__whatsapp_complaint_notice_mode_by
+msgid "Complaint period chosen by"
+msgstr "Plazo de reclamación elegido por"
+
+#. module: mail_gateway_whatsapp_helpdesk
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_helpdesk.field_mail_gateway__whatsapp_complaint_notice_mode_date
+msgid "Complaint period chosen on"
+msgstr "Plazo de reclamación elegido el"
+
+#. module: mail_gateway_whatsapp_helpdesk
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_helpdesk.field_mail_gateway__whatsapp_complaint_notice_mode_sources
+msgid "Complaint period sources"
+msgstr "Fuentes del plazo de reclamación"
+
+#. module: mail_gateway_whatsapp_helpdesk
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_helpdesk.field_mail_gateway__whatsapp_complaint_text
+msgid "Complaint period text"
+msgstr "Texto del plazo de reclamación"
+
+#. module: mail_gateway_whatsapp_helpdesk
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_helpdesk.field_mail_gateway_legal_choice__create_uid
+msgid "Created by"
+msgstr "Creado por"
+
+#. module: mail_gateway_whatsapp_helpdesk
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_helpdesk.field_mail_gateway_legal_choice__create_date
+msgid "Created on"
+msgstr "Creado el"
+
+#. module: mail_gateway_whatsapp_helpdesk
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_helpdesk.field_mail_gateway__whatsapp_complaint_days
+msgid "Days to complain"
+msgstr "Días para reclamar"
+
+#. module: mail_gateway_whatsapp_helpdesk
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_helpdesk.field_mail_gateway_legal_choice__setting
+msgid "Decision"
+msgstr "Decisión"
+
+#. module: mail_gateway_whatsapp_helpdesk
+#: model:ir.model.fields.selection,name:mail_gateway_whatsapp_helpdesk.selection__mail_gateway__whatsapp_privacy_notice_mode__elsewhere
+msgid "Do not send: the notice is given another way"
+msgstr "No enviar: el aviso se da por otro medio"
+
+#. module: mail_gateway_whatsapp_helpdesk
+#: model:ir.model.fields.selection,name:mail_gateway_whatsapp_helpdesk.selection__mail_gateway__whatsapp_complaint_notice_mode__not_in_ack
+msgid "Do not state it on WhatsApp"
+msgstr "No indicarlo en WhatsApp"
+
+#. module: mail_gateway_whatsapp_helpdesk
+#: model:ir.model.fields,help:mail_gateway_whatsapp_helpdesk.field_mail_gateway__whatsapp_update_consent_basis
+msgid ""
+"Does a customer who writes to the support number about a problem agree, by "
+"doing so, to receive notices about that problem?"
+msgstr ""
+"¿Acepta un cliente que escribe al número de soporte por un problema, por el "
+"hecho de escribir, recibir avisos sobre ese problema?"
+
+#. module: mail_gateway_whatsapp_helpdesk
+#. odoo-python
+#: code:addons/mail_gateway_whatsapp_helpdesk/models/mail_gateway.py:0
+msgid "Give the number of days customers have to complain."
+msgstr "Indique los días que tienen los clientes para reclamar."
+
+#. module: mail_gateway_whatsapp_helpdesk
+#: model_terms:ir.ui.view,arch_db:mail_gateway_whatsapp_helpdesk.mail_gateway_form_view
+msgid "History"
+msgstr "Historial"
+
+#. module: mail_gateway_whatsapp_helpdesk
+#: model:ir.model.fields,help:mail_gateway_whatsapp_helpdesk.field_mail_gateway__whatsapp_privacy_notice_mode
+msgid ""
+"Is a WhatsApp support conversation a collection of data that needs the "
+"notice of the data protection law, or is it covered by an exception or by a "
+"notice the business gives elsewhere?"
+msgstr ""
+"¿Es una conversación de soporte por WhatsApp una recogida de datos que exige"
+" el aviso de la ley de protección de datos, o la cubre una excepción o un "
+"aviso que la empresa da por otro medio?"
+
+#. module: mail_gateway_whatsapp_helpdesk
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_helpdesk.field_mail_gateway_legal_choice__write_uid
+msgid "Last Updated by"
+msgstr "Última actualización por"
+
+#. module: mail_gateway_whatsapp_helpdesk
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_helpdesk.field_mail_gateway_legal_choice__write_date
+msgid "Last Updated on"
+msgstr "Última actualización el"
+
+#. module: mail_gateway_whatsapp_helpdesk
+#. odoo-python
+#: code:addons/mail_gateway_whatsapp_helpdesk/models/mail_gateway.py:0
+msgid ""
+"Law 172-13, art. 27, numeral 4 (data of a commercial or contractual "
+"relationship, needed to fulfil it); Meta's policy: the opt-in may be general"
+" if it complies with local law."
+msgstr ""
+"Ley 172-13, art. 27, numeral 4 (datos de una relación comercial o "
+"contractual, necesarios para cumplirla); política de Meta: la aceptación "
+"puede ser general si cumple la ley local."
+
+#. module: mail_gateway_whatsapp_helpdesk
+#. odoo-python
+#: code:addons/mail_gateway_whatsapp_helpdesk/models/mail_gateway.py:0
+msgid "Law 172-13, art. 27, numeral 4; the company's own notice."
+msgstr "Ley 172-13, art. 27, numeral 4; aviso propio de la empresa."
+
+#. module: mail_gateway_whatsapp_helpdesk
+#. odoo-python
+#: code:addons/mail_gateway_whatsapp_helpdesk/models/mail_gateway.py:0
+msgid "Law 172-13, art. 5, numeral 3."
+msgstr "Ley 172-13, art. 5, numeral 3."
+
+#. module: mail_gateway_whatsapp_helpdesk
+#. odoo-python
+#: code:addons/mail_gateway_whatsapp_helpdesk/models/mail_gateway.py:0
+msgid ""
+"Law 172-13, art. 5, numeral 4 (express consent); Meta's policy on prior opt-"
+"in."
+msgstr ""
+"Ley 172-13, art. 5, numeral 4 (consentimiento expreso); política de Meta "
+"sobre aceptación previa."
+
+#. module: mail_gateway_whatsapp_helpdesk
+#. odoo-python
+#: code:addons/mail_gateway_whatsapp_helpdesk/models/mail_gateway.py:0
+msgid ""
+"Law 358-05, art. 62 (distance sales; the period may be given in another "
+"document of the sale)."
+msgstr ""
+"Ley 358-05, art. 62 (ventas a distancia; el plazo puede informarse en otro "
+"documento de la venta)."
+
+#. module: mail_gateway_whatsapp_helpdesk
+#. odoo-python
+#: code:addons/mail_gateway_whatsapp_helpdesk/models/mail_gateway.py:0
+msgid "Law 358-05, art. 62, literal d)."
+msgstr "Ley 358-05, art. 62, literal d)."
+
+#. module: mail_gateway_whatsapp_helpdesk
+#: model:ir.model,name:mail_gateway_whatsapp_helpdesk.model_mail_gateway_legal_choice
+msgid "Legal choice of a WhatsApp number"
+msgstr "Decisión legal de un número de WhatsApp"
+
+#. module: mail_gateway_whatsapp_helpdesk
+#. odoo-python
+#: code:addons/mail_gateway_whatsapp_helpdesk/models/mail_gateway.py:0
+#: model_terms:ir.ui.view,arch_db:mail_gateway_whatsapp_helpdesk.mail_gateway_form_view
+msgid "Legal choices"
+msgstr "Decisiones legales"
+
+#. module: mail_gateway_whatsapp_helpdesk
+#: model_terms:ir.ui.view,arch_db:mail_gateway_whatsapp_helpdesk.mail_gateway_form_view
+msgid ""
+"Legal choices are missing: this number will send no notices until they are "
+"made."
+msgstr ""
+"Faltan decisiones legales: este número no enviará avisos hasta que se "
+"elijan."
+
+#. module: mail_gateway_whatsapp_helpdesk
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_helpdesk.field_mail_gateway__whatsapp_legal_missing
+msgid "Legal choices missing"
+msgstr "Faltan decisiones legales"
+
+#. module: mail_gateway_whatsapp_helpdesk
+#. odoo-python
+#: code:addons/mail_gateway_whatsapp_helpdesk/models/mail_gateway.py:0
+msgid "Make the legal choices before this number serves support: %(choices)s."
+msgstr ""
+"Elija las decisiones legales antes de que este número atienda soporte: "
+"%(choices)s."
+
+#. module: mail_gateway_whatsapp_helpdesk
+#: model:ir.model.fields.selection,name:mail_gateway_whatsapp_helpdesk.selection__mail_gateway__whatsapp_update_consent_basis__recorded_opt_in
+msgid "Only with a recorded opt-in"
+msgstr "Solo con aceptación registrada"
+
+#. module: mail_gateway_whatsapp_helpdesk
+#: model:ir.model.fields,help:mail_gateway_whatsapp_helpdesk.field_mail_gateway__whatsapp_privacy_notice_text
+msgid "Placeholders: {empresa} company, {direccion} company address."
+msgstr "Marcadores: {empresa} empresa, {direccion} dirección de la empresa."
+
+#. module: mail_gateway_whatsapp_helpdesk
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_helpdesk.field_mail_gateway__whatsapp_privacy_notice_mode
+#: model:ir.model.fields.selection,name:mail_gateway_whatsapp_helpdesk.selection__mail_gateway_legal_choice__setting__privacy_notice_mode
+msgid "Privacy notice"
+msgstr "Aviso de privacidad"
+
+#. module: mail_gateway_whatsapp_helpdesk
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_helpdesk.field_mail_gateway__whatsapp_privacy_notice_mode_chosen
+msgid "Privacy notice choice"
+msgstr "Elección del aviso de privacidad"
+
+#. module: mail_gateway_whatsapp_helpdesk
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_helpdesk.field_mail_gateway__whatsapp_privacy_notice_mode_by
+msgid "Privacy notice chosen by"
+msgstr "Aviso de privacidad elegido por"
+
+#. module: mail_gateway_whatsapp_helpdesk
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_helpdesk.field_mail_gateway__whatsapp_privacy_notice_mode_date
+msgid "Privacy notice chosen on"
+msgstr "Aviso de privacidad elegido el"
+
+#. module: mail_gateway_whatsapp_helpdesk
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_helpdesk.field_mail_whatsapp_consent__privacy_notice_date
+msgid "Privacy notice sent"
+msgstr "Aviso de privacidad enviado"
+
+#. module: mail_gateway_whatsapp_helpdesk
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_helpdesk.field_mail_gateway__whatsapp_privacy_notice_mode_sources
+msgid "Privacy notice sources"
+msgstr "Fuentes del aviso de privacidad"
+
+#. module: mail_gateway_whatsapp_helpdesk
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_helpdesk.field_mail_gateway__whatsapp_privacy_notice_text
+msgid "Privacy notice text"
+msgstr "Texto del aviso de privacidad"
+
+#. module: mail_gateway_whatsapp_helpdesk
+#: model:ir.model.fields.selection,name:mail_gateway_whatsapp_helpdesk.selection__mail_gateway__whatsapp_privacy_notice_mode__first_contact
+msgid "Send a notice with the first message"
+msgstr "Enviar aviso al primer mensaje"
+
+#. module: mail_gateway_whatsapp_helpdesk
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_helpdesk.field_mail_gateway_legal_choice__source
+msgid "Source"
+msgstr "Fuente"
+
+#. module: mail_gateway_whatsapp_helpdesk
+#: model:ir.model.fields.selection,name:mail_gateway_whatsapp_helpdesk.selection__mail_gateway__whatsapp_complaint_notice_mode__in_ack
+msgid "State the period in the acknowledgement"
+msgstr "Indicar el plazo en el acuse de recibo"
+
+#. module: mail_gateway_whatsapp_helpdesk
+#: model:ir.model.fields.selection,name:mail_gateway_whatsapp_helpdesk.selection__mail_gateway__whatsapp_update_consent_basis__service_relationship
+msgid "The customer wrote about this case"
+msgstr "El cliente escribió sobre este caso"
+
+#. module: mail_gateway_whatsapp_helpdesk
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_helpdesk.field_mail_gateway_legal_choice__value
+msgid "Value"
+msgstr "Valor"
+
+#. module: mail_gateway_whatsapp_helpdesk
+#: model:ir.model,name:mail_gateway_whatsapp_helpdesk.model_mail_whatsapp_consent
+msgid "WhatsApp consent"
+msgstr "Consentimiento de WhatsApp"
+
+#. module: mail_gateway_whatsapp_helpdesk
+#: model:ir.model.fields,help:mail_gateway_whatsapp_helpdesk.field_mail_gateway__whatsapp_complaint_notice_mode
+msgid ""
+"When support is given by WhatsApp for something sold at a distance, must the"
+" business state the period for complaints there?"
+msgstr ""
+"Cuando se da soporte por WhatsApp de algo vendido a distancia, ¿debe la "
+"empresa indicar allí el plazo para reclamar?"

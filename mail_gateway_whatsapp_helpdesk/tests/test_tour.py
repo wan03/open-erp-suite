@@ -78,6 +78,17 @@ class TestTour(WhatsAppHelpdeskCommon):
         self.assertEqual(self.g1.whatsapp_route, "support")
         self.assertEqual(self.g1.whatsapp_ticket_team_id, self.ts)
 
+    def test_legal_choices(self):
+        """Section 6, test 26 (R70-R73, R71): the administrator makes a legal
+        choice on the gateway form, sees who made it and opens the log."""
+        self.start_tour(
+            f"/odoo/action-mail_gateway.mail_gateway_act_window/{self.g1.id}",
+            "whatsapp_helpdesk_legal",
+            login="wa_admin2",
+        )
+        self.assertEqual(self.g1.whatsapp_privacy_notice_mode, "first_contact")
+        self.assertEqual(self.g1.whatsapp_privacy_notice_mode_by, self.admin2)
+
     def test_ticket_views(self):
         """Section 6: the ticket list shows the last WhatsApp message, filters
         the WhatsApp tickets, and the kanban card has the icon (R13, R15)."""

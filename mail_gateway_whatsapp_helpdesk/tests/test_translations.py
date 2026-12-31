@@ -184,3 +184,165 @@ class TestTranslations(WhatsAppHelpdeskCommon):
                 ticket.whatsapp_window_summary,
                 "Solo plantillas (ventana de 24 horas cerrada)",
             )
+
+    # ------------------------------------------------------------------
+    # Step 6: legal choices (R70-R73, R5, R71; test 43)
+    # ------------------------------------------------------------------
+    def selection(self, model, name):
+        field = self.env_es[model]._fields[name]
+        return dict(field._description_selection(self.env_es))
+
+    def test_43_legal_labels(self):
+        """Test 43 (R70, R72, R73): the legal choices and their options read
+        as in the spec, with their sources."""
+        Gateway = "mail.gateway"
+        self.assertEqual(
+            self.label(Gateway, "whatsapp_update_consent_basis"),
+            "Base para enviar avisos de tickets",
+        )
+        self.assertEqual(
+            self.selection(Gateway, "whatsapp_update_consent_basis"),
+            {
+                "recorded_opt_in": "Solo con aceptación registrada",
+                "service_relationship": "El cliente escribió sobre este caso",
+            },
+        )
+        self.assertEqual(
+            self.label(Gateway, "whatsapp_privacy_notice_mode"), "Aviso de privacidad"
+        )
+        self.assertEqual(
+            self.selection(Gateway, "whatsapp_privacy_notice_mode"),
+            {
+                "first_contact": "Enviar aviso al primer mensaje",
+                "elsewhere": "No enviar: el aviso se da por otro medio",
+            },
+        )
+        self.assertEqual(
+            self.label(Gateway, "whatsapp_complaint_notice_mode"),
+            "Plazo de reclamación",
+        )
+        self.assertEqual(
+            self.selection(Gateway, "whatsapp_complaint_notice_mode"),
+            {
+                "in_ack": "Indicar el plazo en el acuse de recibo",
+                "not_in_ack": "No indicarlo en WhatsApp",
+            },
+        )
+        self.assertEqual(
+            self.label("mail.whatsapp.consent", "privacy_notice_date"),
+            "Aviso de privacidad enviado",
+        )
+        gateway = self.g1.with_env(self.env_es)
+        self.assertEqual(
+            gateway._whatsapp_legal_options("update_consent_basis"),
+            [
+                (
+                    "recorded_opt_in",
+                    "Solo con aceptación registrada",
+                    "Ley 172-13, art. 5, numeral 4 (consentimiento expreso); política "
+                    "de Meta sobre aceptación previa.",
+                ),
+                (
+                    "service_relationship",
+                    "El cliente escribió sobre este caso",
+                    "Ley 172-13, art. 27, numeral 4 (datos de una relación comercial o "
+                    "contractual, necesarios para cumplirla); política de Meta: la "
+                    "aceptación puede ser general si cumple la ley local.",
+                ),
+            ],
+        )
+        self.assertEqual(
+            [
+                source
+                for _v, _l, source in gateway._whatsapp_legal_options(
+                    "privacy_notice_mode"
+                )
+            ],
+            [
+                "Ley 172-13, art. 5, numeral 3.",
+                "Ley 172-13, art. 27, numeral 4; aviso propio de la empresa.",
+            ],
+        )
+        self.assertEqual(
+            [
+                source
+                for _v, _l, source in gateway._whatsapp_legal_options(
+                    "complaint_notice_mode"
+                )
+            ],
+            [
+                "Ley 358-05, art. 62, literal d).",
+                "Ley 358-05, art. 62 (ventas a distancia; el plazo puede informarse "
+                "en otro documento de la venta).",
+            ],
+        )
+        form = self.env_es["mail.gateway"].get_view(
+            self.env.ref("mail_gateway_whatsapp_document.mail_gateway_form_view").id,
+            "form",
+        )["arch"]
+        tree = etree.fromstring(form)
+        group = tree.xpath("//group[@name='whatsapp_legal']")[0]
+        self.assertEqual(group.get("string"), "Decisiones legales")
+        self.assertEqual(
+            tree.xpath("//button[@name='action_whatsapp_legal_history']")[0].get(
+                "string"
+            ),
+            "Historial",
+        )
+        warning = tree.xpath("//div[@name='whatsapp_legal_missing']")[0]
+        self.assertEqual(
+            " ".join(warning.itertext()).strip(),
+            "Faltan decisiones legales: este número no enviará avisos hasta que se "
+            "elijan.",
+        )
+
+    def test_26_legal_record_in_spanish(self):
+        """Test 26 (R71) in Spanish: who chose, and the log keeps the Spanish
+        label and source of the choice."""
+        self.admin2.lang = LANG
+        gateway = self.g1.with_user(self.admin2).with_context(lang=LANG)
+        gateway.whatsapp_privacy_notice_mode = "first_contact"
+        self.assertEqual(
+            gateway.whatsapp_privacy_notice_mode_chosen,
+            "Elegido por Admin Dos el 04/01/2027 10:00",
+        )
+        line = self.env["mail.gateway.legal.choice"].search(
+            [("gateway_id", "=", self.g1.id)], order="id desc", limit=1
+        )
+        self.assertEqual(line.value_label, "Enviar aviso al primer mensaje")
+        self.assertEqual(line.source, "Ley 172-13, art. 5, numeral 3.")
+        # even when the administrator works in English
+        self.admin2.lang = "en_US"
+        self.g1.with_user(self.admin2).with_context(
+            lang="en_US"
+        ).whatsapp_privacy_notice_mode = "elsewhere"
+        line = self.env["mail.gateway.legal.choice"].search(
+            [("gateway_id", "=", self.g1.id)], order="id desc", limit=1
+        )
+        self.assertEqual(line.value_label, "No enviar: el aviso se da por otro medio")
+
+    def test_05_legal_errors(self):
+        """R5, R73: errors in Spanish, naming the missing choice."""
+        values = {
+            "name": "Soporte 2",
+            "gateway_type": "whatsapp",
+            "token": "OTHER",
+            "company_id": self.c1.id,
+            "whatsapp_route": "support",
+            "whatsapp_ticket_team_id": self.ts.id,
+            "whatsapp_privacy_notice_mode": "elsewhere",
+            "whatsapp_complaint_notice_mode": "not_in_ack",
+        }
+        with self.assertRaises(ValidationError) as error:
+            self.env_es["mail.gateway"].create(values)
+        self.assertEqual(
+            str(error.exception),
+            "Elija las decisiones legales antes de que este número atienda soporte: "
+            "Base para enviar avisos de tickets.",
+        )
+        with self.assertRaises(ValidationError) as error:
+            self.g1.with_env(self.env_es).whatsapp_complaint_notice_mode = "in_ack"
+        self.assertEqual(
+            str(error.exception),
+            "Indique los días que tienen los clientes para reclamar.",
+        )

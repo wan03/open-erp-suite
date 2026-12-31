@@ -1,6 +1,7 @@
 # Copyright 2026 open-erp-suite contributors
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
 import logging
+import re
 from datetime import timedelta
 
 from markupsafe import Markup, escape
@@ -28,6 +29,8 @@ TYPE_LABELS = {
 # R20 item 3: messages that only join an open ticket
 NO_NEW_TICKET_TYPES = ("reaction", "sticker", "system")
 SUMMARY_LENGTH = 60
+# R44: placeholders of the texts of this module
+PLACEHOLDER = re.compile(r"\{(\w+)\}")
 
 
 class MailGatewayWhatsappService(models.AbstractModel):
@@ -334,7 +337,8 @@ class MailGatewayWhatsappService(models.AbstractModel):
         return "WhatsApp"
 
     def _whatsapp_after_copy(self, gateway, channel, document, copy_message):
-        """R23 and R25: notes after the customer's message."""
+        """R23 and R25: notes after the customer's message; then the
+        automatic texts it calls for."""
         result = super()._whatsapp_after_copy(gateway, channel, document, copy_message)
         incoming = self.env.context.get("whatsapp_incoming")
         service = self._whatsapp_in_user_lang()
@@ -351,7 +355,118 @@ class MailGatewayWhatsappService(models.AbstractModel):
                 )
             elif event == "created" and previous:
                 service._whatsapp_continuation_notes(ticket, previous)
+        if incoming is not None and document._name == "helpdesk.ticket":
+            service._whatsapp_auto_reply(gateway, channel, document, incoming)
         return result
+
+    # ------------------------------------------------------------------
+    # Automatic texts for a customer message (R40, R44, R52, R72, R73)
+    # ------------------------------------------------------------------
+    def _whatsapp_auto_reply(self, gateway, channel, ticket, incoming):
+        """Issue #286: a customer gets at most one automatic text for one
+        message, and none after opting out. The texts the message calls for
+        are joined, in the order of spec section 12: privacy notice (R72),
+        acknowledgement with the complaint period (R40, R73), out-of-hours
+        reply (R52)."""
+        if not self._whatsapp_auto_reply_allowed(gateway, channel, incoming):
+            return
+        parts = self._whatsapp_auto_parts(gateway, channel, ticket.sudo(), incoming)
+        texts = [text for text, _done in parts if text and text.strip()]
+        if not texts:
+            return
+        if ticket._whatsapp_auto_send(text="\n\n".join(texts)):
+            for _text, done in parts:
+                if done:
+                    done()
+
+    def _whatsapp_auto_reply_allowed(self, gateway, channel, incoming):
+        """No automatic text before the legal choices (section 12), for a
+        consent keyword, a reaction, a sticker or a system message (R20), or
+        to an identity that opted out (R76)."""
+        if (
+            gateway.whatsapp_route != "support"
+            or not gateway._whatsapp_legal_ready()
+            or self._whatsapp_only_open_ticket(gateway, incoming)
+        ):
+            return False
+        phone, bsuid = channel._whatsapp_recipient()
+        consent = self.env["mail.whatsapp.consent"]._whatsapp_find(
+            gateway.company_id, phone, bsuid
+        )
+        return consent.state != "opt_out"
+
+    def _whatsapp_auto_parts(self, gateway, channel, ticket, incoming):
+        """The automatic texts for a message, in order, as (text, done)
+        pairs: ``done`` records that the text went out."""
+        return [self._whatsapp_privacy_part(gateway, channel, ticket)]
+
+    def _whatsapp_placeholders(self, gateway, ticket, text, values=None):
+        """R44: {numero}, {empresa}, {direccion}, {apertura}, {dias}; an
+        unknown placeholder is sent as written."""
+        company = ticket.company_id or gateway.company_id or self.env.company
+        address = ", ".join(
+            part for part in (company.street, company.street2, company.city) if part
+        )
+        known = {
+            "numero": ticket.number or "",
+            "empresa": company.name or "",
+            "direccion": address,
+            "dias": str(gateway.whatsapp_complaint_days or ""),
+            "apertura": "",
+        }
+        known.update(values or {})
+        return PLACEHOLDER.sub(
+            lambda match: known.get(match.group(1), match.group(0)), text or ""
+        )
+
+    def _whatsapp_privacy_part(self, gateway, channel, ticket):
+        """R72: the privacy notice, once per identity and company."""
+        if gateway.whatsapp_privacy_notice_mode != "first_contact":
+            return (None, None)
+        phone, bsuid = channel._whatsapp_recipient()
+        Consent = self.env["mail.whatsapp.consent"]
+        consent = Consent._whatsapp_find(gateway.company_id, phone, bsuid)
+        if consent.privacy_notice_date:
+            return (None, None)
+
+        def done():
+            Consent._whatsapp_record(
+                gateway.company_id,
+                phone,
+                bsuid,
+                {"privacy_notice_date": fields.Datetime.now()},
+            )
+
+        text = self._whatsapp_placeholders(
+            gateway, ticket, gateway.whatsapp_privacy_notice_text
+        )
+        return (text, done)
+
+    # ------------------------------------------------------------------
+    # The basis of ticket updates on the send path (R70)
+    # ------------------------------------------------------------------
+    def _whatsapp_deliver(
+        self, gateway, notification, template, retry=False, raise_exception=False
+    ):
+        """R70: the consent check knows the ticket a message is sent from and
+        its conversation, also on retries."""
+        message = notification.sudo().mail_message_id
+        document = message if message.model != "discuss.channel" else None
+        if document is None:
+            document = message.gateway_message_id
+        service = self
+        if document and document.model == "helpdesk.ticket" and document.res_id:
+            service = self.with_context(
+                whatsapp_ticket_id=document.res_id,
+                whatsapp_ticket_channel_id=notification.sudo().gateway_channel_id.id,
+            )
+        return super(MailGatewayWhatsappService, service)._whatsapp_deliver(
+            gateway,
+            notification,
+            template,
+            retry=retry,
+            raise_exception=raise_exception,
+        )
 
     def _whatsapp_in_user_lang(self):
         """Notes left by the webhook user are in that user's language (the

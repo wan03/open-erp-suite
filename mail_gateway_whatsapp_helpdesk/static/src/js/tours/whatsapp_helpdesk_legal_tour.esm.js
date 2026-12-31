@@ -1,0 +1,60 @@
+/* Copyright 2026 open-erp-suite contributors
+ * License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). */
+/* Spec specs/mail_gateway_whatsapp_helpdesk.md, section 6 and acceptance test
+ * 26 (R70-R73, R71): an administrator makes a legal choice, sees who chose it
+ * and when, and opens its history. */
+import {registry} from "@web/core/registry";
+
+registry.category("web_tour.tours").add("whatsapp_helpdesk_legal", {
+    steps: () => [
+        {
+            content: "Open the WhatsApp page of the gateway",
+            trigger: ".o_form_view .nav-link[name='whatsapp_document']",
+            run: "click",
+        },
+        {
+            content: "The legal choices are shown, with the source of each option",
+            trigger:
+                ".o_form_view .o_inner_group:contains('Decisiones legales') div[name='whatsapp_privacy_notice_mode_sources']:contains('Ley 172-13, art. 5, numeral 3.')",
+        },
+        {
+            content: "No warning: the three choices are made",
+            trigger: ".o_form_view:not(:has(div[name='whatsapp_legal_missing']:visible))",
+        },
+        {
+            content: "Each choice says who made it",
+            trigger:
+                ".o_form_view div[name='whatsapp_privacy_notice_mode_chosen']:contains('Elegido por')",
+        },
+        {
+            content: "Choose to send the privacy notice",
+            trigger:
+                ".o_form_view div[name='whatsapp_privacy_notice_mode'] label:contains('Enviar aviso al primer mensaje')",
+            run: "click",
+        },
+        {
+            content: "Its text appears, ready to edit",
+            trigger: ".o_form_view div[name='whatsapp_privacy_notice_text'] textarea",
+        },
+        {
+            content: "Save",
+            trigger: ".o_form_button_save:enabled",
+            run: "click",
+        },
+        {
+            content: "Saved, with the administrator's name and the time",
+            trigger:
+                ".o_form_view div[name='whatsapp_privacy_notice_mode_chosen']:contains('Elegido por Admin Dos el 04/01/2027 10:')",
+        },
+        {
+            content: "Open the history",
+            trigger: ".o_form_view button[name='action_whatsapp_legal_history']",
+            run: "click",
+        },
+        {
+            content: "The new choice is in the history, with its source",
+            trigger:
+                ".o_list_view .o_data_row:contains('Enviar aviso al primer mensaje'):contains('Ley 172-13, art. 5, numeral 3.')",
+        },
+    ],
+});
