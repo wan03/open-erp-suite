@@ -745,6 +745,29 @@ class TestKraken(KrakenCommon):
         )
         self.assertEqual(self.conversion().state, "filled")
 
+    def test_r60_lookup_is_strict(self):
+        """R60, R71: an order is ours only if Kraken says so: an order with
+        another client reference is not ours, and an answer that cannot
+        tell several orders apart is unclear (looked up again), never taken
+        as "found" nor as "not found"."""
+        other = order("closed", cl_ord_id="oes1-otra")
+        self.fake.answers["OpenOrders"] = {"open": {"OTHER-1": other}}
+        self.tick("2027-01-15 14:20:00")
+        status = self.kraken._crypto_status(None, "oes1-7")
+        self.assertEqual(status["state"], "unknown")
+        self.assertTrue(self.fake.calls("ClosedOrders"), "not ours: keep looking")
+        anonymous = {key: value for key, value in order("closed").items()}
+        self.fake.answers["OpenOrders"] = {
+            "open": {"ANON-1": anonymous, "ANON-2": dict(anonymous)}
+        }
+        with self.assertRaises(CryptoConnectorError) as caught:
+            self.kraken._crypto_status(None, "oes1-7")
+        self.assertEqual(caught.exception.code, "unknown")
+        self.assertTrue(caught.exception.retryable)
+        # one order, the one Kraken filtered for us
+        self.fake.answers["OpenOrders"] = {"open": {ORDER: dict(anonymous)}}
+        self.assertEqual(self.kraken._crypto_status(None, "oes1-7")["order_ref"], ORDER)
+
     def test_70_rate_limit_pause(self):
         """R70: after rate_limit, no private call for that account for five
         minutes; public calls still go. During the pause nothing reaches

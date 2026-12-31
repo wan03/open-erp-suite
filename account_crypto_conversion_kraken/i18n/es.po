@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-31 20:26+0000\n"
-"PO-Revision-Date: 2026-12-31 20:26+0000\n"
+"POT-Creation-Date: 2026-12-31 20:43+0000\n"
+"PO-Revision-Date: 2026-12-31 20:43+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "Language: es\n"
@@ -176,6 +176,12 @@ msgstr "Mercado de Kraken"
 #: model_terms:ir.ui.view,arch_db:account_crypto_conversion_kraken.account_crypto_exchange_account_view_form
 msgid "Kraken markets"
 msgstr "Mercados de Kraken"
+
+#. module: account_crypto_conversion_kraken
+#. odoo-python
+#: code:addons/account_crypto_conversion_kraken/models/account_crypto_exchange_account.py:0
+msgid "Kraken returned several orders for the reference %s."
+msgstr "Kraken devolvió varias órdenes para la referencia %s."
 
 #. module: account_crypto_conversion_kraken
 #: model_terms:ir.ui.view,arch_db:account_crypto_conversion_kraken.account_crypto_exchange_account_view_form

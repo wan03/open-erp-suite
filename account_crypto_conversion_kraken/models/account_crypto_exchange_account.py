@@ -777,12 +777,32 @@ class AccountCryptoExchangeAccount(models.Model):
         result = self._crypto_kraken_private("ClosedOrders", values)
         return self._crypto_kraken_pick((result or {}).get("closed"), client_ref)
 
-    @staticmethod
-    def _crypto_kraken_pick(orders, client_ref):
-        for txid, data in (orders or {}).items():
-            if data.get("cl_ord_id") not in (None, client_ref):
-                continue
-            return txid, data
+    def _crypto_kraken_pick(self, orders, client_ref):
+        """Our order among those Kraken returned for our client reference:
+        one that carries the reference, or the only one Kraken returned
+        without it. Several that cannot be told apart are an unclear
+        answer: asked again, never taken as found nor as missing."""
+        orders = orders or {}
+        ours = [
+            (txid, data)
+            for txid, data in orders.items()
+            if data.get("cl_ord_id") == client_ref
+        ]
+        unnamed = [
+            (txid, data)
+            for txid, data in orders.items()
+            if data.get("cl_ord_id") in (None, "")
+        ]
+        if len(ours) == 1:
+            return ours[0]
+        if not ours and len(unnamed) == 1:
+            return unnamed[0]
+        if ours or unnamed:
+            raise self._crypto_kraken_unclear(
+                self.env._(
+                    "Kraken returned several orders for the reference %s.", client_ref
+                )
+            )
         return None, None
 
     def _crypto_kraken_order_status(self, txid, data, conversion):
