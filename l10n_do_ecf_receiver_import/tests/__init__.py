@@ -1,1 +1,3 @@
 from . import test_upload
+from . import test_email
+from . import test_duplicates

@@ -64,9 +64,9 @@ class Item:
         self.pdf = None  # (name, bytes) of the paired PDF (R11)
         self.target = None  # the existing draft to build into (R14.3, R15)
 
-    def refuse(self, reason, **params):
+    def refuse(self, code, **params):
         self.state = "refused"
-        self.reason = reason
+        self.reason = code
         self.params = params
         return self
 
