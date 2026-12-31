@@ -52,11 +52,8 @@ class TestAvailability(WhatsAppSignCommon):
             ("sign.oca.otp", "channel"),
             ("res.company", "sign_workflow_otp_channel"),
         ):
-            labels = dict(
-                self.es(self.env[model])._fields[field]._description_selection(
-                    self.es(self.env[model]).env
-                )
-            )
+            env = self.es(self.env[model]).env
+            labels = dict(env[model]._fields[field]._description_selection(env))
             self.assertEqual(labels.get("whatsapp"), "Por WhatsApp", model)
 
     def test_71_sends_with_whatsapp(self):

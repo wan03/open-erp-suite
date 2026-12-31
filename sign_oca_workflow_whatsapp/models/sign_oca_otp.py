@@ -10,9 +10,7 @@ record keeps Meta's message id and the delivery status only.
 
 from odoo import models
 
-from odoo.addons.sign_oca_workflow.models.sign_oca_otp import (
-    SignWorkflowDeliveryError,
-)
+from odoo.addons.sign_oca_workflow.models.sign_oca_otp import SignWorkflowDeliveryError
 
 # R140: how far each status goes; a status never goes back.
 STATUS_RANK = {"pending": 0, "sent": 1, "delivered": 2, "read": 3}

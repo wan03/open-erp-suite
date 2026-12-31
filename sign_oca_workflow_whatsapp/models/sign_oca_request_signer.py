@@ -173,11 +173,12 @@ class SignOcaRequestSigner(models.Model):
         status = False
         if otp and otp.state in ("active", "failed"):
             status = "failed" if otp.state == "failed" else otp.delivery_status
+        status_text = ""
+        if status:
+            status_text = self._sign_workflow_whatsapp_status_text(status)
         info = {
             "status": status,
-            "status_text": self._sign_workflow_whatsapp_status_text(status)
-            if status
-            else "",
+            "status_text": status_text,
             "failed": failed,
             "final": not (otp and otp.state == "active" and status != "read"),
             "fallback": self._sign_workflow_whatsapp_fallback(),
@@ -238,9 +239,8 @@ class SignOcaRequestSigner(models.Model):
                 data={"old": "whatsapp", "new": "email"},
             )
             result = self._sign_workflow_send_code()
-            if result.get("error") and Otp.search_count(
-                [("signer_id", "=", self.id)]
-            ) == before:
+            created = Otp.search_count([("signer_id", "=", self.id)]) > before
+            if result.get("error") and not created:
                 savepoint.rollback()
                 self.env.invalidate_all()
                 return {"error": result["error"]}
