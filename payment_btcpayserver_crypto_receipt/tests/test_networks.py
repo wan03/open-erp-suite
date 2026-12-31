@@ -12,9 +12,6 @@ from odoo.tests import tagged
 from odoo.tools.misc import file_path
 
 from odoo.addons.account_crypto_ledger.models.account_crypto_place import NETWORKS
-from odoo.addons.payment_btcpayserver_crypto_receipt.models.btcpay_networks import (
-    btcpay_network,
-)
 
 from .common import INVOICE_17, RECEIVED, BTCPayReceiptCommon
 
@@ -33,6 +30,16 @@ SHIPPED = [
     ("XMR-CHAIN", "XMR", "Monero", "monero"),
 ]
 COINS_DATA = "payment_btcpay_coins/data/payment_method_data.xml"
+
+
+def btcpay_network(coin, method_id):
+    """The module's mapping (imported here, so that each test reports its own
+    result)."""
+    from odoo.addons.payment_btcpayserver_crypto_receipt.models import (  # noqa: PLC0415
+        btcpay_networks,
+    )
+
+    return btcpay_networks.btcpay_network(coin, method_id)
 
 
 def shipped_by_coins_module():
