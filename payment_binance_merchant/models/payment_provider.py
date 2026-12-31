@@ -64,7 +64,7 @@ class PaymentProvider(models.Model):
     )
     # R2: credentials.
     binance_api_key = fields.Char(
-        string="API Key",
+        string="Binance API Key",
         help="Sent to Binance as the certificate serial header of every request.",
         required_if_provider=const.PROVIDER_CODE,
         copy=False,
