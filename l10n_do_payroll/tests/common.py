@@ -141,18 +141,26 @@ class DoPayrollData:
         (code -> amount), computed unless ``compute`` is False."""
         start = D(year, month, 1)
         end = D(year, month, calendar.monthrange(year, month)[1])
+        return self.payslip_for(employee, start, end, inputs, user, compute)
+
+    def payslip_for(
+        self, employee, start, end, inputs=None, user=None, compute=True, contract=None
+    ):
+        """The payslip of ``employee`` from ``start`` to ``end``, on the version
+        OCA finds for the period, or on ``contract``."""
         Payslip = self.env["hr.payslip"]
         if user:
             Payslip = Payslip.with_user(user)
         values = Payslip.get_payslip_vals(start, end, employee.id)["value"]
+        contract = contract or self.env["hr.version"].browse(values["contract_id"])
         slip = Payslip.create(
             {
                 "employee_id": employee.id,
                 "company_id": self.company.id,
                 "date_from": start,
                 "date_to": end,
-                "contract_id": values["contract_id"],
-                "struct_id": values["struct_id"],
+                "contract_id": contract.id,
+                "struct_id": values["struct_id"] or contract.struct_id.id,
                 "journal_id": self.journal.id,
                 "worked_days_line_ids": [
                     Command.create(line) for line in values["worked_days_line_ids"]
