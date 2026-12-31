@@ -1007,3 +1007,26 @@ msgstr "Escriba un mensaje o elija una plantilla."
 #: model:ir.model.fields.selection,name:mail_gateway_whatsapp_document.selection__whatsapp_consent_record__source__written
 msgid "Written"
 msgstr "Por escrito"
+
+#. module: mail_gateway_whatsapp_document
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_document.field_mail_gateway__whatsapp_route
+msgid "New messages without a document"
+msgstr "Mensajes nuevos sin documento"
+
+#. module: mail_gateway_whatsapp_document
+#: model:ir.model.fields,help:mail_gateway_whatsapp_document.field_mail_gateway__whatsapp_route
+msgid ""
+"One number serves sales or support, never both. For both, use two numbers."
+msgstr ""
+"Un número atiende ventas o soporte, nunca ambos. Para ambos use dos números."
+
+#. module: mail_gateway_whatsapp_document
+#: model:ir.model.fields.selection,name:mail_gateway_whatsapp_document.selection__mail_gateway__whatsapp_route__none
+msgid "Only in the conversation"
+msgstr "Solo en la conversación"
+
+#. module: mail_gateway_whatsapp_document
+#. odoo-python
+#: code:addons/mail_gateway_whatsapp_document/models/discuss_channel.py:0
+msgid "This command works only in WhatsApp conversations."
+msgstr "Este comando solo funciona en conversaciones de WhatsApp."

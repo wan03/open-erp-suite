@@ -463,8 +463,17 @@ class MailGatewayWhatsappService(models.AbstractModel):
     def _whatsapp_incoming_document(
         self, gateway, channel, author, phone, bsuid, contact
     ):
-        """R42 step 3: hook for mail_gateway_whatsapp_crm (R61)."""
-        return None
+        """R42 step 3, S1-R1 of specs/mail_gateway_whatsapp_helpdesk.md: only
+        the handler of the gateway's route runs, and none for ``none``. A
+        module adding a route value defines
+        ``_whatsapp_incoming_document_<value>`` with the same arguments."""
+        route = gateway.whatsapp_route
+        if not route or route == "none":
+            return None
+        handler = getattr(self, f"_whatsapp_incoming_document_{route}", None)
+        if handler is None:
+            return None
+        return handler(gateway, channel, author, phone, bsuid, contact)
 
     def _whatsapp_incoming_content(self, gateway, message):
         """R47: body, attachments, keyword text, reacted wamid and whether the
