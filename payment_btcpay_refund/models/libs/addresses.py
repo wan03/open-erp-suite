@@ -27,8 +27,9 @@ _MONERO_ENCODED_SIZES = [0, 2, 3, 5, 6, 7, 9, 10, 11]
 
 # Network bytes (R81): main address, subaddress, integrated address.
 MONERO_MAIN = {18: 69, 42: 69, 19: 77}
-# Stagenet and testnet bytes of the spec, refused unless in test mode.
-MONERO_TEST = {24: 69, 36: 69, 53: 69, 63: 69, 54: 77}
+# Stagenet and testnet bytes, refused unless in test mode: those of the spec,
+# and 25, stagenet's integrated address (issue #288, question 2).
+MONERO_TEST = {24: 69, 36: 69, 53: 69, 63: 69, 25: 77, 54: 77}
 
 _HEX64 = re.compile(r"^[0-9a-f]{64}$")
 _EVM_TXID = re.compile(r"^0x[0-9a-f]{64}$")

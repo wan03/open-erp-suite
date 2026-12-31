@@ -82,6 +82,21 @@ class TestAddresses(BTCPayRefundCommon):
             self.assertEqual(check("monero", test_address, test_mode=True), "ok")
         test_integrated = monero_with_network(MONERO_INTEGRATED, 54)
         self.assertEqual(check("monero", test_integrated), "testnet")
+
+    def test_81_monero_stagenet_integrated(self):
+        """R81, as answered on issue #288 (question 2): an integrated address
+        of Monero's stagenet (first byte 25) is a test network too, refused
+        outside test mode with the test-network message, accepted in test
+        mode; with the length of a main address it is invalid."""
+        check = addresses.check_address
+        stagenet_integrated = monero_with_network(MONERO_INTEGRATED, 25)
+        self.assertEqual(len(stagenet_integrated), 106)
+        self.assertEqual(check("monero", stagenet_integrated), "testnet")
+        self.assertEqual(check("monero", stagenet_integrated, test_mode=True), "ok")
+        self.assertEqual(
+            check("monero", monero_with_network(MONERO_ADDRESS, 25), test_mode=True),
+            "invalid",
+        )
         # A main-network byte with the length of another kind.
         self.assertEqual(
             check("monero", monero_with_network(MONERO_INTEGRATED, 18)), "invalid"
@@ -144,7 +159,16 @@ class TestAddresses(BTCPayRefundCommon):
         # B1 is in test mode: test networks are allowed.
         task.with_user(self.acc).address = stagenet
         self.assertEqual(task.state, "ready")
-        self.b1.state = "enabled"
+        # Out of test mode, set as a fixture: payment_btcpay_setup, when
+        # installed, guards enabling a provider (its R77), which this module's
+        # rule does not depend on (#310).
+        self.b1.flush_recordset()
+        self.env.cr.execute(
+            "UPDATE payment_provider SET state = 'enabled' WHERE id = %s",
+            [self.b1.id],
+        )
+        self.b1.invalidate_recordset(["state"])
+        self.assertEqual(self.b1.state, "enabled")
         live = self.new_task(self.coin_xmr)
         with self.assertRaisesRegex(
             ValidationError, "Esta dirección es de una red de prueba."
