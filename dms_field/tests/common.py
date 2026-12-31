@@ -38,9 +38,7 @@ class RecordFolderCase(BaseCommon):
         cls.File = cls.env["dms.file"]
         cls.Partner = cls.env["res.partner"]
         cls.company_a = cls.env.company
-        cls.company_b = cls.env["res.company"].create(
-            {"name": "Otra Ficticia SRL"}
-        )
+        cls.company_b = cls.env["res.company"].create({"name": "Otra Ficticia SRL"})
         companies_a = {
             "company_id": cls.company_a.id,
             "company_ids": [(6, 0, cls.company_a.ids)],
@@ -80,9 +78,7 @@ class RecordFolderCase(BaseCommon):
                 "perm_create": True,
                 "perm_write": True,
                 "perm_unlink": True,
-                "explicit_user_ids": [
-                    (6, 0, (cls.ana | cls.gema | cls.dora).ids)
-                ],
+                "explicit_user_ids": [(6, 0, (cls.ana | cls.gema | cls.dora).ids)],
             }
         )
         cls.storage = cls.env["dms.storage"].create(
@@ -99,9 +95,7 @@ class RecordFolderCase(BaseCommon):
         cls.template_folder = cls.template.with_context(
             res_model=cls.template._name, res_id=cls.template.id
         ).create_dms_directory()
-        cls.Directory.create(
-            {"name": "Contratos", "parent_id": cls.template_folder.id}
-        )
+        cls.Directory.create({"name": "Contratos", "parent_id": cls.template_folder.id})
         cls.template.invalidate_recordset(["dms_directory_ids"])
         cls.cliente = cls.Partner.create(
             {"name": "Cliente Ficticio SRL", "is_company": True}

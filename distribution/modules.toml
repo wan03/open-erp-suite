@@ -973,3 +973,11 @@ licence = "GPL-3"
 source = "suite"
 licence = "LGPL-3"
 covers = "D6: find document management files by the text inside them"
+
+# Document storage (issue #309, specs/office-tools-survey.md T5): OCA's dms_field, from
+# OCA/dms PR #576, ported here. A folder per record inside the record's form. AGPL-3
+# (two upstream files carry that header). In no profile.
+[module.dms_field]
+source = "suite"
+licence = "AGPL-3"
+covers = "D5: a document folder inside each contact's form"

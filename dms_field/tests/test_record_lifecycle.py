@@ -31,9 +31,7 @@ class TestRecordFolderLifecycle(RecordFolderCase):
 
     def test_delete_keeps_access_group(self):
         """The group made for the contact stays with its folder."""
-        group = self.env["dms.access.group"]._get_item_from_dms_field_ref(
-            self.cliente
-        )
+        group = self.env["dms.access.group"]._get_item_from_dms_field_ref(self.cliente)
         self.assertIn(group, self.folder.group_ids)
         self.cliente.unlink()
         self.assertTrue(group.exists())

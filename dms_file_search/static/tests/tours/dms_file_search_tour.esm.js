@@ -28,9 +28,9 @@ const clickFilter = (label) => ({
     content: `Click the filter "${label}"`,
     trigger: ".o_filter_menu .o-dropdown-item",
     run() {
-        const item = [...document.querySelectorAll(".o_filter_menu .o-dropdown-item")].find(
-            (el) => el.textContent.trim() === label
-        );
+        const item = [
+            ...document.querySelectorAll(".o_filter_menu .o-dropdown-item"),
+        ].find((el) => el.textContent.trim() === label);
         if (!item) {
             throw new Error(`No filter "${label}"`);
         }

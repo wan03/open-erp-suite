@@ -41,29 +41,37 @@ class DmsStorage(models.Model):
             if storage.save_type == "attachment" or not storage.model_ids:
                 # A storage open to every model holds any folder (#309).
                 continue
-            if self.env["dms.directory"].sudo().search(
-                [
-                    ("storage_id", "=", storage.id),
-                    ("is_root_directory", "=", True),
-                    ("res_model", "!=", False),
-                    (
-                        "res_model",
-                        "not in",
-                        storage.mapped("model_ids.model"),
-                    ),
-                ]
+            if (
+                self.env["dms.directory"]
+                .sudo()
+                .search(
+                    [
+                        ("storage_id", "=", storage.id),
+                        ("is_root_directory", "=", True),
+                        ("res_model", "!=", False),
+                        (
+                            "res_model",
+                            "not in",
+                            storage.mapped("model_ids.model"),
+                        ),
+                    ]
+                )
             ):
                 raise ValidationError(
                     self.env._(
                         "Some directories are inconsistent with the storage models"
                     )
                 )
-            if self.env["dms.directory"].sudo().search(
-                [
-                    ("storage_id", "=", storage.id),
-                    ("is_root_directory", "=", True),
-                    ("res_model", "=", False),
-                ]
+            if (
+                self.env["dms.directory"]
+                .sudo()
+                .search(
+                    [
+                        ("storage_id", "=", storage.id),
+                        ("is_root_directory", "=", True),
+                        ("res_model", "=", False),
+                    ]
+                )
             ):
                 raise ValidationError(
                     self.env._("There are directories not associated to a record")

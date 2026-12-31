@@ -6,3 +6,4 @@
 
 - [PyTech](https://www.pytech.it):
   - Simone Rubino <simone.rubino@pytech.it>
+- open-erp-suite contributors

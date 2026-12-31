@@ -43,9 +43,7 @@ class DmsSecurityMixin(models.AbstractModel):
         """Ids of the folders, and their subfolders, linked to a record the
         current user cannot open."""
         user_env = self.env(context=dict(self.env.context, **{_GUARD: True}))
-        directories = (
-            self.env["dms.directory"].sudo().with_context(active_test=False)
-        )
+        directories = self.env["dms.directory"].sudo().with_context(active_test=False)
         linked = directories._read_group(
             [("res_model", "!=", False), ("res_id", "!=", False)],
             ["res_model"],

@@ -79,7 +79,8 @@ registry.category("web_tour.tours").add("dms_field_other_model_tour", {
             trigger: ".dms_tree .jstree-anchor:contains(contrato.pdf)",
         },
         {
-            content: "Only the contact's folder is shown, not a folder of another model",
+            content:
+                "Only the contact's folder is shown, not a folder of another model",
             trigger: ".dms_tree .jstree-anchor:contains(contrato.pdf)",
             run() {
                 const roots = document.querySelectorAll(
@@ -125,7 +126,9 @@ registry.category("web_tour.tours").add("dms_field_files_list_tour", {
             trigger: ".o_list_view .o_data_row td[name='name']:contains(anexo.txt)",
             run() {
                 const shown = [
-                    ...document.querySelectorAll(".o_list_view .o_data_row td[name='name']"),
+                    ...document.querySelectorAll(
+                        ".o_list_view .o_data_row td[name='name']"
+                    ),
                 ].map((cell) => cell.textContent.trim());
                 if (shown.some((name) => name.includes("-b."))) {
                     throw new Error(`Rows shown: ${shown.join(", ")}`);

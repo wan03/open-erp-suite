@@ -8,7 +8,8 @@
     "version": "19.0.1.0.0",
     "license": "AGPL-3",
     "installable": True,
-    "author": "Creu Blanca,Odoo Community Association (OCA),open-erp-suite contributors",
+    "author": "Creu Blanca,Odoo Community Association (OCA),"
+    "open-erp-suite contributors",
     "development_status": "Beta",
     "website": "https://github.com/wan03/open-erp-suite",
     "depends": ["dms"],
