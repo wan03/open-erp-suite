@@ -112,14 +112,13 @@ class DMSFieldMixin(models.AbstractModel):
         return res
 
     def unlink(self):
-        """When deleting a record, we also delete the linked directories and the
-        auto-generated access group.
-        """
-        # Apply sudo() in case the user does not have access to the directory
-        for record in self.sudo().filtered("dms_directory_ids"):
-            group = (
-                self.env["dms.access.group"].sudo()._get_item_from_dms_field_ref(record)
-            )
-            record.sudo().dms_directory_ids.unlink()
-            group.unlink()
-        return super().unlink()
+        """Deleting a record keeps its folders, subfolders and files (issue
+        #309). `dms` deletes every folder and file linked to a deleted
+        record; the folders this module makes are in database or filestore
+        storages and hold files of their own, so they stay. Folders of
+        attachment storages still go: their files are the record's
+        attachments, deleted with it."""
+        return super(
+            DMSFieldMixin,
+            self.with_context(dms_field_keep_folders=(self._name, tuple(self.ids))),
+        ).unlink()

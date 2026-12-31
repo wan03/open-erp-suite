@@ -76,11 +76,11 @@ registry.category("web_tour.tours").add("dms_field_other_model_tour", {
         ...openDocumentsTab,
         {
             content: "The contact's own file is listed",
-            trigger: ".dms_tree .jstree-anchor:contains(ficha.txt)",
+            trigger: ".dms_tree .jstree-anchor:contains(contrato.pdf)",
         },
         {
             content: "Only the contact's folder is shown, not a folder of another model",
-            trigger: ".dms_tree .jstree-anchor:contains(ficha.txt)",
+            trigger: ".dms_tree .jstree-anchor:contains(contrato.pdf)",
             run() {
                 const roots = document.querySelectorAll(
                     ".dms_tree > ul.jstree-container-ul > li"

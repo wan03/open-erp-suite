@@ -5,6 +5,8 @@ from odoo import api, fields, models
 from odoo.exceptions import ValidationError
 from odoo.fields import Domain
 
+from odoo.addons.dms.tools.file import unique_name
+
 
 class DmsDirectory(models.Model):
     _inherit = "dms.directory"
@@ -43,6 +45,74 @@ class DmsDirectory(models.Model):
             ):
                 raise ValidationError(
                     self.env._("This record is already related in this storage")
+                )
+
+    def _kept_on_record_unlink(self):
+        """The folders of the record being deleted that stay, see
+        `dms.field.mixin.unlink`."""
+        kept = self.env.context.get("dms_field_keep_folders")
+        if not kept:
+            return self.browse()
+        res_model, res_ids = kept
+        return self.filtered(
+            lambda item: item.res_model == res_model
+            and item.res_id in res_ids
+            and item.storage_id.save_type != "attachment"
+        )
+
+    def unlink(self):
+        return super(DmsDirectory, self - self._kept_on_record_unlink()).unlink()
+
+    @api.model
+    def _merge_record_folders(self, src_records, dst_record):
+        """Give the folders of merged records to the record that stays, so
+        that a merge loses no file (issue #309).
+
+        A source folder moves to the destination record when that record has
+        no folder in the same storage, or else becomes a subfolder of the
+        destination's folder. A group made for a source record keeps its
+        members; when the destination has its own, the source's group stops
+        standing for a record, so that the merge does not fail on the
+        one-group-per-record check.
+        """
+        directories = self.sudo().with_context(active_test=False)
+        groups = self.env["dms.access.group"].sudo()
+        dst_group = groups._get_item_from_dms_field_ref(dst_record)
+        for src_record in src_records:
+            src_group = groups._get_item_from_dms_field_ref(src_record)
+            if src_group and dst_group:
+                src_group.dms_field_ref = False
+            elif src_group:
+                # The merge points it at the destination.
+                dst_group = src_group
+            folders = directories.search(
+                [
+                    ("res_model", "=", src_record._name),
+                    ("res_id", "=", src_record.id),
+                    ("storage_id.save_type", "!=", "attachment"),
+                ]
+            )
+            for folder in folders:
+                dst_folder = directories.search(
+                    [
+                        ("res_model", "=", dst_record._name),
+                        ("res_id", "=", dst_record.id),
+                        ("storage_id", "=", folder.storage_id.id),
+                    ],
+                    limit=1,
+                )
+                if not dst_folder:
+                    folder.res_id = dst_record.id
+                    continue
+                names = dst_folder.child_directory_ids.mapped("name")
+                folder.write(
+                    {
+                        "is_root_directory": False,
+                        "parent_id": dst_folder.id,
+                        "res_model": False,
+                        "res_id": False,
+                        "name": unique_name(folder.name, names),
+                    }
                 )
 
     @api.model

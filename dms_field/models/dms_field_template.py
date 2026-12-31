@@ -74,6 +74,9 @@ class DmsFieldTemplate(models.Model):
         res_model = self.env.context.get("res_model")
         res_id = self.env.context.get("res_id")
         record = self.env[res_model].browse(res_id)
+        # The folder is made with superuser rights: only for a record the
+        # user may open (issue #309).
+        record.check_access("read")
         directory_model = self.env["dms.directory"].sudo()
         if res_model == "dms.field.template":
             return directory_model.create(

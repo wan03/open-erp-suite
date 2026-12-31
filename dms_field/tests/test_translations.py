@@ -37,13 +37,13 @@ class TestTranslations(TransactionCase):
         self.assertIn('string="Documentos"', arch)
         self.assertEqual(
             env.ref("dms_field.menu_dms_field_template").name,
-            "Plantillas de carpetas de registros",
+            "Plantillas de directorios de registros",
         )
         description = env["dms.field.template"].fields_get(
             ["directory_format_name", "user_field_id"], ["string"]
         )
         self.assertEqual(
             description["directory_format_name"]["string"],
-            "Formato del nombre de la carpeta",
+            "Formato del nombre del directorio",
         )
         self.assertEqual(description["user_field_id"]["string"], "Campo de usuario")

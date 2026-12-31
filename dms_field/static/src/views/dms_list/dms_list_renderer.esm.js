@@ -114,6 +114,9 @@ export class DmsListRenderer extends Component {
                 widget: this,
                 animation: 0,
                 multiple: false,
+                // Names are typed by users: show them as text, never as
+                // HTML (issue #309).
+                force_text: true,
                 check_callback: this.checkCallback.bind(this),
                 themes: {
                     name: "proton",

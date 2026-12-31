@@ -4,8 +4,10 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Odoo Server 18.0\n"
+"Project-Id-Version: Odoo Server 19.0\n"
 "Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-31 23:42+0000\n"
+"PO-Revision-Date: 2026-12-31 23:42+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -34,11 +36,6 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/dms_field/static/src/views/dms_list/dms_list_renderer.esm.js:0
 msgid "Add File: "
-msgstr ""
-
-#. module: dms_field
-#: model:dms.access.group,name:dms_field.access_group_demo
-msgid "Admin (dms_field module)"
 msgstr ""
 
 #. module: dms_field
@@ -93,16 +90,16 @@ msgid "Cut"
 msgstr ""
 
 #. module: dms_field
-#: model_terms:ir.ui.view,arch_db:dms_field.view_partner_form
-msgid "DMS"
-msgstr ""
-
-#. module: dms_field
 #: model:ir.model.fields,field_description:dms_field.field_dms_field_mixin__dms_directory_ids
 #: model:ir.model.fields,field_description:dms_field.field_dms_field_template__dms_directory_ids
 #: model:ir.model.fields,field_description:dms_field.field_res_partner__dms_directory_ids
 #: model:ir.model.fields,field_description:dms_field.field_res_users__dms_directory_ids
 msgid "DMS Directories"
+msgstr ""
+
+#. module: dms_field
+#: model:ir.model,name:dms_field.model_dms_security_mixin
+msgid "DMS Security Mixin"
 msgstr ""
 
 #. module: dms_field
@@ -139,7 +136,17 @@ msgid "Directory format name"
 msgstr ""
 
 #. module: dms_field
+#: model:ir.model.fields,field_description:dms_field.field_base_partner_merge_automatic_wizard__display_name
+#: model:ir.model.fields,field_description:dms_field.field_dms_access_group__display_name
+#: model:ir.model.fields,field_description:dms_field.field_dms_directory__display_name
+#: model:ir.model.fields,field_description:dms_field.field_dms_field_mixin__display_name
 #: model:ir.model.fields,field_description:dms_field.field_dms_field_template__display_name
+#: model:ir.model.fields,field_description:dms_field.field_dms_file__display_name
+#: model:ir.model.fields,field_description:dms_field.field_dms_security_mixin__display_name
+#: model:ir.model.fields,field_description:dms_field.field_dms_storage__display_name
+#: model:ir.model.fields,field_description:dms_field.field_ir_actions_act_window_view__display_name
+#: model:ir.model.fields,field_description:dms_field.field_ir_ui_view__display_name
+#: model:ir.model.fields,field_description:dms_field.field_res_partner__display_name
 msgid "Display Name"
 msgstr ""
 
@@ -152,6 +159,7 @@ msgstr ""
 #: model:ir.actions.act_window,name:dms_field.dms_storage_act_window
 #: model:ir.ui.menu,name:dms_field.dms_storage_menu
 #: model_terms:ir.ui.view,arch_db:dms_field.view_dms_field_template_form
+#: model_terms:ir.ui.view,arch_db:dms_field.view_partner_form
 msgid "Documents"
 msgstr ""
 
@@ -175,6 +183,11 @@ msgid "Embedded DMS templates"
 msgstr ""
 
 #. module: dms_field
+#: model:ir.model,name:dms_field.model_dms_file
+msgid "File"
+msgstr ""
+
+#. module: dms_field
 #: model:ir.model.fields,field_description:dms_field.field_dms_storage__field_template_ids
 msgid "File templated ids"
 msgstr ""
@@ -191,7 +204,17 @@ msgid "Groups"
 msgstr ""
 
 #. module: dms_field
+#: model:ir.model.fields,field_description:dms_field.field_base_partner_merge_automatic_wizard__id
+#: model:ir.model.fields,field_description:dms_field.field_dms_access_group__id
+#: model:ir.model.fields,field_description:dms_field.field_dms_directory__id
+#: model:ir.model.fields,field_description:dms_field.field_dms_field_mixin__id
 #: model:ir.model.fields,field_description:dms_field.field_dms_field_template__id
+#: model:ir.model.fields,field_description:dms_field.field_dms_file__id
+#: model:ir.model.fields,field_description:dms_field.field_dms_security_mixin__id
+#: model:ir.model.fields,field_description:dms_field.field_dms_storage__id
+#: model:ir.model.fields,field_description:dms_field.field_ir_actions_act_window_view__id
+#: model:ir.model.fields,field_description:dms_field.field_ir_ui_view__id
+#: model:ir.model.fields,field_description:dms_field.field_res_partner__id
 msgid "ID"
 msgstr ""
 
@@ -203,6 +226,11 @@ msgstr ""
 #. module: dms_field
 #: model:ir.model.fields,field_description:dms_field.field_dms_field_template__write_date
 msgid "Last Updated on"
+msgstr ""
+
+#. module: dms_field
+#: model:ir.model,name:dms_field.model_base_partner_merge_automatic_wizard
+msgid "Merge Partner Wizard"
 msgstr ""
 
 #. module: dms_field
@@ -329,6 +357,12 @@ msgstr ""
 #. odoo-python
 #: code:addons/dms_field/models/dms_field_template.py:0
 msgid "There is no template linked to this model"
+msgstr ""
+
+#. module: dms_field
+#. odoo-javascript
+#: code:addons/dms_field/static/src/views/dms_list/dms_list_renderer.esm.js:0
+msgid "This file type cannot be previewed, so it was downloaded instead."
 msgstr ""
 
 #. module: dms_field

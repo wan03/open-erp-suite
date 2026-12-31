@@ -438,9 +438,14 @@ export function getDMSListControllerObject() {
         buildDMSDomain(base, domain, autocompute_directory) {
             var result = new Domain(base);
             if (autocompute_directory) {
+                // The record's own folders: the same id may belong to a
+                // record of another model in the same storage (issue #309).
                 result = Domain.and([
                     result,
-                    new Domain([["res_id", "=", this.model.root.resId]]),
+                    new Domain([
+                        ["res_model", "=", this.sanitizeDMSModel(this.resModel)],
+                        ["res_id", "=", this.model.root.resId],
+                    ]),
                 ]);
             } else {
                 result = Domain.and([result, new Domain(domain || [])]);

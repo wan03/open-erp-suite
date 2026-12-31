@@ -31,19 +31,31 @@ class TestRecordFolderTour(HttpCase, RecordFolderCase):
         )
 
     def test_folder_of_other_model(self):
-        """T5: the contact whose id is the id of the template shows its own
-        folder only. The template's folder is in the same storage, linked to
-        a record of another model with the same id."""
-        partner = self.Partner.browse(self.template.id)
-        self.assertTrue(partner.exists())
-        partner.with_user(self.ana).check_access("read")
-        folder = self.env["dms.field.template"].with_context(
-            res_model=partner._name, res_id=partner.id
+        """T5: a contact shows its own folder only, not the folder of a
+        record of another model with the same id in the same storage. Here
+        that record is a second template, whose own folder `dms_field` keeps
+        in the storage, as it does for every template."""
+        Template = self.env["dms.field.template"]
+        self.assertFalse(Template.browse(self.cliente.id).exists())
+        # The next template gets the contact's id.
+        self.env.cr.execute(
+            "SELECT setval('dms_field_template_id_seq', %s, false)", [self.cliente.id]
+        )
+        other = Template.create(
+            {
+                "name": "Usuarios",
+                "storage_id": self.storage.id,
+                "model_id": self.env.ref("base.model_res_users").id,
+                "group_ids": [(6, 0, self.group_ventas.ids)],
+            }
+        )
+        self.assertEqual(other.id, self.cliente.id)
+        other_folder = other.with_context(
+            res_model=other._name, res_id=other.id
         ).create_dms_directory()
-        self.add_file(folder, "ficha.txt")
-        self.add_file(self.template_folder, "plantilla.txt")
+        self.add_file(other_folder, "plantilla.txt")
         self.start_tour(
-            f"/odoo/res.partner/{partner.id}",
+            f"/odoo/res.partner/{self.cliente.id}",
             "dms_field_other_model_tour",
             login="ana_ventas",
         )
