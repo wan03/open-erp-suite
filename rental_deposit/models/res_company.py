@@ -169,8 +169,7 @@ class ResCompany(models.Model):
                 ):
                     raise UserError(
                         self.env._(
-                            "The account %(account)s does not belong to "
-                            "%(company)s.",
+                            "The account %(account)s does not belong to %(company)s.",
                             account=account.display_name,
                             company=company.name,
                         )
@@ -231,8 +230,7 @@ class ResCompany(models.Model):
         if not journal:
             raise UserError(
                 self.env._(
-                    "%(company)s has no miscellaneous journal to apply "
-                    "deposits.",
+                    "%(company)s has no miscellaneous journal to apply deposits.",
                     company=self.name,
                 )
             )

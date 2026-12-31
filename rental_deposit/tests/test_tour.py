@@ -147,9 +147,7 @@ class TestTours(HttpCase):
         for move in picking.move_ids:
             move.write({"quantity": move.product_uom_qty, "picked": True})
         picking.button_validate()
-        back = order.picking_ids.filtered(
-            lambda p: p.state not in ("done", "cancel")
-        )
+        back = order.picking_ids.filtered(lambda p: p.state not in ("done", "cancel"))
         for move in back.move_ids:
             move.write({"quantity": move.product_uom_qty, "picked": True})
         back.with_context(skip_backorder=True).button_validate()

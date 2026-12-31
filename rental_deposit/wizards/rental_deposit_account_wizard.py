@@ -22,14 +22,18 @@ class RentalDepositAccountWizard(models.TransientModel):
 
     def action_confirm(self):
         self.ensure_one()
-        account = self.env["account.account"].with_company(self.company_id).create(
-            {
-                "code": self.code,
-                "name": self.name,
-                "account_type": "liability_current",
-                "reconcile": True,
-                "company_ids": [Command.set(self.company_id.ids)],
-            }
+        account = (
+            self.env["account.account"]
+            .with_company(self.company_id)
+            .create(
+                {
+                    "code": self.code,
+                    "name": self.name,
+                    "account_type": "liability_current",
+                    "reconcile": True,
+                    "company_ids": [Command.set(self.company_id.ids)],
+                }
+            )
         )
         self.company_id.sudo().rental_deposit_account_id = account
         return {"type": "ir.actions.client", "tag": "reload"}

@@ -35,8 +35,10 @@ class TestFiscalDocument(RentalDepositCommon):
     def _so_a2(self):
         order = self._so_a()
         deposit = order.rental_deposit_id
-        return order, deposit, deposit.move_ids.filtered(
-            lambda m: m.rental_deposit_role == "invoice"
+        return (
+            order,
+            deposit,
+            deposit.move_ids.filtered(lambda m: m.rental_deposit_role == "invoice"),
         )
 
     def test_t22_log_entry(self):

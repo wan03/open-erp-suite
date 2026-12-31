@@ -12,7 +12,9 @@
         <field name="partner_to">{{ object.partner_id.id or '' }}</field>
         <field name="lang">{{ object.partner_id.lang }}</field>
         <field name="auto_delete" eval="True" />
-        <field name="description">Sent when the deposit of a rental order is requested</field>
+        <field
+            name="description"
+        >Sent when the deposit of a rental order is requested</field>
         <field name="body_html" type="html">
             <div>
                 <p>Hello <t t-out="object.partner_id.name or ''" />,</p>
@@ -21,15 +23,15 @@
                     <strong t-out="object.order_id.name or ''" /> needs a refundable
                     security deposit of
                     <strong
-                        t-out="format_amount(object.amount_required, object.currency_id) if object.currency_id else ''"
-                    />. It is not part of the order's total and is given back, in
+                    t-out="format_amount(object.amount_required, object.currency_id) if object.currency_id else ''"
+                />. It is not part of the order's total and is given back, in
                     whole or in part, when the items are returned.
                 </p>
                 <p t-if="object.order_id.rental_deposit_due">
                     It is to be paid:
                     <t
-                        t-out="dict(object.order_id._fields['rental_deposit_due']._description_selection(object.env)).get(object.order_id.rental_deposit_due) or ''"
-                    />.
+                    t-out="dict(object.order_id._fields['rental_deposit_due']._description_selection(object.env)).get(object.order_id.rental_deposit_due) or ''"
+                />.
                 </p>
                 <p t-if="object.order_id._rental_terms_text()">
                     <t t-out="object.order_id._rental_terms_text() or ''" />
@@ -64,8 +66,8 @@
                     <strong t-out="object.name or ''" /> of your rental order
                     <strong t-out="object.order_id.name or ''" />. We now hold
                     <strong
-                        t-out="format_amount(object.amount_held, object.currency_id) if object.currency_id else ''"
-                    />. The receipt is attached.
+                    t-out="format_amount(object.amount_held, object.currency_id) if object.currency_id else ''"
+                />. The receipt is attached.
                 </p>
                 <p t-if="object.tax_treatment == 'guarantee'">
                     This receipt is not a fiscal document.
@@ -94,11 +96,11 @@
                     your rental order <strong t-out="object.order_id.name or ''" />
                     is settled:
                     <t
-                        t-out="format_amount(object.amount_applied, object.currency_id) if object.currency_id else ''"
-                    /> applied to your invoices and
+                    t-out="format_amount(object.amount_applied, object.currency_id) if object.currency_id else ''"
+                /> applied to your invoices and
                     <t
-                        t-out="format_amount(object.amount_refunded, object.currency_id) if object.currency_id else ''"
-                    /> returned. The statement is attached.
+                    t-out="format_amount(object.amount_refunded, object.currency_id) if object.currency_id else ''"
+                /> returned. The statement is attached.
                 </p>
                 <p>Thank you.</p>
             </div>

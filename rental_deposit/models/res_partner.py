@@ -14,8 +14,7 @@ class ResPartner(models.Model):
     rental_no_deposit = fields.Boolean(
         string="No deposit",
         company_dependent=True,
-        help="Rental orders of this customer have no security deposit by "
-        "default.",
+        help="Rental orders of this customer have no security deposit by default.",
     )
     rental_no_deposit_reason = fields.Char(
         string="Reason for no deposit", company_dependent=True
@@ -44,9 +43,10 @@ class ResPartner(models.Model):
     @api.constrains("rental_no_deposit", "rental_no_deposit_reason")
     def _check_rental_no_deposit_reason(self):
         for partner in self:
-            if partner.rental_no_deposit and not (
-                partner.rental_no_deposit_reason or ""
-            ).strip():
+            if (
+                partner.rental_no_deposit
+                and not (partner.rental_no_deposit_reason or "").strip()
+            ):
                 raise ValidationError(
                     self.env._("Give the reason why this customer pays no deposit.")
                 )
@@ -67,11 +67,7 @@ class ResPartner(models.Model):
                 != (vals["rental_no_deposit_reason"] or False)
             )
         )
-        if (
-            changed
-            and not self.env.su
-            and not self.env.user.has_group(MANAGER_GROUP)
-        ):
+        if changed and not self.env.su and not self.env.user.has_group(MANAGER_GROUP):
             raise AccessError(
                 self.env._(
                     "Only a charges and deposits manager of rentals can exempt "

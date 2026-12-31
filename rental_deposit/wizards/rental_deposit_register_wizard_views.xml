@@ -7,11 +7,7 @@
         <field name="model">rental.deposit.register.wizard</field>
         <field name="arch" type="xml">
             <form>
-                <div
-                    class="alert alert-warning"
-                    role="alert"
-                    invisible="not warning"
-                >
+                <div class="alert alert-warning" role="alert" invisible="not warning">
                     <field name="warning" readonly="1" />
                 </div>
                 <group>

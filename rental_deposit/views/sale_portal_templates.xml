@@ -17,7 +17,10 @@
                 id="rental_deposit"
                 class="mt-4"
             >
-                <t t-set="rental_deposit" t-value="rental_deposit_order.rental_deposit_id" />
+                <t
+                    t-set="rental_deposit"
+                    t-value="rental_deposit_order.rental_deposit_id"
+                />
                 <h4>Security deposit</h4>
                 <hr class="mt-0 mb-1" />
                 <p class="text-muted small">

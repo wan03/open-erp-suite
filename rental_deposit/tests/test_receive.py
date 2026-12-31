@@ -86,9 +86,7 @@ class TestReceive(RentalDepositCommon):
             {"deposit_id": deposit.id}
         )
         self.assertEqual(wizard.amount, 6000.0)
-        self.assertEqual(
-            wizard.memo, f"Deposit {deposit.name} — {order.name}"
-        )
+        self.assertEqual(wizard.memo, f"Deposit {deposit.name} — {order.name}")
         wizard.amount = 7000.0
         self.assertEqual(wizard.warning, "The amount is above the required deposit")
         second = self._register(deposit, 7000.0, journal=self.bank)
@@ -117,9 +115,7 @@ class TestReceive(RentalDepositCommon):
         payment link; R34: the conditions."""
         order = self._so_a()
         deposit = order.rental_deposit_id
-        message = deposit.message_ids.filtered(
-            lambda m: self.customer in m.partner_ids
-        )
+        message = deposit.message_ids.filtered(lambda m: self.customer in m.partner_ids)
         self.assertEqual(len(message), 1)
         self.assertEqual(message.subject, f"Security deposit request — {order.name}")
         self.assertIn("/payment/pay?", message.body)
@@ -130,9 +126,13 @@ class TestReceive(RentalDepositCommon):
         """R90: the request can be printed."""
         order = self._so_a()
         deposit = order.rental_deposit_id
-        html = self.env["ir.actions.report"]._render_qweb_html(
-            "rental_deposit.action_report_rental_deposit_request", deposit.ids
-        )[0].decode()
+        html = (
+            self.env["ir.actions.report"]
+            ._render_qweb_html(
+                "rental_deposit.action_report_rental_deposit_request", deposit.ids
+            )[0]
+            .decode()
+        )
         self.assertIn(deposit.name, html)
         self.assertIn("Security deposit request", html)
 

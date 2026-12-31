@@ -8,7 +8,7 @@ is committed in a separate cursor and removed afterwards."""
 
 from psycopg2 import errors as pg_errors
 
-from odoo import Command, SUPERUSER_ID, api
+from odoo import SUPERUSER_ID, Command, api
 from odoo.tests import TransactionCase, tagged
 from odoo.tools import mute_logger
 

@@ -35,7 +35,10 @@
     </template>
 
     <template id="report_rental_deposit_terms">
-        <div class="mt-4 o_rental_deposit_terms" t-if="deposit.order_id._rental_terms_text()">
+        <div
+            class="mt-4 o_rental_deposit_terms"
+            t-if="deposit.order_id._rental_terms_text()"
+        >
             <strong>Conditions of return</strong>
             <p t-out="deposit.order_id._rental_terms_text()" />
         </div>
@@ -50,7 +53,10 @@
         <t t-call="web.external_layout">
             <t t-set="deposit" t-value="doc" />
             <t t-set="address">
-                <div t-field="deposit.partner_id" t-options="{'widget': 'contact', 'fields': ['address', 'name'], 'no_marker': True}" />
+                <div
+                    t-field="deposit.partner_id"
+                    t-options="{'widget': 'contact', 'fields': ['address', 'name'], 'no_marker': True}"
+                />
             </t>
             <div class="page">
                 <h2>
@@ -65,9 +71,9 @@
                 <p>
                     <span>Security deposit</span>:
                     <strong
-                        t-out="deposit.amount_required"
-                        t-options="{'widget': 'monetary', 'display_currency': deposit.currency_id}"
-                    />
+                    t-out="deposit.amount_required"
+                    t-options="{'widget': 'monetary', 'display_currency': deposit.currency_id}"
+                />
                 </p>
                 <p t-if="deposit.order_id.rental_deposit_due">
                     <span>To be paid</span>:
@@ -102,7 +108,10 @@
             <t t-set="payment" t-value="doc" />
             <t t-set="deposit" t-value="doc.rental_deposit_id" />
             <t t-set="address">
-                <div t-field="deposit.partner_id" t-options="{'widget': 'contact', 'fields': ['address', 'name'], 'no_marker': True}" />
+                <div
+                    t-field="deposit.partner_id"
+                    t-options="{'widget': 'contact', 'fields': ['address', 'name'], 'no_marker': True}"
+                />
             </t>
             <div class="page">
                 <h2>
@@ -127,7 +136,9 @@
                         </div>
                         <div>
                             <strong>Method</strong>:
-                            <span t-out="payment._rental_deposit_receipt_method() or ''" />
+                            <span
+                            t-out="payment._rental_deposit_receipt_method() or ''"
+                        />
                         </div>
                     </div>
                 </div>
@@ -135,16 +146,16 @@
                 <p>
                     <span>Amount received</span>:
                     <strong
-                        t-out="payment.amount"
-                        t-options="{'widget': 'monetary', 'display_currency': payment.currency_id}"
-                    />
+                    t-out="payment.amount"
+                    t-options="{'widget': 'monetary', 'display_currency': payment.currency_id}"
+                />
                 </p>
                 <p>
                     <span>Total deposit held</span>:
                     <strong
-                        t-out="deposit.amount_held"
-                        t-options="{'widget': 'monetary', 'display_currency': deposit.currency_id}"
-                    />
+                    t-out="deposit.amount_held"
+                    t-options="{'widget': 'monetary', 'display_currency': deposit.currency_id}"
+                />
                 </p>
                 <t t-call="rental_deposit.report_rental_deposit_terms" />
             </div>
@@ -167,7 +178,10 @@
         <t t-call="web.external_layout">
             <t t-set="deposit" t-value="doc" />
             <t t-set="address">
-                <div t-field="deposit.partner_id" t-options="{'widget': 'contact', 'fields': ['address', 'name'], 'no_marker': True}" />
+                <div
+                    t-field="deposit.partner_id"
+                    t-options="{'widget': 'contact', 'fields': ['address', 'name'], 'no_marker': True}"
+                />
             </t>
             <div class="page">
                 <h2>
@@ -183,10 +197,15 @@
                     <tbody>
                         <tr t-foreach="deposit.receipt_payment_ids" t-as="receipt">
                             <td>
-                                <span t-out="receipt.rental_deposit_receipt_number or ''" />
+                                <span
+                                    t-out="receipt.rental_deposit_receipt_number or ''"
+                                />
                             </td>
                             <td>
-                                <span t-out="receipt.date" t-options="{'widget': 'date'}" />
+                                <span
+                                    t-out="receipt.date"
+                                    t-options="{'widget': 'date'}"
+                                />
                             </td>
                             <td class="text-end">
                                 <span
@@ -196,7 +215,9 @@
                             </td>
                         </tr>
                         <tr>
-                            <td colspan="2"><strong>Total received</strong></td>
+                            <td colspan="2">
+                                <strong>Total received</strong>
+                            </td>
                             <td class="text-end">
                                 <strong
                                     t-out="deposit.amount_received"
@@ -214,7 +235,9 @@
                                 <span t-out="application.move_id.name or ''" />
                             </td>
                             <td>
-                                <span t-if="application.is_charge_invoice">Charge invoice</span>
+                                <span
+                                    t-if="application.is_charge_invoice"
+                                >Charge invoice</span>
                                 <span t-else="">Order invoice</span>
                             </td>
                             <td class="text-end">
@@ -237,10 +260,15 @@
                             t-as="refund"
                         >
                             <td>
-                                <span t-out="refund._rental_deposit_receipt_method() or ''" />
+                                <span
+                                    t-out="refund._rental_deposit_receipt_method() or ''"
+                                />
                             </td>
                             <td>
-                                <span t-out="refund.date" t-options="{'widget': 'date'}" />
+                                <span
+                                    t-out="refund.date"
+                                    t-options="{'widget': 'date'}"
+                                />
                             </td>
                             <td class="text-end">
                                 <span
@@ -250,7 +278,9 @@
                             </td>
                         </tr>
                         <tr>
-                            <td colspan="2"><strong>Total returned</strong></td>
+                            <td colspan="2">
+                                <strong>Total returned</strong>
+                            </td>
                             <td class="text-end">
                                 <strong
                                     t-out="deposit.amount_refunded"
@@ -263,9 +293,9 @@
                 <p t-if="deposit.amount_difference" class="o_rental_deposit_difference">
                     <span>Difference borne by the company</span>:
                     <span
-                        t-out="deposit.amount_difference"
-                        t-options="{'widget': 'monetary', 'display_currency': deposit.currency_id}"
-                    />
+                    t-out="deposit.amount_difference"
+                    t-options="{'widget': 'monetary', 'display_currency': deposit.currency_id}"
+                />
                 </p>
                 <p t-if="deposit.settle_note" t-out="deposit.settle_note" />
             </div>

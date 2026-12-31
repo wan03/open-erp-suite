@@ -372,8 +372,7 @@ class SaleOrder(models.Model):
         ):
             order.message_post(
                 body=self.env._(
-                    "No security deposit for this order (%(user)s). Reason: "
-                    "%(reason)s",
+                    "No security deposit for this order (%(user)s). Reason: %(reason)s",
                     user=self.env.user.name,
                     reason=order.rental_deposit_mode_reason,
                 )

@@ -526,9 +526,10 @@ class RentalDeposit(models.Model):
             difference = total - move.amount_total
             if float_is_zero(difference, precision_rounding=currency.rounding):
                 break
-            line.price_unit = currency.round(
-                line.price_unit + difference / (1.0 + rate / 100.0)
-            ) or line.price_unit + difference
+            line.price_unit = (
+                currency.round(line.price_unit + difference / (1.0 + rate / 100.0))
+                or line.price_unit + difference
+            )
 
     def _rental_deposit_invoiced(self):
         self.ensure_one()
@@ -874,9 +875,14 @@ class RentalDeposit(models.Model):
             .sudo()
         )
         tx = payment.payment_transaction_id
-        if tx and tx.state == "done" and tx.provider_id.support_refund in (
-            "partial",
-            "full_only",
+        if (
+            tx
+            and tx.state == "done"
+            and tx.provider_id.support_refund
+            in (
+                "partial",
+                "full_only",
+            )
         ):
             return tx
         return self.env["payment.transaction"]
@@ -936,9 +942,7 @@ class RentalDeposit(models.Model):
         applied = sum(amount for _move, amount in applications)
         held = self.amount_held
         if float_compare(applied, held, precision_rounding=currency.rounding) > 0:
-            raise UserError(
-                self.env._("The amounts applied exceed the amount held.")
-            )
+            raise UserError(self.env._("The amounts applied exceed the amount held."))
         refund = currency.round(held - applied)
         if refund > 0 and not via_provider and not (journal and method_line):
             raise UserError(self.env._("Choose how the rest is returned."))
@@ -1040,9 +1044,12 @@ class RentalDeposit(models.Model):
         for (move, amount), receivable, credit in zip(
             applications, receivables, credit_lines, strict=True
         ):
-            (credit | self._rental_deposit_receivable_lines(move).filtered(
-                lambda line, a=receivable.account_id: line.account_id == a
-            )).reconcile()
+            (
+                credit
+                | self._rental_deposit_receivable_lines(move).filtered(
+                    lambda line, a=receivable.account_id: line.account_id == a
+                )
+            ).reconcile()
             self._rental_deposit_record_application(move, amount, date, entry, True)
 
     def _rental_deposit_record_application(self, move, amount, date, entry, done):
@@ -1242,9 +1249,7 @@ class RentalDeposit(models.Model):
                 amount, tx.amount, precision_rounding=self.currency_id.rounding
             )
         ):
-            raise UserError(
-                self.env._("The provider cannot refund this amount.")
-            )
+            raise UserError(self.env._("The provider cannot refund this amount."))
         refund_tx = tx.with_context(payment_backend_action=True)._refund(
             amount_to_refund=amount
         )
@@ -1296,8 +1301,7 @@ class RentalDeposit(models.Model):
             and m.state == "posted"
         )
         refunds = self.payment_ids.filtered(
-            lambda p: p.payment_type == "outbound"
-            and p.state in COUNTED_PAYMENT_STATES
+            lambda p: p.payment_type == "outbound" and p.state in COUNTED_PAYMENT_STATES
         ).move_id
         if refunds:
             (
@@ -1368,9 +1372,11 @@ class RentalDeposit(models.Model):
         self.ensure_one()
         moments = []
         for rental in self.order_id._rental_return_rentals():
-            moments += rental._rental_return_moves().filtered(
-                lambda m: m.state == "done"
-            ).mapped("date")
+            moments += (
+                rental._rental_return_moves()
+                .filtered(lambda m: m.state == "done")
+                .mapped("date")
+            )
             moments += rental.loss_ids.mapped("moment")
         return max(moments) if moments else False
 

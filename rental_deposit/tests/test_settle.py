@@ -111,8 +111,7 @@ class TestSettle(RentalDepositCommon):
             self._settle_wizard(deposit)
         self.assertEqual(
             str(error.exception),
-            f"Review the pending charges of {order.name} before settling the "
-            "deposit.",
+            f"Review the pending charges of {order.name} before settling the deposit.",
         )
 
     def test_r101_uninvoiced_charge_warning(self):
@@ -120,9 +119,11 @@ class TestSettle(RentalDepositCommon):
         no field to keep money without a document."""
         order, deposit = self._ra_paid_and_delivered()
         self._return_all(order)
-        charge = self.env["rental.charge"].with_user(
-            self.user_mgr
-        )._rental_create_charge(self._rental(order), "other", 1, 500.0, "Limpieza")
+        charge = (
+            self.env["rental.charge"]
+            .with_user(self.user_mgr)
+            ._rental_create_charge(self._rental(order), "other", 1, 500.0, "Limpieza")
+        )
         charge.action_confirm()
         wizard = self._settle_wizard(deposit)
         self.assertEqual(
@@ -174,7 +175,9 @@ class TestSettle(RentalDepositCommon):
         _charge, invoice = self._charge_invoice(order)
         with self.assertRaises(UserError):
             deposit.with_user(self.user_mgr)._rental_deposit_settle(
-                "2027-03-05", [(invoice, 1700.0)], self.bank,
+                "2027-03-05",
+                [(invoice, 1700.0)],
+                self.bank,
                 self.bank.outbound_payment_method_line_ids[:1],
             )
         self.assertEqual(deposit.state, "paid")

@@ -12,9 +12,9 @@
   extension points that module provides, and this repository's ports of OCA
   `sale_rental` and `rental_base` (AGPL-3) by model and view inheritance only. It uses
   Odoo Community (LGPL-3) through its public APIs: payments and their outstanding
-  accounts, the payment register wizard, reconciliation, credit notes, payment providers,
-  transactions, refunds and payment links, the customer portal, mail templates,
-  activities and QWeb reports.
+  accounts, the payment register wizard, reconciliation, credit notes, payment
+  providers, transactions, refunds and payment links, the customer portal, mail
+  templates, activities and QWeb reports.
 - Licence: AGPL-3, because the module depends on `rental_return` and `rental_base`
   (AGPL-3).
 - Encountered forbidden material: none
