@@ -91,7 +91,7 @@ class TestPolicy(RentalLateFeeCommon):
 
     def test_t9_no_policy_no_fee(self):
         """T9 (R67): with no policy anywhere, a return 3 days late creates no
-        charge, and the wizard shows 0.00."""
+        charge, and the wizard has no estimate to show."""
         self.categ_power.with_company(self.company).rental_late_fee_policy_id = False
         order, rental = self._rental_ra()
         self.assertFalse(rental.late_fee_policy_id)
@@ -100,6 +100,8 @@ class TestPolicy(RentalLateFeeCommon):
         wizard.line_ids.qty_good = 2
         self.assertEqual(wizard.line_ids.late_fee_estimate, 0.0)
         self.assertFalse(wizard.line_ids.late_fee_policy)
+        # nothing to estimate: the wizard hides the column
+        self.assertFalse(wizard.show_late_fee)
         self._confirm_wizard(wizard, "2027-03-06 19:00")
         self.assertFalse(rental.charge_ids)
 

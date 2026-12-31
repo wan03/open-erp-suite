@@ -265,10 +265,12 @@ class SaleRental(models.Model):
     # ------------------------------------------------------------------
 
     def _rental_return_estimate_late_fee(self, moment, quantity):
-        """R14, R76."""
-        super()._rental_return_estimate_late_fee(moment, quantity)
+        """R14, R76: the fee of the items on a wizard line. None when no
+        policy applies to the rental: there is nothing to estimate, and the
+        wizard hides the column when no line has a policy."""
+        res = super()._rental_return_estimate_late_fee(moment, quantity)
         values = self._rental_late_fee_values(moment, quantity)
-        return values["amount"] if values else 0.0
+        return values["amount"] if values else res
 
     def _rental_return_on_return_event(self, picking, quantity, moment):
         """R11, R75: one late-fee charge per rental and return transfer."""
