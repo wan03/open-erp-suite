@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <odoo noupdate="1">
-
     <record id="payment_method_btcpayserver" model="payment.method">
         <field name="name">Pay with Bitcoin / Lightning Network</field>
         <field name="code">btcpayserver</field>
@@ -31,5 +30,4 @@
             eval="[Command.set([ref('payment_btcpayserver.payment_method_btcpayserver')])]"
         />
     </record>
-
 </odoo>

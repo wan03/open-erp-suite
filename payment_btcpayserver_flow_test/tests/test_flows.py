@@ -5,6 +5,7 @@ an online quotation, an invoice in the portal and a payment link (issue #222,
 point 5). BTCPay is the fake server of ``payment_btcpayserver``'s tests; no
 test reaches the network. Names and amounts are fictional."""
 
+import json
 from urllib.parse import urlsplit
 
 from odoo import Command
@@ -247,10 +248,13 @@ class TestBTCPayFlows(BTCPayCommon, AccountPaymentCommon, PaymentHttpCommon):
         self.assertEqual(refund.state, "pending")
         self.assertEqual(refund.amount, -20.0)
         self.assertTrue(refund.btcpay_refund_link)
-        body = (
-            '{"type": "PayoutUpdated", "storeId": "%s", "pullPaymentId": "%s", '
-            '"payoutState": "Completed"}'
-            % (self.btcpay.btcpay_store_id, refund.provider_reference)
+        body = json.dumps(
+            {
+                "type": "PayoutUpdated",
+                "storeId": self.btcpay.btcpay_store_id,
+                "pullPaymentId": refund.provider_reference,
+                "payoutState": "Completed",
+            }
         ).encode()
         self.url_open(
             "/payment/btcpay/webhook",

@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <odoo>
-
     <!-- The redirect form is auto-submitted by the payment framework. It only
          carries the transaction reference and its access token; the BTCPay
          invoice is built server-side from the transaction (amount and currency
@@ -11,5 +10,4 @@
             <input type="hidden" name="access_token" t-att-value="access_token" />
         </form>
     </template>
-
 </odoo>
