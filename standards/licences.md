@@ -24,9 +24,9 @@ is itself AGPL-3** (in `__manifest__.py` and the file headers). CI runs
 Most OCA modules are AGPL-3. Check the licence of each dependency before choosing the
 module's licence (learned on PR #102, 2026-11-30).
 
-**GPL-3 modules.** A module ported from GPL-3 code stays GPL-3 and keeps its authors.
-An LGPL-3 module must not depend on it. A module of ours that needs it is GPL-3, or
-AGPL-3 if it also depends on an AGPL-3 module (section 13 of both licences allows the
+**GPL-3 modules.** A module ported from GPL-3 code stays GPL-3 and keeps its authors. An
+LGPL-3 module must not depend on it. A module of ours that needs it is GPL-3, or AGPL-3
+if it also depends on an AGPL-3 module (section 13 of both licences allows the
 combination).
 
 ## Assets
