@@ -1,0 +1,836 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* crm_lead_suggestion
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-31 18:13+0000\n"
+"PO-Revision-Date: 2026-12-31 18:13+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: crm_lead_suggestion
+#. odoo-python
+#: code:addons/crm_lead_suggestion/models/res_company.py:0
+msgid "%(field)s must be at least %(low)s."
+msgstr "%(field)s debe ser al menos %(low)s."
+
+#. module: crm_lead_suggestion
+#. odoo-python
+#: code:addons/crm_lead_suggestion/models/res_company.py:0
+msgid "%(field)s must be between %(low)s and %(high)s."
+msgstr "%(field)s debe estar entre %(low)s y %(high)s."
+
+#. module: crm_lead_suggestion
+#: model:ir.model.fields,help:crm_lead_suggestion.field_res_company__lead_suggestion_reuse_days
+#: model_terms:ir.ui.view,arch_db:crm_lead_suggestion.res_config_settings_view_form
+msgid "0 means never reuse."
+msgstr "0 significa no reutilizar nunca."
+
+#. module: crm_lead_suggestion
+#: model_terms:ir.ui.view,arch_db:crm_lead_suggestion.res_config_settings_view_form
+msgid ""
+"A next step, a summary and a draft reply on opportunities. Nothing is sent "
+"until a salesperson presses a button, and nothing reaches a customer until a"
+" person sends it."
+msgstr ""
+"Un próximo paso, un resumen y un borrador de respuesta en las oportunidades."
+" No se envía nada hasta que un vendedor pulsa un botón, y nada llega a un "
+"cliente hasta que una persona lo envía."
+
+#. module: crm_lead_suggestion
+#: model:ir.model.fields,field_description:crm_lead_suggestion.field_crm_lead__suggestion_header
+msgid "About the suggestion"
+msgstr "Acerca de la sugerencia"
+
+#. module: crm_lead_suggestion
+#: model:ir.model.fields,field_description:crm_lead_suggestion.field_crm_lead_suggestion__activity_created
+msgid "Activity Created"
+msgstr "Actividad creada"
+
+#. module: crm_lead_suggestion
+#: model:ir.model.fields.selection,name:crm_lead_suggestion.selection__res_company__lead_suggestion_disclosure__footer
+msgid "Add a notice at the end of the draft"
+msgstr "Añadir un aviso al final del borrador"
+
+#. module: crm_lead_suggestion
+#: model:ir.model.fields,field_description:crm_lead_suggestion.field_res_company__lead_suggestion_allow_regenerate
+#: model:ir.model.fields,field_description:crm_lead_suggestion.field_res_config_settings__lead_suggestion_allow_regenerate
+msgid "Allow generating again with the same data"
+msgstr "Permitir generar de nuevo con los mismos datos"
+
+#. module: crm_lead_suggestion
+#: model_terms:ir.ui.view,arch_db:crm_lead_suggestion.res_config_settings_view_form
+msgid "Always on when the basis for personal data is dissociated data only."
+msgstr ""
+"Siempre activo cuando la base para los datos personales es solo datos "
+"disociados."
+
+#. module: crm_lead_suggestion
+#: model:res.groups,comment:crm_lead_suggestion.group_lead_suggestion_user
+msgid ""
+"Asks a language model for a next step, a summary and a draft reply on "
+"opportunities."
+msgstr ""
+"Pide a un modelo de lenguaje un próximo paso, un resumen y un borrador de "
+"respuesta en las oportunidades."
+
+#. module: crm_lead_suggestion
+#: model:ir.model.fields,field_description:crm_lead_suggestion.field_crm_lead__suggestion_can_regenerate
+msgid "Can generate again"
+msgstr "Puede generar de nuevo"
+
+#. module: crm_lead_suggestion
+#: model_terms:ir.ui.view,arch_db:crm_lead_suggestion.crm_lead_suggestion_feedback_view_form
+msgid "Cancel"
+msgstr "Cancelar"
+
+#. module: crm_lead_suggestion
+#. odoo-python
+#: code:addons/crm_lead_suggestion/models/crm_lead.py:0
+#: code:addons/crm_lead_suggestion/models/res_company.py:0
+msgid "Choose a provider."
+msgstr "Elija un proveedor."
+
+#. module: crm_lead_suggestion
+#: model:ir.model.fields,help:crm_lead_suggestion.field_res_company__lead_suggestion_disclosure
+#: model_terms:ir.ui.view,arch_db:crm_lead_suggestion.res_config_settings_view_form
+msgid ""
+"Choose according to your legal adviser's criteria. The application does not "
+"decide for you, and keeps who chose and when."
+msgstr ""
+"Elija según el criterio de su asesor legal. La aplicación no decide por "
+"usted y guarda quién eligió y cuándo."
+
+#. module: crm_lead_suggestion
+#. odoo-python
+#: code:addons/crm_lead_suggestion/models/res_company.py:0
+msgid "Choose whether draft replies carry a notice."
+msgstr "Elija si los borradores llevan un aviso."
+
+#. module: crm_lead_suggestion
+#: model_terms:ir.ui.view,arch_db:crm_lead_suggestion.crm_lead_suggestion_preview_view_form
+msgid "Close"
+msgstr "Cerrar"
+
+#. module: crm_lead_suggestion
+#: model:ir.model,name:crm_lead_suggestion.model_res_company
+msgid "Companies"
+msgstr "Empresas"
+
+#. module: crm_lead_suggestion
+#: model:ir.model.fields,field_description:crm_lead_suggestion.field_crm_lead_suggestion__company_id
+msgid "Company"
+msgstr "Empresa"
+
+#. module: crm_lead_suggestion
+#: model:ir.model,name:crm_lead_suggestion.model_res_config_settings
+msgid "Config Settings"
+msgstr "Ajustes de configuración"
+
+#. module: crm_lead_suggestion
+#: model:ir.model.fields,field_description:crm_lead_suggestion.field_res_company__lead_suggestion_personal_field_ids
+#: model:ir.model.fields,field_description:crm_lead_suggestion.field_res_config_settings__lead_suggestion_personal_field_ids
+msgid "Contact data that is sent"
+msgstr "Datos de contacto que se envían"
+
+#. module: crm_lead_suggestion
+#: model_terms:ir.ui.view,arch_db:crm_lead_suggestion.crm_lead_view_form
+msgid "Create activity"
+msgstr "Crear actividad"
+
+#. module: crm_lead_suggestion
+#: model:ir.model.fields,field_description:crm_lead_suggestion.field_crm_lead_suggestion__create_uid
+#: model:ir.model.fields,field_description:crm_lead_suggestion.field_crm_lead_suggestion_feedback__create_uid
+#: model:ir.model.fields,field_description:crm_lead_suggestion.field_crm_lead_suggestion_preview__create_uid
+msgid "Created by"
+msgstr "Creado por"
+
+#. module: crm_lead_suggestion
+#: model:ir.model.fields,field_description:crm_lead_suggestion.field_crm_lead_suggestion__create_date
+#: model:ir.model.fields,field_description:crm_lead_suggestion.field_crm_lead_suggestion_feedback__create_date
+#: model:ir.model.fields,field_description:crm_lead_suggestion.field_crm_lead_suggestion_preview__create_date
+msgid "Created on"
+msgstr "Creado el"
+
+#. module: crm_lead_suggestion
+#: model:ir.model.fields,field_description:crm_lead_suggestion.field_crm_lead_suggestion_preview__user_text
+msgid "Data and conversation"
+msgstr "Datos y conversación"
+
+#. module: crm_lead_suggestion
+#: model:ir.model.fields,field_description:crm_lead_suggestion.field_crm_lead_suggestion_preview__field_labels
+msgid "Data sent"
+msgstr "Datos enviados"
+
+#. module: crm_lead_suggestion
+#: model_terms:ir.ui.view,arch_db:crm_lead_suggestion.res_config_settings_view_form
+msgid "Data that is sent"
+msgstr "Datos que se envían"
+
+#. module: crm_lead_suggestion
+#: model:ir.model.fields,field_description:crm_lead_suggestion.field_crm_lead_suggestion__date
+#: model_terms:ir.ui.view,arch_db:crm_lead_suggestion.crm_lead_suggestion_view_search
+msgid "Date"
+msgstr "Fecha"
+
+#. module: crm_lead_suggestion
+#. odoo-python
+#: code:addons/crm_lead_suggestion/models/language_model_legal_choice.py:0
+msgid "Decision of the business"
+msgstr "Decisión de la empresa"
+
+#. module: crm_lead_suggestion
+#: model:ir.model.fields,field_description:crm_lead_suggestion.field_crm_lead__display_name
+#: model:ir.model.fields,field_description:crm_lead_suggestion.field_crm_lead_suggestion__display_name
+#: model:ir.model.fields,field_description:crm_lead_suggestion.field_crm_lead_suggestion_feedback__display_name
+#: model:ir.model.fields,field_description:crm_lead_suggestion.field_crm_lead_suggestion_preview__display_name
+#: model:ir.model.fields,field_description:crm_lead_suggestion.field_language_model_legal_choice__display_name
+#: model:ir.model.fields,field_description:crm_lead_suggestion.field_res_company__display_name
+#: model:ir.model.fields,field_description:crm_lead_suggestion.field_res_config_settings__display_name
+msgid "Display Name"
+msgstr "Nombre mostrado"
+
+#. module: crm_lead_suggestion
+#: model:ir.model.fields.selection,name:crm_lead_suggestion.selection__res_company__lead_suggestion_disclosure__none
+msgid "Do not add a notice"
+msgstr "No añadir aviso"
+
+#. module: crm_lead_suggestion
+#: model:ir.model.fields.selection,name:crm_lead_suggestion.selection__crm_lead_suggestion__feedback_reason__irrelevant
+#: model:ir.model.fields.selection,name:crm_lead_suggestion.selection__crm_lead_suggestion_feedback__reason__irrelevant
+msgid "Does not apply to this opportunity"
+msgstr "No aplica a esta oportunidad"
+
+#. module: crm_lead_suggestion
+#: model:ir.model.fields,field_description:crm_lead_suggestion.field_crm_lead__suggestion_reply
+#: model:ir.model.fields,field_description:crm_lead_suggestion.field_crm_lead_suggestion__reply
+msgid "Draft reply"
+msgstr "Borrador de respuesta"
+
+#. module: crm_lead_suggestion
+#: model:ir.model.fields.selection,name:crm_lead_suggestion.selection__crm_lead_suggestion__reply_lang__en
+#: model:ir.model.fields.selection,name:crm_lead_suggestion.selection__res_company__lead_suggestion_default_reply_lang__en
+msgid "English"
+msgstr "Inglés"
+
+#. module: crm_lead_suggestion
+#. odoo-python
+#: code:addons/crm_lead_suggestion/models/res_company.py:0
+msgid "First turn on language models in General Settings."
+msgstr "Active primero los modelos de lenguaje en Ajustes generales."
+
+#. module: crm_lead_suggestion
+#: model_terms:ir.ui.view,arch_db:crm_lead_suggestion.crm_lead_view_form
+msgid "Generate again"
+msgstr "Generar de nuevo"
+
+#. module: crm_lead_suggestion
+#: model_terms:ir.ui.view,arch_db:crm_lead_suggestion.crm_lead_view_form
+msgid "Generate suggestions"
+msgstr "Generar sugerencias"
+
+#. module: crm_lead_suggestion
+#. odoo-python
+#: code:addons/crm_lead_suggestion/models/crm_lead.py:0
+msgid "Generating again with the same data is not allowed."
+msgstr "No está permitido generar de nuevo con los mismos datos."
+
+#. module: crm_lead_suggestion
+#: model:ir.model.fields,field_description:crm_lead_suggestion.field_crm_lead__id
+#: model:ir.model.fields,field_description:crm_lead_suggestion.field_crm_lead_suggestion__id
+#: model:ir.model.fields,field_description:crm_lead_suggestion.field_crm_lead_suggestion_feedback__id
+#: model:ir.model.fields,field_description:crm_lead_suggestion.field_crm_lead_suggestion_preview__id
+#: model:ir.model.fields,field_description:crm_lead_suggestion.field_language_model_legal_choice__id
+#: model:ir.model.fields,field_description:crm_lead_suggestion.field_res_company__id
+#: model:ir.model.fields,field_description:crm_lead_suggestion.field_res_config_settings__id
+msgid "ID"
+msgstr "ID"
+
+#. module: crm_lead_suggestion
+#: model:ir.model.fields.selection,name:crm_lead_suggestion.selection__crm_lead_suggestion__feedback_reason__unsafe
+#: model:ir.model.fields.selection,name:crm_lead_suggestion.selection__crm_lead_suggestion_feedback__reason__unsafe
+msgid "Inappropriate or suspicious content"
+msgstr "Contenido inapropiado o sospechoso"
+
+#. module: crm_lead_suggestion
+#: model:ir.model.fields,field_description:crm_lead_suggestion.field_res_company__lead_suggestion_include_notes
+#: model:ir.model.fields,field_description:crm_lead_suggestion.field_res_config_settings__lead_suggestion_include_notes
+msgid "Include internal notes"
+msgstr "Incluir notas internas"
+
+#. module: crm_lead_suggestion
+#: model:ir.model.fields,field_description:crm_lead_suggestion.field_res_company__lead_suggestion_attachment_names
+#: model:ir.model.fields,field_description:crm_lead_suggestion.field_res_config_settings__lead_suggestion_attachment_names
+msgid "Include the names of attachments (never their content)"
+msgstr "Incluir los nombres de los adjuntos (nunca su contenido)"
+
+#. module: crm_lead_suggestion
+#: model:ir.model.fields,field_description:crm_lead_suggestion.field_crm_lead_suggestion__input_hash
+msgid "Input Hash"
+msgstr "Huella de los datos enviados"
+
+#. module: crm_lead_suggestion
+#: model:ir.model.fields,field_description:crm_lead_suggestion.field_crm_lead_suggestion_preview__system_text
+msgid "Instructions for the model"
+msgstr "Instrucciones para el modelo"
+
+#. module: crm_lead_suggestion
+#: model:ir.model.fields,field_description:crm_lead_suggestion.field_res_company__lead_suggestion_retention_days
+#: model:ir.model.fields,field_description:crm_lead_suggestion.field_res_config_settings__lead_suggestion_retention_days
+msgid "Keep suggestions (days)"
+msgstr "Conservar las sugerencias (días)"
+
+#. module: crm_lead_suggestion
+#: model:ir.model,name:crm_lead_suggestion.model_language_model_legal_choice
+msgid "Language model legal choice"
+msgstr "Decisión legal sobre modelos de lenguaje"
+
+#. module: crm_lead_suggestion
+#: model:ir.model.fields,field_description:crm_lead_suggestion.field_res_company__lead_suggestion_default_reply_lang
+#: model:ir.model.fields,field_description:crm_lead_suggestion.field_res_config_settings__lead_suggestion_default_reply_lang
+msgid ""
+"Language of the draft if the customer speaks neither Spanish nor English"
+msgstr "Idioma del borrador si el cliente no habla español ni inglés"
+
+#. module: crm_lead_suggestion
+#: model:ir.model.fields,field_description:crm_lead_suggestion.field_crm_lead_suggestion__reply_lang
+msgid "Language of the reply"
+msgstr "Idioma de la respuesta"
+
+#. module: crm_lead_suggestion
+#: model:ir.model.fields,field_description:crm_lead_suggestion.field_crm_lead_suggestion__write_uid
+#: model:ir.model.fields,field_description:crm_lead_suggestion.field_crm_lead_suggestion_feedback__write_uid
+#: model:ir.model.fields,field_description:crm_lead_suggestion.field_crm_lead_suggestion_preview__write_uid
+msgid "Last Updated by"
+msgstr "Última actualización por"
+
+#. module: crm_lead_suggestion
+#: model:ir.model.fields,field_description:crm_lead_suggestion.field_crm_lead_suggestion__write_date
+#: model:ir.model.fields,field_description:crm_lead_suggestion.field_crm_lead_suggestion_feedback__write_date
+#: model:ir.model.fields,field_description:crm_lead_suggestion.field_crm_lead_suggestion_preview__write_date
+msgid "Last Updated on"
+msgstr "Última actualización el"
+
+#. module: crm_lead_suggestion
+#: model:ir.model.fields,field_description:crm_lead_suggestion.field_crm_lead__suggestion_id
+msgid "Latest suggestion"
+msgstr "Última sugerencia"
+
+#. module: crm_lead_suggestion
+#: model:ir.model,name:crm_lead_suggestion.model_crm_lead
+msgid "Lead"
+msgstr "Oportunidad"
+
+#. module: crm_lead_suggestion
+#: model:ir.model.fields,field_description:crm_lead_suggestion.field_res_config_settings__lead_suggestion_disclosure_chosen
+msgid "Lead Suggestion Disclosure Chosen"
+msgstr "Aviso elegido por"
+
+#. module: crm_lead_suggestion
+#: model:ir.model.fields,field_description:crm_lead_suggestion.field_res_config_settings__lead_suggestion_mask_forced
+msgid "Lead Suggestion Mask Forced"
+msgstr "Enmascarado obligatorio"
+
+#. module: crm_lead_suggestion
+#: model:ir.model.fields,field_description:crm_lead_suggestion.field_res_company__lead_suggestion_mask
+#: model:ir.model.fields,field_description:crm_lead_suggestion.field_res_config_settings__lead_suggestion_mask
+msgid "Mask names, e-mail addresses, phone numbers and identity numbers"
+msgstr "Enmascarar nombres, correos, teléfonos y números de identidad"
+
+#. module: crm_lead_suggestion
+#: model:ir.model.fields,field_description:crm_lead_suggestion.field_crm_lead_suggestion_preview__masked
+msgid "Masking on"
+msgstr "Enmascarado activo"
+
+#. module: crm_lead_suggestion
+#: model:ir.model.fields,field_description:crm_lead_suggestion.field_res_company__lead_suggestion_max_total_chars
+#: model:ir.model.fields,field_description:crm_lead_suggestion.field_res_config_settings__lead_suggestion_max_total_chars
+msgid "Maximum characters of the conversation"
+msgstr "Caracteres máximos de la conversación"
+
+#. module: crm_lead_suggestion
+#: model:ir.model.fields,field_description:crm_lead_suggestion.field_res_company__lead_suggestion_max_message_chars
+#: model:ir.model.fields,field_description:crm_lead_suggestion.field_res_config_settings__lead_suggestion_max_message_chars
+msgid "Maximum characters per message"
+msgstr "Caracteres máximos por mensaje"
+
+#. module: crm_lead_suggestion
+#: model:ir.model.fields,field_description:crm_lead_suggestion.field_res_company__lead_suggestion_max_messages
+#: model:ir.model.fields,field_description:crm_lead_suggestion.field_res_config_settings__lead_suggestion_max_messages
+msgid "Maximum number of messages"
+msgstr "Número máximo de mensajes"
+
+#. module: crm_lead_suggestion
+#: model:ir.model.fields,field_description:crm_lead_suggestion.field_crm_lead_suggestion_preview__message_count
+msgid "Messages sent"
+msgstr "Mensajes enviados"
+
+#. module: crm_lead_suggestion
+#: model:ir.model.fields,field_description:crm_lead_suggestion.field_crm_lead_suggestion__model_name
+msgid "Model"
+msgstr "Modelo"
+
+#. module: crm_lead_suggestion
+#: model_terms:ir.ui.view,arch_db:crm_lead_suggestion.crm_lead_suggestion_view_search
+msgid "Month"
+msgstr "Mes"
+
+#. module: crm_lead_suggestion
+#: model:ir.model.fields,field_description:crm_lead_suggestion.field_crm_lead_suggestion__next_step
+msgid "Next Step"
+msgstr "Próximo paso"
+
+#. module: crm_lead_suggestion
+#: model:ir.model.fields,field_description:crm_lead_suggestion.field_crm_lead__suggestion_next_step
+msgid "Next step"
+msgstr "Próximo paso"
+
+#. module: crm_lead_suggestion
+#: model_terms:ir.actions.act_window,help:crm_lead_suggestion.crm_lead_suggestion_action
+msgid "No suggestions yet"
+msgstr "Aún no hay sugerencias"
+
+#. module: crm_lead_suggestion
+#. odoo-python
+#: code:addons/crm_lead_suggestion/models/crm_lead.py:0
+#: model:ir.model.fields,field_description:crm_lead_suggestion.field_crm_lead_suggestion__is_not_useful
+#: model:ir.model.fields.selection,name:crm_lead_suggestion.selection__crm_lead_suggestion__feedback__not_useful
+#: model_terms:ir.ui.view,arch_db:crm_lead_suggestion.crm_lead_suggestion_view_search
+#: model_terms:ir.ui.view,arch_db:crm_lead_suggestion.crm_lead_view_form
+msgid "Not useful"
+msgstr "No es útil"
+
+#. module: crm_lead_suggestion
+#: model:ir.model.fields,field_description:crm_lead_suggestion.field_crm_lead_suggestion__feedback_note
+#: model:ir.model.fields,field_description:crm_lead_suggestion.field_crm_lead_suggestion_feedback__note
+msgid "Note"
+msgstr "Nota"
+
+#. module: crm_lead_suggestion
+#: model:ir.model.fields,field_description:crm_lead_suggestion.field_crm_lead_suggestion_preview__blocked_message
+msgid "Nothing would be sent"
+msgstr "No se enviaría nada"
+
+#. module: crm_lead_suggestion
+#: model:ir.model.fields,field_description:crm_lead_suggestion.field_res_company__lead_suggestion_disclosure
+#: model:ir.model.fields,field_description:crm_lead_suggestion.field_res_config_settings__lead_suggestion_disclosure
+msgid "Notice on draft replies"
+msgstr "Aviso en los borradores de respuesta"
+
+#. module: crm_lead_suggestion
+#: model:ir.model.fields,field_description:crm_lead_suggestion.field_res_company__lead_suggestion_disclosure_text
+#: model:ir.model.fields,field_description:crm_lead_suggestion.field_res_config_settings__lead_suggestion_disclosure_text
+msgid "Notice text"
+msgstr "Texto del aviso"
+
+#. module: crm_lead_suggestion
+#: model:ir.model.fields,field_description:crm_lead_suggestion.field_crm_lead_suggestion__lead_id
+#: model:ir.model.fields,field_description:crm_lead_suggestion.field_crm_lead_suggestion_preview__lead_id
+msgid "Opportunity"
+msgstr "Oportunidad"
+
+#. module: crm_lead_suggestion
+#: model:ir.model.fields,field_description:crm_lead_suggestion.field_res_company__lead_suggestion_field_ids
+#: model:ir.model.fields,field_description:crm_lead_suggestion.field_res_config_settings__lead_suggestion_field_ids
+msgid "Opportunity data that is sent"
+msgstr "Datos de la oportunidad que se envían"
+
+#. module: crm_lead_suggestion
+#: model:ir.model.fields.selection,name:crm_lead_suggestion.selection__crm_lead_suggestion__feedback_reason__other
+#: model:ir.model.fields.selection,name:crm_lead_suggestion.selection__crm_lead_suggestion_feedback__reason__other
+msgid "Other reason"
+msgstr "Otro motivo"
+
+#. module: crm_lead_suggestion
+#: model:ir.model,name:crm_lead_suggestion.model_crm_lead_suggestion_preview
+msgid "Preview of what a suggestion request sends"
+msgstr "Vista previa de lo que envía una solicitud de sugerencias"
+
+#. module: crm_lead_suggestion
+#: model_terms:ir.ui.view,arch_db:crm_lead_suggestion.crm_lead_view_form
+msgid "Preview what will be sent"
+msgstr "Ver qué se enviará"
+
+#. module: crm_lead_suggestion
+#: model:ir.model.fields,field_description:crm_lead_suggestion.field_crm_lead_suggestion__prompt_version
+msgid "Prompt Version"
+msgstr "Versión de las instrucciones"
+
+#. module: crm_lead_suggestion
+#: model:ir.model.fields,field_description:crm_lead_suggestion.field_crm_lead_suggestion__provider_id
+#: model:ir.model.fields,field_description:crm_lead_suggestion.field_crm_lead_suggestion_preview__provider_name
+#: model:ir.model.fields,field_description:crm_lead_suggestion.field_res_company__lead_suggestion_provider_id
+#: model:ir.model.fields,field_description:crm_lead_suggestion.field_res_config_settings__lead_suggestion_provider_id
+msgid "Provider"
+msgstr "Proveedor"
+
+#. module: crm_lead_suggestion
+#: model:ir.model.fields,field_description:crm_lead_suggestion.field_crm_lead_suggestion__feedback_user_id
+msgid "Rated by"
+msgstr "Valorado por"
+
+#. module: crm_lead_suggestion
+#: model:ir.model.fields,field_description:crm_lead_suggestion.field_crm_lead_suggestion__feedback_date
+msgid "Rated on"
+msgstr "Valorado el"
+
+#. module: crm_lead_suggestion
+#: model:ir.model.fields,field_description:crm_lead_suggestion.field_crm_lead_suggestion__feedback
+#: model_terms:ir.ui.view,arch_db:crm_lead_suggestion.crm_lead_suggestion_view_search
+msgid "Rating"
+msgstr "Valoración"
+
+#. module: crm_lead_suggestion
+#: model:ir.model,name:crm_lead_suggestion.model_crm_lead_suggestion_feedback
+msgid "Rating of a suggestion"
+msgstr "Valoración de una sugerencia"
+
+#. module: crm_lead_suggestion
+#. odoo-python
+#: code:addons/crm_lead_suggestion/models/crm_lead.py:0
+msgid "Rating saved."
+msgstr "Valoración guardada."
+
+#. module: crm_lead_suggestion
+#: model:ir.model.fields,field_description:crm_lead_suggestion.field_crm_lead_suggestion__feedback_reason
+#: model:ir.model.fields,field_description:crm_lead_suggestion.field_crm_lead_suggestion_feedback__reason
+#: model_terms:ir.ui.view,arch_db:crm_lead_suggestion.crm_lead_suggestion_view_search
+msgid "Reason"
+msgstr "Motivo"
+
+#. module: crm_lead_suggestion
+#. odoo-python
+#: code:addons/crm_lead_suggestion/models/crm_lead.py:0
+msgid "Reply"
+msgstr "Respuesta"
+
+#. module: crm_lead_suggestion
+#: model:ir.model.fields,field_description:crm_lead_suggestion.field_crm_lead_suggestion__reply_used
+msgid "Reply used"
+msgstr "Respuesta usada"
+
+#. module: crm_lead_suggestion
+#: model:ir.model.fields,field_description:crm_lead_suggestion.field_crm_lead_suggestion__request_log_id
+msgid "Request log row"
+msgstr "Fila del registro de solicitudes"
+
+#. module: crm_lead_suggestion
+#: model:ir.model.fields,field_description:crm_lead_suggestion.field_crm_lead_suggestion__user_id
+msgid "Requested by"
+msgstr "Solicitado por"
+
+#. module: crm_lead_suggestion
+#: model_terms:ir.ui.view,arch_db:crm_lead_suggestion.res_config_settings_view_form
+msgid "Reuse"
+msgstr "Reutilización"
+
+#. module: crm_lead_suggestion
+#: model:ir.model.fields,field_description:crm_lead_suggestion.field_res_company__lead_suggestion_reuse_days
+#: model:ir.model.fields,field_description:crm_lead_suggestion.field_res_config_settings__lead_suggestion_reuse_days
+msgid "Reuse the suggestion if the data does not change (days)"
+msgstr "Reutilizar la sugerencia si los datos no cambian (días)"
+
+#. module: crm_lead_suggestion
+#: model:ir.model.fields,field_description:crm_lead_suggestion.field_crm_lead_suggestion__team_id
+msgid "Sales Team"
+msgstr "Equipo de ventas"
+
+#. module: crm_lead_suggestion
+#: model_terms:ir.ui.view,arch_db:crm_lead_suggestion.crm_lead_suggestion_view_search
+msgid "Sales team"
+msgstr "Equipo de ventas"
+
+#. module: crm_lead_suggestion
+#: model_terms:ir.ui.view,arch_db:crm_lead_suggestion.crm_lead_suggestion_feedback_view_form
+msgid "Save"
+msgstr "Guardar"
+
+#. module: crm_lead_suggestion
+#. odoo-python
+#: code:addons/crm_lead_suggestion/models/crm_lead.py:0
+msgid "Schedule an activity"
+msgstr "Programar una actividad"
+
+#. module: crm_lead_suggestion
+#: model:ir.model.fields,field_description:crm_lead_suggestion.field_res_company__lead_suggestion_send_messages
+#: model:ir.model.fields,field_description:crm_lead_suggestion.field_res_config_settings__lead_suggestion_send_messages
+msgid "Send the conversation"
+msgstr "Enviar la conversación"
+
+#. module: crm_lead_suggestion
+#: model:ir.model.fields,field_description:crm_lead_suggestion.field_crm_lead_suggestion_preview__location_label
+msgid "Service location"
+msgstr "Ubicación del servicio"
+
+#. module: crm_lead_suggestion
+#: model:ir.model.fields.selection,name:crm_lead_suggestion.selection__crm_lead_suggestion__reply_lang__es
+#: model:ir.model.fields.selection,name:crm_lead_suggestion.selection__res_company__lead_suggestion_default_reply_lang__es
+msgid "Spanish"
+msgstr "Español"
+
+#. module: crm_lead_suggestion
+#: model:ir.model.fields,field_description:crm_lead_suggestion.field_crm_lead_suggestion_feedback__suggestion_id
+msgid "Suggestion"
+msgstr "Sugerencia"
+
+#. module: crm_lead_suggestion
+#: model:ir.model,name:crm_lead_suggestion.model_crm_lead_suggestion
+msgid "Suggestion on an opportunity"
+msgstr "Sugerencia en una oportunidad"
+
+#. module: crm_lead_suggestion
+#: model:ir.model.fields,field_description:crm_lead_suggestion.field_crm_lead__suggestion_stale
+msgid "Suggestion out of date"
+msgstr "Sugerencia desactualizada"
+
+#. module: crm_lead_suggestion
+#: model:ir.actions.act_window,name:crm_lead_suggestion.crm_lead_suggestion_action
+#: model:ir.model.fields,field_description:crm_lead_suggestion.field_crm_lead__suggestion_ids
+#: model:ir.ui.menu,name:crm_lead_suggestion.crm_lead_suggestion_menu_report
+#: model_terms:ir.ui.view,arch_db:crm_lead_suggestion.crm_lead_view_form
+msgid "Suggestions"
+msgstr "Sugerencias"
+
+#. module: crm_lead_suggestion
+#: model_terms:ir.actions.act_window,help:crm_lead_suggestion.crm_lead_suggestion_action
+msgid ""
+"Suggestions appear here once salespeople ask for them on opportunities."
+msgstr ""
+"Las sugerencias aparecen aquí cuando los vendedores las piden en las "
+"oportunidades."
+
+#. module: crm_lead_suggestion
+#. odoo-python
+#: code:addons/crm_lead_suggestion/models/crm_lead.py:0
+msgid "Suggestions are already being generated for this opportunity."
+msgstr "Ya se están generando sugerencias para esta oportunidad."
+
+#. module: crm_lead_suggestion
+#. odoo-python
+#: code:addons/crm_lead_suggestion/models/crm_lead.py:0
+msgid "Suggestions are not available on this opportunity."
+msgstr "Las sugerencias no están disponibles en esta oportunidad."
+
+#. module: crm_lead_suggestion
+#: model:ir.model.fields,field_description:crm_lead_suggestion.field_crm_lead__suggestion_visible
+msgid "Suggestions available"
+msgstr "Sugerencias disponibles"
+
+#. module: crm_lead_suggestion
+#: model_terms:ir.ui.view,arch_db:crm_lead_suggestion.res_config_settings_view_form
+msgid "Suggestions older than this are deleted, with their rating."
+msgstr "Las sugerencias más antiguas se eliminan, con su valoración."
+
+#. module: crm_lead_suggestion
+#: model:ir.model.fields,field_description:crm_lead_suggestion.field_res_company__lead_suggestion_enabled
+#: model:ir.model.fields,field_description:crm_lead_suggestion.field_res_config_settings__lead_suggestion_enabled
+#: model:res.groups.privilege,name:crm_lead_suggestion.res_groups_privilege_lead_suggestion
+msgid "Suggestions on opportunities"
+msgstr "Sugerencias en oportunidades"
+
+#. module: crm_lead_suggestion
+#: model:res.groups,name:crm_lead_suggestion.group_lead_suggestion_user
+msgid "Suggestions on opportunities: user"
+msgstr "Sugerencias en oportunidades: usuario"
+
+#. module: crm_lead_suggestion
+#. odoo-python
+#: code:addons/crm_lead_suggestion/models/crm_lead.py:0
+msgid "Suggestions ready."
+msgstr "Sugerencias listas."
+
+#. module: crm_lead_suggestion
+#: model_terms:ir.ui.view,arch_db:crm_lead_suggestion.res_config_settings_view_form
+msgid "Suggestions with a language model"
+msgstr "Sugerencias con modelo de lenguaje"
+
+#. module: crm_lead_suggestion
+#: model:ir.model.fields,field_description:crm_lead_suggestion.field_crm_lead__suggestion_summary
+#: model:ir.model.fields,field_description:crm_lead_suggestion.field_crm_lead_suggestion__summary
+msgid "Summary of the conversation"
+msgstr "Resumen de la conversación"
+
+#. module: crm_lead_suggestion
+#. odoo-python
+#: code:addons/crm_lead_suggestion/models/crm_lead.py:0
+msgid ""
+"Text generated automatically by %(model)s (%(provider)s) on %(date)s. Please"
+" review it before using it."
+msgstr ""
+"Texto generado automáticamente por %(model)s (%(provider)s) el %(date)s. "
+"Revíselo antes de usarlo."
+
+#. module: crm_lead_suggestion
+#. odoo-python
+#: code:addons/crm_lead_suggestion/models/crm_lead.py:0
+msgid ""
+"The contact did not authorise sending their data to another country. Nothing"
+" was sent."
+msgstr ""
+"El contacto no autorizó el envío de sus datos a otro país. No se envió nada."
+
+#. module: crm_lead_suggestion
+#. odoo-python
+#: code:addons/crm_lead_suggestion/models/crm_lead.py:0
+msgid "The contact has not given consent. Nothing was sent."
+msgstr "El contacto no ha dado su consentimiento. No se envió nada."
+
+#. module: crm_lead_suggestion
+#. odoo-python
+#: code:addons/crm_lead_suggestion/models/crm_lead.py:0
+msgid ""
+"The data has not changed since the last suggestion; the same one is shown."
+msgstr ""
+"Los datos no cambiaron desde la última sugerencia; se muestra la misma."
+
+#. module: crm_lead_suggestion
+#. odoo-python
+#: code:addons/crm_lead_suggestion/models/res_company.py:0
+msgid "The field %(field)s cannot be sent as contact data."
+msgstr "El campo %(field)s no se puede enviar como dato de contacto."
+
+#. module: crm_lead_suggestion
+#. odoo-python
+#: code:addons/crm_lead_suggestion/models/res_company.py:0
+msgid "The field %(field)s cannot be sent as opportunity data."
+msgstr "El campo %(field)s no se puede enviar como dato de la oportunidad."
+
+#. module: crm_lead_suggestion
+#: model_terms:ir.ui.view,arch_db:crm_lead_suggestion.res_config_settings_view_form
+msgid ""
+"The latest messages of the opportunity, without the names or addresses of "
+"their authors."
+msgstr ""
+"Los últimos mensajes de la oportunidad, sin los nombres ni las direcciones "
+"de sus autores."
+
+#. module: crm_lead_suggestion
+#: model_terms:ir.ui.view,arch_db:crm_lead_suggestion.crm_lead_view_form
+msgid "The opportunity's data changed since this suggestion."
+msgstr "Los datos de la oportunidad cambiaron desde esta sugerencia."
+
+#. module: crm_lead_suggestion
+#: model_terms:ir.ui.view,arch_db:crm_lead_suggestion.res_config_settings_view_form
+msgid "The salesperson is never sent."
+msgstr "El vendedor nunca se envía."
+
+#. module: crm_lead_suggestion
+#. odoo-python
+#: code:addons/crm_lead_suggestion/models/crm_lead.py:0
+msgid "There are no suggestions for this opportunity yet."
+msgstr "Aún no hay sugerencias para esta oportunidad."
+
+#. module: crm_lead_suggestion
+#. odoo-python
+#: code:addons/crm_lead_suggestion/models/crm_lead.py:0
+msgid "There is no suggestion yet."
+msgstr "Todavía no hay ninguna sugerencia."
+
+#. module: crm_lead_suggestion
+#. odoo-python
+#: code:addons/crm_lead_suggestion/models/crm_lead.py:0
+msgid ""
+"This contact asked not to be processed with language models. Nothing was "
+"sent."
+msgstr ""
+"Este contacto pidió no ser procesado con modelos de lenguaje. No se envió "
+"nada."
+
+#. module: crm_lead_suggestion
+#. odoo-python
+#: code:addons/crm_lead_suggestion/models/res_company.py:0
+msgid ""
+"This message was prepared with the help of an automated system and reviewed "
+"by a person before sending."
+msgstr ""
+"Este mensaje se preparó con ayuda de un sistema automático y lo revisó una "
+"persona antes de enviarlo."
+
+#. module: crm_lead_suggestion
+#. odoo-python
+#: code:addons/crm_lead_suggestion/models/res_company.py:0
+msgid "This provider cannot be used for %(company)s."
+msgstr "Este proveedor no se puede usar para %(company)s."
+
+#. module: crm_lead_suggestion
+#. odoo-python
+#: code:addons/crm_lead_suggestion/models/res_company.py:0
+msgid ""
+"To use a provider in another country, first choose the basis for sending "
+"data out of the country (General Settings)."
+msgstr ""
+"Para usar un proveedor en otro país, elija antes la base para enviar datos "
+"fuera del país (Ajustes generales)."
+
+#. module: crm_lead_suggestion
+#: model:ir.model.fields,field_description:crm_lead_suggestion.field_res_company__lead_suggestion_mailing_optout
+#: model:ir.model.fields,field_description:crm_lead_suggestion.field_res_config_settings__lead_suggestion_mailing_optout
+msgid "Treat e-mail and phone unsubscriptions as an exclusion"
+msgstr "Tratar como exclusión las bajas de correo y teléfono"
+
+#. module: crm_lead_suggestion
+#: model_terms:ir.ui.view,arch_db:crm_lead_suggestion.crm_lead_view_form
+msgid "Use in a reply"
+msgstr "Usar en una respuesta"
+
+#. module: crm_lead_suggestion
+#: model:ir.model.fields,field_description:crm_lead_suggestion.field_crm_lead_suggestion__is_used
+#: model_terms:ir.ui.view,arch_db:crm_lead_suggestion.crm_lead_suggestion_view_search
+msgid "Used"
+msgstr "Usada"
+
+#. module: crm_lead_suggestion
+#: model:ir.model.fields.selection,name:crm_lead_suggestion.selection__crm_lead_suggestion__feedback__useful
+#: model_terms:ir.ui.view,arch_db:crm_lead_suggestion.crm_lead_view_form
+msgid "Useful"
+msgstr "Útil"
+
+#. module: crm_lead_suggestion
+#: model_terms:ir.ui.view,arch_db:crm_lead_suggestion.crm_lead_suggestion_view_search
+msgid "User"
+msgstr "Usuario"
+
+#. module: crm_lead_suggestion
+#. odoo-python
+#: code:addons/crm_lead_suggestion/models/crm_lead.py:0
+msgid "What will be sent"
+msgstr "Qué se enviará"
+
+#. module: crm_lead_suggestion
+#: model:ir.model.fields.selection,name:crm_lead_suggestion.selection__crm_lead_suggestion__feedback_reason__wrong
+#: model:ir.model.fields.selection,name:crm_lead_suggestion.selection__crm_lead_suggestion_feedback__reason__wrong
+msgid "Wrong information"
+msgstr "Información incorrecta"
+
+#. module: crm_lead_suggestion
+#: model:ir.model.fields.selection,name:crm_lead_suggestion.selection__crm_lead_suggestion__feedback_reason__language
+#: model:ir.model.fields.selection,name:crm_lead_suggestion.selection__crm_lead_suggestion_feedback__reason__language
+msgid "Wrong language"
+msgstr "Idioma equivocado"
+
+#. module: crm_lead_suggestion
+#: model:ir.model.fields.selection,name:crm_lead_suggestion.selection__crm_lead_suggestion__feedback_reason__tone
+#: model:ir.model.fields.selection,name:crm_lead_suggestion.selection__crm_lead_suggestion_feedback__reason__tone
+msgid "Wrong tone or style"
+msgstr "Tono o estilo inadecuado"
+
+#. module: crm_lead_suggestion
+#. odoo-python
+#: code:addons/crm_lead_suggestion/models/res_company.py:0
+msgid "Your company decided not to send data out of the country."
+msgstr "Su empresa decidió no enviar datos fuera del país."
+
+#. module: crm_lead_suggestion
+#. odoo-python
+#: code:addons/crm_lead_suggestion/models/crm_lead.py:0
+msgid ""
+"Your company does not allow sending data to services in another country."
+msgstr "Su empresa no permite enviar datos a servicios en otro país."

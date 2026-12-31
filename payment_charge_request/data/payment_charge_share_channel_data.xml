@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 open-erp-suite contributors
+     License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl). -->
+<odoo>
+    <!-- R52: the channels of "shared". -->
+    <record id="share_channel_link" model="payment.charge.share.channel">
+        <field name="name">Link</field>
+        <field name="code">link</field>
+        <field name="sequence">10</field>
+    </record>
+    <record id="share_channel_email" model="payment.charge.share.channel">
+        <field name="name">Email</field>
+        <field name="code">email</field>
+        <field name="sequence">20</field>
+    </record>
+    <record id="share_channel_whatsapp" model="payment.charge.share.channel">
+        <field name="name">WhatsApp</field>
+        <field name="code">whatsapp</field>
+        <field name="sequence">30</field>
+    </record>
+</odoo>
