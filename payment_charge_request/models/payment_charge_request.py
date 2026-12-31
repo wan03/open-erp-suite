@@ -13,7 +13,7 @@ from datetime import timedelta
 
 import pytz
 
-from odoo import api, fields, models
+from odoo import SUPERUSER_ID, api, fields, models
 from odoo.exceptions import AccessError, UserError, ValidationError
 from odoo.tools import format_amount, html_escape
 
@@ -716,16 +716,17 @@ class PaymentChargeRequest(models.Model):
     def _schedule_todo(self, user, summary, record=None):
         """A Community "To-Do" activity due today."""
         self.ensure_one()
-        record = record or self
-        return (
-            record.sudo()
-            .with_context(mail_activity_quick_update=True)
-            .activity_schedule(
-                "mail.mail_activity_data_todo",
-                date_deadline=fields.Date.context_today(self),
-                summary=summary,
-                user_id=(user or self.user_id or self.env.user).id,
-            )
+        record = (record or self).sudo()
+        if self.env.user.share:
+            # A signed-out customer's payment runs as Community's public
+            # user; users of other companies cannot read it as the
+            # activity's author, so the superuser makes the activity.
+            record = record.with_user(SUPERUSER_ID)
+        return record.with_context(mail_activity_quick_update=True).activity_schedule(
+            "mail.mail_activity_data_todo",
+            date_deadline=fields.Date.context_today(self),
+            summary=summary,
+            user_id=(user or self.user_id or self.env.user).id,
         )
 
     def _schedule_accounting_todo(self, summary):
