@@ -48,3 +48,6 @@ odoo-addon-contract==19.0.1.7.1.4
 odoo-addon-contract_termination==19.0.1.0.2
 odoo-addon-contract_line_successor==19.0.1.0.2
 odoo-addon-product_contract==19.0.2.0.1.1
+# website_sale_resource_booking (#92, specs/oca-replacements.md §6 P14, W4): the OCA
+# module it extends, at the release the distribution lock resolves for 19.0.
+odoo-addon-sale_resource_booking==19.0.1.0.0.3
