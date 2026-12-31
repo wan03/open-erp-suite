@@ -282,7 +282,9 @@ class TestFiguresOnPayslips(DoMonthlyCase):
         self.assertIn("01/01/2027", w1.message)
         self.assertIn("Ley 30-26", w1.message)
         w2 = warnings.filtered(lambda c: c.code == "D-W2")
-        self.assertTrue(any("Salario mínimo nacional" in m for m in w2.mapped("message")))
+        self.assertTrue(
+            any("Salario mínimo nacional" in m for m in w2.mapped("message"))
+        )
         self.version("DO_ISR_ESCALA", D(2027, 1, 1)).with_user(self.manager).write(
             {"l10n_do_state": "oficial"}
         )

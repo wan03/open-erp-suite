@@ -117,7 +117,7 @@ class PayrollOtherEmployer(models.Model):
     company_id = fields.Many2one(related="agent_id.company_id", store=True)
     rnc = fields.Char(string="RNC", required=True)
     name = fields.Char(required=True)
-    monthly_pay = fields.Float(digits="Payroll", required=True)
+    monthly_pay = fields.Float(string="Monthly pay", digits="Payroll", required=True)
 
 
 class PayrollIsrCredit(models.Model):

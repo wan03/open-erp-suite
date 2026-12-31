@@ -50,6 +50,7 @@ class HrPayslip(models.Model):
     )
     l10n_do_structure_kind = fields.Selection(
         [("monthly", "Monthly"), ("fortnightly", "Fortnightly")],
+        string="Dominican structure",
         compute="_compute_l10n_do_structure_kind",
     )
     # R98: stored per payslip for the TSS file, the IR-3 and audits.
@@ -213,7 +214,8 @@ class HrPayslip(models.Model):
     ):
         computation = localdict.get("do")
         if computation is not None:
-            computation.record(rule, values["quantity"] * values["rate"] * values["amount"] / 100.0)
+            total = values["quantity"] * values["rate"] * values["amount"] / 100.0
+            computation.record(rule, total)
         return super()._get_lines_dict(
             rule, localdict, lines_dict, key, values, previous_amount
         )

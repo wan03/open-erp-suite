@@ -58,13 +58,15 @@ class PayrollSetup(models.TransientModel):
         string="Payroll journal",
         domain="[('type', '=', 'general'), ('company_id', '=', company_id)]",
     )
-    posting_mode = fields.Selection(POSTING_MODES, required=True)
+    posting_mode = fields.Selection(
+        POSTING_MODES, string="Posting mode", required=True
+    )
     fortnight_answer_id = fields.Many2one(
         "l10n_do.payroll.decision.answer",
         string="Fortnightly method (D10)",
         compute="_compute_fortnight_answer",
     )
-    missing_items = fields.Text(compute="_compute_missing_items")
+    missing_items = fields.Text(string="Still empty", compute="_compute_missing_items")
 
     def _check_manager(self):
         if not self.env.su and not self.env.user.has_group(
@@ -137,6 +139,7 @@ class PayrollSetup(models.TransientModel):
             "res_model": self._name,
             "res_id": setup.id,
             "view_mode": "form",
+            "views": [(False, "form")],
             "target": "current",
         }
 

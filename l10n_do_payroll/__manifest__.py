@@ -32,5 +32,10 @@
         "views/setup_views.xml",
         "views/hr_employee_views.xml",
     ],
+    "assets": {
+        "web.assets_tests": [
+            "l10n_do_payroll/static/tests/tours/*.esm.js",
+        ],
+    },
     "installable": True,
 }

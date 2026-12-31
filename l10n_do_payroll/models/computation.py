@@ -158,8 +158,6 @@ class DoComputation:
         return dec(self.version.l10n_do_weekly_hours())
 
     def _compute(self):
-        results = self.results = {}
-        collector = self.collector
         employee = self.employee
         earnings = [
             (rule, total) for rule, total in self.lines if rule._l10n_do_is_pay_item()
@@ -167,78 +165,12 @@ class DoComputation:
         for rule, _total in earnings:
             message = rule._l10n_do_flags_error()
             if message:
-                collector.error(message)
-
-        # Bases (R44) and what goes where (R38, D7).
-        d7 = None
-        if any(
-            total and "d7" in (rule.l10n_do_tss_base, rule.l10n_do_tss_field)
-            for rule, total in earnings
-        ):
-            d7 = self.decide("D7")
-        tss_raw = infotep_base = taxable = irregular = other_pay = ZERO
-        exempt = {}
-        for rule, total in earnings:
-            tss = rule.l10n_do_tss_base
-            if tss == "yes" or (tss == "d7" and d7 == "si"):
-                tss_raw += total
-            if rule.l10n_do_infotep_base == "yes":
-                infotep_base += total
-            if rule.l10n_do_isr == "taxable":
-                taxable += total
-                if rule.l10n_do_irregular == "yes":
-                    irregular += total
-            field = rule.l10n_do_tss_field
-            if field == "d7":
-                field = "salary" if d7 == "si" else "other"
-            if field == "other":
-                other_pay += total
-            elif field == "exempt":
-                code = rule.l10n_do_exempt_code or ""
-                exempt[code] = exempt.get(code, ZERO) + total
-
-        # Employee and employer contributions (R45-R47, R67).
-        base = tss_raw
-        sfs = afp = sfs_employer = afp_employer = srl = ZERO
-        sfs_base = afp_base = srl_base = ZERO
-        caps = None
-        if employee.l10n_do_contributes:
-            caps = self._caps()
-            rates = [
-                self.fig(code)
-                for code in (
-                    "DO_SFS_EMPLEADO",
-                    "DO_AFP_EMPLEADO",
-                    "DO_SFS_EMPLEADOR",
-                    "DO_AFP_EMPLEADOR",
-                    "DO_SRL_RATE",
-                )
-            ]
-            if tss_raw > ZERO:
-                base = self._minimum_base(tss_raw)
-            if caps and None not in rates:
-                sfs_cap, afp_cap, srl_cap = caps
-                sfs_rate, afp_rate, sfs_er_rate, afp_er_rate, srl_rate = rates
-                sfs_base = min(base, sfs_cap)
-                afp_base = min(base, afp_cap)
-                srl_base = min(base, srl_cap)
-                sfs = money(sfs_base * sfs_rate / HUNDRED)
-                afp = money(afp_base * afp_rate / HUNDRED)
-                sfs_employer = money(sfs_base * sfs_er_rate / HUNDRED)
-                afp_employer = money(afp_base * afp_er_rate / HUNDRED)
-                srl = money(srl_base * srl_rate / HUNDRED)
-        else:
-            collector.info(
-                "D-I1",
-                self.env._(
-                    "%(employee)s does not contribute to Social Security (foreign "
-                    "worker without residence).",
-                    employee=employee.name,
-                ),
-            )
+                self.collector.error(message)
+        bases = self._bases(earnings)
+        tss = self._contributions(bases["tss"])
         infotep_rate = self.fig("DO_INFOTEP_EMPLEADOR")
         infotep = (
-            money(infotep_base * infotep_rate / HUNDRED)
+            money(bases["infotep"] * infotep_rate / HUNDRED)
             if infotep_rate is not None
             else ZERO
         )
@@ -254,38 +186,175 @@ class DoComputation:
 
         # ISR base (R49, R50, D9).
         agent = employee.l10n_do_withholding_agent(self.day)
-        other_employers = self._other_employers(agent, caps)
-        isr_base = taxable + other_employers["added"] - sfs - afp
+        other_employers = self._other_employers(agent, tss["caps"])
+        isr_base = bases["taxable"] + other_employers["added"] - tss["sfs"]
+        isr_base -= tss["afp"]
         if d5 == "si":
             isr_base -= dependants
+        isr = self._isr(agent, isr_base, bases["irregular"])
+        applied = self._apply_credits(isr)
+        isr_withheld = isr - sum(applied.values())
 
-        # ISR of the month (R51, D6).
-        isr = ZERO
+        self.results = {
+            "DO_BASE_TSS": tss["base"],
+            "DO_BASE_INFOTEP": bases["infotep"],
+            "DO_SFS": tss["sfs"],
+            "DO_AFP": tss["afp"],
+            "DO_DEP": dependants,
+            "DO_DEP_CHARGE": charge,
+            "DO_BASE_ISR": isr_base,
+            "DO_ISR_BRUTO": isr,
+            "DO_CRED_IR13": applied["saldo_favor_ir13"],
+            "DO_CRED_IR18": applied["gastos_educativos_ir18"],
+            "DO_ISR": isr_withheld,
+            "DO_SFS_PAT": tss["sfs_employer"],
+            "DO_AFP_PAT": tss["afp_employer"],
+            "DO_SRL": tss["srl"],
+            "DO_INFOTEP": infotep,
+        }
+        # R98: what later items read on the payslip.
+        document_type, document = self._identity()
+        self.values = {
+            "l10n_do_base_tss": float(tss["base"]),
+            "l10n_do_base_infotep": float(bases["infotep"]),
+            "l10n_do_base_isr": float(isr_base),
+            "l10n_do_isr_before_credits": float(isr),
+            "l10n_do_credit_ir13": float(applied["saldo_favor_ir13"]),
+            "l10n_do_credit_ir18": float(applied["gastos_educativos_ir18"]),
+            "l10n_do_isr_withheld": float(isr_withheld),
+            "l10n_do_other_employers_pay": float(other_employers["reported"]),
+            "l10n_do_agent_rnc": agent.agent_rnc
+            if agent.kind == "otro_agente"
+            else False,
+            "l10n_do_exempt_income": {
+                code: float(amount)
+                for code, amount in bases["exempt"].items()
+                if amount
+            }
+            or False,
+            "l10n_do_other_pay_total": float(bases["other_pay"]),
+            "l10n_do_dependant_count": count,
+            "l10n_do_dependant_charge": float(dependants),
+            "l10n_do_sfs_base": float(tss["sfs_base"]),
+            "l10n_do_afp_base": float(tss["afp_base"]),
+            "l10n_do_srl_base": float(tss["srl_base"]),
+            "l10n_do_id_type": document_type,
+            "l10n_do_id_number": document,
+        }
+
+    def _bases(self, earnings):
+        """The month's bases (R44) and what goes where (R38, D7)."""
+        d7 = None
+        if any(
+            total and "d7" in (rule.l10n_do_tss_base, rule.l10n_do_tss_field)
+            for rule, total in earnings
+        ):
+            d7 = self.decide("D7")
+        bases = dict.fromkeys(
+            ("tss", "infotep", "taxable", "irregular", "other_pay"), ZERO
+        )
+        bases["exempt"] = exempt = {}
+        for rule, total in earnings:
+            tss = rule.l10n_do_tss_base
+            if tss == "yes" or (tss == "d7" and d7 == "si"):
+                bases["tss"] += total
+            if rule.l10n_do_infotep_base == "yes":
+                bases["infotep"] += total
+            if rule.l10n_do_isr == "taxable":
+                bases["taxable"] += total
+                if rule.l10n_do_irregular == "yes":
+                    bases["irregular"] += total
+            field = rule.l10n_do_tss_field
+            if field == "d7":
+                field = "salary" if d7 == "si" else "other"
+            if field == "other":
+                bases["other_pay"] += total
+            elif field == "exempt":
+                code = rule.l10n_do_exempt_code or ""
+                exempt[code] = exempt.get(code, ZERO) + total
+        return bases
+
+    def _contributions(self, tss_raw):
+        """Employee and employer contributions (R45-R47, R67)."""
+        result = dict.fromkeys(
+            (
+                "sfs",
+                "afp",
+                "sfs_employer",
+                "afp_employer",
+                "srl",
+                "sfs_base",
+                "afp_base",
+                "srl_base",
+            ),
+            ZERO,
+        )
+        result.update(base=tss_raw, caps=None)
+        if not self.employee.l10n_do_contributes:
+            self.collector.info(
+                "D-I1",
+                self.env._(
+                    "%(employee)s does not contribute to Social Security (foreign "
+                    "worker without residence).",
+                    employee=self.employee.name,
+                ),
+            )
+            return result
+        caps = result["caps"] = self._caps()
+        rates = [
+            self.fig(code)
+            for code in (
+                "DO_SFS_EMPLEADO",
+                "DO_AFP_EMPLEADO",
+                "DO_SFS_EMPLEADOR",
+                "DO_AFP_EMPLEADOR",
+                "DO_SRL_RATE",
+            )
+        ]
+        if tss_raw > ZERO:
+            result["base"] = self._minimum_base(tss_raw)
+        if not caps or None in rates:
+            return result
+        base = result["base"]
+        sfs_rate, afp_rate, sfs_er_rate, afp_er_rate, srl_rate = rates
+        sfs_base = result["sfs_base"] = min(base, caps[0])
+        afp_base = result["afp_base"] = min(base, caps[1])
+        srl_base = result["srl_base"] = min(base, caps[2])
+        result["sfs"] = money(sfs_base * sfs_rate / HUNDRED)
+        result["afp"] = money(afp_base * afp_rate / HUNDRED)
+        result["sfs_employer"] = money(sfs_base * sfs_er_rate / HUNDRED)
+        result["afp_employer"] = money(afp_base * afp_er_rate / HUNDRED)
+        result["srl"] = money(srl_base * srl_rate / HUNDRED)
+        return result
+
+    def _isr(self, agent, isr_base, irregular):
+        """The ISR of the month (R51, D6)."""
         if agent.kind == "otro_agente":
-            collector.info(
+            self.collector.info(
                 "D-I2",
                 self.env._(
                     "The single ISR withholding agent of %(employee)s is another "
                     "employer (RNC %(rnc)s).",
-                    employee=employee.name,
+                    employee=self.employee.name,
                     rnc=agent.agent_rnc,
                 ),
             )
-        else:
-            scale = self.fig("DO_ISR_ESCALA")
-            d6 = self.decide("D6") if irregular > ZERO else None
-            if scale is not None:
-                if d6 == "marginal":
-                    regular = TWELVE * (isr_base - irregular)
-                    isr = money(
-                        isr_tax(scale, regular) / TWELVE
-                        + isr_tax(scale, regular + irregular)
-                        - isr_tax(scale, regular)
-                    )
-                else:
-                    isr = money(isr_tax(scale, TWELVE * isr_base) / TWELVE)
+            return ZERO
+        scale = self.fig("DO_ISR_ESCALA")
+        d6 = self.decide("D6") if irregular > ZERO else None
+        if scale is None:
+            return ZERO
+        if d6 == "marginal":
+            regular = TWELVE * (isr_base - irregular)
+            return money(
+                isr_tax(scale, regular) / TWELVE
+                + isr_tax(scale, regular + irregular)
+                - isr_tax(scale, regular)
+            )
+        return money(isr_tax(scale, TWELVE * isr_base) / TWELVE)
 
-        # Credits (R52, D8).
+    def _apply_credits(self, isr):
+        """ISR credits: IR-13 first, then IR-18 when offset (R52, D8)."""
         remaining = isr
         applied = {"saldo_favor_ir13": ZERO, "gastos_educativos_ir18": ZERO}
         self.education_refund()
@@ -299,54 +368,7 @@ class DoComputation:
                 self.credit_uses.append((credit, use, "isr"))
                 applied[credit_type] += use
                 remaining -= use
-        isr_withheld = isr - sum(applied.values())
-
-        results.update(
-            {
-                "DO_BASE_TSS": base,
-                "DO_BASE_INFOTEP": infotep_base,
-                "DO_SFS": sfs,
-                "DO_AFP": afp,
-                "DO_DEP": dependants,
-                "DO_DEP_CHARGE": charge,
-                "DO_BASE_ISR": isr_base,
-                "DO_ISR_BRUTO": isr,
-                "DO_CRED_IR13": applied["saldo_favor_ir13"],
-                "DO_CRED_IR18": applied["gastos_educativos_ir18"],
-                "DO_ISR": isr_withheld,
-                "DO_SFS_PAT": sfs_employer,
-                "DO_AFP_PAT": afp_employer,
-                "DO_SRL": srl,
-                "DO_INFOTEP": infotep,
-            }
-        )
-        # R98: what later items read on the payslip.
-        document_type, document = self._identity()
-        self.values = {
-            "l10n_do_base_tss": float(base),
-            "l10n_do_base_infotep": float(infotep_base),
-            "l10n_do_base_isr": float(isr_base),
-            "l10n_do_isr_before_credits": float(isr),
-            "l10n_do_credit_ir13": float(applied["saldo_favor_ir13"]),
-            "l10n_do_credit_ir18": float(applied["gastos_educativos_ir18"]),
-            "l10n_do_isr_withheld": float(isr_withheld),
-            "l10n_do_other_employers_pay": float(other_employers["reported"]),
-            "l10n_do_agent_rnc": agent.agent_rnc
-            if agent.kind == "otro_agente"
-            else False,
-            "l10n_do_exempt_income": {
-                code: float(amount) for code, amount in exempt.items() if amount
-            }
-            or False,
-            "l10n_do_other_pay_total": float(other_pay),
-            "l10n_do_dependant_count": count,
-            "l10n_do_dependant_charge": float(dependants),
-            "l10n_do_sfs_base": float(sfs_base),
-            "l10n_do_afp_base": float(afp_base),
-            "l10n_do_srl_base": float(srl_base),
-            "l10n_do_id_type": document_type,
-            "l10n_do_id_number": document,
-        }
+        return applied
 
     def _caps(self):
         """The SFS, AFP and SRL caps: multiples of the SMN (R45, R46)."""

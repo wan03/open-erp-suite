@@ -40,7 +40,9 @@ class HrSalaryRule(models.Model):
         YES_NO + [("d7", "As decision D7 says")],
         string="Counts for the TSS base",
     )
-    l10n_do_infotep_base = fields.Selection(YES_NO, string="Counts for the INFOTEP base")
+    l10n_do_infotep_base = fields.Selection(
+        YES_NO, string="Counts for the INFOTEP base"
+    )
     l10n_do_isr = fields.Selection(
         [
             ("taxable", "Taxable"),

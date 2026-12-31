@@ -240,6 +240,7 @@ class PayrollDecisionAnswer(models.Model):
             "name": self.env._("Confirmed payslips"),
             "res_model": "hr.payslip",
             "view_mode": "list,form",
+            "views": [(False, "list"), (False, "form")],
             "domain": [("id", "in", self._affected_payslips().ids)],
         }
 

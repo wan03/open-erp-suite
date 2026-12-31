@@ -118,6 +118,19 @@ class DoPayrollData:
         )
         return employee
 
+    @classmethod
+    def _officer_manages_ventas(cls):
+        """The payroll officer's employee manages Ventas, so that OCA's officer
+        rule shows the officer the payslips of Ventas (fixtures)."""
+        manager = cls.env["hr.employee"].create(
+            {
+                "name": "Oficial de nómina",
+                "company_id": cls.company.id,
+                "user_id": cls.officer.id,
+            }
+        )
+        cls.ventas.manager_id = manager
+
     def payslip(self, employee, year, month, inputs=None, user=None, compute=True):
         """The monthly payslip of ``employee`` for the month, with the inputs typed
         (code -> amount), computed unless ``compute`` is False."""
