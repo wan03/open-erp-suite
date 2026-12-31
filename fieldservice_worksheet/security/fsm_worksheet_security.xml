@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 open-erp-suite contributors
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <record id="fsm_worksheet_template_comp_rule" model="ir.rule">
+        <field name="name">Worksheet templates: own companies</field>
+        <field name="model_id" ref="model_fsm_worksheet_template" />
+        <field name="global" eval="True" />
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="fsm_worksheet_question_comp_rule" model="ir.rule">
+        <field name="name">Worksheet questions: own companies</field>
+        <field name="model_id" ref="model_fsm_worksheet_question" />
+        <field name="global" eval="True" />
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="fsm_worksheet_comp_rule" model="ir.rule">
+        <field name="name">Worksheets: own companies</field>
+        <field name="model_id" ref="model_fsm_worksheet" />
+        <field name="global" eval="True" />
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="fsm_worksheet_line_comp_rule" model="ir.rule">
+        <field name="name">Worksheet lines: own companies</field>
+        <field name="model_id" ref="model_fsm_worksheet_line" />
+        <field name="global" eval="True" />
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="fsm_worksheet_answer_log_comp_rule" model="ir.rule">
+        <field name="name">Worksheet answer history: own companies</field>
+        <field name="model_id" ref="model_fsm_worksheet_answer_log" />
+        <field name="global" eval="True" />
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="fsm_legal_decision_comp_rule" model="ir.rule">
+        <field name="name">Legal decisions: own companies</field>
+        <field name="model_id" ref="model_fsm_legal_decision" />
+        <field name="global" eval="True" />
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+</odoo>

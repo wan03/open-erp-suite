@@ -1,0 +1,15 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_fsm_worksheet_template_user,fsm.worksheet.template user,model_fsm_worksheet_template,fieldservice.group_fsm_user_own,1,0,0,0
+access_fsm_worksheet_template_manager,fsm.worksheet.template manager,model_fsm_worksheet_template,fieldservice.group_fsm_manager,1,1,1,1
+access_fsm_worksheet_question_user,fsm.worksheet.question user,model_fsm_worksheet_question,fieldservice.group_fsm_user_own,1,0,0,0
+access_fsm_worksheet_question_manager,fsm.worksheet.question manager,model_fsm_worksheet_question,fieldservice.group_fsm_manager,1,1,1,1
+access_fsm_worksheet_question_option_user,fsm.worksheet.question.option user,model_fsm_worksheet_question_option,fieldservice.group_fsm_user_own,1,0,0,0
+access_fsm_worksheet_question_option_manager,fsm.worksheet.question.option manager,model_fsm_worksheet_question_option,fieldservice.group_fsm_manager,1,1,1,1
+access_fsm_worksheet_user,fsm.worksheet user,model_fsm_worksheet,fieldservice.group_fsm_user_own,1,1,0,0
+access_fsm_worksheet_dispatcher,fsm.worksheet dispatcher,model_fsm_worksheet,fieldservice.group_fsm_dispatcher,1,1,1,1
+access_fsm_worksheet_line_user,fsm.worksheet.line user,model_fsm_worksheet_line,fieldservice.group_fsm_user_own,1,1,0,0
+access_fsm_worksheet_line_dispatcher,fsm.worksheet.line dispatcher,model_fsm_worksheet_line,fieldservice.group_fsm_dispatcher,1,1,1,1
+access_fsm_worksheet_line_option_user,fsm.worksheet.line.option user,model_fsm_worksheet_line_option,fieldservice.group_fsm_user_own,1,0,0,0
+access_fsm_worksheet_line_option_dispatcher,fsm.worksheet.line.option dispatcher,model_fsm_worksheet_line_option,fieldservice.group_fsm_dispatcher,1,1,1,1
+access_fsm_worksheet_answer_log_user,fsm.worksheet.answer.log user,model_fsm_worksheet_answer_log,fieldservice.group_fsm_user_own,1,0,0,0
+access_fsm_legal_decision_manager,fsm.legal.decision manager,model_fsm_legal_decision,fieldservice.group_fsm_manager,1,1,1,1
