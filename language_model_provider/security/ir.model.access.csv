@@ -1,0 +1,7 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_language_model_provider_user,language.model.provider user,model_language_model_provider,base.group_user,1,0,0,0
+access_language_model_provider_system,language.model.provider system,model_language_model_provider,base.group_system,1,1,1,1
+access_language_model_request_user,language.model.request user,model_language_model_request,base.group_user,1,0,0,0
+access_language_model_request_manager,language.model.request manager,model_language_model_request,group_language_model_manager,1,0,0,0
+access_language_model_legal_choice_manager,language.model.legal.choice manager,model_language_model_legal_choice,group_language_model_manager,1,0,0,0
+access_language_model_legal_choice_system,language.model.legal.choice system,model_language_model_legal_choice,base.group_system,1,0,0,0

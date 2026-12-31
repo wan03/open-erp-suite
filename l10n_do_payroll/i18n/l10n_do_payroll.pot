@@ -17,14 +17,6 @@ msgstr ""
 
 #. module: l10n_do_payroll
 #. odoo-python
-#: code:addons/l10n_do_payroll/models/figure.py:0
-msgid ""
-"%(count)s confirmed payslips of periods ending on or after this date used "
-"this figure. They will not change; correct them if needed."
-msgstr ""
-
-#. module: l10n_do_payroll
-#. odoo-python
 #: code:addons/l10n_do_payroll/models/payslip_control.py:0
 msgid "%(count)s payslips confirmed."
 msgstr ""

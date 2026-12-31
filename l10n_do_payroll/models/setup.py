@@ -12,7 +12,7 @@ TSS_NAME = "Tesorería de la Seguridad Social"
 DGII_NAME = "Dirección General de Impuestos Internos"
 
 
-class PayrollSetup(models.TransientModel):
+class PayrollSetup(models.TransientModel):  # pylint: disable=no-wizard-in-models
     _name = "l10n_do.payroll.setup"
     _description = "Dominican payroll settings"
 

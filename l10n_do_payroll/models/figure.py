@@ -366,21 +366,6 @@ class BaseTimeParameterVersion(models.Model):
             "domain": [("id", "in", self._l10n_do_affected_payslips().ids)],
         }
 
-    @api.onchange("date_from")
-    def _onchange_l10n_do_date_from(self):
-        if self.l10n_do_figure and self.l10n_do_affected_payslip_count:
-            return {
-                "warning": {
-                    "title": self.env._("Confirmed payslips"),
-                    "message": self.env._(
-                        "%(count)s confirmed payslips of periods ending on or "
-                        "after this date used this figure. They will not change; "
-                        "correct them if needed.",
-                        count=self.l10n_do_affected_payslip_count,
-                    ),
-                }
-            }
-
     # Checks -----------------------------------------------------------------------
 
     @api.constrains("value", "l10n_do_state", "l10n_do_source", "parameter_id")

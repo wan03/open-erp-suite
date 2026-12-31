@@ -1,0 +1,236 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* payment_charge_request_whatsapp
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: payment_charge_request_whatsapp
+#: model:ir.model.fields,help:payment_charge_request_whatsapp.field_res_company__charge_reminder_whatsapp_template_id
+#: model:ir.model.fields,help:payment_charge_request_whatsapp.field_res_config_settings__charge_reminder_whatsapp_template_id
+msgid ""
+"An approved template on charges, of a gateway of the company or of no "
+"company."
+msgstr ""
+"Una plantilla aprobada sobre cobros, de una pasarela de la compañía o sin "
+"compañía."
+
+#. module: payment_charge_request_whatsapp
+#. odoo-python
+#: code:addons/payment_charge_request_whatsapp/models/payment_charge_request.py:0
+msgid ""
+"An authentication template needs a phone number; this WhatsApp user is known"
+" only by their user ID."
+msgstr ""
+"Una plantilla de autenticación necesita un número de teléfono; este usuario "
+"de WhatsApp solo se conoce por su ID de usuario."
+
+#. module: payment_charge_request_whatsapp
+#: model:ir.model,name:payment_charge_request_whatsapp.model_payment_charge_request
+msgid "Charge"
+msgstr "Cobro"
+
+#. module: payment_charge_request_whatsapp
+#. odoo-python
+#: code:addons/payment_charge_request_whatsapp/models/payment_charge_request.py:0
+msgid "Charge %(ref)s sent by WhatsApp."
+msgstr "Cobro %(ref)s enviado por WhatsApp."
+
+#. module: payment_charge_request_whatsapp
+#: model:ir.model,name:payment_charge_request_whatsapp.model_payment_charge_request_wizard
+msgid "Charge wizard"
+msgstr "Asistente de cobro"
+
+#. module: payment_charge_request_whatsapp
+#: model:ir.model,name:payment_charge_request_whatsapp.model_res_company
+msgid "Companies"
+msgstr "Compañías"
+
+#. module: payment_charge_request_whatsapp
+#: model:ir.model,name:payment_charge_request_whatsapp.model_whatsapp_composer
+msgid "Compose a whatsapp message"
+msgstr "Redactar un mensaje de WhatsApp"
+
+#. module: payment_charge_request_whatsapp
+#: model:ir.model,name:payment_charge_request_whatsapp.model_res_config_settings
+msgid "Config Settings"
+msgstr "Ajustes de configuración"
+
+#. module: payment_charge_request_whatsapp
+#: model:ir.model.fields,field_description:payment_charge_request_whatsapp.field_mail_notification__display_name
+#: model:ir.model.fields,field_description:payment_charge_request_whatsapp.field_payment_charge_request__display_name
+#: model:ir.model.fields,field_description:payment_charge_request_whatsapp.field_payment_charge_request_wizard__display_name
+#: model:ir.model.fields,field_description:payment_charge_request_whatsapp.field_res_company__display_name
+#: model:ir.model.fields,field_description:payment_charge_request_whatsapp.field_res_config_settings__display_name
+#: model:ir.model.fields,field_description:payment_charge_request_whatsapp.field_whatsapp_composer__display_name
+msgid "Display Name"
+msgstr "Nombre mostrado"
+
+#. module: payment_charge_request_whatsapp
+#: model:ir.model.fields.selection,name:payment_charge_request_whatsapp.selection__res_company__charge_reminder_channel__email
+msgid "Email"
+msgstr "Correo electrónico"
+
+#. module: payment_charge_request_whatsapp
+#: model:ir.model.fields.selection,name:payment_charge_request_whatsapp.selection__res_company__charge_reminder_channel__both
+msgid "Email and WhatsApp"
+msgstr "Correo electrónico y WhatsApp"
+
+#. module: payment_charge_request_whatsapp
+#. odoo-python
+#: code:addons/payment_charge_request_whatsapp/models/payment_charge_request.py:0
+msgid ""
+"Hello %(name)s, here is the link to pay %(concept)s for %(amount)s: %(link)s"
+msgstr ""
+"Hola %(name)s, le enviamos el enlace para pagar %(concept)s por %(amount)s: "
+"%(link)s"
+
+#. module: payment_charge_request_whatsapp
+#: model:ir.model.fields,field_description:payment_charge_request_whatsapp.field_mail_notification__id
+#: model:ir.model.fields,field_description:payment_charge_request_whatsapp.field_payment_charge_request__id
+#: model:ir.model.fields,field_description:payment_charge_request_whatsapp.field_payment_charge_request_wizard__id
+#: model:ir.model.fields,field_description:payment_charge_request_whatsapp.field_res_company__id
+#: model:ir.model.fields,field_description:payment_charge_request_whatsapp.field_res_config_settings__id
+#: model:ir.model.fields,field_description:payment_charge_request_whatsapp.field_whatsapp_composer__id
+msgid "ID"
+msgstr "ID"
+
+#. module: payment_charge_request_whatsapp
+#: model:ir.model,name:payment_charge_request_whatsapp.model_mail_notification
+msgid "Message Notifications"
+msgstr "Notificaciones de mensajes"
+
+#. module: payment_charge_request_whatsapp
+#. odoo-python
+#: code:addons/payment_charge_request_whatsapp/models/payment_charge_request.py:0
+msgid "Meta did not accept the message."
+msgstr "Meta no aceptó el mensaje."
+
+#. module: payment_charge_request_whatsapp
+#. odoo-python
+#: code:addons/payment_charge_request_whatsapp/models/payment_charge_request.py:0
+msgid "No WhatsApp gateway is available for this company."
+msgstr "No hay ninguna pasarela de WhatsApp para esta compañía."
+
+#. module: payment_charge_request_whatsapp
+#. odoo-python
+#: code:addons/payment_charge_request_whatsapp/models/payment_charge_request.py:0
+msgid "No WhatsApp template is set for reminders."
+msgstr "No se eligió una plantilla de WhatsApp para los recordatorios."
+
+#. module: payment_charge_request_whatsapp
+#. odoo-python
+#: code:addons/payment_charge_request_whatsapp/models/payment_charge_request.py:0
+msgid "Only WhatsApp agents can send WhatsApp messages."
+msgstr "Solo los agentes de WhatsApp pueden enviar mensajes de WhatsApp."
+
+#. module: payment_charge_request_whatsapp
+#: model:ir.model.fields,field_description:payment_charge_request_whatsapp.field_res_company__charge_reminder_channel
+#: model:ir.model.fields,field_description:payment_charge_request_whatsapp.field_res_config_settings__charge_reminder_channel
+#: model_terms:ir.ui.view,arch_db:payment_charge_request_whatsapp.res_config_settings_view_form_charge_whatsapp
+msgid "Reminder channel"
+msgstr "Canal de los recordatorios"
+
+#. module: payment_charge_request_whatsapp
+#. odoo-python
+#: code:addons/payment_charge_request_whatsapp/models/payment_charge_request.py:0
+#: model_terms:ir.ui.view,arch_db:payment_charge_request_whatsapp.payment_charge_request_view_form
+#: model_terms:ir.ui.view,arch_db:payment_charge_request_whatsapp.payment_charge_request_wizard_view_form
+msgid "Send by WhatsApp"
+msgstr "Enviar por WhatsApp"
+
+#. module: payment_charge_request_whatsapp
+#. odoo-python
+#: code:addons/payment_charge_request_whatsapp/models/payment_charge_request.py:0
+msgid "The WhatsApp template of reminders belongs to another company."
+msgstr "La plantilla de WhatsApp de los recordatorios es de otra compañía."
+
+#. module: payment_charge_request_whatsapp
+#. odoo-python
+#: code:addons/payment_charge_request_whatsapp/models/payment_charge_request.py:0
+msgid "The WhatsApp template of reminders is not approved."
+msgstr "La plantilla de WhatsApp de los recordatorios no está aprobada."
+
+#. module: payment_charge_request_whatsapp
+#. odoo-python
+#: code:addons/payment_charge_request_whatsapp/models/payment_charge_request.py:0
+msgid "The customer has no valid WhatsApp number."
+msgstr "El cliente no tiene un número de WhatsApp válido."
+
+#. module: payment_charge_request_whatsapp
+#. odoo-python
+#: code:addons/payment_charge_request_whatsapp/models/res_company.py:0
+msgid "The reminder template must be a template on charges."
+msgstr ""
+"La plantilla de los recordatorios debe ser una plantilla sobre cobros."
+
+#. module: payment_charge_request_whatsapp
+#. odoo-python
+#: code:addons/payment_charge_request_whatsapp/models/res_company.py:0
+msgid ""
+"The reminder template must belong to a gateway of the company or of no "
+"company."
+msgstr ""
+"La plantilla de los recordatorios debe ser de una pasarela de la compañía o "
+"sin compañía."
+
+#. module: payment_charge_request_whatsapp
+#. odoo-python
+#: code:addons/payment_charge_request_whatsapp/models/payment_charge_request.py:0
+msgid "The reminder was not sent by WhatsApp: %(reason)s"
+msgstr "El recordatorio no se envió por WhatsApp: %(reason)s"
+
+#. module: payment_charge_request_whatsapp
+#: model:ir.model.fields.selection,name:payment_charge_request_whatsapp.selection__res_company__charge_reminder_channel__whatsapp
+msgid "WhatsApp"
+msgstr "WhatsApp"
+
+#. module: payment_charge_request_whatsapp
+#: model:ir.model.fields,field_description:payment_charge_request_whatsapp.field_payment_charge_request__whatsapp_charge_available
+#: model:ir.model.fields,field_description:payment_charge_request_whatsapp.field_payment_charge_request_wizard__whatsapp_charge_available
+msgid "WhatsApp available"
+msgstr "WhatsApp disponible"
+
+#. module: payment_charge_request_whatsapp
+#: model:ir.model.fields,field_description:payment_charge_request_whatsapp.field_payment_charge_request__whatsapp_message_ids
+msgid "WhatsApp messages counted"
+msgstr "Mensajes de WhatsApp contados"
+
+#. module: payment_charge_request_whatsapp
+#: model:ir.model.fields,help:payment_charge_request_whatsapp.field_payment_charge_request__whatsapp_message_ids
+msgid ""
+"WhatsApp messages of the charge already taken into account: shares (R99) and"
+" reminders (R99a)."
+msgstr ""
+"Mensajes de WhatsApp del cobro ya tenidos en cuenta: envíos del enlace y "
+"recordatorios."
+
+#. module: payment_charge_request_whatsapp
+#: model:ir.model.fields,field_description:payment_charge_request_whatsapp.field_res_company__charge_reminder_whatsapp_template_id
+#: model:ir.model.fields,field_description:payment_charge_request_whatsapp.field_res_config_settings__charge_reminder_whatsapp_template_id
+msgid "WhatsApp template for reminders"
+msgstr "Plantilla de WhatsApp para recordatorios"
+
+#. module: payment_charge_request_whatsapp
+#: model:ir.model.fields,help:payment_charge_request_whatsapp.field_res_company__charge_reminder_channel
+#: model:ir.model.fields,help:payment_charge_request_whatsapp.field_res_config_settings__charge_reminder_channel
+#: model_terms:ir.ui.view,arch_db:payment_charge_request_whatsapp.res_config_settings_view_form_charge_whatsapp
+msgid "WhatsApp: a reminder that WhatsApp refuses is sent by email instead."
+msgstr ""
+"WhatsApp: un recordatorio que WhatsApp rechaza se envía por correo "
+"electrónico."
+
+#. module: payment_charge_request_whatsapp
+#. odoo-python
+#: code:addons/payment_charge_request_whatsapp/models/res_company.py:0
+msgid "You are not allowed to change the setting \"%(setting)s\"."
+msgstr "No tiene permiso para cambiar el ajuste \"%(setting)s\"."

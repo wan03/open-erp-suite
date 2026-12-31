@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 open-erp-suite contributors
+     License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl). -->
+<odoo>
+    <record id="group_crypto_admin" model="res.groups">
+        <field name="name">Crypto treasury administrator</field>
+        <field
+            name="comment"
+        >Exchange accounts, keys, switches and approvals of change requests.</field>
+        <field
+            name="privilege_id"
+            ref="account_crypto_ledger.res_groups_privilege_crypto"
+        />
+        <field
+            name="implied_ids"
+            eval="[(4, ref('account_crypto_ledger.group_crypto_manager'))]"
+        />
+    </record>
+    <data noupdate="1">
+        <record id="rule_crypto_exchange_account_company" model="ir.rule">
+            <field name="name">Exchange accounts: own companies</field>
+            <field name="model_id" ref="model_account_crypto_exchange_account" />
+            <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+        </record>
+        <record id="rule_crypto_conversion_rule_company" model="ir.rule">
+            <field name="name">Conversion rules: own companies</field>
+            <field name="model_id" ref="model_account_crypto_conversion_rule" />
+            <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+        </record>
+        <record id="rule_crypto_conversion_company" model="ir.rule">
+            <field name="name">Conversions: own companies</field>
+            <field name="model_id" ref="model_account_crypto_conversion" />
+            <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+        </record>
+        <record id="rule_crypto_conversion_fill_company" model="ir.rule">
+            <field name="name">Conversion fills: own companies</field>
+            <field name="model_id" ref="model_account_crypto_conversion_fill" />
+            <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+        </record>
+        <record id="rule_crypto_change_request_company" model="ir.rule">
+            <field name="name">Change requests: own companies</field>
+            <field name="model_id" ref="model_account_crypto_change_request" />
+            <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+        </record>
+        <record id="rule_crypto_simulator_order_company" model="ir.rule">
+            <field name="name">Simulator orders: own companies</field>
+            <field name="model_id" ref="model_account_crypto_simulator_order" />
+            <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+        </record>
+        <record id="rule_crypto_simulator_balance_company" model="ir.rule">
+            <field name="name">Simulator balances: own companies</field>
+            <field name="model_id" ref="model_account_crypto_simulator_balance" />
+            <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+        </record>
+    </data>
+</odoo>

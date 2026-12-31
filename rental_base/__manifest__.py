@@ -2,7 +2,7 @@
 
 {
     "name": "Rental Base",
-    "version": "19.0.1.0.0",
+    "version": "19.0.1.1.0",
     "category": "Rental",
     "summary": "Manage Rental of Products",
     "usage": """
@@ -50,6 +50,9 @@ Please also see the usage section of sale_rental module.
         "views/sale_order_type_view.xml",
     ],
     "demo": [],
+    "assets": {
+        "web.assets_tests": ["rental_base/static/tests/tours/*.esm.js"],
+    },
     "installable": True,
     "application": True,
     "license": "AGPL-3",

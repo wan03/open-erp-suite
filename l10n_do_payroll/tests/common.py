@@ -124,8 +124,8 @@ class DoPayrollData:
         calendar=None,
         **extra,
     ):
-        """An employee with one version from ``start`` (2025-01-01 by default) on
-        the monthly structure."""
+        """An employee with one version from ``start`` (2025-01-01 when not
+        given) on the monthly structure."""
         start = start or D(2025, 1, 1)
         values = {
             "name": name,

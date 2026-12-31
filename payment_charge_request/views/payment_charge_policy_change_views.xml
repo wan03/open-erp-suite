@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 open-erp-suite contributors
+     License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl). -->
+<odoo>
+    <!-- R56: the history of the charge invoice policy. -->
+    <record id="payment_charge_policy_change_view_list" model="ir.ui.view">
+        <field name="name">payment.charge.policy.change.list</field>
+        <field name="model">payment.charge.policy.change</field>
+        <field name="arch" type="xml">
+            <list create="false" edit="false" delete="false">
+                <field name="change_date" />
+                <field name="company_id" groups="base.group_multi_company" />
+                <field name="old_value" />
+                <field name="new_value" />
+                <field name="user_id" />
+            </list>
+        </field>
+    </record>
+    <record id="action_payment_charge_policy_change" model="ir.actions.act_window">
+        <field name="name">History of the charge invoice policy</field>
+        <field name="res_model">payment.charge.policy.change</field>
+        <field name="view_mode">list</field>
+    </record>
+</odoo>
