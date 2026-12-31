@@ -33,6 +33,13 @@
                     invisible="not l10n_do_reversed or credit_note or l10n_do_correction_ids"
                 />
                 <button
+                    string="Send pay stub"
+                    name="action_l10n_do_send"
+                    type="object"
+                    groups="payroll.group_payroll_user"
+                    invisible="state not in ('verify', 'done') or not l10n_do_structure_kind"
+                />
+                <button
                     string="Verify integrity"
                     name="action_l10n_do_verify_integrity"
                     type="object"

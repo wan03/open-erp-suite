@@ -14,6 +14,7 @@ from .common import D, DoPayrollData
 from .test_monthly import DoMonthlyCase
 
 REPORT = "l10n_do_payroll.report_volante_pago"
+REPORT_URL = "/report/html/l10n_do_payroll.report_volante_pago_template"
 PAYROLL_MODELS = (
     "hr.payslip",
     "hr.payslip.run",
@@ -171,7 +172,10 @@ class TestPrivacy(DoPrivacyMixin, DoMonthlyCase):
         carla = self.payslip(self.carla, 2026, 3, compute=False)
         bruno = self.payslip(self.bruno, 2026, 3, compute=False)
         (carla | bruno).payslip_run_id = run
-        self.assertEqual(run.slip_ids, carla, "only the payslips it may see")
+        self.assertEqual(
+            run.slip_ids._filtered_access("read"), carla, "only those it may see"
+        )
+        self.assertEqual((run.l10n_do_error_count, run.l10n_do_warning_count), (0, 0))
         self.assertEqual(Run.search([("id", "=", run.id)]), run)
         run.action_l10n_do_confirm()
         self.assertEqual(carla.state, "verify", "Carla's D-C5 stops her")
@@ -273,7 +277,7 @@ class TestByAddress(DoPrivacyMixin, DoPayrollData, HttpCase):
                     )
                 self.assertIn("AccessError", str(error.exception))
                 with mute_logger("odoo.http"):
-                    response = self.url_open(f"/report/html/{REPORT}/{slip.id}")
+                    response = self.url_open(f"{REPORT_URL}/{slip.id}")
                 self.assertNotEqual(response.status_code, 200)
                 self.assertNotIn("Volante de pago", response.text)
                 self.assertNotIn("52,967.35", response.text)
@@ -290,10 +294,10 @@ class TestByAddress(DoPrivacyMixin, DoPayrollData, HttpCase):
         ids = {row["id"] for row in found}
         self.assertIn(self.ana_slip.id, ids)
         self.assertNotIn(self.bruno_slip.id, ids)
-        response = self.url_open(f"/report/html/{REPORT}/{self.ana_slip.id}")
+        response = self.url_open(f"{REPORT_URL}/{self.ana_slip.id}")
         self.assertEqual(response.status_code, 200)
         self.assertIn("Ana Ficticia", response.text)
         with mute_logger("odoo.http"):
-            response = self.url_open(f"/report/html/{REPORT}/{self.bruno_slip.id}")
+            response = self.url_open(f"{REPORT_URL}/{self.bruno_slip.id}")
         self.assertNotEqual(response.status_code, 200)
         self.assertNotIn("Bruno Inventado", response.text)

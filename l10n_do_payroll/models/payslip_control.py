@@ -553,10 +553,14 @@ class HrPayslipRun(models.Model):
     @api.depends("slip_ids.l10n_do_error_count", "slip_ids.l10n_do_warning_count")
     def _compute_l10n_do_check_counts(self):
         for run in self:
-            run.l10n_do_error_count = len(run.slip_ids.filtered("l10n_do_error_count"))
-            run.l10n_do_warning_count = len(
-                run.slip_ids.filtered("l10n_do_warning_count")
-            )
+            slips = run._l10n_do_slips()
+            run.l10n_do_error_count = len(slips.filtered("l10n_do_error_count"))
+            run.l10n_do_warning_count = len(slips.filtered("l10n_do_warning_count"))
+
+    def _l10n_do_slips(self, operation="read"):
+        """The run's payslips the user may read (or write): a payroll officer
+        works on those OCA's record rules show them (R92)."""
+        return self.slip_ids._filtered_access(operation)
 
     def _l10n_do_list(self, payslips, name):
         return {
@@ -573,7 +577,7 @@ class HrPayslipRun(models.Model):
         """The payslips of the run with errors or warnings."""
         self.ensure_one()
         return self._l10n_do_list(
-            self.slip_ids.filtered(
+            self._l10n_do_slips().filtered(
                 lambda p: p.l10n_do_error_count or p.l10n_do_warning_count
             ),
             self.env._("Payslips to review"),
@@ -583,7 +587,9 @@ class HrPayslipRun(models.Model):
         """Compute and confirm the payslips of the run that have no error; list
         the others."""
         self.ensure_one()
-        pending = self.slip_ids.filtered(lambda p: p.state in ("draft", "verify"))
+        pending = self._l10n_do_slips("write").filtered(
+            lambda p: p.state in ("draft", "verify")
+        )
         pending.compute_sheet()
         ready = pending.filtered(lambda p: not p.l10n_do_error_count)
         ready.with_context(without_compute_sheet=True).action_payslip_done()

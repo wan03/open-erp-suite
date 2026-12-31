@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-31 21:38+0000\n"
+"POT-Creation-Date: 2026-12-31 22:02+0000\n"
 "PO-Revision-Date: 2026-12-31 17:17+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -204,6 +204,7 @@ msgstr ""
 #. module: l10n_do_payroll
 #: model:ir.model.fields,field_description:l10n_do_payroll.field_l10n_do_payroll_isr_credit__amount
 #: model:ir.model.fields,field_description:l10n_do_payroll.field_l10n_do_payroll_payslip_credit__amount
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll.report_volante_pago_document
 msgid "Amount"
 msgstr "Monto"
 
@@ -563,6 +564,8 @@ msgid "Credit"
 msgstr "Crédito"
 
 #. module: l10n_do_payroll
+#. odoo-python
+#: code:addons/l10n_do_payroll/models/document.py:0
 #: model:ir.model.fields.selection,name:l10n_do_payroll.selection__hr_payslip__l10n_do_id_type__cedula
 msgid "Cédula"
 msgstr "Cédula"
@@ -630,6 +633,7 @@ msgstr "Decisiones usadas"
 
 #. module: l10n_do_payroll
 #: model:hr.salary.rule.category,name:l10n_do_payroll.category_deductions
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll.report_volante_pago_document
 msgid "Deductions"
 msgstr "Descuentos"
 
@@ -756,6 +760,7 @@ msgstr "Cada versión de una cifra legal necesita su fuente (%(code)s)."
 
 #. module: l10n_do_payroll
 #: model:hr.salary.rule.category,name:l10n_do_payroll.category_earnings
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll.report_volante_pago_document
 msgid "Earnings"
 msgstr "Devengado"
 
@@ -1673,6 +1678,8 @@ msgid "Part of a payslip locked once confirmed"
 msgstr "Parte de una nómina bloqueada al confirmarla"
 
 #. module: l10n_do_payroll
+#. odoo-python
+#: code:addons/l10n_do_payroll/models/document.py:0
 #: model:ir.model.fields.selection,name:l10n_do_payroll.selection__hr_payslip__l10n_do_id_type__pasaporte
 msgid "Passport"
 msgstr "Pasaporte"
@@ -3052,3 +3059,152 @@ msgid ""
 msgstr ""
 "La regla «%(rule)s» no tiene cuenta contable: falta la cuenta %(code)s en el"
 " plan de la empresa."
+
+#. module: l10n_do_payroll
+#: model:ir.actions.report,print_report_name:l10n_do_payroll.report_volante_pago
+msgid "'Volante - %s' % (object.number or '')"
+msgstr "'Volante - %s' % (object.number or '')"
+
+#. module: l10n_do_payroll
+#: model:mail.template,body_html:l10n_do_payroll.mail_template_volante_pago
+msgid ""
+"<div style=\"margin: 0px; padding: 0px;\">\n"
+"    <p>\n"
+"        Hello <t t-out=\"object.employee_id.name or ''\"/>,\n"
+"    </p>\n"
+"    <p>\n"
+"        Your pay stub <t t-out=\"object.number or ''\"/> for the period from\n"
+"        <t t-out=\"format_date(object.date_from) if object.date_from else ''\"/> to\n"
+"        <t t-out=\"format_date(object.date_to) if object.date_to else ''\"/> is attached.\n"
+"    </p>\n"
+"    <p>\n"
+"        <t t-out=\"object.company_id.name or ''\"/>\n"
+"    </p>\n"
+"</div>\n"
+"        "
+msgstr ""
+"<div style=\"margin: 0px; padding: 0px;\">\n"
+"    <p>\n"
+"        Hola, <t t-out=\"object.employee_id.name or ''\"/>:\n"
+"    </p>\n"
+"    <p>\n"
+"        Le enviamos adjunto su volante de pago <t t-out=\"object.number or ''\"/> del período del\n"
+"        <t t-out=\"format_date(object.date_from) if object.date_from else ''\"/> al\n"
+"        <t t-out=\"format_date(object.date_to) if object.date_to else ''\"/>.\n"
+"    </p>\n"
+"    <p>\n"
+"        <t t-out=\"object.company_id.name or ''\"/>\n"
+"    </p>\n"
+"</div>\n"
+"        "
+
+#. module: l10n_do_payroll
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll.report_volante_pago_document
+msgid "<strong>Company</strong>"
+msgstr "<strong>Empresa</strong>"
+
+#. module: l10n_do_payroll
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll.report_volante_pago_document
+msgid "<strong>Department</strong>"
+msgstr "<strong>Departamento</strong>"
+
+#. module: l10n_do_payroll
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll.report_volante_pago_document
+msgid "<strong>Employee</strong>"
+msgstr "<strong>Empleado</strong>"
+
+#. module: l10n_do_payroll
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll.report_volante_pago_document
+msgid "<strong>Hire date</strong>"
+msgstr "<strong>Fecha de ingreso</strong>"
+
+#. module: l10n_do_payroll
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll.report_volante_pago_document
+msgid "<strong>Job position</strong>"
+msgstr "<strong>Puesto</strong>"
+
+#. module: l10n_do_payroll
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll.report_volante_pago_document
+msgid "<strong>NSS</strong>"
+msgstr "<strong>NSS</strong>"
+
+#. module: l10n_do_payroll
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll.report_volante_pago_document
+msgid "<strong>Net pay</strong>"
+msgstr "<strong>Neto a pagar</strong>"
+
+#. module: l10n_do_payroll
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll.report_volante_pago_document
+msgid "<strong>Number</strong>"
+msgstr "<strong>Número</strong>"
+
+#. module: l10n_do_payroll
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll.report_volante_pago_document
+msgid "<strong>Pay date</strong>"
+msgstr "<strong>Fecha de pago</strong>"
+
+#. module: l10n_do_payroll
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll.report_volante_pago_document
+msgid "<strong>Period</strong>"
+msgstr "<strong>Período</strong>"
+
+#. module: l10n_do_payroll
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll.report_volante_pago_document
+msgid "<strong>RNC</strong>"
+msgstr "<strong>RNC</strong>"
+
+#. module: l10n_do_payroll
+#. odoo-python
+#: code:addons/l10n_do_payroll/models/document.py:0
+msgid "Corrects pay stub %(number)s"
+msgstr "Corrige el volante %(number)s"
+
+#. module: l10n_do_payroll
+#. odoo-python
+#: code:addons/l10n_do_payroll/models/document.py:0
+msgid "First fortnight"
+msgstr "Primera quincena"
+
+#. module: l10n_do_payroll
+#. odoo-python
+#: code:addons/l10n_do_payroll/models/document.py:0
+msgid "Only payroll officers and managers send payslips."
+msgstr "Solo los oficiales y administradores de nómina envían nóminas."
+
+#. module: l10n_do_payroll
+#. odoo-python
+#: code:addons/l10n_do_payroll/models/document.py:0
+#: model:ir.actions.report,name:l10n_do_payroll.report_volante_pago
+msgid "Pay stub"
+msgstr "Volante de pago"
+
+#. module: l10n_do_payroll
+#: model:mail.template,name:l10n_do_payroll.mail_template_volante_pago
+msgid "Payroll: pay stub"
+msgstr "Nómina: volante de pago"
+
+#. module: l10n_do_payroll
+#. odoo-python
+#: code:addons/l10n_do_payroll/models/document.py:0
+msgid "Reversal of pay stub %(number)s"
+msgstr "Reverso del volante %(number)s"
+
+#. module: l10n_do_payroll
+#. odoo-python
+#: code:addons/l10n_do_payroll/models/document.py:0
+msgid "Second fortnight"
+msgstr "Segunda quincena"
+
+#. module: l10n_do_payroll
+#. odoo-python
+#: code:addons/l10n_do_payroll/models/document.py:0
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll.hr_payslip_view_form_control
+msgid "Send pay stub"
+msgstr "Enviar volante"
+
+#. module: l10n_do_payroll
+#: model:mail.template,subject:l10n_do_payroll.mail_template_volante_pago
+msgid "{{ object.company_id.name or '' }}: Pay stub {{ object.number or '' }}"
+msgstr ""
+"{{ object.company_id.name or '' }}: Volante de pago {{ object.number or '' "
+"}}"

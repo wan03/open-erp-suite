@@ -113,7 +113,9 @@ class TestDocument(DoDocumentMixin, DoMonthlyCase):
         later modules extend."""
         report = self.env.ref(REPORT)
         self.assertEqual(report.model, "hr.payslip")
-        self.assertEqual(report.report_name, "l10n_do_payroll.report_volante_pago")
+        self.assertEqual(
+            report.report_name, "l10n_do_payroll.report_volante_pago_template"
+        )
         view = self.env.ref("l10n_do_payroll.report_volante_pago_document")
         arch = etree.fromstring(view.arch_db)
         for name in ("header", "earnings", "deductions", "footer"):
@@ -162,6 +164,7 @@ class TestDocument(DoDocumentMixin, DoMonthlyCase):
         document attached."""
         self._officer_manages_ventas()
         self.ana.work_email = "ana.ficticia@example.com"
+        self.ana.work_contact_id.lang = "es_DO"
         slip = self.payslip(self.ana, 2026, 3)
         action = slip.with_user(self.officer).action_l10n_do_send()
         composer = (

@@ -18,3 +18,4 @@ access_holiday_user,holiday user,model_l10n_do_payroll_holiday,payroll.group_pay
 access_holiday_manager,holiday manager,model_l10n_do_payroll_holiday,payroll.group_payroll_manager,1,1,1,1
 access_holiday_load_manager,holiday load manager,model_l10n_do_payroll_holiday_load,payroll.group_payroll_manager,1,1,1,1
 access_payslip_reverse_manager,payslip reverse manager,model_l10n_do_payroll_payslip_reverse,payroll.group_payroll_manager,1,1,1,1
+access_payslip_run_user,payslip run user,payroll.model_hr_payslip_run,payroll.group_payroll_user,1,1,1,0

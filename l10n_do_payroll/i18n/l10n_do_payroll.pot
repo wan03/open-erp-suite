@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-31 21:38+0000\n"
-"PO-Revision-Date: 2026-12-31 21:38+0000\n"
+"POT-Creation-Date: 2026-12-31 22:02+0000\n"
+"PO-Revision-Date: 2026-12-31 22:02+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -67,8 +67,87 @@ msgid ""
 msgstr ""
 
 #. module: l10n_do_payroll
+#: model:ir.actions.report,print_report_name:l10n_do_payroll.report_volante_pago
+msgid "'Volante - %s' % (object.number or '')"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:mail.template,body_html:l10n_do_payroll.mail_template_volante_pago
+msgid ""
+"<div style=\"margin: 0px; padding: 0px;\">\n"
+"    <p>\n"
+"        Hello <t t-out=\"object.employee_id.name or ''\"/>,\n"
+"    </p>\n"
+"    <p>\n"
+"        Your pay stub <t t-out=\"object.number or ''\"/> for the period from\n"
+"        <t t-out=\"format_date(object.date_from) if object.date_from else ''\"/> to\n"
+"        <t t-out=\"format_date(object.date_to) if object.date_to else ''\"/> is attached.\n"
+"    </p>\n"
+"    <p>\n"
+"        <t t-out=\"object.company_id.name or ''\"/>\n"
+"    </p>\n"
+"</div>\n"
+"        "
+msgstr ""
+
+#. module: l10n_do_payroll
 #: model_terms:ir.ui.view,arch_db:l10n_do_payroll.setup_view_form
 msgid "<strong>Accounts to review:</strong>"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll.report_volante_pago_document
+msgid "<strong>Company</strong>"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll.report_volante_pago_document
+msgid "<strong>Department</strong>"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll.report_volante_pago_document
+msgid "<strong>Employee</strong>"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll.report_volante_pago_document
+msgid "<strong>Hire date</strong>"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll.report_volante_pago_document
+msgid "<strong>Job position</strong>"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll.report_volante_pago_document
+msgid "<strong>NSS</strong>"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll.report_volante_pago_document
+msgid "<strong>Net pay</strong>"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll.report_volante_pago_document
+msgid "<strong>Number</strong>"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll.report_volante_pago_document
+msgid "<strong>Pay date</strong>"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll.report_volante_pago_document
+msgid "<strong>Period</strong>"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll.report_volante_pago_document
+msgid "<strong>RNC</strong>"
 msgstr ""
 
 #. module: l10n_do_payroll
@@ -208,6 +287,7 @@ msgstr ""
 #. module: l10n_do_payroll
 #: model:ir.model.fields,field_description:l10n_do_payroll.field_l10n_do_payroll_isr_credit__amount
 #: model:ir.model.fields,field_description:l10n_do_payroll.field_l10n_do_payroll_payslip_credit__amount
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll.report_volante_pago_document
 msgid "Amount"
 msgstr ""
 
@@ -483,6 +563,12 @@ msgid "Corrects"
 msgstr ""
 
 #. module: l10n_do_payroll
+#. odoo-python
+#: code:addons/l10n_do_payroll/models/document.py:0
+msgid "Corrects pay stub %(number)s"
+msgstr ""
+
+#. module: l10n_do_payroll
 #: model:ir.model.fields,help:l10n_do_payroll.field_hr_payslip_line__l10n_do_ordinary
 #: model:ir.model.fields,help:l10n_do_payroll.field_hr_salary_rule__l10n_do_ordinary
 msgid "Counts as ordinary salary for the Christmas salary and severance."
@@ -551,6 +637,8 @@ msgid "Credit"
 msgstr ""
 
 #. module: l10n_do_payroll
+#. odoo-python
+#: code:addons/l10n_do_payroll/models/document.py:0
 #: model:ir.model.fields.selection,name:l10n_do_payroll.selection__hr_payslip__l10n_do_id_type__cedula
 msgid "Cédula"
 msgstr ""
@@ -622,6 +710,7 @@ msgstr ""
 
 #. module: l10n_do_payroll
 #: model:hr.salary.rule.category,name:l10n_do_payroll.category_deductions
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll.report_volante_pago_document
 msgid "Deductions"
 msgstr ""
 
@@ -749,6 +838,7 @@ msgstr ""
 
 #. module: l10n_do_payroll
 #: model:hr.salary.rule.category,name:l10n_do_payroll.category_earnings
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll.report_volante_pago_document
 msgid "Earnings"
 msgstr ""
 
@@ -866,6 +956,12 @@ msgstr ""
 #. module: l10n_do_payroll
 #: model:ir.model.fields,field_description:l10n_do_payroll.field_hr_payslip__l10n_do_fingerprint
 msgid "Fingerprint"
+msgstr ""
+
+#. module: l10n_do_payroll
+#. odoo-python
+#: code:addons/l10n_do_payroll/models/document.py:0
+msgid "First fortnight"
 msgstr ""
 
 #. module: l10n_do_payroll
@@ -1503,6 +1599,12 @@ msgid ""
 msgstr ""
 
 #. module: l10n_do_payroll
+#. odoo-python
+#: code:addons/l10n_do_payroll/models/document.py:0
+msgid "Only payroll officers and managers send payslips."
+msgstr ""
+
+#. module: l10n_do_payroll
 #: model:ir.model.fields.selection,name:l10n_do_payroll.selection__l10n_do_payroll_withholding_agent__kind__unico_empleador
 msgid "Only this employer"
 msgstr ""
@@ -1634,6 +1736,8 @@ msgid "Partner of the entry"
 msgstr ""
 
 #. module: l10n_do_payroll
+#. odoo-python
+#: code:addons/l10n_do_payroll/models/document.py:0
 #: model:ir.model.fields.selection,name:l10n_do_payroll.selection__hr_payslip__l10n_do_id_type__pasaporte
 msgid "Passport"
 msgstr ""
@@ -1642,6 +1746,13 @@ msgstr ""
 #. odoo-python
 #: code:addons/l10n_do_payroll/models/accounting.py:0
 msgid "Pay run %(run)s"
+msgstr ""
+
+#. module: l10n_do_payroll
+#. odoo-python
+#: code:addons/l10n_do_payroll/models/document.py:0
+#: model:ir.actions.report,name:l10n_do_payroll.report_volante_pago
+msgid "Pay stub"
 msgstr ""
 
 #. module: l10n_do_payroll
@@ -1670,6 +1781,11 @@ msgstr ""
 #. odoo-python
 #: code:addons/l10n_do_payroll/models/setup.py:0
 msgid "Payroll settings saved."
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:mail.template,name:l10n_do_payroll.mail_template_volante_pago
+msgid "Payroll: pay stub"
 msgstr ""
 
 #. module: l10n_do_payroll
@@ -1895,6 +2011,12 @@ msgid ""
 msgstr ""
 
 #. module: l10n_do_payroll
+#. odoo-python
+#: code:addons/l10n_do_payroll/models/document.py:0
+msgid "Reversal of pay stub %(number)s"
+msgstr ""
+
+#. module: l10n_do_payroll
 #: model_terms:ir.ui.view,arch_db:l10n_do_payroll.hr_payslip_view_form_control
 #: model_terms:ir.ui.view,arch_db:l10n_do_payroll.payslip_reverse_view_form
 msgid "Reverse"
@@ -2008,6 +2130,12 @@ msgid "Save"
 msgstr ""
 
 #. module: l10n_do_payroll
+#. odoo-python
+#: code:addons/l10n_do_payroll/models/document.py:0
+msgid "Second fortnight"
+msgstr ""
+
+#. module: l10n_do_payroll
 #: model:l10n_do.payroll.decision.option,name:l10n_do_payroll.decision_d10_segunda_quincena
 msgid ""
 "Second fortnight: the first fortnight withholds nothing; the second "
@@ -2022,6 +2150,13 @@ msgstr ""
 #. module: l10n_do_payroll
 #: model_terms:ir.ui.view,arch_db:l10n_do_payroll.hr_payslip_run_view_form
 msgid "See them"
+msgstr ""
+
+#. module: l10n_do_payroll
+#. odoo-python
+#: code:addons/l10n_do_payroll/models/document.py:0
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll.hr_payslip_view_form_control
+msgid "Send pay stub"
 msgstr ""
 
 #. module: l10n_do_payroll
@@ -2847,4 +2982,9 @@ msgstr ""
 #. module: l10n_do_payroll
 #: model_terms:ir.ui.view,arch_db:l10n_do_payroll.hr_payslip_run_view_form
 msgid "with warnings."
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:mail.template,subject:l10n_do_payroll.mail_template_volante_pago
+msgid "{{ object.company_id.name or '' }}: Pay stub {{ object.number or '' }}"
 msgstr ""

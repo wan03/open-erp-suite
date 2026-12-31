@@ -10,3 +10,4 @@ from . import holiday
 from . import leave_type
 from . import payslip_control
 from . import accounting
+from . import document

@@ -28,6 +28,8 @@
         "data/leave_types.xml",
         "data/salary_structure.xml",
         "data/cron.xml",
+        "report/report_volante_pago.xml",
+        "data/mail_template.xml",
         "views/figure_views.xml",
         "views/decision_views.xml",
         "views/payroll_views.xml",
