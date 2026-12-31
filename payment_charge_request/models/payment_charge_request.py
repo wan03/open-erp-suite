@@ -1690,7 +1690,7 @@ class PaymentChargeRequest(models.Model):
             or self.no_reminders
             or self.state not in ("sent", "opened", "partial")
             or self.is_expired
-            or not self.partner_id.email
+            or not self._charge_reminder_reachable()
         ):
             self._mark_reminders_used(due)
             return False
@@ -1704,6 +1704,12 @@ class PaymentChargeRequest(models.Model):
         self._send_due_reminder()
         self._mark_reminders_used(due)
         return True
+
+    def _charge_reminder_reachable(self):
+        """R72 item 4: the customer can receive a reminder (an email here;
+        step 4 adds WhatsApp, R99a)."""
+        self.ensure_one()
+        return bool(self.partner_id.email)
 
     def _send_due_reminder(self):
         """R72: one email. Step 4 sends it by WhatsApp too (R99a)."""
