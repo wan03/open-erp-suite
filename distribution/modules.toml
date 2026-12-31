@@ -963,3 +963,10 @@ covers = "Language models the business chooses: providers, legal choices, maskin
 source = "suite"
 licence = "LGPL-3"
 covers = "Language models on the business's own server, through Ollama"
+
+# Provider kind for OpenAI-compatible hosted services, for language_model_provider
+# (specs/crm_lead_suggestion.md, step 2b). In no profile.
+[module.language_model_provider_openai]
+source = "suite"
+licence = "LGPL-3"
+covers = "Paid hosted language models through the OpenAI-compatible API, with the business's own key"

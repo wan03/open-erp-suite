@@ -49,3 +49,4 @@ Every module of this repository, with a one-line purpose (see `standards/naming.
 | `website_sale_resource_booking`            | OCA's shop booking step, ported here: visitors pick a time for each bookable product before paying (AGPL-3, survey P14).        |
 | `language_model_provider`                  | Language models the business chooses: providers, legal choices, consent, masking, a request log without content, limits.        |
 | `language_model_provider_ollama`           | Provider kind for language models on the business's own server, through Ollama's HTTP API.                                      |
+| `language_model_provider_openai`           | Provider kind for paid hosted language models through the OpenAI-compatible API, own key.                                       |
