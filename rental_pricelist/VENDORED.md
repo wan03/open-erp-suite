@@ -30,6 +30,8 @@
   - `README/*.rst` fragments moved to `readme/*.md`; the translation template was
     regenerated, the de and it translations were carried over to the new messages, and
     Spanish (`es`) was added for every string;
+  - a rented item can be sold to the customer who has it: "Rental to Sell" is offered for
+    products with rental services (this module never offered it);
   - tests: `tests/test_rental_pricelist_port.py` added, including a normal sale and
     delivery with the three rental modules installed, and `tests/test_tours.py` with two
     browser tours (an ordinary order through the product configurator, a rental order up

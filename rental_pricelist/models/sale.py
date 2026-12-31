@@ -87,9 +87,12 @@ class SaleOrderLine(models.Model):
     # this module's own type (which may also have been deleted).
     @api.onchange("display_product_id")
     def onchange_display_product_id(self):
-        self.can_sell_rental = False
         self.rental = bool(
             self.order_id.is_rental_order and self.display_product_id.rental
+        )
+        # This runs after the product's own onchange too: keep its answer.
+        self.can_sell_rental = bool(
+            not self.rental and self.display_product_id.rental_service_ids
         )
         self._set_product_id()
 
@@ -158,6 +161,7 @@ class SaleOrderLine(models.Model):
         res = {}
         if self.product_id:
             if self.product_id.rented_product_id:
+                self.can_sell_rental = False
                 self.sell_rental_id = False
                 if not self.rental_type:
                     self.rental_type = "new_rental"
@@ -170,15 +174,19 @@ class SaleOrderLine(models.Model):
                     if avail.get("warning", False):
                         res["warning"] = avail["warning"]
             elif self.product_id.rental_service_ids:
+                # A rented item can be sold to the customer who has it
+                self.can_sell_rental = True
                 self.rental_type = False
                 self.rental_qty = 0
                 self.extension_rental_id = False
             else:
+                self.can_sell_rental = False
                 self.rental_type = False
                 self.rental_qty = 0
                 self.extension_rental_id = False
                 self.sell_rental_id = False
         else:
+            self.can_sell_rental = False
             self.rental_type = False
             self.rental_qty = 0
             self.extension_rental_id = False

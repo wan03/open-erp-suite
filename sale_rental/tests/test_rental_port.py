@@ -126,6 +126,11 @@ class TestRentalAccess(RentalCommon):
                 **common,
             }
         )
+        if "mrp.bom" in cls.env:
+            # Confirming an order looks for kits. sale_mrp lets salespeople read
+            # them; it installs itself with mrp, except where automatic
+            # installation is off, as in CI.
+            cls.salesman.group_ids += cls.env.ref("mrp.group_mrp_user")
         cls.stock_user = users.create(
             {
                 "name": "Almacenista Ficticio",
@@ -242,10 +247,9 @@ class TestOrderLineList(RentalCommon):
     def test_order_line_list_stays_editable(self):
         """Bug: sale_rental removed `editable` from the order-line list of
         every order, so ordinary sales lost inline entry and the product
-        configurator. A line can still be opened in its full form."""
+        configurator."""
         order_lines = self._order_line_list()
         self.assertEqual(order_lines.get("editable"), "bottom")
-        self.assertEqual(order_lines.get("open_form_view"), "1")
         self.assertTrue(order_lines.xpath("field[@name='product_template_id']"))
 
     def test_order_line_list_has_rental_fields(self):
@@ -253,13 +257,22 @@ class TestOrderLineList(RentalCommon):
         list: the technical ones hidden, the rental quantity shown only on
         rental lines."""
         order_lines = self._order_line_list()
-        for name in ("rental", "rental_type", "can_sell_rental"):
+        for name in ("rental", "can_sell_rental"):
             [field] = order_lines.xpath(f"field[@name='{name}']")
             self.assertEqual(field.get("column_invisible"), "1", name)
         [rental_qty] = order_lines.xpath("field[@name='rental_qty']")
         self.assertFalse(rental_qty.get("column_invisible"))
         self.assertEqual(rental_qty.get("invisible"), "not rental")
         self.assertEqual(rental_qty.get("required"), "rental")
+
+    def test_order_line_list_extends_and_sells_rentals(self):
+        """The line form with these fields only shows on small screens, so the
+        list has them too, as optional columns."""
+        order_lines = self._order_line_list()
+        for name in ("rental_type", "extension_rental_id", "sell_rental_id"):
+            [field] = order_lines.xpath(f"field[@name='{name}']")
+            self.assertNotEqual(field.get("column_invisible"), "1", name)
+            self.assertTrue(field.get("optional"), name)
 
 
 @tagged("post_install", "-at_install")

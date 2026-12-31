@@ -37,6 +37,24 @@
             >
                 <attribute name="invisible">not must_have_dates or rental</attribute>
             </xpath>
+            <!-- In the list, rental orders show how to extend a rental -->
+            <xpath
+                expr="//field[@name='order_line']/list/field[@name='rental_type']"
+                position="attributes"
+            >
+                <attribute name="column_invisible">not parent.is_rental_order</attribute>
+                <attribute name="optional">show</attribute>
+            </xpath>
+            <xpath
+                expr="//field[@name='order_line']/list/field[@name='extension_rental_id']"
+                position="attributes"
+            >
+                <attribute name="column_invisible">not parent.is_rental_order</attribute>
+                <attribute name="optional">show</attribute>
+            </xpath>
+            <xpath expr="//field[@name='order_line']" position="before">
+                <field name="is_rental_order" invisible="1" />
+            </xpath>
         </field>
     </record>
 

@@ -372,3 +372,68 @@ class TestRentalOrderLines(BaseCommon):
         self.assertEqual(line.product_uom_qty, 1)
         self.assertEqual(line.price_unit, 400.0)
         self.assertEqual(line.price_subtotal, 400.0)
+
+    def _delivered_rental(self):
+        """A rental of two items for five days, already at the customer's."""
+        order_form = self._order_form(self.rental_type)
+        with order_form.order_line.new() as line:
+            self._enter_rental_line(line)
+        order = order_form.save()
+        order.action_confirm()
+        picking = order.picking_ids
+        picking.action_assign()
+        picking.move_ids.write({"quantity": 2, "picked": True})
+        picking.button_validate()
+        rental = self.env["sale.rental"].search([("start_order_id", "=", order.id)])
+        self.assertEqual(rental.state, "out")
+        return rental
+
+    def test_extend_a_rental_from_the_list(self):
+        """Desktop users edit order lines in the list only: a rental can be
+        extended there."""
+        rental = self._delivered_rental()
+        order_form = self._order_form(self.rental_type)
+        with order_form.order_line.new() as line:
+            line.display_product_id = self.scaffold
+            line.rental_type = "rental_extension"
+            line.extension_rental_id = rental
+            self.assertEqual(line.rental_qty, 2)
+            line.end_date = fields.Date.to_date("2026-06-08")
+        order = order_form.save()
+        self.assertEqual(
+            order.order_line.start_date, fields.Date.to_date("2026-06-06")
+        )
+        self.assertEqual(order.order_line.product_uom_qty, 6)
+        order.action_confirm()
+        self.assertEqual(rental.end_date, fields.Date.to_date("2026-06-08"))
+        self.assertEqual(
+            rental.in_move_id.date.date(), fields.Date.to_date("2026-06-08")
+        )
+
+    def test_sell_a_rented_item_from_the_list(self):
+        """Bug: rental_pricelist never offered "Rental to Sell", so an item the
+        customer has rented could not be sold to them."""
+        rental = self._delivered_rental()
+        return_move = rental.in_move_id
+        order_form = self._order_form()
+        with order_form.order_line.new() as line:
+            line.product_id = self.scaffold
+            line.sell_rental_id = rental
+            self.assertEqual(line.product_uom_qty, 2)
+        order = order_form.save()
+        self.assertFalse(order.order_line.rental)
+        self.assertEqual(order.order_line.product_id, self.scaffold)
+        order.action_confirm()
+        self.assertEqual(return_move.state, "cancel")
+        self.assertEqual(
+            order.picking_ids.location_id, self.warehouse.rental_out_location_id
+        )
+
+    def test_product_without_rentals_cannot_be_sold_from_a_rental(self):
+        order_form = self._order_form()
+        with order_form.order_line.new() as line:
+            line.product_id = self.scaffold
+            line.product_id = self.chair
+            with self.assertRaises(AssertionError):
+                line.sell_rental_id = self.env["sale.rental"]
+        self.assertFalse(order_form.save().order_line.can_sell_rental)

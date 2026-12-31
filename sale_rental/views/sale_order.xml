@@ -47,19 +47,40 @@
                     required="rental"
                 />
             </label>
-            <!-- The list stays editable, as for every order; a line can be
-                 opened in its full form. -->
-            <xpath expr="//field[@name='order_line']/list" position="attributes">
-                <attribute name="open_form_view">1</attribute>
-            </xpath>
-            <!-- What a rental line needs to be saved from the list. -->
+            <!-- The list stays editable, as for every order.
+                 What a rental line needs to be saved from the list. The line form
+                 only shows on small screens, so extending a rental and selling a
+                 rented item are optional columns of the list. -->
             <xpath
                 expr="//field[@name='order_line']/list/field[@name='product_uom_qty']"
                 position="before"
             >
                 <field name="rental" column_invisible="1" />
-                <field name="rental_type" column_invisible="1" />
                 <field name="can_sell_rental" column_invisible="1" />
+                <field
+                    name="rental_type"
+                    readonly="state != 'draft'"
+                    invisible="not rental"
+                    required="rental"
+                    optional="hide"
+                />
+                <field
+                    name="extension_rental_id"
+                    options="{'no_quick_create': True, 'no_create_edit': True}"
+                    readonly="state != 'draft'"
+                    invisible="rental_type != 'rental_extension'"
+                    required="rental_type == 'rental_extension'"
+                    domain="[('rental_product_id', '=', product_id), ('state', 'in', ('ordered', 'out')), ('company_id', '=', company_id)]"
+                    optional="hide"
+                />
+                <field
+                    name="sell_rental_id"
+                    options="{'no_quick_create': True, 'no_create_edit': True}"
+                    readonly="state != 'draft'"
+                    invisible="not can_sell_rental"
+                    domain="[('rented_product_id', '=', product_id), ('state', '=', 'out'), ('company_id', '=', company_id)]"
+                    optional="hide"
+                />
                 <field
                     name="rental_qty"
                     readonly="state != 'draft'"

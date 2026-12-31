@@ -4,9 +4,6 @@
         <field name="model">sale.order</field>
         <field name="inherit_id" ref="rental_base.view_order_form" />
         <field name="arch" type="xml">
-            <xpath expr="//field[@name='is_rental_line']" position="after">
-                <field name="is_rental_order" invisible="1" />
-            </xpath>
             <!-- Rental orders show the rented product instead of the product
                  (the rental service); other orders keep Odoo's fields. -->
             <xpath
