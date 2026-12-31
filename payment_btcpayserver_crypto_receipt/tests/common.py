@@ -244,8 +244,13 @@ class BTCPayReceiptCommon(CryptoReceiptCommon, CryptoReconcileCommon):
         )
         self.server = FakeGreenfield()
         if self.use_fake_server:
+            server = self.server
+
+            def fake_request(provider, *args, **kwargs):
+                return server(provider, *args, **kwargs)
+
             self.patch(
-                type(self.env["payment.provider"]), "_crypto_http_request", self.server
+                type(self.env["payment.provider"]), "_crypto_http_request", fake_request
             )
 
     @classmethod

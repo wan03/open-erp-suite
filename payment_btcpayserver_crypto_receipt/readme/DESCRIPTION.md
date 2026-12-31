@@ -2,9 +2,9 @@ Connects the BTCPay Server payment provider to the crypto sub-ledger of
 `account_crypto_ledger`.
 
 - **Receipts.** When a BTCPay transaction is done, the module asks the store's BTCPay
-  Server what was paid on the invoice: each settled payment, its crypto asset, its network
-  (Bitcoin on-chain, Lightning, Monero, USDT on Tron, Ethereum, Polygon, BNB Smart Chain or
-  Liquid), the rate of the invoice and the network-cost surcharge.
+  Server what was paid on the invoice: each settled payment, its crypto asset, its
+  network (Bitcoin on-chain, Lightning, Monero, USDT on Tron, Ethereum, Polygon, BNB
+  Smart Chain or Liquid), the rate of the invoice and the network-cost surcharge.
   `payment_crypto_receipt` books each payment as a receipt at the place mapped for its
   asset and network.
 - **Reconciliation.** A statement of a place that a BTCPay provider uses gets its rows

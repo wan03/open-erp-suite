@@ -14,8 +14,8 @@
   the format of `account_crypto_reconcile`) and the provider of `payment_btcpayserver`
   (its server address, store id and key) through inheritance, and Odoo Community 19.0
   (LGPL-3) views `payment.payment_provider_form` by way of `payment_crypto_receipt`. The
-  Greenfield API paths and fields are those the spec names. The BTCPay payment method ids
-  that the network test lists are those of `payment_btcpay_coins`' data file (this
+  Greenfield API paths and fields are those the spec names. The BTCPay payment method
+  ids that the network test lists are those of `payment_btcpay_coins`' data file (this
   repository). `pyproject.toml` follows the other modules of this repository.
 - Licence: GPL-3, because it depends on the GPL-3 `payment_btcpayserver`
   (`standards/licences.md`); its other dependencies are LGPL-3.
