@@ -358,7 +358,6 @@ class BTCPayController(http.Controller):
             return request.redirect("/payment/status")
 
         provider = tx_sudo.provider_id
-        base_url = provider.get_base_url()
         client = provider._btcpay_client()
 
         # A browser retry must not create a second payable invoice. Reuse the
@@ -394,7 +393,10 @@ class BTCPayController(http.Controller):
             # 'invalid' invoices are dead (double-spend / network conflict):
             # like expired ones they must be replaced, not reused, or the
             # buyer would be sent to a dead checkout page.
-            if existing_invoice["status"].lower() not in ("expired", "invalid"):
+            if existing_invoice["status"].lower() not in (
+                "expired",
+                "invalid",
+            ) and tx_sudo._btcpay_invoice_reusable(existing_invoice):
                 self._validate_invoice_amount(tx_sudo, existing_invoice)
                 if (
                     not isinstance(existing_invoice.get("checkoutLink"), str)
@@ -414,13 +416,7 @@ class BTCPayController(http.Controller):
 
         try:
             invoice = client.create_invoice(
-                amount=tx_sudo.amount,
-                currency=tx_sudo.currency_id.name,
-                metadata={"orderId": tx_sudo.reference},
-                checkout={
-                    "redirectURL": urls.urljoin(base_url, self._return_url),
-                    "redirectAutomatically": True,
-                },
+                **tx_sudo._btcpay_invoice_request_values()
             )
         except GreenfieldError as error:
             # Same as above: keep BTCPay outages away from the buyer as a
@@ -569,6 +565,9 @@ class BTCPayController(http.Controller):
                 # transaction by the payment framework before it is set done.
                 "amount": fetched_invoice.get("amount"),
                 "currency": fetched_invoice.get("currency"),
+                # The whole invoice as fetched, for modules that need more of
+                # it (paid amount, expiration times).
+                "invoice": fetched_invoice,
             }
             tx_sudo._process("btcpayserver", payment_data)
         except ValidationError as error:
