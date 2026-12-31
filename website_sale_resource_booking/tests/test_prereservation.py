@@ -96,9 +96,7 @@ class TestPrereservationConfirm(ShopBookingMixin, TransactionCase):
         self.assertIn(f"access_token={booking.access_token}", body)
         self.assertIn(f"pid={partner.id}", body)
         self.assertIn("Bring the fictional voucher.", body)
-        mails = self.env["mail.mail"].search(
-            [("mail_message_id", "=", invitation.id)]
-        )
+        mails = self.env["mail.mail"].search([("mail_message_id", "=", invitation.id)])
         self.assertTrue(mails)
         self.assertEqual(set(mails.mapped("state")), {"outgoing"})
         self.assertEqual(mails.recipient_ids, partner)
@@ -118,9 +116,7 @@ class TestPrereservationConfirm(ShopBookingMixin, TransactionCase):
         existing = self.env["res.partner"].create(
             {"name": "Fictional Existing", "email": "Existing@Example.com"}
         )
-        order, booking = self._prereserved_cart(
-            "Another Name", "existing@example.com"
-        )
+        order, booking = self._prereserved_cart("Another Name", "existing@example.com")
         order.action_confirm()
         self.assertEqual(booking.partner_id, existing)
 

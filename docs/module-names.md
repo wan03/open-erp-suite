@@ -43,3 +43,4 @@ Every module of this repository, with a one-line purpose (see `standards/naming.
 | `automation_oca_whatsapp`                  | WhatsApp template steps in OCA automations: queued, paced sending, statuses, replies, triggers and figures.                     |
 | `automation_oca_send_time`                 | Sending windows for OCA automation steps: days and hours, recipient's time zone, best hour from past opens and clicks.          |
 | `automation_oca_template`                  | Campaign templates for OCA automations: save, share as files, start from one, three built-in examples.                          |
+| `website_sale_resource_booking`            | OCA's shop booking step, ported here: visitors pick a time for each bookable product before paying (AGPL-3, survey P14).        |

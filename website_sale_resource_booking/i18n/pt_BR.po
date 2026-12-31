@@ -20,7 +20,8 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:website_sale_resource_booking.product
 msgid ""
 "<i class=\"fa fa-calendar-check-o\"/>\n"
-"                From the cart, you will be able to make a pre-reservation, which will expire"
+"                From the cart, you will be able to make a pre-reservation, "
+"which will expire"
 msgstr ""
 "<i class=\"fa fa-calendar-check-o\"/>\n"
 "                No carrinho você poderá fazer uma pré-reserva, que irá "
@@ -37,10 +38,23 @@ msgstr ""
 
 #. module: website_sale_resource_booking
 #: model:ir.actions.server,name:website_sale_resource_booking.cron_expire_ir_actions_server
-#: model:ir.cron,cron_name:website_sale_resource_booking.cron_expire
-#: model:ir.cron,name:website_sale_resource_booking.cron_expire
 msgid "Auto-cancel expired resource bookings"
 msgstr "Cancelar automaticamente reservas expiradas"
+
+#. module: website_sale_resource_booking
+#. odoo-python
+#: code:addons/website_sale_resource_booking/controllers/main.py:0
+msgid "Booking has expired"
+msgstr ""
+
+#. module: website_sale_resource_booking
+#: model:ir.model.fields,field_description:website_sale_resource_booking.field_product_template__display_name
+#: model:ir.model.fields,field_description:website_sale_resource_booking.field_resource_booking__display_name
+#: model:ir.model.fields,field_description:website_sale_resource_booking.field_sale_order__display_name
+#: model:ir.model.fields,field_description:website_sale_resource_booking.field_sale_order_line__display_name
+#: model:ir.model.fields,field_description:website_sale_resource_booking.field_website__display_name
+msgid "Display Name"
+msgstr ""
 
 #. module: website_sale_resource_booking
 #: model_terms:ir.ui.view,arch_db:website_sale_resource_booking.scheduling_calendar
@@ -53,6 +67,15 @@ msgid "Expiration"
 msgstr "Expiração"
 
 #. module: website_sale_resource_booking
+#: model:ir.model.fields,field_description:website_sale_resource_booking.field_product_template__id
+#: model:ir.model.fields,field_description:website_sale_resource_booking.field_resource_booking__id
+#: model:ir.model.fields,field_description:website_sale_resource_booking.field_sale_order__id
+#: model:ir.model.fields,field_description:website_sale_resource_booking.field_sale_order_line__id
+#: model:ir.model.fields,field_description:website_sale_resource_booking.field_website__id
+msgid "ID"
+msgstr ""
+
+#. module: website_sale_resource_booking
 #: model_terms:ir.ui.view,arch_db:website_sale_resource_booking.scheduling_calendar
 msgid "If unpaid, this pre-reservation will expire"
 msgstr "Se não for paga, esta pré-reserva irá expirar"
@@ -61,6 +84,18 @@ msgstr "Se não for paga, esta pré-reserva irá expirar"
 #: model_terms:ir.ui.view,arch_db:website_sale_resource_booking.scheduling_calendar
 msgid "Name"
 msgstr "Nome"
+
+#. module: website_sale_resource_booking
+#. odoo-python
+#: code:addons/website_sale_resource_booking/controllers/main.py:0
+msgid "Please give a valid email for the attendee."
+msgstr ""
+
+#. module: website_sale_resource_booking
+#. odoo-python
+#: code:addons/website_sale_resource_booking/controllers/main.py:0
+msgid "Please give the attendee's name."
+msgstr ""
 
 #. module: website_sale_resource_booking
 #: model_terms:ir.ui.view,arch_db:website_sale_resource_booking.scheduling_calendar
@@ -74,8 +109,8 @@ msgid "Pre-booking timeout"
 msgstr "Tempo limite de pré-reserva"
 
 #. module: website_sale_resource_booking
+#. odoo-python
 #: code:addons/website_sale_resource_booking/controllers/main.py:0
-#, python-format
 msgid "Pre-schedule your booking (%(index)d of %(total)d)"
 msgstr "Pré-agende sua reserva (%(index)d de %(total)d)"
 
@@ -91,8 +126,8 @@ msgstr "Nome da pré-reserva"
 
 #. module: website_sale_resource_booking
 #: model:ir.model,name:website_sale_resource_booking.model_product_template
-msgid "Product Template"
-msgstr "Template do Produto"
+msgid "Product"
+msgstr ""
 
 #. module: website_sale_resource_booking
 #: model:ir.model,name:website_sale_resource_booking.model_resource_booking
@@ -116,21 +151,29 @@ msgid "Sales Order Line"
 msgstr "Linha do Pedido de Venda"
 
 #. module: website_sale_resource_booking
-#: model_terms:ir.ui.view,arch_db:website_sale_resource_booking.wizard_checkout
+#: model:website.checkout.step,back_button_label:website_sale_resource_booking.checkout_step_booking
+#: model:website.checkout.step,main_button_label:website_sale_resource_booking.checkout_step_booking
+#: model:website.checkout.step,name:website_sale_resource_booking.checkout_step_booking
 msgid "Schedule bookings"
 msgstr "Agendar reservas"
 
 #. module: website_sale_resource_booking
-#: model_terms:ir.ui.view,arch_db:website_sale_resource_booking.scheduling
-msgid "True"
-msgstr "Verdadeiro"
+#. odoo-python
+#: code:addons/website_sale_resource_booking/controllers/main.py:0
+msgid "This time is not free. Choose another one."
+msgstr ""
+
+#. module: website_sale_resource_booking
+#: model:ir.model,name:website_sale_resource_booking.model_website
+msgid "Website"
+msgstr ""
 
 #. module: website_sale_resource_booking
 #: model:ir.model.fields,help:website_sale_resource_booking.field_product_product__resource_booking_timeout
 #: model:ir.model.fields,help:website_sale_resource_booking.field_product_template__resource_booking_timeout
 msgid ""
-"When resources are pre-booked, the booking will expire after this timeout if"
-" the quotation is not confirmed in time."
+"When resources are pre-booked, the booking will expire after this timeout if "
+"the quotation is not confirmed in time."
 msgstr ""
 "O agendamento da pré-reserva expirará após este tempo caso o orçamento não "
 "seja confirmado."

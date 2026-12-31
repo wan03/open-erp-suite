@@ -37,9 +37,7 @@ class ShopBookingMixin:
     @classmethod
     def setup_shop_data(cls):
         create_test_data(cls)
-        cls.env = cls.env(
-            context=dict(cls.env.context, mail_notify_force_send=False)
-        )
+        cls.env = cls.env(context=dict(cls.env.context, mail_notify_force_send=False))
         # Combinations are tried in their sequence: on a Monday, the first is
         # the "Mon" one, then "MonTue" (the others are not available).
         cls.rbt.write(

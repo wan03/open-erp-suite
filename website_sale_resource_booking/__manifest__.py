@@ -3,11 +3,13 @@
 {
     "name": "Sell resource booking products in your eCommerce",
     "summary": "Let customers book resources temporarily before buying",
-    "version": "19.0.1.0.1",
+    "version": "19.0.1.0.2",
     "development_status": "Beta",
     "category": "Website",
-    "website": "https://github.com/OCA/e-commerce",
-    "author": "Tecnativa, Odoo Community Association (OCA)",
+    "website": "https://github.com/wan03/open-erp-suite",
+    "author": (
+        "Tecnativa, Odoo Community Association (OCA), open-erp-suite contributors"
+    ),
     "maintainers": ["Yajo"],
     "license": "AGPL-3",
     "depends": ["sale_resource_booking", "website_sale"],

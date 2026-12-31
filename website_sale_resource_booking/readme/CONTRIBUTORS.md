@@ -2,3 +2,4 @@
   - Jairo Llopis
   - Stefan Ungureanu
   - Víctor Martínez
+- open-erp-suite contributors

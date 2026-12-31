@@ -17,6 +17,7 @@ from odoo.tools import mute_logger
 
 from .common import QUIET, ShopRouteCase, at
 
+
 @tagged("post_install", "-at_install")
 class TestShopBookingRoutes(ShopRouteCase):
     # What the route did with `Form` (item 1)
@@ -125,9 +126,7 @@ class TestShopBookingRoutes(ShopRouteCase):
         response = self.get(f"/shop/booking/1/schedule?access_token={token}")
         self.assertRedirect(response, "/shop/checkout")
         with mute_logger(*QUIET):
-            response = self.confirm(
-                1, self.iso(at(self.monday, 9)), access_token=token
-            )
+            response = self.confirm(1, self.iso(at(self.monday, 9)), access_token=token)
         self.assertRedirect(response, "/shop/checkout")
         booking.invalidate_recordset()
         self.assertEqual(booking.state, "pending")
