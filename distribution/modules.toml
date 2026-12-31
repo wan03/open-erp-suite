@@ -978,3 +978,17 @@ licence = "AGPL-3"
 [module.payment_btcpayserver_flow_test]
 source = "suite"
 licence = "GPL-3"
+
+[module.pos_online_payment_btcpay]
+source = "suite"
+licence = "GPL-3"
+covers = "BTCPay coins on point of sale and self-order online payments, with waiting screens and payments without an open order"
+
+# Test-only: holds the pos_online_payment_btcpay tests of self-order (place self_order,
+# the kiosk told while a payment confirms), which need Community's
+# pos_online_payment_self_order. It is in no profile and must not be installed on a
+# database in use. It is listed only because every installable addon at the repository
+# root needs a catalogue entry (R20).
+[module.pos_online_payment_btcpay_self_order_test]
+source = "suite"
+licence = "GPL-3"

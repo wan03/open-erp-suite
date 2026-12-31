@@ -92,9 +92,7 @@ class TestPosPayment(PosBTCPayCommon):
             )
         self.assertIn("error", answer)
         self.assertFalse(
-            self.env["payment.transaction"].search(
-                [("pos_order_id", "=", self.po1.id)]
-            )
+            self.env["payment.transaction"].search([("pos_order_id", "=", self.po1.id)])
         )
 
     def test_80_other_provider_unchanged(self):
@@ -186,9 +184,7 @@ class TestPosPayment(PosBTCPayCommon):
         expired shows the transaction's message, not the 'no money' text, so
         the cashier does not hand over the goods."""
         tx = self.pos_pay(self.po1, self.coin_ln)
-        self.expire(
-            tx, additional="PaidPartial", paid="295.00", crypto="0.00005000"
-        )
+        self.expire(tx, additional="PaidPartial", paid="295.00", crypto="0.00005000")
         self.assertEqual(tx.state, "cancel")
         notice = self.till_data(self.po1)["btcpay_notice"]
         self.assertNotEqual(notice, TILL_EXPIRED)
@@ -292,9 +288,7 @@ class TestPosPayment(PosBTCPayCommon):
         is not added to the order; the credited transaction gets an `orphan`
         review."""
         tx = self.pos_pay(self.po1, self.coin_ln)
-        self.expire(
-            tx, additional="PaidPartial", paid="295.00", crypto="0.00005000"
-        )
+        self.expire(tx, additional="PaidPartial", paid="295.00", crypto="0.00005000")
         underpaid = self.reviews(tx)
         self.assertEqual(underpaid.kind, "underpaid")
         self.pos_session.sudo().state = "closed"
@@ -309,9 +303,7 @@ class TestPosPayment(PosBTCPayCommon):
         """R52, R115: with the session still open, what was received is added
         to the order and the rest stays to be paid."""
         tx = self.pos_pay(self.po1, self.coin_ln)
-        self.expire(
-            tx, additional="PaidPartial", paid="295.00", crypto="0.00005000"
-        )
+        self.expire(tx, additional="PaidPartial", paid="295.00", crypto="0.00005000")
         credited = self.reviews(tx)._btcpay_credit()
         self.post_process(credited)
         self.assertEqual(self.po1.payment_ids.amount, 295.0)

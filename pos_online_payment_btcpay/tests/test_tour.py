@@ -99,7 +99,9 @@ class TestPhoneTour(PosBTCPayTourCommon):
             stop.set()
             btcpay.join(timeout=60)
         self.env.invalidate_all()
-        tx = self.env["payment.transaction"].search([("pos_order_id", "=", self.po1.id)])
+        tx = self.env["payment.transaction"].search(
+            [("pos_order_id", "=", self.po1.id)]
+        )
         self.assertEqual(tx.payment_method_id, self.coin_ln)
         self.assertEqual(tx.state, "done")
         self.assertEqual(self.po1.state, "paid")

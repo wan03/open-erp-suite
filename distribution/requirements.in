@@ -124,6 +124,8 @@ odoo-addon-website_sale_wishlist_keep==19.0.*
 ./payment_btcpay_coins_contract_test
 ./payment_btcpayserver
 ./payment_btcpayserver_flow_test
+./pos_online_payment_btcpay
+./pos_online_payment_btcpay_self_order_test
 ./rental_base
 ./rental_pricelist
 ./resource_booking_crm_lead
