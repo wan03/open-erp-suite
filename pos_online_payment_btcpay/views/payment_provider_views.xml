@@ -5,10 +5,7 @@
     <record id="payment_provider_form" model="ir.ui.view">
         <field name="name">payment.provider.form.btcpay.pos</field>
         <field name="model">payment.provider</field>
-        <field
-            name="inherit_id"
-            ref="payment_btcpay_coins.payment_provider_form"
-        />
+        <field name="inherit_id" ref="payment_btcpay_coins.payment_provider_form" />
         <field name="arch" type="xml">
             <!-- Community's pos_online_payment lets point of sale managers read
                  the providers. The BTCPay connection block depends on the API

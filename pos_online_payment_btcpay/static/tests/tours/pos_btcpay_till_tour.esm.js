@@ -29,7 +29,8 @@ registry.category("web_tour.tours").add("pos_online_payment_btcpay_till_pending"
         [
             askOnlinePayment(),
             {
-                content: "The popup says that the customer paid and the network confirms",
+                content:
+                    "The popup says that the customer paid and the network confirms",
                 trigger:
                     ".modal .o_btcpay_pos_notice:contains('El cliente pagó en Bitcoin Lightning; esperando confirmación de la red.')",
             },
