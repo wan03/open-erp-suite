@@ -292,6 +292,11 @@ class HrPayslip(models.Model):
         checks = [
             (5, 0, 0),
             *(
+                (0, 0, {"severity": "error", "code": code, "message": message})
+                for code, message in collector.check_errors
+                + self._l10n_do_payslip_checks()
+            ),
+            *(
                 (0, 0, {"severity": "warning", "code": code, "message": message})
                 for code, message in collector.warnings
             ),

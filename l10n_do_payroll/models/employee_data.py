@@ -152,13 +152,19 @@ class PayrollIsrCredit(models.Model):
         help="The amount less what confirmed payslips used of it.",
     )
 
-    @api.depends("amount", "use_ids.amount", "use_ids.payslip_id.state")
+    @api.depends(
+        "amount",
+        "use_ids.amount",
+        "use_ids.payslip_id.state",
+        "use_ids.payslip_id.credit_note",
+    )
     def _compute_balance(self):
         for credit in self:
+            # A refund gives back what the payslip it reverses used (R79).
             used = sum(
-                credit.use_ids.filtered(lambda u: u.payslip_id.state == "done").mapped(
-                    "amount"
-                )
+                -use.amount if use.payslip_id.credit_note else use.amount
+                for use in credit.use_ids
+                if use.payslip_id.state == "done"
             )
             credit.balance = credit.amount - used
 

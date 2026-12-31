@@ -1,0 +1,177 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 open-erp-suite contributors
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<!-- Sections I and J of specs/l10n_do_payroll.md: confirmation, reversal,
+     correction and integrity of Dominican payslips; the checks on the pay run. -->
+<odoo>
+    <record id="hr_payslip_view_form_control" model="ir.ui.view">
+        <field name="name">hr.payslip.form.l10n_do_payroll.control</field>
+        <field name="model">hr.payslip</field>
+        <field name="inherit_id" ref="payroll.hr_payslip_view_form" />
+        <field name="arch" type="xml">
+            <xpath expr="//button[@name='refund_sheet']" position="attributes">
+                <attribute
+                    name="invisible"
+                >state != 'done' or l10n_do_structure_kind</attribute>
+            </xpath>
+            <xpath expr="//button[@name='refund_sheet']" position="after">
+                <field name="l10n_do_reversed" invisible="1" />
+                <field name="credit_note" invisible="1" />
+                <field name="l10n_do_correction_ids" invisible="1" />
+                <button
+                    string="Reverse"
+                    name="action_l10n_do_reverse"
+                    type="object"
+                    groups="payroll.group_payroll_manager"
+                    invisible="state != 'done' or not l10n_do_structure_kind or l10n_do_reversed or credit_note"
+                />
+                <button
+                    string="Create corrected payslip"
+                    name="action_l10n_do_create_correction"
+                    type="object"
+                    class="oe_highlight"
+                    invisible="not l10n_do_reversed or credit_note or l10n_do_correction_ids"
+                />
+                <button
+                    string="Verify integrity"
+                    name="action_l10n_do_verify_integrity"
+                    type="object"
+                    invisible="state != 'done' or not l10n_do_fingerprint"
+                />
+            </xpath>
+            <xpath expr="//div[@name='button_box']" position="after">
+                <field name="l10n_do_altered" invisible="1" />
+                <widget
+                    name="web_ribbon"
+                    title="Altered"
+                    bg_color="text-bg-danger"
+                    invisible="not l10n_do_altered"
+                />
+                <widget
+                    name="web_ribbon"
+                    title="Reversed"
+                    bg_color="text-bg-warning"
+                    invisible="l10n_do_altered or not l10n_do_reversed"
+                />
+            </xpath>
+            <xpath expr="//field[@name='number']" position="after">
+                <field name="l10n_do_corrects_id" invisible="not l10n_do_corrects_id" />
+                <field
+                    name="l10n_do_reversal_reason"
+                    invisible="not l10n_do_reversal_reason"
+                />
+            </xpath>
+            <xpath expr="//page[@name='l10n_do_payroll']/group" position="inside">
+                <group string="Confirmation" invisible="not l10n_do_fingerprint">
+                    <field name="l10n_do_integrity_date" />
+                    <field name="l10n_do_fingerprint" />
+                </group>
+            </xpath>
+        </field>
+    </record>
+    <record id="hr_payslip_view_tree_control" model="ir.ui.view">
+        <field name="name">hr.payslip.list.l10n_do_payroll.control</field>
+        <field name="model">hr.payslip</field>
+        <field name="inherit_id" ref="payroll.hr_payslip_view_tree" />
+        <field name="arch" type="xml">
+            <field name="state" position="before">
+                <field name="l10n_do_error_count" optional="show" />
+                <field name="l10n_do_warning_count" optional="show" />
+            </field>
+        </field>
+    </record>
+    <record id="hr_payslip_run_view_form" model="ir.ui.view">
+        <field name="name">hr.payslip.run.form.l10n_do_payroll</field>
+        <field name="model">hr.payslip.run</field>
+        <field name="inherit_id" ref="payroll.hr_payslip_run_view_form" />
+        <field name="arch" type="xml">
+            <xpath expr="//button[@name='close_payslip_run']" position="before">
+                <button
+                    name="action_l10n_do_confirm"
+                    type="object"
+                    string="Confirm payslips"
+                    class="oe_highlight"
+                    invisible="state != 'draft'"
+                />
+            </xpath>
+            <xpath expr="//field[@name='slip_ids']" position="before">
+                <div
+                    class="alert alert-warning d-flex align-items-center gap-2"
+                    role="alert"
+                    invisible="not l10n_do_error_count and not l10n_do_warning_count"
+                >
+                    <span>
+                        <field
+                        name="l10n_do_error_count"
+                        class="oe_inline"
+                    /> payslips with errors,
+                        <field
+                        name="l10n_do_warning_count"
+                        class="oe_inline"
+                    /> with warnings.
+                    </span>
+                    <button
+                        name="action_l10n_do_checks"
+                        type="object"
+                        string="See them"
+                        class="btn-link"
+                    />
+                </div>
+            </xpath>
+        </field>
+    </record>
+    <record id="payslip_reverse_view_form" model="ir.ui.view">
+        <field name="name">l10n_do.payroll.payslip.reverse.form</field>
+        <field name="model">l10n_do.payroll.payslip.reverse</field>
+        <field name="arch" type="xml">
+            <form string="Reverse payslip">
+                <group>
+                    <field name="payslip_id" />
+                    <field
+                        name="reason"
+                        placeholder="Why the payslip is reversed, for example a wrong salary"
+                    />
+                </group>
+                <div class="text-muted">
+                    The refund has the opposite amounts, is confirmed at once and posts the reversing entry. Then create the corrected payslip from the reversed one.
+                </div>
+                <footer>
+                    <button
+                        name="action_reverse"
+                        type="object"
+                        string="Reverse"
+                        class="btn-primary"
+                    />
+                    <button string="Cancel" special="cancel" class="btn-secondary" />
+                </footer>
+            </form>
+        </field>
+    </record>
+    <record id="action_altered_payslips" model="ir.actions.act_window">
+        <field name="name">Altered payslips</field>
+        <field name="res_model">hr.payslip</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('l10n_do_altered', '=', True)]</field>
+        <field name="help" type="html">
+            <p
+                class="o_view_nocontent_smiling_face"
+            >No payslip changed after its confirmation.</p>
+            <p
+            >The integrity check of confirmed payslips runs every day; a payslip whose content no longer matches its fingerprint is listed here.</p>
+        </field>
+    </record>
+    <menuitem
+        id="menu_reports"
+        name="Reports"
+        parent="payroll.payroll_menu_root"
+        sequence="90"
+        groups="payroll.group_payroll_user"
+    />
+    <menuitem
+        id="menu_altered_payslips"
+        name="Altered payslips"
+        parent="menu_reports"
+        action="action_altered_payslips"
+        sequence="10"
+    />
+</odoo>

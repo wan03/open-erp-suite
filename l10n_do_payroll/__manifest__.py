@@ -27,11 +27,13 @@
         "data/holidays.xml",
         "data/leave_types.xml",
         "data/salary_structure.xml",
+        "data/cron.xml",
         "views/figure_views.xml",
         "views/decision_views.xml",
         "views/payroll_views.xml",
         "views/setup_views.xml",
         "views/hr_employee_views.xml",
+        "views/payslip_control_views.xml",
     ],
     "assets": {
         "web.assets_tests": [

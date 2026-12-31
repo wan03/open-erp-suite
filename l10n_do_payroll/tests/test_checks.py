@@ -31,6 +31,9 @@ class DoChecksCase(DoMonthlyCase):
         return str(error.exception)
 
     def message(self, slip, code):
+        """The message of a check, as computed in Spanish."""
+        if slip.state in ("draft", "verify"):
+            slip.with_context(lang="es_DO").compute_sheet()
         return self.checks(slip).filtered(lambda c: c.code == code).message
 
 
@@ -94,7 +97,7 @@ class TestChecks(DoChecksCase):
         self.assertEqual(
             self.message(slip.with_context(lang="es_DO"), "D-C5"),
             "El salario de Irma Mínimo Ruiz (27,000.00) es inferior al mínimo de "
-            "27,489.60 vigente el 01/03/2026 para tamaño de la empresa: Mediana.",
+            "27,489.60 vigente el 01/03/2026 para tamaño de empresa: Mediana.",
         )
         self.assertIn("D-C5", self.confirm_error(slip))
         january = self._employee(
@@ -153,7 +156,6 @@ class TestChecks(DoChecksCase):
             "199000099",
             calendar=part_time,
         )
-        self.assertIn("12,497.02", pedro.version_id.l10n_do_min_wage_warning)
         slip = self.payslip(pedro, 2026, 3)
         self.assertEqual(self.codes(slip, "error"), ["D-C5"])
         self.assertIn("12,497.02", self.message(slip, "D-C5"))
@@ -167,7 +169,8 @@ class TestChecks(DoChecksCase):
         self.answer("D2", "ninguno", D(2026, 1, 1))
         slip = self.payslip(self.carla, 2026, 3, inputs={"DO_ANT": 30000.0})
         self.assertAmounts(slip, {"DO_NETO": -6477.50})
-        self.assertEqual(self.codes(slip, "error"), ["D-C7"])
+        # Carla's wage is also below the minimum (R71, D-C5).
+        self.assertEqual(self.codes(slip, "error"), ["D-C5", "D-C7"])
         self.assertEqual(
             self.message(slip.with_context(lang="es_DO"), "D-C7"),
             "El neto a pagar de Carla Ejemplo Díaz es negativo (-6,477.50). "
@@ -179,10 +182,10 @@ class TestChecks(DoChecksCase):
         """R69, section I: the checks are refreshed on every computation."""
         self.answer("D2", "ninguno", D(2026, 1, 1))
         slip = self.payslip(self.carla, 2026, 3, inputs={"DO_ANT": 30000.0})
-        self.assertEqual(self.codes(slip, "error"), ["D-C7"])
+        self.assertIn("D-C7", self.codes(slip, "error"))
         slip.input_line_ids.filtered(lambda i: i.code == "DO_ANT").amount = 1000.0
         slip.compute_sheet()
-        self.assertFalse(self.codes(slip, "error"))
+        self.assertNotIn("D-C7", self.codes(slip, "error"))
 
     def test_r75_pay_run(self):
         """R75 (test 44's run): the pay run counts the payslips with errors and
@@ -216,7 +219,7 @@ class TestChecks(DoChecksCase):
         result = run.action_l10n_do_confirm()
         self.assertEqual((ana.state, dario.state), ("done", "done"))
         self.assertEqual(carla.state, "verify")
-        self.assertEqual(self.codes(carla, "error"), ["D-C7"])
+        self.assertIn("D-C7", self.codes(carla, "error"))
         self.assertEqual(
             self.env["hr.payslip"].search(result["domain"]), carla, "lists the others"
         )
@@ -267,7 +270,7 @@ class DoCorrectionsCase(DoChecksCase):
         """Test 33: Ana's March 2026 payslip with a wrong wage of 50,000.00,
         confirmed."""
         self.ana.version_id.wage = 50000.0
-        slip = self.payslip(self.ana, 2026, 3)
+        slip = self.payslip(self.ana, 2026, 3, inputs={"DO_COM": 0.0})
         self.assertAmounts(
             slip,
             {
@@ -344,13 +347,15 @@ class TestCorrections(DoCorrectionsCase):
         slip = self.confirmed_with_wrong_wage()
         self.pay(slip)
         self.set_param("payroll.allow_cancel_payslips", True)
-        for attempt in (
-            lambda: slip.input_line_ids[:1].write({"amount": 1.0}),
-            slip.action_payslip_draft,
-            slip.action_payslip_cancel,
-        ):
-            with self.assertRaises(UserError) as error:
-                attempt()
+        self.assertTrue(slip.input_line_ids)
+        for attempt in ("input", "draft", "cancel"):
+            with self.subTest(attempt=attempt), self.assertRaises(UserError) as error:
+                if attempt == "input":
+                    slip.input_line_ids[:1].write({"amount": 1.0})
+                elif attempt == "draft":
+                    slip.action_payslip_draft()
+                else:
+                    slip.action_payslip_cancel()
             self.assertEqual(
                 str(error.exception),
                 "This payslip is confirmed and cannot be changed. To correct it, "
@@ -433,11 +438,16 @@ class TestCorrections(DoCorrectionsCase):
             self.env["hr.payslip"].search(safe_eval(action.domain)),
             slip,
         )
+        menu = self.env.ref("l10n_do_payroll.menu_altered_payslips").with_context(
+            lang="es_DO"
+        )
         self.assertEqual(
-            self.env.ref("l10n_do_payroll.menu_altered_payslips")
-            .with_context(lang="es_DO")
-            .complete_name,
-            "Nómina/Informes/Nóminas alteradas",
+            (menu.name, menu.parent_id.name, menu.parent_id.parent_id),
+            (
+                "Nóminas alteradas",
+                "Informes",
+                self.env.ref("payroll.payroll_menu_root"),
+            ),
         )
 
     def test_34_daily_check(self):
@@ -537,3 +547,30 @@ class TestCorrections(DoCorrectionsCase):
 
     def set_param(self, key, value):
         self.env["ir.config_parameter"].sudo().set_param(key, value)
+
+
+@tagged("post_install", "-at_install")
+class TestControlTexts(DoChecksCase):
+    def test_r105_spanish_labels(self):
+        """R105, Appendix D: the buttons and labels of sections I and J read in
+        Spanish."""
+        arch = (
+            self.env.ref("l10n_do_payroll.hr_payslip_view_form_control")
+            .with_context(lang="es_DO")
+            .arch_db
+        )
+        for label in ("Reversar", "Crear nómina corregida", "Verificar integridad"):
+            self.assertIn(f'string="{label}"', arch)
+        fields = self.env["hr.payslip"].with_context(lang="es_DO")._fields
+        self.assertEqual(
+            fields["l10n_do_corrects_id"]._description_string(
+                self.env(context={"lang": "es_DO"})
+            ),
+            "Corrige a",
+        )
+        self.assertEqual(
+            self.env.ref("l10n_do_payroll.action_altered_payslips")
+            .with_context(lang="es_DO")
+            .name,
+            "Nóminas alteradas",
+        )

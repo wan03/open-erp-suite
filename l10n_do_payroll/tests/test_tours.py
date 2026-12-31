@@ -95,3 +95,78 @@ class TestTours(DoPayrollData, HttpCase):
         totals = {line.code: line.total for line in payslip.line_ids}
         self.assertAlmostEqual(totals["DO_DEP"], 1919.78, places=2)
         self.assertAlmostEqual(totals["DO_NETO"], 35273.57, places=2)
+
+    def test_minimum_wage_banner(self):
+        """R71: the payroll manager sees the warning on the version of an
+        employee paid below the minimum."""
+        self._setup_people()
+        employee = self._employee(
+            "Irma Mínimo Ruiz", 27000.0, "99900000086", start=D(2026, 3, 1)
+        )
+        self.start_tour(
+            f"/odoo/action-hr.open_view_employee_list_my/{employee.id}",
+            "l10n_do_payroll_minimum_tour",
+            login="nomina_admin",
+        )
+
+    def test_run_checks_and_confirmation(self):
+        """R75 (test 44): a run with Ana and Carla, Carla with an advance that
+        makes her net negative, confirmed in the browser. OCA payroll opens
+        pay runs to payroll managers only, so the manager takes the officer's
+        part of test 44 here."""
+        self._setup_people()
+        self._officer_manages_ventas()
+        self._answer("D2", "ninguno")
+        run = self.env["hr.payslip.run"].create(
+            {
+                "name": "Nómina marzo 2026",
+                "date_start": D(2026, 3, 1),
+                "date_end": D(2026, 3, 31),
+                "company_id": self.company.id,
+                "journal_id": self.journal.id,
+            }
+        )
+        ana = self.payslip(self.ana, 2026, 3)
+        carla = self.payslip(self.carla, 2026, 3, inputs={"DO_ANT": 30000.0})
+        (ana | carla).payslip_run_id = run
+        self.start_tour(
+            f"/odoo/action-payroll.hr_payslip_run_action/{run.id}",
+            "l10n_do_payroll_run_tour",
+            login="nomina_admin",
+        )
+        self.assertEqual((ana.state, carla.state), ("done", "verify"))
+
+    def test_reverse_and_correct(self):
+        """R79 (test 44): the payroll manager reverses Ana's confirmed payslip
+        and creates the corrected one."""
+        self._setup_people()
+        slip = self.payslip(self.ana, 2026, 3)
+        slip.action_payslip_done()
+        self.start_tour(
+            f"/odoo/action-payroll.hr_payslip_action/{slip.id}",
+            "l10n_do_payroll_reverse_tour",
+            login="nomina_admin",
+        )
+        self.assertTrue(slip.l10n_do_reversed)
+        self.assertEqual(slip.l10n_do_reversal_reason, "Salario incorrecto")
+        corrected = slip.l10n_do_correction_ids
+        self.assertEqual(corrected.state, "verify")
+        self.assertAlmostEqual(
+            corrected.line_ids.filtered(lambda line: line.code == "DO_NETO").total,
+            52967.35,
+            places=2,
+        )
+
+    def _answer(self, code, option):
+        decision = self.env["l10n_do.payroll.decision"].search([("code", "=", code)])
+        self.env["l10n_do.payroll.decision.answer"].create(
+            {
+                "decision_id": decision.id,
+                "option_id": decision.option_ids.filtered(
+                    lambda o: o.code == option
+                ).id,
+                "date_from": D(2026, 1, 1),
+                "adviser_name": "Contadora de prueba",
+                "company_id": self.company.id,
+            }
+        )

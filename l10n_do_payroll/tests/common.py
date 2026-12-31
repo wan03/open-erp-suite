@@ -31,6 +31,11 @@ class DoPayrollData:
         )
         cls.env.user.company_ids |= cls.company
         cls.env.user.company_id = cls.company
+        # OCA payroll numbers payslips with a sequence of the company that
+        # installed it; a company created later needs its own.
+        cls.env.ref("payroll.seq_salary_slip").sudo().copy(
+            {"company_id": cls.company.id}
+        )
         if "account.journal" in cls.env:
             cls.journal = cls.env["account.journal"].create(
                 {

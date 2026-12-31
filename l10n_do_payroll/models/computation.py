@@ -205,6 +205,8 @@ class DoComputation:
 
     def _compute(self):
         employee = self.employee
+        self._check_identity()
+        self._check_minimum_wage()
         earnings = [
             (rule, total) for rule, total in self.lines if rule._l10n_do_is_pay_item()
         ]
@@ -470,6 +472,67 @@ class DoComputation:
                         - money(min(reported, caps[1]) * rates[1] / HUNDRED)
                     )
         return {"reported": reported, "added": added}
+
+    def _check_identity(self):
+        """R70: the employee's identity documents (D-C1 to D-C4)."""
+        employee = self.employee
+        cedula, nss = employee.identification_id, employee.ssnid
+        passport = employee.passport_id
+        if not (cedula or nss or passport):
+            self.collector.check_error(
+                "D-C1",
+                self.env._(
+                    "The cédula, NSS or passport of %(employee)s is missing.",
+                    employee=employee.name,
+                ),
+            )
+        elif cedula and not employee.l10n_do_cedula_is_valid():
+            self.collector.check_error(
+                "D-C2",
+                self.env._(
+                    "The cédula %(cedula)s of %(employee)s is not valid.",
+                    cedula=cedula,
+                    employee=employee.name,
+                ),
+            )
+        elif cedula and not nss:
+            self.collector.warning(
+                "D-C3",
+                self.env._(
+                    "%(employee)s has no NSS; the TSS will identify them by their "
+                    "cédula.",
+                    employee=employee.name,
+                ),
+            )
+        elif passport and not cedula and not nss and employee.l10n_do_contributes:
+            self.collector.warning(
+                "D-C4",
+                self.env._(
+                    "%(employee)s only has a passport but contributes to Social "
+                    "Security: check their NSS.",
+                    employee=employee.name,
+                ),
+            )
+
+    def _check_minimum_wage(self):
+        """R71: each version's monthly wage against the minimum in force on the
+        lookup date (D-C5), unless it has a recorded exception (D-C6)."""
+        for version in self._pay()["versions"] or self.version:
+            message = version._l10n_do_min_wage_message(self.day, self.collector)
+            if not message:
+                continue
+            reason = version.sudo().l10n_do_min_wage_exception
+            if reason:
+                self.collector.info(
+                    "D-C6",
+                    self.env._(
+                        "Salary below the minimum with a recorded exception: "
+                        "%(reason)s.",
+                        reason=reason,
+                    ),
+                )
+            else:
+                self.collector.check_error("D-C5", message)
 
     def _identity(self):
         """The identity document of the employee used (R98)."""

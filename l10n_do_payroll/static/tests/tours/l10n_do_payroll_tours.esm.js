@@ -290,3 +290,110 @@ registry.category("web_tour.tours").add("l10n_do_payroll_payslip_tour", {
         },
     ],
 });
+
+/* R71: the version of an employee paid below the minimum shows a warning on
+ * the employee's payroll page. */
+registry.category("web_tour.tours").add("l10n_do_payroll_minimum_tour", {
+    steps: () => [
+        {
+            content: "La pestaña de nómina",
+            trigger: ".o_notebook .nav-link[name=payroll_information]",
+            run: "click",
+        },
+        {
+            content: "El aviso del salario mínimo",
+            trigger:
+                ".o_notebook .alert-warning:contains(es inferior al mínimo de 27,489.60)",
+        },
+    ],
+});
+
+/* R75 (journey of acceptance test 44): the payroll user sees the payslips of
+ * the run with errors, confirms the run, and is shown those left. */
+registry.category("web_tour.tours").add("l10n_do_payroll_run_tour", {
+    steps: () => [
+        {
+            content: "El lote avisa de las comprobaciones",
+            trigger: ".o_form_view .alert-warning:contains(nóminas con errores)",
+        },
+        {
+            content: "Una nómina con errores",
+            trigger:
+                ".o_form_view .alert-warning .o_field_widget[name=l10n_do_error_count]:contains(1)",
+        },
+        {
+            content: "Confirmar las nóminas del lote",
+            trigger: ".o_form_view button[name=action_l10n_do_confirm]",
+            run: "click",
+        },
+        {
+            content: "La lista de las nóminas no confirmadas",
+            trigger: ".o_breadcrumb:contains(Nóminas no confirmadas por errores)",
+        },
+        {
+            content: "Solo la de Carla",
+            trigger: ".o_list_view .o_data_row:contains(Carla Ejemplo Díaz)",
+        },
+        {
+            content: "Abrir la nómina de Carla",
+            trigger: ".o_list_view .o_data_row td:contains(Carla Ejemplo Díaz)",
+            run: "click",
+        },
+        {
+            content: "Las comprobaciones",
+            trigger: ".o_notebook .nav-link[name=l10n_do_checks]",
+            run: "click",
+        },
+        {
+            content: "El neto negativo",
+            trigger: ".o_field_widget[name=l10n_do_check_ids] td:contains(D-C7)",
+        },
+    ],
+});
+
+/* R79 (journey of acceptance test 44): the payroll manager reverses a
+ * confirmed payslip with a reason and creates the corrected payslip. */
+registry.category("web_tour.tours").add("l10n_do_payroll_reverse_tour", {
+    steps: () => [
+        {
+            content: "Reversar",
+            trigger:
+                ".o_form_view .o_form_statusbar button[name=action_l10n_do_reverse]",
+            run: "click",
+        },
+        {
+            content: "El motivo",
+            trigger: ".modal .o_field_widget[name=reason] textarea",
+            run: "edit Salario incorrecto",
+        },
+        {
+            content: "Confirmar el reverso",
+            trigger: ".modal button[name=action_reverse]",
+            run: "click",
+        },
+        {
+            content: "La nómina queda reversada",
+            trigger: ".o_form_view .ribbon:contains(Reversada)",
+        },
+        {
+            content: "Crear la nómina corregida",
+            trigger:
+                ".o_form_view .o_form_statusbar button[name=action_l10n_do_create_correction]",
+            run: "click",
+        },
+        {
+            content: "La nómina corregida enlaza la reversada",
+            trigger: ".o_form_view .o_field_widget[name=l10n_do_corrects_id] a",
+        },
+        {
+            content: "Calcular",
+            trigger: ".o_form_view button[name=compute_sheet]",
+            run: "click",
+        },
+        {
+            content: "Calculada",
+            trigger:
+                ".o_statusbar_status .o_arrow_button_current:not(:contains(Borrador))",
+        },
+    ],
+});
