@@ -265,6 +265,14 @@ class TestConnectionTest(BTCPaySetupCommon):
         self.b1.invalidate_recordset()
         self.assertEqual(self.run_connection_test()["C12"][0], "error")
 
+    def test_96_button(self):
+        """R96: the form's connection test button runs the twelve checks."""
+        arch = self.env["payment.provider"].get_view(
+            self.env.ref("payment.payment_provider_form").id
+        )["arch"]
+        self.assertIn('name="action_btcpay_run_connection_test"', arch)
+        self.assertIn('name="btcpay_check_ids"', arch)
+
     def test_96_timeout(self):
         """R96: every call of the connection test waits 10 seconds at most."""
         client = self.b1.with_context(btcpay_connection_test=True)._btcpay_client()

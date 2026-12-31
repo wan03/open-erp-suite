@@ -166,6 +166,10 @@ class TestPolicyChoices(BTCPaySetupCommon):
         self.assertIn("Ley 155-17", html)
         self.assertIn("GAFILAT", html)
         self.assertIn("no son asesoría legal", html)
+        # R75: the built-in rules are shown with the choice, as texts.
+        rules = str(form.rules_html)
+        self.assertIn("no añade recargo ni da descuento", rules)
+        self.assertIn("conservan sus impuestos, su moneda y su e-CF", rules)
         form.option_identification = "threshold"
         form.threshold_amount = 2000.0
         wizard = form.save()
