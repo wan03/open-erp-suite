@@ -36,6 +36,7 @@ odoo-addon-contract_sale==19.0.*
 odoo-addon-contract_termination==19.0.*
 odoo-addon-currency_rate_update==19.0.*
 odoo-addon-date_range==19.0.*
+odoo-addon-helpdesk_mgmt==19.0.*
 odoo-addon-mail_gateway==19.0.*
 odoo-addon-mail_gateway_whatsapp==19.0.*
 odoo-addon-mass_mailing_partner==19.0.*
@@ -134,6 +135,7 @@ odoo-addon-website_sale_wishlist_keep==19.0.*
 ./voip_oca_call_log
 ./voip_oca_crm
 ./website_crm_lead_capture
+./website_helpdesk_mgmt
 ./website_resource_booking
 ./website_sale_contract
 ./website_sale_contract_demo_test

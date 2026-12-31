@@ -965,3 +965,19 @@ covers = "Payments in cryptocurrencies through a BTCPay Server store, with refun
 [module.payment_btcpayserver_flow_test]
 source = "suite"
 licence = "GPL-3"
+
+# Helpdesk (survey V2 and V3, issue #298): OCA modules ported here from their latest
+# published releases (see each VENDORED.md). In no profile.
+# Their OCA base (survey §6.1, H1), released for 19.0; the services profile will name it
+# (survey R2), until then it is a dependency only.
+[module.helpdesk_mgmt]
+source = "oca"
+repo = "OCA/helpdesk"
+licence = "AGPL-3"
+dependency_only = true
+
+# H3
+[module.website_helpdesk_mgmt]
+source = "suite"
+licence = "AGPL-3"
+covers = "Helpdesk tickets from a public website form, without signing in"
