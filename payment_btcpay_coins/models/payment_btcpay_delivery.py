@@ -16,9 +16,15 @@ class PaymentBtcpayDelivery(models.Model):
     _order = "received_at desc, id desc"
 
     provider_id = fields.Many2one(
-        "payment.provider", string="Provider", required=True, ondelete="cascade", index=True
+        "payment.provider",
+        string="Provider",
+        required=True,
+        ondelete="cascade",
+        index=True,
     )
-    original_delivery_id = fields.Char(string="Original delivery", required=True, index=True)
+    original_delivery_id = fields.Char(
+        string="Original delivery", required=True, index=True
+    )
     delivery_id = fields.Char(string="Last delivery")
     event_type = fields.Char(string="Event")
     btcpay_invoice_id = fields.Char(string="BTCPay invoice")

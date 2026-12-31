@@ -31,7 +31,9 @@ class PaymentBtcpayReview(models.Model):
     partner_id = fields.Many2one(
         related="transaction_id.partner_id", store=True, string="Customer"
     )
-    invoice_ids = fields.Many2many(related="transaction_id.invoice_ids", string="Invoices")
+    invoice_ids = fields.Many2many(
+        related="transaction_id.invoice_ids", string="Invoices"
+    )
     document_names = fields.Char(string="Documents", compute="_compute_document_names")
     kind = fields.Selection(
         selection=[
@@ -168,9 +170,10 @@ class PaymentBtcpayReview(models.Model):
     def create(self, vals_list):
         for vals in vals_list:
             if vals.get("name", "/") == "/":
-                vals["name"] = self.env["ir.sequence"].sudo().next_by_code(
-                    "payment.btcpay.review"
-                ) or "/"
+                vals["name"] = (
+                    self.env["ir.sequence"].sudo().next_by_code("payment.btcpay.review")
+                    or "/"
+                )
         return super().create(vals_list)
 
     @api.model
@@ -179,7 +182,11 @@ class PaymentBtcpayReview(models.Model):
         (R56). Staff get a to-do and the customer an email (R57)."""
         values = self._btcpay_amount_values(tx)
         review = self.search(
-            [("transaction_id", "=", tx.id), ("kind", "=", kind), ("state", "=", "open")],
+            [
+                ("transaction_id", "=", tx.id),
+                ("kind", "=", kind),
+                ("state", "=", "open"),
+            ],
             limit=1,
         )
         lang = tx._btcpay_staff_lang()
@@ -193,7 +200,9 @@ class PaymentBtcpayReview(models.Model):
                 summary=self.with_context(lang=user.lang or lang).env._(
                     "Review crypto payment"
                 ),
-                user_id=(user or self.env.ref("base.user_admin", False) or self.env.user).id,
+                user_id=(
+                    user or self.env.ref("base.user_admin", False) or self.env.user
+                ).id,
             )
             if kind in CUSTOMER_MAIL_KINDS and tx.partner_id.email:
                 template = self.env.ref(
@@ -213,7 +222,9 @@ class PaymentBtcpayReview(models.Model):
             return
         if not self.env.user.has_group("account.group_account_manager"):
             raise AccessError(
-                self.env._("Only billing administrators can decide crypto payment reviews.")
+                self.env._(
+                    "Only billing administrators can decide crypto payment reviews."
+                )
             )
 
     def _btcpay_check_open(self, kinds=None):

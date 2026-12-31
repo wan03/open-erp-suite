@@ -415,9 +415,7 @@ class BTCPayController(http.Controller):
                 return request.redirect(existing_invoice["checkoutLink"], local=False)
 
         try:
-            invoice = client.create_invoice(
-                **tx_sudo._btcpay_invoice_request_values()
-            )
+            invoice = client.create_invoice(**tx_sudo._btcpay_invoice_request_values())
         except GreenfieldError as error:
             # Same as above: keep BTCPay outages away from the buyer as a
             # controlled error instead of a raw 500 page. Log the detail,

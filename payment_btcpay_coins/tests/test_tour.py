@@ -60,6 +60,8 @@ class TestTour(BTCPayCoinsHttpCommon):
         finally:
             stop.set()
             notifier.join(timeout=60)
-        tx = self.env["payment.transaction"].search([("invoice_ids", "in", self.f1.ids)])
+        tx = self.env["payment.transaction"].search(
+            [("invoice_ids", "in", self.f1.ids)]
+        )
         self.assertEqual(tx.state, "pending")
         self.assertEqual(tx.payment_method_id, self.coin_btc)

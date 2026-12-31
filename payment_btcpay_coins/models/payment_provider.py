@@ -104,7 +104,9 @@ class PaymentProvider(models.Model):
 
     # === R66 === #
     btcpay_api_key_hint = fields.Char(
-        string="API key hint", compute="_compute_btcpay_hints", groups="base.group_system"
+        string="API key hint",
+        compute="_compute_btcpay_hints",
+        groups="base.group_system",
     )
     btcpay_webhook_secret_hint = fields.Char(
         string="Webhook secret hint",
@@ -156,7 +158,9 @@ class PaymentProvider(models.Model):
                     "The list of coins enabled in BTCPay has not been read yet."
                 )
             else:
-                local = pytz.utc.localize(provider.btcpay_store_methods_read_at).astimezone(tz)
+                local = pytz.utc.localize(
+                    provider.btcpay_store_methods_read_at
+                ).astimezone(tz)
                 provider.btcpay_snapshot_warning = self.env._(
                     "The list of coins enabled in BTCPay has not been updated since "
                     "%(date)s.",
@@ -183,7 +187,9 @@ class PaymentProvider(models.Model):
 
     def _compute_btcpay_hints(self):
         for provider in self:
-            provider.btcpay_api_key_hint = provider._btcpay_hint(provider.btcpay_api_key)
+            provider.btcpay_api_key_hint = provider._btcpay_hint(
+                provider.btcpay_api_key
+            )
             provider.btcpay_webhook_secret_hint = provider._btcpay_hint(
                 provider.btcpay_webhook_secret
             )
@@ -214,8 +220,12 @@ class PaymentProvider(models.Model):
         """R2: a BTCPay provider takes coins and the base's generic method only."""
         for provider in self.filtered(lambda p: p.code == "btcpayserver"):
             methods = provider.with_context(active_test=False).payment_method_ids
-            if methods.filtered(lambda m: not m.is_btcpay_coin and m.code != GENERIC_CODE):
-                raise ValidationError(self.env._("This provider only accepts BTCPay coins."))
+            if methods.filtered(
+                lambda m: not m.is_btcpay_coin and m.code != GENERIC_CODE
+            ):
+                raise ValidationError(
+                    self.env._("This provider only accepts BTCPay coins.")
+                )
 
     # === CRUD === #
 
@@ -229,7 +239,9 @@ class PaymentProvider(models.Model):
     @api.model_create_multi
     def create(self, vals_list):
         providers = super().create(vals_list)
-        providers.filtered(lambda p: p.code == "btcpayserver")._btcpay_sync_availability()
+        providers.filtered(
+            lambda p: p.code == "btcpayserver"
+        )._btcpay_sync_availability()
         return providers
 
     def _btcpay_audit_value(self, fname):
@@ -256,15 +268,17 @@ class PaymentProvider(models.Model):
             for fname in audited:
                 new = provider._btcpay_audit_value(fname)
                 if new != before[provider.id][fname]:
-                    Audit._log(provider, self._name, fname, before[provider.id][fname], new)
+                    Audit._log(
+                        provider, self._name, fname, before[provider.id][fname], new
+                    )
         btcpay = self.filtered(lambda p: p.code == "btcpayserver")
         if "payment_method_ids" in vals or "code" in vals:
             btcpay._btcpay_sync_availability()
         if vals.get("state") in ("test", "enabled"):
             # R57: the responsible defaults to the user who enables the provider.
-            btcpay.filtered(lambda p: not p.btcpay_review_user_id).btcpay_review_user_id = (
-                self.env.user
-            )
+            btcpay.filtered(
+                lambda p: not p.btcpay_review_user_id
+            ).btcpay_review_user_id = self.env.user
         if CREDENTIAL_FIELDS & set(vals):
             for provider in btcpay.filtered(lambda p: p._btcpay_credentials_complete()):
                 provider._btcpay_try_refresh_store_methods()
@@ -272,14 +286,15 @@ class PaymentProvider(models.Model):
 
     def _btcpay_sync_availability(self):
         """R3: one active row per linked coin; rows of unlinked coins archived."""
-        Row = self.env["payment.btcpay.coin.availability"].sudo().with_context(
-            active_test=False
+        Row = (
+            self.env["payment.btcpay.coin.availability"]
+            .sudo()
+            .with_context(active_test=False)
         )
         for provider in self:
-            coins = (
-                provider.with_context(active_test=False)
-                .payment_method_ids.filtered("is_btcpay_coin")
-            )
+            coins = provider.with_context(
+                active_test=False
+            ).payment_method_ids.filtered("is_btcpay_coin")
             rows = Row.search([("provider_id", "=", provider.id)])
             for coin in coins:
                 row = rows.filtered(lambda r, c=coin: r.payment_method_id == c)
@@ -293,16 +308,18 @@ class PaymentProvider(models.Model):
                     )
                 elif not row.active:
                     row.active = True
-            rows.filtered(lambda r: r.active and r.payment_method_id not in coins).write(
-                {"active": False}
-            )
+            rows.filtered(
+                lambda r, coins=coins: r.active and r.payment_method_id not in coins
+            ).write({"active": False})
 
     # === R4: store snapshot === #
 
     def _btcpay_snapshot_codes(self):
         self.ensure_one()
         return {
-            c.strip() for c in (self.btcpay_store_method_codes or "").split(",") if c.strip()
+            c.strip()
+            for c in (self.btcpay_store_method_codes or "").split(",")
+            if c.strip()
         }
 
     def _btcpay_snapshot_fresh(self):
@@ -365,7 +382,9 @@ class PaymentProvider(models.Model):
         self.ensure_one()
         pair = f"{crypto}_{currency_name}"
         Cache = self.env["payment.btcpay.rate.cache"].sudo()
-        row = Cache.search([("provider_id", "=", self.id), ("pair", "=", pair)], limit=1)
+        row = Cache.search(
+            [("provider_id", "=", self.id), ("pair", "=", pair)], limit=1
+        )
         now = fields.Datetime.now()
         if row and row.read_at >= now - RATE_TTL:
             return {"rate": row.rate, "error": row.error}

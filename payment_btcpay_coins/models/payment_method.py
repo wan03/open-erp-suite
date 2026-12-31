@@ -57,7 +57,9 @@ class PaymentMethod(models.Model):
 
     def _btcpay_method_code_list(self):
         self.ensure_one()
-        return [c.strip() for c in (self.btcpay_method_codes or "").split(",") if c.strip()]
+        return [
+            c.strip() for c in (self.btcpay_method_codes or "").split(",") if c.strip()
+        ]
 
     def _btcpay_is_generic(self):
         self.ensure_one()
@@ -66,7 +68,9 @@ class PaymentMethod(models.Model):
     @api.model
     def _btcpay_coin_of_method_code(self, method_code):
         """The coin whose BTCPay method ids include ``method_code``."""
-        coins = self.with_context(active_test=False).search([("is_btcpay_coin", "=", True)])
+        coins = self.with_context(active_test=False).search(
+            [("is_btcpay_coin", "=", True)]
+        )
         return coins.filtered(lambda c: method_code in c._btcpay_method_code_list())[:1]
 
     def _btcpay_wait_text(self):
@@ -89,7 +93,9 @@ class PaymentMethod(models.Model):
                 currency,
                 self.env.context.get("btcpay_amount"),
             ).filtered("is_btcpay_coin")
-            return _("Accepted coins: %(coins)s.", coins=", ".join(coins.mapped("name")))
+            return _(
+                "Accepted coins: %(coins)s.", coins=", ".join(coins.mapped("name"))
+            )
         if not self.is_btcpay_coin:
             return ""
         if self.btcpay_wait_kind == "bitcoin":
@@ -126,7 +132,9 @@ class PaymentMethod(models.Model):
             if method.is_btcpay_coin or method.code == GENERIC_CODE:
                 continue
             if any(p.code == "btcpayserver" for p in method.provider_ids):
-                raise ValidationError(self.env._("This provider only accepts BTCPay coins."))
+                raise ValidationError(
+                    self.env._("This provider only accepts BTCPay coins.")
+                )
 
     def write(self, vals):
         providers_before = self.provider_ids if "provider_ids" in vals else None

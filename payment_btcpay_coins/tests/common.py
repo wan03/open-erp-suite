@@ -140,14 +140,17 @@ class FakeBTCPay:
             return FakeResponse(404, {"code": "not-found", "message": "Unknown"})
         return answer
 
-    def _route(self, method, path, query, body):  # noqa: C901
+    def _route(self, method, path, query, body):
         parts = path.strip("/").split("/")
         if path == "/health" and method == "GET":
             return FakeResponse(200, {"synchronized": True})
         if path == "/api-keys/current" and method == "GET":
             return FakeResponse(
                 200,
-                {"label": "Clave", "permissions": [f"{p}:{STORE}" for p in PERMISSIONS]},
+                {
+                    "label": "Clave",
+                    "permissions": [f"{p}:{STORE}" for p in PERMISSIONS],
+                },
             )
         if path == "/server/info" and method == "GET":
             return FakeResponse(
@@ -397,7 +400,9 @@ class BTCPayCoinsCommon(AccountPaymentCommon):
         cls.coin_tron = cls.env.ref(
             "payment_btcpay_coins.payment_method_btcpay_usdt_tron"
         )
-        cls.coin_eth = cls.env.ref("payment_btcpay_coins.payment_method_btcpay_usdt_eth")
+        cls.coin_eth = cls.env.ref(
+            "payment_btcpay_coins.payment_method_btcpay_usdt_eth"
+        )
         cls.coin_xmr = cls.env.ref("payment_btcpay_coins.payment_method_btcpay_xmr")
         cls.generic = cls.env.ref("payment_btcpayserver.payment_method_btcpayserver")
         cls.place = {
@@ -662,4 +667,6 @@ class BTCPayCoinsHttpCommon(BTCPayCoinsCommon, PaymentHttpCommon):
         return self.W("InvoiceProcessing", invoice_id)
 
     def reviews(self, tx):
-        return self.env["payment.btcpay.review"].search([("transaction_id", "=", tx.id)])
+        return self.env["payment.btcpay.review"].search(
+            [("transaction_id", "=", tx.id)]
+        )

@@ -91,9 +91,9 @@ class TestSecurity(BTCPayCoinsHttpCommon):
         response = self.post_webhook(BODY_40, signature=SIG_40)
         self.assertEqual(response.status_code, 200)
         self.assertEqual(len(self.fake.calls_to("GET", "/invoices/INV1")), gets)
-        redelivery = BODY_40.replace(b'"deliveryId":"D1"', b'"deliveryId":"D2"').replace(
-            b'"isRedelivery":false', b'"isRedelivery":true'
-        )
+        redelivery = BODY_40.replace(
+            b'"deliveryId":"D1"', b'"deliveryId":"D2"'
+        ).replace(b'"isRedelivery":false', b'"isRedelivery":true')
         response = self.post_webhook(redelivery)
         self.assertEqual(response.status_code, 200)
         self.assertEqual(len(self.fake.calls_to("GET", "/invoices/INV1")), gets)

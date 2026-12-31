@@ -13,8 +13,10 @@ def post_init_hook(env):
     generic = env.ref(
         "payment_btcpayserver.payment_method_btcpayserver", raise_if_not_found=False
     )
-    coins = env["payment.method"].with_context(active_test=False).search(
-        [("code", "in", DEFAULT_COINS)]
+    coins = (
+        env["payment.method"]
+        .with_context(active_test=False)
+        .search([("code", "in", DEFAULT_COINS)])
     )
     providers = env["payment.provider"].search([("code", "=", "btcpayserver")])
     for provider in providers:

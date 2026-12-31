@@ -26,7 +26,9 @@ class BTCPayCoinsPaymentPortal(account_payment.PaymentPortal):
 class BTCPayCoinsPortalAccount(account_portal.PortalAccount):
     def _invoice_get_page_view_values(self, invoice, access_token, **kwargs):
         Tx = request.env["payment.transaction"]
-        amount = self._cast_as_float(kwargs.get("amount")) if kwargs.get("amount") else None
+        amount = (
+            self._cast_as_float(kwargs.get("amount")) if kwargs.get("amount") else None
+        )
         _set_page_context(
             Tx._btcpay_place_for(invoices=invoice.sudo()),
             amount or invoice.amount_residual,
@@ -40,4 +42,6 @@ class BTCPayCoinsPortalAccount(account_portal.PortalAccount):
                 Tx._btcpay_place_for(invoices=overdue_invoices.sudo()),
                 sum(overdue_invoices.mapped("amount_residual")),
             )
-        return super()._overdue_invoices_get_page_view_values(overdue_invoices, **kwargs)
+        return super()._overdue_invoices_get_page_view_values(
+            overdue_invoices, **kwargs
+        )

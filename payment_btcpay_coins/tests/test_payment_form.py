@@ -161,9 +161,7 @@ class TestPaymentForm(BTCPayCoinsHttpCommon):
             "Esta moneda no está disponible para este pago.",
         )
         self.assertFalse(
-            self.env["payment.transaction"].search(
-                [("invoice_ids", "in", self.f1.ids)]
-            )
+            self.env["payment.transaction"].search([("invoice_ids", "in", self.f1.ids)])
         )
 
     def test_12_invoice_request(self):
@@ -198,7 +196,9 @@ class TestPaymentForm(BTCPayCoinsHttpCommon):
         self.pay(self.f1, self.coin_ln)
         body = self.fake.calls_to("POST", "/invoices")[-1]["json"]
         self.assertEqual(body["checkout"]["paymentMethods"], ["BTC-LN"])
-        self._set_snapshot(["BTC-CHAIN", "BTC-LN", "BTC-LNURL", "USDT-TRON", "XMR-CHAIN"])
+        self._set_snapshot(
+            ["BTC-CHAIN", "BTC-LN", "BTC-LNURL", "USDT-TRON", "XMR-CHAIN"]
+        )
         self.pay(self.f4, self.coin_ln)
         body = self.fake.calls_to("POST", "/invoices")[-1]["json"]
         self.assertEqual(body["checkout"]["paymentMethods"], ["BTC-LN", "BTC-LNURL"])
@@ -241,12 +241,19 @@ class TestPaymentForm(BTCPayCoinsHttpCommon):
         self.assertEqual(self.checkout(values).status_code, 303)
         self.assertEqual(len(self.fake.calls_to("POST", "/invoices")), 1)
         response = self.checkout(values)
-        self.assertEqual(response.headers["Location"], self.fake.invoices["INV1"]["checkoutLink"])
+        self.assertEqual(
+            response.headers["Location"], self.fake.invoices["INV1"]["checkoutLink"]
+        )
         self.assertEqual(len(self.fake.calls_to("POST", "/invoices")), 1)
-        self.fake.invoices["INV1"]["checkout"]["paymentMethods"] = ["BTC-CHAIN", "BTC-LN"]
+        self.fake.invoices["INV1"]["checkout"]["paymentMethods"] = [
+            "BTC-CHAIN",
+            "BTC-LN",
+        ]
         response = self.checkout(values)
         self.assertEqual(len(self.fake.calls_to("POST", "/invoices")), 2)
-        self.assertEqual(response.headers["Location"], self.fake.invoices["INV2"]["checkoutLink"])
+        self.assertEqual(
+            response.headers["Location"], self.fake.invoices["INV2"]["checkoutLink"]
+        )
 
     def test_17_generic_method(self):
         """Test 17 (R7, R8, R10, R47): the generic method offers the union of
@@ -285,7 +292,9 @@ class TestPaymentForm(BTCPayCoinsHttpCommon):
                 "is_published": True,
                 "company_id": self.c1.id,
                 "journal_id": self.banco.id,
-                "payment_method_ids": [(6, 0, self.env.ref("payment.payment_method_card").ids)],
+                "payment_method_ids": [
+                    (6, 0, self.env.ref("payment.payment_method_card").ids)
+                ],
             }
         )
         self.env.ref("payment.payment_method_card").active = True
@@ -295,7 +304,8 @@ class TestPaymentForm(BTCPayCoinsHttpCommon):
         response = self.url_open(self.f1.get_portal_url())
         context = self._get_payment_context(response)
         self.assertIn(
-            self.env.ref("payment.payment_method_card").id, context["payment_method_ids"]
+            self.env.ref("payment.payment_method_card").id,
+            context["payment_method_ids"],
         )
         self.assertIn(f'data-provider-id="{other.id}"', response.text)
 

@@ -17,7 +17,13 @@ from .common import NOW, BTCPayCoinsCommon
 COINS = {
     # code: (name, method ids, refund route, address rule, active)
     "btcpay_btc": ("Bitcoin", ["BTC-CHAIN"], "btcpay", False, True),
-    "btcpay_btc_ln": ("Bitcoin Lightning", ["BTC-LN", "BTC-LNURL"], "btcpay", False, True),
+    "btcpay_btc_ln": (
+        "Bitcoin Lightning",
+        ["BTC-LN", "BTC-LNURL"],
+        "btcpay",
+        False,
+        True,
+    ),
     "btcpay_usdt_tron": ("USDT (Tron)", ["USDT-TRON"], "manual", "tron", True),
     "btcpay_usdt_eth": ("USDT (Ethereum)", ["USDT-ETHEREUM"], "manual", "evm", True),
     "btcpay_usdt_polygon": ("USDT (Polygon)", ["USDT-POLYGON"], "manual", "evm", True),
@@ -224,9 +230,9 @@ class TestCoins(BTCPayCoinsCommon):
         before = Audit.search([("provider_id", "=", self.b1.id)])
         with Form(self.b1.with_context(btcpay_skip_webhook_sync=True)) as form:
             form.btcpay_payment_window = 20
-        self.b1.with_context(btcpay_skip_webhook_sync=True).btcpay_api_key = (
-            "TEST-API-KEY-0002"
-        )
+        self.b1.with_context(
+            btcpay_skip_webhook_sync=True
+        ).btcpay_api_key = "TEST-API-KEY-0002"
         rows = (
             Audit.with_context(lang="es_DO").search([("provider_id", "=", self.b1.id)])
             - before

@@ -15,7 +15,11 @@ class PaymentBtcpayAudit(models.Model):
     _order = "changed_at desc, id desc"
 
     provider_id = fields.Many2one(
-        "payment.provider", string="Provider", required=True, ondelete="cascade", index=True
+        "payment.provider",
+        string="Provider",
+        required=True,
+        ondelete="cascade",
+        index=True,
     )
     user_id = fields.Many2one("res.users", string="User", required=True)
     changed_at = fields.Datetime(string="Changed on", required=True)

@@ -16,7 +16,11 @@ class PaymentBtcpayCoinAvailability(models.Model):
     _order = "sequence, payment_method_sequence, id"
 
     provider_id = fields.Many2one(
-        "payment.provider", string="Provider", required=True, ondelete="cascade", index=True
+        "payment.provider",
+        string="Provider",
+        required=True,
+        ondelete="cascade",
+        index=True,
     )
     payment_method_id = fields.Many2one(
         "payment.method",
@@ -42,9 +46,7 @@ class PaymentBtcpayCoinAvailability(models.Model):
     is_active_in_store = fields.Boolean(
         string="Active in BTCPay", compute="_compute_is_active_in_store"
     )
-    rate = fields.Float(
-        string="Exchange rate", compute="_compute_rate", digits=(16, 8)
-    )
+    rate = fields.Float(string="Exchange rate", compute="_compute_rate", digits=(16, 8))
     refund_route = fields.Selection(related="payment_method_id.btcpay_refund_route")
 
     _provider_coin_unique = models.Constraint(

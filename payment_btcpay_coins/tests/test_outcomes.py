@@ -36,11 +36,14 @@ class TestOutcomes(BTCPayCoinsHttpCommon):
         self.assertEqual(self.tx.btcpay_invoiceId, "INV1")
 
     def mails_to(self, partner, subject):
-        return self.env["mail.mail"].search(
-            [("recipient_ids", "in", partner.ids), ("subject", "ilike", subject)]
-        ) | self.env["mail.message"].search(
-            [("partner_ids", "in", partner.ids), ("subject", "ilike", subject)]
-        ).mail_ids
+        return (
+            self.env["mail.mail"].search(
+                [("recipient_ids", "in", partner.ids), ("subject", "ilike", subject)]
+            )
+            | self.env["mail.message"]
+            .search([("partner_ids", "in", partner.ids), ("subject", "ilike", subject)])
+            .mail_ids
+        )
 
     def post_process(self, tx=None):
         txs = tx or self.env["payment.transaction"].search(
@@ -65,8 +68,12 @@ class TestOutcomes(BTCPayCoinsHttpCommon):
             "tardar hasta una hora.",
             message,
         )
-        html = self.env["ir.qweb"].with_context(lang="es_DO")._render(
-            "payment.state_header", {"tx": self.tx.sudo(), "is_processing": False}
+        html = (
+            self.env["ir.qweb"]
+            .with_context(lang="es_DO")
+            ._render(
+                "payment.state_header", {"tx": self.tx.sudo(), "is_processing": False}
+            )
         )
         self.assertIn("Recibimos su pago en Bitcoin.", str(html))
 
@@ -126,7 +133,10 @@ class TestOutcomes(BTCPayCoinsHttpCommon):
     def underpay(self):
         self.fake.paid["INV1"] = {"BTC-CHAIN": "0.00025"}
         self.fake.set_invoice(
-            "INV1", status="Expired", additionalStatus="PaidPartial", paidAmount="1475.00"
+            "INV1",
+            status="Expired",
+            additionalStatus="PaidPartial",
+            paidAmount="1475.00",
         )
         self.W("InvoiceExpired", "INV1")
 
@@ -230,7 +240,9 @@ class TestOutcomes(BTCPayCoinsHttpCommon):
     def test_28_overpaid(self):
         """Test 28 (R36, R41): an overpayment confirms the amount due and opens
         a review for the excess."""
-        self.settle(self.tx, paid="0.0005", additionalStatus="PaidOver", paidAmount="2655.00")
+        self.settle(
+            self.tx, paid="0.0005", additionalStatus="PaidOver", paidAmount="2655.00"
+        )
         self.assertEqual(self.tx.state, "done")
         review = self.reviews(self.tx)
         self.assertEqual(review.kind, "overpaid")
@@ -273,8 +285,10 @@ class TestOutcomes(BTCPayCoinsHttpCommon):
         review.with_user(self.acc).action_reject()
         self.assertEqual(self.tx.state, "cancel")
         self.assertEqual(review.state, "closed")
-        other = self.env["payment.btcpay.review"].sudo().create(
-            {"transaction_id": self.tx.id, "kind": "unconfirmed"}
+        other = (
+            self.env["payment.btcpay.review"]
+            .sudo()
+            .create({"transaction_id": self.tx.id, "kind": "unconfirmed"})
         )
         with self.assertRaisesRegex(UserError, "nota"):
             other.with_user(self.acc).with_context(lang="es_DO").action_close()
@@ -405,7 +419,9 @@ class TestOutcomes(BTCPayCoinsHttpCommon):
         the invoice in BTCPay."""
         self.underpay()
         tx = self.tx.with_context(lang="es_DO")
-        status = dict(tx._fields["btcpay_invoice_status"]._description_selection(tx.env))
+        status = dict(
+            tx._fields["btcpay_invoice_status"]._description_selection(tx.env)
+        )
         additional = dict(
             tx._fields["btcpay_additional_status"]._description_selection(tx.env)
         )

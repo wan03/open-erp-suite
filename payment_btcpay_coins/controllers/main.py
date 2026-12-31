@@ -98,7 +98,9 @@ class BTCPayCoinsController(BTCPayController):
                 {
                     "provider_id": provider.id,
                     "original_delivery_id": original_id,
-                    "delivery_id": delivery_id if isinstance(delivery_id, str) else False,
+                    "delivery_id": delivery_id
+                    if isinstance(delivery_id, str)
+                    else False,
                     "event_type": str(data.get("type") or "")[:64],
                     "btcpay_invoice_id": str(data.get("invoiceId") or "")[:64] or False,
                     "result": "processed",

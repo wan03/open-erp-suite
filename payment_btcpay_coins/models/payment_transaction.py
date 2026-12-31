@@ -1,7 +1,7 @@
 # Copyright 2026 open-erp-suite contributors
 # License GPL-3.0 or later (https://www.gnu.org/licenses/gpl).
 
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 
 from odoo import api, fields, models
 from odoo.exceptions import ValidationError
@@ -50,7 +50,9 @@ def _to_float(value):
 
 def _to_datetime(timestamp):
     try:
-        return datetime.utcfromtimestamp(int(timestamp))
+        return datetime.fromtimestamp(int(timestamp), tz=timezone.utc).replace(
+            tzinfo=None
+        )
     except (TypeError, ValueError, OverflowError):
         return False
 
@@ -65,7 +67,10 @@ class PaymentTransaction(models.Model):
         STATUSES, string="BTCPay status", readonly=True, copy=False
     )
     btcpay_additional_status = fields.Selection(
-        ADDITIONAL_STATUSES, string="BTCPay additional status", readonly=True, copy=False
+        ADDITIONAL_STATUSES,
+        string="BTCPay additional status",
+        readonly=True,
+        copy=False,
     )
     btcpay_paid_amount = fields.Monetary(
         string="Received value", readonly=True, copy=False
@@ -113,7 +118,10 @@ class PaymentTransaction(models.Model):
         string="Document in the portal", compute="_compute_btcpay_document_names"
     )
     btcpay_credited_review_id = fields.Many2one(
-        "payment.btcpay.review", string="Credited from review", readonly=True, copy=False
+        "payment.btcpay.review",
+        string="Credited from review",
+        readonly=True,
+        copy=False,
     )
     btcpay_review_ids = fields.One2many(
         "payment.btcpay.review", "transaction_id", string="Crypto payment reviews"
@@ -174,7 +182,9 @@ class PaymentTransaction(models.Model):
             return "quotation"
         if invoices:
             lines = invoices.sudo().invoice_line_ids
-            if "contract_line_id" in lines._fields and lines.filtered("contract_line_id"):
+            if "contract_line_id" in lines._fields and lines.filtered(
+                "contract_line_id"
+            ):
                 return "contract"
             return "invoice"
         return "donation" if is_donation else "link"
@@ -185,7 +195,9 @@ class PaymentTransaction(models.Model):
         self.ensure_one()
         return {
             "invoices": self.invoice_ids,
-            "sale_orders": self.sale_order_ids if "sale_order_ids" in self._fields else None,
+            "sale_orders": self.sale_order_ids
+            if "sale_order_ids" in self._fields
+            else None,
             "pos_orders": self.pos_order_id if "pos_order_id" in self._fields else None,
             "is_donation": self.is_donation if "is_donation" in self._fields else False,
         }
@@ -212,7 +224,11 @@ class PaymentTransaction(models.Model):
         return self._btcpay_place_for(is_donation=bool(kwargs.get("is_donation")))
 
     def _btcpay_place_record(self, code):
-        return self.env["payment.btcpay.place"].sudo().search([("code", "=", code)], limit=1)
+        return (
+            self.env["payment.btcpay.place"]
+            .sudo()
+            .search([("code", "=", code)], limit=1)
+        )
 
     def _btcpay_is_offered(self):
         """R17, R9: whether the coin is still offered for this transaction."""
@@ -309,7 +325,9 @@ class PaymentTransaction(models.Model):
             "monitoringMinutes": provider.btcpay_monitoring_hours * 60,
             "speedPolicy": provider.btcpay_speed_policy or "MediumSpeed",
             "paymentTolerance": 0,
-            "redirectURL": urls.urljoin(provider.get_base_url(), "/payment/btcpay/return"),
+            "redirectURL": urls.urljoin(
+                provider.get_base_url(), "/payment/btcpay/return"
+            ),
             "redirectAutomatically": True,
         }
         checkout.update(
@@ -344,7 +362,10 @@ class PaymentTransaction(models.Model):
     def _btcpay_checkout_refusal(self):
         """R70, R9: the message refusing the checkout, or None."""
         self.ensure_one()
-        if self.create_date and fields.Datetime.now() - self.create_date > STALE_CHECKOUT:
+        if (
+            self.create_date
+            and fields.Datetime.now() - self.create_date > STALE_CHECKOUT
+        ):
             return "stale"
         if self._btcpay_needs_offer_check() and not self._btcpay_is_offered():
             return "unavailable"
@@ -373,7 +394,9 @@ class PaymentTransaction(models.Model):
         paid = [m for m in methods if _to_float(m.get("paymentMethodPaid")) > 0]
         main = max(
             paid,
-            key=lambda m: _to_float(m.get("paymentMethodPaid")) * _to_float(m.get("rate")),
+            key=lambda m: (
+                _to_float(m.get("paymentMethodPaid")) * _to_float(m.get("rate"))
+            ),
             default=None,
         )
         status = invoice.get("status")
@@ -443,7 +466,9 @@ class PaymentTransaction(models.Model):
         facts, paid_methods = self._btcpay_read_facts(invoice)
         status = (invoice.get("status") or "").strip()
         additional = (invoice.get("additionalStatus") or "None").strip() or "None"
-        facts["btcpay_status"] = status if additional == "None" else f"{status}/{additional}"
+        facts["btcpay_status"] = (
+            status if additional == "None" else f"{status}/{additional}"
+        )
         if payment_data.get("txid"):
             facts["btcpay_txid"] = payment_data["txid"]
         self.write(facts)
@@ -462,18 +487,7 @@ class PaymentTransaction(models.Model):
         the customer's language."""
         _ = self.env._
         if self.state == "done":
-            if status != "Settled":
-                label = dict(self._fields["btcpay_invoice_status"]._description_selection(
-                    self.with_context(lang=self._btcpay_staff_lang()).env
-                )).get(status, status)
-                self._btcpay_open_review(
-                    "reversed",
-                    message=self.with_context(lang=self._btcpay_staff_lang()).env._(
-                        "BTCPay changed this invoice to %(status)s after the payment "
-                        "was confirmed.",
-                        status=label,
-                    ),
-                )
+            self._btcpay_apply_after_done(status)
             return
         if status == "New":
             return
@@ -499,25 +513,7 @@ class PaymentTransaction(models.Model):
                     self._btcpay_open_review("overpaid")
                 self._btcpay_check_documents_open()
         elif status == "Expired":
-            if additional == "PaidPartial":
-                self._set_canceled(
-                    state_message=_(
-                        "Incomplete payment: received %(received)s of %(total)s.",
-                        received=self._btcpay_format(self.btcpay_paid_amount),
-                        total=self._btcpay_format(self.amount),
-                    )
-                )
-                self._btcpay_open_review("underpaid")
-            elif additional == "PaidLate":
-                if self.state in ("draft", "pending"):
-                    self._set_canceled(
-                        state_message=_("The payment arrived after the time to pay.")
-                    )
-                review = self._btcpay_open_review("late")
-                if review and self.provider_id.btcpay_late_payment == "credit":
-                    review.sudo()._btcpay_credit(automatic=True)
-            else:
-                self._set_canceled()
+            self._btcpay_apply_expired(additional)
         elif status == "Invalid":
             if self.state in ("draft", "pending"):
                 self._set_error(_("The payment was not confirmed on the network."))
@@ -525,6 +521,46 @@ class PaymentTransaction(models.Model):
                 self._btcpay_open_review("unconfirmed")
         else:
             self._set_error(_("Unknown BTCPay status: %(status)s.", status=status))
+
+    def _btcpay_apply_after_done(self, status):
+        """R39: a done transaction stays done; a change opens a review."""
+        if status == "Settled":
+            return
+        staff = self.with_context(lang=self._btcpay_staff_lang())
+        label = dict(
+            self._fields["btcpay_invoice_status"]._description_selection(staff.env)
+        ).get(status, status)
+        self._btcpay_open_review(
+            "reversed",
+            message=staff.env._(
+                "BTCPay changed this invoice to %(status)s after the payment "
+                "was confirmed.",
+                status=label,
+            ),
+        )
+
+    def _btcpay_apply_expired(self, additional):
+        """R34, R35: an expired invoice, with or without money."""
+        _ = self.env._
+        if additional == "PaidPartial":
+            self._set_canceled(
+                state_message=_(
+                    "Incomplete payment: received %(received)s of %(total)s.",
+                    received=self._btcpay_format(self.btcpay_paid_amount),
+                    total=self._btcpay_format(self.amount),
+                )
+            )
+            self._btcpay_open_review("underpaid")
+        elif additional == "PaidLate":
+            if self.state in ("draft", "pending"):
+                self._set_canceled(
+                    state_message=_("The payment arrived after the time to pay.")
+                )
+            review = self._btcpay_open_review("late")
+            if review and self.provider_id.btcpay_late_payment == "credit":
+                review.sudo()._btcpay_credit(automatic=True)
+        else:
+            self._set_canceled()
 
     def _btcpay_check_before_done(self, paid_methods):
         """R50: currency, amount, paid amount and paid methods. Opens a review
@@ -566,7 +602,8 @@ class PaymentTransaction(models.Model):
             closed = all(o.state == "cancel" for o in orders.sudo())
         elif invoices:
             closed = all(
-                i.state == "cancel" or i.payment_state in ("paid", "in_payment", "reversed")
+                i.state == "cancel"
+                or i.payment_state in ("paid", "in_payment", "reversed")
                 for i in invoices.sudo()
             )
         if closed:
@@ -575,11 +612,15 @@ class PaymentTransaction(models.Model):
     def _btcpay_open_review(self, kind, message=None):
         """R56: one open review per transaction and kind."""
         self.ensure_one()
-        return self.env["payment.btcpay.review"].sudo()._btcpay_open(self, kind, message)
+        return (
+            self.env["payment.btcpay.review"].sudo()._btcpay_open(self, kind, message)
+        )
 
     def _btcpay_trigger_post_processing(self):
         """R42: post-process at once instead of at the next cron run."""
-        cron = self.env.ref("payment.cron_post_process_payment_tx", raise_if_not_found=False)
+        cron = self.env.ref(
+            "payment.cron_post_process_payment_tx", raise_if_not_found=False
+        )
         if cron:
             cron.sudo()._trigger()
 
@@ -608,7 +649,9 @@ class PaymentTransaction(models.Model):
                     )
                     or coin
                 )
-            wait = coin._btcpay_wait_text() if coin.is_btcpay_coin else _("up to an hour")
+            wait = (
+                coin._btcpay_wait_text() if coin.is_btcpay_coin else _("up to an hour")
+            )
             return _(
                 "We received your payment in %(coin)s. The network is confirming it; "
                 "this can take %(wait)s. We will send you an email when it is "
