@@ -34,28 +34,6 @@ class MailGatewayWhatsappService(models.AbstractModel):
     _inherit = "mail.gateway.whatsapp"
 
     # ------------------------------------------------------------------
-    # One delivery at a time per identity
-    # ------------------------------------------------------------------
-    def _whatsapp_receive_messages(self, gateway, value):
-        """Before any message of the delivery is handled, take the identity
-        rows of its senders (see mail.whatsapp.identity.lock), outside the
-        per-message savepoints so that a concurrent delivery makes Odoo run
-        this request again instead of creating a second ticket."""
-        identities = []
-        for message in value.get("messages") or []:
-            if isinstance(message, dict):
-                phone, bsuid, _contact = self._whatsapp_identity(
-                    message, value.get("contacts")
-                )
-                if phone or bsuid:
-                    identities.append(phone or bsuid)
-        if identities:
-            self.env["mail.whatsapp.identity.lock"].sudo()._whatsapp_lock(
-                gateway.id, identities
-            )
-        return super()._whatsapp_receive_messages(gateway, value)
-
-    # ------------------------------------------------------------------
     # Contacts for unknown numbers (R53, R60)
     # ------------------------------------------------------------------
     def _whatsapp_find_author(self, gateway, phone, bsuid, contact):

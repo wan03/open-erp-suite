@@ -1,2 +1,1 @@
 id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
-access_mail_whatsapp_identity_lock_system,mail.whatsapp.identity.lock system,model_mail_whatsapp_identity_lock,base.group_system,1,0,0,0

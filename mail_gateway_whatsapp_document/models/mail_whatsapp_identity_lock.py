@@ -10,11 +10,11 @@ class MailWhatsappIdentityLock(models.Model):
 
     Two deliveries for the same identity (the same webhook sent twice, or two
     messages of a new number at the same time) then cannot both create a
-    ticket: the second one waits on the row, and Postgres refuses its write
-    once the first one has committed, because Odoo's transactions are
-    REPEATABLE READ. Odoo answers that refusal by running the request again,
-    and the second run sees the conversation, the ticket and the message of
-    the first one."""
+    conversation, or the lead or ticket of a route (helpdesk spec S1-R1): the
+    second one waits on the row, and Postgres refuses its write once the first
+    one has committed, because Odoo's transactions are REPEATABLE READ. Odoo
+    answers that refusal by running the request again, and the second run
+    sees the conversation, the document and the message of the first one."""
 
     _name = "mail.whatsapp.identity.lock"
     _description = "Order of WhatsApp messages of one identity"

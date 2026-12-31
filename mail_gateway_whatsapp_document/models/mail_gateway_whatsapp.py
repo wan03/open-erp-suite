@@ -313,6 +313,7 @@ class MailGatewayWhatsappService(models.AbstractModel):
 
     def _whatsapp_receive_messages(self, gateway, value):
         contacts = value.get("contacts") or []
+        self._whatsapp_lock_senders(gateway, value)
         for message in value.get("messages") or []:
             self._whatsapp_isolated(
                 message.get("id"),
@@ -327,6 +328,25 @@ class MailGatewayWhatsappService(models.AbstractModel):
                 self._whatsapp_receive_status,
                 gateway,
                 status,
+            )
+
+    def _whatsapp_lock_senders(self, gateway, value):
+        """Before any message of the delivery is handled, take the rows of its
+        senders (see mail.whatsapp.identity.lock), outside the per-message
+        savepoints, so that two deliveries of one identity at the same time
+        never make two conversations or two documents: Odoo runs the later
+        one again, and it then sees the earlier one's work."""
+        identities = []
+        for message in value.get("messages") or []:
+            if isinstance(message, dict):
+                phone, bsuid, _contact = self._whatsapp_identity(
+                    message, value.get("contacts")
+                )
+                if phone or bsuid:
+                    identities.append(phone or bsuid)
+        if identities:
+            self.env["mail.whatsapp.identity.lock"].sudo()._whatsapp_lock(
+                gateway.id, identities
             )
 
     def _whatsapp_is_duplicate(self, gateway, wamid):

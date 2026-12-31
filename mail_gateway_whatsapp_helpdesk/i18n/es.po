@@ -22,8 +22,8 @@ msgstr "<i class=\"fa fa-whatsapp me-1\" title=\"WhatsApp\"/>"
 #. module: mail_gateway_whatsapp_helpdesk
 #: model:ir.model.fields,help:mail_gateway_whatsapp_helpdesk.field_mail_gateway__whatsapp_reopen_days
 msgid ""
-"A customer message reopens the contact's last ticket closed within this many "
-"days. 0 never reopens."
+"A customer message reopens the contact's last ticket closed within this many"
+" days. 0 never reopens."
 msgstr ""
 "Un mensaje del cliente reabre el último ticket del contacto cerrado dentro "
 "de estos días. 0 no reabre nunca."
@@ -80,11 +80,6 @@ msgid "Created when an unknown number wrote to a support number."
 msgstr "Creado cuando un número desconocido escribió a un número de soporte."
 
 #. module: mail_gateway_whatsapp_helpdesk
-#: model:ir.model.fields,field_description:mail_gateway_whatsapp_helpdesk.field_mail_whatsapp_identity_lock__date
-msgid "Date"
-msgstr "Fecha"
-
-#. module: mail_gateway_whatsapp_helpdesk
 #: model:ir.model,name:mail_gateway_whatsapp_helpdesk.model_discuss_channel
 msgid "Discussion Channel"
 msgstr "Canal de conversación"
@@ -94,7 +89,6 @@ msgstr "Canal de conversación"
 #: model:ir.model.fields,field_description:mail_gateway_whatsapp_helpdesk.field_helpdesk_ticket__display_name
 #: model:ir.model.fields,field_description:mail_gateway_whatsapp_helpdesk.field_mail_gateway__display_name
 #: model:ir.model.fields,field_description:mail_gateway_whatsapp_helpdesk.field_mail_gateway_whatsapp__display_name
-#: model:ir.model.fields,field_description:mail_gateway_whatsapp_helpdesk.field_mail_whatsapp_identity_lock__display_name
 #: model:ir.model.fields,field_description:mail_gateway_whatsapp_helpdesk.field_res_partner__display_name
 #: model:ir.model.fields,field_description:mail_gateway_whatsapp_helpdesk.field_res_users__display_name
 #: model:ir.model.fields,field_description:mail_gateway_whatsapp_helpdesk.field_whatsapp_composer__display_name
@@ -118,11 +112,6 @@ msgid "From WhatsApp"
 msgstr "Desde WhatsApp"
 
 #. module: mail_gateway_whatsapp_helpdesk
-#: model:ir.model.fields,field_description:mail_gateway_whatsapp_helpdesk.field_mail_whatsapp_identity_lock__gateway_id
-msgid "Gateway"
-msgstr "Pasarela"
-
-#. module: mail_gateway_whatsapp_helpdesk
 #: model:ir.model,name:mail_gateway_whatsapp_helpdesk.model_helpdesk_ticket
 msgid "Helpdesk Ticket"
 msgstr "Ticket de soporte"
@@ -132,17 +121,11 @@ msgstr "Ticket de soporte"
 #: model:ir.model.fields,field_description:mail_gateway_whatsapp_helpdesk.field_helpdesk_ticket__id
 #: model:ir.model.fields,field_description:mail_gateway_whatsapp_helpdesk.field_mail_gateway__id
 #: model:ir.model.fields,field_description:mail_gateway_whatsapp_helpdesk.field_mail_gateway_whatsapp__id
-#: model:ir.model.fields,field_description:mail_gateway_whatsapp_helpdesk.field_mail_whatsapp_identity_lock__id
 #: model:ir.model.fields,field_description:mail_gateway_whatsapp_helpdesk.field_res_partner__id
 #: model:ir.model.fields,field_description:mail_gateway_whatsapp_helpdesk.field_res_users__id
 #: model:ir.model.fields,field_description:mail_gateway_whatsapp_helpdesk.field_whatsapp_composer__id
 msgid "ID"
 msgstr "ID"
-
-#. module: mail_gateway_whatsapp_helpdesk
-#: model:ir.model.fields,field_description:mail_gateway_whatsapp_helpdesk.field_mail_whatsapp_identity_lock__identity
-msgid "Identity"
-msgstr "Identidad"
 
 #. module: mail_gateway_whatsapp_helpdesk
 #: model:ir.model.fields,field_description:mail_gateway_whatsapp_helpdesk.field_helpdesk_ticket__whatsapp_last_message_date
@@ -176,11 +159,6 @@ msgid "No ticket %(text)s was found."
 msgstr "No se encontró el ticket %(text)s."
 
 #. module: mail_gateway_whatsapp_helpdesk
-#: model:ir.model.constraint,message:mail_gateway_whatsapp_helpdesk.constraint_mail_whatsapp_identity_lock_identity_unique
-msgid "One lock row per gateway and identity."
-msgstr "Una sola fila de bloqueo por pasarela e identidad."
-
-#. module: mail_gateway_whatsapp_helpdesk
 #: model:ir.model.fields,help:mail_gateway_whatsapp_helpdesk.field_mail_gateway__whatsapp_route
 msgid ""
 "One number serves sales or support, never both. For both, use two numbers."
@@ -198,11 +176,6 @@ msgstr ""
 #: model:ir.model.fields,field_description:mail_gateway_whatsapp_helpdesk.field_helpdesk_ticket__whatsapp_created_by_route
 msgid "Opened by a WhatsApp message"
 msgstr "Abierto por un mensaje de WhatsApp"
-
-#. module: mail_gateway_whatsapp_helpdesk
-#: model:ir.model,name:mail_gateway_whatsapp_helpdesk.model_mail_whatsapp_identity_lock
-msgid "Order of WhatsApp messages of one identity"
-msgstr "Orden de los mensajes de WhatsApp de una identidad"
 
 #. module: mail_gateway_whatsapp_helpdesk
 #: model:ir.model.fields,field_description:mail_gateway_whatsapp_helpdesk.field_mail_gateway__whatsapp_reopen_days
@@ -321,9 +294,9 @@ msgstr "Servicios de la pasarela de WhatsApp"
 #. module: mail_gateway_whatsapp_helpdesk
 #: model:ir.model.fields,help:mail_gateway_whatsapp_helpdesk.field_mail_gateway__whatsapp_ticket_team_id
 msgid ""
-"With the route that creates tickets, a message that reaches no document goes "
-"to its contact's open ticket in this team, reopens a recently closed one or "
-"creates a ticket. With another route it only serves the /soporte command."
+"With the route that creates tickets, a message that reaches no document goes"
+" to its contact's open ticket in this team, reopens a recently closed one or"
+" creates a ticket. With another route it only serves the /soporte command."
 msgstr ""
 "Con la ruta que crea tickets, un mensaje que no llega a ningún documento va "
 "al ticket abierto de su contacto en este equipo, reabre uno cerrado hace "
