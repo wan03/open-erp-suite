@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="view_l10n_do_ecf_import_settings_form" model="ir.ui.view">
+        <field name="name">l10n_do_ecf.import.settings.form</field>
+        <field name="model">l10n_do_ecf.import.settings</field>
+        <field name="arch" type="xml">
+            <form string="Supplier e-CF import">
+                <field name="can_edit" invisible="1" />
+                <header>
+                    <button
+                        name="action_save"
+                        string="Save"
+                        type="object"
+                        class="oe_highlight"
+                        invisible="not can_edit"
+                    />
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1>Supplier e-CF import</h1>
+                    </div>
+                    <group>
+                        <field
+                            name="company_id"
+                            groups="base.group_multi_company"
+                            readonly="not can_edit"
+                        />
+                        <field name="enabled" readonly="not can_edit" />
+                        <field name="daily_limit" readonly="not can_edit" />
+                    </group>
+                    <!-- R35: the rules that the law settles -->
+                    <separator string="Rules set by law" />
+                    <ul name="l10n_do_ecf_imp_rules">
+                        <li>
+                            A bill from an e-CF is posted only once DGII has accepted the document, fully or conditionally. Sources: Ley 32-23, art. 14 and 20; Decreto 254-06, art. 27.
+                        </li>
+                        <li>
+                            Received e-CF are kept and never deleted. Source: Ley 32-23, art. 13.
+                        </li>
+                        <li>
+                            An e-CF that DGII rejected has no tax validity; the setting below is preset accordingly. Source: Ley 32-23, art. 20.
+                        </li>
+                    </ul>
+                    <!-- R36-R39: legal settings, no default for S1 and S2 -->
+                    <separator string="Consumer invoices (type 32) from suppliers" />
+                    <group>
+                        <field
+                            name="type32"
+                            widget="radio"
+                            readonly="not can_edit"
+                            nolabel="1"
+                            colspan="2"
+                        />
+                        <field name="type32_info" string="Choice" />
+                    </group>
+                    <ul name="l10n_do_ecf_imp_type32_help">
+                        <li>
+                            Record the ITBIS as tax credit: the lines get the taxes of the received e-CF tax mapping, as for type 31. Sources: Ley 32-23, art. 14; DGII's 606 format accepts type 32 as a purchase document.
+                        </li>
+                        <li>
+                            Carry the ITBIS to cost: 18 % ITBIS lines get the purchase tax that carries ITBIS to cost (goods or services), reported as such in the 606. Sources: Decreto 254-06, art. 4(b); Ley 32-23, art. 15.
+                        </li>
+                        <li>
+                            Do not import consumer invoices: type-32 files are refused. Source: Ley 32-23, art. 15; a business buyer asks for a credit-fiscal e-CF.
+                        </li>
+                    </ul>
+                    <separator string="Exchange rate of e-CF in another currency" />
+                    <group>
+                        <field
+                            name="currency_rate"
+                            widget="radio"
+                            readonly="not can_edit"
+                            nolabel="1"
+                            colspan="2"
+                        />
+                        <field name="currency_rate_info" string="Choice" />
+                    </group>
+                    <ul name="l10n_do_ecf_imp_currency_help">
+                        <li>
+                            Use the document's rate (TipoCambio): the bill's amounts in pesos equal those of the e-CF. Source: DGII's e-CF format states every amount in pesos with the issuer's rate.
+                        </li>
+                        <li>
+                            Use the company's rate for the document date: the bill keeps the foreign prices and takes the company's currency rate. Source: DGII accepts the rate agreed by the parties or the central bank's rate of the day.
+                        </li>
+                    </ul>
+                    <div
+                        class="alert alert-warning"
+                        role="alert"
+                        invisible="currency_rate != 'company'"
+                    >
+                        With the company's rate, the bill's amounts in pesos, which the 606 reports, may differ from the amounts in pesos written in the e-CF.
+                    </div>
+                    <separator string="e-CF rejected by DGII" />
+                    <group>
+                        <field
+                            name="dgii_rejected"
+                            widget="radio"
+                            readonly="not can_edit"
+                            nolabel="1"
+                            colspan="2"
+                        />
+                        <field name="dgii_rejected_info" string="Choice" />
+                    </group>
+                    <separator string="History" invisible="not can_edit" />
+                    <field name="history_ids" invisible="not can_edit" readonly="1">
+                        <list>
+                            <field name="changed_at" />
+                            <field name="setting" />
+                            <field name="old_value" />
+                            <field name="new_value" />
+                            <field name="user_id" />
+                        </list>
+                    </field>
+                </sheet>
+            </form>
+        </field>
+    </record>
+</odoo>

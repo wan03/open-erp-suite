@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <!-- R23: the column "Channel" and the filter "Imported" -->
+    <record id="view_l10n_do_ecf_received_list" model="ir.ui.view">
+        <field name="name">l10n_do_ecf.received.list.import</field>
+        <field name="model">l10n_do_ecf.received</field>
+        <field
+            name="inherit_id"
+            ref="l10n_do_ecf_receiver.view_l10n_do_ecf_received_list"
+        />
+        <field name="arch" type="xml">
+            <field name="receipt_state" position="before">
+                <field name="l10n_do_ecf_imp_channel" optional="show" />
+            </field>
+            <field name="receipt_state" position="attributes">
+                <attribute
+                    name="decoration-info"
+                >receipt_state == 'imported'</attribute>
+            </field>
+        </field>
+    </record>
+
+    <record id="view_l10n_do_ecf_received_form" model="ir.ui.view">
+        <field name="name">l10n_do_ecf.received.form.import</field>
+        <field name="model">l10n_do_ecf.received</field>
+        <field
+            name="inherit_id"
+            ref="l10n_do_ecf_receiver.view_l10n_do_ecf_received_form"
+        />
+        <field name="arch" type="xml">
+            <field name="receipt_state" position="after">
+                <field name="l10n_do_ecf_imp_channel" />
+                <field
+                    name="l10n_do_ecf_imp_batch_id"
+                    invisible="not l10n_do_ecf_imp_batch_id"
+                />
+                <field
+                    name="l10n_do_ecf_imp_user_id"
+                    invisible="not l10n_do_ecf_imp_user_id"
+                />
+                <field
+                    name="l10n_do_ecf_imp_sender"
+                    invisible="not l10n_do_ecf_imp_sender"
+                />
+                <field
+                    name="l10n_do_ecf_imp_filename"
+                    invisible="not l10n_do_ecf_imp_filename"
+                />
+            </field>
+        </field>
+    </record>
+
+    <record id="view_l10n_do_ecf_received_search" model="ir.ui.view">
+        <field name="name">l10n_do_ecf.received.search.import</field>
+        <field name="model">l10n_do_ecf.received</field>
+        <field
+            name="inherit_id"
+            ref="l10n_do_ecf_receiver.view_l10n_do_ecf_received_search"
+        />
+        <field name="arch" type="xml">
+            <filter name="unanswered" position="after">
+                <filter
+                    name="imported"
+                    string="Imported"
+                    domain="[('receipt_state', '=', 'imported')]"
+                />
+            </filter>
+            <filter name="group_receipt_state" position="after">
+                <filter
+                    name="group_channel"
+                    string="Channel"
+                    context="{'group_by': 'l10n_do_ecf_imp_channel'}"
+                />
+            </filter>
+        </field>
+    </record>
+</odoo>
