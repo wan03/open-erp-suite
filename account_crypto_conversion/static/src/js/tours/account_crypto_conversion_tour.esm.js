@@ -102,7 +102,8 @@ tours.add("account_crypto_conversion_rule_tour", {
         },
         {
             content: "Convert on receipt",
-            trigger: ".o_form_view div[name='trigger'] input[data-value='on_receipt']:checked",
+            trigger:
+                ".o_form_view div[name='trigger'] input[data-value='on_receipt']:checked",
         },
         {
             content: "Save",

@@ -232,7 +232,8 @@ class AccountCryptoChangeRequest(models.Model):
             return self.env[field.comodel_name].browse(value).display_name or ""
         if field.type in ("one2many", "many2many"):
             ids = value[0][2] if value and isinstance(value[0], list | tuple) else []
-            return ", ".join(self.env[field.comodel_name].browse(ids).mapped("display_name"))
+            records = self.env[field.comodel_name].browse(ids)
+            return ", ".join(records.mapped("display_name"))
         if field.type == "boolean":
             return self.env._("Yes") if value else self.env._("No")
         if field.type == "selection":

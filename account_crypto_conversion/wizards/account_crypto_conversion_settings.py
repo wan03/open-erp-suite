@@ -45,7 +45,8 @@ class AccountCryptoConversionSettings(models.TransientModel):
                     and wizard.company_id in user.company_ids
                 )
             )
-            wizard.pending_request_count = wizard.company_id.sudo().pending_request_count
+            company = wizard.company_id.sudo()
+            wizard.pending_request_count = company.pending_request_count
 
     def action_save(self):
         self.ensure_one()

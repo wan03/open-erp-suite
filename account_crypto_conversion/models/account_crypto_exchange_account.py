@@ -822,7 +822,9 @@ class AccountCryptoExchangeAccount(models.Model):
                 self.env._(
                     "%(user)s reviewed the unknown orders: %(refs)s",
                     user=self.env.user.name,
-                    refs=", ".join(row.get("ref", "") for row in account.unknown_orders),
+                    refs=", ".join(
+                        row.get("ref", "") for row in account.unknown_orders
+                    ),
                 ),
                 record=account,
                 company=account.company_id,

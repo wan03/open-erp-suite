@@ -52,9 +52,11 @@ FUNDS_RETRY = datetime.timedelta(minutes=60)
 
 
 def _commit(env):
-    """Commit between the engine's steps, except while tests run."""
+    """Commit between the engine's steps (R60: the client reference is saved
+    before the order is sent, and the answer before anything else), except
+    while tests run. Outside a scheduled job, the cron helper just commits."""
     if not odoo_module.current_test:
-        env.cr.commit()  # pylint: disable=invalid-commit
+        env["ir.cron"].sudo()._commit_progress()
 
 
 class AccountCryptoConversionRule(models.Model):
@@ -144,7 +146,8 @@ class AccountCryptoConversionRule(models.Model):
     @api.depends("coin_id", "target_currency_id", "target_coin_id", "target_kind")
     def _compute_display_name(self):
         for rule in self:
-            rule.display_name = f"{rule.coin_id.code or ''} → {rule._crypto_target_code()}"
+            target = rule._crypto_target_code()
+            rule.display_name = f"{rule.coin_id.code or ''} → {target}"
 
     def _crypto_target_code(self):
         self.ensure_one()
@@ -522,7 +525,7 @@ class AccountCryptoConversionRule(models.Model):
         try:
             with self.env.cr.savepoint():
                 result = func()
-        except Exception as error:  # pylint: disable=broad-except
+        except Exception as error:  # any error: logged, the next rule still runs
             message = str(error.args[0] if error.args else error)
             account = getattr(record, "exchange_account_id", None)
             if record._name == "account.crypto.exchange.account":
@@ -603,7 +606,6 @@ class AccountCryptoConversionRule(models.Model):
         self.ensure_one()
         if not self._crypto_lock():
             return None
-        Conversion = self.env["account.crypto.conversion"].sudo()
         conversion = self._crypto_open_conversion()
         if conversion.state in IN_FLIGHT:
             return None  # at the exchange: followed by _crypto_poll
@@ -612,81 +614,16 @@ class AccountCryptoConversionRule(models.Model):
             self._crypto_note(blocker)
             return None
         account = self.exchange_account_id.sudo()
-        coin = self.coin_id
-        place = account._crypto_place_for(coin)
-        queue = self._crypto_queue()
-        balance = place._crypto_quantities().get(place.id, 0)
-        keep = coin._crypto_parse(self.min_keep_text) if self.min_keep_text else 0
-        usable = max(balance - keep, 0)
-        if queue <= 0:
-            if conversion:
-                conversion._crypto_finish("cancelled", self.env._("The queue is empty."))
-            self._crypto_note(self.env._("Nothing to convert."))
+        funds = self._crypto_funds(account, conversion)
+        if not funds:
             return None
-        if usable <= 0:
-            values = {
-                "state": "waiting_funds",
-                "funds_seen_atomic": str(balance),
-                "waiting_since": fields.Datetime.now(),
-            }
-            if conversion:
-                if conversion.state != "waiting_funds":
-                    conversion.write(values)
-            else:
-                Conversion._crypto_create(self, queue, values)
-            self._crypto_note(
-                self.env._(
-                    "Waiting for funds: %(place)s holds no %(coin)s to sell.",
-                    place=place.name,
-                    coin=coin.code,
-                )
-            )
+        queue, usable = funds
+        sizing = self._crypto_size(account, queue, usable)
+        if not sizing:
             return None
-        if (
-            conversion.state == "waiting_funds"
-            and balance <= int(conversion.funds_seen_atomic or 0)
-            and conversion.waiting_since
-            and fields.Datetime.now() - conversion.waiting_since < FUNDS_RETRY
-        ):
-            return None
-        target = self._crypto_target_code()
-        market = self._crypto_market(account)
-        if not market or market.get("status") != "online":
-            self._crypto_note(
-                self.env._(
-                    "The exchange does not offer %(coin)s/%(target)s for this "
-                    "account.",
-                    coin=coin.code,
-                    target=target,
-                )
-            )
-            return None
-        step = int(market.get("quantity_step") or 1)
-        minimum = int(market.get("min_quantity") or 0)
-        quantity = min(queue, usable)
-        quantity -= quantity % step
-        if quantity <= 0 or quantity < minimum:
-            self._crypto_note(
-                self.env._("The queue is below the market's minimum quantity.")
-            )
-            return None
-        ticker = account._crypto_ticker(coin.code, target)
-        self.env["account.crypto.log"]._crypto_log(
-            "ticker",
-            self.env._(
-                "Ticker %(coin)s/%(target)s: bid %(bid)s.",
-                coin=coin.code,
-                target=target,
-                bid=decimal_text(ticker.get("bid") or 0),
-            ),
-            record=account,
-            company=self.company_id,
-            details={
-                key: decimal_text(ticker[key])
-                for key in ("bid", "ask", "last")
-                if ticker.get(key) is not None
-            },
-        )
+        market, quantity, step, minimum = sizing
+        ticker = account._crypto_ticker(self.coin_id.code, self._crypto_target_code())
+        self._crypto_log_ticker(account, ticker)
         reference = self._crypto_reference(ticker)
         if reference <= 0:
             raise UserError(self.env._("The exchange gave no price."))
@@ -714,6 +651,7 @@ class AccountCryptoConversionRule(models.Model):
             )
             return None
         if not conversion:
+            Conversion = self.env["account.crypto.conversion"].sudo()
             last = Conversion.search(
                 [("rule_id", "=", self.id)], order="id desc", limit=1
             )
@@ -731,10 +669,105 @@ class AccountCryptoConversionRule(models.Model):
                 "market": market.get("market"),
             }
         )
+        return self._crypto_quote_and_reserve(
+            account, conversion, (quantity, reference, unit_value, step, minimum)
+        )
+
+    def _crypto_funds(self, account, conversion):
+        """The queue and the quantity the place can give (step 1 of R59), or
+        None when there is nothing to sell yet."""
+        coin = self.coin_id
+        place = account._crypto_place_for(coin)
+        queue = self._crypto_queue()
+        balance = place._crypto_quantities().get(place.id, 0)
+        keep = coin._crypto_parse(self.min_keep_text) if self.min_keep_text else 0
+        usable = max(balance - keep, 0)
+        if queue <= 0:
+            if conversion:
+                conversion._crypto_finish(
+                    "cancelled", self.env._("The queue is empty.")
+                )
+            self._crypto_note(self.env._("Nothing to convert."))
+            return None
+        if usable <= 0:
+            values = {
+                "state": "waiting_funds",
+                "funds_seen_atomic": str(balance),
+                "waiting_since": fields.Datetime.now(),
+            }
+            if not conversion:
+                self.env["account.crypto.conversion"].sudo()._crypto_create(
+                    self, queue, values
+                )
+            elif conversion.state != "waiting_funds":
+                conversion.write(values)
+            self._crypto_note(
+                self.env._(
+                    "Waiting for funds: %(place)s holds no %(coin)s to sell.",
+                    place=place.name,
+                    coin=coin.code,
+                )
+            )
+            return None
+        if (
+            conversion.state == "waiting_funds"
+            and balance <= int(conversion.funds_seen_atomic or 0)
+            and conversion.waiting_since
+            and fields.Datetime.now() - conversion.waiting_since < FUNDS_RETRY
+        ):
+            return None
+        return queue, usable
+
+    def _crypto_size(self, account, queue, usable):
+        """The market and the quantity that fits its step and minimum, or
+        None."""
+        market = self._crypto_market(account)
+        if not market or market.get("status") != "online":
+            self._crypto_note(
+                self.env._(
+                    "The exchange does not offer %(coin)s/%(target)s for this "
+                    "account.",
+                    coin=self.coin_id.code,
+                    target=self._crypto_target_code(),
+                )
+            )
+            return None
+        step = int(market.get("quantity_step") or 1)
+        minimum = int(market.get("min_quantity") or 0)
+        quantity = min(queue, usable)
+        quantity -= quantity % step
+        if quantity <= 0 or quantity < minimum:
+            self._crypto_note(
+                self.env._("The queue is below the market's minimum quantity.")
+            )
+            return None
+        return market, quantity, step, minimum
+
+    def _crypto_log_ticker(self, account, ticker):
+        self.env["account.crypto.log"]._crypto_log(
+            "ticker",
+            self.env._(
+                "Ticker %(coin)s/%(target)s: bid %(bid)s.",
+                coin=self.coin_id.code,
+                target=self._crypto_target_code(),
+                bid=decimal_text(ticker.get("bid") or 0),
+            ),
+            record=account,
+            company=self.company_id,
+            details={
+                key: decimal_text(ticker[key])
+                for key in ("bid", "ask", "last")
+                if ticker.get(key) is not None
+            },
+        )
+
+    def _crypto_quote_and_reserve(self, account, conversion, sizing):
+        """Steps 2 to 4 of R59: the day's room, the quote, then a simulation
+        in dry run or the reservation that allows sending."""
+        quantity, reference, unit_value, step, minimum = sizing
         fitted = self._crypto_fit_day(conversion, quantity, unit_value, step, minimum)
         if not fitted:
             return None
-        quantity = fitted
         live = account._crypto_is_live()
         if live and not account._crypto_checked_today():
             if not account._crypto_run_access_check():
@@ -742,7 +775,7 @@ class AccountCryptoConversionRule(models.Model):
                     self.env._("the daily access check did not pass.")
                 )
                 live = False
-        if not conversion._crypto_take_quote(quantity, reference):
+        if not conversion._crypto_take_quote(fitted, reference):
             return None
         if not live:
             conversion._crypto_simulate()
@@ -786,7 +819,9 @@ class AccountCryptoConversionRule(models.Model):
         if too_small:
             conversion.write({"state": "limit_reached"})
             self._crypto_note(
-                self.env._("Daily limit reached: the conversion waits for the next day.")
+                self.env._(
+                    "Daily limit reached: the conversion waits for the next day."
+                )
             )
             return 0
         if fitted != quantity:

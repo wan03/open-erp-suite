@@ -7,6 +7,8 @@ from odoo.tests import HttpCase, tagged
 
 from .common import CryptoConversionCommon
 
+ACTION = "/odoo/action-account_crypto_conversion.account_crypto_%s_action"
+
 
 @tagged("post_install", "-at_install")
 class TestTours(CryptoConversionCommon, HttpCase):
@@ -27,7 +29,7 @@ class TestTours(CryptoConversionCommon, HttpCase):
         dry run; the change waits; Beto approves it."""
         Account = self.env["account.crypto.exchange.account"]
         self.start_tour(
-            "/odoo/action-account_crypto_conversion.account_crypto_exchange_account_action/new",
+            ACTION % "exchange_account" + "/new",
             "account_crypto_conversion_account_tour",
             login="ana_admin",
         )
@@ -36,7 +38,7 @@ class TestTours(CryptoConversionCommon, HttpCase):
         self.assertTrue(account.access_passed)
         self.assertEqual(account.limit_max_day, 80000.00)
         self.start_tour(
-            "/odoo/action-account_crypto_conversion.account_crypto_conversion_rule_action/new",
+            ACTION % "conversion_rule" + "/new",
             "account_crypto_conversion_rule_tour",
             login="ana_admin",
         )
@@ -50,8 +52,7 @@ class TestTours(CryptoConversionCommon, HttpCase):
         self.assertEqual(rule.target_currency_id, self.usd)
         self.assertFalse(rule.active, "its activation waits for approval")
         self.start_tour(
-            "/odoo/action-account_crypto_conversion.account_crypto_exchange_account_action/"
-            f"{account.id}",
+            ACTION % "exchange_account" + f"/{account.id}",
             "account_crypto_conversion_dry_run_tour",
             login="ana_admin",
         )
@@ -61,7 +62,7 @@ class TestTours(CryptoConversionCommon, HttpCase):
         )
         self.assertEqual(request.requester_id, self.ana)
         self.start_tour(
-            "/odoo/action-account_crypto_conversion.account_crypto_change_request_action",
+            ACTION % "change_request",
             "account_crypto_conversion_approve_tour",
             login="beto_admin",
         )

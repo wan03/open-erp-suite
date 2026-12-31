@@ -116,7 +116,7 @@ class AccountCryptoConversion(models.Model):
         "account.crypto.conversion.fill", "conversion_id", string="Fills"
     )
     movement_id = fields.Many2one(
-        "account.crypto.movement", string="Movement", readonly=True, copy=False
+        "account.crypto.movement", readonly=True, copy=False
     )
     needs_posting = fields.Boolean(readonly=True, copy=False)
     error = fields.Text(readonly=True, copy=False)
@@ -257,7 +257,9 @@ class AccountCryptoConversion(models.Model):
                     self.write(values)
                     self._crypto_log(
                         "error",
-                        self.env._("%(name)s failed: %(msg)s.", name=self.name, msg=message),
+                        self.env._(
+                            "%(name)s failed: %(msg)s.", name=self.name, msg=message
+                        ),
                     )
                     account._crypto_alert_admins(
                         self.env._("Conversion failed"),
@@ -377,7 +379,8 @@ class AccountCryptoConversion(models.Model):
                 return False
             if fitted != quantity:
                 quantity = fitted
-                if not self._crypto_take_quote(quantity, to_decimal(self.reference_price)):
+                reference = to_decimal(self.reference_price)
+                if not self._crypto_take_quote(quantity, reference):
                     return False
         today = rule._crypto_today()
         value = rule._crypto_value_of(quantity, unit_value)
@@ -446,7 +449,7 @@ class AccountCryptoConversion(models.Model):
                 return
             self._crypto_finish("failed", message, limit_value=0.0)
             return
-        except Exception as error:  # pylint: disable=broad-except
+        except Exception as error:
             # a crash or an unclear answer: the order may exist; never resend
             message = self._crypto_scrub(str(error))
             self.write({"error": message})
@@ -615,7 +618,11 @@ class AccountCryptoConversion(models.Model):
         )
         if rule:
             rule._crypto_note(
-                self.env._("%(name)s: %(movement)s posted.", name=self.name, movement=movement.name)
+                self.env._(
+                    "%(name)s: %(movement)s posted.",
+                    name=self.name,
+                    movement=movement.name,
+                )
             )
 
     def _crypto_make_movement(self):
@@ -631,7 +638,11 @@ class AccountCryptoConversion(models.Model):
         average = to_decimal(self.average_price)
         fees = self.fees or []
         target_fees = sum(
-            (to_decimal(fee["amount"]) for fee in fees if fee["asset"] == self.target_code),
+            (
+                to_decimal(fee["amount"])
+                for fee in fees
+                if fee["asset"] == self.target_code
+            ),
             Decimal(0),
         )
         coin_fees = sum(
@@ -780,7 +791,9 @@ class AccountCryptoConversion(models.Model):
                     quantity_atomic=str(-fee_atomic),
                     price_id=fee_price.id,
                     fair_value=float(
-                        Movement._crypto_value(coin, fee_atomic, fee_price, company, date)
+                        Movement._crypto_value(
+                            coin, fee_atomic, fee_price, company, date
+                        )
                     ),
                 )
             )
@@ -803,7 +816,11 @@ class AccountCryptoConversion(models.Model):
                 )
                 conversion._crypto_log(
                     "cancellation",
-                    self.env._("%(name)s cancelled by %(user)s.", name=conversion.name, user=self.env.user.name),
+                    self.env._(
+                        "%(name)s cancelled by %(user)s.",
+                        name=conversion.name,
+                        user=self.env.user.name,
+                    ),
                 )
                 continue
             if not conversion.order_ref:
@@ -853,7 +870,9 @@ class AccountCryptoConversionFill(models.Model):
     ref = fields.Char(string="Exchange reference", readonly=True)
     time = fields.Datetime(readonly=True)
     quantity_atomic = fields.Char(string="Quantity (atomic units)", readonly=True)
-    quantity_display = fields.Char(string="Quantity", compute="_compute_quantity_display")
+    quantity_display = fields.Char(
+        string="Quantity", compute="_compute_quantity_display"
+    )
     price = fields.Char(readonly=True)
     fee = fields.Char(readonly=True)
     fee_asset = fields.Char(readonly=True)

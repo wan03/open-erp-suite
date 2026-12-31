@@ -5,10 +5,10 @@ each switch of R56 alone, the cases of R60 (never sell twice) and the
 limits of R57 with several conversions on one day."""
 
 import json
+from decimal import Decimal
 from unittest.mock import patch
 
 import psycopg2
-from decimal import Decimal
 
 from odoo import fields
 from odoo.exceptions import AccessError, UserError
@@ -47,7 +47,9 @@ class TestSafety(CryptoConversionCommon):
 
     def test_r56_company_switch(self):
         """R56: "Permitir conversiones reales" off sends nothing."""
-        self._assert_switch(lambda: setattr(self.company, "crypto_live_conversions", False))
+        self._assert_switch(
+            lambda: setattr(self.company, "crypto_live_conversions", False)
+        )
         self.assertFalse(self.conversions())
 
     def test_r56_coin_hold(self):
@@ -577,7 +579,8 @@ class TestSafety(CryptoConversionCommon):
 
         with patch.object(Account, "_crypto_http_send", fake):
             with self.assertRaisesRegex(
-                CryptoConnectorError, "Ruta no permitida por diseño: /0/private/Withdraw"
+                CryptoConnectorError,
+                "Ruta no permitida por diseño: /0/private/Withdraw",
             ) as caught:
                 self.account._crypto_http_request("POST", "/0/private/Withdraw")
         self.assertEqual(caught.exception.code, "permission")
@@ -589,7 +592,9 @@ class TestSafety(CryptoConversionCommon):
         ), self.assertRaisesRegex(
             CryptoConnectorError, "Llamada de red bloqueada durante las pruebas"
         ):
-            self.account._crypto_http_request("GET", "/ping", params={"nonce": 1, "a": 2})
+            self.account._crypto_http_request(
+                "GET", "/ping", params={"nonce": 1, "a": 2}
+            )
         row = self.Log.search([("request_path", "=", "/ping")])
         self.assertEqual(row.request_params, {"a": "2"}, "no nonce in the log")
         # the interface has no method that moves funds out

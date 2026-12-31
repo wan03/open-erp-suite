@@ -9,14 +9,14 @@ from decimal import ROUND_DOWN, Decimal
 
 from odoo import fields, models
 
-from .errors import CryptoConnectorError
-
 from odoo.addons.account_crypto_ledger.models.crypto_tools import (
     CONTEXT,
     decimal_text,
     quantity_to_decimal,
     to_decimal,
 )
+
+from .errors import CryptoConnectorError
 
 HUNDRED = Decimal(100)
 
