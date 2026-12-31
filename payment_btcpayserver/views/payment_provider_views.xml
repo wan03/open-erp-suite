@@ -18,20 +18,20 @@
                            invisible="not btcpay_show_manual and not btcpay_store_id and not btcpay_api_key"/>
                     <div colspan="2">
                         <button name="action_btcpay_open_authorize" type="object"
-                                string="Connect BTCPay Server" icon="open_in_new"
+                                string="Connect BTCPay Server" icon="fa-external-link"
                                 class="btn-primary"
-                                help="Opens BTCPay in a new tab to authorize Odoo on one of your stores. Returns automatically and completes the setup."
+                                help="Opens BTCPay in a new tab to authorize this database on one of your stores. Returns automatically and completes the setup."
                                 invisible="btcpay_show_manual or not btcpay_location"/>
                         <button name="action_btcpay_test_connection" type="object"
-                                string="Test Connection" icon="check_circle"
+                                string="Test Connection" icon="fa-check-circle"
                                 class="btn-secondary"
                                 invisible="not btcpay_store_id or not btcpay_api_key"/>
                         <button name="action_btcpay_reregister_webhook" type="object"
-                                string="Re-register Webhook" icon="refresh"
+                                string="Re-register Webhook" icon="fa-refresh"
                                 class="btn-secondary"
                                 invisible="not btcpay_store_id or not btcpay_api_key"/>
                         <button name="action_btcpay_disconnect" type="object"
-                                string="Disconnect" icon="link_off"
+                                string="Disconnect" icon="fa-unlink"
                                 class="btn-secondary o_btcpay_disconnect"
                                 confirm="This deletes the webhook on the BTCPay store (if possible) and clears all stored credentials. Continue?"
                                 invisible="not btcpay_store_id and not btcpay_api_key"/>
@@ -56,7 +56,6 @@
                         <span class="o_form_label">Webhook Status</span>
                         <field name="btcpay_webhook_status" nolabel="1" readonly="1"/>
                     </div>
-                    <field name="btcpay_authorize_url" invisible="1"/>
                 </group>
                 <group string="BTCPay Refunds" name="btcpay_refunds"
                        colspan="2" invisible="code != 'btcpayserver'">
