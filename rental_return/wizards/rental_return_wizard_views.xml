@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!-- Copyright 2026 open-erp-suite contributors
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <record id="rental_return_wizard_form" model="ir.ui.view">
+        <field name="name">rental.return.wizard.form</field>
+        <field name="model">rental.return.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Record return">
+                <field name="mode" invisible="1" />
+                <field name="show_late_fee" invisible="1" />
+                <field name="currency_id" invisible="1" />
+                <group>
+                    <field name="order_id" readonly="1" />
+                    <field name="moment" />
+                </group>
+                <field name="line_ids" nolabel="1">
+                    <list editable="bottom" create="false" delete="false">
+                        <field name="rental_id" column_invisible="1" />
+                        <field name="currency_id" column_invisible="1" />
+                        <field name="product_id" readonly="1" />
+                        <field name="qty_delivered" readonly="1" />
+                        <field name="qty_pending" readonly="1" />
+                        <field
+                            name="qty_returned_before"
+                            readonly="1"
+                            column_invisible="parent.mode == 'return'"
+                        />
+                        <field
+                            name="qty_good"
+                            column_invisible="parent.mode != 'return'"
+                        />
+                        <field name="qty_damaged" string="Damaged" />
+                        <field name="qty_lost" />
+                        <field
+                            name="damage_amount"
+                            string="Damage amount"
+                            required="qty_damaged"
+                        />
+                        <field
+                            name="damage_reason"
+                            string="Damage reason"
+                            required="qty_damaged"
+                        />
+                        <field name="loss_amount" string="Loss amount" />
+                        <field name="loss_reason" string="Loss reason" />
+                        <field
+                            name="late_fee_estimate"
+                            column_invisible="not parent.show_late_fee"
+                        />
+                        <field name="note" optional="hide" />
+                    </list>
+                </field>
+                <footer>
+                    <button
+                        name="action_confirm"
+                        type="object"
+                        string="Confirm"
+                        class="btn-primary"
+                        data-hotkey="q"
+                    />
+                    <button special="cancel" string="Cancel" data-hotkey="x" />
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

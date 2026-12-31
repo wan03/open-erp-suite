@@ -361,18 +361,6 @@ msgstr ""
 #. odoo-python
 #: code:addons/rental_base/models/sale.py:0
 msgid ""
-"On the sale order line with product %(product)s you are trying to sell a "
-"rented product with a quantity (%(qty)s) that is different from the rented "
-"quantity (%(rental_qty)s). This is not supported."
-msgstr ""
-"En la línea de pedido de venta con el producto %(product)s intenta vender un"
-" producto alquilado con una cantidad (%(qty)s) distinta de la cantidad "
-"alquilada (%(rental_qty)s). Esto no se admite."
-
-#. module: rental_base
-#. odoo-python
-#: code:addons/rental_base/models/sale.py:0
-msgid ""
 "On the sale order line with product '%(product)s' the Product Quantity "
 "(%(qty)s) should be the number of time units (%(units)s) multiplied by the "
 "Rental Quantity (%(rental_qty)s)."

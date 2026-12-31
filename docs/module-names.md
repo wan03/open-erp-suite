@@ -2,51 +2,75 @@
 
 Every module of this repository, with a one-line purpose (see `standards/naming.md`).
 
-| Module                                         | Purpose                                                                                                                         |
-| ---------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
-| `l10n_do_ecf`                                  | Issue Dominican electronic fiscal documents (e-CF) to DGII from invoices, credit and debit notes and vendor bills.              |
-| `l10n_do_dgii_formats`                         | Build DGII's data-sending formats 606, 607, 608 and 609 from posted accounting data.                                            |
-| `l10n_do_ecf_receiver`                         | Receive suppliers' e-CF: answer with ARECF, check DGII's status, build draft bills, approve or reject (ACECF).                  |
-| `automation_oca_mass_mailing`                  | SMS steps, mailing traces with UTM reporting, and CRM figures for OCA `automation_oca`.                                         |
-| `automation_oca_goal`                          | Goals for OCA automations: stop when reached, conversions and revenue with last-touch attribution.                              |
-| `automation_oca_ab_test`                       | A/B tests of email and SMS steps of OCA automations: shares, held participants, winner by metric.                               |
-| `website_seo_structured_data`                  | Describe the business (type, contact, address, hours, returns) to search engines with JSON-LD on the home page.                 |
-| `mail_gateway_whatsapp_document`               | WhatsApp templates and replies from any document, with the 24-hour window, consent, statuses and retries.                       |
-| `mail_gateway_whatsapp_crm`                    | WhatsApp buttons on leads, quotations and invoices; contacts from leads; leads from new conversations.                          |
-| `website_crm_lead_capture`                     | Website lead forms with tags, source and campaign, landing-page UTM without cookies, marketing consent and a honeypot.          |
-| `account_bill_receipt_match`                   | Hold vendor bills that charge more than was received on their purchase orders until goods, a credit or a release arrive.        |
-| `account_bill_receipt_match_payment_batch`     | Keep vendor bills on receipt hold out of OCA payment orders (auto-installed glue).                                              |
-| `resource_booking_policy`                      | Minimum notice, horizon, buffers, seats per slot and a slot lock for OCA `resource_booking` types.                              |
-| `website_sale_seo`                             | Product offers for search engines, sitemap dates, faster shop images and public caching of shop images.                         |
-| `sale_commission_oca_target`                   | Target plans on OCA commissions: period targets, measures, a payout curve, results settled as OCA settlements.                  |
-| `account_cutoff_start_end_dates`               | Cut-off entries from invoice lines' start and end dates: prepaid and accrued revenue and expense (port of OCA PR #383, AGPL-3). |
-| `voip_oca_call_log`                            | Calls of the OCA softphone linked to their records: number matching, caller identification, outcome, wrap-up, chatter note.     |
-| `voip_oca_crm`                                 | Leads in the OCA softphone: caller identification, lead pop-up, lead from an unknown caller, call counts.                       |
-| `resource_booking_question`                    | Questions on OCA `resource_booking` types, the answers on each booking, and the answers in the meeting.                         |
-| `l10n_do_ecf_website_sale`                     | Dominican web shop checkout: prices with ITBIS, e-CF 31 or 32 fiscal receipt step, terms checkbox.                              |
-| `l10n_do_mis_reports`                          | NIIF statements and IR-2 annexes A-1/B-1 as MIS Builder templates for the Dominican chart of accounts.                          |
-| `currency_rate_update_bcrd`                    | Daily exchange rates from Banco Central de la República Dominicana for OCA's rate updater.                                      |
-| `l10n_do_dgii_returns`                         | Compute DGII's monthly IT-1 (ITBIS) and IR-17 (ISR withholdings) returns and post their closing entries.                        |
-| `l10n_do_rnc_registry`                         | Local copy of DGII's taxpayer list: RNC and cédula checks, partner names and status, warnings on bills.                         |
-| `l10n_do_rnc_registry_dgii_formats`            | Supplier-status warnings from the DGII taxpayer list on `l10n_do_dgii_formats` 606 reports.                                     |
-| `stock_barcodes`                               | OCA's barcode scanning screens for transfers and inventory counts, ported to 19.0 here (AGPL-3, survey P1).                     |
-| `stock_move_line_qty_picked`                   | Picked quantity on move lines, kept apart from the reserved quantity; needed by `stock_barcodes` (OCA PR #2459, AGPL-3).        |
-| `l10n_do_bank_statement_import`                | Sheet-import mappings (templates now, bank layouts later) for Dominican bank statement files.                                   |
-| `l10n_do_bank_payment_file`                    | Dominican bank directory (ACH routing, LBTR codes) and the Banesco payment file for OCA payment orders.                         |
-| `website_resource_booking`                     | Public booking pages for OCA `resource_booking` types: time zones, booking form, a page to move or cancel, booking emails.      |
-| `resource_booking_crm_lead`                    | A lead or opportunity per OCA `resource_booking` booking, with its answers, the visitor's origin and notes on later changes.    |
-| `contract_payment_token`                       | Charge a contract's saved payment method when its invoices are issued: retries, holds, emails, portal choice.                   |
-| `contract_payment_link`                        | Contracts paid by a payment link emailed with each invoice: reminders, unpaid rule, portal Pay buttons.                         |
-| `contract_revenue_report`                      | Monthly recurring revenue of OCA customer contracts: new, expansion, reactivation, contraction, churn, rates.                   |
-| `mrp_multi_level_schedule`                     | A period-by-product demand schedule on OCA multi-level MRP: forecasts, plan figures, recompute, ordering.                       |
-| `website_sale_contract`                        | Sell OCA contract products in the shop: sign-in, saved payment method, contract and paid first invoice.                         |
-| `website_sale_contract_demo_test`              | Test-only: the payment tests of `website_sale_contract`, with the demo and wire transfer providers.                             |
-| `website_sale_contract_payment_link`           | Contract products sold in the shop without a saved payment method when the contract is paid by link.                            |
-| `website_sale_contract_payment_link_demo_test` | Test-only: the payment tests of `website_sale_contract_payment_link`, with wire transfer and demo.                              |
-| `automation_oca_whatsapp`                      | WhatsApp template steps in OCA automations: queued, paced sending, statuses, replies, triggers and figures.                     |
-| `automation_oca_send_time`                     | Sending windows for OCA automation steps: days and hours, recipient's time zone, best hour from past opens and clicks.          |
-| `automation_oca_template`                      | Campaign templates for OCA automations: save, share as files, start from one, three built-in examples.                          |
-| `sale_rental`                                  | Rental services on sale orders: out to a rental location, back, extensions, sale of rented items (OCA, ported, AGPL-3).         |
-| `rental_base`                                  | Rental orders with their own order type, rental times on lines, and a wizard to change them later (OCA, ported, AGPL-3).        |
-| `rental_pricelist`                             | Rental prices by hour, day, week and month with bulk prices; the rented product on order lines (OCA, ported, AGPL-3).           |
-| `website_sale_resource_booking`                | OCA's shop booking step, ported here: visitors pick a time for each bookable product before paying (AGPL-3, survey P14).        |
+| Module                                         | Purpose                                                                                                                            |
+| ---------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
+| `l10n_do_ecf`                                  | Issue Dominican electronic fiscal documents (e-CF) to DGII from invoices, credit and debit notes and vendor bills.                 |
+| `l10n_do_dgii_formats`                         | Build DGII's data-sending formats 606, 607, 608 and 609 from posted accounting data.                                               |
+| `l10n_do_ecf_receiver`                         | Receive suppliers' e-CF: answer with ARECF, check DGII's status, build draft bills, approve or reject (ACECF).                     |
+| `automation_oca_mass_mailing`                  | SMS steps, mailing traces with UTM reporting, and CRM figures for OCA `automation_oca`.                                            |
+| `automation_oca_goal`                          | Goals for OCA automations: stop when reached, conversions and revenue with last-touch attribution.                                 |
+| `automation_oca_ab_test`                       | A/B tests of email and SMS steps of OCA automations: shares, held participants, winner by metric.                                  |
+| `website_seo_structured_data`                  | Describe the business (type, contact, address, hours, returns) to search engines with JSON-LD on the home page.                    |
+| `mail_gateway_whatsapp_document`               | WhatsApp templates and replies from any document, with the 24-hour window, consent, statuses and retries.                          |
+| `mail_gateway_whatsapp_crm`                    | WhatsApp buttons on leads, quotations and invoices; contacts from leads; leads from new conversations.                             |
+| `website_crm_lead_capture`                     | Website lead forms with tags, source and campaign, landing-page UTM without cookies, marketing consent and a honeypot.             |
+| `account_bill_receipt_match`                   | Hold vendor bills that charge more than was received on their purchase orders until goods, a credit or a release arrive.           |
+| `account_bill_receipt_match_payment_batch`     | Keep vendor bills on receipt hold out of OCA payment orders (auto-installed glue).                                                 |
+| `resource_booking_policy`                      | Minimum notice, horizon, buffers, seats per slot and a slot lock for OCA `resource_booking` types.                                 |
+| `website_sale_seo`                             | Product offers for search engines, sitemap dates, faster shop images and public caching of shop images.                            |
+| `sale_commission_oca_target`                   | Target plans on OCA commissions: period targets, measures, a payout curve, results settled as OCA settlements.                     |
+| `account_cutoff_start_end_dates`               | Cut-off entries from invoice lines' start and end dates: prepaid and accrued revenue and expense (port of OCA PR #383, AGPL-3).    |
+| `voip_oca_call_log`                            | Calls of the OCA softphone linked to their records: number matching, caller identification, outcome, wrap-up, chatter note.        |
+| `voip_oca_crm`                                 | Leads in the OCA softphone: caller identification, lead pop-up, lead from an unknown caller, call counts.                          |
+| `resource_booking_question`                    | Questions on OCA `resource_booking` types, the answers on each booking, and the answers in the meeting.                            |
+| `l10n_do_ecf_website_sale`                     | Dominican web shop checkout: prices with ITBIS, e-CF 31 or 32 fiscal receipt step, terms checkbox.                                 |
+| `l10n_do_mis_reports`                          | NIIF statements and IR-2 annexes A-1/B-1 as MIS Builder templates for the Dominican chart of accounts.                             |
+| `currency_rate_update_bcrd`                    | Daily exchange rates from Banco Central de la República Dominicana for OCA's rate updater.                                         |
+| `l10n_do_dgii_returns`                         | Compute DGII's monthly IT-1 (ITBIS) and IR-17 (ISR withholdings) returns and post their closing entries.                           |
+| `l10n_do_rnc_registry`                         | Local copy of DGII's taxpayer list: RNC and cédula checks, partner names and status, warnings on bills.                            |
+| `l10n_do_rnc_registry_dgii_formats`            | Supplier-status warnings from the DGII taxpayer list on `l10n_do_dgii_formats` 606 reports.                                        |
+| `stock_barcodes`                               | OCA's barcode scanning screens for transfers and inventory counts, ported to 19.0 here (AGPL-3, survey P1).                        |
+| `stock_move_line_qty_picked`                   | Picked quantity on move lines, kept apart from the reserved quantity; needed by `stock_barcodes` (OCA PR #2459, AGPL-3).           |
+| `l10n_do_bank_statement_import`                | Sheet-import mappings (templates now, bank layouts later) for Dominican bank statement files.                                      |
+| `l10n_do_bank_payment_file`                    | Dominican bank directory (ACH routing, LBTR codes) and the Banesco payment file for OCA payment orders.                            |
+| `website_resource_booking`                     | Public booking pages for OCA `resource_booking` types: time zones, booking form, a page to move or cancel, booking emails.         |
+| `resource_booking_crm_lead`                    | A lead or opportunity per OCA `resource_booking` booking, with its answers, the visitor's origin and notes on later changes.       |
+| `contract_payment_token`                       | Charge a contract's saved payment method when its invoices are issued: retries, holds, emails, portal choice.                      |
+| `contract_payment_link`                        | Contracts paid by a payment link emailed with each invoice: reminders, unpaid rule, portal Pay buttons.                            |
+| `contract_revenue_report`                      | Monthly recurring revenue of OCA customer contracts: new, expansion, reactivation, contraction, churn, rates.                      |
+| `mrp_multi_level_schedule`                     | A period-by-product demand schedule on OCA multi-level MRP: forecasts, plan figures, recompute, ordering.                          |
+| `website_sale_contract`                        | Sell OCA contract products in the shop: sign-in, saved payment method, contract and paid first invoice.                            |
+| `website_sale_contract_demo_test`              | Test-only: the payment tests of `website_sale_contract`, with the demo and wire transfer providers.                                |
+| `website_sale_contract_payment_link`           | Contract products sold in the shop without a saved payment method when the contract is paid by link.                               |
+| `website_sale_contract_payment_link_demo_test` | Test-only: the payment tests of `website_sale_contract_payment_link`, with wire transfer and demo.                                 |
+| `automation_oca_whatsapp`                      | WhatsApp template steps in OCA automations: queued, paced sending, statuses, replies, triggers and figures.                        |
+| `automation_oca_send_time`                     | Sending windows for OCA automation steps: days and hours, recipient's time zone, best hour from past opens and clicks.             |
+| `automation_oca_template`                      | Campaign templates for OCA automations: save, share as files, start from one, three built-in examples.                             |
+| `sale_rental`                                  | Rental services on sale orders: out to a rental location, back, extensions, sale of rented items (OCA, ported, AGPL-3).            |
+| `rental_base`                                  | Rental orders with their own order type, rental times on lines, and a wizard to change them later (OCA, ported, AGPL-3).           |
+| `rental_pricelist`                             | Rental prices by hour, day, week and month with bulk prices; the rented product on order lines (OCA, ported, AGPL-3).              |
+| `website_sale_resource_booking`                | OCA's shop booking step, ported here: visitors pick a time for each bookable product before paying (AGPL-3, survey P14).           |
+| `l10n_do_ecf_receiver_import`                  | Import suppliers' e-CF XML files (upload, ZIP, e-mail) into draft bills with the receiver's checks; never answers the supplier.    |
+| `website_sale_resource_booking_payment_hold`   | Shop bookings stay held while their online payment is confirmed; staff are told when a payment comes after the release.            |
+| `account_crypto_ledger`                        | Crypto assets held by place: exact quantities, lots, cost, policies, remeasurement, gains, entries and reports.                    |
+| `account_crypto_conversion`                    | Sells received crypto assets on an exchange by rules, with limits, safety switches, two-person approval and a simulator.           |
+| `payment_crypto_receipt`                       | Crypto paid through a payment provider becomes receipts of the crypto sub-ledger, with a retry when it cannot be booked.           |
+| `payment_binance_merchant`                     | Binance Pay for merchants: orders, webhooks, states, refunds and an optional QR page, on the Community payment framework.          |
+| `payment_charge_request`                       | Charges from contacts and invoices: a payment link and QR code, a public page for any provider, tracking and reminders.            |
+| `payment_charge_request_whatsapp`              | Send a charge's payment link and reminders by WhatsApp, under the WhatsApp module's window, consent and template rules.            |
+| `payment_charge_request_sale`                  | Charges from quotations and orders: confirm on payment, advance invoices, assign a payment on account to an order.                 |
+| `payment_charge_request_crm`                   | Charges from opportunities: contact from the lead, amount collected, chatter, activity and stage on payment.                       |
+| `payment_charge_request_demo_test`             | Test-only: browser tours where a customer pays a charge with the demo and custom providers.                                        |
+| `payment_charge_request_ecf_test`              | Test-only: invoices made by charges are valid Dominican e-CF.                                                                      |
+| `rental_return`                                | Rental returns: due moments, overdue list and reminders, damaged and lost items, charges and their invoices, legal settings.       |
+| `rental_late_fee`                              | Late-return fee policies by company, category and product; fees at each return, estimates, waivers.                                |
+| `payment_btcpayserver`                         | Payment provider for a BTCPay Server store: crypto checkout, signed webhook, refunds (BTCPay team, ported, GPL-3).                 |
+| `payment_btcpayserver_flow_test`               | Test-only: `payment_btcpayserver` paid in the shop, on a quotation, on a portal invoice and by payment link.                       |
+| `base_time_parameter`                          | Figures that change on dates, per company, read by date from any model (OCA, ported from 18.0, LGPL-3, survey H2).                 |
+| `payroll_rule_time_parameter`                  | Dated figures for OCA payroll's salary rules, valid on the payslip's start date (OCA, ported from 18.0, LGPL-3, survey H2).        |
+| `payroll_worked_days_fix`                      | Fixes OCA payroll's worked days (public holidays, employment dates) and payslip email until OCA releases them (LGPL-3, survey H1). |
+| `l10n_do_payroll`                              | Dominican payroll on OCA payroll: dated legal figures, legal decisions, TSS, ISR and monthly payslips (AGPL-3, survey H3).         |
+| `language_model_provider`                      | Language models the business chooses: providers, legal choices, consent, masking, a request log without content, limits.           |
+| `crm_lead_suggestion`                          | A next step, a summary and a draft reply on opportunities, from a language model; a person sends.                                  |
+| `language_model_provider_ollama`               | Provider kind for language models on the business's own server, through Ollama's HTTP API.                                         |
+| `language_model_provider_openai`               | Provider kind for paid hosted language models through the OpenAI-compatible API, own key.                                          |

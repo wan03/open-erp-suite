@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!-- Copyright 2026 open-erp-suite contributors
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <record id="res_config_settings_view_form" model="ir.ui.view">
+        <field name="name">res.config.settings.form.rental_late_fee</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="rental_return.res_config_settings_view_form" />
+        <field name="arch" type="xml">
+            <block name="rental_return_returns" position="after">
+                <block title="Late-return fees" name="rental_late_fee">
+                    <!-- R66 -->
+                    <setting
+                        id="rental_late_fee_policy_setting"
+                        string="Default late-fee policy"
+                        help="For rented items whose product and categories have no policy."
+                    >
+                        <field
+                            name="rental_late_fee_policy_id"
+                            options="{'no_create': True}"
+                        />
+                        <div class="mt8">
+                            <button
+                                name="%(rental_late_fee_policy_action)d"
+                                type="action"
+                                string="Late-fee policies"
+                                icon="oi-arrow-right"
+                                class="btn-link"
+                                groups="rental_return.group_rental_charge_manager"
+                            />
+                        </div>
+                    </setting>
+                    <!-- R76 -->
+                    <setting
+                        id="rental_reminder_show_estimate_setting"
+                        help="Overdue reminders state the late-return charge of the items still out if they came back now."
+                    >
+                        <field name="rental_reminder_show_estimate" />
+                    </setting>
+                </block>
+            </block>
+        </field>
+    </record>
+</odoo>

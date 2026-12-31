@@ -232,19 +232,10 @@ class SaleOrderLine(models.Model):
                                 rental_qty=line.rental_qty,
                             )
                         )
-            elif line.sell_rental_id:
-                if line.product_uom_qty != line.sell_rental_id.rental_qty:
-                    raise ValidationError(
-                        self.env._(
-                            "On the sale order line with product %(product)s "
-                            "you are trying to sell a rented product with a "
-                            "quantity (%(qty)s) that is different from the rented "
-                            "quantity (%(rental_qty)s). This is not supported.",
-                            product=line.product_id.name,
-                            qty=line.product_uom_qty,
-                            rental_qty=line.sell_rental_id.rental_qty,
-                        )
-                    )
+            elif line.sell_rental_id and line.state in ("draft", "sent"):
+                # sale_rental: the items still with the customer or still to
+                # be delivered, not the rental quantity.
+                line._check_sell_rental_qty()
 
     # use this field to show the widget radio for field rental
     order_type = fields.Selection(
@@ -358,65 +349,59 @@ class SaleOrderLine(models.Model):
                 line.with_context(allow_write=True).start_date = date_start
             datetime_start = fields.Datetime.to_datetime(date_start)
             datetime_end = fields.Datetime.to_datetime(date_end)
-            # update rental
+            # update rental: every open delivery and return move of the
+            # rental, never a done one. A rental delivered or returned in
+            # parts has several of each.
             if line.rental:
-                # The return move only exists once the items are delivered
-                # (sale_rental's push rule gives it the line's end date then).
-                rentals = (
-                    self.env["sale.rental"]
-                    .search(
-                        [
-                            ("start_order_line_id", "=", line.id),
-                            ("state", "!=", "cancel"),
-                        ]
-                    )
-                    .filtered(
-                        lambda rental: rental.out_move_id.state != "cancel"
-                        and rental.in_move_id.state != "cancel"
-                    )
+                rentals = self.env["sale.rental"].search(
+                    [
+                        ("start_order_line_id", "=", line.id),
+                        ("state", "!=", "cancel"),
+                    ]
                 )
-                if rentals and date_start and rentals[0].out_move_id:
-                    rental = rentals[0]
-                    date_move_out = fields.Date.to_date(rental.out_move_id.date)
-                    # Once delivered, the move's date is the delivery date: only
-                    # a new start date of the line is refused.
-                    if date_start != date_move_out and (
-                        start_changed or rental.out_move_id.state != "done"
-                    ):
-                        if rental.out_move_id.state not in [
-                            "draft",
-                            "confirmed",
-                            "waiting",
-                            "assigned",
-                        ]:
-                            raise exceptions.UserError(
-                                self.env._(
-                                    "Outgoing shipment is in state %s. You "
-                                    "cannot change the start date anymore.",
-                                    rental.out_move_id.state,
-                                )
-                            )
-                        rental.out_move_id.date = datetime_start
-                if rentals and date_end and rentals[0].in_move_id:
-                    rental = rentals[0]
-                    date_move_in = fields.Date.to_date(rental.in_move_id.date)
-                    if date_end != date_move_in and (
-                        end_changed or rental.in_move_id.state != "done"
-                    ):
-                        if rental.in_move_id.state not in [
-                            "draft",
-                            "confirmed",
-                            "waiting",
-                            "assigned",
-                        ]:
-                            raise exceptions.UserError(
-                                self.env._(
-                                    "Incoming shipment is in state %s. You "
-                                    "cannot change the end date anymore.",
-                                    rental.in_move_id.state,
-                                )
-                            )
-                        rental.in_move_id.date = datetime_end
+                for rental in rentals:
+                    moves = rental.sudo()._get_rental_moves()
+                    if date_start:
+                        line._update_rental_move_dates(
+                            moves["out"],
+                            datetime_start,
+                            start_changed,
+                            self.env._(
+                                "Outgoing shipment is in state %s. You "
+                                "cannot change the start date anymore.",
+                                "done",
+                            ),
+                        )
+                    if date_end:
+                        line._update_rental_move_dates(
+                            moves["in"],
+                            datetime_end,
+                            end_changed,
+                            self.env._(
+                                "Incoming shipment is in state %s. You "
+                                "cannot change the end date anymore.",
+                                "done",
+                            ),
+                        )
+
+    def _update_rental_move_dates(self, moves, new_datetime, changed, message):
+        """Give ``new_datetime`` to the open moves of ``moves``. The return
+        moves made later, when the rest of a rental is delivered, take the
+        end date of the rental (sale_rental's push rule). A new date is
+        refused only when every move is done at another date: there is
+        nothing left to move."""
+        open_moves = moves.filtered(lambda m: m.state not in ("done", "cancel"))
+        done_moves = moves.filtered(lambda m: m.state == "done")
+        new_date = fields.Date.to_date(new_datetime)
+        if (
+            changed
+            and not open_moves
+            and done_moves.filtered(lambda m: fields.Date.to_date(m.date) != new_date)
+        ):
+            raise exceptions.UserError(message)
+        open_moves.filtered(lambda m: fields.Date.to_date(m.date) != new_date).with_env(
+            self.env
+        ).write({"date": new_datetime})
 
     def write(self, values):
         """
