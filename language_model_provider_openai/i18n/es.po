@@ -1,0 +1,118 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* language_model_provider_openai
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-31 17:45+0000\n"
+"PO-Revision-Date: 2026-12-31 17:45+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: language_model_provider_openai
+#: model:ir.model.fields,field_description:language_model_provider_openai.field_language_model_provider__openai_store_false
+msgid "Ask the service not to store the requests (store: false)"
+msgstr "Pedir que el servicio no guarde las solicitudes (store: false)"
+
+#. module: language_model_provider_openai
+#. odoo-python
+#: code:addons/language_model_provider_openai/models/language_model_provider.py:0
+msgid "Connection works, but the service does not offer the model %(model)s."
+msgstr "Conexión correcta, pero el servicio no ofrece el modelo %(model)s."
+
+#. module: language_model_provider_openai
+#. odoo-python
+#: code:addons/language_model_provider_openai/models/language_model_provider.py:0
+msgid ""
+"Connection works, but the service does not publish its list of models. Check"
+" the model's name."
+msgstr ""
+"Conexión correcta, pero el servicio no publica su lista de modelos. "
+"Compruebe el nombre del modelo."
+
+#. module: language_model_provider_openai
+#. odoo-python
+#: code:addons/language_model_provider_openai/models/language_model_provider.py:0
+msgid "Connection works; the model %(model)s is available."
+msgstr "Conexión correcta; el modelo %(model)s está disponible."
+
+#. module: language_model_provider_openai
+#: model:ir.model.fields,field_description:language_model_provider_openai.field_language_model_provider__display_name
+msgid "Display Name"
+msgstr "Nombre mostrado"
+
+#. module: language_model_provider_openai
+#: model:ir.model.fields,field_description:language_model_provider_openai.field_language_model_provider__openai_token_field
+msgid "Field for the maximum of tokens"
+msgstr "Campo para el máximo de tokens"
+
+#. module: language_model_provider_openai
+#: model:ir.model.fields,help:language_model_provider_openai.field_language_model_provider__openai_response_format
+msgid ""
+"How a feature's structured answer is asked for. Choose a simpler format if "
+"the service rejects the requests."
+msgstr ""
+"Cómo se pide la respuesta estructurada de una función. Elija un formato más "
+"sencillo si el servicio rechaza las solicitudes."
+
+#. module: language_model_provider_openai
+#: model:ir.model.fields,field_description:language_model_provider_openai.field_language_model_provider__id
+msgid "ID"
+msgstr "ID"
+
+#. module: language_model_provider_openai
+#: model:ir.model.fields.selection,name:language_model_provider_openai.selection__language_model_provider__openai_response_format__json_object
+msgid "JSON object"
+msgstr "Objeto JSON"
+
+#. module: language_model_provider_openai
+#: model:ir.model.fields.selection,name:language_model_provider_openai.selection__language_model_provider__openai_response_format__json_schema
+msgid "JSON schema"
+msgstr "Esquema JSON"
+
+#. module: language_model_provider_openai
+#: model:ir.model.fields,field_description:language_model_provider_openai.field_language_model_provider__kind
+msgid "Kind"
+msgstr "Tipo"
+
+#. module: language_model_provider_openai
+#: model:ir.model,name:language_model_provider_openai.model_language_model_provider
+msgid "Language model provider"
+msgstr "Proveedor de modelo de lenguaje"
+
+#. module: language_model_provider_openai
+#: model:ir.model.fields.selection,name:language_model_provider_openai.selection__language_model_provider__openai_response_format__none
+msgid "None"
+msgstr "Ninguno"
+
+#. module: language_model_provider_openai
+#: model:ir.model.fields,help:language_model_provider_openai.field_language_model_provider__openai_token_field
+msgid "Older compatible servers only know max_tokens."
+msgstr "Los servidores compatibles más antiguos solo conocen max_tokens."
+
+#. module: language_model_provider_openai
+#: model:ir.model.fields,field_description:language_model_provider_openai.field_language_model_provider__openai_response_format
+msgid "Requested answer format"
+msgstr "Formato de respuesta pedido"
+
+#. module: language_model_provider_openai
+#: model:ir.model.fields.selection,name:language_model_provider_openai.selection__language_model_provider__kind__openai
+msgid "Service compatible with the OpenAI API (with key)"
+msgstr "Servicio compatible con la API de OpenAI (con clave)"
+
+#. module: language_model_provider_openai
+#: model:ir.model.fields.selection,name:language_model_provider_openai.selection__language_model_provider__openai_token_field__max_completion_tokens
+msgid "max_completion_tokens"
+msgstr "max_completion_tokens"
+
+#. module: language_model_provider_openai
+#: model:ir.model.fields.selection,name:language_model_provider_openai.selection__language_model_provider__openai_token_field__max_tokens
+msgid "max_tokens"
+msgstr "max_tokens"

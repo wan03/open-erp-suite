@@ -1,0 +1,2121 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* rental_return
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-31 15:54+0000\n"
+"PO-Revision-Date: 2026-12-31 15:54+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: rental_return
+#. odoo-python
+#: code:addons/rental_return/models/rental_reminder.py:0
+msgid "%(days)s day(s) after the due date"
+msgstr "%(days)s día(s) después de la fecha de fin"
+
+#. module: rental_return
+#. odoo-python
+#: code:addons/rental_return/wizards/rental_return_wizard.py:0
+msgid ""
+"%(product)s: %(good)s in good condition, %(damaged)s damaged, %(lost)s lost"
+msgstr ""
+"%(product)s: %(good)s en buen estado, %(damaged)s dañado(s), %(lost)s "
+"perdido(s)"
+
+#. module: rental_return
+#. odoo-python
+#: code:addons/rental_return/wizards/rental_return_wizard.py:0
+msgid "%(product)s: damaged items need an amount (0 or more) and a reason."
+msgstr ""
+"%(product)s: los artículos dañados necesitan un importe (0 o más) y un "
+"motivo."
+
+#. module: rental_return
+#. odoo-python
+#: code:addons/rental_return/wizards/rental_return_wizard.py:0
+msgid ""
+"%(product)s: give a reason for a loss amount other than the replacement "
+"value."
+msgstr ""
+"%(product)s: indique un motivo para un importe de pérdida distinto del valor"
+" de reposición."
+
+#. module: rental_return
+#. odoo-python
+#: code:addons/rental_return/wizards/rental_return_wizard.py:0
+msgid "%(product)s: no open return transfer for these items."
+msgstr "%(product)s: no hay ninguna devolución abierta para estos artículos."
+
+#. module: rental_return
+#. odoo-python
+#: code:addons/rental_return/wizards/rental_return_wizard.py:0
+msgid "%(product)s: only %(qty)s item(s) are pending."
+msgstr "%(product)s: solo hay %(qty)s artículo(s) pendiente(s)."
+
+#. module: rental_return
+#. odoo-python
+#: code:addons/rental_return/wizards/rental_return_wizard.py:0
+msgid "%(product)s: only %(qty)s item(s) have been returned."
+msgstr "%(product)s: solo se han devuelto %(qty)s artículo(s)."
+
+#. module: rental_return
+#. odoo-python
+#: code:addons/rental_return/models/sale_rental.py:0
+msgid "%(rental)s is not overdue."
+msgstr "%(rental)s no está atrasado."
+
+#. module: rental_return
+#: model:mail.template,body_html:rental_return.mail_template_rental_overdue
+msgid ""
+"<div>\n"
+"                <p>Hello <t t-out=\"object.start_order_id.partner_id.name or ''\"/>,</p>\n"
+"                <p>\n"
+"                    Our records show that\n"
+"                    <t t-out=\"'%g' % object.qty_pending\"/>\n"
+"                    item(s) of <strong t-out=\"object.rented_product_id.name or ''\"/>\n"
+"                    rented with order\n"
+"                    <strong t-out=\"object.start_order_id.name or ''\"/> were due back\n"
+"                    on <t t-out=\"format_date(object.end_date) or ''\"/> and have not\n"
+"                    been returned yet.\n"
+"                </p>\n"
+"                <p>\n"
+"                    Please return them as soon as possible, or contact us to extend\n"
+"                    the rental. Late returns may be charged under the terms of your\n"
+"                    order.\n"
+"                </p>\n"
+"                <p>Thank you.</p>\n"
+"            </div>\n"
+"        "
+msgstr ""
+"<div>\n"
+"                <p>Hola <t t-out=\"object.start_order_id.partner_id.name or ''\"/>,</p>\n"
+"                <p>\n"
+"                    Según nuestros registros,\n"
+"                    <t t-out=\"'%g' % object.qty_pending\"/>\n"
+"                    unidad(es) de <strong t-out=\"object.rented_product_id.name or ''\"/>\n"
+"                    alquilada(s) con el pedido\n"
+"                    <strong t-out=\"object.start_order_id.name or ''\"/> debían volver\n"
+"                    el <t t-out=\"format_date(object.end_date) or ''\"/> y aún no\n"
+"                    se han devuelto.\n"
+"                </p>\n"
+"                <p>\n"
+"                    Le rogamos que las devuelva lo antes posible, o que se ponga en\n"
+"                    contacto con nosotros para extender el alquiler. Las devoluciones\n"
+"                    tardías pueden generar cargos según las condiciones de su pedido.\n"
+"                </p>\n"
+"                <p>Gracias.</p>\n"
+"            </div>\n"
+"        "
+
+#. module: rental_return
+#: model_terms:ir.ui.view,arch_db:rental_return.sale_rental_form
+msgid "<span>Overdue:</span>"
+msgstr "<span>Atrasado:</span>"
+
+#. module: rental_return
+#: model_terms:ir.ui.view,arch_db:rental_return.sale_rental_form
+msgid "<span>days</span>"
+msgstr "<span>días</span>"
+
+#. module: rental_return
+#: model_terms:ir.ui.view,arch_db:rental_return.sale_rental_form
+msgid ""
+"<span>hours</span>\n"
+"                    <span>/</span>"
+msgstr ""
+"<span>horas</span>\n"
+"                    <span>/</span>"
+
+#. module: rental_return
+#: model_terms:ir.ui.view,arch_db:rental_return.report_saleorder_document_rental_terms
+msgid "<strong>Return, late-return and deposit terms</strong>"
+msgstr "<strong>Condiciones de devolución, retraso y depósito</strong>"
+
+#. module: rental_return
+#. odoo-python
+#: code:addons/rental_return/models/rental_charge.py:0
+msgid ""
+"A charge already invoiced or waived cannot be waived: credit its invoice "
+"instead."
+msgstr ""
+"Un cargo ya facturado o condonado no se puede condonar: emita una nota de "
+"crédito de su factura."
+
+#. module: rental_return
+#: model:ir.model.constraint,message:rental_return.constraint_rental_reminder_step_days_company_unique
+msgid "A company can have only one reminder step for a number of days."
+msgstr ""
+"Una compañía solo puede tener un paso de aviso para un mismo número de días."
+
+#. module: rental_return
+#. odoo-python
+#: code:addons/rental_return/models/rental_reminder.py:0
+msgid "A reminder step is at least 1 day after the due date."
+msgstr "Un paso de aviso es como mínimo 1 día después de la fecha de fin."
+
+#. module: rental_return
+#. odoo-python
+#: code:addons/rental_return/models/res_company.py:0
+msgid ""
+"A sale tax of the company, or none, chosen explicitly. It is the business's "
+"choice of the tax line for an amount outside the scope of the tax. In the "
+"Dominican Republic, a line without ITBIS is written as exempt in the e-CF."
+msgstr ""
+"Un impuesto de venta de la compañía, o ninguno, elegido de forma expresa. Es"
+" la elección de la empresa de la línea de impuesto para un importe fuera del"
+" alcance del impuesto. En la República Dominicana, una línea sin ITBIS se "
+"declara como exenta en el e-CF."
+
+#. module: rental_return
+#: model:ir.model.fields.selection,name:rental_return.selection__rental_legal_choice__value__tax
+#: model:ir.model.fields.selection,name:rental_return.selection__rental_legal_settings_wizard__compensation_tax_mode__tax
+msgid "A tax"
+msgstr "Un impuesto"
+
+#. module: rental_return
+#: model:ir.model.fields,field_description:rental_return.field_rental_charge__message_needaction
+msgid "Action Needed"
+msgstr "Acción requerida"
+
+#. module: rental_return
+#: model:ir.model.fields,field_description:rental_return.field_rental_reminder_step__active
+msgid "Active"
+msgstr "Activo"
+
+#. module: rental_return
+#: model:ir.model.fields.selection,name:rental_return.selection__rental_charge__tax_treatment__additional_rent
+#: model:ir.model.fields.selection,name:rental_return.selection__rental_legal_choice__value__additional_rent
+#: model:ir.model.fields.selection,name:rental_return.selection__res_company__rental_tax_treatment_late__additional_rent
+msgid "Additional rent"
+msgstr "Alquiler adicional"
+
+#. module: rental_return
+#. odoo-python
+#: code:addons/rental_return/models/res_company.py:0
+msgid ""
+"Additional rent: the late-return charge is the price of the extra time and carries the taxes of the rental service of the late line. Sources: Código Tributario (Ley 11-92), title III, ITBIS on services; Reglamento 293-11, art. 7.\n"
+"Compensation: the charge is a penalty for the late return (compensation for the damage of non-performance), not the price of a service, and carries the tax for compensation. Sources: Código Civil, penalty clause, arts. 1226 and 1229 (%(check)s)."
+msgstr ""
+"Alquiler adicional: el cargo por retraso es el precio del tiempo adicional y lleva los impuestos del servicio de alquiler de la línea atrasada. Fuentes: Código Tributario (Ley 11-92), título III, ITBIS sobre servicios; Reglamento 293-11, art. 7.\n"
+"Indemnización: el cargo es una penalidad por la devolución tardía (indemnización por el daño del incumplimiento), no el precio de un servicio, y lleva el impuesto para indemnizaciones. Fuentes: Código Civil, cláusula penal, arts. 1226 y 1229 (%(check)s)."
+
+#. module: rental_return
+#: model:ir.actions.act_window,name:rental_return.sale_rental_pending_action
+#: model:ir.ui.menu,name:rental_return.menu_rental_pending_returns
+msgid "All pending returns"
+msgstr "Todas las devoluciones pendientes"
+
+#. module: rental_return
+#: model:ir.model.fields,field_description:rental_return.field_rental_charge__amount
+#: model:ir.model.fields,field_description:rental_return.field_rental_charge_waive_wizard__current_amount
+msgid "Amount"
+msgstr "Importe"
+
+#. module: rental_return
+#: model_terms:ir.ui.view,arch_db:rental_return.rental_charge_waive_wizard_form
+msgid "Apply"
+msgstr "Aplicar"
+
+#. module: rental_return
+#: model:ir.model.fields,help:rental_return.field_rental_charge_waive_wizard__reason
+msgid "At least 10 characters."
+msgstr "Al menos 10 caracteres."
+
+#. module: rental_return
+#: model:ir.model.fields,field_description:rental_return.field_rental_charge__message_attachment_count
+msgid "Attachment Count"
+msgstr "Número de adjuntos"
+
+#. module: rental_return
+#: model_terms:ir.ui.view,arch_db:rental_return.rental_charge_waive_wizard_form
+#: model_terms:ir.ui.view,arch_db:rental_return.rental_extend_wizard_form
+#: model_terms:ir.ui.view,arch_db:rental_return.rental_legal_settings_wizard_form
+#: model_terms:ir.ui.view,arch_db:rental_return.rental_return_wizard_form
+msgid "Cancel"
+msgstr "Cancelar"
+
+#. module: rental_return
+#: model:ir.model.fields.selection,name:rental_return.selection__sale_rental__return_status__cancel
+msgid "Cancelled"
+msgstr "Cancelado"
+
+#. module: rental_return
+#: model:ir.model.fields,field_description:rental_return.field_rental_charge_waive_wizard__charge_id
+msgid "Charge"
+msgstr "Cargo"
+
+#. module: rental_return
+#. odoo-python
+#: code:addons/rental_return/models/rental_charge.py:0
+msgid ""
+"Charge %(kind)s of %(order)s waived by %(user)s: %(old)s → %(new)s. Reason: "
+"%(reason)s"
+msgstr ""
+"Cargo %(kind)s de %(order)s condonado por %(user)s: %(old)s → %(new)s. "
+"Motivo: %(reason)s"
+
+#. module: rental_return
+#: model:ir.model.fields,field_description:rental_return.field_sale_rental__charge_count
+msgid "Charge Count"
+msgstr "Número de cargos"
+
+#. module: rental_return
+#. odoo-python
+#: code:addons/rental_return/models/res_company.py:0
+msgid "Charge for a lost rented item"
+msgstr "Cargo por pérdida de artículo alquilado"
+
+#. module: rental_return
+#. odoo-python
+#: code:addons/rental_return/models/sale_rental.py:0
+msgid "Charge for a lost rented item — %(product)s: %(qty)s item(s)"
+msgstr ""
+"Cargo por pérdida de artículo alquilado — %(product)s: %(qty)s unidad(es)"
+
+#. module: rental_return
+#: model_terms:ir.ui.view,arch_db:rental_return.res_config_settings_view_form
+msgid "Charge products"
+msgstr "Productos para cargos"
+
+#. module: rental_return
+#: model:ir.model.fields,field_description:rental_return.field_rental_loss__charge_ids
+#: model:ir.model.fields,field_description:rental_return.field_sale_rental__charge_ids
+#: model_terms:ir.ui.view,arch_db:rental_return.res_config_settings_view_form
+#: model_terms:ir.ui.view,arch_db:rental_return.sale_rental_form
+#: model_terms:ir.ui.view,arch_db:rental_return.view_order_form
+msgid "Charges"
+msgstr "Cargos"
+
+#. module: rental_return
+#. odoo-python
+#: code:addons/rental_return/wizards/rental_return_wizard.py:0
+msgid "Charges created:"
+msgstr "Cargos creados:"
+
+#. module: rental_return
+#: model:ir.model.fields,field_description:rental_return.field_sale_order__rental_charge_total
+msgid "Charges total"
+msgstr "Total de cargos"
+
+#. module: rental_return
+#. odoo-python
+#: code:addons/rental_return/models/rental_charge.py:0
+msgid "Choose a reason category."
+msgstr "Elija una categoría de motivo."
+
+#. module: rental_return
+#. odoo-python
+#: code:addons/rental_return/models/res_company.py:0
+msgid "Choose either a tax for compensation or no tax, not both."
+msgstr "Elija un impuesto para indemnizaciones o ninguno, no ambos."
+
+#. module: rental_return
+#: model_terms:ir.ui.view,arch_db:rental_return.res_config_settings_view_form
+msgid "Choose the legal settings"
+msgstr "Elegir los ajustes legales"
+
+#. module: rental_return
+#: model:ir.model.fields,field_description:rental_return.field_rental_legal_choice__chosen_at
+msgid "Chosen at"
+msgstr "Elegido el"
+
+#. module: rental_return
+#: model:ir.model.fields,field_description:rental_return.field_rental_legal_choice__user_id
+msgid "Chosen by"
+msgstr "Elegido por"
+
+#. module: rental_return
+#. odoo-python
+#: code:addons/rental_return/wizards/rental_legal_settings_wizard.py:0
+msgid "Chosen by %(user)s on %(date)s"
+msgstr "Elegido por %(user)s el %(date)s"
+
+#. module: rental_return
+#: model:ir.model.fields,help:rental_return.field_res_company__rental_compensation_tax_none
+#: model:ir.model.fields,help:rental_return.field_res_config_settings__rental_compensation_tax_none
+msgid "Chosen explicitly: compensation lines carry no tax."
+msgstr ""
+"Elegido de forma expresa: las líneas de indemnización no llevan impuesto."
+
+#. module: rental_return
+#: model:ir.model.fields.selection,name:rental_return.selection__sale_rental__return_status__closed_loss
+msgid "Closed with a loss"
+msgstr "Cerrado con pérdida"
+
+#. module: rental_return
+#: model:ir.model.fields.selection,name:rental_return.selection__rental_legal_choice__value__fiscal_document
+#: model:ir.model.fields.selection,name:rental_return.selection__res_company__rental_tax_treatment_deposit__fiscal_document
+msgid "Collection backed by a fiscal document"
+msgstr "Cobro con comprobante fiscal"
+
+#. module: rental_return
+#: model:ir.model.fields.selection,name:rental_return.selection__rental_charge__waive_category__goodwill
+#: model:ir.model.fields.selection,name:rental_return.selection__rental_charge_waive_wizard__category__goodwill
+msgid "Commercial gesture"
+msgstr "Gesto comercial"
+
+#. module: rental_return
+#: model:ir.model,name:rental_return.model_res_company
+msgid "Companies"
+msgstr "Compañías"
+
+#. module: rental_return
+#: model:ir.model.fields,field_description:rental_return.field_rental_charge__company_id
+#: model:ir.model.fields,field_description:rental_return.field_rental_legal_choice__company_id
+#: model:ir.model.fields,field_description:rental_return.field_rental_legal_settings_wizard__company_id
+#: model:ir.model.fields,field_description:rental_return.field_rental_loss__company_id
+#: model:ir.model.fields,field_description:rental_return.field_rental_reminder_log__company_id
+#: model:ir.model.fields,field_description:rental_return.field_rental_reminder_step__company_id
+#: model:ir.model.fields,field_description:rental_return.field_rental_return_wizard__company_id
+msgid "Company"
+msgstr "Compañía"
+
+#. module: rental_return
+#: model:ir.model.fields.selection,name:rental_return.selection__rental_charge__tax_treatment__compensation
+#: model:ir.model.fields.selection,name:rental_return.selection__rental_legal_choice__value__compensation
+#: model:ir.model.fields.selection,name:rental_return.selection__rental_loss__treatment__compensation
+#: model:ir.model.fields.selection,name:rental_return.selection__res_company__rental_tax_treatment_damage__compensation
+#: model:ir.model.fields.selection,name:rental_return.selection__res_company__rental_tax_treatment_late__compensation
+#: model:ir.model.fields.selection,name:rental_return.selection__res_company__rental_tax_treatment_loss__compensation
+msgid "Compensation"
+msgstr "Indemnización"
+
+#. module: rental_return
+#: model:ir.model.fields,field_description:rental_return.field_rental_legal_settings_wizard__compensation_tax_chosen
+msgid "Compensation Tax Chosen"
+msgstr "Elección del impuesto para indemnizaciones"
+
+#. module: rental_return
+#: model:ir.model.fields,field_description:rental_return.field_rental_legal_settings_wizard__compensation_tax_help
+msgid "Compensation Tax Help"
+msgstr "Ayuda del impuesto para indemnizaciones"
+
+#. module: rental_return
+#: model:ir.model.fields,field_description:rental_return.field_rental_legal_settings_wizard__compensation_tax_id
+msgid "Compensation tax"
+msgstr "Impuesto de indemnización"
+
+#. module: rental_return
+#: model:ir.model.fields,field_description:rental_return.field_rental_charge__details
+msgid "Computation details"
+msgstr "Detalles del cálculo"
+
+#. module: rental_return
+#: model:ir.model.fields,field_description:rental_return.field_rental_charge__amount_computed
+msgid "Computed amount"
+msgstr "Importe calculado"
+
+#. module: rental_return
+#: model:ir.model,name:rental_return.model_res_config_settings
+msgid "Config Settings"
+msgstr "Ajustes de configuración"
+
+#. module: rental_return
+#: model_terms:ir.ui.view,arch_db:rental_return.rental_charge_form
+#: model_terms:ir.ui.view,arch_db:rental_return.rental_return_wizard_form
+msgid "Confirm"
+msgstr "Confirmar"
+
+#. module: rental_return
+#: model:ir.model.fields,field_description:rental_return.field_res_company__rental_late_fee_auto_confirm
+#: model:ir.model.fields,field_description:rental_return.field_res_config_settings__rental_late_fee_auto_confirm
+msgid "Confirm late-return charges automatically"
+msgstr "Confirmar automáticamente los cargos por retraso"
+
+#. module: rental_return
+#: model:ir.model.fields.selection,name:rental_return.selection__rental_charge__state__confirmed
+msgid "Confirmed"
+msgstr "Confirmado"
+
+#. module: rental_return
+#: model:ir.model.fields,field_description:rental_return.field_rental_reminder_step__create_activity
+msgid "Create an activity for the salesperson"
+msgstr "Crear actividad para el vendedor"
+
+#. module: rental_return
+#: model_terms:ir.ui.view,arch_db:rental_return.rental_extend_wizard_form
+msgid "Create quotation"
+msgstr "Crear presupuesto"
+
+#. module: rental_return
+#: model:ir.model.fields,field_description:rental_return.field_rental_charge__create_uid
+#: model:ir.model.fields,field_description:rental_return.field_rental_charge_waive_wizard__create_uid
+#: model:ir.model.fields,field_description:rental_return.field_rental_extend_wizard__create_uid
+#: model:ir.model.fields,field_description:rental_return.field_rental_legal_choice__create_uid
+#: model:ir.model.fields,field_description:rental_return.field_rental_legal_settings_wizard__create_uid
+#: model:ir.model.fields,field_description:rental_return.field_rental_loss__create_uid
+#: model:ir.model.fields,field_description:rental_return.field_rental_reminder_log__create_uid
+#: model:ir.model.fields,field_description:rental_return.field_rental_reminder_step__create_uid
+#: model:ir.model.fields,field_description:rental_return.field_rental_return_wizard__create_uid
+#: model:ir.model.fields,field_description:rental_return.field_rental_return_wizard_line__create_uid
+msgid "Created by"
+msgstr "Creado por"
+
+#. module: rental_return
+#: model:ir.model.fields,field_description:rental_return.field_rental_charge__create_date
+#: model:ir.model.fields,field_description:rental_return.field_rental_charge_waive_wizard__create_date
+#: model:ir.model.fields,field_description:rental_return.field_rental_extend_wizard__create_date
+#: model:ir.model.fields,field_description:rental_return.field_rental_legal_choice__create_date
+#: model:ir.model.fields,field_description:rental_return.field_rental_legal_settings_wizard__create_date
+#: model:ir.model.fields,field_description:rental_return.field_rental_loss__create_date
+#: model:ir.model.fields,field_description:rental_return.field_rental_reminder_log__create_date
+#: model:ir.model.fields,field_description:rental_return.field_rental_reminder_step__create_date
+#: model:ir.model.fields,field_description:rental_return.field_rental_return_wizard__create_date
+#: model:ir.model.fields,field_description:rental_return.field_rental_return_wizard_line__create_date
+msgid "Created on"
+msgstr "Creado el"
+
+#. module: rental_return
+#: model:ir.model.fields,field_description:rental_return.field_rental_charge__currency_id
+#: model:ir.model.fields,field_description:rental_return.field_rental_charge_waive_wizard__currency_id
+#: model:ir.model.fields,field_description:rental_return.field_rental_loss__currency_id
+#: model:ir.model.fields,field_description:rental_return.field_rental_return_wizard__currency_id
+#: model:ir.model.fields,field_description:rental_return.field_rental_return_wizard_line__currency_id
+msgid "Currency"
+msgstr "Moneda"
+
+#. module: rental_return
+#: model:ir.model.fields,field_description:rental_return.field_rental_charge__partner_id
+#: model_terms:ir.ui.view,arch_db:rental_return.rental_charge_search
+#: model_terms:ir.ui.view,arch_db:rental_return.sale_rental_overdue_search
+msgid "Customer"
+msgstr "Cliente"
+
+#. module: rental_return
+#: model:ir.model.fields.selection,name:rental_return.selection__rental_charge__kind__damage
+msgid "Damage"
+msgstr "Daño"
+
+#. module: rental_return
+#: model:ir.model.fields,field_description:rental_return.field_rental_return_wizard_line__damage_amount
+msgid "Damage Amount"
+msgstr "Importe del daño"
+
+#. module: rental_return
+#: model:ir.model.fields,field_description:rental_return.field_rental_legal_settings_wizard__damage_chosen
+msgid "Damage Chosen"
+msgstr "Elección de cargos por daños"
+
+#. module: rental_return
+#: model:ir.model.fields,field_description:rental_return.field_rental_legal_settings_wizard__damage_help
+msgid "Damage Help"
+msgstr "Ayuda de cargos por daños"
+
+#. module: rental_return
+#: model:ir.model.fields,field_description:rental_return.field_rental_return_wizard_line__damage_reason
+msgid "Damage Reason"
+msgstr "Motivo del daño"
+
+#. module: rental_return
+#: model_terms:ir.ui.view,arch_db:rental_return.rental_return_wizard_form
+msgid "Damage amount"
+msgstr "Importe del daño"
+
+#. module: rental_return
+#. odoo-python
+#: code:addons/rental_return/models/res_company.py:0
+#: model:ir.model.fields,field_description:rental_return.field_rental_legal_settings_wizard__damage
+#: model:ir.model.fields,field_description:rental_return.field_res_company__rental_tax_treatment_damage
+#: model:ir.model.fields,field_description:rental_return.field_res_config_settings__rental_tax_treatment_damage
+#: model:ir.model.fields.selection,name:rental_return.selection__rental_legal_choice__setting__damage
+msgid "Damage charges"
+msgstr "Cargos por daños"
+
+#. module: rental_return
+#. odoo-python
+#: code:addons/rental_return/wizards/rental_return_wizard.py:0
+msgid "Damage or loss recorded, moment %(moment)s:"
+msgstr "Daño o pérdida registrados, momento %(moment)s:"
+
+#. module: rental_return
+#: model_terms:ir.ui.view,arch_db:rental_return.rental_return_wizard_form
+msgid "Damage reason"
+msgstr "Motivo del daño"
+
+#. module: rental_return
+#: model_terms:ir.ui.view,arch_db:rental_return.rental_return_wizard_form
+msgid "Damaged"
+msgstr "Dañado"
+
+#. module: rental_return
+#: model:ir.model.fields,help:rental_return.field_stock_warehouse__rental_damaged_location_id
+msgid ""
+"Damaged items returned are moved here, so that they are not rented out again"
+" by mistake."
+msgstr ""
+"Los artículos devueltos dañados se trasladan aquí, para que no se vuelvan a "
+"alquilar por error."
+
+#. module: rental_return
+#: model:ir.model.fields,field_description:rental_return.field_stock_warehouse__rental_damaged_location_id
+msgid "Damaged rental items"
+msgstr "Artículos de alquiler dañados"
+
+#. module: rental_return
+#: model:ir.model.fields,field_description:rental_return.field_rental_reminder_log__date
+msgid "Date"
+msgstr "Fecha"
+
+#. module: rental_return
+#: model:ir.model.fields,field_description:rental_return.field_rental_reminder_step__days
+msgid "Days after the due date"
+msgstr "Días después de la fecha de fin"
+
+#. module: rental_return
+#: model:ir.model.fields,field_description:rental_return.field_sale_rental__late_days
+msgid "Days late"
+msgstr "Días de retraso"
+
+#. module: rental_return
+#: model:ir.actions.act_window,name:rental_return.rental_legal_choice_action
+#: model:ir.model.fields,field_description:rental_return.field_rental_legal_settings_wizard__choice_ids
+#: model:ir.model.fields,field_description:rental_return.field_res_company__rental_legal_choice_ids
+#: model_terms:ir.ui.view,arch_db:rental_return.rental_legal_settings_wizard_form
+msgid "Decision history"
+msgstr "Historial de decisiones"
+
+#. module: rental_return
+#: model:ir.model.fields,field_description:rental_return.field_rental_loss__moment
+msgid "Declared at"
+msgstr "Declarado el"
+
+#. module: rental_return
+#: model:ir.model.fields,field_description:rental_return.field_rental_return_wizard_line__qty_delivered
+#: model:ir.model.fields,field_description:rental_return.field_sale_rental__qty_delivered_rental
+msgid "Delivered"
+msgstr "Entregado"
+
+#. module: rental_return
+#: model:ir.model.fields,help:rental_return.field_rental_return_wizard_line__qty_pending
+#: model:ir.model.fields,help:rental_return.field_sale_rental__qty_pending
+msgid "Delivered and not yet returned, declared lost or sold."
+msgstr "Entregado y aún no devuelto, declarado perdido ni vendido."
+
+#. module: rental_return
+#: model:ir.model.fields,field_description:rental_return.field_rental_legal_settings_wizard__deposit_chosen
+msgid "Deposit Chosen"
+msgstr "Elección de depósitos"
+
+#. module: rental_return
+#: model:ir.model.fields,field_description:rental_return.field_rental_legal_settings_wizard__deposit_help
+msgid "Deposit Help"
+msgstr "Ayuda de depósitos"
+
+#. module: rental_return
+#: model:ir.model.fields,field_description:rental_return.field_rental_charge__description
+#: model_terms:ir.ui.view,arch_db:rental_return.rental_charge_form
+msgid "Description"
+msgstr "Descripción"
+
+#. module: rental_return
+#: model_terms:ir.ui.view,arch_db:rental_return.rental_charge_form
+msgid "Details"
+msgstr "Detalles"
+
+#. module: rental_return
+#: model:ir.model.fields,field_description:rental_return.field_account_move__display_name
+#: model:ir.model.fields,field_description:rental_return.field_product_template__display_name
+#: model:ir.model.fields,field_description:rental_return.field_rental_charge__display_name
+#: model:ir.model.fields,field_description:rental_return.field_rental_charge_waive_wizard__display_name
+#: model:ir.model.fields,field_description:rental_return.field_rental_extend_wizard__display_name
+#: model:ir.model.fields,field_description:rental_return.field_rental_legal_choice__display_name
+#: model:ir.model.fields,field_description:rental_return.field_rental_legal_settings_wizard__display_name
+#: model:ir.model.fields,field_description:rental_return.field_rental_loss__display_name
+#: model:ir.model.fields,field_description:rental_return.field_rental_reminder_log__display_name
+#: model:ir.model.fields,field_description:rental_return.field_rental_reminder_step__display_name
+#: model:ir.model.fields,field_description:rental_return.field_rental_return_wizard__display_name
+#: model:ir.model.fields,field_description:rental_return.field_rental_return_wizard_line__display_name
+#: model:ir.model.fields,field_description:rental_return.field_res_company__display_name
+#: model:ir.model.fields,field_description:rental_return.field_res_config_settings__display_name
+#: model:ir.model.fields,field_description:rental_return.field_sale_order__display_name
+#: model:ir.model.fields,field_description:rental_return.field_sale_order_line__display_name
+#: model:ir.model.fields,field_description:rental_return.field_sale_rental__display_name
+#: model:ir.model.fields,field_description:rental_return.field_stock_move__display_name
+#: model:ir.model.fields,field_description:rental_return.field_stock_picking__display_name
+#: model:ir.model.fields,field_description:rental_return.field_stock_warehouse__display_name
+msgid "Display Name"
+msgstr "Nombre mostrado"
+
+#. module: rental_return
+#: model:ir.model.fields,field_description:rental_return.field_sale_rental__no_reminders
+#: model_terms:ir.ui.view,arch_db:rental_return.sale_rental_form
+msgid "Do not send reminders"
+msgstr "No enviar avisos"
+
+#. module: rental_return
+#: model:ir.model.fields,field_description:rental_return.field_rental_reminder_log__due_at
+#: model:ir.model.fields,field_description:rental_return.field_sale_rental__due_at
+msgid "Due moment"
+msgstr "Momento de vencimiento"
+
+#. module: rental_return
+#: model:ir.model.fields,field_description:rental_return.field_sale_rental__is_due_today
+#: model_terms:ir.ui.view,arch_db:rental_return.sale_rental_overdue_search
+msgid "Due today"
+msgstr "Vencen hoy"
+
+#. module: rental_return
+#: model:ir.model.fields,field_description:rental_return.field_sale_rental__is_due_soon
+#: model_terms:ir.ui.view,arch_db:rental_return.sale_rental_overdue_search
+msgid "Due within 3 days"
+msgstr "Vencen en 3 días"
+
+#. module: rental_return
+#: model:ir.model.fields,field_description:rental_return.field_rental_reminder_log__mail_message_id
+msgid "Email"
+msgstr "Correo electrónico"
+
+#. module: rental_return
+#: model:ir.model.fields,field_description:rental_return.field_rental_reminder_step__mail_template_id
+msgid "Email template"
+msgstr "Plantilla de correo"
+
+#. module: rental_return
+#: model:ir.model.fields,help:rental_return.field_sale_rental__due_at
+msgid "End date at the return cut-off time, in the rental time zone."
+msgstr ""
+"Fecha de fin a la hora límite de devolución, en la zona horaria de "
+"alquileres."
+
+#. module: rental_return
+#. odoo-python
+#: code:addons/rental_return/wizards/rental_return_wizard.py:0
+msgid "Enter the quantities returned, damaged or lost."
+msgstr "Indique las cantidades devueltas, dañadas o perdidas."
+
+#. module: rental_return
+#: model:ir.model.fields,field_description:rental_return.field_rental_return_wizard_line__late_fee_estimate
+msgid "Estimated late fee"
+msgstr "Cargo por retraso estimado"
+
+#. module: rental_return
+#: model:ir.model,name:rental_return.model_rental_extend_wizard
+msgid "Extend a rental"
+msgstr "Extender un alquiler"
+
+#. module: rental_return
+#. odoo-python
+#: code:addons/rental_return/models/sale_rental.py:0
+#: model_terms:ir.ui.view,arch_db:rental_return.rental_extend_wizard_form
+#: model_terms:ir.ui.view,arch_db:rental_return.sale_rental_form
+msgid "Extend rental"
+msgstr "Extender alquiler"
+
+#. module: rental_return
+#: model:ir.model.fields.selection,name:rental_return.selection__rental_charge__waive_category__extension
+#: model:ir.model.fields.selection,name:rental_return.selection__rental_charge_waive_wizard__category__extension
+msgid "Extension agreed"
+msgstr "Extensión acordada"
+
+#. module: rental_return
+#: model:ir.model.fields,field_description:rental_return.field_rental_charge__message_follower_ids
+msgid "Followers"
+msgstr "Seguidores"
+
+#. module: rental_return
+#: model:ir.model.fields,field_description:rental_return.field_rental_charge__message_partner_ids
+msgid "Followers (Partners)"
+msgstr "Seguidores (contactos)"
+
+#. module: rental_return
+#: model:ir.model.fields.selection,name:rental_return.selection__rental_charge_waive_wizard__mode__full
+msgid "Full waiver"
+msgstr "Condonación total"
+
+#. module: rental_return
+#: model:ir.model.fields,field_description:rental_return.field_rental_charge__has_message
+msgid "Has Message"
+msgstr "Tiene mensaje"
+
+#. module: rental_return
+#: model:ir.model.fields,field_description:rental_return.field_sale_rental__late_hours
+msgid "Hours late"
+msgstr "Horas de retraso"
+
+#. module: rental_return
+#: model:ir.model.fields,field_description:rental_return.field_account_move__id
+#: model:ir.model.fields,field_description:rental_return.field_product_template__id
+#: model:ir.model.fields,field_description:rental_return.field_rental_charge__id
+#: model:ir.model.fields,field_description:rental_return.field_rental_charge_waive_wizard__id
+#: model:ir.model.fields,field_description:rental_return.field_rental_extend_wizard__id
+#: model:ir.model.fields,field_description:rental_return.field_rental_legal_choice__id
+#: model:ir.model.fields,field_description:rental_return.field_rental_legal_settings_wizard__id
+#: model:ir.model.fields,field_description:rental_return.field_rental_loss__id
+#: model:ir.model.fields,field_description:rental_return.field_rental_reminder_log__id
+#: model:ir.model.fields,field_description:rental_return.field_rental_reminder_step__id
+#: model:ir.model.fields,field_description:rental_return.field_rental_return_wizard__id
+#: model:ir.model.fields,field_description:rental_return.field_rental_return_wizard_line__id
+#: model:ir.model.fields,field_description:rental_return.field_res_company__id
+#: model:ir.model.fields,field_description:rental_return.field_res_config_settings__id
+#: model:ir.model.fields,field_description:rental_return.field_sale_order__id
+#: model:ir.model.fields,field_description:rental_return.field_sale_order_line__id
+#: model:ir.model.fields,field_description:rental_return.field_sale_rental__id
+#: model:ir.model.fields,field_description:rental_return.field_stock_move__id
+#: model:ir.model.fields,field_description:rental_return.field_stock_picking__id
+#: model:ir.model.fields,field_description:rental_return.field_stock_warehouse__id
+msgid "ID"
+msgstr "ID"
+
+#. module: rental_return
+#: model:ir.model.fields,help:rental_return.field_rental_charge__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr "Si está marcado, hay nuevos mensajes que requieren su atención."
+
+#. module: rental_return
+#: model:ir.model.fields,help:rental_return.field_rental_charge__message_has_error
+#: model:ir.model.fields,help:rental_return.field_rental_charge__message_has_sms_error
+msgid "If checked, some messages have a delivery error."
+msgstr "Si está marcado, algunos mensajes tienen un error de entrega."
+
+#. module: rental_return
+#: model:ir.model.fields,field_description:rental_return.field_rental_charge__invoice_id
+msgid "Invoice"
+msgstr "Factura"
+
+#. module: rental_return
+#: model:ir.actions.server,name:rental_return.rental_charge_invoice_server_action
+#: model_terms:ir.ui.view,arch_db:rental_return.rental_charge_form
+msgid "Invoice charges"
+msgstr "Facturar cargos"
+
+#. module: rental_return
+#: model:ir.model.fields,field_description:rental_return.field_rental_charge__invoice_line_id
+msgid "Invoice line"
+msgstr "Línea de factura"
+
+#. module: rental_return
+#: model:ir.model.fields.selection,name:rental_return.selection__rental_charge__state__invoiced
+#: model_terms:ir.ui.view,arch_db:rental_return.rental_charge_search
+msgid "Invoiced"
+msgstr "Facturado"
+
+#. module: rental_return
+#: model:ir.model.fields,field_description:rental_return.field_rental_charge__product_id
+msgid "Invoiced product"
+msgstr "Producto facturado"
+
+#. module: rental_return
+#: model:ir.model.fields,field_description:rental_return.field_rental_charge__message_is_follower
+msgid "Is Follower"
+msgstr "Es seguidor"
+
+#. module: rental_return
+#: model:ir.model.fields,field_description:rental_return.field_sale_rental__is_tracked
+msgid "Is Tracked"
+msgstr "Con seguimiento por lote o serie"
+
+#. module: rental_return
+#: model:ir.model.fields,field_description:rental_return.field_rental_charge__quantity
+#: model:ir.model.fields,field_description:rental_return.field_rental_return_wizard__line_ids
+#: model_terms:ir.ui.view,arch_db:rental_return.sale_rental_form
+msgid "Items"
+msgstr "Artículos"
+
+#. module: rental_return
+#: model:ir.model,name:rental_return.model_account_move
+msgid "Journal Entry"
+msgstr "Asiento contable"
+
+#. module: rental_return
+#: model:ir.model.fields,field_description:rental_return.field_rental_charge__kind
+#: model_terms:ir.ui.view,arch_db:rental_return.rental_charge_search
+msgid "Kind"
+msgstr "Tipo"
+
+#. module: rental_return
+#: model_terms:ir.ui.view,arch_db:rental_return.rental_legal_settings_wizard_form
+msgid "L1"
+msgstr "L1"
+
+#. module: rental_return
+#: model_terms:ir.ui.view,arch_db:rental_return.rental_legal_settings_wizard_form
+msgid "L2"
+msgstr "L2"
+
+#. module: rental_return
+#: model_terms:ir.ui.view,arch_db:rental_return.rental_legal_settings_wizard_form
+msgid "L3"
+msgstr "L3"
+
+#. module: rental_return
+#: model_terms:ir.ui.view,arch_db:rental_return.rental_legal_settings_wizard_form
+msgid "L4"
+msgstr "L4"
+
+#. module: rental_return
+#: model_terms:ir.ui.view,arch_db:rental_return.rental_legal_settings_wizard_form
+msgid "L5"
+msgstr "L5"
+
+#. module: rental_return
+#: model:ir.model.fields,field_description:rental_return.field_rental_charge__write_uid
+#: model:ir.model.fields,field_description:rental_return.field_rental_charge_waive_wizard__write_uid
+#: model:ir.model.fields,field_description:rental_return.field_rental_extend_wizard__write_uid
+#: model:ir.model.fields,field_description:rental_return.field_rental_legal_choice__write_uid
+#: model:ir.model.fields,field_description:rental_return.field_rental_legal_settings_wizard__write_uid
+#: model:ir.model.fields,field_description:rental_return.field_rental_loss__write_uid
+#: model:ir.model.fields,field_description:rental_return.field_rental_reminder_log__write_uid
+#: model:ir.model.fields,field_description:rental_return.field_rental_reminder_step__write_uid
+#: model:ir.model.fields,field_description:rental_return.field_rental_return_wizard__write_uid
+#: model:ir.model.fields,field_description:rental_return.field_rental_return_wizard_line__write_uid
+msgid "Last Updated by"
+msgstr "Última actualización por"
+
+#. module: rental_return
+#: model:ir.model.fields,field_description:rental_return.field_rental_charge__write_date
+#: model:ir.model.fields,field_description:rental_return.field_rental_charge_waive_wizard__write_date
+#: model:ir.model.fields,field_description:rental_return.field_rental_extend_wizard__write_date
+#: model:ir.model.fields,field_description:rental_return.field_rental_legal_choice__write_date
+#: model:ir.model.fields,field_description:rental_return.field_rental_legal_settings_wizard__write_date
+#: model:ir.model.fields,field_description:rental_return.field_rental_loss__write_date
+#: model:ir.model.fields,field_description:rental_return.field_rental_reminder_log__write_date
+#: model:ir.model.fields,field_description:rental_return.field_rental_reminder_step__write_date
+#: model:ir.model.fields,field_description:rental_return.field_rental_return_wizard__write_date
+#: model:ir.model.fields,field_description:rental_return.field_rental_return_wizard_line__write_date
+msgid "Last Updated on"
+msgstr "Última actualización el"
+
+#. module: rental_return
+#: model_terms:ir.ui.view,arch_db:rental_return.rental_legal_settings_wizard_form
+msgid "Last choice"
+msgstr "Última elección"
+
+#. module: rental_return
+#: model:ir.model.fields,field_description:rental_return.field_sale_rental__last_reminder_at
+msgid "Last reminder sent"
+msgstr "Último aviso enviado"
+
+#. module: rental_return
+#: model:ir.model.fields,field_description:rental_return.field_rental_legal_settings_wizard__late_chosen
+msgid "Late Chosen"
+msgstr "Elección de cargos por retraso"
+
+#. module: rental_return
+#: model:ir.model.fields,field_description:rental_return.field_rental_legal_settings_wizard__late_help
+msgid "Late Help"
+msgstr "Ayuda de cargos por retraso"
+
+#. module: rental_return
+#: model:ir.model.fields,help:rental_return.field_rental_loss__moment
+msgid "Late fees for these items run until this moment."
+msgstr "Los cargos por retraso de estos artículos corren hasta este momento."
+
+#. module: rental_return
+#: model:ir.model.fields.selection,name:rental_return.selection__rental_charge__kind__late
+msgid "Late return"
+msgstr "Retraso"
+
+#. module: rental_return
+#. odoo-python
+#: code:addons/rental_return/models/res_company.py:0
+msgid "Late return charge"
+msgstr "Cargo por devolución tardía"
+
+#. module: rental_return
+#. odoo-python
+#: code:addons/rental_return/models/res_company.py:0
+#: model:ir.model.fields,field_description:rental_return.field_rental_legal_settings_wizard__late
+#: model:ir.model.fields,field_description:rental_return.field_res_company__rental_tax_treatment_late
+#: model:ir.model.fields,field_description:rental_return.field_res_config_settings__rental_tax_treatment_late
+#: model:ir.model.fields.selection,name:rental_return.selection__rental_legal_choice__setting__late
+msgid "Late-return charges"
+msgstr "Cargos por retraso"
+
+#. module: rental_return
+#: model_terms:ir.ui.view,arch_db:rental_return.res_config_settings_view_form
+msgid ""
+"Late-return charges are confirmed as soon as they are created. Other charges"
+" always wait for a manager."
+msgstr ""
+"Los cargos por retraso se confirman en cuanto se crean. Los demás cargos "
+"siempre esperan a un gestor."
+
+#. module: rental_return
+#: model_terms:ir.actions.act_window,help:rental_return.rental_charge_action
+msgid ""
+"Late-return, damage, loss and other charges of rentals show here,\n"
+"                to be reviewed, confirmed and invoiced."
+msgstr ""
+"Aquí aparecen los cargos por retraso, daños, pérdida y otros de los alquileres,\n"
+"                para revisarlos, confirmarlos y facturarlos."
+
+#. module: rental_return
+#: model:ir.ui.menu,name:rental_return.menu_rental_legal_settings
+#: model_terms:ir.ui.view,arch_db:rental_return.res_config_settings_view_form
+msgid "Legal settings"
+msgstr "Ajustes legales"
+
+#. module: rental_return
+#. odoo-python
+#: code:addons/rental_return/wizards/rental_legal_settings_wizard.py:0
+#: model:ir.actions.act_window,name:rental_return.rental_legal_settings_action
+#: model:ir.model,name:rental_return.model_rental_legal_settings_wizard
+#: model:ir.ui.menu,name:rental_return.menu_rental_legal_settings_accounting
+#: model_terms:ir.ui.view,arch_db:rental_return.rental_legal_settings_wizard_form
+msgid "Legal settings of rentals"
+msgstr "Ajustes legales de alquileres"
+
+#. module: rental_return
+#: model:ir.model.fields.selection,name:rental_return.selection__rental_charge__kind__loss
+msgid "Loss"
+msgstr "Pérdida"
+
+#. module: rental_return
+#: model:ir.model.fields,field_description:rental_return.field_rental_return_wizard_line__loss_amount
+msgid "Loss Amount"
+msgstr "Importe de la pérdida"
+
+#. module: rental_return
+#: model:ir.model.fields,field_description:rental_return.field_rental_legal_settings_wizard__loss_chosen
+msgid "Loss Chosen"
+msgstr "Elección de pérdidas"
+
+#. module: rental_return
+#: model:ir.model.fields,field_description:rental_return.field_rental_return_wizard_line__loss_default_amount
+msgid "Loss Default Amount"
+msgstr "Importe de pérdida por defecto"
+
+#. module: rental_return
+#: model:ir.model.fields,field_description:rental_return.field_rental_legal_settings_wizard__loss_help
+msgid "Loss Help"
+msgstr "Ayuda de pérdidas"
+
+#. module: rental_return
+#: model:ir.model.fields,field_description:rental_return.field_rental_return_wizard_line__loss_reason
+msgid "Loss Reason"
+msgstr "Motivo de la pérdida"
+
+#. module: rental_return
+#: model:ir.model.fields,field_description:rental_return.field_rental_loss__amount
+#: model_terms:ir.ui.view,arch_db:rental_return.rental_return_wizard_form
+msgid "Loss amount"
+msgstr "Importe de la pérdida"
+
+#. module: rental_return
+#: model:ir.model.fields,field_description:rental_return.field_rental_charge__loss_id
+msgid "Loss declaration"
+msgstr "Declaración de pérdida"
+
+#. module: rental_return
+#: model_terms:ir.ui.view,arch_db:rental_return.rental_return_wizard_form
+msgid "Loss reason"
+msgstr "Motivo de la pérdida"
+
+#. module: rental_return
+#. odoo-python
+#: code:addons/rental_return/models/res_company.py:0
+#: model:ir.model.fields,field_description:rental_return.field_rental_legal_settings_wizard__loss
+#: model:ir.model.fields,field_description:rental_return.field_res_company__rental_tax_treatment_loss
+#: model:ir.model.fields,field_description:rental_return.field_res_config_settings__rental_tax_treatment_loss
+#: model:ir.model.fields,field_description:rental_return.field_sale_rental__loss_ids
+#: model:ir.model.fields.selection,name:rental_return.selection__rental_legal_choice__setting__loss
+#: model_terms:ir.ui.view,arch_db:rental_return.sale_rental_form
+msgid "Losses"
+msgstr "Pérdidas"
+
+#. module: rental_return
+#: model:ir.model.fields,field_description:rental_return.field_rental_return_wizard_line__qty_lost
+#: model:ir.model.fields,field_description:rental_return.field_sale_rental__qty_lost
+msgid "Lost"
+msgstr "Perdido"
+
+#. module: rental_return
+#. odoo-python
+#: code:addons/rental_return/models/rental_charge.py:0
+msgid "Making a charge invoice needs the rights to create invoices."
+msgstr "Para facturar cargos se necesitan permisos para crear facturas."
+
+#. module: rental_return
+#: model:ir.model.fields,field_description:rental_return.field_rental_charge__message_has_error
+msgid "Message Delivery error"
+msgstr "Error de entrega del mensaje"
+
+#. module: rental_return
+#: model:ir.model.fields,field_description:rental_return.field_rental_charge__message_ids
+msgid "Messages"
+msgstr "Mensajes"
+
+#. module: rental_return
+#: model:ir.model.fields,field_description:rental_return.field_rental_charge_waive_wizard__mode
+#: model:ir.model.fields,field_description:rental_return.field_rental_return_wizard__mode
+msgid "Mode"
+msgstr "Modo"
+
+#. module: rental_return
+#: model:ir.model.fields,field_description:rental_return.field_rental_charge_waive_wizard__new_amount
+msgid "New amount"
+msgstr "Nuevo importe"
+
+#. module: rental_return
+#: model:ir.model.fields,field_description:rental_return.field_rental_extend_wizard__end_date
+msgid "New end date"
+msgstr "Nueva fecha de fin"
+
+#. module: rental_return
+#. odoo-python
+#: code:addons/rental_return/wizards/rental_return_wizard.py:0
+msgid "No charge created."
+msgstr "No se creó ningún cargo."
+
+#. module: rental_return
+#: model_terms:ir.actions.act_window,help:rental_return.sale_rental_overdue_action
+msgid "No overdue return"
+msgstr "Ninguna devolución atrasada"
+
+#. module: rental_return
+#: model_terms:ir.actions.act_window,help:rental_return.rental_charge_action
+msgid "No rental charge"
+msgstr "Ningún cargo de alquiler"
+
+#. module: rental_return
+#. odoo-python
+#: code:addons/rental_return/models/sale_order.py:0
+msgid "No rented item of %(order)s has been delivered."
+msgstr "No se ha entregado ningún artículo alquilado de %(order)s."
+
+#. module: rental_return
+#. odoo-python
+#: code:addons/rental_return/models/sale_order.py:0
+msgid "No rented item of %(order)s is out."
+msgstr "Ningún artículo alquilado de %(order)s está fuera."
+
+#. module: rental_return
+#: model:ir.model.fields,field_description:rental_return.field_res_company__rental_compensation_tax_none
+#: model:ir.model.fields,field_description:rental_return.field_res_config_settings__rental_compensation_tax_none
+msgid "No tax for compensation"
+msgstr "Sin impuesto para indemnizaciones"
+
+#. module: rental_return
+#: model:ir.model.fields.selection,name:rental_return.selection__rental_legal_choice__value__none
+#: model:ir.model.fields.selection,name:rental_return.selection__rental_legal_settings_wizard__compensation_tax_mode__none
+msgid "None"
+msgstr "Ninguno"
+
+#. module: rental_return
+#. odoo-python
+#: code:addons/rental_return/wizards/rental_legal_settings_wizard.py:0
+msgid "Not chosen yet"
+msgstr "Aún no elegido"
+
+#. module: rental_return
+#: model:ir.model.fields.selection,name:rental_return.selection__sale_rental__return_status__not_delivered
+msgid "Not delivered"
+msgstr "Sin entregar"
+
+#. module: rental_return
+#: model:ir.model.fields,field_description:rental_return.field_rental_return_wizard_line__note
+msgid "Note"
+msgstr "Nota"
+
+#. module: rental_return
+#: model:ir.model.fields,field_description:rental_return.field_rental_charge__message_needaction_counter
+msgid "Number of Actions"
+msgstr "Número de acciones"
+
+#. module: rental_return
+#: model:ir.model.fields,field_description:rental_return.field_rental_charge__message_has_error_counter
+msgid "Number of errors"
+msgstr "Número de errores"
+
+#. module: rental_return
+#: model:ir.model.fields,help:rental_return.field_rental_charge__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr "Número de mensajes que requieren acción"
+
+#. module: rental_return
+#: model:ir.model.fields,help:rental_return.field_rental_charge__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr "Número de mensajes con error de entrega"
+
+#. module: rental_return
+#. odoo-python
+#: code:addons/rental_return/models/sale_rental.py:0
+msgid "Only %(qty)s item(s) of %(rental)s are still out."
+msgstr "Solo quedan fuera %(qty)s artículo(s) de %(rental)s."
+
+#. module: rental_return
+#. odoo-python
+#: code:addons/rental_return/models/rental_charge.py:0
+#: code:addons/rental_return/models/sale_rental.py:0
+msgid "Only a charges and deposits manager of rentals can do this."
+msgstr "Solo un gestor de cargos y depósitos de alquiler puede hacer esto."
+
+#. module: rental_return
+#. odoo-python
+#: code:addons/rental_return/models/res_company.py:0
+#: code:addons/rental_return/wizards/rental_legal_settings_wizard.py:0
+msgid ""
+"Only an accounting administrator can choose the legal settings of rentals."
+msgstr ""
+"Solo un administrador contable puede elegir los ajustes legales de "
+"alquileres."
+
+#. module: rental_return
+#. odoo-python
+#: code:addons/rental_return/models/rental_charge.py:0
+msgid "Only charges to review can be confirmed."
+msgstr "Solo se pueden confirmar cargos por revisar."
+
+#. module: rental_return
+#. odoo-python
+#: code:addons/rental_return/models/rental_charge.py:0
+msgid "Only charges to review can be deleted."
+msgstr "Solo se pueden eliminar cargos por revisar."
+
+#. module: rental_return
+#. odoo-python
+#: code:addons/rental_return/models/rental_charge.py:0
+msgid "Only charges to review can be edited."
+msgstr "Solo se pueden modificar cargos por revisar."
+
+#. module: rental_return
+#: model_terms:ir.ui.view,arch_db:rental_return.res_config_settings_view_form
+msgid ""
+"Open to interpretation: no default. Only an accounting administrator chooses"
+" them; every choice is logged."
+msgstr ""
+"Abiertos a interpretación: sin valor por defecto. Solo un administrador "
+"contable los elige; cada elección queda registrada."
+
+#. module: rental_return
+#: model_terms:ir.ui.view,arch_db:rental_return.rental_legal_settings_wizard_form
+msgid "Options and sources"
+msgstr "Opciones y fuentes"
+
+#. module: rental_return
+#: model:ir.model.fields,field_description:rental_return.field_rental_charge__order_id
+#: model:ir.model.fields,field_description:rental_return.field_rental_loss__order_id
+#: model:ir.model.fields,field_description:rental_return.field_rental_return_wizard__order_id
+msgid "Order"
+msgstr "Pedido"
+
+#. module: rental_return
+#: model:ir.model.fields,field_description:rental_return.field_rental_charge__amount_original
+msgid "Original amount"
+msgstr "Importe original"
+
+#. module: rental_return
+#: model:ir.model.fields.selection,name:rental_return.selection__rental_charge__kind__other
+#: model:ir.model.fields.selection,name:rental_return.selection__rental_charge__waive_category__other
+#: model:ir.model.fields.selection,name:rental_return.selection__rental_charge_waive_wizard__category__other
+msgid "Other"
+msgstr "Otro"
+
+#. module: rental_return
+#. odoo-python
+#: code:addons/rental_return/models/res_company.py:0
+msgid "Other rental charge"
+msgstr "Otro cargo de alquiler"
+
+#. module: rental_return
+#: model:ir.model.fields.selection,name:rental_return.selection__rental_charge__waive_category__our_fault
+#: model:ir.model.fields.selection,name:rental_return.selection__rental_charge_waive_wizard__category__our_fault
+msgid "Our error or responsibility"
+msgstr "Error o responsabilidad nuestra"
+
+#. module: rental_return
+#: model:ir.model.fields.selection,name:rental_return.selection__sale_rental__return_status__out
+msgid "Out"
+msgstr "Fuera"
+
+#. module: rental_return
+#: model:ir.model.fields,field_description:rental_return.field_sale_rental__is_overdue
+#: model_terms:ir.ui.view,arch_db:rental_return.sale_rental_overdue_search
+msgid "Overdue"
+msgstr "Atrasadas"
+
+#. module: rental_return
+#: model:ir.actions.act_window,name:rental_return.rental_reminder_step_action
+#: model:ir.model.fields,field_description:rental_return.field_res_company__rental_reminder_step_ids
+#: model:ir.ui.menu,name:rental_return.menu_rental_reminder_steps
+msgid "Overdue reminder steps"
+msgstr "Pasos de aviso de devolución atrasada"
+
+#. module: rental_return
+#. odoo-python
+#: code:addons/rental_return/models/sale_rental.py:0
+msgid "Overdue reminders restarted for %(rental)s by %(user)s."
+msgstr ""
+"Avisos de devolución atrasada reanudados para %(rental)s por %(user)s."
+
+#. module: rental_return
+#. odoo-python
+#: code:addons/rental_return/models/sale_rental.py:0
+msgid "Overdue reminders stopped for %(rental)s by %(user)s."
+msgstr "Avisos de devolución atrasada detenidos para %(rental)s por %(user)s."
+
+#. module: rental_return
+#: model:ir.model,name:rental_return.model_rental_reminder_log
+msgid "Overdue rental reminder sent"
+msgstr "Aviso de devolución atrasada enviado"
+
+#. module: rental_return
+#: model:ir.model,name:rental_return.model_rental_reminder_step
+msgid "Overdue rental reminder step"
+msgstr "Paso de aviso de devolución atrasada"
+
+#. module: rental_return
+#. odoo-python
+#: code:addons/rental_return/models/sale_rental.py:0
+msgid "Overdue return"
+msgstr "Devolución atrasada"
+
+#. module: rental_return
+#: model:mail.template,name:rental_return.mail_template_rental_overdue
+msgid "Overdue return reminder"
+msgstr "Aviso de devolución atrasada"
+
+#. module: rental_return
+#: model:ir.actions.act_window,name:rental_return.sale_rental_overdue_action
+#: model:ir.ui.menu,name:rental_return.menu_rental_overdue_returns
+msgid "Overdue returns"
+msgstr "Devoluciones atrasadas"
+
+#. module: rental_return
+#: model:ir.model.fields.selection,name:rental_return.selection__sale_rental__return_status__partial
+#: model_terms:ir.ui.view,arch_db:rental_return.sale_rental_overdue_search
+msgid "Partly returned"
+msgstr "Devuelto en parte"
+
+#. module: rental_return
+#: model:ir.model.fields,field_description:rental_return.field_rental_return_wizard_line__qty_pending
+#: model:ir.model.fields,field_description:rental_return.field_sale_rental__qty_pending
+msgid "Pending"
+msgstr "Pendiente"
+
+#. module: rental_return
+#: model_terms:ir.ui.view,arch_db:rental_return.sale_rental_overdue_search
+msgid "Pending returns"
+msgstr "Devoluciones pendientes"
+
+#. module: rental_return
+#: model_terms:ir.ui.view,arch_db:rental_return.res_config_settings_view_form
+msgid ""
+"Printed on rental quotations and orders. Placeholders: {cutoff}, "
+"{late_fees}, {deposit}."
+msgstr ""
+"Se imprime en los presupuestos y pedidos de alquiler. Variables: {cutoff}, "
+"{late_fees}, {deposit}."
+
+#. module: rental_return
+#: model:ir.model.fields,help:rental_return.field_res_company__rental_terms_text
+#: model:ir.model.fields,help:rental_return.field_res_config_settings__rental_terms_text
+msgid ""
+"Printed on the quotations and orders of rental orders. Placeholders: "
+"{cutoff}, {late_fees}, {deposit}."
+msgstr ""
+"Se imprime en los presupuestos y pedidos de los pedidos de alquiler. "
+"Variables: {cutoff}, {late_fees}, {deposit}."
+
+#. module: rental_return
+#: model:ir.model,name:rental_return.model_product_template
+#: model:ir.model.fields,field_description:rental_return.field_rental_loss__product_id
+#: model:ir.model.fields,field_description:rental_return.field_rental_return_wizard_line__product_id
+msgid "Product"
+msgstr "Producto"
+
+#. module: rental_return
+#: model:ir.model.fields,field_description:rental_return.field_res_company__rental_charge_product_damage_id
+#: model:ir.model.fields,field_description:rental_return.field_res_config_settings__rental_charge_product_damage_id
+msgid "Product for damage charges"
+msgstr "Producto para cargos por daños"
+
+#. module: rental_return
+#: model:ir.model.fields,field_description:rental_return.field_res_company__rental_charge_product_late_id
+#: model:ir.model.fields,field_description:rental_return.field_res_config_settings__rental_charge_product_late_id
+msgid "Product for late-return charges"
+msgstr "Producto para cargos por retraso"
+
+#. module: rental_return
+#: model:ir.model.fields,field_description:rental_return.field_res_company__rental_charge_product_loss_id
+#: model:ir.model.fields,field_description:rental_return.field_res_config_settings__rental_charge_product_loss_id
+msgid "Product for loss charges"
+msgstr "Producto para cargos por pérdida"
+
+#. module: rental_return
+#: model:ir.model.fields,field_description:rental_return.field_res_company__rental_charge_product_other_id
+#: model:ir.model.fields,field_description:rental_return.field_res_config_settings__rental_charge_product_other_id
+msgid "Product for other charges"
+msgstr "Producto para otros cargos"
+
+#. module: rental_return
+#. odoo-python
+#: code:addons/rental_return/wizards/rental_return_wizard.py:0
+msgid "Quantities cannot be negative."
+msgstr "Las cantidades no pueden ser negativas."
+
+#. module: rental_return
+#: model:ir.model.fields,field_description:rental_return.field_rental_loss__quantity
+msgid "Quantity"
+msgstr "Cantidad"
+
+#. module: rental_return
+#: model:ir.model.fields,field_description:rental_return.field_rental_charge_waive_wizard__reason
+#: model:ir.model.fields,field_description:rental_return.field_rental_loss__reason
+msgid "Reason"
+msgstr "Motivo"
+
+#. module: rental_return
+#: model:ir.model.fields,field_description:rental_return.field_rental_charge_waive_wizard__category
+msgid "Reason category"
+msgstr "Categoría del motivo"
+
+#. module: rental_return
+#. odoo-python
+#: code:addons/rental_return/models/sale_order.py:0
+#: model:ir.model.fields.selection,name:rental_return.selection__rental_return_wizard__mode__damage_loss
+#: model_terms:ir.ui.view,arch_db:rental_return.sale_rental_form
+msgid "Record damage or loss"
+msgstr "Registrar daño o pérdida"
+
+#. module: rental_return
+#. odoo-python
+#: code:addons/rental_return/models/sale_order.py:0
+#: model:ir.model,name:rental_return.model_rental_return_wizard
+#: model:ir.model.fields.selection,name:rental_return.selection__rental_return_wizard__mode__return
+#: model_terms:ir.ui.view,arch_db:rental_return.rental_return_wizard_form
+#: model_terms:ir.ui.view,arch_db:rental_return.sale_rental_form
+#: model_terms:ir.ui.view,arch_db:rental_return.sale_rental_overdue_list
+#: model_terms:ir.ui.view,arch_db:rental_return.view_order_form
+msgid "Record return"
+msgstr "Registrar devolución"
+
+#. module: rental_return
+#: model:ir.model,name:rental_return.model_rental_return_wizard_line
+msgid "Record return: item"
+msgstr "Registrar devolución: artículo"
+
+#. module: rental_return
+#: model:ir.model.fields.selection,name:rental_return.selection__rental_charge_waive_wizard__mode__reduce
+msgid "Reduction"
+msgstr "Reducción"
+
+#. module: rental_return
+#: model:ir.model.fields.selection,name:rental_return.selection__rental_legal_choice__value__guarantee
+#: model:ir.model.fields.selection,name:rental_return.selection__res_company__rental_tax_treatment_deposit__guarantee
+msgid "Refundable guarantee"
+msgstr "Garantía reembolsable"
+
+#. module: rental_return
+#. odoo-python
+#: code:addons/rental_return/models/res_company.py:0
+msgid ""
+"Refundable guarantee: the deposit is a liability; no fiscal document is issued when it is received, and the customer gets a deposit receipt that is not a fiscal document. Sources: IAS 32 (an obligation to deliver cash is a financial liability), IFRS 9 (recognised when the entity becomes party to the contract) and IFRS 15 (a refundable deposit is not consideration until it is kept).\n"
+"Collection backed by a fiscal document: with this option a fiscal document (an invoice whose line is on the deposit account) is issued when the deposit is requested. Source: Reglamento 293-11, art. 7, as cited by DGII: the ITBIS obligation arises at invoicing, at partial or full collection or at the service, whichever comes first."
+msgstr ""
+"Garantía reembolsable: el depósito es un pasivo; al recibirlo no se emite comprobante fiscal, y el cliente recibe un recibo de depósito que no es un comprobante fiscal. Fuentes: NIC 32 (una obligación de entregar efectivo es un pasivo financiero), NIIF 9 (se reconoce cuando la entidad pasa a ser parte del contrato) y NIIF 15 (un depósito reembolsable no es contraprestación mientras no se retiene).\n"
+"Cobro con comprobante fiscal: con esta opción se emite un comprobante fiscal (una factura cuya línea va a la cuenta de depósitos) al solicitar el depósito. Fuente: Reglamento 293-11, art. 7, citado por la DGII: la obligación del ITBIS nace con la facturación, el cobro parcial o total o la prestación del servicio, lo que ocurra primero."
+
+#. module: rental_return
+#: model:ir.model.fields,field_description:rental_return.field_sale_rental__reminder_hold_end_date
+msgid "Reminder Hold End Date"
+msgstr "Fecha de fin con avisos retenidos"
+
+#. module: rental_return
+#: model_terms:ir.ui.view,arch_db:rental_return.res_config_settings_view_form
+msgid "Reminder steps"
+msgstr "Pasos de aviso"
+
+#. module: rental_return
+#: model:ir.model.fields,field_description:rental_return.field_sale_rental__reminder_log_ids
+#: model_terms:ir.ui.view,arch_db:rental_return.res_config_settings_view_form
+#: model_terms:ir.ui.view,arch_db:rental_return.sale_rental_form
+msgid "Reminders"
+msgstr "Avisos"
+
+#. module: rental_return
+#: model_terms:ir.ui.view,arch_db:rental_return.res_config_settings_view_form
+msgid "Reminders after the due date"
+msgstr "Avisos después de la fecha de fin"
+
+#. module: rental_return
+#: model_terms:ir.ui.view,arch_db:rental_return.res_config_settings_view_form
+msgid "Reminders before the due date"
+msgstr "Avisos antes de la fecha de fin"
+
+#. module: rental_return
+#: model_terms:ir.ui.view,arch_db:rental_return.sale_rental_form
+msgid "Reminders stopped"
+msgstr "Avisos detenidos"
+
+#. module: rental_return
+#: model:ir.model,name:rental_return.model_sale_rental
+#: model:ir.model.fields,field_description:rental_return.field_rental_charge__rental_id
+#: model:ir.model.fields,field_description:rental_return.field_rental_extend_wizard__rental_id
+#: model:ir.model.fields,field_description:rental_return.field_rental_loss__rental_id
+#: model:ir.model.fields,field_description:rental_return.field_rental_reminder_log__rental_id
+#: model:ir.model.fields,field_description:rental_return.field_rental_return_wizard_line__rental_id
+msgid "Rental"
+msgstr "Alquiler"
+
+#. module: rental_return
+#: model:ir.model.fields,field_description:rental_return.field_account_bank_statement_line__rental_charge_count
+#: model:ir.model.fields,field_description:rental_return.field_account_move__rental_charge_count
+#: model:ir.model.fields,field_description:rental_return.field_sale_order__rental_charge_count
+msgid "Rental Charge Count"
+msgstr "Número de cargos de alquiler"
+
+#. module: rental_return
+#: model:ir.model.fields,field_description:rental_return.field_sale_order__rental_extension_covers_past
+msgid "Rental Extension Covers Past"
+msgstr "Extensión que cubre días pasados"
+
+#. module: rental_return
+#: model:ir.model.fields,field_description:rental_return.field_sale_order__rental_has_pending
+msgid "Rental Has Pending"
+msgstr "Alquiler con artículos pendientes"
+
+#. module: rental_return
+#: model:ir.model,name:rental_return.model_rental_charge
+msgid "Rental charge"
+msgstr "Cargo de alquiler"
+
+#. module: rental_return
+#: model:ir.actions.act_window,name:rental_return.rental_charge_action
+#: model:ir.model.fields,field_description:rental_return.field_account_bank_statement_line__rental_charge_ids
+#: model:ir.model.fields,field_description:rental_return.field_account_move__rental_charge_ids
+#: model:ir.model.fields,field_description:rental_return.field_sale_order__rental_charge_ids
+#: model:ir.ui.menu,name:rental_return.menu_rental_charges
+#: model_terms:ir.ui.view,arch_db:rental_return.view_move_form
+msgid "Rental charges"
+msgstr "Cargos de alquiler"
+
+#. module: rental_return
+#. odoo-python
+#: code:addons/rental_return/models/rental_charge.py:0
+msgid "Rental charges %(order)s"
+msgstr "Cargos de alquiler %(order)s"
+
+#. module: rental_return
+#. odoo-python
+#: code:addons/rental_return/models/res_company.py:0
+msgid "Rental damage charge"
+msgstr "Cargo por daños en alquiler"
+
+#. module: rental_return
+#. odoo-python
+#: code:addons/rental_return/wizards/rental_return_wizard.py:0
+msgid "Rental damage charge — %(product)s: %(qty)s item(s). %(reason)s"
+msgstr ""
+"Cargo por daños en alquiler — %(product)s: %(qty)s unidad(es). %(reason)s"
+
+#. module: rental_return
+#: model:ir.model,name:rental_return.model_rental_legal_choice
+msgid "Rental legal setting choice"
+msgstr "Elección de ajuste legal de alquileres"
+
+#. module: rental_return
+#: model:ir.model,name:rental_return.model_rental_loss
+msgid "Rental loss declaration"
+msgstr "Declaración de pérdida de alquiler"
+
+#. module: rental_return
+#: model_terms:ir.ui.view,arch_db:rental_return.view_move_form
+msgid "Rental order"
+msgstr "Pedido de alquiler"
+
+#. module: rental_return
+#: model:ir.model.fields,field_description:rental_return.field_account_bank_statement_line__rental_charge_order_id
+#: model:ir.model.fields,field_description:rental_return.field_account_move__rental_charge_order_id
+msgid "Rental order of the charges"
+msgstr "Pedido de alquiler de los cargos"
+
+#. module: rental_return
+#: model:ir.model.fields,field_description:rental_return.field_res_company__rental_tz
+#: model:ir.model.fields,field_description:rental_return.field_res_config_settings__rental_tz
+msgid "Rental time zone"
+msgstr "Zona horaria de alquileres"
+
+#. module: rental_return
+#: model:res.groups,name:rental_return.group_rental_charge_manager
+msgid "Rental: charges and deposits manager"
+msgstr "Alquiler: gestor de cargos y depósitos"
+
+#. module: rental_return
+#: model_terms:ir.actions.act_window,help:rental_return.sale_rental_overdue_action
+msgid "Rentals whose items are still out after their due moment show here."
+msgstr ""
+"Aquí aparecen los alquileres cuyos artículos siguen fuera después de su "
+"momento de vencimiento."
+
+#. module: rental_return
+#: model:ir.actions.server,name:rental_return.ir_cron_rental_overdue_reminders_ir_actions_server
+msgid "Rentals: overdue return reminders"
+msgstr "Alquileres: avisos de devolución atrasada"
+
+#. module: rental_return
+#: model_terms:ir.ui.view,arch_db:rental_return.res_config_settings_view_form
+msgid "Rented items are due back on their end date at this time."
+msgstr "Los artículos alquilados deben volver en su fecha de fin a esta hora."
+
+#. module: rental_return
+#. odoo-python
+#: code:addons/rental_return/models/res_company.py:0
+msgid ""
+"Rented items must be returned by {cutoff} on the end date of the rental. "
+"Items returned later may be charged for the late return under the following "
+"terms: {late_fees}. Items returned damaged or not returned are charged for "
+"their repair or their replacement value. Security deposit: {deposit}."
+msgstr ""
+"Los artículos alquilados deben devolverse antes de las {cutoff} del día de "
+"fin del alquiler. Los artículos devueltos después pueden generar un cargo "
+"por devolución tardía en estas condiciones: {late_fees}. Los artículos "
+"devueltos dañados o no devueltos se cobran por su reparación o por su valor "
+"de reposición. Depósito de garantía: {deposit}."
+
+#. module: rental_return
+#: model:ir.model.fields,field_description:rental_return.field_product_product__rental_replacement_value
+#: model:ir.model.fields,field_description:rental_return.field_product_template__rental_replacement_value
+msgid "Replacement value"
+msgstr "Valor de reposición"
+
+#. module: rental_return
+#: model:ir.model.fields,field_description:rental_return.field_sale_rental__return_status
+msgid "Return Status"
+msgstr "Estado de devolución"
+
+#. module: rental_return
+#: model:ir.model.fields,field_description:rental_return.field_res_company__rental_return_cutoff
+#: model:ir.model.fields,field_description:rental_return.field_res_config_settings__rental_return_cutoff
+#: model_terms:ir.ui.view,arch_db:rental_return.res_config_settings_view_form
+msgid "Return cut-off time"
+msgstr "Hora límite de devolución"
+
+#. module: rental_return
+#: model:ir.model.fields,field_description:rental_return.field_rental_return_wizard__moment
+msgid "Return moment"
+msgstr "Momento de devolución"
+
+#. module: rental_return
+#. odoo-python
+#: code:addons/rental_return/wizards/rental_return_wizard.py:0
+msgid "Return recorded, moment %(moment)s:"
+msgstr "Devolución registrada, momento %(moment)s:"
+
+#. module: rental_return
+#: model:ir.model.fields,field_description:rental_return.field_rental_charge__picking_id
+msgid "Return transfer"
+msgstr "Transferencia de devolución"
+
+#. module: rental_return
+#: model:ir.model.fields,field_description:rental_return.field_res_company__rental_terms_text
+#: model:ir.model.fields,field_description:rental_return.field_res_config_settings__rental_terms_text
+#: model_terms:ir.ui.view,arch_db:rental_return.res_config_settings_view_form
+msgid "Return, late-return and deposit terms"
+msgstr "Condiciones de devolución, retraso y depósito"
+
+#. module: rental_return
+#: model:ir.model.fields,field_description:rental_return.field_rental_return_wizard_line__qty_returned_before
+#: model:ir.model.fields,field_description:rental_return.field_sale_rental__qty_returned
+#: model:ir.model.fields.selection,name:rental_return.selection__sale_rental__return_status__returned
+msgid "Returned"
+msgstr "Devuelto"
+
+#. module: rental_return
+#: model:ir.model.fields,field_description:rental_return.field_rental_return_wizard_line__qty_damaged
+msgid "Returned damaged"
+msgstr "Devuelto dañado"
+
+#. module: rental_return
+#: model:ir.model.fields,field_description:rental_return.field_rental_return_wizard_line__qty_good
+msgid "Returned in good condition"
+msgstr "Devuelto en buen estado"
+
+#. module: rental_return
+#: model:ir.ui.menu,name:rental_return.menu_rental_returns
+#: model_terms:ir.ui.view,arch_db:rental_return.res_config_settings_view_form
+msgid "Returns"
+msgstr "Devoluciones"
+
+#. module: rental_return
+#: model:ir.model.fields,field_description:rental_return.field_rental_charge__message_has_sms_error
+msgid "SMS Delivery error"
+msgstr "Error de entrega del SMS"
+
+#. module: rental_return
+#: model:ir.model.fields.selection,name:rental_return.selection__rental_charge__tax_treatment__sale_of_goods
+#: model:ir.model.fields.selection,name:rental_return.selection__rental_legal_choice__value__sale_of_goods
+#: model:ir.model.fields.selection,name:rental_return.selection__rental_loss__treatment__sale_of_goods
+#: model:ir.model.fields.selection,name:rental_return.selection__res_company__rental_tax_treatment_loss__sale_of_goods
+msgid "Sale of the item"
+msgstr "Venta del artículo"
+
+#. module: rental_return
+#. odoo-python
+#: code:addons/rental_return/models/res_company.py:0
+msgid ""
+"Sale of the item: the customer keeps the item; the charge is a sale of the rented product with its own taxes, and the item leaves the stock to the customer. Source: Ley 11-92, title III (ITBIS on the transfer of goods); sale_rental already sells rented items this way.\n"
+"Compensation: the charge is compensation for the lost item, on the loss charge product with the tax for compensation, and the item is scrapped. Source: Código Civil (%(check)s)."
+msgstr ""
+"Venta del artículo: el cliente se queda con el artículo; el cargo es una venta del producto alquilado con sus propios impuestos, y el artículo sale del inventario hacia el cliente. Fuente: Ley 11-92, título III (ITBIS sobre la transferencia de bienes); sale_rental ya vende así los artículos alquilados.\n"
+"Indemnización: el cargo es una indemnización por el artículo perdido, con el producto para cargos por pérdida y el impuesto para indemnizaciones, y el artículo se da de baja. Fuente: Código Civil (%(check)s)."
+
+#. module: rental_return
+#: model:ir.model,name:rental_return.model_sale_order
+msgid "Sales Order"
+msgstr "Pedido de venta"
+
+#. module: rental_return
+#: model:ir.model,name:rental_return.model_sale_order_line
+msgid "Sales Order Line"
+msgstr "Línea de pedido de venta"
+
+#. module: rental_return
+#: model:ir.model.fields,field_description:rental_return.field_sale_rental__user_id
+#: model_terms:ir.ui.view,arch_db:rental_return.sale_rental_overdue_search
+msgid "Salesperson"
+msgstr "Vendedor"
+
+#. module: rental_return
+#: model_terms:ir.ui.view,arch_db:rental_return.rental_legal_settings_wizard_form
+msgid "Save"
+msgstr "Guardar"
+
+#. module: rental_return
+#: model:ir.model.fields,field_description:rental_return.field_rental_loss__scrap_id
+msgid "Scrap"
+msgstr "Baja de inventario"
+
+#. module: rental_return
+#. odoo-python
+#: code:addons/rental_return/models/res_company.py:0
+#: model:ir.model.fields,field_description:rental_return.field_rental_legal_settings_wizard__deposit
+#: model:ir.model.fields,field_description:rental_return.field_res_company__rental_tax_treatment_deposit
+#: model:ir.model.fields,field_description:rental_return.field_res_config_settings__rental_tax_treatment_deposit
+#: model:ir.model.fields.selection,name:rental_return.selection__rental_legal_choice__setting__deposit
+msgid "Security deposits when collected"
+msgstr "Depósitos de garantía al cobrarlos"
+
+#. module: rental_return
+#: model_terms:ir.ui.view,arch_db:rental_return.sale_rental_form
+msgid "Send overdue reminder"
+msgstr "Enviar aviso de retraso"
+
+#. module: rental_return
+#: model_terms:ir.ui.view,arch_db:rental_return.sale_rental_form
+msgid "Send reminders again"
+msgstr "Volver a enviar avisos"
+
+#. module: rental_return
+#: model:mail.template,description:rental_return.mail_template_rental_overdue
+msgid "Sent after the due date of a rental"
+msgstr "Se envía después de la fecha de fin de un alquiler"
+
+#. module: rental_return
+#: model:ir.model.fields,field_description:rental_return.field_rental_reminder_log__manual
+msgid "Sent by hand"
+msgstr "Enviado a mano"
+
+#. module: rental_return
+#: model_terms:ir.ui.view,arch_db:rental_return.res_config_settings_view_form
+msgid "Sent by the rental module, a number of days before the end date."
+msgstr ""
+"Los envía el módulo de alquileres, unos días antes de la fecha de fin."
+
+#. module: rental_return
+#: model:ir.model.fields.selection,name:rental_return.selection__rental_charge__tax_treatment__service
+#: model:ir.model.fields.selection,name:rental_return.selection__rental_legal_choice__value__service
+#: model:ir.model.fields.selection,name:rental_return.selection__res_company__rental_tax_treatment_damage__service
+msgid "Service"
+msgstr "Servicio"
+
+#. module: rental_return
+#. odoo-python
+#: code:addons/rental_return/models/res_company.py:0
+msgid ""
+"Service: the damage charge carries the taxes of the damage charge product. Source: Ley 11-92, title III (taxable services).\n"
+"Compensation: the charge is compensation for the damage and carries the tax for compensation. Source: Código Civil, liability for damage to a thing lent or rented (%(check)s)."
+msgstr ""
+"Servicio: el cargo por daños lleva los impuestos del producto para cargos por daños. Fuente: Ley 11-92, título III (servicios gravados).\n"
+"Indemnización: el cargo es una indemnización por el daño y lleva el impuesto para indemnizaciones. Fuente: Código Civil, responsabilidad por daños a una cosa prestada o alquilada (%(check)s)."
+
+#. module: rental_return
+#: model:ir.model.fields,field_description:rental_return.field_rental_legal_choice__setting
+msgid "Setting"
+msgstr "Ajuste"
+
+#. module: rental_return
+#: model:ir.model.fields,field_description:rental_return.field_rental_return_wizard__show_late_fee
+msgid "Show Late Fee"
+msgstr "Mostrar cargo por retraso"
+
+#. module: rental_return
+#: model:ir.model.fields,field_description:rental_return.field_sale_rental__qty_sold
+msgid "Sold"
+msgstr "Vendido"
+
+#. module: rental_return
+#: model:ir.model.fields,field_description:rental_return.field_rental_legal_choice__sources_text
+msgid "Sources shown"
+msgstr "Fuentes mostradas"
+
+#. module: rental_return
+#: model:ir.model.fields,field_description:rental_return.field_rental_extend_wizard__start_date
+msgid "Start Date"
+msgstr "Fecha de inicio"
+
+#. module: rental_return
+#: model:ir.model.fields,field_description:rental_return.field_rental_charge__state
+msgid "State"
+msgstr "Estado"
+
+#. module: rental_return
+#: model:ir.model.fields,field_description:rental_return.field_rental_reminder_log__step_id
+msgid "Step"
+msgstr "Paso"
+
+#. module: rental_return
+#: model_terms:ir.ui.view,arch_db:rental_return.res_config_settings_view_form
+msgid "Steps of overdue reminders, in days after the due date."
+msgstr ""
+"Pasos de los avisos de devolución atrasada, en días después de la fecha de "
+"fin."
+
+#. module: rental_return
+#: model:ir.model,name:rental_return.model_stock_move
+msgid "Stock Move"
+msgstr "Movimiento de inventario"
+
+#. module: rental_return
+#: model:ir.model.fields,field_description:rental_return.field_rental_loss__move_id
+msgid "Stock move"
+msgstr "Movimiento de inventario"
+
+#. module: rental_return
+#: model:ir.model.fields,field_description:rental_return.field_rental_legal_choice__tax_id
+msgid "Tax"
+msgstr "Impuesto"
+
+#. module: rental_return
+#: model:ir.model.fields,field_description:rental_return.field_rental_charge__tax_treatment
+msgid "Tax Treatment"
+msgstr "Tratamiento fiscal"
+
+#. module: rental_return
+#: model_terms:ir.ui.view,arch_db:rental_return.res_config_settings_view_form
+msgid "Tax and fiscal treatment"
+msgstr "Tratamiento fiscal e impositivo"
+
+#. module: rental_return
+#. odoo-python
+#: code:addons/rental_return/models/res_company.py:0
+#: model:ir.model.fields,field_description:rental_return.field_rental_legal_settings_wizard__compensation_tax_mode
+#: model:ir.model.fields,field_description:rental_return.field_res_company__rental_compensation_tax_id
+#: model:ir.model.fields,field_description:rental_return.field_res_config_settings__rental_compensation_tax_id
+#: model:ir.model.fields.selection,name:rental_return.selection__rental_legal_choice__setting__compensation_tax
+msgid "Tax for compensation"
+msgstr "Impuesto para indemnizaciones"
+
+#. module: rental_return
+#: model:ir.model.fields,field_description:rental_return.field_rental_charge__tax_ids
+msgid "Taxes"
+msgstr "Impuestos"
+
+#. module: rental_return
+#: model:ir.model.fields,help:rental_return.field_sale_rental__reminder_hold_end_date
+msgid ""
+"Technical: the rental was already overdue when the module was installed. The"
+" daily job sends it nothing while its end date stays this one."
+msgstr ""
+"Técnico: el alquiler ya estaba atrasado al instalar el módulo. La tarea "
+"diaria no le envía nada mientras su fecha de fin siga siendo esta."
+
+#. module: rental_return
+#: model:ir.model.fields,help:rental_return.field_rental_charge__amount_original
+msgid "The amount before the first waiver or reduction."
+msgstr "El importe antes de la primera condonación o reducción."
+
+#. module: rental_return
+#: model:ir.model.fields,help:rental_return.field_rental_charge__amount
+#: model:ir.model.fields,help:rental_return.field_rental_charge_waive_wizard__current_amount
+msgid "The amount that will be invoiced."
+msgstr "El importe que se facturará."
+
+#. module: rental_return
+#: model:ir.model.fields,help:rental_return.field_sale_rental__no_reminders
+msgid "The daily job sends no overdue reminder for this rental."
+msgstr ""
+"La tarea diaria no envía avisos de devolución atrasada para este alquiler."
+
+#. module: rental_return
+#. odoo-python
+#: code:addons/rental_return/models/rental_legal_choice.py:0
+msgid "The decision history cannot be changed."
+msgstr "El historial de decisiones no se puede modificar."
+
+#. module: rental_return
+#. odoo-python
+#: code:addons/rental_return/models/rental_legal_choice.py:0
+msgid "The decision history cannot be deleted."
+msgstr "El historial de decisiones no se puede eliminar."
+
+#. module: rental_return
+#. odoo-python
+#: code:addons/rental_return/models/rental_legal_choice.py:0
+msgid "The decision history is written by the rental settings."
+msgstr "El historial de decisiones lo escriben los ajustes de alquileres."
+
+#. module: rental_return
+#: model:ir.model.fields,help:rental_return.field_rental_charge__tax_treatment
+msgid "The legal setting the charge was created under."
+msgstr "El ajuste legal con el que se creó el cargo."
+
+#. module: rental_return
+#. odoo-python
+#: code:addons/rental_return/wizards/rental_return_wizard.py:0
+msgid "The loss amount cannot be negative."
+msgstr "El importe de la pérdida no puede ser negativo."
+
+#. module: rental_return
+#. odoo-python
+#: code:addons/rental_return/models/rental_charge.py:0
+msgid "The new amount must be at least 0 and below the current amount."
+msgstr "El nuevo importe debe ser al menos 0 e inferior al importe actual."
+
+#. module: rental_return
+#. odoo-python
+#: code:addons/rental_return/wizards/rental_extend_wizard.py:0
+msgid "The new end date must be on or after %(date)s."
+msgstr "La nueva fecha de fin debe ser el %(date)s o posterior."
+
+#. module: rental_return
+#: model_terms:ir.ui.view,arch_db:rental_return.res_config_settings_view_form
+msgid "The products of the invoice lines of each kind of charge."
+msgstr "Los productos de las líneas de factura de cada tipo de cargo."
+
+#. module: rental_return
+#. odoo-python
+#: code:addons/rental_return/models/rental_charge.py:0
+msgid "The reason must have at least 10 characters."
+msgstr "El motivo debe tener al menos 10 caracteres."
+
+#. module: rental_return
+#. odoo-python
+#: code:addons/rental_return/models/stock_picking.py:0
+msgid "The return already has confirmed charges: its date cannot be changed."
+msgstr ""
+"La devolución ya tiene cargos confirmados: no se puede cambiar su fecha."
+
+#. module: rental_return
+#: model:ir.model.constraint,message:rental_return.constraint_res_company_rental_return_cutoff_range
+msgid "The return cut-off time must be between 0:00 and 23:59."
+msgstr "La hora límite de devolución debe estar entre las 0:00 y las 23:59."
+
+#. module: rental_return
+#: model:ir.model.fields,help:rental_return.field_rental_charge__picking_id
+msgid "The return event that created the charge."
+msgstr "La devolución que creó el cargo."
+
+#. module: rental_return
+#. odoo-python
+#: code:addons/rental_return/wizards/rental_return_wizard.py:0
+msgid "The return moment cannot be before the delivery of %(product)s."
+msgstr ""
+"El momento de devolución no puede ser anterior a la entrega de %(product)s."
+
+#. module: rental_return
+#. odoo-python
+#: code:addons/rental_return/wizards/rental_return_wizard.py:0
+msgid "The return moment cannot be in the future."
+msgstr "El momento de devolución no puede estar en el futuro."
+
+#. module: rental_return
+#: model:ir.model.fields,help:rental_return.field_rental_charge__tax_ids
+msgid "The taxes of the treatment, before the fiscal position."
+msgstr "Los impuestos del tratamiento, antes de la posición fiscal."
+
+#. module: rental_return
+#. odoo-python
+#: code:addons/rental_return/models/rental_charge.py:0
+msgid "There are no confirmed charges to invoice."
+msgstr "No hay cargos confirmados por facturar."
+
+#. module: rental_return
+#: model_terms:ir.ui.view,arch_db:rental_return.rental_legal_settings_wizard_form
+msgid ""
+"These questions are open to interpretation. No option is chosen\n"
+"                    by default, and actions that need a setting are refused until it\n"
+"                    is chosen. Every choice is logged."
+msgstr ""
+"Estas cuestiones están abiertas a interpretación. Ninguna opción se elige\n"
+"                    por defecto, y las acciones que necesitan un ajuste se rechazan hasta\n"
+"                    que se elige. Cada elección queda registrada."
+
+#. module: rental_return
+#: model_terms:ir.ui.view,arch_db:rental_return.view_order_form
+msgid ""
+"This extension covers days already past: the time late up to the\n"
+"                    new end date is invoiced as rent and not as a late-return charge."
+msgstr ""
+"Esta extensión cubre días ya transcurridos: el tiempo de retraso hasta la\n"
+"                    nueva fecha de fin se factura como alquiler y no como cargo por retraso."
+
+#. module: rental_return
+#. odoo-python
+#: code:addons/rental_return/models/sale_rental.py:0
+msgid "This rental has no end date."
+msgstr "Este alquiler no tiene fecha de fin."
+
+#. module: rental_return
+#: model:ir.model.fields,help:rental_return.field_res_company__rental_return_cutoff
+#: model:ir.model.fields,help:rental_return.field_res_config_settings__rental_return_cutoff
+msgid ""
+"Time of the end date by which rented items must be back, in the rental time "
+"zone."
+msgstr ""
+"Hora del día de fin a la que los artículos alquilados deben estar de vuelta,"
+" en la zona horaria de alquileres."
+
+#. module: rental_return
+#: model:ir.model.fields,help:rental_return.field_res_company__rental_tz
+#: model:ir.model.fields,help:rental_return.field_res_config_settings__rental_tz
+msgid ""
+"Time zone of due moments and of the days of the reminders. Empty means the "
+"company's time zone, else UTC."
+msgstr ""
+"Zona horaria de los vencimientos y de los días de los avisos. Vacía "
+"significa la zona horaria de la compañía, o UTC."
+
+#. module: rental_return
+#: model_terms:ir.ui.view,arch_db:rental_return.rental_charge_search
+msgid "To invoice"
+msgstr "Por facturar"
+
+#. module: rental_return
+#: model:ir.model.fields.selection,name:rental_return.selection__rental_charge__state__draft
+#: model_terms:ir.ui.view,arch_db:rental_return.rental_charge_search
+msgid "To review"
+msgstr "Por revisar"
+
+#. module: rental_return
+#: model_terms:ir.ui.view,arch_db:rental_return.rental_charge_list
+msgid "Total"
+msgstr "Total"
+
+#. module: rental_return
+#: model:ir.model,name:rental_return.model_stock_picking
+msgid "Transfer"
+msgstr "Transferencia"
+
+#. module: rental_return
+#: model:ir.model.fields,field_description:rental_return.field_rental_loss__treatment
+msgid "Treatment"
+msgstr "Tratamiento"
+
+#. module: rental_return
+#: model:ir.model.fields,field_description:rental_return.field_rental_legal_choice__value
+msgid "Value"
+msgstr "Valor"
+
+#. module: rental_return
+#: model:ir.model.fields,help:rental_return.field_product_product__rental_replacement_value
+#: model:ir.model.fields,help:rental_return.field_product_template__rental_replacement_value
+msgid ""
+"Value of a rented item, in the company's currency: the default amount "
+"charged when it is lost."
+msgstr ""
+"Valor de un artículo alquilado, en la moneda de la compañía: el importe que "
+"se cobra por defecto si se pierde."
+
+#. module: rental_return
+#. odoo-python
+#: code:addons/rental_return/models/rental_charge.py:0
+#: model_terms:ir.ui.view,arch_db:rental_return.rental_charge_form
+#: model_terms:ir.ui.view,arch_db:rental_return.rental_charge_waive_wizard_form
+msgid "Waive"
+msgstr "Condonar"
+
+#. module: rental_return
+#: model:ir.model,name:rental_return.model_rental_charge_waive_wizard
+msgid "Waive a rental charge"
+msgstr "Condonar un cargo de alquiler"
+
+#. module: rental_return
+#: model:ir.model.fields.selection,name:rental_return.selection__rental_charge__state__waived
+msgid "Waived"
+msgstr "Condonado"
+
+#. module: rental_return
+#: model:ir.model.fields,field_description:rental_return.field_rental_charge__waived_at
+msgid "Waived at"
+msgstr "Condonado el"
+
+#. module: rental_return
+#: model:ir.model.fields,field_description:rental_return.field_rental_charge__waived_by_id
+msgid "Waived by"
+msgstr "Condonado por"
+
+#. module: rental_return
+#: model_terms:ir.ui.view,arch_db:rental_return.rental_charge_form
+msgid "Waiver"
+msgstr "Condonación"
+
+#. module: rental_return
+#: model:ir.model.fields,field_description:rental_return.field_rental_charge__waive_category
+msgid "Waiver category"
+msgstr "Categoría de la condonación"
+
+#. module: rental_return
+#: model:ir.model.fields,field_description:rental_return.field_rental_charge__waive_reason
+msgid "Waiver reason"
+msgstr "Motivo de la condonación"
+
+#. module: rental_return
+#: model:ir.model,name:rental_return.model_stock_warehouse
+msgid "Warehouse"
+msgstr "Almacén"
+
+#. module: rental_return
+#: model:ir.model.fields,field_description:rental_return.field_rental_charge__website_message_ids
+msgid "Website Messages"
+msgstr "Mensajes del sitio web"
+
+#. module: rental_return
+#: model:ir.model.fields,help:rental_return.field_rental_charge__website_message_ids
+msgid "Website communication history"
+msgstr "Historial de comunicación del sitio web"
+
+#. module: rental_return
+#: model:ir.model.fields,field_description:rental_return.field_rental_return_wizard_line__wizard_id
+msgid "Wizard"
+msgstr "Asistente"
+
+#. module: rental_return
+#. odoo-python
+#: code:addons/rental_return/models/sale_order.py:0
+msgid "none"
+msgstr "ninguno"
+
+#. module: rental_return
+#. odoo-python
+#: code:addons/rental_return/models/res_company.py:0
+msgid "to be checked"
+msgstr "por verificar"
+
+#. module: rental_return
+#: model:mail.template,subject:rental_return.mail_template_rental_overdue
+msgid ""
+"{{ object.company_id.name }}: return of {{ object.rented_product_id.name }} "
+"({{ object.start_order_id.name }})"
+msgstr ""
+"{{ object.company_id.name }}: devolución de {{ object.rented_product_id.name"
+" }} ({{ object.start_order_id.name }})"
+
+#. module: rental_return
+#. odoo-python
+#: code:addons/rental_return/models/res_company.py:0
+msgid ""
+"«%(setting)s» has not been chosen yet in the rental settings of %(company)s."
+" Only an accounting administrator can choose it."
+msgstr ""
+"Falta elegir «%(setting)s» en los ajustes de alquiler de %(company)s. Solo "
+"un administrador contable puede elegirlo."

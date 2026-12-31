@@ -39,3 +39,8 @@
     itself, so it never ran.
 - Dependencies: `sale_rental` (this repository) and `sale_order_type`
   (OCA/sale-workflow, released for 19.0).
+
+## Changes after the port
+
+- 19.0.1.0.1: an ordinary order never gets a rental number. Both sequences have the code
+  `sale.order`, and Odoo took whichever the database returned first.
