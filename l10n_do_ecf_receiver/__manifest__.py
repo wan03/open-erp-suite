@@ -29,6 +29,7 @@
     "assets": {
         "web.assets_tests": [
             "l10n_do_ecf_receiver/static/src/js/tours/l10n_do_ecf_receiver_tour.esm.js",
+            "l10n_do_ecf_receiver/static/src/js/tours/l10n_do_ecf_receiver_settings_tour.esm.js",
         ],
     },
     "installable": True,

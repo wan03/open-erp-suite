@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 open-erp-suite contributors
+     License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl). -->
+<odoo noupdate="1">
+    <record id="coin_btc" model="account.crypto.coin">
+        <field name="code">BTC</field>
+        <field name="name">Bitcoin</field>
+        <field name="decimals">8</field>
+    </record>
+    <record id="coin_usdt" model="account.crypto.coin">
+        <field name="code">USDT</field>
+        <field name="name">Tether USD</field>
+        <field name="decimals">6</field>
+    </record>
+    <record id="coin_xmr" model="account.crypto.coin">
+        <field name="code">XMR</field>
+        <field name="name">Monero</field>
+        <field name="decimals">12</field>
+    </record>
+</odoo>

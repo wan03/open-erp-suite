@@ -10,7 +10,10 @@
 - Implementation session(s): 65099b1c-5209-4fce-9116-dace5a7e770a, 2026-12-29 (issue
   #191); 3d763abd-108e-499b-9e7f-e1b94da66011, 2026-12-29 (issue #198: `payment_demo`
   made test-only, its tests moved to `contract_payment_token_demo_test`; resume cancels
-  the draft transactions of unknown attempts, R28 and R32 as amended for issue #191)
+  the draft transactions of unknown attempts, R28 and R32 as amended for issue #191);
+  19005924-aa2b-4c41-833e-f6ba5307698c, 2026-12-31 (issue #242: the R38 templates render
+  on any journal entry, so that the module installs on a database with invoices; no new
+  requirement)
 - Reused code: none. The module extends OCA `contract` 19.0.1.7.1.4 and
   `contract_termination` 19.0.1.0.2 (AGPL-3, installed from PyPI) by model, view and
   controller inheritance only; no code was copied from them, from OCA

@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 open-erp-suite contributors
+     License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl). -->
+<odoo>
+    <menuitem
+        id="menu_crypto_root"
+        name="Crypto assets"
+        parent="account.menu_finance"
+        sequence="45"
+        groups="account_crypto_ledger.group_crypto_manager,account_crypto_ledger.group_crypto_accountant"
+    />
+    <menuitem
+        id="menu_crypto_movements"
+        name="Movements"
+        parent="menu_crypto_root"
+        action="account_crypto_movement_action"
+        sequence="10"
+    />
+    <menuitem
+        id="menu_crypto_places"
+        name="Places"
+        parent="menu_crypto_root"
+        action="account_crypto_place_action"
+        sequence="20"
+    />
+    <menuitem
+        id="menu_crypto_lots"
+        name="Lots"
+        parent="menu_crypto_root"
+        action="account_crypto_lot_action"
+        sequence="30"
+    />
+    <menuitem
+        id="menu_crypto_prices"
+        name="Prices"
+        parent="menu_crypto_root"
+        action="account_crypto_price_action"
+        sequence="40"
+    />
+    <menuitem
+        id="menu_crypto_remeasure"
+        name="Period-end remeasurement"
+        parent="menu_crypto_root"
+        action="account_crypto_remeasure_action"
+        sequence="50"
+        groups="account_crypto_ledger.group_crypto_accountant"
+    />
+    <menuitem
+        id="menu_crypto_check"
+        name="Check sub-ledger"
+        parent="menu_crypto_root"
+        action="account_crypto_check_action"
+        sequence="60"
+    />
+    <menuitem
+        id="menu_crypto_log"
+        name="Log"
+        parent="menu_crypto_root"
+        action="account_crypto_log_action"
+        sequence="70"
+    />
+    <menuitem
+        id="menu_crypto_reports"
+        name="Reports"
+        parent="menu_crypto_root"
+        sequence="80"
+    />
+    <menuitem
+        id="menu_crypto_holdings"
+        name="Crypto holdings"
+        parent="menu_crypto_reports"
+        action="account_crypto_holding_wizard_action"
+        sequence="10"
+    />
+    <menuitem
+        id="menu_crypto_gains"
+        name="Crypto gains and losses"
+        parent="menu_crypto_reports"
+        action="account_crypto_gains_action"
+        sequence="20"
+    />
+    <menuitem
+        id="menu_crypto_tax_summary"
+        name="Crypto tax summary"
+        parent="menu_crypto_reports"
+        action="account_crypto_tax_summary_action"
+        sequence="30"
+    />
+    <menuitem
+        id="menu_crypto_export"
+        name="Export movements for the accountant"
+        parent="menu_crypto_reports"
+        action="account_crypto_export_action"
+        sequence="40"
+    />
+    <menuitem
+        id="menu_crypto_config"
+        name="Crypto assets"
+        parent="account.menu_finance_configuration"
+        sequence="90"
+        groups="account_crypto_ledger.group_crypto_manager,account_crypto_ledger.group_crypto_accountant"
+    />
+    <menuitem
+        id="menu_crypto_policy"
+        name="Policy"
+        parent="menu_crypto_config"
+        action="account_crypto_policy_action"
+        sequence="10"
+    />
+    <menuitem
+        id="menu_crypto_coins"
+        name="Crypto assets"
+        parent="menu_crypto_config"
+        action="account_crypto_coin_action"
+        sequence="20"
+    />
+    <menuitem
+        id="menu_crypto_coin_settings"
+        name="Crypto asset settings"
+        parent="menu_crypto_config"
+        action="account_crypto_coin_setting_action"
+        sequence="30"
+    />
+</odoo>

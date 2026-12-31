@@ -8,7 +8,8 @@
   `standards/role-impl.md` requires)
 - Spec session: 00c92b9c-4e5a-4bd0-9b24-72fbc796e218, 2026-11-30
 - Implementation session(s): db3bcb47-b289-4cc5-b03f-85a7c8f2ea4f, 2026-12-29 (issue
-  #190)
+  #190); 26f43643-a0f1-4c32-9dae-9bca463952ee, 2026-12-31 (issue #256: tests only, a
+  system administrator without accounting rights saves the settings)
 - Reused code: none. The module extends OCA's `contract` 19.0.1.7.1.4 (AGPL-3, installed
   from PyPI as `odoo-addon-contract`) by model and view inheritance only, and reads its
   stored line MRR (`contract.line.monthly_recurring`); no code was copied from it, from

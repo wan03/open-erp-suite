@@ -1,0 +1,330 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 open-erp-suite contributors
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<!-- Section C of specs/l10n_do_payroll.md: the decisions each company answers. -->
+<odoo>
+    <record id="decision_d1" model="l10n_do.payroll.decision">
+        <field name="code">D1</field>
+        <field name="sequence">1</field>
+        <field
+            name="question"
+        >How is a monthly salary paid for part of a month (hire, exit, salary change, unpaid leave)?</field>
+        <field
+            name="condition"
+        >The employee is not employed for the whole month, or leave reduces the paid time.</field>
+    </record>
+    <record id="decision_d1_horas" model="l10n_do.payroll.decision.option">
+        <field name="decision_id" ref="decision_d1" />
+        <field name="code">horas</field>
+        <field name="sequence">1</field>
+        <field
+            name="name"
+        >By hours: monthly salary × paid scheduled hours ÷ scheduled hours of the month</field>
+        <field
+            name="basis"
+        >Labour Code art. 192: the salary pays the work done; public holidays are paid rest (art. 165).</field>
+    </record>
+    <record id="decision_d1_dias_2383" model="l10n_do.payroll.decision.option">
+        <field name="decision_id" ref="decision_d1" />
+        <field name="code">dias_2383</field>
+        <field name="sequence">2</field>
+        <field
+            name="name"
+        >By days on 23.83: monthly salary ÷ 23.83 × working days paid (Monday to Friday 1, Saturday 0.5), at most the monthly salary</field>
+        <field
+            name="basis"
+        >Regulation 258-93 art. 32 d, daily rate; 23.83 = 5.5 days × 52 weeks ÷ 12 months (our inference).</field>
+    </record>
+    <record id="decision_d1_dias_calendario" model="l10n_do.payroll.decision.option">
+        <field name="decision_id" ref="decision_d1" />
+        <field name="code">dias_calendario</field>
+        <field name="sequence">3</field>
+        <field
+            name="name"
+        >By calendar days: monthly salary × calendar days paid ÷ days of the month</field>
+        <field
+            name="basis"
+        >No official source was found; common market practice.</field>
+    </record>
+    <record id="decision_d2" model="l10n_do.payroll.decision">
+        <field name="code">D2</field>
+        <field name="sequence">2</field>
+        <field
+            name="question"
+        >Is there a minimum contribution base (Law 87-01 art. 57: the minimum contributory salary is one legal minimum wage)?</field>
+        <field
+            name="condition"
+        >The month's TSS base is above zero and below the company's minimum wage.</field>
+    </record>
+    <record id="decision_d2_siempre" model="l10n_do.payroll.decision.option">
+        <field name="decision_id" ref="decision_d2" />
+        <field name="code">siempre</field>
+        <field name="sequence">1</field>
+        <field
+            name="name"
+        >Always: SFS, AFP and SRL are computed on the company's minimum wage</field>
+        <field name="basis">Law 87-01 art. 57, literal reading.</field>
+    </record>
+    <record id="decision_d2_proporcional" model="l10n_do.payroll.decision.option">
+        <field name="decision_id" ref="decision_d2" />
+        <field name="code">proporcional</field>
+        <field name="sequence">2</field>
+        <field
+            name="name"
+        >Proportional: the minimum is reduced for part-time hours and for the part of the month worked</field>
+        <field
+            name="basis"
+        >Our reading of Law 87-01 art. 57 with the sixth point of resolution CNS-01-2025 on part time.</field>
+    </record>
+    <record id="decision_d2_ninguno" model="l10n_do.payroll.decision.option">
+        <field name="decision_id" ref="decision_d2" />
+        <field name="code">ninguno</field>
+        <field name="sequence">3</field>
+        <field
+            name="name"
+        >None: the payroll uses the actual base and leaves the minimum to the TSS notice</field>
+        <field
+            name="basis"
+        >Law 87-01 art. 57 does not say who applies the minimum.</field>
+    </record>
+    <record id="decision_d3" model="l10n_do.payroll.decision">
+        <field name="code">D3</field>
+        <field name="sequence">3</field>
+        <field
+            name="question"
+        >What does the employer pay for days of sick leave?</field>
+        <field name="condition">The period has sick leave.</field>
+    </record>
+    <record id="decision_d3_nada" model="l10n_do.payroll.decision.option">
+        <field name="decision_id" ref="decision_d3" />
+        <field name="code">nada</field>
+        <field name="sequence">1</field>
+        <field name="name">Nothing for the days of leave</field>
+        <field
+            name="basis"
+        >Labour Code arts. 50 and 51.6: suspension frees the employer from paying; Law 87-01 art. 131: the SFS pays a subsidy from the 4th day.</field>
+    </record>
+    <record id="decision_d3_tres_dias" model="l10n_do.payroll.decision.option">
+        <field name="decision_id" ref="decision_d3" />
+        <field name="code">tres_dias</field>
+        <field name="sequence">2</field>
+        <field
+            name="name"
+        >The first 3 days, which the subsidy does not cover, and nothing after</field>
+        <field name="basis">Law 87-01 art. 131.</field>
+    </record>
+    <record id="decision_d3_completo" model="l10n_do.payroll.decision.option">
+        <field name="decision_id" ref="decision_d3" />
+        <field name="code">completo</field>
+        <field name="sequence">3</field>
+        <field name="name">The full salary</field>
+        <field
+            name="basis"
+        >Labour Code art. 50 allows a contract or collective agreement to provide it.</field>
+    </record>
+    <record id="decision_d4" model="l10n_do.payroll.decision">
+        <field name="code">D4</field>
+        <field name="sequence">4</field>
+        <field
+            name="question"
+        >What does the employer pay during maternity leave?</field>
+        <field name="condition">The period has maternity leave.</field>
+    </record>
+    <record id="decision_d4_nada" model="l10n_do.payroll.decision.option">
+        <field name="decision_id" ref="decision_d4" />
+        <field name="code">nada</field>
+        <field name="sequence">1</field>
+        <field name="name">Nothing</field>
+        <field
+            name="basis"
+        >Law 87-01 art. 132: the SFS maternity subsidy of 14 weeks frees the employer from paying the salary of Labour Code art. 239.</field>
+    </record>
+    <record id="decision_d4_mitad" model="l10n_do.payroll.decision.option">
+        <field name="decision_id" ref="decision_d4" />
+        <field name="code">mitad</field>
+        <field name="sequence">2</field>
+        <field name="name">Half the salary</field>
+        <field
+            name="basis"
+        >Labour Code art. 239: the employer pays half the salary and the social insurer the other half.</field>
+    </record>
+    <record id="decision_d4_completo" model="l10n_do.payroll.decision.option">
+        <field name="decision_id" ref="decision_d4" />
+        <field name="code">completo</field>
+        <field name="sequence">3</field>
+        <field name="name">The full salary</field>
+        <field name="basis">Company policy (Labour Code art. 50).</field>
+    </record>
+    <record id="decision_d5" model="l10n_do.payroll.decision">
+        <field name="code">D5</field>
+        <field name="sequence">5</field>
+        <field
+            name="question"
+        >Does the charge for additional dependants reduce the ISR base?</field>
+        <field
+            name="condition"
+        >The employee has additional dependants in the month.</field>
+    </record>
+    <record id="decision_d5_no" model="l10n_do.payroll.decision.option">
+        <field name="decision_id" ref="decision_d5" />
+        <field name="code">no</field>
+        <field name="sequence">1</field>
+        <field name="name">No</field>
+        <field
+            name="basis"
+        >DGII's IR-3 guide excludes only the AFP and SFS contributions from the base.</field>
+    </record>
+    <record id="decision_d5_si" model="l10n_do.payroll.decision.option">
+        <field name="decision_id" ref="decision_d5" />
+        <field name="code">si</field>
+        <field name="sequence">2</field>
+        <field name="name">Yes</field>
+        <field
+            name="basis"
+        >The charge is a health insurance (SFS) per capita that the TSS deducts from the worker.</field>
+    </record>
+    <record id="decision_d6" model="l10n_do.payroll.decision">
+        <field name="code">D6</field>
+        <field name="sequence">6</field>
+        <field
+            name="question"
+        >How is ISR withheld in a month with irregular pay (incentives, bonuses, overtime)?</field>
+        <field
+            name="condition"
+        >The payslip has a taxable pay item marked as irregular.</field>
+    </record>
+    <record id="decision_d6_anualizar_todo" model="l10n_do.payroll.decision.option">
+        <field name="decision_id" ref="decision_d6" />
+        <field name="code">anualizar_todo</field>
+        <field name="sequence">1</field>
+        <field
+            name="name"
+        >Annualise everything: the month's taxable pay, irregular items included, × 12, scale, ÷ 12</field>
+        <field
+            name="basis"
+        >Regulation 139-98 art. 65 and its paragraph: other payments are added to the salary for the month's withholding.</field>
+    </record>
+    <record id="decision_d6_marginal" model="l10n_do.payroll.decision.option">
+        <field name="decision_id" ref="decision_d6" />
+        <field name="code">marginal</field>
+        <field name="sequence">2</field>
+        <field
+            name="name"
+        >Marginal: the regular pay is annualised; the irregular items add tax(12 × regular + irregular) − tax(12 × regular) in the month</field>
+        <field
+            name="basis"
+        >The same article, read as taxing the one-off amount once.</field>
+    </record>
+    <record id="decision_d7" model="l10n_do.payroll.decision">
+        <field name="code">D7</field>
+        <field name="sequence">7</field>
+        <field
+            name="question"
+        >Is statutory vacation pay part of the salary that contributes to the TSS?</field>
+        <field name="condition">The payslip has the vacation pay item.</field>
+    </record>
+    <record id="decision_d7_si" model="l10n_do.payroll.decision.option">
+        <field name="decision_id" ref="decision_d7" />
+        <field name="code">si</field>
+        <field name="sequence">1</field>
+        <field name="name">Yes</field>
+        <field
+            name="basis"
+        >TSS frequently asked questions, definition of the salary that contributes to social security (ordinary salary, commissions and statutory vacation).</field>
+    </record>
+    <record id="decision_d7_no" model="l10n_do.payroll.decision.option">
+        <field name="decision_id" ref="decision_d7" />
+        <field name="code">no</field>
+        <field name="sequence">2</field>
+        <field name="name">No</field>
+        <field
+            name="basis"
+        >TSS frequently asked questions, definition of other remuneration, which also lists statutory vacation.</field>
+    </record>
+    <record id="decision_d8" model="l10n_do.payroll.decision">
+        <field name="code">D8</field>
+        <field name="sequence">8</field>
+        <field
+            name="question"
+        >How is an education-expense credit notified by the DGII (IR-18) given to the employee?</field>
+        <field
+            name="condition"
+        >The employee has an education credit with a balance.</field>
+    </record>
+    <record id="decision_d8_compensar" model="l10n_do.payroll.decision.option">
+        <field name="decision_id" ref="decision_d8" />
+        <field name="code">compensar</field>
+        <field name="sequence">1</field>
+        <field
+            name="name"
+        >Offset: it reduces the employee's ISR withholding month by month until used up</field>
+        <field
+            name="basis"
+        >DGII guide 25; Law 179-09 as amended by Law 30-26 art. 26.</field>
+    </record>
+    <record id="decision_d8_reembolsar" model="l10n_do.payroll.decision.option">
+        <field name="decision_id" ref="decision_d8" />
+        <field name="code">reembolsar</field>
+        <field name="sequence">2</field>
+        <field
+            name="name"
+        >Refund: it is paid in full on the next payslip as a non-taxable refund</field>
+        <field name="basis">DGII guide 25: the employer refunds it.</field>
+    </record>
+    <record id="decision_d9" model="l10n_do.payroll.decision">
+        <field name="code">D9</field>
+        <field name="sequence">9</field>
+        <field
+            name="question"
+        >How are other employers' pay amounts added to the ISR base when this company is the single withholding agent?</field>
+        <field
+            name="condition"
+        >The employee has other employers' pay in the month.</field>
+    </record>
+    <record id="decision_d9_tal_cual" model="l10n_do.payroll.decision.option">
+        <field name="decision_id" ref="decision_d9" />
+        <field name="code">tal_cual</field>
+        <field name="sequence">1</field>
+        <field
+            name="name"
+        >As reported: the amount reported by the other employer is added as it is</field>
+        <field
+            name="basis"
+        >TSS frequently asked questions, field for pay from other agents; Regulation 139-98 art. 73.</field>
+    </record>
+    <record id="decision_d9_neto_tss" model="l10n_do.payroll.decision.option">
+        <field name="decision_id" ref="decision_d9" />
+        <field name="code">neto_tss</field>
+        <field name="sequence">2</field>
+        <field
+            name="name"
+        >Net of TSS: the employee's SFS and AFP on that amount, at the rates and caps in force, are deducted first</field>
+        <field name="basis">DGII IR-3 guide: the base excludes AFP and SFS.</field>
+    </record>
+    <record id="decision_d10" model="l10n_do.payroll.decision">
+        <field name="code">D10</field>
+        <field name="sequence">10</field>
+        <field
+            name="question"
+        >When are TSS contributions and ISR withheld in fortnightly pay?</field>
+        <field name="condition">The payslip uses the fortnightly structure.</field>
+    </record>
+    <record id="decision_d10_proporcional" model="l10n_do.payroll.decision.option">
+        <field name="decision_id" ref="decision_d10" />
+        <field name="code">proporcional</field>
+        <field name="sequence">1</field>
+        <field
+            name="name"
+        >Proportional: the first fortnight withholds half of the month projected from it; the second withholds the rest of the month</field>
+        <field name="basis">An operating choice, not a legal one (our design).</field>
+    </record>
+    <record id="decision_d10_segunda_quincena" model="l10n_do.payroll.decision.option">
+        <field name="decision_id" ref="decision_d10" />
+        <field name="code">segunda_quincena</field>
+        <field name="sequence">2</field>
+        <field
+            name="name"
+        >Second fortnight: the first fortnight withholds nothing; the second withholds the whole month</field>
+        <field name="basis">An operating choice, not a legal one (our design).</field>
+    </record>
+</odoo>

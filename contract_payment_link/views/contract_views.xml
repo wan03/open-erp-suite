@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 open-erp-suite contributors
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <record id="contract_contract_form_view" model="ir.ui.view">
+        <field name="name">contract.contract form (contract_payment_link)</field>
+        <field name="model">contract.contract</field>
+        <field
+            name="inherit_id"
+            ref="contract_payment_token.contract_contract_form_view"
+        />
+        <field name="arch" type="xml">
+            <!-- R127: contracts paid by link can be put on hold too. -->
+            <button name="action_charge_hold" position="attributes">
+                <attribute
+                    name="invisible"
+                >contract_type != 'sale' or charge_on_hold or not (charge_automatically or charge_by_link)</attribute>
+            </button>
+            <button name="action_charge_hold" position="before">
+                <!-- R128 -->
+                <button
+                    name="action_charge_send_link"
+                    type="object"
+                    string="Send payment link"
+                    groups="account.group_account_invoice"
+                    invisible="contract_type != 'sale' or charge_on_hold or not charge_by_link"
+                />
+            </button>
+            <field name="charge_automatically" position="after">
+                <!-- R120 -->
+                <field name="charge_by_link" invisible="contract_type != 'sale'" />
+            </field>
+        </field>
+    </record>
+
+    <record id="contract_template_form_view" model="ir.ui.view">
+        <field name="name">contract.template form (contract_payment_link)</field>
+        <field name="model">contract.template</field>
+        <field
+            name="inherit_id"
+            ref="contract_payment_token.contract_template_form_view"
+        />
+        <field name="arch" type="xml">
+            <field name="charge_automatically" position="after">
+                <!-- R120 -->
+                <field name="charge_by_link" invisible="contract_type != 'sale'" />
+            </field>
+        </field>
+    </record>
+</odoo>

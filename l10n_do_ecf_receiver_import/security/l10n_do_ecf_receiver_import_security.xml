@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <!-- R49: per-company visibility -->
+    <record id="rule_import_batch_company" model="ir.rule">
+        <field name="name">e-CF import: own companies</field>
+        <field name="model_id" ref="model_l10n_do_ecf_import_batch" />
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_import_line_company" model="ir.rule">
+        <field name="name">e-CF import line: own companies</field>
+        <field name="model_id" ref="model_l10n_do_ecf_import_line" />
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_import_setting_log_company" model="ir.rule">
+        <field name="name">e-CF import setting history: own companies</field>
+        <field name="model_id" ref="model_l10n_do_ecf_import_setting_log" />
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+</odoo>
