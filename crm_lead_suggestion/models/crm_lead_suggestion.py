@@ -71,13 +71,9 @@ class CrmLeadSuggestion(models.Model):
         string="Rating",
         readonly=True,
     )
-    feedback_reason = fields.Selection(
-        FEEDBACK_REASONS, string="Reason", readonly=True
-    )
+    feedback_reason = fields.Selection(FEEDBACK_REASONS, string="Reason", readonly=True)
     feedback_note = fields.Text(string="Note", readonly=True)
-    feedback_user_id = fields.Many2one(
-        "res.users", string="Rated by", readonly=True
-    )
+    feedback_user_id = fields.Many2one("res.users", string="Rated by", readonly=True)
     feedback_date = fields.Datetime(string="Rated on", readonly=True)
     # R160
     team_id = fields.Many2one(

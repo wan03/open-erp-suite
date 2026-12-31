@@ -73,9 +73,9 @@ FENCE_RE = re.compile(r"^```(?:json)?(.*)```$", re.DOTALL | re.IGNORECASE)
 
 def system_text(user_lang, reply_lang):
     """R130 with the two languages (``es`` or ``en``) filled in."""
-    return SYSTEM_TEXT.replace(
-        "{user_language}", LANGUAGE_NAMES[user_lang]
-    ).replace("{reply_language}", LANGUAGE_NAMES[reply_lang])
+    return SYSTEM_TEXT.replace("{user_language}", LANGUAGE_NAMES[user_lang]).replace(
+        "{reply_language}", LANGUAGE_NAMES[reply_lang]
+    )
 
 
 def neutralize(text):

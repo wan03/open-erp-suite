@@ -31,9 +31,7 @@ class TestSettings(SuggestionCommon):
         )
         self.as_admin(self.c1).write({"language_model_enabled": True})
         self.as_admin(self.c1).write({"lead_suggestion_provider_id": False})
-        self._refused(
-            self.c1, {"lead_suggestion_enabled": True}, "Elija un proveedor."
-        )
+        self._refused(self.c1, {"lead_suggestion_enabled": True}, "Elija un proveedor.")
         self.as_admin(self.c1).write(
             {
                 "lead_suggestion_provider_id": self.pf.id,
@@ -75,8 +73,7 @@ class TestSettings(SuggestionCommon):
         before = Choice.search([("setting", "=", "crm_lead_suggestion_disclosure")])
         self.as_admin(self.c1).write({"lead_suggestion_disclosure": "footer"})
         row = (
-            Choice.search([("setting", "=", "crm_lead_suggestion_disclosure")])
-            - before
+            Choice.search([("setting", "=", "crm_lead_suggestion_disclosure")]) - before
         )
         self.assertEqual(len(row), 1)
         self.assertEqual(row.company_id, self.c1)
@@ -179,9 +176,7 @@ class TestSettings(SuggestionCommon):
             ("lead_suggestion_reuse_days", -1),
             ("lead_suggestion_retention_days", 6),
         ):
-            with self.subTest(name=name, value=bad), self.assertRaises(
-                ValidationError
-            ):
+            with self.subTest(name=name, value=bad), self.assertRaises(ValidationError):
                 self.as_admin(self.c1).write({name: bad})
         self.as_admin(self.c1).write({"lead_suggestion_reuse_days": 0})
 
@@ -197,9 +192,7 @@ class TestSettings(SuggestionCommon):
                 {"lead_suggestion_field_ids": [(4, user_field.id)]}
             )
         with self.assertRaises(ValidationError):
-            self.as_admin(self.c1).write(
-                {"lead_suggestion_field_ids": [(4, email.id)]}
-            )
+            self.as_admin(self.c1).write({"lead_suggestion_field_ids": [(4, email.id)]})
         with self.assertRaises(ValidationError):
             self.as_admin(self.c1).write(
                 {"lead_suggestion_personal_field_ids": [(4, name.id)]}

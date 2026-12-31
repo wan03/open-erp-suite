@@ -36,9 +36,7 @@ class TestFigures(SuggestionCommon):
     def test_160_report_menu(self):
         """R160: the menu is for sales managers; the pivot groups by user."""
         menu = self.env.ref("crm_lead_suggestion.crm_lead_suggestion_menu_report")
-        self.assertEqual(
-            menu.group_ids, self.env.ref("sales_team.group_sale_manager")
-        )
+        self.assertEqual(menu.group_ids, self.env.ref("sales_team.group_sale_manager"))
         self.assertEqual(menu.parent_id, self.env.ref("crm.crm_menu_report"))
         action = self.env.ref("crm_lead_suggestion.crm_lead_suggestion_action")
         self.assertIn("pivot", action.view_mode)

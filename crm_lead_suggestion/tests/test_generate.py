@@ -355,8 +355,7 @@ class TestGenerate(SuggestionCommon):
             self.assertNotification(
                 action,
                 "warning",
-                "El modelo no respondió en 60 segundos. Inténtelo de nuevo más "
-                "tarde.",
+                "El modelo no respondió en 60 segundos. Inténtelo de nuevo más tarde.",
             )
             log = self.logs()[-1]
             self.assertEqual((log.status, log.error_kind), ("error", "timeout"))
@@ -408,11 +407,7 @@ class TestGenerate(SuggestionCommon):
     def test_65_use_reply_with_notice(self):
         """R152, R125 (test 65): the composer's body is escaped text, with the
         notice in the reply's language."""
-        self.generate(
-            answer=json.dumps(
-                dict(ANSWER1_DATA, reply=PAY_REPLY)
-            )
-        )
+        self.generate(answer=json.dumps(dict(ANSWER1_DATA, reply=PAY_REPLY)))
         self.as_admin(self.c1).write({"lead_suggestion_disclosure": "footer"})
         suggestion = self.suggestions()
         action = self.lead_as(self.u1).action_suggestion_use_reply()
@@ -548,9 +543,11 @@ class TestGenerate(SuggestionCommon):
             "es_ES",
             groups="sales_team.group_sale_manager",
         )
-        values = suggestion.with_user(manager).with_context(
-            allowed_company_ids=self.c1.ids
-        ).read(["next_step"])
+        values = (
+            suggestion.with_user(manager)
+            .with_context(allowed_company_ids=self.c1.ids)
+            .read(["next_step"])
+        )
         self.assertEqual(values[0]["next_step"], ANSWER1_STORED["next_step"])
         # Nobody writes or creates suggestions directly.
         with self.assertRaises(AccessError):
