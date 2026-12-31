@@ -2,7 +2,8 @@ Sells crypto assets that the company receives, on an exchange account, by rules 
 business sets, and books each sale in the crypto ledger of `account_crypto_ledger`.
 
 - **Exchange accounts**: one record per account at an exchange, with its API key and
-  secret (stored sealed, never shown, exported, logged or written in the chatter), its
+  secret (only treasury administrators can read them; they are never shown, exported,
+  logged or written in the chatter, but they are not encrypted in the database), its
   places and money journals, and the limits that bound every sale: largest and smallest
   sale, largest total per day, largest price deviation from the reference price, quote
   validity and attempts. A permission check reads what the key may do; a key that can

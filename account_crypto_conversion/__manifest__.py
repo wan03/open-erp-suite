@@ -11,6 +11,7 @@
     "license": "LGPL-3",
     "development_status": "Alpha",
     "depends": ["account_crypto_ledger"],
+    "external_dependencies": {"python": ["cryptography"]},
     "data": [
         "security/account_crypto_conversion_security.xml",
         "security/ir.model.access.csv",

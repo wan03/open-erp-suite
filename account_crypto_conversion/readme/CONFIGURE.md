@@ -7,8 +7,8 @@
    default; **Require approval by a second person** (_Exigir aprobación de una segunda
    persona_) makes every change of a protected setting wait for another administrator.
 3. Open _Exchange accounts_ (_Cuentas de exchange_) and create one. Pick the connector
-   (the simulator needs no key), paste the API key and secret (they are sealed when
-   saved and shown only as dots afterwards), link the exchange places and the money
+   (the simulator needs no key), paste the API key and secret (shown only as dots
+   afterwards; protect the database and its backups, because they contain the key), link the exchange places and the money
    journals the proceeds land in, and fill in every limit on the _Limits_ tab.
 4. Click **Check permissions** (_Verificar permisos_). The key must be able to trade
    and must not be able to withdraw. If the exchange cannot tell whether the key can
