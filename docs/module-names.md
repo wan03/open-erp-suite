@@ -46,3 +46,4 @@ Every module of this repository, with a one-line purpose (see `standards/naming.
 | `sale_rental`                              | Rental services on sale orders: out to a rental location, back, extensions, sale of rented items (OCA, ported, AGPL-3).         |
 | `rental_base`                              | Rental orders with their own order type, rental times on lines, and a wizard to change them later (OCA, ported, AGPL-3).        |
 | `rental_pricelist`                         | Rental prices by hour, day, week and month with bulk prices; the rented product on order lines (OCA, ported, AGPL-3).           |
+| `website_sale_resource_booking`            | OCA's shop booking step, ported here: visitors pick a time for each bookable product before paying (AGPL-3, survey P14).        |
