@@ -12,7 +12,7 @@ registry.category("web_tour.tours").add("hr_timesheet_sheet_activity_review_tour
         },
         {
             content: "Open the reminders",
-            trigger: ".o_menu_systray i[aria-label='Activities']",
+            trigger: ".o_menu_systray .o-mail-ActivityMenu-counter",
             run: "click",
         },
         {
@@ -43,7 +43,7 @@ registry.category("web_tour.tours").add("hr_timesheet_sheet_activity_review_tour
         {
             content: "The sheet is approved and no longer carries the reminder",
             trigger:
-                ".o_form_view .o_statusbar_status button.o_arrow_button_current:contains('Approved')",
+                ".o_form_view .o_statusbar_status button.o_arrow_button_current[data-value='done']",
         },
         {
             trigger: ".o-mail-Chatter:not(:has(.o-mail-Activity))",
