@@ -23,6 +23,11 @@ class UICase(HttpCase):
         super().setUpClass()
         cls.env = cls.env(context=dict(cls.env.context, **DISABLED_MAIL_CONTEXT))
         create_test_data(cls)
+        # When installed too, website_resource_booking sends its own booking
+        # emails instead of the calendar invitations checked below (issue #92
+        # item 6: the test must not depend on the other modules installed).
+        if "booking_emails" in cls.rbt._fields:
+            cls.rbt.booking_emails = False
         cls.product = cls.env["product.product"].create(
             {
                 "list_price": 100,

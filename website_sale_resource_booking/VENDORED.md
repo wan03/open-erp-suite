@@ -40,6 +40,13 @@
   - index 0 no longer means the cart's last booking;
   - confirming only accepts POST, whose CSRF token Odoo checks. A GET link could
     pre-reserve a slot in the visitor's cart.
+- `models/sale_order_line.py`: the cart sync of bookings works as superuser, as
+  `sale_resource_booking`'s own sync does. It ran with the rights of whoever edited the
+  order, so a salesperson without access to bookings could not create or change any
+  website order, even without bookable products (seen when CI installs every module).
+- `tests/test_ui.py`: when `website_resource_booking` is installed too, the test turns
+  off that module's booking emails on its booking type, since they replace the calendar
+  invitations the test checks.
 - `tests/`: new tests for the above (`test_prereservation.py`, `test_shop_routes.py`,
   `test_no_test_imports.py`), and `test_policy.py`, which checks that shop bookings
   respect `resource_booking_policy`'s notice, horizon, buffers and seats when that

@@ -58,26 +58,26 @@ class ShopBookingMixin:
         cls.monday = next_monday()
 
     @classmethod
-    def make_cart(cls, partner=None, qty=1, product=None):
-        """A draft eCommerce order, as the shop makes it for a visitor."""
+    def make_cart(cls, partner=None, qty=1, product=None, user=None):
+        """A draft eCommerce order, as the shop makes it for a visitor, or as
+        the user `user` makes it when given."""
         partner = partner or cls.website.user_id.partner_id
-        return (
-            cls.env["sale.order"]
-            .with_context(website_id=cls.website.id)
-            .create(
-                {
-                    "website_id": cls.website.id,
-                    "partner_id": partner.id,
-                    "order_line": [
-                        Command.create(
-                            {
-                                "product_id": (product or cls.product).id,
-                                "product_uom_qty": qty,
-                            }
-                        )
-                    ],
-                }
-            )
+        Order = cls.env["sale.order"]
+        if user:
+            Order = Order.with_user(user)
+        return Order.with_context(website_id=cls.website.id).create(
+            {
+                "website_id": cls.website.id,
+                "partner_id": partner.id,
+                "order_line": [
+                    Command.create(
+                        {
+                            "product_id": (product or cls.product).id,
+                            "product_uom_qty": qty,
+                        }
+                    )
+                ],
+            }
         )
 
 

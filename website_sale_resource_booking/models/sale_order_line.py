@@ -1,4 +1,5 @@
 # Copyright 2021 Tecnativa - Jairo Llopis
+# Copyright 2026 open-erp-suite contributors
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
 
 from odoo import models
@@ -11,7 +12,9 @@ class SaleOrderLine(models.Model):
         """On eCommerce, a draft SO produces pending/scheduled bookings."""
         result = super()._sync_resource_bookings()
         # Do not alter backend behavior
-        for line in self.with_context(active_test=False):
+        # Sudo, as sale_resource_booking does: whoever edits the order may
+        # have no access to bookings.
+        for line in self.sudo().with_context(active_test=False):
             order = line.order_id
             # We only care about eCommerce orders
             if not order.website_id:
@@ -58,11 +61,11 @@ class SaleOrderLine(models.Model):
                         }
                     )
             # Add/remove bookings if needed
-            self.env["resource.booking"]._cron_cancel_expired(
+            line.env["resource.booking"]._cron_cancel_expired(
                 [("id", "in", bookings.ids)]
             )
             expected_amount = int(line.product_uom_qty) if values["type_id"] else 0
-            self.with_context(**context)._add_or_cancel_bookings(
+            line.with_context(**context)._add_or_cancel_bookings(
                 bookings, expected_amount, values
             )
         return result

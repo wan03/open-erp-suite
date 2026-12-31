@@ -10,7 +10,7 @@ the portal invitation with that token and the type's advice.
 
 from datetime import datetime
 
-from odoo.tests import TransactionCase, tagged
+from odoo.tests import TransactionCase, new_test_user, tagged
 
 from .common import ShopBookingMixin, at
 
@@ -52,6 +52,31 @@ class TestPrereservationConfirm(ShopBookingMixin, TransactionCase):
         self.assertEqual(bookings.mapped("state"), ["pending"] * 2)
         self.assertTrue(all(bookings.mapped("expiration")))
         self.assertEqual(bookings.type_id, self.rbt)
+
+    def test_salesperson_without_booking_rights(self):
+        """Issue #92 item 6 (CI installs every module): a salesperson who has
+        no access to bookings can still create and edit shop orders, with or
+        without bookable products. The cart sync works as superuser, as
+        `sale_resource_booking`'s does."""
+        salesperson = new_test_user(
+            self.env,
+            login="fictional_salesperson",
+            groups="sales_team.group_sale_salesman",
+        )
+        self.assertFalse(
+            self.env["resource.booking"].with_user(salesperson).has_access("read")
+        )
+        plain = self.env["product.product"].create(
+            {"name": "Fictional plain product", "list_price": 10}
+        )
+        for product in (plain, self.product):
+            with self.subTest(product=product.name):
+                order = self.make_cart(
+                    partner=self.customer, product=product, user=salesperson
+                )
+                order.order_line.product_uom_qty = 2
+                bookings = order.sudo().resource_booking_ids
+                self.assertEqual(len(bookings), 2 if product == self.product else 0)
 
     def test_confirm_creates_partner_and_confirms(self):
         """Paying the cart turns the pre-reservation into a partner and a
