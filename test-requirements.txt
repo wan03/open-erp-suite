@@ -56,3 +56,11 @@ odoo-addon-sale_order_type==19.0.1.6.2.1
 # website_sale_resource_booking (#92, specs/oca-replacements.md §6 P14, W4): the OCA
 # module it extends, at the release the distribution lock resolves for 19.0.
 odoo-addon-sale_resource_booking==19.0.1.0.0.3
+# dms_file_search (#300, specs/office-tools-survey.md T6): OCA's document management
+# system, at the 19.0 release the survey read (section 2.2). LGPL-3.
+odoo-addon-dms==19.0.1.3.1
+# dms_file_search (#300, survey R5): Community's attachment_indexation reads PDFs with
+# pdfminer.six. 20220319 is the newest release that works with the CI image's
+# cryptography 3.4.8 (Odoo's pin for Python 3.10); later releases need cryptography>=36
+# and break pyOpenSSL 21.0.0, so Odoo does not start. MIT.
+pdfminer.six==20220319

@@ -1,0 +1,79 @@
+/*
+    Copyright 2026 open-erp-suite contributors
+    License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl).
+
+    Issue #300 and survey T6: Ana searches the files by their text from the
+    search view, in Spanish. She sees her matching file with a piece of its
+    text, and the files that could not be read marked as such, never the
+    management files.
+*/
+import {registry} from "@web/core/registry";
+
+const rowsAre = (names) => ({
+    content: `The list shows exactly: ${names.join(", ")}`,
+    trigger: ".o_list_view .o_data_row",
+    run() {
+        const shown = [...document.querySelectorAll(".o_list_view .o_data_row")]
+            .map((row) => row.querySelector("td[name='name']").textContent.trim())
+            .sort();
+        if (JSON.stringify(shown) !== JSON.stringify([...names].sort())) {
+            throw new Error(`Rows shown: ${shown.join(", ")}`);
+        }
+    },
+});
+
+registry.category("web_tour.tours").add("dms_file_search_tour", {
+    steps: () => [
+        {
+            content: "The files list is open",
+            trigger: ".o_list_view .o_data_row td[name='name']:contains(contrato.pdf)",
+        },
+        {
+            content: "Type the words to look for",
+            trigger: "input.o_searchview_input",
+            run: "edit mantenimiento 2027",
+        },
+        {
+            content: "Search them in the text of the files",
+            trigger:
+                ".o_searchview_autocomplete .o-dropdown-item:contains(Texto del archivo)",
+            run: "click",
+        },
+        {
+            content: "The search is applied",
+            trigger: ".o_searchview_facet:contains(Texto del archivo)",
+        },
+        {
+            content: "Files that do not mention the words are gone",
+            trigger:
+                ".o_list_view:not(:has(.o_data_row td[name='name']:contains(acta.pdf)))",
+        },
+        rowsAre(["contrato.pdf", "foto.png", "roto.pdf"]),
+        {
+            content: "The match shows a piece of its text",
+            trigger:
+                ".o_data_row:has(td[name='name']:contains(contrato.pdf)) td[name='content_excerpt']:contains(servicio de mantenimiento 2027)",
+        },
+        {
+            content: "A file that could not be read is listed as not indexed",
+            trigger:
+                ".o_data_row:has(td[name='name']:contains(roto.pdf)) td[name='index_state']:contains(Sin indexar)",
+        },
+        {
+            content: "Open the search options",
+            trigger: ".o_control_panel .o_searchview_dropdown_toggler",
+            run: "click",
+        },
+        {
+            content: "Keep only the indexed files",
+            trigger: ".o_filter_menu .o-dropdown-item:contains(Indexados)",
+            run: "click",
+        },
+        {
+            content: "The unread files are hidden by the filter",
+            trigger:
+                ".o_list_view:not(:has(.o_data_row td[name='name']:contains(roto.pdf)))",
+        },
+        rowsAre(["contrato.pdf"]),
+    ],
+});
