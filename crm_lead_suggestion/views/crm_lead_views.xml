@@ -45,7 +45,11 @@
                         </div>
                         <label for="suggestion_summary" />
                         <div class="o_lead_suggestion_summary">
-                            <field name="suggestion_summary" widget="text" nolabel="1" />
+                            <field
+                                name="suggestion_summary"
+                                widget="text"
+                                nolabel="1"
+                            />
                         </div>
                         <label for="suggestion_reply" />
                         <div class="o_lead_suggestion_reply">

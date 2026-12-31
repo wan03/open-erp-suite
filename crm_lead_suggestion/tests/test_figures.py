@@ -24,7 +24,7 @@ class TestFigures(SuggestionCommon):
             ["user_id"],
             ["__count", "is_used:sum", "is_not_useful:sum"],
         )
-        figures = {user: (count, used, not_useful) for user, count, used, not_useful in rows}
+        figures = {user: tuple(values) for user, *values in rows}
         self.assertEqual(figures[self.u1], (3, 1, 1))
         self.assertEqual(figures[self.u2], (1, 0, 0))
         # An activity created also counts as used.

@@ -4,6 +4,7 @@
 import {registry} from "@web/core/registry";
 
 const PAGE = ".o_notebook a[name='lead_suggestion']";
+const EDITOR = ".modal .o_field_widget[name='body'] .odoo-editor-editable";
 const FIELDS = [
     ".o_field_widget[name='suggestion_next_step']",
     ".o_field_widget[name='suggestion_summary']",
@@ -56,7 +57,7 @@ function useReply() {
 function composerHasText(text) {
     return {
         content: "The composer's editor shows the draft as text",
-        trigger: `.modal .o_field_widget[name='body'] .odoo-editor-editable:contains(${JSON.stringify(text)})`,
+        trigger: `${EDITOR}:contains(${JSON.stringify(text)})`,
         run() {
             const editor = this.anchor;
             if (editor.querySelector("b, a, script, img")) {
@@ -136,7 +137,8 @@ registry.category("web_tour.tours").add("crm_lead_suggestion_reply_tour", {
         },
         {
             content: "The message is in the chatter, as text",
-            trigger: ".o-mail-Message:contains('Pague aquí: https://pagos.ejemplo.test/pagar <b>ya</b>')",
+            trigger:
+                ".o-mail-Message:contains('Pague aquí: https://pagos.ejemplo.test/pagar <b>ya</b>')",
         },
     ],
 });
@@ -154,7 +156,8 @@ registry.category("web_tour.tours").add("crm_lead_suggestion_edit_tour", {
             trigger: `${FIELDS[2]} textarea`,
             run() {
                 const expected =
-                    "Hola Carla Ficticia, gracias por su mensaje. ¿Le parece bien una llamada el lunes?";
+                    "Hola Carla Ficticia, gracias por su mensaje. " +
+                    "¿Le parece bien una llamada el lunes?";
                 if (this.anchor.value !== expected) {
                     fail(`Unexpected draft: ${this.anchor.value}`);
                 }
@@ -193,7 +196,8 @@ registry.category("web_tour.tours").add("crm_lead_suggestion_not_useful_tour", {
         ...openPage(),
         {
             content: "Not useful",
-            trigger: "button[name='action_suggestion_not_useful']:contains('No es útil')",
+            trigger:
+                "button[name='action_suggestion_not_useful']:contains('No es útil')",
             run: "click",
         },
         {

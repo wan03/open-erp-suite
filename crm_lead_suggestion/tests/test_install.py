@@ -1,6 +1,8 @@
 # Copyright 2026 open-erp-suite contributors
 # License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl).
 
+from unittest.mock import patch
+
 from odoo.tests import TransactionCase, tagged
 
 from odoo.addons.language_model_provider.tests.common import fake_language_model
@@ -22,8 +24,17 @@ class TestInstall(TransactionCase):
             [("module", "=", "crm_lead_suggestion"), ("model", "=", "ir.cron")]
         )
         self.assertFalse(crons)
-        with fake_language_model() as fake:
-            self.env["ir.autovacuum"]._run_vacuum_cleaner()
+        cron = self.env.ref("base.autovacuum_job")
+        Cron = type(self.env["ir.cron"])
+        with (
+            fake_language_model() as fake,
+            patch.object(Cron, "_commit_progress", lambda *a, **k: float("inf")),
+            # Some clean-up methods of other modules commit; a test cannot.
+            patch.object(self.env.cr, "commit", lambda: None),
+        ):
+            self.env["ir.autovacuum"].with_context(
+                cron_id=cron.id
+            )._run_vacuum_cleaner()
         self.assertEqual(fake.requests, [])
 
     def test_r120_defaults(self):

@@ -86,7 +86,9 @@ class TestSettings(SuggestionCommon):
         self.assertEqual(
             row.with_context(lang="en_US").source, "Decision of the business"
         )
-        self.assertEqual(row.with_context(lang="es_ES").source, "Decisión de la empresa")
+        self.assertEqual(
+            row.with_context(lang="es_ES").source, "Decisión de la empresa"
+        )
         self.assertEqual(
             row.with_context(lang="es_ES").value_label,
             "Añadir un aviso al final del borrador",

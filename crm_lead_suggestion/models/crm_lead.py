@@ -50,6 +50,61 @@ def language_short(code, default="es"):
     return default
 
 
+# R111: how each kind of value is written, for the field types of R122.
+def _text_value(lead, field, value):
+    return value or ""
+
+
+def _html_value(lead, field, value):
+    return html2plaintext(value or "", include_references=False).strip()
+
+
+def _many2one_value(lead, field, value):
+    return (value.display_name or "") if value else ""
+
+
+def _many2many_value(lead, field, value):
+    return ", ".join(name for name in value.mapped("display_name") if name)
+
+
+def _monetary_value(lead, field, value):
+    currency = lead[field.get_currency_field(lead)]
+    if not currency:
+        return f"{value:g}"
+    return f"{value:.{currency.decimal_places}f} {currency.name}"
+
+
+def _float_value(lead, field, value):
+    # TODO(question 1 of issue #259): a number is never "empty", so 0 is sent;
+    # Odoo does not tell an empty number from 0.
+    return f"{value:g}"
+
+
+def _selection_value(lead, field, value):
+    """The English label of the value."""
+    if not value:
+        return ""
+    labels = dict(field._description_selection(lead.with_context(lang="en_US").env))
+    return labels.get(value) or value
+
+
+def _date_value(lead, field, value):
+    return value.isoformat() if value else ""
+
+
+VALUE_FORMATTERS = {
+    "char": _text_value,
+    "text": _text_value,
+    "html": _html_value,
+    "many2one": _many2one_value,
+    "many2many": _many2many_value,
+    "monetary": _monetary_value,
+    "float": _float_value,
+    "selection": _selection_value,
+    "date": _date_value,
+}
+
+
 class CrmLead(models.Model):
     _inherit = "crm.lead"
 
@@ -323,37 +378,9 @@ class CrmLead(models.Model):
         lead = self.sudo()
         field = lead._fields[name]
         value = lead[name]
-        kind = field.type
-        if kind in ("char", "text"):
-            return value or ""
-        if kind == "html":
-            return html2plaintext(value or "", include_references=False).strip()
-        if kind == "many2one":
-            return value.display_name or "" if value else ""
-        if kind in ("many2many", "one2many"):
-            return ", ".join(name for name in value.mapped("display_name") if name)
-        if kind == "monetary":
-            currency = lead[field.get_currency_field(lead)]
-            if not currency:
-                return f"{value:g}"
-            return f"{value:.{currency.decimal_places}f} {currency.name}"
-        if kind == "float":
-            return f"{value:g}"
-        if kind == "integer":
-            return str(value)
-        if kind == "selection":
-            if not value:
-                return ""
-            labels = dict(
-                field._description_selection(lead.with_context(lang="en_US").env)
-            )
-            return labels.get(value) or value
-        if kind == "date":
-            return value.isoformat() if value else ""
-        if kind == "datetime":
-            return value.strftime("%Y-%m-%d %H:%M") if value else ""
-        if kind == "boolean":
-            return "yes" if value else ""
+        formatter = VALUE_FORMATTERS.get(field.type)
+        if formatter:
+            return formatter(lead, field, value)
         return str(value) if value else ""
 
     @staticmethod
@@ -417,7 +444,9 @@ class CrmLead(models.Model):
         )
 
         def clean(text):
-            # R141 first, then R114.
+            # R141 first, then R114. Masking comes before the cut of R112, so that a
+            # cut never leaves half an address unmasked (TODO: question 2 of issue
+            # #259).
             text = prompt.neutralize(text)
             return masker.mask(text) if masker else text
 
@@ -534,8 +563,9 @@ class CrmLead(models.Model):
         if not self._suggestion_try_lock():
             return self._suggestion_notify(
                 "warning",
-                self.env._("Suggestions are already being generated for this "
-                           "opportunity."),
+                self.env._(
+                    "Suggestions are already being generated for this opportunity."
+                ),
             )
         company = self._suggestion_company()
         provider = self._suggestion_provider()

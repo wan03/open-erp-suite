@@ -23,6 +23,8 @@ from .common import (
     SuggestionCommon,
 )
 
+PAY_REPLY = "Pague aquí: https://pagos.ejemplo.test/pagar <b>ya</b>"
+PAY_HTML = "<p>Pague aquí: https://pagos.ejemplo.test/pagar &lt;b&gt;ya&lt;/b&gt;</p>"
 EXCLUDED = (
     "Este contacto pidió no ser procesado con modelos de lenguaje. No se envió nada."
 )
@@ -353,7 +355,8 @@ class TestGenerate(SuggestionCommon):
             self.assertNotification(
                 action,
                 "warning",
-                "El modelo no respondió en 60 segundos. Inténtelo de nuevo más tarde.",
+                "El modelo no respondió en 60 segundos. Inténtelo de nuevo más "
+                "tarde.",
             )
             log = self.logs()[-1]
             self.assertEqual((log.status, log.error_kind), ("error", "timeout"))
@@ -362,7 +365,10 @@ class TestGenerate(SuggestionCommon):
             action = self.lead_as(self.u1).action_suggestion_generate()
         self.assertEqual(fake.requests, [])
         self.assertNotification(action, "warning")
-        self.assertIn("El proveedor Prueba falló varias veces seguidas", action["params"]["message"])
+        self.assertIn(
+            "El proveedor Prueba falló varias veces seguidas",
+            action["params"]["message"],
+        )
         self.assertEqual(self.suggestions(), first)
 
     def test_58_budget(self):
@@ -404,7 +410,7 @@ class TestGenerate(SuggestionCommon):
         notice in the reply's language."""
         self.generate(
             answer=json.dumps(
-                dict(ANSWER1_DATA, reply="Pague aquí: https://pagos.ejemplo.test/pagar <b>ya</b>")
+                dict(ANSWER1_DATA, reply=PAY_REPLY)
             )
         )
         self.as_admin(self.c1).write({"lead_suggestion_disclosure": "footer"})
@@ -415,8 +421,8 @@ class TestGenerate(SuggestionCommon):
         context = action["context"]
         self.assertEqual(
             context["default_body"],
-            "<p>Pague aquí: https://pagos.ejemplo.test/pagar &lt;b&gt;ya&lt;/b&gt;</p>"
-            "<p>Este mensaje se preparó con ayuda de un sistema automático y lo "
+            PAY_HTML
+            + "<p>Este mensaje se preparó con ayuda de un sistema automático y lo "
             "revisó una persona antes de enviarlo.</p>",
         )
         self.assertEqual(context["default_model"], "crm.lead")
@@ -442,7 +448,7 @@ class TestGenerate(SuggestionCommon):
         ]
         self.assertEqual(
             body,
-            "<p>Pague aquí: https://pagos.ejemplo.test/pagar &lt;b&gt;ya&lt;/b&gt;</p>",
+            PAY_HTML,
         )
 
     def test_152_line_breaks(self):
@@ -537,7 +543,10 @@ class TestGenerate(SuggestionCommon):
                 allowed_company_ids=self.c1.ids
             ).read(["next_step"])
         manager = self._make_user(
-            "Gerente Ventas", "gerente.ventas", "es_ES", groups="sales_team.group_sale_manager"
+            "Gerente Ventas",
+            "gerente.ventas",
+            "es_ES",
+            groups="sales_team.group_sale_manager",
         )
         values = suggestion.with_user(manager).with_context(
             allowed_company_ids=self.c1.ids
@@ -566,7 +575,11 @@ class TestGenerate(SuggestionCommon):
             }
         )
         kept = Suggestion.create(
-            {"lead_id": self.o1.id, "company_id": self.c1.id, "date": "2026-07-05 08:00:00"}
+            {
+                "lead_id": self.o1.id,
+                "company_id": self.c1.id,
+                "date": "2026-07-05 08:00:00",
+            }
         )
         with freeze_time("2026-12-31 08:00:00"):
             Suggestion._gc_lead_suggestions()

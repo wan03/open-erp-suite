@@ -127,21 +127,29 @@ class TestSafety(SuggestionCommon):
             )
             .create({})
         )
+        # As the composer's form does when it opens: it reads the author.
+        self.assertEqual(composer.author_id, self.u1.partner_id)
         self.assertFalse(composer.template_id)
         self.assertEqual(composer.composition_mode, "comment")
         self.assertEqual(composer.partner_ids, self.p1)
         self.assertEqual(self._snapshot()["messages"], before["messages"])
-        composer.action_send_mail()
-        message = self.env["mail.message"].search(
-            [("model", "=", "crm.lead"), ("res_id", "=", self.o1.id)],
-            order="id desc",
-            limit=1,
+        messages_before = self.env["mail.message"].search(
+            [("model", "=", "crm.lead"), ("res_id", "=", self.o1.id)]
         )
+        composer.action_send_mail()
+        new = (
+            self.env["mail.message"].search(
+                [("model", "=", "crm.lead"), ("res_id", "=", self.o1.id)]
+            )
+            - messages_before
+        )
+        details = new.mapped(lambda m: (m.message_type, m.author_id.name, m.body))
+        message = new.filtered(lambda m: m.message_type == "comment")
+        self.assertEqual(len(message), 1, details)
         self.assertIn("{{ object.email_from }}", message.body)
         self.assertIn("${object.id}", message.body)
         self.assertNotIn("carla@ejemplo.test", message.body)
-        self.assertEqual(message.message_type, "comment")
-        self.assertEqual(message.author_id, self.u1.partner_id)
+        self.assertEqual(message.author_id, self.u1.partner_id, details)
 
     def test_65_form_composer(self):
         """R152: the composer opened with the action's context shows the

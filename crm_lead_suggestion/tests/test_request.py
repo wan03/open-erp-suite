@@ -93,9 +93,8 @@ class TestRequest(SuggestionCommon):
         self.assertEqual(preview.user_text, USER_TEXT_43)
         self.assertEqual(preview.system_text, SYSTEM_TEXT_ES_ES)
         names = DEFAULT_FIELDS_SENT.split(",")
-        es_fields = (
-            self.env["crm.lead"].with_context(lang="es_ES").fields_get(names, ["string"])
-        )
+        lead_es = self.env["crm.lead"].with_context(lang="es_ES")
+        es_fields = lead_es.fields_get(names, ["string"])
         self.assertEqual(
             preview.field_labels.split("\n"),
             [es_fields[name]["string"] for name in names],
@@ -251,14 +250,22 @@ class TestRequest(SuggestionCommon):
         """R112 (test 46): a long message is cut and marked; the oldest message
         is dropped while the total is too long."""
         long_body = "a" * 2500
-        self._post(self.o1, f"<p>{long_body}</p>", "email", self.p1, "2026-12-20 10:00:00")
+        self._post(
+            self.o1, f"<p>{long_body}</p>", "email", self.p1, "2026-12-20 10:00:00"
+        )
         messages = self._messages(self.build()["request"].user_text)
         self.assertEqual(messages[-1][1], "a" * 2000 + " […]")
 
         lead = self._make_opportunity(self.c1, name="Otra oportunidad")
-        self._post(lead, "<p>" + "b" * 600 + "</p>", "email", self.p1, "2026-12-01 08:00:00")
-        self._post(lead, "<p>" + "c" * 300 + "</p>", "email", self.p1, "2026-12-02 08:00:00")
-        self._post(lead, "<p>" + "d" * 300 + "</p>", "email", self.p1, "2026-12-03 08:00:00")
+        self._post(
+            lead, "<p>" + "b" * 600 + "</p>", "email", self.p1, "2026-12-01 08:00:00"
+        )
+        self._post(
+            lead, "<p>" + "c" * 300 + "</p>", "email", self.p1, "2026-12-02 08:00:00"
+        )
+        self._post(
+            lead, "<p>" + "d" * 300 + "</p>", "email", self.p1, "2026-12-03 08:00:00"
+        )
         self.c1.lead_suggestion_max_total_chars = 1000
         messages = self._messages(self.build(lead=lead)["request"].user_text)
         self.assertEqual([text for _h, text in messages], ["c" * 300, "d" * 300])

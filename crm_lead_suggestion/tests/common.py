@@ -7,6 +7,8 @@ ANSWER1. Everything is made up; nothing reaches a network (R3)."""
 import json
 from datetime import datetime
 
+from markupsafe import Markup
+
 from odoo import Command
 
 from odoo.addons.language_model_provider.tests.common import (
@@ -127,8 +129,6 @@ class SuggestionCommon(LanguageModelCommon):
     @classmethod
     def _post(cls, lead, body, message_type, author, date, subtype="mail.mt_comment"):
         """A message created with message_post, then its date written (sudo)."""
-        from markupsafe import Markup
-
         message = lead.sudo().message_post(
             body=Markup(body),
             message_type=message_type,
