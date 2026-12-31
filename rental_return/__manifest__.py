@@ -4,7 +4,7 @@
     "name": "Rental returns",
     "summary": "Due moments, returns, overdue rentals and reminders, damaged and "
     "lost items, rental charges and their invoices, legal settings",
-    "version": "19.0.1.0.0",
+    "version": "19.0.1.0.1",
     "category": "Rental",
     "website": "https://github.com/wan03/open-erp-suite",
     "author": "open-erp-suite contributors",
