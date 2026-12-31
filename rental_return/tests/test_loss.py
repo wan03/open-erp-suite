@@ -111,6 +111,41 @@ class TestLoss(RentalReturnCommon):
         self.assertEqual(line.tax_ids, tax)
         self.assertEqual(line.move_id.amount_total, 70800.0)
 
+    def _check_loss_ends_rental(self):
+        """`sale.rental.state`, which sale_rental's own reminder before the end
+        date reads, also counts lost items as accounted for."""
+        order, rental = self._rental_ra()
+        self.assertEqual(rental.state, "out")
+        wizard = self._return_one_then_lose_one(order)
+        self.assertEqual(rental.state, "out")
+        self._confirm_wizard(wizard, "2027-03-05 10:00")
+        self.assertEqual(rental.return_status, "closed_loss")
+        self.assertEqual(rental.state, "in")
+
+    def test_loss_ends_rental_compensation(self):
+        """R12, R20: a rental whose last item is lost is no longer out."""
+        self._check_loss_ends_rental()
+
+    def test_loss_ends_rental_sale_of_goods(self):
+        """R12, R20: the same when the loss is a sale of the item."""
+        self._choose_legal_settings(self.company, loss="sale_of_goods")
+        self._check_loss_ends_rental()
+
+    def test_loss_before_return(self):
+        """R12: an item lost first and the other returned later: both count."""
+        order, rental = self._rental_ra()
+        wizard = self._return_wizard(order, "2027-03-02 10:00", user=self.user_sal)
+        wizard.line_ids.qty_lost = 1
+        self._confirm_wizard(wizard, "2027-03-02 10:00")
+        self.assertEqual((rental.qty_lost, rental.qty_pending), (1, 1))
+        self.assertEqual(rental.state, "out")
+        wizard = self._return_wizard(order, "2027-03-03 17:00")
+        wizard.line_ids.qty_good = 1
+        self._confirm_wizard(wizard, "2027-03-03 17:00")
+        self.assertEqual((rental.qty_returned, rental.qty_pending), (1, 0))
+        self.assertEqual(rental.return_status, "closed_loss")
+        self.assertEqual(rental.state, "in")
+
     def test_t16_loss_needs_l4(self):
         """R30: declaring a loss needs L4."""
         self.company.with_user(self.user_acc).sudo().write(

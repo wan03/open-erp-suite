@@ -267,6 +267,18 @@ class SaleRental(models.Model):
                 }
             )
 
+    def _get_rental_scrapped_qty(self, out_moves, in_moves):
+        """R12, R20: lost items are accounted for in `state` too. Their scrap
+        or move has no picking and no sale line, so sale_rental cannot see
+        it."""
+        return super()._get_rental_scrapped_qty(out_moves, in_moves) + sum(
+            self.loss_ids.mapped("quantity")
+        )
+
+    @api.depends("loss_ids.quantity")
+    def _compute_move_and_state(self):
+        return super()._compute_move_and_state()
+
     @api.depends("due_at", "qty_pending")
     def _compute_lateness(self):
         now = fields.Datetime.now()
