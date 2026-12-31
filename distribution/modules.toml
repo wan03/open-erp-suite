@@ -970,3 +970,19 @@ covers = "Language models on the business's own server, through Ollama"
 source = "suite"
 licence = "LGPL-3"
 covers = "Paid hosted language models through the OpenAI-compatible API, with the business's own key"
+
+# Crypto payments (issue #222, base of #216): the BTCPay Server team's provider, ported
+# here from its 20.0 branch. GPL-3, so only GPL-3 or AGPL-3 modules may depend on it
+# (standards/licences.md). In no profile yet.
+[module.payment_btcpayserver]
+source = "suite"
+licence = "GPL-3"
+covers = "Payments in cryptocurrencies through a BTCPay Server store, with refunds"
+
+# Test-only: holds the payment_btcpayserver tests of the shop, online quotation, portal
+# invoice and payment link flows, which need website_sale. It is in no profile and must
+# not be installed on a database in use. It is listed only because every installable
+# addon at the repository root needs a catalogue entry (R20).
+[module.payment_btcpayserver_flow_test]
+source = "suite"
+licence = "GPL-3"

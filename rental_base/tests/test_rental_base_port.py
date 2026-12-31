@@ -311,3 +311,62 @@ class TestRentalBasePort(BaseCommon):
         # Longer rentals still count rounded months.
         order = self._monthly_rental_order("2026-05-01", "2026-07-30", 3)
         self.assertEqual(order.order_line._get_number_of_time_unit(), 3)
+
+
+@tagged("post_install", "-at_install")
+class TestOrderNumbers(BaseCommon):
+    """The rental sequence has the code of ordinary orders ("sale.order"),
+    because sale_order_type asks for it. Odoo takes the first sequence with the
+    code, in no defined order, so an ordinary order could get a rental number."""
+
+    @classmethod
+    def setUpClass(cls):
+        super().setUpClass()
+        cls.rental_type = cls.env.ref("rental_base.rental_sale_type")
+        cls.customer = cls.env["res.partner"].create({"name": "Cliente Ficticio"})
+        # Rewriting the row of the ordinary sequence puts it after the rental
+        # one on disk, so the database returns the rental one first.
+        cls.sale_sequence = cls.env.ref("sale.seq_sale_order")
+        cls.sale_sequence.name = "Pedido de venta de prueba"
+        cls.env.flush_all()
+
+    def _order(self, **context):
+        return (
+            self.env["sale.order"]
+            .with_context(**context)
+            .create({"partner_id": self.customer.id})
+        )
+
+    def test_ordinary_orders_never_get_a_rental_number(self):
+        for _i in range(3):
+            order = self._order()
+            self.assertFalse(order.is_rental_order)
+            self.assertTrue(order.name.startswith(self.sale_sequence.prefix))
+
+    def test_rental_orders_keep_their_number(self):
+        order = self._order(default_type_id=self.rental_type.id)
+        self.assertTrue(order.is_rental_order)
+        self.assertTrue(order.name.startswith("RO"))
+
+    def test_ordinary_orders_when_no_rental_type_is_active(self):
+        """An archived rental type still reserves its sequence."""
+        if "active" in self.rental_type._fields:
+            self.rental_type.active = False
+        else:
+            self.rental_type.is_rental_type = False
+            self.rental_type.sequence_id = self.sale_sequence
+        self.assertFalse(self._order().name.startswith("RO"))
+
+    def test_rental_type_with_the_ordinary_sequence(self):
+        """A business may number rentals with its ordinary orders."""
+        self.rental_type.sequence_id = self.sale_sequence
+        self.assertTrue(self._order().name.startswith(self.sale_sequence.prefix))
+        rental = self._order(default_type_id=self.rental_type.id)
+        self.assertTrue(rental.name.startswith(self.sale_sequence.prefix))
+
+    def test_company_sequence(self):
+        """A company's own sequence still comes first."""
+        company_sequence = self.sale_sequence.copy(
+            {"prefix": "CIA", "company_id": self.env.company.id}
+        )
+        self.assertTrue(self._order().name.startswith(company_sequence.prefix))
