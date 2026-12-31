@@ -263,10 +263,12 @@ class TestRentalBasePort(BaseCommon):
         month = self.env["sale.order.line"]._get_time_uom()["month"]
         tent_monthly = self.env["product.product"].create(
             {
+                # sale_rental only accepts services in days (rental_pricelist
+                # lifts that): the line is in months, of 30 days.
                 "name": "Alquiler mensual de carpa de prueba",
                 "type": "service",
-                "uom_id": month.id,
-                "list_price": 600.0,
+                "uom_id": self.uom_day.id,
+                "list_price": 20.0,
                 "taxes_id": [Command.clear()],
                 "must_have_dates": True,
                 "rented_product_id": self.tent.id,
