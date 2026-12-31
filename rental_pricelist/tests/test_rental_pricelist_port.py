@@ -400,9 +400,7 @@ class TestRentalOrderLines(BaseCommon):
             self.assertEqual(line.rental_qty, 2)
             line.end_date = fields.Date.to_date("2026-06-08")
         order = order_form.save()
-        self.assertEqual(
-            order.order_line.start_date, fields.Date.to_date("2026-06-06")
-        )
+        self.assertEqual(order.order_line.start_date, fields.Date.to_date("2026-06-06"))
         self.assertEqual(order.order_line.product_uom_qty, 6)
         order.action_confirm()
         self.assertEqual(rental.end_date, fields.Date.to_date("2026-06-08"))
