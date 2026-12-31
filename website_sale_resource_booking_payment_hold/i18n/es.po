@@ -21,9 +21,45 @@ msgid "Booking released before payment"
 msgstr "Reserva liberada antes del pago"
 
 #. module: website_sale_resource_booking_payment_hold
+#: model:ir.model.fields,field_description:website_sale_resource_booking_payment_hold.field_payment_provider__display_name
+#: model:ir.model.fields,field_description:website_sale_resource_booking_payment_hold.field_payment_transaction__display_name
+#: model:ir.model.fields,field_description:website_sale_resource_booking_payment_hold.field_resource_booking__display_name
+#: model:ir.model.fields,field_description:website_sale_resource_booking_payment_hold.field_sale_order__display_name
+msgid "Display Name"
+msgstr "Nombre mostrado"
+
+#. module: website_sale_resource_booking_payment_hold
 #: model:ir.model.fields,field_description:website_sale_resource_booking_payment_hold.field_payment_provider__booking_hold_hours
 msgid "Hold shop bookings while the payment is confirmed (hours)"
 msgstr "Mantener reservas mientras se confirma el pago (horas)"
+
+#. module: website_sale_resource_booking_payment_hold
+#: model:ir.model.fields,field_description:website_sale_resource_booking_payment_hold.field_payment_provider__id
+#: model:ir.model.fields,field_description:website_sale_resource_booking_payment_hold.field_payment_transaction__id
+#: model:ir.model.fields,field_description:website_sale_resource_booking_payment_hold.field_resource_booking__id
+#: model:ir.model.fields,field_description:website_sale_resource_booking_payment_hold.field_sale_order__id
+msgid "ID"
+msgstr "ID"
+
+#. module: website_sale_resource_booking_payment_hold
+#: model:ir.model,name:website_sale_resource_booking_payment_hold.model_payment_provider
+msgid "Payment Provider"
+msgstr "Proveedor de pago"
+
+#. module: website_sale_resource_booking_payment_hold
+#: model:ir.model,name:website_sale_resource_booking_payment_hold.model_payment_transaction
+msgid "Payment Transaction"
+msgstr "Transacción de pago"
+
+#. module: website_sale_resource_booking_payment_hold
+#: model:ir.model,name:website_sale_resource_booking_payment_hold.model_resource_booking
+msgid "Resource Booking"
+msgstr "Reserva de recursos"
+
+#. module: website_sale_resource_booking_payment_hold
+#: model:ir.model,name:website_sale_resource_booking_payment_hold.model_sale_order
+msgid "Sales Order"
+msgstr "Pedido de venta"
 
 #. module: website_sale_resource_booking_payment_hold
 #: model_terms:ir.ui.view,arch_db:website_sale_resource_booking_payment_hold.payment_provider_form
