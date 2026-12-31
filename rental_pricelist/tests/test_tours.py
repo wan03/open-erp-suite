@@ -47,6 +47,10 @@ class TestRentalTours(HttpCase):
             }
         )
         self.assertEqual(len(sweater.product_variant_ids), 2)
+        # A price of its own: the tour waits for it before confirming
+        sweater.attribute_line_ids.product_template_value_ids.filtered(
+            lambda value: value.name == "Azul de prueba"
+        ).price_extra = 5.0
         blue = sweater.product_variant_ids.filtered(
             lambda variant: variant.product_template_attribute_value_ids.name
             == "Azul de prueba"
