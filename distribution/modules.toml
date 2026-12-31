@@ -949,3 +949,10 @@ source = "oca"
 repo = "OCA/sale-workflow"
 licence = "AGPL-3"
 dependency_only = true
+
+# Binance Pay as a payment provider (spec #218, issue #231: steps S1 and S2). In no
+# profile.
+[module.payment_binance_merchant]
+source = "suite"
+licence = "LGPL-3"
+covers = "Binance Pay for businesses with a Binance merchant account: orders, webhooks, states, refunds"

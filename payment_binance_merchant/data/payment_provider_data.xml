@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 open-erp-suite contributors
+     License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl). -->
+<odoo noupdate="1">
+    <!-- R1: Community ships no card for this provider, so the module makes the
+         whole record. R10: the eligibility notice data, as installed. -->
+    <record id="payment_provider_binance_merchant" model="payment.provider">
+        <field name="name">Binance Pay</field>
+        <field name="code">binance_merchant</field>
+        <field
+            name="image_128"
+            type="base64"
+            file="payment_binance_merchant/static/description/icon.png"
+        />
+        <field name="module_id" ref="base.module_payment_binance_merchant" />
+        <field name="redirect_form_view_id" ref="redirect_form" />
+        <field
+            name="payment_method_ids"
+            eval="[Command.set([ref('payment_method_binance_merchant')])]"
+        />
+        <field
+            name="binance_prohibited_country_ids"
+            eval="[Command.set([ref('base.us'), ref('base.ca'), ref('base.nl'), ref('base.cu'), ref('base.kp'), ref('base.ir')])]"
+        />
+        <field
+            name="binance_prohibited_regions"
+        >Crimea, and the so-called Donetsk and Luhansk People's Republics</field>
+        <field name="binance_prohibited_list_date">2026-01-05</field>
+        <field name="binance_prohibited_checked_on">2026-12-31</field>
+        <field
+            name="binance_prohibited_list_url"
+        >https://www.binance.com/en/legal/list-of-prohibited-countries</field>
+        <field name="binance_eligibility_note" type="html">
+            <div>
+                <p><strong
+                >Merchant requirements</strong> (Binance's merchant application page, updated on 17 December 2025):</p>
+                <ul>
+                    <li>an entity account in Binance;</li>
+                    <li>a merchant application approved as a direct merchant;</li>
+                    <li>verification of the entity (KYB);</li>
+                    <li
+                    >the Binance Pay agreement, signed in Binance's merchant portal;</li>
+                    <li>no more than one merchant account per person.</li>
+                </ul>
+                <p
+                >Binance turns down applications that do not meet regulatory requirements. The same page restricts stablecoins that are not authorised for users in the European Economic Area.</p>
+                <p><strong
+                >API keys.</strong> Create them in the merchant portal, under Developers, API, API Keys. Keep the secret key when the portal shows it: afterwards it is only shown masked. Refunds need a key with the refund (payment processing) permission.</p>
+                <p
+                >Binance may change its list of prohibited countries without notice. Binance, not this module, decides who may pay or be paid.</p>
+            </div>
+        </field>
+    </record>
+</odoo>
