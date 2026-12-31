@@ -28,6 +28,12 @@ class TestTours(BinanceCommon, HttpCase):
             }
         )
         provider.company_id.country_id = self.env.ref("base.us")
+        if "journal_id" in provider._fields:
+            # With account_payment installed, the first read of the journal
+            # creates its payment method line. In the browser that happens on a
+            # read-only cursor: Odoo retries, but logs an error.
+            self.assertTrue(provider.journal_id)
+            self.env.flush_all()
         self.start_tour(
             f"/odoo/action-payment.action_payment_provider/{provider.id}",
             "payment_binance_merchant_setup_tour",
