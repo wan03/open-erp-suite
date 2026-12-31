@@ -1,0 +1,13 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_decision_admin,decision admin,model_sign_oca_workflow_legal_decision,sign_oca.sign_oca_group_admin,1,0,0,0
+access_consent_text_user,consent text user,model_sign_oca_consent_text,sign_oca.sign_oca_group_user,1,0,0,0
+access_consent_text_admin,consent text admin,model_sign_oca_consent_text,sign_oca.sign_oca_group_admin,1,1,1,1
+access_statement_user,statement user,model_sign_oca_certificate_statement,sign_oca.sign_oca_group_user,1,0,0,0
+access_statement_admin,statement admin,model_sign_oca_certificate_statement,sign_oca.sign_oca_group_admin,1,1,1,1
+access_prior_agreement_internal,prior agreement internal,model_sign_oca_prior_agreement,base.group_user,1,0,0,0
+access_prior_agreement_user,prior agreement user,model_sign_oca_prior_agreement,sign_oca.sign_oca_group_user,1,1,1,0
+access_prior_agreement_admin,prior agreement admin,model_sign_oca_prior_agreement,sign_oca.sign_oca_group_admin,1,1,1,1
+access_evidence_event_user,evidence event user,model_sign_oca_evidence_event,sign_oca.sign_oca_group_user,1,0,0,0
+access_workflow_send_user,send wizard user,model_sign_oca_workflow_send,sign_oca.sign_oca_group_user,1,1,1,1
+access_workflow_send_line_user,send wizard line user,model_sign_oca_workflow_send_line,sign_oca.sign_oca_group_user,1,1,1,1
+access_throttle_system,throttle system,model_sign_oca_workflow_throttle,base.group_system,1,0,0,0

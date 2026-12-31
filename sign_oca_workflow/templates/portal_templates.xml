@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 open-erp-suite contributors
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <!-- One page for messages to signers (R94, R95, R19, R103) and for the check
+         page. Its texts come from the controller, in Spanish (R146). -->
+    <template id="portal_message" name="Signing workflow: message page">
+        <t t-call="web.layout">
+            <t
+                t-set="html_data"
+                t-value="{'lang': (lang or 'es_DO').replace('_', '-')}"
+            />
+            <t t-set="head">
+                <meta name="viewport" content="width=device-width, initial-scale=1" />
+                <meta name="robots" content="noindex, nofollow" />
+                <t t-call-assets="web.assets_frontend" t-js="false" />
+            </t>
+            <div
+                class="container py-4 o_sign_workflow_message"
+                style="max-width: 720px;"
+            >
+                <div class="mb-4" t-if="company">
+                    <img
+                        t-attf-src="/web/binary/company_logo?company={{ company.id }}"
+                        alt=""
+                        style="max-height: 48px;"
+                    />
+                </div>
+                <div class="card">
+                    <div class="card-header">
+                        <h1 class="h4 m-0" t-out="title" />
+                    </div>
+                    <div class="card-body">
+                        <p class="mb-0 o_sign_workflow_text" t-out="message" />
+                        <t t-out="0" />
+                    </div>
+                </div>
+            </div>
+        </t>
+    </template>
+</odoo>

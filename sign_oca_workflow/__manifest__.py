@@ -1,0 +1,28 @@
+# Copyright 2026 open-erp-suite contributors
+# License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
+{
+    "name": "Signing workflow for OCA Sign",
+    "summary": "Signing order, reminders, consent, one-time code, fingerprints, "
+    "evidence record and completion certificate for sign_oca requests",
+    "version": "19.0.1.0.0",
+    "category": "Productivity",
+    "website": "https://github.com/wan03/open-erp-suite",
+    "author": "open-erp-suite contributors",
+    "license": "AGPL-3",
+    "development_status": "Alpha",
+    "depends": ["sign_oca"],
+    "data": [
+        "security/ir.model.access.csv",
+        "security/security.xml",
+        "data/sign_oca_role.xml",
+        "data/mail_templates.xml",
+        "reports/report_evidence.xml",
+        "templates/portal_templates.xml",
+        "views/sign_oca_request_views.xml",
+        "views/sign_oca_texts_views.xml",
+        "views/res_config_settings_views.xml",
+        "wizards/sign_oca_workflow_send_views.xml",
+    ],
+    "post_init_hook": "post_init_hook",
+    "installable": True,
+}

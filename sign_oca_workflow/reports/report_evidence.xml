@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 open-erp-suite contributors
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <!-- R79: the evidence record, every event with every field of R74. -->
+    <record id="action_report_evidence" model="ir.actions.report">
+        <field name="name">Evidence record</field>
+        <field name="model">sign.oca.request</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">sign_oca_workflow.report_evidence</field>
+        <field name="report_file">sign_oca_workflow.report_evidence</field>
+        <field
+            name="print_report_name"
+        >'Registro %s' % (object.workflow_ref or object.name)</field>
+        <field name="group_ids" eval="[(4, ref('sign_oca.sign_oca_group_user'))]" />
+        <field name="binding_model_id" ref="sign_oca.model_sign_oca_request" />
+        <field name="binding_type">report</field>
+    </record>
+
+    <template id="report_evidence_document">
+        <t t-call="web.external_layout">
+            <t t-set="o" t-value="o.with_context(lang=o._sign_workflow_lang())" />
+            <div class="page" style="font-size: 10px;">
+                <h2>Evidence record <span t-out="o.workflow_ref" /></h2>
+                <table class="table table-sm">
+                    <tr>
+                        <th>Document</th>
+                        <td t-out="o.name" />
+                    </tr>
+                    <tr>
+                        <th>Company</th>
+                        <td>
+                            <span t-out="o.company_id.name" />
+                            <span t-out="o.company_id.vat" />
+                        </td>
+                    </tr>
+                    <tr>
+                        <th>Responsible</th>
+                        <td t-out="o.user_id.name" />
+                    </tr>
+                    <tr>
+                        <th>State</th>
+                        <td t-field="o.state" />
+                    </tr>
+                    <tr>
+                        <th>Original file</th>
+                        <td t-out="o.original_filename" />
+                    </tr>
+                    <tr>
+                        <th>Original SHA-256</th>
+                        <td style="word-break: break-all;" t-out="o.original_sha256" />
+                    </tr>
+                    <tr>
+                        <th>Current SHA-256</th>
+                        <td style="word-break: break-all;" t-out="o.current_sha256" />
+                    </tr>
+                    <tr>
+                        <th>Evidence check</th>
+                        <td t-out="o._sign_workflow_check_chain()" />
+                    </tr>
+                </table>
+                <table class="table table-sm table-bordered">
+                    <thead>
+                        <tr>
+                            <th>No.</th>
+                            <th>Type</th>
+                            <th>Time (UTC)</th>
+                            <th>Signer</th>
+                            <th>Actor</th>
+                            <th>IP address</th>
+                            <th>Browser</th>
+                            <th>Document SHA-256</th>
+                            <th>Data</th>
+                            <th>Previous hash / hash</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr t-foreach="o.evidence_event_ids.sorted('seq')" t-as="event">
+                            <td t-out="event.seq" />
+                            <td t-field="event.type" />
+                            <td t-out="event.at.strftime('%Y-%m-%dT%H:%M:%SZ')" />
+                            <td t-out="event.signer_key or ''" />
+                            <td t-out="event.actor" />
+                            <td t-out="event.ip" />
+                            <td
+                                style="word-break: break-all;"
+                                t-out="event.user_agent"
+                            />
+                            <td
+                                style="word-break: break-all;"
+                                t-out="event.doc_sha256 or ''"
+                            />
+                            <td style="word-break: break-all;" t-out="event.data" />
+                            <td style="word-break: break-all;">
+                                <span t-out="event.prev_hash" />
+                                <br />
+                                <span t-out="event.hash" />
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </t>
+    </template>
+
+    <template id="report_evidence">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t
+                    t-call="sign_oca_workflow.report_evidence_document"
+                    t-lang="o._sign_workflow_lang()"
+                />
+            </t>
+        </t>
+    </template>
+</odoo>

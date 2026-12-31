@@ -1,0 +1,168 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 open-erp-suite contributors
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <record id="sign_oca_request_form_view" model="ir.ui.view">
+        <field name="name">sign.oca.request.form (in sign_oca_workflow)</field>
+        <field name="model">sign.oca.request</field>
+        <field name="inherit_id" ref="sign_oca.sign_oca_request_form_view" />
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <field name="workflow_enabled" invisible="1" />
+                <button
+                    name="action_sign_workflow_check_evidence"
+                    type="object"
+                    string="Check evidence"
+                    invisible="not workflow_enabled"
+                    groups="sign_oca.sign_oca_group_user"
+                />
+                <button
+                    name="%(sign_oca_workflow.action_report_evidence)d"
+                    type="action"
+                    string="Evidence record"
+                    invisible="not workflow_enabled"
+                    groups="sign_oca.sign_oca_group_user"
+                />
+            </xpath>
+            <xpath expr="//button[@name='cancel']" position="attributes">
+                <attribute
+                    name="invisible"
+                >workflow_enabled or state not in ['1_draft', '0_sent', '2_signed']</attribute>
+            </xpath>
+            <xpath expr="//field[@name='state']" position="attributes">
+                <attribute name="statusbar_visible">0_sent,2_signed</attribute>
+            </xpath>
+            <xpath expr="//sheet" position="before">
+                <div
+                    class="alert alert-danger mb-0 text-center"
+                    role="alert"
+                    invisible="not integrity_alert"
+                >
+                    <field name="integrity_alert" invisible="1" />
+                    Alert: the document changed outside the signing process.
+                </div>
+            </xpath>
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button
+                    name="action_sign_workflow_events"
+                    type="object"
+                    class="oe_stat_button"
+                    icon="fa-list-ol"
+                    invisible="not workflow_enabled"
+                    groups="sign_oca.sign_oca_group_user"
+                >
+                    <field
+                        name="evidence_event_count"
+                        widget="statinfo"
+                        string="Events"
+                    />
+                </button>
+            </xpath>
+            <xpath expr="//div[hasclass('oe_title')]/label" position="before">
+                <h2 invisible="not workflow_ref">
+                    <field name="workflow_ref" readonly="1" />
+                </h2>
+            </xpath>
+            <xpath expr="//field[@name='record_ref']" position="after">
+                <field name="retention_until" invisible="not retention_until" />
+                <field name="cancel_reason" invisible="not cancel_reason" />
+            </xpath>
+            <xpath expr="//field[@name='signer_ids']/list" position="inside">
+                <field name="workflow_key" optional="show" readonly="1" />
+                <field name="workflow_state" optional="show" readonly="1" />
+                <field name="otp_channel" optional="show" />
+                <field name="invited_on" optional="hide" readonly="1" />
+                <field name="first_viewed_on" optional="hide" readonly="1" />
+            </xpath>
+            <xpath expr="//sheet" position="inside">
+                <notebook invisible="not workflow_enabled">
+                    <page name="fingerprints" string="Fingerprints">
+                        <group>
+                            <field name="original_filename" readonly="1" />
+                            <field
+                                name="original_data"
+                                filename="original_filename"
+                                readonly="1"
+                            />
+                            <field name="original_sha256" readonly="1" />
+                            <field name="current_sha256" readonly="1" />
+                        </group>
+                    </page>
+                    <page name="evidence" string="Evidence">
+                        <field name="evidence_event_ids" readonly="1">
+                            <list create="0" delete="0" edit="0">
+                                <field name="seq" />
+                                <field name="type" />
+                                <field name="at" />
+                                <field name="signer_key" />
+                                <field name="actor" />
+                                <field name="ip" />
+                                <field name="doc_sha256" optional="hide" />
+                                <field name="hash" optional="hide" />
+                            </list>
+                        </field>
+                    </page>
+                </notebook>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="sign_oca_request_tree_view" model="ir.ui.view">
+        <field name="name">sign.oca.request.list (in sign_oca_workflow)</field>
+        <field name="model">sign.oca.request</field>
+        <field name="inherit_id" ref="sign_oca.sign_oca_request_tree_view" />
+        <field name="arch" type="xml">
+            <field name="name" position="before">
+                <field name="workflow_ref" optional="show" />
+            </field>
+        </field>
+    </record>
+
+    <record id="sign_oca_evidence_event_list_view" model="ir.ui.view">
+        <field name="name">sign.oca.evidence.event.list</field>
+        <field name="model">sign.oca.evidence.event</field>
+        <field name="arch" type="xml">
+            <list create="0" delete="0" edit="0">
+                <field name="request_id" />
+                <field name="seq" />
+                <field name="type" />
+                <field name="at" />
+                <field name="signer_key" />
+                <field name="actor" />
+                <field name="ip" />
+                <field name="user_agent" optional="hide" />
+                <field name="doc_sha256" optional="hide" />
+                <field name="hash" optional="hide" />
+            </list>
+        </field>
+    </record>
+
+    <record id="sign_oca_evidence_event_form_view" model="ir.ui.view">
+        <field name="name">sign.oca.evidence.event.form</field>
+        <field name="model">sign.oca.evidence.event</field>
+        <field name="arch" type="xml">
+            <form create="0" delete="0" edit="0">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="request_id" />
+                            <field name="seq" />
+                            <field name="type" />
+                            <field name="at" />
+                            <field name="signer_key" />
+                            <field name="actor" />
+                        </group>
+                        <group>
+                            <field name="ip" />
+                            <field name="user_agent" />
+                            <field name="doc_sha256" />
+                            <field name="prev_hash" />
+                            <field name="hash" />
+                        </group>
+                    </group>
+                    <field name="data" />
+                </sheet>
+            </form>
+        </field>
+    </record>
+</odoo>

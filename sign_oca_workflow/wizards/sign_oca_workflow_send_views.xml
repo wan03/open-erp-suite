@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 open-erp-suite contributors
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <record id="sign_oca_workflow_send_form_view" model="ir.ui.view">
+        <field name="name">sign.oca.workflow.send.form</field>
+        <field name="model">sign.oca.workflow.send</field>
+        <field name="arch" type="xml">
+            <form string="Send to sign">
+                <field name="res_model" invisible="1" />
+                <field name="res_id" invisible="1" />
+                <group>
+                    <field name="document" widget="radio" />
+                    <field
+                        name="template_id"
+                        invisible="document != 'template'"
+                        required="document == 'template'"
+                    />
+                </group>
+                <field name="line_ids">
+                    <list editable="bottom">
+                        <field name="role_id" />
+                        <field name="partner_id" />
+                        <field name="step" />
+                        <field name="otp_channel" />
+                    </list>
+                </field>
+                <group name="options" />
+                <field
+                    name="message"
+                    placeholder="Message for the signers (optional)"
+                />
+                <footer>
+                    <button
+                        name="action_send"
+                        type="object"
+                        string="Send"
+                        class="btn-primary"
+                    />
+                    <button special="cancel" string="Discard" />
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

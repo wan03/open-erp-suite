@@ -117,6 +117,12 @@ source = "suite"
 licence = "AGPL-3"
 covers = "WhatsApp template steps in marketing journeys"
 
+# Signing workflow on OCA Sign (specs/sign_oca_workflow.md): in no profile
+[module.sign_oca_workflow]
+source = "suite"
+licence = "AGPL-3"
+covers = "Signing order, consent, evidence record and safer signer links on OCA Sign"
+
 [module.automation_oca_send_time]
 source = "suite"
 licence = "AGPL-3"
@@ -947,5 +953,11 @@ dependency_only = true
 [module.sale_order_type]
 source = "oca"
 repo = "OCA/sale-workflow"
+licence = "AGPL-3"
+dependency_only = true
+
+[module.sign_oca]
+source = "oca"
+repo = "OCA/sign"
 licence = "AGPL-3"
 dependency_only = true

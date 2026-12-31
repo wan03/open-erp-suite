@@ -64,6 +64,7 @@ odoo-addon-sale_report_salesman==19.0.*
 odoo-addon-sale_resource_booking==19.0.*
 odoo-addon-sale_start_end_dates==19.0.*
 odoo-addon-sales_team_invoiced_target_report==19.0.*
+odoo-addon-sign_oca==19.0.*
 odoo-addon-spreadsheet_dashboard_oca==19.0.*
 odoo-addon-spreadsheet_oca==19.0.*
 odoo-addon-stock_analytic==19.0.*
@@ -127,6 +128,7 @@ odoo-addon-website_sale_wishlist_keep==19.0.*
 ./resource_booking_question
 ./sale_commission_oca_target
 ./sale_rental
+./sign_oca_workflow
 ./stock_barcodes
 ./stock_move_line_qty_picked
 ./voip_oca_call_log
