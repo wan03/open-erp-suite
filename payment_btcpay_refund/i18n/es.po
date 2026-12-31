@@ -287,9 +287,33 @@ msgstr ""
 " billetera Monero, la que tiene la clave de gasto."
 
 #. module: payment_btcpay_refund
+#. odoo-python
+#: code:addons/payment_btcpay_refund/models/payment_btcpay_review.py:0
+msgid ""
+"BTCPay paid the refund %(reference)s after the review was closed by hand"
+msgstr ""
+"BTCPay pagó el reembolso %(reference)s después de que la revisión se cerró "
+"a mano"
+
+#. module: payment_btcpay_refund
 #: model:ir.model.fields,field_description:payment_btcpay_refund.field_payment_btcpay_review__btcpay_refund_pull_payment_id
 msgid "BTCPay refund"
 msgstr "Reembolso en BTCPay"
+
+#. module: payment_btcpay_refund
+#. odoo-python
+#: code:addons/payment_btcpay_refund/models/payment_btcpay_review.py:0
+msgid ""
+"BTCPay reports a payout of this refund in progress (%(states)s). Wait until "
+"it ends or cancel it in BTCPay."
+msgstr ""
+"BTCPay informa de un pago de este reembolso en curso (%(states)s). Espere a "
+"que termine o anúlelo en BTCPay."
+
+#. module: payment_btcpay_refund
+#: model_terms:ir.ui.view,arch_db:payment_btcpay_refund.payment_btcpay_review_form
+msgid "BTCPay reports a payout of this refund in progress."
+msgstr "BTCPay informa de un pago de este reembolso en curso."
 
 #. module: payment_btcpay_refund
 #. odoo-python
@@ -338,6 +362,22 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:payment_btcpay_refund.payment_btcpay_refund_send_form
 msgid "Close"
 msgstr "Cerrar"
+
+#. module: payment_btcpay_refund
+#: model_terms:ir.ui.view,arch_db:payment_btcpay_refund.payment_btcpay_review_form
+msgid "Close by hand"
+msgstr "Cerrar a mano"
+
+#. module: payment_btcpay_refund
+#: model:ir.model.fields,field_description:payment_btcpay_refund.field_payment_btcpay_review__btcpay_closed_by_hand
+msgid "Closed by hand"
+msgstr "Cerrada a mano"
+
+#. module: payment_btcpay_refund
+#. odoo-python
+#: code:addons/payment_btcpay_refund/models/payment_btcpay_review.py:0
+msgid "Closed by hand while the claim link was still unpaid: %(note)s"
+msgstr "Cerrada a mano con el enlace de reclamo aún sin pagar: %(note)s"
 
 #. module: payment_btcpay_refund
 #: model:ir.model.fields,field_description:payment_btcpay_refund.field_payment_btcpay_refund_task__payment_method_id
@@ -680,6 +720,16 @@ msgstr "Número de mensajes con error de envío"
 
 #. module: payment_btcpay_refund
 #. odoo-python
+#: code:addons/payment_btcpay_refund/models/payment_btcpay_review.py:0
+msgid ""
+"Only a review whose money BTCPay is returning with a claim link can be "
+"closed by hand. Cancel its refund task instead if there is one."
+msgstr ""
+"Solo se puede cerrar a mano una revisión cuyo dinero BTCPay devuelve con un "
+"enlace de reclamo. Si tiene un reembolso manual, anúlelo en su lugar."
+
+#. module: payment_btcpay_refund
+#. odoo-python
 #: code:addons/payment_btcpay_refund/models/payment_btcpay_refund_task.py:0
 msgid "Only billing administrators can send crypto refunds."
 msgstr ""
@@ -704,6 +754,16 @@ msgstr "Asistente de reembolso de pago"
 #: model:ir.model,name:payment_btcpay_refund.model_payment_transaction
 msgid "Payment Transaction"
 msgstr "Transacción de pago"
+
+#. module: payment_btcpay_refund
+#: model:ir.model.fields,field_description:payment_btcpay_refund.field_payment_btcpay_review__btcpay_payout_in_progress
+msgid "Payout in progress"
+msgstr "Pago en curso"
+
+#. module: payment_btcpay_refund
+#: model:ir.model.fields,field_description:payment_btcpay_refund.field_payment_btcpay_review__btcpay_payout_states
+msgid "Payout states"
+msgstr "Estados de los pagos"
 
 #. module: payment_btcpay_refund
 #: model:ir.model.fields,field_description:payment_btcpay_refund.field_payment_btcpay_refund_task__access_url
@@ -940,6 +1000,17 @@ msgid "The customer has not said where to return the money"
 msgstr "El cliente no ha indicado dónde devolverle el dinero"
 
 #. module: payment_btcpay_refund
+#: model_terms:ir.ui.view,arch_db:payment_btcpay_refund.payment_btcpay_review_form
+msgid ""
+"The customer's claim link is still valid in BTCPay and may still pay this "
+"refund. If it must not be paid, cancel it in BTCPay as well. Close the "
+"review?"
+msgstr ""
+"El enlace de reclamo del cliente sigue vigente en BTCPay y todavía puede "
+"pagar este reembolso. Si no debe pagarse, anúlelo también en BTCPay. "
+"¿Cerrar la revisión?"
+
+#. module: payment_btcpay_refund
 #: model:ir.model.fields.selection,name:payment_btcpay_refund.selection__payment_btcpay_refund_task__basis__document_amount
 msgid "The document amount at the day's rate"
 msgstr "El monto del documento al tipo de cambio del día"
@@ -948,6 +1019,14 @@ msgstr "El monto del documento al tipo de cambio del día"
 #: model_terms:ir.ui.view,arch_db:payment_btcpay_refund.payment_btcpay_review_form
 msgid "The excess goes back to the customer in the coin they used. Continue?"
 msgstr "El exceso se devuelve al cliente en la moneda que usó. ¿Continuar?"
+
+#. module: payment_btcpay_refund
+#: model:ir.model.fields,help:payment_btcpay_refund.field_payment_btcpay_review__btcpay_payout_states
+msgid ""
+"The last state BTCPay reported for each payout of the refund's claim link."
+msgstr ""
+"El último estado que BTCPay informó de cada pago del enlace de reclamo del "
+"reembolso."
 
 #. module: payment_btcpay_refund
 #: model_terms:ir.ui.view,arch_db:payment_btcpay_refund.payment_btcpay_review_form
@@ -1085,6 +1164,12 @@ msgstr "Historial de comunicación del sitio web"
 #: code:addons/payment_btcpay_refund/models/payment_btcpay_refund_task.py:0
 msgid "Write a note before cancelling the refund."
 msgstr "Escriba una nota antes de cancelar el reembolso."
+
+#. module: payment_btcpay_refund
+#. odoo-python
+#: code:addons/payment_btcpay_refund/models/payment_btcpay_review.py:0
+msgid "Write a note before closing the review."
+msgstr "Escriba una nota antes de cerrar la revisión."
 
 #. module: payment_btcpay_refund
 #: model_terms:ir.ui.view,arch_db:payment_btcpay_refund.portal_refund_address

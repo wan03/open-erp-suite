@@ -1,6 +1,7 @@
 # Copyright 2026 open-erp-suite contributors
 # License GPL-3.0 or later (https://www.gnu.org/licenses/gpl).
 
+import json
 from decimal import Decimal
 
 from odoo import api, fields, models
@@ -23,6 +24,8 @@ _logger = get_payment_logger(
 )
 
 RETURNABLE_KINDS = ("underpaid", "late", "unconfirmed", "orphan", "overpaid")
+# Payout states of BTCPay after which no money leaves the store any more.
+FINAL_PAYOUT_STATES = ("Completed", "Cancelled")
 
 
 class PaymentBtcpayReview(models.Model):
@@ -43,6 +46,20 @@ class PaymentBtcpayReview(models.Model):
     btcpay_refund_task_ids = fields.One2many(
         "payment.btcpay.refund.task", "review_id", string="Crypto refunds"
     )
+    btcpay_payout_states = fields.Text(
+        string="Payout states",
+        readonly=True,
+        copy=False,
+        help="The last state BTCPay reported for each payout of the refund's "
+        "claim link.",
+    )
+    btcpay_payout_in_progress = fields.Boolean(
+        string="Payout in progress",
+        compute="_compute_btcpay_payout_in_progress",
+    )
+    btcpay_closed_by_hand = fields.Boolean(
+        string="Closed by hand", readonly=True, copy=False
+    )
 
     @api.depends("kind", "amount_difference", "amount_received")
     def _compute_btcpay_refund_amount(self):
@@ -52,6 +69,34 @@ class PaymentBtcpayReview(models.Model):
                 if review.kind == "overpaid"
                 else review.amount_received
             )
+
+    @api.depends("btcpay_payout_states")
+    def _compute_btcpay_payout_in_progress(self):
+        for review in self:
+            review.btcpay_payout_in_progress = bool(
+                review._btcpay_payouts_in_progress()
+            )
+
+    def _btcpay_payouts(self):
+        """The payouts of the refund's claim link: {payout id: last state}."""
+        self.ensure_one()
+        try:
+            payouts = json.loads(self.btcpay_payout_states or "{}")
+        except ValueError:
+            return {}
+        return payouts if isinstance(payouts, dict) else {}
+
+    def _btcpay_payouts_in_progress(self):
+        """The states of the payouts that BTCPay has not finished or
+        cancelled."""
+        self.ensure_one()
+        return sorted(
+            {
+                state
+                for state in self._btcpay_payouts().values()
+                if state not in FINAL_PAYOUT_STATES
+            }
+        )
 
     def _btcpay_crypto_to_return(self):
         """R88: the crypto received, or for an overpaid payment the excess
@@ -193,10 +238,17 @@ class PaymentBtcpayReview(models.Model):
 
     # === PAYOUTS (R88) === #
 
-    def _btcpay_payout_update(self, payout_state):
+    def _btcpay_payout_update(self, payout_state, payout_id=None):
         """A payout of the review's refund changed state in BTCPay."""
         for review in self:
             review._btcpay_lock()
+            if isinstance(payout_id, str) and payout_id and payout_state:
+                payouts = review._btcpay_payouts()
+                payouts[payout_id] = payout_state
+                review.btcpay_payout_states = json.dumps(payouts, sort_keys=True)
+            if review.btcpay_closed_by_hand and payout_state == "Completed":
+                review._btcpay_paid_after_close()
+                continue
             if review.state != "refunding":
                 continue  # a repeated or late webhook
             lang = review.transaction_id._btcpay_staff_lang()
@@ -223,6 +275,68 @@ class PaymentBtcpayReview(models.Model):
                         summary=summary,
                         user_id=(user or self.env.user).id,
                     )
+
+    # === CLOSING BY HAND A REFUND NOBODY CLAIMS (issue #288, question 3) === #
+
+    def action_btcpay_close_refund(self):
+        """Close a review whose money BTCPay returns with a claim link that
+        the customer never used. A note is required; the button warns first
+        that the link may still pay. Refused while BTCPay reports a payout of
+        the refund that is not finished or cancelled."""
+        self._btcpay_check_manager()
+        for review in self.sudo():
+            review._btcpay_lock()
+            if review.state != "refunding" or not review.btcpay_refund_pull_payment_id:
+                raise UserError(
+                    self.env._(
+                        "Only a review whose money BTCPay is returning with a claim "
+                        "link can be closed by hand. Cancel its refund task instead "
+                        "if there is one."
+                    )
+                )
+            note = (review.note or "").strip()
+            if not note:
+                raise UserError(self.env._("Write a note before closing the review."))
+            in_progress = review._btcpay_payouts_in_progress()
+            if in_progress:
+                raise UserError(
+                    self.env._(
+                        "BTCPay reports a payout of this refund in progress "
+                        "(%(states)s). Wait until it ends or cancel it in BTCPay.",
+                        states=", ".join(in_progress),
+                    )
+                )
+            review.btcpay_closed_by_hand = True
+            review._btcpay_decided("closed")
+            lang = review.transaction_id._btcpay_staff_lang()
+            review.message_post(
+                body=review.with_context(lang=lang).env._(
+                    "Closed by hand while the claim link was still unpaid: %(note)s",
+                    note=note,
+                )
+            )
+        return True
+
+    def _btcpay_paid_after_close(self):
+        """The claim link paid after the review was closed by hand: say so,
+        once, to the review responsible."""
+        self.ensure_one()
+        user = self.provider_id.btcpay_review_user_id or self.env.ref(
+            "base.user_admin", raise_if_not_found=False
+        )
+        lang = (user and user.lang) or self.transaction_id._btcpay_staff_lang()
+        summary = self.with_context(lang=lang).env._(
+            "BTCPay paid the refund %(reference)s after the review was closed by hand",
+            reference=self.name,
+        )
+        if self.activity_ids.filtered(lambda a, s=summary: a.summary == s):
+            return
+        self.message_post(body=summary)
+        self.activity_schedule(
+            "mail.mail_activity_data_todo",
+            summary=summary,
+            user_id=(user or self.env.user).id,
+        )
 
     # === TASKS (R88) === #
 

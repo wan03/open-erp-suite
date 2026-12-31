@@ -39,4 +39,4 @@ class BTCPayRefundController(BTCPayCoinsController):
                 ]
             )
         )
-        reviews._btcpay_payout_update(payout_state)
+        reviews._btcpay_payout_update(payout_state, data.get("payoutId"))

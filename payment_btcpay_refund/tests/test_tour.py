@@ -33,3 +33,21 @@ class TestTour(BTCPayRefundCommon):
         self.browser_size = "375x667"
         self.touch_enabled = True
         self._run(None)
+
+    @mute_logger(*LOGGERS)
+    def test_close_refund_by_hand_tour(self):
+        """Issue #288 (question 3): a billing administrator closes by hand a
+        review whose claim link nobody used: writes a note, clicks «Cerrar a
+        mano», reads the warning that the link may still pay, and confirms."""
+        _tx, review = self.underpaid()
+        review.with_user(self.acc).action_btcpay_refund()
+        self.assertEqual(review.state, "refunding")
+        self.start_tour(
+            f"/odoo/action-payment_btcpay_coins.action_payment_btcpay_review/{review.id}",
+            "payment_btcpay_refund_close_by_hand",
+            login=self.acc.login,
+        )
+        self.env.invalidate_all()
+        self.assertEqual(review.state, "closed")
+        self.assertEqual(review.decided_by_id, self.acc)
+        self.assertEqual(review.note, "El cliente no reclamó el enlace")

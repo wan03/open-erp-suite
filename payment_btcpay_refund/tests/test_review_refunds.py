@@ -19,21 +19,6 @@ IN_PROGRESS = "Ya hay un reembolso en curso para este pago."
 @tagged("post_install", "-at_install")
 @freeze_time(NOW)
 class TestReviewRefunds(BTCPayRefundCommon):
-    def underpaid(self, coin=None, method="BTC-CHAIN", paid="0.00025", value="1475.00"):
-        tx = self.pay(self.f1, coin or self.coin_btc)
-        invoice_id = tx.btcpay_invoiceId
-        self.fake.paid[invoice_id] = {method: paid}
-        self.fake.set_invoice(
-            invoice_id,
-            status="Expired",
-            additionalStatus="PaidPartial",
-            paidAmount=value,
-        )
-        self.W("InvoiceExpired", invoice_id)
-        review = self.reviews(tx)
-        self.assertEqual(review.kind, "underpaid")
-        return tx, review
-
     def overpaid(self):
         tx = self.pay(self.f1, self.coin_btc)
         self.settle(
@@ -221,3 +206,113 @@ class TestReviewRefunds(BTCPayRefundCommon):
         task.with_user(self.acc).action_cancel()
         self.assertEqual(task.state, "cancelled")
         self.assertEqual(review.state, "open")
+
+    # === Closing by hand a refund nobody claims (issue #288, question 3) === #
+
+    @mute_logger(*LOGGERS)
+    def test_close_unclaimed_refund_by_hand(self):
+        """R88, as answered on issue #288 (question 3): a billing administrator
+        closes by hand, with a note, a review whose claim link was never paid;
+        the button warns first that the link may still pay. The refund is then
+        no longer in progress."""
+        tx, review = self.underpaid()
+        review.with_user(self.acc).action_btcpay_refund()
+        self.assertEqual(review.state, "refunding")
+        with self.assertRaises(AccessError):
+            review.with_user(self.billing).action_btcpay_close_refund()
+        with self.assertRaisesRegex(
+            UserError, "Escriba una nota antes de cerrar la revisión."
+        ):
+            review.with_user(self.acc).action_btcpay_close_refund()
+        self.assertEqual(review.state, "refunding")
+        review.with_user(self.acc).note = "El cliente no reclamó el enlace"
+        review.with_user(self.acc).action_btcpay_close_refund()
+        self.env.invalidate_all()
+        self.assertEqual(review.state, "closed")
+        self.assertEqual(review.decided_by_id, self.acc)
+        self.assertIn(
+            "El cliente no reclamó el enlace",
+            " ".join(review.message_ids.mapped("body")),
+        )
+        self.assertFalse(tx._btcpay_refund_in_progress())
+        arch = (
+            self.env["payment.btcpay.review"]
+            .with_context(lang="es_DO")
+            .get_views([(False, "form")])["views"]["form"]["arch"]
+        )
+        self.assertIn("Cerrar a mano", arch)
+        self.assertIn(
+            "El enlace de reclamo del cliente sigue vigente en BTCPay y todavía "
+            "puede pagar este reembolso.",
+            arch,
+        )
+
+    @mute_logger(*LOGGERS)
+    def test_close_refund_refused_while_payout_in_progress(self):
+        """Issue #288 (question 3): never while BTCPay says a payout of the
+        refund is in progress; once BTCPay cancels it, the review can be
+        closed."""
+        tx, review = self.underpaid()
+        review.with_user(self.acc).action_btcpay_refund()
+        review.with_user(self.acc).note = "El cliente no reclamó el enlace"
+        for event, state in (
+            ("PayoutCreated", "AwaitingApproval"),
+            ("PayoutApproved", "AwaitingPayment"),
+            ("PayoutUpdated", "InProgress"),
+        ):
+            self.payout_webhook("PP1", state, event=event, payout="PO-A")
+            self.assertTrue(review.btcpay_payout_in_progress, state)
+            with self.assertRaisesRegex(UserError, "BTCPay informa de un pago"):
+                review.with_user(self.acc).action_btcpay_close_refund()
+            self.assertEqual(review.state, "refunding")
+        self.payout_webhook("PP1", "Cancelled", payout="PO-A")
+        self.assertFalse(review.btcpay_payout_in_progress)
+        # A second payout of the same claim link is still being paid.
+        self.payout_webhook("PP1", "AwaitingApproval", payout="PO-B")
+        with self.assertRaisesRegex(UserError, "BTCPay informa de un pago"):
+            review.with_user(self.acc).action_btcpay_close_refund()
+        self.payout_webhook("PP1", "Cancelled", payout="PO-B")
+        review.with_user(self.acc).action_btcpay_close_refund()
+        self.assertEqual(review.state, "closed")
+
+    @mute_logger(*LOGGERS)
+    def test_closed_refund_paid_later(self):
+        """Issue #288 (question 3): if the claim link pays after the review was
+        closed by hand, the review says so and the review responsible gets
+        an activity."""
+        tx, review = self.underpaid()
+        review.with_user(self.acc).action_btcpay_refund()
+        review.with_user(self.acc).note = "El cliente no reclamó el enlace"
+        review.with_user(self.acc).action_btcpay_close_refund()
+        self.payout_webhook("PP1", "Completed", payout="PO-C")
+        self.env.invalidate_all()
+        self.assertEqual(review.state, "closed")
+        summary = (
+            f"BTCPay pagó el reembolso {review.name} después de que la revisión se "
+            "cerró a mano"
+        )
+        self.assertEqual(review.activity_ids.mapped("summary").count(summary), 1)
+        # Again, or later: one activity only.
+        self.payout_webhook("PP1", "Completed", payout="PO-C")
+        self.assertEqual(review.activity_ids.mapped("summary").count(summary), 1)
+
+    @mute_logger(*LOGGERS)
+    def test_close_by_hand_only_for_claim_links(self):
+        """Issue #288 (question 3): a review whose money is returned by a task
+        is not closed by hand: its task is cancelled instead (R87 6)."""
+        tx, review = self.underpaid(
+            self.coin_xmr, method="XMR-CHAIN", paid="0.15000000", value="1770.00"
+        )
+        review.with_user(self.acc).action_btcpay_refund()
+        review.with_user(self.acc).note = "Cerrar"
+        with self.assertRaisesRegex(
+            UserError, "Solo se puede cerrar a mano una revisión"
+        ):
+            review.with_user(self.acc).action_btcpay_close_refund()
+        self.assertEqual(review.state, "refunding")
+        open_review = self.underpaid()[1]
+        open_review.with_user(self.acc).note = "Cerrar"
+        with self.assertRaisesRegex(
+            UserError, "Solo se puede cerrar a mano una revisión"
+        ):
+            open_review.with_user(self.acc).action_btcpay_close_refund()

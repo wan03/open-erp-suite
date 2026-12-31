@@ -131,6 +131,23 @@ class BTCPayRefundCommon(BTCPayCoinsHttpCommon):
     def t2(self):
         return self.done_tx(self.f4, self.coin_xmr, "XMR-CHAIN", "0.10000000")
 
+    def underpaid(self, coin=None, method="BTC-CHAIN", paid="0.00025", value="1475.00"):
+        """An incomplete payment of F1: its BTCPay invoice expired partly
+        paid, and a review `underpaid` was opened (M1's test 25)."""
+        tx = self.pay(self.f1, coin or self.coin_btc)
+        invoice_id = tx.btcpay_invoiceId
+        self.fake.paid[invoice_id] = {method: paid}
+        self.fake.set_invoice(
+            invoice_id,
+            status="Expired",
+            additionalStatus="PaidPartial",
+            paidAmount=value,
+        )
+        self.W("InvoiceExpired", invoice_id)
+        review = self.reviews(tx)
+        self.assertEqual(review.kind, "underpaid")
+        return tx, review
+
     def refund_wizard(self, tx, amount=None, user=None):
         Wizard = self.env["payment.refund.wizard"]
         if user:
@@ -161,7 +178,9 @@ class BTCPayRefundCommon(BTCPayCoinsHttpCommon):
 
     # === webhooks === #
 
-    def payout_webhook(self, pull_payment, state, delivery=None, event="PayoutUpdated"):
+    def payout_webhook(
+        self, pull_payment, state, delivery=None, event="PayoutUpdated", payout=None
+    ):
         """A signed payout webhook of BTCPay for ``pull_payment``."""
         if delivery is None:
             self._deliveries = getattr(self, "_deliveries", 0) + 1
@@ -175,7 +194,7 @@ class BTCPayRefundCommon(BTCPayCoinsHttpCommon):
                 "type": event,
                 "timestamp": NOW_TS,
                 "storeId": STORE,
-                "payoutId": f"PO-{pull_payment}",
+                "payoutId": payout or f"PO-{pull_payment}",
                 "pullPaymentId": pull_payment,
                 "payoutState": state,
             },
