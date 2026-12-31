@@ -37,6 +37,13 @@ registry.category("web_tour.tours").add("rental_pricelist_ordinary_order_tour", 
             trigger:
                 ".o_sale_product_configurator_dialog div[name=ptal] li:has(span:contains('Azul de prueba')) input:checked",
         },
+        {
+            // The dialog asks the server for the variant: confirming before the
+            // answer adds the first variant.
+            content: "The second variant is loaded",
+            trigger:
+                ".o_sale_product_configurator_dialog [name=sale_product_configurator_formatted_price]:contains('35.00')",
+        },
         ...configuratorTourUtils.saveConfigurator(),
         {
             content: "The chosen variant is on the line",
