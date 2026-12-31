@@ -72,4 +72,5 @@
   - Tests in `tests/test_rental_split.py`, a browser tour on a desktop and a phone-sized
     screen in `tests/test_tours.py`, and the Spanish strings in
     `tests/test_translations.py`. The helpers of the #230 tests moved to
-    `tests/common.py`.
+    `tests/common.py`. `tests/test_mail_template.py` checks that the return reminder,
+    unchanged, renders on a rental whose optional fields are empty.

@@ -4,3 +4,4 @@ from . import test_rental_state
 from . import test_rental_split
 from . import test_tours
 from . import test_translations
+from . import test_mail_template
