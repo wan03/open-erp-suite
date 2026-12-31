@@ -4,6 +4,7 @@
 specs/payment_btcpay_coins.md, section 15.12: the pages, with requests and with
 browser tours."""
 
+from odoo import Command
 from odoo.tests import HttpCase, tagged
 
 from .common import LANG, ContractLinkCommon
@@ -17,6 +18,16 @@ class TestContractLinkPortal(ContractLinkCommon, HttpCase):
     def setUpClass(cls):
         super().setUpClass()
         cls.laura.lang = LANG
+        # When the `website` module is installed (it is not a dependency),
+        # portal pages are shown in the website's languages only.
+        if "website" in cls.env:
+            lang = cls.env["res.lang"]._lang_get(LANG)
+            cls.env["website"].search([]).write(
+                {
+                    "language_ids": [Command.link(lang.id)],
+                    "default_lang_id": lang.id,
+                }
+            )
 
     def test_92_link_opens_invoice_pay_form(self):
         """R123 (test 92): as U1, the emailed URL opens the invoice's portal

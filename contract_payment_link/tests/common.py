@@ -103,6 +103,18 @@ class ContractLinkCommon(ContractChargeCommon):
         )
         cls.k1.message_subscribe(partner_ids=cls.p1.ids)
 
+    def setUp(self):
+        super().setUp()
+        # Issue #199: a module that turns on bank reconciliation (OCA's
+        # account_payment_batch_oca, for instance) changes how a registered
+        # payment is booked. Tests that pay an invoice by hand use
+        # Community's own booking, whichever modules are installed.
+        self.patch(
+            self.registry["account.move"],
+            "_get_invoice_in_payment_state",
+            lambda move: "paid",
+        )
+
     # ------------------------------------------------------------------ helpers
 
     def k1_invoice(self):
