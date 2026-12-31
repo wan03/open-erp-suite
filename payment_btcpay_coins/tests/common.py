@@ -385,6 +385,7 @@ class BTCPayCoinsCommon(AccountPaymentCommon):
             cls.env,
             login="u1",
             name="Ana Pérez",
+            email="ana@ejemplo.test",
             password="u1u1u1u1",
             groups="base.group_portal",
             partner_id=cls.p1.id,

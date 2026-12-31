@@ -8,6 +8,7 @@ from freezegun import freeze_time
 from odoo import Command, fields
 from odoo.exceptions import AccessError, ValidationError
 from odoo.tests import Form, tagged
+from odoo.tools import mute_logger
 
 from odoo.addons.payment_btcpay_coins import post_init_hook, uninstall_hook
 
@@ -215,6 +216,7 @@ class TestCoins(BTCPayCoinsCommon):
         self.assertEqual(provider.btcpay_webhook_secret_hint, "Termina en …cret")
         self.assertFalse(self.b1.copy().btcpay_api_key)
 
+    @mute_logger("odoo.addons.payment_btcpay_coins.models.payment_provider")
     def test_45_change_log(self):
         """Test 45 (R68): changing the API key and the payment window writes
         two rows; key values are never stored; nobody deletes the rows."""

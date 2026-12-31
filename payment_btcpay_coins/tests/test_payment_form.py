@@ -80,6 +80,7 @@ class TestPaymentForm(BTCPayCoinsHttpCommon):
             self.offered_coins(self.f1)
             self.assertGreater(len(self.fake.calls_to("GET", "/rates")), count)
 
+    @mute_logger("odoo.addons.payment_btcpay_coins.models.payment_provider")
     def test_07b_rates_unreachable(self):
         """R5: when BTCPay cannot be reached the last answer up to 24 hours
         old is used; with no answer at all the coin is offered."""
@@ -322,6 +323,7 @@ class TestPaymentForm(BTCPayCoinsHttpCommon):
                 "amount": 100.0,
                 "currency_id": self.dop.id,
                 "partner_id": self.p1.id,
+                "company_id": self.c1.id,
                 "access_token": payment_utils.generate_access_token(
                     self.p1.id, 100.0, self.dop.id, env=self.env
                 ),

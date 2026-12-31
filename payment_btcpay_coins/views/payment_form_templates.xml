@@ -27,7 +27,7 @@
             >
                 <t
                     t-set="status_message"
-                    t-value="tx.sudo()._btcpay_customer_message()"
+                    t-value="tx.sudo().with_context(lang=user_id.env.lang)._btcpay_customer_message()"
                 />
             </t>
         </xpath>

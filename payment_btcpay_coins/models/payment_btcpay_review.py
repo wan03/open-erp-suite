@@ -76,7 +76,7 @@ class PaymentBtcpayReview(models.Model):
     crypto_code = fields.Char(string="Crypto", readonly=True)
     crypto_due = fields.Float(string="Crypto due", digits=(16, 12), readonly=True)
     crypto_paid = fields.Float(string="Crypto paid", digits=(16, 12), readonly=True)
-    rate = fields.Float(digits=(16, 8), readonly=True)
+    rate = fields.Float(readonly=True)
     decided_by_id = fields.Many2one("res.users", string="Decided by", readonly=True)
     decided_at = fields.Datetime(string="Decided on", readonly=True)
     note = fields.Text()

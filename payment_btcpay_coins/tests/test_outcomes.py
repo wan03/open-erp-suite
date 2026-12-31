@@ -4,6 +4,8 @@
 sections 5.3, 5.4 and 6; acceptance tests 22-38). Each test pays F1 with
 Bitcoin (INV1) unless it says otherwise."""
 
+import html
+
 from freezegun import freeze_time
 
 from odoo.exceptions import AccessError, UserError
@@ -22,7 +24,7 @@ _LOGGERS = (
 
 
 def plain(text):
-    return (text or "").replace("\xa0", " ")
+    return html.unescape(str(text or "")).replace("\xa0", " ")
 
 
 @tagged("post_install", "-at_install")

@@ -78,7 +78,7 @@ class PaymentTransaction(models.Model):
     )
     btcpay_method_code = fields.Char(string="BTCPay method", readonly=True, copy=False)
     btcpay_crypto_code = fields.Char(string="Crypto", readonly=True, copy=False)
-    btcpay_rate = fields.Float(string="Rate", digits=(16, 8), readonly=True, copy=False)
+    btcpay_rate = fields.Float(string="Rate", readonly=True, copy=False)
     btcpay_crypto_due = fields.Float(
         string="Crypto due", digits=(16, 12), readonly=True, copy=False
     )
