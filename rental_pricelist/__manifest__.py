@@ -40,7 +40,7 @@ Create a rental order:
 
 Please also see the usage section of sale_rental and rental_base module.
     """,
-    "version": "19.0.1.0.0",
+    "version": "19.0.1.0.1",
     "category": "Rental",
     "author": "elego Software Solutions GmbH, Odoo Community Association (OCA), "
     "open-erp-suite contributors",

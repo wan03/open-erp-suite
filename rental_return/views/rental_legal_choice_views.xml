@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!-- Copyright 2026 open-erp-suite contributors
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <record id="rental_legal_choice_list" model="ir.ui.view">
+        <field name="name">rental.legal.choice.list</field>
+        <field name="model">rental.legal.choice</field>
+        <field name="arch" type="xml">
+            <list create="false" edit="false" delete="false">
+                <field name="chosen_at" />
+                <field name="company_id" groups="base.group_multi_company" />
+                <field name="setting" />
+                <field name="value" />
+                <field name="tax_id" />
+                <field name="user_id" />
+                <field name="sources_text" optional="hide" />
+            </list>
+        </field>
+    </record>
+
+    <record id="rental_legal_choice_action" model="ir.actions.act_window">
+        <field name="name">Decision history</field>
+        <field name="res_model">rental.legal.choice</field>
+        <field name="view_mode">list</field>
+    </record>
+
+    <record id="rental_legal_settings_action" model="ir.actions.act_window">
+        <field name="name">Legal settings of rentals</field>
+        <field name="path">rental_legal_settings</field>
+        <field name="res_model">rental.legal.settings.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+</odoo>
