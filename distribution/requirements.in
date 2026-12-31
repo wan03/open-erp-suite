@@ -122,6 +122,7 @@ odoo-addon-website_sale_wishlist_keep==19.0.*
 ./mrp_multi_level_schedule
 ./rental_base
 ./rental_pricelist
+./rental_return
 ./resource_booking_crm_lead
 ./resource_booking_policy
 ./resource_booking_question

@@ -938,6 +938,13 @@ source = "suite"
 licence = "AGPL-3"
 covers = "Rental prices by hour, day, week and month, with bulk prices"
 
+# Rentals: late returns and deposits, step 1 (spec issue #220, issue #229). In no
+# profile.
+[module.rental_return]
+source = "suite"
+licence = "AGPL-3"
+covers = "Rental returns: due moments, overdue list and reminders, damage, loss, charges and their invoices"
+
 [module.sale_start_end_dates]
 source = "oca"
 repo = "OCA/sale-workflow"
