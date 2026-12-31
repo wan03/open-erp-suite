@@ -5,7 +5,7 @@
     "summary": "Language models the business chooses: providers, legal choices, "
     "contact exclusion and consent, masking, a request log without content and "
     "monthly limits",
-    "version": "19.0.1.0.0",
+    "version": "19.0.1.0.1",
     "category": "Hidden/Tools",
     "website": "https://github.com/wan03/open-erp-suite",
     "author": "open-erp-suite contributors",

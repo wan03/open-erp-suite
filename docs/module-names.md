@@ -49,3 +49,7 @@ Every module of this repository, with a one-line purpose (see `standards/naming.
 | `website_sale_resource_booking`            | OCA's shop booking step, ported here: visitors pick a time for each bookable product before paying (AGPL-3, survey P14).        |
 | `language_model_provider`                  | Language models the business chooses: providers, legal choices, consent, masking, a request log without content, limits.        |
 | `crm_lead_suggestion`                      | A next step, a summary and a draft reply on opportunities, from a language model; a person sends.                               |
+| `language_model_provider_ollama`           | Provider kind for language models on the business's own server, through Ollama's HTTP API.                                      |
+| `language_model_provider_openai`           | Provider kind for paid hosted language models through the OpenAI-compatible API, own key.                                       |
+| `payment_btcpayserver`                     | Payment provider for a BTCPay Server store: crypto checkout, signed webhook, refunds (BTCPay team, ported, GPL-3).              |
+| `payment_btcpayserver_flow_test`           | Test-only: `payment_btcpayserver` paid in the shop, on a quotation, on a portal invoice and by payment link.                    |

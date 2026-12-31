@@ -196,6 +196,12 @@ class LanguageModelProvider(models.Model):
                 vals.setdefault(key, value)
         return super().create(vals_list)
 
+    def _kind_sends_key(self):
+        """R11: False for a kind that never sends the saved key (extension
+        point). Its address may then be http:// on another machine."""
+        self.ensure_one()
+        return True
+
     def _kind_available(self):
         """R4: the kind has a sending method, and ``fake`` only while tests run."""
         self.ensure_one()
@@ -233,7 +239,11 @@ class LanguageModelProvider(models.Model):
                 "The service address cannot contain a user, a password, "
                 "parameters or a fragment."
             )
-        if provider.api_key and parts.scheme.lower() != "https":
+        if (
+            provider.api_key
+            and provider._kind_sends_key()
+            and parts.scheme.lower() != "https"
+        ):
             if host.lower() not in LOCAL_HOSTS and not self._is_loopback(host):
                 return self.env._(
                     "An access key is only sent over https:// "
@@ -249,7 +259,7 @@ class LanguageModelProvider(models.Model):
             return False
         return str(address) in LOCAL_HOSTS
 
-    @api.constrains("base_url", "api_key")
+    @api.constrains("base_url", "api_key", "kind")
     def _check_address(self):
         for provider in self:
             problem = provider._address_problem()
