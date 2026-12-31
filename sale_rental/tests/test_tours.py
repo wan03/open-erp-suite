@@ -98,3 +98,64 @@ class TestRentalSplitTourPhone(RentalTourCommon):
     def test_split_rental_form_phone(self):
         """#260-4: the same form on a phone-sized screen."""
         self._run()
+
+
+class RentalSellTourCommon(RentalTourCommon):
+    """#279 point 1: a quotation of the rented product for the same
+    customer, whose line sells the items left of the rental."""
+
+    @classmethod
+    def setUpClass(cls):
+        super().setUpClass()
+        if "rental" in cls.stage._fields:
+            # With rental_pricelist, the line form shows the rental to sell
+            # only for products that can be rented.
+            cls.stage.rental = True
+        cls.quotation = cls.env["sale.order"].create(
+            {
+                "partner_id": cls.customer.id,
+                "warehouse_id": cls.warehouse.id,
+                "order_line": [
+                    Command.create(
+                        {
+                            "product_id": cls.stage.id,
+                            "product_uom_qty": 1,
+                            "can_sell_rental": True,
+                        }
+                    )
+                ],
+            }
+        )
+
+    def _run_sell(self):
+        # One item with the customer, one still to deliver.
+        self.assertEqual(self.rental.qty_with_customer, 1)
+        self.assertEqual(self.rental.qty_to_deliver, 1)
+        self.start_tour(
+            f"/odoo/action-sale.action_quotations_with_onboarding/{self.quotation.id}",
+            "sale_rental_sell_rest_tour",
+            login="admin",
+        )
+        line = self.quotation.order_line
+        self.assertEqual(line.sell_rental_id, self.rental)
+        self.assertEqual(line.product_uom_qty, 2)
+        self.quotation.action_confirm()
+        self.assertEqual(self.rental.state, "sell_progress")
+
+
+@tagged("post_install", "-at_install")
+class TestRentalSellTour(RentalSellTourCommon):
+    def test_sell_what_is_left(self):
+        """#279-1: choosing the rental on the line of a quotation proposes
+        the items left of it, in the order-line list."""
+        self._run_sell()
+
+
+@tagged("post_install", "-at_install")
+class TestRentalSellTourPhone(RentalSellTourCommon):
+    browser_size = "375x667"
+    touch_enabled = True
+
+    def test_sell_what_is_left_phone(self):
+        """#279-1: the same in the line form, on a phone-sized screen."""
+        self._run_sell()

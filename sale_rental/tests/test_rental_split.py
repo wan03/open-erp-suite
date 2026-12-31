@@ -81,7 +81,8 @@ class TestRentalSplitSale(RentalFlowCommon):
 
     def test_cancelled_sale_lets_later_deliveries_come_back(self):
         """#260-2: once the sale is cancelled, an item delivered afterwards
-        is expected back again."""
+        is expected back again. #279-2: so is the item the customer had when
+        the sale was cancelled."""
         order, rental = self._confirmed_rental(rental_qty=2)
         self._deliver(order, 1)
         sale = self._sell_order(rental)
@@ -89,7 +90,7 @@ class TestRentalSplitSale(RentalFlowCommon):
         sale.action_cancel()
         self._deliver(order, 1)
         open_returns = self._open(self._return_moves(order))
-        self.assertEqual(sum(open_returns.mapped("product_qty")), 1)
+        self.assertEqual(sum(open_returns.mapped("product_qty")), 2)
 
     def test_sell_refused_before_any_delivery(self):
         """#260-2: nothing is with the customer yet: the sale is refused, as

@@ -164,7 +164,11 @@ class RentalFlowCommon(RentalCommon):
     def _return(self, order, qty, backorder=True):
         return self._process(self._open_picking(order, self.rental_in), qty, backorder)
 
-    def _sell_order(self, rental):
+    def _sell_order(self, rental, qty=None):
+        """A quotation that sells the items of ``rental``: by default, those
+        still with the customer and those still to be delivered (#279-1)."""
+        if qty is None:
+            qty = rental.qty_with_customer + rental.qty_to_deliver
         return rental.env["sale.order"].create(
             {
                 "partner_id": self.customer.id,
@@ -174,7 +178,7 @@ class RentalFlowCommon(RentalCommon):
                     Command.create(
                         {
                             "product_id": self.tent.id,
-                            "product_uom_qty": rental.rental_qty,
+                            "product_uom_qty": qty,
                             "sell_rental_id": rental.id,
                         }
                     )

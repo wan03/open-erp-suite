@@ -74,3 +74,29 @@
     `tests/test_translations.py`. The helpers of the #230 tests moved to
     `tests/common.py`. `tests/test_mail_template.py` checks that the return reminder,
     unchanged, renders on a rental whose optional fields are empty.
+- 19.0.1.2.0, issue #279: selling what is left of a rental, and cancelling that sale.
+  - A sale of rented items is for the items still with the customer plus those still to
+    be delivered, and no more. Choosing the rental on a sale line proposes that
+    quantity, in the unit of the line. Before, the line had to be for the whole rental
+    quantity, so after a partial return its delivery waited for items that were back in
+    stock. The quantity is checked on the quotation and again when it is confirmed,
+    since items may have come back in between (`_check_sell_rental_qty`, also called by
+    `rental_base` and `rental_pricelist`, which replace the whole check).
+  - Cancelling a confirmed sale of rented items creates a return again for the items
+    still with the customer: delivered and neither returned, sold, scrapped nor (with
+    `rental_return`) declared lost, less what an open return already brings back. It is
+    made as Odoo makes the return when the items are delivered (the warehouse's push
+    rule, linked to a done delivery of the rental), and is due at the end date of the
+    rental with its extensions. Before, nothing was expected back after the
+    cancellation.
+  - `qty_returned` and `qty_sold` have a compute method of their own,
+    `_compute_rental_returned_sold_qty`. `rental_return` redefines them as stored fields
+    of its own method; when both shared `_compute_rental_quantities`, `rental_return`'s
+    method of that name replaced this module's, and the rental's other quantities were
+    left without a value (an error on the rental's form and list).
+  - Tests in `tests/test_rental_sell_rest.py`, browser tours of a sale line on a desktop
+    and a phone-sized screen in `tests/test_tours.py`, and the Spanish refusal in
+    `tests/test_translations.py`. The test helper `_sell_order` sells what is left by
+    default. `test_cancelled_sale_lets_later_deliveries_come_back` now expects back both
+    items, the one the customer had when the sale was cancelled and the one delivered
+    afterwards (it expected only the second one, which was the defect).

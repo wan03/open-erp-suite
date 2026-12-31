@@ -17,6 +17,17 @@ logger = logging.getLogger(__name__)
 class SaleOrder(models.Model):
     _inherit = "sale.order"
 
+    def _action_cancel(self):
+        """When a confirmed sale of rented items is cancelled, the items
+        still with the customer are expected back again."""
+        rentals = self.order_line.filtered(
+            lambda line: line.sell_rental_id and line.state == "sale"
+        ).sell_rental_id
+        res = super()._action_cancel()
+        if rentals:
+            rentals.sudo()._restore_rental_returns()
+        return res
+
     def action_cancel(self):
         """
         When the user cancels a rental extension, Odoo writes the initial
@@ -124,19 +135,34 @@ class SaleOrderLine(models.Model):
                     )
                 # the module sale_start_end_dates checks that, when we have
                 # must_have_dates, we have start + end dates
-            elif line.sell_rental_id:
-                if line.product_uom_qty != line.sell_rental_id.rental_qty:
-                    raise ValidationError(
-                        self.env._(
-                            "On the sale order line with product %(name)s "
-                            "you are trying to sell a rented product with a "
-                            "quantity (%(uom_qty)s) that is different from the rented "
-                            "quantity (%(rental_qty)s). This is not supported.",
-                            name=line.product_id.display_name,
-                            uom_qty=line.product_uom_qty,
-                            rental_qty=line.sell_rental_id.rental_qty,
-                        )
+            elif line.sell_rental_id and line.state in ("draft", "sent"):
+                line._check_sell_rental_qty()
+
+    def _check_sell_rental_qty(self):
+        """A sale of rented items is for every item of the rental still with
+        the customer or still to be delivered, and no more: the sale cancels
+        every open return of the rental. Checked on quotations, and again
+        when the order is confirmed, since items may have come back in the
+        meantime."""
+        for line in self.filtered("sell_rental_id"):
+            rental = line.sell_rental_id
+            uom = rental.rented_product_id.uom_id
+            qty = line.product_uom_id._compute_quantity(line.product_uom_qty, uom)
+            left = rental._get_rental_sellable_qty()
+            if uom.compare(qty, left):
+                raise ValidationError(
+                    self.env._(
+                        "The sale order line with product %(product)s sells "
+                        "%(qty)s %(uom)s of the rental %(rental)s, but "
+                        "%(left)s %(uom)s are still with the customer or still "
+                        "to be delivered. Sell exactly that quantity.",
+                        product=line.product_id.display_name,
+                        qty=f"{qty:g}",
+                        uom=uom.name,
+                        rental=rental.display_name,
+                        left=f"{left:g}",
                     )
+                )
 
     def _prepare_rental(self):
         self.ensure_one()
@@ -266,6 +292,7 @@ class SaleOrderLine(models.Model):
                     name=rental.display_name,
                 )
             )
+        self._check_sell_rental_qty()
         rental.sudo()._get_rental_open_return_moves()._action_cancel()
 
     def _prepare_procurement_values(self):
@@ -370,8 +397,15 @@ class SaleOrderLine(models.Model):
 
     @api.onchange("sell_rental_id")
     def sell_rental_id_change(self):
+        """Propose every item of the rental still with the customer or still
+        to be delivered."""
         if self.sell_rental_id:
-            self.product_uom_qty = self.sell_rental_id.rental_qty
+            rental = self.sell_rental_id
+            qty = rental._get_rental_sellable_qty()
+            uom = self.product_uom_id or rental.rented_product_id.uom_id
+            self.product_uom_qty = rental.rented_product_id.uom_id._compute_quantity(
+                qty, uom
+            )
 
     @api.onchange("rental_qty", "number_of_days", "product_id")
     def rental_qty_number_of_days_change(self):

@@ -27,34 +27,38 @@ class SaleRental(models.Model):
         store=True,
         help="End date at the return cut-off time, in the rental time zone.",
     )
-    # R12
+    # R12. The compute method is not sale_rental's `_compute_rental_quantities`:
+    # these fields are stored, sale_rental's are not, and an override of that
+    # method would leave sale_rental's own quantities without a value.
     qty_delivered_rental = fields.Float(
-        string="Delivered",
-        compute="_compute_rental_quantities",
+        string="Delivered Items",
+        compute="_compute_rental_return_quantities",
         store=True,
         digits="Product Unit",
     )
     qty_returned = fields.Float(
         string="Returned",
-        compute="_compute_rental_quantities",
+        compute="_compute_rental_return_quantities",
         store=True,
         digits="Product Unit",
     )
     qty_lost = fields.Float(
         string="Lost",
-        compute="_compute_rental_quantities",
+        compute="_compute_rental_return_quantities",
         store=True,
         digits="Product Unit",
     )
     qty_sold = fields.Float(
         string="Sold",
-        compute="_compute_rental_quantities",
+        compute="_compute_rental_return_quantities",
         store=True,
         digits="Product Unit",
+        help="Items sold to the customer from this rental, delivered to them "
+        "or still to be delivered.",
     )
     qty_pending = fields.Float(
         string="Pending",
-        compute="_compute_rental_quantities",
+        compute="_compute_rental_return_quantities",
         store=True,
         digits="Product Unit",
         help="Delivered and not yet returned, declared lost or sold.",
@@ -68,7 +72,7 @@ class SaleRental(models.Model):
             ("closed_loss", "Closed with a loss"),
             ("cancel", "Cancelled"),
         ],
-        compute="_compute_rental_quantities",
+        compute="_compute_rental_return_quantities",
         store=True,
     )
     # R13
@@ -210,7 +214,7 @@ class SaleRental(models.Model):
         "sell_order_line_ids.move_ids.product_uom_qty",
         "loss_ids.quantity",
     )
-    def _compute_rental_quantities(self):
+    def _compute_rental_return_quantities(self):
         for rental in self:
             product = rental.rented_product_id
             if not product or not rental.start_order_line_id:

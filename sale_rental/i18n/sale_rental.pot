@@ -308,15 +308,6 @@ msgstr ""
 #. odoo-python
 #: code:addons/sale_rental/models/sale_order.py:0
 msgid ""
-"On the sale order line with product %(name)s you are trying to sell a rented"
-" product with a quantity (%(uom_qty)s) that is different from the rented "
-"quantity (%(rental_qty)s). This is not supported."
-msgstr ""
-
-#. module: sale_rental
-#. odoo-python
-#: code:addons/sale_rental/models/sale_order.py:0
-msgid ""
 "On the sale order line with product '%(name)s' the Product Quantity "
 "(%(uom_qty)s) should be the number of days (%(days)s) multiplied by the "
 "Rental Quantity (%(rental_qty)s)."
@@ -783,4 +774,13 @@ msgid ""
 "%(available_qty).2f %(uom_name)s currently available on the  stock location "
 "'%(rental_name)s' ! Make sure that you get some units back in the mean time "
 "or re-supply the stock location '%(rental_name)s'."
+msgstr ""
+
+#. module: sale_rental
+#. odoo-python
+#: code:addons/sale_rental/models/sale_order.py:0
+msgid ""
+"The sale order line with product %(product)s sells %(qty)s %(uom)s of the "
+"rental %(rental)s, but %(left)s %(uom)s are still with the customer or still"
+" to be delivered. Sell exactly that quantity."
 msgstr ""

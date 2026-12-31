@@ -547,7 +547,6 @@ msgstr ""
 
 #. module: rental_return
 #: model:ir.model.fields,field_description:rental_return.field_rental_return_wizard_line__qty_delivered
-#: model:ir.model.fields,field_description:rental_return.field_sale_rental__qty_delivered_rental
 msgid "Delivered"
 msgstr ""
 
@@ -2023,4 +2022,22 @@ msgstr ""
 msgid ""
 "«%(setting)s» has not been chosen yet in the rental settings of %(company)s."
 " Only an accounting administrator can choose it."
+msgstr ""
+
+#. module: rental_return
+#: model:ir.model.fields,field_description:rental_return.field_sale_rental__qty_delivered_rental
+msgid "Delivered Items"
+msgstr ""
+
+#. module: rental_return
+#: model:ir.model.fields,help:rental_return.field_sale_rental__qty_sold
+msgid ""
+"Items sold to the customer from this rental, delivered to them or still to "
+"be delivered."
+msgstr ""
+
+#. module: rental_return
+#: model:ir.model.fields,help:rental_return.field_rental_return_wizard_line__qty_returned_before
+#: model:ir.model.fields,help:rental_return.field_sale_rental__qty_returned
+msgid "Items the customer brought back."
 msgstr ""

@@ -44,3 +44,13 @@
 
 - 19.0.1.0.1: an ordinary order never gets a rental number. Both sequences have the code
   `sale.order`, and Odoo took whichever the database returned first.
+- 19.0.1.1.0, issue #279:
+  - "Update Times" moves every open delivery move and every open return move of the
+    rental to the new start and end dates, never a done one. Before, it moved one
+    delivery move and one return move only, and refused a new end date when that return
+    move was the done part of a partial return. A new date is still refused when every
+    delivery (start date) or every return (end date) is done.
+  - A sale of rented items is checked by `sale_rental`'s rule (the items still with the
+    customer or still to be delivered) instead of the whole rental quantity.
+  - Tests in `tests/test_update_times_split.py` and a browser tour in
+    `tests/test_tours.py`.

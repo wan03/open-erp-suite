@@ -7,7 +7,7 @@ import logging
 
 from dateutil.relativedelta import relativedelta
 
-from odoo import api, fields, models
+from odoo import Command, api, fields, models
 
 logger = logging.getLogger(__name__)
 
@@ -134,6 +134,76 @@ class SaleRental(models.Model):
             "with_customer": max(delivered - returned - sold - scrapped, 0.0),
         }
 
+    def _get_rental_sellable_qty(self):
+        """Items of the rental that a sale of its items is for: those still
+        with the customer and those still to be delivered, in the unit of
+        the rented product."""
+        self.ensure_one()
+        qties = self.sudo()._get_rental_quantities()
+        return qties["with_customer"] + qties["to_deliver"]
+
+    def _get_rental_push_rule(self, out_move):
+        """The rule that returns the items of ``out_move``, as Odoo finds it
+        when the move is done (``stock.move._push_apply``)."""
+        warehouse = (
+            out_move.warehouse_id or out_move.picking_id.picking_type_id.warehouse_id
+        )
+        return (
+            self.env["stock.rule"]
+            .sudo()
+            ._get_push_rule(
+                out_move.product_id,
+                out_move.location_dest_id,
+                {
+                    "route_ids": out_move.route_ids,
+                    "warehouse_id": warehouse,
+                    "packaging_uom_id": out_move.packaging_uom_id,
+                },
+            )
+        )
+
+    def _restore_rental_returns(self):
+        """After a sale of their items is cancelled, expect back the items
+        still with the customer: those delivered and not returned, sold,
+        scrapped or lost, less those an open return already brings back. The
+        return is made as Odoo makes it when the items are delivered, and is
+        due at the end date of the rental with its extensions."""
+        moves_to_confirm = self.env["stock.move"]
+        for rental in self.sudo():
+            if not rental.start_order_line_id or rental.state == "cancel":
+                continue
+            if rental.sell_order_line_ids.filtered(lambda line: line.state == "sale"):
+                continue
+            uom = rental.rented_product_id.uom_id
+            moves = rental._get_rental_moves()
+            qty = rental._get_rental_quantities(moves)[
+                "with_customer"
+            ] - rental._get_rental_open_qty(moves["in"])
+            if uom.compare(qty, 0) <= 0:
+                continue
+            out_move = (
+                moves["out"]
+                .filtered(lambda m: m.state == "done")
+                .sorted(lambda m: (m.date, m.id))[-1:]
+            )
+            rule = rental._get_rental_push_rule(out_move)
+            if not out_move or not rule:
+                logger.warning(
+                    "No return rule for rental %s: its items are not expected back",
+                    rental.id,
+                )
+                continue
+            end_datetime = fields.Datetime.to_datetime(rental.end_date)
+            vals = rule._push_prepare_move_copy_values(out_move, end_datetime)
+            vals.update({"product_uom_qty": qty, "product_uom": uom.id})
+            new_move = out_move.copy(vals)
+            if not new_move.location_id.should_bypass_reservation():
+                out_move.write({"move_dest_ids": [Command.link(new_move.id)]})
+            moves_to_confirm |= new_move
+        if moves_to_confirm:
+            moves_to_confirm._action_confirm()._action_assign()
+        return moves_to_confirm
+
     def _get_rental_state(self):
         """State from the quantities of the rented product, over all the
         moves of the rental. The rental is out while some delivered items are
@@ -191,10 +261,24 @@ class SaleRental(models.Model):
             rental.sell_picking_ids = moves["sell"].picking_id
             rental.qty_delivered = qties["delivered"]
             rental.qty_to_deliver = qties["to_deliver"]
-            rental.qty_returned = qties["returned"]
-            rental.qty_sold = qties["sold"]
             rental.qty_scrapped = qties["scrapped"]
             rental.qty_with_customer = qties["with_customer"]
+
+    @api.depends(
+        "sell_order_line_ids.move_ids.state",
+        "start_order_line_id.order_id.state",
+        "start_order_line_id.move_ids.state",
+        "start_order_line_id.move_ids.move_dest_ids.state",
+    )
+    def _compute_rental_returned_sold_qty(self):
+        """A method of its own: rental_return redefines these two fields as
+        stored fields, computed with its other quantities."""
+        for rental in self:
+            qties = {"returned": 0.0, "sold": 0.0}
+            if rental.start_order_line_id:
+                qties = rental._get_rental_quantities()
+            rental.qty_returned = qties["returned"]
+            rental.qty_sold = qties["sold"]
 
     @api.depends(
         "sell_order_line_ids.move_ids.state",
@@ -360,14 +444,14 @@ class SaleRental(models.Model):
         help="Items of the rental not delivered yet.",
     )
     qty_returned = fields.Float(
-        compute="_compute_rental_quantities",
+        compute="_compute_rental_returned_sold_qty",
         compute_sudo=True,
         string="Returned",
         digits="Product Unit",
         help="Items the customer brought back.",
     )
     qty_sold = fields.Float(
-        compute="_compute_rental_quantities",
+        compute="_compute_rental_returned_sold_qty",
         compute_sudo=True,
         string="Sold",
         digits="Product Unit",

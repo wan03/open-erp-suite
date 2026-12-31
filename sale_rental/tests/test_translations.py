@@ -76,3 +76,12 @@ class TestTranslations(RentalFlowCommon):
         sale = self._sell_order(rental).with_env(self.env_es)
         with self.assertRaisesRegex(UserError, "ninguno de sus artículos"):
             sale.action_confirm()
+
+    def test_sell_quantity_refusal_in_spanish(self):
+        """#279-1: the refusal to sell more items than the customer still has
+        is in Spanish."""
+        order, rental = self._confirmed_rental(rental_qty=2)
+        self._deliver(order, 2)
+        self._return(order, 1)
+        with self.assertRaisesRegex(UserError, "siguen en manos del cliente"):
+            self._sell_order(rental.with_env(self.env_es), qty=2)
