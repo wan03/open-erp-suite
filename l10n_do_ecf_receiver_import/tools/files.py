@@ -164,7 +164,11 @@ def read_zip(data, admit=None):
             member["reason"] = "zip_invalid"
             continue
         remaining = MAX_ZIP_TOTAL - total
-        if exhausted or remaining <= 0 or (wanted and info.file_size > remaining):
+        # R42.3/R42.4: what reading this member may cost is its declared size
+        # capped at the per-member counter; a lying declaration is still cut
+        # by the counter below.
+        cost = min(info.file_size, MAX_XML_BYTES + 1)
+        if exhausted or remaining <= 0 or (wanted and cost > remaining):
             exhausted = exhausted or remaining <= 0
             member["reason"] = "zip_too_large"
             continue
