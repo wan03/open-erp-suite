@@ -188,12 +188,17 @@ class SignOcaRequestSigner(models.Model):
 
     def _sign_workflow_page_info(self):
         info = super()._sign_workflow_page_info()
-        info["code"]["whatsapp"] = self._sign_workflow_whatsapp_info()
+        whatsapp = self._sign_workflow_whatsapp_info()
+        if whatsapp:
+            info["code"]["whatsapp"] = whatsapp
         return info
 
     def _sign_workflow_send_code(self):
+        # Other channels' answers stay exactly as sign_oca_workflow gives them.
         result = super()._sign_workflow_send_code()
-        result["whatsapp"] = self._sign_workflow_whatsapp_info()
+        whatsapp = self._sign_workflow_whatsapp_info()
+        if whatsapp:
+            result["whatsapp"] = whatsapp
         return result
 
     def _sign_workflow_whatsapp_poll(self):
@@ -240,6 +245,8 @@ class SignOcaRequestSigner(models.Model):
                 self.env.invalidate_all()
                 return {"error": result["error"]}
         self.invalidate_recordset()
+        # The page leaves the WhatsApp part and shows where the e-mail went.
+        result["whatsapp"] = False
         result["code_intro"] = self._sign_workflow_texts()._(
             "We will send a 6-digit code to %(destination)s.",
             destination=self.sudo().otp_destination_masked or "",

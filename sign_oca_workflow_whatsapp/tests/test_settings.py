@@ -63,7 +63,15 @@ class TestSettings(WhatsAppSignCommon):
                 "sign_workflow_whatsapp_template_id": self.wa_template.id,
             }
         )
-        utility = self.wa_template.copy({"name": "Aviso", "category": "utility"})
+        utility = self.env["mail.whatsapp.template"].create(
+            {
+                "name": "Aviso",
+                "category": "utility",
+                "language": "es",
+                "body": "Aviso de prueba.",
+                "gateway_id": self.g1.id,
+            }
+        )
         with self.assertRaises(ValidationError):
             self.company.sign_workflow_whatsapp_template_id = utility
 
