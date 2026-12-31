@@ -190,7 +190,7 @@ class TestPayments(ChargeCommon):
 
         def failing_post(move, soft=True):
             if move.filtered(lambda m: m.move_type == "out_invoice"):
-                raise UserError("Falta el RNC")
+                raise UserError(move.env._("Falta el RNC"))
             return original(move, soft=soft)
 
         logger = "odoo.addons.payment_charge_request.models.payment_charge_request"
