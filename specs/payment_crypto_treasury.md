@@ -1701,8 +1701,8 @@ ticker through a connector (R29).
 
 ## Open questions
 
-The same questions are posted on the issue. Each has a default, which this spec already
-follows, so implementation can start without waiting.
+The same questions go to the maintainer with the pull request. Each has a default, which
+this spec already follows, so implementation can start without waiting.
 
 - **Q1. Module split and names.** Seven modules (A.1). Default: as specified; M6 and M7
   only once their provider modules exist.
