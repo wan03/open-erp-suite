@@ -1,13 +1,27 @@
 # Copyright 2020 Brainbean Apps (https://brainbeanapps.com)
+# Copyright 2026 open-erp-suite contributors
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl).
 
 from datetime import datetime, time
 
 from dateutil.relativedelta import relativedelta
-from dateutil.rrule import MONTHLY, WEEKLY
 from pytz import UTC, timezone
 
 from odoo import fields, models
+
+SUBMISSION = "hr_timesheet_sheet_activity.activity_sheet_submission"
+RESUBMISSION = "hr_timesheet_sheet_activity.activity_sheet_resubmission"
+REVIEW = "hr_timesheet_sheet_activity.activity_sheet_review"
+
+# Reminders are capped per person and period (services survey V10): a person has at
+# most one open reminder of each kind for the sheets of one period. The employee's
+# reminders (submit, submit again) are one kind, the reviewer's reminder the other.
+EMPLOYEE = "employee"
+REVIEWER = "reviewer"
+REMINDER_TYPES = {
+    EMPLOYEE: (SUBMISSION, RESUBMISSION),
+    REVIEWER: (REVIEW,),
+}
 
 
 class HrTimesheetSheet(models.Model):
@@ -21,24 +35,18 @@ class HrTimesheetSheet(models.Model):
 
     def write(self, vals):
         res = super().write(vals)
+        if self.env.context.get("mail_activity_automation_skip"):
+            return res
 
         for sheet in self.filtered(lambda sheet: sheet.state == "draft"):
             # NOTE: user_id is written manually instead of using new_user_id
             # in order to update only activities with different user_id
-            activities = sheet.activity_reschedule(
-                ["hr_timesheet_sheet_activity.activity_sheet_resubmission"],
-            )
+            activities = sheet.activity_reschedule([RESUBMISSION])
             for activity in activities:
                 if activity.user_id == sheet.user_id:
                     continue
-                if activity.user_id != self.env.user:
-                    # NOTE: Only assigned user can update the activity
-                    activity = activity.sudo()
-                activity.write(
-                    {
-                        "user_id": sheet.user_id.id,
-                    }
-                )
+                # NOTE: Only assigned user can update the activity
+                activity.sudo().write({"user_id": sheet.user_id.id})
             if activities:
                 continue
 
@@ -46,55 +54,41 @@ class HrTimesheetSheet(models.Model):
 
             # NOTE: Instead of updating activities using activity_reschedule,
             # manually update only needed fields
-            activities = sheet.activity_reschedule(
-                ["hr_timesheet_sheet_activity.activity_sheet_submission"],
-            )
+            activities = sheet.activity_reschedule([SUBMISSION])
             for activity in activities:
                 values = {}
                 if activity.user_id != sheet.user_id:
-                    values.update(
-                        {
-                            "user_id": sheet.user_id.id,
-                        }
-                    )
+                    # A new assignee is notified by mail.activity's write
+                    values["user_id"] = sheet.user_id.id
                 if activity.date_deadline != deadline:
-                    values.update(
-                        {
-                            # NOTE: user_id is set to trigger a notification
-                            "user_id": sheet.user_id.id,
-                            "date_deadline": deadline,
-                        }
-                    )
-                if not values:
-                    continue
-
-                if activity.user_id != self.env.user:
-                    # NOTE: Only assigned user can update the activity
-                    activity = activity.sudo()
-
-                # NOTE: to get consistent results, disable automatic notice
-                # and send one manually
-                activity.with_context(
-                    mail_activity_quick_update=True,
-                ).write(values)
-                activity.action_notify()
+                    # A new deadline alone is not notified again: the reminder
+                    # was sent once for this sheet.
+                    values["date_deadline"] = deadline
+                if values:
+                    activity.sudo().write(values)
             if activities:
                 continue
 
-            sheet.activity_schedule(
-                "hr_timesheet_sheet_activity.activity_sheet_submission",
-                date_deadline=deadline,
-                user_id=sheet.user_id.id,
+            sheet._activity_schedule_capped(
+                SUBMISSION, EMPLOYEE, sheet.user_id, deadline
             )
 
         return res
 
+    def unlink(self):
+        drafts = self.filtered(lambda sheet: sheet.state == "draft")
+        # A reminder carried by a deleted sheet moves to another sheet of the
+        # period that still needs it.
+        drafts._activity_release(EMPLOYEE, excluded=self)
+        return super().unlink()
+
     def action_timesheet_draft(self):
         for sheet in self:
-            sheet.activity_schedule(
-                "hr_timesheet_sheet_activity.activity_sheet_resubmission",
-                date_deadline=sheet._activity_sheet_resubmission_deadline(),
-                user_id=sheet.user_id.id,
+            sheet._activity_schedule_capped(
+                RESUBMISSION,
+                EMPLOYEE,
+                sheet.user_id,
+                sheet._activity_sheet_resubmission_deadline(),
             )
 
         return super().action_timesheet_draft()
@@ -102,73 +96,157 @@ class HrTimesheetSheet(models.Model):
     def action_timesheet_confirm(self):
         res = super().action_timesheet_confirm()
 
-        # NOTE: activity_reschedule is used instead of activity_feedback
-        # to accomodate non-assigned-user completion
-        activities = self.activity_reschedule(
-            [
-                "hr_timesheet_sheet_activity.activity_sheet_submission",
-                "hr_timesheet_sheet_activity.activity_sheet_resubmission",
-            ]
-        )
-        for activity in activities:
-            if activity.user_id != self.env.user:
-                # NOTE: Only assigned user can update the activity
-                activity = activity.sudo()
-            activity.action_feedback()
+        self._activity_release(EMPLOYEE)
 
         for sheet in self:
-            for reviewer in sheet._get_possible_reviewers():
-                deadline = sheet._activity_sheet_review_deadline(reviewer)
-                sheet.activity_schedule(
-                    "hr_timesheet_sheet_activity.activity_sheet_review",
-                    date_deadline=deadline,
-                    user_id=reviewer.id,
+            for reviewer in sheet._activity_reviewers():
+                sheet._activity_schedule_capped(
+                    REVIEW,
+                    REVIEWER,
+                    reviewer,
+                    sheet._activity_sheet_review_deadline(reviewer),
                 )
 
         return res
 
     def action_timesheet_done(self):
         res = super().action_timesheet_done()
-
-        # NOTE: activity_reschedule is used instead of activity_feedback
-        # to accomodate non-assigned-user completion
-        activities = self.activity_reschedule(
-            [
-                "hr_timesheet_sheet_activity.activity_sheet_review",
-            ]
-        )
-        for activity in activities:
-            if activity.user_id != self.env.user:
-                # NOTE: Only assigned user can update the activity
-                activity = activity.sudo()
-            activity.action_feedback()
-
+        self._activity_release(REVIEWER)
         return res
 
     def action_timesheet_refuse(self):
         for sheet in self:
-            sheet.activity_schedule(
-                "hr_timesheet_sheet_activity.activity_sheet_resubmission",
-                date_deadline=sheet._activity_sheet_resubmission_deadline(),
-                user_id=sheet.user_id.id,
+            sheet._activity_schedule_capped(
+                RESUBMISSION,
+                EMPLOYEE,
+                sheet.user_id,
+                sheet._activity_sheet_resubmission_deadline(),
             )
 
         res = super().action_timesheet_refuse()
-
-        # NOTE: activity_reschedule is used instead of activity_feedback
-        # to accomodate non-assigned-user completion
-        activities = self.activity_reschedule(
-            [
-                "hr_timesheet_sheet_activity.activity_sheet_review",
-            ]
-        )
-        for activity in activities:
-            if activity.user_id != self.env.user:
-                # NOTE: Only assigned user can update the activity
-                activity = activity.sudo()
-            activity.action_feedback()
-
+        self._activity_release(REVIEWER)
         return res
+
+    # Reminders capped per person and period -----------------------------------
+
+    def _activity_reviewers(self):
+        """Users who get a review reminder for this sheet: the possible reviewers
+        that are active internal users allowed in the sheet's company."""
+        self.ensure_one()
+        company_id = self.company_id.id
+        # The employee who submits may not read the reviewers' companies.
+        reviewers = (
+            self._get_possible_reviewers()
+            .sudo()
+            .filtered(
+                lambda user: user.active
+                and user._is_internal()
+                and company_id in user.company_ids.ids
+            )
+        )
+        return reviewers.with_env(self.env)
+
+    def _activity_period_sheets(self):
+        """Every sheet of this sheet's period, whoever may read it."""
+        self.ensure_one()
+        return (
+            self.sudo()
+            .search(
+                [
+                    ("date_start", "=", self.date_start),
+                    ("date_end", "=", self.date_end),
+                ]
+            )
+            .sorted("id")
+        )
+
+    def _activity_pending_sheets(self, kind, user):
+        """Sheets of this sheet's period that still need a reminder of `kind` for
+        `user`: open sheets for their employee, submitted sheets for reviewers."""
+        self.ensure_one()
+        sheets = self._activity_period_sheets()
+        if kind == EMPLOYEE:
+            return sheets.filtered(
+                lambda sheet: sheet.state == "draft" and sheet.user_id == user
+            )
+        return sheets.filtered(
+            lambda sheet: sheet.state == "confirm"
+            and user in sheet._activity_reviewers()
+        )
+
+    def _activity_type_ids(self, kind):
+        data = self.env["ir.model.data"]
+        return [
+            data._xmlid_to_res_id(xmlid, raise_if_not_found=False)
+            for xmlid in REMINDER_TYPES[kind]
+        ]
+
+    def _activity_open_reminders(self, kind, user):
+        """The open reminders of `kind` assigned to `user` on the sheets of this
+        sheet's period."""
+        self.ensure_one()
+        return (
+            self.env["mail.activity"]
+            .sudo()
+            .search(
+                [
+                    ("res_model", "=", self._name),
+                    ("res_id", "in", self._activity_period_sheets().ids),
+                    ("activity_type_id", "in", self._activity_type_ids(kind)),
+                    ("user_id", "=", user.id),
+                ],
+                order="id",
+            )
+        )
+
+    def _activity_schedule_capped(self, act_type_xmlid, kind, user, deadline):
+        """Schedule a reminder of `kind` for `user` on this sheet, unless the user
+        already has one for a sheet of the same period. That one is kept, with the
+        earlier of both deadlines, and is not notified again."""
+        self.ensure_one()
+        if self.env.context.get("mail_activity_automation_skip"):
+            return self.env["mail.activity"]
+        reminder = self._activity_open_reminders(kind, user)[:1]
+        if not reminder:
+            return self.activity_schedule(
+                act_type_xmlid, date_deadline=deadline, user_id=user.id
+            )
+        if deadline and reminder.date_deadline > deadline:
+            reminder.write({"date_deadline": deadline})
+        return reminder
+
+    def _activity_release(self, kind, excluded=None):
+        """Close the reminders of `kind` that these sheets carry, or, when the same
+        person still has another sheet of the period that needs one, move the
+        reminder to that sheet without notifying again."""
+        if self.env.context.get("mail_activity_automation_skip"):
+            return
+        excluded = excluded or self.browse()
+        for sheet in self:
+            reminders = (
+                self.env["mail.activity"]
+                .sudo()
+                .search(
+                    [
+                        ("res_model", "=", self._name),
+                        ("res_id", "=", sheet.id),
+                        ("activity_type_id", "in", self._activity_type_ids(kind)),
+                    ],
+                    order="id",
+                )
+            )
+            for reminder in reminders:
+                pending = (
+                    sheet._activity_pending_sheets(kind, reminder.user_id)
+                    - sheet
+                    - excluded
+                )
+                if pending:
+                    reminder.write({"res_id": pending[0].id})
+                else:
+                    reminder.action_feedback()
+
+    # Deadlines -----------------------------------------------------------------
 
     def _activity_sheet_submission_deadline(self):
         """Hook for extensions"""
@@ -221,6 +299,7 @@ class HrTimesheetSheet(models.Model):
 
         reviewer_employee = (
             self.env["hr.employee"]
+            .sudo()
             .with_context(
                 active_test=False,
             )
@@ -249,19 +328,12 @@ class HrTimesheetSheet(models.Model):
         )
 
     def _activity_sheet_review_max_period(self):
-        """Hook for extensions"""
+        """Hook for extensions: how far after the end of the sheet's period the
+        review deadline looks for the reviewer's first workday (one sheet range)."""
         self.ensure_one()
-        sheet_range = self.company_id.sheet_range
-        if not sheet_range:
-            r = WEEKLY
-        elif sheet_range == "DAILY":
-            r = 1
-        elif sheet_range == "WEEKLY":
-            r = 2
-        elif sheet_range == "MONTHLY":
-            r = 3
-        if r == WEEKLY:
-            return relativedelta(weeks=1)
-        elif r == MONTHLY:
+        sheet_range = self.company_id.sheet_range or "WEEKLY"
+        if sheet_range == "MONTHLY":
             return relativedelta(months=1)
-        return relativedelta(days=1)
+        if sheet_range == "DAILY":
+            return relativedelta(days=1)
+        return relativedelta(weeks=1)
