@@ -1,0 +1,23 @@
+# Copyright 2026 open-erp-suite contributors
+# License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
+{
+    "name": "Dominican Payroll",
+    "summary": "Dominican monthly payroll on OCA payroll: TSS, INFOTEP and ISR from "
+    "dated legal figures, with the legal readings each company decides",
+    "version": "19.0.1.0.0",
+    "category": "Payroll/Localization",
+    "website": "https://github.com/wan03/open-erp-suite",
+    "author": "open-erp-suite contributors",
+    "license": "AGPL-3",
+    "development_status": "Alpha",
+    "depends": [
+        "payroll",
+        "payroll_account",
+        "payroll_worked_days_fix",
+        "payroll_rule_time_parameter",
+        "l10n_do",
+        "hr_holidays",
+    ],
+    "data": [],
+    "installable": True,
+}
