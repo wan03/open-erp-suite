@@ -345,6 +345,19 @@ class BTCPayReceiptCommon(CryptoReceiptCommon, CryptoReconcileCommon):
             created=received - 300,
         )
 
+    def transaction(self, provider, *args, **kwargs):
+        """M2's transaction helper, with the coin check of
+        ``payment_btcpay_coins`` (when installed) turned off with its own
+        context key: these tests are about the receipt, and the payment
+        method of the transaction is M2's stand-in, not one of that module's
+        coins. Without that module the key does nothing."""
+        env = self.env
+        self.env = env(context=dict(env.context, btcpay_skip_offer_check=True))
+        try:
+            return super().transaction(provider, *args, **kwargs)
+        finally:
+            self.env = env
+
     def pay(self, invoice_id, document=None, when=TX_DONE, amount=None):
         """The BTCPay transaction of a BTCPay invoice for a customer invoice,
         done and post-processed (Community's payment, then M2 and M6)."""
