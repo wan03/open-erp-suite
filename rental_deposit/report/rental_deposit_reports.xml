@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!-- Copyright 2026 open-erp-suite contributors
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <!-- R90 -->
+    <record id="action_report_rental_deposit_request" model="ir.actions.report">
+        <field name="name">Security deposit request</field>
+        <field name="model">rental.deposit</field>
+        <field name="report_type">qweb-pdf</field>
+        <field
+            name="report_name"
+        >rental_deposit.report_rental_deposit_request</field>
+        <field
+            name="report_file"
+        >rental_deposit.report_rental_deposit_request</field>
+        <field name="print_report_name">'%s' % (object.name)</field>
+        <field name="binding_model_id" ref="model_rental_deposit" />
+        <field name="binding_type">report</field>
+    </record>
+    <!-- R98 -->
+    <record id="action_report_rental_deposit_receipt" model="ir.actions.report">
+        <field name="name">Security deposit receipt</field>
+        <field name="model">account.payment</field>
+        <field name="report_type">qweb-pdf</field>
+        <field
+            name="report_name"
+        >rental_deposit.report_rental_deposit_receipt</field>
+        <field
+            name="report_file"
+        >rental_deposit.report_rental_deposit_receipt</field>
+        <field
+            name="print_report_name"
+        >'%s' % (object.rental_deposit_receipt_number or object.name)</field>
+    </record>
+    <!-- R105 -->
+    <record id="action_report_rental_deposit_settlement" model="ir.actions.report">
+        <field name="name">Deposit settlement</field>
+        <field name="model">rental.deposit</field>
+        <field name="report_type">qweb-pdf</field>
+        <field
+            name="report_name"
+        >rental_deposit.report_rental_deposit_settlement</field>
+        <field
+            name="report_file"
+        >rental_deposit.report_rental_deposit_settlement</field>
+        <field name="print_report_name">'%s' % (object.name)</field>
+        <field name="binding_model_id" ref="model_rental_deposit" />
+        <field name="binding_type">report</field>
+    </record>
+</odoo>

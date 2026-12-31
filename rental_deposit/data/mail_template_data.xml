@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!-- Copyright 2026 open-erp-suite contributors
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo noupdate="1">
+    <!-- R90: our own wording -->
+    <record id="mail_template_rental_deposit_request" model="mail.template">
+        <field name="name">Security deposit request</field>
+        <field name="model_id" ref="model_rental_deposit" />
+        <field
+            name="subject"
+        >Security deposit request — {{ object.order_id.name or '' }}</field>
+        <field name="partner_to">{{ object.partner_id.id or '' }}</field>
+        <field name="lang">{{ object.partner_id.lang }}</field>
+        <field name="auto_delete" eval="True" />
+        <field name="description">Sent when the deposit of a rental order is requested</field>
+        <field name="body_html" type="html">
+            <div>
+                <p>Hello <t t-out="object.partner_id.name or ''" />,</p>
+                <p>
+                    Your rental order
+                    <strong t-out="object.order_id.name or ''" /> needs a refundable
+                    security deposit of
+                    <strong
+                        t-out="format_amount(object.amount_required, object.currency_id) if object.currency_id else ''"
+                    />. It is not part of the order's total and is given back, in
+                    whole or in part, when the items are returned.
+                </p>
+                <p t-if="object.order_id.rental_deposit_due">
+                    It is to be paid:
+                    <t
+                        t-out="dict(object.order_id._fields['rental_deposit_due']._description_selection(object.env)).get(object.order_id.rental_deposit_due) or ''"
+                    />.
+                </p>
+                <p t-if="object.order_id._rental_terms_text()">
+                    <t t-out="object.order_id._rental_terms_text() or ''" />
+                </p>
+                <p t-if="object.payment_url">
+                    <a
+                        t-att-href="object.payment_url"
+                        style="background-color: #875A7B; padding: 8px 16px; color: #fff; border-radius: 5px; text-decoration: none;"
+                    >Pay the deposit</a>
+                </p>
+                <p>Thank you.</p>
+            </div>
+        </field>
+    </record>
+
+    <!-- R98 -->
+    <record id="mail_template_rental_deposit_receipt" model="mail.template">
+        <field name="name">Security deposit receipt</field>
+        <field name="model_id" ref="model_rental_deposit" />
+        <field
+            name="subject"
+        >Security deposit receipt — {{ object.order_id.name or '' }}</field>
+        <field name="partner_to">{{ object.partner_id.id or '' }}</field>
+        <field name="lang">{{ object.partner_id.lang }}</field>
+        <field name="auto_delete" eval="True" />
+        <field name="description">Sent with each payment received for a deposit</field>
+        <field name="body_html" type="html">
+            <div>
+                <p>Hello <t t-out="object.partner_id.name or ''" />,</p>
+                <p>
+                    We have received a payment for the security deposit
+                    <strong t-out="object.name or ''" /> of your rental order
+                    <strong t-out="object.order_id.name or ''" />. We now hold
+                    <strong
+                        t-out="format_amount(object.amount_held, object.currency_id) if object.currency_id else ''"
+                    />. The receipt is attached.
+                </p>
+                <p t-if="object.tax_treatment == 'guarantee'">
+                    This receipt is not a fiscal document.
+                </p>
+                <p>Thank you.</p>
+            </div>
+        </field>
+    </record>
+
+    <!-- R105 -->
+    <record id="mail_template_rental_deposit_settlement" model="mail.template">
+        <field name="name">Deposit settlement</field>
+        <field name="model_id" ref="model_rental_deposit" />
+        <field
+            name="subject"
+        >Deposit settlement — {{ object.order_id.name or '' }}</field>
+        <field name="partner_to">{{ object.partner_id.id or '' }}</field>
+        <field name="lang">{{ object.partner_id.lang }}</field>
+        <field name="auto_delete" eval="True" />
+        <field name="description">Sent when a deposit is settled</field>
+        <field name="body_html" type="html">
+            <div>
+                <p>Hello <t t-out="object.partner_id.name or ''" />,</p>
+                <p>
+                    The security deposit <strong t-out="object.name or ''" /> of
+                    your rental order <strong t-out="object.order_id.name or ''" />
+                    is settled:
+                    <t
+                        t-out="format_amount(object.amount_applied, object.currency_id) if object.currency_id else ''"
+                    /> applied to your invoices and
+                    <t
+                        t-out="format_amount(object.amount_refunded, object.currency_id) if object.currency_id else ''"
+                    /> returned. The statement is attached.
+                </p>
+                <p>Thank you.</p>
+            </div>
+        </field>
+    </record>
+</odoo>
