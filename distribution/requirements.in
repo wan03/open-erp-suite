@@ -113,6 +113,7 @@ odoo-addon-website_sale_wishlist_keep==19.0.*
 ./l10n_do_dgii_returns
 ./l10n_do_ecf
 ./l10n_do_ecf_receiver
+./l10n_do_ecf_receiver_import
 ./l10n_do_ecf_website_sale
 ./l10n_do_mis_reports
 ./l10n_do_rnc_registry

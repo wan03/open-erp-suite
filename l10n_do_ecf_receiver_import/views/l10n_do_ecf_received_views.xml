@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <odoo>
-    <!-- R23: the column "Channel" and the filter "Imported" -->
+    <!-- R23: the column "Channel" and the filter "Imported" (source "Imported e-CF": the state label "Imported" is singular in Spanish) -->
     <record id="view_l10n_do_ecf_received_list" model="ir.ui.view">
         <field name="name">l10n_do_ecf.received.list.import</field>
         <field name="model">l10n_do_ecf.received</field>
@@ -61,7 +61,7 @@
             <filter name="unanswered" position="after">
                 <filter
                     name="imported"
-                    string="Imported"
+                    string="Imported e-CF"
                     domain="[('receipt_state', '=', 'imported')]"
                 />
             </filter>

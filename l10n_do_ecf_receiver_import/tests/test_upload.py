@@ -68,7 +68,7 @@ class TestUpload(ImportCommon):
         for index, pdf_name in enumerate(
             (P31_NAME, f"factura-{fixtures.F31_ENCF}.pdf", "scan.pdf")
         ):
-            encf = f"E31000000010{index + 1}"
+            encf = f"E3100000001{index + 1:02d}"
             data = self.f31(encf)
             # Rule 2 names the e-NCF of the file of this round.
             name = pdf_name.replace(fixtures.F31_ENCF, encf)

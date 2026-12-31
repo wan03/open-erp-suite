@@ -7,6 +7,7 @@ Every module of this repository, with a one-line purpose (see `standards/naming.
 | `l10n_do_ecf`                              | Issue Dominican electronic fiscal documents (e-CF) to DGII from invoices, credit and debit notes and vendor bills.              |
 | `l10n_do_dgii_formats`                     | Build DGII's data-sending formats 606, 607, 608 and 609 from posted accounting data.                                            |
 | `l10n_do_ecf_receiver`                     | Receive suppliers' e-CF: answer with ARECF, check DGII's status, build draft bills, approve or reject (ACECF).                  |
+| `l10n_do_ecf_receiver_import`              | Import suppliers' e-CF XML files (upload, ZIP, e-mail) into draft bills with the receiver's checks; never answers the supplier. |
 | `automation_oca_mass_mailing`              | SMS steps, mailing traces with UTM reporting, and CRM figures for OCA `automation_oca`.                                         |
 | `automation_oca_goal`                      | Goals for OCA automations: stop when reached, conversions and revenue with last-touch attribution.                              |
 | `automation_oca_ab_test`                   | A/B tests of email and SMS steps of OCA automations: shares, held participants, winner by metric.                               |

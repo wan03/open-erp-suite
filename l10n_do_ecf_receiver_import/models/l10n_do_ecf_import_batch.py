@@ -85,10 +85,10 @@ class L10nDoEcfImportBatch(models.Model):
 
     # R48: counts per state
     count_total = fields.Integer(string="Files", compute="_compute_counts")
-    count_imported = fields.Integer(string="Imported", compute="_compute_counts")
-    count_refused = fields.Integer(string="Refused", compute="_compute_counts")
+    count_imported = fields.Integer(string="Files imported", compute="_compute_counts")
+    count_refused = fields.Integer(string="Files refused", compute="_compute_counts")
     count_failed = fields.Integer(string="Failed", compute="_compute_counts")
-    count_queued = fields.Integer(string="Queued", compute="_compute_counts")
+    count_queued = fields.Integer(string="Files queued", compute="_compute_counts")
     count_waiting = fields.Integer(
         string="Waiting for a setting", compute="_compute_counts"
     )

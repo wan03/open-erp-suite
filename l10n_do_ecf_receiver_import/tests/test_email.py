@@ -107,7 +107,7 @@ class TestEmail(ImportCommon):
         and not read; an upload the same day does not count."""
         self.company.l10n_do_ecf_imp_daily_limit = 3
         files = [
-            (f"199009029E31000000010{n}.xml", self.f31(f"E31000000010{n}"))
+            (f"199009029E3100000001{n:02d}.xml", self.f31(f"E3100000001{n:02d}"))
             for n in range(1, 5)
         ]
         batch = self.deliver(files)

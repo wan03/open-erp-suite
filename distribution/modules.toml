@@ -85,6 +85,11 @@ source = "suite"
 licence = "LGPL-3"
 covers = "Receive suppliers' e-CF and answer DGII"
 
+[module.l10n_do_ecf_receiver_import]
+source = "suite"
+licence = "LGPL-3"
+covers = "Import suppliers' e-CF XML files into draft bills"
+
 [module.l10n_do_dgii_formats]
 source = "suite"
 licence = "LGPL-3"
