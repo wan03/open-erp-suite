@@ -1,0 +1,163 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 open-erp-suite contributors
+     License GPL-3.0 or later (https://www.gnu.org/licenses/gpl). -->
+<odoo noupdate="1">
+    <record id="payment_method_btcpay_btc" model="payment.method">
+        <field name="name">Bitcoin</field>
+        <field name="code">btcpay_btc</field>
+        <field name="sequence">500</field>
+        <field name="active" eval="True" />
+        <field name="image" type="base64" file="payment_btcpay_coins/static/img/coin_btc.png" />
+        <field name="is_primary" eval="True" />
+        <field name="support_tokenization" eval="False" />
+        <field name="support_express_checkout" eval="False" />
+        <field name="support_manual_capture">none</field>
+        <field name="support_refund">partial</field>
+        <field name="is_btcpay_coin" eval="True" />
+        <field name="btcpay_method_codes">BTC-CHAIN</field>
+        <field name="btcpay_crypto_code">BTC</field>
+        <field name="btcpay_network">Bitcoin</field>
+        <field name="btcpay_refund_route">btcpay</field>
+        <field name="btcpay_wait_kind">bitcoin</field>
+        <field name="btcpay_at_counter" eval="False" />
+    </record>
+    <record id="payment_method_btcpay_btc_ln" model="payment.method">
+        <field name="name">Bitcoin Lightning</field>
+        <field name="code">btcpay_btc_ln</field>
+        <field name="sequence">501</field>
+        <field name="active" eval="True" />
+        <field name="image" type="base64" file="payment_btcpay_coins/static/img/coin_btc_ln.png" />
+        <field name="is_primary" eval="True" />
+        <field name="support_tokenization" eval="False" />
+        <field name="support_express_checkout" eval="False" />
+        <field name="support_manual_capture">none</field>
+        <field name="support_refund">partial</field>
+        <field name="is_btcpay_coin" eval="True" />
+        <field name="btcpay_method_codes">BTC-LN,BTC-LNURL</field>
+        <field name="btcpay_crypto_code">BTC</field>
+        <field name="btcpay_network">Lightning</field>
+        <field name="btcpay_refund_route">btcpay</field>
+        <field name="btcpay_wait_kind">lightning</field>
+        <field name="btcpay_at_counter" eval="True" />
+    </record>
+    <record id="payment_method_btcpay_usdt_tron" model="payment.method">
+        <field name="name">USDT (Tron)</field>
+        <field name="code">btcpay_usdt_tron</field>
+        <field name="sequence">502</field>
+        <field name="active" eval="True" />
+        <field name="image" type="base64" file="payment_btcpay_coins/static/img/coin_usdt_tron.png" />
+        <field name="is_primary" eval="True" />
+        <field name="support_tokenization" eval="False" />
+        <field name="support_express_checkout" eval="False" />
+        <field name="support_manual_capture">none</field>
+        <field name="support_refund">partial</field>
+        <field name="is_btcpay_coin" eval="True" />
+        <field name="btcpay_method_codes">USDT-TRON</field>
+        <field name="btcpay_crypto_code">USDT</field>
+        <field name="btcpay_network">Tron</field>
+        <field name="btcpay_refund_route">manual</field>
+        <field name="btcpay_address_rule">tron</field>
+        <field name="btcpay_wait_kind">usdt</field>
+        <field name="btcpay_at_counter" eval="True" />
+    </record>
+    <record id="payment_method_btcpay_usdt_eth" model="payment.method">
+        <field name="name">USDT (Ethereum)</field>
+        <field name="code">btcpay_usdt_eth</field>
+        <field name="sequence">503</field>
+        <field name="active" eval="True" />
+        <field name="image" type="base64" file="payment_btcpay_coins/static/img/coin_usdt_eth.png" />
+        <field name="is_primary" eval="True" />
+        <field name="support_tokenization" eval="False" />
+        <field name="support_express_checkout" eval="False" />
+        <field name="support_manual_capture">none</field>
+        <field name="support_refund">partial</field>
+        <field name="is_btcpay_coin" eval="True" />
+        <field name="btcpay_method_codes">USDT-ETHEREUM</field>
+        <field name="btcpay_crypto_code">USDT</field>
+        <field name="btcpay_network">Ethereum</field>
+        <field name="btcpay_refund_route">manual</field>
+        <field name="btcpay_address_rule">evm</field>
+        <field name="btcpay_wait_kind">usdt</field>
+        <field name="btcpay_at_counter" eval="False" />
+    </record>
+    <record id="payment_method_btcpay_usdt_polygon" model="payment.method">
+        <field name="name">USDT (Polygon)</field>
+        <field name="code">btcpay_usdt_polygon</field>
+        <field name="sequence">504</field>
+        <field name="active" eval="True" />
+        <field name="image" type="base64" file="payment_btcpay_coins/static/img/coin_usdt_polygon.png" />
+        <field name="is_primary" eval="True" />
+        <field name="support_tokenization" eval="False" />
+        <field name="support_express_checkout" eval="False" />
+        <field name="support_manual_capture">none</field>
+        <field name="support_refund">partial</field>
+        <field name="is_btcpay_coin" eval="True" />
+        <field name="btcpay_method_codes">USDT-POLYGON</field>
+        <field name="btcpay_crypto_code">USDT</field>
+        <field name="btcpay_network">Polygon</field>
+        <field name="btcpay_refund_route">manual</field>
+        <field name="btcpay_address_rule">evm</field>
+        <field name="btcpay_wait_kind">usdt</field>
+        <field name="btcpay_at_counter" eval="True" />
+    </record>
+    <record id="payment_method_btcpay_usdt_bsc" model="payment.method">
+        <field name="name">USDT (BNB Smart Chain)</field>
+        <field name="code">btcpay_usdt_bsc</field>
+        <field name="sequence">505</field>
+        <field name="active" eval="False" />
+        <field name="image" type="base64" file="payment_btcpay_coins/static/img/coin_usdt_bsc.png" />
+        <field name="is_primary" eval="True" />
+        <field name="support_tokenization" eval="False" />
+        <field name="support_express_checkout" eval="False" />
+        <field name="support_manual_capture">none</field>
+        <field name="support_refund">partial</field>
+        <field name="is_btcpay_coin" eval="True" />
+        <field name="btcpay_method_codes">USDT-BSC</field>
+        <field name="btcpay_crypto_code">USDT</field>
+        <field name="btcpay_network">BNB Smart Chain</field>
+        <field name="btcpay_refund_route">manual</field>
+        <field name="btcpay_address_rule">evm</field>
+        <field name="btcpay_wait_kind">usdt</field>
+        <field name="btcpay_at_counter" eval="True" />
+    </record>
+    <record id="payment_method_btcpay_usdt_liquid" model="payment.method">
+        <field name="name">USDT (Liquid)</field>
+        <field name="code">btcpay_usdt_liquid</field>
+        <field name="sequence">506</field>
+        <field name="active" eval="True" />
+        <field name="image" type="base64" file="payment_btcpay_coins/static/img/coin_usdt_liquid.png" />
+        <field name="is_primary" eval="True" />
+        <field name="support_tokenization" eval="False" />
+        <field name="support_express_checkout" eval="False" />
+        <field name="support_manual_capture">none</field>
+        <field name="support_refund">partial</field>
+        <field name="is_btcpay_coin" eval="True" />
+        <field name="btcpay_method_codes">USDT-CHAIN</field>
+        <field name="btcpay_crypto_code">USDT</field>
+        <field name="btcpay_network">Liquid</field>
+        <field name="btcpay_refund_route">manual</field>
+        <field name="btcpay_address_rule">liquid</field>
+        <field name="btcpay_wait_kind">usdt</field>
+        <field name="btcpay_at_counter" eval="True" />
+    </record>
+    <record id="payment_method_btcpay_xmr" model="payment.method">
+        <field name="name">Monero</field>
+        <field name="code">btcpay_xmr</field>
+        <field name="sequence">507</field>
+        <field name="active" eval="True" />
+        <field name="image" type="base64" file="payment_btcpay_coins/static/img/coin_xmr.png" />
+        <field name="is_primary" eval="True" />
+        <field name="support_tokenization" eval="False" />
+        <field name="support_express_checkout" eval="False" />
+        <field name="support_manual_capture">none</field>
+        <field name="support_refund">partial</field>
+        <field name="is_btcpay_coin" eval="True" />
+        <field name="btcpay_method_codes">XMR-CHAIN</field>
+        <field name="btcpay_crypto_code">XMR</field>
+        <field name="btcpay_network">Monero</field>
+        <field name="btcpay_refund_route">manual</field>
+        <field name="btcpay_address_rule">monero</field>
+        <field name="btcpay_wait_kind">monero</field>
+        <field name="btcpay_at_counter" eval="False" />
+    </record>
+</odoo>

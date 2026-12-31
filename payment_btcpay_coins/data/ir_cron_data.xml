@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 open-erp-suite contributors
+     License GPL-3.0 or later (https://www.gnu.org/licenses/gpl). -->
+<odoo noupdate="1">
+    <record id="cron_btcpay_store_methods" model="ir.cron">
+        <field name="name">BTCPay: read the coins enabled in each store</field>
+        <field name="model_id" ref="payment.model_payment_provider" />
+        <field name="state">code</field>
+        <field name="code">model._cron_btcpay_refresh_store_methods()</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">hours</field>
+    </record>
+    <record id="cron_btcpay_stuck_pending" model="ir.cron">
+        <field name="name">BTCPay: crypto payments still pending</field>
+        <field name="model_id" ref="payment.model_payment_transaction" />
+        <field name="state">code</field>
+        <field name="code">model._cron_btcpay_stuck_pending()</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
+    </record>
+    <record id="cron_btcpay_delivery_cleanup" model="ir.cron">
+        <field name="name">BTCPay: delete old webhook deliveries</field>
+        <field name="model_id" ref="model_payment_btcpay_delivery" />
+        <field name="state">code</field>
+        <field name="code">model._cron_cleanup()</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
+    </record>
+</odoo>

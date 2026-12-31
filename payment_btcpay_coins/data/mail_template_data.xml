@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 open-erp-suite contributors
+     License GPL-3.0 or later (https://www.gnu.org/licenses/gpl). -->
+<odoo noupdate="1">
+    <!-- R43: sent when a pending crypto payment is confirmed. -->
+    <record id="mail_template_payment_confirmed" model="mail.template">
+        <field name="name">Crypto payment: confirmed</field>
+        <field name="model_id" ref="payment.model_payment_transaction" />
+        <field
+            name="subject"
+        >Payment confirmed: {{ object.btcpay_document_names or object.reference or '' }}</field>
+        <field
+            name="email_from"
+        >{{ (object.company_id.email_formatted or user.email_formatted or '') }}</field>
+        <field name="partner_to">{{ object.partner_id.id or '' }}</field>
+        <field name="lang">{{ object.partner_lang or object.partner_id.lang or '' }}</field>
+        <field name="auto_delete" eval="True" />
+        <field name="body_html" type="html">
+<div>
+    <p>Hello <t t-out="object.partner_name or object.partner_id.name or ''" />,</p>
+    <p>The network confirmed your payment.</p>
+    <ul>
+        <li>Paid: <t t-out="object.btcpay_document_names or ''" /></li>
+        <li>Amount: <t
+                    t-out="format_amount(object.amount, object.currency_id) if object.currency_id else ''"
+                /></li>
+        <li t-if="object.payment_method_id">Coin: <t
+                    t-out="object.payment_method_id.name or ''"
+                /></li>
+    </ul>
+    <p t-if="object.btcpay_portal_url">
+        <a t-att-href="object.btcpay_portal_url">See the document</a>
+    </p>
+    <p>Thank you!</p>
+</div>
+        </field>
+    </record>
+
+    <!-- R57: sent to the customer when a review of their payment is opened. -->
+    <record id="mail_template_review_customer" model="mail.template">
+        <field name="name">Crypto payment: under review</field>
+        <field name="model_id" ref="model_payment_btcpay_review" />
+        <field
+            name="subject"
+        >We are reviewing your payment {{ object.transaction_id.reference or '' }}</field>
+        <field
+            name="email_from"
+        >{{ (object.company_id.email_formatted or user.email_formatted or '') }}</field>
+        <field name="partner_to">{{ object.partner_id.id or '' }}</field>
+        <field
+            name="lang"
+        >{{ object.transaction_id.partner_lang or object.partner_id.lang or '' }}</field>
+        <field name="auto_delete" eval="True" />
+        <field name="body_html" type="html">
+<div>
+    <p>Hello <t t-out="object.partner_id.name or ''" />,</p>
+    <p t-out="object.customer_message or ''" />
+    <p t-if="object.document_names">Paid: <t t-out="object.document_names or ''" /></p>
+</div>
+        </field>
+    </record>
+</odoo>

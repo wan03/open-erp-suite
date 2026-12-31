@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 open-erp-suite contributors
+     License GPL-3.0 or later (https://www.gnu.org/licenses/gpl). -->
+<odoo>
+    <!-- R10: one line under each coin of the payment form. -->
+    <template id="method_form" inherit_id="payment.method_form">
+        <xpath expr="//div[@for='o_payment_radio']" position="inside">
+            <t t-if="provider_sudo.code == 'btcpayserver'">
+                <t
+                    t-set="btcpay_line"
+                    t-value="pm_sudo._btcpay_coin_line(provider_sudo, currency)"
+                />
+                <div
+                    t-if="btcpay_line"
+                    class="o_btcpay_coin_line w-100 mb-0 ms-4 small text-600"
+                    t-out="btcpay_line"
+                />
+            </t>
+        </xpath>
+    </template>
+
+    <!-- R41: our messages for BTCPay transactions on the status and landing pages. -->
+    <template id="state_header" inherit_id="payment.state_header">
+        <xpath expr="//t[@t-if='not status_message']" position="after">
+            <t
+                t-if="tx.provider_code == 'btcpayserver' and tx.operation != 'refund' and tx.state in ('pending', 'done', 'cancel', 'error')"
+            >
+                <t
+                    t-set="status_message"
+                    t-value="tx.sudo()._btcpay_customer_message()"
+                />
+            </t>
+        </xpath>
+    </template>
+
+    <!-- R9, R70: the checkout refused before any call to BTCPay. -->
+    <template id="checkout_refused" name="Crypto checkout refused">
+        <t t-call="portal.frontend_layout">
+            <div class="wrap">
+                <div class="container my-5">
+                    <div class="alert alert-warning o_btcpay_checkout_refused">
+                        <t t-out="message" />
+                    </div>
+                    <a href="/my" class="btn btn-primary">My account</a>
+                </div>
+            </div>
+        </t>
+    </template>
+</odoo>
