@@ -233,7 +233,8 @@ class TestQuotation(SaleBTCPayCommon):
         self.settle(tx, paid="0.00100000")
         self.assertEqual(tx.state, "done")
         self.assertFalse(self.reviews(tx))
-        refusal = UserError(self.env._("No seat is left for this event."))
+        spanish = self.env["sale.order"].with_context(lang="es_DO").env
+        refusal = UserError(spanish._("No seat is left for this event."))
 
         def refuse(orders, *args, **kwargs):
             # Other modules call it on empty recordsets, where nothing happens.

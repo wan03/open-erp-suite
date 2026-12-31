@@ -52,8 +52,12 @@ class TestTour(ShopBTCPayCommon):
         self.assertEqual(tx.payment_method_id, self.coin_ln)
         self.assertEqual(tx.btcpay_place_id.code, "shop")
         self.assertEqual(tx.sale_order_ids.partner_id.email, "pedro@ejemplo.test")
+        # Only Lightning is offered by the BTCPay invoice (R8). The browser
+        # runs on the real clock, so the store snapshot read at 12:00 is stale
+        # and both of the coin's BTCPay ids are sent.
         self.assertEqual(
-            self.fake.invoices["INV1"]["checkout"]["paymentMethods"], ["BTC-LN"]
+            self.fake.invoices["INV1"]["checkout"]["paymentMethods"],
+            ["BTC-LN", "BTC-LNURL"],
         )
 
     def test_102_shop_tour(self):
