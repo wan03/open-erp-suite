@@ -161,7 +161,7 @@ class AccountCryptoHoldingLine(models.TransientModel):
     coin_id = fields.Many2one(
         "account.crypto.coin", string="Crypto asset", readonly=True
     )
-    place_id = fields.Many2one("account.crypto.place", string="Place", readonly=True)
+    place_id = fields.Many2one("account.crypto.place", readonly=True)
     quantity_text = fields.Char(string="Quantity", readonly=True)
     quantity = fields.Float(string="Quantity (display)", digits=(36, 18), readonly=True)
     cost = fields.Monetary(readonly=True)

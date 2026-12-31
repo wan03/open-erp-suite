@@ -516,7 +516,6 @@ class AccountCryptoOtherOutWizard(models.TransientModel):
     quantity_text = fields.Char(string="Quantity", required=True)
     account_id = fields.Many2one(
         "account.account",
-        string="Account",
         required=True,
         domain="[('company_ids', 'in', company_id)]",
     )

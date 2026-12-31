@@ -452,7 +452,7 @@ class AccountCryptoMovement(models.Model):
         if plan.policy.lot_pooling != "company":
             domain.append(("place_id", "=", self.place_id.id))
         states = [plan.lot_state(lot) for lot in Lot.search(domain)]
-        for key, state in plan.lots.items():
+        for state in plan.lots.values():
             if state not in states and state["qty"] > 0:
                 same_place = state["place"] == self.place_id
                 if state["coin"] == self.place_id.coin_id and (

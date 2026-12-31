@@ -43,9 +43,12 @@ class AccountCryptoLog(models.Model):
     duration = fields.Float(string="Duration (s)", readonly=True)
 
     def write(self, vals):
-        raise UserError(self.env._("Crypto log rows cannot be changed."))
+        if self:
+            raise UserError(self.env._("Crypto log rows cannot be changed."))
+        return super().write(vals)
 
-    def unlink(self):
+    @api.ondelete(at_uninstall=False)
+    def _unlink_never(self):
         raise UserError(self.env._("Crypto log rows cannot be deleted."))
 
     @api.model

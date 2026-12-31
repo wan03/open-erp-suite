@@ -48,8 +48,9 @@ class AccountCryptoRemeasureWizard(models.TransientModel):
     def _crypto_connector_price(self, coin, cutoff):
         """Extension point for P11 ``connector_ticker`` (R29): a connector
         module returns a price record taken now from an exchange's ticker,
-        or None. Without one, only prices recorded or typed are used."""
-        return None
+        or an empty one. Without a connector, only prices recorded or typed
+        are used."""
+        return self.env["account.crypto.price"]
 
     def _crypto_price(self, coin, new):
         cutoff = self._crypto_cutoff()
@@ -209,7 +210,6 @@ class AccountCryptoRemeasurePrice(models.TransientModel):
     price_text = fields.Char(string="Price", required=True)
     currency_id = fields.Many2one(
         "res.currency",
-        string="Currency",
         required=True,
         default=lambda self: self.env.ref("base.USD", raise_if_not_found=False),
     )
