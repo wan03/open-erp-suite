@@ -88,9 +88,7 @@ class TestSettingsAccess(SettingsAccessCommon, TransactionCase):
             form.l10n_do_ecf_rcv_limit_seed_minute = 5
             form.l10n_do_ecf_rcv_limit_failures = 4
         form.record.execute()
-        self.assertEqual(
-            self.icp.get_param(RATE_LIMIT_PARAM % ("seed", "minute")), "5"
-        )
+        self.assertEqual(self.icp.get_param(RATE_LIMIT_PARAM % ("seed", "minute")), "5")
         self.assertEqual(self.icp.get_param(FAILURE_LIMIT_PARAM), "4")
         self.assertEqual(self.icp.get_param(GLOBAL_LIMIT_PARAM), "333")
 
