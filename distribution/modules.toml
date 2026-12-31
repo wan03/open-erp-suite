@@ -137,6 +137,12 @@ source = "suite"
 licence = "AGPL-3"
 covers = "Campaign templates for marketing journeys: save, share, start from one, built-in examples"
 
+# Charges with a payment link (specs/payment_charge_request.md, step 1): in no profile
+[module.payment_charge_request]
+source = "suite"
+licence = "LGPL-3"
+covers = "Charges from contacts and invoices: a payment link and QR code paid through any provider"
+
 # OCA modules of profile do-accounting (oca-replacements 5.1) ------------------------
 
 # A1
@@ -938,6 +944,13 @@ source = "suite"
 licence = "AGPL-3"
 covers = "Rental prices by hour, day, week and month, with bulk prices"
 
+# Rentals: late returns and deposits, step 1 (spec issue #220, issue #229). In no
+# profile.
+[module.rental_return]
+source = "suite"
+licence = "AGPL-3"
+covers = "Rental returns: due moments, overdue list and reminders, damage, loss, charges and their invoices"
+
 [module.sale_start_end_dates]
 source = "oca"
 repo = "OCA/sale-workflow"
@@ -956,3 +969,74 @@ dependency_only = true
 source = "suite"
 licence = "LGPL-3"
 covers = "Binance Pay for businesses with a Binance merchant account: orders, webhooks, states, refunds"
+
+# Language models the business chooses (specs/crm_lead_suggestion.md, step 1). In no
+# profile.
+[module.language_model_provider]
+source = "suite"
+licence = "LGPL-3"
+covers = "Language models the business chooses: providers, legal choices, masking, request log"
+
+# Provider kind Ollama for language_model_provider (specs/crm_lead_suggestion.md,
+# step 2a). In no profile.
+[module.language_model_provider_ollama]
+source = "suite"
+licence = "LGPL-3"
+covers = "Language models on the business's own server, through Ollama"
+
+# Provider kind for OpenAI-compatible hosted services, for language_model_provider
+# (specs/crm_lead_suggestion.md, step 2b). In no profile.
+[module.language_model_provider_openai]
+source = "suite"
+licence = "LGPL-3"
+covers = "Paid hosted language models through the OpenAI-compatible API, with the business's own key"
+
+# Payroll foundation (specs/hr-payroll-survey.md §5.2 and §6 H1, H2; issue #239). In no
+# profile yet: the survey's do-payroll profile is a separate issue (survey R3).
+# E1-E4, E6, E10, E12 (part)
+[module.payroll]
+source = "oca"
+repo = "OCA/payroll"
+licence = "LGPL-3"
+covers = "Salary structures and rules, payslips, payslip batches, worked days from the schedule and leaves, payslip PDF and email"
+
+# E8
+[module.payroll_account]
+source = "oca"
+repo = "OCA/payroll"
+licence = "LGPL-3"
+covers = "A journal entry for each confirmed payslip, from accounts set on the salary rules"
+
+# E5: OCA modules ported here from their 18.0 branches (survey H2); see their VENDORED.md
+[module.base_time_parameter]
+source = "suite"
+licence = "LGPL-3"
+covers = "Parameters whose value changes on dates, per company, read by date from any model"
+
+[module.payroll_rule_time_parameter]
+source = "suite"
+licence = "LGPL-3"
+covers = "Dated figures for salary rules: a rule reads the value valid on the payslip's start date"
+
+# E4, E10 (survey H1): our corrections of released payroll until OCA releases PRs #345,
+# #336 and #330; see payroll_worked_days_fix/readme/DESCRIPTION.md for when to remove it.
+[module.payroll_worked_days_fix]
+source = "suite"
+licence = "LGPL-3"
+covers = "Payslips in months with public holidays, payslip emails that reach the employee, worked days within the employment dates"
+
+# Crypto payments (issue #222, base of #216): the BTCPay Server team's provider, ported
+# here from its 20.0 branch. GPL-3, so only GPL-3 or AGPL-3 modules may depend on it
+# (standards/licences.md). In no profile yet.
+[module.payment_btcpayserver]
+source = "suite"
+licence = "GPL-3"
+covers = "Payments in cryptocurrencies through a BTCPay Server store, with refunds"
+
+# Test-only: holds the payment_btcpayserver tests of the shop, online quotation, portal
+# invoice and payment link flows, which need website_sale. It is in no profile and must
+# not be installed on a database in use. It is listed only because every installable
+# addon at the repository root needs a catalogue entry (R20).
+[module.payment_btcpayserver_flow_test]
+source = "suite"
+licence = "GPL-3"

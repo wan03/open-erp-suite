@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!-- Copyright 2026 open-erp-suite contributors
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <record id="rental_extend_wizard_form" model="ir.ui.view">
+        <field name="name">rental.extend.wizard.form</field>
+        <field name="model">rental.extend.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Extend rental">
+                <group>
+                    <field name="rental_id" readonly="1" />
+                    <field name="start_date" />
+                    <field name="end_date" />
+                </group>
+                <footer>
+                    <button
+                        name="action_create_quotation"
+                        type="object"
+                        string="Create quotation"
+                        class="btn-primary"
+                        data-hotkey="q"
+                    />
+                    <button special="cancel" string="Cancel" data-hotkey="x" />
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>
