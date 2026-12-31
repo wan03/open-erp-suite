@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!-- Copyright 2026 open-erp-suite contributors
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <!-- R15 -->
+    <menuitem
+        id="menu_rental_returns"
+        name="Returns"
+        parent="rental_base.menu_rental_root"
+        sequence="12"
+        groups="sales_team.group_sale_salesman,stock.group_stock_user"
+    />
+    <menuitem
+        id="menu_rental_overdue_returns"
+        name="Overdue returns"
+        parent="menu_rental_returns"
+        action="sale_rental_overdue_action"
+        sequence="5"
+    />
+    <menuitem
+        id="menu_rental_pending_returns"
+        name="All pending returns"
+        parent="menu_rental_returns"
+        action="sale_rental_pending_action"
+        sequence="10"
+    />
+    <menuitem
+        id="menu_rental_charges"
+        name="Rental charges"
+        parent="menu_rental_returns"
+        action="rental_charge_action"
+        sequence="20"
+    />
+    <menuitem
+        id="menu_rental_reminder_steps"
+        name="Overdue reminder steps"
+        parent="menu_rental_returns"
+        action="rental_reminder_step_action"
+        sequence="30"
+        groups="rental_return.group_rental_charge_manager"
+    />
+    <menuitem
+        id="menu_rental_legal_settings"
+        name="Legal settings"
+        parent="menu_rental_returns"
+        action="rental_legal_settings_action"
+        sequence="40"
+        groups="account.group_account_manager"
+    />
+    <menuitem
+        id="menu_rental_legal_settings_accounting"
+        name="Legal settings of rentals"
+        parent="account.menu_finance_configuration"
+        action="rental_legal_settings_action"
+        sequence="90"
+        groups="account.group_account_manager"
+    />
+</odoo>
