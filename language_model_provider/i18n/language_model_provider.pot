@@ -1,0 +1,1106 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* language_model_provider
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-31 15:52+0000\n"
+"PO-Revision-Date: 2026-12-31 15:52+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: language_model_provider
+#. odoo-python
+#: code:addons/language_model_provider/models/language_model_provider.py:0
+msgid "%(field)s must be between %(low)s and %(high)s."
+msgstr ""
+
+#. module: language_model_provider
+#: model:ir.model.fields,help:language_model_provider.field_res_company__language_model_monthly_requests
+#: model:ir.model.fields,help:language_model_provider.field_res_company__language_model_user_monthly_requests
+#: model:ir.model.fields,help:language_model_provider.field_res_config_settings__language_model_monthly_requests
+#: model:ir.model.fields,help:language_model_provider.field_res_config_settings__language_model_user_monthly_requests
+msgid "0 means no limit."
+msgstr ""
+
+#. module: language_model_provider
+#: model_terms:ir.ui.view,arch_db:language_model_provider.res_config_settings_view_form
+msgid "0 means no limit. A month is a calendar month in UTC."
+msgstr ""
+
+#. module: language_model_provider
+#: model_terms:ir.ui.view,arch_db:language_model_provider.language_model_provider_view_form
+msgid "<span class=\"text-muted me-2\">A key is saved.</span>"
+msgstr ""
+
+#. module: language_model_provider
+#: model_terms:ir.actions.act_window,help:language_model_provider.language_model_provider_action
+msgid ""
+"A provider says how to reach one language model: on a server of the\n"
+"                business, or through a paid service with the business's own key."
+msgstr ""
+
+#. module: language_model_provider
+#: model:ir.model.fields,field_description:language_model_provider.field_language_model_provider__api_key
+msgid "Access key"
+msgstr ""
+
+#. module: language_model_provider
+#: model:ir.model.fields.selection,name:language_model_provider.selection__language_model_request__error_kind__tool_call
+msgid "Action requested"
+msgstr ""
+
+#. module: language_model_provider
+#: model:ir.model.fields,field_description:language_model_provider.field_language_model_provider__active
+msgid "Active"
+msgstr ""
+
+#. module: language_model_provider
+#: model_terms:ir.actions.act_window,help:language_model_provider.language_model_provider_action
+msgid "Add a language model provider"
+msgstr ""
+
+#. module: language_model_provider
+#: model:ir.model.fields,field_description:language_model_provider.field_res_company__language_model_enabled
+#: model:ir.model.fields,field_description:language_model_provider.field_res_config_settings__language_model_enabled
+msgid "Allow the use of language models"
+msgstr ""
+
+#. module: language_model_provider
+#. odoo-python
+#: code:addons/language_model_provider/models/language_model_provider.py:0
+msgid "An access key is only sent over https:// (or to this same machine)."
+msgstr ""
+
+#. module: language_model_provider
+#: model:ir.model.fields.selection,name:language_model_provider.selection__language_model_request__status__cache
+msgid "Answer reused"
+msgstr ""
+
+#. module: language_model_provider
+#: model:ir.model.fields.selection,name:language_model_provider.selection__language_model_request__status__ok
+msgid "Answered"
+msgstr ""
+
+#. module: language_model_provider
+#: model_terms:ir.ui.view,arch_db:language_model_provider.language_model_provider_view_form
+#: model_terms:ir.ui.view,arch_db:language_model_provider.language_model_provider_view_search
+msgid "Archived"
+msgstr ""
+
+#. module: language_model_provider
+#: model:ir.model.fields,field_description:language_model_provider.field_res_company__language_model_personal_data_basis
+#: model:ir.model.fields,field_description:language_model_provider.field_res_config_settings__language_model_personal_data_basis
+#: model_terms:ir.ui.view,arch_db:language_model_provider.res_config_settings_view_form
+msgid "Basis for sending personal data to the model"
+msgstr ""
+
+#. module: language_model_provider
+#. odoo-python
+#: code:addons/language_model_provider/models/res_company.py:0
+msgid ""
+"Before turning language models on, choose the basis for sending personal "
+"data."
+msgstr ""
+
+#. module: language_model_provider
+#: model:ir.model.fields,field_description:language_model_provider.field_language_model_request__chars_sent
+msgid "Characters sent"
+msgstr ""
+
+#. module: language_model_provider
+#: model:ir.model.fields,field_description:language_model_provider.field_language_model_legal_choice__value_label
+msgid "Choice"
+msgstr ""
+
+#. module: language_model_provider
+#: model:ir.model.fields,help:language_model_provider.field_res_company__language_model_personal_data_basis
+#: model:ir.model.fields,help:language_model_provider.field_res_company__language_model_transfer_basis
+#: model_terms:ir.ui.view,arch_db:language_model_provider.res_config_settings_view_form
+msgid ""
+"Choose according to your legal adviser's criteria. The application does not "
+"decide for you, and keeps who chose and when."
+msgstr ""
+
+#. module: language_model_provider
+#: model:ir.model.fields,field_description:language_model_provider.field_language_model_legal_choice__user_id
+msgid "Chosen by"
+msgstr ""
+
+#. module: language_model_provider
+#. odoo-python
+#: code:addons/language_model_provider/models/language_model_legal_choice.py:0
+msgid "Chosen by %(user)s on %(date)s"
+msgstr ""
+
+#. module: language_model_provider
+#: model:ir.model.fields.selection,name:language_model_provider.selection__res_company__language_model_personal_data_basis__relationship
+msgid "Commercial or contractual relationship with the contact"
+msgstr ""
+
+#. module: language_model_provider
+#: model:ir.model,name:language_model_provider.model_res_company
+#: model:ir.model.fields,field_description:language_model_provider.field_language_model_provider__company_ids
+msgid "Companies"
+msgstr ""
+
+#. module: language_model_provider
+#: model:ir.model.fields,field_description:language_model_provider.field_language_model_legal_choice__company_id
+#: model:ir.model.fields,field_description:language_model_provider.field_language_model_request__company_id
+#: model_terms:ir.ui.view,arch_db:language_model_provider.language_model_legal_choice_view_search
+msgid "Company"
+msgstr ""
+
+#. module: language_model_provider
+#: model:ir.model.fields,field_description:language_model_provider.field_language_model_request__company_currency_id
+#: model:ir.model.fields,field_description:language_model_provider.field_res_config_settings__language_model_currency_id
+msgid "Company currency"
+msgstr ""
+
+#. module: language_model_provider
+#: model:ir.model,name:language_model_provider.model_res_config_settings
+msgid "Config Settings"
+msgstr ""
+
+#. module: language_model_provider
+#: model:ir.model.fields,field_description:language_model_provider.field_res_partner__language_model_consent_date
+#: model:ir.model.fields,field_description:language_model_provider.field_res_users__language_model_consent_date
+msgid "Consent for language models"
+msgstr ""
+
+#. module: language_model_provider
+#. odoo-python
+#: code:addons/language_model_provider/models/res_partner.py:0
+msgid "Consent for language models recorded by %(user)s."
+msgstr ""
+
+#. module: language_model_provider
+#. odoo-python
+#: code:addons/language_model_provider/models/res_partner.py:0
+msgid "Consent for language models withdrawn by %(user)s."
+msgstr ""
+
+#. module: language_model_provider
+#: model:ir.model.fields,field_description:language_model_provider.field_res_partner__language_model_consent_user_id
+#: model:ir.model.fields,field_description:language_model_provider.field_res_users__language_model_consent_user_id
+msgid "Consent recorded by"
+msgstr ""
+
+#. module: language_model_provider
+#: model:ir.model.fields.selection,name:language_model_provider.selection__res_company__language_model_personal_data_basis__consent
+msgid "Consent recorded for the contact"
+msgstr ""
+
+#. module: language_model_provider
+#: model:ir.model,name:language_model_provider.model_res_partner
+msgid "Contact"
+msgstr ""
+
+#. module: language_model_provider
+#: model:ir.model.fields.selection,name:language_model_provider.selection__language_model_request__error_kind__filtered
+msgid "Content filter"
+msgstr ""
+
+#. module: language_model_provider
+#: model:ir.model.fields,field_description:language_model_provider.field_language_model_request__cost
+msgid "Cost"
+msgstr ""
+
+#. module: language_model_provider
+#: model:ir.model.fields,field_description:language_model_provider.field_language_model_request__cost_company
+msgid "Cost (company currency)"
+msgstr ""
+
+#. module: language_model_provider
+#: model:ir.model.fields,field_description:language_model_provider.field_language_model_request__cost_currency_id
+msgid "Cost currency"
+msgstr ""
+
+#. module: language_model_provider
+#. odoo-python
+#: code:addons/language_model_provider/tools/request.py:0
+msgid "Could not connect to the model's service (%(provider)s)."
+msgstr ""
+
+#. module: language_model_provider
+#: model:ir.model.fields,field_description:language_model_provider.field_language_model_legal_choice__create_uid
+#: model:ir.model.fields,field_description:language_model_provider.field_language_model_provider__create_uid
+#: model:ir.model.fields,field_description:language_model_provider.field_language_model_request__create_uid
+msgid "Created by"
+msgstr ""
+
+#. module: language_model_provider
+#: model:ir.model.fields,field_description:language_model_provider.field_language_model_legal_choice__create_date
+#: model:ir.model.fields,field_description:language_model_provider.field_language_model_provider__create_date
+#: model:ir.model.fields,field_description:language_model_provider.field_language_model_request__create_date
+msgid "Created on"
+msgstr ""
+
+#. module: language_model_provider
+#: model:ir.model.fields,field_description:language_model_provider.field_language_model_provider__currency_id
+msgid "Currency"
+msgstr ""
+
+#. module: language_model_provider
+#: model:ir.model.fields,field_description:language_model_provider.field_language_model_legal_choice__date
+#: model:ir.model.fields,field_description:language_model_provider.field_language_model_request__date
+msgid "Date"
+msgstr ""
+
+#. module: language_model_provider
+#. odoo-python
+#: code:addons/language_model_provider/models/language_model_legal_choice.py:0
+msgid "Decision of the business"
+msgstr ""
+
+#. module: language_model_provider
+#: model:ir.model.fields,field_description:language_model_provider.field_language_model_legal_choice__display_name
+#: model:ir.model.fields,field_description:language_model_provider.field_language_model_provider__display_name
+#: model:ir.model.fields,field_description:language_model_provider.field_language_model_request__display_name
+#: model:ir.model.fields,field_description:language_model_provider.field_res_company__display_name
+#: model:ir.model.fields,field_description:language_model_provider.field_res_config_settings__display_name
+#: model:ir.model.fields,field_description:language_model_provider.field_res_partner__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: language_model_provider
+#: model:ir.model.fields.selection,name:language_model_provider.selection__res_company__language_model_personal_data_basis__dissociated
+msgid "Dissociated (masked) data only"
+msgstr ""
+
+#. module: language_model_provider
+#: model:ir.model.fields.selection,name:language_model_provider.selection__res_company__language_model_transfer_basis__none
+msgid "Do not send data out of the country"
+msgstr ""
+
+#. module: language_model_provider
+#: model:ir.model.fields,field_description:language_model_provider.field_language_model_request__res_id
+msgid "Document"
+msgstr ""
+
+#. module: language_model_provider
+#: model:ir.model.fields,field_description:language_model_provider.field_language_model_request__res_model
+msgid "Document model"
+msgstr ""
+
+#. module: language_model_provider
+#: model_terms:ir.actions.act_window,help:language_model_provider.language_model_request_action
+msgid ""
+"Each attempt to use a language model writes one row here, without the\n"
+"                texts sent or received."
+msgstr ""
+
+#. module: language_model_provider
+#: model:ir.model.fields.selection,name:language_model_provider.selection__language_model_request__status__error
+msgid "Error"
+msgstr ""
+
+#. module: language_model_provider
+#: model:ir.model.fields,field_description:language_model_provider.field_language_model_request__error_code
+msgid "Error Code"
+msgstr ""
+
+#. module: language_model_provider
+#: model:ir.model.fields,field_description:language_model_provider.field_language_model_request__error_kind
+msgid "Error Kind"
+msgstr ""
+
+#. module: language_model_provider
+#: model_terms:ir.ui.view,arch_db:language_model_provider.language_model_request_view_search
+msgid "Errors"
+msgstr ""
+
+#. module: language_model_provider
+#: model_terms:ir.ui.view,arch_db:language_model_provider.language_model_provider_view_form
+msgid "Every company"
+msgstr ""
+
+#. module: language_model_provider
+#: model:ir.model.fields,field_description:language_model_provider.field_res_partner__language_model_excluded
+#: model:ir.model.fields,field_description:language_model_provider.field_res_users__language_model_excluded
+msgid "Exclude from processing with language models"
+msgstr ""
+
+#. module: language_model_provider
+#: model:ir.model.fields.selection,name:language_model_provider.selection__language_model_request__status__excluded
+msgid "Excluded contact"
+msgstr ""
+
+#. module: language_model_provider
+#: model:ir.model.fields,field_description:language_model_provider.field_language_model_provider__failure_count
+msgid "Failure Count"
+msgstr ""
+
+#. module: language_model_provider
+#: model:ir.model.fields,field_description:language_model_provider.field_language_model_provider__failure_threshold
+msgid "Failures in a row before pausing"
+msgstr ""
+
+#. module: language_model_provider
+#: model:ir.model.fields,field_description:language_model_provider.field_language_model_request__fields_sent
+msgid "Fields Sent"
+msgstr ""
+
+#. module: language_model_provider
+#: model:ir.model.fields,field_description:language_model_provider.field_language_model_request__http_status
+msgid "HTTP status"
+msgstr ""
+
+#. module: language_model_provider
+#: model:ir.actions.act_window,name:language_model_provider.language_model_legal_choice_action
+#: model:ir.ui.menu,name:language_model_provider.menu_language_model_legal_choice
+#: model_terms:ir.ui.view,arch_db:language_model_provider.language_model_legal_choice_view_list
+#: model_terms:ir.ui.view,arch_db:language_model_provider.language_model_legal_choice_view_search
+#: model_terms:ir.ui.view,arch_db:language_model_provider.res_config_settings_view_form
+msgid "History of decisions"
+msgstr ""
+
+#. module: language_model_provider
+#: model:ir.model.fields,field_description:language_model_provider.field_language_model_legal_choice__id
+#: model:ir.model.fields,field_description:language_model_provider.field_language_model_provider__id
+#: model:ir.model.fields,field_description:language_model_provider.field_language_model_request__id
+#: model:ir.model.fields,field_description:language_model_provider.field_res_company__id
+#: model:ir.model.fields,field_description:language_model_provider.field_res_config_settings__id
+#: model:ir.model.fields,field_description:language_model_provider.field_res_partner__id
+msgid "ID"
+msgstr ""
+
+#. module: language_model_provider
+#: model:ir.model.fields,help:language_model_provider.field_res_company__language_model_monthly_cost
+#: model:ir.model.fields,help:language_model_provider.field_res_config_settings__language_model_monthly_cost
+msgid "In the company's currency. 0 means no limit."
+msgstr ""
+
+#. module: language_model_provider
+#: model:ir.model.fields.selection,name:language_model_provider.selection__language_model_request__error_kind__truncated
+msgid "Incomplete answer"
+msgstr ""
+
+#. module: language_model_provider
+#: model:ir.model.fields,field_description:language_model_provider.field_language_model_request__input_tokens
+msgid "Input Tokens"
+msgstr ""
+
+#. module: language_model_provider
+#: model:ir.model.fields.selection,name:language_model_provider.selection__language_model_request__error_kind__config
+msgid "Invalid settings"
+msgstr ""
+
+#. module: language_model_provider
+#: model:ir.model.fields,field_description:language_model_provider.field_res_company__language_model_log_retention_days
+#: model:ir.model.fields,field_description:language_model_provider.field_res_config_settings__language_model_log_retention_days
+msgid "Keep the request log (days)"
+msgstr ""
+
+#. module: language_model_provider
+#: model:ir.model.fields.selection,name:language_model_provider.selection__language_model_request__error_kind__auth
+msgid "Key refused"
+msgstr ""
+
+#. module: language_model_provider
+#: model:ir.model.fields,field_description:language_model_provider.field_language_model_provider__api_key_set
+msgid "Key saved"
+msgstr ""
+
+#. module: language_model_provider
+#: model:ir.model.fields,field_description:language_model_provider.field_language_model_provider__kind
+#: model_terms:ir.ui.view,arch_db:language_model_provider.language_model_provider_view_search
+msgid "Kind"
+msgstr ""
+
+#. module: language_model_provider
+#: model:ir.model.fields,field_description:language_model_provider.field_res_config_settings__language_model_personal_data_basis_chosen
+msgid "Language Model Personal Data Basis Chosen"
+msgstr ""
+
+#. module: language_model_provider
+#: model:ir.model.fields,field_description:language_model_provider.field_res_config_settings__language_model_transfer_basis_chosen
+msgid "Language Model Transfer Basis Chosen"
+msgstr ""
+
+#. module: language_model_provider
+#: model:ir.model,name:language_model_provider.model_language_model_legal_choice
+msgid "Language model legal choice"
+msgstr ""
+
+#. module: language_model_provider
+#: model:ir.model,name:language_model_provider.model_language_model_provider
+#: model_terms:ir.ui.view,arch_db:language_model_provider.language_model_provider_view_form
+msgid "Language model provider"
+msgstr ""
+
+#. module: language_model_provider
+#: model_terms:ir.ui.view,arch_db:language_model_provider.language_model_provider_view_list
+#: model_terms:ir.ui.view,arch_db:language_model_provider.language_model_provider_view_search
+msgid "Language model providers"
+msgstr ""
+
+#. module: language_model_provider
+#: model:ir.model,name:language_model_provider.model_language_model_request
+msgid "Language model request log"
+msgstr ""
+
+#. module: language_model_provider
+#: model:ir.ui.menu,name:language_model_provider.menu_language_model_root
+#: model:res.groups.privilege,name:language_model_provider.res_groups_privilege_language_model
+#: model_terms:ir.ui.view,arch_db:language_model_provider.res_config_settings_view_form
+#: model_terms:ir.ui.view,arch_db:language_model_provider.res_partner_view_form
+msgid "Language models"
+msgstr ""
+
+#. module: language_model_provider
+#: model:res.groups,name:language_model_provider.group_language_model_manager
+msgid "Language models: manager"
+msgstr ""
+
+#. module: language_model_provider
+#: model:ir.model.fields,field_description:language_model_provider.field_language_model_legal_choice__write_uid
+#: model:ir.model.fields,field_description:language_model_provider.field_language_model_provider__write_uid
+#: model:ir.model.fields,field_description:language_model_provider.field_language_model_request__write_uid
+msgid "Last Updated by"
+msgstr ""
+
+#. module: language_model_provider
+#: model:ir.model.fields,field_description:language_model_provider.field_language_model_legal_choice__write_date
+#: model:ir.model.fields,field_description:language_model_provider.field_language_model_provider__write_date
+#: model:ir.model.fields,field_description:language_model_provider.field_language_model_request__write_date
+msgid "Last Updated on"
+msgstr ""
+
+#. module: language_model_provider
+#: model_terms:ir.ui.view,arch_db:language_model_provider.language_model_request_view_search
+msgid "Last month"
+msgstr ""
+
+#. module: language_model_provider
+#: model:ir.model.fields,help:language_model_provider.field_language_model_provider__company_ids
+msgid "Leave empty to allow every company."
+msgstr ""
+
+#. module: language_model_provider
+#: model_terms:ir.ui.view,arch_db:language_model_provider.res_config_settings_view_form
+msgid ""
+"Let features of this company ask a language model for text. Nothing is sent "
+"until a person presses a button."
+msgstr ""
+
+#. module: language_model_provider
+#. odoo-python
+#: code:addons/language_model_provider/models/language_model_legal_choice.py:0
+msgid "Ley 172-13, art. 27, numeral 4"
+msgstr ""
+
+#. module: language_model_provider
+#. odoo-python
+#: code:addons/language_model_provider/models/language_model_legal_choice.py:0
+msgid "Ley 172-13, art. 27, numeral 9"
+msgstr ""
+
+#. module: language_model_provider
+#. odoo-python
+#: code:addons/language_model_provider/models/language_model_legal_choice.py:0
+msgid "Ley 172-13, art. 5, numeral 4, and art. 27"
+msgstr ""
+
+#. module: language_model_provider
+#. odoo-python
+#: code:addons/language_model_provider/models/language_model_legal_choice.py:0
+msgid "Ley 172-13, art. 80, numeral 1"
+msgstr ""
+
+#. module: language_model_provider
+#. odoo-python
+#: code:addons/language_model_provider/models/language_model_legal_choice.py:0
+msgid "Ley 172-13, art. 80, numeral 6"
+msgstr ""
+
+#. module: language_model_provider
+#: model:ir.model.fields,field_description:language_model_provider.field_language_model_request__masked
+msgid "Masked"
+msgstr ""
+
+#. module: language_model_provider
+#: model:ir.model.fields,field_description:language_model_provider.field_language_model_provider__max_output_tokens
+msgid "Maximum answer tokens"
+msgstr ""
+
+#. module: language_model_provider
+#: model:ir.model.fields,field_description:language_model_provider.field_res_company__language_model_monthly_cost
+#: model:ir.model.fields,field_description:language_model_provider.field_res_config_settings__language_model_monthly_cost
+msgid "Maximum spending per month"
+msgstr ""
+
+#. module: language_model_provider
+#: model:ir.model.fields,field_description:language_model_provider.field_language_model_provider__timeout
+msgid "Maximum waiting time (s)"
+msgstr ""
+
+#. module: language_model_provider
+#: model:ir.model.fields,field_description:language_model_provider.field_language_model_request__message_count
+msgid "Messages sent"
+msgstr ""
+
+#. module: language_model_provider
+#: model:ir.model.fields,field_description:language_model_provider.field_language_model_provider__model_name
+#: model:ir.model.fields,field_description:language_model_provider.field_language_model_request__model_name
+msgid "Model"
+msgstr ""
+
+#. module: language_model_provider
+#: model:ir.model.fields.selection,name:language_model_provider.selection__language_model_request__error_kind__refused
+msgid "Model declined"
+msgstr ""
+
+#. module: language_model_provider
+#: model_terms:ir.ui.view,arch_db:language_model_provider.language_model_request_view_search
+msgid "Month"
+msgstr ""
+
+#. module: language_model_provider
+#: model:ir.model.fields.selection,name:language_model_provider.selection__language_model_request__error_kind__budget
+msgid "Monthly limit"
+msgstr ""
+
+#. module: language_model_provider
+#: model_terms:ir.ui.view,arch_db:language_model_provider.res_config_settings_view_form
+msgid "Monthly limits"
+msgstr ""
+
+#. module: language_model_provider
+#. odoo-python
+#: code:addons/language_model_provider/models/res_company.py:0
+msgid "Monthly limits cannot be negative."
+msgstr ""
+
+#. module: language_model_provider
+#: model_terms:ir.ui.view,arch_db:language_model_provider.language_model_request_view_search
+msgid "My requests"
+msgstr ""
+
+#. module: language_model_provider
+#: model:ir.model.fields,field_description:language_model_provider.field_language_model_provider__name
+msgid "Name"
+msgstr ""
+
+#. module: language_model_provider
+#: model:ir.model.fields.selection,name:language_model_provider.selection__res_company__language_model_transfer_basis__precontractual
+msgid "Needed for pre-contractual measures or for the contract"
+msgstr ""
+
+#. module: language_model_provider
+#: model:ir.model.fields,field_description:language_model_provider.field_language_model_provider__api_key_input
+msgid "New access key"
+msgstr ""
+
+#. module: language_model_provider
+#: model:ir.model.fields.selection,name:language_model_provider.selection__language_model_request__error_kind__timeout
+msgid "No answer in time"
+msgstr ""
+
+#. module: language_model_provider
+#: model_terms:ir.actions.act_window,help:language_model_provider.language_model_request_action
+msgid "No requests yet"
+msgstr ""
+
+#. module: language_model_provider
+#: model:ir.model.fields.selection,name:language_model_provider.selection__language_model_request__error_kind__not_allowed
+msgid "Not allowed"
+msgstr ""
+
+#. module: language_model_provider
+#: model:ir.model.fields.selection,name:language_model_provider.selection__language_model_provider__location__on_premises
+#: model:ir.model.fields.selection,name:language_model_provider.selection__language_model_request__location__on_premises
+msgid "On our own servers"
+msgstr ""
+
+#. module: language_model_provider
+#. odoo-python
+#: code:addons/language_model_provider/models/language_model_provider.py:0
+msgid "Only administrators can remove a pause."
+msgstr ""
+
+#. module: language_model_provider
+#. odoo-python
+#: code:addons/language_model_provider/models/language_model_provider.py:0
+msgid "Only administrators can test a provider's connection."
+msgstr ""
+
+#. module: language_model_provider
+#. odoo-python
+#: code:addons/language_model_provider/models/res_partner.py:0
+msgid "Only users who can edit contacts can record consent."
+msgstr ""
+
+#. module: language_model_provider
+#: model:ir.model.fields.selection,name:language_model_provider.selection__res_company__language_model_transfer_basis__consent
+msgid "Only with the contact's recorded authorisation"
+msgstr ""
+
+#. module: language_model_provider
+#: model:ir.model.fields,field_description:language_model_provider.field_language_model_request__output_tokens
+msgid "Output Tokens"
+msgstr ""
+
+#. module: language_model_provider
+#: model:ir.model.fields,field_description:language_model_provider.field_language_model_provider__pause_notice
+msgid "Pause Notice"
+msgstr ""
+
+#. module: language_model_provider
+#: model:ir.model.fields,field_description:language_model_provider.field_language_model_provider__pause_minutes
+msgid "Pause minutes"
+msgstr ""
+
+#. module: language_model_provider
+#: model:ir.model.fields,field_description:language_model_provider.field_language_model_provider__paused_until
+msgid "Paused Until"
+msgstr ""
+
+#. module: language_model_provider
+#. odoo-python
+#: code:addons/language_model_provider/models/language_model_provider.py:0
+msgid "Paused until %(time)s"
+msgstr ""
+
+#. module: language_model_provider
+#: model:ir.model.fields,field_description:language_model_provider.field_language_model_provider__price_input
+msgid "Price per million input tokens"
+msgstr ""
+
+#. module: language_model_provider
+#: model:ir.model.fields,field_description:language_model_provider.field_language_model_provider__price_output
+msgid "Price per million output tokens"
+msgstr ""
+
+#. module: language_model_provider
+#. odoo-python
+#: code:addons/language_model_provider/models/language_model_provider.py:0
+msgid "Prices cannot be negative."
+msgstr ""
+
+#. module: language_model_provider
+#: model:ir.model.fields,field_description:language_model_provider.field_language_model_request__provider_id
+#: model_terms:ir.ui.view,arch_db:language_model_provider.language_model_request_view_search
+msgid "Provider"
+msgstr ""
+
+#. module: language_model_provider
+#. odoo-python
+#: code:addons/language_model_provider/tools/request.py:0
+msgid ""
+"Provider %(provider)s failed several times in a row. It will be tried again "
+"from %(time)s."
+msgstr ""
+
+#. module: language_model_provider
+#: model:ir.model.fields,field_description:language_model_provider.field_language_model_request__provider_kind
+msgid "Provider kind"
+msgstr ""
+
+#. module: language_model_provider
+#: model:ir.model.fields.selection,name:language_model_provider.selection__language_model_request__error_kind__paused
+msgid "Provider paused"
+msgstr ""
+
+#. module: language_model_provider
+#: model:ir.actions.act_window,name:language_model_provider.language_model_provider_action
+#: model:ir.ui.menu,name:language_model_provider.menu_language_model_provider
+#: model_terms:ir.ui.view,arch_db:language_model_provider.res_config_settings_view_form
+msgid "Providers"
+msgstr ""
+
+#. module: language_model_provider
+#: model:ir.model.fields,field_description:language_model_provider.field_language_model_request__purpose
+#: model_terms:ir.ui.view,arch_db:language_model_provider.language_model_request_view_search
+msgid "Purpose"
+msgstr ""
+
+#. module: language_model_provider
+#: model:res.groups,comment:language_model_provider.group_language_model_manager
+msgid ""
+"Reads the request log of every user and the history of legal choices of "
+"their companies."
+msgstr ""
+
+#. module: language_model_provider
+#: model:ir.model.fields,field_description:language_model_provider.field_language_model_request__reason
+msgid "Reason"
+msgstr ""
+
+#. module: language_model_provider
+#: model_terms:ir.ui.view,arch_db:language_model_provider.res_partner_view_form
+msgid "Record consent"
+msgstr ""
+
+#. module: language_model_provider
+#: model:ir.model.fields.selection,name:language_model_provider.selection__language_model_request__status__refused
+msgid "Refused"
+msgstr ""
+
+#. module: language_model_provider
+#: model_terms:ir.ui.view,arch_db:language_model_provider.language_model_request_view_search
+msgid "Refused requests"
+msgstr ""
+
+#. module: language_model_provider
+#: model_terms:ir.ui.view,arch_db:language_model_provider.language_model_provider_view_form
+msgid "Remove the key"
+msgstr ""
+
+#. module: language_model_provider
+#: model_terms:ir.ui.view,arch_db:language_model_provider.language_model_provider_view_form
+msgid "Remove the pause"
+msgstr ""
+
+#. module: language_model_provider
+#: model_terms:ir.ui.view,arch_db:language_model_provider.language_model_request_view_form
+msgid "Request"
+msgstr ""
+
+#. module: language_model_provider
+#: model:ir.model.fields,field_description:language_model_provider.field_language_model_request__request_hash
+msgid "Request Hash"
+msgstr ""
+
+#. module: language_model_provider
+#: model:ir.actions.act_window,name:language_model_provider.language_model_request_action
+#: model:ir.ui.menu,name:language_model_provider.menu_language_model_request
+#: model_terms:ir.ui.view,arch_db:language_model_provider.language_model_request_view_graph
+#: model_terms:ir.ui.view,arch_db:language_model_provider.language_model_request_view_list
+#: model_terms:ir.ui.view,arch_db:language_model_provider.language_model_request_view_pivot
+#: model_terms:ir.ui.view,arch_db:language_model_provider.language_model_request_view_search
+#: model_terms:ir.ui.view,arch_db:language_model_provider.res_config_settings_view_form
+msgid "Request log"
+msgstr ""
+
+#. module: language_model_provider
+#: model:ir.model.fields,field_description:language_model_provider.field_res_company__language_model_monthly_requests
+#: model:ir.model.fields,field_description:language_model_provider.field_res_config_settings__language_model_monthly_requests
+msgid "Requests per month (company)"
+msgstr ""
+
+#. module: language_model_provider
+#: model:ir.model.fields,field_description:language_model_provider.field_res_company__language_model_user_monthly_requests
+#: model:ir.model.fields,field_description:language_model_provider.field_res_config_settings__language_model_user_monthly_requests
+msgid "Requests per month per user"
+msgstr ""
+
+#. module: language_model_provider
+#: model_terms:ir.ui.view,arch_db:language_model_provider.language_model_request_view_search
+msgid "Reused answers"
+msgstr ""
+
+#. module: language_model_provider
+#: model_terms:ir.ui.view,arch_db:language_model_provider.res_config_settings_view_form
+msgid "Rows of the request log older than this are deleted."
+msgstr ""
+
+#. module: language_model_provider
+#: model:ir.model.fields,field_description:language_model_provider.field_language_model_provider__send_temperature
+msgid "Send Temperature"
+msgstr ""
+
+#. module: language_model_provider
+#: model:ir.model.fields,field_description:language_model_provider.field_res_company__language_model_transfer_basis
+#: model:ir.model.fields,field_description:language_model_provider.field_res_config_settings__language_model_transfer_basis
+#: model_terms:ir.ui.view,arch_db:language_model_provider.res_config_settings_view_form
+msgid "Sending data to services in another country"
+msgstr ""
+
+#. module: language_model_provider
+#: model:ir.model.fields,field_description:language_model_provider.field_language_model_request__sent
+msgid "Sent"
+msgstr ""
+
+#. module: language_model_provider
+#: model:ir.model.fields,field_description:language_model_provider.field_language_model_provider__base_url
+msgid "Service address"
+msgstr ""
+
+#. module: language_model_provider
+#: model:ir.model.fields.selection,name:language_model_provider.selection__language_model_request__error_kind__busy
+msgid "Service busy"
+msgstr ""
+
+#. module: language_model_provider
+#: model:ir.model.fields.selection,name:language_model_provider.selection__language_model_request__error_kind__server
+msgid "Service error"
+msgstr ""
+
+#. module: language_model_provider
+#: model:ir.model.fields.selection,name:language_model_provider.selection__language_model_provider__location__abroad
+#: model:ir.model.fields.selection,name:language_model_provider.selection__language_model_request__location__abroad
+msgid "Service in another country"
+msgstr ""
+
+#. module: language_model_provider
+#: model:ir.model.fields.selection,name:language_model_provider.selection__language_model_provider__location__in_country
+#: model:ir.model.fields.selection,name:language_model_provider.selection__language_model_request__location__in_country
+msgid "Service in the company's country"
+msgstr ""
+
+#. module: language_model_provider
+#: model:ir.model.fields,field_description:language_model_provider.field_language_model_provider__location
+#: model:ir.model.fields,field_description:language_model_provider.field_language_model_request__location
+#: model_terms:ir.ui.view,arch_db:language_model_provider.language_model_provider_view_search
+msgid "Service location"
+msgstr ""
+
+#. module: language_model_provider
+#: model:ir.model.fields.selection,name:language_model_provider.selection__language_model_request__error_kind__unreachable
+msgid "Service unreachable"
+msgstr ""
+
+#. module: language_model_provider
+#: model:ir.model.fields,field_description:language_model_provider.field_language_model_legal_choice__setting_label
+#: model_terms:ir.ui.view,arch_db:language_model_provider.language_model_legal_choice_view_search
+msgid "Setting"
+msgstr ""
+
+#. module: language_model_provider
+#: model:ir.model.fields,field_description:language_model_provider.field_language_model_legal_choice__setting
+msgid "Setting code"
+msgstr ""
+
+#. module: language_model_provider
+#: model:ir.model.fields,field_description:language_model_provider.field_language_model_legal_choice__source
+msgid "Source"
+msgstr ""
+
+#. module: language_model_provider
+#: model:ir.model.fields,field_description:language_model_provider.field_language_model_request__status
+#: model_terms:ir.ui.view,arch_db:language_model_provider.language_model_request_view_search
+msgid "Status"
+msgstr ""
+
+#. module: language_model_provider
+#: model:ir.model.fields,field_description:language_model_provider.field_language_model_provider__temperature
+msgid "Temperature"
+msgstr ""
+
+#. module: language_model_provider
+#: model:ir.model.fields.selection,name:language_model_provider.selection__language_model_provider__kind__fake
+msgid "Test (offline)"
+msgstr ""
+
+#. module: language_model_provider
+#: model_terms:ir.ui.view,arch_db:language_model_provider.language_model_provider_view_form
+msgid "Test connection"
+msgstr ""
+
+#. module: language_model_provider
+#. odoo-python
+#: code:addons/language_model_provider/models/language_model_provider.py:0
+msgid "The connection works (test model, no network)."
+msgstr ""
+
+#. module: language_model_provider
+#: model:ir.model.fields,help:language_model_provider.field_res_partner__language_model_excluded
+#: model:ir.model.fields,help:language_model_provider.field_res_users__language_model_excluded
+msgid ""
+"The data of this contact, and of the contacts of its company, is never sent "
+"to a language model."
+msgstr ""
+
+#. module: language_model_provider
+#. odoo-python
+#: code:addons/language_model_provider/tools/request.py:0
+msgid "The model declined to answer this request."
+msgstr ""
+
+#. module: language_model_provider
+#. odoo-python
+#: code:addons/language_model_provider/tools/request.py:0
+msgid ""
+"The model did not answer within %(seconds)s seconds. Please try again later."
+msgstr ""
+
+#. module: language_model_provider
+#. odoo-python
+#: code:addons/language_model_provider/tools/request.py:0
+msgid "The model's answer asked to run an action and was discarded."
+msgstr ""
+
+#. module: language_model_provider
+#. odoo-python
+#: code:addons/language_model_provider/tools/request.py:0
+msgid "The model's answer could not be read."
+msgstr ""
+
+#. module: language_model_provider
+#. odoo-python
+#: code:addons/language_model_provider/tools/request.py:0
+msgid ""
+"The model's answer was cut short. Ask an administrator to raise the maximum "
+"number of answer tokens."
+msgstr ""
+
+#. module: language_model_provider
+#. odoo-python
+#: code:addons/language_model_provider/tools/request.py:0
+msgid ""
+"The model's service is busy or is limiting requests. Please try again in a "
+"few minutes."
+msgstr ""
+
+#. module: language_model_provider
+#. odoo-python
+#: code:addons/language_model_provider/tools/request.py:0
+msgid "The model's service returned an error (%(status)s)."
+msgstr ""
+
+#. module: language_model_provider
+#. odoo-python
+#: code:addons/language_model_provider/tools/request.py:0
+msgid "The monthly limit of %(what)s of %(company)s was reached."
+msgstr ""
+
+#. module: language_model_provider
+#. odoo-python
+#: code:addons/language_model_provider/tools/request.py:0
+msgid "The provider's settings are not valid: %(detail)s."
+msgstr ""
+
+#. module: language_model_provider
+#. odoo-python
+#: code:addons/language_model_provider/models/res_company.py:0
+msgid "The request log must be kept at least 30 days."
+msgstr ""
+
+#. module: language_model_provider
+#. odoo-python
+#: code:addons/language_model_provider/models/language_model_provider.py:0
+msgid ""
+"The service address cannot contain a user, a password, parameters or a "
+"fragment."
+msgstr ""
+
+#. module: language_model_provider
+#. odoo-python
+#: code:addons/language_model_provider/models/language_model_provider.py:0
+msgid "The service address must start with http:// or https://."
+msgstr ""
+
+#. module: language_model_provider
+#. odoo-python
+#: code:addons/language_model_provider/tools/request.py:0
+msgid "The service blocked the answer with its content filter."
+msgstr ""
+
+#. module: language_model_provider
+#. odoo-python
+#: code:addons/language_model_provider/tools/request.py:0
+msgid "The service refused the access key. Please tell an administrator."
+msgstr ""
+
+#. module: language_model_provider
+#. odoo-python
+#: code:addons/language_model_provider/models/language_model_provider.py:0
+msgid "This kind of provider exists only for automated tests."
+msgstr ""
+
+#. module: language_model_provider
+#: model_terms:ir.ui.view,arch_db:language_model_provider.language_model_request_view_search
+msgid "This month"
+msgstr ""
+
+#. module: language_model_provider
+#. odoo-python
+#: code:addons/language_model_provider/tools/request.py:0
+msgid "This provider cannot be used for %(company)s."
+msgstr ""
+
+#. module: language_model_provider
+#: model:ir.model.fields,field_description:language_model_provider.field_language_model_request__tokens_estimated
+msgid "Tokens Estimated"
+msgstr ""
+
+#. module: language_model_provider
+#: model_terms:ir.ui.view,arch_db:language_model_provider.language_model_request_view_list
+msgid "Total"
+msgstr ""
+
+#. module: language_model_provider
+#: model_terms:ir.ui.view,arch_db:language_model_provider.language_model_provider_view_form
+msgid "Type a key to save it or replace it"
+msgstr ""
+
+#. module: language_model_provider
+#: model:ir.model.fields.selection,name:language_model_provider.selection__language_model_request__error_kind__bad_response
+msgid "Unreadable answer"
+msgstr ""
+
+#. module: language_model_provider
+#: model:ir.model.fields,field_description:language_model_provider.field_language_model_request__user_id
+#: model_terms:ir.ui.view,arch_db:language_model_provider.language_model_request_view_search
+msgid "User"
+msgstr ""
+
+#. module: language_model_provider
+#: model:ir.model.fields,field_description:language_model_provider.field_language_model_legal_choice__value
+msgid "Value"
+msgstr ""
+
+#. module: language_model_provider
+#: model:ir.model.fields,field_description:language_model_provider.field_language_model_request__duration_ms
+msgid "Waiting time (ms)"
+msgstr ""
+
+#. module: language_model_provider
+#: model_terms:ir.ui.view,arch_db:language_model_provider.res_partner_view_form
+msgid "Withdraw consent"
+msgstr ""
+
+#. module: language_model_provider
+#. odoo-python
+#: code:addons/language_model_provider/tools/request.py:0
+msgid "provider kind not available"
+msgstr ""
+
+#. module: language_model_provider
+#. odoo-python
+#: code:addons/language_model_provider/tools/request.py:0
+msgid "requests"
+msgstr ""
+
+#. module: language_model_provider
+#. odoo-python
+#: code:addons/language_model_provider/tools/request.py:0
+msgid "requests of %(user)s"
+msgstr ""
+
+#. module: language_model_provider
+#. odoo-python
+#: code:addons/language_model_provider/tools/request.py:0
+msgid "spending"
+msgstr ""
+
+#. module: language_model_provider
+#. odoo-python
+#: code:addons/language_model_provider/tools/request.py:0
+msgid "the request is not valid"
+msgstr ""
+
+#. module: language_model_provider
+#. odoo-python
+#: code:addons/language_model_provider/tools/request.py:0
+msgid "the request is too large"
+msgstr ""
+
+#. module: language_model_provider
+#. odoo-python
+#: code:addons/language_model_provider/tools/request.py:0
+msgid "the service answered with a redirect"
+msgstr ""
+
+#. module: language_model_provider
+#. odoo-python
+#: code:addons/language_model_provider/tools/request.py:0
+msgid "the service did not find the model"
+msgstr ""

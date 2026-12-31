@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 open-erp-suite contributors
+     License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl). -->
+<odoo>
+    <!-- R30, R31, R32, R52, R56 -->
+    <record id="res_config_settings_view_form" model="ir.ui.view">
+        <field name="name">res.config.settings.form.language.model</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="base_setup.res_config_settings_view_form" />
+        <field name="arch" type="xml">
+            <block name="integration" position="after">
+                <block
+                    title="Language models"
+                    name="language_model_setting_container"
+                    groups="base.group_system"
+                >
+                    <setting
+                        id="language_model_enabled_setting"
+                        company_dependent="1"
+                        help="Let features of this company ask a language model for text. Nothing is sent until a person presses a button."
+                    >
+                        <field name="language_model_enabled" />
+                        <div class="content-group mt-2">
+                            <button
+                                name="%(language_model_provider_action)d"
+                                type="action"
+                                string="Providers"
+                                icon="oi-arrow-right"
+                                class="btn-link"
+                            />
+                            <button
+                                name="%(language_model_request_action)d"
+                                type="action"
+                                string="Request log"
+                                icon="oi-arrow-right"
+                                class="btn-link"
+                            />
+                            <button
+                                name="%(language_model_legal_choice_action)d"
+                                type="action"
+                                string="History of decisions"
+                                icon="oi-arrow-right"
+                                class="btn-link"
+                            />
+                        </div>
+                    </setting>
+                    <setting
+                        id="language_model_personal_data_basis_setting"
+                        string="Basis for sending personal data to the model"
+                        company_dependent="1"
+                        help="Choose according to your legal adviser's criteria. The application does not decide for you, and keeps who chose and when."
+                    >
+                        <field name="language_model_personal_data_basis" />
+                        <div class="text-muted">
+                            <field
+                                name="language_model_personal_data_basis_chosen"
+                                readonly="1"
+                            />
+                        </div>
+                    </setting>
+                    <setting
+                        id="language_model_transfer_basis_setting"
+                        string="Sending data to services in another country"
+                        company_dependent="1"
+                        help="Choose according to your legal adviser's criteria. The application does not decide for you, and keeps who chose and when."
+                    >
+                        <field name="language_model_transfer_basis" />
+                        <div class="text-muted">
+                            <field
+                                name="language_model_transfer_basis_chosen"
+                                readonly="1"
+                            />
+                        </div>
+                    </setting>
+                    <setting
+                        id="language_model_limits_setting"
+                        string="Monthly limits"
+                        company_dependent="1"
+                        help="0 means no limit. A month is a calendar month in UTC."
+                    >
+                        <div class="row mt-2">
+                            <label
+                                for="language_model_monthly_requests"
+                                class="col-lg-6 o_light_label"
+                            />
+                            <field name="language_model_monthly_requests" />
+                        </div>
+                        <div class="row">
+                            <label
+                                for="language_model_user_monthly_requests"
+                                class="col-lg-6 o_light_label"
+                            />
+                            <field name="language_model_user_monthly_requests" />
+                        </div>
+                        <div class="row">
+                            <label
+                                for="language_model_monthly_cost"
+                                class="col-lg-6 o_light_label"
+                            />
+                            <field name="language_model_currency_id" invisible="1" />
+                            <field name="language_model_monthly_cost" />
+                        </div>
+                    </setting>
+                    <setting
+                        id="language_model_retention_setting"
+                        company_dependent="1"
+                        help="Rows of the request log older than this are deleted."
+                    >
+                        <field name="language_model_log_retention_days" />
+                    </setting>
+                </block>
+            </block>
+        </field>
+    </record>
+</odoo>
