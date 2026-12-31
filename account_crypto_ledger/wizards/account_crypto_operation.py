@@ -132,9 +132,10 @@ class AccountCryptoOperationMixin(models.AbstractModel):
 
     def action_post(self):
         self.ensure_one()
-        if not self.env.user.has_group(
-            "account_crypto_ledger.group_crypto_manager"
-        ) and not self.env.su:
+        if (
+            not self.env.user.has_group("account_crypto_ledger.group_crypto_manager")
+            and not self.env.su
+        ):
             raise UserError(
                 self.env._("Only crypto treasury managers record crypto operations.")
             )

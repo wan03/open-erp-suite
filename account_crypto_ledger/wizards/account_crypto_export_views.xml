@@ -12,7 +12,12 @@
                     <field name="date_to" />
                 </group>
                 <footer>
-                    <button name="action_export" type="object" string="Export" class="btn-primary" />
+                    <button
+                        name="action_export"
+                        type="object"
+                        string="Export"
+                        class="btn-primary"
+                    />
                     <button string="Close" special="cancel" class="btn-secondary" />
                 </footer>
             </form>

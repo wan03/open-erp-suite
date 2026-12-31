@@ -216,7 +216,9 @@ class AccountCryptoPayWizard(models.TransientModel):
             journal and journal.outbound_payment_method_line_ids[:1].payment_account_id
         ) or self.company_id._crypto_outstanding_accounts()[1]
         company_amount = self.invoice_currency_id._convert(
-            float(pay_amount), self.company_id.currency_id, self.company_id,
+            float(pay_amount),
+            self.company_id.currency_id,
+            self.company_id,
             self._crypto_local_date(),
         )
         movement = self._crypto_new_movement(

@@ -52,16 +52,32 @@
                 <field name="kind" />
                 <filter name="filter_date" string="Period" date="date" />
                 <separator />
-                <filter name="short" string="Short term" domain="[('term', '=', 'short')]" />
-                <filter name="long" string="Long term" domain="[('term', '=', 'long')]" />
+                <filter
+                    name="short"
+                    string="Short term"
+                    domain="[('term', '=', 'short')]"
+                />
+                <filter
+                    name="long"
+                    string="Long term"
+                    domain="[('term', '=', 'long')]"
+                />
                 <filter
                     name="review"
                     string="Not converted into money - review with your accountant"
                     domain="[('tax_gain_empty', '=', True)]"
                 />
                 <separator />
-                <filter name="group_coin" string="Crypto asset" context="{'group_by': 'coin_id'}" />
-                <filter name="group_kind" string="Kind" context="{'group_by': 'kind'}" />
+                <filter
+                    name="group_coin"
+                    string="Crypto asset"
+                    context="{'group_by': 'coin_id'}"
+                />
+                <filter
+                    name="group_kind"
+                    string="Kind"
+                    context="{'group_by': 'kind'}"
+                />
             </search>
         </field>
     </record>

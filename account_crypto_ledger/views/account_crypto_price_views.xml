@@ -47,8 +47,16 @@
             <search>
                 <field name="coin_id" />
                 <field name="reference" />
-                <filter name="manual" string="Manual" domain="[('source', '=', 'manual')]" />
-                <filter name="group_coin" string="Crypto asset" context="{'group_by': 'coin_id'}" />
+                <filter
+                    name="manual"
+                    string="Manual"
+                    domain="[('source', '=', 'manual')]"
+                />
+                <filter
+                    name="group_coin"
+                    string="Crypto asset"
+                    context="{'group_by': 'coin_id'}"
+                />
             </search>
         </field>
     </record>

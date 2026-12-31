@@ -27,7 +27,9 @@
                         <td t-out="choice['value']" />
                         <td t-out="choice['by']" />
                         <td t-out="choice['at']" />
-                        <td><small t-out="choice['source']" /></td>
+                        <td>
+                            <small t-out="choice['source']" />
+                        </td>
                     </tr>
                 </tbody>
             </table>
@@ -51,7 +53,8 @@
                 </tbody>
             </table>
             <t t-if="data['review']">
-                <h4>Disposals not converted into money - review with your accountant</h4>
+                <h4
+                >Disposals not converted into money - review with your accountant</h4>
                 <table class="table table-sm o_crypto_review">
                     <thead>
                         <tr>
@@ -67,7 +70,9 @@
                         <tr t-foreach="data['review']" t-as="movement">
                             <td t-out="movement.name" />
                             <td t-out="movement.date" />
-                            <td><span t-field="movement.kind" /></td>
+                            <td>
+                                <span t-field="movement.kind" />
+                            </td>
                             <td t-out="movement.quantity_display" />
                             <td class="text-end" t-out="'%.2f' % movement.fair_value" />
                             <td class="text-end" t-out="'%.2f' % movement.book_gain" />
@@ -94,7 +99,11 @@
         <field name="name">Crypto tax summary</field>
         <field name="model">account.crypto.tax.summary</field>
         <field name="report_type">qweb-pdf</field>
-        <field name="report_name">account_crypto_ledger.report_crypto_tax_summary</field>
-        <field name="report_file">account_crypto_ledger.report_crypto_tax_summary</field>
+        <field
+            name="report_name"
+        >account_crypto_ledger.report_crypto_tax_summary</field>
+        <field
+            name="report_file"
+        >account_crypto_ledger.report_crypto_tax_summary</field>
     </record>
 </odoo>

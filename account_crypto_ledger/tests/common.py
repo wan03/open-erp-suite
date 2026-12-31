@@ -358,9 +358,7 @@ class CryptoLedgerCommon(AccountTestInvoicingCommon):
     def assertLedgerAgrees(self):
         """R22: "Verificar submayor" reports no difference."""
         check = self.env["account.crypto.check"].create({"company_id": self.company.id})
-        self.assertEqual(
-            self.Movement._crypto_check_subledger(self.company), []
-        )
+        self.assertEqual(self.Movement._crypto_check_subledger(self.company), [])
         self.assertEqual(check.difference_count, 0)
 
     def invoice(self, move_type, partner, amount, date, currency=None):

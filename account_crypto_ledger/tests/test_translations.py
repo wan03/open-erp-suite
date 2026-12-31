@@ -24,9 +24,7 @@ class TestTranslations(CryptoLedgerCommon):
         self.assertEqual({entry.msgid for entry in po}, {entry.msgid for entry in pot})
 
     def selection(self, model, field):
-        return dict(
-            self.env[model]._fields[field]._description_selection(self.env)
-        )
+        return dict(self.env[model]._fields[field]._description_selection(self.env))
 
     def test_r4_spec_wording(self):
         """R4: the Spanish labels the spec gives (terms table, R16, R20, C.2,
@@ -174,9 +172,7 @@ class TestTranslations(CryptoLedgerCommon):
         )
         menus = self.env.ref(
             "account_crypto_ledger.menu_crypto_remeasure"
-        ).with_context(
-            lang="es_DO"
-        )
+        ).with_context(lang="es_DO")
         self.assertEqual(menus.name, "Revaluación de cierre")
         self.assertEqual(
             self.env.ref("account_crypto_ledger.menu_crypto_policy")

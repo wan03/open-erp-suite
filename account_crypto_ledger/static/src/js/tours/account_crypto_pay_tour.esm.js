@@ -8,7 +8,8 @@ registry.category("web_tour.tours").add("account_crypto_ledger_pay_tour", {
     steps: () => [
         {
             content: "Pay with crypto assets",
-            trigger: "button[name='action_crypto_pay']:contains('Pagar con criptoactivos')",
+            trigger:
+                "button[name='action_crypto_pay']:contains('Pagar con criptoactivos')",
             run: "click",
         },
         {

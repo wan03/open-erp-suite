@@ -40,7 +40,11 @@
                     <field name="state" widget="statusbar" />
                 </header>
                 <sheet>
-                    <div class="oe_title"><h1><field name="name" /></h1></div>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" />
+                        </h1>
+                    </div>
                     <group>
                         <group>
                             <field name="kind" />
@@ -67,7 +71,10 @@
                             <field name="tax_basis_released" />
                             <field name="tax_gain" invisible="tax_gain_empty" />
                             <field name="tax_gain_empty" />
-                            <field name="remeasure_amount" invisible="kind != 'remeasurement'" />
+                            <field
+                                name="remeasure_amount"
+                                invisible="kind != 'remeasurement'"
+                            />
                             <field name="fee_asset" />
                             <field name="fee_value" />
                             <field name="move_id" />
@@ -75,7 +82,10 @@
                             <field name="paired_movement_id" />
                             <field name="reconcile_state" />
                             <field name="currency_id" invisible="1" />
-                            <field name="company_id" groups="base.group_multi_company" />
+                            <field
+                                name="company_id"
+                                groups="base.group_multi_company"
+                            />
                         </group>
                     </group>
                     <notebook>
@@ -124,11 +134,23 @@
                 <field name="place_id" />
                 <field name="coin_id" />
                 <field name="partner_id" />
-                <filter name="posted" string="Posted" domain="[('state', '=', 'posted')]" />
+                <filter
+                    name="posted"
+                    string="Posted"
+                    domain="[('state', '=', 'posted')]"
+                />
                 <filter name="filter_date" string="Date" date="date" />
                 <separator />
-                <filter name="group_kind" string="Kind" context="{'group_by': 'kind'}" />
-                <filter name="group_place" string="Place" context="{'group_by': 'place_id'}" />
+                <filter
+                    name="group_kind"
+                    string="Kind"
+                    context="{'group_by': 'kind'}"
+                />
+                <filter
+                    name="group_place"
+                    string="Place"
+                    context="{'group_by': 'place_id'}"
+                />
             </search>
         </field>
     </record>

@@ -16,7 +16,12 @@
                 </group>
                 <field name="summary_html" nolabel="1" />
                 <footer>
-                    <button name="action_print" type="object" string="Print PDF" class="btn-primary" />
+                    <button
+                        name="action_print"
+                        type="object"
+                        string="Print PDF"
+                        class="btn-primary"
+                    />
                     <button string="Close" special="cancel" class="btn-secondary" />
                 </footer>
             </form>

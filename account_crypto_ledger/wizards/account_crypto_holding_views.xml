@@ -11,7 +11,12 @@
                     <field name="date" />
                 </group>
                 <footer>
-                    <button name="action_show" type="object" string="Show" class="btn-primary" />
+                    <button
+                        name="action_show"
+                        type="object"
+                        string="Show"
+                        class="btn-primary"
+                    />
                     <button string="Discard" special="cancel" class="btn-secondary" />
                 </footer>
             </form>

@@ -23,7 +23,12 @@
                 <separator string="Journal entry preview" />
                 <field name="preview_html" nolabel="1" />
                 <footer>
-                    <button name="action_post" type="object" string="Post" class="btn-primary" />
+                    <button
+                        name="action_post"
+                        type="object"
+                        string="Post"
+                        class="btn-primary"
+                    />
                     <button string="Discard" special="cancel" class="btn-secondary" />
                 </footer>
             </form>
@@ -52,7 +57,12 @@
                 <separator string="Journal entry preview" />
                 <field name="preview_html" nolabel="1" />
                 <footer>
-                    <button name="action_post" type="object" string="Post" class="btn-primary" />
+                    <button
+                        name="action_post"
+                        type="object"
+                        string="Post"
+                        class="btn-primary"
+                    />
                     <button string="Discard" special="cancel" class="btn-secondary" />
                 </footer>
             </form>
@@ -101,7 +111,12 @@
                 <separator string="Journal entry preview" />
                 <field name="preview_html" nolabel="1" />
                 <footer>
-                    <button name="action_post" type="object" string="Post" class="btn-primary" />
+                    <button
+                        name="action_post"
+                        type="object"
+                        string="Post"
+                        class="btn-primary"
+                    />
                     <button string="Discard" special="cancel" class="btn-secondary" />
                 </footer>
             </form>
@@ -130,7 +145,12 @@
                 <separator string="Journal entry preview" />
                 <field name="preview_html" nolabel="1" />
                 <footer>
-                    <button name="action_post" type="object" string="Post" class="btn-primary" />
+                    <button
+                        name="action_post"
+                        type="object"
+                        string="Post"
+                        class="btn-primary"
+                    />
                     <button string="Discard" special="cancel" class="btn-secondary" />
                 </footer>
             </form>
@@ -163,7 +183,12 @@
                 <separator string="Journal entry preview" />
                 <field name="preview_html" nolabel="1" />
                 <footer>
-                    <button name="action_post" type="object" string="Post" class="btn-primary" />
+                    <button
+                        name="action_post"
+                        type="object"
+                        string="Post"
+                        class="btn-primary"
+                    />
                     <button string="Discard" special="cancel" class="btn-secondary" />
                 </footer>
             </form>

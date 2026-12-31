@@ -71,8 +71,7 @@ SRC_NONE = _lt(
     "it; the business takes this choice."
 )
 SRC_OWN = _lt(
-    "A setting of this module, not an accounting rule: choose it with your "
-    "accountant."
+    "A setting of this module, not an accounting rule: choose it with your accountant."
 )
 
 # choice field -> option value -> (explanation, sources)

@@ -96,9 +96,7 @@ class AccountCryptoHoldingWizard(models.TransientModel):
         Movement = self.env["account.crypto.movement"]
         Price = self.env["account.crypto.price"]
         Place = self.env["account.crypto.place"].with_context(active_test=False)
-        places = Place.search(
-            [("company_id", "=", company.id)]
-        )
+        places = Place.search([("company_id", "=", company.id)])
         quantities = places._crypto_quantities(until=self.date)
         cutoff = self._crypto_cutoff()
         rows = []
@@ -476,4 +474,3 @@ class AccountCryptoExport(models.TransientModel):
             f"{self.file_name}?download=true",
             "target": "self",
         }
-

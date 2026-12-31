@@ -123,8 +123,7 @@ class AccountCryptoMovement(models.Model):
     date = fields.Date(compute="_compute_date", store=True, index=True)
     lot_acquired_at = fields.Datetime(
         string="Lot acquired at",
-        help="For opening balances: when the lot was acquired, if before the "
-        "movement.",
+        help="For opening balances: when the lot was acquired, if before the movement.",
     )
     quantity_atomic = fields.Char(
         string="Quantity (atomic units)",
@@ -272,9 +271,13 @@ class AccountCryptoMovement(models.Model):
     @api.depends("name", "kind")
     def _compute_display_name(self):
         for movement in self:
-            movement.display_name = movement.name if movement.name != "/" else (
-                dict(self._fields["kind"]._description_selection(self.env)).get(
-                    movement.kind, ""
+            movement.display_name = (
+                movement.name
+                if movement.name != "/"
+                else (
+                    dict(self._fields["kind"]._description_selection(self.env)).get(
+                        movement.kind, ""
+                    )
                 )
             )
 
@@ -1135,8 +1138,10 @@ class AccountCryptoMovement(models.Model):
         self.ensure_one()
         if self.state != "posted":
             raise UserError(self.env._("Only a posted movement can be cancelled."))
-        group = self | self.paired_movement_id | self.search(
-            [("paired_movement_id", "=", self.id)]
+        group = (
+            self
+            | self.paired_movement_id
+            | self.search([("paired_movement_id", "=", self.id)])
         )
         group = group.filtered(lambda m: m.state == "posted").sorted("id")
         touched = self.env["account.crypto.lot"]
@@ -1243,9 +1248,7 @@ class AccountCryptoMovement(models.Model):
             if company_pool:
                 continue
             in_lots = sum(
-                int(lot.remaining_atomic or 0)
-                for lot in lots
-                if lot.place_id == place
+                int(lot.remaining_atomic or 0) for lot in lots if lot.place_id == place
             )
             if in_lots != moved:
                 result.append(

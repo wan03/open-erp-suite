@@ -365,9 +365,7 @@ class AccountCryptoPolicy(models.Model):
 
     def _crypto_options_html(self, choice):
         if choice in OPTIONS:
-            labels = dict(
-                self._fields[choice]._description_selection(self.env)
-            )
+            labels = dict(self._fields[choice]._description_selection(self.env))
             items = Markup()
             for value, (explanation, sources) in OPTIONS[choice].items():
                 items += Markup(
@@ -451,8 +449,10 @@ class AccountCryptoPolicy(models.Model):
         for policy in self:
             if policy.selling_costs_pct:
                 pct = policy._crypto_selling_costs()
-                if pct is None or not Decimal(0) <= pct <= Decimal(10) or (
-                    pct != pct.quantize(Decimal("0.01"))
+                if (
+                    pct is None
+                    or not Decimal(0) <= pct <= Decimal(10)
+                    or (pct != pct.quantize(Decimal("0.01")))
                 ):
                     raise ValidationError(
                         self.env._(
@@ -530,9 +530,7 @@ class AccountCryptoPolicy(models.Model):
             )
         if self.lot_pooling == "company":
             Place = self.env["account.crypto.place"].with_context(active_test=False)
-            places = Place.search(
-                [("company_id", "=", self.company_id.id)]
-            )
+            places = Place.search([("company_id", "=", self.company_id.id)])
             for coin, coin_places in places.grouped("coin_id").items():
                 if len(coin_places.account_id) > 1:
                     raise UserError(

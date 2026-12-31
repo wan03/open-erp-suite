@@ -24,7 +24,11 @@
         <field name="arch" type="xml">
             <form create="0" edit="0" delete="0">
                 <sheet>
-                    <div class="oe_title"><h1><field name="name" /></h1></div>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" />
+                        </h1>
+                    </div>
                     <group>
                         <group>
                             <field name="place_id" />
@@ -70,7 +74,11 @@
                 <field name="place_id" />
                 <field name="coin_id" />
                 <filter name="open" string="Open" domain="[('state', '=', 'open')]" />
-                <filter name="group_place" string="Place" context="{'group_by': 'place_id'}" />
+                <filter
+                    name="group_place"
+                    string="Place"
+                    context="{'group_by': 'place_id'}"
+                />
             </search>
         </field>
     </record>

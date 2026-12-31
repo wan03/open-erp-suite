@@ -74,7 +74,8 @@ registry.category("web_tour.tours").add("account_crypto_ledger_policy_tour", {
         },
         {
             content: "The version is confirmed",
-            trigger: ".o_statusbar_status button.o_arrow_button_current:contains('Confirmada')",
+            trigger:
+                ".o_statusbar_status button.o_arrow_button_current:contains('Confirmada')",
         },
     ],
 });
