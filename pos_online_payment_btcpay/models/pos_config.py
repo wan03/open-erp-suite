@@ -20,7 +20,8 @@ class PosConfig(models.Model):
                 notifications = tuple(self._btcpay_progress_not_fail(notifications))
         else:
             notifications = tuple(
-                tuple(self._btcpay_progress_not_fail(n)) for n in notifications
+                tuple(self._btcpay_progress_not_fail(n)) if len(n) == 2 else n
+                for n in notifications
             )
         return super()._notify(*notifications, private=private)
 
