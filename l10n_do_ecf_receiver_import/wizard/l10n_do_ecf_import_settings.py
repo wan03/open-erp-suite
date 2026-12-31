@@ -45,8 +45,13 @@ class L10nDoEcfImportSettings(models.TransientModel):
         compute="_compute_info", string="Rejected e-CF choice"
     )
     can_edit = fields.Boolean(compute="_compute_info")
+    # R36.2: accounting managers read the history; invoicing users read the
+    # settings without it (R4).
     history_ids = fields.Many2many(
-        "l10n_do_ecf.import.setting_log", compute="_compute_info", string="History"
+        "l10n_do_ecf.import.setting_log",
+        compute="_compute_history_ids",
+        string="History",
+        groups="account.group_account_manager",
     )
 
     @api.model
@@ -74,13 +79,12 @@ class L10nDoEcfImportSettings(models.TransientModel):
             for key, field in SETTING_FIELDS.items():
                 wizard[f"{key}_info"] = wizard._choice_text(company, field)
             wizard.can_edit = manager
-            wizard.history_ids = (
-                self.env["l10n_do_ecf.import.setting_log"]
-                .sudo()
-                .search([("company_id", "=", company.id)])
-                if manager
-                else False
-            )
+
+    @api.depends("company_id")
+    def _compute_history_ids(self):
+        Log = self.env["l10n_do_ecf.import.setting_log"]
+        for wizard in self:
+            wizard.history_ids = Log.search([("company_id", "=", wizard.company_id.id)])
 
     def _choice_text(self, company, field):
         """R36.1, R39: who chose the value and when."""

@@ -58,8 +58,11 @@ class ResCompany(models.Model):
     l10n_do_ecf_imp_dgii_rejected_by_id = fields.Many2one(
         "res.users", string="Rejected e-CF setting chosen by"
     )
+    # R39: the preset counts as chosen by the module when the company is
+    # created (the install hook covers companies that already exist).
     l10n_do_ecf_imp_dgii_rejected_at = fields.Datetime(
-        string="Rejected e-CF setting chosen at"
+        string="Rejected e-CF setting chosen at",
+        default=lambda self: fields.Datetime.now(),
     )
 
     # R36.3: the settings whose activity went out today ("type32:2026-11-12").
