@@ -48,3 +48,8 @@ Every module of this repository, with a one-line purpose (see `standards/naming.
 | `rental_pricelist`                         | Rental prices by hour, day, week and month with bulk prices; the rented product on order lines (OCA, ported, AGPL-3).           |
 | `website_sale_resource_booking`            | OCA's shop booking step, ported here: visitors pick a time for each bookable product before paying (AGPL-3, survey P14).        |
 | `payment_binance_merchant`                 | Binance Pay for merchants: orders, webhooks, states, refunds and an optional QR page, on the Community payment framework.       |
+| `account_crypto_ledger`                    | Crypto assets held by place: exact quantities, lots, cost, policies, remeasurement, gains, entries and reports.                 |
+| `account_crypto_reconcile`                 | Statements from BTCPay, Binance Pay, exchanges or CSV files matched against crypto movements, with differences and balances.    |
+| `payment_crypto_receipt`                   | Crypto paid through a payment provider becomes receipts of the crypto sub-ledger, with a retry when it cannot be booked.        |
+| `payment_btcpayserver`                     | Payment provider for a BTCPay Server store: crypto checkout, signed webhook, refunds (BTCPay team, ported, GPL-3).              |
+| `payment_btcpayserver_flow_test`           | Test-only: `payment_btcpayserver` paid in the shop, on a quotation, on a portal invoice and by payment link.                    |
