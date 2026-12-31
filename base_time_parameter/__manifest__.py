@@ -3,14 +3,15 @@
 
 {
     "name": "Time Parameter",
-    "version": "18.0.1.0.0",
+    "version": "19.0.1.0.0",
     "summary": """
         Time dependent parameters
         Adds the feature to define parameters
         with time based versions.
     """,
     "license": "LGPL-3",
-    "author": "Nimarosa, appstogrow, Odoo Community Association (OCA)",
+    "author": "Nimarosa, appstogrow, Odoo Community Association (OCA), "
+    "open-erp-suite contributors",
     "website": "https://github.com/OCA/server-tools",
     "maintainers": ["appstogrow", "nimarosa"],
     "category": "Technical",
@@ -24,5 +25,4 @@
         "views/base_time_parameter_version_views.xml",
     ],
     "development_status": "Beta",
-    "installable": False,
 }

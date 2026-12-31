@@ -4,7 +4,7 @@
 import json
 from datetime import datetime
 
-from odoo import _, api, fields, models
+from odoo import api, fields, models
 from odoo.exceptions import UserError
 
 
@@ -77,8 +77,13 @@ class TimeParameter(models.Model):
         # Raise error
         model_name = model.name
         raise UserError(
-            _("No parameter for model '%(model_name)s', code '%(code)s', date %(date)s")
-            % (model_name, code, date)
+            self.env._(
+                "No parameter for model '%(model_name)s', code '%(code)s', "
+                "date %(date)s",
+                model_name=model_name,
+                code=code,
+                date=date,
+            )
         )
 
     def _get(self, date=None, get="value"):
@@ -111,10 +116,7 @@ class TimeParameter(models.Model):
         elif get == "date":
             return version.date_from
 
-    _sql_constraints = [
-        (
-            "_unique",
-            "unique (code, company_id)",
-            "Two time parameters cannot have the same code.",
-        ),
-    ]
+    _unique = models.Constraint(
+        "unique (code, company_id)",
+        "Two time parameters cannot have the same code.",
+    )

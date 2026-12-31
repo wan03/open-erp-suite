@@ -4,7 +4,7 @@ import json
 import logging
 from datetime import datetime
 
-from odoo import _, api, fields, models
+from odoo import api, fields, models
 
 _logger = logging.getLogger(__name__)
 
@@ -22,21 +22,21 @@ def _validate_date(value, date_format):
         try:
             return datetime.strptime(value, date_format).strftime("%Y-%m-%d")
         except ValueError as e:
-            _logger.debug(_("Error occurred while validating date: %s", str(e)))
+            _logger.debug("Error occurred while validating date: %s", e)
 
 
 def _validate_float(value):
     try:
         return str(float(value))
     except ValueError as e:
-        _logger.debug(_("Error occurred while validating float: %s", str(e)))
+        _logger.debug("Error occurred while validating float: %s", e)
 
 
 def _validate_integer(value):
     try:
         return str(int(round(float(value))))
     except ValueError as e:
-        _logger.debug(_("Error occurred while validating integer: %s", str(e)))
+        _logger.debug("Error occurred while validating integer: %s", e)
 
 
 def _validate_json(value):
@@ -44,7 +44,7 @@ def _validate_json(value):
         json.loads(value)
         return value
     except ValueError as e:
-        _logger.debug(_("Error occurred while validating json: %s", str(e)))
+        _logger.debug("Error occurred while validating json: %s", e)
 
 
 class TimeParameterVersion(models.Model):
@@ -66,13 +66,10 @@ class TimeParameterVersion(models.Model):
     value = fields.Char()
     value_reference = fields.Reference(string="Reference Value", selection=[])
 
-    _sql_constraints = [
-        (
-            "_unique",
-            "unique (parameter_id, date_from)",
-            "A parameter cannot have two versions starting the same day.",
-        ),
-    ]
+    _unique = models.Constraint(
+        "unique (parameter_id, date_from)",
+        "A parameter cannot have two versions starting the same day.",
+    )
 
     @api.onchange("value")
     def _onchange_value(self):

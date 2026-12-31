@@ -1,7 +1,6 @@
 <odoo noupdate="1">
     <record id="group_time_parameter" model="res.groups">
         <field name="name">Manage Time Parameters</field>
-        <field name="category_id" ref="base.module_category_hidden" />
     </record>
     <record id="base_time_parameter_multi_company_rule" model="ir.rule">
         <field name="name">Time Parameter: multi-company</field>
