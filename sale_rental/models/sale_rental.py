@@ -34,11 +34,91 @@ class SaleRental(models.Model):
             )
             rental.display_name = name
 
+    def _get_rental_scrapped_qty(self, out_moves, in_moves):
+        """Quantity of the rented product scrapped from the rental out
+        location in a delivery or return picking of this rental. A picking
+        that also holds moves of the same product for another order line is
+        skipped: its scraps cannot be told apart."""
+        self.ensure_one()
+        product = self.rented_product_id
+        out_location = self.start_order_id.warehouse_id.rental_out_location_id
+        qty = 0.0
+        for picking in (out_moves | in_moves).picking_id:
+            moves = picking.move_ids.filtered(lambda m: m.product_id == product)
+            others = moves.filtered(lambda m: not m.scrap_id).sale_line_id
+            if others != self.start_order_line_id:
+                continue
+            scraps = moves.filtered(
+                lambda m: m.scrap_id and m.location_id == out_location
+            )
+            qty += self._get_rental_done_qty(scraps)
+        return qty
+
+    @api.model
+    def _get_rental_done_qty(self, moves):
+        """Done quantity of ``moves``, in the unit of their product."""
+        return sum(
+            move.product_uom._compute_quantity(move.quantity, move.product_id.uom_id)
+            for move in moves
+            if move.state == "done"
+        )
+
+    def _get_rental_state(self):
+        """State from the quantities of the rented product, over all the
+        moves of the rental. The rental is out while some delivered items are
+        neither returned, sold nor scrapped, or while some are still to be
+        delivered; it is back in (or sold) once every delivered item is."""
+        self.ensure_one()
+        line = self.start_order_line_id
+        if line.state == "cancel":
+            return "cancel"
+        product = line.product_id.rented_product_id
+        out_location = line.order_id.warehouse_id.rental_out_location_id
+        in_location = line.order_id.warehouse_id.rental_in_location_id
+        out_moves = line.move_ids.filtered(
+            lambda m: m.state != "cancel"
+            and m.product_id == product
+            and m.location_dest_id == out_location
+        )
+        delivered = self._get_rental_done_qty(out_moves)
+        if product.uom_id.is_zero(delivered):
+            return "ordered"
+        # Return moves keep the order line. Their link to the delivery is not
+        # enough: Odoo drops it when the reserved unit is taken, by a scrap
+        # for instance.
+        in_moves = (
+            out_moves.move_dest_ids
+            | line.move_ids.filtered(
+                lambda m: m.product_id == product
+                and m.location_id == out_location
+                and m.location_dest_id == in_location
+            )
+        ).filtered(lambda m: m.state != "cancel")
+        sell_moves = self.sell_order_line_ids.move_ids.filtered(
+            lambda m: m.state != "cancel"
+            and m.product_id == product
+            and m.location_id == out_location
+        )
+        settled = (
+            self._get_rental_done_qty(in_moves)
+            + self._get_rental_done_qty(sell_moves)
+            + self._get_rental_scrapped_qty(out_moves, in_moves)
+        )
+        to_deliver = out_moves.filtered(lambda m: m.state != "done")
+        if to_deliver or product.uom_id.compare(settled, delivered) < 0:
+            if sell_moves.filtered(lambda m: m.state != "done"):
+                return "sell_progress"
+            return "out"
+        if self._get_rental_done_qty(sell_moves):
+            return "sold"
+        return "in"
+
     @api.depends(
         "sell_order_line_ids.move_ids.state",
         "start_order_line_id.order_id.state",
         "start_order_line_id.move_ids.state",
         "start_order_line_id.move_ids.move_dest_ids.state",
+        "start_order_line_id.move_ids.picking_id.move_ids.state",
     )
     def _compute_move_and_state(self):
         for rental in self:
@@ -58,24 +138,7 @@ class SaleRental(models.Model):
                     and rental.sell_order_line_ids[0].move_ids
                 ):
                     sell_move = rental.sell_order_line_ids[0].move_ids[-1]
-                state = "ordered"
-                if out_move and out_move.state == "done":
-                    state = "out"
-                    if in_move:
-                        if in_move.state == "done":
-                            state = "in"
-                        elif in_move.state == "cancel" and sell_move:
-                            state = "sell_progress"
-                            if sell_move.state == "done":
-                                state = "sold"
-                    elif sell_move:
-                        state = "sell_progress"
-                        if sell_move.state == "done":
-                            state = "sold"
-                        elif sell_move.state == "cancel":
-                            state = "out"
-                if rental.start_order_line_id.state == "cancel":
-                    state = "cancel"
+                state = rental._get_rental_state()
             rental.in_move_id = in_move
             rental.out_move_id = out_move
             rental.state = state
