@@ -116,11 +116,16 @@ class RentalDepositCommon(RentalReturnCommon):
         if deposit.tax_treatment != "fiscal_document":
             return deposit.amount_held
         account = deposit.company_id.rental_deposit_account_id
+        field = (
+            "balance"
+            if deposit.currency_id == deposit.company_id.currency_id
+            else "amount_currency"
+        )
         total = 0.0
         for move in deposit.move_ids.filtered(lambda m: m.state == "posted"):
             on_account = -sum(
                 move.line_ids.filtered(lambda line: line.account_id == account).mapped(
-                    "balance"
+                    field
                 )
             )
             if move.rental_deposit_role in ("invoice", "decrease"):
@@ -158,8 +163,9 @@ class RentalDepositCommon(RentalReturnCommon):
                 )
                 self.assertGreaterEqual(deposit.amount_held, 0.0)
             # In the company's currency: a deposit in another currency
-            # counts at its booked value while it holds money, and nets to
-            # zero, exchange differences included, once it holds nothing.
+            # counts at its booked value while something is expected on the
+            # account for it, and nets to zero, exchange differences
+            # included, once nothing is.
             expected = sum(
                 self._expected_on_account(d)
                 for d in deposits
@@ -167,7 +173,8 @@ class RentalDepositCommon(RentalReturnCommon):
             ) + sum(
                 self._deposit_account_balance(d, company, company_currency=True)
                 for d in deposits
-                if d.currency_id != company.currency_id and d.amount_held
+                if d.currency_id != company.currency_id
+                and float_compare(self._expected_on_account(d), 0.0, 2)
             )
             self.assertEqual(
                 float_compare(
