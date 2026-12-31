@@ -19,9 +19,18 @@
     again);
   - the category of the "Create Rental Service" wizard is optional, as product
     categories are since 19.0 (the wizard failed for a product without one);
+  - the order-line list of every order stays editable (the vendored code removed
+    `editable`, so ordinary sales lost inline entry and the product configurator); it
+    gets `open_form_view`, and the fields a rental line needs to be saved from the list:
+    `rental`, `rental_type` and `can_sell_rental` hidden, the rental quantity shown on
+    rental lines only;
+  - the main warehouse allows rentals at installation only (`noupdate`), so an update
+    keeps a user's choice;
   - `readme/USAGE.md`: removed two paragraphs about rental periods and rental pricing
     menus that this module does not have;
   - the translation template was regenerated, the translations were carried over to the
     new messages, and Spanish (`es`) covers every string;
-  - tests added in `tests/test_rental_port.py`.
+  - tests added in `tests/test_rental_port.py`; in the vendored `test_main`, the line
+    that sells a rented product is entered in the line form (order lines as cards),
+    because "Rental to Sell" is not in the editable list.
 - External dependency: `sale_start_end_dates` (OCA/sale-workflow, released for 19.0).

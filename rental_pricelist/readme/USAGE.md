@@ -29,11 +29,16 @@ Create a rental order:
 
 - Go to Rentals \> Customer \> Rental Quotations.
 - Create a new order and choose the type 'Rental Order'.
-- Choose the storable rental product (not the rental service!).
+- Choose the storable rental product (not the rental service!) in the column or field
+  _Rental Product_, in the order-line list or in the line form.
 - Choose the rental time unit, which actually loads the correct related rental service.
 - Set the quantity to rent out one or several storable rentable products.
-- Choose start and end date.
+- Choose start and end date. A monthly rental shorter than a month is charged one month.
 - Confirm the order.
 - Check out the two deliveries, one for outgoing and one for incoming delivery.
+
+The _Rental Product_ column and field show on rental orders only, that is orders whose
+type has the option _Rental Type_ (the type _Rental Order_, or any other such type).
+Other orders keep the usual product fields of Sales.
 
 Please also see the usage section of sale_rental and rental_base module.

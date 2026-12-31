@@ -16,6 +16,12 @@
     lines created without the form (by code, other modules, the shop) have it too;
     before, a plain sale created that way had an empty product column, a field the order
     form marks as required;
+  - the "Rental Product" column and field show on rental orders only; other orders keep
+    Odoo's product fields in the order-line list and the line form, with their own
+    visibility and required rules (the vendored code hid them on every order);
+  - lines are rentals on any order whose type is marked "Rental Type"
+    (`is_rental_order`); the onchanges compared the order type with this module's own
+    type only, and failed on every line change once that type was deleted;
   - creating several products at once applies each product's rental options to that
     product only (before, the options of the last product with options were written on
     all of them);
@@ -25,7 +31,9 @@
     regenerated, the de and it translations were carried over to the new messages, and
     Spanish (`es`) was added for every string;
   - tests: `tests/test_rental_pricelist_port.py` added, including a normal sale and
-    delivery with the three rental modules installed; the vendored tests were adapted to
-    19.0 (units of a line, field names).
+    delivery with the three rental modules installed, and `tests/test_tours.py` with two
+    browser tours (an ordinary order through the product configurator, a rental order up
+    to its confirmation); the vendored tests were adapted to 19.0 (units of a line,
+    field names).
 - Dependency: `rental_base` (this repository). The rental service wizard of
   `sale_rental` was changed for this port: its product category became optional.

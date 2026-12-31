@@ -27,10 +27,15 @@
     yet), accepts a new end date after they have left (it compared the start date with
     the delivery's done date and always refused), and posts its note as HTML instead of
     escaped text;
+  - a rental counted in months is at least one month when both dates are set and the end
+    is not before the start (a rental of 14 days counted 0 months, so its quantity and
+    price were 0);
   - `README/*.rst` fragments moved to `readme/*.md`; the translation template was
     regenerated, the de, fr and it translations were carried over to the new messages,
     and Spanish (`es`) was added for every string;
   - tests: `tests/test_rental_base_port.py` added; the vendored tests were adapted to
-    19.0 field names and product categories.
+    19.0 field names and product categories; `test_00_update_time_rental_order` was
+    removed: it needs `rental_routing`, which is not in this repository, and skipped
+    itself, so it never ran.
 - Dependencies: `sale_rental` (this repository) and `sale_order_type`
   (OCA/sale-workflow, released for 19.0).

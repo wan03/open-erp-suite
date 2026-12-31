@@ -107,7 +107,8 @@ registry.category("web_tour.tours").add("rental_pricelist_rental_order_tour", {
         },
         {
             content: "The order is confirmed",
-            trigger: ".o_statusbar_status button.o_arrow_button_current[data-value=sale]",
+            trigger:
+                ".o_statusbar_status button.o_arrow_button_current[data-value=sale]",
         },
     ],
 });
