@@ -33,6 +33,39 @@ class TestBTCPayProviderOwnDefaults(BTCPayCommon):
         )
         self.assertTrue(self.btcpay.payment_method_ids.active)
 
+    def test_connection_block_for_administrators_only(self):
+        """#222 (6), #310: the BTCPay connection block of the provider form
+        (address, store, key, webhook) is shown to Settings administrators
+        only, as its key is readable by them only. This module defines the
+        block, so it restricts it: users of other modules who may open the
+        form (point of sale managers) then get no access rights warning."""
+        # A module may let other users read providers, as Community's
+        # pos_online_payment does for point of sale managers.
+        readers = self.env["res.groups"].create({"name": "Lectores de proveedores"})
+        self.env["ir.model.access"].create(
+            {
+                "name": "payment.provider readers",
+                "model_id": self.env["ir.model"]._get_id("payment.provider"),
+                "group_id": readers.id,
+                "perm_read": True,
+            }
+        )
+        clerk = self._create_new_internal_user(login="btcpay_clerk")
+        clerk.group_ids += readers
+        self.assertFalse(clerk.has_group("base.group_system"))
+        Provider = self.env["payment.provider"]
+        arch = Provider.with_user(clerk).get_views([(False, "form")])["views"]["form"][
+            "arch"
+        ]
+        self.assertNotIn("btcpay_provider_config", arch)
+        self.assertNotIn('name="btcpay_api_key"', arch)
+        self.assertNotIn('name="btcpay_location"', arch)
+        arch = Provider.with_user(self.admin_user).get_views([(False, "form")])[
+            "views"
+        ]["form"]["arch"]
+        self.assertIn("btcpay_provider_config", arch)
+        self.assertIn('name="btcpay_location"', arch)
+
 
 @tagged("post_install", "-at_install")
 class TestBTCPayProvider(BTCPayCommon):

@@ -7,17 +7,6 @@
         <field name="model">payment.provider</field>
         <field name="inherit_id" ref="payment_btcpay_coins.payment_provider_form" />
         <field name="arch" type="xml">
-            <!-- Community's pos_online_payment lets point of sale managers read
-                 the providers. The BTCPay connection block depends on the API
-                 key, which only Settings administrators read (R66, R69):
-                 without this, loading the form warns of an access rights
-                 inconsistency. -->
-            <xpath
-                expr="//group[hasclass('btcpay_provider_config')]"
-                position="attributes"
-            >
-                <attribute name="groups">base.group_system</attribute>
-            </xpath>
             <!-- R116: slow coins at the counter. -->
             <xpath
                 expr="//page[@name='btcpay_coins']/field[@name='btcpay_availability_ids']"
