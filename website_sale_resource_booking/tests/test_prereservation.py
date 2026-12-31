@@ -222,17 +222,14 @@ class TestPrereservationConfirm(ShopBookingMixin, TransactionCase):
 
     def _booking_emails(self, booking):
         """Messages sent about the booking, except the portal invitation."""
-        return (
-            self.env["mail.message"].search(
-                [
-                    ("model", "=", booking._name),
-                    ("res_id", "=", booking.id),
-                    ("message_type", "=", "comment"),
-                    ("partner_ids", "!=", False),
-                ]
-            )
-            - self._invitations(booking)
-        )
+        return self.env["mail.message"].search(
+            [
+                ("model", "=", booking._name),
+                ("res_id", "=", booking.id),
+                ("message_type", "=", "comment"),
+                ("partner_ids", "!=", False),
+            ]
+        ) - self._invitations(booking)
 
     def _require_booking_emails(self):
         if "booking_emails" not in self.rbt._fields:
