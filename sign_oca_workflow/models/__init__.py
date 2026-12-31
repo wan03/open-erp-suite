@@ -14,4 +14,6 @@ from . import res_config_settings
 from . import sign_oca_template
 from . import sign_oca_request
 from . import sign_oca_request_signer
+from . import sign_oca_consent_acceptance
+from . import sign_oca_otp
 from . import sign_oca_workflow_source_mixin

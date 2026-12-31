@@ -74,7 +74,10 @@ class SignWorkflowPortal(PortalSign):
         return sha256_hex(sid[:42].encode()) if sid else False
 
     def _sign_workflow_acting(self, signer):
-        """The signer marked as checked by this request (R97)."""
+        """The signer marked as checked by this request (R97), with the digest of
+        this browser session (R44). The session is kept, so that a code verified
+        here stays bound to this browser."""
+        request.session.touch()
         return as_signer(signer, self._sign_workflow_session_digest())
 
     # Responses ------------------------------------------------------------------------
@@ -203,9 +206,10 @@ class SignWorkflowPortal(PortalSign):
         if status:
             return self._sign_workflow_json_error(status)
         mark_response()
-        if signer.request_id.workflow_enabled:
-            self._sign_workflow_lang(signer.request_id.company_id)
-        return signer.get_info(access_token=access_token)
+        if not signer.request_id.workflow_enabled:
+            return signer.get_info(access_token=access_token)
+        self._sign_workflow_lang(signer.request_id.company_id)
+        return self._sign_workflow_acting(signer).get_info(access_token=access_token)
 
     @http.route()
     def get_sign_oca_sign_access(
@@ -234,3 +238,67 @@ class SignWorkflowPortal(PortalSign):
                 )
         except UserError as exc:
             return {"error": str(exc)}
+
+    # The workflow's own steps (R33, R39, R43, R61) -----------------------------------
+    def _sign_workflow_step(self, signer_id, access_token, action):
+        """Run one step of the signer page; refusals are answered as data, so that
+        what the step recorded (failed attempts, events) is kept."""
+        signer, status = self._sign_workflow_signer(signer_id, access_token)
+        if status:
+            return self._sign_workflow_json_error(status)
+        mark_response()
+        sign_request = signer.request_id
+        self._sign_workflow_lang(sign_request.company_id)
+        if not sign_request.workflow_enabled:
+            return {"error": signer._sign_workflow_closed_message()}
+        return action(self._sign_workflow_acting(signer))
+
+    @http.route(
+        "/sign_oca_workflow/consent/<int:signer_id>/<string:access_token>",
+        type="jsonrpc",
+        auth="public",
+        website=True,
+    )
+    def sign_workflow_consent(self, signer_id, access_token):
+        return self._sign_workflow_step(
+            signer_id, access_token, lambda s: s._sign_workflow_accept_consent()
+        )
+
+    @http.route(
+        "/sign_oca_workflow/code/send/<int:signer_id>/<string:access_token>",
+        type="jsonrpc",
+        auth="public",
+        website=True,
+    )
+    def sign_workflow_code_send(self, signer_id, access_token):
+        return self._sign_workflow_step(
+            signer_id, access_token, lambda s: s._sign_workflow_send_code()
+        )
+
+    @http.route(
+        "/sign_oca_workflow/code/verify/<int:signer_id>/<string:access_token>",
+        type="jsonrpc",
+        auth="public",
+        website=True,
+    )
+    def sign_workflow_code_verify(self, signer_id, access_token, code=""):
+        return self._sign_workflow_step(
+            signer_id, access_token, lambda s: s._sign_workflow_verify_code(code)
+        )
+
+    @http.route(
+        "/sign_oca_workflow/refuse/<int:signer_id>/<string:access_token>",
+        type="jsonrpc",
+        auth="public",
+        website=True,
+    )
+    def sign_workflow_refuse(self, signer_id, access_token, reason=""):
+        def refuse(acting):
+            try:
+                with request.env.cr.savepoint():
+                    message = acting.action_sign_workflow_refuse(reason)
+            except UserError as exc:
+                return {"error": str(exc)}
+            return {"ok": True, "message": message}
+
+        return self._sign_workflow_step(signer_id, access_token, refuse)

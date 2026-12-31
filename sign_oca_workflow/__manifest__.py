@@ -25,6 +25,13 @@
         "wizards/sign_oca_workflow_send_views.xml",
         "wizards/sign_oca_workflow_manage_views.xml",
     ],
+    "assets": {
+        "oca_sign.assets_frontend_sign": [
+            "sign_oca_workflow/static/src/signer_page/signer_page.xml",
+            "sign_oca_workflow/static/src/signer_page/signer_page.scss",
+            "sign_oca_workflow/static/src/signer_page/signer_page.esm.js",
+        ],
+    },
     "post_init_hook": "post_init_hook",
     "installable": True,
 }

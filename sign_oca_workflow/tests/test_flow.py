@@ -150,8 +150,10 @@ class TestFlow(FlowCommon):
         new e-mail."""
         q1 = self.make_q1()
         self.send(q1)
+        # Consent and code first: the code e-mail is not what this test counts.
+        p1 = self.prepare_signer(self.signer(q1, self.p1))
         with self.mock_mail_gateway():
-            self.sign_by_method(self.signer(q1, self.p1))
+            self.sign_by_method(p1)
             self.env["mail.mail"].sudo().process_email_queue()
         p2 = self.signer(q1, self.p2)
         self.assertEqual(p2.workflow_state, "invited")

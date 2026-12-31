@@ -14,7 +14,7 @@ from .test_flow import FlowCommon, mails_to
 class TestRefuseReplaceCancel(FlowCommon):
     def refuse(self, signer, reason):
         prepared = self.prepare_signer(signer)
-        return prepared._sign_workflow_as_signer().action_sign_workflow_refuse(reason)
+        return self.acting(prepared).action_sign_workflow_refuse(reason)
 
     def replace(self, signer, partner, reason, channel=None, user=None):
         values = {"signer_id": signer.id, "partner_id": partner.id, "reason": reason}

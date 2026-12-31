@@ -27,6 +27,8 @@ LANG = "es_DO"
 SEND_AT = "2027-03-01 13:00:00"
 UA = "Mozilla/5.0 (Prueba)"
 CODES = ["482913", "105577", "730004", "611820", "902417", "350068", "274159"]
+# The session of a signer who acts "by method" (R44): any fixed made-up digest.
+SESSION_DIGEST = hashlib.sha256(b"prueba-sesion-por-metodo").hexdigest()
 
 
 def make_png(row=8):
@@ -414,7 +416,7 @@ class SignWorkflowCommon(MailCase):
     def sign_by_method(self, signer, text="Cliente Ficticio SRL", image=None):
         """The signer signs by method, as their own verified caller (no HTTP)."""
         prepared = self.prepare_signer(signer)
-        return prepared._sign_workflow_as_signer().action_sign(
+        return self.acting(prepared).action_sign(
             self.items_for(signer, text, image=image)
         )
 
@@ -427,9 +429,30 @@ class SignWorkflowCommon(MailCase):
                 self.sign_by_method(signer)
         return request
 
+    def acting(self, signer):
+        """The signer as their own verified caller, in the "by method" session."""
+        return signer._sign_workflow_as_signer(SESSION_DIGEST)
+
     def prepare_signer(self, signer):
-        """What the signer does on the page before signing: hook for consent and code
-        (later phases)."""
+        """What the signer does on the page before signing (R33, R43): open the
+        page, accept the consent and, when the signer has a channel, verify a code
+        in the "by method" session. Steps already done are not repeated, so tests
+        that count e-mails can prepare the signer first."""
+        if "consent_acceptance_ids" not in signer._fields:
+            return signer
+        acting = self.acting(signer)
+        if acting._sign_workflow_act_gate():
+            # Not the signer's turn, or closed: the test checks the refusal.
+            return signer
+        acting._sign_workflow_on_page_open()
+        result = acting._sign_workflow_accept_consent()
+        self.assertTrue(result.get("ok"), result)
+        if not acting._sign_workflow_code_verified():
+            with self.patch_codes(["246810"]):
+                result = acting._sign_workflow_send_code()
+            self.assertTrue(result.get("ok"), result)
+            result = acting._sign_workflow_verify_code("246810")
+            self.assertTrue(result.get("ok"), result)
         return signer
 
     def events(self, request, kind=None):

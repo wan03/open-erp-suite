@@ -16,3 +16,5 @@ access_template_step_admin,template step admin,model_sign_oca_template_step,sign
 access_workflow_expiry_user,expiry wizard user,model_sign_oca_workflow_expiry,sign_oca.sign_oca_group_user,1,1,1,1
 access_workflow_replace_user,replace wizard user,model_sign_oca_workflow_replace,sign_oca.sign_oca_group_user,1,1,1,1
 access_workflow_cancel_user,cancel wizard user,model_sign_oca_workflow_cancel,sign_oca.sign_oca_group_user,1,1,1,1
+access_consent_acceptance_user,consent acceptance user,model_sign_oca_consent_acceptance,sign_oca.sign_oca_group_user,1,0,0,0
+access_otp_system,otp system,model_sign_oca_otp,base.group_system,1,0,0,0

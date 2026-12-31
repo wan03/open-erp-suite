@@ -8,3 +8,5 @@ from . import test_setup
 from . import test_source
 from . import test_static
 from . import test_templates
+from . import test_signer_page
+from . import test_tours

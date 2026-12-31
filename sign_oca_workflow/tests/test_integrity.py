@@ -70,8 +70,8 @@ class TestIntegrity(SignWorkflowCommon):
         other = make_pdf("Otro contrato")
         attachment.write({"raw": other})
         q1.invalidate_recordset()
-        p1 = self.signer(q1, self.p1)
-        message = p1._sign_workflow_as_signer()._sign_workflow_sign_gate()
+        p1 = self.prepare_signer(self.signer(q1, self.p1))
+        message = self.acting(p1)._sign_workflow_sign_gate()
         self.assertEqual(
             message,
             "El documento cambió después de enviarse y no se puede firmar. Avisamos a "

@@ -1,0 +1,149 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!-- Copyright 2026 open-erp-suite contributors
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<templates xml:space="preserve">
+    <t t-inherit="sign_oca.SignOcaPdfPortal" t-inherit-mode="extension">
+        <xpath expr="//iframe" position="attributes">
+            <attribute
+                name="t-att-class"
+            >{'o_sign_workflow_locked': workflowLocked}</attribute>
+        </xpath>
+        <xpath expr="//iframe" position="before">
+            <div t-if="wf.workflow" class="o_sign_workflow_panel container-fluid py-2">
+                <p
+                    class="o_sign_workflow_identity alert alert-info mb-2"
+                    t-esc="wf.workflow.identity"
+                />
+                <div
+                    t-if="wf.error"
+                    class="o_sign_workflow_error alert alert-danger mb-2"
+                    role="alert"
+                    t-esc="wf.error"
+                />
+                <div
+                    t-if="wf.message"
+                    class="o_sign_workflow_message alert alert-success mb-2"
+                    role="status"
+                    t-esc="wf.message"
+                />
+                <t t-if="wf.workflow.can_act and !wf.done">
+                    <div
+                        t-if="!wf.workflow.consent.accepted"
+                        class="o_sign_workflow_consent card mb-2"
+                    >
+                        <div class="card-body">
+                            <div
+                                class="o_sign_workflow_consent_text"
+                                t-out="workflowConsentHtml"
+                            />
+                            <div class="form-check my-2">
+                                <input
+                                    type="checkbox"
+                                    class="form-check-input"
+                                    id="o_sign_workflow_consent_check"
+                                    t-model="wf.ticked"
+                                />
+                                <label
+                                    class="form-check-label"
+                                    for="o_sign_workflow_consent_check"
+                                    t-esc="wf.workflow.consent.checkbox_label"
+                                />
+                            </div>
+                            <button
+                                type="button"
+                                class="btn btn-primary o_sign_workflow_accept"
+                                t-att-disabled="!wf.ticked or wf.busy"
+                                t-on-click="onWorkflowAccept"
+                                t-esc="wf.workflow.consent.accept_label"
+                            />
+                        </div>
+                    </div>
+                    <div
+                        t-elif="wf.workflow.code.required and !wf.workflow.code.verified"
+                        class="o_sign_workflow_code card mb-2"
+                    >
+                        <div class="card-body">
+                            <h2 class="h5" t-esc="wf.workflow.code.title" />
+                            <p
+                                t-if="wf.workflow.code.blocked"
+                                t-esc="wf.workflow.code.blocked_message"
+                            />
+                            <t t-else="">
+                                <p t-esc="wf.workflow.code.intro" />
+                                <button
+                                    type="button"
+                                    class="btn btn-secondary o_sign_workflow_send_code mb-2"
+                                    t-att-disabled="wf.busy"
+                                    t-on-click="onWorkflowSendCode"
+                                    t-esc="wf.workflow.code.send_label"
+                                />
+                                <div class="d-flex flex-wrap gap-2 align-items-end">
+                                    <div>
+                                        <label
+                                            class="form-label"
+                                            for="o_sign_workflow_code_input"
+                                            t-esc="wf.workflow.code.input_label"
+                                        />
+                                        <input
+                                            type="text"
+                                            id="o_sign_workflow_code_input"
+                                            class="form-control"
+                                            inputmode="numeric"
+                                            autocomplete="one-time-code"
+                                            maxlength="6"
+                                            t-model="wf.code"
+                                        />
+                                    </div>
+                                    <button
+                                        type="button"
+                                        class="btn btn-primary o_sign_workflow_verify"
+                                        t-att-disabled="wf.busy or !wf.code"
+                                        t-on-click="onWorkflowVerify"
+                                        t-esc="wf.workflow.code.verify_label"
+                                    />
+                                </div>
+                            </t>
+                        </div>
+                    </div>
+                    <div class="o_sign_workflow_refuse">
+                        <button
+                            t-if="!wf.refusing"
+                            type="button"
+                            class="btn btn-link text-danger o_sign_workflow_refuse_open px-0"
+                            t-on-click="() => this.wf.refusing = true"
+                            t-esc="wf.workflow.refuse.label"
+                        />
+                        <div t-else="" class="card card-body mb-2">
+                            <label
+                                class="form-label"
+                                for="o_sign_workflow_reason"
+                                t-esc="wf.workflow.refuse.reason_label"
+                            />
+                            <textarea
+                                id="o_sign_workflow_reason"
+                                class="form-control mb-2"
+                                maxlength="1000"
+                                t-model="wf.reason"
+                            />
+                            <div class="d-flex gap-2">
+                                <button
+                                    type="button"
+                                    class="btn btn-danger o_sign_workflow_refuse_confirm"
+                                    t-att-disabled="wf.busy"
+                                    t-on-click="onWorkflowRefuse"
+                                    t-esc="wf.workflow.refuse.confirm_label"
+                                />
+                                <button
+                                    type="button"
+                                    class="btn btn-secondary"
+                                    t-on-click="() => this.wf.refusing = false"
+                                    t-esc="wf.workflow.refuse.cancel_label"
+                                />
+                            </div>
+                        </div>
+                    </div>
+                </t>
+            </div>
+        </xpath>
+    </t>
+</templates>

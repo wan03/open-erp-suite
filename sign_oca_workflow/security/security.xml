@@ -2,6 +2,14 @@
 <!-- Copyright 2026 open-erp-suite contributors
      License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
 <odoo>
+    <!-- R48: the digest of a one-time code is readable by no group, only by the
+         server itself. Nobody is meant to be added to this group. -->
+    <record id="group_sign_workflow_nobody" model="res.groups">
+        <field name="name">Signing codes: nobody</field>
+        <field
+            name="comment"
+        >Keep this group empty: it hides the digests of one-time signing codes from every user.</field>
+    </record>
     <!-- R144: our records follow the company of the request or their own. -->
     <record id="rule_evidence_event_company" model="ir.rule">
         <field name="name">Evidence events: own companies</field>
@@ -38,6 +46,16 @@
     <record id="rule_decision_company" model="ir.rule">
         <field name="name">Legal decisions: own companies</field>
         <field name="model_id" ref="model_sign_oca_workflow_legal_decision" />
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_consent_acceptance_company" model="ir.rule">
+        <field name="name">Consent acceptances: own companies</field>
+        <field name="model_id" ref="model_sign_oca_consent_acceptance" />
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_otp_company" model="ir.rule">
+        <field name="name">Signing codes: own companies</field>
+        <field name="model_id" ref="model_sign_oca_otp" />
         <field name="domain_force">[('company_id', 'in', company_ids)]</field>
     </record>
 </odoo>

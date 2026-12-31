@@ -23,6 +23,26 @@
   invited signers, and gives the responsible an activity.
 - "Send the invitation again", on a signer line, sends a reminder at once.
 
+**What the signer does on the page**
+
+1. The page first says for whom the request is, with a masked e-mail address, and
+   asks anyone else to stop and tell the company.
+2. The signer reads the active consent text of the company, ticks the box and accepts.
+   The text is fixed the first time the signer opens the page, and exactly what was
+   shown is kept with its fingerprint, the time, the address and the browser.
+3. If the signer has a code channel, they ask for a 6-digit code and type it. The code
+   lasts 10 minutes and works once, in the browser where it was typed. A new code can be
+   asked after 60 seconds, at most five in an hour. Five wrong entries lock a code;
+   fifteen in a row block the verification until the responsible presses "Unblock the
+   verification" on the signer line.
+4. Then the signer fills the fields and signs, or refuses with a reason.
+
+Signers who are partners of internal users of the company get no code by default;
+others get the company's default channel. The responsible can change the channel of a
+signer until that signer verifies a code. The signer lines show where the code goes,
+the last verification and whether it is blocked. The code itself is never stored: only
+a keyed digest that no user can read.
+
 **Refusing, replacing and cancelling**
 
 - A signer can refuse with a reason. The request closes. The responsible gets an

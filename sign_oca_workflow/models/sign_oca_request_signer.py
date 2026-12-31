@@ -4,7 +4,9 @@
 signer's page receives, write protection, steps, reminders, refusing and
 replacing (specs/sign_oca_workflow.md B, C, D, G, H, K)."""
 
+import hmac
 import logging
+import math
 import uuid
 from datetime import timedelta
 
@@ -12,12 +14,20 @@ from odoo import api, fields, models
 from odoo.exceptions import UserError, ValidationError
 from odoo.http import request as http_request
 
-from .evidence_format import mask_email, sha256_hex
+from .evidence_format import USER_AGENT_MAX, mask_email, mask_phone, sha256_hex
 from .internal import as_signer, internal, is_internal, verified_signer
+from .sign_oca_otp import CODE_LIFETIME, SignWorkflowDeliveryError
 
 _logger = logging.getLogger(__name__)
 
 VIEW_WINDOW = timedelta(minutes=10)
+# R43-R45: how long a verification lasts, and the limits on codes.
+VERIFIED_FOR = timedelta(minutes=60)
+RESEND_WAIT = timedelta(seconds=60)
+CODES_WINDOW = timedelta(minutes=60)
+CODES_PER_WINDOW = 5
+ATTEMPTS_PER_CODE = 5
+FAILURES_TO_BLOCK = 15
 PROTECTED_SIGNER_FIELDS = {"partner_id", "role_id", "sign_step", "request_id"}
 WORKFLOW_STATES = [
     ("waiting", "Waiting"),
@@ -67,6 +77,29 @@ class SignOcaRequestSigner(models.Model):
     partner_email_masked = fields.Char(
         string="E-mail (masked)", compute="_compute_partner_email_masked"
     )
+    # Consent and one-time code (R31, R34, R43-R45, R48)
+    consent_text_id = fields.Many2one(
+        "sign.oca.consent.text", string="Consent text", readonly=True, copy=False
+    )
+    consent_acceptance_ids = fields.One2many(
+        "sign.oca.consent.acceptance", "signer_id", readonly=True
+    )
+    otp_destination_masked = fields.Char(
+        string="Code sent to", compute="_compute_otp_destination_masked"
+    )
+    otp_verified_until = fields.Datetime(readonly=True, copy=False)
+    otp_verified_on = fields.Datetime(
+        string="Last verification", readonly=True, copy=False
+    )
+    otp_session_digest = fields.Char(
+        readonly=True, copy=False, groups="base.group_system"
+    )
+    otp_failures = fields.Integer(
+        string="Wrong codes in a row", readonly=True, copy=False
+    )
+    otp_blocked = fields.Boolean(
+        string="Verification blocked", readonly=True, copy=False
+    )
 
     # Defaults and helpers ----------------------------------------------------------
     @api.model
@@ -82,6 +115,17 @@ class SignOcaRequestSigner(models.Model):
     def _compute_partner_email_masked(self):
         for signer in self:
             signer.partner_email_masked = mask_email(signer.partner_id.email)
+
+    @api.depends("otp_channel", "partner_id.email", "partner_id.phone")
+    def _compute_otp_destination_masked(self):
+        for signer in self:
+            channel = signer.otp_channel or "none"
+            if channel == "none":
+                signer.otp_destination_masked = False
+                continue
+            signer.otp_destination_masked = signer._sign_workflow_mask_destination(
+                channel, signer._sign_workflow_destination(channel)
+            )
 
     _sign_workflow_step_positive = models.Constraint(
         "CHECK(sign_step >= 1)", "The step is a number from 1."
@@ -120,6 +164,24 @@ class SignOcaRequestSigner(models.Model):
             return self.env._("the contact has no e-mail address")
         return False
 
+    def _sign_workflow_destination_email(self):
+        """R49: where the e-mail channel sends the code."""
+        self.ensure_one()
+        return self.partner_id.email or ""
+
+    def _sign_workflow_destination(self, channel=None):
+        self.ensure_one()
+        channel = channel or self.otp_channel
+        method = getattr(self, f"_sign_workflow_destination_{channel}", None)
+        return method() if method else ""
+
+    @api.model
+    def _sign_workflow_mask_destination(self, channel, destination):
+        """R42: e-mail addresses and phone numbers, masked."""
+        if channel == "email":
+            return mask_email(destination)
+        return mask_phone(destination)
+
     def _sign_workflow_as_signer(self, session_digest=None):
         """The signer, marked as checked by token or own user (R97)."""
         self.ensure_one()
@@ -149,7 +211,11 @@ class SignOcaRequestSigner(models.Model):
 
     # Viewing (R31, R58) ---------------------------------------------------------------
     def _sign_workflow_on_page_open(self):
-        """Hook run when the signer opens the signing page."""
+        """R31: the consent text is fixed the first time the signer opens the
+        page."""
+        self.ensure_one()
+        if self.request_id.workflow_enabled and self.workflow_state == "invited":
+            self._sign_workflow_consent_text()
         return True
 
     def _sign_workflow_viewed(self, digest):
@@ -326,12 +392,32 @@ class SignOcaRequestSigner(models.Model):
         return self._sign_workflow_closed_message()
 
     def _sign_workflow_gate_consent(self):
-        """R35: hook of the consent step."""
-        return False
+        """R35: no signature without the signer's own acceptance."""
+        self.ensure_one()
+        if self.sudo().consent_acceptance_ids:
+            return False
+        return self._sign_workflow_texts()._(
+            "You must accept the consent text before signing."
+        )
 
     def _sign_workflow_gate_code(self):
-        """R44: hook of the code step."""
-        return False
+        """R38, R44: the code verified, in this browser session, when required."""
+        self.ensure_one()
+        if self._sign_workflow_code_verified():
+            return False
+        return self._sign_workflow_texts()._("Verify the code before signing.")
+
+    def _sign_workflow_code_verified(self):
+        self.ensure_one()
+        if (self.otp_channel or "none") == "none":
+            return True
+        signer = self.sudo()
+        until = signer.otp_verified_until
+        if not until or until < fields.Datetime.now() or signer.otp_blocked:
+            return False
+        digest = self._sign_workflow_session_digest()
+        stored = signer.otp_session_digest
+        return bool(digest and stored and hmac.compare_digest(stored, digest))
 
     def _sign_workflow_sign_gate(self):
         """R51: why this signer cannot sign now, or False. Only an integrity
@@ -521,10 +607,378 @@ class SignOcaRequestSigner(models.Model):
         self._sign_workflow_remind()
         return True
 
+    # Consent (R31-R35) ----------------------------------------------------------------
+    def _sign_workflow_consent_text(self):
+        """R31: the text fixed for this signer; fixed now if it was not yet."""
+        self.ensure_one()
+        signer = self.sudo()
+        if not signer.consent_text_id and self.request_id.workflow_enabled:
+            text = self.env["sign.oca.consent.text"]._sign_workflow_active_for(
+                self.request_id.company_id, self.partner_id.lang
+            )
+            if text:
+                internal(signer).write({"consent_text_id": text.id})
+        return signer.consent_text_id
+
+    def _sign_workflow_consent_html(self):
+        """R32: the text as shown to this signer."""
+        self.ensure_one()
+        text = self._sign_workflow_consent_text()
+        if not text:
+            return ""
+        return str(text._sign_workflow_render(self.sudo()))
+
+    def _sign_workflow_consent_label(self):
+        return self._sign_workflow_texts()._("I have read this text and I accept it")
+
+    def _sign_workflow_accept_consent(self):
+        """R34: record what the signer accepted, once."""
+        self.ensure_one()
+        request = self.request_id
+        request._sign_workflow_lock()
+        self.invalidate_recordset()
+        error = self._sign_workflow_act_gate()
+        if error:
+            return {"error": error}
+        signer = self.sudo()
+        if signer.consent_acceptance_ids:
+            return {"ok": True}
+        env = self._sign_workflow_texts()
+        text = self._sign_workflow_consent_text()
+        if not text:
+            return {
+                "error": env._(
+                    "There is no consent text to accept. Tell %(company)s.",
+                    company=request.company_id.name,
+                )
+            }
+        html = self._sign_workflow_consent_html()
+        rendered_sha256 = sha256_hex(html.encode())
+        ip, user_agent = request._sign_workflow_http_meta()
+        internal(self.env["sign.oca.consent.acceptance"]).sudo().create(
+            {
+                "signer_id": self.id,
+                "request_id": request.id,
+                "text_id": text.id,
+                "lang": text.lang,
+                "rendered_html": html,
+                "rendered_sha256": rendered_sha256,
+                "checkbox_label": self._sign_workflow_consent_label(),
+                "accepted_on": fields.Datetime.now(),
+                "ip": ip,
+                "user_agent": (user_agent or "")[:USER_AGENT_MAX],
+                "doc_sha256": request._sign_workflow_data_sha256(),
+            }
+        )
+        request._sign_workflow_event(
+            "consent_accepted",
+            signer=self,
+            actor="signer",
+            data={
+                "version": text.version,
+                "lang": text.lang,
+                "rendered_sha256": rendered_sha256,
+                "body_sha256": text.body_sha256,
+            },
+        )
+        return {"ok": True}
+
+    # One-time code (R39-R47) ----------------------------------------------------------
+    def _sign_workflow_blocked_message(self):
+        return self._sign_workflow_texts()._(
+            "For your safety, the verification is blocked. %(company)s will contact "
+            "you.",
+            company=self.request_id.company_id.name,
+        )
+
+    def _sign_workflow_not_delivered_message(self):
+        return self._sign_workflow_texts()._(
+            "We could not send the code. Try again in a few minutes or tell "
+            "%(company)s.",
+            company=self.request_id.company_id.name,
+        )
+
+    def _sign_workflow_code_gate(self):
+        """What stops this signer from asking for or entering a code."""
+        error = self._sign_workflow_act_gate()
+        if error:
+            return error
+        signer = self.sudo()
+        if signer.otp_blocked:
+            return self._sign_workflow_blocked_message()
+        if (signer.otp_channel or "none") == "none":
+            return self._sign_workflow_texts()._("You do not need a code to sign.")
+        return False
+
+    def _sign_workflow_send_code(self):
+        """R39, R40, R45, R47: create, store as a digest, deliver."""
+        self.ensure_one()
+        request = self.request_id
+        request._sign_workflow_lock()
+        self.invalidate_recordset()
+        error = self._sign_workflow_code_gate()
+        if error:
+            return {"error": error}
+        signer = self.sudo()
+        env = self._sign_workflow_texts()
+        if signer._sign_workflow_channel_unavailable():
+            return {"error": self._sign_workflow_not_delivered_message()}
+        now = fields.Datetime.now()
+        Otp = self.env["sign.oca.otp"].sudo()
+        codes = Otp.search(
+            [("signer_id", "=", self.id)], order="created_on desc, id desc"
+        )
+        if codes and now < codes[0].created_on + RESEND_WAIT:
+            seconds = math.ceil(
+                (codes[0].created_on + RESEND_WAIT - now).total_seconds()
+            )
+            return {
+                "error": env._(
+                    "Wait %(seconds)s seconds to ask for another code.",
+                    seconds=seconds,
+                )
+            }
+        recent = codes.filtered(lambda c: c.created_on > now - CODES_WINDOW)
+        if len(recent) >= CODES_PER_WINDOW:
+            again = request._sign_workflow_local(
+                min(recent.mapped("created_on")) + CODES_WINDOW
+            )
+            return {
+                "error": env._(
+                    "You asked for too many codes. Try again at %(time)s.",
+                    time=again.strftime("%H:%M"),
+                )
+            }
+        codes.filtered(lambda c: c.state == "active").write({"state": "superseded"})
+        channel = signer.otp_channel
+        masked = signer._sign_workflow_mask_destination(
+            channel, signer._sign_workflow_destination(channel)
+        )
+        otp = Otp.create(
+            {
+                "signer_id": self.id,
+                "channel": channel,
+                "destination_masked": masked,
+                "created_on": now,
+                "expires_on": now + CODE_LIFETIME,
+            }
+        )
+        code = otp._sign_workflow_new_code()
+        otp.write({"code_hmac": otp._sign_workflow_hmac(code)})
+        try:
+            otp._sign_workflow_deliver(code)
+        except SignWorkflowDeliveryError as exc:
+            reason = str(exc.reason or "").replace(code, "******")[:500]
+            otp.write(
+                {
+                    "state": "failed",
+                    "delivery_status": "failed",
+                    "failure_reason": reason,
+                }
+            )
+            request._sign_workflow_event(
+                "otp_delivery_failed",
+                signer=self,
+                actor="signer",
+                data={
+                    "channel": channel,
+                    "destination": masked,
+                    "otp_id": otp.id,
+                    "reason": reason,
+                },
+            )
+            return {"error": self._sign_workflow_not_delivered_message()}
+        if otp.delivery_status == "pending":
+            otp.write({"delivery_status": "sent"})
+        request._sign_workflow_event(
+            "otp_sent",
+            signer=self,
+            actor="signer",
+            data={"channel": channel, "destination": masked, "otp_id": otp.id},
+        )
+        return {
+            "ok": True,
+            "message": env._(
+                "We sent a 6-digit code to %(destination)s.", destination=masked
+            ),
+        }
+
+    def _sign_workflow_verify_code(self, code):
+        """R43-R45: accept the code once, bound to this browser session."""
+        self.ensure_one()
+        request = self.request_id
+        request._sign_workflow_lock()
+        self.invalidate_recordset()
+        error = self._sign_workflow_code_gate()
+        if error:
+            return {"error": error}
+        signer = self.sudo()
+        env = self._sign_workflow_texts()
+        now = fields.Datetime.now()
+        otp = (
+            self.env["sign.oca.otp"]
+            .sudo()
+            .search(
+                [("signer_id", "=", self.id), ("state", "=", "active")],
+                order="created_on desc, id desc",
+                limit=1,
+            )
+        )
+        digest = self._sign_workflow_session_digest()
+        code = str(code or "").strip()
+        if (
+            otp
+            and digest
+            and otp._sign_workflow_is_valid(now)
+            and otp._sign_workflow_matches(code)
+        ):
+            otp.write({"state": "used"})
+            internal(signer).write(
+                {
+                    "otp_verified_until": now + VERIFIED_FOR,
+                    "otp_verified_on": now,
+                    "otp_session_digest": digest,
+                    "otp_failures": 0,
+                }
+            )
+            request._sign_workflow_event(
+                "otp_verified",
+                signer=self,
+                actor="signer",
+                data={"channel": otp.channel, "otp_id": otp.id},
+            )
+            return {"ok": True, "message": env._("Code verified.")}
+        failures = signer.otp_failures + 1
+        locked = False
+        if otp:
+            attempts = otp.failed_attempts + 1
+            locked = attempts >= ATTEMPTS_PER_CODE
+            otp.write(
+                {
+                    "failed_attempts": attempts,
+                    "state": "locked" if locked else otp.state,
+                }
+            )
+        internal(signer).write({"otp_failures": failures})
+        request._sign_workflow_event(
+            "otp_failed",
+            signer=self,
+            actor="signer",
+            data={"otp_id": otp.id or None, "failures": failures, "locked": locked},
+        )
+        if failures >= FAILURES_TO_BLOCK:
+            self._sign_workflow_block()
+            return {"error": self._sign_workflow_blocked_message()}
+        if locked:
+            return {"error": env._("Too many attempts. Ask for a new code.")}
+        return {"error": env._("The code is wrong or has expired.")}
+
+    def _sign_workflow_block(self):
+        """R45: no more codes until the responsible unblocks."""
+        self.ensure_one()
+        request = self.request_id
+        signer = self.sudo()
+        internal(signer).write({"otp_blocked": True})
+        self.env["sign.oca.otp"].sudo().search(
+            [("signer_id", "=", self.id), ("state", "=", "active")]
+        ).write({"state": "locked"})
+        request._sign_workflow_event(
+            "otp_blocked",
+            signer=self,
+            actor="system",
+            data={"failures": signer.otp_failures},
+        )
+        env = self._sign_workflow_texts()
+        request._sign_workflow_activity(
+            env._("Signing code blocked"),
+            note=env._(
+                "%(name)s entered too many wrong codes. Check with them and unblock "
+                "the verification.",
+                name=self.partner_id.name,
+            ),
+        )
+
+    def action_sign_workflow_unblock(self):
+        """R45: «Desbloquear verificación», by the responsible or a manager."""
+        for signer in self:
+            request = signer.request_id
+            request._sign_workflow_check_manage()
+            if not signer.otp_blocked:
+                continue
+            internal(signer.sudo()).write({"otp_blocked": False, "otp_failures": 0})
+            request._sign_workflow_event("otp_unblocked", signer=signer)
+            request._sign_workflow_note(
+                request._sign_workflow_es().env._(
+                    "Code verification unblocked for %(name)s.",
+                    name=signer.partner_id.name,
+                )
+            )
+        return True
+
+    # What the page shows (R33, R39, R61, R101) -------------------------------------
+    def _sign_workflow_page_info(self):
+        """The texts and state of the workflow panels of the signer page."""
+        self.ensure_one()
+        signer = self.sudo()
+        request = self.request_id
+        company = request.company_id
+        env = self._sign_workflow_texts()
+        can_act = not self._sign_workflow_act_gate()
+        needs_code = (signer.otp_channel or "none") != "none"
+        info = {
+            "identity": env._(
+                "This request is for %(name)s (%(masked_email)s). If you are not "
+                "that person, do not go on and tell %(company)s.",
+                name=self.partner_id.name,
+                masked_email=mask_email(self.partner_id.email),
+                company=company.name,
+            ),
+            "can_act": can_act,
+            "consent": {
+                "title": env._("Consent"),
+                "html": "",
+                "checkbox_label": self._sign_workflow_consent_label(),
+                "accept_label": env._("Accept and continue"),
+                "accepted": bool(signer.consent_acceptance_ids),
+            },
+            "code": {
+                "required": needs_code,
+                "verified": needs_code and self._sign_workflow_code_verified(),
+                "blocked": bool(signer.otp_blocked),
+                "title": env._("Verification code"),
+                "intro": "",
+                "send_label": env._("Send code"),
+                "input_label": env._("Code"),
+                "verify_label": env._("Verify"),
+                "blocked_message": self._sign_workflow_blocked_message()
+                if signer.otp_blocked
+                else "",
+            },
+            "refuse": {
+                "label": env._("Refuse to sign"),
+                "reason_label": env._("Reason for refusing"),
+                "confirm_label": env._("Refuse"),
+                "cancel_label": env._("Back"),
+            },
+        }
+        if can_act:
+            info["consent"]["html"] = self._sign_workflow_consent_html()
+        if needs_code:
+            info["code"]["intro"] = env._(
+                "We will send a 6-digit code to %(destination)s.",
+                destination=signer.otp_destination_masked or "",
+            )
+        return info
+
     # Refusing (R61) -------------------------------------------------------------------
     def _sign_workflow_refuse_gate(self):
         """R61: who may refuse now: the signer, invited, on an open request, with
         the code verified when required."""
+        self.ensure_one()
+        return self._sign_workflow_act_gate() or self._sign_workflow_gate_code()
+
+    def _sign_workflow_act_gate(self):
+        """R33, R38, R61: the signer, invited and not signed, on an open request."""
         self.ensure_one()
         request = self.request_id
         error = self._sign_workflow_caller_error()
@@ -536,7 +990,7 @@ class SignOcaRequestSigner(models.Model):
             if self.workflow_state == "waiting":
                 return self._sign_workflow_turn_message()
             return self._sign_workflow_closed_message()
-        return self._sign_workflow_gate_code()
+        return False
 
     def _sign_workflow_refused_message(self):
         return self._sign_workflow_texts()._(
@@ -785,7 +1239,7 @@ class SignOcaRequestSigner(models.Model):
             "name": self.partner_id.name,
             "email": mask_email(self.partner_id.email),
         }
-        info["workflow"] = True
+        info["workflow"] = self._sign_workflow_page_info()
         return info
 
     # Write protection (R57) -----------------------------------------------------------
@@ -824,7 +1278,39 @@ class SignOcaRequestSigner(models.Model):
         if not is_internal(self) and PROTECTED_SIGNER_FIELDS & set(vals):
             if self.request_id._sign_workflow_sent():
                 raise self._sign_workflow_frozen()
-        return super().write(vals)
+        changes = []
+        if "otp_channel" in vals and not is_internal(self):
+            changes = self._sign_workflow_channel_changes(vals["otp_channel"])
+        result = super().write(vals)
+        for signer, old in changes:
+            signer.request_id._sign_workflow_event(
+                "otp_channel_changed",
+                signer=signer,
+                data={"old": old, "new": signer.otp_channel},
+            )
+        return result
+
+    def _sign_workflow_channel_changes(self, new):
+        """R37: after sending, only the responsible changes the channel, never
+        once the signer verified a code, and each change is recorded."""
+        changes = []
+        for signer in self:
+            request = signer.request_id
+            if not request.workflow_enabled or not request._sign_workflow_sent():
+                continue
+            if (signer.otp_channel or "none") == (new or "none"):
+                continue
+            request._sign_workflow_check_manage()
+            if signer.sudo().otp_verified_on:
+                raise UserError(
+                    self.env._(
+                        "%(name)s already verified a code: the channel can no longer "
+                        "change.",
+                        name=signer.partner_id.name,
+                    )
+                )
+            changes.append((signer, signer.otp_channel or "none"))
+        return changes
 
     @api.ondelete(at_uninstall=False)
     def _unlink_except_sent(self):

@@ -723,7 +723,8 @@ class SignOcaRequest(models.Model):
 
     @api.model
     def _sign_workflow_cron_hook(self):
-        """Hook for later phases (expired codes)."""
+        """R46: codes past their expiry; spent codes older than 30 days."""
+        self.env["sign.oca.otp"]._sign_workflow_cron()
         return True
 
     def _sign_workflow_expire(self):
