@@ -106,8 +106,10 @@ class RentalDepositCommon(RentalReturnCommon):
     def _expected_on_account(self, deposit):
         """What the deposit account must hold for ``deposit``: the amount
         held; under "fiscal document", the deposit invoices are on the
-        account from their posting, so their unpaid part counts too (its
-        untaxed share, as the taxes are on the tax account)."""
+        account from their posting, so their unpaid part counts too. Only
+        the untaxed share of a deposit invoice is on the account, its taxes
+        being on the tax account, so that share of the paid part, the
+        amount held, counts too."""
         if deposit.tax_treatment != "fiscal_document":
             return deposit.amount_held
         account = deposit.company_id.rental_deposit_account_id
@@ -117,6 +119,7 @@ class RentalDepositCommon(RentalReturnCommon):
             else "amount_currency"
         )
         total = 0.0
+        invoiced = untaxed = 0.0
         for move in deposit.move_ids.filtered(lambda m: m.state == "posted"):
             on_account = -sum(
                 move.line_ids.filtered(lambda line: line.account_id == account).mapped(
@@ -130,7 +133,11 @@ class RentalDepositCommon(RentalReturnCommon):
                 )
                 sign = 1 if move.rental_deposit_role == "invoice" else -1
                 total += sign * abs(on_account) * share
-        return total + deposit.amount_held
+            if move.rental_deposit_role == "invoice":
+                invoiced += move.amount_total
+                untaxed += abs(on_account)
+        held_share = untaxed / invoiced if invoiced else 1.0
+        return total + deposit.amount_held * held_share
 
     def _assert_deposit_account_agrees(self):
         """After every test: the deposit account agrees with the deposits
