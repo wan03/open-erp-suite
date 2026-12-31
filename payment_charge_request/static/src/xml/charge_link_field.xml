@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!-- Copyright 2026 open-erp-suite contributors
+     License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl). -->
+<templates xml:space="preserve">
+    <t t-name="payment_charge_request.ChargeLinkField">
+        <div class="d-grid rounded-2 overflow-hidden o_charge_link_field">
+            <Field t-props="fieldProps" />
+            <CopyButton
+                className="copyButtonClassName"
+                content="props.record.data[props.name] || ''"
+                icon="copyButtonIcon"
+                successText="successText"
+                onCopied.bind="onCopied"
+            />
+        </div>
+    </t>
+</templates>

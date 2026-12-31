@@ -5,3 +5,5 @@ from . import test_rental_base
 from . import test_sale_rental_ext
 from . import test_sale_order_type
 from . import test_rental_base_port
+from . import test_update_times_split
+from . import test_tours

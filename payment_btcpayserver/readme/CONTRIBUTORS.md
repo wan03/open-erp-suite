@@ -1,0 +1,4 @@
+- Susanna Fort \<<susannafm@gmail.com>\>
+- ndeet
+- BTCPay Server team and contributors
+- open-erp-suite contributors (port to 19.0)

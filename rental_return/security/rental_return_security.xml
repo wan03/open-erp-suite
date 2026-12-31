@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!-- Copyright 2026 open-erp-suite contributors
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <!-- R5 -->
+    <record id="group_rental_charge_manager" model="res.groups">
+        <field name="name">Rental: charges and deposits manager</field>
+        <field name="implied_ids" eval="[(4, ref('sales_team.group_sale_salesman'))]" />
+        <field name="user_ids" eval="[(4, ref('base.user_admin'))]" />
+    </record>
+
+    <!-- R4: records of the user's allowed companies -->
+    <record id="rental_charge_company_rule" model="ir.rule">
+        <field name="name">Rental charges: allowed companies</field>
+        <field name="model_id" ref="model_rental_charge" />
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rental_loss_company_rule" model="ir.rule">
+        <field name="name">Rental losses: allowed companies</field>
+        <field name="model_id" ref="model_rental_loss" />
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rental_reminder_step_company_rule" model="ir.rule">
+        <field name="name">Rental reminder steps: allowed companies</field>
+        <field name="model_id" ref="model_rental_reminder_step" />
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rental_reminder_log_company_rule" model="ir.rule">
+        <field name="name">Rental reminders sent: allowed companies</field>
+        <field name="model_id" ref="model_rental_reminder_log" />
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rental_legal_choice_company_rule" model="ir.rule">
+        <field name="name">Rental legal choices: allowed companies</field>
+        <field name="model_id" ref="model_rental_legal_choice" />
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+</odoo>
