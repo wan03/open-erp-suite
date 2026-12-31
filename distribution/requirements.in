@@ -118,6 +118,7 @@ odoo-addon-website_sale_wishlist_keep==19.0.*
 ./l10n_do_ecf_receiver
 ./l10n_do_ecf_website_sale
 ./l10n_do_mis_reports
+./l10n_do_payroll
 ./l10n_do_rnc_registry
 ./l10n_do_rnc_registry_dgii_formats
 ./mail_gateway_whatsapp_crm

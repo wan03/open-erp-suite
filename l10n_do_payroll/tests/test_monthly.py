@@ -168,6 +168,7 @@ class TestExamples(DoMonthlyCase):
         the 2027 scale. Carla's TSS base is below the medium company's minimum
         wage, so her payslip needs D2 (R21, R67): it stops until D2 is answered,
         and the amounts of test 4 are those of D2 = ninguno."""
+        # TODO(question 1 of the PR): is D2 = ninguno the answer test 4 means?
         carla = self.new_payslip(self.carla, 2026, 3)
         self.assertIn("D2", self.compute_error(carla))
         self.answer("D2", "ninguno", D(2026, 1, 1))
@@ -272,6 +273,7 @@ class TestFiguresOnPayslips(DoMonthlyCase):
         The SMN and the minimum wage both have the review date 2027-02-26, and the
         computation reads both (test 6), so both review dates are moved here
         (question in the PR)."""
+        # TODO(question 2 of the PR): should moving the SMN review date alone do?
         march_2026 = self.payslip(self.ana, 2026, 3)
         march_2026.action_payslip_done()
         slip = self.payslip(self.ana, 2027, 3)

@@ -133,7 +133,8 @@ registry.category("web_tour.tours").add("l10n_do_payroll_setup_tour", {
         ...openConfiguration("l10n_do_payroll.menu_figures", "Abrir Cifras legales"),
         {
             content: "Abrir el salario mínimo nacional",
-            trigger: ".o_list_view .o_data_row td:contains(Salario mínimo nacional (TSS))",
+            trigger:
+                ".o_list_view .o_data_row td:contains(Salario mínimo nacional (TSS))",
             run: "click",
         },
         {
@@ -263,7 +264,8 @@ registry.category("web_tour.tours").add("l10n_do_payroll_payslip_tour", {
         },
         {
             content: "Calculada",
-            trigger: ".o_statusbar_status .o_arrow_button_current:not(:contains(Borrador))",
+            trigger:
+                ".o_statusbar_status .o_arrow_button_current:not(:contains(Borrador))",
         },
         {
             content: "Las líneas",
@@ -276,7 +278,8 @@ registry.category("web_tour.tours").add("l10n_do_payroll_payslip_tour", {
         },
         {
             content: "Los dependientes adicionales",
-            trigger: ".o_notebook .tab-pane.active td:contains(Dependientes adicionales)",
+            trigger:
+                ".o_notebook .tab-pane.active td:contains(Dependientes adicionales)",
         },
         {
             content: "Las comprobaciones",

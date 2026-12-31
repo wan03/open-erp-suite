@@ -157,7 +157,11 @@
                 <field name="name" />
                 <field name="year" />
                 <group>
-                    <filter name="group_year" string="Year" context="{'group_by': 'year'}" />
+                    <filter
+                        name="group_year"
+                        string="Year"
+                        context="{'group_by': 'year'}"
+                    />
                 </group>
             </search>
         </field>

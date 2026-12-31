@@ -47,6 +47,7 @@ class ResCompany(models.Model):
         """The company's Dominican structure of this kind (R6): the shipped one,
         or a copy of it for this company, made when missing. Structures belong to
         a company in OCA payroll."""
+        # TODO(question 4 of the PR): a copy per company, or a shared structure?
         self.ensure_one()
         Structure = self.env["hr.payroll.structure"].sudo()
         structure = Structure.search(

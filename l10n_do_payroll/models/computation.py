@@ -416,6 +416,8 @@ class DoComputation:
             if option == "tal_cual":
                 added = reported
             elif option == "neto_tss":
+                # TODO(question 3 of the PR): caps on the other pay alone, not on
+                # the sum with this employer's pay.
                 caps = caps or self._caps()
                 rates = [self.fig(c) for c in ("DO_SFS_EMPLEADO", "DO_AFP_EMPLEADO")]
                 if caps and None not in rates:
