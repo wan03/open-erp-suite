@@ -95,8 +95,12 @@ class PaymentProvider(models.Model):
     btcpay_store_methods_read_at = fields.Datetime(
         string="Store methods read on", readonly=True, copy=False
     )
-    btcpay_snapshot_warning = fields.Char(compute="_compute_btcpay_snapshot_warning")
-    btcpay_rate_warning = fields.Char(compute="_compute_btcpay_rate_warning")
+    btcpay_snapshot_warning = fields.Char(
+        string="Store coins warning", compute="_compute_btcpay_snapshot_warning"
+    )
+    btcpay_rate_warning = fields.Char(
+        string="Rates warning", compute="_compute_btcpay_rate_warning"
+    )
 
     # === R66 === #
     btcpay_api_key_hint = fields.Char(

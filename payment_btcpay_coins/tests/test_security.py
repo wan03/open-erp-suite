@@ -156,7 +156,8 @@ class TestSecurity(BTCPayCoinsHttpCommon):
 
     def test_62_cleanup(self):
         """R62: delivery-log rows older than 90 days are deleted daily."""
-        Delivery = self.env["payment.btcpay.delivery"]
+        # Rows are written by the system only (R62): create them as such.
+        Delivery = self.env["payment.btcpay.delivery"].sudo()
         old = Delivery.create(
             {
                 "provider_id": self.b1.id,

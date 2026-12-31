@@ -88,6 +88,9 @@ class FakeBTCPay:
         self.rates = dict(RATES)
         self.failures = {}  # (method, path fragment) -> HTTP status
         self.counter = 0
+        # Where the fake's checkout pages live (BTCPay by default; the tour
+        # points them to the local return route).
+        self.checkout_link_base = f"{HOST}/i/"
 
     _STATE = ("invoices", "paid", "fees", "store_methods", "rates", "failures")
 
@@ -231,7 +234,7 @@ class FakeBTCPay:
             "status": "New",
             "additionalStatus": "None",
             "paidAmount": "0.00",
-            "checkoutLink": f"{HOST}/i/{invoice_id}",
+            "checkoutLink": f"{self.checkout_link_base}{invoice_id}",
             "createdTime": now,
             "expirationTime": now + 60 * checkout.get("expirationMinutes", 15),
             "monitoringExpiration": now
@@ -381,6 +384,7 @@ class BTCPayCoinsCommon(AccountPaymentCommon):
         cls.u1 = new_test_user(
             cls.env,
             login="u1",
+            name="Ana Pérez",
             password="u1u1u1u1",
             groups="base.group_portal",
             partner_id=cls.p1.id,

@@ -143,7 +143,7 @@ class TestPaymentForm(BTCPayCoinsHttpCommon):
                 "reference_prefix": "enlace",
                 "is_validation": False,
                 "access_token": payment_utils.generate_access_token(
-                    self.p1.id, 100.0, self.dop.id
+                    self.p1.id, 100.0, self.dop.id, env=self.env
                 ),
             },
         )
@@ -323,7 +323,7 @@ class TestPaymentForm(BTCPayCoinsHttpCommon):
                 "currency_id": self.dop.id,
                 "partner_id": self.p1.id,
                 "access_token": payment_utils.generate_access_token(
-                    self.p1.id, 100.0, self.dop.id
+                    self.p1.id, 100.0, self.dop.id, env=self.env
                 ),
             }.items()
         )

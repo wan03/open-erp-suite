@@ -88,7 +88,9 @@ class TestCoins(BTCPayCoinsCommon):
                 "payment_method_ids": [Command.set(self.generic.ids)],
             }
         )
-        self.assertEqual(b0.payment_method_ids, self.generic)
+        self.assertEqual(
+            b0.with_context(active_test=False).payment_method_ids, self.generic
+        )
         post_init_hook(self.env)
         self.assertEqual(
             b0.with_context(active_test=False).payment_method_ids,

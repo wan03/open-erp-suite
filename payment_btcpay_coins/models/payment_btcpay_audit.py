@@ -23,8 +23,8 @@ class PaymentBtcpayAudit(models.Model):
     field_label = fields.Char(related="field_id.field_description", string="Setting")
     coin_id = fields.Many2one("payment.method", string="Coin")
     is_secret = fields.Boolean(string="Secret")
-    stored_old_value = fields.Char()
-    stored_new_value = fields.Char()
+    stored_old_value = fields.Char(string="Old value (stored)")
+    stored_new_value = fields.Char(string="New value (stored)")
     old_value = fields.Char(string="Old value", compute="_compute_values")
     new_value = fields.Char(string="New value", compute="_compute_values")
 

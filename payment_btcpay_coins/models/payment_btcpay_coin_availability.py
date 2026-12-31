@@ -25,7 +25,9 @@ class PaymentBtcpayCoinAvailability(models.Model):
         ondelete="cascade",
         domain=[("is_btcpay_coin", "=", True)],
     )
-    payment_method_sequence = fields.Integer(related="payment_method_id.sequence", store=True)
+    payment_method_sequence = fields.Integer(
+        related="payment_method_id.sequence", store=True, string="Coin sequence"
+    )
     company_id = fields.Many2one(related="provider_id.company_id", store=True)
     currency_id = fields.Many2one(related="company_id.currency_id", string="Currency")
     place_ids = fields.Many2many("payment.btcpay.place", string="Places")

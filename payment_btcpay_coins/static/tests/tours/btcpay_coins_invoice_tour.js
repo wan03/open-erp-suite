@@ -50,7 +50,6 @@ registry.category("web_tour.tours").add("payment_btcpay_coins_invoice", {
             content: "Back on the invoice, the payment is being confirmed",
             trigger: ".o_account_payment_tx_status:contains('La red lo está confirmando')",
             timeout: 60000,
-            expectUnloadPage: true,
         },
         {
             content: "Not a waiting page",
