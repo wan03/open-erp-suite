@@ -441,6 +441,70 @@ class TestLedger(CryptoLedgerCommon):
         self.assertEqual(y.created_lot_ids.remaining_display, "0.01000000")
         self.assertLedgerAgrees()
 
+    def test_17_purchase_and_other_out(self):
+        """R34, R35: "Registrar compra" turns money into a lot at its cost;
+        "Registrar salida" disposes at the typed price with a loss line;
+        each posting is logged with its user."""
+        self.make_policy()
+        form = Form(
+            self.env["account.crypto.purchase.wizard"].with_context(
+                default_place_id=self.p_btc_x.id
+            )
+        )
+        form.time = self.utc("2027-01-20 15:00:00")
+        form.quantity_text = "0.00100000"
+        form.journal_id = self.kraken_usd
+        form.amount = 53.00
+        self.assertIn("3,233.00", form.preview_html)
+        action = form.save().action_post()
+        purchase = self.Movement.browse(action["res_id"])
+        self.assertEqual(purchase.kind, "purchase")
+        self.assertEntry(
+            purchase.move_id,
+            [("1105.02", 3233.00, 0.0, None), ("1106.01", 0.0, 3233.00, -53.00)],
+        )
+        lot = purchase.created_lot_ids
+        self.assertEqual((lot.remaining_display, lot.cost), ("0.00100000", 3233.00))
+        self.assertEqual(lot.tax_basis, 3233.00)
+        log = self.env["account.crypto.log"].search(
+            [("res_model", "=", purchase._name), ("res_id", "=", purchase.id)]
+        )
+        self.assertEqual(log.kind, "movement_posted")
+        self.assertEqual(log.user_id, self.env.user)
+        gifts = self.env["account.account"].create(
+            {
+                "code": "6301.01",
+                "name": "Donaciones",
+                "account_type": "expense",
+                "company_ids": [Command.set(self.company.ids)],
+            }
+        )
+        form = Form(
+            self.env["account.crypto.other.out.wizard"].with_context(
+                default_place_id=self.p_btc_x.id
+            )
+        )
+        form.time = self.utc("2027-02-02 15:00:00")
+        form.quantity_text = "0.00040000"
+        form.account_id = gifts
+        form.price_currency_id = self.usd
+        form.price_text = "50000.00"
+        form.reason = "Donación de ejemplo"
+        action = form.save().action_post()
+        out = self.Movement.browse(action["res_id"])
+        # 0.0004 × 50,000 USD × 62 = 1,240.00; cost 0.4 × 3,233.00 = 1,293.20
+        self.assertEqual(out.price_id.source, "manual")
+        self.assertEntry(
+            out.move_id,
+            [
+                ("6301.01", 1240.00, 0.0, None),
+                ("6201.01", 53.20, 0.0, None),
+                ("1105.02", 0.0, 1293.20, None),
+            ],
+        )
+        self.assertEqual(lot.remaining_display, "0.00060000")
+        self.assertLedgerAgrees()
+
     def test_15_cancel(self):
         """Test 15 (R21, R22): cancelling restores lots and reverses the
         entry, only while no later movement used them; no negative
