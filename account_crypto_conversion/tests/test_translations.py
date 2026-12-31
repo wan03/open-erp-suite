@@ -111,3 +111,30 @@ class TestTranslations(CryptoConversionCommon):
             self.cron.with_context(lang="es_DO").name,
             "Criptoactivos: ejecutar conversiones",
         )
+
+    def test_292_wording(self):
+        """Issue #292: the Spanish of what a refusal shows: the log kinds, the
+        fields on the account and the rule, and the rule's button."""
+        kinds = self.selection("account.crypto.log", "kind")
+        self.assertEqual(kinds["refusal"], "Rechazo del exchange")
+        self.assertEqual(kinds["retry"], "Reintento por una persona")
+        self.assertEqual(
+            self.label("account.crypto.exchange.account", "key_refused_at"),
+            "Clave rechazada el",
+        )
+        self.assertEqual(
+            self.label("account.crypto.exchange.account", "key_refused_reason"),
+            "Rechazo del exchange",
+        )
+        self.assertEqual(
+            self.label("account.crypto.conversion.rule", "refused_conversion_id"),
+            "Conversión rechazada por el exchange",
+        )
+        arch = (
+            self.env.ref(
+                "account_crypto_conversion.account_crypto_conversion_rule_view_form"
+            )
+            .with_context(lang="es_DO")
+            .arch
+        )
+        self.assertIn('string="Reintentar"', arch)

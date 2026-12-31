@@ -7,7 +7,12 @@
   ba8cd8e0cc5bc60f225559554ff5427b8262c8fe (not read by the implementation session, as
   `standards/role-impl.md` requires)
 - Spec session: 2d682c26-4cca-44dc-b79e-9d915ccb44ed, 2026-12-31
-- Implementation session(s): b2b4e8e9-8713-4f1d-8fb8-0839141c1050, 2026-12-31
+- Implementation session(s): b2b4e8e9-8713-4f1d-8fb8-0839141c1050, 2026-12-31;
+  4664aef0-e7d7-445c-a7cb-a9f54f285510, 2026-12-31 (issue #292)
+- Issue #292 (2026-12-31), follow-up of #283, question 3: what the engine does after a
+  final refusal of the exchange (a refused key or permission stops the account; a
+  refused order holds its queue; insufficient funds keep their own state). The behaviour
+  comes from the maintainer's answer in the issue; the spec is unchanged.
 - Reused code: none copied. The module extends `account_crypto_conversion` and
   `account_crypto_ledger` of this repository through their documented extension points.
   The signature uses Python's standard `hmac`, `hashlib` and `base64`; requests go
