@@ -976,3 +976,10 @@ covers = "Parameters whose value changes on dates, per company, read by date fro
 source = "suite"
 licence = "LGPL-3"
 covers = "Dated figures for salary rules: a rule reads the value valid on the payslip's start date"
+
+# E4, E10 (survey H1): our corrections of released payroll until OCA releases PRs #345,
+# #336 and #330; see payroll_worked_days_fix/readme/DESCRIPTION.md for when to remove it.
+[module.payroll_worked_days_fix]
+source = "suite"
+licence = "LGPL-3"
+covers = "Payslips in months with public holidays, payslip emails that reach the employee, worked days within the employment dates"
