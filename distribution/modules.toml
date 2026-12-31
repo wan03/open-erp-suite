@@ -164,6 +164,14 @@ covers = "Charges from opportunities: contact from the lead, amount collected, s
 source = "suite"
 licence = "LGPL-3"
 
+# Test-only: checks that the invoices made by charges are valid e-CF of l10n_do_ecf
+# (step 6). It is in no profile and must not be installed on a database in use. It is
+# listed only because every installable addon at the repository root needs a catalogue
+# entry (R20).
+[module.payment_charge_request_ecf_test]
+source = "suite"
+licence = "LGPL-3"
+
 # OCA modules of profile do-accounting (oca-replacements 5.1) ------------------------
 
 # A1
