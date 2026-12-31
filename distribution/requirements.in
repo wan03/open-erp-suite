@@ -128,6 +128,7 @@ odoo-addon-website_sale_wishlist_keep==19.0.*
 ./resource_booking_question
 ./sale_commission_oca_target
 ./sale_rental
+./sale_sign_oca_workflow
 ./sign_oca_workflow
 ./stock_barcodes
 ./stock_move_line_qty_picked

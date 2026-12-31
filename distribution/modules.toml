@@ -123,6 +123,12 @@ source = "suite"
 licence = "AGPL-3"
 covers = "Signing order, consent, evidence record and safer signer links on OCA Sign"
 
+# Quotations sent to sign (specs/sign_oca_workflow.md, I6): in no profile
+[module.sale_sign_oca_workflow]
+source = "suite"
+licence = "AGPL-3"
+covers = "Quotations sent to sign with the signing workflow, confirmed on completion"
+
 [module.automation_oca_send_time]
 source = "suite"
 licence = "AGPL-3"
