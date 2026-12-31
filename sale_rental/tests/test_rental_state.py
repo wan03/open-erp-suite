@@ -210,7 +210,12 @@ class TestRentalState(RentalCommon):
         order.action_confirm()
         rentals = self.env["sale.rental"].search([("start_order_id", "=", order.id)])
         self.assertEqual(len(rentals), 2)
-        delivery = self._deliver(order, 1)
+        delivery = self._open_picking(order, self.rental_out)
+        self.assertEqual(len(delivery.move_ids), 2)
+        delivery.action_assign()
+        delivery.move_ids.picked = True
+        delivery.button_validate()
+        self.assertEqual(delivery.state, "done")
         self.assertEqual(set(rentals.mapped("state")), {"out"})
         self._scrap(delivery, 1)
         self.assertEqual(set(rentals.mapped("state")), {"out"})
