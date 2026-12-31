@@ -49,6 +49,8 @@ Every module of this repository, with a one-line purpose (see `standards/naming.
 | `website_sale_resource_booking`            | OCA's shop booking step, ported here: visitors pick a time for each bookable product before paying (AGPL-3, survey P14).        |
 | `payment_btcpayserver`                     | Payment provider for a BTCPay Server store: crypto checkout, signed webhook, refunds (BTCPay team, ported, GPL-3).              |
 | `payment_btcpay_coins`                     | Bitcoin, Lightning, USDT and Monero as BTCPay coins per place, payment states, reviews of odd payments, webhook hardening.      |
+| `payment_btcpay_refund`                    | Crypto refunds per coin: BTCPay claim links, refunds sent by hand with the customer's address and proof, no double refund.      |
+| `payment_btcpay_setup`                     | BTCPay setup: connection test with a diagnosis per check, checklist, guide, legal and tax choices, gate before going live.      |
 | `payment_btcpay_coins_contract_test`       | Test-only: `payment_btcpay_coins` with contract invoices, donations and sale orders.                                            |
 | `sale_payment_btcpay`                      | Crypto payments of online quotations and down payments: no second payment while one confirms.                                   |
 | `website_sale_payment_btcpay`              | Crypto payments in the web shop: coins of the shop place, the payment's status on the order page.                               |

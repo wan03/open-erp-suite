@@ -91,19 +91,24 @@ class BTCPayCoinsController(BTCPayController):
             _logger.info("BTCPay: delivery %s was already processed", original_id)
             logged.delivery_id = delivery_id
             return ""
+        event_type = str(data.get("type") or "")[:64]
+        delivery = (
+            provider.id,
+            original_id,
+            delivery_id if isinstance(delivery_id, str) else False,
+            event_type,
+            str(data.get("invoiceId") or "")[:64] or False,
+        )
+        # A delivery of an invoice is logged by the transaction it updates,
+        # once processed: one the base refuses (answered 200, as BTCPay must
+        # not retry it) stays unlogged, so that it is processed when BTCPay
+        # delivers it again (#295).
+        for_transaction = bool(data.get("invoiceId")) and not event_type.startswith(
+            "Payout"
+        )
+        request.update_context(btcpay_delivery=delivery)
         response = super().btcpay_webhook(**post)
         status = getattr(response, "status_code", 200)
-        if 200 <= status < 300:
-            Delivery.create(
-                {
-                    "provider_id": provider.id,
-                    "original_delivery_id": original_id,
-                    "delivery_id": delivery_id
-                    if isinstance(delivery_id, str)
-                    else False,
-                    "event_type": str(data.get("type") or "")[:64],
-                    "btcpay_invoice_id": str(data.get("invoiceId") or "")[:64] or False,
-                    "result": "processed",
-                }
-            )
+        if 200 <= status < 300 and not for_transaction:
+            Delivery._btcpay_log(delivery)
         return response

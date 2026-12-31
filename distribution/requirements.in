@@ -122,6 +122,8 @@ odoo-addon-website_sale_wishlist_keep==19.0.*
 ./mrp_multi_level_schedule
 ./payment_btcpay_coins
 ./payment_btcpay_coins_contract_test
+./payment_btcpay_refund
+./payment_btcpay_setup
 ./payment_btcpayserver
 ./payment_btcpayserver_flow_test
 ./rental_base
