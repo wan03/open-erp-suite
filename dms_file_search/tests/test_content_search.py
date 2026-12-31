@@ -54,9 +54,7 @@ class TestContentSearch(ContentSearchCase):
         Community's attachment index."""
         self.assertTrue(self.factura)
         self.assertEqual(self.factura.storage_id.save_type, "attachment")
-        self.assertIn(
-            "mantenimiento preventivo", self.factura_attachment.index_content
-        )
+        self.assertIn("mantenimiento preventivo", self.factura_attachment.index_content)
         self.assertFalse(self.factura.index_text)
         self.assertEqual(self.factura.index_state, "indexed")
         rows = self.search_content(self.env.user, "mantenimiento preventivo")

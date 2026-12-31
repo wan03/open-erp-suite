@@ -3,10 +3,10 @@
 - Spec: specs/office-tools-survey.md @ 79c934af8bc26afc647b1c856a92d4897fd080b0, item T6
   (section 6) and feature D6 (section 2.1). The rules of issue #300 add to it: a search
   never shows a file, its name or a piece of its text to someone who cannot open the
-  file; a file that cannot be read is listed as not indexed; the three storage types
-  are tested; user-visible strings are in Spanish. The survey has no behaviour spec for
-  T6 (its R11 asks for one), so the choices below are marked "(implementer's choice)"
-  in the code and the tests, and are asked about on the issue.
+  file; a file that cannot be read is listed as not indexed; the three storage types are
+  tested; user-visible strings are in Spanish. The survey has no behaviour spec for T6
+  (its R11 asks for one), so the choices below are marked "(implementer's choice)" in
+  the code and the tests, and are asked about on the issue.
 - Spec sources: specs/\_sources/office-tools-survey.md @
   79c934af8bc26afc647b1c856a92d4897fd080b0 (not read by the implementation session, as
   `standards/role-impl.md` requires)

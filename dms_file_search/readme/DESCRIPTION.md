@@ -5,8 +5,8 @@ It covers the three storage types of `dms`:
 
 - **Database**: this module extracts the file's text when the file is saved, with the
   same readers Odoo uses for attachments.
-- **File** (filestore): the content is an attachment, and Odoo's
-  `attachment_indexation` already indexes it. The search reads that index.
+- **File** (filestore): the content is an attachment, and Odoo's `attachment_indexation`
+  already indexes it. The search reads that index.
 - **Attachment** (a record's attachments shown as files): the search reads Odoo's index
   of the record's attachment.
 

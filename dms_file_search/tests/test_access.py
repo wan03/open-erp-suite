@@ -17,7 +17,9 @@ class TestContentSearchAccess(ContentSearchCase):
         management directories: their files never come back, whatever she
         searches for."""
         rows = self.search_content(self.ana, "mantenimiento", ("content_excerpt",))
-        self.assertEqual(self.matched(rows), ["acta.pdf", "contrato.pdf", "factura.pdf"])
+        self.assertEqual(
+            self.matched(rows), ["acta.pdf", "contrato.pdf", "factura.pdf"]
+        )
         for word in ("confidencial", "reservada", "gerencia"):
             rows = self.search_content(self.ana, word, ("content_excerpt",))
             self.assertFalse(self.matched(rows), word)

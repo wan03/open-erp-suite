@@ -63,7 +63,11 @@ class TestNotIndexed(ContentSearchCase):
         )
         self.assertEqual(
             found,
-            self.contrato | self.secreto | self.acta | self.acta_gerencia | self.factura,
+            self.contrato
+            | self.secreto
+            | self.acta
+            | self.acta_gerencia
+            | self.factura,
         )
 
     @property

@@ -23,9 +23,7 @@ class TestTranslations(ContentSearchCase):
         """Every term of the module's own POT has a Spanish translation in
         es.po, none fuzzy, and both files have the same terms."""
         po = PoFileReader(file_path("dms_file_search/i18n/es.po")).pofile
-        pot = PoFileReader(
-            file_path("dms_file_search/i18n/dms_file_search.pot")
-        ).pofile
+        pot = PoFileReader(file_path("dms_file_search/i18n/dms_file_search.pot")).pofile
         self.assertTrue(len(pot))
         self.assertFalse([entry.msgid for entry in po.untranslated_entries()])
         self.assertFalse([entry.msgid for entry in po.fuzzy_entries()])
@@ -44,6 +42,12 @@ class TestTranslations(ContentSearchCase):
             dict(description["index_state"]["selection"]),
             {"indexed": "Indexado", "not_indexed": "Sin indexar"},
         )
+        # The search field shows the field's label (above); the filters
+        # carry their own.
         arch = File.get_view(view_type="search")["arch"]
-        for label in ("Texto del archivo", "Indexados", "Sin indexar"):
+        for label in ('string="Indexados"', 'string="Sin indexar"'):
             self.assertIn(label, arch)
+        arch = File.get_view(view_type="form")["arch"]
+        self.assertIn('string="Volver a leer el texto"', arch)
+        arch = File.get_view(view_type="kanban")["arch"]
+        self.assertIn("Sin indexar", arch)

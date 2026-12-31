@@ -965,3 +965,11 @@ covers = "Payments in cryptocurrencies through a BTCPay Server store, with refun
 [module.payment_btcpayserver_flow_test]
 source = "suite"
 licence = "GPL-3"
+
+# Document storage (issue #300, specs/office-tools-survey.md T6): search DMS files by
+# their text. Needs OCA's dms and pdfminer.six, which enter the lock through
+# ./dms_file_search when scripts/lock runs. In no profile.
+[module.dms_file_search]
+source = "suite"
+licence = "LGPL-3"
+covers = "D6: find document management files by the text inside them"
