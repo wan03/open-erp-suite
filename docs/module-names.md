@@ -55,3 +55,5 @@ Every module of this repository, with a one-line purpose (see `standards/naming.
 | `payment_btcpay_coins`                     | Bitcoin, Lightning, USDT and Monero as BTCPay coins per place, payment states, reviews of odd payments, webhook hardening.      |
 | `payment_btcpay_coins_contract_test`       | Test-only: `payment_btcpay_coins` with contract invoices, donations and sale orders.                                            |
 | `payment_btcpayserver_flow_test`           | Test-only: `payment_btcpayserver` paid in the shop, on a quotation, on a portal invoice and by payment link.                    |
+| `payment_btcpayserver_crypto_receipt`      | BTCPay payments to receipts of the crypto sub-ledger, and BTCPay rows for its reconciliation (GPL-3).                           |
+| `payment_binance_merchant_crypto_receipt`  | Binance Pay orders to receipts of the crypto sub-ledger, and Binance Pay rows for its reconciliation.                           |

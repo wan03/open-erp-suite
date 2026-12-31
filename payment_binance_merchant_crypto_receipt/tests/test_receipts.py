@@ -128,7 +128,9 @@ class TestBinanceReceipts(BinanceReceiptCommon):
         provider used: the document amount over the order amount. 15,250.00
         DOP for 250.00 USDT is 61 DOP per USDT, and the receipt is worth the
         document to the cent."""
-        invoice = self.invoice("out_invoice", self.customer, 15250.00, "2027-01-15", self.dop)
+        invoice = self.invoice(
+            "out_invoice", self.customer, 15250.00, "2027-01-15", self.dop
+        )
         self.server.add_order("700000000000000001", "250.00", commission="0")
         tx = self.binance_tx(invoice, "700000000000000001", "250.00", fiat=True)
         self.settle(tx, TX_DONE)
@@ -168,7 +170,9 @@ class TestBinanceReceipts(BinanceReceiptCommon):
         waits."""
         invoice = self.w1_invoice()
         self.server.add_order("700000000000000003", "100.00", currency="USD")
-        tx = self.binance_tx(invoice, "700000000000000003", "100.00", order_currency="USD")
+        tx = self.binance_tx(
+            invoice, "700000000000000003", "100.00", order_currency="USD"
+        )
         self.assertEqual(tx._crypto_receipt_lines(), [])
         self.settle(tx, TX_DONE)
         self.assertEqual(invoice.payment_state, "paid")
@@ -262,4 +266,6 @@ class TestNoNetwork(BinanceReceiptCommon):
         self.settle(tx, TX_DONE)
         self.assertEqual(invoice.payment_state, "paid")
         self.assertTrue(tx.crypto_pending)
-        self.assertEqual(tx.crypto_error, "Llamada de red bloqueada durante las pruebas")
+        self.assertEqual(
+            tx.crypto_error, "Llamada de red bloqueada durante las pruebas"
+        )

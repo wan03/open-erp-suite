@@ -35,9 +35,7 @@ COINS_DATA = "payment_btcpay_coins/data/payment_method_data.xml"
 def btcpay_network(coin, method_id):
     """The module's mapping (imported here, so that each test reports its own
     result)."""
-    from odoo.addons.payment_btcpayserver_crypto_receipt.models import (  # noqa: PLC0415
-        btcpay_networks,
-    )
+    from ..models import btcpay_networks
 
     return btcpay_networks.btcpay_network(coin, method_id)
 
@@ -112,8 +110,12 @@ class TestNetworks(BTCPayReceiptCommon):
             "XMR:monero": self.p_xmr_w,
         }
         rates = {"BTC": "50000.00", "USDT": "1.00", "XMR": "125.00"}
-        quantities = {"BTC": "0.00200000", "USDT": "100.000000", "XMR": "0.800000000000"}
-        for method_id, coin, __, network in SHIPPED:
+        quantities = {
+            "BTC": "0.00200000",
+            "USDT": "100.000000",
+            "XMR": "0.800000000000",
+        }
+        for __, coin, ___, network in SHIPPED:
             key = f"{coin}:{network}"
             if key in places:
                 continue

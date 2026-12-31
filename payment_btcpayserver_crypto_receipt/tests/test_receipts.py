@@ -351,7 +351,8 @@ class TestBTCPayReceipts(BTCPayReceiptCommon):
         self.assertTrue(tx.crypto_pending)
         self.assertEqual(
             tx.crypto_error,
-            "La moneda de la factura de BTCPay (DOP) no coincide con la del pago (USD).",
+            "La moneda de la factura de BTCPay (DOP) no coincide con la del pago "
+            "(USD).",
         )
 
     def test_provider_not_answering(self):

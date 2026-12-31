@@ -95,7 +95,10 @@ class TestSourceRows(BinanceReceiptCommon):
         self.assertEqual(len(rows), 1)
         row = rows[0]
         self.assertEqual(
-            {key: row[key] for key in ("reference", "kind", "asset", "quantity", "fee")},
+            {
+                key: row[key]
+                for key in ("reference", "kind", "asset", "quantity", "fee")
+            },
             {
                 "reference": PREPAY_18,
                 "kind": "receipt",

@@ -109,9 +109,7 @@ class TestSourceRows(BTCPayReceiptCommon):
             sorted([PAYMENT_17, PAYMENT_21_CHAIN, TXID_21, UNKNOWN_HASH]),
         )
         movement_17 = tx17.crypto_movement_ids
-        chain = tx21.crypto_movement_ids.filtered(
-            lambda m: m.place_id == self.p_btc_w
-        )
+        chain = tx21.crypto_movement_ids.filtered(lambda m: m.place_id == self.p_btc_w)
         line_17 = self.statement_line(statement, PAYMENT_17)
         self.assertEqual(
             (line_17.kind, line_17.match_state, line_17.movement_id),
@@ -161,7 +159,9 @@ class TestSourceRows(BTCPayReceiptCommon):
             },
         )
         self.assertEqual(
-            sorted(call["path"].rsplit("/", 2)[-2] for call in self.server.calls("methods")),
+            sorted(
+                call["path"].rsplit("/", 2)[-2] for call in self.server.calls("methods")
+            ),
             sorted([INVOICE_17, INVOICE_21]),
         )
         for call in self.server.calls("methods"):
@@ -212,9 +212,7 @@ class TestSourceRows(BTCPayReceiptCommon):
         self.paid_17_and_21()
         self.wallet_of_test_37()
         self.server.requests.clear()
-        result = self.p_btc_ln._crypto_source_rows(
-            self.utc(JAN_FROM), self.utc(JAN_TO)
-        )
+        result = self.p_btc_ln._crypto_source_rows(self.utc(JAN_FROM), self.utc(JAN_TO))
         self.assertEqual([row["reference"] for row in result["rows"]], [PAYMENT_21_LN])
         self.assertIsNone(result.get("balance"))
         self.assertFalse(self.server.calls("wallet_txs"))
@@ -266,7 +264,9 @@ class TestSourceRows(BTCPayReceiptCommon):
                 created=RECEIVED + index,
             )
         result = self.p_btc_w._crypto_source_rows(self.utc(JAN_FROM), self.utc(JAN_TO))
-        self.assertEqual(len([r for r in result["rows"] if r["kind"] == "receipt"]), 101)
+        self.assertEqual(
+            len([r for r in result["rows"] if r["kind"] == "receipt"]), 101
+        )
         pages = self.server.calls("invoices")
         self.assertEqual(
             [(call["params"]["skip"], call["params"]["take"]) for call in pages],
@@ -286,7 +286,13 @@ class TestSourceRows(BTCPayReceiptCommon):
                     "BTC-CHAIN",
                     "BTC",
                     "50000.00",
-                    [server.payment("dic1" * 16 + "-0", "0.00200000", unix("2027-01-01 00:10:00"))],
+                    [
+                        server.payment(
+                            "dic1" * 16 + "-0",
+                            "0.00200000",
+                            unix("2027-01-01 00:10:00"),
+                        )
+                    ],
                 )
             ],
             created=unix("2026-12-31 23:55:00"),
@@ -299,7 +305,13 @@ class TestSourceRows(BTCPayReceiptCommon):
                     "BTC-CHAIN",
                     "BTC",
                     "50000.00",
-                    [server.payment("feb1" * 16 + "-0", "0.00200000", unix("2027-02-01 00:10:00"))],
+                    [
+                        server.payment(
+                            "feb1" * 16 + "-0",
+                            "0.00200000",
+                            unix("2027-02-01 00:10:00"),
+                        )
+                    ],
                 )
             ],
             created=unix("2027-01-31 23:55:00"),

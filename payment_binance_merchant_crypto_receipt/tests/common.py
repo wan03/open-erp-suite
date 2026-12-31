@@ -118,9 +118,9 @@ class BinanceReceiptCommon(CryptoReceiptCommon, CryptoReconcileCommon):
             ["es_DO"],
             overwrite=True,
         )
-        cls.env["payment.provider"].browse(cls.binance.id).sudo().name = (
-            "Proveedor de prueba de M2"
-        )
+        cls.env["payment.provider"].browse(
+            cls.binance.id
+        ).sudo().name = "Proveedor de prueba de M2"
         cls.binance = cls.make_binance_provider(
             "Binance Pay Ejemplo", "Binance Pay", "BNPS"
         )

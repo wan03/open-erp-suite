@@ -40,7 +40,9 @@ ROUTES = [
     ("invoice", re.compile(r"^/stores/(?P<store>[^/]+)/invoices/(?P<id>[^/]+)$")),
     (
         "methods",
-        re.compile(r"^/stores/(?P<store>[^/]+)/invoices/(?P<id>[^/]+)/payment-methods$"),
+        re.compile(
+            r"^/stores/(?P<store>[^/]+)/invoices/(?P<id>[^/]+)/payment-methods$"
+        ),
     ),
     (
         "wallet_txs",
@@ -48,7 +50,10 @@ ROUTES = [
             r"^/stores/(?P<store>[^/]+)/payment-methods/BTC-CHAIN/wallet/transactions$"
         ),
     ),
-    ("wallet", re.compile(r"^/stores/(?P<store>[^/]+)/payment-methods/BTC-CHAIN/wallet$")),
+    (
+        "wallet",
+        re.compile(r"^/stores/(?P<store>[^/]+)/payment-methods/BTC-CHAIN/wallet$"),
+    ),
 ]
 
 
@@ -221,9 +226,9 @@ class BTCPayReceiptCommon(CryptoReceiptCommon, CryptoReconcileCommon):
         )
         # M2's stand-in provider (code "none") keeps its places, under another
         # name; the provider of these tests is BTCPay's own.
-        cls.env["payment.provider"].browse(cls.btcpay.id).sudo().name = (
-            "Proveedor de prueba de M2"
-        )
+        cls.env["payment.provider"].browse(
+            cls.btcpay.id
+        ).sudo().name = "Proveedor de prueba de M2"
         cls.btcpay = cls.make_btcpay_provider("BTCPay Ejemplo", "BTCPay", "BTCS")
         cls.map_place(cls.btcpay, cls.btc, "bitcoin", cls.p_btc_w)
         cls.map_place(cls.btcpay, cls.btc, "lightning", cls.p_btc_ln)

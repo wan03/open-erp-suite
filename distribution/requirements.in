@@ -123,9 +123,11 @@ odoo-addon-website_sale_wishlist_keep==19.0.*
 ./mail_gateway_whatsapp_document
 ./mrp_multi_level_schedule
 ./payment_binance_merchant
+./payment_binance_merchant_crypto_receipt
 ./payment_btcpay_coins
 ./payment_btcpay_coins_contract_test
 ./payment_btcpayserver
+./payment_btcpayserver_crypto_receipt
 ./payment_btcpayserver_flow_test
 ./payment_crypto_receipt
 ./rental_base

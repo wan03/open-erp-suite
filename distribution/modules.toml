@@ -1006,3 +1006,17 @@ licence = "AGPL-3"
 [module.payment_btcpayserver_flow_test]
 source = "suite"
 licence = "GPL-3"
+
+# Crypto treasury, step 3b (issue #291, specs/payment_crypto_treasury.md M6). GPL-3,
+# because it depends on the GPL-3 payment_btcpayserver. In no profile.
+[module.payment_btcpayserver_crypto_receipt]
+source = "suite"
+licence = "GPL-3"
+covers = "Crypto receipts and source reconciliation rows from BTCPay Server"
+
+# Crypto treasury, step 3c (issue #291, specs/payment_crypto_treasury.md M7). In no
+# profile.
+[module.payment_binance_merchant_crypto_receipt]
+source = "suite"
+licence = "LGPL-3"
+covers = "Crypto receipts and source reconciliation rows from Binance Pay"
