@@ -320,6 +320,10 @@ class TestEligibility(BinanceCommon):
             provider.binance_prohibited_list_url,
             "https://www.binance.com/en/legal/list-of-prohibited-countries",
         )
+        self.assertRegex(
+            provider.binance_prohibited_pdf_url,
+            r"^https://bin\.bnbstatic\.com/.+\.pdf$",
+        )
         note = str(provider.binance_eligibility_note)
         for text in ("KYB", "direct merchant", "one merchant account", "API Keys"):
             self.assertIn(text, note)
