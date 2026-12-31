@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <!-- Appendix A: adds the shipped figures that are missing; never changes a
+         version that exists (R17). Runs on install and on every update. -->
+    <function model="base.time.parameter" name="_l10n_do_load_figures" />
+</odoo>

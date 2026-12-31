@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 open-erp-suite contributors
+     License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl). -->
+<odoo>
+    <!-- R116: what would be sent, in read-only plain-text fields. -->
+    <record id="crm_lead_suggestion_preview_view_form" model="ir.ui.view">
+        <field name="name">crm.lead.suggestion.preview.form</field>
+        <field name="model">crm.lead.suggestion.preview</field>
+        <field name="arch" type="xml">
+            <form create="0">
+                <div
+                    class="o_lead_suggestion_blocked alert alert-warning"
+                    role="alert"
+                    invisible="not blocked_message"
+                >
+                    <field name="blocked_message" nolabel="1" />
+                </div>
+                <group>
+                    <group>
+                        <field name="provider_name" />
+                        <field name="location_label" />
+                    </group>
+                    <group invisible="blocked_message">
+                        <field name="message_count" />
+                        <field name="masked" />
+                    </group>
+                </group>
+                <group invisible="blocked_message">
+                    <field name="field_labels" widget="text" />
+                    <field name="system_text" widget="text" />
+                    <field name="user_text" widget="text" />
+                </group>
+                <footer>
+                    <button string="Close" special="cancel" class="btn-primary" />
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

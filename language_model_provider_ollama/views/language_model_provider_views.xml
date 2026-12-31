@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 open-erp-suite contributors
+     License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl). -->
+<odoo>
+    <!-- R70: no key for this kind; its own fields only for this kind. -->
+    <record id="language_model_provider_view_form" model="ir.ui.view">
+        <field name="name">language.model.provider.form.ollama</field>
+        <field name="model">language.model.provider</field>
+        <field
+            name="inherit_id"
+            ref="language_model_provider.language_model_provider_view_form"
+        />
+        <field name="arch" type="xml">
+            <field name="api_key_input" position="attributes">
+                <attribute name="invisible">kind == 'ollama'</attribute>
+            </field>
+            <xpath expr="//label[@for='api_key_set']" position="attributes">
+                <attribute
+                    name="invisible"
+                >not api_key_set or kind == 'ollama'</attribute>
+            </xpath>
+            <xpath
+                expr="//button[@name='action_clear_api_key']/.."
+                position="attributes"
+            >
+                <attribute
+                    name="invisible"
+                >not api_key_set or kind == 'ollama'</attribute>
+            </xpath>
+            <field name="max_output_tokens" position="after">
+                <field name="ollama_num_ctx" invisible="kind != 'ollama'" />
+                <field
+                    name="ollama_keep_alive"
+                    invisible="kind != 'ollama'"
+                    placeholder="5m"
+                />
+            </field>
+        </field>
+    </record>
+</odoo>
