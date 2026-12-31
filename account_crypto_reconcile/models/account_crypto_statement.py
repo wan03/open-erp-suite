@@ -123,9 +123,12 @@ class AccountCryptoStatement(models.Model):
         statements = super().create(vals_list)
         for statement in statements:
             if statement.name == "/":
-                statement.name = self.env["ir.sequence"].with_company(
-                    statement.company_id
-                ).next_by_code("account.crypto.statement") or "/"
+                statement.name = (
+                    self.env["ir.sequence"]
+                    .with_company(statement.company_id)
+                    .next_by_code("account.crypto.statement")
+                    or "/"
+                )
         statements._crypto_refresh_gaps()
         return statements
 
@@ -159,9 +162,7 @@ class AccountCryptoStatement(models.Model):
     @api.ondelete(at_uninstall=False)
     def _unlink_if_draft(self):
         if any(statement.state == "done" for statement in self):
-            raise UserError(
-                self.env._("A reconciled statement cannot be deleted.")
-            )
+            raise UserError(self.env._("A reconciled statement cannot be deleted."))
 
     def _crypto_reported_atomic(self):
         self.ensure_one()
@@ -354,9 +355,7 @@ class AccountCryptoStatement(models.Model):
             raise RowError(_("the kind «%s» is not known.", kind))
         quantity = row.get("quantity")
         if quantity in (None, False, ""):
-            raise RowError(
-                _("the row %s has no quantity.", row.get("reference") or "")
-            )
+            raise RowError(_("the row %s has no quantity.", row.get("reference") or ""))
         try:
             quantity = decimal_text(to_decimal(str(quantity)))
             fee = decimal_text(to_decimal(str(row.get("fee") or "0")))
@@ -458,9 +457,7 @@ class AccountCryptoStatement(models.Model):
         existing = set(
             self.env["account.crypto.statement.line"]
             .sudo()
-            .search(
-                [("place_id", "=", self.place_id.id), ("import_key", "in", keys)]
-            )
+            .search([("place_id", "=", self.place_id.id), ("import_key", "in", keys)])
             .mapped("import_key")
         )
         to_create = []
@@ -1050,9 +1047,7 @@ class AccountCryptoStatementMoney(models.Model):
         else:
             field = "amount_currency"
             domain.append(("currency_id", "=", self.currency_id.id))
-        groups = self.env["account.move.line"]._read_group(
-            domain, [], [f"{field}:sum"]
-        )
+        groups = self.env["account.move.line"]._read_group(domain, [], [f"{field}:sum"])
         return to_decimal(groups[0][0] or 0) if groups else to_decimal(0)
 
     def _crypto_differs(self):

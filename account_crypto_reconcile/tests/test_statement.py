@@ -71,9 +71,7 @@ class TestStatement(CryptoReconcileCommon):
         self.assertAlmostEqual(money.books_balance, 109.60)
         money.reported_text = "120.00"
         self.assertAlmostEqual(money.difference, -10.40)
-        statement.line_ids.filtered(lambda line: not line.is_money)._crypto_explain(
-            "x"
-        )
+        statement.line_ids.filtered(lambda line: not line.is_money)._crypto_explain("x")
         statement.gap_ids.write({"note": "Venta registrada a mano"})
         with self.assertRaisesRegex(UserError, "USD"):
             statement.action_done()
@@ -246,7 +244,5 @@ class TestStatement(CryptoReconcileCommon):
         self.assertIn(mine, seen)
         self.assertNotIn(theirs, seen)
         template = self.Template.create({"name": "Otra", "company_id": other.id})
-        self.assertNotIn(
-            template, self.Template.with_user(self.carla).search([])
-        )
+        self.assertNotIn(template, self.Template.with_user(self.carla).search([]))
         self.assertIn(self.template, self.Template.with_user(self.carla).search([]))

@@ -43,9 +43,7 @@ class AccountCryptoOperationMixin(models.AbstractModel):
             return super().action_post()
         line._crypto_check_open()
         if line.match_state not in ("missing_in_books", "quantity_differs"):
-            raise UserError(
-                self.env._("The statement line already has its movement.")
-            )
+            raise UserError(self.env._("The statement line already has its movement."))
         # the defaults of the line's action are for the wizard only
         context = {
             key: value

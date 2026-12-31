@@ -60,18 +60,15 @@ registry.category("web_tour.tours").add("account_crypto_reconcile_statement_tour
         },
         {
             content: "The first row is reconciled",
-            trigger:
-                `${LINES} .o_data_row:contains('PAGO-0001'):contains('Conciliado')`,
+            trigger: `${LINES} .o_data_row:contains('PAGO-0001'):contains('Conciliado')`,
         },
         {
             content: "The row with a different quantity is shown",
-            trigger:
-                `${LINES} .o_data_row:contains('PAGO-0003'):contains('Cantidad diferente')`,
+            trigger: `${LINES} .o_data_row:contains('PAGO-0003'):contains('Cantidad diferente')`,
         },
         {
             content: "Confirm the suggested row",
-            trigger:
-                `${LINES} .o_data_row:contains('Sugerido') button[name='action_confirm']:contains('Confirmar')`,
+            trigger: `${LINES} .o_data_row:contains('Sugerido') button[name='action_confirm']:contains('Confirmar')`,
             run: "click",
         },
         {
@@ -80,8 +77,7 @@ registry.category("web_tour.tours").add("account_crypto_reconcile_statement_tour
         },
         {
             content: "Explain the row with a different quantity",
-            trigger:
-                `${LINES} .o_data_row:contains('PAGO-0003') button[name='action_explain']:contains('Explicar')`,
+            trigger: `${LINES} .o_data_row:contains('PAGO-0003') button[name='action_explain']:contains('Explicar')`,
             run: "click",
         },
         {

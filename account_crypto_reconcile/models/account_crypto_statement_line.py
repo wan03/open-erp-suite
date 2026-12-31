@@ -45,9 +45,7 @@ class AccountCryptoStatementLine(models.Model):
         "account.crypto.statement", required=True, ondelete="cascade", index=True
     )
     statement_state = fields.Selection(related="statement_id.state")
-    place_id = fields.Many2one(
-        related="statement_id.place_id", store=True, index=True
-    )
+    place_id = fields.Many2one(related="statement_id.place_id", store=True, index=True)
     company_id = fields.Many2one(related="statement_id.company_id", store=True)
     reference = fields.Char(string="External reference", readonly=True)
     import_key = fields.Char(
@@ -62,9 +60,7 @@ class AccountCryptoStatementLine(models.Model):
     coin_id = fields.Many2one(
         "account.crypto.coin", string="Crypto asset", readonly=True
     )
-    asset_currency_id = fields.Many2one(
-        "res.currency", string="Money", readonly=True
-    )
+    asset_currency_id = fields.Many2one("res.currency", string="Money", readonly=True)
     is_money = fields.Boolean(compute="_compute_is_money", store=True)
     asset_display = fields.Char(string="Asset", compute="_compute_displays")
     quantity_atomic = fields.Char(
@@ -149,9 +145,7 @@ class AccountCryptoStatementLine(models.Model):
                 quantity = format_quantity(
                     line.quantity_atomic or 0, line.coin_id.decimals
                 )
-                line.quantity_display = (
-                    f"{quantity} {line.coin_id.code}"
-                )
+                line.quantity_display = f"{quantity} {line.coin_id.code}"
             else:
                 line.asset_display = line.asset_currency_id.name or ""
                 line.quantity_display = (
@@ -218,9 +212,7 @@ class AccountCryptoStatementLine(models.Model):
                     )
                 )
             if line.is_money:
-                raise UserError(
-                    self.env._("Money lines are totalled, not matched.")
-                )
+                raise UserError(self.env._("Money lines are totalled, not matched."))
 
     def _crypto_set(self, **vals):
         """Write matching results (the only writes matching does)."""
@@ -253,9 +245,7 @@ class AccountCryptoStatementLine(models.Model):
                 raise UserError(self.env._("Only a suggested line can be confirmed."))
             if not line.movement_id:
                 raise UserError(
-                    self.env._(
-                        "Choose the movement of this line before confirming it."
-                    )
+                    self.env._("Choose the movement of this line before confirming it.")
                 )
             exact = line._crypto_atomic() == line.movement_id._crypto_atomic()
             line._crypto_set(
@@ -488,9 +478,10 @@ class AccountCryptoStatementLine(models.Model):
             exact = same_sign.filtered(
                 lambda m: m._crypto_atomic() == self._crypto_atomic()
             )
-            movement = exact[:1] or same_sign.sorted(
-                lambda m: abs(m._crypto_atomic()), reverse=True
-            )[:1]
+            movement = (
+                exact[:1]
+                or same_sign.sorted(lambda m: abs(m._crypto_atomic()), reverse=True)[:1]
+            )
         if not movement:
             return
         exact = movement._crypto_atomic() == self._crypto_atomic()
@@ -569,8 +560,10 @@ class AccountCryptoStatementLine(models.Model):
                 amount=amount,
             )
         if movement.kind in ("transfer_out", "transfer_in"):
-            outgoing = movement if movement.kind == "transfer_out" else (
-                movement.paired_movement_id
+            outgoing = (
+                movement
+                if movement.kind == "transfer_out"
+                else (movement.paired_movement_id)
             )
             incoming = outgoing.paired_movement_id
             return self._crypto_wizard_action(

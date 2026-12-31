@@ -41,12 +41,8 @@ class TestImport(CryptoReconcileCommon):
         self.assertEqual(row_a.quantity_atomic, "200000")
         self.assertEqual(row_c.quantity_atomic, "50001")
         self.assertEqual(row_a.raw["Referencia"], "PAGO-0001")
-        self.assertEqual(
-            (row_a.match_state, row_a.movement_id), ("matched", mov_a)
-        )
-        self.assertEqual(
-            (row_b.match_state, row_b.movement_id), ("suggested", mov_b)
-        )
+        self.assertEqual((row_a.match_state, row_a.movement_id), ("matched", mov_a))
+        self.assertEqual((row_b.match_state, row_b.movement_id), ("suggested", mov_b))
         self.assertEqual(
             (row_c.match_state, row_c.movement_id), ("quantity_differs", mov_c)
         )

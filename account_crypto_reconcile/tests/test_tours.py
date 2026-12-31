@@ -36,9 +36,7 @@ class TestTours(CryptoReconcileCommon, HttpCase):
         # asks for them: on a slow machine the first build holds the test
         # cursor long enough for the browser's other requests to time out.
         Http = self.env["ir.http"]
-        Http._get_web_translations_hash(
-            Http._get_web_translations_modules(), "es_DO"
-        )
+        Http._get_web_translations_hash(Http._get_web_translations_modules(), "es_DO")
         self.start_tour(
             "/odoo/action-account_crypto_reconcile.account_crypto_statement_action/"
             f"{statement.id}",
