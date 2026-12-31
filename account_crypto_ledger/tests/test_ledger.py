@@ -396,6 +396,25 @@ class TestLedger(CryptoLedgerCommon):
         self.assertEqual(fee.allocation_ids.lot_id, b)
         self.assertEqual(fee.cost_released, 12.00)
         self.assertEqual(fee.book_gain, 0.0)
+        # B is also what the standing order takes; a pick against the order
+        # (A, lower cost) shows that the person's choice is followed.
+        form = Form(
+            self.env["account.crypto.sale.wizard"].with_context(
+                default_place_id=self.p_xmr_w.id
+            )
+        )
+        form.time = self.utc("2027-01-22 15:00:00")
+        form.quantity_text = "0.100000000000"
+        form.journal_id = self.bank_dop
+        form.net_amount = 900.00
+        with form.pick_ids.edit(0) as pick:
+            self.assertEqual(pick.lot_id, a)
+            pick.quantity_text = "0.100000000000"
+        action = form.save().action_post()
+        second = self.Movement.browse(action["res_id"])
+        self.assertEqual(second.allocation_ids.lot_id, a)
+        self.assertEqual(second.cost_released, 900.00)
+        self.assertEqual(second.book_gain, 0.0)
         self.assertLedgerAgrees()
 
     def test_09_company_pooling(self):

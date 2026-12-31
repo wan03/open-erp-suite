@@ -197,6 +197,7 @@ class TestReports(CryptoLedgerCommon):
         fee_row = listed[0]
         self.assertEqual(fee_row["lote"], receipt.created_lot_ids.name)
         self.assertEqual(fee_row["cantidad"], "-0.00001000")
+        self.assertEqual(fee_row["costo_liberado"], "30.50")
         self.assertEqual(fee_row["ganancia_contable"], "1.83")
         self.assertEqual(fee_row["dias_tenencia"], "3")
         self.assertEqual(fee_row["plazo"], "corto")
@@ -213,6 +214,9 @@ class TestReports(CryptoLedgerCommon):
                 (incoming.created_lot_ids.name, "-0.00199000", "582.67"),
                 (l3.created_lot_ids.name, "-0.00001000", "1.71"),
             ],
+        )
+        self.assertEqual(
+            [r["costo_liberado"] for r in listed[3:5]], ["6069.50", "31.72"]
         )
         self.assertEqual(listed[3]["comision_valor"], "24.40")
         self.assertEqual(listed[3]["comision_activo"], "USD")
