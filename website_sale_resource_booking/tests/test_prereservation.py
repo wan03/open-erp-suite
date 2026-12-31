@@ -205,16 +205,11 @@ class TestPrereservationConfirm(ShopBookingMixin, TransactionCase):
             "Fictional Attendee", "attendee@example.com"
         )
         other = self.env["res.company"].create({"name": "Fictional Other Company"})
-        user = new_test_user(
-            self.env,
-            login="fictional_other_manager",
-            groups="sales_team.group_sale_manager",
-            company_id=other.id,
-            company_ids=[Command.set((other | order.company_id).ids)],
+        self.env.user.write(
+            {"company_ids": [Command.link(other.id)], "company_id": other.id}
         )
-        order.with_user(user).with_context(
-            allowed_company_ids=(other | order.company_id).ids
-        ).action_confirm()
+        self.assertNotEqual(self.env.user.company_id, order.company_id)
+        order.action_confirm()
         self.assertEqual(booking.partner_id.email, "attendee@example.com")
         self.assertEqual(booking.partner_id.company_id, order.company_id)
 
