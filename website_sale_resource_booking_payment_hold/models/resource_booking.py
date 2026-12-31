@@ -18,9 +18,7 @@ class ResourceBooking(models.Model):
         longer = (
             self.sudo()
             .with_context(active_test=False)
-            .filtered(
-                lambda booking: booking.expiration and booking.expiration < until
-            )
+            .filtered(lambda booking: booking.expiration and booking.expiration < until)
         )
         if longer:
             longer.with_context(dont_notify=True).write({"expiration": until})

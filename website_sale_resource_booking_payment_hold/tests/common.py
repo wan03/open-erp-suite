@@ -157,9 +157,7 @@ class HoldCommon(TransactionCase):
                         "website_id": self.website.id,
                         "partner_id": partner.id,
                         "user_id": salesperson and self.salesperson.id,
-                        "order_line": [
-                            Command.create({"product_id": self.product.id})
-                        ],
+                        "order_line": [Command.create({"product_id": self.product.id})],
                     }
                 )
             )
