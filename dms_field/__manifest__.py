@@ -7,7 +7,7 @@
         Create DMS View and allow to use them inside a record""",
     "version": "19.0.1.0.0",
     "license": "LGPL-3",
-    "installable": False,
+    "installable": True,
     "author": "Creu Blanca,Odoo Community Association (OCA)",
     "website": "https://github.com/OCA/dms",
     "depends": ["dms"],
@@ -24,6 +24,9 @@
         "web.assets_backend": [
             "dms_field/static/src/**/*",
             ("remove", "dms_field/static/src/views/fields/x2many/x2many_field.xml"),
+        ],
+        "web.assets_tests": [
+            "dms_field/static/tests/tours/*",
         ],
     },
     "demo": ["demo/partner_dms.xml"],
