@@ -961,6 +961,14 @@ source = "suite"
 licence = "AGPL-3"
 covers = "Late-return fee policies by company, category and product, fees computed at each return, estimates and waivers"
 
+# Rentals: Dominican e-CF for charges and deposits, step 4 (spec issue #220, issue
+# #285). Installs itself with l10n_do_ecf, rental_late_fee and rental_deposit. In no
+# profile.
+[module.l10n_do_ecf_rental]
+source = "suite"
+licence = "AGPL-3"
+covers = "Dominican e-CF for rental charge and deposit invoices, and deposit credit notes after 30 days"
+
 [module.sale_start_end_dates]
 source = "oca"
 repo = "OCA/sale-workflow"

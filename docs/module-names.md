@@ -51,5 +51,6 @@ Every module of this repository, with a one-line purpose (see `standards/naming.
 | `rental_deposit`                           | Security deposits on rentals: how much, collecting, blocks, receipts, settlement against charges, refunds.                      |
 | `rental_deposit_demo_test`                 | Test-only: the online payment and refund tests of `rental_deposit`, with the demo provider.                                     |
 | `rental_late_fee`                          | Late-return fee policies by company, category and product; fees at each return, estimates, waivers.                             |
+| `l10n_do_ecf_rental`                       | Dominican e-CF for rental charge and deposit invoices; deposit credit notes after 30 days without ITBIS.                        |
 | `payment_btcpayserver`                     | Payment provider for a BTCPay Server store: crypto checkout, signed webhook, refunds (BTCPay team, ported, GPL-3).              |
 | `payment_btcpayserver_flow_test`           | Test-only: `payment_btcpayserver` paid in the shop, on a quotation, on a portal invoice and by payment link.                    |
