@@ -1,8 +1,9 @@
 # Vendored from an OCA release, ported here
 
 - Source: the OCA/helpdesk module `helpdesk_mgmt_assign_method`, release `17.0.1.0.0.3`
-  as published on PyPI (`odoo_addon_helpdesk_mgmt_assign_method-17.0.1.0.0.3-py3-none-any.whl`,
-  sha256 `0029c5c4aee8c73c487a3485e37af6a5b302ca9184165d77247af539e99cc693`), fetched
+  as published on PyPI
+  (`odoo_addon_helpdesk_mgmt_assign_method-17.0.1.0.0.3-py3-none-any.whl`, sha256
+  `0029c5c4aee8c73c487a3485e37af6a5b302ca9184165d77247af539e99cc693`), fetched
   2026-12-31. The survey names OCA/helpdesk PR #1040 (its 19.0 migration) as the
   starting point; that pull request lives on GitHub, which the implementation container
   cannot reach, so the port starts from the newest published release instead. Nothing

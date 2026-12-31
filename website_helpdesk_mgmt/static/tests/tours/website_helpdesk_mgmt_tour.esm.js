@@ -35,7 +35,8 @@ registerWebsitePreviewTour(
         },
         {
             content: "The page form now creates tickets",
-            trigger: ":iframe section.s_website_form form[data-model_name='helpdesk.ticket']",
+            trigger:
+                ":iframe section.s_website_form form[data-model_name='helpdesk.ticket']",
         },
         {
             content: "The team select of the page lists the public team only",
@@ -53,13 +54,15 @@ registerWebsitePreviewTour(
         },
         {
             content: "Close the choice without picking a team",
-            trigger: ".o-snippets-menu [data-container-title='Form'] [data-label='Support Team'] .dropdown-toggle",
+            trigger:
+                ".o-snippets-menu [data-container-title='Form'] [data-label='Support Team'] .dropdown-toggle",
             run: "click",
         },
         ...clickOnSave(),
         {
             content: "The saved page has the ticket form",
-            trigger: ":iframe section.s_website_form form[data-model_name='helpdesk.ticket']",
+            trigger:
+                ":iframe section.s_website_form form[data-model_name='helpdesk.ticket']",
         },
     ]
 );

@@ -27,8 +27,8 @@
     - the server used any `team_id` or `category_id` sent with the form, so a visitor
       could route a ticket to an internal team by hand. A team is kept only if it is
       active, open to the website form and of the website's company or of none; a
-      category only if it is active, shown in the portal and of the website's company
-      or of none. Otherwise the ticket is created without it;
+      category only if it is active, shown in the portal and of the website's company or
+      of none. Otherwise the ticket is created without it;
     - the ticket belongs to the website's company;
     - each visitor (by network address, kept only as a keyed hash for one day) may send
       `website_helpdesk_mgmt.max_tickets_per_hour` tickets per hour (default 5, 0 = no
