@@ -3,6 +3,7 @@
 """T28 (d) and (e): deposits and e-CF (R121 to R124)."""
 
 from odoo import Command
+from odoo.exceptions import UserError
 from odoo.tests import freeze_time, tagged
 from odoo.tools.misc import formatLang
 
@@ -296,6 +297,29 @@ class TestEcfDepositFiscalDocument(EcfRentalCommon):
             },
         )
         self.assertEqual(deposit.amount_required, 9000.0)
+
+    def test_r97_decrease_after_30_days_refused(self):
+        """R97, l10n_do_ecf R123: a lower required deposit more than 30 days
+        after a deposit invoice with ITBIS would need a credit note without
+        ITBIS; the spec does not say who bears that ITBIS, so the change is
+        refused with l10n_do_ecf's message and nothing is posted."""
+        # TODO(.fleet/questions.md, question 1): refuse, or credit without
+        # ITBIS and post the difference as R103.4 does?
+        order = self._so_a(partner=self.constructora)
+        deposit = order.rental_deposit_id
+        with (
+            freeze_time(local("2027-04-01 10:00")),
+            self.assertRaisesRegex(UserError, "more than 30 days"),
+            self.env.cr.savepoint(),
+        ):
+            order.with_user(self.user_mgr).write(
+                {"rental_deposit_mode": "fixed", "rental_deposit_fixed": 9000.0}
+            )
+        self.env.invalidate_all()
+        self.assertFalse(
+            deposit.move_ids.filtered(lambda m: m.rental_deposit_role == "decrease")
+        )
+        self.assertEqual(deposit.amount_required, 10000.0)
 
     def test_r124_no_message_without_ecf(self):
         """R124: no message when the deposit invoice carries no ITBIS."""
