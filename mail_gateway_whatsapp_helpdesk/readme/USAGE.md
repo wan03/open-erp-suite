@@ -28,3 +28,10 @@
 8. Automatic messages: a customer gets at most one automatic text for one message,
    joining in this order the privacy notice, the acknowledgement and the out-of-hours
    reply, and none after opting out.
+9. _Customer notices_: the _Acknowledgement_ is sent once as free text when a message
+   opens a ticket (placeholders `{numero}`, `{empresa}`, `{direccion}`, `{apertura}`).
+   The assignment, solved, reopening and rating notices are approved ticket templates of
+   the number; they go only to tickets that have a WhatsApp conversation, never twice in
+   a minute, and a failure never stops the change on the ticket. A template variable of
+   kind _Rating link_ gives the address of the rating page, with the neutral score
+   chosen.

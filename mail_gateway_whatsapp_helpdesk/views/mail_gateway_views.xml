@@ -26,6 +26,35 @@
                     <field name="whatsapp_reopen_days" />
                     <field name="whatsapp_reopen_stage_id" />
                 </group>
+                <!-- R40-R44 -->
+                <group
+                    name="whatsapp_updates"
+                    string="Customer notices"
+                    invisible="whatsapp_route != 'support' and not whatsapp_ticket_team_id"
+                >
+                    <field name="whatsapp_ack_text" />
+                    <field
+                        name="whatsapp_update_assigned_template_id"
+                        options="{'no_create': True}"
+                    />
+                    <field
+                        name="whatsapp_update_solved_template_id"
+                        options="{'no_create': True}"
+                    />
+                    <field
+                        name="whatsapp_solved_stage_ids"
+                        widget="many2many_tags"
+                        options="{'no_create': True}"
+                    />
+                    <field
+                        name="whatsapp_update_reopened_template_id"
+                        options="{'no_create': True}"
+                    />
+                    <field
+                        name="whatsapp_update_rating_template_id"
+                        options="{'no_create': True}"
+                    />
+                </group>
                 <!-- Section 12: no automatic text until the choices are made -->
                 <div
                     name="whatsapp_legal_missing"

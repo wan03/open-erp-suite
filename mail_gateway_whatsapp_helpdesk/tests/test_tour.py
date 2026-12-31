@@ -88,6 +88,7 @@ class TestTour(WhatsAppHelpdeskCommon):
         )
         self.assertEqual(self.g1.whatsapp_privacy_notice_mode, "first_contact")
         self.assertEqual(self.g1.whatsapp_privacy_notice_mode_by, self.admin2)
+        self.assertEqual(self.g1.whatsapp_update_assigned_template_id, self.ta)
 
     def test_ticket_views(self):
         """Section 6: the ticket list shows the last WhatsApp message, filters

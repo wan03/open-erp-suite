@@ -109,6 +109,8 @@ class WhatsAppHelpdeskCommon(WhatsAppCommon):
                     "whatsapp_route": "support",
                     "whatsapp_ticket_team_id": cls.ts.id,
                     "whatsapp_reopen_days": 7,
+                    # section 10.1: no acknowledgement unless a test sets one
+                    "whatsapp_ack_text": False,
                     **LEGAL,
                 }
             )

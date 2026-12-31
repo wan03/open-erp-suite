@@ -18,6 +18,11 @@ PRIVACY_NOTICE_TEXT = (
     "{direccion}. Puede pedir acceso, corrección o eliminación de sus datos "
     "respondiendo a este chat."
 )
+# R44
+ACK_TEXT = (
+    "Recibimos su mensaje. Su número de caso es {numero}. Le responderemos por esta "
+    "vía."
+)
 # R73
 COMPLAINT_TEXT = (
     "Si desea presentar una reclamación, puede hacerlo por este mismo medio "
@@ -55,6 +60,95 @@ class MailGateway(models.Model):
         domain="[('closed', '=', False)]",
         help="Empty: the first open stage of the support team.",
     )
+
+    # ------------------------------------------------------------------
+    # Ticket updates to the customer (R40-R46)
+    # ------------------------------------------------------------------
+    whatsapp_ack_text = fields.Text(
+        string="Acknowledgement",
+        default=ACK_TEXT,
+        help="Sent once, as free text, when a customer's message opens a ticket. "
+        "Empty sends nothing. Placeholders: {numero} ticket number, {empresa} "
+        "company, {direccion} company address, {apertura} next opening time.",
+    )
+    whatsapp_update_assigned_template_id = fields.Many2one(
+        "mail.whatsapp.template",
+        string="Assignment notice",
+        domain="[('gateway_id', '=', id), ('model', '=', 'helpdesk.ticket')]",
+        help="Sent when a WhatsApp ticket is assigned to someone.",
+    )
+    whatsapp_update_solved_template_id = fields.Many2one(
+        "mail.whatsapp.template",
+        string="Solved notice",
+        domain="[('gateway_id', '=', id), ('model', '=', 'helpdesk.ticket')]",
+        help="Sent when a WhatsApp ticket moves from an open stage to one of the "
+        "solved stages.",
+    )
+    whatsapp_solved_stage_ids = fields.Many2many(
+        "helpdesk.ticket.stage",
+        "mail_gateway_whatsapp_solved_stage_rel",
+        "gateway_id",
+        "stage_id",
+        string="Solved stages",
+        domain="[('closed', '=', True)]",
+        help="Empty: every closed stage.",
+    )
+    whatsapp_update_reopened_template_id = fields.Many2one(
+        "mail.whatsapp.template",
+        string="Reopening notice",
+        domain="[('gateway_id', '=', id), ('model', '=', 'helpdesk.ticket')]",
+        help="Sent when a WhatsApp ticket moves from a closed stage to an open "
+        "one, by hand or by a customer's message.",
+    )
+    whatsapp_update_rating_template_id = fields.Many2one(
+        "mail.whatsapp.template",
+        string="Rating request",
+        domain="[('gateway_id', '=', id), ('model', '=', 'helpdesk.ticket')]",
+        help="Sent right after a WhatsApp ticket is solved.",
+    )
+
+    @api.constrains(
+        "whatsapp_update_assigned_template_id",
+        "whatsapp_update_solved_template_id",
+        "whatsapp_update_reopened_template_id",
+        "whatsapp_update_rating_template_id",
+        "whatsapp_solved_stage_ids",
+    )
+    def _check_whatsapp_updates(self):
+        """R40: update templates are ticket templates of the same gateway;
+        solved stages are closed stages."""
+        for gateway in self:
+            templates = (
+                gateway.whatsapp_update_assigned_template_id
+                | gateway.whatsapp_update_solved_template_id
+                | gateway.whatsapp_update_reopened_template_id
+                | gateway.whatsapp_update_rating_template_id
+            )
+            if any(
+                template.gateway_id != gateway or template.model != "helpdesk.ticket"
+                for template in templates
+            ):
+                raise ValidationError(
+                    self.env._(
+                        "A notice to customers must use a ticket template of this "
+                        "WhatsApp number."
+                    )
+                )
+            if any(not stage.closed for stage in gateway.whatsapp_solved_stage_ids):
+                raise ValidationError(
+                    self.env._("Solved stages must be closed stages.")
+                )
+
+    def _whatsapp_update_template(self, event):
+        """R40: the template of an update event, or an empty recordset."""
+        self.ensure_one()
+        gateway = self.sudo()
+        return {
+            "assigned": gateway.whatsapp_update_assigned_template_id,
+            "solved": gateway.whatsapp_update_solved_template_id,
+            "reopened": gateway.whatsapp_update_reopened_template_id,
+            "rating": gateway.whatsapp_update_rating_template_id,
+        }[event]
 
     # ------------------------------------------------------------------
     # Legal choices (R70-R73), without default (section 7.2)

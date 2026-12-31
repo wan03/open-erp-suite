@@ -368,16 +368,25 @@ class MailGatewayWhatsappService(models.AbstractModel):
         are joined, in the order of spec section 12: privacy notice (R72),
         acknowledgement with the complaint period (R40, R73), out-of-hours
         reply (R52)."""
-        if not self._whatsapp_auto_reply_allowed(gateway, channel, incoming):
-            return
-        parts = self._whatsapp_auto_parts(gateway, channel, ticket.sudo(), incoming)
+        updates = [
+            update
+            for event, record, update in incoming.events
+            if event == "update" and record == ticket
+        ]
+        parts = []
+        if self._whatsapp_auto_reply_allowed(gateway, channel, incoming):
+            parts = self._whatsapp_auto_parts(gateway, channel, ticket.sudo(), incoming)
         texts = [text for text, _done in parts if text and text.strip()]
-        if not texts:
+        if texts:
+            # the text answers the message; an update it caused (a reopened
+            # ticket, R23) would be a second automatic message
+            if ticket._whatsapp_auto_send(text="\n\n".join(texts)):
+                for _text, done in parts:
+                    if done:
+                        done()
             return
-        if ticket._whatsapp_auto_send(text="\n\n".join(texts)):
-            for _text, done in parts:
-                if done:
-                    done()
+        for event in updates:
+            ticket._whatsapp_send_update(event)
 
     def _whatsapp_auto_reply_allowed(self, gateway, channel, incoming):
         """No automatic text before the legal choices (section 12), for a
@@ -398,7 +407,28 @@ class MailGatewayWhatsappService(models.AbstractModel):
     def _whatsapp_auto_parts(self, gateway, channel, ticket, incoming):
         """The automatic texts for a message, in order, as (text, done)
         pairs: ``done`` records that the text went out."""
-        return [self._whatsapp_privacy_part(gateway, channel, ticket)]
+        return [
+            self._whatsapp_privacy_part(gateway, channel, ticket),
+            self._whatsapp_ack_part(gateway, ticket, incoming),
+        ]
+
+    def _whatsapp_ack_part(self, gateway, ticket, incoming):
+        """R40, R44, R73: the acknowledgement of a ticket the message opened
+        (not one of /soporte or made by hand), with the complaint period."""
+        created = any(
+            event == "created" and record == ticket
+            for event, record, _previous in incoming.events
+        )
+        if not created or not (gateway.whatsapp_ack_text or "").strip():
+            return (None, None)
+        text = self._whatsapp_placeholders(gateway, ticket, gateway.whatsapp_ack_text)
+        if gateway.whatsapp_complaint_notice_mode == "in_ack":
+            complaint = self._whatsapp_placeholders(
+                gateway, ticket, gateway.whatsapp_complaint_text
+            )
+            if complaint.strip():
+                text = f"{text}\n\n{complaint}"
+        return (text, None)
 
     def _whatsapp_placeholders(self, gateway, ticket, text, values=None):
         """R44: {numero}, {empresa}, {direccion}, {apertura}, {dias}; an

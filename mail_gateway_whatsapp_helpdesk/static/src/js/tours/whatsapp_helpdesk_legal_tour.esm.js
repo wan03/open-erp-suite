@@ -1,8 +1,8 @@
 /* Copyright 2026 open-erp-suite contributors
  * License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). */
 /* Spec specs/mail_gateway_whatsapp_helpdesk.md, section 6 and acceptance test
- * 26 (R70-R73, R71): an administrator makes a legal choice, sees who chose it
- * and when, and opens its history. */
+ * 26 (R40, R70-R73, R71): an administrator chooses a customer notice and a
+ * legal choice, sees who made the choice and when, and opens its history. */
 import {registry} from "@web/core/registry";
 
 registry.category("web_tour.tours").add("whatsapp_helpdesk_legal", {
@@ -10,6 +10,22 @@ registry.category("web_tour.tours").add("whatsapp_helpdesk_legal", {
         {
             content: "Open the WhatsApp page of the gateway",
             trigger: ".o_form_view .nav-link[name='whatsapp_document']",
+            run: "click",
+        },
+        {
+            content: "The customer notices are shown",
+            trigger:
+                ".o_form_view .o_inner_group:contains('Avisos al cliente') div[name='whatsapp_ack_text']",
+        },
+        {
+            content: "Choose the assignment notice",
+            trigger:
+                ".o_form_view div[name='whatsapp_update_assigned_template_id'] input",
+            run: "edit Ticket asig",
+        },
+        {
+            content: "Only ticket templates of this number are offered",
+            trigger: ".o-autocomplete--dropdown-item a:contains('Ticket asignado')",
             run: "click",
         },
         {

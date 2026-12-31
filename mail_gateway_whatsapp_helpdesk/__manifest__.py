@@ -24,6 +24,7 @@
         "views/helpdesk_ticket_views.xml",
         "views/res_partner_views.xml",
     ],
+    "demo": ["demo/mail_whatsapp_template_demo.xml"],
     "assets": {
         "web.assets_backend": [
             "mail_gateway_whatsapp_helpdesk/static/src/js/channel_commands.esm.js",

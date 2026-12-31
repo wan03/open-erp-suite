@@ -1,6 +1,7 @@
 # Copyright 2026 open-erp-suite contributors
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
 import logging
+from datetime import timedelta
 
 from markupsafe import Markup
 
@@ -8,6 +9,9 @@ from odoo import api, fields, models
 from odoo.tools import plaintext2html
 
 _logger = logging.getLogger(__name__)
+
+# R42: the same update is not sent twice within this time
+UPDATE_REPEAT = timedelta(seconds=60)
 
 
 class HelpdeskTicket(models.Model):
@@ -47,6 +51,11 @@ class HelpdeskTicket(models.Model):
     # R24, used by the ticket limit of step 4 (R54)
     whatsapp_created_by_route = fields.Boolean(
         string="Opened by a WhatsApp message", readonly=True, copy=False
+    )
+
+    # R42: when each update (event and template) was last sent
+    whatsapp_update_log = fields.Json(
+        string="WhatsApp notices sent", readonly=True, copy=False
     )
 
     def _whatsapp_ticket_channel(self):
@@ -178,6 +187,15 @@ class HelpdeskTicket(models.Model):
         )
         return link or None
 
+    @api.model
+    def _whatsapp_text_html(self, text):
+        """A paragraph per line, so that the text sent keeps its blank lines
+        (the base turns the message's HTML back into text)."""
+        return Markup("").join(
+            Markup("<p>%s</p>") % line if line.strip() else Markup("<p><br/></p>")
+            for line in (text or "").split("\n")
+        )
+
     def _whatsapp_auto_send(self, text=None, template=None):
         """R41: a message the module sends by itself, posted on the ticket
         and sent through its conversation and gateway like a message of the
@@ -201,7 +219,7 @@ class HelpdeskTicket(models.Model):
                     )
                     body = Markup(plaintext2html(rendered))
                 else:
-                    body = Markup(plaintext2html(text))
+                    body = self._whatsapp_text_html(text)
                 context = {
                     key: value
                     for key, value in self.env.context.items()
@@ -235,4 +253,80 @@ class HelpdeskTicket(models.Model):
                 "WhatsApp message of ticket %s could not be sent", ticket.number
             )
             return False
+        return True
+
+    # ------------------------------------------------------------------
+    # Ticket updates to the customer (R40-R43)
+    # ------------------------------------------------------------------
+    def write(self, vals):
+        before = {}
+        if {"user_id", "stage_id"} & set(vals):
+            before = {
+                ticket.id: (ticket.user_id, ticket.stage_id) for ticket in self.sudo()
+            }
+        result = super().write(vals)
+        if before:
+            self._whatsapp_update_events(vals, before)
+        return result
+
+    def _whatsapp_update_events(self, vals, before):
+        """R40: assigned (to someone, not at creation), solved (from an open
+        stage to a solved stage) followed by the rating request, reopened
+        (from a closed stage to an open one)."""
+        for ticket in self.sudo():
+            old_user, old_stage = before[ticket.id]
+            gateway = ticket.whatsapp_channel_id.gateway_id
+            events = []
+            if "user_id" in vals and ticket.user_id and ticket.user_id != old_user:
+                events.append("assigned")
+            stage = ticket.stage_id
+            if "stage_id" in vals and stage != old_stage:
+                solved_stages = gateway.whatsapp_solved_stage_ids
+                if (
+                    not old_stage.closed
+                    and stage.closed
+                    and (not solved_stages or stage in solved_stages)
+                ):
+                    events += ["solved", "rating"]
+                elif old_stage.closed and not stage.closed:
+                    events.append("reopened")
+            incoming = self.env.context.get("whatsapp_incoming")
+            for event in events:
+                if incoming is not None:
+                    # a customer's message changed the ticket (R23): the
+                    # update waits for the message's automatic texts
+                    incoming.events.append(("update", ticket, event))
+                else:
+                    ticket.sudo(False)._whatsapp_send_update(event)
+
+    def _whatsapp_send_update(self, event):
+        """R41-R43: an update goes only to a WhatsApp ticket, through its
+        conversation and gateway, once the legal choices are made, not to a
+        blocked identity, and not twice within a minute. Returns whether it
+        was posted."""
+        self.ensure_one()
+        ticket = self.sudo()
+        channel = ticket.whatsapp_channel_id
+        gateway = channel.gateway_id
+        if not channel or gateway.gateway_type != "whatsapp":
+            return False
+        template = gateway._whatsapp_update_template(event)
+        if not template or not gateway._whatsapp_legal_ready():
+            return False
+        phone, bsuid = channel._whatsapp_recipient()
+        Service = self.env["mail.gateway.whatsapp"]
+        if Service._whatsapp_support_blocked(
+            gateway, (phone or "").lstrip("+") or False, bsuid
+        ):
+            return False
+        key = f"{event}:{template.id}"
+        now = fields.Datetime.now()
+        log = dict(ticket.whatsapp_update_log or {})
+        last = log.get(key)
+        if last and now - fields.Datetime.to_datetime(last) < UPDATE_REPEAT:
+            return False
+        if not self._whatsapp_auto_send(template=template):
+            return False
+        log[key] = fields.Datetime.to_string(now)
+        ticket.whatsapp_update_log = log
         return True

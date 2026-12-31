@@ -346,3 +346,36 @@ class TestTranslations(WhatsAppHelpdeskCommon):
             str(error.exception),
             "Indique los días que tienen los clientes para reclamar.",
         )
+
+    # ------------------------------------------------------------------
+    # Step 3: updates (R40, R44, R45; test 43)
+    # ------------------------------------------------------------------
+    def test_43_update_labels(self):
+        """Test 43 and section 11: the update settings, the rating link and
+        the default acknowledgement."""
+        expected = {
+            "whatsapp_ack_text": "Acuse de recibo",
+            "whatsapp_update_assigned_template_id": "Aviso de asignación",
+            "whatsapp_update_solved_template_id": "Aviso de resolución",
+            "whatsapp_solved_stage_ids": "Etapas de resolución",
+            "whatsapp_update_reopened_template_id": "Aviso de reapertura",
+            "whatsapp_update_rating_template_id": "Solicitud de valoración",
+        }
+        for name, label in expected.items():
+            self.assertEqual(self.label("mail.gateway", name), label)
+        kinds = self.selection("mail.whatsapp.template.variable", "value_kind")
+        self.assertEqual(kinds["rating_link"], "Enlace de valoración")
+        form = self.env_es["mail.gateway"].get_view(
+            self.env.ref("mail_gateway_whatsapp_document.mail_gateway_form_view").id,
+            "form",
+        )["arch"]
+        group = etree.fromstring(form).xpath("//group[@name='whatsapp_updates']")[0]
+        self.assertEqual(group.get("string"), "Avisos al cliente")
+        gateway = self.env_es["mail.gateway"].create(
+            {"name": "Nuevo", "gateway_type": "whatsapp", "token": "NEW"}
+        )
+        self.assertEqual(
+            gateway.whatsapp_ack_text,
+            "Recibimos su mensaje. Su número de caso es {numero}. Le responderemos "
+            "por esta vía.",
+        )
