@@ -7,7 +7,11 @@
   820c240e36a3e9ed82e0fe4c289e9cf3098bdfa7 (not read by the implementation session, as
   `standards/role-impl.md` requires)
 - Spec session: 6ecebdb2-2e02-4882-9f0c-c7c0bc4f13f4, 2026-12-31
-- Implementation session(s): f594e6bd-3fa8-481c-a0d7-01c7dbf6b18e, 2026-12-31
+- Spec amendment (#311): the text of R130 records the decisions the maintainer wrote in
+  issue #311. The implementation session wrote it from that issue only; no source was
+  read.
+- Implementation session(s): f594e6bd-3fa8-481c-a0d7-01c7dbf6b18e, 2026-12-31;
+  a66fba8f-16a1-4c88-8e01-02b389b3a111, 2026-12-31 (follow-up #311)
 - Reused code: none copied. The module extends OCA's `contract` (AGPL-3) and our
   `sign_oca_workflow` (AGPL-3) by inheritance only, and prints OCA's contract report.
 - Licence: AGPL-3, because the module depends on and extends OCA's `contract` and

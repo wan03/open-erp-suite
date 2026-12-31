@@ -13,8 +13,10 @@ workflow of `sign_oca_workflow`, and brings the signature back to the order.
   be sent for the quotation, and the portal does not offer Odoo Community's own
   quotation signature as well.
 - **Changes cancel.** Changing the lines, customer, pricelist, payment terms, currency,
-  terms and conditions or expiration date of a quotation while its request waits cancels
-  the request. The signers are told why, and the user sees a notification.
+  terms and conditions, expiration date, customer reference, order date, invoicing or
+  delivery address or fiscal position of a quotation while its request waits cancels the
+  request. The signers are told why, and the user sees a notification. Changing the
+  salesperson does not cancel, nor does the order date that the confirmation sets.
 - **On completion.** The order keeps the customer's name, signing time and signature
   image, and gets a note with the signed document and the completion certificate. The
   quotation is confirmed when the company asks for it, unless it is past its expiration

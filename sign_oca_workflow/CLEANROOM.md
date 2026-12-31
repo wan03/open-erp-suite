@@ -7,7 +7,11 @@
   820c240e36a3e9ed82e0fe4c289e9cf3098bdfa7 (not read by the implementation session, as
   `standards/role-impl.md` requires)
 - Spec session: 6ecebdb2-2e02-4882-9f0c-c7c0bc4f13f4, 2026-12-31
-- Implementation session(s): 57cafba8-18c3-4468-a19d-ce0baa2437a2, 2026-12-31
+- Spec amendment (#311): the text of R45, R50, R78 records the decisions the maintainer
+  wrote in issue #311. The implementation session wrote it from that issue only; no
+  source was read.
+- Implementation session(s): 57cafba8-18c3-4468-a19d-ce0baa2437a2, 2026-12-31;
+  a66fba8f-16a1-4c88-8e01-02b389b3a111, 2026-12-31 (follow-up #311)
 - Reused code: none copied. The module extends OCA's `sign_oca` (AGPL-3) by inheritance
   only: its models, its portal controller and its signer page (patched, not copied). It
   calls Odoo Community's `mail`, `portal` and `web` (LGPL-3) through their methods, and

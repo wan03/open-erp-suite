@@ -32,8 +32,9 @@
    shown is kept with its fingerprint, the time, the address and the browser.
 3. If the signer has a code channel, they ask for a 6-digit code and type it. The code
    lasts 10 minutes and works once, in the browser where it was typed. A new code can be
-   asked after 60 seconds, at most five in an hour. Five wrong entries lock a code;
-   fifteen in a row block the verification until the responsible presses "Unblock the
+   asked after 60 seconds, at once if the last one could not be delivered, and at most
+   five in an hour, undelivered ones included. Five wrong entries lock a code; fifteen
+   in a row block the verification until the responsible presses "Unblock the
    verification" on the signer line.
 4. Then the signer fills the fields and signs, or refuses with a reason.
 

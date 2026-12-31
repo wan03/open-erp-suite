@@ -11,11 +11,12 @@ was signed.
   named «Contrato <name of the contract>».
 - **One request at a time.** While a request waits for signatures, no second request can
   be sent for the contract.
-- **Changes cancel.** Changing the customer, invoicing address, lines, payment terms,
-  fiscal position, currency, notes or end date of a contract while its request waits
-  cancels the request, and the signers are told why. A line changed, added or removed on
-  its own counts too, including a renewal that moves a line's end date. Invoicing, which
-  only moves the invoicing dates of the lines, does not cancel.
+- **Changes cancel.** Changing the name, reference, date, customer, invoicing address,
+  lines, payment terms, fiscal position, currency, notes or end date of a contract while
+  its request waits cancels the request, and the signers are told why. Changing the
+  responsible does not. A line changed, added or removed on its own counts too,
+  including a renewal that moves a line's end date. Invoicing, which only moves the
+  invoicing dates of the lines, does not cancel.
 - **On completion.** The contract records «Firmado el» (the time of the last signature)
   and the completed request, and gets a note with the signed document and the completion
   certificate. Nothing else on the contract changes. A contract that renews keeps its
