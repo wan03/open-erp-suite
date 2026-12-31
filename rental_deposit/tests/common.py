@@ -85,7 +85,12 @@ class RentalDepositCommon(RentalReturnCommon):
     # The invariant
     # ------------------------------------------------------------------
 
-    def _deposit_account_balance(self, deposit=None, company=None):
+    def _deposit_account_balance(
+        self, deposit=None, company=None, company_currency=False
+    ):
+        """What the deposit account holds: for ``deposit``, in its currency
+        (R107) unless ``company_currency``; for the whole account, in the
+        company's currency."""
         company = company or self.company
         domain = [
             ("account_id", "=", company.rental_deposit_account_id.id),
@@ -95,6 +100,12 @@ class RentalDepositCommon(RentalReturnCommon):
         if deposit:
             domain.append(("rental_deposit_id", "=", deposit.id))
         lines = self.env["account.move.line"].sudo().search(domain)
+        if (
+            deposit
+            and not company_currency
+            and deposit.currency_id != company.currency_id
+        ):
+            return -sum(lines.mapped("amount_currency"))
         return -sum(lines.mapped("balance"))
 
     def _expected_on_account(self, deposit):
@@ -146,10 +157,22 @@ class RentalDepositCommon(RentalReturnCommon):
                     f"Deposit account and {deposit.name} disagree",
                 )
                 self.assertGreaterEqual(deposit.amount_held, 0.0)
+            # In the company's currency: a deposit in another currency
+            # counts at its booked value while it holds money, and nets to
+            # zero, exchange differences included, once it holds nothing.
+            expected = sum(
+                self._expected_on_account(d)
+                for d in deposits
+                if d.currency_id == company.currency_id
+            ) + sum(
+                self._deposit_account_balance(d, company, company_currency=True)
+                for d in deposits
+                if d.currency_id != company.currency_id and d.amount_held
+            )
             self.assertEqual(
                 float_compare(
                     self._deposit_account_balance(company=company),
-                    sum(self._expected_on_account(d) for d in deposits),
+                    expected,
                     precision_digits=2,
                 ),
                 0,

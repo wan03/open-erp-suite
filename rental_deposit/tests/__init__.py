@@ -1,5 +1,6 @@
 from . import test_blocks
 from . import test_concurrency
+from . import test_currency
 from . import test_fiscal_document
 from . import test_legal_settings
 from . import test_mail_templates
