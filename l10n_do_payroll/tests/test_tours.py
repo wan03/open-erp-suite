@@ -20,6 +20,13 @@ class TestTours(DoPayrollData, HttpCase):
         cls.env["ir.module.module"]._load_module_terms(
             ["l10n_do_payroll"], ["es_DO"], overwrite=True
         )
+        # On a fresh database, the first web client request for Spanish reads the
+        # translation files of every installed module, which can take longer than
+        # the browser waits for the page. Read them here, once, for both tours.
+        Http = cls.env["ir.http"]
+        Http._get_translations_for_webclient(
+            Http._get_web_translations_modules(), "es_DO"
+        )
         readonly = cls.env.ref("account.group_account_readonly", False)
         for user in (cls.manager, cls.officer):
             user.write({"lang": "es_DO", "tz": "America/Santo_Domingo"})
