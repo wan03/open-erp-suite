@@ -22,8 +22,7 @@ registry.category("web_tour.tours").add("payment_crypto_receipt_retry_tour", {
         },
         {
             content: "Its kind is shown in Spanish",
-            trigger:
-                "div[name='crypto_movement_ids'] td:contains('Cobro recibido')",
+            trigger: "div[name='crypto_movement_ids'] td:contains('Cobro recibido')",
         },
         {
             content: "The pending notice is gone",

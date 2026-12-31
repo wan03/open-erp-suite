@@ -956,3 +956,10 @@ dependency_only = true
 source = "suite"
 licence = "LGPL-3"
 covers = "Crypto assets held by place: lots, cost, remeasurement, gains and their journal entries"
+
+# Crypto treasury, step 2a (issue #272, specs/payment_crypto_treasury.md M2). In no
+# profile.
+[module.payment_crypto_receipt]
+source = "suite"
+licence = "LGPL-3"
+covers = "Customer payments received in crypto assets through a payment provider, booked as receipts of the crypto sub-ledger"

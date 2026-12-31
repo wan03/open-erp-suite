@@ -48,3 +48,4 @@ Every module of this repository, with a one-line purpose (see `standards/naming.
 | `rental_pricelist`                         | Rental prices by hour, day, week and month with bulk prices; the rented product on order lines (OCA, ported, AGPL-3).           |
 | `website_sale_resource_booking`            | OCA's shop booking step, ported here: visitors pick a time for each bookable product before paying (AGPL-3, survey P14).        |
 | `account_crypto_ledger`                    | Crypto assets held by place: exact quantities, lots, cost, policies, remeasurement, gains, entries and reports.                 |
+| `payment_crypto_receipt`                   | Crypto paid through a payment provider becomes receipts of the crypto sub-ledger, with a retry when it cannot be booked.        |

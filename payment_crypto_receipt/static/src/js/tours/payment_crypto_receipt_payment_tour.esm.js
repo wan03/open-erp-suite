@@ -12,7 +12,8 @@ registry.category("web_tour.tours").add("payment_crypto_receipt_payment_tour", {
         },
         {
             content: "The receipt is listed",
-            trigger: ".o_data_row:contains('Cobro recibido'):contains('0.00200000 BTC')",
+            trigger:
+                ".o_data_row:contains('Cobro recibido'):contains('0.00200000 BTC')",
         },
     ],
 });

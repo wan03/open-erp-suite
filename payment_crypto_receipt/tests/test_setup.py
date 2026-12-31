@@ -25,9 +25,7 @@ class TestSetup(CryptoReceiptCommon):
                 "XMR:monero": self.p_xmr_w,
             },
         )
-        self.assertEqual(
-            self.btcpay._crypto_place_for("BTC:lightning"), self.p_btc_ln
-        )
+        self.assertEqual(self.btcpay._crypto_place_for("BTC:lightning"), self.p_btc_ln)
         self.assertFalse(self.btcpay._crypto_place_for("USDT:internal"))
         self.assertEqual(self.binance._crypto_place_for("USDT:internal"), self.p_usdt_b)
 

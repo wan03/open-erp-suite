@@ -128,8 +128,9 @@ class PaymentTransaction(models.Model):
         """After Community has created, posted and reconciled the payment,
         record what was received in crypto assets. Nothing here can make the
         payment fail or change (R39)."""
-        super()._post_process()
+        result = super()._post_process()
         self.filtered(lambda tx: tx.state == "done")._crypto_record_receipts()
+        return result
 
     def _crypto_can_record(self):
         self.ensure_one()
@@ -428,7 +429,9 @@ class PaymentTransaction(models.Model):
         lines = self._crypto_receipt_lines() or []
         if not lines:
             return False
-        items = [self._crypto_parse_line(line, index) for index, line in enumerate(lines)]
+        items = [
+            self._crypto_parse_line(line, index) for index, line in enumerate(lines)
+        ]
         final = [item for item in items if item["final"]]
         refs = [item["ref"] for item in final]
         if len(set(refs)) != len(refs):
@@ -596,8 +599,7 @@ class PaymentTransaction(models.Model):
             if not result:
                 raise UserError(
                     self.env._(
-                        "An account of the crypto policy is missing for this "
-                        "movement."
+                        "An account of the crypto policy is missing for this movement."
                     )
                 )
             return result

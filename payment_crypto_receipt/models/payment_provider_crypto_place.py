@@ -32,7 +32,6 @@ class PaymentProviderCryptoPlace(models.Model):
     )
     place_id = fields.Many2one(
         "account.crypto.place",
-        string="Place",
         required=True,
         check_company=True,
         domain="[('coin_id', '=', coin_id)]",

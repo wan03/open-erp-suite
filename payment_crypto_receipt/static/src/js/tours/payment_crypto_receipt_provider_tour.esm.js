@@ -20,7 +20,8 @@ registry.category("web_tour.tours").add("payment_crypto_receipt_provider_tour", 
         },
         {
             content: "Pick the crypto asset",
-            trigger: "div[name='crypto_place_ids'] .o_selected_row div[name='coin_id'] input",
+            trigger:
+                "div[name='crypto_place_ids'] .o_selected_row div[name='coin_id'] input",
             run: "edit BTC",
         },
         {
@@ -41,7 +42,8 @@ registry.category("web_tour.tours").add("payment_crypto_receipt_provider_tour", 
         },
         {
             content: "Pick the place",
-            trigger: "div[name='crypto_place_ids'] .o_selected_row div[name='place_id'] input",
+            trigger:
+                "div[name='crypto_place_ids'] .o_selected_row div[name='place_id'] input",
             run: "edit Billetera",
         },
         {

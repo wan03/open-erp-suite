@@ -44,12 +44,8 @@ class TestTranslations(CryptoReceiptCommon):
             label("account.payment", "crypto_movement_count"),
             "Movimientos de criptoactivos",
         )
-        self.assertEqual(
-            label("payment.provider", "crypto_place_ids"), "Criptoactivos"
-        )
-        self.assertEqual(
-            label("payment.provider.crypto.place", "place_key"), "Clave"
-        )
+        self.assertEqual(label("payment.provider", "crypto_place_ids"), "Criptoactivos")
+        self.assertEqual(label("payment.provider.crypto.place", "place_key"), "Clave")
         self.assertEqual(
             label("payment.provider.crypto.place", "place_id"), "Ubicación"
         )
@@ -76,9 +72,9 @@ class TestTranslations(CryptoReceiptCommon):
         )
         self.assertEqual(
             dict(
-                es["payment.provider.crypto.place"]._fields[
-                    "network"
-                ]._description_selection(es)
+                es["payment.provider.crypto.place"]
+                ._fields["network"]
+                ._description_selection(es)
             )["internal"],
             "Interna (dentro del proveedor)",
         )

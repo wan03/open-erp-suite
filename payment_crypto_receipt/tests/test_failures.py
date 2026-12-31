@@ -76,7 +76,9 @@ class TestFailures(CryptoReceiptCommon):
         self.assertTrue(tx.crypto_pending)
         self.assertEqual(tx.crypto_error, message)
         self.assertEqual(len(self.activities(tx, self.carla)), 1)
-        self.assertEqual(self.activities(tx, self.carla).note.striptags().strip(), message)
+        self.assertEqual(
+            self.activities(tx, self.carla).note.striptags().strip(), message
+        )
 
     def assertRecorded(self, tx):
         self.assertFalse(tx.crypto_pending, tx.crypto_error)
@@ -155,9 +157,7 @@ class TestFailures(CryptoReceiptCommon):
         tx = self.transaction(self.btcpay, invoice, REF)
         self.settle(tx, TX_DONE)
         self.assertPaymentUntouched(tx, invoice)
-        self.assertPending(
-            tx, "El valor recibido en BTC no cubre el pago registrado."
-        )
+        self.assertPending(tx, "El valor recibido en BTC no cubre el pago registrado.")
         # USD 0.02 short with one coin payment: beyond one unit, still pending
         self.fake_lines[REF] = [self.btc_line("0.00199960")]
         with self.frozen("2027-01-15 15:00:00"):
@@ -186,9 +186,7 @@ class TestFailures(CryptoReceiptCommon):
         tx = self.transaction(self.btcpay, invoice, REF)
         self.settle(tx, TX_DONE)
         self.assertPaymentUntouched(tx, invoice)
-        self.assertPending(
-            tx, "El valor recibido en BTC no cubre el pago registrado."
-        )
+        self.assertPending(tx, "El valor recibido en BTC no cubre el pago registrado.")
         self.fake_lines[REF] = [self.btc_line()]
         with self.frozen("2027-01-15 15:00:00"):
             tx.action_crypto_retry()
@@ -227,9 +225,7 @@ class TestFailures(CryptoReceiptCommon):
         with self.frozen("2027-01-15 15:00:00"):
             tx.with_user(self.carla).action_crypto_retry()
         self.assertRecorded(tx)
-        self.assertEqual(
-            tx.crypto_movement_ids.move_id.date, self.date("2027-01-14")
-        )
+        self.assertEqual(tx.crypto_movement_ids.move_id.date, self.date("2027-01-14"))
 
     def test_glue_error(self):
         """R39: an error of the provider's glue (the processor cannot be
@@ -238,13 +234,14 @@ class TestFailures(CryptoReceiptCommon):
         invoice = self.w1_invoice()
         self.fake_lines[REF] = ConnectionError("tiempo de espera agotado")
         tx = self.transaction(self.btcpay, invoice, REF)
-        with mute_logger("odoo.addons.payment_crypto_receipt.models.payment_transaction"):
+        with mute_logger(
+            "odoo.addons.payment_crypto_receipt.models.payment_transaction"
+        ):
             self.settle(tx, TX_DONE)
         self.assertPaymentUntouched(tx, invoice)
         self.assertPending(
             tx,
-            "No se pudo registrar el cobro en criptoactivos: tiempo de espera "
-            "agotado",
+            "No se pudo registrar el cobro en criptoactivos: tiempo de espera agotado",
         )
         self.fake_lines[REF] = [self.btc_line()]
         with self.frozen("2027-01-15 15:00:00"):
@@ -263,11 +260,11 @@ class TestFailures(CryptoReceiptCommon):
         self.settle(tx, TX_DONE)
         self.assertPaymentUntouched(tx, invoice)
         self.assertPending(tx, "El criptoactivo DOGE no está registrado.")
-        self.fake_lines[REF] = [self.btc_line("0.002000001")]
+        self.fake_lines[REF] = [self.btc_line("0.0020000015")]
         with self.frozen("2027-01-15 15:00:00"):
             tx.action_crypto_retry()
         self.assertTrue(tx.crypto_pending)
-        self.assertIn("0.002000001", tx.crypto_error)
+        self.assertIn("0.0020000015", tx.crypto_error)
         self.assertPaymentUntouched(tx, invoice)
 
     def test_same_payment_on_two_transactions(self):

@@ -15,10 +15,7 @@
                     name="payment_transaction_id"
                     invisible="not payment_transaction_id"
                 />
-                <field
-                    name="crypto_payment_ref"
-                    invisible="not crypto_payment_ref"
-                />
+                <field name="crypto_payment_ref" invisible="not crypto_payment_ref" />
             </field>
         </field>
     </record>

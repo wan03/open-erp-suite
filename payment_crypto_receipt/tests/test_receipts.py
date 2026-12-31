@@ -63,7 +63,9 @@ class TestReceipts(CryptoReceiptCommon):
         self.assertEqual(movement.cost, 6100.00)
         self.assertEqual(movement.partner_id, self.customer)
         self.assertEqual(movement.document_ref, tx)
-        self.assertEqual(movement.external_refs["txid"], self.w1_lines()[0]["refs"]["txid"])
+        self.assertEqual(
+            movement.external_refs["txid"], self.w1_lines()[0]["refs"]["txid"]
+        )
         self.assertEqual(movement.move_id.journal_id.code, "CRIP")
         self.assertEntry(
             movement.move_id,
@@ -135,7 +137,7 @@ class TestReceipts(CryptoReceiptCommon):
         )
         movement = tx.crypto_movement_ids
         self.assertEqual(movement.place_id, self.p_usdt_b)
-        self.assertEqual(movement.quantity_atomic, "247500000")
+        self.assertEqual(movement.quantity_atomic, str(247_500_000))
         self.assertEqual(
             (movement.fee_quantity_atomic, movement.fee_asset, movement.fee_value),
             ("2500000", "USDT", 152.50),
@@ -356,9 +358,7 @@ class TestReceipts(CryptoReceiptCommon):
         )
         self.settle(tx, "2027-02-05 15:00:00")
         payment = tx.payment_id
-        self.assertEqual(
-            (payment.payment_type, payment.amount), ("outbound", 50.00)
-        )
+        self.assertEqual((payment.payment_type, payment.amount), ("outbound", 50.00))
         self.assertEqual(credit_note.payment_state, "paid")
         movement = tx.crypto_movement_ids
         self.assertEqual(
