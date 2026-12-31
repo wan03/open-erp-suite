@@ -987,3 +987,9 @@ covers = "Helpdesk tickets from a public website form, without signing in"
 source = "suite"
 licence = "AGPL-3"
 covers = "Automatic assignment of new tickets to available team members"
+
+# H6
+[module.helpdesk_mgmt_assign_method_hr_holidays]
+source = "suite"
+licence = "AGPL-3"
+covers = "Automatic ticket assignment skips team members on leave"
