@@ -143,9 +143,7 @@ class PaymentChargeRequestWizard(models.TransientModel):
                     "partner_id": source.partner_id.id,
                     "company_id": source.company_id.id,
                     "currency_id": source.currency_id.id,
-                    "description": self.env._(
-                        "Invoice %(number)s", number=source.name
-                    ),
+                    "description": self.env._("Invoice %(number)s", number=source.name),
                 }
             )
         company = (

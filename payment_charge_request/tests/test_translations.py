@@ -28,8 +28,17 @@ class TestTranslations(ChargeCommon):
         """R2, R50, R55, R100: labels as the spec gives them."""
         env = self.env(context=dict(self.env.context, lang="es_DO"))
         wizard_fields = env["payment.charge.request.wizard"].fields_get(
-            ["partner_id", "amount", "currency_id", "description", "expiry_date",
-             "allow_partial", "min_partial_amount", "provider_ids", "no_reminders"],
+            [
+                "partner_id",
+                "amount",
+                "currency_id",
+                "description",
+                "expiry_date",
+                "allow_partial",
+                "min_partial_amount",
+                "provider_ids",
+                "no_reminders",
+            ],
             ["string"],
         )
         self.assertEqual(
@@ -134,24 +143,41 @@ class TestTranslations(ChargeCommon):
         arch = env["payment.charge.request.wizard"].get_views([(False, "form")])[
             "views"
         ]["form"]["arch"]
-        for label in ("Vista previa", "Atrás", "Crear enlace", "Listo",
-                      "Ver en grande", "Enviar por correo",
-                      "El cliente no tiene correo electrónico."):
+        for label in (
+            "Vista previa",
+            "Atrás",
+            "Crear enlace",
+            "Listo",
+            "Ver en grande",
+            "Enviar por correo",
+            "El cliente no tiene correo electrónico.",
+        ):
             self.assertIn(label, arch)
         arch = env["res.partner"].get_views([(False, "form")])["views"]["form"]["arch"]
         self.assertIn('string="Cobrar"', arch)
         arch = env["payment.charge.request"].get_views([(False, "form")])["views"][
             "form"
         ]["arch"]
-        for label in ("Compartir", "Enviar recordatorio", "Generar nuevo enlace",
-                      "Anular", "Crear factura", "Reembolsar",
-                      "Registrar reembolso externo", "Pagos", "Facturas",
-                      "Reembolsos", "Seguimiento", "Pago en proceso",
-                      "Pagado de más", "Pagado tras anular"):
+        for label in (
+            "Compartir",
+            "Enviar recordatorio",
+            "Generar nuevo enlace",
+            "Anular",
+            "Crear factura",
+            "Reembolsar",
+            "Registrar reembolso externo",
+            "Pagos",
+            "Facturas",
+            "Reembolsos",
+            "Seguimiento",
+            "Pago en proceso",
+            "Pagado de más",
+            "Pagado tras anular",
+        ):
             self.assertIn(label, arch)
-        arch = env["res.config.settings"].get_views([(False, "form")])["views"][
-            "form"
-        ]["arch"]
+        arch = env["res.config.settings"].get_views([(False, "form")])["views"]["form"][
+            "arch"
+        ]
         for label in (
             "Cobros",
             "Consulte a su contador. Solo una consulta formal a la DGII da una "

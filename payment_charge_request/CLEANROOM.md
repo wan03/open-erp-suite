@@ -1,8 +1,8 @@
 # Clean-room record: payment_charge_request
 
-- Spec: specs/payment_charge_request.md @ a72b195d42c05c244b4cd723e84a843079a0e317
-  (step 1 of section 0.5: sections A-H, L and M, Data, Screens; acceptance tests 1-4,
-  7, 10, 11, 20-26, 30-38, 45-47, 50-52, 55-59, 90-93)
+- Spec: specs/payment_charge_request.md @ a72b195d42c05c244b4cd723e84a843079a0e317 (step
+  1 of section 0.5: sections A-H, L and M, Data, Screens; acceptance tests 1-4, 7, 10,
+  11, 20-26, 30-38, 45-47, 50-52, 55-59, 90-93)
 - Spec sources: specs/\_sources/payment_charge_request.md @
   a72b195d42c05c244b4cd723e84a843079a0e317 (not read by the implementation session)
 - Spec session: c3dce7f1-a243-40f6-b35a-700c74820cc7, 2026-12-31

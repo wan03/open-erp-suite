@@ -31,8 +31,7 @@ class ResCompany(models.Model):
     charge_invoice_policy = fields.Selection(
         POLICIES,
         string="Charge invoice policy",
-        help="What fiscal document follows a charge's payment that no invoice "
-        "covers.",
+        help="What fiscal document follows a charge's payment that no invoice covers.",
     )
     charge_product_id = fields.Many2one(
         "product.product",
@@ -114,8 +113,7 @@ class ResCompany(models.Model):
                 if not user.has_group(group):
                     raise AccessError(
                         self.env._(
-                            "You are not allowed to change the setting "
-                            "\"%(setting)s\".",
+                            'You are not allowed to change the setting "%(setting)s".',
                             setting=field._description_string(self.env),
                         )
                     )

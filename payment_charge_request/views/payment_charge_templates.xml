@@ -151,37 +151,37 @@
     <template id="charge_page_not_found" name="Unknown charge link">
         &lt;!DOCTYPE html&gt;
         <html>
-            <head>
-                <meta charset="utf-8" />
-                <meta name="viewport" content="width=device-width, initial-scale=1" />
-                <meta name="robots" content="noindex, nofollow" />
-                <title>404</title>
-            </head>
-            <body style="font-family: sans-serif; padding: 2rem; text-align: center;">
-                <p class="o_charge_not_found" t-out="message" />
-            </body>
-        </html>
+        <head>
+            <meta charset="utf-8" />
+            <meta name="viewport" content="width=device-width, initial-scale=1" />
+            <meta name="robots" content="noindex, nofollow" />
+            <title>404</title>
+        </head>
+        <body style="font-family: sans-serif; padding: 2rem; text-align: center;">
+            <p class="o_charge_not_found" t-out="message" />
+        </body>
+    </html>
     </template>
 
     <!-- R20.2: the QR code alone, full screen. -->
     <template id="charge_qr_page" name="Charge QR code">
         &lt;!DOCTYPE html&gt;
         <html>
-            <head>
-                <meta charset="utf-8" />
-                <meta name="viewport" content="width=device-width, initial-scale=1" />
-                <meta name="robots" content="noindex, nofollow" />
-                <title t-out="charge.name" />
-            </head>
-            <body
-                style="margin: 0; background: #fff; display: flex; align-items: center; justify-content: center; min-height: 100vh;"
-            >
-                <img
-                    t-att-src="qr_src"
-                    t-att-alt="charge.public_url"
-                    style="width: min(95vw, 95vh); height: auto;"
-                />
-            </body>
-        </html>
+        <head>
+            <meta charset="utf-8" />
+            <meta name="viewport" content="width=device-width, initial-scale=1" />
+            <meta name="robots" content="noindex, nofollow" />
+            <title t-out="charge.name" />
+        </head>
+        <body
+            style="margin: 0; background: #fff; display: flex; align-items: center; justify-content: center; min-height: 100vh;"
+        >
+            <img
+                t-att-src="qr_src"
+                t-att-alt="charge.public_url"
+                style="width: min(95vw, 95vh); height: auto;"
+            />
+        </body>
+    </html>
     </template>
 </odoo>

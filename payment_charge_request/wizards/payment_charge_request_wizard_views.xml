@@ -95,7 +95,9 @@
                             readonly="1"
                         />
                     </div>
-                    <div class="d-flex flex-wrap gap-2 justify-content-center o_charge_share_buttons">
+                    <div
+                        class="d-flex flex-wrap gap-2 justify-content-center o_charge_share_buttons"
+                    >
                         <button
                             name="action_show_qr"
                             type="object"

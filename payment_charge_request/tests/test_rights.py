@@ -53,9 +53,9 @@ class TestRights(ChargeCommon):
             }
         )
         self.assertFalse(
-            self.env["payment.charge.request"].with_user(self.rosa).search(
-                [("id", "=", b_charge.id)]
-            )
+            self.env["payment.charge.request"]
+            .with_user(self.rosa)
+            .search([("id", "=", b_charge.id)])
         )
         wizard = self.wizard(self.juan)
         wizard.write(

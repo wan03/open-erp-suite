@@ -270,9 +270,10 @@ class TestPayments(ChargeCommon):
         self.set_tx_state(refund, "done")
         self.assertEqual(charge.state, "refunded")
         self.assertEqual(charge.amount_net, 0.0)
-        self.assertIn("Reembolso de RD$ 1,000.00 registrado.", [
-            text(b) for b in self.bodies(charge)
-        ])
+        self.assertIn(
+            "Reembolso de RD$ 1,000.00 registrado.",
+            [text(b) for b in self.bodies(charge)],
+        )
 
     def test_46_expiry(self):
         """R50, R73 (test 46): the job marks expired charges."""
@@ -321,9 +322,10 @@ class TestPayments(ChargeCommon):
         self.env["payment.charge.request"]._cron_expire_and_remind()
         self.assertEqual(charge.state, "partial")
         self.assertTrue(charge.is_expired)
-        self.assertIn(charge, self.env["payment.charge.request"].search(
-            [("is_expired", "=", True)]
-        ))
+        self.assertIn(
+            charge,
+            self.env["payment.charge.request"].search([("is_expired", "=", True)]),
+        )
 
     # ------------------------------------------------------------------ H
 
@@ -465,30 +467,34 @@ class TestPayments(ChargeCommon):
         t1 = self.start_payment(charge, self.p_tarjeta)
         charge.sudo().transaction_ids.invalidate_recordset()
         # T1 never reached the provider; the customer started again.
-        t2 = self.env["payment.transaction"].sudo().create(
-            {
-                "provider_id": self.p_tarjeta.id,
-                "payment_method_id": self.p_tarjeta.payment_method_ids.id,
-                "reference": f"{charge.name}-x",
-                "amount": 5900.0,
-                "currency_id": self.dop.id,
-                "partner_id": self.juan.id,
-                "operation": "online_redirect",
-                "charge_request_id": charge.id,
-            }
+        t2 = (
+            self.env["payment.transaction"]
+            .sudo()
+            .create(
+                {
+                    "provider_id": self.p_tarjeta.id,
+                    "payment_method_id": self.p_tarjeta.payment_method_ids.id,
+                    "reference": f"{charge.name}-x",
+                    "amount": 5900.0,
+                    "currency_id": self.dop.id,
+                    "partner_id": self.juan.id,
+                    "operation": "online_redirect",
+                    "charge_request_id": charge.id,
+                }
+            )
         )
         self.set_tx_state(t2, "done")
         self.set_tx_state(t1, "done")
         self.assertEqual(charge.amount_net, 11800.0)
         self.assertTrue(charge.is_overpaid)
         self.assertIn(
-            f"Cobro {charge.name} pagado de más por RD$ 5,900.00: revise el "
-            "reembolso.",
+            f"Cobro {charge.name} pagado de más por RD$ 5,900.00: revise el reembolso.",
             self.activity_summaries(charge, self.rosa),
         )
-        self.assertIn(charge, self.env["payment.charge.request"].search(
-            [("is_overpaid", "=", True)]
-        ))
+        self.assertIn(
+            charge,
+            self.env["payment.charge.request"].search([("is_overpaid", "=", True)]),
+        )
 
     def test_59_late_payment_and_paid_elsewhere(self):
         """R85, R87 (test 59)."""

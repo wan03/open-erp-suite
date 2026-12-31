@@ -14,23 +14,31 @@
         <field name="auto_delete" eval="True" />
         <field name="description">Asks the customer to pay a charge</field>
         <field name="body_html" type="html">
-<div style="margin: 0px; padding: 0px;">
-    <p>Hello,</p>
-    <p><strong t-out="object.company_id.name or ''">Company</strong> asks you to pay:</p>
-    <p>
-        <span t-out="object.description or ''">Concept</span><br />
-        <strong t-out="object.amount_display or ''">Amount</strong>
-    </p>
-    <p t-if="object.expiry_date" t-out="object.expiry_display or ''">Expiry</p>
-    <div style="margin: 16px 0px 16px 0px;">
-        <a
-                t-att-href="object.public_url"
-                style="background-color: #875A7B; padding: 8px 16px; text-decoration: none; color: #fff; border-radius: 5px;"
-            >Pay now</a>
-    </div>
-    <p>Or open this link: <span t-out="object.public_url or ''">link</span></p>
-    <p>Reference: <span t-out="object.name or ''">COB</span></p>
-</div>
+            <div style="margin: 0px; padding: 0px;">
+                <p>Hello,</p>
+                <p><strong
+                    t-out="object.company_id.name or ''"
+                >Company</strong> asks you to pay:</p>
+                <p>
+                    <span t-out="object.description or ''">Concept</span>
+                    <br />
+                    <strong t-out="object.amount_display or ''">Amount</strong>
+                </p>
+                <p
+                    t-if="object.expiry_date"
+                    t-out="object.expiry_display or ''"
+                >Expiry</p>
+                <div style="margin: 16px 0px 16px 0px;">
+                    <a
+                        t-att-href="object.public_url"
+                        style="background-color: #875A7B; padding: 8px 16px; text-decoration: none; color: #fff; border-radius: 5px;"
+                    >Pay now</a>
+                </div>
+                <p>Or open this link: <span
+                    t-out="object.public_url or ''"
+                >link</span></p>
+                <p>Reference: <span t-out="object.name or ''">COB</span></p>
+            </div>
         </field>
     </record>
 
@@ -46,28 +54,34 @@
         <field name="auto_delete" eval="True" />
         <field name="description">Reminds the customer of a charge not paid yet</field>
         <field name="body_html" type="html">
-<div style="margin: 0px; padding: 0px;">
-    <p>Hello,</p>
-    <p>We remind you that <strong
-                t-out="object.company_id.name or ''"
-            >Company</strong> is waiting for your payment:</p>
-    <p>
-        <span t-out="object.description or ''">Concept</span><br />
-        <strong t-out="object.amount_display or ''">Amount</strong>
-    </p>
-    <p t-if="object.amount_net">Still to pay: <strong
-                t-out="format_amount(object.amount_payable, object.currency_id) or ''"
-            >Pending</strong></p>
-    <p t-if="object.expiry_date" t-out="object.expiry_display or ''">Expiry</p>
-    <div style="margin: 16px 0px 16px 0px;">
-        <a
-                t-att-href="object.public_url"
-                style="background-color: #875A7B; padding: 8px 16px; text-decoration: none; color: #fff; border-radius: 5px;"
-            >Pay now</a>
-    </div>
-    <p>Or open this link: <span t-out="object.public_url or ''">link</span></p>
-    <p>Reference: <span t-out="object.name or ''">COB</span></p>
-</div>
+            <div style="margin: 0px; padding: 0px;">
+                <p>Hello,</p>
+                <p>We remind you that <strong
+                    t-out="object.company_id.name or ''"
+                >Company</strong> is waiting for your payment:</p>
+                <p>
+                    <span t-out="object.description or ''">Concept</span>
+                    <br />
+                    <strong t-out="object.amount_display or ''">Amount</strong>
+                </p>
+                <p t-if="object.amount_net">Still to pay: <strong
+                    t-out="format_amount(object.amount_payable, object.currency_id) or ''"
+                >Pending</strong></p>
+                <p
+                    t-if="object.expiry_date"
+                    t-out="object.expiry_display or ''"
+                >Expiry</p>
+                <div style="margin: 16px 0px 16px 0px;">
+                    <a
+                        t-att-href="object.public_url"
+                        style="background-color: #875A7B; padding: 8px 16px; text-decoration: none; color: #fff; border-radius: 5px;"
+                    >Pay now</a>
+                </div>
+                <p>Or open this link: <span
+                    t-out="object.public_url or ''"
+                >link</span></p>
+                <p>Reference: <span t-out="object.name or ''">COB</span></p>
+            </div>
         </field>
     </record>
 
@@ -81,24 +95,28 @@
         <field name="partner_to">{{ object.partner_id.id }}</field>
         <field name="lang">{{ object.partner_id.lang }}</field>
         <field name="auto_delete" eval="True" />
-        <field name="description">Confirms to the customer that a payment arrived</field>
+        <field
+            name="description"
+        >Confirms to the customer that a payment arrived</field>
         <field name="body_html" type="html">
-<div style="margin: 0px; padding: 0px;">
-    <t t-set="receipt" t-value="object._get_receipt_values()" />
-    <p>Hello,</p>
-    <p><strong t-out="object.company_id.name or ''">Company</strong> received your payment. Thank you.</p>
-    <p>
+            <div style="margin: 0px; padding: 0px;">
+                <t t-set="receipt" t-value="object._get_receipt_values()" />
+                <p>Hello,</p>
+                <p><strong
+                    t-out="object.company_id.name or ''"
+                >Company</strong> received your payment. Thank you.</p>
+                <p>
         <span t-out="object.description or ''">Concept</span><br />
         Amount paid: <strong t-out="receipt['amount']">Amount</strong><br />
         Payment method: <span t-out="receipt['method']">Method</span><br />
         Date: <span t-out="receipt['date']">Date</span><br />
         Reference: <span t-out="receipt['reference']">COB</span>
     </p>
-    <p t-if="receipt['has_pending']">Still to pay: <strong
-                t-out="receipt['pending']"
-            >Pending</strong></p>
-    <p t-else="">Nothing is left to pay.</p>
-</div>
+                <p t-if="receipt['has_pending']">Still to pay: <strong
+                    t-out="receipt['pending']"
+                >Pending</strong></p>
+                <p t-else="">Nothing is left to pay.</p>
+            </div>
         </field>
     </record>
 </odoo>

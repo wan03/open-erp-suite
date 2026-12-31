@@ -29,7 +29,8 @@ tours.add("payment_charge_request_wizard_tour", {
         },
         {
             content: "The customer is the contact",
-            trigger: '.modal .o_field_widget[name="partner_id"] input:value("Juan Pérez")',
+            trigger:
+                '.modal .o_field_widget[name="partner_id"] input:value("Juan Pérez")',
         },
         {
             content: "Amount",
@@ -99,7 +100,8 @@ tours.add("payment_charge_request_wizard_tour", {
         {
             content: "Shared by link",
             // On a phone the status bar shows the current state in its menu button.
-            trigger: '.o_field_widget[name="state"] [aria-checked="true"]:contains("Enviado"), .o_field_widget[name="state"] .dropdown-toggle:contains("Enviado")',
+            trigger:
+                '.o_field_widget[name="state"] [aria-checked="true"]:contains("Enviado"), .o_field_widget[name="state"] .dropdown-toggle:contains("Enviado")',
         },
     ],
 });

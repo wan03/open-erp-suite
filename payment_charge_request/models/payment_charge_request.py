@@ -339,12 +339,12 @@ class PaymentChargeRequest(models.Model):
             charge.amount_payable = (
                 max(currency.round(payable), 0.0) if currency else 0.0
             )
-            charge.is_in_progress = bool(currency) and currency.compare_amounts(
-                in_progress, 0.0
-            ) > 0
-            charge.is_overpaid = bool(currency) and currency.compare_amounts(
-                net, charge.amount
-            ) > 0
+            charge.is_in_progress = (
+                bool(currency) and currency.compare_amounts(in_progress, 0.0) > 0
+            )
+            charge.is_overpaid = (
+                bool(currency) and currency.compare_amounts(net, charge.amount) > 0
+            )
             # R51: the net in company currency, each transaction at the rate of
             # its payment's date.
             net_company = 0.0
@@ -738,8 +738,10 @@ class PaymentChargeRequest(models.Model):
     def _mark_shared(self, channel_code):
         """R20: shared sets the first share time, adds the channel, and turns
         "Created" into "Sent". Step 4 calls it with `whatsapp`."""
-        channel = self.env["payment.charge.share.channel"].sudo().search(
-            [("code", "=", channel_code)], limit=1
+        channel = (
+            self.env["payment.charge.share.channel"]
+            .sudo()
+            .search([("code", "=", channel_code)], limit=1)
         )
         for charge in self:
             vals = {}
@@ -1023,8 +1025,7 @@ class PaymentChargeRequest(models.Model):
                 company=company,
             ),
             "no_provider": self.env._(
-                "No payment method is available for this charge. Contact "
-                "%(company)s.",
+                "No payment method is available for this charge. Contact %(company)s.",
                 company=company,
             ),
         }
@@ -1270,9 +1271,13 @@ class PaymentChargeRequest(models.Model):
     def _notify_refund_on_invoice(self):
         """R86."""
         self.ensure_one()
-        payments = self.sudo().transaction_ids.filtered(
-            lambda t: t.state == "done" and t.operation != "refund"
-        ).payment_id
+        payments = (
+            self.sudo()
+            .transaction_ids.filtered(
+                lambda t: t.state == "done" and t.operation != "refund"
+            )
+            .payment_id
+        )
         invoices = payments.reconciled_invoice_ids.filtered(
             lambda move: move.state == "posted"
         )

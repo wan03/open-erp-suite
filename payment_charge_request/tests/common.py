@@ -417,7 +417,7 @@ class ChargeCommon(AccountTestInvoicingCommon, MockEmail, HttpCase):
         return charge.sudo().transaction_ids.sorted("id")[-1]
 
     def pay(self, charge, provider=None, amount=None, state="done"):
-        """"Pay with P": the page's route, then `_set_done` and post-processing."""
+        """ "Pay with P": the page's route, then `_set_done` and post-processing."""
         tx = self.start_payment(charge, provider or self.p_tarjeta, amount)
         self.set_tx_state(tx, state)
         return tx

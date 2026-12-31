@@ -122,9 +122,7 @@ class TestCreate(ChargeCommon):
         wizard = self.wizard(invoice, self.carlos)
         self.assertEqual(wizard.amount, 6800.0)
         wizard.amount = 7000.0
-        message = (
-            "El monto supera el saldo pendiente de INV/2027/00001 (RD$ 6,800.00)."
-        )
+        message = "El monto supera el saldo pendiente de INV/2027/00001 (RD$ 6,800.00)."
         self.assertEqual(text(wizard.blocking_message), message)
         with self.assertRaises(UserError):
             wizard.action_preview()
@@ -261,8 +259,10 @@ class TestCreate(ChargeCommon):
         charge.with_user(self.rosa).expiry_date = "2027-01-20 14:00:00"
         self.assertEqual(charge.state, "issued")
         self.assertTrue(
-            any("Vencimiento cambiado de 11/01/2027 10:00 a 20/01/2027 10:00." in b
-                for b in self.bodies(charge))
+            any(
+                "Vencimiento cambiado de 11/01/2027 10:00 a 20/01/2027 10:00." in b
+                for b in self.bodies(charge)
+            )
         )
 
     def test_09_reference_sequence_per_company(self):
