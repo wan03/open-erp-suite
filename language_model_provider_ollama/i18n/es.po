@@ -1,0 +1,90 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* language_model_provider_ollama
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-31 17:26+0000\n"
+"PO-Revision-Date: 2026-12-31 17:26+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: language_model_provider_ollama
+#: model:ir.model.fields,help:language_model_provider_ollama.field_language_model_provider__ollama_num_ctx
+msgid "0 means it is not sent, and the server uses its own default."
+msgstr "0 significa que no se envía y el servidor usa su propio valor."
+
+#. module: language_model_provider_ollama
+#: model_terms:ir.ui.view,arch_db:language_model_provider_ollama.language_model_provider_view_form
+msgid "5m"
+msgstr "5m"
+
+#. module: language_model_provider_ollama
+#. odoo-python
+#: code:addons/language_model_provider_ollama/models/language_model_provider.py:0
+msgid ""
+"Connection works, but the model %(model)s is not installed on the server."
+msgstr ""
+"Conexión correcta, pero el modelo %(model)s no está instalado en el "
+"servidor."
+
+#. module: language_model_provider_ollama
+#. odoo-python
+#: code:addons/language_model_provider_ollama/models/language_model_provider.py:0
+msgid ""
+"Connection works. Ollama %(version)s; the model %(model)s is available."
+msgstr ""
+"Conexión correcta. Ollama %(version)s; el modelo %(model)s está disponible."
+
+#. module: language_model_provider_ollama
+#: model:ir.model.fields,field_description:language_model_provider_ollama.field_language_model_provider__ollama_num_ctx
+msgid "Context size (tokens)"
+msgstr "Tamaño de contexto (tokens)"
+
+#. module: language_model_provider_ollama
+#: model:ir.model.fields,field_description:language_model_provider_ollama.field_language_model_provider__display_name
+msgid "Display Name"
+msgstr "Nombre mostrado"
+
+#. module: language_model_provider_ollama
+#: model:ir.model.fields,help:language_model_provider_ollama.field_language_model_provider__ollama_keep_alive
+msgid "Empty means it is not sent."
+msgstr "Vacío significa que no se envía."
+
+#. module: language_model_provider_ollama
+#: model:ir.model.fields,field_description:language_model_provider_ollama.field_language_model_provider__id
+msgid "ID"
+msgstr "ID"
+
+#. module: language_model_provider_ollama
+#: model:ir.model.fields,field_description:language_model_provider_ollama.field_language_model_provider__ollama_keep_alive
+msgid "Keep the model loaded (for example 5m)"
+msgstr "Mantener el modelo cargado (por ejemplo 5m)"
+
+#. module: language_model_provider_ollama
+#: model:ir.model.fields,field_description:language_model_provider_ollama.field_language_model_provider__kind
+msgid "Kind"
+msgstr "Tipo"
+
+#. module: language_model_provider_ollama
+#: model:ir.model,name:language_model_provider_ollama.model_language_model_provider
+msgid "Language model provider"
+msgstr "Proveedor de modelo de lenguaje"
+
+#. module: language_model_provider_ollama
+#: model:ir.model.fields.selection,name:language_model_provider_ollama.selection__language_model_provider__kind__ollama
+msgid "Ollama (own server)"
+msgstr "Ollama (servidor propio)"
+
+#. module: language_model_provider_ollama
+#. odoo-python
+#: code:addons/language_model_provider_ollama/models/language_model_provider.py:0
+msgid "The context size cannot be negative."
+msgstr "El tamaño de contexto no puede ser negativo."

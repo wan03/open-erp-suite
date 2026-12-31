@@ -13,10 +13,12 @@ from suitectl.errors import USAGE, SuiteError
 from suitectl.findings import Finding, line_of
 
 SOURCES = ("community", "oca", "oca-unreleased", "suite")
-# R20: the manifest licences allowed by standards/licences.md.
+# R20: the manifest licences allowed by standards/licences.md (GPL-3 for modules
+# ported from GPL-3 code, such as payment_btcpayserver).
 LICENCES = (
     "LGPL-3",
     "AGPL-3",
+    "GPL-3",
     "MIT",
     "BSD-2-Clause",
     "BSD-3-Clause",

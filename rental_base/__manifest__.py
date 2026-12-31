@@ -2,7 +2,7 @@
 
 {
     "name": "Rental Base",
-    "version": "19.0.1.0.0",
+    "version": "19.0.1.0.1",
     "category": "Rental",
     "summary": "Manage Rental of Products",
     "usage": """
