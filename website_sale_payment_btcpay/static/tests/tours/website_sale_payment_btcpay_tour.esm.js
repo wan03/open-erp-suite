@@ -101,7 +101,7 @@ registry.category("web_tour.tours").add("website_sale_payment_btcpay_shop", {
         },
         {
             content: "The page is in Spanish",
-            trigger: "html[lang^='es']:not(:visible)",
+            trigger: "html[lang^='es'] .o_btcpay_shop_status",
         },
     ],
 });

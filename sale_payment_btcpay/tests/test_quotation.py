@@ -141,7 +141,8 @@ class TestQuotation(SaleBTCPayCommon):
         self.assertEqual(self.s1.state, "cancel")
         self.assertTrue(tx.payment_id)
         self.assertEqual(tx.payment_id.amount, 5900.0)
-        self.assertEqual(tx.payment_id.state, "paid")
+        # Booked: posted, and paid or waiting for the bank statement.
+        self.assertIn(tx.payment_id.state, ("in_process", "paid"))
 
     def test_76_cancel_without_crypto_payment(self):
         """R103: no note when no crypto payment is being confirmed."""
@@ -232,11 +233,17 @@ class TestQuotation(SaleBTCPayCommon):
         self.settle(tx, paid="0.00100000")
         self.assertEqual(tx.state, "done")
         self.assertFalse(self.reviews(tx))
-        Order = type(self.env["sale.order"])
+        refusal = UserError(self.env._("No seat is left for this event."))
+
+        def refuse(orders, *args, **kwargs):
+            # Other modules call it on empty recordsets, where nothing happens.
+            if orders:
+                raise refusal
+
         with patch.object(
-            Order,
+            type(self.env["sale.order"]),
             "_action_confirm",
-            side_effect=UserError(self.env._("No seat is left for this event.")),
+            side_effect=refuse,
             autospec=True,
         ):
             self.post_process(tx)
