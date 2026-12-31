@@ -245,14 +245,15 @@ class PaymentProvider(models.Model):
         )
 
     def _compute_feature_support_fields(self):
-        """R6: no tokens, no manual capture, no express checkout."""
+        """R6: no tokens, no manual capture, no express checkout. R70: full and
+        partial refunds."""
         res = super()._compute_feature_support_fields()
         self.filtered(lambda p: p.code == const.PROVIDER_CODE).update(
             {
                 "support_tokenization": False,
                 "support_manual_capture": False,
                 "support_express_checkout": False,
-                "support_refund": "none",
+                "support_refund": "partial",
             }
         )
         return res

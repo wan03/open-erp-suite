@@ -3,8 +3,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-31 16:09+0000\n"
-"PO-Revision-Date: 2026-12-31 16:09+0000\n"
+"POT-Creation-Date: 2026-12-31 16:27+0000\n"
+"PO-Revision-Date: 2026-12-31 16:27+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "Language: es\n"
@@ -155,6 +155,11 @@ msgid "Binance Payment Means"
 msgstr "Medio en Binance"
 
 #. module: payment_binance_merchant
+#: model:ir.model.fields,field_description:payment_binance_merchant.field_payment_transaction__binance_refund_id
+msgid "Binance Refund Id"
+msgstr "Id. de reembolso en Binance"
+
+#. module: payment_binance_merchant
 #: model:ir.model.fields,field_description:payment_binance_merchant.field_payment_provider__binance_eligibility_note
 msgid "Binance Requirements"
 msgstr "Requisitos de Binance"
@@ -244,6 +249,12 @@ msgstr "Binance no aceptó el formato de la solicitud."
 
 #. module: payment_binance_merchant
 #. odoo-python
+#: code:addons/payment_binance_merchant/models/payment_transaction.py:0
+msgid "Binance did not make the refund."
+msgstr "Binance no realizó el reembolso."
+
+#. module: payment_binance_merchant
+#. odoo-python
 #: code:addons/payment_binance_merchant/models/payment_provider.py:0
 msgid "Binance had an unknown error. Try again later."
 msgstr "Binance tuvo un error desconocido. Inténtelo más tarde."
@@ -301,6 +312,16 @@ msgstr ""
 "Binance rechaza las solicitudes que no cumplen los requisitos regulatorios. "
 "La misma página restringe las monedas estables no autorizadas para usuarios "
 "del Espacio Económico Europeo."
+
+#. module: payment_binance_merchant
+#. odoo-python
+#: code:addons/payment_binance_merchant/models/payment_transaction.py:0
+msgid ""
+"Binance will refund the whole remaining amount on the next refund of this "
+"order, so only a full refund is possible."
+msgstr ""
+"En el próximo reembolso de este pedido Binance devolverá todo el saldo "
+"restante, por lo que solo se permite un reembolso total."
 
 #. module: payment_binance_merchant
 #. odoo-python
@@ -848,6 +869,16 @@ msgid "Refresh Binance certificates"
 msgstr "Actualizar certificados de Binance"
 
 #. module: payment_binance_merchant
+#: model:ir.model.fields,field_description:payment_binance_merchant.field_payment_transaction__binance_remaining_attempts
+msgid "Refunds Left"
+msgstr "Reembolsos restantes"
+
+#. module: payment_binance_merchant
+#: model:ir.model.fields,field_description:payment_binance_merchant.field_payment_transaction__binance_remaining_attempts_known
+msgid "Refunds Left Known"
+msgstr "Reembolsos restantes conocidos"
+
+#. module: payment_binance_merchant
 #: model:ir.model.fields,field_description:payment_binance_merchant.field_payment_provider_decision__is_superseded
 msgid "Replaced"
 msgstr "Reemplazada"
@@ -866,6 +897,11 @@ msgstr "Requisitos confirmados"
 #: model:ir.model.fields,field_description:payment_binance_merchant.field_payment_provider__binance_secret_key
 msgid "Secret Key"
 msgstr "Clave secreta"
+
+#. module: payment_binance_merchant
+#: model:ir.model.fields,field_description:payment_binance_merchant.field_payment_transaction__binance_refund_request_id
+msgid "Sent Refund Id"
+msgstr "Id. de reembolso enviado"
 
 #. module: payment_binance_merchant
 #: model:ir.model.fields,help:payment_binance_merchant.field_payment_provider__binance_api_key
@@ -1124,6 +1160,12 @@ msgstr "Este pedido ya alcanzó el número máximo de reembolsos."
 
 #. module: payment_binance_merchant
 #. odoo-python
+#: code:addons/payment_binance_merchant/models/payment_transaction.py:0
+msgid "This order has no refunds left in Binance."
+msgstr "Este pedido ya no admite más reembolsos en Binance."
+
+#. module: payment_binance_merchant
+#. odoo-python
 #: code:addons/payment_binance_merchant/models/payment_provider.py:0
 #: code:addons/payment_binance_merchant/models/payment_provider_decision.py:0
 msgid "This setup decision is not known."
@@ -1144,6 +1186,11 @@ msgstr ""
 #: model:ir.model.fields,field_description:payment_binance_merchant.field_payment_provider_decision_wizard__topic
 msgid "Topic"
 msgstr "Tema"
+
+#. module: payment_binance_merchant
+#: model:ir.model.fields,field_description:payment_binance_merchant.field_payment_transaction__binance_refunded_total
+msgid "Total Refunded in Binance"
+msgstr "Total reembolsado en Binance"
 
 #. module: payment_binance_merchant
 #: model:ir.model.fields.selection,name:payment_binance_merchant.selection__payment_provider__binance_goods_category__4000

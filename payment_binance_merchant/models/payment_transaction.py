@@ -6,7 +6,9 @@ from decimal import Decimal, InvalidOperation
 from urllib.parse import parse_qsl, urlsplit, urlunsplit
 
 from odoo import api, fields, models
+from odoo.exceptions import UserError
 from odoo.fields import Domain
+from odoo.tools import float_compare
 
 from odoo.addons.payment import utils as payment_utils
 from odoo.addons.payment.logging import get_payment_logger
@@ -88,6 +90,32 @@ class PaymentTransaction(models.Model):
         string="Implied Rate", digits=AMOUNT_DIGITS, readonly=True, copy=False
     )
 
+    # R71-R73: refunds. The request id, refund id and crypto amount are on the
+    # refund child; the refunded total and the attempts left on the source.
+    binance_refund_request_id = fields.Char(
+        string="Sent Refund Id",
+        size=64,
+        readonly=True,
+        copy=False,
+        index="btree_not_null",
+    )
+    binance_refund_id = fields.Char(
+        string="Binance Refund Id", readonly=True, copy=False
+    )
+    binance_refunded_total = fields.Float(
+        string="Total Refunded in Binance",
+        digits=AMOUNT_DIGITS,
+        readonly=True,
+        copy=False,
+    )
+    binance_remaining_attempts = fields.Integer(
+        string="Refunds Left", readonly=True, copy=False
+    )
+    # An Integer cannot be empty, so "unknown" (R73) is kept apart.
+    binance_remaining_attempts_known = fields.Boolean(
+        string="Refunds Left Known", readonly=True, copy=False
+    )
+
     _binance_trade_no_uniq = models.Constraint(
         "unique(provider_id, binance_trade_no)",
         "The Binance order number must be unique per provider.",
@@ -128,6 +156,10 @@ class PaymentTransaction(models.Model):
             expected=expected,
             received=received,
         )
+
+    def _binance_msg_refund_not_made(self):
+        # M17
+        return self.env._("Binance did not make the refund.")
 
     # === CREATING THE BINANCE ORDER (R31-R35) === #
 
@@ -435,8 +467,61 @@ class PaymentTransaction(models.Model):
             _logger.warning("Binance notification of unknown type %s.", biz_type)
 
     @api.model
+    def _binance_refund_facts(self, data):
+        """Normalise the refund facts of a Refund or Query Refund answer, or of a
+        webhook's ``refundInfo``."""
+        attempts = data.get("remainingAttempts")
+        try:
+            attempts = int(attempts) if attempts not in (None, "") else None
+        except (TypeError, ValueError):
+            attempts = None
+        prepay_id = data.get("prepayId")
+        return {
+            "request_id": data.get("refundRequestId"),
+            "refund_id": data.get("refundId"),
+            "amount": utils.to_decimal(data.get("refundAmount")),
+            "refunded_total": utils.to_decimal(data.get("refundedAmount")),
+            "commission": utils.to_decimal(data.get("refundCommission")),
+            "remaining_attempts": attempts,
+            "prepay_ids": [str(prepay_id)] if prepay_id not in (None, "") else [],
+        }
+
+    @api.model
+    def _binance_find_refund(self, request_id):
+        if not request_id:
+            return self.browse()
+        return self.sudo().search(
+            [
+                ("binance_refund_request_id", "=", str(request_id)),
+                ("operation", "=", "refund"),
+                ("provider_id.code", "=", const.PROVIDER_CODE),
+            ],
+            limit=1,
+        )
+
+    @api.model
     def _binance_handle_refund_notification(self, status, prepay_id, data):
-        _logger.info("Binance refund notification %s ignored.", status)
+        """R75: a PAY_REFUND webhook, matched by its refundRequestId."""
+        info = self._binance_parse_member(data.get("refundInfo"))
+        facts = self._binance_refund_facts(info)
+        child = self._binance_find_refund(facts["request_id"])
+        if not child:
+            _logger.info(
+                "Binance refund notification for unknown refund %s; nothing changed.",
+                facts["request_id"],
+            )
+            return
+        if prepay_id:
+            facts["prepay_ids"].append(str(prepay_id))
+        child._process(
+            const.PROVIDER_CODE,
+            {
+                "source": "webhook",
+                "refund_status": status,
+                "currency": data.get("currency"),
+                **facts,
+            },
+        )
 
     def _extract_amount_data(self, payment_data):
         """R61: the amount is checked against the order currency in
@@ -449,6 +534,8 @@ class PaymentTransaction(models.Model):
         """R60: every source of status goes through here."""
         if self.provider_code != const.PROVIDER_CODE:
             return super()._apply_updates(payment_data)
+        if self.operation == "refund":
+            return self._binance_apply_refund(payment_data)
         status = payment_data.get("status")
         prepay_id = payment_data.get("prepay_id")
         if prepay_id and str(prepay_id) != (self.provider_reference or ""):
@@ -569,6 +656,255 @@ class PaymentTransaction(models.Model):
             )
         self.write(values)
 
+    # === REFUNDS (R70-R76) === #
+
+    def _binance_left_to_refund(self, exclude=None):
+        """What is left to refund on this source, in the document currency:
+        refunds in error or cancelled do not count."""
+        self.ensure_one()
+        children = self.child_transaction_ids.filtered(
+            lambda c: c.operation == "refund"
+            and c.state not in ("error", "cancel")
+            and c != exclude
+        )
+        return self.amount + sum(children.mapped("amount"))
+
+    def _binance_is_full_refund(self, amount, exclude=None):
+        """R71: the refund takes everything that is left."""
+        self.ensure_one()
+        return (
+            float_compare(
+                amount,
+                self._binance_left_to_refund(exclude=exclude),
+                precision_rounding=self.currency_id.rounding,
+            )
+            >= 0
+        )
+
+    def _binance_set_remaining_attempts(self, attempts):
+        """R73: store Binance's remainingAttempts on the source."""
+        self.write(
+            {
+                "binance_remaining_attempts": attempts,
+                "binance_remaining_attempts_known": True,
+            }
+        )
+
+    def _binance_store_refund_progress(self, facts):
+        """R72: the refunded total only grows and the attempts left only fall,
+        whatever order Binance's messages come in."""
+        self.ensure_one()
+        values = {}
+        refunded = facts.get("refunded_total")
+        if refunded is not None and refunded > utils.to_decimal(
+            self.binance_refunded_total
+        ):
+            values["binance_refunded_total"] = float(refunded)
+        attempts = facts.get("remaining_attempts")
+        if attempts is not None and (
+            not self.binance_remaining_attempts_known
+            or attempts < self.binance_remaining_attempts
+        ):
+            values["binance_remaining_attempts"] = attempts
+            values["binance_remaining_attempts_known"] = True
+        if values:
+            self.write(values)
+
+    def _binance_refund_crypto_amount(self, child):
+        """R71: the refund amount in the order currency."""
+        self.ensure_one()
+        order_amount = utils.to_decimal(self.binance_order_amount) or Decimal(0)
+        asked = -child.amount
+        if self._binance_is_full_refund(asked, exclude=child):
+            refunded = utils.to_decimal(self.binance_refunded_total)
+            if not refunded:
+                done = self.child_transaction_ids.filtered(
+                    lambda c: c.operation == "refund" and c.state == "done"
+                )
+                refunded = sum(
+                    (utils.to_decimal(c.binance_order_amount) or Decimal(0))
+                    for c in done
+                )
+            return utils.round8(order_amount - refunded)
+        document_amount = utils.to_decimal(self.amount)
+        if not document_amount:
+            return utils.round8(Decimal(0))
+        return utils.round8_down(
+            order_amount * utils.to_decimal(asked) / document_amount
+        )
+
+    def _refund(self, amount_to_refund=None):
+        """R73: refuse what Binance would not do as asked."""
+        if self.provider_code != const.PROVIDER_CODE:
+            return super()._refund(amount_to_refund=amount_to_refund)
+        self.ensure_one()
+        if self.binance_remaining_attempts_known:
+            if self.binance_remaining_attempts <= 0:
+                # M19
+                raise UserError(
+                    self.env._("This order has no refunds left in Binance.")
+                )
+            if self.binance_remaining_attempts == 1 and not (
+                self._binance_is_full_refund(amount_to_refund or self.amount)
+            ):
+                # M18
+                raise UserError(
+                    self.env._(
+                        "Binance will refund the whole remaining amount on the next "
+                        "refund of this order, so only a full refund is possible."
+                    )
+                )
+        return super()._refund(amount_to_refund=amount_to_refund)
+
+    def _send_refund_request(self):
+        """R71, R72: send Refund and apply the answer."""
+        if self.provider_code != const.PROVIDER_CODE:
+            return super()._send_refund_request()
+        self.ensure_one()
+        source = self.source_transaction_id
+        provider = self.provider_id.sudo()
+        crypto = source._binance_refund_crypto_amount(self)
+        request_id = f"{provider.binance_trade_prefix or ''}R{self.id}"[:64]
+        self.write(
+            {
+                "binance_refund_request_id": request_id,
+                "binance_order_amount": float(crypto),
+                "binance_order_currency": source.binance_order_currency,
+            }
+        )
+        base_url = provider.get_base_url().rstrip("/")
+        payload = {
+            "refundRequestId": request_id,
+            "prepayId": source.provider_reference,
+            "refundAmount": crypto,
+            "refundReason": utils.clean_text(f"Reembolso {self.reference}", 256),
+            "webhookUrl": f"{base_url}{const.WEBHOOK_ROUTE}",
+        }
+        try:
+            answer = provider._binance_post(
+                const.ENDPOINT_REFUND, payload, reference=self.reference
+            )
+        except utils.BinanceUnreachable:
+            # Our design: the refund may have been made; the scheduled query
+            # (R76) finds out, and no second request id is ever sent for it.
+            self._set_pending(state_message=provider._binance_unreachable_message())
+            return
+        if answer.ok and isinstance(answer.data, dict):
+            self._binance_apply_refund_answer(answer.data)
+        elif answer.throttled:
+            self._set_pending(state_message=provider._binance_error_message(answer))
+        else:
+            self._set_error(provider._binance_error_message(answer))
+
+    def _binance_apply_refund_answer(self, data):
+        """R72: a SUCCESS answer of Refund or Query Refund."""
+        self.ensure_one()
+        values = {}
+        if data.get("refundId") not in (None, ""):
+            values["binance_refund_id"] = str(data["refundId"])
+        commission = utils.to_decimal(data.get("refundCommission"))
+        if commission is not None:
+            values["binance_commission"] = float(commission)
+        if values:
+            self.write(values)
+        facts = self._binance_refund_facts(data)
+        facts["source"] = "answer"
+        facts["refund_status"] = data.get("refundStatus")
+        self._process(const.PROVIDER_CODE, facts)
+
+    def _binance_apply_refund(self, facts):
+        """R72, R75, R76: the status mapping of a refund child."""
+        source = self.source_transaction_id
+        stored = source.provider_reference or ""
+        if any(prepay != stored for prepay in facts.get("prepay_ids") or []):
+            _logger.warning(
+                "Binance refund %(request)s names prepay id %(got)s, not the stored "
+                "%(stored)s; nothing changed.",
+                {
+                    "request": self.binance_refund_request_id,
+                    "got": facts.get("prepay_ids"),
+                    "stored": stored,
+                },
+            )
+            return
+        source._binance_store_refund_progress(facts)
+        if facts.get("refund_id") not in (None, "") and not self.binance_refund_id:
+            self.binance_refund_id = str(facts["refund_id"])
+        status = facts.get("refund_status")
+        if status:
+            self.binance_status = status
+        if status in const.REFUND_DONE:
+            if self.state == "done":
+                return
+            if not self._binance_refund_amount_matches(facts):
+                self._set_error(
+                    self._binance_msg_mismatch(
+                        utils.format8(
+                            self.binance_order_amount, self.binance_order_currency
+                        ),
+                        utils.format8(
+                            facts.get("amount"),
+                            facts.get("currency") or self.binance_order_currency,
+                        ),
+                    )
+                )
+                return
+            self._set_done()
+        elif status in const.REFUND_WAITING:
+            if self.state == "draft":
+                self._set_pending()
+        elif status in const.REFUND_FAILED:
+            if self.state == "done":
+                _logger.warning(
+                    "Binance says %(status)s for done refund %(ref)s; kept done.",
+                    {"status": status, "ref": self.reference},
+                )
+                return
+            self._set_error(self._binance_msg_refund_not_made())
+        else:
+            _logger.warning(
+                "Binance refund status %(status)s for %(ref)s is not known; nothing "
+                "changed.",
+                {"status": status, "ref": self.reference},
+            )
+
+    def _binance_refund_amount_matches(self, facts):
+        """R75: the refunded amount and currency, when given, are the ones
+        asked for."""
+        currency = facts.get("currency")
+        if currency and currency != self.binance_order_currency:
+            return False
+        amount = facts.get("amount")
+        if amount is None:
+            return facts.get("source") != "webhook"
+        expected = utils.to_decimal(self.binance_order_amount)
+        return expected is not None and utils.round8(amount) == utils.round8(expected)
+
+    def _binance_query_refund(self):
+        """R76: Query Refund. Return ``(facts, throttled)``."""
+        self.ensure_one()
+        provider = self.provider_id.sudo()
+        try:
+            answer = provider._binance_post(
+                const.ENDPOINT_QUERY_REFUND,
+                {"refundRequestId": self.binance_refund_request_id},
+                reference=self.reference,
+            )
+        except utils.BinanceUnreachable:
+            self._binance_note_query(provider._binance_unreachable_message())
+            return None, False
+        data = answer.data if isinstance(answer.data, dict) else None
+        if not answer.ok or data is None:
+            self._binance_note_query(provider._binance_error_message(answer))
+            return None, answer.throttled
+        facts = {
+            "source": "query",
+            "refund_status": data.get("refundStatus"),
+            **self._binance_refund_facts(data),
+        }
+        self._binance_note_query(facts["refund_status"])
+        return facts, False
+
     # === QUERIES (R40, R62, R65, R66) === #
 
     def _binance_note_query(self, result):
@@ -609,7 +945,10 @@ class PaymentTransaction(models.Model):
     def _binance_query(self):
         """R62: query the order now and process the answer."""
         self.ensure_one()
-        facts, _throttled = self._binance_query_order()
+        if self.operation == "refund":
+            facts, _throttled = self._binance_query_refund()
+        else:
+            facts, _throttled = self._binance_query_order()
         if facts:
             self._process(const.PROVIDER_CODE, facts)
         return facts
@@ -633,8 +972,11 @@ class PaymentTransaction(models.Model):
         payment_utils.check_rights_on_recordset(self)
         for tx in self.sudo().filtered(
             lambda t: t.provider_code == const.PROVIDER_CODE
-            and t.operation != "refund"
-            and t.binance_trade_no
+            and (
+                t.binance_refund_request_id
+                if t.operation == "refund"
+                else t.binance_trade_no
+            )
         ):
             tx._binance_query()
         return True
@@ -690,7 +1032,16 @@ class PaymentTransaction(models.Model):
 
     @api.model
     def _binance_cron_operation_domain(self):
-        return [("operation", "!=", "refund"), ("provider_reference", "!=", False)]
+        """R65 takes orders with a prepay id; R76 adds refunds that were sent."""
+        return [
+            "|",
+            "&",
+            ("operation", "!=", "refund"),
+            ("provider_reference", "!=", False),
+            "&",
+            ("operation", "=", "refund"),
+            ("binance_refund_request_id", "!=", False),
+        ]
 
     @api.model
     def _cron_binance_query_pending(self):
@@ -710,7 +1061,10 @@ class PaymentTransaction(models.Model):
     def _binance_cron_query_one(self):
         """Query one transaction; return True when Binance asked to slow down."""
         self.ensure_one()
-        facts, throttled = self._binance_query_order()
+        if self.operation == "refund":
+            facts, throttled = self._binance_query_refund()
+        else:
+            facts, throttled = self._binance_query_order()
         if throttled:
             return True
         if facts:

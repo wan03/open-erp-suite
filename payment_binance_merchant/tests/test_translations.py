@@ -1,6 +1,7 @@
 # Copyright 2026 open-erp-suite contributors
 # License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl).
 
+from odoo.exceptions import UserError
 from odoo.tests import tagged
 from odoo.tools.misc import file_path
 from odoo.tools.translate import PoFileReader
@@ -9,6 +10,7 @@ from .common import BinanceCommon, fail
 
 CREATE = "/binancepay/openapi/v3/order"
 CERTS_NEW = "/binancepay/openapi/certificates-new"
+REFUND = "/binancepay/openapi/order/refund"
 
 
 @tagged("post_install", "-at_install")
@@ -147,3 +149,58 @@ class TestSpanish(BinanceCommon):
             "payment_binance_merchant.cron_binance_refresh_certificates"
         )
         self.assertEqual(cron.name, "Actualizar certificados de Binance")
+
+    def test_37_refund_messages(self):
+        """Test 37 (tests 29 and 30 in es_DO): 400611, 400610, M17, M18, M19 and
+        the refund field labels in Spanish."""
+        self.quiet()
+        tx = self.make_paid_tx()
+        self.fake.set(REFUND, fail("400611"))
+        child = self.refund(tx, 100.0)
+        self.assertEqual(
+            child.state_message, "No hay saldo suficiente en Binance para el reembolso."
+        )
+        self.fake.set(REFUND, fail("400610"))
+        child = self.refund(tx, 100.0)
+        self.assertEqual(
+            child.state_message,
+            "El reembolso supera su límite; un administrador debe aprobarlo en "
+            "Binance.",
+        )
+        self.fake.set(REFUND, self.refund_answer("CANCELLED", attempts=1))
+        child = self.refund(tx, 100.0)
+        self.assertEqual(child.state_message, "Binance no realizó el reembolso.")
+        with self.assertRaises(UserError) as caught:
+            tx.action_refund(amount_to_refund=100.0)
+        self.assertEqual(
+            str(caught.exception),
+            "En el próximo reembolso de este pedido Binance devolverá todo el saldo "
+            "restante, por lo que solo se permite un reembolso total.",
+        )
+        tx._binance_set_remaining_attempts(0)
+        with self.assertRaises(UserError) as caught:
+            tx.action_refund(amount_to_refund=100.0)
+        self.assertEqual(
+            str(caught.exception), "Este pedido ya no admite más reembolsos en Binance."
+        )
+        labels = self.env["payment.transaction"].fields_get(
+            [
+                "binance_refund_request_id",
+                "binance_refund_id",
+                "binance_refunded_total",
+                "binance_remaining_attempts",
+            ],
+            ["string"],
+        )
+        self.assertEqual(
+            labels["binance_refund_request_id"]["string"], "Id. de reembolso enviado"
+        )
+        self.assertEqual(
+            labels["binance_refund_id"]["string"], "Id. de reembolso en Binance"
+        )
+        self.assertEqual(
+            labels["binance_refunded_total"]["string"], "Total reembolsado en Binance"
+        )
+        self.assertEqual(
+            labels["binance_remaining_attempts"]["string"], "Reembolsos restantes"
+        )

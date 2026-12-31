@@ -23,3 +23,14 @@
 The transaction shows the Binance order number, the order amount and currency, and,
 once paid, Binance's transaction id, commission and the coins used. "Query Binance"
 asks Binance for the status now; "Close in Binance" closes an unpaid order.
+
+**Refunds**
+
+Refund a paid Binance transaction with the usual "Refund" button of the payment. The
+refund is sent to Binance in the order currency: a full refund asks for what is left of
+the order amount; a partial one asks for the same share of the order amount as of the
+document amount. The refund transaction shows the request id sent, Binance's refund id
+and the crypto amount; the paid transaction shows the total refunded and the refunds
+Binance still allows. When Binance allows only one more refund, it returns everything
+left, so only a full refund can be made; when it allows none, refunds are refused.
+Pending refunds are checked by the scheduled query, or at once with "Query Binance".

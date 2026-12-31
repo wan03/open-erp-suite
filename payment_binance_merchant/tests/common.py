@@ -333,6 +333,62 @@ class BinanceCommon(PaymentCommon):
             }
         )
 
+    # Refunds (S2) ---------------------------------------------------------
+
+    def refund_answer(
+        self,
+        status="REFUNDED",
+        attempts=9,
+        refunded=None,
+        amount=None,
+        refund_id=41000000000000001,
+        duplicate="N",
+    ):
+        """A Refund (or Query Refund) answer echoing the request it got."""
+
+        def answer(body):
+            asked = (body or {}).get("refundAmount")
+            return ok(
+                {
+                    "refundId": refund_id,
+                    "refundRequestId": body["refundRequestId"],
+                    "prepayId": PREPAY_ID,
+                    "orderAmount": "19.18699187",
+                    "refundedAmount": refunded if refunded is not None else asked,
+                    "refundAmount": amount if amount is not None else asked,
+                    "refundedCommission": "0",
+                    "refundCommission": "0.01",
+                    "remainingAttempts": attempts,
+                    "payerOpenId": "0a1b2c3d4e5f60718293a4b5c6d7e8f9",
+                    "refundStatus": status,
+                    "duplicateRequest": duplicate,
+                }
+            )
+
+        return answer
+
+    def refund(self, tx, amount):
+        tx.action_refund(amount_to_refund=amount)
+        return tx.child_transaction_ids.sorted("id")[-1:]
+
+    def refund_body(self, tx, child, status="REFUND_SUCCESS", **changes):
+        """A W3-shaped refund webhook body for ``child`` (the real ids)."""
+        body = W3[2].replace("OES1S00042Z17", tx.binance_trade_no)
+        body = body.replace("OES1R21", child.binance_refund_request_id or "OES1R21")
+        if status != "REFUND_SUCCESS":
+            body = body.replace(
+                '"bizStatus":"REFUND_SUCCESS"', f'"bizStatus":"{status}"'
+            )
+        for old, new in changes.items():
+            body = body.replace(old, new)
+        return body
+
+    def refund_payload(self, tx, child, status="REFUND_SUCCESS", **changes):
+        """The parsed form of ``refund_body``, as the route hands it on."""
+        from ..utils import loads
+
+        return loads(self.refund_body(tx, child, status, **changes))
+
     # Transactions ---------------------------------------------------------
 
     def make_tx(self, reference="S00042", amount=1180.0, currency=None, **values):

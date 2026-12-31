@@ -13,7 +13,7 @@
                     type="object"
                     name="action_binance_query"
                     string="Query Binance"
-                    invisible="provider_code != 'binance_merchant' or state != 'pending' or operation == 'refund' or not provider_reference"
+                    invisible="provider_code != 'binance_merchant' or state != 'pending' or not (provider_reference or binance_refund_request_id)"
                 />
                 <button
                     type="object"
@@ -54,6 +54,29 @@
                         <field name="binance_pay_method" />
                         <field name="binance_paid_with_text" />
                         <field name="binance_implied_rate" />
+                    </group>
+                    <!-- R71-R73 -->
+                    <group
+                        name="binance_refund"
+                        invisible="operation != 'refund' and not binance_remaining_attempts_known"
+                    >
+                        <field
+                            name="binance_refund_request_id"
+                            invisible="operation != 'refund'"
+                        />
+                        <field
+                            name="binance_refund_id"
+                            invisible="operation != 'refund'"
+                        />
+                        <field
+                            name="binance_refunded_total"
+                            invisible="operation == 'refund'"
+                        />
+                        <field
+                            name="binance_remaining_attempts"
+                            invisible="operation == 'refund'"
+                        />
+                        <field name="binance_remaining_attempts_known" invisible="1" />
                     </group>
                 </group>
             </xpath>

@@ -7,12 +7,13 @@ from cryptography.hazmat.primitives.asymmetric import rsa
 
 from odoo.tests import HttpCase, tagged
 
-from .common import APPENDIX_B_PEM, SERIAL, W1, W2, BinanceCommon, ok
+from .common import APPENDIX_B_PEM, SERIAL, W1, W2, W3, BinanceCommon, ok
 
 ROUTE = "/payment/binance_merchant/webhook"
 CERTS_NEW = "/binancepay/openapi/certificates-new"
 CERTS_OLD = "/binancepay/openapi/certificates"
 QUERY = "/binancepay/openapi/v2/order/query"
+REFUND = "/binancepay/openapi/order/refund"
 SUCCESS = b'{"returnCode":"SUCCESS","returnMessage":null}'
 
 
@@ -249,3 +250,40 @@ class TestWebhookRoute(BinanceCommon, HttpCase):
         self.assertNotEqual(response.status_code, 200)
         self.assertFalse(self.fake.calls_to(QUERY))
         self.assertFalse(self.fake.calls_to(CERTS_OLD))
+
+    def test_28_refund_webhook(self):
+        """Test 28 (R75) through the route: a signed W3-shaped REFUND_SUCCESS
+        makes the pending refund done; the replay and a changed byte change
+        nothing, and a refund for another order is ignored."""
+        tx = self.make_paid_tx()
+        self.fake.set(REFUND, self.refund_answer("PENDING"))
+        child = self.refund(tx, 295.0)
+        self.assertEqual(child.state, "pending")
+
+        changed = self.refund_body(tx, child).replace("4.79674796", "1.00000000")
+        signature = self.sign(self.refund_body(tx, child))
+        self.assertFail(self.post(changed, self.webhook_headers(changed, signature)))
+        self.assertEqual(child.state, "pending")
+
+        other = self.refund_body(tx, child).replace(
+            "390000000000000017", "390000000000000099"
+        )
+        self.assertSuccess(self.post(other, self.webhook_headers(other)))
+        self.assertEqual(child.state, "pending")
+
+        body = self.refund_body(tx, child)
+        headers = self.webhook_headers(body)
+        self.assertSuccess(self.post(body, headers))
+        self.assertEqual(child.state, "done")
+        self.assertEqual(tx.binance_remaining_attempts, 9)
+        self.assertSuccess(self.post(body, headers))
+        self.assertEqual(child.state, "done")
+
+    def test_75_unknown_refund(self):
+        """R75: a refund made in Binance's portal (unknown refundRequestId)
+        changes nothing and is answered SUCCESS."""
+        tx = self.make_paid_tx()
+        body = W3[2].replace("OES1S00042Z17", tx.binance_trade_no)
+        self.assertSuccess(self.post(body, self.webhook_headers(body)))
+        self.assertFalse(tx.child_transaction_ids)
+        self.assertEqual(tx.state, "done")

@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-31 16:09+0000\n"
-"PO-Revision-Date: 2026-12-31 16:09+0000\n"
+"POT-Creation-Date: 2026-12-31 16:27+0000\n"
+"PO-Revision-Date: 2026-12-31 16:27+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -147,6 +147,11 @@ msgid "Binance Payment Means"
 msgstr ""
 
 #. module: payment_binance_merchant
+#: model:ir.model.fields,field_description:payment_binance_merchant.field_payment_transaction__binance_refund_id
+msgid "Binance Refund Id"
+msgstr ""
+
+#. module: payment_binance_merchant
 #: model:ir.model.fields,field_description:payment_binance_merchant.field_payment_provider__binance_eligibility_note
 msgid "Binance Requirements"
 msgstr ""
@@ -232,6 +237,12 @@ msgstr ""
 
 #. module: payment_binance_merchant
 #. odoo-python
+#: code:addons/payment_binance_merchant/models/payment_transaction.py:0
+msgid "Binance did not make the refund."
+msgstr ""
+
+#. module: payment_binance_merchant
+#. odoo-python
 #: code:addons/payment_binance_merchant/models/payment_provider.py:0
 msgid "Binance had an unknown error. Try again later."
 msgstr ""
@@ -279,6 +290,14 @@ msgid ""
 "Binance turns down applications that do not meet regulatory requirements. "
 "The same page restricts stablecoins that are not authorised for users in the"
 " European Economic Area."
+msgstr ""
+
+#. module: payment_binance_merchant
+#. odoo-python
+#: code:addons/payment_binance_merchant/models/payment_transaction.py:0
+msgid ""
+"Binance will refund the whole remaining amount on the next refund of this "
+"order, so only a full refund is possible."
 msgstr ""
 
 #. module: payment_binance_merchant
@@ -804,6 +823,16 @@ msgid "Refresh Binance certificates"
 msgstr ""
 
 #. module: payment_binance_merchant
+#: model:ir.model.fields,field_description:payment_binance_merchant.field_payment_transaction__binance_remaining_attempts
+msgid "Refunds Left"
+msgstr ""
+
+#. module: payment_binance_merchant
+#: model:ir.model.fields,field_description:payment_binance_merchant.field_payment_transaction__binance_remaining_attempts_known
+msgid "Refunds Left Known"
+msgstr ""
+
+#. module: payment_binance_merchant
 #: model:ir.model.fields,field_description:payment_binance_merchant.field_payment_provider_decision__is_superseded
 msgid "Replaced"
 msgstr ""
@@ -821,6 +850,11 @@ msgstr ""
 #. module: payment_binance_merchant
 #: model:ir.model.fields,field_description:payment_binance_merchant.field_payment_provider__binance_secret_key
 msgid "Secret Key"
+msgstr ""
+
+#. module: payment_binance_merchant
+#: model:ir.model.fields,field_description:payment_binance_merchant.field_payment_transaction__binance_refund_request_id
+msgid "Sent Refund Id"
 msgstr ""
 
 #. module: payment_binance_merchant
@@ -1062,6 +1096,12 @@ msgstr ""
 
 #. module: payment_binance_merchant
 #. odoo-python
+#: code:addons/payment_binance_merchant/models/payment_transaction.py:0
+msgid "This order has no refunds left in Binance."
+msgstr ""
+
+#. module: payment_binance_merchant
+#. odoo-python
 #: code:addons/payment_binance_merchant/models/payment_provider.py:0
 #: code:addons/payment_binance_merchant/models/payment_provider_decision.py:0
 msgid "This setup decision is not known."
@@ -1079,6 +1119,11 @@ msgstr ""
 #: model:ir.model.fields,field_description:payment_binance_merchant.field_payment_provider_decision__topic
 #: model:ir.model.fields,field_description:payment_binance_merchant.field_payment_provider_decision_wizard__topic
 msgid "Topic"
+msgstr ""
+
+#. module: payment_binance_merchant
+#: model:ir.model.fields,field_description:payment_binance_merchant.field_payment_transaction__binance_refunded_total
+msgid "Total Refunded in Binance"
 msgstr ""
 
 #. module: payment_binance_merchant
