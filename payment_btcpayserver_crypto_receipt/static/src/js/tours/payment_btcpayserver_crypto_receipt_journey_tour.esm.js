@@ -12,7 +12,7 @@ registry
         steps: () => [
             {
                 content: "The statement comes from BTCPay Server",
-                trigger: ".o_form_view div[name='source']:contains('BTCPay Server')",
+                trigger: ".o_form_view div[name='source'] input:value(BTCPay Server)",
             },
             {
                 content: "Get the rows from BTCPay",

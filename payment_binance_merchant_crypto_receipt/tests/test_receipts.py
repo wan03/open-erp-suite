@@ -79,7 +79,8 @@ class TestBinanceReceipts(BinanceReceiptCommon):
             (price.source, price.quote_currency_id, price.coin_id),
             ("processor", self.usd, self.usdt),
         )
-        self.assertEqual(price.price, 1.0)
+        # Q9: 1.000000 USD per USDT, kept exact (the float mirror is not used)
+        self.assertEqual(price.price_text, "1")
         self.assertEqual(price.time, datetime(2027, 1, 15, 13, 58))
         self.assertLedgerAgrees()
         # the call: the order query v2 with the transaction's prepay id
@@ -136,7 +137,7 @@ class TestBinanceReceipts(BinanceReceiptCommon):
         self.settle(tx, TX_DONE)
         self.assertFalse(tx.crypto_pending, tx.crypto_error)
         movement = tx.crypto_movement_ids
-        self.assertEqual(movement.price_id.price, 61.0)
+        self.assertEqual(movement.price_id.price_text, "61")
         self.assertEqual(movement.price_id.quote_currency_id, self.dop)
         self.assertEqual(movement.cost, 15250.00)
         self.assertEntry(
@@ -233,7 +234,8 @@ class TestBinanceReceipts(BinanceReceiptCommon):
         self.settle(tx, TX_DONE)
         self.assertEqual(invoice.payment_state, "paid")
         self.assertTrue(tx.crypto_pending)
-        self.assertIn("400202", tx.crypto_error)
+        # the provider module's text for Binance's code 400202
+        self.assertEqual(tx.crypto_error, "Binance no encuentra el pedido.")
 
     def test_refunds_ask_nothing(self):
         """R46, R51: M7 reads paid orders only; a refund transaction gives no
