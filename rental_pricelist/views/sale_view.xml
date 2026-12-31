@@ -75,7 +75,7 @@
                     <field name="number_of_time_unit" required="1" class="oe_inline" />
                     <span>&amp;nbsp;</span>
                     <field
-                        name="product_uom"
+                        name="product_uom_id"
                         force_save="1"
                         groups="uom.group_uom"
                         class="oe_inline oe_no_button"

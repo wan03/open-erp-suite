@@ -1,0 +1,669 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* rental_pricelist
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: rental_pricelist
+#: model_terms:ir.ui.view,arch_db:rental_pricelist.view_order_form
+msgid "<span>&amp;nbsp;</span>"
+msgstr "<span>&amp;nbsp;</span>"
+
+#. module: rental_pricelist
+#: model_terms:ir.ui.view,arch_db:rental_pricelist.view_company_rental_service_form
+msgid ""
+"<span>Configure the name and default code of your rental services.</span>"
+msgstr ""
+"<span>Configure el nombre y la referencia interna de sus servicios de "
+"alquiler.</span>"
+
+#. module: rental_pricelist
+#: model_terms:ir.ui.view,arch_db:rental_pricelist.product_normal_form_view
+msgid ""
+"<strong colspan=\"2\" invisible=\"not product_rental_day_id\">\n"
+"                                Bulk Prices\n"
+"                            </strong>"
+msgstr ""
+"<strong colspan=\"2\" invisible=\"not product_rental_day_id\">\n"
+"                                Precios por volumen\n"
+"                            </strong>"
+
+#. module: rental_pricelist
+#: model_terms:ir.ui.view,arch_db:rental_pricelist.product_normal_form_view
+msgid ""
+"<strong colspan=\"2\" invisible=\"not product_rental_hour_id\">\n"
+"                                Bulk Prices\n"
+"                            </strong>"
+msgstr ""
+"<strong colspan=\"2\" invisible=\"not product_rental_hour_id\">\n"
+"                                Precios por volumen\n"
+"                            </strong>"
+
+#. module: rental_pricelist
+#: model_terms:ir.ui.view,arch_db:rental_pricelist.product_normal_form_view
+msgid ""
+"<strong colspan=\"2\" invisible=\"not product_rental_month_id\">\n"
+"                                Bulk Prices\n"
+"                            </strong>"
+msgstr ""
+"<strong colspan=\"2\" invisible=\"not product_rental_month_id\">\n"
+"                                Precios por volumen\n"
+"                            </strong>"
+
+#. module: rental_pricelist
+#: model_terms:ir.ui.view,arch_db:rental_pricelist.product_normal_form_view
+msgid ""
+"<strong colspan=\"2\" invisible=\"not product_rental_week_id\">\n"
+"                                Bulk Prices\n"
+"                            </strong>"
+msgstr ""
+"<strong colspan=\"2\" invisible=\"not product_rental_week_id\">\n"
+"                                Precios por volumen\n"
+"                            </strong>"
+
+#. module: rental_pricelist
+#: model:ir.model.fields,field_description:rental_pricelist.field_sale_order_line__sale_ok
+msgid "Can be Sold"
+msgstr "Se puede vender"
+
+#. module: rental_pricelist
+#: model:ir.model.fields,field_description:rental_pricelist.field_sale_order_line__rental_ok
+msgid "Can be rented"
+msgstr "Se puede alquilar"
+
+#. module: rental_pricelist
+#: model:ir.model,name:rental_pricelist.model_res_company
+msgid "Companies"
+msgstr "Compañías"
+
+#. module: rental_pricelist
+#: model_terms:ir.ui.view,arch_db:rental_pricelist.product_normal_form_view
+msgid "Daily Basis"
+msgstr "Por días"
+
+#. module: rental_pricelist
+#: model_terms:ir.ui.view,arch_db:rental_pricelist.view_company_rental_service_form
+msgid "Daily Rentals"
+msgstr "Alquileres por días"
+
+#. module: rental_pricelist
+#: model:ir.model.fields,field_description:rental_pricelist.field_product_product__day_scale_pricelist_item_ids
+msgid "Day Scale Pricelist Items"
+msgstr "Reglas de tarifa por días"
+
+#. module: rental_pricelist
+#: model:ir.model.fields,field_description:rental_pricelist.field_product_product__def_pricelist_id
+msgid "Default Pricelist"
+msgstr "Tarifa por defecto"
+
+#. module: rental_pricelist
+#: model:ir.model.fields,help:rental_pricelist.field_res_company__rental_service_default_code_prefix_day
+msgid ""
+"Define the default code of the daily rental service by setting a prefix "
+"code. The entire default code is built by adding the prefix code, the "
+"product's default code and the suffix code."
+msgstr ""
+"Define la referencia interna del servicio de alquiler por días mediante un "
+"código de prefijo. La referencia completa se forma con el código de prefijo,"
+" la referencia interna del producto y el código de sufijo."
+
+#. module: rental_pricelist
+#: model:ir.model.fields,help:rental_pricelist.field_res_company__rental_service_default_code_suffix_day
+msgid ""
+"Define the default code of the daily rental service by setting a suffix "
+"code. The entire default code is built by adding the prefix code, the "
+"product's default code and the suffix code."
+msgstr ""
+"Define la referencia interna del servicio de alquiler por días mediante un "
+"código de sufijo. La referencia completa se forma con el código de prefijo, "
+"la referencia interna del producto y el código de sufijo."
+
+#. module: rental_pricelist
+#: model:ir.model.fields,help:rental_pricelist.field_res_company__rental_service_default_code_prefix_hour
+msgid ""
+"Define the default code of the hourly rental service by setting a prefix "
+"code. The entire default code is built by adding the prefix code, the "
+"product's default code and the suffix code."
+msgstr ""
+"Define la referencia interna del servicio de alquiler por horas mediante un "
+"código de prefijo. La referencia completa se forma con el código de prefijo,"
+" la referencia interna del producto y el código de sufijo."
+
+#. module: rental_pricelist
+#: model:ir.model.fields,help:rental_pricelist.field_res_company__rental_service_default_code_suffix_hour
+msgid ""
+"Define the default code of the hourly rental service by setting a suffix "
+"code. The entire default code is built by adding the prefix code, the "
+"product's default code and the suffix code."
+msgstr ""
+"Define la referencia interna del servicio de alquiler por horas mediante un "
+"código de sufijo. La referencia completa se forma con el código de prefijo, "
+"la referencia interna del producto y el código de sufijo."
+
+#. module: rental_pricelist
+#: model:ir.model.fields,help:rental_pricelist.field_res_company__rental_service_default_code_prefix_month
+msgid ""
+"Define the default code of the monthly rental service by setting a prefix "
+"code. The entire default code is built by adding the prefix code, the "
+"product's default code and the suffix code."
+msgstr ""
+"Define la referencia interna del servicio de alquiler por meses mediante un "
+"código de prefijo. La referencia completa se forma con el código de prefijo,"
+" la referencia interna del producto y el código de sufijo."
+
+#. module: rental_pricelist
+#: model:ir.model.fields,help:rental_pricelist.field_res_company__rental_service_default_code_suffix_month
+msgid ""
+"Define the default code of the monthly rental service by setting a suffix "
+"code. The entire default code is built by adding the prefix code, the "
+"product's default code and the suffix code."
+msgstr ""
+"Define la referencia interna del servicio de alquiler por meses mediante un "
+"código de sufijo. La referencia completa se forma con el código de prefijo, "
+"la referencia interna del producto y el código de sufijo."
+
+#. module: rental_pricelist
+#: model:ir.model.fields,help:rental_pricelist.field_res_company__rental_service_default_code_prefix_week
+msgid ""
+"Define the default code of the weekly rental service by setting a prefix "
+"code. The entire default code is built by adding the prefix code, the "
+"product's default code and the suffix code."
+msgstr ""
+"Define la referencia interna del servicio de alquiler por semanas mediante "
+"un código de prefijo. La referencia completa se forma con el código de "
+"prefijo, la referencia interna del producto y el código de sufijo."
+
+#. module: rental_pricelist
+#: model:ir.model.fields,help:rental_pricelist.field_res_company__rental_service_default_code_suffix_week
+msgid ""
+"Define the default code of the weekly rental service by setting a suffix "
+"code. The entire default code is built by adding the prefix code, the "
+"product's default code and the suffix code."
+msgstr ""
+"Define la referencia interna del servicio de alquiler por semanas mediante "
+"un código de sufijo. La referencia completa se forma con el código de "
+"prefijo, la referencia interna del producto y el código de sufijo."
+
+#. module: rental_pricelist
+#: model:ir.model.fields,help:rental_pricelist.field_res_company__rental_service_name_prefix_day
+msgid ""
+"Define the name of the daily rental service by setting a prefix. The entire "
+"name is built by adding the prefix, the product's name and the suffix."
+msgstr ""
+"Define el nombre del servicio de alquiler por días mediante un prefijo. El "
+"nombre completo se forma con el prefijo, el nombre del producto y el sufijo."
+
+#. module: rental_pricelist
+#: model:ir.model.fields,help:rental_pricelist.field_res_company__rental_service_name_suffix_day
+msgid ""
+"Define the name of the daily rental service by setting a suffix. The entire "
+"name is built by adding the prefix, the product's name and the suffix."
+msgstr ""
+"Define el nombre del servicio de alquiler por días mediante un sufijo. El "
+"nombre completo se forma con el prefijo, el nombre del producto y el sufijo."
+
+#. module: rental_pricelist
+#: model:ir.model.fields,help:rental_pricelist.field_res_company__rental_service_name_prefix_hour
+msgid ""
+"Define the name of the hourly rental service by setting a prefix. The entire"
+" name is built by adding the prefix, the product's name and the suffix."
+msgstr ""
+"Define el nombre del servicio de alquiler por horas mediante un prefijo. El "
+"nombre completo se forma con el prefijo, el nombre del producto y el sufijo."
+
+#. module: rental_pricelist
+#: model:ir.model.fields,help:rental_pricelist.field_res_company__rental_service_name_suffix_hour
+msgid ""
+"Define the name of the hourly rental service by setting a suffix. The entire"
+" name is built by adding the prefix, the product's name and the suffix."
+msgstr ""
+"Define el nombre del servicio de alquiler por horas mediante un sufijo. El "
+"nombre completo se forma con el prefijo, el nombre del producto y el sufijo."
+
+#. module: rental_pricelist
+#: model:ir.model.fields,help:rental_pricelist.field_res_company__rental_service_name_prefix_month
+msgid ""
+"Define the name of the monthly rental service by setting a prefix. The "
+"entire name is built by adding the prefix, the product's name and the "
+"suffix."
+msgstr ""
+"Define el nombre del servicio de alquiler por meses mediante un prefijo. El "
+"nombre completo se forma con el prefijo, el nombre del producto y el sufijo."
+
+#. module: rental_pricelist
+#: model:ir.model.fields,help:rental_pricelist.field_res_company__rental_service_name_suffix_month
+msgid ""
+"Define the name of the monthly rental service by setting a suffix. The "
+"entire name is built by adding the prefix, the product's name and the "
+"suffix."
+msgstr ""
+"Define el nombre del servicio de alquiler por meses mediante un sufijo. El "
+"nombre completo se forma con el prefijo, el nombre del producto y el sufijo."
+
+#. module: rental_pricelist
+#: model:ir.model.fields,help:rental_pricelist.field_res_company__rental_service_name_prefix_week
+msgid ""
+"Define the name of the weekly rental service by setting a prefix. The entire"
+" name is built by adding the prefix, the product's name and the suffix."
+msgstr ""
+"Define el nombre del servicio de alquiler por semanas mediante un prefijo. "
+"El nombre completo se forma con el prefijo, el nombre del producto y el "
+"sufijo."
+
+#. module: rental_pricelist
+#: model:ir.model.fields,help:rental_pricelist.field_res_company__rental_service_name_suffix_week
+msgid ""
+"Define the name of the weekly rental service by setting a suffix. The entire"
+" name is built by adding the prefix, the product's name and the suffix."
+msgstr ""
+"Define el nombre del servicio de alquiler por semanas mediante un sufijo. El"
+" nombre completo se forma con el prefijo, el nombre del producto y el "
+"sufijo."
+
+#. module: rental_pricelist
+#: model:ir.model.fields,field_description:rental_pricelist.field_product_pricelist_item__display_name
+#: model:ir.model.fields,field_description:rental_pricelist.field_product_product__display_name
+#: model:ir.model.fields,field_description:rental_pricelist.field_res_company__display_name
+#: model:ir.model.fields,field_description:rental_pricelist.field_sale_order__display_name
+#: model:ir.model.fields,field_description:rental_pricelist.field_sale_order_line__display_name
+msgid "Display Name"
+msgstr "Nombre mostrado"
+
+#. module: rental_pricelist
+#: model:ir.model.fields,field_description:rental_pricelist.field_product_product__hour_scale_pricelist_item_ids
+msgid "Hour Scale Pricelist Items"
+msgstr "Reglas de tarifa por horas"
+
+#. module: rental_pricelist
+#: model_terms:ir.ui.view,arch_db:rental_pricelist.product_normal_form_view
+msgid "Hourly Basis"
+msgstr "Por horas"
+
+#. module: rental_pricelist
+#: model_terms:ir.ui.view,arch_db:rental_pricelist.view_company_rental_service_form
+msgid "Hourly Rentals"
+msgstr "Alquileres por horas"
+
+#. module: rental_pricelist
+#: model:ir.model.fields,field_description:rental_pricelist.field_product_pricelist_item__id
+#: model:ir.model.fields,field_description:rental_pricelist.field_product_product__id
+#: model:ir.model.fields,field_description:rental_pricelist.field_res_company__id
+#: model:ir.model.fields,field_description:rental_pricelist.field_sale_order__id
+#: model:ir.model.fields,field_description:rental_pricelist.field_sale_order_line__id
+msgid "ID"
+msgstr "ID"
+
+#. module: rental_pricelist
+#. odoo-python
+#: code:addons/rental_pricelist/models/sale.py:0
+msgid ""
+"Missing \"Rental to Extend\" on the sale order line with rental service %s."
+msgstr ""
+"Falta el \"Alquiler a prorrogar\" en la línea de pedido de venta con el "
+"servicio de alquiler %s."
+
+#. module: rental_pricelist
+#: model:ir.model.fields,field_description:rental_pricelist.field_product_product__month_scale_pricelist_item_ids
+msgid "Month Scale Pricelist Items"
+msgstr "Reglas de tarifa por meses"
+
+#. module: rental_pricelist
+#: model_terms:ir.ui.view,arch_db:rental_pricelist.product_normal_form_view
+msgid "Monthly Basis"
+msgstr "Por meses"
+
+#. module: rental_pricelist
+#: model_terms:ir.ui.view,arch_db:rental_pricelist.view_company_rental_service_form
+msgid "Monthly Rentals"
+msgstr "Alquileres por meses"
+
+#. module: rental_pricelist
+#. odoo-python
+#: code:addons/rental_pricelist/models/product.py:0
+msgid "No expected rental type (rental unit of measure) is found."
+msgstr ""
+"No se ha encontrado el tipo de alquiler esperado (unidad de tiempo del "
+"alquiler)."
+
+#. module: rental_pricelist
+#. odoo-python
+#: code:addons/rental_pricelist/models/sale.py:0
+msgid "Not enough stock!"
+msgstr "¡No hay existencias suficientes!"
+
+#. module: rental_pricelist
+#: model:ir.model.fields,field_description:rental_pricelist.field_sale_order_line__number_of_time_unit
+msgid "Number of TU"
+msgstr "Número de UT"
+
+#. module: rental_pricelist
+#. odoo-python
+#: code:addons/rental_pricelist/models/sale.py:0
+msgid ""
+"On the \"new rental\" sale order line with product \"%s\", we should have a "
+"rental service product!"
+msgstr ""
+"En la línea de pedido de venta de \"alquiler nuevo\" con el producto \"%s\" "
+"debería haber un producto de servicio de alquiler."
+
+#. module: rental_pricelist
+#. odoo-python
+#: code:addons/rental_pricelist/models/sale.py:0
+msgid ""
+"On the sale order line with product %(product)s you are trying to sell a "
+"rented product with a quantity (%(sold_qty)s) that is different from the "
+"rented quantity (%(rented_qty)s). This is not supported."
+msgstr ""
+"En la línea de pedido de venta con el producto %(product)s intenta vender un"
+" producto alquilado con una cantidad (%(sold_qty)s) distinta de la cantidad "
+"alquilada (%(rented_qty)s). Esto no está permitido."
+
+#. module: rental_pricelist
+#. odoo-python
+#: code:addons/rental_pricelist/models/sale.py:0
+msgid ""
+"On the sale order line with rental service %(product)s, you are trying to "
+"extend a rental with a rental quantity (%(qty)s) that is different from the "
+"quantity of the original rental (%(extension_qty)s). This is not supported."
+msgstr ""
+"En la línea de pedido de venta con el servicio de alquiler %(product)s "
+"intenta prorrogar un alquiler con una cantidad (%(qty)s) distinta de la "
+"cantidad del alquiler original (%(extension_qty)s). Esto no está permitido."
+
+#. module: rental_pricelist
+#: model_terms:ir.ui.view,arch_db:rental_pricelist.view_company_rental_service_form
+msgid "Prefix"
+msgstr "Prefijo"
+
+#. module: rental_pricelist
+#: model_terms:ir.ui.view,arch_db:rental_pricelist.view_company_rental_service_form
+msgid "Prefix Code"
+msgstr "Código de prefijo"
+
+#. module: rental_pricelist
+#: model:ir.model.fields,field_description:rental_pricelist.field_res_company__rental_service_default_code_prefix_day
+msgid "Prefix of Rental Service Internal Reference (Day)"
+msgstr "Prefijo de la referencia interna del servicio de alquiler (Día)"
+
+#. module: rental_pricelist
+#: model:ir.model.fields,field_description:rental_pricelist.field_res_company__rental_service_default_code_prefix_hour
+msgid "Prefix of Rental Service Internal Reference (Hour)"
+msgstr "Prefijo de la referencia interna del servicio de alquiler (Hora)"
+
+#. module: rental_pricelist
+#: model:ir.model.fields,field_description:rental_pricelist.field_res_company__rental_service_default_code_prefix_month
+msgid "Prefix of Rental Service Internal Reference (Month)"
+msgstr "Prefijo de la referencia interna del servicio de alquiler (Mes)"
+
+#. module: rental_pricelist
+#: model:ir.model.fields,field_description:rental_pricelist.field_res_company__rental_service_default_code_prefix_week
+msgid "Prefix of Rental Service Internal Reference (Week)"
+msgstr "Prefijo de la referencia interna del servicio de alquiler (Semana)"
+
+#. module: rental_pricelist
+#: model:ir.model.fields,field_description:rental_pricelist.field_res_company__rental_service_name_prefix_day
+msgid "Prefix of Rental Service Name (Day)"
+msgstr "Prefijo del nombre del servicio de alquiler (Día)"
+
+#. module: rental_pricelist
+#: model:ir.model.fields,field_description:rental_pricelist.field_res_company__rental_service_name_prefix_hour
+msgid "Prefix of Rental Service Name (Hour)"
+msgstr "Prefijo del nombre del servicio de alquiler (Hora)"
+
+#. module: rental_pricelist
+#: model:ir.model.fields,field_description:rental_pricelist.field_res_company__rental_service_name_prefix_month
+msgid "Prefix of Rental Service Name (Month)"
+msgstr "Prefijo del nombre del servicio de alquiler (Mes)"
+
+#. module: rental_pricelist
+#: model:ir.model.fields,field_description:rental_pricelist.field_res_company__rental_service_name_prefix_week
+msgid "Prefix of Rental Service Name (Week)"
+msgstr "Prefijo del nombre del servicio de alquiler (Semana)"
+
+#. module: rental_pricelist
+#: model_terms:ir.ui.view,arch_db:rental_pricelist.product_normal_form_view
+msgid "Price"
+msgstr "Precio"
+
+#. module: rental_pricelist
+#: model:ir.model.fields,field_description:rental_pricelist.field_product_product__rental_price_day
+msgid "Price / Day"
+msgstr "Precio / Día"
+
+#. module: rental_pricelist
+#: model:ir.model.fields,field_description:rental_pricelist.field_product_product__rental_price_hour
+msgid "Price / Hour"
+msgstr "Precio / Hora"
+
+#. module: rental_pricelist
+#: model:ir.model.fields,field_description:rental_pricelist.field_product_product__rental_price_month
+msgid "Price / Month"
+msgstr "Precio / Mes"
+
+#. module: rental_pricelist
+#: model:ir.model.fields,field_description:rental_pricelist.field_product_product__rental_price_week
+msgid "Price / Week"
+msgstr "Precio / Semana"
+
+#. module: rental_pricelist
+#: model:ir.model.fields,help:rental_pricelist.field_product_product__rental_price_day
+#: model:ir.model.fields,help:rental_pricelist.field_product_product__rental_price_hour
+#: model:ir.model.fields,help:rental_pricelist.field_product_product__rental_price_month
+#: model:ir.model.fields,help:rental_pricelist.field_product_product__rental_price_week
+msgid "Price at which the product is sold to customers."
+msgstr "Precio al que se vende el producto a los clientes."
+
+#. module: rental_pricelist
+#: model:ir.model,name:rental_pricelist.model_product_pricelist_item
+msgid "Pricelist Rule"
+msgstr "Regla de tarifa"
+
+#. module: rental_pricelist
+#: model:ir.model,name:rental_pricelist.model_product_product
+msgid "Product Variant"
+msgstr "Variante de producto"
+
+#. module: rental_pricelist
+#: model_terms:ir.ui.view,arch_db:rental_pricelist.product_normal_form_view
+msgid "Rental Price"
+msgstr "Precio de alquiler"
+
+#. module: rental_pricelist
+#: model:ir.model.fields,field_description:rental_pricelist.field_sale_order_line__display_product_id
+msgid "Rental Product"
+msgstr "Producto de alquiler"
+
+#. module: rental_pricelist
+#: model:ir.model.fields,field_description:rental_pricelist.field_product_pricelist_item__day_item_id
+#: model:ir.model.fields,field_description:rental_pricelist.field_product_product__product_rental_day_id
+msgid "Rental Service (Day)"
+msgstr "Servicio de alquiler (Día)"
+
+#. module: rental_pricelist
+#: model:ir.model.fields,field_description:rental_pricelist.field_product_pricelist_item__hour_item_id
+#: model:ir.model.fields,field_description:rental_pricelist.field_product_product__product_rental_hour_id
+msgid "Rental Service (Hour)"
+msgstr "Servicio de alquiler (Hora)"
+
+#. module: rental_pricelist
+#: model:ir.model.fields,field_description:rental_pricelist.field_product_pricelist_item__month_item_id
+#: model:ir.model.fields,field_description:rental_pricelist.field_product_product__product_rental_month_id
+msgid "Rental Service (Month)"
+msgstr "Servicio de alquiler (Mes)"
+
+#. module: rental_pricelist
+#: model:ir.model.fields,field_description:rental_pricelist.field_product_pricelist_item__week_item_id
+#: model:ir.model.fields,field_description:rental_pricelist.field_product_product__product_rental_week_id
+msgid "Rental Service (Week)"
+msgstr "Servicio de alquiler (Semana)"
+
+#. module: rental_pricelist
+#: model_terms:ir.ui.view,arch_db:rental_pricelist.view_company_rental_service_form
+msgid "Rental Services"
+msgstr "Servicios de alquiler"
+
+#. module: rental_pricelist
+#. odoo-python
+#: code:addons/rental_pricelist/models/product.py:0
+msgid "Rental of %(product)s (%(uom)s)"
+msgstr "Alquiler de %(product)s (%(uom)s)"
+
+#. module: rental_pricelist
+#: model:ir.model.fields,field_description:rental_pricelist.field_product_product__rental_of_day
+msgid "Rented in days"
+msgstr "Se alquila por días"
+
+#. module: rental_pricelist
+#: model:ir.model.fields,field_description:rental_pricelist.field_product_product__rental_of_hour
+msgid "Rented in hours"
+msgstr "Se alquila por horas"
+
+#. module: rental_pricelist
+#: model:ir.model.fields,field_description:rental_pricelist.field_product_product__rental_of_month
+msgid "Rented in months"
+msgstr "Se alquila por meses"
+
+#. module: rental_pricelist
+#: model:ir.model.fields,field_description:rental_pricelist.field_product_product__rental_of_week
+msgid "Rented in weeks"
+msgstr "Se alquila por semanas"
+
+#. module: rental_pricelist
+#: model:ir.model,name:rental_pricelist.model_sale_order
+msgid "Sales Order"
+msgstr "Pedido de venta"
+
+#. module: rental_pricelist
+#: model:ir.model,name:rental_pricelist.model_sale_order_line
+msgid "Sales Order Line"
+msgstr "Línea de pedido de venta"
+
+#. module: rental_pricelist
+#: model_terms:ir.ui.view,arch_db:rental_pricelist.view_company_rental_service_form
+msgid "Suffix"
+msgstr "Sufijo"
+
+#. module: rental_pricelist
+#: model_terms:ir.ui.view,arch_db:rental_pricelist.view_company_rental_service_form
+msgid "Suffix Code"
+msgstr "Código de sufijo"
+
+#. module: rental_pricelist
+#: model:ir.model.fields,field_description:rental_pricelist.field_res_company__rental_service_default_code_suffix_day
+msgid "Suffix of Rental Service Internal Reference (Day)"
+msgstr "Sufijo de la referencia interna del servicio de alquiler (Día)"
+
+#. module: rental_pricelist
+#: model:ir.model.fields,field_description:rental_pricelist.field_res_company__rental_service_default_code_suffix_hour
+msgid "Suffix of Rental Service Internal Reference (Hour)"
+msgstr "Sufijo de la referencia interna del servicio de alquiler (Hora)"
+
+#. module: rental_pricelist
+#: model:ir.model.fields,field_description:rental_pricelist.field_res_company__rental_service_default_code_suffix_month
+msgid "Suffix of Rental Service Internal Reference (Month)"
+msgstr "Sufijo de la referencia interna del servicio de alquiler (Mes)"
+
+#. module: rental_pricelist
+#: model:ir.model.fields,field_description:rental_pricelist.field_res_company__rental_service_default_code_suffix_week
+msgid "Suffix of Rental Service Internal Reference (Week)"
+msgstr "Sufijo de la referencia interna del servicio de alquiler (Semana)"
+
+#. module: rental_pricelist
+#: model:ir.model.fields,field_description:rental_pricelist.field_res_company__rental_service_name_suffix_day
+msgid "Suffix of Rental Service Name (Day)"
+msgstr "Sufijo del nombre del servicio de alquiler (Día)"
+
+#. module: rental_pricelist
+#: model:ir.model.fields,field_description:rental_pricelist.field_res_company__rental_service_name_suffix_hour
+msgid "Suffix of Rental Service Name (Hour)"
+msgstr "Sufijo del nombre del servicio de alquiler (Hora)"
+
+#. module: rental_pricelist
+#: model:ir.model.fields,field_description:rental_pricelist.field_res_company__rental_service_name_suffix_month
+msgid "Suffix of Rental Service Name (Month)"
+msgstr "Sufijo del nombre del servicio de alquiler (Mes)"
+
+#. module: rental_pricelist
+#: model:ir.model.fields,field_description:rental_pricelist.field_res_company__rental_service_name_suffix_week
+msgid "Suffix of Rental Service Name (Week)"
+msgstr "Sufijo del nombre del servicio de alquiler (Semana)"
+
+#. module: rental_pricelist
+#. odoo-python
+#: code:addons/rental_pricelist/models/sale.py:0
+msgid "The product %s is not correctly configured."
+msgstr "El producto %s no está configurado correctamente."
+
+#. module: rental_pricelist
+#. odoo-python
+#: code:addons/rental_pricelist/models/product.py:0
+msgid "The product has no related rental services."
+msgstr "El producto no tiene servicios de alquiler relacionados."
+
+#. module: rental_pricelist
+#. odoo-python
+#: code:addons/rental_pricelist/models/product.py:0
+msgid "The rental product '%s' must be of type 'Service'."
+msgstr "El producto de alquiler '%s' debe ser de tipo 'Servicio'."
+
+#. module: rental_pricelist
+#. odoo-python
+#: code:addons/rental_pricelist/models/product.py:0
+msgid ""
+"The rental product '%s' must have the option 'Must Have Start and End Dates'"
+" checked."
+msgstr ""
+"El producto de alquiler '%s' debe tener marcada la opción 'Debe tener fechas"
+" de inicio y fin'."
+
+#. module: rental_pricelist
+#: model:ir.model.fields,help:rental_pricelist.field_sale_order_line__number_of_time_unit
+msgid ""
+"This is the time difference given by start and end date for this order line."
+msgstr ""
+"Diferencia de tiempo entre la fecha de inicio y la de fin de esta línea de "
+"pedido."
+
+#. module: rental_pricelist
+#: model_terms:ir.ui.view,arch_db:rental_pricelist.view_order_form
+msgid "Time"
+msgstr "Tiempo"
+
+#. module: rental_pricelist
+#: model:ir.model.fields,field_description:rental_pricelist.field_product_product__week_scale_pricelist_item_ids
+msgid "Week Scale Pricelist Items"
+msgstr "Reglas de tarifa por semanas"
+
+#. module: rental_pricelist
+#: model_terms:ir.ui.view,arch_db:rental_pricelist.product_normal_form_view
+msgid "Weekly Basis"
+msgstr "Por semanas"
+
+#. module: rental_pricelist
+#: model_terms:ir.ui.view,arch_db:rental_pricelist.view_company_rental_service_form
+msgid "Weekly Rentals"
+msgstr "Alquileres por semanas"
+
+#. module: rental_pricelist
+#. odoo-python
+#: code:addons/rental_pricelist/models/sale.py:0
+msgid ""
+"You want to rent %(rental_qty).2f %(uom)s but you only have %(avail_qty).2f "
+"%(uom)s currently available on the stock location \"%(rental_in)s\"! Make "
+"sure that you get some units back in the meantime or re-supply the stock "
+"location \"%(rental_in)s\"."
+msgstr ""
+"Quiere alquilar %(rental_qty).2f %(uom)s, pero solo hay %(avail_qty).2f "
+"%(uom)s disponibles en la ubicación \"%(rental_in)s\". Asegúrese de "
+"recuperar algunas unidades mientras tanto o de reponer existencias en la "
+"ubicación \"%(rental_in)s\"."

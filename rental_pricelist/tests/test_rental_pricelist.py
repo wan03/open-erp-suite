@@ -34,7 +34,7 @@ def _run_sol_onchange_date(line, start_date=False, end_date=False):
 
 
 def _run_sol_onchange_product_uom(line, product_uom):
-    line.product_uom = product_uom
+    line.product_uom_id = product_uom
     line.product_uom_change()
     line.product_id_change()
     line.onchange_start_end_date()
@@ -222,13 +222,9 @@ class TestRentalPricelist(RentalStockCommon):
             )
         )
         line.onchange_display_product_id()
-        res = line.product_id_change()
-        # check uom domain
-        check_uom_domain = False
-        if "domain" in res and "product_uom" in res["domain"]:
-            self.assertEqual(len(res["domain"]["product_uom"][0][2]), 4)
-            check_uom_domain = True
-        self.assertTrue(check_uom_domain)
+        line.product_id_change()
+        # check uom domain (since 19.0, the units the line accepts)
+        self.assertEqual(len(line.allowed_uom_ids), 4)
         line.onchange_rental()
         line.product_uom_change()
         line.rental_product_id_change()
@@ -239,7 +235,7 @@ class TestRentalPricelist(RentalStockCommon):
         self.assertEqual(line.can_sell_rental, False)
         self.assertEqual(line.product_id, self.productA.product_rental_day_id)
         self.assertEqual(line.display_product_id, self.productA)
-        self.assertEqual(line.product_uom, self.uom_day)
+        self.assertEqual(line.product_uom_id, self.uom_day)
         self.assertEqual(line.product_uom_qty > 80, True)
         self.assertEqual(line.rental_qty, 1)
         self.assertEqual(line.number_of_time_unit > 80, True)
@@ -249,7 +245,7 @@ class TestRentalPricelist(RentalStockCommon):
         # self._print_sol(line)
         self.assertEqual(line.product_id, self.productA.product_rental_month_id)
         self.assertEqual(line.display_product_id, self.productA)
-        self.assertEqual(line.product_uom, self.uom_month)
+        self.assertEqual(line.product_uom_id, self.uom_month)
         self.assertEqual(line.product_uom_qty, 3)
         self.assertEqual(line.rental_qty, 1)
         self.assertEqual(line.number_of_time_unit, 3)
@@ -278,13 +274,9 @@ class TestRentalPricelist(RentalStockCommon):
             )
         )
         line.onchange_display_product_id()
-        res = line.product_id_change()
-        # check uom domain
-        check_uom_domain = False
-        if "domain" in res and "product_uom" in res["domain"]:
-            self.assertEqual(res["domain"]["product_uom"][0][2][0], self.uom_month.id)
-            check_uom_domain = True
-        self.assertTrue(check_uom_domain)
+        line.product_id_change()
+        # check uom domain (since 19.0, the units the line accepts)
+        self.assertEqual(line.allowed_uom_ids[:1]._origin, self.uom_month)
         line.onchange_rental()
         line.product_uom_change()
         line.rental_product_id_change()
@@ -295,7 +287,7 @@ class TestRentalPricelist(RentalStockCommon):
         self.assertEqual(line.can_sell_rental, False)
         self.assertEqual(line.product_id, self.productC.product_rental_month_id)
         self.assertEqual(line.display_product_id, self.productC)
-        self.assertEqual(line.product_uom, self.uom_month)
+        self.assertEqual(line.product_uom_id, self.uom_month)
         self.assertEqual(line.product_uom_qty, 3)
         self.assertEqual(line.rental_qty, 1)
         self.assertEqual(line.number_of_time_unit, 3)
@@ -308,7 +300,7 @@ class TestRentalPricelist(RentalStockCommon):
         self.assertEqual(line.can_sell_rental, True)
         self.assertEqual(line.product_id, self.productC)
         self.assertEqual(line.display_product_id, self.productC)
-        self.assertEqual(line.product_uom, self.uom_unit)
+        self.assertEqual(line.product_uom_id, self.uom_unit)
         self.assertEqual(line.rental_qty, 0)
 
         # Change rental -> True manually
@@ -319,7 +311,7 @@ class TestRentalPricelist(RentalStockCommon):
         self.assertEqual(line.can_sell_rental, False)
         self.assertEqual(line.product_id, self.productC.product_rental_month_id)
         self.assertEqual(line.display_product_id, self.productC)
-        self.assertEqual(line.product_uom, self.uom_month)
+        self.assertEqual(line.product_uom_id, self.uom_month)
         self.assertEqual(line.rental_qty, 1)
 
     def test_03_rental_pricelist_items(self):

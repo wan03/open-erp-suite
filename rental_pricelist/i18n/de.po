@@ -1,3 +1,4 @@
+#
 msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
@@ -282,6 +283,15 @@ msgstr ""
 "Zusammenfügen vom Präfix, dem Produktnamen und dem Suffix."
 
 #. module: rental_pricelist
+#: model:ir.model.fields,field_description:rental_pricelist.field_product_pricelist_item__display_name
+#: model:ir.model.fields,field_description:rental_pricelist.field_product_product__display_name
+#: model:ir.model.fields,field_description:rental_pricelist.field_res_company__display_name
+#: model:ir.model.fields,field_description:rental_pricelist.field_sale_order__display_name
+#: model:ir.model.fields,field_description:rental_pricelist.field_sale_order_line__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: rental_pricelist
 #: model:ir.model.fields,field_description:rental_pricelist.field_product_product__hour_scale_pricelist_item_ids
 msgid "Hour Scale Pricelist Items"
 msgstr "Preislistenposistionen für Stundenmiete"
@@ -295,6 +305,15 @@ msgstr "Stundenbasis"
 #: model_terms:ir.ui.view,arch_db:rental_pricelist.view_company_rental_service_form
 msgid "Hourly Rentals"
 msgstr "Mietservice auf Stundenbasis"
+
+#. module: rental_pricelist
+#: model:ir.model.fields,field_description:rental_pricelist.field_product_pricelist_item__id
+#: model:ir.model.fields,field_description:rental_pricelist.field_product_product__id
+#: model:ir.model.fields,field_description:rental_pricelist.field_res_company__id
+#: model:ir.model.fields,field_description:rental_pricelist.field_sale_order__id
+#: model:ir.model.fields,field_description:rental_pricelist.field_sale_order_line__id
+msgid "ID"
+msgstr ""
 
 #. module: rental_pricelist
 #. odoo-python
@@ -351,25 +370,27 @@ msgstr ""
 #. odoo-python
 #: code:addons/rental_pricelist/models/sale.py:0
 msgid ""
-"On the sale order line with product %s you are trying to sell a rented "
-"product with a quantity (%s) that is different from the rented quantity "
-"(%s). This is not supported."
+"On the sale order line with product %(product)s you are trying to sell a "
+"rented product with a quantity (%(sold_qty)s) that is different from the "
+"rented quantity (%(rented_qty)s). This is not supported."
 msgstr ""
-"In der Auftragszeile mit dem Mietserviceprodukt %s versuchen Sie das Produkt"
-" in einer Menge (%s) zu verkaufen die von der vermieteten Menge (%s) "
-"abweicht. Diese Funktionalität wird nicht unterstützt."
+"In der Auftragszeile mit dem Mietserviceprodukt %(product)s versuchen Sie "
+"das Produkt in einer Menge (%(sold_qty)s) zu verkaufen die von der "
+"vermieteten Menge (%(rented_qty)s) abweicht. Diese Funktionalität wird nicht"
+" unterstützt."
 
 #. module: rental_pricelist
 #. odoo-python
 #: code:addons/rental_pricelist/models/sale.py:0
 msgid ""
-"On the sale order line with rental service %s, you are trying to extend a "
-"rental with a rental quantity (%s) that is different from the quantity of "
-"the original rental (%s). This is not supported."
+"On the sale order line with rental service %(product)s, you are trying to "
+"extend a rental with a rental quantity (%(qty)s) that is different from the "
+"quantity of the original rental (%(extension_qty)s). This is not supported."
 msgstr ""
-"In der Auftragszeile mit dem Produkt %s wird versucht, eine bestehende Miete"
-" mit einer anderen Menge (%s) zu verlängern als ursprünglich vermietet wurde"
-" (%s). Dieser Vorgang wird nicht unterstützt."
+"In der Auftragszeile mit dem Produkt %(product)s wird versucht, eine "
+"bestehende Miete mit einer anderen Menge (%(qty)s) zu verlängern als "
+"ursprünglich vermietet wurde (%(extension_qty)s). Dieser Vorgang wird nicht "
+"unterstützt."
 
 #. module: rental_pricelist
 #: model_terms:ir.ui.view,arch_db:rental_pricelist.view_company_rental_service_form
@@ -506,8 +527,8 @@ msgstr "Mietservices"
 #. module: rental_pricelist
 #. odoo-python
 #: code:addons/rental_pricelist/models/product.py:0
-msgid "Rental of %s (%s)"
-msgstr "Miete von %s (%s)"
+msgid "Rental of %(product)s (%(uom)s)"
+msgstr "Miete von %(product)s (%(uom)s)"
 
 #. module: rental_pricelist
 #: model:ir.model.fields,field_description:rental_pricelist.field_product_product__rental_of_day
@@ -649,11 +670,13 @@ msgstr "Wöchentliche Vermietungen"
 #. odoo-python
 #: code:addons/rental_pricelist/models/sale.py:0
 msgid ""
-"You want to rent %.2f %s but you only have %.2f %s currently available on "
-"the stock location \"%s\"! Make sure that you get some units back in the "
-"meantime or re-supply the stock location \"%s\"."
+"You want to rent %(rental_qty).2f %(uom)s but you only have %(avail_qty).2f "
+"%(uom)s currently available on the stock location \"%(rental_in)s\"! Make "
+"sure that you get some units back in the meantime or re-supply the stock "
+"location \"%(rental_in)s\"."
 msgstr ""
-"Es wird versucht, %.2f %s zu vermieten, aber es ist/sind aktuell nur %.2f %s"
-" auf dem Lagerplatz \"%s\" verfügbar! Es müssen in der Zwischenzeit entweder"
-" Einheiten zurück ins Lager kommen oder der Bestand auf dem Lagerplatz "
-"\"%s\" muss anderweitig erhöht werden."
+"Es wird versucht, %(rental_qty).2f %(uom)s zu vermieten, aber es ist/sind "
+"aktuell nur %(avail_qty).2f %(uom)s auf dem Lagerplatz \"%(rental_in)s\" "
+"verfügbar! Es müssen in der Zwischenzeit entweder Einheiten zurück ins Lager"
+" kommen oder der Bestand auf dem Lagerplatz \"%(rental_in)s\" muss "
+"anderweitig erhöht werden."

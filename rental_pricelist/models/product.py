@@ -2,7 +2,7 @@
 
 import logging
 
-from odoo import _, api, exceptions, fields, models
+from odoo import api, exceptions, fields, models
 from odoo.exceptions import ValidationError
 
 log = logging.getLogger(__name__)
@@ -16,7 +16,9 @@ class ProductProduct(models.Model):
         # return self.env.ref("product.list0").id // the approach used in
         # 16.0 is not working anymore. Falling back to choosing the first pricelist
         # TODO: understand how a default pricelist is / was defined
-        pricelists = self.env["product.pricelist"].search([])
+        pricelists = self.env["product.pricelist"].search(
+            [("company_id", "in", [False, self.env.company.id])], limit=1
+        )
         if pricelists:
             return pricelists[0].id
 
@@ -142,16 +144,18 @@ class ProductProduct(models.Model):
             if product.rented_product_id:
                 if product.type != "service":
                     raise ValidationError(
-                        _("The rental product '%s' must be of type 'Service'.")
-                        % product.name
+                        self.env._(
+                            "The rental product '%s' must be of type 'Service'.",
+                            product.name,
+                        )
                     )
                 if not product.must_have_dates:
                     raise ValidationError(
-                        _(
+                        self.env._(
                             "The rental product '%s' must have the option "
-                            "'Must Have Start and End Dates' checked."
+                            "'Must Have Start and End Dates' checked.",
+                            product.name,
                         )
-                        % product.name
                     )
 
     @api.model
@@ -172,7 +176,7 @@ class ProductProduct(models.Model):
             return self.product_rental_hour_id
         else:
             raise exceptions.ValidationError(
-                _("The product has no related rental services.")
+                self.env._("The product has no related rental services.")
             )
 
     def _get_rental_service_list(self):
@@ -202,7 +206,7 @@ class ProductProduct(models.Model):
             uom = time_uoms["hour"]
         else:
             raise exceptions.ValidationError(
-                _("No expected rental type (rental unit of measure) is found.")
+                self.env._("No expected rental type (rental unit of measure) is found.")
             )
         return uom
 
@@ -215,7 +219,7 @@ class ProductProduct(models.Model):
                 rental_type = key
         if not rental_type:
             raise exceptions.ValidationError(
-                _("No expected rental type (rental unit of measure) is found.")
+                self.env._("No expected rental type (rental unit of measure) is found.")
             )
         return rental_type
 
@@ -253,11 +257,9 @@ class ProductProduct(models.Model):
         uom = self._get_rental_service_uom(rental_type)
         values = {
             "hw_product_id": product.id,
-            "name": _("Rental of %(product)s (%(uom)s)")
-            % {
-                "product": product.name,
-                "uom": uom.name,
-            },
+            "name": self.env._(
+                "Rental of %(product)s (%(uom)s)", product=product.name, uom=uom.name
+            ),
             "categ_id": product.categ_id.id,
             "copy_image": True,
             "default_code": f"RENT-{rental_type.upper()}-{product.default_code}",
@@ -278,11 +280,9 @@ class ProductProduct(models.Model):
             product.default_code,
         )
         rental_service.sudo().uom_id = uom.id
-        rental_service.sudo().uom_po_id = uom.id
         rental_service.write(
             {
                 "uom_id": uom.id,
-                "uom_po_id": uom.id,
                 "rental": True,
                 "list_price": price,
                 "name": name,
@@ -388,32 +388,22 @@ class ProductProduct(models.Model):
 
     @api.model_create_multi
     def create(self, vals_list):
-        ext_vals = {}
+        # The rental options of each product are applied after its creation,
+        # to that product only.
+        rental_vals_list = []
         for vals in vals_list:
-            if vals.get("rental_of_month", False):
-                ext_vals["rental_of_month"] = True
-                ext_vals["rental_price_month"] = vals.get("rental_price_month")
-                del vals["rental_of_month"]
-                if "rental_price_month" in vals:
-                    del vals["rental_price_month"]
-            if vals.get("rental_of_week", False):
-                ext_vals["rental_of_week"] = True
-                ext_vals["rental_price_week"] = vals.get("rental_price_week")
-                del vals["rental_of_week"]
-                if "rental_price_week" in vals:
-                    del vals["rental_price_week"]
-            if vals.get("rental_of_day", False):
-                ext_vals["rental_of_day"] = True
-                ext_vals["rental_price_day"] = vals.get("rental_price_day")
-                del vals["rental_of_day"]
-                if "rental_price_day" in vals:
-                    del vals["rental_price_day"]
-            if vals.get("rental_of_hour", False):
-                ext_vals["rental_of_hour"] = True
-                ext_vals["rental_price_hour"] = vals.get("rental_price_hour")
-                del vals["rental_of_hour"]
-                if "rental_price_hour" in vals:
-                    del vals["rental_price_hour"]
+            ext_vals = {}
+            for rental_type in ("month", "week", "day", "hour"):
+                flag = f"rental_of_{rental_type}"
+                price = f"rental_price_{rental_type}"
+                if vals.get(flag, False):
+                    ext_vals[flag] = True
+                    ext_vals[price] = vals.get(price)
+                    del vals[flag]
+                    vals.pop(price, None)
+            rental_vals_list.append(ext_vals)
         res = super().create(vals_list)
-        res.write(ext_vals)
+        for product, ext_vals in zip(res, rental_vals_list, strict=True):
+            if ext_vals:
+                product.write(ext_vals)
         return res

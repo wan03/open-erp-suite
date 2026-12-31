@@ -40,10 +40,12 @@ Create a rental order:
 
 Please also see the usage section of sale_rental and rental_base module.
     """,
-    "version": "18.0.1.0.0",
+    "version": "19.0.1.0.0",
     "category": "Rental",
-    "author": "elego Software Solutions GmbH, Odoo Community Association (OCA)",
+    "author": "elego Software Solutions GmbH, Odoo Community Association (OCA), "
+    "open-erp-suite contributors",
     "website": "https://github.com/OCA/vertical-rental",
+    "development_status": "Beta",
     "depends": [
         "rental_base",
     ],
@@ -56,6 +58,6 @@ Please also see the usage section of sale_rental and rental_base module.
     "qweb": [],
     # "post_init_hook": "set_multi_sales_price",
     "application": False,
-    "installable": False,
+    "installable": True,
     "license": "AGPL-3",
 }
