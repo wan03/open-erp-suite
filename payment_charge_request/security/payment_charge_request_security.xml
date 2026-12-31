@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 open-erp-suite contributors
+     License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl). -->
+<odoo noupdate="1">
+    <!-- R100c: charges of the user's allowed companies only. -->
+    <record id="rule_charge_company" model="ir.rule">
+        <field name="name">Charges: allowed companies</field>
+        <field name="model_id" ref="model_payment_charge_request" />
+        <field name="global" eval="True" />
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <!-- R100a: own charges (salesperson or creator). -->
+    <record id="rule_charge_own" model="ir.rule">
+        <field name="name">Charges: own charges of salespeople</field>
+        <field name="model_id" ref="model_payment_charge_request" />
+        <field
+            name="domain_force"
+        >['|', ('user_id', '=', user.id), ('create_uid', '=', user.id)]</field>
+        <field name="groups" eval="[Command.link(ref('sales_team.group_sale_salesman'))]" />
+    </record>
+    <record id="rule_charge_all_leads" model="ir.rule">
+        <field name="name">Charges: all charges for salespeople of all documents</field>
+        <field name="model_id" ref="model_payment_charge_request" />
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field
+            name="groups"
+            eval="[Command.link(ref('sales_team.group_sale_salesman_all_leads'))]"
+        />
+    </record>
+    <record id="rule_charge_invoicing" model="ir.rule">
+        <field name="name">Charges: all charges for invoicing users</field>
+        <field name="model_id" ref="model_payment_charge_request" />
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field
+            name="groups"
+            eval="[Command.link(ref('account.group_account_invoice'))]"
+        />
+    </record>
+    <!-- External refund lines follow their charge. -->
+    <record id="rule_charge_refund_company" model="ir.rule">
+        <field name="name">Charge refunds: allowed companies</field>
+        <field name="model_id" ref="model_payment_charge_refund" />
+        <field name="global" eval="True" />
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_charge_refund_own" model="ir.rule">
+        <field name="name">Charge refunds: own charges of salespeople</field>
+        <field name="model_id" ref="model_payment_charge_refund" />
+        <field
+            name="domain_force"
+        >['|', ('charge_id.user_id', '=', user.id), ('charge_id.create_uid', '=', user.id)]</field>
+        <field name="groups" eval="[Command.link(ref('sales_team.group_sale_salesman'))]" />
+    </record>
+    <record id="rule_charge_refund_all" model="ir.rule">
+        <field name="name">Charge refunds: all</field>
+        <field name="model_id" ref="model_payment_charge_refund" />
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field
+            name="groups"
+            eval="[Command.link(ref('sales_team.group_sale_salesman_all_leads')), Command.link(ref('account.group_account_invoice'))]"
+        />
+    </record>
+    <record id="rule_charge_policy_company" model="ir.rule">
+        <field name="name">Charge policy history: allowed companies</field>
+        <field name="model_id" ref="model_payment_charge_policy_change" />
+        <field name="global" eval="True" />
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+</odoo>

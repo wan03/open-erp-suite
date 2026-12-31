@@ -1,0 +1,1934 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* payment_charge_request
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-31 15:46+0000\n"
+"PO-Revision-Date: 2026-12-31 15:46+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: payment_charge_request
+#: model_terms:ir.ui.view,arch_db:payment_charge_request.res_config_settings_view_form_charge
+msgid "0: no expiry."
+msgstr ""
+
+#. module: payment_charge_request
+#: model:mail.template,body_html:payment_charge_request.mail_template_charge_request
+msgid ""
+"<div style=\"margin: 0px; padding: 0px;\">\n"
+"    <p>Hello,</p>\n"
+"    <p><strong t-out=\"object.company_id.name or ''\">Company</strong> asks you to pay:</p>\n"
+"    <p>\n"
+"        <span t-out=\"object.description or ''\">Concept</span><br/>\n"
+"        <strong t-out=\"object.amount_display or ''\">Amount</strong>\n"
+"    </p>\n"
+"    <p t-if=\"object.expiry_date\" t-out=\"object.expiry_display or ''\">Expiry</p>\n"
+"    <div style=\"margin: 16px 0px 16px 0px;\">\n"
+"        <a t-att-href=\"object.public_url\" style=\"background-color: #875A7B; padding: 8px 16px; text-decoration: none; color: #fff; border-radius: 5px;\">Pay now</a>\n"
+"    </div>\n"
+"    <p>Or open this link: <span t-out=\"object.public_url or ''\">link</span></p>\n"
+"    <p>Reference: <span t-out=\"object.name or ''\">COB</span></p>\n"
+"</div>\n"
+"        "
+msgstr ""
+
+#. module: payment_charge_request
+#: model:mail.template,body_html:payment_charge_request.mail_template_charge_reminder
+msgid ""
+"<div style=\"margin: 0px; padding: 0px;\">\n"
+"    <p>Hello,</p>\n"
+"    <p>We remind you that <strong t-out=\"object.company_id.name or ''\">Company</strong> is waiting for your payment:</p>\n"
+"    <p>\n"
+"        <span t-out=\"object.description or ''\">Concept</span><br/>\n"
+"        <strong t-out=\"object.amount_display or ''\">Amount</strong>\n"
+"    </p>\n"
+"    <p t-if=\"object.amount_net\">Still to pay: <strong t-out=\"format_amount(object.amount_payable, object.currency_id) or ''\">Pending</strong></p>\n"
+"    <p t-if=\"object.expiry_date\" t-out=\"object.expiry_display or ''\">Expiry</p>\n"
+"    <div style=\"margin: 16px 0px 16px 0px;\">\n"
+"        <a t-att-href=\"object.public_url\" style=\"background-color: #875A7B; padding: 8px 16px; text-decoration: none; color: #fff; border-radius: 5px;\">Pay now</a>\n"
+"    </div>\n"
+"    <p>Or open this link: <span t-out=\"object.public_url or ''\">link</span></p>\n"
+"    <p>Reference: <span t-out=\"object.name or ''\">COB</span></p>\n"
+"</div>\n"
+"        "
+msgstr ""
+
+#. module: payment_charge_request
+#: model:mail.template,body_html:payment_charge_request.mail_template_charge_receipt
+msgid ""
+"<div style=\"margin: 0px; padding: 0px;\">\n"
+"    <t t-set=\"receipt\" t-value=\"object._get_receipt_values()\"/>\n"
+"    <p>Hello,</p>\n"
+"    <p><strong t-out=\"object.company_id.name or ''\">Company</strong> received your payment. Thank you.</p>\n"
+"    <p>\n"
+"        <span t-out=\"object.description or ''\">Concept</span><br/>\n"
+"        Amount paid: <strong t-out=\"receipt['amount']\">Amount</strong><br/>\n"
+"        Payment method: <span t-out=\"receipt['method']\">Method</span><br/>\n"
+"        Date: <span t-out=\"receipt['date']\">Date</span><br/>\n"
+"        Reference: <span t-out=\"receipt['reference']\">COB</span>\n"
+"    </p>\n"
+"    <p t-if=\"receipt['has_pending']\">Still to pay: <strong t-out=\"receipt['pending']\">Pending</strong></p>\n"
+"    <p t-else=\"\">Nothing is left to pay.</p>\n"
+"</div>\n"
+"        "
+msgstr ""
+
+#. module: payment_charge_request
+#: model_terms:ir.ui.view,arch_db:payment_charge_request.payment_charge_request_view_form
+msgid ""
+"<span class=\"badge text-bg-info\" invisible=\"not is_in_progress\">Payment in progress</span>\n"
+"                        <span class=\"badge text-bg-warning\" invisible=\"not is_expired\">Expired</span>\n"
+"                        <span class=\"badge text-bg-danger\" invisible=\"not is_overpaid\">Overpaid</span>\n"
+"                        <span class=\"badge text-bg-danger\" invisible=\"not paid_after_cancel\">Paid after cancelling</span>"
+msgstr ""
+
+#. module: payment_charge_request
+#: model_terms:ir.ui.view,arch_db:payment_charge_request.payment_charge_request_wizard_view_form
+msgid "<span class=\"fw-semibold\">Payment methods offered: </span>"
+msgstr ""
+
+#. module: payment_charge_request
+#: model_terms:ir.ui.view,arch_db:payment_charge_request.res_config_settings_view_form_charge
+msgid "<span class=\"text-muted\">Taxes: </span>"
+msgstr ""
+
+#. module: payment_charge_request
+#: model_terms:ir.ui.view,arch_db:payment_charge_request.charge_summary
+msgid "<span>Paid:</span>"
+msgstr ""
+
+#. module: payment_charge_request
+#: model_terms:ir.ui.view,arch_db:payment_charge_request.charge_summary
+msgid "<span>Pending:</span>"
+msgstr ""
+
+#. module: payment_charge_request
+#: model_terms:ir.ui.view,arch_db:payment_charge_request.res_config_settings_view_form_charge
+msgid ""
+"<strong>Draft invoice:</strong>\n"
+"                                Our design: like the previous one, with a review before issuing."
+msgstr ""
+
+#. module: payment_charge_request
+#: model_terms:ir.ui.view,arch_db:payment_charge_request.res_config_settings_view_form_charge
+msgid ""
+"<strong>Invoice and post:</strong>\n"
+"                                DGII, official answer to a question of May 2026 (Reglamento 293-11, art. 7): a partial or full collection makes the ITBIS due."
+msgstr ""
+
+#. module: payment_charge_request
+#: model_terms:ir.ui.view,arch_db:payment_charge_request.res_config_settings_view_form_charge
+msgid ""
+"<strong>Invoice later:</strong>\n"
+"                                DGII, answer to a question of February 2025: the advance is invoiced when the service is performed. Standard Community behaviour."
+msgstr ""
+
+#. module: payment_charge_request
+#. odoo-python
+#: code:addons/payment_charge_request/models/payment_charge_request.py:0
+msgid "A charge with payments received or in progress cannot be cancelled."
+msgstr ""
+
+#. module: payment_charge_request
+#. odoo-python
+#: code:addons/payment_charge_request/models/payment_charge_request.py:0
+msgid "A new payment link was made; the previous one no longer works."
+msgstr ""
+
+#. module: payment_charge_request
+#. odoo-python
+#: code:addons/payment_charge_request/models/payment_charge_request.py:0
+msgid "A paid, refunded or cancelled charge cannot get a new link."
+msgstr ""
+
+#. module: payment_charge_request
+#: model:ir.model.fields,field_description:payment_charge_request.field_payment_charge_request__access_key
+msgid "Access Key"
+msgstr ""
+
+#. module: payment_charge_request
+#: model:ir.model.fields,field_description:payment_charge_request.field_res_company__charge_accounting_user_id
+#: model:ir.model.fields,field_description:payment_charge_request.field_res_config_settings__charge_accounting_user_id
+#: model_terms:ir.ui.view,arch_db:payment_charge_request.res_config_settings_view_form_charge
+msgid "Accounting contact for charges"
+msgstr ""
+
+#. module: payment_charge_request
+#: model:ir.model.fields,field_description:payment_charge_request.field_payment_charge_request__message_needaction
+msgid "Action Needed"
+msgstr ""
+
+#. module: payment_charge_request
+#: model:ir.model.fields,field_description:payment_charge_request.field_payment_charge_request__activity_ids
+msgid "Activities"
+msgstr ""
+
+#. module: payment_charge_request
+#: model:ir.model.fields,field_description:payment_charge_request.field_payment_charge_request__activity_exception_decoration
+msgid "Activity Exception Decoration"
+msgstr ""
+
+#. module: payment_charge_request
+#: model:ir.model.fields,field_description:payment_charge_request.field_payment_charge_request__activity_state
+msgid "Activity State"
+msgstr ""
+
+#. module: payment_charge_request
+#: model:ir.model.fields,field_description:payment_charge_request.field_payment_charge_request__activity_type_icon
+msgid "Activity Type Icon"
+msgstr ""
+
+#. module: payment_charge_request
+#: model:ir.model.fields,field_description:payment_charge_request.field_res_company__charge_expired_activity
+#: model:ir.model.fields,field_description:payment_charge_request.field_res_config_settings__charge_expired_activity
+#: model_terms:ir.ui.view,arch_db:payment_charge_request.res_config_settings_view_form_charge
+msgid "Activity on expiry"
+msgstr ""
+
+#. module: payment_charge_request
+#: model:ir.model.fields,field_description:payment_charge_request.field_res_company__charge_paid_activity
+#: model:ir.model.fields,field_description:payment_charge_request.field_res_config_settings__charge_paid_activity
+#: model_terms:ir.ui.view,arch_db:payment_charge_request.res_config_settings_view_form_charge
+msgid "Activity on payment"
+msgstr ""
+
+#. module: payment_charge_request
+#: model:ir.model.fields,field_description:payment_charge_request.field_payment_charge_policy_change__new_value
+msgid "After"
+msgstr ""
+
+#. module: payment_charge_request
+#: model:ir.model.fields,field_description:payment_charge_request.field_payment_charge_request__allow_partial
+#: model:ir.model.fields,field_description:payment_charge_request.field_payment_charge_request_wizard__allow_partial
+msgid "Allow partial payments"
+msgstr ""
+
+#. module: payment_charge_request
+#: model:ir.model.fields,field_description:payment_charge_request.field_payment_charge_refund_select__allowed_payment_ids
+msgid "Allowed Payment"
+msgstr ""
+
+#. module: payment_charge_request
+#: model:ir.model.fields,field_description:payment_charge_request.field_payment_charge_external_refund__amount
+#: model:ir.model.fields,field_description:payment_charge_request.field_payment_charge_refund__amount
+#: model:ir.model.fields,field_description:payment_charge_request.field_payment_charge_refund_request__amount
+#: model:ir.model.fields,field_description:payment_charge_request.field_payment_charge_request__amount
+#: model:ir.model.fields,field_description:payment_charge_request.field_payment_charge_request_wizard__amount
+msgid "Amount"
+msgstr ""
+
+#. module: payment_charge_request
+#: model:ir.model.fields,field_description:payment_charge_request.field_payment_charge_request__amount_display
+msgid "Amount (text)"
+msgstr ""
+
+#. module: payment_charge_request
+#: model:ir.model.fields,field_description:payment_charge_request.field_payment_charge_request__amount_invoiced
+msgid "Amount Invoiced"
+msgstr ""
+
+#. module: payment_charge_request
+#: model_terms:ir.ui.view,arch_db:payment_charge_request.charge_page
+msgid "Amount to pay"
+msgstr ""
+
+#. module: payment_charge_request
+#: model:ir.model,name:payment_charge_request.model_payment_charge_refund_request
+msgid "Ask for a refund of a charge"
+msgstr ""
+
+#. module: payment_charge_request
+#: model_terms:ir.ui.view,arch_db:payment_charge_request.res_config_settings_view_form_charge
+msgid ""
+"Ask your accountant. Only a formal consultation with DGII gives a binding "
+"answer."
+msgstr ""
+
+#. module: payment_charge_request
+#: model:mail.template,description:payment_charge_request.mail_template_charge_request
+msgid "Asks the customer to pay a charge"
+msgstr ""
+
+#. module: payment_charge_request
+#: model:ir.model.fields,field_description:payment_charge_request.field_payment_charge_request__message_attachment_count
+msgid "Attachment Count"
+msgstr ""
+
+#. module: payment_charge_request
+#: model:ir.model.fields,field_description:payment_charge_request.field_res_company__charge_reminder_auto
+#: model:ir.model.fields,field_description:payment_charge_request.field_res_config_settings__charge_reminder_auto
+#: model_terms:ir.ui.view,arch_db:payment_charge_request.res_config_settings_view_form_charge
+msgid "Automatic reminders"
+msgstr ""
+
+#. module: payment_charge_request
+#: model_terms:ir.ui.view,arch_db:payment_charge_request.payment_charge_request_wizard_view_form
+msgid "Back"
+msgstr ""
+
+#. module: payment_charge_request
+#: model:ir.model.fields,field_description:payment_charge_request.field_payment_charge_request__base_url
+msgid "Base Url"
+msgstr ""
+
+#. module: payment_charge_request
+#: model:ir.model.fields,field_description:payment_charge_request.field_payment_charge_policy_change__old_value
+msgid "Before"
+msgstr ""
+
+#. module: payment_charge_request
+#. odoo-python
+#: code:addons/payment_charge_request/wizards/payment_charge_request_wizard.py:0
+msgid ""
+"Before charging without an invoice, an accounting administrator must choose "
+"in Settings how charges are invoiced."
+msgstr ""
+
+#. module: payment_charge_request
+#: model:ir.model.fields,field_description:payment_charge_request.field_payment_charge_request_wizard__blocking_message
+msgid "Blocking Message"
+msgstr ""
+
+#. module: payment_charge_request
+#: model:ir.model.fields,field_description:payment_charge_request.field_account_bank_statement_line__can_charge
+#: model:ir.model.fields,field_description:payment_charge_request.field_account_move__can_charge
+msgid "Can Charge"
+msgstr ""
+
+#. module: payment_charge_request
+#: model:ir.model.fields,field_description:payment_charge_request.field_payment_charge_request__can_create_invoice
+msgid "Can Create Invoice"
+msgstr ""
+
+#. module: payment_charge_request
+#: model:ir.model,name:payment_charge_request.model_payment_charge_cancel_wizard
+msgid "Cancel a charge"
+msgstr ""
+
+#. module: payment_charge_request
+#: model_terms:ir.ui.view,arch_db:payment_charge_request.payment_charge_cancel_wizard_view_form
+#: model_terms:ir.ui.view,arch_db:payment_charge_request.payment_charge_request_view_form
+msgid "Cancel charge"
+msgstr ""
+
+#. module: payment_charge_request
+#: model:ir.model.fields,field_description:payment_charge_request.field_payment_charge_request__cancel_reason
+msgid "Cancellation reason"
+msgstr ""
+
+#. module: payment_charge_request
+#: model:ir.model.fields.selection,name:payment_charge_request.selection__payment_charge_request__state__cancelled
+msgid "Cancelled"
+msgstr ""
+
+#. module: payment_charge_request
+#: model:ir.model.fields,field_description:payment_charge_request.field_payment_charge_request__cancel_user_id
+msgid "Cancelled by"
+msgstr ""
+
+#. module: payment_charge_request
+#: model:ir.model.fields,field_description:payment_charge_request.field_payment_charge_request__cancel_date
+msgid "Cancelled on"
+msgstr ""
+
+#. module: payment_charge_request
+#: model:ir.model,name:payment_charge_request.model_payment_charge_policy_change
+msgid "Change of the charge invoice policy"
+msgstr ""
+
+#. module: payment_charge_request
+#. odoo-python
+#: code:addons/payment_charge_request/wizards/payment_charge_request_wizard.py:0
+#: model:ir.model,name:payment_charge_request.model_payment_charge_request
+#: model:ir.model.fields,field_description:payment_charge_request.field_payment_charge_cancel_wizard__charge_id
+#: model:ir.model.fields,field_description:payment_charge_request.field_payment_charge_external_refund__charge_id
+#: model:ir.model.fields,field_description:payment_charge_request.field_payment_charge_refund__charge_id
+#: model:ir.model.fields,field_description:payment_charge_request.field_payment_charge_refund_request__charge_id
+#: model:ir.model.fields,field_description:payment_charge_request.field_payment_charge_refund_select__charge_id
+#: model:ir.model.fields,field_description:payment_charge_request.field_payment_charge_request_wizard__charge_id
+#: model:ir.model.fields,field_description:payment_charge_request.field_payment_transaction__charge_request_id
+#: model_terms:ir.ui.view,arch_db:payment_charge_request.payment_charge_request_view_form
+#: model_terms:ir.ui.view,arch_db:payment_charge_request.payment_charge_request_wizard_view_form
+msgid "Charge"
+msgstr ""
+
+#. module: payment_charge_request
+#. odoo-python
+#: code:addons/payment_charge_request/wizards/payment_charge_request_wizard.py:0
+msgid "Charge %(ref)s created for %(amount)s."
+msgstr ""
+
+#. module: payment_charge_request
+#. odoo-python
+#: code:addons/payment_charge_request/models/payment_charge_request.py:0
+msgid "Charge %(ref)s expired without payment."
+msgstr ""
+
+#. module: payment_charge_request
+#. odoo-python
+#: code:addons/payment_charge_request/models/payment_charge_request.py:0
+msgid "Charge %(ref)s overpaid by %(excess)s: check the refund."
+msgstr ""
+
+#. module: payment_charge_request
+#. odoo-python
+#: code:addons/payment_charge_request/models/payment_charge_request.py:0
+msgid "Charge %(ref)s paid: follow up."
+msgstr ""
+
+#. module: payment_charge_request
+#. odoo-python
+#: code:addons/payment_charge_request/models/payment_charge_request.py:0
+msgid ""
+"Charge %(ref)s received without invoice: invoice it or assign it to an "
+"order."
+msgstr ""
+
+#. module: payment_charge_request
+#: model:ir.model.fields,field_description:payment_charge_request.field_payment_charge_request__charge_invoice_count
+msgid "Charge Invoice Count"
+msgstr ""
+
+#. module: payment_charge_request
+#: model:ir.model.fields,field_description:payment_charge_request.field_res_config_settings__charge_policy_chosen_text
+msgid "Charge Policy Chosen Text"
+msgstr ""
+
+#. module: payment_charge_request
+#: model:ir.model.fields,field_description:payment_charge_request.field_payment_transaction__charge_processed
+msgid "Charge Processed"
+msgstr ""
+
+#. module: payment_charge_request
+#: model:ir.model.fields,field_description:payment_charge_request.field_res_config_settings__charge_product_without_tax
+msgid "Charge Product Without Tax"
+msgstr ""
+
+#. module: payment_charge_request
+#: model:ir.model.fields,field_description:payment_charge_request.field_account_bank_statement_line__charge_request_count
+#: model:ir.model.fields,field_description:payment_charge_request.field_account_move__charge_request_count
+msgid "Charge Request Count"
+msgstr ""
+
+#. module: payment_charge_request
+#. odoo-python
+#: code:addons/payment_charge_request/models/payment_charge_request.py:0
+msgid "Charge cancelled by %(user)s. Reason: %(reason)s"
+msgstr ""
+
+#. module: payment_charge_request
+#: model:mail.message.subtype,name:payment_charge_request.mt_charge_expired
+msgid "Charge expired"
+msgstr ""
+
+#. module: payment_charge_request
+#: model:ir.model.fields,field_description:payment_charge_request.field_res_company__charge_invoice_policy
+#: model:ir.model.fields,field_description:payment_charge_request.field_res_config_settings__charge_invoice_policy
+#: model_terms:ir.ui.view,arch_db:payment_charge_request.res_config_settings_view_form_charge
+msgid "Charge invoice policy"
+msgstr ""
+
+#. module: payment_charge_request
+#: model:mail.message.subtype,name:payment_charge_request.mt_charge_opened
+msgid "Charge opened"
+msgstr ""
+
+#. module: payment_charge_request
+#: model:mail.message.subtype,name:payment_charge_request.mt_charge_paid
+msgid "Charge paid"
+msgstr ""
+
+#. module: payment_charge_request
+#. odoo-python
+#: code:addons/payment_charge_request/models/payment_charge_request.py:0
+msgid "Charge paid: %(amount)s with %(method)s."
+msgstr ""
+
+#. module: payment_charge_request
+#: model:ir.model,name:payment_charge_request.model_payment_charge_share_channel
+msgid "Charge sharing channel"
+msgstr ""
+
+#. module: payment_charge_request
+#: model:ir.model,name:payment_charge_request.model_payment_charge_request_wizard
+msgid "Charge wizard"
+msgstr ""
+
+#. module: payment_charge_request
+#: model:mail.template,name:payment_charge_request.mail_template_charge_receipt
+msgid "Charge: payment receipt"
+msgstr ""
+
+#. module: payment_charge_request
+#: model:mail.template,name:payment_charge_request.mail_template_charge_request
+msgid "Charge: payment request"
+msgstr ""
+
+#. module: payment_charge_request
+#: model:mail.template,name:payment_charge_request.mail_template_charge_reminder
+msgid "Charge: reminder"
+msgstr ""
+
+#. module: payment_charge_request
+#: model:ir.actions.act_window,name:payment_charge_request.action_payment_charge_request
+#: model:ir.model.fields,field_description:payment_charge_request.field_account_bank_statement_line__charge_request_ids
+#: model:ir.model.fields,field_description:payment_charge_request.field_account_move__charge_request_ids
+#: model:ir.model.fields,field_description:payment_charge_request.field_res_partner__charge_request_count
+#: model:ir.model.fields,field_description:payment_charge_request.field_res_users__charge_request_count
+#: model:ir.ui.menu,name:payment_charge_request.menu_payment_charge_request_invoicing
+#: model_terms:ir.ui.view,arch_db:payment_charge_request.account_move_view_form_charge
+#: model_terms:ir.ui.view,arch_db:payment_charge_request.payment_charge_request_view_list
+#: model_terms:ir.ui.view,arch_db:payment_charge_request.payment_charge_request_view_search
+#: model_terms:ir.ui.view,arch_db:payment_charge_request.res_config_settings_view_form_charge
+#: model_terms:ir.ui.view,arch_db:payment_charge_request.res_partner_view_form_charge
+msgid "Charges"
+msgstr ""
+
+#. module: payment_charge_request
+#. odoo-python
+#: code:addons/payment_charge_request/models/payment_charge_request.py:0
+msgid "Charges cannot be deleted; cancel them instead."
+msgstr ""
+
+#. module: payment_charge_request
+#: model:ir.actions.server,name:payment_charge_request.ir_cron_charge_expire_remind_ir_actions_server
+msgid "Charges: expiries and reminders"
+msgstr ""
+
+#. module: payment_charge_request
+#. odoo-python
+#: code:addons/payment_charge_request/wizards/payment_charge_refund_wizards.py:0
+msgid ""
+"Choose a posted outgoing payment to this customer, in the charge's company "
+"and currency."
+msgstr ""
+
+#. module: payment_charge_request
+#. odoo-python
+#: code:addons/payment_charge_request/wizards/payment_charge_request_wizard.py:0
+msgid "Choose the currency."
+msgstr ""
+
+#. module: payment_charge_request
+#. odoo-python
+#: code:addons/payment_charge_request/wizards/payment_charge_request_wizard.py:0
+msgid "Choose the customer."
+msgstr ""
+
+#. module: payment_charge_request
+#: model:ir.model,name:payment_charge_request.model_payment_charge_refund_select
+msgid "Choose the payment to refund"
+msgstr ""
+
+#. module: payment_charge_request
+#: model:ir.model.fields,field_description:payment_charge_request.field_payment_charge_policy_change__user_id
+msgid "Chosen by"
+msgstr ""
+
+#. module: payment_charge_request
+#. odoo-python
+#: code:addons/payment_charge_request/models/res_config_settings.py:0
+msgid "Chosen by %(user)s on %(date)s"
+msgstr ""
+
+#. module: payment_charge_request
+#: model:ir.model.fields,field_description:payment_charge_request.field_payment_charge_share_channel__code
+msgid "Code"
+msgstr ""
+
+#. module: payment_charge_request
+#: model:ir.model.fields,field_description:payment_charge_request.field_payment_charge_request__amount_collected
+msgid "Collected"
+msgstr ""
+
+#. module: payment_charge_request
+#: model:ir.model.fields,field_description:payment_charge_request.field_payment_charge_request__is_uninvoiced
+#: model_terms:ir.ui.view,arch_db:payment_charge_request.payment_charge_request_view_search
+msgid "Collected without invoice"
+msgstr ""
+
+#. module: payment_charge_request
+#: model:ir.model.fields,field_description:payment_charge_request.field_payment_charge_external_refund__commercial_partner_id
+#: model:ir.model.fields,field_description:payment_charge_request.field_payment_charge_request__commercial_partner_id
+msgid "Commercial Entity"
+msgstr ""
+
+#. module: payment_charge_request
+#: model:ir.model,name:payment_charge_request.model_res_company
+msgid "Companies"
+msgstr ""
+
+#. module: payment_charge_request
+#: model:ir.model.fields,field_description:payment_charge_request.field_payment_charge_external_refund__company_id
+#: model:ir.model.fields,field_description:payment_charge_request.field_payment_charge_policy_change__company_id
+#: model:ir.model.fields,field_description:payment_charge_request.field_payment_charge_refund__company_id
+#: model:ir.model.fields,field_description:payment_charge_request.field_payment_charge_request__company_id
+#: model:ir.model.fields,field_description:payment_charge_request.field_payment_charge_request_wizard__company_id
+msgid "Company"
+msgstr ""
+
+#. module: payment_charge_request
+#: model:ir.model.fields,field_description:payment_charge_request.field_payment_charge_request__company_currency_id
+msgid "Company currency"
+msgstr ""
+
+#. module: payment_charge_request
+#: model:ir.model.fields,field_description:payment_charge_request.field_payment_charge_request__description
+#: model:ir.model.fields,field_description:payment_charge_request.field_payment_charge_request_wizard__description
+msgid "Concept"
+msgstr ""
+
+#. module: payment_charge_request
+#: model:ir.model,name:payment_charge_request.model_res_config_settings
+msgid "Config Settings"
+msgstr ""
+
+#. module: payment_charge_request
+#: model:mail.template,description:payment_charge_request.mail_template_charge_receipt
+msgid "Confirms to the customer that a payment arrived"
+msgstr ""
+
+#. module: payment_charge_request
+#: model:ir.model,name:payment_charge_request.model_res_partner
+msgid "Contact"
+msgstr ""
+
+#. module: payment_charge_request
+#: model_terms:ir.ui.view,arch_db:payment_charge_request.payment_charge_refund_select_view_form
+msgid "Continue"
+msgstr ""
+
+#. module: payment_charge_request
+#: model_terms:ir.ui.view,arch_db:payment_charge_request.payment_charge_request_view_form
+msgid "Create invoice"
+msgstr ""
+
+#. module: payment_charge_request
+#: model_terms:ir.ui.view,arch_db:payment_charge_request.payment_charge_request_wizard_view_form
+msgid "Create link"
+msgstr ""
+
+#. module: payment_charge_request
+#: model:ir.model.fields.selection,name:payment_charge_request.selection__payment_charge_policy_change__new_value__auto_draft
+#: model:ir.model.fields.selection,name:payment_charge_request.selection__payment_charge_policy_change__old_value__auto_draft
+#: model:ir.model.fields.selection,name:payment_charge_request.selection__res_company__charge_invoice_policy__auto_draft
+msgid "Create the invoice as a draft when the payment arrives"
+msgstr ""
+
+#. module: payment_charge_request
+#: model:ir.model.fields.selection,name:payment_charge_request.selection__payment_charge_request__state__issued
+#: model_terms:ir.ui.view,arch_db:payment_charge_request.payment_charge_request_view_form
+msgid "Created"
+msgstr ""
+
+#. module: payment_charge_request
+#: model:ir.model.fields,field_description:payment_charge_request.field_payment_charge_cancel_wizard__create_uid
+#: model:ir.model.fields,field_description:payment_charge_request.field_payment_charge_external_refund__create_uid
+#: model:ir.model.fields,field_description:payment_charge_request.field_payment_charge_policy_change__create_uid
+#: model:ir.model.fields,field_description:payment_charge_request.field_payment_charge_refund__create_uid
+#: model:ir.model.fields,field_description:payment_charge_request.field_payment_charge_refund_request__create_uid
+#: model:ir.model.fields,field_description:payment_charge_request.field_payment_charge_refund_select__create_uid
+#: model:ir.model.fields,field_description:payment_charge_request.field_payment_charge_request__create_uid
+#: model:ir.model.fields,field_description:payment_charge_request.field_payment_charge_request_wizard__create_uid
+#: model:ir.model.fields,field_description:payment_charge_request.field_payment_charge_share_channel__create_uid
+msgid "Created by"
+msgstr ""
+
+#. module: payment_charge_request
+#: model:ir.model.fields,field_description:payment_charge_request.field_payment_charge_cancel_wizard__create_date
+#: model:ir.model.fields,field_description:payment_charge_request.field_payment_charge_external_refund__create_date
+#: model:ir.model.fields,field_description:payment_charge_request.field_payment_charge_policy_change__create_date
+#: model:ir.model.fields,field_description:payment_charge_request.field_payment_charge_refund__create_date
+#: model:ir.model.fields,field_description:payment_charge_request.field_payment_charge_refund_request__create_date
+#: model:ir.model.fields,field_description:payment_charge_request.field_payment_charge_refund_select__create_date
+#: model:ir.model.fields,field_description:payment_charge_request.field_payment_charge_request__create_date
+#: model:ir.model.fields,field_description:payment_charge_request.field_payment_charge_request_wizard__create_date
+#: model:ir.model.fields,field_description:payment_charge_request.field_payment_charge_share_channel__create_date
+msgid "Created on"
+msgstr ""
+
+#. module: payment_charge_request
+#: model:ir.model.fields,field_description:payment_charge_request.field_payment_charge_external_refund__currency_id
+#: model:ir.model.fields,field_description:payment_charge_request.field_payment_charge_refund__currency_id
+#: model:ir.model.fields,field_description:payment_charge_request.field_payment_charge_refund_request__currency_id
+#: model:ir.model.fields,field_description:payment_charge_request.field_payment_charge_request__currency_id
+#: model:ir.model.fields,field_description:payment_charge_request.field_payment_charge_request_wizard__currency_id
+msgid "Currency"
+msgstr ""
+
+#. module: payment_charge_request
+#: model:ir.model.fields,field_description:payment_charge_request.field_payment_charge_request_wizard__currency_readonly
+msgid "Currency Readonly"
+msgstr ""
+
+#. module: payment_charge_request
+#: model:ir.model.fields,field_description:payment_charge_request.field_payment_charge_request__partner_id
+#: model:ir.model.fields,field_description:payment_charge_request.field_payment_charge_request_wizard__partner_id
+#: model_terms:ir.ui.view,arch_db:payment_charge_request.payment_charge_request_view_search
+msgid "Customer"
+msgstr ""
+
+#. module: payment_charge_request
+#: model:product.template,name:payment_charge_request.product_charge_advance_product_template
+msgid "Customer advance payment"
+msgstr ""
+
+#. module: payment_charge_request
+#: model:ir.model.fields.selection,name:payment_charge_request.selection__payment_charge_request_wizard__step__form
+msgid "Data"
+msgstr ""
+
+#. module: payment_charge_request
+#: model:ir.model.fields,field_description:payment_charge_request.field_payment_charge_policy_change__change_date
+#: model:ir.model.fields,field_description:payment_charge_request.field_payment_charge_refund__date
+msgid "Date"
+msgstr ""
+
+#. module: payment_charge_request
+#: model:ir.model.fields,field_description:payment_charge_request.field_res_company__charge_reminder_days
+#: model:ir.model.fields,field_description:payment_charge_request.field_res_config_settings__charge_reminder_days
+msgid "Days after sending"
+msgstr ""
+
+#. module: payment_charge_request
+#. odoo-python
+#: code:addons/payment_charge_request/models/res_company.py:0
+msgid ""
+"Days after sending: give whole days separated by commas, for example 3,7."
+msgstr ""
+
+#. module: payment_charge_request
+#: model:ir.model.fields,field_description:payment_charge_request.field_res_company__charge_reminder_before_expiry_days
+#: model:ir.model.fields,field_description:payment_charge_request.field_res_config_settings__charge_reminder_before_expiry_days
+msgid "Days before expiry"
+msgstr ""
+
+#. module: payment_charge_request
+#. odoo-python
+#: code:addons/payment_charge_request/models/res_company.py:0
+msgid "Days cannot be negative."
+msgstr ""
+
+#. module: payment_charge_request
+#: model:ir.model.fields,field_description:payment_charge_request.field_res_company__charge_default_validity_days
+#: model:ir.model.fields,field_description:payment_charge_request.field_res_config_settings__charge_default_validity_days
+#: model_terms:ir.ui.view,arch_db:payment_charge_request.res_config_settings_view_form_charge
+msgid "Default validity (days)"
+msgstr ""
+
+#. module: payment_charge_request
+#: model_terms:ir.ui.view,arch_db:payment_charge_request.payment_charge_cancel_wizard_view_form
+#: model_terms:ir.ui.view,arch_db:payment_charge_request.payment_charge_external_refund_view_form
+#: model_terms:ir.ui.view,arch_db:payment_charge_request.payment_charge_refund_request_view_form
+#: model_terms:ir.ui.view,arch_db:payment_charge_request.payment_charge_refund_select_view_form
+#: model_terms:ir.ui.view,arch_db:payment_charge_request.payment_charge_request_wizard_view_form
+msgid "Discard"
+msgstr ""
+
+#. module: payment_charge_request
+#: model:ir.model.fields,field_description:payment_charge_request.field_account_move__display_name
+#: model:ir.model.fields,field_description:payment_charge_request.field_account_move_line__display_name
+#: model:ir.model.fields,field_description:payment_charge_request.field_payment_charge_cancel_wizard__display_name
+#: model:ir.model.fields,field_description:payment_charge_request.field_payment_charge_external_refund__display_name
+#: model:ir.model.fields,field_description:payment_charge_request.field_payment_charge_policy_change__display_name
+#: model:ir.model.fields,field_description:payment_charge_request.field_payment_charge_refund__display_name
+#: model:ir.model.fields,field_description:payment_charge_request.field_payment_charge_refund_request__display_name
+#: model:ir.model.fields,field_description:payment_charge_request.field_payment_charge_refund_select__display_name
+#: model:ir.model.fields,field_description:payment_charge_request.field_payment_charge_request__display_name
+#: model:ir.model.fields,field_description:payment_charge_request.field_payment_charge_request_wizard__display_name
+#: model:ir.model.fields,field_description:payment_charge_request.field_payment_charge_share_channel__display_name
+#: model:ir.model.fields,field_description:payment_charge_request.field_payment_transaction__display_name
+#: model:ir.model.fields,field_description:payment_charge_request.field_res_company__display_name
+#: model:ir.model.fields,field_description:payment_charge_request.field_res_config_settings__display_name
+#: model:ir.model.fields,field_description:payment_charge_request.field_res_partner__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: payment_charge_request
+#: model_terms:ir.ui.view,arch_db:payment_charge_request.payment_charge_request_wizard_view_form
+msgid "Done"
+msgstr ""
+
+#. module: payment_charge_request
+#: model:payment.charge.share.channel,name:payment_charge_request.share_channel_email
+msgid "Email"
+msgstr ""
+
+#. module: payment_charge_request
+#: model:ir.model.fields,help:payment_charge_request.field_payment_charge_request__provider_ids
+#: model:ir.model.fields,help:payment_charge_request.field_payment_charge_request_wizard__provider_ids
+msgid "Empty: every compatible payment method is offered."
+msgstr ""
+
+#. module: payment_charge_request
+#: model:ir.model.fields.selection,name:payment_charge_request.selection__payment_charge_request__state__expired
+#: model_terms:ir.ui.view,arch_db:payment_charge_request.payment_charge_request_view_search
+msgid "Expired"
+msgstr ""
+
+#. module: payment_charge_request
+#: model:ir.model.fields,field_description:payment_charge_request.field_payment_charge_request__is_expired
+msgid "Expired (flag)"
+msgstr ""
+
+#. module: payment_charge_request
+#: model:ir.model.fields,field_description:payment_charge_request.field_payment_charge_request__expired_notified
+msgid "Expired Notified"
+msgstr ""
+
+#. module: payment_charge_request
+#: model:ir.model.fields,field_description:payment_charge_request.field_payment_charge_request__expiry_date
+#: model:ir.model.fields,field_description:payment_charge_request.field_payment_charge_request_wizard__expiry_date
+msgid "Expires"
+msgstr ""
+
+#. module: payment_charge_request
+#. odoo-python
+#: code:addons/payment_charge_request/models/payment_charge_request.py:0
+msgid "Expires on %(date)s at %(time)s (%(tz)s time)"
+msgstr ""
+
+#. module: payment_charge_request
+#: model:ir.model.fields,field_description:payment_charge_request.field_payment_charge_request__expiry_display
+msgid "Expiry (text)"
+msgstr ""
+
+#. module: payment_charge_request
+#. odoo-python
+#: code:addons/payment_charge_request/models/payment_charge_request.py:0
+msgid "Expiry changed from %(old)s to %(new)s."
+msgstr ""
+
+#. module: payment_charge_request
+#: model:ir.model,name:payment_charge_request.model_payment_charge_refund
+msgid "External refund of a charge"
+msgstr ""
+
+#. module: payment_charge_request
+#: model:ir.model.fields,field_description:payment_charge_request.field_payment_charge_request__refund_line_ids
+msgid "External refunds"
+msgstr ""
+
+#. module: payment_charge_request
+#: model:ir.model.fields,field_description:payment_charge_request.field_payment_charge_request__first_open_date
+msgid "First opened"
+msgstr ""
+
+#. module: payment_charge_request
+#: model:ir.model.fields,field_description:payment_charge_request.field_payment_charge_request__first_payment_date
+msgid "First payment"
+msgstr ""
+
+#. module: payment_charge_request
+#: model:ir.model.fields,field_description:payment_charge_request.field_payment_charge_request__shared_date
+msgid "First shared"
+msgstr ""
+
+#. module: payment_charge_request
+#: model:ir.model.fields,field_description:payment_charge_request.field_payment_charge_request__message_follower_ids
+msgid "Followers"
+msgstr ""
+
+#. module: payment_charge_request
+#: model:ir.model.fields,field_description:payment_charge_request.field_payment_charge_request__message_partner_ids
+msgid "Followers (Partners)"
+msgstr ""
+
+#. module: payment_charge_request
+#: model:ir.model.fields,help:payment_charge_request.field_payment_charge_request__activity_type_icon
+msgid "Font awesome icon e.g. fa-tasks"
+msgstr ""
+
+#. module: payment_charge_request
+#. odoo-python
+#: code:addons/payment_charge_request/wizards/payment_charge_request_wizard.py:0
+msgid "Give the concept of the charge."
+msgstr ""
+
+#. module: payment_charge_request
+#: model:ir.model.fields,field_description:payment_charge_request.field_payment_charge_request_wizard__has_max_amount
+msgid "Has Max Amount"
+msgstr ""
+
+#. module: payment_charge_request
+#: model:ir.model.fields,field_description:payment_charge_request.field_payment_charge_request__has_message
+msgid "Has Message"
+msgstr ""
+
+#. module: payment_charge_request
+#: model_terms:ir.ui.view,arch_db:payment_charge_request.res_config_settings_view_form_charge
+msgid "History"
+msgstr ""
+
+#. module: payment_charge_request
+#: model:ir.actions.act_window,name:payment_charge_request.action_payment_charge_policy_change
+msgid "History of the charge invoice policy"
+msgstr ""
+
+#. module: payment_charge_request
+#: model:ir.model.fields,field_description:payment_charge_request.field_account_move__id
+#: model:ir.model.fields,field_description:payment_charge_request.field_account_move_line__id
+#: model:ir.model.fields,field_description:payment_charge_request.field_payment_charge_cancel_wizard__id
+#: model:ir.model.fields,field_description:payment_charge_request.field_payment_charge_external_refund__id
+#: model:ir.model.fields,field_description:payment_charge_request.field_payment_charge_policy_change__id
+#: model:ir.model.fields,field_description:payment_charge_request.field_payment_charge_refund__id
+#: model:ir.model.fields,field_description:payment_charge_request.field_payment_charge_refund_request__id
+#: model:ir.model.fields,field_description:payment_charge_request.field_payment_charge_refund_select__id
+#: model:ir.model.fields,field_description:payment_charge_request.field_payment_charge_request__id
+#: model:ir.model.fields,field_description:payment_charge_request.field_payment_charge_request_wizard__id
+#: model:ir.model.fields,field_description:payment_charge_request.field_payment_charge_share_channel__id
+#: model:ir.model.fields,field_description:payment_charge_request.field_payment_transaction__id
+#: model:ir.model.fields,field_description:payment_charge_request.field_res_company__id
+#: model:ir.model.fields,field_description:payment_charge_request.field_res_config_settings__id
+#: model:ir.model.fields,field_description:payment_charge_request.field_res_partner__id
+msgid "ID"
+msgstr ""
+
+#. module: payment_charge_request
+#: model:ir.model.fields,field_description:payment_charge_request.field_payment_charge_request__activity_exception_icon
+msgid "Icon"
+msgstr ""
+
+#. module: payment_charge_request
+#: model:ir.model.fields,help:payment_charge_request.field_payment_charge_request__activity_exception_icon
+msgid "Icon to indicate an exception activity."
+msgstr ""
+
+#. module: payment_charge_request
+#: model:ir.model.fields,help:payment_charge_request.field_payment_charge_request__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr ""
+
+#. module: payment_charge_request
+#: model:ir.model.fields,help:payment_charge_request.field_payment_charge_request__message_has_error
+#: model:ir.model.fields,help:payment_charge_request.field_payment_charge_request__message_has_sms_error
+msgid "If checked, some messages have a delivery error."
+msgstr ""
+
+#. module: payment_charge_request
+#: model:ir.model.fields,field_description:payment_charge_request.field_payment_charge_request__amount_in_progress
+msgid "In progress"
+msgstr ""
+
+#. module: payment_charge_request
+#: model:ir.model.fields,field_description:payment_charge_request.field_payment_charge_request_wizard__info_html
+msgid "Info Html"
+msgstr ""
+
+#. module: payment_charge_request
+#: model:ir.model.fields,field_description:payment_charge_request.field_payment_charge_request__invoice_id
+#: model:ir.model.fields,field_description:payment_charge_request.field_payment_charge_request_wizard__invoice_id
+msgid "Invoice"
+msgstr ""
+
+#. module: payment_charge_request
+#. odoo-python
+#: code:addons/payment_charge_request/models/payment_charge_request.py:0
+#: code:addons/payment_charge_request/wizards/payment_charge_request_wizard.py:0
+msgid "Invoice %(number)s"
+msgstr ""
+
+#. module: payment_charge_request
+#: model:ir.model.fields.selection,name:payment_charge_request.selection__payment_charge_policy_change__new_value__auto_post
+#: model:ir.model.fields.selection,name:payment_charge_request.selection__payment_charge_policy_change__old_value__auto_post
+#: model:ir.model.fields.selection,name:payment_charge_request.selection__res_company__charge_invoice_policy__auto_post
+msgid "Invoice and post when the payment arrives"
+msgstr ""
+
+#. module: payment_charge_request
+#: model:ir.model.fields.selection,name:payment_charge_request.selection__payment_charge_policy_change__new_value__manual
+#: model:ir.model.fields.selection,name:payment_charge_request.selection__payment_charge_policy_change__old_value__manual
+#: model:ir.model.fields.selection,name:payment_charge_request.selection__res_company__charge_invoice_policy__manual
+msgid "Invoice later (payment on account)"
+msgstr ""
+
+#. module: payment_charge_request
+#. odoo-python
+#: code:addons/payment_charge_request/models/payment_charge_request.py:0
+msgid "Invoice paid by other means."
+msgstr ""
+
+#. module: payment_charge_request
+#: model:ir.model.fields,field_description:payment_charge_request.field_payment_charge_request__charge_invoice_ids
+#: model_terms:ir.ui.view,arch_db:payment_charge_request.payment_charge_request_view_form
+msgid "Invoices"
+msgstr ""
+
+#. module: payment_charge_request
+#: model:ir.model.fields,field_description:payment_charge_request.field_payment_charge_request__is_cancelled
+msgid "Is Cancelled"
+msgstr ""
+
+#. module: payment_charge_request
+#: model:ir.model.fields,field_description:payment_charge_request.field_payment_charge_request__message_is_follower
+msgid "Is Follower"
+msgstr ""
+
+#. module: payment_charge_request
+#: model:ir.model,name:payment_charge_request.model_account_move
+msgid "Journal Entry"
+msgstr ""
+
+#. module: payment_charge_request
+#: model:ir.model,name:payment_charge_request.model_account_move_line
+msgid "Journal Item"
+msgstr ""
+
+#. module: payment_charge_request
+#: model:ir.model.fields,field_description:payment_charge_request.field_payment_charge_cancel_wizard__write_uid
+#: model:ir.model.fields,field_description:payment_charge_request.field_payment_charge_external_refund__write_uid
+#: model:ir.model.fields,field_description:payment_charge_request.field_payment_charge_policy_change__write_uid
+#: model:ir.model.fields,field_description:payment_charge_request.field_payment_charge_refund__write_uid
+#: model:ir.model.fields,field_description:payment_charge_request.field_payment_charge_refund_request__write_uid
+#: model:ir.model.fields,field_description:payment_charge_request.field_payment_charge_refund_select__write_uid
+#: model:ir.model.fields,field_description:payment_charge_request.field_payment_charge_request__write_uid
+#: model:ir.model.fields,field_description:payment_charge_request.field_payment_charge_request_wizard__write_uid
+#: model:ir.model.fields,field_description:payment_charge_request.field_payment_charge_share_channel__write_uid
+msgid "Last Updated by"
+msgstr ""
+
+#. module: payment_charge_request
+#: model:ir.model.fields,field_description:payment_charge_request.field_payment_charge_cancel_wizard__write_date
+#: model:ir.model.fields,field_description:payment_charge_request.field_payment_charge_external_refund__write_date
+#: model:ir.model.fields,field_description:payment_charge_request.field_payment_charge_policy_change__write_date
+#: model:ir.model.fields,field_description:payment_charge_request.field_payment_charge_refund__write_date
+#: model:ir.model.fields,field_description:payment_charge_request.field_payment_charge_refund_request__write_date
+#: model:ir.model.fields,field_description:payment_charge_request.field_payment_charge_refund_select__write_date
+#: model:ir.model.fields,field_description:payment_charge_request.field_payment_charge_request__write_date
+#: model:ir.model.fields,field_description:payment_charge_request.field_payment_charge_request_wizard__write_date
+#: model:ir.model.fields,field_description:payment_charge_request.field_payment_charge_share_channel__write_date
+msgid "Last Updated on"
+msgstr ""
+
+#. module: payment_charge_request
+#: model:ir.model.fields,field_description:payment_charge_request.field_payment_charge_request__last_open_date
+msgid "Last opened"
+msgstr ""
+
+#. module: payment_charge_request
+#: model:ir.model.fields,field_description:payment_charge_request.field_payment_charge_request__last_reminder_date
+msgid "Last reminder"
+msgstr ""
+
+#. module: payment_charge_request
+#: model:ir.model.fields,field_description:payment_charge_request.field_payment_charge_request_wizard__public_url
+#: model:payment.charge.share.channel,name:payment_charge_request.share_channel_link
+msgid "Link"
+msgstr ""
+
+#. module: payment_charge_request
+#: model_terms:ir.ui.view,arch_db:payment_charge_request.payment_charge_request_view_form
+msgid "Make a new link"
+msgstr ""
+
+#. module: payment_charge_request
+#: model:ir.model.fields,field_description:payment_charge_request.field_payment_charge_request_wizard__max_amount
+msgid "Max Amount"
+msgstr ""
+
+#. module: payment_charge_request
+#: model:ir.model.fields,field_description:payment_charge_request.field_payment_charge_request__message_has_error
+msgid "Message Delivery error"
+msgstr ""
+
+#. module: payment_charge_request
+#: model:ir.model.fields,field_description:payment_charge_request.field_payment_charge_request__message_ids
+msgid "Messages"
+msgstr ""
+
+#. module: payment_charge_request
+#: model:ir.model.fields,field_description:payment_charge_request.field_payment_charge_request__min_partial_amount
+#: model:ir.model.fields,field_description:payment_charge_request.field_payment_charge_request_wizard__min_partial_amount
+msgid "Minimum payment"
+msgstr ""
+
+#. module: payment_charge_request
+#: model_terms:ir.ui.view,arch_db:payment_charge_request.payment_charge_request_view_search
+msgid "Month of creation"
+msgstr ""
+
+#. module: payment_charge_request
+#: model:ir.model.fields,field_description:payment_charge_request.field_payment_charge_request__my_activity_date_deadline
+msgid "My Activity Deadline"
+msgstr ""
+
+#. module: payment_charge_request
+#: model_terms:ir.ui.view,arch_db:payment_charge_request.payment_charge_request_view_search
+msgid "My charges"
+msgstr ""
+
+#. module: payment_charge_request
+#: model:ir.model.fields,field_description:payment_charge_request.field_payment_charge_share_channel__name
+msgid "Name"
+msgstr ""
+
+#. module: payment_charge_request
+#: model:ir.model.fields,field_description:payment_charge_request.field_payment_charge_request__amount_net
+msgid "Net"
+msgstr ""
+
+#. module: payment_charge_request
+#: model:ir.model.fields,field_description:payment_charge_request.field_payment_charge_request__amount_net_company
+msgid "Net (company currency)"
+msgstr ""
+
+#. module: payment_charge_request
+#. odoo-python
+#: code:addons/payment_charge_request/models/payment_charge_request.py:0
+msgid "New charge"
+msgstr ""
+
+#. module: payment_charge_request
+#: model:ir.model.fields,field_description:payment_charge_request.field_payment_charge_request__activity_date_deadline
+msgid "Next Activity Deadline"
+msgstr ""
+
+#. module: payment_charge_request
+#: model:ir.model.fields,field_description:payment_charge_request.field_payment_charge_request__activity_summary
+msgid "Next Activity Summary"
+msgstr ""
+
+#. module: payment_charge_request
+#: model:ir.model.fields,field_description:payment_charge_request.field_payment_charge_request__activity_type_id
+msgid "Next Activity Type"
+msgstr ""
+
+#. module: payment_charge_request
+#: model_terms:ir.actions.act_window,help:payment_charge_request.action_payment_charge_request
+msgid "No charge yet"
+msgstr ""
+
+#. module: payment_charge_request
+#. odoo-python
+#: code:addons/payment_charge_request/wizards/payment_charge_request_wizard.py:0
+msgid ""
+"No payment method accepts this charge (currency %(currency)s, customer from "
+"%(country)s). Check the company's payment methods."
+msgstr ""
+
+#. module: payment_charge_request
+#. odoo-python
+#: code:addons/payment_charge_request/models/payment_charge_request.py:0
+msgid "No payment method is available for this charge. Contact %(company)s."
+msgstr ""
+
+#. module: payment_charge_request
+#. odoo-python
+#: code:addons/payment_charge_request/models/payment_charge_request.py:0
+msgid "No payment of this charge can be refunded."
+msgstr ""
+
+#. module: payment_charge_request
+#: model:ir.model.fields,field_description:payment_charge_request.field_payment_charge_request__no_reminders
+#: model:ir.model.fields,field_description:payment_charge_request.field_payment_charge_request_wizard__no_reminders
+msgid "No reminders"
+msgstr ""
+
+#. module: payment_charge_request
+#. odoo-python
+#: code:addons/payment_charge_request/wizards/payment_charge_request_wizard.py:0
+msgid "Nothing is left to charge on %(document)s."
+msgstr ""
+
+#. module: payment_charge_request
+#: model:ir.model.fields,field_description:payment_charge_request.field_payment_charge_request__message_needaction_counter
+msgid "Number of Actions"
+msgstr ""
+
+#. module: payment_charge_request
+#: model:ir.model.fields,field_description:payment_charge_request.field_payment_charge_request__message_has_error_counter
+msgid "Number of errors"
+msgstr ""
+
+#. module: payment_charge_request
+#: model:ir.model.fields,help:payment_charge_request.field_payment_charge_request__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr ""
+
+#. module: payment_charge_request
+#: model:ir.model.fields,help:payment_charge_request.field_payment_charge_request__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr ""
+
+#. module: payment_charge_request
+#. odoo-python
+#: code:addons/payment_charge_request/models/payment_charge_request.py:0
+msgid "Only invoicing users can do this on a charge."
+msgstr ""
+
+#. module: payment_charge_request
+#. odoo-python
+#: code:addons/payment_charge_request/wizards/payment_charge_request_wizard.py:0
+msgid "Only posted customer invoices with an amount due can be charged."
+msgstr ""
+
+#. module: payment_charge_request
+#. odoo-python
+#: code:addons/payment_charge_request/models/payment_charge_request.py:0
+msgid ""
+"Only the expiry, the salesperson and the reminders of a charge can be "
+"changed. Create a new charge to ask for something else."
+msgstr ""
+
+#. module: payment_charge_request
+#: model_terms:ir.ui.view,arch_db:payment_charge_request.payment_charge_request_view_search
+msgid "Open"
+msgstr ""
+
+#. module: payment_charge_request
+#: model:ir.model.fields,field_description:payment_charge_request.field_payment_charge_request_wizard__open_charge_ids
+msgid "Open Charge"
+msgstr ""
+
+#. module: payment_charge_request
+#: model:ir.model.fields.selection,name:payment_charge_request.selection__payment_charge_request__state__opened
+msgid "Opened"
+msgstr ""
+
+#. module: payment_charge_request
+#: model:ir.model.fields,field_description:payment_charge_request.field_payment_charge_request__open_count
+msgid "Openings"
+msgstr ""
+
+#. module: payment_charge_request
+#: model:ir.model.fields,field_description:payment_charge_request.field_payment_charge_external_refund__payment_id
+#: model:ir.model.fields,field_description:payment_charge_request.field_payment_charge_refund__payment_id
+msgid "Outgoing payment"
+msgstr ""
+
+#. module: payment_charge_request
+#: model:ir.model.fields,field_description:payment_charge_request.field_payment_charge_request__is_overpaid
+#: model_terms:ir.ui.view,arch_db:payment_charge_request.payment_charge_request_view_search
+msgid "Overpaid"
+msgstr ""
+
+#. module: payment_charge_request
+#: model:ir.model.fields.selection,name:payment_charge_request.selection__payment_charge_request__state__paid
+#: model_terms:ir.ui.view,arch_db:payment_charge_request.payment_charge_request_view_search
+msgid "Paid"
+msgstr ""
+
+#. module: payment_charge_request
+#: model:ir.model.fields,field_description:payment_charge_request.field_payment_charge_request__paid_after_cancel
+msgid "Paid after cancelling"
+msgstr ""
+
+#. module: payment_charge_request
+#: model:ir.model.fields,field_description:payment_charge_request.field_payment_charge_request__paid_date
+msgid "Paid in full"
+msgstr ""
+
+#. module: payment_charge_request
+#: model:ir.model.fields.selection,name:payment_charge_request.selection__payment_charge_request__state__partial
+msgid "Partly paid"
+msgstr ""
+
+#. module: payment_charge_request
+#: model:ir.model.fields.selection,name:payment_charge_request.selection__payment_charge_request__state__partly_refunded
+msgid "Partly refunded"
+msgstr ""
+
+#. module: payment_charge_request
+#: model:ir.model.fields,field_description:payment_charge_request.field_payment_charge_request__partner_has_email
+#: model:ir.model.fields,field_description:payment_charge_request.field_payment_charge_request_wizard__partner_has_email
+msgid "Partner Has Email"
+msgstr ""
+
+#. module: payment_charge_request
+#: model:ir.model.fields,field_description:payment_charge_request.field_payment_charge_request_wizard__partner_readonly
+msgid "Partner Readonly"
+msgstr ""
+
+#. module: payment_charge_request
+#: model:ir.model.fields,field_description:payment_charge_request.field_payment_charge_refund_select__payment_id
+msgid "Payment"
+msgstr ""
+
+#. module: payment_charge_request
+#: model:ir.model,name:payment_charge_request.model_payment_transaction
+msgid "Payment Transaction"
+msgstr ""
+
+#. module: payment_charge_request
+#: model:ir.model.fields,field_description:payment_charge_request.field_payment_charge_request__is_in_progress
+#: model:mail.message.subtype,name:payment_charge_request.mt_charge_in_progress
+msgid "Payment in progress"
+msgstr ""
+
+#. module: payment_charge_request
+#: model:ir.model.fields,field_description:payment_charge_request.field_payment_charge_request__public_url
+msgid "Payment link"
+msgstr ""
+
+#. module: payment_charge_request
+#: model:ir.model.fields,field_description:payment_charge_request.field_payment_charge_request__provider_ids
+#: model:ir.model.fields,field_description:payment_charge_request.field_payment_charge_request_wizard__provider_ids
+msgid "Payment methods"
+msgstr ""
+
+#. module: payment_charge_request
+#: model:ir.model.fields,field_description:payment_charge_request.field_payment_charge_request_wizard__method_names
+msgid "Payment methods offered"
+msgstr ""
+
+#. module: payment_charge_request
+#: model:mail.message.subtype,name:payment_charge_request.mt_charge_failed
+msgid "Payment not completed"
+msgstr ""
+
+#. module: payment_charge_request
+#. odoo-python
+#: code:addons/payment_charge_request/models/payment_charge_request.py:0
+msgid "Payment not completed with %(method)s: %(reason)s"
+msgstr ""
+
+#. module: payment_charge_request
+#. odoo-python
+#: code:addons/payment_charge_request/models/payment_charge_request.py:0
+msgid "Payment of %(amount)s in progress with %(method)s."
+msgstr ""
+
+#. module: payment_charge_request
+#: model:mail.message.subtype,name:payment_charge_request.mt_charge_received
+msgid "Payment received"
+msgstr ""
+
+#. module: payment_charge_request
+#. odoo-python
+#: code:addons/payment_charge_request/models/payment_charge_request.py:0
+msgid "Payment received on the cancelled charge %(ref)s."
+msgstr ""
+
+#. module: payment_charge_request
+#. odoo-python
+#: code:addons/payment_charge_request/models/payment_charge_request.py:0
+msgid "Payment received: %(amount)s with %(method)s. Pending: %(pending)s."
+msgstr ""
+
+#. module: payment_charge_request
+#: model:ir.model.fields,field_description:payment_charge_request.field_payment_charge_request__payment_ids
+#: model_terms:ir.ui.view,arch_db:payment_charge_request.payment_charge_request_view_form
+msgid "Payments"
+msgstr ""
+
+#. module: payment_charge_request
+#: model:ir.model.fields,field_description:payment_charge_request.field_payment_charge_request__amount_payable
+msgid "Pending"
+msgstr ""
+
+#. module: payment_charge_request
+#: model:ir.model.fields,field_description:payment_charge_request.field_res_company__charge_policy_change_ids
+msgid "Policy history"
+msgstr ""
+
+#. module: payment_charge_request
+#: model:ir.model.fields.selection,name:payment_charge_request.selection__payment_charge_request_wizard__step__preview
+#: model_terms:ir.ui.view,arch_db:payment_charge_request.payment_charge_request_wizard_view_form
+msgid "Preview"
+msgstr ""
+
+#. module: payment_charge_request
+#: model:ir.model.fields,field_description:payment_charge_request.field_payment_charge_request_wizard__preview_html
+msgid "Preview Html"
+msgstr ""
+
+#. module: payment_charge_request
+#. odoo-python
+#: code:addons/payment_charge_request/models/payment_charge_request.py:0
+msgid "Processing of the payment %(tx)s of charge %(ref)s failed: %(error)s"
+msgstr ""
+
+#. module: payment_charge_request
+#: model:ir.model.fields,field_description:payment_charge_request.field_res_company__charge_product_id
+#: model:ir.model.fields,field_description:payment_charge_request.field_res_config_settings__charge_product_id
+#: model_terms:ir.ui.view,arch_db:payment_charge_request.res_config_settings_view_form_charge
+msgid "Product of charges without order"
+msgstr ""
+
+#. module: payment_charge_request
+#: model:ir.model.fields,field_description:payment_charge_request.field_payment_charge_request__qr_image
+#: model:ir.model.fields,field_description:payment_charge_request.field_payment_charge_request_wizard__qr_image
+msgid "QR code"
+msgstr ""
+
+#. module: payment_charge_request
+#: model:ir.model.fields,field_description:payment_charge_request.field_payment_charge_cancel_wizard__reason
+#: model:ir.model.fields,field_description:payment_charge_request.field_payment_charge_refund_request__reason
+msgid "Reason"
+msgstr ""
+
+#. module: payment_charge_request
+#: model_terms:ir.ui.view,arch_db:payment_charge_request.res_config_settings_view_form_charge
+msgid ""
+"Receives the accounting tasks of charges; empty: the charge's salesperson."
+msgstr ""
+
+#. module: payment_charge_request
+#: model_terms:ir.ui.view,arch_db:payment_charge_request.payment_charge_external_refund_view_form
+msgid "Record"
+msgstr ""
+
+#. module: payment_charge_request
+#: model:ir.model,name:payment_charge_request.model_payment_charge_external_refund
+msgid "Record an external refund of a charge"
+msgstr ""
+
+#. module: payment_charge_request
+#: model_terms:ir.ui.view,arch_db:payment_charge_request.payment_charge_external_refund_view_form
+#: model_terms:ir.ui.view,arch_db:payment_charge_request.payment_charge_request_view_form
+msgid "Record external refund"
+msgstr ""
+
+#. module: payment_charge_request
+#: model:ir.model.fields,field_description:payment_charge_request.field_payment_charge_refund__user_id
+msgid "Recorded by"
+msgstr ""
+
+#. module: payment_charge_request
+#: model:ir.model.fields,field_description:payment_charge_request.field_payment_charge_request__name
+msgid "Reference"
+msgstr ""
+
+#. module: payment_charge_request
+#: model_terms:ir.ui.view,arch_db:payment_charge_request.payment_charge_refund_select_view_form
+#: model_terms:ir.ui.view,arch_db:payment_charge_request.payment_charge_request_view_form
+msgid "Refund"
+msgstr ""
+
+#. module: payment_charge_request
+#: model:mail.message.subtype,name:payment_charge_request.mt_charge_refund
+msgid "Refund made"
+msgstr ""
+
+#. module: payment_charge_request
+#. odoo-python
+#: code:addons/payment_charge_request/models/payment_charge_request.py:0
+msgid "Refund of %(amount)s recorded."
+msgstr ""
+
+#. module: payment_charge_request
+#. odoo-python
+#: code:addons/payment_charge_request/models/payment_charge_request.py:0
+msgid "Refund on charge %(ref)s: check whether a credit note is due."
+msgstr ""
+
+#. module: payment_charge_request
+#. odoo-python
+#: code:addons/payment_charge_request/wizards/payment_charge_refund_wizards.py:0
+msgid "Refund requested: %(amount)s. Reason: %(reason)s"
+msgstr ""
+
+#. module: payment_charge_request
+#: model:ir.model.fields,field_description:payment_charge_request.field_payment_charge_request__refundable_payment_ids
+msgid "Refundable payments"
+msgstr ""
+
+#. module: payment_charge_request
+#: model:ir.model.fields,field_description:payment_charge_request.field_payment_charge_request__amount_refunded
+#: model:ir.model.fields.selection,name:payment_charge_request.selection__payment_charge_request__state__refunded
+msgid "Refunded"
+msgstr ""
+
+#. module: payment_charge_request
+#: model_terms:ir.ui.view,arch_db:payment_charge_request.payment_charge_request_view_form
+msgid "Refunds"
+msgstr ""
+
+#. module: payment_charge_request
+#: model:ir.model.fields,field_description:payment_charge_request.field_payment_charge_request__reminder_count
+msgid "Reminders"
+msgstr ""
+
+#. module: payment_charge_request
+#: model:ir.model.fields,field_description:payment_charge_request.field_payment_charge_request__reminders_used
+msgid "Reminders Used"
+msgstr ""
+
+#. module: payment_charge_request
+#. odoo-python
+#: code:addons/payment_charge_request/models/payment_charge_request.py:0
+msgid "Reminders can only be sent for charges waiting for payment."
+msgstr ""
+
+#. module: payment_charge_request
+#: model:mail.template,description:payment_charge_request.mail_template_charge_reminder
+msgid "Reminds the customer of a charge not paid yet"
+msgstr ""
+
+#. module: payment_charge_request
+#: model_terms:ir.ui.view,arch_db:payment_charge_request.account_move_view_form_charge
+#: model_terms:ir.ui.view,arch_db:payment_charge_request.res_partner_view_form_charge
+msgid "Request payment"
+msgstr ""
+
+#. module: payment_charge_request
+#: model_terms:ir.ui.view,arch_db:payment_charge_request.payment_charge_refund_request_view_form
+#: model_terms:ir.ui.view,arch_db:payment_charge_request.payment_charge_request_view_form
+msgid "Request refund"
+msgstr ""
+
+#. module: payment_charge_request
+#: model:ir.model.fields,field_description:payment_charge_request.field_payment_charge_request__activity_user_id
+msgid "Responsible User"
+msgstr ""
+
+#. module: payment_charge_request
+#. odoo-python
+#: code:addons/payment_charge_request/models/payment_charge_request.py:0
+msgid "Review and post the invoice of charge %(ref)s."
+msgstr ""
+
+#. module: payment_charge_request
+#: model:ir.model.fields,field_description:payment_charge_request.field_payment_charge_request__message_has_sms_error
+msgid "SMS Delivery error"
+msgstr ""
+
+#. module: payment_charge_request
+#: model:ir.model.fields,field_description:payment_charge_request.field_payment_charge_request__user_id
+#: model_terms:ir.ui.view,arch_db:payment_charge_request.payment_charge_request_view_search
+msgid "Salesperson"
+msgstr ""
+
+#. module: payment_charge_request
+#: model_terms:ir.ui.view,arch_db:payment_charge_request.payment_charge_request_wizard_view_form
+msgid "See the open charges"
+msgstr ""
+
+#. module: payment_charge_request
+#: model:ir.model.fields,field_description:payment_charge_request.field_res_company__charge_customer_receipt
+#: model:ir.model.fields,field_description:payment_charge_request.field_res_config_settings__charge_customer_receipt
+#: model_terms:ir.ui.view,arch_db:payment_charge_request.res_config_settings_view_form_charge
+msgid "Send a receipt to the customer"
+msgstr ""
+
+#. module: payment_charge_request
+#: model_terms:ir.ui.view,arch_db:payment_charge_request.payment_charge_request_view_form
+#: model_terms:ir.ui.view,arch_db:payment_charge_request.payment_charge_request_wizard_view_form
+msgid "Send by email"
+msgstr ""
+
+#. module: payment_charge_request
+#: model_terms:ir.ui.view,arch_db:payment_charge_request.payment_charge_request_view_form
+msgid "Send reminder"
+msgstr ""
+
+#. module: payment_charge_request
+#: model:ir.model.fields.selection,name:payment_charge_request.selection__payment_charge_request__state__sent
+msgid "Sent"
+msgstr ""
+
+#. module: payment_charge_request
+#: model:ir.model.fields,field_description:payment_charge_request.field_payment_charge_share_channel__sequence
+msgid "Sequence"
+msgstr ""
+
+#. module: payment_charge_request
+#: model:ir.model.fields.selection,name:payment_charge_request.selection__payment_charge_request_wizard__step__share
+#: model_terms:ir.ui.view,arch_db:payment_charge_request.payment_charge_request_view_form
+msgid "Share"
+msgstr ""
+
+#. module: payment_charge_request
+#: model:ir.model.fields,field_description:payment_charge_request.field_payment_charge_request__share_channel_ids
+msgid "Shared by"
+msgstr ""
+
+#. module: payment_charge_request
+#: model_terms:ir.ui.view,arch_db:payment_charge_request.payment_charge_request_wizard_view_form
+msgid "Show full size"
+msgstr ""
+
+#. module: payment_charge_request
+#. odoo-python
+#: code:addons/payment_charge_request/wizards/payment_charge_request_wizard.py:0
+msgid "Some payment methods are in test mode: they do not take real money."
+msgstr ""
+
+#. module: payment_charge_request
+#: model:ir.model.fields,field_description:payment_charge_request.field_payment_charge_request__source_display
+#: model:ir.model.fields,field_description:payment_charge_request.field_payment_charge_request_wizard__source_id
+msgid "Source"
+msgstr ""
+
+#. module: payment_charge_request
+#: model:ir.model.fields,field_description:payment_charge_request.field_payment_charge_request__source_model
+#: model:ir.model.fields,field_description:payment_charge_request.field_payment_charge_request_wizard__source_model
+msgid "Source Model"
+msgstr ""
+
+#. module: payment_charge_request
+#: model:ir.model.fields,field_description:payment_charge_request.field_payment_charge_request__source_id
+msgid "Source record"
+msgstr ""
+
+#. module: payment_charge_request
+#: model:ir.model.fields,field_description:payment_charge_request.field_payment_charge_request__state
+#: model_terms:ir.ui.view,arch_db:payment_charge_request.payment_charge_request_view_search
+msgid "State"
+msgstr ""
+
+#. module: payment_charge_request
+#: model:ir.model.fields,help:payment_charge_request.field_payment_charge_request__activity_state
+msgid ""
+"Status based on activities\n"
+"Overdue: Due date is already passed\n"
+"Today: Activity date is today\n"
+"Planned: Future activities."
+msgstr ""
+
+#. module: payment_charge_request
+#: model:ir.model.fields,field_description:payment_charge_request.field_payment_charge_request_wizard__step
+msgid "Step"
+msgstr ""
+
+#. module: payment_charge_request
+#: model:ir.model.fields,field_description:payment_charge_request.field_res_config_settings__charge_product_tax_ids
+msgid "Taxes of the charge product"
+msgstr ""
+
+#. module: payment_charge_request
+#. odoo-python
+#: code:addons/payment_charge_request/wizards/payment_charge_request_wizard.py:0
+msgid "The amount is above the balance due of %(document)s (%(balance)s)."
+msgstr ""
+
+#. module: payment_charge_request
+#. odoo-python
+#: code:addons/payment_charge_request/wizards/payment_charge_request_wizard.py:0
+msgid "The amount must be above zero."
+msgstr ""
+
+#. module: payment_charge_request
+#. odoo-python
+#: code:addons/payment_charge_request/controllers/main.py:0
+msgid "The amount must be between %(min)s and %(max)s."
+msgstr ""
+
+#. module: payment_charge_request
+#: model:ir.model.constraint,message:payment_charge_request.constraint_payment_charge_request_amount_positive
+msgid "The amount of a charge must be above zero."
+msgstr ""
+
+#. module: payment_charge_request
+#. odoo-python
+#: code:addons/payment_charge_request/wizards/payment_charge_refund_wizards.py:0
+msgid "The amount to refund must be above zero and at most %(net)s."
+msgstr ""
+
+#. module: payment_charge_request
+#: model:ir.model.constraint,message:payment_charge_request.constraint_payment_charge_share_channel_code_unique
+msgid "The channel code must be unique."
+msgstr ""
+
+#. module: payment_charge_request
+#. odoo-python
+#: code:addons/payment_charge_request/models/payment_charge_request.py:0
+msgid "The charge %(ref)s could not be invoiced: %(error)s"
+msgstr ""
+
+#. module: payment_charge_request
+#. odoo-python
+#: code:addons/payment_charge_request/models/payment_charge_request.py:0
+msgid "The charge expired without full payment."
+msgstr ""
+
+#. module: payment_charge_request
+#. odoo-python
+#: code:addons/payment_charge_request/wizards/payment_charge_request_wizard.py:0
+msgid "The concept is limited to %(max)s characters."
+msgstr ""
+
+#. module: payment_charge_request
+#: model_terms:ir.ui.view,arch_db:payment_charge_request.payment_charge_request_view_form
+msgid "The current link will stop working. Continue?"
+msgstr ""
+
+#. module: payment_charge_request
+#. odoo-python
+#: code:addons/payment_charge_request/models/payment_charge_request.py:0
+#: model_terms:ir.ui.view,arch_db:payment_charge_request.payment_charge_request_wizard_view_form
+msgid "The customer has no email address."
+msgstr ""
+
+#. module: payment_charge_request
+#. odoo-python
+#: code:addons/payment_charge_request/models/payment_charge_request.py:0
+msgid "The customer opened the payment link."
+msgstr ""
+
+#. module: payment_charge_request
+#. odoo-python
+#: code:addons/payment_charge_request/models/payment_charge_request.py:0
+#: code:addons/payment_charge_request/wizards/payment_charge_request_wizard.py:0
+msgid "The expiry date has already passed."
+msgstr ""
+
+#. module: payment_charge_request
+#. odoo-python
+#: code:addons/payment_charge_request/models/payment_charge_request.py:0
+msgid "The expiry of a paid, refunded or cancelled charge cannot be changed."
+msgstr ""
+
+#. module: payment_charge_request
+#: model:ir.model.constraint,message:payment_charge_request.constraint_payment_charge_request_access_key_unique
+msgid "The key of a payment link must be unique."
+msgstr ""
+
+#. module: payment_charge_request
+#. odoo-python
+#: code:addons/payment_charge_request/wizards/payment_charge_request_wizard.py:0
+msgid "The minimum payment cannot be above the amount."
+msgstr ""
+
+#. module: payment_charge_request
+#. odoo-python
+#: code:addons/payment_charge_request/wizards/payment_charge_request_wizard.py:0
+msgid "The minimum payment must be above zero."
+msgstr ""
+
+#. module: payment_charge_request
+#. odoo-python
+#: code:addons/payment_charge_request/models/payment_charge_refund.py:0
+msgid "The payment %(payment)s is already used up by other refunds."
+msgstr ""
+
+#. module: payment_charge_request
+#. odoo-python
+#: code:addons/payment_charge_request/models/payment_charge_policy_change.py:0
+msgid "The policy history cannot be changed."
+msgstr ""
+
+#. module: payment_charge_request
+#. odoo-python
+#: code:addons/payment_charge_request/models/payment_charge_policy_change.py:0
+msgid "The policy history cannot be deleted."
+msgstr ""
+
+#. module: payment_charge_request
+#. odoo-python
+#: code:addons/payment_charge_request/models/payment_charge_request.py:0
+msgid "The product of charges without order is missing in Settings."
+msgstr ""
+
+#. module: payment_charge_request
+#: model_terms:ir.ui.view,arch_db:payment_charge_request.res_config_settings_view_form_charge
+msgid "The product of the invoices of charges without order."
+msgstr ""
+
+#. module: payment_charge_request
+#. odoo-python
+#: code:addons/payment_charge_request/wizards/payment_charge_refund_wizards.py:0
+msgid ""
+"The refunded amount must be above zero and at most the payment's amount and "
+"the charge's net."
+msgstr ""
+
+#. module: payment_charge_request
+#: model:ir.model.constraint,message:payment_charge_request.constraint_payment_charge_refund_amount_positive
+msgid "The refunded amount must be above zero."
+msgstr ""
+
+#. module: payment_charge_request
+#. odoo-python
+#: code:addons/payment_charge_request/wizards/payment_charge_request_wizard.py:0
+msgid "There are already %(count)s open charge(s) for this customer."
+msgstr ""
+
+#. module: payment_charge_request
+#. odoo-python
+#: code:addons/payment_charge_request/controllers/main.py:0
+msgid "There is a payment of %(amount)s in progress."
+msgstr ""
+
+#. module: payment_charge_request
+#. odoo-python
+#: code:addons/payment_charge_request/models/payment_charge_request.py:0
+msgid "This charge expired on %(date)s. Ask %(company)s for a new link."
+msgstr ""
+
+#. module: payment_charge_request
+#. odoo-python
+#: code:addons/payment_charge_request/models/payment_charge_request.py:0
+msgid "This charge has nothing left to invoice."
+msgstr ""
+
+#. module: payment_charge_request
+#. odoo-python
+#: code:addons/payment_charge_request/models/payment_charge_request.py:0
+msgid "This charge is paid. Thank you."
+msgstr ""
+
+#. module: payment_charge_request
+#. odoo-python
+#: code:addons/payment_charge_request/models/payment_charge_request.py:0
+msgid "This charge was cancelled. If in doubt, contact %(company)s."
+msgstr ""
+
+#. module: payment_charge_request
+#. odoo-python
+#: code:addons/payment_charge_request/wizards/payment_charge_request_wizard.py:0
+msgid "This contact belongs to another company."
+msgstr ""
+
+#. module: payment_charge_request
+#: model_terms:ir.ui.view,arch_db:payment_charge_request.charge_summary
+msgid "This is a test payment: it is not real."
+msgstr ""
+
+#. module: payment_charge_request
+#. odoo-python
+#: code:addons/payment_charge_request/controllers/main.py:0
+msgid "This link is not valid."
+msgstr ""
+
+#. module: payment_charge_request
+#. odoo-python
+#: code:addons/payment_charge_request/wizards/payment_charge_refund_wizards.py:0
+msgid "This payment cannot be refunded."
+msgstr ""
+
+#. module: payment_charge_request
+#: model_terms:ir.ui.view,arch_db:payment_charge_request.res_config_settings_view_form_charge
+msgid ""
+"This product has no tax: the invoices of charges without order will carry no"
+" tax."
+msgstr ""
+
+#. module: payment_charge_request
+#: model:ir.model.fields,field_description:payment_charge_request.field_payment_charge_request__tz
+msgid "Time zone"
+msgstr ""
+
+#. module: payment_charge_request
+#: model_terms:ir.ui.view,arch_db:payment_charge_request.payment_charge_request_view_list
+msgid "Total"
+msgstr ""
+
+#. module: payment_charge_request
+#: model:ir.model.fields,help:payment_charge_request.field_payment_charge_request__amount_invoiced
+msgid "Total of the charge's invoices that are not cancelled."
+msgstr ""
+
+#. module: payment_charge_request
+#: model_terms:ir.ui.view,arch_db:payment_charge_request.payment_charge_request_view_form
+msgid "Tracking"
+msgstr ""
+
+#. module: payment_charge_request
+#: model:ir.model.fields,field_description:payment_charge_request.field_payment_charge_request__transaction_ids
+msgid "Transactions"
+msgstr ""
+
+#. module: payment_charge_request
+#: model:ir.model.fields,help:payment_charge_request.field_payment_charge_request__activity_exception_decoration
+msgid "Type of the exception activity on record."
+msgstr ""
+
+#. module: payment_charge_request
+#. odoo-python
+#: code:addons/payment_charge_request/models/payment_charge_request.py:0
+msgid "Unsupported search on the expiry flag."
+msgstr ""
+
+#. module: payment_charge_request
+#: model_terms:ir.actions.act_window,help:payment_charge_request.action_payment_charge_request
+msgid "Use \"Charge\" on a contact or on an invoice to send a payment link."
+msgstr ""
+
+#. module: payment_charge_request
+#. odoo-python
+#: code:addons/payment_charge_request/models/payment_charge_request.py:0
+msgid ""
+"We received your payment and it is being confirmed. There is no need to pay "
+"again."
+msgstr ""
+
+#. module: payment_charge_request
+#: model:ir.model.fields,field_description:payment_charge_request.field_payment_charge_request__website_message_ids
+msgid "Website Messages"
+msgstr ""
+
+#. module: payment_charge_request
+#: model:ir.model.fields,help:payment_charge_request.field_payment_charge_request__website_message_ids
+msgid "Website communication history"
+msgstr ""
+
+#. module: payment_charge_request
+#: model:ir.model.fields,help:payment_charge_request.field_res_company__charge_invoice_policy
+#: model:ir.model.fields,help:payment_charge_request.field_res_config_settings__charge_invoice_policy
+msgid ""
+"What fiscal document follows a charge's payment that no invoice covers."
+msgstr ""
+
+#. module: payment_charge_request
+#: model_terms:ir.ui.view,arch_db:payment_charge_request.res_config_settings_view_form_charge
+msgid "What fiscal document follows a payment that no invoice covers."
+msgstr ""
+
+#. module: payment_charge_request
+#: model:payment.charge.share.channel,name:payment_charge_request.share_channel_whatsapp
+msgid "WhatsApp"
+msgstr ""
+
+#. module: payment_charge_request
+#: model_terms:ir.ui.view,arch_db:payment_charge_request.payment_charge_request_view_search
+msgid "With payment in progress"
+msgstr ""
+
+#. module: payment_charge_request
+#. odoo-python
+#: code:addons/payment_charge_request/models/res_company.py:0
+msgid "You are not allowed to change the setting \"%(setting)s\"."
+msgstr ""
+
+#. module: payment_charge_request
+#. odoo-python
+#: code:addons/payment_charge_request/wizards/payment_charge_request_wizard.py:0
+msgid "You are not allowed to create charges."
+msgstr ""
+
+#. module: payment_charge_request
+#. odoo-python
+#: code:addons/payment_charge_request/wizards/payment_charge_request_wizard.py:0
+msgid "You cannot create a charge in this company."
+msgstr ""
+
+#. module: payment_charge_request
+#: model_terms:ir.ui.view,arch_db:payment_charge_request.payment_charge_request_wizard_view_form
+msgid "e.g. Set of chairs (advance)"
+msgstr ""
+
+#. module: payment_charge_request
+#. odoo-python
+#: code:addons/payment_charge_request/wizards/payment_charge_request_wizard.py:0
+msgid "no country"
+msgstr ""
+
+#. module: payment_charge_request
+#. odoo-python
+#: code:addons/payment_charge_request/models/payment_charge_request.py:0
+msgid "none"
+msgstr ""
+
+#. module: payment_charge_request
+#: model:mail.template,subject:payment_charge_request.mail_template_charge_receipt
+msgid "{{ object.company_id.name }}: payment received {{ object.name }}"
+msgstr ""
+
+#. module: payment_charge_request
+#: model:mail.template,subject:payment_charge_request.mail_template_charge_request
+msgid "{{ object.company_id.name }}: payment request {{ object.name }}"
+msgstr ""
+
+#. module: payment_charge_request
+#: model:mail.template,subject:payment_charge_request.mail_template_charge_reminder
+msgid "{{ object.company_id.name }}: reminder of payment {{ object.name }}"
+msgstr ""
