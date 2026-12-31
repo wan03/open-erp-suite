@@ -7,6 +7,8 @@ pendiente" with the reason, gives the treasury managers an activity, and is
 retried by the button and the hourly job (acceptance test 20 and the issue's
 failure cases)."""
 
+import psycopg2
+
 from odoo.exceptions import AccessError
 from odoo.tests import tagged
 from odoo.tools import mute_logger
@@ -248,6 +250,28 @@ class TestFailures(CryptoReceiptCommon):
             tx,
             "No se pudo registrar el cobro en criptoactivos: tiempo de espera agotado",
         )
+        self.fake_lines[REF] = [self.btc_line()]
+        with self.frozen("2027-01-15 15:00:00"):
+            self.env["payment.transaction"]._cron_crypto_retry_pending()
+        self.assertRecorded(tx)
+
+    def test_concurrent_update(self):
+        """R39: a concurrent update or a lock met while recording the receipt
+        does not make the customer's payment fail: the transaction is pending
+        and the hourly job retries."""
+        self.make_policy()
+        invoice = self.w1_invoice()
+        self.fake_lines[REF] = psycopg2.errors.SerializationFailure(
+            "could not serialize access due to concurrent update"
+        )
+        tx = self.transaction(self.btcpay, invoice, REF)
+        with mute_logger(
+            "odoo.addons.payment_crypto_receipt.models.payment_transaction"
+        ):
+            self.settle(tx, TX_DONE)
+        self.assertPaymentUntouched(tx, invoice)
+        self.assertTrue(tx.crypto_pending)
+        self.assertIn("could not serialize", tx.crypto_error)
         self.fake_lines[REF] = [self.btc_line()]
         with self.frozen("2027-01-15 15:00:00"):
             self.env["payment.transaction"]._cron_crypto_retry_pending()

@@ -167,13 +167,12 @@ class PaymentTransaction(models.Model):
                 error = self._crypto_after_duplicate(attempt["refs"])
             else:
                 error = self._crypto_message_error(exc.pgerror or str(exc))
-        except psycopg2.OperationalError:
-            # a concurrent update or a lock: let Odoo retry the whole
-            # transaction, as it does for Community's own code
-            raise
         except (UserError, ValidationError) as exc:
             error = exc.args[0]
         except Exception as exc:
+            # anything else, a concurrent update or a lock included: the
+            # savepoint is rolled back, Community's payment stays, the hourly
+            # job retries
             _logger.warning(
                 "The crypto receipt of transaction %s could not be recorded.",
                 self.reference,
@@ -226,8 +225,6 @@ class PaymentTransaction(models.Model):
         try:
             with self.env.cr.savepoint():
                 self._crypto_notify_pending(message)
-        except psycopg2.OperationalError:
-            raise
         except Exception:
             _logger.warning(
                 "Could not log or notify the pending crypto receipt of %s.",
@@ -287,8 +284,6 @@ class PaymentTransaction(models.Model):
                     [ACTIVITY_TYPE],
                     feedback=self.env._("The crypto receipt was recorded."),
                 )
-        except psycopg2.OperationalError:
-            raise
         except Exception:
             _logger.warning(
                 "Could not close the activities of the crypto receipt of %s.",
