@@ -1,0 +1,52 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* website_sale_resource_booking_payment_hold
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+
+#. module: website_sale_resource_booking_payment_hold
+#. odoo-python
+#: code:addons/website_sale_resource_booking_payment_hold/models/sale_order.py:0
+msgid "Booking released before payment"
+msgstr "Reserva liberada antes del pago"
+
+#. module: website_sale_resource_booking_payment_hold
+#: model:ir.model.fields,field_description:website_sale_resource_booking_payment_hold.field_payment_provider__booking_hold_hours
+msgid "Hold shop bookings while the payment is confirmed (hours)"
+msgstr "Mantener reservas mientras se confirma el pago (horas)"
+
+#. module: website_sale_resource_booking_payment_hold
+#: model_terms:ir.ui.view,arch_db:website_sale_resource_booking_payment_hold.payment_provider_form
+msgid "Shop bookings"
+msgstr "Reservas de la tienda"
+
+#. module: website_sale_resource_booking_payment_hold
+#. odoo-python
+#: code:addons/website_sale_resource_booking_payment_hold/models/sale_order.py:0
+msgid ""
+"The payment arrived, but the booking %(booking)s had already been released. "
+"Reschedule the appointment with the customer or refund the payment."
+msgstr ""
+"El pago llegó, pero la reserva %(booking)s ya se había liberado. Reprograme "
+"la cita con el cliente o devuélvale el pago."
+
+#. module: website_sale_resource_booking_payment_hold
+#: model:ir.model.fields,help:website_sale_resource_booking_payment_hold.field_payment_provider__booking_hold_hours
+msgid ""
+"When a payment for a shop order with bookings becomes pending, its bookings "
+"stay held for this many hours from that moment. 0 keeps the usual hold of "
+"the bookable product."
+msgstr ""
+"Cuando el pago de un pedido de la tienda con reservas queda pendiente, sus "
+"reservas siguen apartadas durante estas horas a partir de ese momento. Con 0"
+" se mantiene el plazo habitual del producto reservable."

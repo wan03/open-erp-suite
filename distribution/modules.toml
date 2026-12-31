@@ -644,6 +644,13 @@ source = "suite"
 licence = "AGPL-3"
 covers = "Bookings sold in the web shop: the visitor picks a time before paying"
 
+# M5 of specs/payment_btcpay_coins.md (issue #248): generic for any payment provider,
+# needs no BTCPay module. In no profile.
+[module.website_sale_resource_booking_payment_hold]
+source = "suite"
+licence = "AGPL-3"
+covers = "Shop bookings held while their online payment is confirmed"
+
 # Dependencies of the modules above, named by no profile ------------------------
 
 [module.account_payment_base_oca]
