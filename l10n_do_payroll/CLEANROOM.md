@@ -3,10 +3,9 @@
 - Spec: specs/l10n_do_payroll.md @ 267fe3a8ad6d2d0473c9fc95c5363f1432b5ea28: items I1 to
   I4 (sections A to E and the parts of F, G and I those items name, Appendices A, B and
   D), as assigned by issue #253; items I5 to I7 (sections G and H, R69-R81 of section I,
-  decisions D1-D4 and D10), as assigned by issue #282; items I8 to I10 (sections K, L,
-  M and O: R82-R87, R89-R97, R105, R106), as assigned by issue #293; each with its
-  acceptance tests.
-  The spec's open questions take their defaults.
+  decisions D1-D4 and D10), as assigned by issue #282; items I8 to I10 (sections K, L, M
+  and O: R82-R87, R89-R97, R105, R106), as assigned by issue #293; each with its
+  acceptance tests. The spec's open questions take their defaults.
 - Spec sources: specs/\_sources/l10n_do_payroll.md @
   267fe3a8ad6d2d0473c9fc95c5363f1432b5ea28 (not read by the implementation sessions, as
   `standards/role-impl.md` requires)

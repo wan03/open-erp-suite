@@ -9,12 +9,8 @@
         <field name="name">Pay stub</field>
         <field name="model">hr.payslip</field>
         <field name="report_type">qweb-pdf</field>
-        <field
-            name="report_name"
-        >l10n_do_payroll.report_volante_pago_template</field>
-        <field
-            name="report_file"
-        >l10n_do_payroll.report_volante_pago_template</field>
+        <field name="report_name">l10n_do_payroll.report_volante_pago_template</field>
+        <field name="report_file">l10n_do_payroll.report_volante_pago_template</field>
         <field name="print_report_name">'Volante - %s' % (object.number or '')</field>
         <field name="binding_model_id" ref="payroll.model_hr_payslip" />
         <field name="binding_type">report</field>
@@ -35,21 +31,43 @@
                     </p>
                     <table class="table table-sm table-borderless">
                         <tr>
-                            <td><strong>Company</strong></td>
-                            <td><span t-out="o.company_id.name" /></td>
-                            <td><strong>RNC</strong></td>
-                            <td><span t-out="o.company_id.vat or ''" /></td>
+                            <td>
+                                <strong>Company</strong>
+                            </td>
+                            <td>
+                                <span t-out="o.company_id.name" />
+                            </td>
+                            <td>
+                                <strong>RNC</strong>
+                            </td>
+                            <td>
+                                <span t-out="o.company_id.vat or ''" />
+                            </td>
                         </tr>
                         <tr>
-                            <td><strong>Employee</strong></td>
-                            <td><span t-out="o.employee_id.name" /></td>
-                            <td><strong t-out="doc['document_label']" /></td>
-                            <td><span t-out="doc['document']" /></td>
+                            <td>
+                                <strong>Employee</strong>
+                            </td>
+                            <td>
+                                <span t-out="o.employee_id.name" />
+                            </td>
+                            <td>
+                                <strong t-out="doc['document_label']" />
+                            </td>
+                            <td>
+                                <span t-out="doc['document']" />
+                            </td>
                         </tr>
                         <tr>
-                            <td><strong>NSS</strong></td>
-                            <td><span t-out="o.employee_id.ssnid or ''" /></td>
-                            <td><strong>Job position</strong></td>
+                            <td>
+                                <strong>NSS</strong>
+                            </td>
+                            <td>
+                                <span t-out="o.employee_id.ssnid or ''" />
+                            </td>
+                            <td>
+                                <strong>Job position</strong>
+                            </td>
                             <td>
                                 <span
                                     t-out="o.employee_id.job_id.name or o.employee_id.job_title or ''"
@@ -57,11 +75,15 @@
                             </td>
                         </tr>
                         <tr>
-                            <td><strong>Department</strong></td>
+                            <td>
+                                <strong>Department</strong>
+                            </td>
                             <td>
                                 <span t-out="o.employee_id.department_id.name or ''" />
                             </td>
-                            <td><strong>Hire date</strong></td>
+                            <td>
+                                <strong>Hire date</strong>
+                            </td>
                             <td>
                                 <span
                                     t-if="doc['hire_date']"
@@ -71,7 +93,9 @@
                             </td>
                         </tr>
                         <tr>
-                            <td><strong>Period</strong></td>
+                            <td>
+                                <strong>Period</strong>
+                            </td>
                             <td>
                                 <span t-field="o.date_from" />
                                 -
@@ -80,7 +104,9 @@
                                     (<t t-out="doc['fortnight']" />)
                                 </span>
                             </td>
-                            <td><strong>Pay date</strong></td>
+                            <td>
+                                <strong>Pay date</strong>
+                            </td>
                             <td>
                                 <span
                                     t-out="o.date or o.date_to"
@@ -89,8 +115,12 @@
                             </td>
                         </tr>
                         <tr>
-                            <td><strong>Number</strong></td>
-                            <td><span t-out="o.number or ''" /></td>
+                            <td>
+                                <strong>Number</strong>
+                            </td>
+                            <td>
+                                <span t-out="o.number or ''" />
+                            </td>
                             <td />
                             <td />
                         </tr>
@@ -105,7 +135,9 @@
                     </thead>
                     <tbody>
                         <tr t-foreach="doc['earnings']" t-as="row">
-                            <td><span t-out="row['name']" /></td>
+                            <td>
+                                <span t-out="row['name']" />
+                            </td>
                             <td class="text-end">
                                 <span t-out="row['amount']" />
                             </td>
@@ -121,7 +153,9 @@
                     </thead>
                     <tbody>
                         <tr t-foreach="doc['deductions']" t-as="row">
-                            <td><span t-out="row['name']" /></td>
+                            <td>
+                                <span t-out="row['name']" />
+                            </td>
                             <td class="text-end">
                                 <span t-out="row['amount']" />
                             </td>
@@ -131,7 +165,9 @@
                 <div name="footer">
                     <table class="table table-sm">
                         <tr>
-                            <td><strong>Net pay</strong></td>
+                            <td>
+                                <strong>Net pay</strong>
+                            </td>
                             <td class="text-end">
                                 <strong t-out="doc['net']" />
                             </td>

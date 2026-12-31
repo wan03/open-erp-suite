@@ -252,9 +252,7 @@ class TestAccounting(DoAccountingCase):
         )
         self.assertEqual({row[4] for row in self.rows(move)} - {""}, {"Proyecto"})
         self.assertEqual(len(expense), 5)
-        self.assertFalse(
-            any((move.line_ids - expense).mapped("analytic_distribution"))
-        )
+        self.assertFalse(any((move.line_ids - expense).mapped("analytic_distribution")))
         # Without a version or department account, the rule's applies.
         nobody = self._employee("Nadia Sin Departamento", 60000.0, "99900000102")
         move = self.confirm_balanced(self.payslip(nobody, 2026, 3))

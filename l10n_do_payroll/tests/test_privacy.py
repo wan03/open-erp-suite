@@ -221,9 +221,7 @@ class TestPrivacy(DoPrivacyMixin, DoMonthlyCase):
         """R94: the payslip document and its email are for payroll officers
         and managers."""
         report = self.env.ref(REPORT)
-        self.assertEqual(
-            report.group_ids, self.env.ref("payroll.group_payroll_user")
-        )
+        self.assertEqual(report.group_ids, self.env.ref("payroll.group_payroll_user"))
         template = self.env.ref("l10n_do_payroll.mail_template_volante_pago")
         self.assertEqual(template.model, "hr.payslip")
         self._officer_manages_ventas()

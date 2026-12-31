@@ -398,9 +398,7 @@ class HrPayslip(models.Model):
         for company in self.company_id:
             company._l10n_do_payroll_ensure_sequence()
             payslips = self.filtered(lambda p, company=company: p.company_id == company)
-            res = super(
-                HrPayslip, payslips.sudo().with_company(company)
-            ).refund_sheet()
+            res = super(HrPayslip, payslips.sudo().with_company(company)).refund_sheet()
             refunds += payslips.sudo().refunded_id.ids
         res["domain"] = [("id", "in", refunds)]
         dominican.write(

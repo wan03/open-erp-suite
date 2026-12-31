@@ -118,7 +118,9 @@ class ResCompany(models.Model):
             if not rule:
                 continue
             rule = rule.sudo().with_company(self)
-            for field, code in zip(("account_debit", "account_credit"), codes):
+            for field, code in zip(
+                ("account_debit", "account_credit"), codes, strict=False
+            ):
                 if not code or rule[field]:
                     continue
                 account = self._l10n_do_payroll_account(code)

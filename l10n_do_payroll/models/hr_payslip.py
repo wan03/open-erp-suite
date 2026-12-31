@@ -273,9 +273,7 @@ class HrPayslip(models.Model):
         for payslip in self.filtered(lambda p: not p.number):
             company = payslip.company_id
             company._l10n_do_payroll_ensure_sequence()
-            payslip.number = Sequence.with_company(company).next_by_code(
-                "salary.slip"
-            )
+            payslip.number = Sequence.with_company(company).next_by_code("salary.slip")
 
     def _get_baselocaldict(self, contracts):
         localdict = super()._get_baselocaldict(contracts)

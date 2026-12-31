@@ -121,9 +121,7 @@ class TestDocument(DoDocumentMixin, DoMonthlyCase):
         for name in ("header", "earnings", "deductions", "footer"):
             with self.subTest(block=name):
                 self.assertEqual(len(arch.xpath(f"//*[@name='{name}']")), 1)
-        self.assertEqual(
-            report.with_context(lang="es_DO").name, "Volante de pago"
-        )
+        self.assertEqual(report.with_context(lang="es_DO").name, "Volante de pago")
 
     def test_mail_template_renders_with_empty_fields(self):
         """Odoo renders each mail template on an existing record when the
@@ -153,9 +151,9 @@ class TestDocument(DoDocumentMixin, DoMonthlyCase):
         )[slip.id]
         self.assertIn("Volante de pago", subject)
         self.assertIn(slip.number, subject)
-        body = template.with_context(lang="es_DO")._render_field(
-            "body_html", slip.ids
-        )[slip.id]
+        body = template.with_context(lang="es_DO")._render_field("body_html", slip.ids)[
+            slip.id
+        ]
         self.assertIn("Ana Ficticia Pérez", body)
         self.assertNotIn("52,967.35", body, "amounts stay in the document")
 
