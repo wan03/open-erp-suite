@@ -12,9 +12,8 @@ class TestCurrency(RentalDepositCommon):
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
-        # A currency other than the company's (rental_return's test company
-        # is created with DOP, but a chart may change it, so this does not
-        # rely on it).
+        # A currency other than the company's (DOP in rental_return's test
+        # data; this does not rely on it).
         cls.foreign = cls.env.ref("base.EUR")
         if cls.foreign == cls.company.currency_id:
             cls.foreign = cls.env.ref("base.USD")

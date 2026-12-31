@@ -446,8 +446,8 @@ class RentalDeposit(models.Model):
     def _rental_deposit_create_document(self, amount, move_type, role):
         """R97: a deposit invoice (or a credit note of a decrease), its line
         on the deposit account, posted."""
-        # TODO(.fleet/questions.md, question 1): posted at once, so the
-        # deposit account holds the invoice before it is paid.
+        # Posted at once (maintainer's answer on #269): the deposit account
+        # holds the invoice before it is paid.
         self.ensure_one()
         company = self.company_id
         account = company._rental_deposit_account()
@@ -1079,9 +1079,8 @@ class RentalDeposit(models.Model):
             )
             < 0
         ]
-        # TODO(.fleet/questions.md, question 2): one credit note cannot be
-        # split at will between several partly applied documents; confirm
-        # the limit or make one credit note per document.
+        # One credit note cannot be split at will between several partly
+        # applied documents; the maintainer accepted this limit (#269).
         if len(partials) > 1:
             raise UserError(
                 self.env._(

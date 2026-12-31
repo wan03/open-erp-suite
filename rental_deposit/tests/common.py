@@ -55,13 +55,6 @@ class RentalDepositCommon(RentalReturnCommon):
             order="sequence, id",
             limit=1,
         )
-        # A charges and deposits manager handles the deposits of every
-        # salesperson's orders.
-        # TODO(.fleet/questions.md, question 3): should the manager group
-        # of rental_return imply this?
-        cls.user_mgr.group_ids += cls.env.ref(
-            "sales_team.group_sale_salesman_all_leads"
-        )
         company.write(
             {
                 "rental_deposit_account_id": cls.deposit_account.id,
