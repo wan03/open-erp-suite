@@ -5,3 +5,4 @@ from . import res_company
 from . import res_config_settings
 from . import fsm_template
 from . import fsm_order
+from . import ir_attachment

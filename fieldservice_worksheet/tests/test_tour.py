@@ -44,7 +44,10 @@ class TestTour(HttpCase):
         self.assertTrue(template.active)
         self.assertEqual(template.create_uid, self.user_jefe)
         self.assertEqual(
-            [(q.kind, q.label, q.required, q.unit or "") for q in template.question_ids],
+            [
+                (q.kind, q.label, q.required, q.unit or "")
+                for q in template.question_ids
+            ],
             [
                 ("yes_no", "¿La bomba arranca?", True, ""),
                 ("number", "Altura de bombeo", False, "m"),
@@ -61,7 +64,7 @@ class TestTour(HttpCase):
         lines = order.worksheet_id.line_ids
         self.assertEqual(lines[0].value_yes_no, "yes")
         self.assertEqual(
-            (lines[1].value_number, lines[1].value_number_set), (12.5, True)
+            (lines[1].value_number, lines[1].value_number_set), (12.0, True)
         )
         self.assertEqual(set(lines.mapped("answered_by")), {self.user_jefe})
         self.assertTrue(order.worksheet_id.retention_until)

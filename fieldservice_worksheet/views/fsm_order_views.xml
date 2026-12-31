@@ -1,2 +1,190 @@
 <?xml version="1.0" encoding="utf-8" ?>
-<odoo />
+<!-- Copyright 2026 open-erp-suite contributors
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <record id="fsm_order_form" model="ir.ui.view">
+        <field name="name">fsm.order.form.worksheet</field>
+        <field name="model">fsm.order</field>
+        <field name="inherit_id" ref="fieldservice.fsm_order_form" />
+        <field name="arch" type="xml">
+            <xpath expr="//sheet/div[@name='button_box']" position="after">
+                <div
+                    class="alert alert-warning o_fsm_pending_box"
+                    role="status"
+                    invisible="is_closed or not fsm_pending_html"
+                >
+                    <field name="fsm_pending_html" nolabel="1" readonly="1" />
+                </div>
+            </xpath>
+            <xpath expr="//field[@name='type']" position="after">
+                <field
+                    name="worksheet_template_id"
+                    readonly="not fsm_worksheet_template_editable"
+                    groups="fieldservice.group_fsm_dispatcher"
+                    options="{'no_create': True}"
+                />
+                <field name="fsm_worksheet_template_editable" invisible="1" />
+            </xpath>
+            <xpath expr="//notebook/page[@name='planning_page']" position="before">
+                <page
+                    string="Worksheet"
+                    name="fsm_worksheet_page"
+                    invisible="not worksheet_id"
+                >
+                    <div class="d-flex flex-wrap align-items-baseline gap-3 mb-2">
+                        <field
+                            name="worksheet_id"
+                            readonly="1"
+                            options="{'no_open': True}"
+                            class="fw-bold"
+                        />
+                        <field
+                            name="worksheet_progress"
+                            class="o_fsm_worksheet_progress text-muted"
+                        />
+                        <button
+                            name="action_fsm_worksheet_recopy"
+                            type="object"
+                            string="Copy the template again"
+                            class="btn-link"
+                            groups="fieldservice.group_fsm_dispatcher"
+                            invisible="not fsm_worksheet_template_editable or is_closed"
+                        />
+                    </div>
+                    <field
+                        name="worksheet_line_ids"
+                        nolabel="1"
+                        readonly="is_closed"
+                        context="{'fsm_answer_origin': 'office'}"
+                    >
+                        <list
+                            editable="bottom"
+                            create="0"
+                            delete="0"
+                            decoration-bf="kind == 'section'"
+                        >
+                            <field name="sequence" column_invisible="True" />
+                            <field name="kind" column_invisible="True" />
+                            <field name="is_answered" column_invisible="True" />
+                            <field name="label" readonly="1" />
+                            <field
+                                name="required_label"
+                                class="o_fsm_worksheet_required"
+                                decoration-danger="required and not is_answered"
+                                nolabel="1"
+                            />
+                            <field name="required" column_invisible="True" />
+                            <field
+                                name="value_yes_no"
+                                string="Yes / No"
+                                invisible="kind != 'yes_no'"
+                            />
+                            <field
+                                name="number_input"
+                                string="Number"
+                                invisible="kind != 'number'"
+                            />
+                            <field
+                                name="unit"
+                                readonly="1"
+                                invisible="kind != 'number'"
+                                nolabel="1"
+                            />
+                            <field
+                                name="value_text"
+                                string="Text"
+                                invisible="kind != 'text'"
+                            />
+                            <field
+                                name="value_option_id"
+                                string="Option"
+                                invisible="kind != 'choice'"
+                                options="{'no_create': True, 'no_open': True}"
+                            />
+                            <field
+                                name="photo_ids"
+                                widget="many2many_binary"
+                                string="Photos"
+                                invisible="kind != 'photo'"
+                                options="{'accepted_file_extensions': 'image/jpeg,image/png,image/webp'}"
+                            />
+                            <field name="help" optional="hide" readonly="1" />
+                            <field name="answered_by" optional="hide" />
+                            <field name="answered_on" optional="hide" />
+                            <field name="answer_origin" optional="hide" />
+                            <button
+                                name="action_fsm_clear_answer"
+                                type="object"
+                                icon="fa-eraser"
+                                title="Clear answer"
+                                invisible="not is_answered or parent.is_closed"
+                            />
+                        </list>
+                    </field>
+                </page>
+            </xpath>
+            <xpath expr="//notebook" position="inside">
+                <page
+                    string="Answer History"
+                    name="fsm_worksheet_history_page"
+                    invisible="not worksheet_log_ids"
+                >
+                    <field name="worksheet_log_ids" nolabel="1" readonly="1">
+                        <list>
+                            <field name="date" />
+                            <field name="question" />
+                            <field name="old_value" />
+                            <field name="new_value" />
+                            <field name="user_id" />
+                            <field name="origin" />
+                        </list>
+                    </field>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="fsm_order_list_view" model="ir.ui.view">
+        <field name="name">fsm.order.list.worksheet</field>
+        <field name="model">fsm.order</field>
+        <field name="inherit_id" ref="fieldservice.fsm_order_list_view" />
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='stage_id']" position="after">
+                <field name="fsm_blocker_count" optional="hide" />
+            </xpath>
+        </field>
+    </record>
+
+    <record id="fsm_order_kanban_view" model="ir.ui.view">
+        <field name="name">fsm.order.kanban.worksheet</field>
+        <field name="model">fsm.order</field>
+        <field name="inherit_id" ref="fieldservice.fsm_order_kanban_view" />
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='color']" position="after">
+                <field name="fsm_blocker_count" />
+            </xpath>
+            <xpath expr="//div[hasclass('oe_kanban_bottom_left')]" position="inside">
+                <field
+                    name="fsm_blocker_badge"
+                    class="badge text-bg-warning ms-1"
+                    invisible="not fsm_blocker_count"
+                />
+            </xpath>
+        </field>
+    </record>
+
+    <record id="fsm_order_search_view" model="ir.ui.view">
+        <field name="name">fsm.order.search.worksheet</field>
+        <field name="model">fsm.order</field>
+        <field name="inherit_id" ref="fieldservice.fsm_order_search_view" />
+        <field name="arch" type="xml">
+            <xpath expr="//filter[@name='todo']" position="after">
+                <filter
+                    string="With pending to complete"
+                    name="fsm_with_blockers"
+                    domain="[('fsm_blocker_count', '>', 0)]"
+                />
+            </xpath>
+        </field>
+    </record>
+</odoo>

@@ -1,2 +1,21 @@
 <?xml version="1.0" encoding="utf-8" ?>
-<odoo />
+<!-- Copyright 2026 open-erp-suite contributors
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <menuitem
+        id="fsm_worksheet_template_menu"
+        name="Worksheet Templates"
+        parent="fieldservice.config"
+        action="fsm_worksheet_template_action"
+        sequence="25"
+        groups="fieldservice.group_fsm_dispatcher"
+    />
+    <menuitem
+        id="fsm_legal_decision_menu"
+        name="History of Legal Decisions"
+        parent="fieldservice.config"
+        action="fsm_legal_decision_action"
+        sequence="95"
+        groups="fieldservice.group_fsm_manager"
+    />
+</odoo>

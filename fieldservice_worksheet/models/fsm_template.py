@@ -9,7 +9,6 @@ class FsmTemplate(models.Model):
 
     worksheet_template_id = fields.Many2one(
         "fsm.worksheet.template",
-        string="Worksheet Template",
         domain="[('company_id', '=?', company_id)]",
-        help="R11: the worksheet copied into orders made from this order template.",
+        help="The worksheet copied into orders made from this order template.",
     )

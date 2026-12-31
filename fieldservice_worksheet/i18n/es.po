@@ -1,0 +1,1150 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* fieldservice_worksheet
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-31 23:56+0000\n"
+"PO-Revision-Date: 2026-12-31 23:56+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+
+#. module: fieldservice_worksheet
+#. odoo-python
+#: code:addons/fieldservice_worksheet/models/res_company.py:0
+msgid "%(choice)s: %(years)s years, rule: %(rule)s"
+msgstr "%(choice)s: %(years)s años, norma: %(rule)s"
+
+#. module: fieldservice_worksheet
+#. odoo-python
+#: code:addons/fieldservice_worksheet/models/fsm_order.py:0
+msgid "%(count)s pending items"
+msgstr "%(count)s pendientes"
+
+#. module: fieldservice_worksheet
+#. odoo-python
+#: code:addons/fieldservice_worksheet/models/fsm_worksheet.py:0
+msgid "%(count)s photos"
+msgstr "%(count)s fotos"
+
+#. module: fieldservice_worksheet
+#. odoo-python
+#: code:addons/fieldservice_worksheet/models/fsm_worksheet.py:0
+msgid "%(done)s of %(total)s required answered"
+msgstr "%(done)s de %(total)s obligatorias respondidas"
+
+#. module: fieldservice_worksheet
+#. odoo-python
+#: code:addons/fieldservice_worksheet/models/fsm_worksheet.py:0
+msgid "%(question)s: has %(count)s of %(min)s required photos."
+msgstr "%(question)s: tiene %(count)s de %(min)s fotos obligatorias."
+
+#. module: fieldservice_worksheet
+#. odoo-python
+#: code:addons/fieldservice_worksheet/models/fsm_order.py:0
+msgid "- and %(count)s more"
+msgstr "- y %(count)s más"
+
+#. module: fieldservice_worksheet
+#. odoo-python
+#: code:addons/fieldservice_worksheet/models/fsm_order.py:0
+msgid "1 pending item"
+msgstr "1 pendiente"
+
+#. module: fieldservice_worksheet
+#. odoo-python
+#: code:addons/fieldservice_worksheet/models/fsm_worksheet.py:0
+msgid "1 photo"
+msgstr "1 foto"
+
+#. module: fieldservice_worksheet
+#: model:ir.model.fields.selection,name:fieldservice_worksheet.selection__res_company__fsm_worksheet_retention__10
+#: model:ir.model.fields.selection,name:fieldservice_worksheet.selection__res_config_settings__fsm_worksheet_retention__10
+msgid "10 years"
+msgstr "10 años"
+
+#. module: fieldservice_worksheet
+#: model_terms:ir.ui.view,arch_db:fieldservice_worksheet.report_fsm_order_document
+msgid "<em>No answer</em>"
+msgstr "<em>Sin respuesta</em>"
+
+#. module: fieldservice_worksheet
+#: model_terms:ir.ui.view,arch_db:fieldservice_worksheet.res_config_settings_view_form
+msgid ""
+"<strong>10 years.</strong> Completed worksheets are kept ten years from the "
+"day they were completed. Sources: Law 11-92, art. 50, item h (as amended by "
+"Law 495-06): documents about the taxpayer's operations."
+msgstr ""
+"<strong>10 años.</strong> Las hojas de trabajo completadas se conservan diez"
+" años desde el día en que se completaron. Fuentes: Ley 11-92, art. 50, "
+"literal h (modificado por la Ley 495-06): documentos relativos a las "
+"operaciones del contribuyente."
+
+#. module: fieldservice_worksheet
+#: model_terms:ir.ui.view,arch_db:fieldservice_worksheet.res_config_settings_view_form
+msgid ""
+"<strong>Another period, under the rule your adviser names.</strong> Give the"
+" years (1 to 50) and the rule that sets them; completed worksheets are kept "
+"that many years. Sources: Law 172-13, art. 5, items 2 and 8: data adequate, "
+"relevant and not excessive for their purpose."
+msgstr ""
+"<strong>Otro plazo, según la norma que indique su asesor.</strong> Indique "
+"los años (de 1 a 50) y la norma que los fija; las hojas de trabajo "
+"completadas se conservan esos años. Fuentes: Ley 172-13, art. 5, numerales 2"
+" y 8: datos adecuados, pertinentes y no excesivos para su finalidad."
+
+#. module: fieldservice_worksheet
+#. odoo-python
+#: code:addons/fieldservice_worksheet/models/fsm_worksheet_template.py:0
+msgid "A section cannot be required."
+msgstr "Una sección no puede ser obligatoria."
+
+#. module: fieldservice_worksheet
+#. odoo-python
+#: code:addons/fieldservice_worksheet/models/fsm_worksheet_template.py:0
+msgid "A single-choice question needs at least two different options."
+msgstr ""
+"Una pregunta de opción única necesita al menos dos opciones distintas."
+
+#. module: fieldservice_worksheet
+#: model_terms:ir.actions.act_window,help:fieldservice_worksheet.fsm_worksheet_template_action
+msgid ""
+"A template lists the checks, readings and photos of one kind of job.\n"
+"                Orders of its types or categories get a copy of it."
+msgstr ""
+"Una plantilla reúne las comprobaciones, lecturas y fotos de un tipo de trabajo.\n"
+"                Las órdenes de sus tipos o categorías reciben una copia."
+
+#. module: fieldservice_worksheet
+#: model:ir.model.fields,field_description:fieldservice_worksheet.field_fsm_worksheet_template__active
+msgid "Active"
+msgstr "Activa"
+
+#. module: fieldservice_worksheet
+#: model:ir.model.constraint,message:fieldservice_worksheet.constraint_fsm_worksheet_order_uniq
+msgid "An order has at most one worksheet."
+msgstr "Una orden tiene como máximo una hoja de trabajo."
+
+#. module: fieldservice_worksheet
+#: model:ir.model.fields.selection,name:fieldservice_worksheet.selection__res_company__fsm_worksheet_retention__custom
+#: model:ir.model.fields.selection,name:fieldservice_worksheet.selection__res_config_settings__fsm_worksheet_retention__custom
+msgid "Another period, under the rule your adviser names"
+msgstr "Otro plazo, según la norma que indique su asesor"
+
+#. module: fieldservice_worksheet
+#: model:ir.model.fields,field_description:fieldservice_worksheet.field_fsm_order__worksheet_log_ids
+#: model_terms:ir.ui.view,arch_db:fieldservice_worksheet.fsm_order_form
+msgid "Answer History"
+msgstr "Historial de respuestas"
+
+#. module: fieldservice_worksheet
+#: model:ir.model.fields,field_description:fieldservice_worksheet.field_fsm_worksheet_line__answered_by
+msgid "Answered By"
+msgstr "Respondida por"
+
+#. module: fieldservice_worksheet
+#: model:ir.model.fields,field_description:fieldservice_worksheet.field_fsm_worksheet_line__answered_on
+msgid "Answered On"
+msgstr "Respondida el"
+
+#. module: fieldservice_worksheet
+#: model_terms:ir.ui.view,arch_db:fieldservice_worksheet.fsm_worksheet_template_view_search
+msgid "Archived"
+msgstr "Archivadas"
+
+#. module: fieldservice_worksheet
+#: model:ir.model,name:fieldservice_worksheet.model_ir_attachment
+msgid "Attachment"
+msgstr "Adjunto"
+
+#. module: fieldservice_worksheet
+#. odoo-python
+#: code:addons/fieldservice_worksheet/models/fsm_worksheet_template.py:0
+msgid ""
+"Before activating templates, a manager must choose the retention period in "
+"Settings > Field Service."
+msgstr ""
+"Antes de activar plantillas, un responsable debe elegir el plazo de "
+"conservación en Ajustes > Servicio de campo."
+
+#. module: fieldservice_worksheet
+#. odoo-python
+#: code:addons/fieldservice_worksheet/models/fsm_order.py:0
+msgid "Cannot complete %(order)s:"
+msgstr "No se puede completar %(order)s:"
+
+#. module: fieldservice_worksheet
+#: model:ir.model.fields,field_description:fieldservice_worksheet.field_fsm_worksheet_template__category_ids
+msgid "Categories"
+msgstr "Categorías"
+
+#. module: fieldservice_worksheet
+#: model_terms:ir.ui.view,arch_db:fieldservice_worksheet.res_config_settings_view_form
+msgid ""
+"Choose with your legal adviser's judgement. The application does not decide "
+"for you and keeps who chose and when."
+msgstr ""
+"Elija con el criterio de su asesor legal. La aplicación no decide por usted "
+"y guarda quién eligió y cuándo."
+
+#. module: fieldservice_worksheet
+#: model:ir.model.fields,field_description:fieldservice_worksheet.field_fsm_worksheet_line__value_option_id
+msgid "Chosen Option"
+msgstr "Opción elegida"
+
+#. module: fieldservice_worksheet
+#: model_terms:ir.ui.view,arch_db:fieldservice_worksheet.fsm_order_form
+msgid "Clear answer"
+msgstr "Borrar respuesta"
+
+#. module: fieldservice_worksheet
+#: model:ir.model,name:fieldservice_worksheet.model_res_company
+msgid "Companies"
+msgstr "Compañías"
+
+#. module: fieldservice_worksheet
+#: model:ir.model.fields,field_description:fieldservice_worksheet.field_fsm_legal_decision__company_id
+#: model:ir.model.fields,field_description:fieldservice_worksheet.field_fsm_worksheet__company_id
+#: model:ir.model.fields,field_description:fieldservice_worksheet.field_fsm_worksheet_answer_log__company_id
+#: model:ir.model.fields,field_description:fieldservice_worksheet.field_fsm_worksheet_line__company_id
+#: model:ir.model.fields,field_description:fieldservice_worksheet.field_fsm_worksheet_question__company_id
+#: model:ir.model.fields,field_description:fieldservice_worksheet.field_fsm_worksheet_template__company_id
+msgid "Company"
+msgstr "Compañía"
+
+#. module: fieldservice_worksheet
+#: model:ir.model.fields,help:fieldservice_worksheet.field_fsm_worksheet__company_id
+#: model:ir.model.fields,help:fieldservice_worksheet.field_fsm_worksheet_answer_log__company_id
+#: model:ir.model.fields,help:fieldservice_worksheet.field_fsm_worksheet_line__company_id
+msgid "Company related to this order"
+msgstr "Compañía de esta orden"
+
+#. module: fieldservice_worksheet
+#: model_terms:ir.ui.view,arch_db:fieldservice_worksheet.fsm_worksheet_question_view_form
+msgid "Condition"
+msgstr "Condición"
+
+#. module: fieldservice_worksheet
+#: model:ir.model,name:fieldservice_worksheet.model_res_config_settings
+msgid "Config Settings"
+msgstr "Ajustes de configuración"
+
+#. module: fieldservice_worksheet
+#: model_terms:ir.ui.view,arch_db:fieldservice_worksheet.fsm_order_form
+msgid "Copy the template again"
+msgstr "Volver a copiar la plantilla"
+
+#. module: fieldservice_worksheet
+#: model_terms:ir.actions.act_window,help:fieldservice_worksheet.fsm_worksheet_template_action
+msgid "Create the first worksheet template"
+msgstr "Cree la primera plantilla de hoja de trabajo"
+
+#. module: fieldservice_worksheet
+#: model:ir.model.fields,field_description:fieldservice_worksheet.field_fsm_legal_decision__create_uid
+#: model:ir.model.fields,field_description:fieldservice_worksheet.field_fsm_worksheet__create_uid
+#: model:ir.model.fields,field_description:fieldservice_worksheet.field_fsm_worksheet_answer_log__create_uid
+#: model:ir.model.fields,field_description:fieldservice_worksheet.field_fsm_worksheet_line__create_uid
+#: model:ir.model.fields,field_description:fieldservice_worksheet.field_fsm_worksheet_line_option__create_uid
+#: model:ir.model.fields,field_description:fieldservice_worksheet.field_fsm_worksheet_question__create_uid
+#: model:ir.model.fields,field_description:fieldservice_worksheet.field_fsm_worksheet_question_option__create_uid
+#: model:ir.model.fields,field_description:fieldservice_worksheet.field_fsm_worksheet_template__create_uid
+msgid "Created by"
+msgstr "Creado por"
+
+#. module: fieldservice_worksheet
+#: model:ir.model.fields,field_description:fieldservice_worksheet.field_fsm_legal_decision__create_date
+#: model:ir.model.fields,field_description:fieldservice_worksheet.field_fsm_worksheet__create_date
+#: model:ir.model.fields,field_description:fieldservice_worksheet.field_fsm_worksheet_answer_log__create_date
+#: model:ir.model.fields,field_description:fieldservice_worksheet.field_fsm_worksheet_line__create_date
+#: model:ir.model.fields,field_description:fieldservice_worksheet.field_fsm_worksheet_line_option__create_date
+#: model:ir.model.fields,field_description:fieldservice_worksheet.field_fsm_worksheet_question__create_date
+#: model:ir.model.fields,field_description:fieldservice_worksheet.field_fsm_worksheet_question_option__create_date
+#: model:ir.model.fields,field_description:fieldservice_worksheet.field_fsm_worksheet_template__create_date
+msgid "Created on"
+msgstr "Creado el"
+
+#. module: fieldservice_worksheet
+#: model:ir.model.fields,field_description:fieldservice_worksheet.field_fsm_legal_decision__date
+#: model:ir.model.fields,field_description:fieldservice_worksheet.field_fsm_worksheet_answer_log__date
+msgid "Date"
+msgstr "Fecha"
+
+#. module: fieldservice_worksheet
+#: model:ir.model.fields,field_description:fieldservice_worksheet.field_fsm_worksheet_line__number_digits
+#: model:ir.model.fields,field_description:fieldservice_worksheet.field_fsm_worksheet_question__number_digits
+msgid "Decimals"
+msgstr "Decimales"
+
+#. module: fieldservice_worksheet
+#. odoo-python
+#: code:addons/fieldservice_worksheet/models/fsm_worksheet_template.py:0
+msgid "Decimals must be between 0 and 3."
+msgstr "Los decimales deben estar entre 0 y 3."
+
+#. module: fieldservice_worksheet
+#: model:ir.model.fields,field_description:fieldservice_worksheet.field_res_config_settings__fsm_legal_decision_note
+msgid "Decision Note"
+msgstr "Nota"
+
+#. module: fieldservice_worksheet
+#: model:ir.model.fields,field_description:fieldservice_worksheet.field_fsm_legal_decision__display_name
+#: model:ir.model.fields,field_description:fieldservice_worksheet.field_fsm_template__display_name
+#: model:ir.model.fields,field_description:fieldservice_worksheet.field_fsm_worksheet__display_name
+#: model:ir.model.fields,field_description:fieldservice_worksheet.field_fsm_worksheet_answer_log__display_name
+#: model:ir.model.fields,field_description:fieldservice_worksheet.field_fsm_worksheet_line__display_name
+#: model:ir.model.fields,field_description:fieldservice_worksheet.field_fsm_worksheet_line_option__display_name
+#: model:ir.model.fields,field_description:fieldservice_worksheet.field_fsm_worksheet_question__display_name
+#: model:ir.model.fields,field_description:fieldservice_worksheet.field_fsm_worksheet_question_option__display_name
+#: model:ir.model.fields,field_description:fieldservice_worksheet.field_fsm_worksheet_retention_mixin__display_name
+#: model:ir.model.fields,field_description:fieldservice_worksheet.field_fsm_worksheet_template__display_name
+#: model:ir.model.fields,field_description:fieldservice_worksheet.field_ir_attachment__display_name
+#: model:ir.model.fields,field_description:fieldservice_worksheet.field_res_company__display_name
+#: model:ir.model.fields,field_description:fieldservice_worksheet.field_res_config_settings__display_name
+msgid "Display Name"
+msgstr "Nombre mostrado"
+
+#. module: fieldservice_worksheet
+#: model:ir.model.fields,field_description:fieldservice_worksheet.field_fsm_worksheet_line__condition_yes_no
+#: model:ir.model.fields,field_description:fieldservice_worksheet.field_fsm_worksheet_question__condition_yes_no
+msgid "Expected Answer"
+msgstr "Respuesta esperada"
+
+#. module: fieldservice_worksheet
+#: model:ir.model.fields,field_description:fieldservice_worksheet.field_fsm_worksheet_line__condition_option_id
+#: model:ir.model.fields,field_description:fieldservice_worksheet.field_fsm_worksheet_question__condition_option_id
+msgid "Expected Option"
+msgstr "Opción esperada"
+
+#. module: fieldservice_worksheet
+#: model:ir.model,name:fieldservice_worksheet.model_fsm_legal_decision
+msgid "Field Service Legal Decision"
+msgstr "Decisión legal de servicio de campo"
+
+#. module: fieldservice_worksheet
+#: model:ir.model,name:fieldservice_worksheet.model_fsm_order
+msgid "Field Service Order"
+msgstr "Orden de servicio de campo"
+
+#. module: fieldservice_worksheet
+#: model:ir.model,name:fieldservice_worksheet.model_fsm_template
+msgid "Field Service Order Template"
+msgstr "Plantilla de orden de servicio de campo"
+
+#. module: fieldservice_worksheet
+#: model:ir.model,name:fieldservice_worksheet.model_fsm_worksheet
+msgid "Field Service Worksheet"
+msgstr "Hoja de trabajo de servicio de campo"
+
+#. module: fieldservice_worksheet
+#: model:ir.model,name:fieldservice_worksheet.model_fsm_worksheet_answer_log
+msgid "Field Service Worksheet Answer History"
+msgstr "Historial de respuestas de hoja de trabajo"
+
+#. module: fieldservice_worksheet
+#: model:ir.model,name:fieldservice_worksheet.model_fsm_worksheet_line
+msgid "Field Service Worksheet Line"
+msgstr "Línea de hoja de trabajo"
+
+#. module: fieldservice_worksheet
+#: model:ir.model,name:fieldservice_worksheet.model_fsm_worksheet_line_option
+msgid "Field Service Worksheet Line Option"
+msgstr "Opción de línea de hoja de trabajo"
+
+#. module: fieldservice_worksheet
+#: model:ir.model,name:fieldservice_worksheet.model_fsm_worksheet_question
+msgid "Field Service Worksheet Question"
+msgstr "Pregunta de plantilla de hoja de trabajo"
+
+#. module: fieldservice_worksheet
+#: model:ir.model,name:fieldservice_worksheet.model_fsm_worksheet_question_option
+msgid "Field Service Worksheet Question Option"
+msgstr "Opción de pregunta de plantilla de hoja de trabajo"
+
+#. module: fieldservice_worksheet
+#: model:ir.model,name:fieldservice_worksheet.model_fsm_worksheet_template
+msgid "Field Service Worksheet Template"
+msgstr "Plantilla de hoja de trabajo"
+
+#. module: fieldservice_worksheet
+#. odoo-python
+#: code:addons/fieldservice_worksheet/models/res_company.py:0
+msgid "Give the years and the rule that sets the period."
+msgstr "Indique los años y la norma que fija el plazo."
+
+#. module: fieldservice_worksheet
+#: model:ir.model.fields,field_description:fieldservice_worksheet.field_fsm_worksheet_line__number_max_set
+#: model:ir.model.fields,field_description:fieldservice_worksheet.field_fsm_worksheet_question__number_max_set
+msgid "Has a Maximum"
+msgstr "Tiene máximo"
+
+#. module: fieldservice_worksheet
+#: model:ir.model.fields,field_description:fieldservice_worksheet.field_fsm_worksheet_line__number_min_set
+#: model:ir.model.fields,field_description:fieldservice_worksheet.field_fsm_worksheet_question__number_min_set
+msgid "Has a Minimum"
+msgstr "Tiene mínimo"
+
+#. module: fieldservice_worksheet
+#: model:ir.model.fields,field_description:fieldservice_worksheet.field_fsm_worksheet_line__help
+#: model:ir.model.fields,field_description:fieldservice_worksheet.field_fsm_worksheet_question__help
+msgid "Help"
+msgstr "Ayuda"
+
+#. module: fieldservice_worksheet
+#: model:ir.actions.act_window,name:fieldservice_worksheet.fsm_legal_decision_action
+#: model:ir.ui.menu,name:fieldservice_worksheet.fsm_legal_decision_menu
+msgid "History of Legal Decisions"
+msgstr "Historial de decisiones legales"
+
+#. module: fieldservice_worksheet
+#: model:ir.model.fields,help:fieldservice_worksheet.field_fsm_order__fsm_blocker_count
+msgid "How many reasons stop the order from being completed."
+msgstr "Cuántos motivos impiden completar la orden."
+
+#. module: fieldservice_worksheet
+#: model:ir.model.fields,field_description:fieldservice_worksheet.field_fsm_legal_decision__id
+#: model:ir.model.fields,field_description:fieldservice_worksheet.field_fsm_order__id
+#: model:ir.model.fields,field_description:fieldservice_worksheet.field_fsm_template__id
+#: model:ir.model.fields,field_description:fieldservice_worksheet.field_fsm_worksheet__id
+#: model:ir.model.fields,field_description:fieldservice_worksheet.field_fsm_worksheet_answer_log__id
+#: model:ir.model.fields,field_description:fieldservice_worksheet.field_fsm_worksheet_line__id
+#: model:ir.model.fields,field_description:fieldservice_worksheet.field_fsm_worksheet_line_option__id
+#: model:ir.model.fields,field_description:fieldservice_worksheet.field_fsm_worksheet_question__id
+#: model:ir.model.fields,field_description:fieldservice_worksheet.field_fsm_worksheet_question_option__id
+#: model:ir.model.fields,field_description:fieldservice_worksheet.field_fsm_worksheet_retention_mixin__id
+#: model:ir.model.fields,field_description:fieldservice_worksheet.field_fsm_worksheet_template__id
+#: model:ir.model.fields,field_description:fieldservice_worksheet.field_ir_attachment__id
+#: model:ir.model.fields,field_description:fieldservice_worksheet.field_res_company__id
+#: model:ir.model.fields,field_description:fieldservice_worksheet.field_res_config_settings__id
+msgid "ID"
+msgstr "ID"
+
+#. module: fieldservice_worksheet
+#: model:ir.model.fields,field_description:fieldservice_worksheet.field_fsm_worksheet_template__note
+#: model_terms:ir.ui.view,arch_db:fieldservice_worksheet.fsm_worksheet_template_view_form
+msgid "Internal Notes"
+msgstr "Notas internas"
+
+#. module: fieldservice_worksheet
+#: model:ir.model.fields,field_description:fieldservice_worksheet.field_fsm_worksheet_line__is_answered
+msgid "Is Answered"
+msgstr "Respondida"
+
+#. module: fieldservice_worksheet
+#: model:ir.model.fields,field_description:fieldservice_worksheet.field_fsm_worksheet__retention_until
+msgid "Keep Until"
+msgstr "Conservar hasta"
+
+#. module: fieldservice_worksheet
+#: model:ir.model,name:fieldservice_worksheet.model_fsm_worksheet_retention_mixin
+msgid "Kept as long as the order's worksheet"
+msgstr "Se conserva mientras se conserve la hoja de trabajo de la orden"
+
+#. module: fieldservice_worksheet
+#: model:ir.model.fields,help:fieldservice_worksheet.field_res_config_settings__fsm_legal_decision_note
+msgid "Kept with the decision in the history of legal decisions."
+msgstr "Se guarda con la decisión en el historial de decisiones legales."
+
+#. module: fieldservice_worksheet
+#: model:ir.model.fields,field_description:fieldservice_worksheet.field_fsm_worksheet_line__kind
+#: model:ir.model.fields,field_description:fieldservice_worksheet.field_fsm_worksheet_question__kind
+msgid "Kind"
+msgstr "Tipo"
+
+#. module: fieldservice_worksheet
+#: model:ir.model.fields,field_description:fieldservice_worksheet.field_fsm_worksheet_question__condition_source_kind
+msgid "Kind of the Condition"
+msgstr "Tipo de la condición"
+
+#. module: fieldservice_worksheet
+#: model:ir.model.fields,field_description:fieldservice_worksheet.field_fsm_worksheet_line_option__label
+#: model:ir.model.fields,field_description:fieldservice_worksheet.field_fsm_worksheet_question_option__label
+msgid "Label"
+msgstr "Etiqueta"
+
+#. module: fieldservice_worksheet
+#: model:ir.model.fields,field_description:fieldservice_worksheet.field_fsm_legal_decision__write_uid
+#: model:ir.model.fields,field_description:fieldservice_worksheet.field_fsm_worksheet__write_uid
+#: model:ir.model.fields,field_description:fieldservice_worksheet.field_fsm_worksheet_answer_log__write_uid
+#: model:ir.model.fields,field_description:fieldservice_worksheet.field_fsm_worksheet_line__write_uid
+#: model:ir.model.fields,field_description:fieldservice_worksheet.field_fsm_worksheet_line_option__write_uid
+#: model:ir.model.fields,field_description:fieldservice_worksheet.field_fsm_worksheet_question__write_uid
+#: model:ir.model.fields,field_description:fieldservice_worksheet.field_fsm_worksheet_question_option__write_uid
+#: model:ir.model.fields,field_description:fieldservice_worksheet.field_fsm_worksheet_template__write_uid
+msgid "Last Updated by"
+msgstr "Última actualización por"
+
+#. module: fieldservice_worksheet
+#: model:ir.model.fields,field_description:fieldservice_worksheet.field_fsm_legal_decision__write_date
+#: model:ir.model.fields,field_description:fieldservice_worksheet.field_fsm_worksheet__write_date
+#: model:ir.model.fields,field_description:fieldservice_worksheet.field_fsm_worksheet_answer_log__write_date
+#: model:ir.model.fields,field_description:fieldservice_worksheet.field_fsm_worksheet_line__write_date
+#: model:ir.model.fields,field_description:fieldservice_worksheet.field_fsm_worksheet_line_option__write_date
+#: model:ir.model.fields,field_description:fieldservice_worksheet.field_fsm_worksheet_question__write_date
+#: model:ir.model.fields,field_description:fieldservice_worksheet.field_fsm_worksheet_question_option__write_date
+#: model:ir.model.fields,field_description:fieldservice_worksheet.field_fsm_worksheet_template__write_date
+msgid "Last Updated on"
+msgstr "Última actualización el"
+
+#. module: fieldservice_worksheet
+#. odoo-python
+#: code:addons/fieldservice_worksheet/models/res_company.py:0
+msgid ""
+"Law 11-92, art. 50, item h (as amended by Law 495-06): documents about the "
+"taxpayer's operations."
+msgstr ""
+"Ley 11-92, art. 50, literal h (modificado por la Ley 495-06): documentos "
+"relativos a las operaciones del contribuyente."
+
+#. module: fieldservice_worksheet
+#. odoo-python
+#: code:addons/fieldservice_worksheet/models/res_company.py:0
+msgid ""
+"Law 172-13, art. 5, items 2 and 8: data adequate, relevant and not excessive"
+" for their purpose."
+msgstr ""
+"Ley 172-13, art. 5, numerales 2 y 8: datos adecuados, pertinentes y no "
+"excesivos para su finalidad."
+
+#. module: fieldservice_worksheet
+#. odoo-python
+#: code:addons/fieldservice_worksheet/models/fsm_legal_decision.py:0
+msgid "Legal decisions are kept; they cannot be deleted."
+msgstr "Las decisiones legales se conservan; no se pueden borrar."
+
+#. module: fieldservice_worksheet
+#: model_terms:ir.ui.view,arch_db:fieldservice_worksheet.res_config_settings_view_form
+msgid "Legal decisions for worksheets and the technician's day"
+msgstr "Decisiones legales de hojas de trabajo y jornada del técnico"
+
+#. module: fieldservice_worksheet
+#: model:ir.model.fields,field_description:fieldservice_worksheet.field_fsm_worksheet_answer_log__line_id
+#: model:ir.model.fields,field_description:fieldservice_worksheet.field_fsm_worksheet_line_option__line_id
+msgid "Line"
+msgstr "Línea"
+
+#. module: fieldservice_worksheet
+#: model:ir.model.fields,field_description:fieldservice_worksheet.field_fsm_worksheet__line_ids
+msgid "Lines"
+msgstr "Líneas"
+
+#. module: fieldservice_worksheet
+#: model:ir.model.fields,field_description:fieldservice_worksheet.field_fsm_worksheet_line__number_max
+#: model:ir.model.fields,field_description:fieldservice_worksheet.field_fsm_worksheet_question__number_max
+msgid "Maximum"
+msgstr "Máximo"
+
+#. module: fieldservice_worksheet
+#: model:ir.model.fields,field_description:fieldservice_worksheet.field_fsm_worksheet_line__text_max
+#: model:ir.model.fields,field_description:fieldservice_worksheet.field_fsm_worksheet_question__text_max
+msgid "Maximum Length"
+msgstr "Longitud máxima"
+
+#. module: fieldservice_worksheet
+#: model:ir.model.fields,field_description:fieldservice_worksheet.field_fsm_worksheet_line__photo_max
+#: model:ir.model.fields,field_description:fieldservice_worksheet.field_fsm_worksheet_question__photo_max
+msgid "Maximum Photos"
+msgstr "Máximo de fotos"
+
+#. module: fieldservice_worksheet
+#: model:ir.model.fields,field_description:fieldservice_worksheet.field_fsm_worksheet_line__number_min
+#: model:ir.model.fields,field_description:fieldservice_worksheet.field_fsm_worksheet_question__number_min
+msgid "Minimum"
+msgstr "Mínimo"
+
+#. module: fieldservice_worksheet
+#: model:ir.model.fields,field_description:fieldservice_worksheet.field_fsm_worksheet_line__photo_min
+#: model:ir.model.fields,field_description:fieldservice_worksheet.field_fsm_worksheet_question__photo_min
+msgid "Minimum Photos"
+msgstr "Mínimo de fotos"
+
+#. module: fieldservice_worksheet
+#: model:ir.model.fields,field_description:fieldservice_worksheet.field_res_company__fsm_worksheet_retention
+#: model:ir.model.fields,field_description:fieldservice_worksheet.field_res_config_settings__fsm_worksheet_retention
+#: model:ir.model.fields.selection,name:fieldservice_worksheet.selection__fsm_legal_decision__setting__fsm_worksheet_retention
+#: model_terms:ir.ui.view,arch_db:fieldservice_worksheet.res_config_settings_view_form
+msgid "Minimum retention of worksheets"
+msgstr "Plazo mínimo de conservación de hojas de trabajo"
+
+#. module: fieldservice_worksheet
+#: model_terms:ir.ui.view,arch_db:fieldservice_worksheet.res_config_settings_view_form
+msgid ""
+"Minimum time a completed worksheet, its photos and its signature are kept."
+msgstr ""
+"Tiempo mínimo que se conservan una hoja de trabajo completada, sus fotos y "
+"su firma."
+
+#. module: fieldservice_worksheet
+#. odoo-python
+#: code:addons/fieldservice_worksheet/models/fsm_worksheet.py:0
+msgid "Missing answer: %(question)s"
+msgstr "Falta responder: %(question)s"
+
+#. module: fieldservice_worksheet
+#: model:ir.model.fields,field_description:fieldservice_worksheet.field_fsm_worksheet_template__name
+msgid "Name"
+msgstr "Nombre"
+
+#. module: fieldservice_worksheet
+#: model:ir.model.fields,field_description:fieldservice_worksheet.field_fsm_legal_decision__new_display
+msgid "New Choice"
+msgstr "Nueva elección"
+
+#. module: fieldservice_worksheet
+#: model:ir.model.fields,field_description:fieldservice_worksheet.field_fsm_legal_decision__new_value
+#: model:ir.model.fields,field_description:fieldservice_worksheet.field_fsm_worksheet_answer_log__new_value
+msgid "New Value"
+msgstr "Valor nuevo"
+
+#. module: fieldservice_worksheet
+#. odoo-python
+#: code:addons/fieldservice_worksheet/models/fsm_worksheet.py:0
+#: model:ir.model.fields.selection,name:fieldservice_worksheet.selection__fsm_worksheet_line__condition_yes_no__no
+#: model:ir.model.fields.selection,name:fieldservice_worksheet.selection__fsm_worksheet_line__value_yes_no__no
+#: model:ir.model.fields.selection,name:fieldservice_worksheet.selection__fsm_worksheet_question__condition_yes_no__no
+msgid "No"
+msgstr "No"
+
+#. module: fieldservice_worksheet
+#: model:ir.model.fields,field_description:fieldservice_worksheet.field_fsm_legal_decision__note
+msgid "Note"
+msgstr "Nota"
+
+#. module: fieldservice_worksheet
+#: model_terms:ir.ui.view,arch_db:fieldservice_worksheet.res_config_settings_view_form
+msgid "Note on the decision"
+msgstr "Nota sobre la decisión"
+
+#. module: fieldservice_worksheet
+#: model:ir.model.fields,field_description:fieldservice_worksheet.field_fsm_worksheet_line__number_input
+#: model:ir.model.fields.selection,name:fieldservice_worksheet.selection__fsm_worksheet_line__kind__number
+#: model:ir.model.fields.selection,name:fieldservice_worksheet.selection__fsm_worksheet_question__kind__number
+#: model_terms:ir.ui.view,arch_db:fieldservice_worksheet.fsm_order_form
+#: model_terms:ir.ui.view,arch_db:fieldservice_worksheet.fsm_worksheet_question_view_form
+msgid "Number"
+msgstr "Número"
+
+#. module: fieldservice_worksheet
+#: model:ir.model.fields,field_description:fieldservice_worksheet.field_fsm_worksheet_line__value_number
+msgid "Number Answer"
+msgstr "Respuesta numérica"
+
+#. module: fieldservice_worksheet
+#: model:ir.model.fields,field_description:fieldservice_worksheet.field_fsm_worksheet_line__value_number_set
+msgid "Number Answered"
+msgstr "Número respondido"
+
+#. module: fieldservice_worksheet
+#: model:ir.model.fields.selection,name:fieldservice_worksheet.selection__fsm_worksheet_answer_log__origin__office
+#: model:ir.model.fields.selection,name:fieldservice_worksheet.selection__fsm_worksheet_line__answer_origin__office
+msgid "Office"
+msgstr "Oficina"
+
+#. module: fieldservice_worksheet
+#: model:ir.model.fields,field_description:fieldservice_worksheet.field_fsm_legal_decision__old_display
+msgid "Old Choice"
+msgstr "Elección anterior"
+
+#. module: fieldservice_worksheet
+#: model:ir.model.fields,field_description:fieldservice_worksheet.field_fsm_legal_decision__old_value
+#: model:ir.model.fields,field_description:fieldservice_worksheet.field_fsm_worksheet_answer_log__old_value
+msgid "Old Value"
+msgstr "Valor anterior"
+
+#. module: fieldservice_worksheet
+#. odoo-python
+#: code:addons/fieldservice_worksheet/models/fsm_worksheet.py:0
+msgid "Only JPEG, PNG or WebP photos are accepted."
+msgstr "Solo se aceptan fotos JPEG, PNG o WebP."
+
+#. module: fieldservice_worksheet
+#. odoo-python
+#: code:addons/fieldservice_worksheet/models/fsm_order.py:0
+msgid "Only dispatchers can change the worksheet template of an order."
+msgstr ""
+"Solo los despachadores pueden cambiar la plantilla de hoja de trabajo de una"
+" orden."
+
+#. module: fieldservice_worksheet
+#: model_terms:ir.ui.view,arch_db:fieldservice_worksheet.fsm_order_form
+msgid "Option"
+msgstr "Opción"
+
+#. module: fieldservice_worksheet
+#: model_terms:ir.ui.view,arch_db:fieldservice_worksheet.res_config_settings_view_form
+msgid ""
+"Optional. Kept with each legal decision saved now, in the history of legal "
+"decisions."
+msgstr ""
+"Opcional. Se guarda con cada decisión legal que se guarde ahora, en el "
+"historial de decisiones legales."
+
+#. module: fieldservice_worksheet
+#: model:ir.model.fields,field_description:fieldservice_worksheet.field_fsm_worksheet_line__option_ids
+#: model:ir.model.fields,field_description:fieldservice_worksheet.field_fsm_worksheet_question__option_ids
+#: model_terms:ir.ui.view,arch_db:fieldservice_worksheet.fsm_worksheet_question_view_form
+msgid "Options"
+msgstr "Opciones"
+
+#. module: fieldservice_worksheet
+#: model:ir.model.fields,field_description:fieldservice_worksheet.field_fsm_order__display_name
+#: model:ir.model.fields,field_description:fieldservice_worksheet.field_fsm_worksheet__order_id
+#: model:ir.model.fields,field_description:fieldservice_worksheet.field_fsm_worksheet_answer_log__order_id
+#: model:ir.model.fields,field_description:fieldservice_worksheet.field_fsm_worksheet_line__order_id
+msgid "Order"
+msgstr "Orden"
+
+#. module: fieldservice_worksheet
+#: model:ir.model.fields,field_description:fieldservice_worksheet.field_fsm_worksheet_template__order_type_ids
+msgid "Order Types"
+msgstr "Tipos de orden"
+
+#. module: fieldservice_worksheet
+#: model:ir.model.fields,field_description:fieldservice_worksheet.field_fsm_worksheet_answer_log__origin
+#: model:ir.model.fields,field_description:fieldservice_worksheet.field_fsm_worksheet_line__answer_origin
+msgid "Origin"
+msgstr "Origen"
+
+#. module: fieldservice_worksheet
+#: model:ir.model.fields,field_description:fieldservice_worksheet.field_fsm_order__fsm_blocker_badge
+msgid "Pending Badge"
+msgstr "Indicador de pendientes"
+
+#. module: fieldservice_worksheet
+#: model:ir.model.fields,field_description:fieldservice_worksheet.field_fsm_order__fsm_blocker_count
+msgid "Pending items to complete"
+msgstr "Pendientes para completar"
+
+#. module: fieldservice_worksheet
+#: model:ir.model.fields,field_description:fieldservice_worksheet.field_fsm_order__fsm_pending_html
+msgid "Pending to Complete Box"
+msgstr "Recuadro de pendientes para completar"
+
+#. module: fieldservice_worksheet
+#. odoo-python
+#: code:addons/fieldservice_worksheet/models/fsm_order.py:0
+msgid "Pending to complete"
+msgstr "Pendiente para completar"
+
+#. module: fieldservice_worksheet
+#: model:ir.model.fields.selection,name:fieldservice_worksheet.selection__fsm_worksheet_answer_log__origin__phone
+#: model:ir.model.fields.selection,name:fieldservice_worksheet.selection__fsm_worksheet_line__answer_origin__phone
+msgid "Phone"
+msgstr "Teléfono"
+
+#. module: fieldservice_worksheet
+#: model_terms:ir.ui.view,arch_db:fieldservice_worksheet.report_fsm_order_document
+msgid "Photo"
+msgstr "Foto"
+
+#. module: fieldservice_worksheet
+#: model:ir.model.fields,field_description:fieldservice_worksheet.field_fsm_worksheet_line__photo_count
+msgid "Photo Count"
+msgstr "Número de fotos"
+
+#. module: fieldservice_worksheet
+#: model:ir.model.fields,field_description:fieldservice_worksheet.field_res_company__fsm_photo_notice
+#: model:ir.model.fields,field_description:fieldservice_worksheet.field_res_config_settings__fsm_photo_notice
+#: model_terms:ir.ui.view,arch_db:fieldservice_worksheet.res_config_settings_view_form
+msgid "Photo notice"
+msgstr "Aviso para fotos"
+
+#. module: fieldservice_worksheet
+#. odoo-python
+#: code:addons/fieldservice_worksheet/models/res_company.py:0
+msgid ""
+"Photograph only the equipment and the work done. Keep people and personal "
+"documents out of the picture."
+msgstr ""
+"Fotografíe solo el equipo y el trabajo realizado. Evite que aparezcan "
+"personas o documentos personales."
+
+#. module: fieldservice_worksheet
+#: model:ir.model.fields,field_description:fieldservice_worksheet.field_fsm_worksheet_line__photo_ids
+#: model:ir.model.fields.selection,name:fieldservice_worksheet.selection__fsm_worksheet_line__kind__photo
+#: model:ir.model.fields.selection,name:fieldservice_worksheet.selection__fsm_worksheet_question__kind__photo
+#: model_terms:ir.ui.view,arch_db:fieldservice_worksheet.fsm_order_form
+#: model_terms:ir.ui.view,arch_db:fieldservice_worksheet.fsm_worksheet_question_view_form
+msgid "Photos"
+msgstr "Fotos"
+
+#. module: fieldservice_worksheet
+#: model:ir.model.fields,field_description:fieldservice_worksheet.field_fsm_worksheet__progress_text
+msgid "Progress"
+msgstr "Avance"
+
+#. module: fieldservice_worksheet
+#: model:ir.model.fields,field_description:fieldservice_worksheet.field_fsm_worksheet_answer_log__question
+#: model:ir.model.fields,field_description:fieldservice_worksheet.field_fsm_worksheet_line__label
+#: model:ir.model.fields,field_description:fieldservice_worksheet.field_fsm_worksheet_question__label
+#: model:ir.model.fields,field_description:fieldservice_worksheet.field_fsm_worksheet_question_option__question_id
+#: model_terms:ir.ui.view,arch_db:fieldservice_worksheet.fsm_worksheet_question_view_form
+msgid "Question"
+msgstr "Pregunta"
+
+#. module: fieldservice_worksheet
+#: model:ir.model.fields,field_description:fieldservice_worksheet.field_fsm_worksheet_template__question_ids
+#: model_terms:ir.ui.view,arch_db:fieldservice_worksheet.fsm_worksheet_template_view_form
+msgid "Questions"
+msgstr "Preguntas"
+
+#. module: fieldservice_worksheet
+#. odoo-python
+#: code:addons/fieldservice_worksheet/models/fsm_worksheet.py:0
+#: model:ir.model.fields,field_description:fieldservice_worksheet.field_fsm_worksheet_line__required
+#: model:ir.model.fields,field_description:fieldservice_worksheet.field_fsm_worksheet_question__required
+msgid "Required"
+msgstr "Obligatoria"
+
+#. module: fieldservice_worksheet
+#: model:ir.model.fields,field_description:fieldservice_worksheet.field_fsm_worksheet__required_count
+msgid "Required Count"
+msgstr "Obligatorias"
+
+#. module: fieldservice_worksheet
+#: model:ir.model.fields,field_description:fieldservice_worksheet.field_fsm_worksheet__required_done_count
+msgid "Required Done Count"
+msgstr "Obligatorias respondidas"
+
+#. module: fieldservice_worksheet
+#: model:ir.model.fields,field_description:fieldservice_worksheet.field_fsm_worksheet_line__required_label
+msgid "Required Mark"
+msgstr "Marca de obligatoria"
+
+#. module: fieldservice_worksheet
+#: model:ir.model.fields,field_description:fieldservice_worksheet.field_res_company__fsm_worksheet_retention_years
+#: model:ir.model.fields,field_description:fieldservice_worksheet.field_res_config_settings__fsm_worksheet_retention_years
+msgid "Retention Years"
+msgstr "Años"
+
+#. module: fieldservice_worksheet
+#: model:ir.model.fields,field_description:fieldservice_worksheet.field_res_company__fsm_worksheet_retention_norm
+#: model:ir.model.fields,field_description:fieldservice_worksheet.field_res_config_settings__fsm_worksheet_retention_norm
+msgid "Rule setting the retention period"
+msgstr "Norma que fija el plazo"
+
+#. module: fieldservice_worksheet
+#: model:ir.model.fields.selection,name:fieldservice_worksheet.selection__fsm_worksheet_line__kind__section
+#: model:ir.model.fields.selection,name:fieldservice_worksheet.selection__fsm_worksheet_question__kind__section
+msgid "Section"
+msgstr "Sección"
+
+#. module: fieldservice_worksheet
+#: model:ir.model.fields,field_description:fieldservice_worksheet.field_fsm_worksheet_line__sequence
+#: model:ir.model.fields,field_description:fieldservice_worksheet.field_fsm_worksheet_line_option__sequence
+#: model:ir.model.fields,field_description:fieldservice_worksheet.field_fsm_worksheet_question__sequence
+#: model:ir.model.fields,field_description:fieldservice_worksheet.field_fsm_worksheet_question_option__sequence
+#: model:ir.model.fields,field_description:fieldservice_worksheet.field_fsm_worksheet_template__sequence
+msgid "Sequence"
+msgstr "Secuencia"
+
+#. module: fieldservice_worksheet
+#: model:ir.model.fields,help:fieldservice_worksheet.field_fsm_worksheet_template__used
+msgid "Set once the template has been copied into a worksheet."
+msgstr "Se marca cuando la plantilla se ha copiado en una hoja de trabajo."
+
+#. module: fieldservice_worksheet
+#: model:ir.model.fields,field_description:fieldservice_worksheet.field_fsm_legal_decision__setting
+#: model_terms:ir.ui.view,arch_db:fieldservice_worksheet.fsm_legal_decision_view_search
+msgid "Setting"
+msgstr "Ajuste"
+
+#. module: fieldservice_worksheet
+#: model:ir.model.fields,field_description:fieldservice_worksheet.field_fsm_worksheet_line__condition_line_id
+#: model:ir.model.fields,field_description:fieldservice_worksheet.field_fsm_worksheet_question__condition_question_id
+msgid "Show Only If"
+msgstr "Mostrar solo si"
+
+#. module: fieldservice_worksheet
+#: model:ir.model.fields,help:fieldservice_worksheet.field_res_company__fsm_photo_notice
+#: model:ir.model.fields,help:fieldservice_worksheet.field_res_config_settings__fsm_photo_notice
+#: model_terms:ir.ui.view,arch_db:fieldservice_worksheet.res_config_settings_view_form
+msgid ""
+"Shown above each photo question on the technician's phone. Empty: the "
+"standard notice."
+msgstr ""
+"Se muestra sobre cada pregunta de fotos en el teléfono del técnico. Vacío: "
+"el aviso estándar."
+
+#. module: fieldservice_worksheet
+#: model:ir.model.fields.selection,name:fieldservice_worksheet.selection__fsm_worksheet_line__kind__choice
+#: model:ir.model.fields.selection,name:fieldservice_worksheet.selection__fsm_worksheet_question__kind__choice
+msgid "Single choice"
+msgstr "Opción única"
+
+#. module: fieldservice_worksheet
+#: model:ir.model.fields,field_description:fieldservice_worksheet.field_fsm_legal_decision__sources_text
+msgid "Sources"
+msgstr "Fuentes"
+
+#. module: fieldservice_worksheet
+#: model:ir.model.fields,field_description:fieldservice_worksheet.field_fsm_worksheet__template_id
+#: model:ir.model.fields,field_description:fieldservice_worksheet.field_fsm_worksheet_question__template_id
+msgid "Template"
+msgstr "Plantilla"
+
+#. module: fieldservice_worksheet
+#: model:ir.model.fields,field_description:fieldservice_worksheet.field_fsm_worksheet__template_name
+msgid "Template Name"
+msgstr "Nombre de la plantilla"
+
+#. module: fieldservice_worksheet
+#: model:ir.model.fields.selection,name:fieldservice_worksheet.selection__fsm_worksheet_line__kind__text
+#: model:ir.model.fields.selection,name:fieldservice_worksheet.selection__fsm_worksheet_question__kind__text
+#: model_terms:ir.ui.view,arch_db:fieldservice_worksheet.fsm_order_form
+#: model_terms:ir.ui.view,arch_db:fieldservice_worksheet.fsm_worksheet_question_view_form
+msgid "Text"
+msgstr "Texto"
+
+#. module: fieldservice_worksheet
+#: model:ir.model.fields,field_description:fieldservice_worksheet.field_fsm_worksheet_line__value_text
+msgid "Text Answer"
+msgstr "Respuesta de texto"
+
+#. module: fieldservice_worksheet
+#. odoo-python
+#: code:addons/fieldservice_worksheet/models/fsm_worksheet.py:0
+msgid "The answer must be yes, no or empty."
+msgstr "La respuesta debe ser Sí, No o vacía."
+
+#. module: fieldservice_worksheet
+#. odoo-python
+#: code:addons/fieldservice_worksheet/models/fsm_worksheet.py:0
+msgid "The chosen option does not belong to this question."
+msgstr "La opción elegida no pertenece a esta pregunta."
+
+#. module: fieldservice_worksheet
+#. odoo-python
+#: code:addons/fieldservice_worksheet/models/fsm_worksheet_template.py:0
+msgid ""
+"The condition must refer to an earlier Yes / No or Single choice question."
+msgstr ""
+"La condición debe referirse a una pregunta anterior de tipo Sí / No u Opción"
+" única."
+
+#. module: fieldservice_worksheet
+#. odoo-python
+#: code:addons/fieldservice_worksheet/models/fsm_worksheet_template.py:0
+msgid "The maximum length must be between 1 and 2000 characters."
+msgstr "La longitud máxima debe estar entre 1 y 2000 caracteres."
+
+#. module: fieldservice_worksheet
+#. odoo-python
+#: code:addons/fieldservice_worksheet/models/fsm_worksheet_template.py:0
+msgid "The minimum cannot be greater than the maximum."
+msgstr "El mínimo no puede ser mayor que el máximo."
+
+#. module: fieldservice_worksheet
+#. odoo-python
+#: code:addons/fieldservice_worksheet/models/fsm_worksheet_template.py:0
+msgid "The minimum number of photos cannot be greater than the maximum."
+msgstr "El mínimo de fotos no puede ser mayor que el máximo."
+
+#. module: fieldservice_worksheet
+#: model:ir.model.fields,help:fieldservice_worksheet.field_fsm_worksheet_line__number_input
+msgid "The number as typed in the office; empty means no answer."
+msgstr ""
+"El número tal como se escribe en la oficina; vacío significa sin respuesta."
+
+#. module: fieldservice_worksheet
+#. odoo-python
+#: code:addons/fieldservice_worksheet/models/fsm_worksheet_template.py:0
+msgid "The number of photos must be between 1 and 10."
+msgstr "El número de fotos debe estar entre 1 y 10."
+
+#. module: fieldservice_worksheet
+#. odoo-python
+#: code:addons/fieldservice_worksheet/models/fsm_worksheet.py:0
+msgid "The order is closed; its answers cannot be changed."
+msgstr "La orden está cerrada; las respuestas no se pueden cambiar."
+
+#. module: fieldservice_worksheet
+#. odoo-python
+#: code:addons/fieldservice_worksheet/models/fsm_worksheet.py:0
+msgid "The photo is larger than 8 MB."
+msgstr "La foto supera 8 MB."
+
+#. module: fieldservice_worksheet
+#. odoo-python
+#: code:addons/fieldservice_worksheet/models/res_company.py:0
+msgid "The retention years must be between 1 and 50."
+msgstr "Los años de conservación deben estar entre 1 y 50."
+
+#. module: fieldservice_worksheet
+#. odoo-python
+#: code:addons/fieldservice_worksheet/models/fsm_worksheet.py:0
+msgid "The text has %(count)s characters; the maximum is %(max)s."
+msgstr "El texto tiene %(count)s caracteres; el máximo es %(max)s."
+
+#. module: fieldservice_worksheet
+#. odoo-python
+#: code:addons/fieldservice_worksheet/models/fsm_worksheet.py:0
+msgid "The value must be a number."
+msgstr "El valor debe ser un número."
+
+#. module: fieldservice_worksheet
+#. odoo-python
+#: code:addons/fieldservice_worksheet/models/fsm_worksheet.py:0
+msgid "The value must be at least %(min)s%(unit)s."
+msgstr "El valor debe ser al menos %(min)s%(unit)s."
+
+#. module: fieldservice_worksheet
+#. odoo-python
+#: code:addons/fieldservice_worksheet/models/fsm_worksheet.py:0
+msgid "The value must be at most %(max)s%(unit)s."
+msgstr "El valor debe ser como máximo %(max)s%(unit)s."
+
+#. module: fieldservice_worksheet
+#. odoo-python
+#: code:addons/fieldservice_worksheet/models/fsm_worksheet.py:0
+msgid "The value must be between %(min)s and %(max)s%(unit)s."
+msgstr "El valor debe estar entre %(min)s y %(max)s%(unit)s."
+
+#. module: fieldservice_worksheet
+#: model:ir.model.fields,help:fieldservice_worksheet.field_fsm_template__worksheet_template_id
+msgid "The worksheet copied into orders made from this order template."
+msgstr ""
+"La hoja de trabajo que se copia en las órdenes creadas con esta plantilla de"
+" orden."
+
+#. module: fieldservice_worksheet
+#. odoo-python
+#: code:addons/fieldservice_worksheet/models/fsm_order.py:0
+msgid "There are answers already; the template cannot change."
+msgstr "Ya hay respuestas; no se puede cambiar la plantilla."
+
+#. module: fieldservice_worksheet
+#. odoo-python
+#: code:addons/fieldservice_worksheet/models/fsm_worksheet.py:0
+msgid "This question accepts at most %(max)s photos."
+msgstr "Esta pregunta admite como máximo %(max)s fotos."
+
+#. module: fieldservice_worksheet
+#. odoo-python
+#: code:addons/fieldservice_worksheet/models/fsm_worksheet.py:0
+msgid "This question takes no such answer."
+msgstr "Esta pregunta no admite esa respuesta."
+
+#. module: fieldservice_worksheet
+#. odoo-python
+#: code:addons/fieldservice_worksheet/models/fsm_worksheet_template.py:0
+msgid ""
+"This template has already been used on orders; archive it instead of "
+"deleting it."
+msgstr "Esta plantilla ya se usó en órdenes; archívela en lugar de borrarla."
+
+#. module: fieldservice_worksheet
+#. odoo-python
+#: code:addons/fieldservice_worksheet/models/fsm_order.py:0
+msgid "This worksheet is kept until %(date)s."
+msgstr "Esta hoja de trabajo se conserva hasta el %(date)s."
+
+#. module: fieldservice_worksheet
+#: model:ir.model.fields,field_description:fieldservice_worksheet.field_fsm_worksheet_line__unit
+#: model:ir.model.fields,field_description:fieldservice_worksheet.field_fsm_worksheet_question__unit
+msgid "Unit"
+msgstr "Unidad"
+
+#. module: fieldservice_worksheet
+#. odoo-python
+#: code:addons/fieldservice_worksheet/models/fsm_worksheet.py:0
+msgid "Unknown answer origin."
+msgstr "Origen de respuesta desconocido."
+
+#. module: fieldservice_worksheet
+#: model:ir.model.fields,field_description:fieldservice_worksheet.field_fsm_worksheet_template__used
+msgid "Used on Orders"
+msgstr "Usada en órdenes"
+
+#. module: fieldservice_worksheet
+#: model:ir.model.fields,field_description:fieldservice_worksheet.field_fsm_legal_decision__user_id
+#: model:ir.model.fields,field_description:fieldservice_worksheet.field_fsm_worksheet_answer_log__user_id
+msgid "User"
+msgstr "Usuario"
+
+#. module: fieldservice_worksheet
+#: model:ir.model.fields,field_description:fieldservice_worksheet.field_fsm_worksheet_line__version
+msgid "Version"
+msgstr "Versión"
+
+#. module: fieldservice_worksheet
+#: model:ir.model.fields,field_description:fieldservice_worksheet.field_fsm_worksheet_line__visible
+msgid "Visible"
+msgstr "Visible"
+
+#. module: fieldservice_worksheet
+#: model_terms:ir.ui.view,arch_db:fieldservice_worksheet.fsm_order_search_view
+msgid "With pending to complete"
+msgstr "Con pendientes para completar"
+
+#. module: fieldservice_worksheet
+#: model:ir.model.fields,field_description:fieldservice_worksheet.field_fsm_order__worksheet_id
+#: model:ir.model.fields,field_description:fieldservice_worksheet.field_fsm_worksheet_line__worksheet_id
+#: model_terms:ir.ui.view,arch_db:fieldservice_worksheet.fsm_order_form
+msgid "Worksheet"
+msgstr "Hoja de trabajo"
+
+#. module: fieldservice_worksheet
+#: model:ir.model.fields,field_description:fieldservice_worksheet.field_fsm_order__worksheet_line_ids
+msgid "Worksheet Lines"
+msgstr "Líneas de hoja de trabajo"
+
+#. module: fieldservice_worksheet
+#: model:ir.model.fields,field_description:fieldservice_worksheet.field_fsm_order__worksheet_progress
+msgid "Worksheet Progress"
+msgstr "Avance de la hoja de trabajo"
+
+#. module: fieldservice_worksheet
+#: model:ir.model.fields,field_description:fieldservice_worksheet.field_fsm_order__worksheet_ids
+msgid "Worksheet Records"
+msgstr "Registros de hoja de trabajo"
+
+#. module: fieldservice_worksheet
+#: model:ir.model.fields,field_description:fieldservice_worksheet.field_fsm_order__worksheet_template_id
+#: model:ir.model.fields,field_description:fieldservice_worksheet.field_fsm_template__worksheet_template_id
+#: model_terms:ir.ui.view,arch_db:fieldservice_worksheet.fsm_worksheet_template_view_form
+msgid "Worksheet Template"
+msgstr "Plantilla de hoja de trabajo"
+
+#. module: fieldservice_worksheet
+#: model:ir.model.fields,field_description:fieldservice_worksheet.field_fsm_order__fsm_worksheet_template_editable
+msgid "Worksheet Template Can Change"
+msgstr "Se puede cambiar la plantilla"
+
+#. module: fieldservice_worksheet
+#: model:ir.actions.act_window,name:fieldservice_worksheet.fsm_worksheet_template_action
+#: model:ir.ui.menu,name:fieldservice_worksheet.fsm_worksheet_template_menu
+msgid "Worksheet Templates"
+msgstr "Plantillas de hoja de trabajo"
+
+#. module: fieldservice_worksheet
+#: model_terms:ir.ui.view,arch_db:fieldservice_worksheet.report_fsm_order_document
+msgid "Worksheet:"
+msgstr "Hoja de trabajo:"
+
+#. module: fieldservice_worksheet
+#. odoo-python
+#: code:addons/fieldservice_worksheet/models/fsm_worksheet.py:0
+#: model:ir.model.fields.selection,name:fieldservice_worksheet.selection__fsm_worksheet_line__condition_yes_no__yes
+#: model:ir.model.fields.selection,name:fieldservice_worksheet.selection__fsm_worksheet_line__value_yes_no__yes
+#: model:ir.model.fields.selection,name:fieldservice_worksheet.selection__fsm_worksheet_question__condition_yes_no__yes
+msgid "Yes"
+msgstr "Sí"
+
+#. module: fieldservice_worksheet
+#: model:ir.model.fields.selection,name:fieldservice_worksheet.selection__fsm_worksheet_line__kind__yes_no
+#: model:ir.model.fields.selection,name:fieldservice_worksheet.selection__fsm_worksheet_question__kind__yes_no
+#: model_terms:ir.ui.view,arch_db:fieldservice_worksheet.fsm_order_form
+msgid "Yes / No"
+msgstr "Sí / No"
+
+#. module: fieldservice_worksheet
+#: model:ir.model.fields,field_description:fieldservice_worksheet.field_fsm_worksheet_line__value_yes_no
+msgid "Yes / No Answer"
+msgstr "Respuesta Sí / No"

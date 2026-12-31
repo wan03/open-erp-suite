@@ -144,7 +144,9 @@ class TestBlockers(WorksheetCase):
             order.action_complete()
         lines = caught.exception.args[0].split("\n")
         self.assertEqual(lines[0], "No se puede completar OS-0999:")
-        self.assertEqual(lines[1:11], [f"- Falta responder: Pregunta {i:02d}" for i in range(1, 11)])
+        self.assertEqual(
+            lines[1:11], [f"- Falta responder: Pregunta {i:02d}" for i in range(1, 11)]
+        )
         self.assertEqual(lines[11:], ["- y 2 más"])
 
     def test_14_r22_r25_r26_count_and_filter(self):

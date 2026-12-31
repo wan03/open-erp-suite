@@ -15,7 +15,6 @@
         "security/ir.model.access.csv",
         "security/fsm_worksheet_security.xml",
         "views/fsm_worksheet_template_views.xml",
-        "views/fsm_worksheet_line_views.xml",
         "views/fsm_order_views.xml",
         "views/fsm_template_views.xml",
         "views/fsm_legal_decision_views.xml",

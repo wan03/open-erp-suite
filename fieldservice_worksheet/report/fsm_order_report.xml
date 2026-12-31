@@ -1,2 +1,64 @@
 <?xml version="1.0" encoding="utf-8" ?>
-<odoo />
+<!-- Copyright 2026 open-erp-suite contributors
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <template
+        id="report_fsm_order_document"
+        inherit_id="fieldservice.report_fsm_order_document"
+    >
+        <xpath expr="//div[@id='resolution']" position="after">
+            <t t-set="fsm_worksheet" t-value="doc.sudo().worksheet_id" />
+            <div
+                t-if="fsm_worksheet"
+                id="fsm_worksheet_report"
+                class="mt-3"
+                style="page-break-inside: auto;"
+            >
+                <h3>Worksheet: <span t-out="fsm_worksheet.template_name" /></h3>
+                <t
+                    t-foreach="fsm_worksheet.line_ids.filtered('visible')"
+                    t-as="fsm_line"
+                >
+                    <h4 t-if="fsm_line.kind == 'section'" class="mt-3">
+                        <span t-out="fsm_line.label" />
+                    </h4>
+                    <div t-else="" class="row mb-2" style="page-break-inside: avoid;">
+                        <div class="col-6">
+                            <strong t-out="fsm_line.label" />
+                        </div>
+                        <div class="col-6">
+                            <t t-if="not fsm_line.is_answered">
+                                <em>No answer</em>
+                            </t>
+                            <t t-elif="fsm_line.kind == 'photo'">
+                                <table class="table table-borderless">
+                                    <t
+                                        t-foreach="[fsm_line.photo_ids[i:i + 3] for i in range(0, len(fsm_line.photo_ids), 3)]"
+                                        t-as="fsm_photo_row"
+                                    >
+                                        <tr>
+                                            <td
+                                                t-foreach="fsm_photo_row"
+                                                t-as="fsm_photo"
+                                            >
+                                                <img
+                                                    t-att-src="image_data_uri(fsm_photo.datas)"
+                                                    style="width: 6cm;"
+                                                    alt="Photo"
+                                                />
+                                            </td>
+                                        </tr>
+                                    </t>
+                                </table>
+                            </t>
+                            <t t-else="">
+                                <span t-out="fsm_line._fsm_answer_text()" />
+                            </t>
+                        </div>
+                    </div>
+                </t>
+                <div id="fsm_worksheet_report_end" />
+            </div>
+        </xpath>
+    </template>
+</odoo>

@@ -5,6 +5,8 @@
 name, number and place is fictional."""
 
 import io
+import re
+from contextlib import contextmanager
 from datetime import datetime
 
 from PIL import Image
@@ -80,9 +82,7 @@ def build_common_data(cls):
         **user_values,
     )
     # L1 = 10, chosen by JEFE (Common data).
-    cls.company.with_user(cls.user_jefe).sudo().write(
-        {"fsm_worksheet_retention": "10"}
-    )
+    cls.company.with_user(cls.user_jefe).sudo().write({"fsm_worksheet_retention": "10"})
     cls.type_mant = env["fsm.order.type"].create({"name": "Mantenimiento A/C"})
     cls.type_inst = env["fsm.order.type"].create({"name": "Instalación"})
     cls.cat_e = env["fsm.category"].create({"name": "Electricidad (prueba)"})
@@ -256,6 +256,17 @@ class WorksheetCase(TransactionCase):
         build_common_data(cls)
 
     # Helpers ---------------------------------------------------------------
+
+    @contextmanager
+    def assertRaisesText(self, exception, pattern):
+        """``assertRaises`` (rolled back to a savepoint, unlike unittest's
+        ``assertRaisesRegex``) whose message matches ``pattern``."""
+        with self.assertRaises(exception) as caught:
+            yield caught
+        self.assertTrue(
+            re.search(pattern, str(caught.exception.args[0])),
+            f"{caught.exception.args[0]!r} does not match {pattern!r}",
+        )
 
     def line(self, order, label):
         """The worksheet line of ``order`` whose question is ``label``,

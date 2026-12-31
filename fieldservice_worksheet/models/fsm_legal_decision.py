@@ -1,7 +1,8 @@
 # Copyright 2026 open-erp-suite contributors
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
 
-from odoo import fields, models
+from odoo import api, fields, models
+from odoo.exceptions import UserError
 
 
 class FsmLegalDecision(models.Model):
@@ -29,3 +30,8 @@ class FsmLegalDecision(models.Model):
     user_id = fields.Many2one("res.users", readonly=True)
     date = fields.Datetime(readonly=True)
     note = fields.Text(readonly=True)
+
+    @api.ondelete(at_uninstall=False)
+    def _unlink_never(self):
+        """R34: decisions are never deleted, not even by code with sudo."""
+        raise UserError(self.env._("Legal decisions are kept; they cannot be deleted."))

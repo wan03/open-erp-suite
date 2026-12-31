@@ -13,7 +13,9 @@ class TestTemplate(WorksheetCase):
 
     def _template(self, **values):
         return self.env["fsm.worksheet.template"].create(
-            dict({"name": "Plantilla de prueba", "company_id": self.company.id}, **values)
+            dict(
+                {"name": "Plantilla de prueba", "company_id": self.company.id}, **values
+            )
         )
 
     def _question(self, template, **values):
@@ -32,7 +34,7 @@ class TestTemplate(WorksheetCase):
     def test_05_r7_question_checks(self):
         """Test 5 (R7): the checks of the question settings."""
         template = self._template()
-        with self.assertRaisesRegex(
+        with self.assertRaisesText(
             ValidationError, r"^El mínimo no puede ser mayor que el máximo\.$"
         ):
             self._question(
@@ -43,7 +45,7 @@ class TestTemplate(WorksheetCase):
                 number_max=5,
                 number_max_set=True,
             )
-        with self.assertRaisesRegex(
+        with self.assertRaisesText(
             ValidationError,
             r"^Una pregunta de opción única necesita al menos dos opciones "
             r"distintas\.$",
@@ -53,17 +55,17 @@ class TestTemplate(WorksheetCase):
                 kind="choice",
                 option_ids=[(0, 0, {"label": "Sí"}), (0, 0, {"label": " sí "})],
             )
-        with self.assertRaisesRegex(
+        with self.assertRaisesText(
             ValidationError,
             r"^Una pregunta de opción única necesita al menos dos opciones "
             r"distintas\.$",
         ):
             self._question(template, kind="choice", option_ids=[(0, 0, {"label": "A"})])
-        with self.assertRaisesRegex(
+        with self.assertRaisesText(
             ValidationError, r"^Una sección no puede ser obligatoria\.$"
         ):
             self._question(template, kind="section", required=True)
-        with self.assertRaisesRegex(
+        with self.assertRaisesText(
             ValidationError,
             r"^El mínimo de fotos no puede ser mayor que el máximo\.$",
         ):
@@ -98,9 +100,9 @@ class TestTemplate(WorksheetCase):
         q5 = self.wt.question_ids.filtered(lambda q: q.label == "Observaciones")
         q1 = self.wt.question_ids.filtered(lambda q: q.kind == "yes_no")
         q3 = self.wt.question_ids.filtered(lambda q: q.kind == "choice")
-        with self.assertRaisesRegex(ValidationError, message):
+        with self.assertRaisesText(ValidationError, message):
             q4.write({"condition_question_id": q5.id, "condition_option_id": False})
-        with self.assertRaisesRegex(ValidationError, message):
+        with self.assertRaisesText(ValidationError, message):
             q1.write(
                 {
                     "condition_question_id": q3.id,
@@ -108,14 +110,14 @@ class TestTemplate(WorksheetCase):
                 }
             )
         # Moving the source after the question that depends on it.
-        with self.assertRaisesRegex(ValidationError, message):
+        with self.assertRaisesText(ValidationError, message):
             q3.sequence = 50
         # A question of another template.
         q6 = self.wt2.question_ids
-        with self.assertRaisesRegex(ValidationError, message):
+        with self.assertRaisesText(ValidationError, message):
             q5.write({"condition_question_id": q6.id, "condition_yes_no": "yes"})
         # A yes/no source needs the expected answer.
-        with self.assertRaisesRegex(ValidationError, message):
+        with self.assertRaisesText(ValidationError, message):
             q5.write({"condition_question_id": q1.id, "condition_yes_no": False})
         q5.write({"condition_question_id": q1.id, "condition_yes_no": "no"})
         self.assertEqual(q5.condition_question_id, q1)
@@ -125,7 +127,7 @@ class TestTemplate(WorksheetCase):
         empty."""
         company2 = make_company(self.env, "Otra Empresa Ejemplo SRL")
         template = self._template(company_id=company2.id)
-        with self.assertRaisesRegex(
+        with self.assertRaisesText(
             ValidationError,
             r"^Antes de activar plantillas, un responsable debe elegir el plazo "
             r"de conservación en Ajustes > Servicio de campo\.$",
@@ -158,7 +160,7 @@ class TestTemplate(WorksheetCase):
     def test_03_r10_used_template_not_deleted(self):
         """Test 3 (R10): a template copied into a worksheet cannot be
         deleted; an unused one can."""
-        with self.assertRaisesRegex(
+        with self.assertRaisesText(
             UserError,
             r"^Esta plantilla ya se usó en órdenes; archívela en lugar de "
             r"borrarla\.$",

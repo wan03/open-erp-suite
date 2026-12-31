@@ -12,4 +12,4 @@ access_fsm_worksheet_line_dispatcher,fsm.worksheet.line dispatcher,model_fsm_wor
 access_fsm_worksheet_line_option_user,fsm.worksheet.line.option user,model_fsm_worksheet_line_option,fieldservice.group_fsm_user_own,1,0,0,0
 access_fsm_worksheet_line_option_dispatcher,fsm.worksheet.line.option dispatcher,model_fsm_worksheet_line_option,fieldservice.group_fsm_dispatcher,1,1,1,1
 access_fsm_worksheet_answer_log_user,fsm.worksheet.answer.log user,model_fsm_worksheet_answer_log,fieldservice.group_fsm_user_own,1,0,0,0
-access_fsm_legal_decision_manager,fsm.legal.decision manager,model_fsm_legal_decision,fieldservice.group_fsm_manager,1,1,1,1
+access_fsm_legal_decision_manager,fsm.legal.decision manager,model_fsm_legal_decision,fieldservice.group_fsm_manager,1,0,0,0

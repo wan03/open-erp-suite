@@ -20,11 +20,11 @@ class TestAnswers(WorksheetCase):
         message = r"^El valor debe estar entre 0 y 600 psi\.$"
         q2.write({"value_number": 600.04, "value_number_set": True})
         self.assertEqual(q2.value_number, 600.0)
-        with self.assertRaisesRegex(ValidationError, message):
+        with self.assertRaisesText(ValidationError, message):
             q2.write({"value_number": 600.05, "value_number_set": True})
         q2.write({"value_number": 12.35, "value_number_set": True})
         self.assertEqual(q2.value_number, 12.4)
-        with self.assertRaisesRegex(ValidationError, message):
+        with self.assertRaisesText(ValidationError, message):
             q2.write({"value_number": -1, "value_number_set": True})
         self.assertEqual(q2.value_number, 12.4)
         template = self.env["fsm.worksheet.template"].create(
@@ -62,11 +62,11 @@ class TestAnswers(WorksheetCase):
         order = self.env["fsm.order"].create(
             {"type": self.type_inst.id, "location_id": self.loc_rosa.id}
         )
-        with self.assertRaisesRegex(
+        with self.assertRaisesText(
             ValidationError, r"^El valor debe ser como máximo 10\.$"
         ):
             self.line(order, "Cantidad")._fsm_set_answer(11)
-        with self.assertRaisesRegex(
+        with self.assertRaisesText(
             ValidationError, r"^El valor debe ser al menos 2\.5 m\.$"
         ):
             self.line(order, "Mínimo")._fsm_set_answer(2.494)
@@ -79,7 +79,7 @@ class TestAnswers(WorksheetCase):
         """Test 8 (R19): text is trimmed; too long is refused; blank is no
         answer."""
         q5 = self.line(self.o1, "Observaciones")
-        with self.assertRaisesRegex(
+        with self.assertRaisesText(
             ValidationError, r"^El texto tiene 501 caracteres; el máximo es 500\.$"
         ):
             q5.value_text = "x" * 501
@@ -102,11 +102,11 @@ class TestAnswers(WorksheetCase):
             q1._fsm_set_answer("quizás")
         q3 = self.line(self.o1, "Estado del filtro")
         foreign = self.line(self.o2, "Estado del filtro").option_ids[:1]
-        with self.assertRaisesRegex(
+        with self.assertRaisesText(
             ValidationError, r"^La opción elegida no pertenece a esta pregunta\.$"
         ):
             q3.value_option_id = foreign
-        with self.assertRaisesRegex(
+        with self.assertRaisesText(
             ValidationError, r"^La opción elegida no pertenece a esta pregunta\.$"
         ):
             q3._fsm_set_answer(foreign.id)
@@ -117,16 +117,16 @@ class TestAnswers(WorksheetCase):
         """Test 9 (R19): the content, not the name, must be JPEG, PNG or
         WebP; at most 8 MB; no more than the maximum."""
         q4 = self.line(self.o1, "Foto del filtro dañado")
-        with self.assertRaisesRegex(
+        with self.assertRaisesText(
             ValidationError, r"^Solo se aceptan fotos JPEG, PNG o WebP\.$"
         ):
             q4._fsm_add_photo("filtro.jpg", pdf_bytes())
         big = png_bytes() + b"\0" * (9 * 1024 * 1024)
-        with self.assertRaisesRegex(ValidationError, r"^La foto supera 8 MB\.$"):
+        with self.assertRaisesText(ValidationError, r"^La foto supera 8 MB\.$"):
             q4._fsm_add_photo("grande.png", big)
         for index in range(3):
             q4._fsm_add_photo(f"f{index}.jpg", jpeg_bytes())
-        with self.assertRaisesRegex(
+        with self.assertRaisesText(
             ValidationError, r"^Esta pregunta admite como máximo 3 fotos\.$"
         ):
             q4._fsm_add_photo("f3.jpg", jpeg_bytes())
@@ -141,7 +141,7 @@ class TestAnswers(WorksheetCase):
         attachment = self.env["ir.attachment"].create(
             {"name": "filtro.jpg", "raw": pdf_bytes(), "res_model": q4._name}
         )
-        with self.assertRaisesRegex(
+        with self.assertRaisesText(
             ValidationError, r"^Solo se aceptan fotos JPEG, PNG o WebP\.$"
         ):
             q4.photo_ids = [(4, attachment.id)]
@@ -173,9 +173,9 @@ class TestAnswers(WorksheetCase):
         self.assertEqual(q2.answer_origin, "office")
         self.assertEqual(
             dict(
-                self.env["fsm.worksheet.line"]._fields["answer_origin"]._description_selection(
-                    self.env
-                )
+                self.env["fsm.worksheet.line"]
+                ._fields["answer_origin"]
+                ._description_selection(self.env)
             )["office"],
             "Oficina",
         )
@@ -240,9 +240,9 @@ class TestAnswers(WorksheetCase):
         self.complete(self.o1)
         message = r"^La orden está cerrada; las respuestas no se pueden cambiar\.$"
         q5 = self.line(self.o1, "Observaciones")
-        with self.assertRaisesRegex(UserError, message):
+        with self.assertRaisesText(UserError, message):
             q5.value_text = "Tarde"
-        with self.assertRaisesRegex(UserError, message):
+        with self.assertRaisesText(UserError, message):
             self.line(self.o1, "Foto del filtro dañado")._fsm_add_photo(
                 "f.jpg", jpeg_bytes()
             )
@@ -283,10 +283,14 @@ class TestAnswers(WorksheetCase):
         """R19, R27 (extension point for I2's conflict note, R101): the
         answer as text, per kind."""
         self.answer_o1(q1="no", q2=250, q3="Sucio")
-        self.assertEqual(self.line(self.o1, "¿El equipo enciende?")._fsm_answer_text(), "No")
+        self.assertEqual(
+            self.line(self.o1, "¿El equipo enciende?")._fsm_answer_text(), "No"
+        )
         self.assertEqual(
             self.line(self.o1, "Presión de refrigerante")._fsm_answer_text(),
             "250.0 psi",
         )
-        self.assertEqual(self.line(self.o1, "Estado del filtro")._fsm_answer_text(), "Sucio")
+        self.assertEqual(
+            self.line(self.o1, "Estado del filtro")._fsm_answer_text(), "Sucio"
+        )
         self.assertEqual(self.line(self.o1, "Observaciones")._fsm_answer_text(), "")

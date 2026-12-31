@@ -78,10 +78,15 @@ class TestTranslations(TransactionCase):
         )
 
     def test_r2_photo_notice_default(self):
-        """Section 2.2: the company's photo notice, by default in Spanish."""
+        """Section 2.2: the company's photo notice, by default in Spanish;
+        the company may write its own."""
         env = self.env(context=dict(self.env.context, lang=LANG))
+        company = env.company
+        company.fsm_photo_notice = False
         self.assertEqual(
-            env["res.company"]._default_fsm_photo_notice(),
+            company._fsm_photo_notice_text(),
             "Fotografíe solo el equipo y el trabajo realizado. Evite que "
             "aparezcan personas o documentos personales.",
         )
+        company.fsm_photo_notice = "Solo el equipo."
+        self.assertEqual(company._fsm_photo_notice_text(), "Solo el equipo.")

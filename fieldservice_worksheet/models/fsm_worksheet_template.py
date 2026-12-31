@@ -1,7 +1,8 @@
 # Copyright 2026 open-erp-suite contributors
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
 
-from odoo import fields, models
+from odoo import api, fields, models
+from odoo.exceptions import UserError, ValidationError
 
 QUESTION_KINDS = [
     ("section", "Section"),
@@ -43,6 +44,29 @@ class FsmWorksheetTemplate(models.Model):
         help="Set once the template has been copied into a worksheet.",
     )
 
+    @api.constrains("active", "company_id")
+    def _check_retention_chosen(self):
+        """R9: a template cannot be active while legal choice L1 of its
+        company is empty."""
+        for template in self:
+            if template.active and not template.company_id.fsm_worksheet_retention:
+                raise ValidationError(
+                    self.env._(
+                        "Before activating templates, a manager must choose the "
+                        "retention period in Settings > Field Service."
+                    )
+                )
+
+    @api.ondelete(at_uninstall=False)
+    def _unlink_except_used(self):
+        """R10: a template copied into any worksheet cannot be deleted."""
+        if any(template.used for template in self):
+            raise UserError(
+                self.env._(
+                    "This template has already been used on orders; archive it "
+                    "instead of deleting it."
+                )
+            )
 
 
 class FsmWorksheetQuestion(models.Model):
@@ -80,7 +104,9 @@ class FsmWorksheetQuestion(models.Model):
         domain="[('template_id', '=', template_id), "
         "('kind', 'in', ('yes_no', 'choice')), ('id', '!=', id)]",
     )
-    condition_kind = fields.Selection(related="condition_question_id.kind")
+    condition_source_kind = fields.Selection(
+        related="condition_question_id.kind", string="Kind of the Condition"
+    )
     condition_yes_no = fields.Selection(YES_NO, string="Expected Answer")
     condition_option_id = fields.Many2one(
         "fsm.worksheet.question.option",
@@ -88,6 +114,106 @@ class FsmWorksheetQuestion(models.Model):
         ondelete="set null",
         domain="[('question_id', '=', condition_question_id)]",
     )
+
+    @api.constrains(
+        "kind",
+        "required",
+        "number_min",
+        "number_min_set",
+        "number_max",
+        "number_max_set",
+        "number_digits",
+        "text_max",
+        "photo_min",
+        "photo_max",
+        "option_ids",
+    )
+    def _check_settings(self):
+        """R7: the settings of each kind of question."""
+        for question in self:
+            question._check_question_settings()
+
+    def _check_question_settings(self):
+        self.ensure_one()
+        if self.kind == "section" and self.required:
+            raise ValidationError(self.env._("A section cannot be required."))
+        if self.kind == "number":
+            if not 0 <= self.number_digits <= 3:
+                raise ValidationError(self.env._("Decimals must be between 0 and 3."))
+            if (
+                self.number_min_set
+                and self.number_max_set
+                and self.number_min > self.number_max
+            ):
+                raise ValidationError(
+                    self.env._("The minimum cannot be greater than the maximum.")
+                )
+        if self.kind == "text" and not 1 <= self.text_max <= 2000:
+            raise ValidationError(
+                self.env._("The maximum length must be between 1 and 2000 characters.")
+            )
+        if self.kind == "choice":
+            labels = [
+                (option.label or "").strip().lower() for option in self.option_ids
+            ]
+            if len(labels) < 2 or len(set(labels)) != len(labels) or "" in labels:
+                raise ValidationError(
+                    self.env._(
+                        "A single-choice question needs at least two different options."
+                    )
+                )
+        if self.kind == "photo":
+            if not (1 <= self.photo_min <= 10 and 1 <= self.photo_max <= 10):
+                raise ValidationError(
+                    self.env._("The number of photos must be between 1 and 10.")
+                )
+            if self.photo_min > self.photo_max:
+                raise ValidationError(
+                    self.env._(
+                        "The minimum number of photos cannot be greater than the "
+                        "maximum."
+                    )
+                )
+
+    @api.constrains(
+        "condition_question_id",
+        "condition_yes_no",
+        "condition_option_id",
+        "sequence",
+        "kind",
+        "template_id",
+    )
+    def _check_conditions(self):
+        """R8: a condition refers to an earlier yes/no or single-choice
+        question of the same template, with an expected value of it."""
+        for template in self.template_id:
+            questions = template.question_ids.sorted(lambda q: (q.sequence, q.id))
+            position = {question: index for index, question in enumerate(questions)}
+            for question in questions.filtered("condition_question_id"):
+                source = question.condition_question_id
+                valid = (
+                    source in position
+                    and position[source] < position[question]
+                    and source.kind in ("yes_no", "choice")
+                    and (
+                        question.condition_yes_no
+                        if source.kind == "yes_no"
+                        else question.condition_option_id in source.option_ids
+                        and question.condition_option_id
+                    )
+                )
+                if not valid:
+                    raise ValidationError(
+                        self.env._(
+                            "The condition must refer to an earlier Yes / No or "
+                            "Single choice question."
+                        )
+                    )
+
+    @api.onchange("condition_question_id")
+    def _onchange_condition_question_id(self):
+        self.condition_yes_no = False
+        self.condition_option_id = False
 
 
 class FsmWorksheetQuestionOption(models.Model):
@@ -102,3 +228,9 @@ class FsmWorksheetQuestionOption(models.Model):
     )
     sequence = fields.Integer(default=10)
     label = fields.Char(required=True, size=100, translate=True)
+
+    @api.constrains("label", "question_id")
+    def _check_question_options(self):
+        """R7: the question's options stay distinct."""
+        for question in self.question_id:
+            question._check_question_settings()

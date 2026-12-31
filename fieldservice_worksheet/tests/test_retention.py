@@ -26,22 +26,25 @@ class TestRetention(WorksheetCase):
         template = self.env["fsm.worksheet.template"].create(
             {"name": "Plantilla C2", "company_id": company2.id}
         )
-        with self.assertRaisesRegex(
+        with self.assertRaisesText(
             ValidationError,
             r"^Antes de activar plantillas, un responsable debe elegir el plazo "
             r"de conservación en Ajustes > Servicio de campo\.$",
         ):
             template.active = True
         jefe_company2 = company2.with_user(self.user_jefe).sudo()
-        with self.assertRaisesRegex(
+        with self.assertRaisesText(
             ValidationError, r"^Indique los años y la norma que fija el plazo\.$"
         ):
             jefe_company2.write({"fsm_worksheet_retention": "custom"})
-        with self.assertRaisesRegex(
+        with self.assertRaisesText(
             ValidationError, r"^Indique los años y la norma que fija el plazo\.$"
         ):
             jefe_company2.write(
-                {"fsm_worksheet_retention": "custom", "fsm_worksheet_retention_years": 5}
+                {
+                    "fsm_worksheet_retention": "custom",
+                    "fsm_worksheet_retention_years": 5,
+                }
             )
         Decision = self.env["fsm.legal.decision"]
         self.assertFalse(Decision.search([("company_id", "=", company2.id)]))
@@ -126,7 +129,7 @@ class TestRetention(WorksheetCase):
         photo = self.add_photo()
         self.complete(self.o1)
         self.assertEqual(self.o1.worksheet_id.retention_until, date(2037, 3, 15))
-        with self.assertRaisesRegex(UserError, RETAINED):
+        with self.assertRaisesText(UserError, RETAINED):
             photo.with_user(self.user_jefe).unlink()
         self.company.with_user(self.user_jefe).sudo().write(
             {
@@ -149,12 +152,12 @@ class TestRetention(WorksheetCase):
         self.answer_o1()
         self.complete(self.o1)
         worksheet = self.o1.worksheet_id.with_user(self.user_jefe)
-        with self.assertRaisesRegex(UserError, RETAINED):
+        with self.assertRaisesText(UserError, RETAINED):
             worksheet.unlink()
-        with self.assertRaisesRegex(UserError, RETAINED):
+        with self.assertRaisesText(UserError, RETAINED):
             worksheet.line_ids[:1].unlink()
-        with self.assertRaisesRegex(UserError, RETAINED):
-            self.o1._fsm_check_worksheet_retention()
+        with self.assertRaisesText(UserError, RETAINED):
+            self.o1.with_user(self.user_jefe)._fsm_check_worksheet_retention()
         self.assertTrue(self.o1.worksheet_log_ids)
         # The history is read-only for everyone (R21) before any date.
         with self.assertRaises(AccessError):

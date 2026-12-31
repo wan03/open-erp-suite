@@ -22,7 +22,7 @@ class TestReport(WorksheetCase):
 
     def _section(self, html):
         match = re.search(
-            r'<div[^>]*id="fsm_worksheet_report"[^>]*>(.*?)<!-- end worksheet -->',
+            r'<div[^>]*id="fsm_worksheet_report"[^>]*>(.*?)id="fsm_worksheet_report_end"',
             html,
             re.S,
         )

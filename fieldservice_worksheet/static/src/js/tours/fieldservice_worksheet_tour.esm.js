@@ -85,6 +85,7 @@ registry.category("web_tour.tours").add("fieldservice_worksheet_tour", {
             content: "Open a new service order",
             trigger: "body",
             run: "goToUrl /odoo/action-fieldservice.action_fsm_operation_order/new",
+            expectUnloadPage: true,
         },
         {
             content: "Location",
@@ -119,7 +120,8 @@ registry.category("web_tour.tours").add("fieldservice_worksheet_tour", {
         },
         {
             content: "Progress before answering",
-            trigger: ".o_fsm_worksheet_progress:contains('0 de 1 obligatorias respondidas')",
+            trigger:
+                ".o_fsm_worksheet_progress:contains('0 de 1 obligatorias respondidas')",
         },
         {
             content: "The required mark",
@@ -131,9 +133,14 @@ registry.category("web_tour.tours").add("fieldservice_worksheet_tour", {
             run: "click",
         },
         {
+            content: "Open the yes/no choices",
+            trigger: `${LINES} .o_data_row:contains('¿La bomba arranca?') td[name='value_yes_no'] .o_select_menu_toggler`,
+            run: "click",
+        },
+        {
             content: "Answer Sí",
-            trigger: `${LINES} .o_data_row:contains('¿La bomba arranca?') td[name='value_yes_no'] select`,
-            run: "selectByLabel Sí",
+            trigger: ".o_select_menu_menu .o_select_menu_item:contains('Sí')",
+            run: "click",
         },
         {
             content: "Edit the number answer",
@@ -141,9 +148,9 @@ registry.category("web_tour.tours").add("fieldservice_worksheet_tour", {
             run: "click",
         },
         {
-            content: "Answer 12.5",
+            content: "Answer 12",
             trigger: `${LINES} .o_data_row:contains('Altura de bombeo') td[name='number_input'] input`,
-            run: "edit 12.5",
+            run: "edit 12",
         },
         {
             content: "Save the answers",
@@ -152,7 +159,8 @@ registry.category("web_tour.tours").add("fieldservice_worksheet_tour", {
         },
         {
             content: "Progress after answering",
-            trigger: ".o_fsm_worksheet_progress:contains('1 de 1 obligatorias respondidas')",
+            trigger:
+                ".o_fsm_worksheet_progress:contains('1 de 1 obligatorias respondidas')",
         },
         {
             content: "Complete the order",

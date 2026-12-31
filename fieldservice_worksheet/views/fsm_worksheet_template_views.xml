@@ -1,2 +1,201 @@
 <?xml version="1.0" encoding="utf-8" ?>
-<odoo />
+<!-- Copyright 2026 open-erp-suite contributors
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <record id="fsm_worksheet_question_view_form" model="ir.ui.view">
+        <field name="name">fsm.worksheet.question.form</field>
+        <field name="model">fsm.worksheet.question</field>
+        <field name="arch" type="xml">
+            <form string="Question">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="kind" widget="radio" />
+                            <field name="label" />
+                            <field name="help" />
+                            <field name="required" invisible="kind == 'section'" />
+                            <field name="template_id" invisible="1" />
+                        </group>
+                        <group
+                            string="Number"
+                            name="number_settings"
+                            invisible="kind != 'number'"
+                        >
+                            <field name="number_min_set" />
+                            <field name="number_min" invisible="not number_min_set" />
+                            <field name="number_max_set" />
+                            <field name="number_max" invisible="not number_max_set" />
+                            <field name="number_digits" />
+                            <field name="unit" />
+                        </group>
+                        <group
+                            string="Text"
+                            name="text_settings"
+                            invisible="kind != 'text'"
+                        >
+                            <field name="text_max" />
+                        </group>
+                        <group
+                            string="Photos"
+                            name="photo_settings"
+                            invisible="kind != 'photo'"
+                        >
+                            <field name="photo_min" />
+                            <field name="photo_max" />
+                        </group>
+                    </group>
+                    <group
+                        string="Options"
+                        name="choice_settings"
+                        invisible="kind != 'choice'"
+                    >
+                        <field name="option_ids" nolabel="1" colspan="2">
+                            <list editable="bottom">
+                                <field name="sequence" widget="handle" />
+                                <field name="label" />
+                            </list>
+                        </field>
+                    </group>
+                    <group
+                        string="Condition"
+                        name="condition"
+                        invisible="kind == 'section'"
+                    >
+                        <field
+                            name="condition_question_id"
+                            options="{'no_create': True, 'no_open': True}"
+                        />
+                        <field name="condition_source_kind" invisible="1" />
+                        <field
+                            name="condition_yes_no"
+                            invisible="condition_source_kind != 'yes_no'"
+                            required="condition_source_kind == 'yes_no'"
+                        />
+                        <field
+                            name="condition_option_id"
+                            invisible="condition_source_kind != 'choice'"
+                            required="condition_source_kind == 'choice'"
+                            options="{'no_create': True, 'no_open': True}"
+                        />
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="fsm_worksheet_template_view_list" model="ir.ui.view">
+        <field name="name">fsm.worksheet.template.list</field>
+        <field name="model">fsm.worksheet.template</field>
+        <field name="arch" type="xml">
+            <list decoration-muted="not active">
+                <field name="sequence" widget="handle" />
+                <field name="name" />
+                <field name="order_type_ids" widget="many2many_tags" />
+                <field name="category_ids" widget="many2many_tags" />
+                <field name="company_id" groups="base.group_multi_company" />
+                <field name="active" column_invisible="True" />
+            </list>
+        </field>
+    </record>
+
+    <record id="fsm_worksheet_template_view_form" model="ir.ui.view">
+        <field name="name">fsm.worksheet.template.form</field>
+        <field name="model">fsm.worksheet.template</field>
+        <field name="arch" type="xml">
+            <form string="Worksheet Template">
+                <sheet>
+                    <div class="oe_title">
+                        <label for="name" />
+                        <h1>
+                            <field name="name" />
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field
+                                name="active"
+                                widget="boolean_toggle"
+                                options="{'autosave': False}"
+                            />
+                            <field name="sequence" />
+                            <field
+                                name="company_id"
+                                options="{'no_create': True}"
+                                groups="base.group_multi_company"
+                            />
+                            <field name="used" invisible="not used" />
+                        </group>
+                        <group>
+                            <field
+                                name="order_type_ids"
+                                widget="many2many_tags"
+                                options="{'no_create': True}"
+                            />
+                            <field
+                                name="category_ids"
+                                widget="many2many_tags"
+                                options="{'no_create': True}"
+                            />
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Questions" name="questions">
+                            <field
+                                name="question_ids"
+                                context="{'default_template_id': id}"
+                                widget="one2many"
+                            >
+                                <list decoration-bf="kind == 'section'">
+                                    <field name="sequence" widget="handle" />
+                                    <field name="label" />
+                                    <field name="kind" />
+                                    <field name="required" />
+                                    <field
+                                        name="condition_question_id"
+                                        optional="show"
+                                    />
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Internal Notes" name="notes">
+                            <field name="note" nolabel="1" />
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="fsm_worksheet_template_view_search" model="ir.ui.view">
+        <field name="name">fsm.worksheet.template.search</field>
+        <field name="model">fsm.worksheet.template</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name" />
+                <field name="order_type_ids" />
+                <field name="category_ids" />
+                <filter
+                    string="Archived"
+                    name="inactive"
+                    domain="[('active', '=', False)]"
+                />
+            </search>
+        </field>
+    </record>
+
+    <record id="fsm_worksheet_template_action" model="ir.actions.act_window">
+        <field name="name">Worksheet Templates</field>
+        <field name="res_model">fsm.worksheet.template</field>
+        <field name="view_mode">list,form</field>
+        <field name="context">{'active_test': False}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create the first worksheet template
+            </p>
+            <p>
+                A template lists the checks, readings and photos of one kind of job.
+                Orders of its types or categories get a copy of it.
+            </p>
+        </field>
+    </record>
+</odoo>

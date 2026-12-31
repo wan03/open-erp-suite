@@ -130,9 +130,7 @@ class TestChoice(WorksheetCase):
     def test_03_r10_r13_r16_copy_is_independent(self):
         """Test 3 (R10, R13, R16): renaming WT's Q1 leaves O1's line; a
         second worksheet for O1 breaks the database's unique constraint."""
-        self.wt.question_ids.filtered(lambda q: q.kind == "yes_no").label = (
-            "¿Enciende?"
-        )
+        self.wt.question_ids.filtered(lambda q: q.kind == "yes_no").label = "¿Enciende?"
         self.assertTrue(
             self.o1.worksheet_id.line_ids.filtered(
                 lambda r: r.label == "¿El equipo enciende?"
@@ -157,7 +155,7 @@ class TestChoice(WorksheetCase):
         self.o1.write({"type": self.type_mant.id, "category_ids": [(5, 0, 0)]})
         self.assertEqual(self.o1.worksheet_id.template_id, self.wt)
         self.line(self.o1, "¿El equipo enciende?").value_yes_no = "yes"
-        with self.assertRaisesRegex(
+        with self.assertRaisesText(
             UserError, r"^Ya hay respuestas; no se puede cambiar la plantilla\.$"
         ):
             self.o1.worksheet_template_id = self.wt2
@@ -183,13 +181,17 @@ class TestChoice(WorksheetCase):
         self.assertFalse(order.worksheet_id)
         order.worksheet_template_id = self.wt
         self.wt.question_ids.filtered(lambda q: q.kind == "text").label = "Notas"
-        self.assertFalse(order.worksheet_id.line_ids.filtered(lambda r: r.label == "Notas"))
+        self.assertFalse(
+            order.worksheet_id.line_ids.filtered(lambda r: r.label == "Notas")
+        )
         order.action_fsm_worksheet_recopy()
-        self.assertTrue(order.worksheet_id.line_ids.filtered(lambda r: r.label == "Notas"))
+        self.assertTrue(
+            order.worksheet_id.line_ids.filtered(lambda r: r.label == "Notas")
+        )
         self.assertTrue(order.fsm_worksheet_template_editable)
         self.line(self.o2, "¿El equipo enciende?").value_yes_no = "no"
         self.assertFalse(order.fsm_worksheet_template_editable)
-        with self.assertRaisesRegex(
+        with self.assertRaisesText(
             UserError, r"^Ya hay respuestas; no se puede cambiar la plantilla\.$"
         ):
             order.action_fsm_worksheet_recopy()
