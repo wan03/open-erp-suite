@@ -48,8 +48,7 @@ class ResCompany(models.Model):
                 )
             template = company.sudo().sign_workflow_whatsapp_template_id
             if template and (
-                template.gateway_id != gateway
-                or template.category != "authentication"
+                template.gateway_id != gateway or template.category != "authentication"
             ):
                 raise ValidationError(
                     self.env._(

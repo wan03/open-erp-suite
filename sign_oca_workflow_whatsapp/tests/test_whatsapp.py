@@ -390,9 +390,7 @@ class TestWhatsAppCode(WhatsAppSignCommon):
         changed = self.events(self.q1, "otp_channel_changed")
         self.assertEqual(len(changed), 1)
         self.assertEqual(changed.actor, "signer")
-        self.assertEqual(
-            self.event_data(changed), {"old": "whatsapp", "new": "email"}
-        )
+        self.assertEqual(self.event_data(changed), {"old": "whatsapp", "new": "email"})
         self.assertEqual(self.otps(self.s1)[-1].channel, "email")
         with freeze_time("2027-03-01 13:02:00"):
             self.assertTrue(self.verify(self.s1, "105577").get("ok"))

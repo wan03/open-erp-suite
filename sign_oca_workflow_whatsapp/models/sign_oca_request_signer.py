@@ -88,8 +88,7 @@ class SignOcaRequestSigner(models.Model):
         if template.state != "approved":
             states = dict(template._fields["state"]._description_selection(env))
             return env._(
-                "the WhatsApp template %(template)s is not approved (state: "
-                "%(state)s)",
+                "the WhatsApp template %(template)s is not approved (state: %(state)s)",
                 template=template.template_name or template.name,
                 state=states.get(template.state, template.state),
             )

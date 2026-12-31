@@ -80,9 +80,11 @@ class TestSettings(WhatsAppSignCommon):
         code, and never a code."""
         q1 = self.make_wa_q1()
         view = self.env.ref("sign_oca_workflow.sign_oca_request_form_view")
-        arch = self.env["sign.oca.request"].with_user(self.u1).get_views(
-            [(view.id, "form")]
-        )["views"]["form"]["arch"]
+        arch = (
+            self.env["sign.oca.request"]
+            .with_user(self.u1)
+            .get_views([(view.id, "form")])["views"]["form"]["arch"]
+        )
         self.assertIn('name="otp_delivery_status"', arch)
         self.assertNotIn("code_hmac", arch)
         self.assertFalse(self.signer(q1, self.p1).otp_delivery_status)
