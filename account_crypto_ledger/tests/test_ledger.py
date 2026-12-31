@@ -183,8 +183,9 @@ class TestLedger(CryptoLedgerCommon):
         self.assertLedgerAgrees()
 
     def test_03b_policy_hook_and_values(self):
-        """R13: confirming goes through the protected-change hook that the
-        two-person rule overrides; P6, P10 and P12 are checked."""
+        """R13, R15: confirming needs the accounts and goes through the
+        protected-change hook that the two-person rule overrides; P6, P10 and
+        P12 are checked."""
         Policy = self.env["account.crypto.policy"]
         with self.assertRaises(ValidationError):
             self.make_policy(
@@ -196,6 +197,14 @@ class TestLedger(CryptoLedgerCommon):
         self.assertFalse(policy.can_confirm)  # P6 is needed for this option
         policy.selling_costs_pct = "0.50"
         self.assertTrue(policy.can_confirm)
+        # R15: the accounts the chosen options need are required to confirm
+        gain = policy.gain_account_id
+        policy.gain_account_id = False
+        with self.assertRaisesRegex(
+            UserError, "Configure estas cuentas antes de confirmar"
+        ):
+            policy.action_confirm()
+        policy.gain_account_id = gain
         sentinel = {"type": "ir.actions.act_window", "res_model": "x"}
         original = type(Policy)._crypto_protected_change
         try:
