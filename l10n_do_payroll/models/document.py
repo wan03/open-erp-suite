@@ -20,6 +20,8 @@ DEDUCTIONS = (
     "DO_ANT",
     "DO_DESC",
 )
+# Lines shown only when they have an amount.
+OPTIONAL_DEDUCTIONS = ("DO_CRED_IR13", "DO_CRED_IR18", "DO_DEP")
 EARNINGS = "DO_DEV"
 DEDUCTION_CATEGORY = "DO_DED"
 
@@ -65,7 +67,7 @@ class HrPayslip(models.Model):
         deductions = []
         for code in DEDUCTIONS:
             for line in lines.filtered(lambda x, code=code: x.code == code):
-                if code in ("DO_CRED_IR13", "DO_CRED_IR18", "DO_DEP") and not line.total:
+                if code in OPTIONAL_DEDUCTIONS and not line.total:
                     continue
                 deductions.append(row(line))
         deductions += [

@@ -80,7 +80,10 @@ class ResCompany(models.Model):
         template = self.env.ref("payroll.seq_salary_slip", raise_if_not_found=False)
         for company in self:
             if Sequence.search_count(
-                [("code", "=", SEQUENCE_CODE), ("company_id", "in", [company.id, False])],
+                [
+                    ("code", "=", SEQUENCE_CODE),
+                    ("company_id", "in", [company.id, False]),
+                ],
                 limit=1,
             ):
                 continue
@@ -415,10 +418,11 @@ class HrPayslipRun(models.Model):
             grouped = {}
             for slip in slips:
                 for values in slip._l10n_do_entry_lines():
+                    analytic = values.get("analytic_distribution") or {}
                     key = (
                         values["account_id"],
                         values.get("partner_id") or False,
-                        tuple(sorted((values.get("analytic_distribution") or {}).items())),
+                        tuple(sorted(analytic.items())),
                     )
                     group = grouped.setdefault(key, {"names": [], "balance": 0.0})
                     if values["name"] not in group["names"]:
