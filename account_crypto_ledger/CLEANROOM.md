@@ -1,8 +1,8 @@
 # Clean-room record: account_crypto_ledger
 
 - Spec: specs/payment_crypto_treasury.md @ ba8cd8e0cc5bc60f225559554ff5427b8262c8fe
-  (module M1: sections B, C, D and I, the Data section, ledger acceptance tests 1-16
-  and journeys Tour A and Tour B)
+  (module M1: sections B, C, D and I, the Data section, ledger acceptance tests 1-16 and
+  journeys Tour A and Tour B)
 - Spec sources: specs/\_sources/payment_crypto_treasury.md @
   ba8cd8e0cc5bc60f225559554ff5427b8262c8fe (not read by the implementation session, as
   `standards/role-impl.md` requires)
