@@ -1,0 +1,188 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: payment_charge_request_crm
+#: model_terms:ir.ui.view,arch_db:payment_charge_request_crm.crm_lead_view_form_charge
+msgid "<span class=\"o_stat_text\">Charges</span>"
+msgstr "<span class=\"o_stat_text\">Cobros</span>"
+
+#. module: payment_charge_request_crm
+#: model_terms:ir.ui.view,arch_db:payment_charge_request_crm.crm_lead_view_kanban_charge
+msgid "<span>Collected</span>"
+msgstr "<span>Cobrado</span>"
+
+#. module: payment_charge_request_crm
+#. odoo-python
+#: code:addons/payment_charge_request_crm/wizards/payment_charge_request_wizard.py:0
+#: model_terms:ir.ui.view,arch_db:payment_charge_request_crm.payment_charge_request_wizard_view_form_crm
+msgid "A contact will be created from this opportunity."
+msgstr "Se creará un contacto a partir de esta oportunidad."
+
+#. module: payment_charge_request_crm
+#: model:ir.model.fields,field_description:payment_charge_request_crm.field_crm_lead__can_charge
+msgid "Can Charge"
+msgstr "Se puede cobrar"
+
+#. module: payment_charge_request_crm
+#: model:ir.model,name:payment_charge_request_crm.model_payment_charge_request
+msgid "Charge"
+msgstr "Cobro"
+
+#. module: payment_charge_request_crm
+#: model:ir.model,name:payment_charge_request_crm.model_payment_charge_request_wizard
+msgid "Charge wizard"
+msgstr "Asistente de cobro"
+
+#. module: payment_charge_request_crm
+#: model:ir.model.fields,field_description:payment_charge_request_crm.field_crm_lead__charge_count
+msgid "Charges"
+msgstr "Cobros"
+
+#. module: payment_charge_request_crm
+#: model:ir.model.fields,field_description:payment_charge_request_crm.field_crm_lead__charge_request_ids
+msgid "Charges of the opportunity"
+msgstr "Cobros de la oportunidad"
+
+#. module: payment_charge_request_crm
+#. odoo-python
+#: code:addons/payment_charge_request_crm/wizards/payment_charge_request_wizard.py:0
+msgid "Choose the currency."
+msgstr "Elija la moneda."
+
+#. module: payment_charge_request_crm
+#: model:ir.model.fields,field_description:payment_charge_request_crm.field_crm_lead__charge_amount_collected
+#: model_terms:ir.ui.view,arch_db:payment_charge_request_crm.crm_lead_view_list_charge
+msgid "Collected"
+msgstr "Cobrado"
+
+#. module: payment_charge_request_crm
+#: model:ir.model.fields,field_description:payment_charge_request_crm.field_payment_charge_request_wizard__creates_partner
+msgid "Creates Partner"
+msgstr "Crea contacto"
+
+#. module: payment_charge_request_crm
+#: model:ir.model.fields,field_description:payment_charge_request_crm.field_crm_lead__display_name
+#: model:ir.model.fields,field_description:payment_charge_request_crm.field_crm_team__display_name
+#: model:ir.model.fields,field_description:payment_charge_request_crm.field_payment_charge_request__display_name
+#: model:ir.model.fields,field_description:payment_charge_request_crm.field_payment_charge_request_wizard__display_name
+msgid "Display Name"
+msgstr "Nombre mostrado"
+
+#. module: payment_charge_request_crm
+#. odoo-python
+#: code:addons/payment_charge_request_crm/wizards/payment_charge_request_wizard.py:0
+msgid "Give the concept of the charge."
+msgstr "Indique el concepto del cobro."
+
+#. module: payment_charge_request_crm
+#. odoo-python
+#: code:addons/payment_charge_request_crm/wizards/payment_charge_request_wizard.py:0
+msgid "Give the customer's name on the opportunity before charging."
+msgstr "Indique el nombre del cliente en la oportunidad antes de cobrar."
+
+#. module: payment_charge_request_crm
+#: model:ir.model.fields,field_description:payment_charge_request_crm.field_crm_lead__id
+#: model:ir.model.fields,field_description:payment_charge_request_crm.field_crm_team__id
+#: model:ir.model.fields,field_description:payment_charge_request_crm.field_payment_charge_request__id
+#: model:ir.model.fields,field_description:payment_charge_request_crm.field_payment_charge_request_wizard__id
+msgid "ID"
+msgstr "ID"
+
+#. module: payment_charge_request_crm
+#: model:ir.model,name:payment_charge_request_crm.model_crm_lead
+msgid "Lead"
+msgstr "Iniciativa"
+
+#. module: payment_charge_request_crm
+#: model:ir.model.fields,help:payment_charge_request_crm.field_crm_lead__charge_amount_collected
+msgid "Net of the opportunity's charges, in the company's currency."
+msgstr "Neto de los cobros de la oportunidad, en la moneda de la compañía."
+
+#. module: payment_charge_request_crm
+#. odoo-python
+#: code:addons/payment_charge_request_crm/wizards/payment_charge_request_wizard.py:0
+msgid ""
+"Only active opportunities that are neither won nor lost can be charged."
+msgstr ""
+"Solo se pueden cobrar oportunidades activas que no estén ganadas ni "
+"perdidas."
+
+#. module: payment_charge_request_crm
+#. odoo-python
+#: code:addons/payment_charge_request_crm/models/crm_team.py:0
+msgid "Only sales administrators can set the stage on payment."
+msgstr "Solo los administradores de ventas pueden fijar la etapa al cobrar."
+
+#. module: payment_charge_request_crm
+#: model:ir.model.fields,field_description:payment_charge_request_crm.field_payment_charge_request__lead_id
+#: model:ir.model.fields,field_description:payment_charge_request_crm.field_payment_charge_request_wizard__lead_id
+msgid "Opportunity"
+msgstr "Oportunidad"
+
+#. module: payment_charge_request_crm
+#: model:ir.model.fields,field_description:payment_charge_request_crm.field_payment_charge_request_wizard__sale_order_id
+msgid "Order"
+msgstr "Pedido"
+
+#. module: payment_charge_request_crm
+#: model_terms:ir.ui.view,arch_db:payment_charge_request_crm.crm_lead_view_form_charge
+msgid "Request payment"
+msgstr "Cobrar"
+
+#. module: payment_charge_request_crm
+#: model:ir.model,name:payment_charge_request_crm.model_crm_team
+msgid "Sales Team"
+msgstr "Equipo de ventas"
+
+#. module: payment_charge_request_crm
+#. odoo-python
+#: code:addons/payment_charge_request_crm/models/payment_charge_request.py:0
+msgid "Stage changed to %(stage)s by charge %(ref)s."
+msgstr "Etapa cambiada a %(stage)s por el cobro %(ref)s."
+
+#. module: payment_charge_request_crm
+#: model:ir.model.fields,field_description:payment_charge_request_crm.field_crm_team__charge_paid_stage_id
+msgid "Stage on payment"
+msgstr "Etapa al cobrar"
+
+#. module: payment_charge_request_crm
+#. odoo-python
+#: code:addons/payment_charge_request_crm/wizards/payment_charge_request_wizard.py:0
+msgid "The amount must be above zero."
+msgstr "El monto debe ser mayor que cero."
+
+#. module: payment_charge_request_crm
+#. odoo-python
+#: code:addons/payment_charge_request_crm/models/crm_team.py:0
+msgid "The stage on payment must be a stage of the team or of no team."
+msgstr "La etapa al cobrar debe ser una etapa del equipo o de ningún equipo."
+
+#. module: payment_charge_request_crm
+#: model:ir.model.fields,help:payment_charge_request_crm.field_crm_team__charge_paid_stage_id
+msgid ""
+"When a charge of an opportunity of this team is paid, the opportunity moves "
+"forward to this stage. Empty: it does not move."
+msgstr ""
+"Cuando se paga un cobro de una oportunidad de este equipo, la oportunidad "
+"avanza a esta etapa. Vacío: no se mueve."
+
+#. module: payment_charge_request_crm
+#: model_terms:ir.ui.view,arch_db:payment_charge_request_crm.crm_lead_view_search_charge
+msgid "With open charges"
+msgstr "Con cobros abiertos"
+
+#. module: payment_charge_request_crm
+#. odoo-python
+#: code:addons/payment_charge_request_crm/wizards/payment_charge_request_wizard.py:0
+msgid "You cannot create a charge in this company."
+msgstr "No puede crear un cobro en esta compañía."
