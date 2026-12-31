@@ -402,10 +402,11 @@ class PaymentTransaction(models.Model):
         return None
 
     def _btcpay_refusal_message(self, kind):
-        _ = self.env._
         if kind == "stale":
-            return _("This payment attempt has expired. Go back to the payment page.")
-        return _(
+            return self.env._(
+                "This payment attempt has expired. Go back to the payment page."
+            )
+        return self.env._(
             "This coin is no longer available for this payment. Go back and choose "
             "another way of paying."
         )
@@ -515,7 +516,6 @@ class PaymentTransaction(models.Model):
     def _btcpay_apply_invoice(self, status, additional, paid_methods):
         """Move the transaction for the BTCPay status (R31-R39). ``self`` is in
         the customer's language."""
-        _ = self.env._
         if self.state == "done":
             self._btcpay_apply_after_done(status)
             return
@@ -523,7 +523,7 @@ class PaymentTransaction(models.Model):
             return
         if status == "Processing":
             self._set_pending(
-                state_message=_(
+                state_message=self.env._(
                     "Payment received in %(coin)s. Waiting for network confirmations.",
                     coin=self._btcpay_coin_label(),
                 )
@@ -531,7 +531,7 @@ class PaymentTransaction(models.Model):
         elif status == "Settled" and additional == "Marked":
             if self.state == "draft":
                 self._set_pending(
-                    state_message=_(
+                    state_message=self.env._(
                         "Marked as settled by hand in BTCPay; waiting for a review."
                     )
                 )
@@ -546,11 +546,15 @@ class PaymentTransaction(models.Model):
             self._btcpay_apply_expired(additional)
         elif status == "Invalid":
             if self.state in ("draft", "pending"):
-                self._set_error(_("The payment was not confirmed on the network."))
+                self._set_error(
+                    self.env._("The payment was not confirmed on the network.")
+                )
             if self.currency_id.compare_amounts(self.btcpay_paid_amount, 0.0) > 0:
                 self._btcpay_open_review("unconfirmed")
         else:
-            self._set_error(_("Unknown BTCPay status: %(status)s.", status=status))
+            self._set_error(
+                self.env._("Unknown BTCPay status: %(status)s.", status=status)
+            )
 
     def _btcpay_apply_after_done(self, status):
         """R39: a done transaction stays done; a change opens a review."""
@@ -571,10 +575,9 @@ class PaymentTransaction(models.Model):
 
     def _btcpay_apply_expired(self, additional):
         """R34, R35: an expired invoice, with or without money."""
-        _ = self.env._
         if additional == "PaidPartial":
             self._set_canceled(
-                state_message=_(
+                state_message=self.env._(
                     "Incomplete payment: received %(received)s of %(total)s.",
                     received=self._btcpay_format(self.btcpay_paid_amount),
                     total=self._btcpay_format(self.amount),
@@ -584,7 +587,9 @@ class PaymentTransaction(models.Model):
         elif additional == "PaidLate":
             if self.state in ("draft", "pending"):
                 self._set_canceled(
-                    state_message=_("The payment arrived after the time to pay.")
+                    state_message=self.env._(
+                        "The payment arrived after the time to pay."
+                    )
                 )
             review = self._btcpay_open_review("late")
             if review and self.provider_id.btcpay_late_payment == "credit":
@@ -596,11 +601,11 @@ class PaymentTransaction(models.Model):
         """R50: currency, amount, paid amount and paid methods. Opens a review
         and returns False when one fails."""
         lang = self._btcpay_staff_lang()
-        _ = self.with_context(lang=lang).env._
+        env = self.with_context(lang=lang).env
         if self.currency_id.compare_amounts(self.btcpay_paid_amount, self.amount) < 0:
             self._btcpay_open_review(
                 "underpaid",
-                message=_(
+                message=env._(
                     "BTCPay settled the invoice, but only %(paid)s was paid of "
                     "%(total)s.",
                     paid=self._btcpay_format(self.btcpay_paid_amount, lang),
@@ -613,7 +618,7 @@ class PaymentTransaction(models.Model):
         if wrong:
             self._btcpay_open_review(
                 "marked",
-                message=_(
+                message=env._(
                     "Money arrived through %(methods)s, which this payment did not "
                     "offer.",
                     methods=", ".join(wrong),
@@ -677,7 +682,6 @@ class PaymentTransaction(models.Model):
 
     def _btcpay_customer_message(self):
         self.ensure_one()
-        _ = self.env._
         reviews = self.sudo().btcpay_review_ids
         if self.state == "pending":
             coin = self.payment_method_id
@@ -689,9 +693,11 @@ class PaymentTransaction(models.Model):
                     or coin
                 )
             wait = (
-                coin._btcpay_wait_text() if coin.is_btcpay_coin else _("up to an hour")
+                coin._btcpay_wait_text()
+                if coin.is_btcpay_coin
+                else self.env._("up to an hour")
             )
-            return _(
+            return self.env._(
                 "We received your payment in %(coin)s. The network is confirming it; "
                 "this can take %(wait)s. We will send you an email when it is "
                 "confirmed.",
@@ -701,15 +707,15 @@ class PaymentTransaction(models.Model):
         if self.state == "done":
             overpaid = reviews.filtered(lambda r: r.kind == "overpaid")[:1]
             if overpaid:
-                return _(
+                return self.env._(
                     "Payment confirmed. We received %(excess)s more than was due; we "
                     "will contact you to return it.",
                     excess=self._btcpay_format(overpaid.amount_difference),
                 )
-            return _("Payment confirmed. Thank you!")
+            return self.env._("Payment confirmed. Thank you!")
         if self.state == "cancel":
             if reviews.filtered(lambda r: r.kind == "underpaid"):
-                return _(
+                return self.env._(
                     "We received an incomplete payment (%(received)s of %(total)s). "
                     "Your order was not confirmed. We will contact you to complete the "
                     "payment or return your money.",
@@ -717,15 +723,15 @@ class PaymentTransaction(models.Model):
                     total=self._btcpay_format(self.amount),
                 )
             if reviews.filtered(lambda r: r.kind == "late"):
-                return _(
+                return self.env._(
                     "Your payment arrived after the time to pay. We are reviewing it "
                     "and will contact you."
                 )
-            return _(
+            return self.env._(
                 "The time to pay ended and we received no payment. You can try again."
             )
         if self.state == "error":
-            return _(
+            return self.env._(
                 "The payment could not be confirmed. If you sent money, we will "
                 "contact you."
             )

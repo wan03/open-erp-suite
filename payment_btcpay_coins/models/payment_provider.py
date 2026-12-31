@@ -125,19 +125,18 @@ class PaymentProvider(models.Model):
 
     @api.depends("btcpay_speed_policy")
     def _compute_btcpay_speed_summary(self):
-        _ = self.env._
         texts = {
-            "MediumSpeed": _(
+            "MediumSpeed": self.env._(
                 "Bitcoin: 1 confirmation · USDT: 6 blocks · USDT (Liquid): 1 "
                 "confirmation · Monero: according to the store setting in BTCPay · "
                 "Lightning: instant"
             ),
-            "LowMediumSpeed": _(
+            "LowMediumSpeed": self.env._(
                 "Bitcoin: 2 confirmations · USDT: 12 blocks · USDT (Liquid): 2 "
                 "confirmations · Monero: according to the store setting in BTCPay · "
                 "Lightning: instant"
             ),
-            "LowSpeed": _(
+            "LowSpeed": self.env._(
                 "Bitcoin: 6 confirmations · USDT: 20 blocks · USDT (Liquid): 6 "
                 "confirmations · Monero: according to the store setting in BTCPay · "
                 "Lightning: instant"

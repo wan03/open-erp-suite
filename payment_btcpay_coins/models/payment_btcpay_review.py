@@ -18,7 +18,6 @@ class PaymentBtcpayReview(models.Model):
     name = fields.Char(string="Number", readonly=True, copy=False, default="/")
     transaction_id = fields.Many2one(
         "payment.transaction",
-        string="Transaction",
         required=True,
         readonly=True,
         ondelete="restrict",
@@ -104,7 +103,6 @@ class PaymentBtcpayReview(models.Model):
     @api.depends_context("lang")
     def _compute_customer_message(self):
         """The R41 text of the review's kind, for the customer's email (R57)."""
-        _ = self.env._
         for review in self:
             tx = review.transaction_id
             fmt = (
@@ -113,7 +111,7 @@ class PaymentBtcpayReview(models.Model):
                 else (lambda amount: str(amount))
             )
             if review.kind == "underpaid":
-                review.customer_message = _(
+                review.customer_message = self.env._(
                     "We received an incomplete payment (%(received)s of %(total)s). "
                     "Your order was not confirmed. We will contact you to complete the "
                     "payment or return your money.",
@@ -121,18 +119,18 @@ class PaymentBtcpayReview(models.Model):
                     total=fmt(review.amount_expected),
                 )
             elif review.kind == "late":
-                review.customer_message = _(
+                review.customer_message = self.env._(
                     "Your payment arrived after the time to pay. We are reviewing it "
                     "and will contact you."
                 )
             elif review.kind == "overpaid":
-                review.customer_message = _(
+                review.customer_message = self.env._(
                     "Payment confirmed. We received %(excess)s more than was due; we "
                     "will contact you to return it.",
                     excess=fmt(review.amount_difference),
                 )
             elif review.kind == "unconfirmed":
-                review.customer_message = _(
+                review.customer_message = self.env._(
                     "The payment could not be confirmed. If you sent money, we will "
                     "contact you."
                 )

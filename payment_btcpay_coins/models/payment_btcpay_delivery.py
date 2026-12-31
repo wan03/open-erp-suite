@@ -17,7 +17,6 @@ class PaymentBtcpayDelivery(models.Model):
 
     provider_id = fields.Many2one(
         "payment.provider",
-        string="Provider",
         required=True,
         ondelete="cascade",
         index=True,

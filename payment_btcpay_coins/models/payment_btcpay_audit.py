@@ -16,16 +16,15 @@ class PaymentBtcpayAudit(models.Model):
 
     provider_id = fields.Many2one(
         "payment.provider",
-        string="Provider",
         required=True,
         ondelete="cascade",
         index=True,
     )
-    user_id = fields.Many2one("res.users", string="User", required=True)
+    user_id = fields.Many2one("res.users", required=True)
     changed_at = fields.Datetime(string="Changed on", required=True)
-    field_id = fields.Many2one("ir.model.fields", string="Field", ondelete="set null")
+    field_id = fields.Many2one("ir.model.fields", ondelete="set null")
     field_label = fields.Char(related="field_id.field_description", string="Setting")
-    coin_id = fields.Many2one("payment.method", string="Coin")
+    coin_id = fields.Many2one("payment.method")
     is_secret = fields.Boolean(string="Secret")
     stored_old_value = fields.Char(string="Old value (stored)")
     stored_new_value = fields.Char(string="New value (stored)")

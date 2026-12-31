@@ -60,12 +60,15 @@ class TestPlaces(BTCPayCoinsHttpCommon):
             cls.fk.action_post()
         # A website of the test company, answering at the test server's
         # address, for the donation pages.
+        es_do = cls.env["res.lang"]._lang_get("es_DO")
         cls.website = cls.env["website"].create(
             {
                 "name": "Sitio de prueba",
                 "company_id": cls.c1.id,
                 "domain": cls.base_url(),
                 "sequence": 1,
+                "language_ids": [Command.set(es_do.ids)],
+                "default_lang_id": es_do.id,
             }
         )
 
@@ -106,7 +109,7 @@ class TestPlaces(BTCPayCoinsHttpCommon):
     # === Test 21, place `donation` === #
 
     def donation_page(self):
-        self.logout()
+        self.authenticate(None, None)
         response = self.url_open(
             f"/donation/pay?amount=500&currency_id={self.dop.id}"
             f"&company_id={self.c1.id}"
@@ -170,6 +173,7 @@ class TestPlaces(BTCPayCoinsHttpCommon):
             [("reference", "=", values["reference"])]
         )
         self.assertTrue(tx.is_donation)
+        self.assertEqual(tx.partner_lang, "es_DO")
         self.assertEqual(tx.btcpay_place_id.code, "donation")
         response = self.checkout(values)
         self.assertEqual(response.status_code, 303, response.text[:500])
@@ -184,3 +188,20 @@ class TestPlaces(BTCPayCoinsHttpCommon):
         self.env.invalidate_all()
         self.assertEqual(len(self.donor_mails("Pago confirmado")), 1)
         self.assertEqual(len(self.donor_mails("donaci")), 1)
+
+    def test_21c_flagged_after_creation(self):
+        """Test 21 (R16): a transaction flagged as a donation after its
+        creation, as Community's donation route does, is placed `donation`."""
+        tx = self.env["payment.transaction"].create(
+            {
+                "provider_id": self.b1.id,
+                "payment_method_id": self.coin_btc.id,
+                "amount": 500.0,
+                "currency_id": self.dop.id,
+                "partner_id": self.p1.id,
+                "reference": "DON-PRUEBA-1",
+            }
+        )
+        self.assertEqual(tx.btcpay_place_id.code, "link")
+        tx.is_donation = True
+        self.assertEqual(tx.btcpay_place_id.code, "donation")

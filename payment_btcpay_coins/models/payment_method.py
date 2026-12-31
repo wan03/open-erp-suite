@@ -86,37 +86,36 @@ class PaymentMethod(models.Model):
         """The line shown under the coin on the payment form (R10)."""
         self.ensure_one()
         minutes = provider.btcpay_payment_window
-        _ = self.env._
         if self._btcpay_is_generic():
             coins = provider._btcpay_offered_coins(
                 self.env.context.get("btcpay_place") or "link",
                 currency,
                 self.env.context.get("btcpay_amount"),
             ).filtered("is_btcpay_coin")
-            return _(
+            return self.env._(
                 "Accepted coins: %(coins)s.", coins=", ".join(coins.mapped("name"))
             )
         if not self.is_btcpay_coin:
             return ""
         if self.btcpay_wait_kind == "bitcoin":
-            return _(
+            return self.env._(
                 "Confirmed on the Bitcoin network (usually between 10 and 60 minutes). "
                 "The rate is held for %(minutes)s minutes.",
                 minutes=minutes,
             )
         if self.btcpay_wait_kind == "lightning":
-            return _(
+            return self.env._(
                 "Instant payment with a Lightning wallet. The rate is held for "
                 "%(minutes)s minutes.",
                 minutes=minutes,
             )
         if self.btcpay_wait_kind == "monero":
-            return _(
+            return self.env._(
                 "Confirmed on the Monero network (usually between 2 and 20 minutes). "
                 "The rate is held for %(minutes)s minutes.",
                 minutes=minutes,
             )
-        return _(
+        return self.env._(
             "USDT on the %(network)s network. Send only from that network. Confirmed "
             "in a few minutes. The rate is held for %(minutes)s minutes.",
             network=self.btcpay_network,

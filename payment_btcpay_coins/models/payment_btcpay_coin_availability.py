@@ -17,7 +17,6 @@ class PaymentBtcpayCoinAvailability(models.Model):
 
     provider_id = fields.Many2one(
         "payment.provider",
-        string="Provider",
         required=True,
         ondelete="cascade",
         index=True,
@@ -75,8 +74,8 @@ class PaymentBtcpayCoinAvailability(models.Model):
     @api.model
     def _btcpay_default_places(self, coin):
         """R12: every place, except the counter for slow coins."""
-        domain = [] if coin.btcpay_at_counter else [("code", "not in", COUNTER_PLACES)]
-        return self.env["payment.btcpay.place"].search(domain)
+        excluded = [] if coin.btcpay_at_counter else list(COUNTER_PLACES)
+        return self.env["payment.btcpay.place"].search([("code", "not in", excluded)])
 
     def _btcpay_audit_value(self, fname):
         self.ensure_one()
