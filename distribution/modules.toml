@@ -956,3 +956,10 @@ dependency_only = true
 source = "suite"
 licence = "LGPL-3"
 covers = "Language models the business chooses: providers, legal choices, masking, request log"
+
+# Provider kind Ollama for language_model_provider (specs/crm_lead_suggestion.md,
+# step 2a). In no profile.
+[module.language_model_provider_ollama]
+source = "suite"
+licence = "LGPL-3"
+covers = "Language models on the business's own server, through Ollama"
