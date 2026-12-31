@@ -945,6 +945,12 @@ source = "suite"
 licence = "AGPL-3"
 covers = "Rental returns: due moments, overdue list and reminders, damage, loss, charges and their invoices"
 
+# Rentals: late fees, step 2 (spec issue #220, issue #267). In no profile.
+[module.rental_late_fee]
+source = "suite"
+licence = "AGPL-3"
+covers = "Late-return fee policies by company, category and product, fees computed at each return, estimates and waivers"
+
 [module.sale_start_end_dates]
 source = "oca"
 repo = "OCA/sale-workflow"

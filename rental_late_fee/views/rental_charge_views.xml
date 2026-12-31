@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!-- Copyright 2026 open-erp-suite contributors
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <!-- R74 -->
+    <record id="rental_charge_form" model="ir.ui.view">
+        <field name="name">rental.charge.form.rental_late_fee</field>
+        <field name="model">rental.charge</field>
+        <field name="inherit_id" ref="rental_return.rental_charge_form" />
+        <field name="arch" type="xml">
+            <page name="details" position="before">
+                <page
+                    name="late_fee"
+                    string="Late return"
+                    invisible="kind != 'late' or not late_policy_id"
+                >
+                    <group>
+                        <group name="late_policy">
+                            <field name="late_policy_id" />
+                            <field name="late_policy_origin_label" />
+                            <field name="late_due_at" />
+                            <field name="late_returned_at" />
+                            <field name="late_duration" />
+                            <field name="late_sale_line_id" invisible="not late_sale_line_id" />
+                        </group>
+                        <group name="late_amount">
+                            <field name="company_currency_id" invisible="1" />
+                            <field name="late_grace_hours" widget="float_time" />
+                            <field name="late_grace_mode" />
+                            <field name="late_period" />
+                            <field name="late_periods" />
+                            <field name="late_rate" />
+                            <field name="quantity" string="Items" readonly="1" />
+                            <field name="late_cap_per_item" />
+                            <field name="late_cap_applied" />
+                            <field name="amount_computed" />
+                        </group>
+                    </group>
+                </page>
+            </page>
+        </field>
+    </record>
+</odoo>
