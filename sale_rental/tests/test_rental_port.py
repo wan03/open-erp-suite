@@ -197,3 +197,27 @@ class TestRentalAccess(RentalCommon):
             rentals.sudo().search([("start_order_id", "=", order.id)]),
             "the rental exists, it is only hidden from the other company",
         )
+
+
+@tagged("post_install", "-at_install")
+class TestCreateRentalProduct(RentalCommon):
+    def test_rental_service_for_product_without_category(self):
+        """Since 19.0 a product may have no category; the wizard must still
+        create its rental service."""
+        bench = self.env["product.product"].create(
+            {"name": "Banco plegable", "type": "consu", "is_storable": True}
+        )
+        self.assertFalse(bench.categ_id)
+        wizard = (
+            self.env["create.rental.product"]
+            .with_context(active_model="product.product", active_id=bench.id)
+            .create({"sale_price_per_day": 4.0})
+        )
+        wizard.create_rental_product()
+        service = self.env["product.product"].search(
+            [("rented_product_id", "=", bench.id)]
+        )
+        self.assertEqual(len(service), 1)
+        self.assertEqual(service.type, "service")
+        self.assertEqual(service.list_price, 4.0)
+        self.assertEqual(service.uom_id, self.env.ref("uom.product_uom_day"))

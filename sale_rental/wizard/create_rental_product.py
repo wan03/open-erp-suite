@@ -48,9 +48,8 @@ class CreateRentalProduct(models.TransientModel):
         digits="Product Price",
         default=1.0,
     )
-    categ_id = fields.Many2one(
-        "product.category", string="Product Category", required=True
-    )
+    # Optional, as on products since 19.0
+    categ_id = fields.Many2one("product.category", string="Product Category")
     copy_image = fields.Boolean(string="Copy Product Image")
 
     @api.model

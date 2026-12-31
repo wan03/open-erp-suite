@@ -17,6 +17,8 @@
   - when the quantity of a confirmed rental line changes, only the quantity not yet
     procured is sent to Rental Out (before, the whole rental quantity was delivered
     again);
+  - the category of the "Create Rental Service" wizard is optional, as product
+    categories are since 19.0 (the wizard failed for a product without one);
   - `readme/USAGE.md`: removed two paragraphs about rental periods and rental pricing
     menus that this module does not have;
   - the translation template was regenerated, the translations were carried over to the
