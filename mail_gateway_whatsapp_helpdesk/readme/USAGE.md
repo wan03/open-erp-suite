@@ -43,3 +43,9 @@
 11. _Block number_, in the action menu of a ticket, keeps a number's messages in its
     conversation only (no ticket, no copy, no automatic message), with a reason. Only a
     helpdesk manager unblocks it, from the number's WhatsApp consent.
+12. _Hours_: choose the support team's _Opening hours_, a working-time calendar of the
+    number's company (its company-wide time off counts as holidays). A message received
+    outside them still opens or updates its ticket, and the customer gets the
+    _Out-of-hours reply_ once, with `{apertura}` replaced by the next opening time (for
+    example 04/01/2027 08:00, in the calendar's time zone); the next reply comes only
+    after that time. No calendar means always open; an empty reply sends nothing.

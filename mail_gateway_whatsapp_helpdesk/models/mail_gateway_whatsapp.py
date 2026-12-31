@@ -493,12 +493,34 @@ class MailGatewayWhatsappService(models.AbstractModel):
     def _whatsapp_auto_parts(self, gateway, channel, ticket, incoming):
         """The automatic texts for a message, in order, as (text, done)
         pairs: ``done`` records that the text went out."""
+        opening = gateway._whatsapp_next_opening(incoming.date)
+        values = {"apertura": gateway._whatsapp_format_opening(opening)}
         return [
             self._whatsapp_privacy_part(gateway, channel, ticket),
-            self._whatsapp_ack_part(gateway, ticket, incoming),
+            self._whatsapp_ack_part(gateway, ticket, incoming, values),
+            self._whatsapp_closed_hours_part(
+                gateway, channel, ticket, incoming, opening, values
+            ),
         ]
 
-    def _whatsapp_ack_part(self, gateway, ticket, incoming):
+    def _whatsapp_closed_hours_part(
+        self, gateway, channel, ticket, incoming, opening, values
+    ):
+        """R51, R52: the out-of-hours reply, once until the next opening
+        time."""
+        text = gateway.whatsapp_closed_hours_text
+        if opening is None or not (text or "").strip():
+            return (None, None)
+        until = channel.sudo().whatsapp_closed_reply_until
+        if until and incoming.date < until:
+            return (None, None)
+
+        def done():
+            channel.sudo().whatsapp_closed_reply_until = opening or incoming.date
+
+        return (self._whatsapp_placeholders(gateway, ticket, text, values), done)
+
+    def _whatsapp_ack_part(self, gateway, ticket, incoming, values=None):
         """R40, R44, R73: the acknowledgement of a ticket the message opened
         (not one of /soporte or made by hand), with the complaint period."""
         created = any(
@@ -507,10 +529,12 @@ class MailGatewayWhatsappService(models.AbstractModel):
         )
         if not created or not (gateway.whatsapp_ack_text or "").strip():
             return (None, None)
-        text = self._whatsapp_placeholders(gateway, ticket, gateway.whatsapp_ack_text)
+        text = self._whatsapp_placeholders(
+            gateway, ticket, gateway.whatsapp_ack_text, values
+        )
         if gateway.whatsapp_complaint_notice_mode == "in_ack":
             complaint = self._whatsapp_placeholders(
-                gateway, ticket, gateway.whatsapp_complaint_text
+                gateway, ticket, gateway.whatsapp_complaint_text, values
             )
             if complaint.strip():
                 text = f"{text}\n\n{complaint}"

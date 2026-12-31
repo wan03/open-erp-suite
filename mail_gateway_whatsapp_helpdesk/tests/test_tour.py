@@ -80,7 +80,15 @@ class TestTour(WhatsAppHelpdeskCommon):
 
     def test_legal_choices(self):
         """Section 6, test 26 (R70-R73, R71): the administrator makes a legal
-        choice on the gateway form, sees who made it and opens the log."""
+        choice on the gateway form, sees who made it and opens the log; R50-R52:
+        and sets the opening hours."""
+        calendar = self.env["resource.calendar"].create(
+            {"name": "Horario de soporte", "company_id": self.c1.id}
+        )
+        self.g1.whatsapp_closed_hours_text = (
+            "Gracias por escribirnos. Estamos fuera de horario y le responderemos "
+            "a partir del {apertura}."
+        )
         self.start_tour(
             f"/odoo/action-mail_gateway.mail_gateway_act_window/{self.g1.id}",
             "whatsapp_helpdesk_legal",
@@ -89,6 +97,7 @@ class TestTour(WhatsAppHelpdeskCommon):
         self.assertEqual(self.g1.whatsapp_privacy_notice_mode, "first_contact")
         self.assertEqual(self.g1.whatsapp_privacy_notice_mode_by, self.admin2)
         self.assertEqual(self.g1.whatsapp_update_assigned_template_id, self.ta)
+        self.assertEqual(self.g1.whatsapp_support_calendar_id, calendar)
 
     def test_block_and_unblock(self):
         """Section 6, test 37 (R56): an agent blocks the number of a ticket

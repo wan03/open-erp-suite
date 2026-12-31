@@ -6,5 +6,6 @@ from . import test_rights
 from . import test_legal
 from . import test_updates
 from . import test_spam
+from . import test_hours
 from . import test_tour
 from . import test_translations

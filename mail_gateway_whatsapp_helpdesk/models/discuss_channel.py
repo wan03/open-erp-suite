@@ -1,6 +1,6 @@
 # Copyright 2026 open-erp-suite contributors
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
-from odoo import models
+from odoo import fields, models
 from odoo.exceptions import AccessError, UserError
 
 from odoo.addons.mail.tools.discuss import Store
@@ -8,6 +8,11 @@ from odoo.addons.mail.tools.discuss import Store
 
 class DiscussChannel(models.Model):
     _inherit = "discuss.channel"
+
+    # R52: no second out-of-hours reply before this time
+    whatsapp_closed_reply_until = fields.Datetime(
+        string="Out-of-hours reply sent until", readonly=True, copy=False
+    )
 
     # ------------------------------------------------------------------
     # Document link (R12, R21)

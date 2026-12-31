@@ -446,3 +446,30 @@ class TestTranslations(WhatsAppHelpdeskCommon):
             text_of(channel.message_ids.sorted("id")[-1]),
             "No se creó un ticket: este número ya abrió 3 tickets en 24 horas.",
         )
+
+    def test_43_hours_labels(self):
+        """Test 43 and R50-R52: the opening hours fields and their error."""
+        self.assertEqual(
+            self.label("mail.gateway", "whatsapp_support_calendar_id"),
+            "Horario de atención",
+        )
+        self.assertEqual(
+            self.label("mail.gateway", "whatsapp_closed_hours_text"),
+            "Respuesta fuera de horario",
+        )
+        form = self.env_es["mail.gateway"].get_view(
+            self.env.ref("mail_gateway_whatsapp_document.mail_gateway_form_view").id,
+            "form",
+        )["arch"]
+        group = etree.fromstring(form).xpath("//group[@name='whatsapp_hours']")[0]
+        self.assertEqual(group.get("string"), "Horario")
+        calendar = self.env["resource.calendar"].create(
+            {"name": "Otra empresa", "company_id": self.c2.id}
+        )
+        with self.assertRaises(ValidationError) as error:
+            self.g1.with_env(self.env_es).whatsapp_support_calendar_id = calendar
+        self.assertEqual(
+            str(error.exception),
+            "El horario de atención debe ser de la misma empresa que el número de "
+            "WhatsApp.",
+        )

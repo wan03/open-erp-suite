@@ -2,7 +2,8 @@
  * License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). */
 /* Spec specs/mail_gateway_whatsapp_helpdesk.md, section 6 and acceptance test
  * 26 (R40, R70-R73, R71): an administrator chooses a customer notice and a
- * legal choice, sees who made the choice and when, and opens its history. */
+ * legal choice, sees who made the choice and when, and opens its history.
+ * Section 6 and R50-R52: the opening hours and their out-of-hours reply. */
 import {registry} from "@web/core/registry";
 
 registry.category("web_tour.tours").add("whatsapp_helpdesk_legal", {
@@ -16,6 +17,26 @@ registry.category("web_tour.tours").add("whatsapp_helpdesk_legal", {
             content: "The customer notices are shown",
             trigger:
                 ".o_form_view .o_inner_group:contains('Avisos al cliente') div[name='whatsapp_ack_text']",
+        },
+        {
+            content: "No out-of-hours reply without opening hours",
+            trigger:
+                ".o_form_view .o_inner_group:contains('Horario'):not(:has(div[name='whatsapp_closed_hours_text']:visible))",
+        },
+        {
+            content: "Choose the opening hours",
+            trigger: ".o_form_view div[name='whatsapp_support_calendar_id'] input",
+            run: "edit Horario de sop",
+        },
+        {
+            content: "Pick the support calendar",
+            trigger: ".o-autocomplete--dropdown-item a:contains('Horario de soporte')",
+            run: "click",
+        },
+        {
+            content: "The out-of-hours reply appears, in Spanish",
+            trigger:
+                ".o_form_view div[name='whatsapp_closed_hours_text'] textarea:value(/Estamos fuera de horario/)",
         },
         {
             content: "Choose the assignment notice",

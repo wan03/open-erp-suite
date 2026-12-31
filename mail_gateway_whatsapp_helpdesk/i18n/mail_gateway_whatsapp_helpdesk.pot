@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-31 21:16+0000\n"
-"PO-Revision-Date: 2026-12-31 21:16+0000\n"
+"POT-Creation-Date: 2026-12-31 21:27+0000\n"
+"PO-Revision-Date: 2026-12-31 21:27+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -357,6 +357,11 @@ msgid "History"
 msgstr ""
 
 #. module: mail_gateway_whatsapp_helpdesk
+#: model_terms:ir.ui.view,arch_db:mail_gateway_whatsapp_helpdesk.mail_gateway_form_view
+msgid "Hours"
+msgstr ""
+
+#. module: mail_gateway_whatsapp_helpdesk
 #: model:ir.model.fields,field_description:mail_gateway_whatsapp_helpdesk.field_discuss_channel__id
 #: model:ir.model.fields,field_description:mail_gateway_whatsapp_helpdesk.field_helpdesk_ticket__id
 #: model:ir.model.fields,field_description:mail_gateway_whatsapp_helpdesk.field_mail_gateway__id
@@ -565,6 +570,21 @@ msgid "Opened by a WhatsApp message"
 msgstr ""
 
 #. module: mail_gateway_whatsapp_helpdesk
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_helpdesk.field_mail_gateway__whatsapp_support_calendar_id
+msgid "Opening hours"
+msgstr ""
+
+#. module: mail_gateway_whatsapp_helpdesk
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_helpdesk.field_mail_gateway__whatsapp_closed_hours_text
+msgid "Out-of-hours reply"
+msgstr ""
+
+#. module: mail_gateway_whatsapp_helpdesk
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_helpdesk.field_discuss_channel__whatsapp_closed_reply_until
+msgid "Out-of-hours reply sent until"
+msgstr ""
+
+#. module: mail_gateway_whatsapp_helpdesk
 #: model:ir.model.fields,help:mail_gateway_whatsapp_helpdesk.field_mail_gateway__whatsapp_privacy_notice_text
 msgid "Placeholders: {empresa} company, {direccion} company address."
 msgstr ""
@@ -640,6 +660,13 @@ msgstr ""
 #. module: mail_gateway_whatsapp_helpdesk
 #: model:ir.model.fields.selection,name:mail_gateway_whatsapp_helpdesk.selection__mail_gateway__whatsapp_privacy_notice_mode__first_contact
 msgid "Send a notice with the first message"
+msgstr ""
+
+#. module: mail_gateway_whatsapp_helpdesk
+#: model:ir.model.fields,help:mail_gateway_whatsapp_helpdesk.field_mail_gateway__whatsapp_closed_hours_text
+msgid ""
+"Sent once to a message received out of hours, until the next opening time. "
+"Empty sends nothing. Placeholder: {apertura} next opening time."
 msgstr ""
 
 #. module: mail_gateway_whatsapp_helpdesk
@@ -748,6 +775,13 @@ msgstr ""
 #. odoo-python
 #: code:addons/mail_gateway_whatsapp_helpdesk/models/mail_gateway.py:0
 msgid "The number of days to reopen cannot be negative."
+msgstr ""
+
+#. module: mail_gateway_whatsapp_helpdesk
+#. odoo-python
+#: code:addons/mail_gateway_whatsapp_helpdesk/models/mail_gateway.py:0
+msgid ""
+"The opening hours must belong to the same company as the WhatsApp number."
 msgstr ""
 
 #. module: mail_gateway_whatsapp_helpdesk
@@ -887,4 +921,11 @@ msgid ""
 "With the route that creates tickets, a message that reaches no document goes"
 " to its contact's open ticket in this team, reopens a recently closed one or"
 " creates a ticket. With another route it only serves the /soporte command."
+msgstr ""
+
+#. module: mail_gateway_whatsapp_helpdesk
+#: model:ir.model.fields,help:mail_gateway_whatsapp_helpdesk.field_mail_gateway__whatsapp_support_calendar_id
+msgid ""
+"Working hours of the support team, with the calendar's time off as holidays."
+" Empty: always open."
 msgstr ""

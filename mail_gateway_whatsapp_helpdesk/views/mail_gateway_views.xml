@@ -59,6 +59,21 @@
                         options="{'no_create': True}"
                     />
                 </group>
+                <!-- R50-R52 -->
+                <group
+                    name="whatsapp_hours"
+                    string="Hours"
+                    invisible="whatsapp_route != 'support' and not whatsapp_ticket_team_id"
+                >
+                    <field
+                        name="whatsapp_support_calendar_id"
+                        options="{'no_create': True}"
+                    />
+                    <field
+                        name="whatsapp_closed_hours_text"
+                        invisible="not whatsapp_support_calendar_id"
+                    />
+                </group>
                 <!-- Section 12: no automatic text until the choices are made -->
                 <div
                     name="whatsapp_legal_missing"

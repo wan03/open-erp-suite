@@ -942,3 +942,50 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:mail_gateway_whatsapp_helpdesk.whatsapp_support_block_view_form
 msgid "Why is this number blocked?"
 msgstr "¿Por qué se bloquea este número?"
+
+#. module: mail_gateway_whatsapp_helpdesk
+#: model_terms:ir.ui.view,arch_db:mail_gateway_whatsapp_helpdesk.mail_gateway_form_view
+msgid "Hours"
+msgstr "Horario"
+
+#. module: mail_gateway_whatsapp_helpdesk
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_helpdesk.field_mail_gateway__whatsapp_support_calendar_id
+msgid "Opening hours"
+msgstr "Horario de atención"
+
+#. module: mail_gateway_whatsapp_helpdesk
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_helpdesk.field_mail_gateway__whatsapp_closed_hours_text
+msgid "Out-of-hours reply"
+msgstr "Respuesta fuera de horario"
+
+#. module: mail_gateway_whatsapp_helpdesk
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_helpdesk.field_discuss_channel__whatsapp_closed_reply_until
+msgid "Out-of-hours reply sent until"
+msgstr "Respuesta fuera de horario enviada hasta"
+
+#. module: mail_gateway_whatsapp_helpdesk
+#: model:ir.model.fields,help:mail_gateway_whatsapp_helpdesk.field_mail_gateway__whatsapp_closed_hours_text
+msgid ""
+"Sent once to a message received out of hours, until the next opening time. "
+"Empty sends nothing. Placeholder: {apertura} next opening time."
+msgstr ""
+"Se envía una vez a un mensaje recibido fuera de horario, hasta la próxima "
+"apertura. Vacío no envía nada. Marcador: {apertura} próxima apertura."
+
+#. module: mail_gateway_whatsapp_helpdesk
+#. odoo-python
+#: code:addons/mail_gateway_whatsapp_helpdesk/models/mail_gateway.py:0
+msgid ""
+"The opening hours must belong to the same company as the WhatsApp number."
+msgstr ""
+"El horario de atención debe ser de la misma empresa que el número de "
+"WhatsApp."
+
+#. module: mail_gateway_whatsapp_helpdesk
+#: model:ir.model.fields,help:mail_gateway_whatsapp_helpdesk.field_mail_gateway__whatsapp_support_calendar_id
+msgid ""
+"Working hours of the support team, with the calendar's time off as holidays."
+" Empty: always open."
+msgstr ""
+"Horas de trabajo del equipo de soporte; las ausencias del calendario cuentan"
+" como feriados. Vacío: siempre abierto."

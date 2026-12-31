@@ -1,5 +1,9 @@
 # Copyright 2026 open-erp-suite contributors
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
+from datetime import timedelta
+
+import pytz
+
 from odoo import api, fields, models
 from odoo.exceptions import ValidationError
 
@@ -23,6 +27,13 @@ ACK_TEXT = (
     "Recibimos su mensaje. Su número de caso es {numero}. Le responderemos por esta "
     "vía."
 )
+# R52
+CLOSED_HOURS_TEXT = (
+    "Gracias por escribirnos. Estamos fuera de horario y le responderemos a partir "
+    "del {apertura}."
+)
+# R51: how far the next opening time is looked for
+NEXT_OPENING_HORIZON = timedelta(days=60)
 # R73
 COMPLAINT_TEXT = (
     "Si desea presentar una reclamación, puede hacerlo por este mismo medio "
@@ -186,6 +197,63 @@ class MailGateway(models.Model):
             "reopened": gateway.whatsapp_update_reopened_template_id,
             "rating": gateway.whatsapp_update_rating_template_id,
         }[event]
+
+    # ------------------------------------------------------------------
+    # Opening hours (R50-R52)
+    # ------------------------------------------------------------------
+    whatsapp_support_calendar_id = fields.Many2one(
+        "resource.calendar",
+        string="Opening hours",
+        domain="[('company_id', 'in', [company_id, False])]",
+        help="Working hours of the support team, with the calendar's time off "
+        "as holidays. Empty: always open.",
+    )
+    whatsapp_closed_hours_text = fields.Text(
+        string="Out-of-hours reply",
+        default=CLOSED_HOURS_TEXT,
+        help="Sent once to a message received out of hours, until the next "
+        "opening time. Empty sends nothing. Placeholder: {apertura} next opening "
+        "time.",
+    )
+
+    @api.constrains("whatsapp_support_calendar_id", "company_id")
+    def _check_whatsapp_support_calendar(self):
+        """R50: the calendar is of the gateway's company, or of none."""
+        for gateway in self:
+            calendar = gateway.whatsapp_support_calendar_id
+            if calendar.company_id and calendar.company_id != gateway.company_id:
+                raise ValidationError(
+                    self.env._(
+                        "The opening hours must belong to the same company as the "
+                        "WhatsApp number."
+                    )
+                )
+
+    def _whatsapp_next_opening(self, date):
+        """R51: None when ``date`` (UTC) falls in a working interval of the
+        calendar (its global time off counted) or there is no calendar; else
+        the start of the next working interval, in UTC, or False if none comes
+        within the horizon."""
+        self.ensure_one()
+        calendar = self.sudo().whatsapp_support_calendar_id
+        if not calendar:
+            return None
+        start = pytz.utc.localize(date)
+        if calendar._work_intervals_batch(start, start + timedelta(minutes=1))[False]:
+            return None
+        horizon = start + NEXT_OPENING_HORIZON
+        intervals = calendar._work_intervals_batch(start, horizon)[False]
+        for begin, _end, _records in intervals:
+            return begin.astimezone(pytz.utc).replace(tzinfo=None)
+        return False
+
+    def _whatsapp_format_opening(self, date):
+        """R52: dd/mm/aaaa hh:mm in the calendar's time zone."""
+        self.ensure_one()
+        if not date:
+            return ""
+        tz = pytz.timezone(self.sudo().whatsapp_support_calendar_id.tz or "UTC")
+        return pytz.utc.localize(date).astimezone(tz).strftime("%d/%m/%Y %H:%M")
 
     # ------------------------------------------------------------------
     # Legal choices (R70-R73), without default (section 7.2)
