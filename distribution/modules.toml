@@ -143,6 +143,27 @@ source = "suite"
 licence = "LGPL-3"
 covers = "Charges from contacts and invoices: a payment link and QR code paid through any provider"
 
+# Charges from quotations and orders (specs/payment_charge_request.md, step 2): in no
+# profile
+[module.payment_charge_request_sale]
+source = "suite"
+licence = "LGPL-3"
+covers = "Charges from quotations and orders: confirm at the prepayment, advance invoices, payments on account assigned to an order"
+
+# Charges from opportunities (specs/payment_charge_request.md, step 3): in no profile
+[module.payment_charge_request_crm]
+source = "suite"
+licence = "LGPL-3"
+covers = "Charges from opportunities: contact from the lead, amount collected, stage on payment"
+
+# Test-only: holds the payment_charge_request tours where a customer pays, which need
+# Community's demo and wire transfer providers (step 5). It is in no profile and must
+# not be installed on a database in use. It is listed only because every installable
+# addon at the repository root needs a catalogue entry (R20).
+[module.payment_charge_request_demo_test]
+source = "suite"
+licence = "LGPL-3"
+
 # OCA modules of profile do-accounting (oca-replacements 5.1) ------------------------
 
 # A1
