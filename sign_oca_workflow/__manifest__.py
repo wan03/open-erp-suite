@@ -4,7 +4,7 @@
     "name": "Signing workflow for OCA Sign",
     "summary": "Signing order, reminders, consent, one-time code, fingerprints, "
     "evidence record and completion certificate for sign_oca requests",
-    "version": "19.0.1.0.0",
+    "version": "19.0.1.1.0",
     "category": "Productivity",
     "website": "https://github.com/wan03/open-erp-suite",
     "author": "open-erp-suite contributors",
