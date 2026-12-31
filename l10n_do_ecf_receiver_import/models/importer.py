@@ -27,7 +27,7 @@ class Run:
     def __init__(self, inline=False, files_left=None, seconds=None):
         self.inline = inline
         self.files_left = files_left
-        self.deadline = time.monotonic() + seconds if seconds else None
+        self.deadline = time.monotonic() + seconds if seconds is not None else None
         self.dgii_down = False
         self.timeout = DGII_TIMEOUT
 
@@ -37,7 +37,7 @@ class Run:
             return True
         if self.files_left is not None and self.files_left <= 0:
             return False
-        return not (self.deadline and time.monotonic() >= self.deadline)
+        return not (self.deadline is not None and time.monotonic() >= self.deadline)
 
     def consume(self):
         if self.files_left is not None:
