@@ -9,3 +9,4 @@ from . import test_receive
 from . import test_required
 from . import test_settle
 from . import test_tour
+from . import test_translations

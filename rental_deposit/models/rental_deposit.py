@@ -70,7 +70,7 @@ class RentalDeposit(models.Model):
         required=True,
         readonly=True,
         default=lambda self: self.env.company.rental_tax_treatment_deposit,
-        help="The legal setting the deposit was created under (R32).",
+        help="The legal setting the deposit was created under.",
     )
     amount_required = fields.Monetary(
         string="Required",
@@ -96,7 +96,7 @@ class RentalDeposit(models.Model):
         readonly=True,
         copy=False,
         help="Part of the deposit that the settlement credit note did not give "
-        "back, posted as an expense of the company (R103).",
+        "back, posted as an expense of the company.",
     )
     state = fields.Selection(
         [
