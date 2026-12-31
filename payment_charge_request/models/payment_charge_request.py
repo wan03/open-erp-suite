@@ -1166,8 +1166,11 @@ class PaymentChargeRequest(models.Model):
                 pending=charge._format_amount(self.amount_payable),
             )
             self._post_event(text, "received", note_on_source=True)
-        # Section E.
-        self._apply_invoice_policy(tx)
+        # Section E, in the language of the charge's users: the invoice is a
+        # fiscal document, whoever processes the payment (a provider's
+        # notification or Community's scheduled action, in any language).
+        lang = self._internal_lang()
+        self.with_context(lang=lang)._apply_invoice_policy(tx.with_context(lang=lang))
         # R74.
         if self.company_id.charge_customer_receipt and self._charge_send_receipt():
             self._send_receipt(tx)

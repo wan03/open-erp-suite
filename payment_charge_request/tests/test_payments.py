@@ -80,6 +80,30 @@ class TestPayments(ChargeCommon):
         self.assertIn(invoice, tx.invoice_ids)
         self.assertFalse(charge.is_uninvoiced)
 
+    def test_31_auto_post_in_the_users_language(self):
+        """R57.1, R49 (test 31): the payment is processed by whoever runs
+        Community's post-processing (a provider's notification, the
+        scheduled action), in any language; the invoice is still made and
+        posted in the language of the charge's users, since a fiscal
+        document carries its product names in it."""
+        charge = self._brisa_charge("auto_post")
+        tx = self.start_payment(charge, self.p_tarjeta)
+        original = AccountMove._post
+        languages = []
+
+        def recording_post(move, soft=True):
+            if move.filtered(lambda m: m.move_type == "out_invoice"):
+                languages.append(move.env.lang)
+            return original(move, soft=soft)
+
+        with patch.object(AccountMove, "_post", recording_post):
+            tx = tx.sudo().with_context(lang="en_US")
+            tx._set_done()
+            tx._post_process()
+        invoice = charge.charge_invoice_ids
+        self.assertEqual(invoice.state, "posted")
+        self.assertEqual(languages, ["es_DO"])
+
     def test_32_auto_post_exact_total(self):
         """R57.1 (test 32): the total equals the payment exactly."""
         charge = self._brisa_charge("auto_post", amount=1000.0)
