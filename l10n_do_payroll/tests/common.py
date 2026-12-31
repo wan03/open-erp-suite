@@ -4,12 +4,14 @@
 "Prueba Nómina SRL", its departments, people and users. Every name, RNC, cédula
 and NSS here is made up."""
 
+import calendar
 from datetime import date
 
 from odoo import Command
 from odoo.tests.common import TransactionCase, new_test_user
 
 TZ = "America/Santo_Domingo"
+D = date
 
 
 class DoPayrollData:
@@ -44,6 +46,162 @@ class DoPayrollData:
         """A company version of a figure, as the setup page writes it."""
         return cls.env["base.time.parameter"].l10n_do_set_company_figure(
             company or cls.company, code, value, start, source="prueba", **extra
+        )
+
+    @classmethod
+    def _setup_people(cls):
+        """Departments, the 44-hour schedule and the people of the fixtures, with
+        the company figures and partners of the shared fixtures."""
+        cls._company_figure("DO_COMPANY_SIZE", "mediana", D(2025, 1, 1))
+        cls._company_figure("DO_SRL_RATE", 1.10, D(2025, 1, 1))
+        cls.env["l10n_do.payroll.setup"]._ensure_partners(cls.company)
+        cls.calendar = cls.env.ref(
+            "l10n_do_payroll.calendar_rd_44", False
+        ) or cls.env["resource.calendar"].create(
+            {"name": "Horario de prueba", "tz": TZ, "company_id": cls.company.id}
+        )
+        Department = cls.env["hr.department"]
+        cls.ventas = Department.create({"name": "Ventas", "company_id": cls.company.id})
+        cls.administracion = Department.create(
+            {"name": "Administración", "company_id": cls.company.id}
+        )
+        cls.ana = cls._employee(
+            "Ana Ficticia Pérez", 60000.0, "99900000011", "199000021", cls.ventas
+        )
+        cls.bruno = cls._employee(
+            "Bruno Inventado Gómez",
+            300000.0,
+            "99900000029",
+            "199000031",
+            cls.administracion,
+        )
+        cls.carla = cls._employee(
+            "Carla Ejemplo Díaz", 25000.0, "99900000037", "199000064", cls.ventas
+        )
+        cls.dario = cls._employee(
+            "Darío Muestra Peña", 40000.0, "99900000045", "199000072", cls.ventas
+        )
+
+    @classmethod
+    def _employee(
+        cls,
+        name,
+        wage,
+        cedula=False,
+        nss=False,
+        department=None,
+        start=D(2025, 1, 1),
+        calendar=None,
+        **extra,
+    ):
+        """An employee with one version from ``start`` on the monthly structure."""
+        values = {
+            "name": name,
+            "company_id": cls.company.id,
+            "department_id": department.id if department else False,
+            "identification_id": cedula,
+            "ssnid": nss,
+            "resource_calendar_id": (calendar or cls.calendar).id,
+            "tz": TZ,
+        }
+        values.update(extra)
+        employee = cls.env["hr.employee"].create(values)
+        employee.version_id.write(
+            {
+                "date_version": start,
+                "contract_date_start": start,
+                "wage": wage,
+                "struct_id": (
+                    cls.env.ref("l10n_do_payroll.structure_monthly", False)
+                    or cls.env["hr.payroll.structure"]
+                ).id,
+                "schedule_pay": "monthly",
+                "resource_calendar_id": (calendar or cls.calendar).id,
+            }
+        )
+        return employee
+
+    def payslip(self, employee, year, month, inputs=None, user=None, compute=True):
+        """The monthly payslip of ``employee`` for the month, with the inputs typed
+        (code -> amount), computed unless ``compute`` is False."""
+        start = D(year, month, 1)
+        end = D(year, month, calendar.monthrange(year, month)[1])
+        Payslip = self.env["hr.payslip"]
+        if user:
+            Payslip = Payslip.with_user(user)
+        values = Payslip.get_payslip_vals(start, end, employee.id)["value"]
+        slip = Payslip.create(
+            {
+                "employee_id": employee.id,
+                "company_id": self.company.id,
+                "date_from": start,
+                "date_to": end,
+                "contract_id": values["contract_id"],
+                "struct_id": values["struct_id"],
+                "journal_id": self.journal.id,
+                "worked_days_line_ids": [
+                    Command.create(line) for line in values["worked_days_line_ids"]
+                ],
+                "input_line_ids": [
+                    Command.create(line) for line in values["input_line_ids"]
+                ],
+            }
+        )
+        for code, amount in (inputs or {}).items():
+            line = slip.input_line_ids.filtered(lambda i, code=code: i.code == code)
+            if not line:
+                line = slip.input_line_ids.create(
+                    {
+                        "payslip_id": slip.id,
+                        "code": code,
+                        "name": code,
+                        "contract_id": slip.contract_id.id,
+                    }
+                )
+            line.amount = amount
+        if compute:
+            slip.compute_sheet()
+        return slip
+
+    @staticmethod
+    def amounts(slip):
+        """The payslip's line totals by code."""
+        return {line.code: round(line.total, 2) for line in slip.line_ids}
+
+    def assertAmounts(self, slip, expected):
+        """Each code's line total equals the amount, to the cent; ``None`` means
+        the payslip has no such line."""
+        amounts = self.amounts(slip)
+        for code, amount in expected.items():
+            with self.subTest(code=code):
+                if amount is None:
+                    self.assertNotIn(code, amounts)
+                else:
+                    self.assertIn(code, amounts)
+                    self.assertAlmostEqual(amounts[code], amount, places=2)
+
+    def answer(self, code, option, start, user=None, company=None, **extra):
+        """Record a company's answer to a decision (R20)."""
+        decision = self.env["l10n_do.payroll.decision"].search([("code", "=", code)])
+        values = {
+            "decision_id": decision.id,
+            "option_id": decision.option_ids.filtered(lambda o: o.code == option).id,
+            "date_from": start,
+            "adviser_name": "Contadora de prueba",
+            "adviser_role": "Contador externo",
+            "company_id": (company or self.company).id,
+        }
+        values.update(extra)
+        Answer = self.env["l10n_do.payroll.decision.answer"]
+        if user:
+            Answer = Answer.with_user(user)
+        return Answer.create(values)
+
+    @classmethod
+    def _spanish(cls):
+        cls.env["res.lang"]._activate_lang("es_DO")
+        cls.env["ir.module.module"]._load_module_terms(
+            ["l10n_do_payroll"], ["es_DO"], overwrite=True
         )
 
     @classmethod
@@ -102,5 +260,3 @@ class DoPayrollCase(DoPayrollData, TransactionCase):
             lambda v: v.date_from == start
         )
 
-
-D = date

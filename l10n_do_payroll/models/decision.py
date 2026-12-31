@@ -159,7 +159,7 @@ class PayrollDecisionAnswer(models.Model):
     decision_id = fields.Many2one(
         "l10n_do.payroll.decision", required=True, ondelete="restrict", index=True
     )
-    decision_code = fields.Char(related="decision_id.code", string="Decision")
+    decision_code = fields.Char(related="decision_id.code", string="Decision code")
     decision_question = fields.Text(related="decision_id.question")
     decision_option_ids = fields.One2many(related="decision_id.option_ids")
     option_id = fields.Many2one(
