@@ -1,0 +1,292 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 open-erp-suite contributors
+     License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl). -->
+<odoo>
+    <record id="account_crypto_policy_view_list" model="ir.ui.view">
+        <field name="model">account.crypto.policy</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="effective_date" />
+                <field name="company_id" groups="base.group_multi_company" />
+                <field name="cost_method" />
+                <field name="lot_pooling" />
+                <field name="measurement" />
+                <field name="tax_gain_timing" />
+                <field name="state" />
+            </list>
+        </field>
+    </record>
+    <record id="account_crypto_policy_view_form" model="ir.ui.view">
+        <field name="model">account.crypto.policy</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <field name="can_confirm" invisible="1" />
+                    <button
+                        name="action_confirm"
+                        type="object"
+                        string="Confirm policy"
+                        class="btn-primary o_crypto_confirm"
+                        invisible="not can_confirm"
+                    />
+                    <button
+                        string="Confirm policy"
+                        class="btn-primary o_crypto_confirm_disabled"
+                        disabled="1"
+                        invisible="can_confirm or state != 'draft'"
+                    />
+                    <button
+                        name="action_new_version"
+                        type="object"
+                        string="New version"
+                        invisible="state == 'draft'"
+                    />
+                    <field name="state" widget="statusbar" />
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="name" readonly="1" /></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="effective_date" readonly="state != 'draft'" />
+                            <field
+                                name="company_id"
+                                groups="base.group_multi_company"
+                                readonly="state != 'draft'"
+                            />
+                        </group>
+                        <group>
+                            <field name="confirmed_by_id" />
+                            <field name="confirmed_at" />
+                        </group>
+                    </group>
+                    <div
+                        class="alert alert-info"
+                        role="alert"
+                        invisible="state != 'draft' or can_confirm"
+                    >
+                        <p class="mb-1">Still to choose:</p>
+                        <field name="missing_text" nolabel="1" />
+                    </div>
+                    <notebook>
+                        <page string="Choices" name="choices">
+                    <div class="o_crypto_choice mb-4" name="choice_cost_method">
+                        <group>
+                            <group>
+                                <field name="cost_method" widget="radio" readonly="state != 'draft'" />
+                                <field name="cost_method_note" readonly="state != 'draft'" />
+                            </group>
+                            <group>
+                                <field name="cost_method_chosen_by" />
+                                <field name="cost_method_chosen_at" />
+                            </group>
+                        </group>
+                        <field name="cost_method_help" nolabel="1" />
+                        <div class="o_crypto_choice_source" invisible="not cost_method_source">
+                            <field name="cost_method_source" nolabel="1" class="fst-italic" />
+                        </div>
+                    </div>
+                    <div class="o_crypto_choice mb-4" name="choice_specific_order" invisible="cost_method != 'specific'">
+                        <group>
+                            <group>
+                                <field name="specific_order" widget="radio" readonly="state != 'draft'" />
+                                <field name="specific_order_note" readonly="state != 'draft'" />
+                            </group>
+                            <group>
+                                <field name="specific_order_chosen_by" />
+                                <field name="specific_order_chosen_at" />
+                            </group>
+                        </group>
+                        <field name="specific_order_help" nolabel="1" />
+                        <div class="o_crypto_choice_source" invisible="not specific_order_source">
+                            <field name="specific_order_source" nolabel="1" class="fst-italic" />
+                        </div>
+                    </div>
+                    <div class="o_crypto_choice mb-4" name="choice_lot_pooling">
+                        <group>
+                            <group>
+                                <field name="lot_pooling" widget="radio" readonly="state != 'draft'" />
+                                <field name="lot_pooling_note" readonly="state != 'draft'" />
+                            </group>
+                            <group>
+                                <field name="lot_pooling_chosen_by" />
+                                <field name="lot_pooling_chosen_at" />
+                            </group>
+                        </group>
+                        <field name="lot_pooling_help" nolabel="1" />
+                        <div class="o_crypto_choice_source" invisible="not lot_pooling_source">
+                            <field name="lot_pooling_source" nolabel="1" class="fst-italic" />
+                        </div>
+                    </div>
+                    <div class="o_crypto_choice mb-4" name="choice_measurement">
+                        <group>
+                            <group>
+                                <field name="measurement" widget="radio" readonly="state != 'draft'" />
+                                <field name="measurement_note" readonly="state != 'draft'" />
+                            </group>
+                            <group>
+                                <field name="measurement_chosen_by" />
+                                <field name="measurement_chosen_at" />
+                            </group>
+                        </group>
+                        <field name="measurement_help" nolabel="1" />
+                        <div class="o_crypto_choice_source" invisible="not measurement_source">
+                            <field name="measurement_source" nolabel="1" class="fst-italic" />
+                        </div>
+                    </div>
+                    <div class="o_crypto_choice mb-4" name="choice_impairment_reversal" invisible="measurement != 'cost_impairment'">
+                        <group>
+                            <group>
+                                <field name="impairment_reversal" widget="radio" readonly="state != 'draft'" />
+                                <field name="impairment_reversal_note" readonly="state != 'draft'" />
+                            </group>
+                            <group>
+                                <field name="impairment_reversal_chosen_by" />
+                                <field name="impairment_reversal_chosen_at" />
+                            </group>
+                        </group>
+                        <field name="impairment_reversal_help" nolabel="1" />
+                        <div class="o_crypto_choice_source" invisible="not impairment_reversal_source">
+                            <field name="impairment_reversal_source" nolabel="1" class="fst-italic" />
+                        </div>
+                    </div>
+                    <div class="o_crypto_choice mb-4" name="choice_selling_costs_pct" invisible="measurement not in ('inventory_nrv', 'broker_fv_less_costs')">
+                        <group>
+                            <group>
+                                <field name="selling_costs_pct" placeholder="0.50" readonly="state != 'draft'" />
+                                <field name="selling_costs_pct_note" readonly="state != 'draft'" />
+                            </group>
+                            <group>
+                                <field name="selling_costs_pct_chosen_by" />
+                                <field name="selling_costs_pct_chosen_at" />
+                            </group>
+                        </group>
+                        <field name="selling_costs_pct_help" nolabel="1" />
+                        <div class="o_crypto_choice_source" invisible="not selling_costs_pct_source">
+                            <field name="selling_costs_pct_source" nolabel="1" class="fst-italic" />
+                        </div>
+                    </div>
+                    <div class="o_crypto_choice mb-4" name="choice_surplus_transfer" invisible="measurement != 'revaluation'">
+                        <group>
+                            <group>
+                                <field name="surplus_transfer" widget="radio" readonly="state != 'draft'" />
+                                <field name="surplus_transfer_note" readonly="state != 'draft'" />
+                            </group>
+                            <group>
+                                <field name="surplus_transfer_chosen_by" />
+                                <field name="surplus_transfer_chosen_at" />
+                            </group>
+                        </group>
+                        <field name="surplus_transfer_help" nolabel="1" />
+                        <div class="o_crypto_choice_source" invisible="not surplus_transfer_source">
+                            <field name="surplus_transfer_source" nolabel="1" class="fst-italic" />
+                        </div>
+                    </div>
+                    <div class="o_crypto_choice mb-4" name="choice_tax_gain_timing">
+                        <group>
+                            <group>
+                                <field name="tax_gain_timing" widget="radio" readonly="state != 'draft'" />
+                                <field name="tax_gain_timing_note" readonly="state != 'draft'" />
+                            </group>
+                            <group>
+                                <field name="tax_gain_timing_chosen_by" />
+                                <field name="tax_gain_timing_chosen_at" />
+                            </group>
+                        </group>
+                        <field name="tax_gain_timing_help" nolabel="1" />
+                        <div class="o_crypto_choice_source" invisible="not tax_gain_timing_source">
+                            <field name="tax_gain_timing_source" nolabel="1" class="fst-italic" />
+                        </div>
+                    </div>
+                    <div class="o_crypto_choice mb-4" name="choice_tax_gain_class">
+                        <group>
+                            <group>
+                                <field name="tax_gain_class" widget="radio" readonly="state != 'draft'" />
+                                <field name="tax_gain_class_note" readonly="state != 'draft'" />
+                            </group>
+                            <group>
+                                <field name="tax_gain_class_chosen_by" />
+                                <field name="tax_gain_class_chosen_at" />
+                            </group>
+                        </group>
+                        <field name="tax_gain_class_help" nolabel="1" />
+                        <div class="o_crypto_choice_source" invisible="not tax_gain_class_source">
+                            <field name="tax_gain_class_source" nolabel="1" class="fst-italic" />
+                        </div>
+                    </div>
+                    <div class="o_crypto_choice mb-4" name="choice_long_term_days">
+                        <group>
+                            <group>
+                                <field name="long_term_days" placeholder="365" readonly="state != 'draft'" />
+                                <field name="long_term_days_note" readonly="state != 'draft'" />
+                            </group>
+                            <group>
+                                <field name="long_term_days_chosen_by" />
+                                <field name="long_term_days_chosen_at" />
+                            </group>
+                        </group>
+                        <field name="long_term_days_help" nolabel="1" />
+                        <div class="o_crypto_choice_source" invisible="not long_term_days_source">
+                            <field name="long_term_days_source" nolabel="1" class="fst-italic" />
+                        </div>
+                    </div>
+                    <div class="o_crypto_choice mb-4" name="choice_closing_price_source">
+                        <group>
+                            <group>
+                                <field name="closing_price_source" widget="radio" />
+                                <field name="closing_price_source_note" readonly="state != 'draft'" />
+                            </group>
+                            <group>
+                                <field name="closing_price_source_chosen_by" />
+                                <field name="closing_price_source_chosen_at" />
+                            </group>
+                        </group>
+                        <field name="closing_price_source_help" nolabel="1" />
+                        <div class="o_crypto_choice_source" invisible="not closing_price_source_source">
+                            <field name="closing_price_source_source" nolabel="1" class="fst-italic" />
+                        </div>
+                    </div>
+                    <div class="o_crypto_choice mb-4" name="choice_cutoff_time">
+                        <group>
+                            <group>
+                                <field name="cutoff_time" placeholder="23:59:59" readonly="state != 'draft'" />
+                                <field name="cutoff_time_note" readonly="state != 'draft'" />
+                            </group>
+                            <group>
+                                <field name="cutoff_time_chosen_by" />
+                                <field name="cutoff_time_chosen_at" />
+                            </group>
+                        </group>
+                        <field name="cutoff_time_help" nolabel="1" />
+                        <div class="o_crypto_choice_source" invisible="not cutoff_time_source">
+                            <field name="cutoff_time_source" nolabel="1" class="fst-italic" />
+                        </div>
+                    </div>
+                        </page>
+                        <page string="Accounts" name="accounts">
+                            <group>
+                                <field name="gain_account_id" readonly="state != 'draft'" />
+                                <field name="loss_account_id" readonly="state != 'draft'" />
+                                <field name="fee_account_id" readonly="state != 'draft'" />
+                                <field name="adjustment_account_id" readonly="state != 'draft'" />
+                                <field name="remeasure_loss_account_id" readonly="state != 'draft'" />
+                                <field name="remeasure_gain_account_id" readonly="state != 'draft'" />
+                                <field name="surplus_account_id" readonly="state != 'draft'" />
+                                <field name="retained_account_id" readonly="state != 'draft'" />
+                                <field name="refund_difference_account_id" readonly="state != 'draft'" />
+                                <field name="surcharge_account_id" readonly="state != 'draft'" />
+                                <field name="journal_id" readonly="state != 'draft'" />
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="account_crypto_policy_action" model="ir.actions.act_window">
+        <field name="name">Policy</field>
+        <field name="res_model">account.crypto.policy</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

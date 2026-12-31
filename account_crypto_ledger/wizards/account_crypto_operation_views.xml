@@ -1,0 +1,172 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 open-erp-suite contributors
+     License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl). -->
+<odoo>
+    <record id="account_crypto_purchase_wizard_form" model="ir.ui.view">
+        <field name="model">account.crypto.purchase.wizard</field>
+        <field name="arch" type="xml">
+            <form>
+                <group>
+                    <group>
+                        <field name="place_id" readonly="1" />
+                        <field name="time" />
+                        <field name="quantity_text" placeholder="0.00100000" />
+                    </group>
+                    <group>
+                        <field name="journal_id" />
+                        <field name="amount" />
+                        <field name="journal_currency_id" invisible="1" />
+                        <field name="coin_id" invisible="1" />
+                        <field name="company_id" invisible="1" />
+                    </group>
+                </group>
+                <separator string="Journal entry preview" />
+                <field name="preview_html" nolabel="1" />
+                <footer>
+                    <button name="action_post" type="object" string="Post" class="btn-primary" />
+                    <button string="Discard" special="cancel" class="btn-secondary" />
+                </footer>
+            </form>
+        </field>
+    </record>
+    <record id="account_crypto_transfer_wizard_form" model="ir.ui.view">
+        <field name="model">account.crypto.transfer.wizard</field>
+        <field name="arch" type="xml">
+            <form>
+                <group>
+                    <group>
+                        <field name="place_id" readonly="1" />
+                        <field name="destination_id" />
+                        <field name="time" />
+                        <field name="quantity_text" placeholder="0.00199000" />
+                        <field name="fee_text" placeholder="0.00001000" />
+                    </group>
+                    <group string="Price for the fee">
+                        <field name="price_id" />
+                        <field name="price_text" placeholder="53000.00" />
+                        <field name="price_currency_id" />
+                        <field name="coin_id" invisible="1" />
+                        <field name="company_id" invisible="1" />
+                    </group>
+                </group>
+                <separator string="Journal entry preview" />
+                <field name="preview_html" nolabel="1" />
+                <footer>
+                    <button name="action_post" type="object" string="Post" class="btn-primary" />
+                    <button string="Discard" special="cancel" class="btn-secondary" />
+                </footer>
+            </form>
+        </field>
+    </record>
+    <record id="account_crypto_sale_wizard_form" model="ir.ui.view">
+        <field name="model">account.crypto.sale.wizard</field>
+        <field name="arch" type="xml">
+            <form>
+                <group>
+                    <group>
+                        <field name="place_id" readonly="1" />
+                        <field name="time" />
+                        <field name="quantity_text" placeholder="0.00200000" />
+                        <field name="target" widget="radio" />
+                    </group>
+                    <group invisible="target != 'money'">
+                        <field name="journal_id" required="target == 'money'" />
+                        <field name="net_amount" required="target == 'money'" />
+                        <field name="fee_amount" />
+                        <field name="journal_currency_id" invisible="1" />
+                    </group>
+                    <group invisible="target != 'coin'">
+                        <field name="destination_id" required="target == 'coin'" />
+                        <field name="received_text" required="target == 'coin'" />
+                        <field name="price_text" string="Price of the asset received" />
+                        <field name="price_currency_id" />
+                    </group>
+                </group>
+                <field name="coin_id" invisible="1" />
+                <field name="company_id" invisible="1" />
+                <field name="show_picks" invisible="1" />
+                <div invisible="not show_picks">
+                    <separator string="Lots to take" />
+                    <field name="pick_ids" nolabel="1">
+                        <list editable="bottom" create="0" delete="0">
+                            <field name="lot_id" readonly="1" force_save="1" />
+                            <field name="acquired_at" />
+                            <field name="remaining_display" />
+                            <field name="remaining_cost" />
+                            <field name="currency_id" column_invisible="1" />
+                            <field name="quantity_text" />
+                        </list>
+                    </field>
+                </div>
+                <separator string="Journal entry preview" />
+                <field name="preview_html" nolabel="1" />
+                <footer>
+                    <button name="action_post" type="object" string="Post" class="btn-primary" />
+                    <button string="Discard" special="cancel" class="btn-secondary" />
+                </footer>
+            </form>
+        </field>
+    </record>
+    <record id="account_crypto_other_out_wizard_form" model="ir.ui.view">
+        <field name="model">account.crypto.other.out.wizard</field>
+        <field name="arch" type="xml">
+            <form>
+                <group>
+                    <group>
+                        <field name="place_id" readonly="1" />
+                        <field name="time" />
+                        <field name="quantity_text" />
+                        <field name="account_id" />
+                        <field name="reason" />
+                    </group>
+                    <group string="Fair value">
+                        <field name="price_id" />
+                        <field name="price_text" placeholder="53000.00" />
+                        <field name="price_currency_id" />
+                        <field name="coin_id" invisible="1" />
+                        <field name="company_id" invisible="1" />
+                    </group>
+                </group>
+                <separator string="Journal entry preview" />
+                <field name="preview_html" nolabel="1" />
+                <footer>
+                    <button name="action_post" type="object" string="Post" class="btn-primary" />
+                    <button string="Discard" special="cancel" class="btn-secondary" />
+                </footer>
+            </form>
+        </field>
+    </record>
+    <record id="account_crypto_opening_wizard_form" model="ir.ui.view">
+        <field name="model">account.crypto.opening.wizard</field>
+        <field name="arch" type="xml">
+            <form>
+                <group>
+                    <group>
+                        <field name="place_id" readonly="1" />
+                        <field name="time" />
+                    </group>
+                    <group>
+                        <field name="account_id" />
+                        <field name="company_id" invisible="1" />
+                        <field name="company_currency_id" invisible="1" />
+                    </group>
+                </group>
+                <field name="line_ids">
+                    <list editable="bottom">
+                        <field name="acquired_at" />
+                        <field name="quantity_text" />
+                        <field name="cost" />
+                        <field name="tax_basis" />
+                        <field name="currency_id" column_invisible="1" />
+                    </list>
+                </field>
+                <separator string="Journal entry preview" />
+                <field name="preview_html" nolabel="1" />
+                <footer>
+                    <button name="action_post" type="object" string="Post" class="btn-primary" />
+                    <button string="Discard" special="cancel" class="btn-secondary" />
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>
