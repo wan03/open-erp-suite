@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 open-erp-suite contributors
+     License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl). -->
+<odoo noupdate="1">
+    <record id="sequence_crypto_movement" model="ir.sequence">
+        <field name="name">Crypto movements</field>
+        <field name="code">account.crypto.movement</field>
+        <field name="prefix">CRM/%(year)s/</field>
+        <field name="padding">5</field>
+        <field name="company_id" eval="False" />
+        <field name="use_date_range" eval="True" />
+    </record>
+    <record id="sequence_crypto_lot" model="ir.sequence">
+        <field name="name">Crypto lots</field>
+        <field name="code">account.crypto.lot</field>
+        <field name="prefix">LOT/%(year)s/</field>
+        <field name="padding">5</field>
+        <field name="company_id" eval="False" />
+        <field name="use_date_range" eval="True" />
+    </record>
+</odoo>
