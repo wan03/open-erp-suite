@@ -4,13 +4,14 @@
 R59)."""
 
 import datetime
+import json
 import logging
 from decimal import ROUND_DOWN, Decimal
 
 import psycopg2
 
 from odoo import api, fields, models
-from odoo.exceptions import UserError, ValidationError
+from odoo.exceptions import AccessError, UserError, ValidationError
 from odoo.modules import module as odoo_module
 
 from odoo.addons.account_crypto_ledger.models.crypto_tools import (
@@ -22,6 +23,8 @@ from odoo.addons.account_crypto_ledger.models.crypto_tools import (
     to_decimal,
     utc_naive,
 )
+
+from .errors import KEY_REFUSALS, CryptoConnectorError
 
 _logger = logging.getLogger(__name__)
 
@@ -134,6 +137,16 @@ class AccountCryptoConversionRule(models.Model):
         string="Conversion queue", compute="_compute_queue_display"
     )
     conversion_ids = fields.One2many("account.crypto.conversion", "rule_id")
+    refused_conversion_id = fields.Many2one(
+        "account.crypto.conversion",
+        string="Conversion refused by the exchange",
+        readonly=True,
+        copy=False,
+        help="The exchange refused this conversion's order; the same queue is not "
+        "sent again until the queue, the rule or the market changes, or a person "
+        "retries.",
+    )
+    refused_fingerprint = fields.Char(readonly=True, copy=False)
 
     _one_active_rule = models.UniqueIndex(
         "(company_id, coin_id) WHERE active IS TRUE",
@@ -268,6 +281,12 @@ class AccountCryptoConversionRule(models.Model):
             return self.env._("The rule is not active")
         if not account.enabled:
             return self.env._("The exchange account is not active")
+        if account.key_refused_at:
+            # issue #292: nothing, not even a simulation, until a check passes
+            return self.env._(
+                "The exchange refused the key of %s: check its permissions.",
+                account.name,
+            )
         if not account._crypto_place_for(coin):
             return self.env._("The exchange account has no place for %s.", coin.code)
         if self.target_kind == "money" and not account._crypto_journal_for(
@@ -289,6 +308,7 @@ class AccountCryptoConversionRule(models.Model):
         for rule in self:
             rule.status_message = (
                 (rule._crypto_blocker() if rule.id else False)
+                or (rule.refused_conversion_id and rule._crypto_hold_message())
                 or rule.last_run_message
                 or False
             )
@@ -539,6 +559,14 @@ class AccountCryptoConversionRule(models.Model):
                 record=record,
                 company=record.company_id,
             )
+            if (
+                account
+                and isinstance(error, CryptoConnectorError)
+                and error.code in KEY_REFUSALS
+                and not error.retryable
+            ):
+                # issue #292: a refused key stops the account, on any call
+                account.sudo()._crypto_key_refused(error.code, message)
             if record._name == self._name:
                 record._crypto_note(message)
             _commit(self.env)
@@ -568,6 +596,103 @@ class AccountCryptoConversionRule(models.Model):
         for rule in self:
             rule._crypto_run()
         return True
+
+    def action_retry(self):
+        """Issue #292: a person retries a queue the exchange refused; the
+        log names them."""
+        if not self.env.user.has_group("account_crypto_ledger.group_crypto_manager"):
+            raise AccessError(
+                self.env._("Only crypto treasury managers retry a refused queue.")
+            )
+        for rule in self:
+            refused = rule.refused_conversion_id
+            if refused:
+                self.env["account.crypto.log"]._crypto_log(
+                    "retry",
+                    self.env._(
+                        "%(user)s retried the queue the exchange refused in "
+                        "%(name)s.",
+                        user=self.env.user.name,
+                        name=refused.name,
+                    ),
+                    record=rule,
+                    company=rule.company_id,
+                    details={"conversion": refused.name},
+                )
+                rule._crypto_lift_hold()
+        return self.action_run_now()
+
+    # ------------------------------------------------------------------
+    # a refused order holds its queue (issue #292)
+    def _crypto_refusal_fingerprint(self, queue, market):
+        """What must change before a refused queue is sent again: the
+        queue, the rule's settings or the market."""
+        self.ensure_one()
+        settings = {}
+        for name in PROTECTED:
+            value = self[name]
+            settings[name] = value.id if isinstance(value, models.BaseModel) else value
+        return json.dumps(
+            {
+                "queue": str(queue),
+                "rule": settings,
+                "market": {
+                    str(key): str(value) for key, value in (market or {}).items()
+                },
+            },
+            sort_keys=True,
+            default=str,
+        )
+
+    def _crypto_hold_message(self):
+        self.ensure_one()
+        refused = self.refused_conversion_id
+        return self.env._(
+            "The exchange refused %(name)s: %(reason)s. The same queue is not sent "
+            "again until the queue, the rule or the market changes, or a person "
+            "retries.",
+            name=refused.name,
+            reason=(refused.error or "").rstrip(". "),
+        )
+
+    def _crypto_hold_refused(self, conversion, code, message):
+        self.ensure_one()
+        self.sudo().with_context(crypto_change_apply=True).write(
+            {
+                "refused_conversion_id": conversion.id,
+                "refused_fingerprint": self._crypto_refusal_fingerprint(
+                    int(conversion.queue_atomic or 0), conversion.market_data
+                ),
+            }
+        )
+        summary = self._crypto_hold_message()
+        self.env["account.crypto.log"]._crypto_log(
+            "refusal",
+            summary,
+            record=conversion,
+            company=self.company_id,
+            details={"code": code, "message": message},
+        )
+        self._crypto_note(summary)
+
+    def _crypto_lift_hold(self):
+        self.ensure_one()
+        if self.refused_conversion_id or self.refused_fingerprint:
+            self.sudo().with_context(crypto_change_apply=True).write(
+                {"refused_conversion_id": False, "refused_fingerprint": False}
+            )
+
+    def _crypto_held(self, queue, market):
+        """Whether the queue the exchange refused is unchanged; once
+        anything changed, the hold is lifted."""
+        self.ensure_one()
+        if not self.refused_conversion_id:
+            return False
+        if self.refused_fingerprint == self._crypto_refusal_fingerprint(queue, market):
+            self._crypto_note(self._crypto_hold_message())
+            return True
+        self._crypto_lift_hold()
+        return False
 
     def _crypto_lock(self):
         """Two workers never prepare the same rule at once."""
@@ -620,6 +745,8 @@ class AccountCryptoConversionRule(models.Model):
         if not sizing:
             return None
         market, quantity, step, minimum = sizing
+        if not conversion and self._crypto_held(queue, market):
+            return None
         ticker = account._crypto_ticker(self.coin_id.code, self._crypto_target_code())
         self._crypto_log_ticker(account, ticker)
         reference = self._crypto_reference(ticker)
@@ -665,6 +792,9 @@ class AccountCryptoConversionRule(models.Model):
                 "queue_atomic": str(queue),
                 "reference_price": decimal_text(reference),
                 "market": market.get("market"),
+                "market_data": {
+                    str(key): str(value) for key, value in market.items()
+                },
             }
         )
         return self._crypto_quote_and_reserve(

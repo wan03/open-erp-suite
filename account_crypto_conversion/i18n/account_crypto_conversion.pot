@@ -6,14 +6,20 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-31 18:27+0000\n"
-"PO-Revision-Date: 2026-12-31 18:27+0000\n"
+"POT-Creation-Date: 2026-12-31 21:19+0000\n"
+"PO-Revision-Date: 2026-12-31 21:19+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: \n"
+
+#. module: account_crypto_conversion
+#. odoo-python
+#: code:addons/account_crypto_conversion/models/account_crypto_exchange_account.py:0
+msgid "%(account)s goes back to dry run: %(reason)s"
+msgstr ""
 
 #. module: account_crypto_conversion
 #. odoo-python
@@ -71,8 +77,22 @@ msgstr ""
 
 #. module: account_crypto_conversion
 #. odoo-python
+#: code:addons/account_crypto_conversion/models/account_crypto_exchange_account.py:0
+msgid ""
+"%(user)s checked the permissions of %(account)s after the exchange refused "
+"the key: passed. The account stays in dry run until a person turns it off."
+msgstr ""
+
+#. module: account_crypto_conversion
+#. odoo-python
 #: code:addons/account_crypto_conversion/models/account_crypto_change_request.py:0
 msgid "%(user)s requested a change of %(record)s: %(changes)s"
+msgstr ""
+
+#. module: account_crypto_conversion
+#. odoo-python
+#: code:addons/account_crypto_conversion/models/account_crypto_conversion_rule.py:0
+msgid "%(user)s retried the queue the exchange refused in %(name)s."
 msgstr ""
 
 #. module: account_crypto_conversion
@@ -102,10 +122,22 @@ msgid ""
 msgstr ""
 
 #. module: account_crypto_conversion
+#: model_terms:ir.ui.view,arch_db:account_crypto_conversion.account_crypto_exchange_account_view_form
+msgid ""
+"<span>The account is back in dry run. Check the key's permissions; once the "
+"check passes, a person can turn off dry run.</span>"
+msgstr ""
+
+#. module: account_crypto_conversion
 #: model_terms:ir.ui.view,arch_db:account_crypto_conversion.account_crypto_conversion_settings_view_form
 msgid ""
 "<span>This company has two or more crypto treasury administrators: requiring"
 " a second person's approval is recommended.</span>"
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model_terms:ir.ui.view,arch_db:account_crypto_conversion.account_crypto_exchange_account_view_form
+msgid "<strong>The exchange refused the key</strong>"
 msgstr ""
 
 #. module: account_crypto_conversion
@@ -542,6 +574,11 @@ msgstr ""
 #. module: account_crypto_conversion
 #: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_conversion_rule__queue_display
 msgid "Conversion queue"
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_conversion_rule__refused_conversion_id
+msgid "Conversion refused by the exchange"
 msgstr ""
 
 #. module: account_crypto_conversion
@@ -1015,6 +1052,11 @@ msgid "Key refused by the exchange: %s"
 msgstr ""
 
 #. module: account_crypto_conversion
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_exchange_account__key_refused_at
+msgid "Key refused on"
+msgstr ""
+
+#. module: account_crypto_conversion
 #: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_exchange_account__key_saved_by_id
 msgid "Key saved by"
 msgstr ""
@@ -1098,6 +1140,11 @@ msgstr ""
 #. module: account_crypto_conversion
 #: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_conversion__market
 msgid "Market"
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_conversion__market_data
+msgid "Market when prepared"
 msgstr ""
 
 #. module: account_crypto_conversion
@@ -1416,6 +1463,12 @@ msgid "Only crypto treasury administrators decide on change requests."
 msgstr ""
 
 #. module: account_crypto_conversion
+#. odoo-python
+#: code:addons/account_crypto_conversion/models/account_crypto_conversion_rule.py:0
+msgid "Only crypto treasury managers retry a refused queue."
+msgstr ""
+
+#. module: account_crypto_conversion
 #: model:ir.model.fields.selection,name:account_crypto_conversion.selection__account_crypto_simulator_order__state__open
 msgid "Open"
 msgstr ""
@@ -1688,6 +1741,17 @@ msgid "Reference Price"
 msgstr ""
 
 #. module: account_crypto_conversion
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_exchange_account__key_refused_reason
+#: model:ir.model.fields.selection,name:account_crypto_conversion.selection__account_crypto_log__kind__refusal
+msgid "Refusal by the exchange"
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_conversion_rule__refused_fingerprint
+msgid "Refused Fingerprint"
+msgstr ""
+
+#. module: account_crypto_conversion
 #: model_terms:ir.ui.view,arch_db:account_crypto_conversion.account_crypto_change_request_view_form
 msgid "Reject"
 msgstr ""
@@ -1718,6 +1782,16 @@ msgstr ""
 #: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_conversion__activity_user_id
 #: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_exchange_account__activity_user_id
 msgid "Responsible User"
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model_terms:ir.ui.view,arch_db:account_crypto_conversion.account_crypto_conversion_rule_view_form
+msgid "Retry"
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model:ir.model.fields.selection,name:account_crypto_conversion.selection__account_crypto_log__kind__retry
+msgid "Retry by a person"
 msgstr ""
 
 #. module: account_crypto_conversion
@@ -1946,6 +2020,12 @@ msgstr ""
 
 #. module: account_crypto_conversion
 #. odoo-python
+#: code:addons/account_crypto_conversion/models/account_crypto_conversion.py:0
+msgid "The exchange did not accept the order."
+msgstr ""
+
+#. module: account_crypto_conversion
+#. odoo-python
 #: code:addons/account_crypto_conversion/models/account_crypto_exchange_account.py:0
 #: code:addons/account_crypto_conversion/models/account_crypto_simulator.py:0
 msgid "The exchange did not answer in time."
@@ -1981,8 +2061,57 @@ msgstr ""
 
 #. module: account_crypto_conversion
 #. odoo-python
+#: code:addons/account_crypto_conversion/models/account_crypto_conversion_rule.py:0
+msgid ""
+"The exchange refused %(name)s: %(reason)s. The same queue is not sent again "
+"until the queue, the rule or the market changes, or a person retries."
+msgstr ""
+
+#. module: account_crypto_conversion
+#. odoo-python
+#: code:addons/account_crypto_conversion/models/account_crypto_exchange_account.py:0
+msgid "The exchange refused the key"
+msgstr ""
+
+#. module: account_crypto_conversion
+#. odoo-python
+#: code:addons/account_crypto_conversion/models/account_crypto_conversion_rule.py:0
+msgid "The exchange refused the key of %s: check its permissions."
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model:ir.model.fields,help:account_crypto_conversion.field_account_crypto_exchange_account__key_refused_at
+msgid ""
+"The exchange refused the key or one of its permissions; the account went "
+"back to dry run and sends nothing until an access check passes."
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model:ir.model.fields,help:account_crypto_conversion.field_account_crypto_conversion_rule__refused_conversion_id
+msgid ""
+"The exchange refused this conversion's order; the same queue is not sent "
+"again until the queue, the rule or the market changes, or a person retries."
+msgstr ""
+
+#. module: account_crypto_conversion
+#. odoo-python
+#: code:addons/account_crypto_conversion/models/account_crypto_exchange_account.py:0
+msgid ""
+"The exchange refused this key on %(date)s: %(reason)s. Check its permissions"
+" before leaving dry run."
+msgstr ""
+
+#. module: account_crypto_conversion
+#. odoo-python
 #: code:addons/account_crypto_conversion/models/account_crypto_conversion.py:0
 msgid "The exchange rejected the order."
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model:ir.model.fields,help:account_crypto_conversion.field_account_crypto_conversion__market_data
+msgid ""
+"The market as the connector described it when the conversion was prepared; a"
+" refused order holds its queue until it changes."
 msgstr ""
 
 #. module: account_crypto_conversion
@@ -2319,4 +2448,13 @@ msgstr ""
 #. odoo-python
 #: code:addons/account_crypto_conversion/models/account_crypto_conversion_rule.py:0
 msgid "the daily access check did not pass."
+msgstr ""
+
+#. module: account_crypto_conversion
+#. odoo-python
+#: code:addons/account_crypto_conversion/models/account_crypto_exchange_account.py:0
+msgid ""
+"the exchange refused the key or one of its permissions (%(code)s): "
+"%(message)s. Check the key and its permissions with “Check permissions”; "
+"then a person can turn off dry run."
 msgstr ""

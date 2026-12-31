@@ -97,7 +97,9 @@ class TestRefusals(CryptoConversionCommon):
                 self.assertTrue(account.dry_run)
                 self.assertFalse(account.access_passed)
                 self.assertTrue(account.key_refused_at)
-                self.assertIn(f"Rechazo de ejemplo ({code})", account.key_refused_reason)
+                self.assertIn(
+                    f"Rechazo de ejemplo ({code})", account.key_refused_reason
+                )
                 self.assertTrue(self.admins_alerted(account))
                 notes = " ".join(account.activity_ids.mapped(lambda a: str(a.note)))
                 self.assertIn(f"Rechazo de ejemplo ({code})", notes)
