@@ -91,8 +91,7 @@ registry.category("web_tour.tours").add("sale_rental_sell_rest_tour", {
         },
         {
             content: "Open the rentals that can be sold",
-            trigger:
-                `${LINES} .o_selected_row .o_field_widget[name=sell_rental_id] input`,
+            trigger: `${LINES} .o_selected_row .o_field_widget[name=sell_rental_id] input`,
             run: "click",
             isActive: ["desktop"],
         },
@@ -104,8 +103,7 @@ registry.category("web_tour.tours").add("sale_rental_sell_rest_tour", {
         },
         {
             content: "The two items left are proposed",
-            trigger:
-                `${LINES} .o_selected_row .o_field_widget[name=product_uom_qty] input:value(2.00)`,
+            trigger: `${LINES} .o_selected_row .o_field_widget[name=product_uom_qty] input:value(2.00)`,
             isActive: ["desktop"],
         },
         {
