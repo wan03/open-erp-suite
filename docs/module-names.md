@@ -43,3 +43,6 @@ Every module of this repository, with a one-line purpose (see `standards/naming.
 | `automation_oca_whatsapp`                  | WhatsApp template steps in OCA automations: queued, paced sending, statuses, replies, triggers and figures.                     |
 | `automation_oca_send_time`                 | Sending windows for OCA automation steps: days and hours, recipient's time zone, best hour from past opens and clicks.          |
 | `automation_oca_template`                  | Campaign templates for OCA automations: save, share as files, start from one, three built-in examples.                          |
+| `sale_rental`                              | Rental services on sale orders: out to a rental location, back, extensions, sale of rented items (OCA, ported, AGPL-3).         |
+| `rental_base`                              | Rental orders with their own order type, rental times on lines, and a wizard to change them later (OCA, ported, AGPL-3).        |
+| `rental_pricelist`                         | Rental prices by hour, day, week and month with bulk prices; the rented product on order lines (OCA, ported, AGPL-3).           |

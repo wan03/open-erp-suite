@@ -914,3 +914,32 @@ dependency_only = true
 [module.l10n_do_ecf_website_sale]
 source = "suite"
 licence = "AGPL-3"
+
+# Rentals (S2, survey P9, issue #87): OCA/vertical-rental modules ported here from
+# open migration pull requests. In no profile.
+[module.sale_rental]
+source = "suite"
+licence = "AGPL-3"
+covers = "Rental services on sale orders, with delivery to and return from a rental location"
+
+[module.rental_base]
+source = "suite"
+licence = "AGPL-3"
+covers = "Rental orders, their order type and rental times on order lines"
+
+[module.rental_pricelist]
+source = "suite"
+licence = "AGPL-3"
+covers = "Rental prices by hour, day, week and month, with bulk prices"
+
+[module.sale_start_end_dates]
+source = "oca"
+repo = "OCA/sale-workflow"
+licence = "AGPL-3"
+dependency_only = true
+
+[module.sale_order_type]
+source = "oca"
+repo = "OCA/sale-workflow"
+licence = "AGPL-3"
+dependency_only = true
