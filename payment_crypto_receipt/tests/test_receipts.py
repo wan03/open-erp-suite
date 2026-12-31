@@ -212,7 +212,7 @@ class TestReceipts(CryptoReceiptCommon):
         self.assertEqual([item["amount"] for item in widget["content"]], [5.00])
         self.assertLedgerAgrees()
 
-    def test_20_rounding_within_one_unit(self):
+    def test_19b_rounding_within_one_unit(self):
         """R43: a value received short of the payment by at most one unit of
         the transaction currency per coin payment is a rounding loss."""
         self.make_policy()
@@ -448,7 +448,7 @@ class TestReceipts(CryptoReceiptCommon):
         )
         self.assertLedgerAgrees()
 
-    def test_23_hold_is_never_sold(self):
+    def test_hold_is_never_sold(self):
         """R45: with the coin set to "Mantener" (the default), a receipt is
         held: its lot stays open and nothing is taken from it."""
         self.make_policy()
