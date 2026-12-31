@@ -22,6 +22,36 @@ const rowsAre = (names) => ({
     },
 });
 
+// `:contains` ignores case: "Indexados" would also match "Incluir los no
+// indexados". These pick an exact label.
+const clickFilter = (label) => ({
+    content: `Click the filter "${label}"`,
+    trigger: ".o_filter_menu .o-dropdown-item",
+    run() {
+        const item = [...document.querySelectorAll(".o_filter_menu .o-dropdown-item")].find(
+            (el) => el.textContent.trim() === label
+        );
+        if (!item) {
+            throw new Error(`No filter "${label}"`);
+        }
+        item.click();
+    },
+});
+
+const removeFacet = (label) => ({
+    content: `Remove the facet "${label}"`,
+    trigger: ".o_searchview_facet",
+    run() {
+        const facet = [...document.querySelectorAll(".o_searchview_facet")].find(
+            (el) => el.querySelector(".o_facet_values").textContent.trim() === label
+        );
+        if (!facet) {
+            throw new Error(`No facet "${label}"`);
+        }
+        facet.querySelector(".o_facet_remove").click();
+    },
+});
+
 registry.category("web_tour.tours").add("dms_file_search_tour", {
     steps: () => [
         {
@@ -64,11 +94,7 @@ registry.category("web_tour.tours").add("dms_file_search_tour", {
             trigger: ".o_control_panel .o_searchview_dropdown_toggler",
             run: "click",
         },
-        {
-            content: "Add the files that could not be read",
-            trigger: ".o_filter_menu .o-dropdown-item:contains(Incluir los no indexados)",
-            run: "click",
-        },
+        clickFilter("Incluir los no indexados"),
         {
             content: "The unread files are listed",
             trigger: ".o_list_view .o_data_row td[name='name']:contains(roto.pdf)",
@@ -79,11 +105,7 @@ registry.category("web_tour.tours").add("dms_file_search_tour", {
             trigger:
                 ".o_data_row:has(td[name='name']:contains(roto.pdf)) td[name='index_state']:contains(Sin indexar)",
         },
-        {
-            content: "Keep only the indexed files",
-            trigger: ".o_filter_menu .o-dropdown-item:contains(Indexados)",
-            run: "click",
-        },
+        clickFilter("Indexados"),
         {
             content: "The unread files are hidden by the filter",
             trigger:
@@ -96,10 +118,10 @@ registry.category("web_tour.tours").add("dms_file_search_tour", {
             run: "click",
         },
         {
-            content: "Drop the filter on indexed files",
-            trigger: ".o_searchview_facet:contains(Indexados) .o_facet_remove",
-            run: "click",
+            content: "The kanban view is shown",
+            trigger: ".o_kanban_view .o_kanban_record:contains(contrato.pdf)",
         },
+        removeFacet("Indexados"),
         {
             content: "The kanban view also says how many files could not be read",
             trigger:

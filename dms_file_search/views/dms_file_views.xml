@@ -65,6 +65,15 @@
                 <field name="index_state" />
                 <field name="content_excerpt" />
             </xpath>
+            <!-- The date widget does not support datetime fields: the web
+                 client shows a datetime and logs a warning on every load of
+                 this view (dms 19.0.1.3.1). Its tour now opens it (#309). -->
+            <xpath
+                expr="//t[@t-name='card']//field[@name='write_date']"
+                position="attributes"
+            >
+                <attribute name="widget">datetime</attribute>
+            </xpath>
             <xpath
                 expr="//t[@t-name='card']//field[@name='write_date']"
                 position="after"
