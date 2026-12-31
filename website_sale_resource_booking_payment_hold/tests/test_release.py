@@ -76,10 +76,14 @@ class TestPaymentAfterRelease(HoldCommon):
         self.assertTrue(b_booking.meeting_id)
 
     def test_r109_without_salesperson(self):
-        """R109: an order without salesperson: the activity goes to the
-        person who works in the booked resources (the booking type has no
-        responsible user of its own; question in the PR)."""
+        """R109: an order without salesperson (the shop gives confirmed
+        orders the website's salesperson, and this website has none): the
+        activity goes to the person who works in the booked resources (the
+        booking type has no responsible user of its own; question in the
+        PR)."""
+        self.website.salesperson_id = False
         order, __, __, __ = self.pay_late(salesperson=False)
+        self.assertFalse(order.user_id)
         self.assertEqual(order.state, "sale")
         self.assertEqual(len(self.notices(order)), 1)
         self.assertEqual(order.activity_ids.user_id, self.therapist)

@@ -9,9 +9,18 @@ class ResourceBooking(models.Model):
 
     def _booking_hold_until(self, until):
         """Hold these bookings until `until`, or later if they are held
-        longer already. Bookings that are not held are left alone."""
-        longer = self.sudo().filtered(
-            lambda booking: booking.expiration and booking.expiration < until
+        longer already. Bookings that are not held are left alone.
+
+        As the shop's own synchronisation does, this works without the
+        active filter: the attendee of a visitor's booking is the website's
+        archived public partner.
+        """
+        longer = (
+            self.sudo()
+            .with_context(active_test=False)
+            .filtered(
+                lambda booking: booking.expiration and booking.expiration < until
+            )
         )
         if longer:
             longer.with_context(dont_notify=True).write({"expiration": until})

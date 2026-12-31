@@ -60,7 +60,8 @@ class SaleOrder(models.Model):
         user = self._booking_hold_responsible(bookings)
         lang = user.lang or self.company_id.partner_id.lang or self.env.lang
         order = self.with_context(lang=lang)
-        for booking in bookings:
+        # The attendee may still be the website's archived public partner
+        for booking in bookings.with_context(active_test=False):
             text = order._booking_hold_released_text(booking.display_name)
             order.message_post(body=text, subtype_xmlid="mail.mt_note")
             if user:

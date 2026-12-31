@@ -163,6 +163,9 @@ class HoldCommon(TransactionCase):
                     }
                 )
             )
+            if not salesperson:
+                # The shop gives its orders a salesperson by default
+                order.user_id = False
             booking = order.order_line.resource_booking_ids
             self.assertEqual(len(booking), 1)
             booking.write(

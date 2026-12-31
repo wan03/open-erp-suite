@@ -82,9 +82,13 @@ class TestHold(HoldCommon):
         tx = self.make_transaction(self.order, at(12))
         with self.freeze(at(12, 10)):
             tx._set_pending()
+        # Post-processing runs from a cron or a webhook, outside the shop's
+        # context
+        order = self.env["sale.order"].browse(self.order.id)
+        self.assertFalse(order.env.context.get("website_id"))
         with self.freeze(at(12, 15)):
-            self.order.with_context(tracking_disable=True).action_quotation_sent()
-            self.order.order_line._sync_resource_bookings()
+            order.with_context(tracking_disable=True).action_quotation_sent()
+            order.order_line._sync_resource_bookings()
         self.assertEqual(self.order.state, "sent")
         self.assertEqual(self.booking.state, "scheduled")
         self.assertEqual(self.booking.expiration, at(12, 10, days=1))
