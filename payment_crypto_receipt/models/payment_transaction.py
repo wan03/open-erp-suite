@@ -382,6 +382,7 @@ class PaymentTransaction(models.Model):
             "price_time": self._crypto_utc(line.get("price_time")) or received,
             "received": received,
             "refs": refs,
+            # TODO: question 4 on issue #272: key of a payment without refs
             "ref": refs.get("payment")
             or refs.get("txid")
             or f"{self.reference}/{index + 1}",
@@ -393,6 +394,7 @@ class PaymentTransaction(models.Model):
         first open day; the receipt's entry would then not be on the date of
         its movement. The receipt waits instead, until the period is open or
         the user has a lock exception."""
+        # TODO: question 1 on issue #272: wait, or accept Community's date?
         locks = self.company_id._get_lock_date_violations(
             day, fiscalyear=True, sale=False, purchase=False, tax=False, hard=True
         )
@@ -554,6 +556,7 @@ class PaymentTransaction(models.Model):
         Movement = self.env["account.crypto.movement"]
         open_tx = to_decimal(sum(outstanding.mapped("amount_residual_currency")))
         open_co = to_decimal(sum(outstanding.mapped("amount_residual")))
+        # TODO: question 6 on issue #272: a payment already matched elsewhere
         if open_tx <= 0 and not has_recorded:
             raise UserError(
                 self.env._(
@@ -681,6 +684,8 @@ class PaymentTransaction(models.Model):
         movements, with the rules of R37 ``document_amount``: the payment's
         amount is the proceeds, the difference with the coins' carrying amount
         is a gain or loss. Coins the processor keeps are a processor fee."""
+        # TODO: questions 2, 3 and 5 on issue #272: the outstanding account,
+        # settling the credit note in full, and the fee on top of the quantity
         Movement = self.env["account.crypto.movement"]
         currency = self.company_id.currency_id
         open_tx = to_decimal(sum(outstanding.mapped("amount_residual_currency")))

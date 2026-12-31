@@ -392,7 +392,7 @@ class TestReceipts(CryptoReceiptCommon):
         self.assertEqual(movement.book_gain, -712.50)
         # W6 (a) books the refund payment on 2109.01 (the R37 wizard's journal);
         # Community books a provider's refund on the outstanding account of the
-        # provider's method line, 1109.01 here.
+        # provider's method line, 1109.01 here (question 2 on issue #272).
         account = payment.outstanding_account_id.code
         self.assertEntry(
             movement.move_id,

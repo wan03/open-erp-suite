@@ -200,8 +200,8 @@ class TestFailures(CryptoReceiptCommon):
     def test_locked_period(self):
         """R39, R22, R23: a receipt dated in a locked period stays pending with
         the reason; the payment is not touched. (Community would move the entry
-        to the first open day, away from its movement's date; see
-        .fleet/questions.md.) Once the period is open again, the retry records
+        to the first open day, away from its movement's date; question 1 on
+        issue #272.) Once the period is open again, the retry records
         it on its own date."""
         self.make_policy()
         invoice = self.invoice("out_invoice", self.customer, 100.00, "2027-01-15")
