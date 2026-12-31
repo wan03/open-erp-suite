@@ -132,9 +132,9 @@ class TestRefundManual(BTCPayRefundCommon):
             arch,
         )
         self.assertEqual(
-            task.with_context(lang="es_DO")._fields["monero_tx_key"]._description_help(
-                task.with_context(lang="es_DO").env
-            ),
+            task.with_context(lang="es_DO")
+            ._fields["monero_tx_key"]
+            ._description_help(task.with_context(lang="es_DO").env),
             "Si su billetera la muestra, la clave de la transacción permite al "
             "cliente comprobar el envío.",
         )

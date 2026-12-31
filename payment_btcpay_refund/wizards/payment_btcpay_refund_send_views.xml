@@ -10,11 +10,7 @@
             <form>
                 <field name="task_id" invisible="1" />
                 <field name="is_monero" invisible="1" />
-                <div
-                    class="alert alert-info"
-                    role="alert"
-                    invisible="not is_monero"
-                >
+                <div class="alert alert-info" role="alert" invisible="not is_monero">
                     BTCPay only has a read-only wallet. Send the refund from your Monero wallet, the one that holds the spend key.
                 </div>
                 <group>

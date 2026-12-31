@@ -24,7 +24,10 @@ class TestReviewRefunds(BTCPayRefundCommon):
         invoice_id = tx.btcpay_invoiceId
         self.fake.paid[invoice_id] = {method: paid}
         self.fake.set_invoice(
-            invoice_id, status="Expired", additionalStatus="PaidPartial", paidAmount=value
+            invoice_id,
+            status="Expired",
+            additionalStatus="PaidPartial",
+            paidAmount=value,
         )
         self.W("InvoiceExpired", invoice_id)
         review = self.reviews(tx)

@@ -55,8 +55,7 @@ class TestRefundBTCPay(BTCPayRefundCommon):
         self.assertEqual(len(bodies), 1)
         self.assertIn("https://btcpay.ejemplo.test/pull-payments/PP1", bodies[0])
         self.assertIn(
-            "Abra el enlace e indique una dirección de Bitcoin o una factura "
-            "Lightning",
+            "Abra el enlace e indique una dirección de Bitcoin o una factura Lightning",
             bodies[0],
         )
         self.assertIn("RD$ 2,360.00", bodies[0])
@@ -191,7 +190,13 @@ class TestRefundBTCPay(BTCPayRefundCommon):
         self.payout_webhook("PP1", "Cancelled")
         self.payout_webhook("PP1", "Cancelled")
         activities = self.env["mail.activity"].search(
-            [("summary", "=", f"El reembolso {refund.reference} fue cancelado en BTCPay")]
+            [
+                (
+                    "summary",
+                    "=",
+                    f"El reembolso {refund.reference} fue cancelado en BTCPay",
+                )
+            ]
         )
         self.assertEqual(len(activities), 1)
         self.assertEqual(activities.user_id, self.acc)
@@ -216,9 +221,7 @@ class TestRefundBTCPay(BTCPayRefundCommon):
         self.assertEqual(len(payments), 1)
         self.assertEqual(payments.amount, 2360.0)
         self.assertFalse(
-            self.env["mail.activity"].search(
-                [("summary", "ilike", refund.reference)]
-            )
+            self.env["mail.activity"].search([("summary", "ilike", refund.reference)])
         )
         # A late invoice webhook of the paid invoice starts no refund.
         self.fake.calls = []

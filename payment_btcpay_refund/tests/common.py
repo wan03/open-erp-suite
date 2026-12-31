@@ -83,7 +83,9 @@ class RefundFakeBTCPay(FakeBTCPay):
 
     def refund_calls(self):
         return [
-            c for c in self.calls if c["method"] == "POST" and c["url"].endswith("/refund")
+            c
+            for c in self.calls
+            if c["method"] == "POST" and c["url"].endswith("/refund")
         ]
 
 

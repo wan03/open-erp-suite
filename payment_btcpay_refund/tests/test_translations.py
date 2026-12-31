@@ -18,8 +18,7 @@ class TestTranslations(TransactionCase):
             for entry in po
             if entry.msgid
             and (
-                not translated
-                or (entry.msgstr.strip() and "fuzzy" not in entry.flags)
+                not translated or (entry.msgstr.strip() and "fuzzy" not in entry.flags)
             )
         }
 

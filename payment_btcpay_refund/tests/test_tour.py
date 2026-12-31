@@ -15,7 +15,9 @@ class TestTour(BTCPayRefundCommon):
         tx2 = self.t2()
         self.refund(tx2)
         task = self.tasks(tx2)
-        self.start_tour(task.get_portal_url(), "payment_btcpay_refund_address", login=login)
+        self.start_tour(
+            task.get_portal_url(), "payment_btcpay_refund_address", login=login
+        )
         self.env.invalidate_all()
         self.assertEqual(task.state, "ready")
         self.assertEqual(task.address, MONERO_ADDRESS)

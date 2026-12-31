@@ -180,9 +180,7 @@ class PaymentTransaction(models.Model):
                 "BTCPay could not create the refund; a refund by hand was created."
             )
         else:
-            message = self.env._(
-                "Refund by hand: waiting for the customer's address."
-            )
+            message = self.env._("Refund by hand: waiting for the customer's address.")
         self._set_pending(state_message=message)
         task._btcpay_send_mail(
             "payment_btcpay_refund.mail_template_refund_address_request"
@@ -229,13 +227,17 @@ class PaymentTransaction(models.Model):
                 "The refund %(reference)s was cancelled in BTCPay",
                 reference=refund.reference,
             )
-            existing = self.env["mail.activity"].sudo().search_count(
-                [
-                    ("res_model", "=", target._name),
-                    ("res_id", "=", target.id),
-                    ("summary", "=", summary),
-                ],
-                limit=1,
+            existing = (
+                self.env["mail.activity"]
+                .sudo()
+                .search_count(
+                    [
+                        ("res_model", "=", target._name),
+                        ("res_id", "=", target.id),
+                        ("summary", "=", summary),
+                    ],
+                    limit=1,
+                )
             )
             if not existing:
                 target.sudo().activity_schedule(

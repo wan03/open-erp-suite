@@ -57,7 +57,6 @@ class PaymentBtcpayRefundTask(models.Model):
     )
     review_id = fields.Many2one(
         "payment.btcpay.review",
-        string="Review",
         readonly=True,
         index=True,
         ondelete="restrict",
@@ -66,7 +65,7 @@ class PaymentBtcpayRefundTask(models.Model):
         related="source_transaction_id.provider_id", string="Provider"
     )
     currency_id = fields.Many2one("res.currency", required=True, readonly=True)
-    amount = fields.Monetary(string="Amount", readonly=True)
+    amount = fields.Monetary(readonly=True)
     basis = fields.Selection(BASES, readonly=True)
     crypto_amount_fixed = fields.Float(
         string="Crypto amount to return",
@@ -113,7 +112,7 @@ class PaymentBtcpayRefundTask(models.Model):
         help="If your wallet shows it, the transaction key lets the customer check "
         "the transfer.",
     )
-    proof = fields.Binary(string="Proof", attachment=True, readonly=True, copy=False)
+    proof = fields.Binary(attachment=True, readonly=True, copy=False)
     proof_filename = fields.Char(string="Proof file name", readonly=True, copy=False)
     crypto_amount_sent_display = fields.Char(
         string="Crypto sent", compute="_compute_crypto_amount_sent_display"
@@ -164,7 +163,6 @@ class PaymentBtcpayRefundTask(models.Model):
     # === COMPUTE === #
 
     def _compute_access_url(self):
-        super()._compute_access_url()
         for task in self:
             task.access_url = f"/my/crypto-refund/{task.id}"
 
@@ -215,7 +213,9 @@ class PaymentBtcpayRefundTask(models.Model):
             provider = source.provider_id
             info = None
             if provider and task.crypto_code and task.currency_id:
-                info = provider._btcpay_rate_info(task.crypto_code, task.currency_id.name)
+                info = provider._btcpay_rate_info(
+                    task.crypto_code, task.currency_id.name
+                )
             if not info or info.get("error") or not info.get("rate"):
                 task.suggested_crypto_amount = 0.0
                 continue
@@ -438,9 +438,7 @@ class PaymentBtcpayRefundTask(models.Model):
                 )
             )
 
-    def _btcpay_record_send(
-        self, amount, txid, tx_key=None, proof=None, filename=None
-    ):
+    def _btcpay_record_send(self, amount, txid, tx_key=None, proof=None, filename=None):
         """R86: record the transfer. The task row is locked and the task must
         be ready, so a second call fails (R87 3); a network transaction id
         serves once per coin (R87 4)."""
@@ -450,7 +448,9 @@ class PaymentBtcpayRefundTask(models.Model):
         task._btcpay_lock()
         task._btcpay_check_ready()
         if not amount or amount <= 0:
-            raise UserError(self.env._("The crypto amount sent must be greater than zero."))
+            raise UserError(
+                self.env._("The crypto amount sent must be greater than zero.")
+            )
         txid = addresses.normalize_txid(txid)
         if not addresses.check_txid(task.address_rule, txid):
             raise UserError(
@@ -497,9 +497,7 @@ class PaymentBtcpayRefundTask(models.Model):
         refund = task.refund_transaction_id
         if refund:
             refund._set_done(
-                state_message=refund.env._(
-                    "Refund sent by hand: %(txid)s.", txid=txid
-                )
+                state_message=refund.env._("Refund sent by hand: %(txid)s.", txid=txid)
             )
             refund._btcpay_trigger_post_processing()
         task.review_id._btcpay_task_done()
@@ -514,7 +512,9 @@ class PaymentBtcpayRefundTask(models.Model):
             task._btcpay_lock()
             task._btcpay_check_ready_or_waiting()
             if not (task.note or "").strip():
-                raise UserError(self.env._("Write a note before cancelling the refund."))
+                raise UserError(
+                    self.env._("Write a note before cancelling the refund.")
+                )
             task.write({"state": "cancelled"})
             if task.refund_transaction_id:
                 task.refund_transaction_id._set_canceled(

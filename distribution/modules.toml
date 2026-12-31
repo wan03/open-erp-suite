@@ -963,6 +963,11 @@ source = "suite"
 licence = "GPL-3"
 covers = "Bitcoin, Lightning, USDT and Monero per place on a BTCPay provider, with payment reviews"
 
+[module.payment_btcpay_refund]
+source = "suite"
+licence = "GPL-3"
+covers = "Crypto refunds in the coin the customer used, by BTCPay claim link or sent by hand"
+
 # Test-only: holds the payment_btcpay_coins tests for places contract and donation and
 # for sale orders, which need OCA's contract and Community's website_payment and sale.
 # It is in no profile and must not be installed on a database in use. It is listed only because every

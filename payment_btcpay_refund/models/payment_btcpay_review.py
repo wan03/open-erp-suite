@@ -136,8 +136,7 @@ class PaymentBtcpayReview(models.Model):
             _logger.warning("BTCPay: the refund of review %s failed", self.name)
             raise UserError(
                 self.env._(
-                    "BTCPay could not be reached to create the refund. Try again "
-                    "later."
+                    "BTCPay could not be reached to create the refund. Try again later."
                 )
             ) from error
         pull_payment = answer.get("id") if isinstance(answer, dict) else None
@@ -216,7 +215,9 @@ class PaymentBtcpayReview(models.Model):
                     "The refund %(reference)s was cancelled in BTCPay",
                     reference=review.name,
                 )
-                if not review.activity_ids.filtered(lambda a, s=summary: a.summary == s):
+                if not review.activity_ids.filtered(
+                    lambda a, s=summary: a.summary == s
+                ):
                     review.activity_schedule(
                         "mail.mail_activity_data_todo",
                         summary=summary,

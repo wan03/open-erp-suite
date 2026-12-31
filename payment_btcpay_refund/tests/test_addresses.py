@@ -69,7 +69,9 @@ class TestAddresses(BTCPayRefundCommon):
         self.assertEqual(check("monero", MONERO_INTEGRATED), "ok")
         self.assertEqual(check("monero", MONERO_ADDRESS[:94]), "invalid")
         self.assertEqual(check("monero", MONERO_ADDRESS + "1"), "invalid")
-        self.assertEqual(check("monero", MONERO_ADDRESS.replace("4", "0", 1)), "invalid")
+        self.assertEqual(
+            check("monero", MONERO_ADDRESS.replace("4", "0", 1)), "invalid"
+        )
         self.assertEqual(monero_with_network(MONERO_ADDRESS, 18), MONERO_ADDRESS)
         subaddress = monero_with_network(MONERO_ADDRESS, 42)
         self.assertTrue(subaddress.startswith("8"))
@@ -84,7 +86,9 @@ class TestAddresses(BTCPayRefundCommon):
         self.assertEqual(
             check("monero", monero_with_network(MONERO_INTEGRATED, 18)), "invalid"
         )
-        self.assertEqual(check("monero", monero_with_network(MONERO_ADDRESS, 7)), "invalid")
+        self.assertEqual(
+            check("monero", monero_with_network(MONERO_ADDRESS, 7)), "invalid"
+        )
 
     def test_56_tron(self):
         """Test 56 (R81): the spec's Tron examples."""

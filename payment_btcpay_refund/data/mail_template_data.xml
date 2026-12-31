@@ -26,8 +26,8 @@
                     t-out="format_amount(-object.amount, object.currency_id) if object.currency_id else ''"
                 /> to you<t t-if="object.source_transaction_id.btcpay_document_names">
                         for <t
-                        t-out="object.source_transaction_id.btcpay_document_names or ''"
-                    /></t>.</p>
+                    t-out="object.source_transaction_id.btcpay_document_names or ''"
+                /></t>.</p>
                 <p>
                     Open the link and enter a Bitcoin address or a Lightning invoice.
                 </p>
@@ -59,10 +59,10 @@
             <div>
                 <p>Hello <t t-out="object.partner_id.name or ''" />,</p>
                 <p>We are returning the crypto you sent<t
-                        t-if="object.payment_method_id"
-                    > in <t t-out="object.payment_method_id.name or ''" /></t>, worth <t
-                        t-out="format_amount(object.btcpay_refund_amount, object.currency_id) if object.currency_id else ''"
-                    /> when it was received.</p>
+                    t-if="object.payment_method_id"
+                > in <t t-out="object.payment_method_id.name or ''" /></t>, worth <t
+                    t-out="format_amount(object.btcpay_refund_amount, object.currency_id) if object.currency_id else ''"
+                /> when it was received.</p>
                 <p>
                     Open the link and enter a Bitcoin address or a Lightning invoice.
                 </p>
@@ -92,12 +92,12 @@
             <div>
                 <p>Hello <t t-out="object.partner_id.name or ''" />,</p>
                 <p>We will return <t
-                        t-out="format_amount(object.amount, object.currency_id) if object.currency_id else ''"
-                    /><t t-if="object.payment_method_id"> in <t
-                            t-out="object.payment_method_id.name or ''"
-                        /></t><t t-if="object.network"> on the <t
-                            t-out="object.network or ''"
-                        /> network</t>.</p>
+                    t-out="format_amount(object.amount, object.currency_id) if object.currency_id else ''"
+                /><t t-if="object.payment_method_id"> in <t
+                    t-out="object.payment_method_id.name or ''"
+                /></t><t t-if="object.network"> on the <t
+                    t-out="object.network or ''"
+                /> network</t>.</p>
                 <p>
                     Tell us the address of your wallet on this page. Give only an address of that network: if it belongs to another network, the money is lost.
                 </p>
@@ -125,10 +125,10 @@
             <div>
                 <p>Hello <t t-out="object.partner_id.name or ''" />,</p>
                 <p>We still need the address of your wallet to return <t
-                        t-out="format_amount(object.amount, object.currency_id) if object.currency_id else ''"
-                    /><t t-if="object.payment_method_id"> in <t
-                            t-out="object.payment_method_id.name or ''"
-                        /></t>.</p>
+                    t-out="format_amount(object.amount, object.currency_id) if object.currency_id else ''"
+                /><t t-if="object.payment_method_id"> in <t
+                    t-out="object.payment_method_id.name or ''"
+                /></t>.</p>
                 <p t-if="object.btcpay_portal_link">
                     <a t-att-href="object.btcpay_portal_link">Give the address</a>
                 </p>
@@ -153,23 +153,23 @@
                 <p>We sent your refund.</p>
                 <ul>
                     <li>Amount: <t
-                            t-out="format_amount(object.amount, object.currency_id) if object.currency_id else ''"
-                        /> (<t t-out="object.crypto_amount_sent_display or ''" />)</li>
+                        t-out="format_amount(object.amount, object.currency_id) if object.currency_id else ''"
+                    /> (<t t-out="object.crypto_amount_sent_display or ''" />)</li>
                     <li t-if="object.payment_method_id">Coin: <t
-                            t-out="object.payment_method_id.name or ''"
-                        /></li>
+                        t-out="object.payment_method_id.name or ''"
+                    /></li>
                     <li t-if="object.network">Network: <t
-                            t-out="object.network or ''"
-                        /></li>
+                        t-out="object.network or ''"
+                    /></li>
                     <li t-if="object.masked_address">Address: <t
-                            t-out="object.masked_address or ''"
-                        /></li>
+                        t-out="object.masked_address or ''"
+                    /></li>
                     <li t-if="object.network_txid">Transaction id: <t
-                            t-out="object.network_txid or ''"
-                        /></li>
+                        t-out="object.network_txid or ''"
+                    /></li>
                     <li t-if="object.monero_tx_key">Transaction key: <t
-                            t-out="object.monero_tx_key or ''"
-                        /></li>
+                        t-out="object.monero_tx_key or ''"
+                    /></li>
                 </ul>
                 <p t-if="object.monero_tx_key">
                     To check the transfer, open the option to check a transaction in your Monero wallet and enter the transaction id, this key and your address.

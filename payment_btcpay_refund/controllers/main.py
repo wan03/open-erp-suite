@@ -26,7 +26,9 @@ class BTCPayRefundController(BTCPayCoinsController):
         )
         super()._btcpay_process_payout_webhook(provider, data)
         if payout_state == "Cancelled" and pending:
-            Tx._btcpay_payout_cancelled(pending.filtered(lambda t: t.state == "pending"))
+            Tx._btcpay_payout_cancelled(
+                pending.filtered(lambda t: t.state == "pending")
+            )
         reviews = (
             request.env["payment.btcpay.review"]
             .sudo()

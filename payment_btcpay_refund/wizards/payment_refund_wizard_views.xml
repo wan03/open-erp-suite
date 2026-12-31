@@ -6,7 +6,10 @@
     <record id="payment_refund_wizard_form" model="ir.ui.view">
         <field name="name">payment.refund.wizard.form.btcpay</field>
         <field name="model">payment.refund.wizard</field>
-        <field name="inherit_id" ref="account_payment.payment_refund_wizard_view_form" />
+        <field
+            name="inherit_id"
+            ref="account_payment.payment_refund_wizard_view_form"
+        />
         <field name="arch" type="xml">
             <xpath expr="//field[@name='amount_to_refund']" position="after">
                 <field name="btcpay_refund_route" invisible="not btcpay_refund_route" />
