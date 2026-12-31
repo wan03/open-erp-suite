@@ -949,3 +949,10 @@ source = "oca"
 repo = "OCA/sale-workflow"
 licence = "AGPL-3"
 dependency_only = true
+
+# Language models the business chooses (specs/crm_lead_suggestion.md, step 1). In no
+# profile.
+[module.language_model_provider]
+source = "suite"
+licence = "LGPL-3"
+covers = "Language models the business chooses: providers, legal choices, masking, request log"
