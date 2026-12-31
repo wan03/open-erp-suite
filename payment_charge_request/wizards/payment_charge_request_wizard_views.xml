@@ -53,7 +53,10 @@
                         />
                         <field name="expiry_date" />
                         <field name="allow_partial" />
-                        <field name="min_partial_amount" invisible="not allow_partial" />
+                        <field
+                            name="min_partial_amount"
+                            invisible="not allow_partial"
+                        />
                         <field
                             name="provider_ids"
                             widget="many2many_tags"

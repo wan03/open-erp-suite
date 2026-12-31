@@ -82,9 +82,7 @@ class PaymentChargeExternalRefund(models.TransientModel):
     charge_id = fields.Many2one("payment.charge.request", required=True, readonly=True)
     company_id = fields.Many2one(related="charge_id.company_id")
     currency_id = fields.Many2one(related="charge_id.currency_id")
-    commercial_partner_id = fields.Many2one(
-        related="charge_id.commercial_partner_id"
-    )
+    commercial_partner_id = fields.Many2one(related="charge_id.commercial_partner_id")
     payment_id = fields.Many2one(
         "account.payment",
         string="Outgoing payment",

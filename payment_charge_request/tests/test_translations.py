@@ -105,9 +105,7 @@ class TestTranslations(ChargeCommon):
                 "charge_accounting_user_id": "Responsable contable de los cobros",
             },
         )
-        self.assertEqual(
-            env["ir.model"]._get("payment.charge.request").name, "Cobro"
-        )
+        self.assertEqual(env["ir.model"]._get("payment.charge.request").name, "Cobro")
         subtypes = {
             "mt_charge_opened": "Cobro abierto",
             "mt_charge_in_progress": "Pago en proceso",

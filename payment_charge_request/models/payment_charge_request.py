@@ -199,7 +199,9 @@ class PaymentChargeRequest(models.Model):
     )
     is_cancelled = fields.Boolean(readonly=True, copy=False)
     is_expired = fields.Boolean(
-        string="Expired (flag)", compute="_compute_is_expired", search="_search_is_expired"
+        string="Expired (flag)",
+        compute="_compute_is_expired",
+        search="_search_is_expired",
     )
     is_in_progress = fields.Boolean(
         string="Payment in progress", compute="_compute_amounts", store=True
@@ -267,7 +269,9 @@ class PaymentChargeRequest(models.Model):
         """R20.2: a 300 x 300 QR code of the link, made by Community."""
         for charge in self:
             charge.qr_image = (
-                charge._get_qr_png(charge.public_url, 300) if charge.public_url else False
+                charge._get_qr_png(charge.public_url, 300)
+                if charge.public_url
+                else False
             )
 
     @api.model
@@ -314,13 +318,17 @@ class PaymentChargeRequest(models.Model):
             counted = charge.sudo().transaction_ids._charge_counted()
             payments = counted.filtered(lambda tx: tx.operation != "refund")
             refunds = counted.filtered(lambda tx: tx.operation == "refund")
-            collected = sum(payments.filtered(lambda tx: tx.state == "done").mapped("amount"))
+            collected = sum(
+                payments.filtered(lambda tx: tx.state == "done").mapped("amount")
+            )
             in_progress = sum(
                 payments.filtered(
                     lambda tx: tx.state in ("pending", "authorized")
                 ).mapped("amount")
             )
-            refunded = -sum(refunds.filtered(lambda tx: tx.state == "done").mapped("amount"))
+            refunded = -sum(
+                refunds.filtered(lambda tx: tx.state == "done").mapped("amount")
+            )
             refunded += sum(charge.refund_line_ids.mapped("amount"))
             net = currency.round(collected - refunded) if currency else 0.0
             charge.amount_collected = collected
@@ -328,7 +336,9 @@ class PaymentChargeRequest(models.Model):
             charge.amount_refunded = refunded
             charge.amount_net = net
             payable = (charge.amount or 0.0) - net - in_progress
-            charge.amount_payable = max(currency.round(payable), 0.0) if currency else 0.0
+            charge.amount_payable = (
+                max(currency.round(payable), 0.0) if currency else 0.0
+            )
             charge.is_in_progress = bool(currency) and currency.compare_amounts(
                 in_progress, 0.0
             ) > 0
@@ -810,7 +820,9 @@ class PaymentChargeRequest(models.Model):
         self.check_access("write")
         if self.state not in ("sent", "opened", "partial", "expired"):
             raise UserError(
-                self.env._("Reminders can only be sent for charges waiting for payment.")
+                self.env._(
+                    "Reminders can only be sent for charges waiting for payment."
+                )
             )
         if not self.partner_id.email:
             raise UserError(self.env._("The customer has no email address."))
@@ -1108,7 +1120,9 @@ class PaymentChargeRequest(models.Model):
                 else:
                     self._after_payment_done(tx)
         except Exception as error:  # pylint: disable=broad-except
-            _logger.exception("Charge %s: processing of %s failed", self.name, tx.reference)
+            _logger.exception(
+                "Charge %s: processing of %s failed", self.name, tx.reference
+            )
             self._schedule_accounting_todo(
                 self._in_internal_lang().env._(
                     "Processing of the payment %(tx)s of charge %(ref)s failed: "
@@ -1174,7 +1188,9 @@ class PaymentChargeRequest(models.Model):
         # R85.
         if self.is_cancelled:
             self._schedule_accounting_todo(
-                env._("Payment received on the cancelled charge %(ref)s.", ref=self.name)
+                env._(
+                    "Payment received on the cancelled charge %(ref)s.", ref=self.name
+                )
             )
         self._charge_after_payment_hooks(tx, became_paid)
 
@@ -1286,7 +1302,9 @@ class PaymentChargeRequest(models.Model):
             )
             if invoice and policy == "auto_draft":
                 self._schedule_accounting_todo(
-                    env._("Review and post the invoice of charge %(ref)s.", ref=self.name)
+                    env._(
+                        "Review and post the invoice of charge %(ref)s.", ref=self.name
+                    )
                 )
         elif policy == "manual":
             self._schedule_todo(
@@ -1330,7 +1348,9 @@ class PaymentChargeRequest(models.Model):
                 with self.env.cr.savepoint():
                     invoice.with_context(charge_skip_reconcile=True).action_post()
                     if transaction and transaction.payment_id:
-                        self._reconcile_invoice_payments(invoice, transaction.payment_id)
+                        self._reconcile_invoice_payments(
+                            invoice, transaction.payment_id
+                        )
             except Exception as error:  # pylint: disable=broad-except
                 _logger.warning("Charge %s: invoice not posted: %s", self.name, error)
                 self._schedule_accounting_todo(
@@ -1437,7 +1457,9 @@ class PaymentChargeRequest(models.Model):
             )
             accounts = lines.account_id
             for account in accounts:
-                to_reconcile = lines.filtered(lambda line, a=account: line.account_id == a)
+                to_reconcile = lines.filtered(
+                    lambda line, a=account: line.account_id == a
+                )
                 if to_reconcile.filtered(lambda line: line.move_id == invoice) and (
                     to_reconcile.filtered(lambda line: line.move_id != invoice)
                 ):
@@ -1463,7 +1485,9 @@ class PaymentChargeRequest(models.Model):
         product = self.company_id.charge_product_id
         if not product:
             raise UserError(
-                self.env._("The product of charges without order is missing in Settings.")
+                self.env._(
+                    "The product of charges without order is missing in Settings."
+                )
             )
         invoice = self._build_charge_invoice(amount, product)
         return {
@@ -1583,7 +1607,10 @@ class PaymentChargeRequest(models.Model):
         for charge in expiring:
             charge._notify_expired()
         candidates = self.sudo().search(
-            [("state", "in", ("sent", "opened", "partial")), ("shared_date", "!=", False)]
+            [
+                ("state", "in", ("sent", "opened", "partial")),
+                ("shared_date", "!=", False),
+            ]
         )
         for charge in candidates:
             try:
@@ -1594,7 +1621,9 @@ class PaymentChargeRequest(models.Model):
 
     def _notify_expired(self):
         self.ensure_one()
-        if not (self.state == "expired" or (self.state == "partial" and self.is_expired)):
+        if not (
+            self.state == "expired" or (self.state == "partial" and self.is_expired)
+        ):
             return
         self._write_internal({"expired_notified": True})
         env = self._in_internal_lang().env

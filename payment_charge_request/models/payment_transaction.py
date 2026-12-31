@@ -44,10 +44,14 @@ class PaymentTransaction(models.Model):
             return "full_only"
         return "partial"
 
-    def _create_child_transaction(self, amount, is_refund=False, **custom_create_values):
+    def _create_child_transaction(
+        self, amount, is_refund=False, **custom_create_values
+    ):
         """Refunds and partial captures stay on the charge (R81)."""
         if self.charge_request_id:
-            custom_create_values.setdefault("charge_request_id", self.charge_request_id.id)
+            custom_create_values.setdefault(
+                "charge_request_id", self.charge_request_id.id
+            )
         return super()._create_child_transaction(
             amount, is_refund=is_refund, **custom_create_values
         )
@@ -67,7 +71,9 @@ class PaymentTransaction(models.Model):
         its charge (once)."""
         res = super()._post_process()
         for tx in self.filtered(
-            lambda t: t.charge_request_id and t.state == "done" and not t.charge_processed
+            lambda t: t.charge_request_id
+            and t.state == "done"
+            and not t.charge_processed
         ):
             tx.sudo().charge_processed = True
             tx.charge_request_id.sudo()._on_transaction_done(tx.sudo())

@@ -52,7 +52,9 @@ class TestShare(ChargeCommon):
         action = charge.action_send_email()
         template = self.env.ref("payment_charge_request.mail_template_charge_request")
         self.assertEqual(action["context"]["default_template_id"], template.id)
-        self.assertEqual(template.with_context(lang="es_DO").name, "Cobro: solicitud de pago")
+        self.assertEqual(
+            template.with_context(lang="es_DO").name, "Cobro: solicitud de pago"
+        )
         composer = (
             self.env["mail.compose.message"]
             .with_user(self.rosa)

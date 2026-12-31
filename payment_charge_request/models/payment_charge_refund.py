@@ -32,9 +32,7 @@ class PaymentChargeRefund(models.Model):
         ondelete="restrict",
     )
     amount = fields.Monetary(required=True, readonly=True)
-    date = fields.Date(
-        required=True, readonly=True, default=fields.Date.context_today
-    )
+    date = fields.Date(required=True, readonly=True, default=fields.Date.context_today)
     user_id = fields.Many2one(
         "res.users",
         string="Recorded by",

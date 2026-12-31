@@ -22,7 +22,11 @@ class AccountMove(models.Model):
         charge_model = self.env["payment.charge.request"]
         for move in self:
             move.charge_request_count = charge_model.search_count(
-                ["|", ("invoice_id", "=", move.id), ("charge_invoice_ids", "in", move.ids)]
+                [
+                    "|",
+                    ("invoice_id", "=", move.id),
+                    ("charge_invoice_ids", "in", move.ids),
+                ]
             )
 
     @api.depends("move_type", "state", "payment_state", "amount_residual")

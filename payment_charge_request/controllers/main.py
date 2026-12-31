@@ -313,7 +313,9 @@ class PaymentChargeRequestController(http.Controller):
         provider = providers.filtered(lambda p: p.id == provider_id)
         if not provider:
             raise ChargeRequestError(400, "Bad Request: payment method not offered")
-        methods = charge._get_offered_methods(provider, charge.partner_id, charge.currency_id)
+        methods = charge._get_offered_methods(
+            provider, charge.partner_id, charge.currency_id
+        )
         method_id = self._as_int(params.get("payment_method_id"))
         method = methods.filtered(lambda m: m.id == method_id)
         if not method:

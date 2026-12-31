@@ -24,7 +24,10 @@ export class ChargeLinkCopyButton extends CopyButton {
 
 export class ChargeLinkField extends CopyClipboardCharField {
     static template = "payment_charge_request.ChargeLinkField";
-    static components = {...CopyClipboardCharField.components, CopyButton: ChargeLinkCopyButton};
+    static components = {
+        ...CopyClipboardCharField.components,
+        CopyButton: ChargeLinkCopyButton,
+    };
 
     async onCopied() {
         const record = this.props.record;

@@ -1921,7 +1921,9 @@ msgstr "Búsqueda no admitida en el indicador de vencimiento."
 
 #. module: payment_charge_request
 #: model_terms:ir.actions.act_window,help:payment_charge_request.action_payment_charge_request
-msgid "Use \"Charge\" on a contact or on an invoice to send a payment link."
+msgid ""
+"Use \"Request payment\" on a contact or on an invoice to send a payment "
+"link."
 msgstr ""
 "Use \"Cobrar\" en un contacto o en una factura para enviar un enlace de "
 "pago."

@@ -19,9 +19,7 @@ class ResConfigSettings(models.TransientModel):
         string="Taxes of the charge product",
         compute="_compute_charge_product_taxes",
     )
-    charge_product_without_tax = fields.Boolean(
-        compute="_compute_charge_product_taxes"
-    )
+    charge_product_without_tax = fields.Boolean(compute="_compute_charge_product_taxes")
     charge_default_validity_days = fields.Integer(
         related="company_id.charge_default_validity_days", readonly=False
     )

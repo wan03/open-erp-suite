@@ -56,7 +56,8 @@ class PaymentChargeRequestWizard(models.TransientModel):
     provider_ids = fields.Many2many(
         "payment.provider",
         string="Payment methods",
-        domain="[('company_id', '=', company_id), ('state', 'in', ('enabled', 'test'))]",
+        domain="[('company_id', '=', company_id),"
+        " ('state', 'in', ('enabled', 'test'))]",
         help="Empty: every compatible payment method is offered.",
     )
     no_reminders = fields.Boolean(string="No reminders")
@@ -131,7 +132,10 @@ class PaymentChargeRequestWizard(models.TransientModel):
         elif source._name == "account.move":
             if not source.can_charge:
                 raise UserError(
-                    self.env._("Only posted customer invoices with an amount due can be charged.")
+                    self.env._(
+                        "Only posted customer invoices with an amount due can be "
+                        "charged."
+                    )
                 )
             defaults.update(
                 {
@@ -144,7 +148,10 @@ class PaymentChargeRequestWizard(models.TransientModel):
                     ),
                 }
             )
-        company = self.env["res.company"].browse(defaults.get("company_id")) or self.env.company
+        company = (
+            self.env["res.company"].browse(defaults.get("company_id"))
+            or self.env.company
+        )
         days = company.charge_default_validity_days
         if days > 0:
             defaults["expiry_date"] = fields.Datetime.now().replace(
@@ -273,7 +280,9 @@ class PaymentChargeRequestWizard(models.TransientModel):
             document = self._get_document_name()
             if currency.compare_amounts(balance, 0) <= 0:
                 messages.append(
-                    env._("Nothing is left to charge on %(document)s.", document=document)
+                    env._(
+                        "Nothing is left to charge on %(document)s.", document=document
+                    )
                 )
             elif currency.compare_amounts(self.amount, balance) > 0:
                 messages.append(
@@ -329,7 +338,11 @@ class PaymentChargeRequestWizard(models.TransientModel):
             return domain + [
                 "|",
                 ("invoice_id", "=", self.invoice_id.id),
-                ("commercial_partner_id", "=", self.partner_id.commercial_partner_id.id),
+                (
+                    "commercial_partner_id",
+                    "=",
+                    self.partner_id.commercial_partner_id.id,
+                ),
             ]
         return domain + [
             ("commercial_partner_id", "=", self.partner_id.commercial_partner_id.id)
@@ -359,7 +372,10 @@ class PaymentChargeRequestWizard(models.TransientModel):
         providers = self._get_providers() if self.amount else env["payment.provider"]
         if any(provider.state == "test" for provider in providers):
             infos.append(
-                env._("Some payment methods are in test mode: they do not take real money.")
+                env._(
+                    "Some payment methods are in test mode: they do not take real "
+                    "money."
+                )
             )
         return infos, open_charges
 
@@ -398,7 +414,9 @@ class PaymentChargeRequestWizard(models.TransientModel):
             "description": description,
             "document": document,
             "amount_text": format_amount(self.env, amount, currency),
-            "paid_text": format_amount(self.env, net, currency) if net is not None else False,
+            "paid_text": (
+                format_amount(self.env, net, currency) if net is not None else False
+            ),
             "pending_text": (
                 format_amount(self.env, payable, currency) if net is not None else False
             ),
@@ -472,7 +490,9 @@ class PaymentChargeRequestWizard(models.TransientModel):
             raise UserError(env._("Give the concept of the charge."))
         if len(self.description) > DESCRIPTION_MAX:
             raise UserError(
-                env._("The concept is limited to %(max)s characters.", max=DESCRIPTION_MAX)
+                env._(
+                    "The concept is limited to %(max)s characters.", max=DESCRIPTION_MAX
+                )
             )
         if self.allow_partial and self.min_partial_amount < 0:
             raise UserError(env._("The minimum payment must be above zero."))
@@ -482,7 +502,8 @@ class PaymentChargeRequestWizard(models.TransientModel):
 
     def action_preview(self):
         self.ensure_one()
-        self.amount = self.currency_id.round(self.amount) if self.currency_id else self.amount
+        if self.currency_id:
+            self.amount = self.currency_id.round(self.amount)
         self._check_ready()
         self.step = "preview"
         return self._reopen()
@@ -511,7 +532,9 @@ class PaymentChargeRequestWizard(models.TransientModel):
             "expiry_date": self.expiry_date,
             "tz": self.env.user.tz or "UTC",
             "allow_partial": self.allow_partial,
-            "min_partial_amount": self.min_partial_amount if self.allow_partial else 0.0,
+            "min_partial_amount": (
+                self.min_partial_amount if self.allow_partial else 0.0
+            ),
             "provider_ids": [(6, 0, self.provider_ids.ids)],
             "no_reminders": self.no_reminders,
             "source_model": self.source_model,

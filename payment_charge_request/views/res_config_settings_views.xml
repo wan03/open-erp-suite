@@ -30,11 +30,17 @@
                                 DGII, answer to a question of February 2025: the advance is invoiced when the service is performed. Standard Community behaviour.
                             </div>
                         </div>
-                        <div class="alert alert-warning mt-2 mb-0 o_charge_policy_advice" role="alert">
+                        <div
+                            class="alert alert-warning mt-2 mb-0 o_charge_policy_advice"
+                            role="alert"
+                        >
                             Ask your accountant. Only a formal consultation with DGII gives a binding answer.
                         </div>
                         <div class="mt-2" invisible="not charge_policy_chosen_text">
-                            <field name="charge_policy_chosen_text" class="o_charge_policy_chosen" />
+                            <field
+                                name="charge_policy_chosen_text"
+                                class="o_charge_policy_chosen"
+                            />
                             <button
                                 name="action_charge_policy_history"
                                 type="object"
@@ -52,7 +58,10 @@
                         <field name="charge_product_id" />
                         <div class="mt-1">
                             <span class="text-muted">Taxes: </span>
-                            <field name="charge_product_tax_ids" widget="many2many_tags" />
+                            <field
+                                name="charge_product_tax_ids"
+                                widget="many2many_tags"
+                            />
                         </div>
                         <field name="charge_product_without_tax" invisible="1" />
                         <div
@@ -70,14 +79,21 @@
                     >
                         <field name="charge_accounting_user_id" />
                     </setting>
-                    <setting id="charge_validity_setting" string="Default validity (days)" help="0: no expiry.">
+                    <setting
+                        id="charge_validity_setting"
+                        string="Default validity (days)"
+                        help="0: no expiry."
+                    >
                         <field name="charge_default_validity_days" />
                     </setting>
                     <setting id="charge_reminder_setting" string="Automatic reminders">
                         <field name="charge_reminder_auto" />
                         <div class="mt-2" invisible="not charge_reminder_auto">
                             <div>
-                                <label for="charge_reminder_days" class="o_light_label me-2" />
+                                <label
+                                    for="charge_reminder_days"
+                                    class="o_light_label me-2"
+                                />
                                 <field name="charge_reminder_days" class="w-auto" />
                             </div>
                             <div>
@@ -85,17 +101,29 @@
                                     for="charge_reminder_before_expiry_days"
                                     class="o_light_label me-2"
                                 />
-                                <field name="charge_reminder_before_expiry_days" class="w-auto" />
+                                <field
+                                    name="charge_reminder_before_expiry_days"
+                                    class="w-auto"
+                                />
                             </div>
                         </div>
                     </setting>
-                    <setting id="charge_receipt_setting" string="Send a receipt to the customer">
+                    <setting
+                        id="charge_receipt_setting"
+                        string="Send a receipt to the customer"
+                    >
                         <field name="charge_customer_receipt" />
                     </setting>
-                    <setting id="charge_paid_activity_setting" string="Activity on payment">
+                    <setting
+                        id="charge_paid_activity_setting"
+                        string="Activity on payment"
+                    >
                         <field name="charge_paid_activity" />
                     </setting>
-                    <setting id="charge_expired_activity_setting" string="Activity on expiry">
+                    <setting
+                        id="charge_expired_activity_setting"
+                        string="Activity on expiry"
+                    >
                         <field name="charge_expired_activity" />
                     </setting>
                 </block>

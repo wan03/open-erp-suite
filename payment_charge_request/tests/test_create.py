@@ -196,7 +196,9 @@ class TestCreate(ChargeCommon):
                 "partner_id": other.id,
             }
         )
-        self.assertIn("Este contacto pertenece a otra compañía.", wizard.blocking_message)
+        self.assertIn(
+            "Este contacto pertenece a otra compañía.", wizard.blocking_message
+        )
         wizard.partner_id = self.juan
         wizard.expiry_date = "2027-01-03 10:00:00"
         self.assertIn("La fecha de vencimiento ya pasó.", wizard.blocking_message)
@@ -225,7 +227,9 @@ class TestCreate(ChargeCommon):
             "Hay métodos de pago en modo de prueba: no cobran dinero real.",
             text(wizard.info_html),
         )
-        self.assertIn("Modo de prueba: este pago no es real.", text(wizard.preview_html))
+        self.assertIn(
+            "Modo de prueba: este pago no es real.", text(wizard.preview_html)
+        )
 
     def test_07_fixed_fields(self):
         """R11 (test 7): only expiry, salesperson and reminders change."""
@@ -246,7 +250,9 @@ class TestCreate(ChargeCommon):
         """R26: a past expiry is refused; a new one makes an expired charge
         payable again and is noted."""
         charge = self.create_charge()
-        with self.assertRaisesRegex(ValidationError, "La fecha de vencimiento ya pasó."):
+        with self.assertRaisesRegex(
+            ValidationError, "La fecha de vencimiento ya pasó."
+        ):
             charge.with_user(self.rosa).expiry_date = "2027-01-03 14:00:00"
         self.move_to("2027-01-12 15:00:00")
         charge.env.add_to_compute(charge._fields["state"], charge)

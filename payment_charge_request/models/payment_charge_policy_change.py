@@ -17,7 +17,9 @@ class PaymentChargePolicyChange(models.Model):
     _description = "Change of the charge invoice policy"
     _order = "change_date desc, id desc"
 
-    company_id = fields.Many2one("res.company", required=True, readonly=True, index=True)
+    company_id = fields.Many2one(
+        "res.company", required=True, readonly=True, index=True
+    )
     old_value = fields.Selection(POLICIES, string="Before", readonly=True)
     new_value = fields.Selection(POLICIES, string="After", readonly=True)
     user_id = fields.Many2one("res.users", string="Chosen by", readonly=True)

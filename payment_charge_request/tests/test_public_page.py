@@ -86,9 +86,7 @@ class TestPublicPage(ChargeCommon):
                 response.headers.get("Cache-Control"), "no-store", response.url
             )
             self.assertEqual(response.headers.get("Referrer-Policy"), "no-referrer")
-            self.assertEqual(
-                response.headers.get("X-Robots-Tag"), "noindex, nofollow"
-            )
+            self.assertEqual(response.headers.get("X-Robots-Tag"), "noindex, nofollow")
         html = self.page(charge.sudo().access_key).text
         self.assertIn('<meta name="robots" content="noindex, nofollow"', html)
         response = self.post_pay(charge, self.p_tarjeta, amount=1.0)

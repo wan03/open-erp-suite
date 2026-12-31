@@ -25,7 +25,11 @@ class TestRights(ChargeCommon):
             r1.with_user(self.luis).action_cancel("No")
         r1.with_user(self.rosa).action_cancel("No")
         self.assertEqual(r1.state, "cancelled")
-        for method in ("action_refund", "action_external_refund", "action_create_invoice"):
+        for method in (
+            "action_refund",
+            "action_external_refund",
+            "action_create_invoice",
+        ):
             with self.subTest(method=method), self.assertRaises(AccessError):
                 getattr(r1.with_user(self.rosa), method)()
         for user in (self.rosa, self.marta, self.carlos, self.ana):

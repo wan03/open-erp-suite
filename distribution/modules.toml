@@ -137,6 +137,12 @@ source = "suite"
 licence = "AGPL-3"
 covers = "Campaign templates for marketing journeys: save, share, start from one, built-in examples"
 
+# Charges with a payment link (specs/payment_charge_request.md, step 1): in no profile
+[module.payment_charge_request]
+source = "suite"
+licence = "LGPL-3"
+covers = "Charges from contacts and invoices: a payment link and QR code paid through any provider"
+
 # OCA modules of profile do-accounting (oca-replacements 5.1) ------------------------
 
 # A1

@@ -28,7 +28,11 @@
                     invisible="not charge_request_count"
                     groups="sales_team.group_sale_salesman,account.group_account_invoice"
                 >
-                    <field name="charge_request_count" widget="statinfo" string="Charges" />
+                    <field
+                        name="charge_request_count"
+                        widget="statinfo"
+                        string="Charges"
+                    />
                 </button>
             </div>
         </field>

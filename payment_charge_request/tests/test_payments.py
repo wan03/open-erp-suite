@@ -34,7 +34,9 @@ class TestPayments(ChargeCommon):
         """R46, R48, 0.3 (test 30): a payment on an invoice charge is
         reconciled with the invoice by Community; no other invoice."""
         invoice, c1 = self._invoice_charge()
-        moves_before = self.env["account.move"].search([("move_type", "=", "out_invoice")])
+        moves_before = self.env["account.move"].search(
+            [("move_type", "=", "out_invoice")]
+        )
         tx = self.pay(c1)
         self.assertEqual(tx.invoice_ids, invoice)
         payment = tx.payment_id
@@ -65,7 +67,8 @@ class TestPayments(ChargeCommon):
         self.assertEqual(len(line), 1)
         self.assertEqual(line.product_id, self.charge_product)
         self.assertEqual(
-            line.product_id.with_context(lang="es_DO").name, "Pago anticipado de cliente"
+            line.product_id.with_context(lang="es_DO").name,
+            "Pago anticipado de cliente",
         )
         self.assertIn("Juego de sillas (anticipo)", line.name)
         self.assertIn(charge.name, line.name)
@@ -155,7 +158,8 @@ class TestPayments(ChargeCommon):
         )
         self.assertEqual(receivable.amount_residual, -5900.0)
         self.assertIn(
-            f"Cobro {charge.name} recibido sin factura: facture o asígnelo a un pedido.",
+            f"Cobro {charge.name} recibido sin factura: facture o asígnelo a un "
+            "pedido.",
             self.activity_summaries(charge, self.rosa),
         )
         uninvoiced = self.env["payment.charge.request"].search(
@@ -163,12 +167,8 @@ class TestPayments(ChargeCommon):
         )
         self.assertIn(charge, uninvoiced)
         # Rosa may not invoice.
-        self.assertFalse(
-            "action_create_invoice"
-            in charge.with_user(self.rosa).get_views([(False, "form")])["views"]["form"][
-                "arch"
-            ]
-        )
+        views = charge.with_user(self.rosa).get_views([(False, "form")])["views"]
+        self.assertNotIn("action_create_invoice", views["form"]["arch"])
         with self.assertRaises(AccessError):
             charge.with_user(self.rosa).action_create_invoice()
         action = charge.with_user(self.carlos).action_create_invoice()
@@ -193,8 +193,13 @@ class TestPayments(ChargeCommon):
                 raise UserError("Falta el RNC")
             return original(move, soft=soft)
 
-        with patch.object(AccountMove, "_post", failing_post):
+        logger = "odoo.addons.payment_charge_request.models.payment_charge_request"
+        with (
+            patch.object(AccountMove, "_post", failing_post),
+            self.assertLogs(logger, "WARNING") as logs,
+        ):
             tx = self.pay(charge)
+        self.assertIn("invoice not posted: Falta el RNC", logs.output[0])
         self.assertIn(tx.payment_id.state, ("in_process", "paid"))
         self.assertEqual(charge.charge_invoice_ids.state, "draft")
         self.assertEqual(charge.state, "paid")
@@ -233,7 +238,9 @@ class TestPayments(ChargeCommon):
         )
         self.assertTrue(history.with_user(self.carlos).read(["new_value"]))
         with self.assertRaises(AccessError):
-            self.company.with_user(self.carlos).write({"charge_invoice_policy": "manual"})
+            self.company.with_user(self.carlos).write(
+                {"charge_invoice_policy": "manual"}
+            )
         # The history cannot be changed, not even by an administrator.
         with self.assertRaises(AccessError):
             history.with_user(self.ana).unlink()
@@ -241,7 +248,8 @@ class TestPayments(ChargeCommon):
             history.with_user(self.ana).write({"new_value": "manual"})
         # A system administrator who is not an accounting administrator may
         # not change the policy (R55).
-        self.ana.group_ids = [Command.unlink(self.env.ref("account.group_account_manager").id)]
+        manager = self.env.ref("account.group_account_manager")
+        self.ana.group_ids = [Command.unlink(manager.id)]
         with self.assertRaises(AccessError):
             self.set_policy("manual")
 
@@ -286,7 +294,8 @@ class TestPayments(ChargeCommon):
         )
         html = text(self.page(charge.sudo().access_key).text)
         self.assertIn(
-            "Este cobro venció el 06/01/2027. Pida un nuevo enlace a Muebles Coral SRL.",
+            "Este cobro venció el 06/01/2027. Pida un nuevo enlace a Muebles Coral "
+            "SRL.",
             html,
         )
         self.assertNotEqual(self.post_pay(charge, self.p_tarjeta).status_code, 200)
@@ -356,9 +365,8 @@ class TestPayments(ChargeCommon):
         self.set_settings(charge_accounting_user_id=self.carlos.id)
         charge = self._brisa_charge("auto_post")
         tx = self.pay(charge)
-        arch = charge.with_user(self.rosa).get_views([(False, "form")])["views"]["form"][
-            "arch"
-        ]
+        views = charge.with_user(self.rosa).get_views([(False, "form")])["views"]
+        arch = views["form"]["arch"]
         self.assertIn("action_request_refund", arch)
         self.assertNotIn('name="action_refund"', arch)
         self.assertNotIn("action_external_refund", arch)
@@ -390,7 +398,9 @@ class TestPayments(ChargeCommon):
             .create({"amount_to_refund": 1000.0})
         )
         wizard.action_refund()
-        refund = charge.sudo().transaction_ids.filtered(lambda t: t.operation == "refund")
+        refund = charge.sudo().transaction_ids.filtered(
+            lambda t: t.operation == "refund"
+        )
         self.assertEqual(len(refund), 1)
         self.set_tx_state(refund, "done")
         self.assertEqual(charge.state, "partly_refunded")
@@ -437,7 +447,11 @@ class TestPayments(ChargeCommon):
         ).create({"payment_id": outbound.id, "amount": 100.0}).action_confirm()
         self.assertEqual(charge.state, "refunded")
         self.assertEqual(charge.refund_line_ids.user_id, self.carlos)
-        other = self.create_charge(amount=50.0, currency_id=self.usd.id, provider_ids=[(6, 0, self.p_cripto.ids)])
+        other = self.create_charge(
+            amount=50.0,
+            currency_id=self.usd.id,
+            provider_ids=[Command.set(self.p_cripto.ids)],
+        )
         self.pay(other, self.p_cripto)
         with self.assertRaises(ValidationError):
             self.env["payment.charge.external.refund"].with_user(self.carlos).create(
@@ -468,7 +482,8 @@ class TestPayments(ChargeCommon):
         self.assertEqual(charge.amount_net, 11800.0)
         self.assertTrue(charge.is_overpaid)
         self.assertIn(
-            f"Cobro {charge.name} pagado de más por RD$ 5,900.00: revise el reembolso.",
+            f"Cobro {charge.name} pagado de más por RD$ 5,900.00: revise el "
+            "reembolso.",
             self.activity_summaries(charge, self.rosa),
         )
         self.assertIn(charge, self.env["payment.charge.request"].search(

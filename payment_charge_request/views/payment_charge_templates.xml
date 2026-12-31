@@ -15,7 +15,10 @@
                         t-att-alt="company.name"
                     />
                     <div class="min-w-0">
-                        <div class="o_charge_company_name fw-bold" t-out="company.name" />
+                        <div
+                            class="o_charge_company_name fw-bold"
+                            t-out="company.name"
+                        />
                         <div
                             t-if="company_email"
                             class="o_charge_company_email small text-break"

@@ -46,7 +46,9 @@ class TestReminders(ChargeCommon):
         self.assertEqual(charge.reminder_count, 2)
         self.assertFalse(self._run("2027-01-10 16:00:00"))
         template = self.env.ref("payment_charge_request.mail_template_charge_reminder")
-        self.assertEqual(template.with_context(lang="es_DO").name, "Cobro: recordatorio")
+        self.assertEqual(
+            template.with_context(lang="es_DO").name, "Cobro: recordatorio"
+        )
 
     def test_51_conditions(self):
         """R72 (test 51): a pending payment delays the reminder; "No
@@ -88,7 +90,9 @@ class TestReminders(ChargeCommon):
             message.subtype_id, self.env.ref("payment_charge_request.mt_charge_paid")
         )
         self.assertIn(self.rosa.partner_id, message.notification_ids.res_partner_id)
-        notes = [b for b in self.bodies(self.juan) if "COB/2027/00001 — Cobro pagado:" in b]
+        notes = [
+            b for b in self.bodies(self.juan) if "COB/2027/00001 — Cobro pagado:" in b
+        ]
         self.assertEqual(len(notes), 1)
         receipts = self.mails_to("juan@cliente.test").filtered(
             lambda m: "pago recibido" in (m.subject or "")
@@ -103,7 +107,9 @@ class TestReminders(ChargeCommon):
         activity = self.activities(charge, self.rosa).filtered(
             lambda a: "dar seguimiento" in a.summary
         )
-        self.assertEqual(activity.activity_type_id, self.env.ref("mail.mail_activity_data_todo"))
+        self.assertEqual(
+            activity.activity_type_id, self.env.ref("mail.mail_activity_data_todo")
+        )
         self.assertEqual(str(activity.date_deadline), "2027-01-04")
         # With the receipt off, no receipt.
         self.set_settings(charge_customer_receipt=False)
@@ -122,17 +128,23 @@ class TestReminders(ChargeCommon):
         )
         tx = self.pay(charge, self.p_transfer, amount=1000.0, state="pending")
         bodies = [text(b) for b in self.bodies(charge)]
-        self.assertTrue(any("Pago de RD$ 1,000.00 en proceso con " in b for b in bodies))
+        self.assertTrue(
+            any("Pago de RD$ 1,000.00 en proceso con " in b for b in bodies)
+        )
         self.set_tx_state(tx, "error")
         bodies = [text(b) for b in self.bodies(charge)]
         self.assertTrue(
-            any("Pago no completado con " in b and "Rechazado por el banco" in b for b in bodies)
+            any(
+                "Pago no completado con " in b and "Rechazado por el banco" in b
+                for b in bodies
+            )
         )
         self.pay(charge, amount=1000.0)
         bodies = [text(b) for b in self.bodies(charge)]
         self.assertTrue(
             any(
-                "Pago recibido: RD$ 1,000.00 con " in b and "Pendiente: RD$ 2,000.00." in b
+                "Pago recibido: RD$ 1,000.00 con " in b
+                and "Pendiente: RD$ 2,000.00." in b
                 for b in bodies
             )
         )

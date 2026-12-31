@@ -184,8 +184,9 @@ class ChargeCommon(AccountTestInvoicingCommon, MockEmail, HttpCase):
             **common,
         )
 
-        # Customers.
-        partners = cls.env["res.partner"]
+        # Customers. The spec's RNCs are made up: when `base_vat` is installed
+        # (not a dependency), its check-digit validation must not apply.
+        partners = cls.env["res.partner"].with_context(no_vat_validation=True)
         do = cls.env.ref("base.do")
         cls.brisa = partners.create(
             {
@@ -219,6 +220,8 @@ class ChargeCommon(AccountTestInvoicingCommon, MockEmail, HttpCase):
         cls.lucia = partners.create(
             {"name": "Lucía Gómez", "country_id": do.id, "lang": LANG}
         )
+        for name in ("brisa", "client_inc", "juan", "lucia"):
+            setattr(cls, name, getattr(cls, name).with_env(cls.env))
 
         # Providers (Community's dummy provider; no network).
         with cls.mocked_get_payment_method_information(cls, "none"):
@@ -244,7 +247,13 @@ class ChargeCommon(AccountTestInvoicingCommon, MockEmail, HttpCase):
         ).active = True
         outstanding = cls.inbound_payment_method_line.payment_account_id
         lines = cls.env["account.payment.method.line"].search(
-            [("payment_provider_id", "in", (cls.p_tarjeta + cls.p_transfer + cls.p_cripto + cls.p_prueba).ids)]
+            [
+                (
+                    "payment_provider_id",
+                    "in",
+                    (cls.p_tarjeta + cls.p_transfer + cls.p_cripto + cls.p_prueba).ids,
+                )
+            ]
         )
         lines.payment_account_id = outstanding
 

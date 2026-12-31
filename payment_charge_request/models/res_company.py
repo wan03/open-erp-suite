@@ -53,9 +53,7 @@ class ResCompany(models.Model):
         string="Send a receipt to the customer", default=True
     )
     charge_paid_activity = fields.Boolean(string="Activity on payment", default=True)
-    charge_expired_activity = fields.Boolean(
-        string="Activity on expiry", default=True
-    )
+    charge_expired_activity = fields.Boolean(string="Activity on expiry", default=True)
     charge_accounting_user_id = fields.Many2one(
         "res.users",
         string="Accounting contact for charges",
@@ -77,7 +75,9 @@ class ResCompany(models.Model):
                     )
                 )
 
-    @api.constrains("charge_default_validity_days", "charge_reminder_before_expiry_days")
+    @api.constrains(
+        "charge_default_validity_days", "charge_reminder_before_expiry_days"
+    )
     def _check_charge_days(self):
         for company in self:
             if (
@@ -148,5 +148,9 @@ class ResCompany(models.Model):
         return (
             self.env["payment.charge.policy.change"]
             .sudo()
-            .search([("company_id", "=", self.id)], order="change_date desc, id desc", limit=1)
+            .search(
+                [("company_id", "=", self.id)],
+                order="change_date desc, id desc",
+                limit=1,
+            )
         )
