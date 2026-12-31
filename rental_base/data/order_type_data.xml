@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo noupdate="1">
+    <!-- Shared by every company: the warehouse of a rental order is the
+         company's default one, as for other orders. -->
+    <record id="rental_sale_type" model="sale.order.type">
+        <field name="name">Rental Order</field>
+        <field name="company_id" eval="False" />
+        <field name="sequence_id" ref="seq_rental_order" />
+        <field name="is_rental_type" eval="True" />
+    </record>
+</odoo>

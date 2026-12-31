@@ -1,0 +1,2 @@
+- elego Software Solutions GmbH, Odoo Community Association (OCA)
+- open-erp-suite contributors (port to 19.0)

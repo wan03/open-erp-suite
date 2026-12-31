@@ -1,0 +1,283 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <!-- Hide fields inserted by sale_rental module to move them to new location -->
+    <record id="sale_rental" model="ir.ui.view">
+        <field name="name">rental_base.sale_rental</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale_rental.view_order_form" />
+        <field name="arch" type="xml">
+            <xpath
+                expr="//field[@name='order_line']/form//field[@name='rental_type']"
+                position="attributes"
+            >
+                <attribute name="invisible">True</attribute>
+            </xpath>
+            <xpath
+                expr="//field[@name='order_line']/form//field[@name='extension_rental_id']"
+                position="attributes"
+            >
+                <attribute name="invisible">True</attribute>
+            </xpath>
+            <xpath
+                expr="//field[@name='order_line']/form//field[@name='sell_rental_id']"
+                position="attributes"
+            >
+                <attribute name="invisible">True</attribute>
+            </xpath>
+            <xpath
+                expr="//field[@name='order_line']/form//field[@name='rental_qty']"
+                position="attributes"
+            >
+                <attribute name="invisible">True</attribute>
+            </xpath>
+            <!-- Rental lines show the number of days in the group Rental Times -->
+            <xpath
+                expr="//field[@name='order_line']/form//field[@name='number_of_days']"
+                position="attributes"
+            >
+                <attribute name="invisible">not must_have_dates or rental</attribute>
+            </xpath>
+            <!-- In the list, rental orders show how to extend a rental -->
+            <xpath
+                expr="//field[@name='order_line']/list/field[@name='rental_type']"
+                position="attributes"
+            >
+                <attribute
+                    name="column_invisible"
+                >not parent.is_rental_order</attribute>
+                <attribute name="optional">show</attribute>
+            </xpath>
+            <xpath
+                expr="//field[@name='order_line']/list/field[@name='extension_rental_id']"
+                position="attributes"
+            >
+                <attribute
+                    name="column_invisible"
+                >not parent.is_rental_order</attribute>
+                <attribute name="optional">show</attribute>
+            </xpath>
+            <xpath expr="//field[@name='order_line']" position="before">
+                <field name="is_rental_order" invisible="1" />
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_order_form" model="ir.ui.view">
+        <field name="name">rental_base.view_order_form</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form" />
+        <field name="arch" type="xml">
+            <!-- Button Header -->
+            <xpath expr="//button[@name='action_confirm']" position="after">
+                <field name="is_rental_line" invisible="1" />
+                <button
+                    name="%(action_update_sale_line_date)d"
+                    string="Update Times"
+                    type="action"
+                    invisible="state in ['draft', 'sent'] or not is_rental_line"
+                />
+            </xpath>
+
+            <!-- Sale Order Lines -->
+            <xpath
+                expr="//field[@name='order_line']/form//label[@for='product_uom_qty']"
+                position="attributes"
+            >
+                <attribute name="invisible">rental</attribute>
+            </xpath>
+            <xpath
+                expr="//field[@name='order_line']/form//div[@name='ordered_qty']"
+                position="attributes"
+            >
+                <attribute name="invisible">rental</attribute>
+            </xpath>
+            <xpath
+                expr="//field[@name='order_line']/form//label[@for='qty_delivered']"
+                position="attributes"
+            >
+                <attribute name="invisible">rental or parent.state != 'sale'</attribute>
+            </xpath>
+            <xpath
+                expr="//field[@name='order_line']/form//div[@name='delivered_qty']"
+                position="attributes"
+            >
+                <attribute name="invisible">rental or parent.state != 'sale'</attribute>
+            </xpath>
+            <xpath
+                expr="//field[@name='order_line']/form//label[@for='qty_invoiced']"
+                position="attributes"
+            >
+                <attribute name="invisible">rental or parent.state != 'sale'</attribute>
+            </xpath>
+            <xpath
+                expr="//field[@name='order_line']/form//div[@name='invoiced_qty']"
+                position="attributes"
+            >
+                <attribute name="invisible">rental or parent.state != 'sale'</attribute>
+            </xpath>
+            <xpath
+                expr="//field[@name='order_line']/form//label[@for='product_id']"
+                position="attributes"
+            >
+                <attribute name="invisible">not rental</attribute>
+                <attribute name="string">Rental Product</attribute>
+            </xpath>
+            <xpath
+                expr="//field[@name='order_line']/form//label[@for='product_id']"
+                position="before"
+            >
+                <label for="product_id" string="Product" invisible="rental" />
+            </xpath>
+            <xpath
+                expr="//field[@name='order_line']/form//label[@for='product_uom_qty']"
+                position="before"
+            >
+                <label
+                    for="rental_qty"
+                    string="Rental Quantity"
+                    invisible="not rental"
+                />
+                <div invisible="not rental">
+                    <field
+                        name="rental_qty"
+                        required="rental"
+                        readonly="state != 'draft'"
+                        class="oe_inline"
+                    />
+                    <span>&amp;nbsp;</span>
+                    <field
+                        name="rental_qty_uom"
+                        groups="uom.group_uom"
+                        readonly="True"
+                        class="oe_inline"
+                    />
+                </div>
+                <field
+                    name="product_uom_id"
+                    string="Rental Time Unit"
+                    force_save="1"
+                    groups="uom.group_uom"
+                    options="{'no_create': True}"
+                    class="oe_inline oe_no_button"
+                    readonly="state in ['sale', 'cancel']"
+                    required="not display_type"
+                    invisible="not rental"
+                />
+            </xpath>
+
+            <xpath expr="//field[@name='order_line']/form/group" position="after">
+                <group invisible="display_type">
+                    <!-- Group: Rental Settings -->
+                    <group id="rental_settings" string="Rental Settings">
+                        <field name="rental" invisible="True" />
+                        <field
+                            name="order_type"
+                            widget="radio"
+                            options="{'horizontal': True}"
+                            readonly="state != 'draft'"
+                        />
+                        <field
+                            name="rental_type"
+                            invisible="not rental"
+                            required="rental"
+                            readonly="state != 'draft'"
+                        />
+                        <field
+                            name="extension_rental_id"
+                            options="{'no_quick_create': True, 'no_create_edit': True}"
+                            invisible="rental_type != 'rental_extension'"
+                            required="rental_type == 'rental_extension'"
+                            readonly="state != 'draft'"
+                            domain="[('rental_product_id', '=', product_id), ('state', 'in', ('ordered', 'out')), ('company_id', '=', company_id)]"
+                        />
+                        <field name="can_sell_rental" invisible="True" />
+                        <field
+                            name="sell_rental_id"
+                            options="{'no_quick_create': True, 'no_create_edit': True}"
+                            invisible="not can_sell_rental"
+                            readonly="state != 'draft'"
+                            domain="[('rented_product_id', '=', product_id), ('state', '=', 'out'), ('company_id', '=', company_id)]"
+                        />
+                    </group>
+
+                    <!-- Group: Rental Times -->
+                    <group
+                        id="rental_times"
+                        string="Rental Times"
+                        invisible="not rental"
+                    >
+                        <field name="number_of_days" />
+                        <label for="product_uom_qty" string="Ordered Rental Time" />
+                        <div>
+                            <field name="product_uom_qty" class="oe_inline" />
+                            <span>&amp;nbsp;</span>
+                            <field
+                                name="product_uom_id"
+                                force_save="1"
+                                groups="uom.group_uom"
+                                class="oe_inline oe_no_button"
+                                readonly="True"
+                            />
+                        </div>
+                        <label
+                            for="qty_delivered"
+                            string="Delivered Rental Quantity"
+                            invisible="parent.state != 'sale'"
+                        />
+                        <div invisible="parent.state != 'sale'">
+                            <field
+                                name="qty_delivered"
+                                readonly="qty_delivered_method != 'manual'"
+                                class="oe_inline"
+                            />
+                            <span>&amp;nbsp;</span>
+                            <field
+                                name="rental_qty_uom"
+                                groups="uom.group_uom"
+                                readonly="True"
+                                class="oe_inline oe_no_button"
+                            />
+                        </div>
+                        <label
+                            for="qty_invoiced"
+                            string="Invoiced Rental Time"
+                            invisible="parent.state != 'sale'"
+                        />
+                        <div invisible="parent.state != 'sale'">
+                            <field name="qty_invoiced" class="oe_inline" />
+                            <span>&amp;nbsp;</span>
+                            <field
+                                name="product_uom_id"
+                                force_save="1"
+                                groups="uom.group_uom"
+                                class="oe_inline oe_no_button"
+                                readonly="True"
+                            />
+                        </div>
+                    </group>
+                </group>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_sales_order_filter" model="ir.ui.view">
+        <field name="name">rental_base.sales_order_filter</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_sales_order_filter" />
+        <field name="arch" type="xml">
+            <xpath expr="//filter[@name='my_sale_orders_filter']" position="after">
+                <separator />
+                <filter
+                    string="Normal Order"
+                    domain="[('is_rental_order','=',False)]"
+                    name="is_normal_order"
+                />
+                <filter
+                    string="Rental Order"
+                    domain="[('is_rental_order','=',True)]"
+                    name="is_rental_order"
+                />
+            </xpath>
+        </field>
+    </record>
+</odoo>
