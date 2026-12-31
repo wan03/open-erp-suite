@@ -492,6 +492,7 @@ class PaymentTransaction(models.Model):
                 payment_data.get("invoiceID"),
                 self.reference,
             )
+            self._btcpay_log_delivery()
             return
         invoice = payment_data["invoice"]
         facts, paid_methods = self._btcpay_read_facts(invoice)
@@ -512,6 +513,14 @@ class PaymentTransaction(models.Model):
                 self._btcpay_send_confirmed_mail()
         if self.state == "done":
             self._btcpay_sync_order_payment_method()
+        self._btcpay_log_delivery()
+
+    def _btcpay_log_delivery(self):
+        """R62: log the webhook delivery processed here, in the same database
+        transaction. A delivery the base refuses never gets here (#295)."""
+        delivery = self.env.context.get("btcpay_delivery")
+        if delivery:
+            self.env["payment.btcpay.delivery"]._btcpay_log(delivery)
 
     def _btcpay_apply_invoice(self, status, additional, paid_methods):
         """Move the transaction for the BTCPay status (R31-R39). ``self`` is in
