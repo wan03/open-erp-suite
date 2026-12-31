@@ -37,6 +37,9 @@ registry.category("web_tour.tours").add("l10n_do_ecf_rental_settle_tour", {
             content: "The deposit is settled",
             trigger:
                 ".o_form_view .o_statusbar_status button.o_arrow_button_current[data-value='settled']",
+            // Settling posts, signs and sends the e-CF 34: with every addon
+            // installed the call alone took about nine seconds.
+            timeout: 30000,
         },
     ],
 });
