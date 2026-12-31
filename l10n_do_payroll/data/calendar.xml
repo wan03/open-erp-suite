@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 open-erp-suite contributors
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<!-- R4: 44 hours a week, the week ending at noon on Saturday (Labour Code art.
+     147). Shared by every company; it does not replace a schedule already set. -->
+<odoo noupdate="1">
+    <record id="calendar_rd_44" model="resource.calendar">
+        <field name="name">Jornada RD 44 horas</field>
+        <field name="company_id" eval="False" />
+        <field name="tz">America/Santo_Domingo</field>
+        <field
+            name="attendance_ids"
+            eval="[Command.clear()] + [
+                Command.create({'name': name, 'dayofweek': day, 'hour_from': start, 'hour_to': end, 'day_period': period})
+                for day in ('0', '1', '2', '3', '4')
+                for name, start, end, period in (('Mañana', 8, 12, 'morning'), ('Almuerzo', 12, 13, 'lunch'), ('Tarde', 13, 17, 'afternoon'))
+            ] + [Command.create({'name': 'Sábado', 'dayofweek': '5', 'hour_from': 8, 'hour_to': 12, 'day_period': 'morning'})]"
+        />
+    </record>
+</odoo>

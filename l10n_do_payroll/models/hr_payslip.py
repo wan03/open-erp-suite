@@ -1,0 +1,357 @@
+# Copyright 2026 open-erp-suite contributors
+# License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
+"""Dominican payslips: the computation of sections E and F, the stored values
+of R98, the snapshot of figures and decisions (R18, R22) and the checks of
+R74."""
+
+import calendar
+
+from odoo import api, fields, models
+from odoo.exceptions import UserError
+
+from .computation import DoComputation
+from .figure import STATES
+from .lookup import MissingItemsError
+
+STASH = "l10n_do_payroll_computations"
+SEVERITIES = [
+    ("error", "Error"),
+    ("warning", "Warning"),
+    ("info", "Information"),
+]
+
+
+class HrPayslip(models.Model):
+    _inherit = "hr.payslip"
+
+    l10n_do_figure_ids = fields.One2many(
+        "l10n_do.payroll.payslip.figure",
+        "payslip_id",
+        string="Figures used",
+        readonly=True,
+    )
+    l10n_do_decision_ids = fields.One2many(
+        "l10n_do.payroll.payslip.decision",
+        "payslip_id",
+        string="Decisions used",
+        readonly=True,
+    )
+    l10n_do_credit_use_ids = fields.One2many(
+        "l10n_do.payroll.payslip.credit",
+        "payslip_id",
+        string="ISR credits used",
+        readonly=True,
+    )
+    l10n_do_check_ids = fields.One2many(
+        "l10n_do.payroll.payslip.check",
+        "payslip_id",
+        string="Checks",
+        readonly=True,
+    )
+    l10n_do_structure_kind = fields.Selection(
+        [("monthly", "Monthly"), ("fortnightly", "Fortnightly")],
+        string="Dominican structure",
+        compute="_compute_l10n_do_structure_kind",
+    )
+    # R98: stored per payslip for the TSS file, the IR-3 and audits.
+    l10n_do_base_tss = fields.Float(string="TSS base", digits="Payroll", readonly=True)
+    l10n_do_base_infotep = fields.Float(
+        string="INFOTEP base", digits="Payroll", readonly=True
+    )
+    l10n_do_base_isr = fields.Float(
+        string="ISR base of the month", digits="Payroll", readonly=True
+    )
+    l10n_do_isr_before_credits = fields.Float(
+        string="ISR before credits", digits="Payroll", readonly=True
+    )
+    l10n_do_credit_ir13 = fields.Float(
+        string="Balance in favour applied", digits="Payroll", readonly=True
+    )
+    l10n_do_credit_ir18 = fields.Float(
+        string="Education credit applied", digits="Payroll", readonly=True
+    )
+    l10n_do_isr_withheld = fields.Float(
+        string="ISR withheld", digits="Payroll", readonly=True
+    )
+    l10n_do_other_employers_pay = fields.Float(
+        string="Other employers' pay", digits="Payroll", readonly=True
+    )
+    l10n_do_agent_rnc = fields.Char(
+        string="RNC of the withholding agent", readonly=True
+    )
+    l10n_do_exempt_income = fields.Json(
+        string="Exempt income by TSS code", readonly=True
+    )
+    l10n_do_other_pay_total = fields.Float(
+        string="Other remuneration", digits="Payroll", readonly=True
+    )
+    l10n_do_dependant_count = fields.Integer(
+        string="Additional dependants", readonly=True
+    )
+    l10n_do_dependant_charge = fields.Float(
+        string="Additional dependants' charge", digits="Payroll", readonly=True
+    )
+    l10n_do_sfs_base = fields.Float(
+        string="SFS contribution base", digits="Payroll", readonly=True
+    )
+    l10n_do_afp_base = fields.Float(
+        string="AFP contribution base", digits="Payroll", readonly=True
+    )
+    l10n_do_srl_base = fields.Float(
+        string="SRL contribution base", digits="Payroll", readonly=True
+    )
+    l10n_do_id_type = fields.Selection(
+        [("cedula", "Cédula"), ("pasaporte", "Passport")],
+        string="Identity document",
+        readonly=True,
+    )
+    l10n_do_id_number = fields.Char(string="Document number", readonly=True)
+
+    @api.depends("struct_id")
+    def _compute_l10n_do_structure_kind(self):
+        for payslip in self:
+            payslip.l10n_do_structure_kind = (
+                payslip.struct_id._l10n_do_kind() if payslip.struct_id else False
+            )
+
+    def _l10n_do_applies(self):
+        self.ensure_one()
+        return bool(self.struct_id and self.struct_id._l10n_do_kind())
+
+    # Checks before computing (R2, R42, R56) -------------------------------------
+
+    def _l10n_do_check_company(self):
+        """R2, D-E1: Dominican companies in DOP only."""
+        for payslip in self:
+            company = payslip.company_id
+            if company.currency_id != self.env.ref(
+                "base.DOP"
+            ) or company.country_id != self.env.ref("base.do"):
+                raise UserError(
+                    self.env._(
+                        "Dominican payroll is computed only for companies of the "
+                        "Dominican Republic whose currency is DOP."
+                    )
+                )
+
+    def _l10n_do_check_period(self):
+        """R56: the monthly structure pays monthly versions for a calendar
+        month."""
+        self.ensure_one()
+        start, end = self.date_from, self.date_to
+        last = calendar.monthrange(start.year, start.month)[1]
+        if start.day != 1 or end != start.replace(day=last):
+            raise UserError(
+                self.env._(
+                    "A monthly payslip covers one calendar month, from its first "
+                    "day to its last."
+                )
+            )
+        version = self.contract_id or self._get_employee_contracts()[:1]
+        if version.schedule_pay != "monthly":
+            schedules = dict(
+                version._fields["schedule_pay"]._description_selection(self.env)
+            )
+            raise UserError(
+                self.env._(
+                    "The monthly structure pays versions with a monthly pay "
+                    "schedule; that of %(employee)s is «%(schedule)s».",
+                    employee=self.employee_id.name,
+                    schedule=schedules.get(version.schedule_pay, ""),
+                )
+            )
+
+    def _l10n_do_check_inputs(self):
+        """R42: a typed input whose code the structure does not use is refused."""
+        self.ensure_one()
+        known = set(self._get_salary_rules().input_ids.mapped("code"))
+        unknown = sorted(
+            {
+                line.code
+                for line in self.input_line_ids
+                if line.amount and line.code not in known
+            }
+        )
+        if unknown:
+            raise UserError(
+                self.env._(
+                    "The structure «%(structure)s» does not use these inputs: "
+                    "%(codes)s. Remove them or use another structure.",
+                    structure=self.struct_id.name,
+                    codes=", ".join(unknown),
+                )
+            )
+
+    # Computation -------------------------------------------------------------------
+
+    def compute_sheet(self):
+        dominican = self.filtered(lambda p: p._l10n_do_applies())
+        dominican._l10n_do_check_company()
+        for payslip in dominican:
+            payslip._l10n_do_check_period()
+            payslip._l10n_do_check_inputs()
+        stash = self.env.cr.cache.setdefault(STASH, {})
+        try:
+            res = super().compute_sheet()
+            for payslip in dominican:
+                payslip._l10n_do_store(stash.pop(payslip.id))
+        finally:
+            for payslip in dominican:
+                stash.pop(payslip.id, None)
+        return res
+
+    def _get_baselocaldict(self, contracts):
+        localdict = super()._get_baselocaldict(contracts)
+        if self._l10n_do_applies():
+            computation = DoComputation(self, contracts)
+            self.env.cr.cache.setdefault(STASH, {})[self.id] = computation
+            localdict["do"] = computation
+        return localdict
+
+    def _get_lines_dict(
+        self, rule, localdict, lines_dict, key, values, previous_amount
+    ):
+        computation = localdict.get("do")
+        if computation is not None:
+            total = values["quantity"] * values["rate"] * values["amount"] / 100.0
+            computation.record(rule, total)
+        return super()._get_lines_dict(
+            rule, localdict, lines_dict, key, values, previous_amount
+        )
+
+    def get_lines_dict(self):
+        lines = super().get_lines_dict()
+        stash = self.env.cr.cache.get(STASH, {})
+        for payslip in self:
+            computation = stash.get(payslip.id)
+            if computation is not None:
+                computation.finish()
+        return lines
+
+    def _l10n_do_store(self, computation):
+        """Keep what the computation used and found (R18, R22, R74, R98)."""
+        self.ensure_one()
+        collector = computation.collector
+        checks = [
+            (5, 0, 0),
+            *(
+                (0, 0, {"severity": "warning", "code": code, "message": message})
+                for code, message in collector.warnings
+            ),
+            *(
+                (0, 0, {"severity": "info", "code": code, "message": message})
+                for code, message in collector.infos
+            ),
+        ]
+        values = dict(
+            computation.values,
+            l10n_do_check_ids=checks,
+            l10n_do_figure_ids=[(5, 0, 0)]
+            + [
+                (0, 0, version._l10n_do_snapshot_values())
+                for version in collector.figures.values()
+            ],
+            l10n_do_decision_ids=[(5, 0, 0)]
+            + [
+                (0, 0, answer._l10n_do_snapshot_values())
+                for answer in collector.decisions.values()
+            ],
+            l10n_do_credit_use_ids=[(5, 0, 0)]
+            + [
+                (0, 0, {"credit_id": credit.id, "amount": float(amount), "use": use})
+                for credit, amount, use in computation.credit_uses
+            ],
+        )
+        self.sudo().write(values)
+
+    # Confirmation (R2) ------------------------------------------------------------
+
+    def action_payslip_done(self):
+        self.filtered(lambda p: p._l10n_do_applies())._l10n_do_check_company()
+        return super().action_payslip_done()
+
+    # For later items (R25, R99) ---------------------------------------------------
+
+    @api.model
+    def l10n_do_ordinary_salary(self, employee, date_from, date_to):
+        """R99: the sum of the employee's confirmed lines of rules flagged as
+        ordinary salary, on payslips within the dates."""
+        lines = (
+            self.env["hr.payslip.line"]
+            .sudo()
+            .search(
+                [
+                    ("slip_id.employee_id", "=", employee.id),
+                    ("slip_id.state", "=", "done"),
+                    ("slip_id.date_from", ">=", date_from),
+                    ("slip_id.date_to", "<=", date_to),
+                    ("salary_rule_id.l10n_do_ordinary", "=", "yes"),
+                ]
+            )
+        )
+        return sum(
+            -line.total if line.slip_id.credit_note else line.total for line in lines
+        )
+
+    @api.model
+    def _l10n_do_stopped_by_decisions(self, company):
+        """R25: decision code -> number of the company's draft Dominican payslips
+        whose computation stops because that decision has no answer."""
+        counts = {}
+        payslips = self.sudo().search(
+            [("company_id", "=", company.id), ("state", "in", ("draft", "verify"))],
+            limit=500,
+        )
+        for payslip in payslips.filtered(lambda p: p._l10n_do_applies()):
+            try:
+                with self.env.cr.savepoint():
+                    payslip.get_lines_dict()
+                    raise _DryRun()
+            except _DryRun:
+                continue
+            except MissingItemsError as error:
+                for code in error.collector.missing_decisions:
+                    counts[code] = counts.get(code, 0) + 1
+            except UserError:
+                continue
+        return counts
+
+
+class _DryRun(Exception):
+    """Rolls back a computation made only to see what it misses."""
+
+
+class HrPayslipCheck(models.Model):
+    """A check of a payslip: error, warning or information (section I)."""
+
+    _name = "l10n_do.payroll.payslip.check"
+    _description = "Payslip check"
+    _order = "payslip_id, id"
+
+    payslip_id = fields.Many2one(
+        "hr.payslip", required=True, ondelete="cascade", index=True
+    )
+    severity = fields.Selection(SEVERITIES, required=True)
+    code = fields.Char(required=True)
+    message = fields.Text(required=True)
+
+
+class HrPayslipFigure(models.Model):
+    """A figure a payslip used, as it was then (R18)."""
+
+    _name = "l10n_do.payroll.payslip.figure"
+    _description = "Figure used by a payslip"
+    _order = "payslip_id, code"
+
+    payslip_id = fields.Many2one(
+        "hr.payslip", required=True, ondelete="cascade", index=True
+    )
+    version_id = fields.Many2one(
+        "base.time.parameter.version", ondelete="set null", index=True
+    )
+    code = fields.Char(required=True)
+    name = fields.Char()
+    value = fields.Char()
+    date_from = fields.Date(string="Version start")
+    state = fields.Selection(STATES)
+    source = fields.Char()

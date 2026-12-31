@@ -1,0 +1,190 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="view_l10n_do_ecf_import_line_list" model="ir.ui.view">
+        <field name="name">l10n_do_ecf.import.line.list</field>
+        <field name="model">l10n_do_ecf.import.line</field>
+        <field name="arch" type="xml">
+            <list create="0" delete="0" edit="0">
+                <field name="sequence" optional="hide" />
+                <field name="name" />
+                <field name="container_name" optional="show" />
+                <field name="kind" optional="show" />
+                <field
+                    name="state"
+                    widget="badge"
+                    decoration-success="state == 'imported'"
+                    decoration-danger="state in ('refused', 'failed')"
+                    decoration-warning="state in ('queued', 'waiting_setting')"
+                    decoration-info="state in ('already_received', 'repeated', 'passed_on')"
+                />
+                <field name="reason_message" />
+                <field name="supplier_rnc" optional="show" />
+                <field name="encf" optional="show" />
+                <field name="ecf_type" optional="hide" />
+                <field name="size" optional="hide" />
+                <field name="sha256" optional="hide" />
+                <field name="received_id" optional="hide" />
+                <field name="bill_id" />
+                <field
+                    name="existing_bill_ids"
+                    widget="many2many_tags"
+                    optional="show"
+                />
+                <field
+                    name="error_text"
+                    optional="show"
+                    groups="account.group_account_manager,account.group_account_user"
+                />
+                <field name="can_retry" column_invisible="1" />
+                <field name="can_link" column_invisible="1" />
+                <field name="can_create_bill" column_invisible="1" />
+                <button
+                    name="action_open_bill"
+                    string="Open bill"
+                    type="object"
+                    icon="fa-file-text-o"
+                    invisible="not bill_id"
+                />
+                <button
+                    name="action_retry"
+                    string="Retry"
+                    type="object"
+                    groups="account.group_account_invoice"
+                    invisible="not can_retry"
+                />
+                <button
+                    name="action_link_existing_bill"
+                    string="Link to the existing bill"
+                    type="object"
+                    groups="account.group_account_invoice"
+                    invisible="not can_link"
+                />
+                <button
+                    name="action_create_bill"
+                    string="Create bill"
+                    type="object"
+                    groups="account.group_account_invoice"
+                    invisible="not can_create_bill"
+                />
+            </list>
+        </field>
+    </record>
+
+    <record id="view_l10n_do_ecf_import_batch_list" model="ir.ui.view">
+        <field name="name">l10n_do_ecf.import.batch.list</field>
+        <field name="model">l10n_do_ecf.import.batch</field>
+        <field name="arch" type="xml">
+            <list create="0" delete="0" edit="0">
+                <field name="create_date" string="Date" />
+                <field name="name" />
+                <field name="channel" />
+                <field name="journal_id" />
+                <field name="user_id" optional="show" />
+                <field name="sender" optional="show" />
+                <field name="subject" optional="hide" />
+                <field name="count_total" />
+                <field name="count_imported" />
+                <field name="count_refused" />
+                <field name="count_queued" optional="hide" />
+                <field name="count_waiting" optional="hide" />
+                <field name="company_id" groups="base.group_multi_company" />
+            </list>
+        </field>
+    </record>
+
+    <record id="view_l10n_do_ecf_import_batch_form" model="ir.ui.view">
+        <field name="name">l10n_do_ecf.import.batch.form</field>
+        <field name="model">l10n_do_ecf.import.batch</field>
+        <field name="arch" type="xml">
+            <form create="0" delete="0" edit="0">
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" />
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="channel" />
+                            <field name="journal_id" />
+                            <field name="user_id" invisible="channel != 'upload'" />
+                            <field name="sender" invisible="channel != 'email'" />
+                            <field name="subject" invisible="channel != 'email'" />
+                            <field name="create_date" string="Date" />
+                            <field
+                                name="company_id"
+                                groups="base.group_multi_company"
+                            />
+                        </group>
+                        <group>
+                            <field name="count_total" />
+                            <field name="count_imported" />
+                            <field name="count_refused" />
+                            <field name="count_failed" />
+                            <field name="count_queued" />
+                            <field name="count_waiting" />
+                            <field name="count_other" />
+                        </group>
+                    </group>
+                    <field
+                        name="line_ids"
+                        context="{'list_view_ref': 'l10n_do_ecf_receiver_import.view_l10n_do_ecf_import_line_list'}"
+                    />
+                </sheet>
+                <chatter />
+            </form>
+        </field>
+    </record>
+
+    <record id="view_l10n_do_ecf_import_batch_search" model="ir.ui.view">
+        <field name="name">l10n_do_ecf.import.batch.search</field>
+        <field name="model">l10n_do_ecf.import.batch</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name" />
+                <field name="sender" />
+                <field
+                    name="line_ids"
+                    string="e-NCF"
+                    filter_domain="[('line_ids.encf', 'ilike', self)]"
+                />
+                <filter
+                    name="has_refused"
+                    string="Has refused files"
+                    domain="[('has_refused', '=', True)]"
+                />
+                <filter
+                    name="has_waiting"
+                    string="Waiting"
+                    domain="[('has_waiting', '=', True)]"
+                />
+                <separator />
+                <filter
+                    name="email"
+                    string="E-mail"
+                    domain="[('channel', '=', 'email')]"
+                />
+                <filter
+                    name="upload"
+                    string="Upload"
+                    domain="[('channel', '=', 'upload')]"
+                />
+            </search>
+        </field>
+    </record>
+
+    <record id="action_l10n_do_ecf_import_batch" model="ir.actions.act_window">
+        <field name="name">e-CF imports</field>
+        <field name="res_model">l10n_do_ecf.import.batch</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_l10n_do_ecf_import_batch_search" />
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No e-CF import yet</p>
+            <p>
+                Upload suppliers' e-CF XML files (one, many or a ZIP) on the vendor
+                bills, or have suppliers e-mail them to the purchase journal: each
+                upload or e-mail is listed here with the result of every file.
+            </p>
+        </field>
+    </record>
+</odoo>

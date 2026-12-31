@@ -1,0 +1,2322 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* account_crypto_conversion
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-31 18:27+0000\n"
+"PO-Revision-Date: 2026-12-31 18:27+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: account_crypto_conversion
+#. odoo-python
+#: code:addons/account_crypto_conversion/models/account_crypto_exchange_account.py:0
+msgid "%(account)s is back in dry run: %(reason)s"
+msgstr ""
+
+#. module: account_crypto_conversion
+#. odoo-python
+#: code:addons/account_crypto_conversion/models/account_crypto_exchange_account.py:0
+msgid "%(method)s %(path)s: HTTP %(status)s"
+msgstr ""
+
+#. module: account_crypto_conversion
+#. odoo-python
+#: code:addons/account_crypto_conversion/models/account_crypto_conversion.py:0
+msgid "%(name)s cancelled by %(user)s."
+msgstr ""
+
+#. module: account_crypto_conversion
+#. odoo-python
+#: code:addons/account_crypto_conversion/models/account_crypto_conversion.py:0
+msgid "%(name)s failed: %(msg)s."
+msgstr ""
+
+#. module: account_crypto_conversion
+#. odoo-python
+#: code:addons/account_crypto_conversion/models/account_crypto_conversion.py:0
+msgid "%(name)s: %(movement)s posted."
+msgstr ""
+
+#. module: account_crypto_conversion
+#. odoo-python
+#: code:addons/account_crypto_conversion/models/account_crypto_conversion.py:0
+msgid "%(name)s: %(msg)s (%(dev)s %%)."
+msgstr ""
+
+#. module: account_crypto_conversion
+#. odoo-python
+#: code:addons/account_crypto_conversion/models/account_crypto_change_request.py:0
+msgid "%(request)s: %(state)s."
+msgstr ""
+
+#. module: account_crypto_conversion
+#. odoo-python
+#: code:addons/account_crypto_conversion/models/account_crypto_change_request.py:0
+msgid "%(summary)s Approved by %(approver)s."
+msgstr ""
+
+#. module: account_crypto_conversion
+#. odoo-python
+#: code:addons/account_crypto_conversion/models/account_crypto_change_request.py:0
+msgid "%(user)s changed %(record)s: %(changes)s"
+msgstr ""
+
+#. module: account_crypto_conversion
+#. odoo-python
+#: code:addons/account_crypto_conversion/models/account_crypto_change_request.py:0
+msgid "%(user)s requested a change of %(record)s: %(changes)s"
+msgstr ""
+
+#. module: account_crypto_conversion
+#. odoo-python
+#: code:addons/account_crypto_conversion/models/account_crypto_exchange_account.py:0
+msgid "%(user)s reviewed the unknown orders: %(refs)s"
+msgstr ""
+
+#. module: account_crypto_conversion
+#. odoo-python
+#: code:addons/account_crypto_conversion/models/account_crypto_conversion_rule.py:0
+msgid "%s is set to hold: the system never sells it."
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model_terms:ir.ui.view,arch_db:account_crypto_conversion.account_crypto_exchange_account_view_form
+msgid ""
+"<span>A change of a protected setting waits for the approval of another "
+"administrator.</span>"
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model_terms:ir.ui.view,arch_db:account_crypto_conversion.account_crypto_conversion_settings_view_form
+msgid ""
+"<span>A change of these settings waits for the approval of another "
+"administrator.</span>"
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model_terms:ir.ui.view,arch_db:account_crypto_conversion.account_crypto_conversion_settings_view_form
+msgid ""
+"<span>This company has two or more crypto treasury administrators: requiring"
+" a second person's approval is recommended.</span>"
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model_terms:ir.ui.view,arch_db:account_crypto_conversion.account_crypto_exchange_account_view_form
+msgid "<strong>Unknown order on the exchange</strong>"
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model:ir.model.constraint,message:account_crypto_conversion.constraint_account_crypto_conversion_rule_one_active_rule
+msgid "A company has one active conversion rule per crypto asset."
+msgstr ""
+
+#. module: account_crypto_conversion
+#. odoo-python
+#: code:addons/account_crypto_conversion/models/account_crypto_exchange_account.py:0
+msgid "A new exchange account always starts in dry run."
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model:ir.model.constraint,message:account_crypto_conversion.constraint_account_crypto_conversion_one_open_per_rule
+msgid "A rule has one conversion in progress at a time."
+msgstr ""
+
+#. module: account_crypto_conversion
+#. odoo-python
+#: code:addons/account_crypto_conversion/models/account_crypto_conversion_rule.py:0
+msgid ""
+"A schedule runs every one or more days or weeks, at an hour between 00:00 "
+"and 23:59."
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_exchange_account__api_key
+#: model_terms:ir.ui.view,arch_db:account_crypto_conversion.account_crypto_exchange_account_view_form
+msgid "API key"
+msgstr ""
+
+#. module: account_crypto_conversion
+#. odoo-python
+#: code:addons/account_crypto_conversion/models/account_crypto_exchange_account.py:0
+msgid "API keys cannot be exported."
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_exchange_account__api_secret
+msgid "API secret"
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model:ir.model.fields.selection,name:account_crypto_conversion.selection__account_crypto_conversion_rule__trigger__threshold
+msgid "Above an amount"
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_exchange_account__access_detail
+msgid "Access Detail"
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_exchange_account__access_warning
+msgid "Access Warning"
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model:ir.model.fields.selection,name:account_crypto_conversion.selection__account_crypto_log__kind__access_check
+#: model_terms:ir.ui.view,arch_db:account_crypto_conversion.account_crypto_exchange_account_view_form
+msgid "Access check"
+msgstr ""
+
+#. module: account_crypto_conversion
+#. odoo-python
+#: code:addons/account_crypto_conversion/models/account_crypto_exchange_account.py:0
+msgid "Access check of %(account)s: %(result)s."
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_exchange_account__access_passed
+msgid "Access check passed"
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_exchange_account__sim_can_trade
+msgid "Access check: can trade"
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_exchange_account__sim_withdraw
+msgid "Access check: can withdraw"
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_change_request__message_needaction
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_conversion__message_needaction
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_conversion_rule__message_needaction
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_exchange_account__message_needaction
+msgid "Action Needed"
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_conversion_rule__active
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_exchange_account__enabled
+msgid "Active"
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_change_request__activity_ids
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_conversion__activity_ids
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_exchange_account__activity_ids
+msgid "Activities"
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_change_request__activity_exception_decoration
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_conversion__activity_exception_decoration
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_exchange_account__activity_exception_decoration
+msgid "Activity Exception Decoration"
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_change_request__activity_state
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_conversion__activity_state
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_exchange_account__activity_state
+msgid "Activity State"
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_change_request__activity_type_icon
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_conversion__activity_type_icon
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_exchange_account__activity_type_icon
+msgid "Activity Type Icon"
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_conversion_settings__admin_count
+msgid "Admin Count"
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_conversion_settings__crypto_live_conversions
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_res_company__crypto_live_conversions
+msgid "Allow real conversions"
+msgstr ""
+
+#. module: account_crypto_conversion
+#. odoo-python
+#: code:addons/account_crypto_conversion/models/account_crypto_conversion_rule.py:0
+msgid "Already simulated; the queue has not changed."
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_simulator_balance__amount_text
+msgid "Amount"
+msgstr ""
+
+#. module: account_crypto_conversion
+#. odoo-python
+#: code:addons/account_crypto_conversion/models/account_crypto_place.py:0
+msgid "An exchange account has one place per crypto asset (%s)."
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model:ir.model.fields.selection,name:account_crypto_conversion.selection__account_crypto_conversion_rule__target_kind__coin
+msgid "Another crypto asset"
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model_terms:ir.ui.view,arch_db:account_crypto_conversion.account_crypto_change_request_view_form
+msgid "Approve"
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model:ir.model.fields.selection,name:account_crypto_conversion.selection__account_crypto_change_request__state__approved
+msgid "Approved"
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_simulator_balance__asset
+msgid "Asset"
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_change_request__message_attachment_count
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_conversion__message_attachment_count
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_conversion_rule__message_attachment_count
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_exchange_account__message_attachment_count
+msgid "Attachment Count"
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_conversion__attempts
+msgid "Attempts"
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_conversion__average_price
+msgid "Average Price"
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_exchange_account__sim_balance_ids
+msgid "Balances"
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_exchange_account__access_can_read
+msgid "Can read"
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_exchange_account__access_can_trade
+msgid "Can trade"
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_exchange_account__access_can_withdraw
+msgid "Can withdraw"
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model_terms:ir.ui.view,arch_db:account_crypto_conversion.account_crypto_conversion_view_form
+msgid "Cancel"
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model_terms:ir.ui.view,arch_db:account_crypto_conversion.account_crypto_conversion_view_form
+msgid "Cancel this conversion?"
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model:ir.model.fields.selection,name:account_crypto_conversion.selection__account_crypto_log__kind__cancellation
+msgid "Cancellation"
+msgstr ""
+
+#. module: account_crypto_conversion
+#. odoo-python
+#: code:addons/account_crypto_conversion/models/account_crypto_conversion.py:0
+msgid "Cancellation of %(ref)s asked by %(user)s: %(done)s."
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model:ir.model.fields.selection,name:account_crypto_conversion.selection__account_crypto_change_request__state__cancelled
+#: model:ir.model.fields.selection,name:account_crypto_conversion.selection__account_crypto_conversion__state__cancelled
+#: model:ir.model.fields.selection,name:account_crypto_conversion.selection__account_crypto_simulator_order__state__cancelled
+msgid "Cancelled"
+msgstr ""
+
+#. module: account_crypto_conversion
+#. odoo-python
+#: code:addons/account_crypto_conversion/models/account_crypto_conversion.py:0
+msgid "Cancelled by %s."
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model:ir.model.fields.selection,name:account_crypto_conversion.selection__account_crypto_exchange_account__access_can_withdraw__unknown
+#: model:ir.model.fields.selection,name:account_crypto_conversion.selection__account_crypto_exchange_account__sim_withdraw__unknown
+msgid "Cannot tell"
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model:ir.model.fields.selection,name:account_crypto_conversion.selection__account_crypto_change_request__operation__write
+msgid "Change of settings"
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model:ir.model,name:account_crypto_conversion.model_account_crypto_change_request
+#: model:ir.model.fields.selection,name:account_crypto_conversion.selection__account_crypto_log__kind__change_request
+msgid "Change request"
+msgstr ""
+
+#. module: account_crypto_conversion
+#. odoo-python
+#: code:addons/account_crypto_conversion/models/account_crypto_change_request.py:0
+msgid "Change request %(id)s: %(name)s"
+msgstr ""
+
+#. module: account_crypto_conversion
+#. odoo-python
+#: code:addons/account_crypto_conversion/models/account_crypto_change_request.py:0
+msgid "Change request created"
+msgstr ""
+
+#. module: account_crypto_conversion
+#. odoo-python
+#: code:addons/account_crypto_conversion/models/account_crypto_change_request.py:0
+msgid "Change request to approve"
+msgstr ""
+
+#. module: account_crypto_conversion
+#. odoo-python
+#: code:addons/account_crypto_conversion/models/account_crypto_change_request.py:0
+#: model:ir.actions.act_window,name:account_crypto_conversion.account_crypto_change_request_action
+#: model:ir.ui.menu,name:account_crypto_conversion.menu_crypto_change_requests
+msgid "Change requests"
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_change_request__changes_display
+msgid "Changes"
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model_terms:ir.ui.view,arch_db:account_crypto_conversion.account_crypto_exchange_account_view_form
+msgid "Check permissions"
+msgstr ""
+
+#. module: account_crypto_conversion
+#. odoo-python
+#: code:addons/account_crypto_conversion/models/account_crypto_exchange_account.py:0
+msgid "Check the key's permissions before leaving dry run."
+msgstr ""
+
+#. module: account_crypto_conversion
+#. odoo-python
+#: code:addons/account_crypto_conversion/models/account_crypto_conversion_rule.py:0
+msgid "Choose another crypto asset as the target."
+msgstr ""
+
+#. module: account_crypto_conversion
+#. odoo-python
+#: code:addons/account_crypto_conversion/models/account_crypto_conversion_rule.py:0
+msgid "Choose the target currency."
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_simulator_order__client_ref
+msgid "Client Ref"
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_conversion__client_ref
+msgid "Client reference"
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_conversion__closed
+msgid "Closed"
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_conversion__closed_time
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_simulator_order__closed_time
+msgid "Closed Time"
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_simulator_order__coin
+msgid "Coin"
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model:ir.model,name:account_crypto_conversion.model_res_company
+msgid "Companies"
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_change_request__company_id
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_conversion__company_id
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_conversion_fill__company_id
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_conversion_rule__company_id
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_conversion_settings__company_id
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_exchange_account__company_id
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_simulator_balance__company_id
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_simulator_order__company_id
+msgid "Company"
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model:ir.model.fields.selection,name:account_crypto_conversion.selection__account_crypto_conversion_rule__threshold_unit__amount
+msgid "Company currency amount"
+msgstr ""
+
+#. module: account_crypto_conversion
+#. odoo-python
+#: code:addons/account_crypto_conversion/models/account_crypto_change_request.py:0
+msgid "Confirm the policy version."
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model:ir.model.fields.selection,name:account_crypto_conversion.selection__account_crypto_change_request__operation__confirm_policy
+msgid "Confirmation of a policy version"
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_exchange_account__withdraw_attested_at
+msgid "Confirmed at"
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_exchange_account__withdraw_attested_by_id
+msgid "Confirmed by"
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_exchange_account__connector
+msgid "Connector"
+msgstr ""
+
+#. module: account_crypto_conversion
+#. odoo-python
+#: code:addons/account_crypto_conversion/models/account_crypto_movement.py:0
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_conversion_fill__conversion_id
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_conversion_rule__conversion_ids
+msgid "Conversion"
+msgstr ""
+
+#. module: account_crypto_conversion
+#. odoo-python
+#: code:addons/account_crypto_conversion/models/account_crypto_conversion.py:0
+msgid "Conversion %(name)s of %(coin)s"
+msgstr ""
+
+#. module: account_crypto_conversion
+#. odoo-python
+#: code:addons/account_crypto_conversion/models/account_crypto_conversion.py:0
+msgid "Conversion %s"
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_exchange_account__conversion_count
+msgid "Conversion Count"
+msgstr ""
+
+#. module: account_crypto_conversion
+#. odoo-python
+#: code:addons/account_crypto_conversion/models/account_crypto_conversion.py:0
+msgid "Conversion failed"
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model:ir.model,name:account_crypto_conversion.model_account_crypto_conversion_fill
+msgid "Conversion fill"
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_conversion_rule__queue_display
+msgid "Conversion queue"
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model:ir.model,name:account_crypto_conversion.model_account_crypto_conversion_rule
+msgid "Conversion rule"
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model:ir.actions.act_window,name:account_crypto_conversion.account_crypto_conversion_rule_action
+#: model:ir.ui.menu,name:account_crypto_conversion.menu_crypto_conversion_rules
+msgid "Conversion rules"
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model:ir.actions.act_window,name:account_crypto_conversion.account_crypto_conversion_settings_action
+#: model:ir.model,name:account_crypto_conversion.model_account_crypto_conversion_settings
+#: model:ir.ui.menu,name:account_crypto_conversion.menu_crypto_conversion_settings
+msgid "Conversion settings"
+msgstr ""
+
+#. module: account_crypto_conversion
+#. odoo-python
+#: code:addons/account_crypto_conversion/models/account_crypto_exchange_account.py:0
+#: model:ir.actions.act_window,name:account_crypto_conversion.account_crypto_conversion_action
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_exchange_account__conversion_ids
+#: model:ir.ui.menu,name:account_crypto_conversion.menu_crypto_conversions
+#: model_terms:ir.ui.view,arch_db:account_crypto_conversion.account_crypto_exchange_account_view_form
+msgid "Conversions"
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model:ir.model.fields.selection,name:account_crypto_conversion.selection__account_crypto_coin_setting__on_receipt__convert
+msgid "Convert"
+msgstr ""
+
+#. module: account_crypto_conversion
+#. odoo-python
+#: code:addons/account_crypto_conversion/models/account_crypto_change_request.py:0
+msgid ""
+"Create the record first, then add it: this list is a protected setting."
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_change_request__create_uid
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_conversion__create_uid
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_conversion_fill__create_uid
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_conversion_rule__create_uid
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_conversion_settings__create_uid
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_exchange_account__create_uid
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_simulator_balance__create_uid
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_simulator_order__create_uid
+msgid "Created by"
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_change_request__create_date
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_conversion__create_date
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_conversion_fill__create_date
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_conversion_rule__create_date
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_conversion_settings__create_date
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_exchange_account__create_date
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_simulator_balance__create_date
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_simulator_order__create_date
+msgid "Created on"
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model:ir.model,name:account_crypto_conversion.model_account_crypto_policy
+msgid "Crypto accounting and tax policy"
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_conversion__coin_id
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_conversion_rule__coin_id
+msgid "Crypto asset"
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model:ir.model,name:account_crypto_conversion.model_account_crypto_log
+msgid "Crypto asset log"
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model:ir.model,name:account_crypto_conversion.model_account_crypto_place
+msgid "Crypto asset place"
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model:ir.model,name:account_crypto_conversion.model_account_crypto_coin_setting
+msgid "Crypto asset setting of a company"
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model:ir.actions.server,name:account_crypto_conversion.ir_cron_crypto_change_request_expiry_ir_actions_server
+msgid "Crypto assets: expire change requests"
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model:ir.actions.server,name:account_crypto_conversion.ir_cron_crypto_conversions_ir_actions_server
+msgid "Crypto assets: run conversions"
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model:ir.model,name:account_crypto_conversion.model_account_crypto_conversion
+msgid "Crypto conversion"
+msgstr ""
+
+#. module: account_crypto_conversion
+#. odoo-python
+#: code:addons/account_crypto_conversion/models/account_crypto_conversion.py:0
+#: code:addons/account_crypto_conversion/models/account_crypto_exchange_account.py:0
+msgid "Crypto log"
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model:ir.model,name:account_crypto_conversion.model_account_crypto_movement
+msgid "Crypto movement"
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model:ir.model,name:account_crypto_conversion.model_account_crypto_protected_mixin
+msgid "Crypto protected settings"
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model:ir.model.fields.selection,name:account_crypto_conversion.selection__account_crypto_conversion_rule__threshold_unit__quantity
+msgid "Crypto quantity"
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model:res.groups,name:account_crypto_conversion.group_crypto_admin
+msgid "Crypto treasury administrator"
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_conversion__currency_id
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_conversion_rule__currency_id
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_exchange_account__currency_id
+msgid "Currency"
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model:ir.model.fields.selection,name:account_crypto_conversion.selection__account_crypto_conversion__state__limit_reached
+msgid "Daily limit reached"
+msgstr ""
+
+#. module: account_crypto_conversion
+#. odoo-python
+#: code:addons/account_crypto_conversion/models/account_crypto_conversion_rule.py:0
+msgid "Daily limit reached: the conversion waits for the next day."
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model:ir.model.fields.selection,name:account_crypto_conversion.selection__account_crypto_conversion_rule__interval_unit__days
+msgid "Days"
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_change_request__decided_at
+msgid "Decided At"
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_change_request__approver_id
+msgid "Decided by"
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model_terms:ir.ui.view,arch_db:account_crypto_conversion.account_crypto_conversion_settings_view_form
+msgid "Discard"
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_change_request__display_name
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_coin_setting__display_name
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_conversion__display_name
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_conversion_fill__display_name
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_conversion_rule__display_name
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_conversion_settings__display_name
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_exchange_account__display_name
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_log__display_name
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_movement__display_name
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_place__display_name
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_policy__display_name
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_protected_mixin__display_name
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_remeasure_wizard__display_name
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_simulator_balance__display_name
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_simulator_order__display_name
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_res_company__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model:ir.model.fields.selection,name:account_crypto_conversion.selection__account_crypto_conversion__state__draft
+msgid "Draft"
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_exchange_account__dry_run
+msgid "Dry run"
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model:ir.model.constraint,message:account_crypto_conversion.constraint_account_crypto_conversion_client_ref_unique
+msgid "Each conversion has its own client reference."
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_exchange_account__environment
+msgid "Environment"
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_conversion__error
+msgid "Error"
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_conversion_rule__interval_number
+msgid "Every"
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_conversion__exchange_account_id
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_conversion_rule__exchange_account_id
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_simulator_balance__exchange_account_id
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_simulator_order__exchange_account_id
+msgid "Exchange Account"
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model:ir.model,name:account_crypto_conversion.model_account_crypto_exchange_account
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_place__exchange_account_id
+#: model_terms:ir.ui.view,arch_db:account_crypto_conversion.account_crypto_exchange_account_view_form
+msgid "Exchange account"
+msgstr ""
+
+#. module: account_crypto_conversion
+#. odoo-python
+#: code:addons/account_crypto_conversion/models/account_crypto_exchange_account.py:0
+msgid "Exchange account back in dry run"
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model:ir.actions.act_window,name:account_crypto_conversion.account_crypto_exchange_account_action
+#: model:ir.ui.menu,name:account_crypto_conversion.menu_crypto_exchange_accounts
+msgid "Exchange accounts"
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model:res.groups,comment:account_crypto_conversion.group_crypto_admin
+msgid "Exchange accounts, keys, switches and approvals of change requests."
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_conversion_fill__ref
+msgid "Exchange reference"
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model:ir.model.fields.selection,name:account_crypto_conversion.selection__account_crypto_change_request__state__expired
+#: model:ir.model.fields.selection,name:account_crypto_conversion.selection__account_crypto_simulator_order__state__expired
+msgid "Expired"
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_change_request__expires_at
+msgid "Expires At"
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model:ir.model.fields.selection,name:account_crypto_conversion.selection__account_crypto_conversion__state__failed
+#: model_terms:ir.ui.view,arch_db:account_crypto_conversion.account_crypto_conversion_view_search
+msgid "Failed"
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_conversion_fill__fee
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_simulator_order__fee
+msgid "Fee"
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_conversion_fill__fee_asset
+msgid "Fee Asset"
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_conversion__fee_total
+msgid "Fees"
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_conversion__fees
+msgid "Fees by asset"
+msgstr ""
+
+#. module: account_crypto_conversion
+#. odoo-python
+#: code:addons/account_crypto_conversion/models/account_crypto_conversion.py:0
+msgid "Fees in %s cannot be posted automatically; record them by hand."
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_conversion__filled_display
+#: model:ir.model.fields.selection,name:account_crypto_conversion.selection__account_crypto_conversion__state__filled
+#: model:ir.model.fields.selection,name:account_crypto_conversion.selection__account_crypto_simulator_order__state__filled
+#: model_terms:ir.ui.view,arch_db:account_crypto_conversion.account_crypto_conversion_view_search
+msgid "Filled"
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_conversion__filled_atomic
+msgid "Filled (atomic units)"
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_simulator_order__filled_atomic
+msgid "Filled Atomic"
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_conversion__fill_ids
+msgid "Fills"
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_change_request__message_follower_ids
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_conversion__message_follower_ids
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_conversion_rule__message_follower_ids
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_exchange_account__message_follower_ids
+msgid "Followers"
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_change_request__message_partner_ids
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_conversion__message_partner_ids
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_conversion_rule__message_partner_ids
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_exchange_account__message_partner_ids
+msgid "Followers (Partners)"
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model:ir.model.fields,help:account_crypto_conversion.field_account_crypto_change_request__activity_type_icon
+#: model:ir.model.fields,help:account_crypto_conversion.field_account_crypto_conversion__activity_type_icon
+#: model:ir.model.fields,help:account_crypto_conversion.field_account_crypto_exchange_account__activity_type_icon
+msgid "Font awesome icon e.g. fa-tasks"
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_conversion__funds_seen_atomic
+msgid "Funds Seen Atomic"
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_conversion__gross
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_simulator_order__gross
+msgid "Gross"
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_change_request__has_message
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_conversion__has_message
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_conversion_rule__has_message
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_exchange_account__has_message
+msgid "Has Message"
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model:ir.model.fields,help:account_crypto_conversion.field_account_crypto_conversion_rule__time_of_day
+msgid "Hour of the day in the company's time zone."
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_exchange_account__withdraw_attested
+msgid "I confirm that this key has no withdrawal permission"
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_change_request__id
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_coin_setting__id
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_conversion__id
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_conversion_fill__id
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_conversion_rule__id
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_conversion_settings__id
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_exchange_account__id
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_log__id
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_movement__id
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_place__id
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_policy__id
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_protected_mixin__id
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_remeasure_wizard__id
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_simulator_balance__id
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_simulator_order__id
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_res_company__id
+msgid "ID"
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_change_request__activity_exception_icon
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_conversion__activity_exception_icon
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_exchange_account__activity_exception_icon
+msgid "Icon"
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model:ir.model.fields,help:account_crypto_conversion.field_account_crypto_change_request__activity_exception_icon
+#: model:ir.model.fields,help:account_crypto_conversion.field_account_crypto_conversion__activity_exception_icon
+#: model:ir.model.fields,help:account_crypto_conversion.field_account_crypto_exchange_account__activity_exception_icon
+msgid "Icon to indicate an exception activity."
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model:ir.model.fields,help:account_crypto_conversion.field_account_crypto_change_request__message_needaction
+#: model:ir.model.fields,help:account_crypto_conversion.field_account_crypto_conversion__message_needaction
+#: model:ir.model.fields,help:account_crypto_conversion.field_account_crypto_conversion_rule__message_needaction
+#: model:ir.model.fields,help:account_crypto_conversion.field_account_crypto_exchange_account__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model:ir.model.fields,help:account_crypto_conversion.field_account_crypto_change_request__message_has_error
+#: model:ir.model.fields,help:account_crypto_conversion.field_account_crypto_change_request__message_has_sms_error
+#: model:ir.model.fields,help:account_crypto_conversion.field_account_crypto_conversion__message_has_error
+#: model:ir.model.fields,help:account_crypto_conversion.field_account_crypto_conversion__message_has_sms_error
+#: model:ir.model.fields,help:account_crypto_conversion.field_account_crypto_conversion_rule__message_has_error
+#: model:ir.model.fields,help:account_crypto_conversion.field_account_crypto_conversion_rule__message_has_sms_error
+#: model:ir.model.fields,help:account_crypto_conversion.field_account_crypto_exchange_account__message_has_error
+#: model:ir.model.fields,help:account_crypto_conversion.field_account_crypto_exchange_account__message_has_sms_error
+msgid "If checked, some messages have a delivery error."
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model_terms:ir.ui.view,arch_db:account_crypto_conversion.account_crypto_conversion_view_search
+msgid "In progress"
+msgstr ""
+
+#. module: account_crypto_conversion
+#. odoo-python
+#: code:addons/account_crypto_conversion/models/account_crypto_simulator.py:0
+msgid "Insufficient funds (simulator)."
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_conversion_rule__interval_unit
+msgid "Interval Unit"
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_change_request__message_is_follower
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_conversion__message_is_follower
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_conversion_rule__message_is_follower
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_exchange_account__message_is_follower
+msgid "Is Follower"
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_exchange_account__key_status
+msgid "Key"
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_exchange_account__key_saved_at
+msgid "Key Saved At"
+msgstr ""
+
+#. module: account_crypto_conversion
+#. odoo-python
+#: code:addons/account_crypto_conversion/models/account_crypto_simulator.py:0
+msgid "Key refused by the exchange: %s"
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_exchange_account__key_saved_by_id
+msgid "Key saved by"
+msgstr ""
+
+#. module: account_crypto_conversion
+#. odoo-python
+#: code:addons/account_crypto_conversion/models/account_crypto_exchange_account.py:0
+msgid "Key saved on %(date)s by %(user)s"
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_log__kind
+msgid "Kind"
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_conversion_rule__last_run_at
+msgid "Last Run At"
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_conversion_rule__last_run_message
+msgid "Last Run Message"
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_change_request__write_uid
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_conversion__write_uid
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_conversion_fill__write_uid
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_conversion_rule__write_uid
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_conversion_settings__write_uid
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_exchange_account__write_uid
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_simulator_balance__write_uid
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_simulator_order__write_uid
+msgid "Last Updated by"
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_change_request__write_date
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_conversion__write_date
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_conversion_fill__write_date
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_conversion_rule__write_date
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_conversion_settings__write_date
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_exchange_account__write_date
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_simulator_balance__write_date
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_simulator_order__write_date
+msgid "Last Updated on"
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_exchange_account__access_checked_at
+msgid "Last access check"
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model:ir.model.fields,help:account_crypto_conversion.field_account_crypto_exchange_account__limits_reserved_at
+msgid "Last time a conversion reserved room in the daily limit."
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model_terms:ir.ui.view,arch_db:account_crypto_conversion.account_crypto_exchange_account_view_form
+msgid "Limits"
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_exchange_account__limits_reserved_at
+msgid "Limits Reserved At"
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model_terms:ir.ui.view,arch_db:account_crypto_conversion.account_crypto_conversion_view_form
+#: model_terms:ir.ui.view,arch_db:account_crypto_conversion.account_crypto_exchange_account_view_form
+msgid "Log"
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model_terms:ir.ui.view,arch_db:account_crypto_conversion.account_crypto_exchange_account_view_form
+msgid "Mark unknown orders as reviewed"
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_conversion__market
+msgid "Market"
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_exchange_account__max_attempts
+msgid "Maximum attempts per conversion"
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_exchange_account__limit_max_conversion
+msgid "Maximum per conversion"
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_exchange_account__limit_max_day
+msgid "Maximum per day"
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_exchange_account__max_deviation_pct
+msgid "Maximum price deviation (%)"
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_change_request__message_has_error
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_conversion__message_has_error
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_conversion_rule__message_has_error
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_exchange_account__message_has_error
+msgid "Message Delivery error"
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_change_request__message_ids
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_conversion__message_ids
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_conversion_rule__message_ids
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_exchange_account__message_ids
+msgid "Messages"
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_conversion_rule__min_keep_text
+msgid "Minimum balance to keep"
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_exchange_account__limit_min_conversion
+msgid "Minimum per conversion"
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_change_request__res_model
+msgid "Model"
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model:ir.model.fields.selection,name:account_crypto_conversion.selection__account_crypto_conversion_rule__target_kind__money
+msgid "Money"
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_exchange_account__journal_ids
+msgid "Money journals"
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_conversion__movement_id
+#: model_terms:ir.ui.view,arch_db:account_crypto_conversion.account_crypto_conversion_view_form
+msgid "Movement"
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_exchange_account__movements_scanned_until
+msgid "Movements Scanned Until"
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_change_request__my_activity_date_deadline
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_conversion__my_activity_date_deadline
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_exchange_account__my_activity_date_deadline
+msgid "My Activity Deadline"
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_conversion__name
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_exchange_account__name
+msgid "Name"
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_conversion__needs_posting
+msgid "Needs Posting"
+msgstr ""
+
+#. module: account_crypto_conversion
+#. odoo-python
+#: code:addons/account_crypto_conversion/models/account_crypto_exchange_account.py:0
+msgid "Network call blocked during tests"
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_exchange_account__api_key_input
+msgid "New API key"
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_exchange_account__api_secret_input
+msgid "New API secret"
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_change_request__changes
+msgid "New values"
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model:ir.model.fields,help:account_crypto_conversion.field_account_crypto_change_request__changes
+msgid "New values; secrets appear as dots and are kept apart."
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_change_request__activity_date_deadline
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_conversion__activity_date_deadline
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_exchange_account__activity_date_deadline
+msgid "Next Activity Deadline"
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_change_request__activity_summary
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_conversion__activity_summary
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_exchange_account__activity_summary
+msgid "Next Activity Summary"
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_change_request__activity_type_id
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_conversion__activity_type_id
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_exchange_account__activity_type_id
+msgid "Next Activity Type"
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_conversion_rule__next_run
+msgid "Next Run"
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_exchange_account__sim_auth_error
+msgid "Next calls: key refused"
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_exchange_account__sim_timeout_next
+msgid "Next order: time out"
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_exchange_account__sim_insufficient_funds
+msgid "Next orders: insufficient funds"
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_exchange_account__sim_partial_pct
+msgid "Next orders: partial fill (%)"
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_exchange_account__sim_price_move_pct
+msgid "Next quotes: price moved (%)"
+msgstr ""
+
+#. module: account_crypto_conversion
+#. odoo-python
+#: code:addons/account_crypto_conversion/models/account_crypto_change_request.py:0
+#: model:ir.model.fields.selection,name:account_crypto_conversion.selection__account_crypto_exchange_account__access_can_withdraw__no
+#: model:ir.model.fields.selection,name:account_crypto_conversion.selection__account_crypto_exchange_account__sim_withdraw__no
+msgid "No"
+msgstr ""
+
+#. module: account_crypto_conversion
+#. odoo-python
+#: code:addons/account_crypto_conversion/models/account_crypto_conversion.py:0
+msgid ""
+"No clear answer to the order; its status will be asked by client reference: "
+"%s"
+msgstr ""
+
+#. module: account_crypto_conversion
+#. odoo-python
+#: code:addons/account_crypto_conversion/models/account_crypto_exchange_account.py:0
+msgid "No key saved"
+msgstr ""
+
+#. module: account_crypto_conversion
+#. odoo-python
+#: code:addons/account_crypto_conversion/models/account_crypto_conversion_rule.py:0
+msgid "Nothing to convert."
+msgstr ""
+
+#. module: account_crypto_conversion
+#. odoo-python
+#: code:addons/account_crypto_conversion/models/account_crypto_conversion.py:0
+msgid "Nothing was filled."
+msgstr ""
+
+#. module: account_crypto_conversion
+#. odoo-python
+#: code:addons/account_crypto_conversion/models/account_crypto_conversion.py:0
+msgid "Nothing was received."
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_change_request__message_needaction_counter
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_conversion__message_needaction_counter
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_conversion_rule__message_needaction_counter
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_exchange_account__message_needaction_counter
+msgid "Number of Actions"
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_change_request__message_has_error_counter
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_conversion__message_has_error_counter
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_conversion_rule__message_has_error_counter
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_exchange_account__message_has_error_counter
+msgid "Number of errors"
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model:ir.model.fields,help:account_crypto_conversion.field_account_crypto_change_request__message_needaction_counter
+#: model:ir.model.fields,help:account_crypto_conversion.field_account_crypto_conversion__message_needaction_counter
+#: model:ir.model.fields,help:account_crypto_conversion.field_account_crypto_conversion_rule__message_needaction_counter
+#: model:ir.model.fields,help:account_crypto_conversion.field_account_crypto_exchange_account__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model:ir.model.fields,help:account_crypto_conversion.field_account_crypto_change_request__message_has_error_counter
+#: model:ir.model.fields,help:account_crypto_conversion.field_account_crypto_conversion__message_has_error_counter
+#: model:ir.model.fields,help:account_crypto_conversion.field_account_crypto_conversion_rule__message_has_error_counter
+#: model:ir.model.fields,help:account_crypto_conversion.field_account_crypto_exchange_account__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model:ir.model.fields,help:account_crypto_conversion.field_res_company__crypto_live_conversions
+msgid "Off by default. While off, no order reaches any exchange (R56)."
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_coin_setting__on_receipt
+#: model:ir.model.fields.selection,name:account_crypto_conversion.selection__account_crypto_conversion_rule__trigger__on_receipt
+msgid "On receipt"
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model:ir.model.constraint,message:account_crypto_conversion.constraint_account_crypto_simulator_balance_asset_unique
+msgid "One balance per asset."
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model:ir.model.fields,help:account_crypto_conversion.field_account_crypto_exchange_account__journal_ids
+msgid "One bank journal per currency the account sells into."
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model:ir.model.fields,help:account_crypto_conversion.field_account_crypto_exchange_account__place_ids
+msgid "One place of kind exchange per crypto asset the account trades."
+msgstr ""
+
+#. module: account_crypto_conversion
+#. odoo-python
+#: code:addons/account_crypto_conversion/models/account_crypto_change_request.py:0
+msgid "Only a draft version can be confirmed."
+msgstr ""
+
+#. module: account_crypto_conversion
+#. odoo-python
+#: code:addons/account_crypto_conversion/models/account_crypto_change_request.py:0
+msgid "Only a pending request can be approved."
+msgstr ""
+
+#. module: account_crypto_conversion
+#. odoo-python
+#: code:addons/account_crypto_conversion/models/account_crypto_change_request.py:0
+msgid "Only a pending request can be cancelled."
+msgstr ""
+
+#. module: account_crypto_conversion
+#. odoo-python
+#: code:addons/account_crypto_conversion/models/account_crypto_change_request.py:0
+msgid "Only a pending request can be rejected."
+msgstr ""
+
+#. module: account_crypto_conversion
+#. odoo-python
+#: code:addons/account_crypto_conversion/models/account_crypto_place.py:0
+msgid ""
+"Only a place of kind exchange account or swap service belongs to an exchange"
+" account."
+msgstr ""
+
+#. module: account_crypto_conversion
+#. odoo-python
+#: code:addons/account_crypto_conversion/models/account_crypto_exchange_account.py:0
+msgid "Only crypto treasury administrators change exchange accounts."
+msgstr ""
+
+#. module: account_crypto_conversion
+#. odoo-python
+#: code:addons/account_crypto_conversion/wizards/account_crypto_conversion_settings.py:0
+msgid "Only crypto treasury administrators change these settings."
+msgstr ""
+
+#. module: account_crypto_conversion
+#. odoo-python
+#: code:addons/account_crypto_conversion/models/account_crypto_change_request.py:0
+msgid "Only crypto treasury administrators decide on change requests."
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model:ir.model.fields.selection,name:account_crypto_conversion.selection__account_crypto_simulator_order__state__open
+msgid "Open"
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_change_request__operation
+msgid "Operation"
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_simulator_order__order_ref
+msgid "Order Ref"
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_conversion__order_ref
+msgid "Order reference"
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model:ir.model.fields.selection,name:account_crypto_conversion.selection__account_crypto_log__kind__order_sent
+msgid "Order sent"
+msgstr ""
+
+#. module: account_crypto_conversion
+#. odoo-python
+#: code:addons/account_crypto_conversion/models/account_crypto_conversion_rule.py:0
+msgid "Order sent for %s."
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model:ir.model.fields.selection,name:account_crypto_conversion.selection__account_crypto_log__kind__status
+msgid "Order status"
+msgstr ""
+
+#. module: account_crypto_conversion
+#. odoo-python
+#: code:addons/account_crypto_conversion/models/account_crypto_conversion.py:0
+msgid "Order to sell %(qty)s for %(target)s sent with reference %(ref)s."
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_exchange_account__sim_order_ids
+msgid "Orders"
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model:ir.model.fields,help:account_crypto_conversion.field_account_crypto_exchange_account__sim_partial_pct
+msgid "Orders fill this percentage, then expire."
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model:ir.model.fields.selection,name:account_crypto_conversion.selection__account_crypto_conversion__state__partially_filled
+msgid "Partially filled"
+msgstr ""
+
+#. module: account_crypto_conversion
+#. odoo-python
+#: code:addons/account_crypto_conversion/models/account_crypto_exchange_account.py:0
+msgid "Path not allowed by design: %s"
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model:ir.model.fields.selection,name:account_crypto_conversion.selection__account_crypto_change_request__state__pending
+#: model_terms:ir.ui.view,arch_db:account_crypto_conversion.account_crypto_change_request_view_search
+msgid "Pending"
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_conversion_settings__pending_request_count
+msgid "Pending Request Count"
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_coin_setting__pending_request_count
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_conversion_rule__pending_request_count
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_exchange_account__pending_request_count
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_place__pending_request_count
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_policy__pending_request_count
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_protected_mixin__pending_request_count
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_res_company__pending_request_count
+msgid "Pending change requests"
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_movement__conversion_pending
+msgid "Pending conversion"
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model_terms:ir.ui.view,arch_db:account_crypto_conversion.account_crypto_conversion_rule_view_form
+#: model_terms:ir.ui.view,arch_db:account_crypto_conversion.account_crypto_exchange_account_view_form
+msgid "Pending requests"
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model:ir.model,name:account_crypto_conversion.model_account_crypto_remeasure_wizard
+msgid "Period-end remeasurement"
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_conversion__place_id
+msgid "Place"
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_exchange_account__place_ids
+msgid "Places"
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model_terms:ir.ui.view,arch_db:account_crypto_conversion.account_crypto_exchange_account_view_form
+msgid "Places and journals"
+msgstr ""
+
+#. module: account_crypto_conversion
+#. odoo-python
+#: code:addons/account_crypto_conversion/models/account_crypto_change_request.py:0
+msgid ""
+"Policy version %(name)s confirmed: requested by %(requester)s, approved by "
+"%(approver)s."
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_conversion_fill__price
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_simulator_order__price
+msgid "Price"
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model:ir.model.fields.selection,name:account_crypto_conversion.selection__account_crypto_conversion__state__price_moved
+msgid "Price out of range"
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model:ir.model.fields,help:account_crypto_conversion.field_account_crypto_exchange_account__sim_price
+msgid ""
+"Price per unit in the target; empty: the latest price record of the crypto "
+"asset."
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model:ir.model.fields.selection,name:account_crypto_conversion.selection__account_crypto_exchange_account__environment__production
+msgid "Production"
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_conversion_fill__quantity_display
+msgid "Quantity"
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_conversion_fill__quantity_atomic
+msgid "Quantity (atomic units)"
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_simulator_order__quantity_atomic
+msgid "Quantity Atomic"
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model:ir.model.fields,help:account_crypto_conversion.field_account_crypto_conversion_rule__min_keep_text
+msgid "Quantity at the exchange place that is never sold."
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_conversion__quantity_display
+msgid "Quantity requested"
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_conversion__quantity_atomic
+msgid "Quantity requested (atomic units)"
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_conversion__queue_atomic
+msgid "Queue when created"
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_movement__crypto_queue_atomic
+msgid "Queued for conversion (atomic units)"
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model:ir.model.fields.selection,name:account_crypto_conversion.selection__account_crypto_log__kind__quote
+msgid "Quote"
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_conversion__quote_expires_at
+msgid "Quote Expires At"
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_conversion__quote_fee_asset
+msgid "Quote Fee Asset"
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_conversion__quote_firm
+msgid "Quote Firm"
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_conversion__quote_price
+msgid "Quote Price"
+msgstr ""
+
+#. module: account_crypto_conversion
+#. odoo-python
+#: code:addons/account_crypto_conversion/models/account_crypto_conversion.py:0
+msgid ""
+"Quote for %(qty)s: %(price)s %(target)s per unit, gross %(gross)s, fee "
+"%(fee)s."
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_conversion__quote_ref
+msgid "Quote reference"
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_exchange_account__quote_validity
+msgid "Quote validity (seconds)"
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model:ir.model.fields.selection,name:account_crypto_conversion.selection__account_crypto_conversion__state__quoted
+msgid "Quoted"
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_conversion__quote_fee
+msgid "Quoted fee"
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_conversion__quote_gross
+msgid "Quoted gross"
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model:ir.model.fields,help:account_crypto_conversion.field_account_crypto_exchange_account__sim_price_move_pct
+msgid "Quotes differ from the ticker by this percentage (negative: lower)."
+msgstr ""
+
+#. module: account_crypto_conversion
+#. odoo-python
+#: code:addons/account_crypto_conversion/models/account_crypto_conversion_rule.py:0
+msgid "Real conversions are turned off"
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_change_request__res_id
+#: model_terms:ir.ui.view,arch_db:account_crypto_conversion.account_crypto_change_request_view_form
+msgid "Record"
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_change_request__record_name
+msgid "Record name"
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_conversion__reference_price
+msgid "Reference Price"
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model_terms:ir.ui.view,arch_db:account_crypto_conversion.account_crypto_change_request_view_form
+msgid "Reject"
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model:ir.model.fields.selection,name:account_crypto_conversion.selection__account_crypto_change_request__state__rejected
+msgid "Rejected"
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_change_request__requested_at
+msgid "Requested At"
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_change_request__requester_id
+msgid "Requested by"
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_conversion_settings__crypto_two_person
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_res_company__crypto_two_person
+msgid "Require approval by a second person"
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_change_request__activity_user_id
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_conversion__activity_user_id
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_exchange_account__activity_user_id
+msgid "Responsible User"
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_conversion__rule_id
+msgid "Rule"
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model_terms:ir.ui.view,arch_db:account_crypto_conversion.account_crypto_conversion_rule_view_form
+msgid "Run now"
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_change_request__message_has_sms_error
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_conversion__message_has_sms_error
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_conversion_rule__message_has_sms_error
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_exchange_account__message_has_sms_error
+msgid "SMS Delivery error"
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model_terms:ir.ui.view,arch_db:account_crypto_conversion.account_crypto_conversion_settings_view_form
+msgid "Save"
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model:ir.model.fields.selection,name:account_crypto_conversion.selection__account_crypto_conversion_rule__trigger__schedule
+msgid "Scheduled"
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_change_request__secret_payload
+msgid "Secret Payload"
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model:ir.model.fields,help:account_crypto_conversion.field_account_crypto_change_request__secret_payload
+msgid ""
+"Secrets of the change, encrypted with the database secret until the request "
+"is applied; erased afterwards."
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_conversion_rule__target_kind
+msgid "Sell into"
+msgstr ""
+
+#. module: account_crypto_conversion
+#. odoo-python
+#: code:addons/account_crypto_conversion/models/account_crypto_exchange_account.py:0
+msgid ""
+"Set every limit before leaving dry run:\n"
+"%s"
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_conversion_rule__share_pct
+msgid "Share of each receipt to convert (%)"
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model:ir.model.fields.selection,name:account_crypto_conversion.selection__account_crypto_conversion__state__simulated
+#: model_terms:ir.ui.view,arch_db:account_crypto_conversion.account_crypto_conversion_view_search
+msgid "Simulated"
+msgstr ""
+
+#. module: account_crypto_conversion
+#. odoo-python
+#: code:addons/account_crypto_conversion/models/account_crypto_conversion_rule.py:0
+msgid "Simulated (dry run)."
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model:ir.model.fields.selection,name:account_crypto_conversion.selection__account_crypto_log__kind__simulated_order
+msgid "Simulated order"
+msgstr ""
+
+#. module: account_crypto_conversion
+#. odoo-python
+#: code:addons/account_crypto_conversion/models/account_crypto_conversion.py:0
+msgid ""
+"Simulated order: sell %(qty)s for %(target)s at %(price)s, gross %(gross)s, "
+"fee %(fee)s."
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model_terms:ir.ui.view,arch_db:account_crypto_conversion.account_crypto_exchange_account_view_form
+msgid "Simulator"
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model:ir.model.fields.selection,name:account_crypto_conversion.selection__account_crypto_exchange_account__connector__simulator
+msgid "Simulator (no exchange)"
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model:ir.model,name:account_crypto_conversion.model_account_crypto_simulator_balance
+msgid "Simulator balance"
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_exchange_account__sim_fee_pct
+msgid "Simulator fee (%)"
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model:ir.model,name:account_crypto_conversion.model_account_crypto_simulator_order
+msgid "Simulator order"
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_exchange_account__sim_price
+msgid "Simulator price"
+msgstr ""
+
+#. module: account_crypto_conversion
+#. odoo-python
+#: code:addons/account_crypto_conversion/models/account_crypto_simulator.py:0
+msgid "Simulator: no connection to any exchange."
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_change_request__state
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_conversion__state
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_simulator_order__state
+msgid "State"
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_conversion_rule__status_message
+msgid "Status"
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model:ir.model.fields,help:account_crypto_conversion.field_account_crypto_change_request__activity_state
+#: model:ir.model.fields,help:account_crypto_conversion.field_account_crypto_conversion__activity_state
+#: model:ir.model.fields,help:account_crypto_conversion.field_account_crypto_exchange_account__activity_state
+msgid ""
+"Status based on activities\n"
+"Overdue: Due date is already passed\n"
+"Today: Activity date is today\n"
+"Planned: Future activities."
+msgstr ""
+
+#. module: account_crypto_conversion
+#. odoo-python
+#: code:addons/account_crypto_conversion/models/account_crypto_conversion.py:0
+msgid "Status of %(ref)s: %(state)s, filled %(filled)s."
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model:ir.model.fields.selection,name:account_crypto_conversion.selection__account_crypto_conversion__state__submitted
+msgid "Submitted"
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_conversion__submitted_at
+msgid "Submitted At"
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_conversion__submitted_date
+msgid "Submitted Date"
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_conversion__target_code
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_simulator_order__target
+msgid "Target"
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_conversion__target_coin_id
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_conversion_rule__target_coin_id
+msgid "Target crypto asset"
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_conversion__target_currency_id
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_conversion_rule__target_currency_id
+msgid "Target currency"
+msgstr ""
+
+#. module: account_crypto_conversion
+#. odoo-python
+#: code:addons/account_crypto_conversion/models/account_crypto_change_request.py:0
+msgid ""
+"The change waits for the approval of another crypto treasury administrator."
+msgstr ""
+
+#. module: account_crypto_conversion
+#. odoo-python
+#: code:addons/account_crypto_conversion/models/account_crypto_exchange_account.py:0
+msgid "The connector %(connector)s does not implement %(method)s."
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model:ir.model.fields,help:account_crypto_conversion.field_account_crypto_conversion__closed
+msgid "The conversion is final: nothing more happens at the exchange."
+msgstr ""
+
+#. module: account_crypto_conversion
+#. odoo-python
+#: code:addons/account_crypto_conversion/models/account_crypto_conversion.py:0
+msgid "The exchange accepted the order %(ref)s: %(detail)s"
+msgstr ""
+
+#. module: account_crypto_conversion
+#. odoo-python
+#: code:addons/account_crypto_conversion/models/account_crypto_conversion.py:0
+#: code:addons/account_crypto_conversion/models/account_crypto_conversion_rule.py:0
+msgid "The exchange account has no money journal in %s."
+msgstr ""
+
+#. module: account_crypto_conversion
+#. odoo-python
+#: code:addons/account_crypto_conversion/models/account_crypto_conversion_rule.py:0
+msgid "The exchange account has no place for %s."
+msgstr ""
+
+#. module: account_crypto_conversion
+#. odoo-python
+#: code:addons/account_crypto_conversion/models/account_crypto_conversion_rule.py:0
+msgid "The exchange account is not active"
+msgstr ""
+
+#. module: account_crypto_conversion
+#. odoo-python
+#: code:addons/account_crypto_conversion/models/account_crypto_exchange_account.py:0
+#: code:addons/account_crypto_conversion/models/account_crypto_simulator.py:0
+msgid "The exchange did not answer in time."
+msgstr ""
+
+#. module: account_crypto_conversion
+#. odoo-python
+#: code:addons/account_crypto_conversion/models/account_crypto_conversion_rule.py:0
+msgid "The exchange does not offer %(coin)s/%(target)s for this account."
+msgstr ""
+
+#. module: account_crypto_conversion
+#. odoo-python
+#: code:addons/account_crypto_conversion/models/account_crypto_exchange_account.py:0
+msgid ""
+"The exchange does not tell whether this key can withdraw. Tick “I confirm "
+"that this key has no withdrawal permission” before leaving dry run."
+msgstr ""
+
+#. module: account_crypto_conversion
+#. odoo-python
+#: code:addons/account_crypto_conversion/models/account_crypto_conversion_rule.py:0
+msgid "The exchange gave no price."
+msgstr ""
+
+#. module: account_crypto_conversion
+#. odoo-python
+#: code:addons/account_crypto_conversion/models/account_crypto_conversion.py:0
+msgid ""
+"The exchange has not given an order reference yet; try again after the next "
+"run."
+msgstr ""
+
+#. module: account_crypto_conversion
+#. odoo-python
+#: code:addons/account_crypto_conversion/models/account_crypto_conversion.py:0
+msgid "The exchange rejected the order."
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model:ir.model.fields,help:account_crypto_conversion.field_account_crypto_exchange_account__sim_timeout_next
+msgid "The next order is recorded but the call times out."
+msgstr ""
+
+#. module: account_crypto_conversion
+#. odoo-python
+#: code:addons/account_crypto_conversion/models/account_crypto_conversion.py:0
+msgid "The order expired unfilled."
+msgstr ""
+
+#. module: account_crypto_conversion
+#. odoo-python
+#: code:addons/account_crypto_conversion/models/account_crypto_conversion.py:0
+msgid "The order was cancelled."
+msgstr ""
+
+#. module: account_crypto_conversion
+#. odoo-python
+#: code:addons/account_crypto_conversion/models/account_crypto_conversion.py:0
+msgid "The price moved more than allowed"
+msgstr ""
+
+#. module: account_crypto_conversion
+#. odoo-python
+#: code:addons/account_crypto_conversion/models/account_crypto_conversion_rule.py:0
+msgid "The queue is below the market's minimum quantity."
+msgstr ""
+
+#. module: account_crypto_conversion
+#. odoo-python
+#: code:addons/account_crypto_conversion/models/account_crypto_conversion_rule.py:0
+msgid "The queue is empty."
+msgstr ""
+
+#. module: account_crypto_conversion
+#. odoo-python
+#: code:addons/account_crypto_conversion/models/account_crypto_conversion_rule.py:0
+msgid ""
+"The queue is worth %(value)s, below the minimum per conversion: waiting for "
+"more."
+msgstr ""
+
+#. module: account_crypto_conversion
+#. odoo-python
+#: code:addons/account_crypto_conversion/models/account_crypto_conversion.py:0
+msgid "The quote differs %(dev)s %% from the reference price."
+msgstr ""
+
+#. module: account_crypto_conversion
+#. odoo-python
+#: code:addons/account_crypto_conversion/models/account_crypto_conversion.py:0
+msgid "The quotes expired before sending."
+msgstr ""
+
+#. module: account_crypto_conversion
+#. odoo-python
+#: code:addons/account_crypto_conversion/models/account_crypto_change_request.py:0
+msgid "The record of this request no longer exists."
+msgstr ""
+
+#. module: account_crypto_conversion
+#. odoo-python
+#: code:addons/account_crypto_conversion/models/account_crypto_conversion_rule.py:0
+msgid "The rule is not active"
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model:ir.model.fields,help:account_crypto_conversion.field_account_crypto_movement__crypto_queue_atomic
+msgid "The share of this receipt added to the conversion queue (R45)."
+msgstr ""
+
+#. module: account_crypto_conversion
+#. odoo-python
+#: code:addons/account_crypto_conversion/models/account_crypto_conversion_rule.py:0
+msgid "The share to convert is between 1 and 100 %."
+msgstr ""
+
+#. module: account_crypto_conversion
+#. odoo-python
+#: code:addons/account_crypto_conversion/models/account_crypto_simulator.py:0
+msgid "The simulator has no price for %(coin)s/%(target)s."
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model_terms:ir.ui.view,arch_db:account_crypto_conversion.account_crypto_exchange_account_view_form
+msgid ""
+"The simulator never connects to an exchange. Outside automated tests it "
+"always works in dry run."
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model:ir.model.constraint,message:account_crypto_conversion.constraint_account_crypto_simulator_order_client_ref_unique
+msgid "The simulator never creates two orders with the same client reference."
+msgstr ""
+
+#. module: account_crypto_conversion
+#. odoo-python
+#: code:addons/account_crypto_conversion/models/account_crypto_conversion_rule.py:0
+msgid "The threshold amount must be positive."
+msgstr ""
+
+#. module: account_crypto_conversion
+#. odoo-python
+#: code:addons/account_crypto_conversion/models/account_crypto_conversion_rule.py:0
+msgid "The threshold quantity must be positive."
+msgstr ""
+
+#. module: account_crypto_conversion
+#. odoo-python
+#: code:addons/account_crypto_conversion/models/account_crypto_conversion_rule.py:0
+msgid "The trigger is not due yet."
+msgstr ""
+
+#. module: account_crypto_conversion
+#. odoo-python
+#: code:addons/account_crypto_conversion/models/account_crypto_conversion.py:0
+#: code:addons/account_crypto_conversion/models/account_crypto_conversion_rule.py:0
+msgid "There is no price of %s."
+msgstr ""
+
+#. module: account_crypto_conversion
+#. odoo-python
+#: code:addons/account_crypto_conversion/models/account_crypto_conversion.py:0
+msgid "This conversion is already final."
+msgstr ""
+
+#. module: account_crypto_conversion
+#. odoo-python
+#: code:addons/account_crypto_conversion/models/account_crypto_exchange_account.py:0
+msgid ""
+"This key can withdraw funds. Create a key without withdrawal permission."
+msgstr ""
+
+#. module: account_crypto_conversion
+#. odoo-python
+#: code:addons/account_crypto_conversion/models/account_crypto_exchange_account.py:0
+msgid "This key cannot create orders; the account cannot leave dry run."
+msgstr ""
+
+#. module: account_crypto_conversion
+#. odoo-python
+#: code:addons/account_crypto_conversion/models/account_crypto_change_request.py:0
+msgid "This request is more than %s days old and has expired."
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_conversion_rule__threshold_amount
+msgid "Threshold Amount"
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_conversion_rule__threshold_unit
+msgid "Threshold Unit"
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_conversion_rule__threshold_quantity_text
+msgid "Threshold quantity"
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model:ir.model.fields.selection,name:account_crypto_conversion.selection__account_crypto_log__kind__ticker
+msgid "Ticker"
+msgstr ""
+
+#. module: account_crypto_conversion
+#. odoo-python
+#: code:addons/account_crypto_conversion/models/account_crypto_conversion_rule.py:0
+msgid "Ticker %(coin)s/%(target)s: bid %(bid)s."
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_conversion_fill__time
+msgid "Time"
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_conversion_rule__time_of_day
+msgid "Time Of Day"
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_conversion_rule__trigger
+msgid "Trigger"
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model:ir.model.fields,help:account_crypto_conversion.field_account_crypto_change_request__activity_exception_decoration
+#: model:ir.model.fields,help:account_crypto_conversion.field_account_crypto_conversion__activity_exception_decoration
+#: model:ir.model.fields,help:account_crypto_conversion.field_account_crypto_exchange_account__activity_exception_decoration
+msgid "Type of the exception activity on record."
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model:ir.model.fields,help:account_crypto_conversion.field_account_crypto_exchange_account__api_key_input
+#: model:ir.model.fields,help:account_crypto_conversion.field_account_crypto_exchange_account__api_secret_input
+msgid "Typed once; never shown again after saving."
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_exchange_account__unknown_orders
+msgid "Unknown Orders"
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model:ir.model.fields.selection,name:account_crypto_conversion.selection__account_crypto_log__kind__unknown_order
+msgid "Unknown order on the exchange"
+msgstr ""
+
+#. module: account_crypto_conversion
+#. odoo-python
+#: code:addons/account_crypto_conversion/models/account_crypto_exchange_account.py:0
+msgid "Unknown order on the exchange: %(ref)s (%(amount)s %(asset)s)."
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_exchange_account__unknown_orders_text
+msgid "Unknown orders on the exchange"
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model:ir.model.fields,help:account_crypto_conversion.field_account_crypto_exchange_account__quote_validity
+msgid "Used when the exchange's quote has no expiry."
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_conversion__limit_value
+msgid "Value counted in the daily limit"
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_change_request__old_values
+msgid "Values before"
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_conversion__waiting_since
+msgid "Waiting Since"
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model:ir.model.fields.selection,name:account_crypto_conversion.selection__account_crypto_conversion__state__waiting_funds
+msgid "Waiting for funds"
+msgstr ""
+
+#. module: account_crypto_conversion
+#. odoo-python
+#: code:addons/account_crypto_conversion/models/account_crypto_conversion_rule.py:0
+msgid "Waiting for funds: %(place)s holds no %(coin)s to sell."
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_change_request__website_message_ids
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_conversion__website_message_ids
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_conversion_rule__website_message_ids
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_exchange_account__website_message_ids
+msgid "Website Messages"
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model:ir.model.fields,help:account_crypto_conversion.field_account_crypto_change_request__website_message_ids
+#: model:ir.model.fields,help:account_crypto_conversion.field_account_crypto_conversion__website_message_ids
+#: model:ir.model.fields,help:account_crypto_conversion.field_account_crypto_conversion_rule__website_message_ids
+#: model:ir.model.fields,help:account_crypto_conversion.field_account_crypto_exchange_account__website_message_ids
+msgid "Website communication history"
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model:ir.model.fields.selection,name:account_crypto_conversion.selection__account_crypto_conversion_rule__interval_unit__weeks
+msgid "Weeks"
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model:ir.model.fields,help:account_crypto_conversion.field_res_company__crypto_two_person
+msgid ""
+"While on, changes of protected settings wait for another crypto treasury "
+"administrator (R62)."
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model:ir.model.fields,help:account_crypto_conversion.field_account_crypto_exchange_account__dry_run
+msgid ""
+"While on, conversions are quoted and logged but no order reaches the "
+"exchange (R56)."
+msgstr ""
+
+#. module: account_crypto_conversion
+#: model_terms:ir.ui.view,arch_db:account_crypto_conversion.account_crypto_change_request_view_form
+msgid "Withdraw request"
+msgstr ""
+
+#. module: account_crypto_conversion
+#. odoo-python
+#: code:addons/account_crypto_conversion/models/account_crypto_change_request.py:0
+#: model:ir.model.fields.selection,name:account_crypto_conversion.selection__account_crypto_exchange_account__access_can_withdraw__yes
+#: model:ir.model.fields.selection,name:account_crypto_conversion.selection__account_crypto_exchange_account__sim_withdraw__yes
+msgid "Yes"
+msgstr ""
+
+#. module: account_crypto_conversion
+#. odoo-python
+#: code:addons/account_crypto_conversion/models/account_crypto_change_request.py:0
+msgid "You cannot approve your own request."
+msgstr ""
+
+#. module: account_crypto_conversion
+#. odoo-python
+#: code:addons/account_crypto_conversion/models/account_crypto_conversion.py:0
+msgid "accepted"
+msgstr ""
+
+#. module: account_crypto_conversion
+#. odoo-python
+#: code:addons/account_crypto_conversion/models/account_crypto_exchange_account.py:0
+msgid "not passed"
+msgstr ""
+
+#. module: account_crypto_conversion
+#. odoo-python
+#: code:addons/account_crypto_conversion/models/account_crypto_exchange_account.py:0
+msgid "passed"
+msgstr ""
+
+#. module: account_crypto_conversion
+#. odoo-python
+#: code:addons/account_crypto_conversion/models/account_crypto_conversion.py:0
+msgid "refused"
+msgstr ""
+
+#. module: account_crypto_conversion
+#. odoo-python
+#: code:addons/account_crypto_conversion/models/account_crypto_conversion_rule.py:0
+msgid "the daily access check did not pass."
+msgstr ""

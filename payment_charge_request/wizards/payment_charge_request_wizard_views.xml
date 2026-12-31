@@ -1,0 +1,161 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 open-erp-suite contributors
+     License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl). -->
+<odoo>
+    <!-- Screens: the wizard, one column, steps Data (R2), Preview (R9) and
+         Share (R20). -->
+    <record id="payment_charge_request_wizard_view_form" model="ir.ui.view">
+        <field name="name">payment.charge.request.wizard.form</field>
+        <field name="model">payment.charge.request.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Charge" class="o_charge_wizard">
+                <field name="step" invisible="1" />
+                <field name="partner_readonly" invisible="1" />
+                <field name="currency_readonly" invisible="1" />
+                <field name="has_max_amount" invisible="1" />
+                <field name="company_id" invisible="1" />
+                <field name="source_model" invisible="1" />
+                <field name="source_id" invisible="1" />
+                <field name="invoice_id" invisible="1" />
+                <field name="partner_has_email" invisible="1" />
+                <field name="open_charge_ids" invisible="1" />
+                <field name="charge_id" invisible="1" />
+                <!-- Data -->
+                <div invisible="step != 'form'" class="o_charge_wizard_form">
+                    <div
+                        class="alert alert-danger o_charge_blocking"
+                        role="alert"
+                        invisible="not blocking_message"
+                    >
+                        <field name="blocking_message" />
+                    </div>
+                    <group>
+                        <field
+                            name="partner_id"
+                            readonly="partner_readonly"
+                            required="step == 'form'"
+                        />
+                        <field
+                            name="amount"
+                            required="step == 'form'"
+                            class="o_charge_amount_input"
+                        />
+                        <field
+                            name="currency_id"
+                            readonly="currency_readonly"
+                            required="step == 'form'"
+                            options="{'no_create': True, 'no_open': True}"
+                        />
+                        <field
+                            name="description"
+                            required="step == 'form'"
+                            placeholder="e.g. Set of chairs (advance)"
+                        />
+                        <field name="expiry_date" />
+                        <field name="allow_partial" />
+                        <field
+                            name="min_partial_amount"
+                            invisible="not allow_partial"
+                        />
+                        <field
+                            name="provider_ids"
+                            widget="many2many_tags"
+                            options="{'no_create': True}"
+                        />
+                        <field name="no_reminders" />
+                    </group>
+                </div>
+                <!-- Preview -->
+                <div invisible="step != 'preview'" class="o_charge_wizard_preview">
+                    <field name="info_html" invisible="not info_html" nolabel="1" />
+                    <div invisible="not open_charge_ids" class="mb-2">
+                        <button
+                            name="action_view_open_charges"
+                            type="object"
+                            string="See the open charges"
+                            class="btn-link p-0"
+                        />
+                    </div>
+                    <field name="preview_html" nolabel="1" />
+                    <div class="mt-3 o_charge_methods">
+                        <span class="fw-semibold">Payment methods offered: </span>
+                        <field name="method_names" />
+                    </div>
+                </div>
+                <!-- Share -->
+                <div invisible="step != 'share'" class="o_charge_wizard_share">
+                    <label for="public_url" />
+                    <field name="public_url" widget="charge_link" />
+                    <div class="text-center my-3">
+                        <field
+                            name="qr_image"
+                            widget="image"
+                            class="o_charge_qr"
+                            options="{'size': [300, 300]}"
+                            readonly="1"
+                        />
+                    </div>
+                    <div
+                        class="d-flex flex-wrap gap-2 justify-content-center o_charge_share_buttons"
+                    >
+                        <button
+                            name="action_show_qr"
+                            type="object"
+                            string="Show full size"
+                            icon="fa-qrcode"
+                            class="btn-secondary"
+                        />
+                        <button
+                            name="action_send_email"
+                            type="object"
+                            string="Send by email"
+                            icon="fa-envelope"
+                            class="btn-secondary"
+                            readonly="not partner_has_email"
+                        />
+                    </div>
+                    <div
+                        class="text-muted small text-center mt-1"
+                        invisible="partner_has_email"
+                    >The customer has no email address.</div>
+                </div>
+                <footer>
+                    <button
+                        name="action_preview"
+                        type="object"
+                        string="Preview"
+                        class="btn-primary"
+                        invisible="step != 'form'"
+                    />
+                    <button
+                        name="action_back"
+                        type="object"
+                        string="Back"
+                        class="btn-secondary"
+                        invisible="step != 'preview'"
+                    />
+                    <button
+                        name="action_create_link"
+                        type="object"
+                        string="Create link"
+                        class="btn-primary"
+                        invisible="step != 'preview'"
+                    />
+                    <button
+                        name="action_done"
+                        type="object"
+                        string="Done"
+                        class="btn-primary"
+                        invisible="step != 'share'"
+                    />
+                    <button
+                        string="Discard"
+                        special="cancel"
+                        class="btn-secondary"
+                        invisible="step == 'share'"
+                    />
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>
