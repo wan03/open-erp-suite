@@ -77,3 +77,16 @@ class ResConfigSettings(models.TransientModel):
         default=FAILURE_LIMIT_DEFAULT,
         groups="account.group_account_manager",
     )
+
+    def _get_classified_fields(self, fnames=None):
+        # EXTENDS base (R3): the rate limits are read and saved only for a
+        # user who may see them (an accounting manager); any other settings
+        # administrator saves the other settings and leaves them as they are.
+        classified = super()._get_classified_fields(fnames)
+        classified["config"] = [
+            (name, icp)
+            for name, icp in classified["config"]
+            if not name.startswith("l10n_do_ecf_rcv_")
+            or self._has_field_access(self._fields[name], "read")
+        ]
+        return classified
