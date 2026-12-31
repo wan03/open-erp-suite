@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-31 20:24+0000\n"
-"PO-Revision-Date: 2026-12-31 20:24+0000\n"
+"POT-Creation-Date: 2026-12-31 20:43+0000\n"
+"PO-Revision-Date: 2026-12-31 20:43+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -865,6 +865,14 @@ msgstr ""
 #. module: l10n_do_payroll
 #: model_terms:ir.ui.view,arch_db:l10n_do_payroll.setup_view_form
 msgid "Fortnightly pay"
+msgstr ""
+
+#. module: l10n_do_payroll
+#. odoo-python
+#: code:addons/l10n_do_payroll/models/hr_payslip.py:0
+msgid ""
+"Fortnightly payslips run from the 1st to the 15th and from the 16th to the "
+"last day of the month."
 msgstr ""
 
 #. module: l10n_do_payroll
@@ -2255,6 +2263,22 @@ msgstr ""
 #. module: l10n_do_payroll
 #: model:l10n_do.payroll.decision.option,name:l10n_do_payroll.decision_d3_tres_dias
 msgid "The first 3 days, which the subsidy does not cover, and nothing after"
+msgstr ""
+
+#. module: l10n_do_payroll
+#. odoo-python
+#: code:addons/l10n_do_payroll/models/hr_payslip.py:0
+msgid ""
+"The first fortnight of %(employee)s for this month, %(payslip)s, is still a "
+"draft: confirm it before computing the second."
+msgstr ""
+
+#. module: l10n_do_payroll
+#. odoo-python
+#: code:addons/l10n_do_payroll/models/hr_payslip.py:0
+msgid ""
+"The fortnightly structure pays versions paid twice a month; that of "
+"%(employee)s is «%(schedule)s»."
 msgstr ""
 
 #. module: l10n_do_payroll

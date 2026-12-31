@@ -157,6 +157,37 @@ class TestTours(DoPayrollData, HttpCase):
             places=2,
         )
 
+    def test_second_fortnight(self):
+        """R56, R57, R60: the payroll officer computes Ana's second fortnight of
+        March 2026 in the browser, after her confirmed first one."""
+        self._setup_people()
+        self._officer_manages_ventas()
+        self._answer("D10", "proporcional")
+        self.ana.create_version(
+            {
+                "date_version": D(2026, 1, 1),
+                "struct_id": self.company.l10n_do_payroll_structure("fortnightly").id,
+                "schedule_pay": "bi-monthly",
+            }
+        )
+        first = self.payslip_for(self.ana, D(2026, 3, 1), D(2026, 3, 15))
+        first.action_payslip_done()
+        self.start_tour(
+            "/odoo/action-payroll.hr_payslip_action",
+            "l10n_do_payroll_fortnight_tour",
+            login="nomina_oficial",
+        )
+        second = self.env["hr.payslip"].search(
+            [("employee_id", "=", self.ana.id), ("date_from", "=", D(2026, 3, 16))]
+        )
+        self.assertEqual(second.state, "verify")
+        self.assertEqual(second.struct_id.l10n_do_kind, "fortnightly")
+        self.assertAlmostEqual(
+            second.line_ids.filtered(lambda line: line.code == "DO_NETO").total,
+            26483.68,
+            places=2,
+        )
+
     def _answer(self, code, option):
         decision = self.env["l10n_do.payroll.decision"].search([("code", "=", code)])
         self.env["l10n_do.payroll.decision.answer"].create(

@@ -1,7 +1,7 @@
 # Copyright 2026 open-erp-suite contributors
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
 """The monthly computation of section F of specs/l10n_do_payroll.md for one
-payslip.
+payslip, and its use for fortnightly payslips (section G).
 
 The salary rules of the Dominican structures call this object, under the name
 ``do`` in their code: the earnings rules record their totals as they are
@@ -12,7 +12,15 @@ the company's decisions (R21).
 Every missing figure or decision is recorded in the collector (R13). While
 collecting, a missing value counts as nothing so that the computation can go on
 and find the others; :meth:`finish` then stops the payslip with all of them in
-one message, so that no amount computed that way is ever stored (R69)."""
+one message, so that no amount computed that way is ever stored (R69).
+
+A fortnightly payslip runs the same monthly computation (R57, R58, D10). The
+first fortnight pays the salary of its own fifteen days; with D10
+``proporcional`` its other amounts are half of the month computed on twice its
+earnings, with ``segunda_quincena`` they are nil. The second fortnight computes
+the whole month, with the first fortnight's earnings, and pays or withholds the
+month's amount less what the confirmed first fortnight did, line by line, so
+that the two always add up to the month (R59)."""
 
 import calendar
 from decimal import Decimal
@@ -22,7 +30,40 @@ from .engine import HUNDRED, TWELVE, ZERO, dec, isr_tax, money
 from .lookup import Collector
 
 FORTY_FOUR = Decimal("44")
+RESULT_CODES = (
+    "DO_BASE_TSS",
+    "DO_BASE_INFOTEP",
+    "DO_SFS",
+    "DO_AFP",
+    "DO_DEP",
+    "DO_BASE_ISR",
+    "DO_ISR_BRUTO",
+    "DO_CRED_IR13",
+    "DO_CRED_IR18",
+    "DO_ISR",
+    "DO_SFS_PAT",
+    "DO_AFP_PAT",
+    "DO_SRL",
+    "DO_INFOTEP",
+)
 ONE = Decimal("1")
+TWO = Decimal("2")
+# R98 fields that add up over the two fortnights of a month (R59).
+ADDITIVE = (
+    "l10n_do_base_tss",
+    "l10n_do_base_infotep",
+    "l10n_do_base_isr",
+    "l10n_do_isr_before_credits",
+    "l10n_do_credit_ir13",
+    "l10n_do_credit_ir18",
+    "l10n_do_isr_withheld",
+    "l10n_do_other_employers_pay",
+    "l10n_do_other_pay_total",
+    "l10n_do_dependant_charge",
+    "l10n_do_sfs_base",
+    "l10n_do_afp_base",
+    "l10n_do_srl_base",
+)
 
 
 class DoComputation:
@@ -34,6 +75,10 @@ class DoComputation:
         self.version = contracts[:1].sudo()
         # R10: one month, one set of figures.
         self.day = payslip.date_from.replace(day=1)
+        # Section G: None for a monthly payslip, else 1 or 2 for the fortnight.
+        self.half = None
+        if payslip.struct_id and payslip.struct_id._l10n_do_kind() == "fortnightly":
+            self.half = 1 if payslip.date_from.day == 1 else 2
         self.collector = Collector()
         self.lines = []
         self.results = None
@@ -42,6 +87,9 @@ class DoComputation:
         self._refund = None
         self._d8 = None
         self._paid = None
+        self._salary = None
+        self._first = None
+        self._dep_charge = ZERO
 
     # Figures and decisions -------------------------------------------------------
 
@@ -91,23 +139,55 @@ class DoComputation:
         return float(sum((amount for _v, amount in self.salary_parts()), ZERO))
 
     def salary_parts(self):
-        """(version, amount) of each version's part of ``DO_SAL`` (R62)."""
-        return self._pay()["parts"]
+        """(version, amount) of each version's part of ``DO_SAL`` (R62). The
+        second fortnight pays the month's part of each version less what the
+        first fortnight paid of it (R57)."""
+        if self._salary is None:
+            parts = self._pay()["parts"]
+            first = self._first_lines("DO_SAL")
+            if first:
+                paid = {}
+                for line in first:
+                    paid[line.contract_id] = paid.get(line.contract_id, ZERO) + money(
+                        line.total
+                    )
+                result = [
+                    (version, amount - paid.pop(version, ZERO))
+                    for version, amount in parts
+                ]
+                result += [(version, -amount) for version, amount in paid.items()]
+                parts = [part for part in result if part[1]] or result[-1:]
+            self._salary = parts
+        return self._salary
 
     def maternity_half(self):
         """``DO_SAL_LM``: half the salary of the time of maternity leave when D4
-        is ``mitad`` (R66)."""
-        return float(self._pay()["maternity"])
+        is ``mitad`` (R66); in the second fortnight, less the first's."""
+        paid = sum((money(line.total) for line in self._first_lines("DO_SAL_LM")), ZERO)
+        return float(self._pay()["maternity"] - paid)
 
     def dependants(self):
         """The number of additional dependants on the lookup date (R33)."""
         return self.employee.l10n_do_dependant_count(self.day)
+
+    def dependant_line(self):
+        """``DO_DEP`` as (amount, quantity): the charge per dependant times
+        their number when that is the line's total (a month), else the total
+        once (a fortnight's share, R57)."""
+        total = dec(self.amount("DO_DEP"))
+        count = self.dependants()
+        if count and money(self._dep_charge * count) == total:
+            return float(self._dep_charge), count
+        return float(total), 1
 
     def education_refund(self):
         """``DO_REEMB``: the education credits paid once when D8 is
         ``reembolsar`` (R52)."""
         if self._refund is None:
             self._refund = ZERO
+            if self.half == 1:
+                # Credits belong to the month: the second fortnight (R57).
+                return float(self._refund)
             credits = self._credits("gastos_educativos_ir18")
             if credits:
                 self._d8 = self.decide("D8")
@@ -128,10 +208,31 @@ class DoComputation:
 
     def _frame(self):
         """The period whose salary the payslip pays, and the part of the monthly
-        wage that a whole period pays: the calendar month, all of it."""
+        wage that a whole period pays: the calendar month, all of it; for the
+        first fortnight, the 1st to the 15th, half of it (R57). The second
+        fortnight pays the month less the first (R57, R60)."""
         start = self.day
+        if self.half == 1:
+            return start, start.replace(day=15), ONE / TWO
         end = start.replace(day=calendar.monthrange(start.year, start.month)[1])
         return start, end, ONE
+
+    def _first_slips(self):
+        """The confirmed first fortnight of a second fortnight's month (R60)."""
+        if self._first is None:
+            self._first = self.env["hr.payslip"]
+            if self.half == 2:
+                self._first = (
+                    self.slip.sudo()
+                    ._l10n_do_first_fortnight()
+                    .filtered(lambda p: p.state == "done")
+                )
+        return self._first
+
+    def _first_lines(self, code=None):
+        return self._first_slips().line_ids.filtered(
+            lambda line: code is None or line.code == code
+        )
 
     def _pay(self):
         if self._paid is None:
@@ -204,7 +305,6 @@ class DoComputation:
         return dec(versions[-1].l10n_do_weekly_hours())
 
     def _compute(self):
-        employee = self.employee
         self._check_identity()
         self._check_minimum_wage()
         earnings = [
@@ -214,6 +314,102 @@ class DoComputation:
             message = rule._l10n_do_flags_error()
             if message:
                 self.collector.error(message)
+        if not self.half:
+            self.results, self.values = self._month(earnings)
+            return
+        option = self.decide("D10")
+        if self.half == 1 and option == "segunda_quincena":
+            # R58: the first fortnight withholds and charges nothing.
+            results, values = self._month_free()
+            self.results = dict.fromkeys(results, ZERO)
+            self.values = values
+        elif self.half == 1:
+            # R57: half of the month computed on twice the fortnight's earnings;
+            # credits are the second fortnight's.
+            doubled = [(rule, total * TWO) for rule, total in earnings]
+            results, values = self._month(doubled, credits=False)
+            self.results = {
+                code: money(amount / TWO) for code, amount in results.items()
+            }
+            self.values = self._scale(values, lambda amount: money(amount / TWO))
+        else:
+            # R57, R58, R60: the month, less what the first fortnight did.
+            first = self._first_slips()
+            earnings += [
+                (line.salary_rule_id, money(line.total))
+                for line in first.line_ids
+                if line.salary_rule_id._l10n_do_is_pay_item()
+            ]
+            results, values = self._month(earnings)
+            done = {}
+            for line in first.line_ids:
+                done[line.code] = done.get(line.code, ZERO) + money(line.total)
+            self.results = {
+                code: amount - done.get(code, ZERO) for code, amount in results.items()
+            }
+            self.values = self._less(values, first)
+
+    @staticmethod
+    def _scale(values, operation):
+        """The R98 values with each additive amount passed through
+        ``operation``."""
+        values = dict(values)
+        for field in ADDITIVE:
+            values[field] = float(operation(dec(values[field])))
+        exempt = values["l10n_do_exempt_income"] or {}
+        values["l10n_do_exempt_income"] = {
+            code: float(operation(dec(amount))) for code, amount in exempt.items()
+        } or False
+        return values
+
+    @staticmethod
+    def _less(values, first):
+        """The month's R98 values less those of the first fortnight (R59)."""
+        values = dict(values)
+        for field in ADDITIVE:
+            values[field] = float(
+                money(dec(values[field]) - sum((dec(p[field]) for p in first), ZERO))
+            )
+        exempt = {
+            code: dec(amount)
+            for code, amount in (values["l10n_do_exempt_income"] or {}).items()
+        }
+        for payslip in first:
+            for code, amount in (payslip.l10n_do_exempt_income or {}).items():
+                exempt[code] = exempt.get(code, ZERO) - dec(amount)
+        values["l10n_do_exempt_income"] = {
+            code: float(money(amount)) for code, amount in exempt.items() if amount
+        } or False
+        return values
+
+    def _month_free(self):
+        """The result codes and R98 values of a payslip that withholds and
+        charges nothing (R58)."""
+        agent = self.employee.l10n_do_withholding_agent(self.day)
+        results = dict.fromkeys(RESULT_CODES, ZERO)
+        values = dict.fromkeys(ADDITIVE, 0.0)
+        values.update(
+            self._identity_values(agent, self.dependants()),
+            l10n_do_exempt_income=False,
+        )
+        return results, values
+
+    def _identity_values(self, agent, count):
+        document_type, document = self._identity()
+        return {
+            "l10n_do_agent_rnc": agent.agent_rnc
+            if agent.kind == "otro_agente"
+            else False,
+            "l10n_do_dependant_count": count,
+            "l10n_do_id_type": document_type,
+            "l10n_do_id_number": document,
+        }
+
+    def _month(self, earnings, credits=True):
+        """The month of section F for these earnings: the result of each line
+        code and the R98 values. Credits are applied unless ``credits`` is
+        False (the first fortnight, R57)."""
+        employee = self.employee
         bases = self._bases(earnings)
         tss = self._contributions(bases["tss"])
         infotep_rate = self.fig("DO_INFOTEP_EMPLEADOR")
@@ -231,6 +427,7 @@ class DoComputation:
             d5 = self.decide("D5")
             charge = self.fig("DO_DEP_ADIC") or ZERO
             dependants = money(count * charge)
+        self._dep_charge = charge
 
         # ISR base (R49, R50, D9).
         agent = employee.l10n_do_withholding_agent(self.day)
@@ -240,16 +437,19 @@ class DoComputation:
         if d5 == "si":
             isr_base -= dependants
         isr = self._isr(agent, isr_base, bases["irregular"])
-        applied = self._apply_credits(isr)
+        applied = (
+            self._apply_credits(isr)
+            if credits
+            else {"saldo_favor_ir13": ZERO, "gastos_educativos_ir18": ZERO}
+        )
         isr_withheld = isr - sum(applied.values())
 
-        self.results = {
+        results = {
             "DO_BASE_TSS": tss["base"],
             "DO_BASE_INFOTEP": bases["infotep"],
             "DO_SFS": tss["sfs"],
             "DO_AFP": tss["afp"],
             "DO_DEP": dependants,
-            "DO_DEP_CHARGE": charge,
             "DO_BASE_ISR": isr_base,
             "DO_ISR_BRUTO": isr,
             "DO_CRED_IR13": applied["saldo_favor_ir13"],
@@ -261,8 +461,7 @@ class DoComputation:
             "DO_INFOTEP": infotep,
         }
         # R98: what later items read on the payslip.
-        document_type, document = self._identity()
-        self.values = {
+        values = {
             "l10n_do_base_tss": float(tss["base"]),
             "l10n_do_base_infotep": float(bases["infotep"]),
             "l10n_do_base_isr": float(isr_base),
@@ -271,9 +470,6 @@ class DoComputation:
             "l10n_do_credit_ir18": float(applied["gastos_educativos_ir18"]),
             "l10n_do_isr_withheld": float(isr_withheld),
             "l10n_do_other_employers_pay": float(other_employers["reported"]),
-            "l10n_do_agent_rnc": agent.agent_rnc
-            if agent.kind == "otro_agente"
-            else False,
             "l10n_do_exempt_income": {
                 code: float(amount)
                 for code, amount in bases["exempt"].items()
@@ -281,14 +477,13 @@ class DoComputation:
             }
             or False,
             "l10n_do_other_pay_total": float(bases["other_pay"]),
-            "l10n_do_dependant_count": count,
             "l10n_do_dependant_charge": float(dependants),
             "l10n_do_sfs_base": float(tss["sfs_base"]),
             "l10n_do_afp_base": float(tss["afp_base"]),
             "l10n_do_srl_base": float(tss["srl_base"]),
-            "l10n_do_id_type": document_type,
-            "l10n_do_id_number": document,
+            **self._identity_values(agent, count),
         }
+        return results, values
 
     def _bases(self, earnings):
         """The month's bases (R44) and what goes where (R38, D7)."""
@@ -452,8 +647,17 @@ class DoComputation:
                 for line in self.slip.input_line_ids
                 if line.code == "DO_OTROS_EMPL" and line.amount
             ]
+            if not typed:
+                # The month's figure typed on the first fortnight (R57).
+                typed = [
+                    line
+                    for line in self._first_slips().input_line_ids
+                    if line.code == "DO_OTROS_EMPL" and line.amount
+                ]
             reported = (
-                dec(self.input("DO_OTROS_EMPL")) if typed else dec(agent.other_pay)
+                money(sum((dec(line.amount) for line in typed), ZERO))
+                if typed
+                else dec(agent.other_pay)
             )
         added = ZERO
         if reported > ZERO:

@@ -397,3 +397,72 @@ registry.category("web_tour.tours").add("l10n_do_payroll_reverse_tour", {
         },
     ],
 });
+
+/* R56, R57 (I7): the payroll officer creates Ana's second fortnight of March
+ * 2026; the fortnightly structure comes from her version, and the payslip pays
+ * the rest of the month. */
+registry.category("web_tour.tours").add("l10n_do_payroll_fortnight_tour", {
+    steps: () => [
+        {
+            content: "Crear una nómina",
+            trigger: ".o_list_view .o_list_button_add",
+            run: "click",
+        },
+        {
+            content: "Abrir el inicio del período",
+            trigger: ".o_field_widget[name=date_from] button[data-field=date_from]",
+            run: "click",
+        },
+        {
+            content: "Inicio de la segunda quincena",
+            trigger: ".o_field_widget[name=date_from] input[data-field=date_from]",
+            run: "edit 16/03/2026",
+        },
+        {
+            content: "Abrir el fin del período",
+            trigger: ".o_field_widget[name=date_from] button[data-field=date_to]",
+            run: "click",
+        },
+        {
+            content: "Fin de la segunda quincena",
+            trigger: ".o_field_widget[name=date_from] input[data-field=date_to]",
+            run: "edit 31/03/2026",
+        },
+        {
+            content: "Empleada",
+            trigger: ".o_field_widget[name=employee_id] input",
+            run: "edit Ana Ficticia",
+        },
+        {
+            content: "Elegir a Ana",
+            trigger: ".o-autocomplete--dropdown-item a:contains(Ana Ficticia Pérez)",
+            run: "click",
+        },
+        {
+            content: "La estructura quincenal",
+            trigger:
+                ".o_field_widget[name=struct_id]:contains(Nómina quincenal RD), " +
+                ".o_field_widget[name=struct_id] input:value(Nómina quincenal RD)",
+        },
+        ...stepUtils.saveForm(),
+        {
+            content: "Calcular",
+            trigger: ".o_form_view button[name=compute_sheet]",
+            run: "click",
+        },
+        {
+            content: "Calculada",
+            trigger:
+                ".o_statusbar_status .o_arrow_button_current:not(:contains(Borrador))",
+        },
+        {
+            content: "Las líneas",
+            trigger: ".o_notebook .nav-link[name=computation]",
+            run: "click",
+        },
+        {
+            content: "El neto a pagar",
+            trigger: ".o_notebook .tab-pane.active td:contains(Neto a pagar)",
+        },
+    ],
+});

@@ -141,7 +141,7 @@ class TestFortnightly(DoFortnightCase):
 
     def test_14_proportional(self):
         """Test 14 (R57, R59, D10): proporcional, March 2026."""
-        first = self.fortnight(self.ana, 2026, 3, 1)
+        first = self.fortnight(self.ana, 2026, 3, 1, compute=False)
         self.assertIn("D10", self.compute_error(first))
         self.use("D10", "proporcional")
         first.compute_sheet()

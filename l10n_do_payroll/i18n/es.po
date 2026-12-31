@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-31 20:24+0000\n"
+"POT-Creation-Date: 2026-12-31 20:43+0000\n"
 "PO-Revision-Date: 2026-12-31 17:17+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -902,6 +902,15 @@ msgstr "Método quincenal (decisión D10)"
 #: model_terms:ir.ui.view,arch_db:l10n_do_payroll.setup_view_form
 msgid "Fortnightly pay"
 msgstr "Pago quincenal"
+
+#. module: l10n_do_payroll
+#. odoo-python
+#: code:addons/l10n_do_payroll/models/hr_payslip.py:0
+msgid ""
+"Fortnightly payslips run from the 1st to the 15th and from the 16th to the "
+"last day of the month."
+msgstr ""
+"Las nóminas quincenales van del 1 al 15 y del 16 al último día del mes."
 
 #. module: l10n_do_payroll
 #: model:ir.model.fields,field_description:l10n_do_payroll.field_l10n_do_payroll_isr_bracket__amount_from
@@ -2387,6 +2396,26 @@ msgstr ""
 #: model:l10n_do.payroll.decision.option,name:l10n_do_payroll.decision_d3_tres_dias
 msgid "The first 3 days, which the subsidy does not cover, and nothing after"
 msgstr "Los 3 primeros días, que el subsidio no cubre, y nada después"
+
+#. module: l10n_do_payroll
+#. odoo-python
+#: code:addons/l10n_do_payroll/models/hr_payslip.py:0
+msgid ""
+"The first fortnight of %(employee)s for this month, %(payslip)s, is still a "
+"draft: confirm it before computing the second."
+msgstr ""
+"La primera quincena de %(employee)s de este mes, %(payslip)s, sigue en "
+"borrador: confírmela antes de calcular la segunda."
+
+#. module: l10n_do_payroll
+#. odoo-python
+#: code:addons/l10n_do_payroll/models/hr_payslip.py:0
+msgid ""
+"The fortnightly structure pays versions paid twice a month; that of "
+"%(employee)s is «%(schedule)s»."
+msgstr ""
+"La estructura quincenal paga versiones con pago quincenal; la de "
+"%(employee)s es «%(schedule)s»."
 
 #. module: l10n_do_payroll
 #: model:l10n_do.payroll.decision.option,name:l10n_do_payroll.decision_d3_completo
