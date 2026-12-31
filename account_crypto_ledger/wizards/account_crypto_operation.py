@@ -21,7 +21,9 @@ class AccountCryptoOperationMixin(models.AbstractModel):
     company_id = fields.Many2one(related="place_id.company_id")
     company_currency_id = fields.Many2one(related="company_id.currency_id")
     coin_id = fields.Many2one(related="place_id.coin_id")
-    time = fields.Datetime(required=True, default=fields.Datetime.now)
+    time = fields.Datetime(
+        required=True, default=lambda self: self._crypto_default_time()
+    )
     price_id = fields.Many2one(
         "account.crypto.price",
         string="Recorded price",
@@ -91,6 +93,9 @@ class AccountCryptoOperationMixin(models.AbstractModel):
         return self.env["account.crypto.movement"]._crypto_value(
             self.coin_id, atomic, price, self.company_id, self._crypto_local_date()
         )
+
+    def _crypto_default_time(self):
+        return fields.Datetime.now()
 
     def _crypto_local_date(self):
         from ..models.crypto_tools import local_datetime
@@ -170,7 +175,10 @@ class AccountCryptoPurchaseWizard(models.TransientModel):
 
     quantity_text = fields.Char(string="Quantity", required=True)
     journal_id = fields.Many2one(
-        "account.journal", string="Paid from", required=True, domain=_money_journal_domain()
+        "account.journal",
+        string="Paid from",
+        required=True,
+        domain=_money_journal_domain(),
     )
     journal_currency_id = fields.Many2one(
         "res.currency", compute="_compute_journal_currency"
@@ -191,7 +199,9 @@ class AccountCryptoPurchaseWizard(models.TransientModel):
         return super()._compute_preview_html()
 
     def _crypto_ready(self):
-        return bool(self.place_id and self.quantity_text and self.journal_id and self.amount)
+        return bool(
+            self.place_id and self.quantity_text and self.journal_id and self.amount
+        )
 
     def _crypto_groups(self, new):
         coin = self.coin_id
@@ -200,12 +210,16 @@ class AccountCryptoPurchaseWizard(models.TransientModel):
             raise UserError(self.env._("The quantity must be positive."))
         currency = self.journal_currency_id
         amount = quantize_money(self.amount, currency)
-        price_text = decimal_text(CONTEXT.divide(amount, to_decimal(self.quantity_text)))
+        price_text = decimal_text(
+            CONTEXT.divide(amount, to_decimal(self.quantity_text))
+        )
         price = self._crypto_price_record(coin, new, price_text, currency)
         date = self._crypto_local_date()
         Movement = self.env["account.crypto.movement"]
         cost = quantize_money(
-            CONTEXT.multiply(amount, Movement._crypto_rate(currency, self.company_id, date)),
+            CONTEXT.multiply(
+                amount, Movement._crypto_rate(currency, self.company_id, date)
+            ),
             self.company_id.currency_id,
         )
         movement = self._crypto_new_movement(
@@ -322,7 +336,9 @@ class AccountCryptoSaleWizard(models.TransientModel):
         string="Net amount received", currency_field="journal_currency_id"
     )
     fee_amount = fields.Monetary(
-        string="Fee", currency_field="journal_currency_id", help="Fee kept by the buyer."
+        string="Fee",
+        currency_field="journal_currency_id",
+        help="Fee kept by the buyer.",
     )
     destination_id = fields.Many2one(
         "account.crypto.place",
@@ -531,7 +547,9 @@ class AccountCryptoOtherOutWizard(models.TransientModel):
             raise UserError(self.env._("The quantity must be positive."))
         price = self._crypto_price_record(self.coin_id, new)
         if not price:
-            raise UserError(self.env._("An other out needs a price for its fair value."))
+            raise UserError(
+                self.env._("An other out needs a price for its fair value.")
+            )
         fair = self._crypto_fee_value(atomic, price)
         movement = self._crypto_new_movement(
             new,
@@ -566,7 +584,9 @@ class AccountCryptoOpeningWizard(models.TransientModel):
         required=True,
         domain="[('company_ids', 'in', company_id)]",
     )
-    line_ids = fields.One2many("account.crypto.opening.line", "wizard_id", string="Lots")
+    line_ids = fields.One2many(
+        "account.crypto.opening.line", "wizard_id", string="Lots"
+    )
 
     @api.depends(
         "place_id",

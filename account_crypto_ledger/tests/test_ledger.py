@@ -22,8 +22,12 @@ class TestLedger(CryptoLedgerCommon):
         """Test 1 (R8, R9, R10): quantities are whole atomic units, the float
         mirror is never read, and emptying lots leaves no residue."""
         self.make_policy()
-        first = self.opening(self.p_xmr_w, "0.123456789012", 1000.00, "2027-01-10 12:00:00")
-        second = self.opening(self.p_xmr_w, "0.000000000001", 0.01, "2027-01-11 12:00:00")
+        first = self.opening(
+            self.p_xmr_w, "0.123456789012", 1000.00, "2027-01-10 12:00:00"
+        )
+        second = self.opening(
+            self.p_xmr_w, "0.000000000001", 0.01, "2027-01-11 12:00:00"
+        )
         self.assertEqual(first.quantity_atomic, "123456789012")
         self.assertEqual(self.p_xmr_w.quantity_atomic, "123456789013")
         self.assertEqual(self.p_xmr_w.quantity_display, "0.123456789013 XMR")
@@ -63,7 +67,9 @@ class TestLedger(CryptoLedgerCommon):
             Coin.create({"code": "ABCDEFGHIJK", "name": "x", "decimals": 6})
         with self.assertRaises(ValidationError):
             Coin.create({"code": "USDC", "name": "x", "decimals": 19})
-        self.assertTrue(Coin.create({"code": "USDC", "name": "USD Coin", "decimals": 6}))
+        self.assertTrue(
+            Coin.create({"code": "USDC", "name": "USD Coin", "decimals": 6})
+        )
 
     def test_02_holding_account(self):
         """Test 2 (R6, R7): a holding account with a currency is refused; a
@@ -73,7 +79,7 @@ class TestLedger(CryptoLedgerCommon):
             "La cuenta de un criptoactivo no puede tener una moneda: el saldo en "
             "unidades se lleva en el submayor.",
         ):
-            self.p_btc_x.account_id = self.acc_exchange_usd
+            self.p_btc_x.with_env(self.env).account_id = self.acc_exchange_usd
         cash = self.env["account.account"].create(
             {
                 "code": "1101.99",
@@ -82,8 +88,14 @@ class TestLedger(CryptoLedgerCommon):
                 "company_ids": [Command.set(self.company.ids)],
             }
         )
-        with Form(self.p_btc_x) as form:
+        with (
+            Form(self.p_btc_x.with_env(self.env)) as form,
+            self.assertLogs("odoo.tests.form.onchange", "WARNING") as logs,
+        ):
             form.account_id = cash
+            self.assertIn(
+                "una tenencia de criptoactivos no es efectivo", logs.output[0]
+            )
             self.assertEqual(
                 form.account_warning,
                 "Según la decisión del Comité de Interpretaciones de las NIIF de junio "
@@ -145,7 +157,10 @@ class TestLedger(CryptoLedgerCommon):
         self.assertIn("Código Tributario", policy.tax_gain_timing_source)
         self.assertIn("IRS", policy.cost_method_source)
         self.assertTrue(policy.measurement_source)
-        self.assertIn("Comité de Interpretaciones", policy.cost_method_help + policy.measurement_help)
+        self.assertIn(
+            "Comité de Interpretaciones",
+            policy.cost_method_help + policy.measurement_help,
+        )
         policy.action_confirm()
         self.assertEqual(policy.state, "confirmed")
         self.assertEqual(policy.journal_id.code, "CRIP")
@@ -172,7 +187,9 @@ class TestLedger(CryptoLedgerCommon):
         two-person rule overrides; P6, P10 and P12 are checked."""
         Policy = self.env["account.crypto.policy"]
         with self.assertRaises(ValidationError):
-            self.make_policy(confirm=False, measurement="inventory_nrv", selling_costs_pct="12")
+            self.make_policy(
+                confirm=False, measurement="inventory_nrv", selling_costs_pct="12"
+            )
         with self.assertRaises(ValidationError):
             self.make_policy(confirm=False, cutoff_time="24:00")
         policy = self.make_policy(confirm=False, measurement="inventory_nrv")
@@ -245,7 +262,8 @@ class TestLedger(CryptoLedgerCommon):
         self.assertFalse(fee.tax_gain_empty)
         # R22: the fee's items are linked to the movement
         self.assertEqual(
-            fee.move_id.line_ids.filtered("crypto_movement_id").account_id, self.acc_btc_wallet
+            fee.move_id.line_ids.filtered("crypto_movement_id").account_id,
+            self.acc_btc_wallet,
         )
         self.assertLedgerAgrees()
 
@@ -274,7 +292,9 @@ class TestLedger(CryptoLedgerCommon):
         )
         allocations = sale.allocation_ids.sorted("sequence")
         self.assertEqual(allocations.lot_id, l1b | l3)
-        self.assertEqual(allocations.mapped("quantity_display"), ["0.00199000", "0.00001000"])
+        self.assertEqual(
+            allocations.mapped("quantity_display"), ["0.00199000", "0.00001000"]
+        )
         self.assertEqual(allocations.mapped("cost_released"), [6069.50, 31.72])
         self.assertEqual(l3.remaining_display, "0.00099000")
         self.assertEqual(l3.remaining_cost, 3140.28)
@@ -287,7 +307,9 @@ class TestLedger(CryptoLedgerCommon):
         """Test 6 (R27, W5): the next sale gives a loss; L3 is closed."""
         self.make_policy()
         __, l3 = self.w4_start()
-        self.sale(self.p_btc_x, "0.00200000", "2027-01-20 15:00:00", net=109.60, fee=0.40)
+        self.sale(
+            self.p_btc_x, "0.00200000", "2027-01-20 15:00:00", net=109.60, fee=0.40
+        )
         sale = self.sale(
             self.p_btc_x, "0.00099000", "2027-01-25 15:00:00", net=47.33, fee=0.19
         )
@@ -304,7 +326,9 @@ class TestLedger(CryptoLedgerCommon):
 
     def xmr_lots(self):
         a = self.opening(self.p_xmr_w, "1.000000000000", 9000.00, "2027-01-10 12:00:00")
-        b = self.opening(self.p_xmr_w, "1.000000000000", 12000.00, "2027-01-12 12:00:00")
+        b = self.opening(
+            self.p_xmr_w, "1.000000000000", 12000.00, "2027-01-12 12:00:00"
+        )
         return a.created_lot_ids, b.created_lot_ids
 
     def test_07_average_cost(self):
@@ -324,8 +348,12 @@ class TestLedger(CryptoLedgerCommon):
         self.assertEqual(sale.allocation_ids.lot_id, a)
         self.assertEqual(sale.allocation_ids.quantity_display, "0.500000000000")
         self.assertEqual(sale.allocation_ids.holding_days, 10)
-        self.assertEqual((a.remaining_display, a.remaining_cost), ("0.500000000000", 5250.00))
-        self.assertEqual((b.remaining_display, b.remaining_cost), ("1.000000000000", 10500.00))
+        self.assertEqual(
+            (a.remaining_display, a.remaining_cost), ("0.500000000000", 5250.00)
+        )
+        self.assertEqual(
+            (b.remaining_display, b.remaining_cost), ("1.000000000000", 10500.00)
+        )
         self.assertLedgerAgrees()
 
     def test_08_specific_identification(self):
@@ -405,10 +433,16 @@ class TestLedger(CryptoLedgerCommon):
         )
         sale.action_cancel()
         self.assertEqual(sale.state, "cancelled")
-        self.assertEqual((l1b.remaining_display, l1b.remaining_cost), ("0.00199000", 6069.50))
-        self.assertEqual((l3.remaining_display, l3.remaining_cost), ("0.00100000", 3172.00))
+        self.assertEqual(
+            (l1b.remaining_display, l1b.remaining_cost), ("0.00199000", 6069.50)
+        )
+        self.assertEqual(
+            (l3.remaining_display, l3.remaining_cost), ("0.00100000", 3172.00)
+        )
         self.assertEqual(l1b.state, "open")
-        reversal = self.env["account.move"].search([("reversed_entry_id", "=", sale.move_id.id)])
+        reversal = self.env["account.move"].search(
+            [("reversed_entry_id", "=", sale.move_id.id)]
+        )
         self.assertEqual(reversal.state, "posted")
         self.assertEqual(self.p_btc_x.quantity_display, "0.00299000 BTC")
         self.assertLedgerAgrees()
@@ -421,7 +455,8 @@ class TestLedger(CryptoLedgerCommon):
         )
         with self.assertRaisesRegex(
             UserError,
-            f"Este movimiento no se puede anular: sus lotes ya se usaron en {later.name}",
+            "Este movimiento no se puede anular: sus lotes ya se usaron en "
+            f"{later.name}",
         ):
             sale.action_cancel()
         self.assertTrue(later.name.startswith("CRM/2027/"))

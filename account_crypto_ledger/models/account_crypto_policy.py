@@ -111,8 +111,14 @@ class AccountCryptoPolicy(models.Model):
             ("cost_impairment", "Cost less impairment"),
             ("revaluation", "Revaluation with surplus in equity"),
             ("fair_value_pl", "Fair value through profit or loss"),
-            ("inventory_nrv", "Inventory at the lower of cost and net realisable value"),
-            ("broker_fv_less_costs", "Broker-trader inventory at fair value less costs to sell"),
+            (
+                "inventory_nrv",
+                "Inventory at the lower of cost and net realisable value",
+            ),
+            (
+                "broker_fv_less_costs",
+                "Broker-trader inventory at fair value less costs to sell",
+            ),
         ],
         string="Subsequent measurement",
     )
@@ -294,7 +300,8 @@ class AccountCryptoPolicy(models.Model):
     @api.depends("company_id", "effective_date")
     def _compute_name(self):
         for policy in self:
-            policy.name = f"{policy.company_id.name or ''} {policy.effective_date or ''}"
+            company = policy.company_id.name or ""
+            policy.name = f"{company} {policy.effective_date or ''}"
 
     def _crypto_needed_choices(self):
         """The choices this version must have, given its other choices."""
@@ -364,7 +371,8 @@ class AccountCryptoPolicy(models.Model):
             items = Markup()
             for value, (explanation, sources) in OPTIONS[choice].items():
                 items += Markup(
-                    "<li><strong>%s</strong>: %s<br/><small class='text-muted'>%s</small>"
+                    "<li><strong>%s</strong>: %s<br/>"
+                    "<small class='text-muted'>%s</small>"
                     "</li>"
                 ) % (
                     labels.get(value, value),
@@ -385,6 +393,13 @@ class AccountCryptoPolicy(models.Model):
         else:
             sources = VALUE_SOURCES.get(choice, [])
         return "\n".join(self.env._(source) for source in sources)
+
+    @api.onchange(*CHOICES)
+    def _onchange_crypto_sources(self):
+        """R11: show the source of the option as soon as it is picked; the
+        stamp written on save stays the record of it."""
+        for choice in CHOICES:
+            self[f"{choice}_source"] = self._crypto_source_text(choice, self[choice])
 
     def _crypto_choice_vals(self, vals):
         """Who chose, when and from which source, for each choice in vals."""
@@ -514,7 +529,8 @@ class AccountCryptoPolicy(models.Model):
                 )
             )
         if self.lot_pooling == "company":
-            places = self.env["account.crypto.place"].with_context(active_test=False).search(
+            Place = self.env["account.crypto.place"].with_context(active_test=False)
+            places = Place.search(
                 [("company_id", "=", self.company_id.id)]
             )
             for coin, coin_places in places.grouped("coin_id").items():
@@ -575,7 +591,8 @@ class AccountCryptoPolicy(models.Model):
             limit=1,
         )
         start = max(
-            fields.Date.context_today(self), fields.Date.add(latest.effective_date, days=1)
+            fields.Date.context_today(self),
+            fields.Date.add(latest.effective_date, days=1),
         )
         new = self.copy({"effective_date": start, "state": "draft"})
         return {

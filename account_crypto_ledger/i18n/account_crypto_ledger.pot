@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-31 15:43+0000\n"
-"PO-Revision-Date: 2026-12-31 15:43+0000\n"
+"POT-Creation-Date: 2026-12-31 16:08+0000\n"
+"PO-Revision-Date: 2026-12-31 16:08+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -528,6 +528,11 @@ msgstr ""
 #: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_tax_summary__company_id
 #: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_transfer_wizard__company_id
 msgid "Company"
+msgstr ""
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_pay_wizard__invoice_company_id
+msgid "Company of the document"
 msgstr ""
 
 #. module: account_crypto_ledger
@@ -1850,6 +1855,11 @@ msgstr ""
 #: model:ir.ui.menu,name:account_crypto_ledger.menu_crypto_movements
 #: model_terms:ir.ui.view,arch_db:account_crypto_ledger.account_crypto_place_view_form
 msgid "Movements"
+msgstr ""
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_pay_wizard__movement_ids
+msgid "Movements posted"
 msgstr ""
 
 #. module: account_crypto_ledger

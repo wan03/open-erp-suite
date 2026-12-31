@@ -38,7 +38,9 @@ class AccountCryptoPlace(models.Model):
         "res.company", required=True, default=lambda self: self.env.company
     )
     currency_id = fields.Many2one(related="company_id.currency_id")
-    coin_id = fields.Many2one("account.crypto.coin", string="Crypto asset", required=True)
+    coin_id = fields.Many2one(
+        "account.crypto.coin", string="Crypto asset", required=True
+    )
     kind = fields.Selection(PLACE_KINDS, required=True, default="own_wallet")
     network = fields.Selection(NETWORKS, required=True)
     public_reference = fields.Char(
@@ -109,7 +111,8 @@ class AccountCryptoPlace(models.Model):
             atomic = quantities.get(place.id, 0)
             place.quantity_atomic = str(atomic)
             place.quantity_display = (
-                f"{format_quantity(atomic, place.coin_id.decimals)} {place.coin_id.code}"
+                f"{format_quantity(atomic, place.coin_id.decimals)} "
+                f"{place.coin_id.code}"
                 if place.coin_id
                 else ""
             )

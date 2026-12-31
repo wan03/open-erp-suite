@@ -14,11 +14,12 @@
                         <field name="mode" invisible="1" />
                         <field name="invoice_currency_id" invisible="1" />
                         <field name="company_id" invisible="1" />
+                        <field name="invoice_company_id" invisible="1" />
                         <field name="coin_id" invisible="1" />
                         <field
                             name="place_id"
                             readonly="0"
-                            domain="[('company_id', '=', company_id)]"
+                            domain="[('company_id', '=', invoice_company_id)]"
                             options="{'no_create': True}"
                         />
                         <field name="time" />
@@ -30,7 +31,7 @@
                             invisible="mode != 'refund' or refund_mode != 'same_quantity'"
                         />
                         <field name="price_id" />
-                        <field name="price_text" placeholder="53000.00" />
+                        <field name="price_text" />
                         <field name="price_currency_id" />
                         <field name="amount" />
                         <field name="quantity_text" />

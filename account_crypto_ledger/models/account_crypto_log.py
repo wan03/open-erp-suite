@@ -17,7 +17,10 @@ class AccountCryptoLog(models.Model):
         "res.users", required=True, default=lambda self: self.env.user, readonly=True
     )
     company_id = fields.Many2one(
-        "res.company", required=True, default=lambda self: self.env.company, readonly=True
+        "res.company",
+        required=True,
+        default=lambda self: self.env.company,
+        readonly=True,
     )
     kind = fields.Selection(
         [
@@ -46,7 +49,9 @@ class AccountCryptoLog(models.Model):
         raise UserError(self.env._("Crypto log rows cannot be deleted."))
 
     @api.model
-    def _crypto_log(self, kind, summary, record=None, company=None, details=None, **request):
+    def _crypto_log(
+        self, kind, summary, record=None, company=None, details=None, **request
+    ):
         return self.sudo().create(
             {
                 "kind": kind,

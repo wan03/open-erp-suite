@@ -41,7 +41,13 @@ KINDS = [
 ACQUISITIONS = {"receipt", "purchase", "conversion_in", "transfer_in", "opening"}
 FEES = {"network_fee", "processor_fee", "exchange_fee"}
 # kinds that take lots (R24); a transfer out takes lots without a gain
-TAKES_LOTS = {"transfer_out", "conversion_out", "refund", "supplier_payment", "other_out"}
+TAKES_LOTS = {
+    "transfer_out",
+    "conversion_out",
+    "refund",
+    "supplier_payment",
+    "other_out",
+}
 TAKES_LOTS |= FEES
 GAIN_KINDS = TAKES_LOTS - {"transfer_out"}
 # kinds whose tax proceeds are the fair value given (R33)
@@ -133,7 +139,9 @@ class AccountCryptoMovement(models.Model):
         store=True,
         help="Copy of the quantity for display, search and grouping only.",
     )
-    quantity_display = fields.Char(string="Quantity", compute="_compute_quantity_display")
+    quantity_display = fields.Char(
+        string="Quantity", compute="_compute_quantity_display"
+    )
     price_id = fields.Many2one("account.crypto.price", string="Price used")
     fair_value = fields.Monetary()
     proceeds = fields.Monetary(string="Net proceeds")
@@ -158,7 +166,9 @@ class AccountCryptoMovement(models.Model):
     cost_delta = fields.Monetary(help="Change of the place's cost.")
     basis_delta = fields.Monetary(help="Change of the place's tax basis.")
     fee_quantity_atomic = fields.Char(string="Fee quantity (atomic units)")
-    fee_quantity = fields.Float(digits=(36, 18), compute="_compute_quantity", store=True)
+    fee_quantity = fields.Float(
+        digits=(36, 18), compute="_compute_quantity", store=True
+    )
     fee_asset = fields.Char()
     fee_value = fields.Monetary()
     partner_id = fields.Many2one("res.partner", string="Counterpart")
@@ -415,10 +425,13 @@ class AccountCryptoMovement(models.Model):
             }
         )
         if cost:
-            self._crypto_line(plan, self.place_id.account_id, cost, name=self._crypto_label())
+            self._crypto_line(
+                plan, self.place_id.account_id, cost, name=self._crypto_label()
+            )
 
     def _crypto_label(self):
-        kind = dict(self._fields["kind"]._description_selection(self.env)).get(self.kind)
+        kinds = dict(self._fields["kind"]._description_selection(self.env))
+        kind = kinds.get(self.kind)
         coin = self.place_id.coin_id
         return (
             f"{kind} {format_quantity(abs(self._crypto_atomic()), coin.decimals)} "
@@ -543,7 +556,9 @@ class AccountCryptoMovement(models.Model):
         pool_qty = sum(state["qty"] for state in pool)
         totals = {k: sum((state[k] for state in pool), ZERO) for k in keys}
         released = {
-            k: totals[k] if wanted == pool_qty else share(totals[k], wanted, pool_qty, plan.currency)
+            k: totals[k]
+            if wanted == pool_qty
+            else share(totals[k], wanted, pool_qty, plan.currency)
             for k in keys
         }
         taken = []
@@ -552,7 +567,9 @@ class AccountCryptoMovement(models.Model):
             if index == len(chosen) - 1:
                 parts = {k: released[k] - given[k] for k in keys}
             else:
-                parts = {k: share(released[k], qty, wanted, plan.currency) for k in keys}
+                parts = {
+                    k: share(released[k], qty, wanted, plan.currency) for k in keys
+                }
             for k in keys:
                 given[k] += parts[k]
             state["qty"] -= qty
@@ -626,7 +643,9 @@ class AccountCryptoMovement(models.Model):
             for state, qty, parts in taken:
                 days, term = self._crypto_holding_days(plan, state["acquired"])
                 plan.allocations[self].append(
-                    self._crypto_allocation_vals(state, qty, parts, holding_days=days, term=term)
+                    self._crypto_allocation_vals(
+                        state, qty, parts, holding_days=days, term=term
+                    )
                 )
             return
         if self.kind in FEES:
@@ -684,15 +703,25 @@ class AccountCryptoMovement(models.Model):
         policy = plan.policy
         label = self._crypto_label()
         if totals["cost"]:
-            self._crypto_line(plan, self.place_id.account_id, -totals["cost"], name=label)
+            self._crypto_line(
+                plan, self.place_id.account_id, -totals["cost"], name=label
+            )
         if totals["adj"]:
-            self._crypto_line(plan, policy.adjustment_account_id, -totals["adj"], name=label)
+            self._crypto_line(
+                plan, policy.adjustment_account_id, -totals["adj"], name=label
+            )
         if self.kind in FEES and proceeds:
-            self._crypto_line(plan, policy.fee_account_id, proceeds, name=label, linked=False)
+            self._crypto_line(
+                plan, policy.fee_account_id, proceeds, name=label, linked=False
+            )
         if gain > 0:
-            self._crypto_line(plan, policy.gain_account_id, -gain, name=label, linked=False)
+            self._crypto_line(
+                plan, policy.gain_account_id, -gain, name=label, linked=False
+            )
         elif gain < 0:
-            self._crypto_line(plan, policy.loss_account_id, -gain, name=label, linked=False)
+            self._crypto_line(
+                plan, policy.loss_account_id, -gain, name=label, linked=False
+            )
         if (
             policy.measurement == "revaluation"
             and policy.surplus_transfer == "yes"
@@ -700,10 +729,18 @@ class AccountCryptoMovement(models.Model):
         ):
             # R31: the surplus of the units sold goes to retained earnings
             self._crypto_line(
-                plan, policy.surplus_account_id, totals["surplus"], name=label, linked=False
+                plan,
+                policy.surplus_account_id,
+                totals["surplus"],
+                name=label,
+                linked=False,
             )
             self._crypto_line(
-                plan, policy.retained_account_id, -totals["surplus"], name=label, linked=False
+                plan,
+                policy.retained_account_id,
+                -totals["surplus"],
+                name=label,
+                linked=False,
             )
 
     def _crypto_allocation_vals(self, state, qty, parts, **extra):
@@ -725,9 +762,13 @@ class AccountCryptoMovement(models.Model):
         between different holding accounts."""
         source = plan.previous
         if source is None or source.kind != "transfer_out":
-            raise UserError(self.env._("A transfer in is posted with its transfer out."))
+            raise UserError(
+                self.env._("A transfer in is posted with its transfer out.")
+            )
         if source._crypto_atomic() != -self._crypto_atomic():
-            raise UserError(self.env._("Both sides of a transfer have the same quantity."))
+            raise UserError(
+                self.env._("Both sides of a transfer have the same quantity.")
+            )
         parts_list = plan.values[source].get("transfer_parts", [])
         cost = adj = basis = ZERO
         for state, qty, parts in parts_list:
@@ -761,7 +802,9 @@ class AccountCryptoMovement(models.Model):
             label = self._crypto_label()
             out_label = source._crypto_label()
             if cost:
-                source._crypto_line(plan, source.place_id.account_id, -cost, name=out_label)
+                source._crypto_line(
+                    plan, source.place_id.account_id, -cost, name=out_label
+                )
                 self._crypto_line(plan, self.place_id.account_id, cost, name=label)
             if adj:
                 account = plan.policy.adjustment_account_id
@@ -787,7 +830,9 @@ class AccountCryptoMovement(models.Model):
             state = plan.lot_state(lot)
             if state["qty"] <= 0:
                 continue
-            fair = self._crypto_value(coin, state["qty"], price, plan.company, self.date)
+            fair = self._crypto_value(
+                coin, state["qty"], price, plan.company, self.date
+            )
             nrv = quantize_money(
                 CONTEXT.multiply(fair, Decimal(1) - CONTEXT.divide(pct, Decimal(100))),
                 currency,
@@ -865,15 +910,27 @@ class AccountCryptoMovement(models.Model):
         self._crypto_line(plan, policy.adjustment_account_id, total_delta, name=label)
         if to_pl_total < 0:
             self._crypto_line(
-                plan, policy.remeasure_loss_account_id, -to_pl_total, name=label, linked=False
+                plan,
+                policy.remeasure_loss_account_id,
+                -to_pl_total,
+                name=label,
+                linked=False,
             )
         elif to_pl_total > 0:
             self._crypto_line(
-                plan, policy.remeasure_gain_account_id, -to_pl_total, name=label, linked=False
+                plan,
+                policy.remeasure_gain_account_id,
+                -to_pl_total,
+                name=label,
+                linked=False,
             )
         if to_surplus_total:
             self._crypto_line(
-                plan, policy.surplus_account_id, -to_surplus_total, name=label, linked=False
+                plan,
+                policy.surplus_account_id,
+                -to_surplus_total,
+                name=label,
+                linked=False,
             )
 
     # ------------------------------------------------------------------
@@ -925,7 +982,8 @@ class AccountCryptoMovement(models.Model):
                     "date": self[0].date,
                     "ref": ref or ", ".join(self.mapped("name")),
                     "line_ids": [
-                        (0, 0, self._crypto_move_line_vals(plan, line)) for line in lines
+                        (0, 0, self._crypto_move_line_vals(plan, line))
+                        for line in lines
                     ],
                 }
             )
@@ -1202,7 +1260,9 @@ class AccountCryptoMovement(models.Model):
             for coin, coin_places in places.grouped("coin_id").items():
                 moved = sum(quantities.get(place.id, 0) for place in coin_places)
                 in_lots = sum(
-                    int(lot.remaining_atomic or 0) for lot in lots if lot.coin_id == coin
+                    int(lot.remaining_atomic or 0)
+                    for lot in lots
+                    if lot.coin_id == coin
                 )
                 if moved != in_lots:
                     result.append(
@@ -1217,7 +1277,8 @@ class AccountCryptoMovement(models.Model):
         for account, account_places in places.grouped("account_id").items():
             carrying = sum(
                 (
-                    to_decimal(lot.remaining_cost) + to_decimal(lot.remaining_adjustment)
+                    to_decimal(lot.remaining_cost)
+                    + to_decimal(lot.remaining_adjustment)
                     for lot in lots
                     if lot.place_id in account_places
                 ),

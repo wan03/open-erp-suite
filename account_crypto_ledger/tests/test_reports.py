@@ -97,7 +97,9 @@ class TestReports(CryptoLedgerCommon):
         form.place_id = self.p_usdt_b
         form.time = self.utc("2027-02-10 15:00:00")
         form.price_text = "1.000000"
-        payment = self.Movement.browse(form.save().action_post()["res_id"])
+        wizard = form.save()
+        wizard.action_post()
+        payment = wizard.movement_ids
         self.assertTrue(payment.tax_gain_empty)
         self.assertEqual(payment.tax_gain, 0.0)
         summary = self.env["account.crypto.tax.summary"].create(
@@ -139,8 +141,12 @@ class TestReports(CryptoLedgerCommon):
             price=price,
         )
         l3 = self.receipt(self.p_btc_x, "0.00100000", 3172.00, "2027-01-16 12:00:00")
-        w4 = self.sale(self.p_btc_x, "0.00200000", "2027-01-20 15:00:00", net=109.60, fee=0.40)
-        w5 = self.sale(self.p_btc_x, "0.00099000", "2027-01-25 15:00:00", net=47.33, fee=0.19)
+        w4 = self.sale(
+            self.p_btc_x, "0.00200000", "2027-01-20 15:00:00", net=109.60, fee=0.40
+        )
+        w5 = self.sale(
+            self.p_btc_x, "0.00099000", "2027-01-25 15:00:00", net=47.33, fee=0.19
+        )
         self.price(self.btc, "50000.00", "2027-02-01 03:00:00")  # 31 Jan, 23:00 local
         return receipt, w3, l3, w4, w5
 
@@ -173,7 +179,8 @@ class TestReports(CryptoLedgerCommon):
         )
         export.action_export()
         self.assertEqual(
-            export.file_name, f"criptoactivos_{self.company.id}_2027-01-01_2027-01-31.csv"
+            export.file_name,
+            f"criptoactivos_{self.company.id}_2027-01-01_2027-01-31.csv",
         )
         content = base64.b64decode(export.file_data)
         self.assertTrue(content.startswith(b"\xef\xbb\xbf"))
@@ -214,5 +221,7 @@ class TestReports(CryptoLedgerCommon):
         self.assertTrue(all(r["moneda_empresa"] == "DOP" for r in records))
         self.assertTrue(all(r["empresa"] == "Tienda Ejemplo SRL" for r in records))
         self.assertTrue(all(r["movimiento"].startswith("CRM/2027/") for r in records))
-        self.assertTrue(all(r["lote"].startswith("LOT/2027/") for r in records if r["lote"]))
+        self.assertTrue(
+            all(r["lote"].startswith("LOT/2027/") for r in records if r["lote"])
+        )
         self.assertLedgerAgrees()

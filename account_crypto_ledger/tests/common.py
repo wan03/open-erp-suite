@@ -86,26 +86,39 @@ class CryptoLedgerCommon(AccountTestInvoicingCommon):
         cls.acc_btc_exchange = account(
             "1105.02", "Criptoactivos BTC - en exchange", "asset_current"
         )
-        cls.acc_usdt = account("1105.03", "Criptoactivos USDT - Binance Pay", "asset_current")
-        cls.acc_xmr = account("1105.04", "Criptoactivos XMR - billetera propia", "asset_current")
+        cls.acc_usdt = account(
+            "1105.03", "Criptoactivos USDT - Binance Pay", "asset_current"
+        )
+        cls.acc_xmr = account(
+            "1105.04", "Criptoactivos XMR - billetera propia", "asset_current"
+        )
         cls.acc_adjust = account(
             "1105.90", "Ajuste de medicion de criptoactivos", "asset_current"
         )
         cls.acc_payable = account(
-            "2101.01", "Cuentas por pagar proveedores", "liability_payable", reconcile=True
+            "2101.01",
+            "Cuentas por pagar proveedores",
+            "liability_payable",
+            reconcile=True,
         )
         cls.acc_out_payments = payments
         cls.acc_surplus = account("3501.01", "Superavit por revaluacion", "equity")
         cls.acc_retained = account("3502.01", "Resultados acumulados", "equity")
         cls.acc_gain = account("4201.01", "Ganancia realizada", "income_other")
-        cls.acc_remeasure_gain = account("4201.02", "Ganancia por medicion", "income_other")
-        cls.acc_surcharge = account("4201.03", "Recargo por comision de red", "income_other")
+        cls.acc_remeasure_gain = account(
+            "4201.02", "Ganancia por medicion", "income_other"
+        )
+        cls.acc_surcharge = account(
+            "4201.03", "Recargo por comision de red", "income_other"
+        )
         cls.acc_refund_diff = account(
             "4201.04", "Diferencia en devoluciones", "income_other"
         )
         cls.acc_loss = account("6201.01", "Perdida realizada", "expense_other")
         cls.acc_fees = account("6201.02", "Comisiones de red", "expense")
-        cls.acc_remeasure_loss = account("6201.03", "Perdida por medicion", "expense_other")
+        cls.acc_remeasure_loss = account(
+            "6201.03", "Perdida por medicion", "expense_other"
+        )
         cls.kraken_usd = cls.env["account.journal"].create(
             {
                 "name": "Kraken – USD",
@@ -254,7 +267,9 @@ class CryptoLedgerCommon(AccountTestInvoicingCommon):
             )
         )
         wizard.action_post()
-        return cls.Movement.search([("place_id", "=", place.id)], order="id desc", limit=1)
+        return cls.Movement.search(
+            [("place_id", "=", place.id)], order="id desc", limit=1
+        )
 
     @classmethod
     def receipt(cls, place, quantity, cost, when, partner=None):
@@ -320,10 +335,17 @@ class CryptoLedgerCommon(AccountTestInvoicingCommon):
         result = []
         for line in move.line_ids:
             foreign = (
-                line.amount_currency if line.currency_id != self.company.currency_id else None
+                line.amount_currency
+                if line.currency_id != self.company.currency_id
+                else None
             )
             result.append(
-                (line.account_id.code, round(line.debit, 2), round(line.credit, 2), foreign)
+                (
+                    line.account_id.code,
+                    round(line.debit, 2),
+                    round(line.credit, 2),
+                    foreign,
+                )
             )
         return sorted(result)
 

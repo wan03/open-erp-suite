@@ -52,7 +52,9 @@ class AccountCryptoLot(models.Model):
     origin_movement_id = fields.Many2one(
         "account.crypto.movement", readonly=True, index=True
     )
-    parent_id = fields.Many2one("account.crypto.lot", string="Parent lot", readonly=True)
+    parent_id = fields.Many2one(
+        "account.crypto.lot", string="Parent lot", readonly=True
+    )
     state = fields.Selection(
         [("open", "Open"), ("closed", "Closed")],
         required=True,

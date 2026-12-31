@@ -32,6 +32,9 @@ class AccountCryptoPayWizard(models.TransientModel):
         related="invoice_id.amount_residual", currency_field="invoice_currency_id"
     )
     partner_id = fields.Many2one(related="invoice_id.partner_id")
+    invoice_company_id = fields.Many2one(
+        related="invoice_id.company_id", string="Company of the document"
+    )
     refund_mode = fields.Selection(
         [
             ("document_amount", "Document amount at today's price"),
@@ -58,6 +61,9 @@ class AccountCryptoPayWizard(models.TransientModel):
         readonly=False,
     )
     fee_text = fields.Char(string="Network fee")
+    movement_ids = fields.Many2many(
+        "account.crypto.movement", string="Movements posted", readonly=True
+    )
     settle_in_full = fields.Boolean(
         string="Consider the credit note settled",
         help="Write off what stays open on the credit note to the crypto refund "
@@ -112,7 +118,8 @@ class AccountCryptoPayWizard(models.TransientModel):
                 in_quote, Movement._crypto_rate(self.invoice_currency_id, company, date)
             )
             in_quote = CONTEXT.divide(
-                in_company, Movement._crypto_rate(price.quote_currency_id, company, date)
+                in_company,
+                Movement._crypto_rate(price.quote_currency_id, company, date),
             )
         units = CONTEXT.divide(in_quote, price._crypto_value())
         return quantize_atomic(units.scaleb(self.coin_id.decimals))
@@ -175,9 +182,16 @@ class AccountCryptoPayWizard(models.TransientModel):
         Movement = self.env["account.crypto.movement"]
         date = self._crypto_local_date()
         fair_doc = Movement._crypto_value(
-            coin, atomic, price, self.company_id, date, currency=self.invoice_currency_id
+            coin,
+            atomic,
+            price,
+            self.company_id,
+            date,
+            currency=self.invoice_currency_id,
         )
-        fair_company = Movement._crypto_value(coin, atomic, price, self.company_id, date)
+        fair_company = Movement._crypto_value(
+            coin, atomic, price, self.company_id, date
+        )
         due = quantize_money(self.invoice_id.amount_residual, self.invoice_currency_id)
         return price, atomic, fair_doc, fair_company, min(fair_doc, due)
 
@@ -296,12 +310,15 @@ class AccountCryptoPayWizard(models.TransientModel):
             fee.paired_movement_id = movement
             fee._crypto_post(fee_lines, picks)
             movements |= fee
+        fee_movement = (movements - movement)[:1]
         movement.write(
             {
-                "fee_quantity_atomic": (movements - movement)[:1].quantity_atomic.lstrip("-")
-                if movements - movement
+                "fee_quantity_atomic": fee_movement.quantity_atomic.lstrip("-")
+                if fee_movement
                 else False,
-                "fee_asset": self.coin_id.code if movements - movement else False,
+                "fee_asset": self.coin_id.code if fee_movement else False,
             }
         )
-        return movements._crypto_action_open()
+        self.movement_ids = movements
+        # back to the document, which now shows its payment
+        return {"type": "ir.actions.act_window_close"}

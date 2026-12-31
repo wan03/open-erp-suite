@@ -34,7 +34,9 @@ class AccountCryptoRemeasureWizard(models.TransientModel):
     def _crypto_cutoff(self):
         """The cut-off of the date (P12) as a naive UTC datetime."""
         hour, minute, second = self._crypto_policy()._crypto_cutoff()
-        local = datetime.datetime.combine(self.date, datetime.time(hour, minute, second))
+        local = datetime.datetime.combine(
+            self.date, datetime.time(hour, minute, second)
+        )
         return utc_naive(local, self.company_id._crypto_tz())
 
     def _crypto_places(self):
@@ -115,7 +117,9 @@ class AccountCryptoRemeasureWizard(models.TransientModel):
             movements += Movement.new(vals) if new else Movement.create(vals)
         return movements
 
-    @api.depends("company_id", "date", "price_line_ids.price_text", "price_line_ids.coin_id")
+    @api.depends(
+        "company_id", "date", "price_line_ids.price_text", "price_line_ids.coin_id"
+    )
     def _compute_summary_html(self):
         Movement = self.env["account.crypto.movement"]
         for wizard in self:
@@ -199,7 +203,9 @@ class AccountCryptoRemeasurePrice(models.TransientModel):
     _description = "Closing price typed in the remeasurement"
 
     wizard_id = fields.Many2one("account.crypto.remeasure.wizard", ondelete="cascade")
-    coin_id = fields.Many2one("account.crypto.coin", string="Crypto asset", required=True)
+    coin_id = fields.Many2one(
+        "account.crypto.coin", string="Crypto asset", required=True
+    )
     price_text = fields.Char(string="Price", required=True)
     currency_id = fields.Many2one(
         "res.currency",

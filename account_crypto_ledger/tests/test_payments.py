@@ -43,10 +43,12 @@ class TestPayments(CryptoLedgerCommon):
         self.assertIn("12,400.00", form.preview_html)
         self.assertIn("12,200.00", form.preview_html)
         self.assertIn("61.00", form.preview_html)
-        action = form.save().action_post()
-        movements = self.Movement.search(action["domain"], order="id")
-        payment_mv, fee = movements
-        self.assertEqual((payment_mv.kind, fee.kind), ("supplier_payment", "network_fee"))
+        wizard = form.save()
+        wizard.action_post()
+        payment_mv, fee = wizard.movement_ids.sorted("id")
+        self.assertEqual(
+            (payment_mv.kind, fee.kind), ("supplier_payment", "network_fee")
+        )
         payment = self.env["account.payment"].search(
             [("partner_id", "=", self.supplier.id)]
         )
@@ -75,7 +77,9 @@ class TestPayments(CryptoLedgerCommon):
             lambda line: line.account_id == self.acc_out_payments
         )
         self.assertTrue(outstanding.reconciled)
-        self.assertEqual((l2.remaining_display, l2.remaining_cost), ("46.500000", 2836.50))
+        self.assertEqual(
+            (l2.remaining_display, l2.remaining_cost), ("46.500000", 2836.50)
+        )
         self.assertEqual(payment_mv.document_ref, bill)
         self.assertLedgerAgrees()
 
@@ -101,8 +105,9 @@ class TestPayments(CryptoLedgerCommon):
         self.assertEqual(form.refund_mode, "document_amount")
         self.assertEqual(form.quantity_text, "0.00125000")
         form.fee_text = "0.00000500"
-        action = form.save().action_post()
-        refund, fee = self.Movement.search(action["domain"], order="id")
+        wizard = form.save()
+        wizard.action_post()
+        refund, fee = wizard.movement_ids.sorted("id")
         self.assertEqual(refund.kind, "refund")
         payment = self.env["account.payment"].search(
             [("partner_id", "=", self.customer.id)]
@@ -143,8 +148,9 @@ class TestPayments(CryptoLedgerCommon):
         self.assertEqual(form.quantity_text, "0.00300000")
         form.quantity_text = "0.00100000"
         form.settle_in_full = True
-        action = form.save().action_post()
-        refund = self.Movement.browse(action["res_id"])
+        wizard = form.save()
+        wizard.action_post()
+        refund = wizard.movement_ids
         payment = self.env["account.payment"].search(
             [("partner_id", "=", self.customer.id)]
         )
@@ -188,8 +194,9 @@ class TestPayments(CryptoLedgerCommon):
             price_text="1.000000",
         )
         form.quantity_text = "60.000000"
-        action = form.save().action_post()
-        movement = self.Movement.browse(action["res_id"])
+        wizard = form.save()
+        wizard.action_post()
+        movement = wizard.movement_ids
         self.assertEqual(bill.payment_state, "paid")
         # 60 USDT worth 3,720.00 paid 3,100.00 due; carrying 60 × 61 = 3,660.00
         self.assertEqual(movement.fair_value, 3720.00)

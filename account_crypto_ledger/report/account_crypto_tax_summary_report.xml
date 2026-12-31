@@ -82,11 +82,9 @@
             <t t-foreach="docs" t-as="doc">
                 <t t-call="web.external_layout">
                     <div class="page">
-                        <t
-                            t-call="account_crypto_ledger.tax_summary_body"
-                            t-set="data"
-                            t-value="doc._crypto_data()"
-                        />
+                        <t t-call="account_crypto_ledger.tax_summary_body">
+                            <t t-set="data" t-value="doc._crypto_data()" />
+                        </t>
                     </div>
                 </t>
             </t>

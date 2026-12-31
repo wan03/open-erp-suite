@@ -83,7 +83,10 @@ class TestRemeasure(CryptoLedgerCommon):
         if january:
             self.assertEqual(str(first.move_id.date), "2027-01-31")
         second = self.remeasure("2027-02-28")
-        self.assertEntry(second.move_id, february) if february else self.assertFalse(second)
+        if february:
+            self.assertEntry(second.move_id, february)
+        else:
+            self.assertFalse(second)
         self.assertEqual(lot.carrying_amount, carrying)
         self.assertLedgerAgrees()
         return lot

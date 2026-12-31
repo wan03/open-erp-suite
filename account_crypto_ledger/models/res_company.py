@@ -16,7 +16,11 @@ class ResCompany(models.Model):
         self.ensure_one()
         Journal = self.env["account.journal"].sudo()
         journal = Journal.search(
-            [("company_id", "=", self.id), ("code", "=", "CRIP"), ("type", "=", "general")],
+            [
+                ("company_id", "=", self.id),
+                ("code", "=", "CRIP"),
+                ("type", "=", "general"),
+            ],
             limit=1,
         )
         return journal or Journal.create(
@@ -49,7 +53,11 @@ class ResCompany(models.Model):
         self.ensure_one()
         Journal = self.env["account.journal"].sudo()
         journal = Journal.search(
-            [("company_id", "=", self.id), ("code", "=", "CRPG"), ("type", "=", "bank")],
+            [
+                ("company_id", "=", self.id),
+                ("code", "=", "CRPG"),
+                ("type", "=", "bank"),
+            ],
             limit=1,
         )
         if journal:

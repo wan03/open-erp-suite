@@ -82,7 +82,9 @@ class AccountCryptoHoldingWizard(models.TransientModel):
             self.company_id, self.date, raise_if_none=False
         )
         hour, minute, second = policy._crypto_cutoff() if policy else (23, 59, 59)
-        local = datetime.datetime.combine(self.date, datetime.time(hour, minute, second))
+        local = datetime.datetime.combine(
+            self.date, datetime.time(hour, minute, second)
+        )
         return utc_naive(local, self.company_id._crypto_tz())
 
     def _crypto_rows(self):
@@ -93,7 +95,8 @@ class AccountCryptoHoldingWizard(models.TransientModel):
         currency = company.currency_id
         Movement = self.env["account.crypto.movement"]
         Price = self.env["account.crypto.price"]
-        places = self.env["account.crypto.place"].with_context(active_test=False).search(
+        Place = self.env["account.crypto.place"].with_context(active_test=False)
+        places = Place.search(
             [("company_id", "=", company.id)]
         )
         quantities = places._crypto_quantities(until=self.date)
@@ -157,14 +160,18 @@ class AccountCryptoHoldingLine(models.TransientModel):
 
     company_id = fields.Many2one("res.company", readonly=True)
     currency_id = fields.Many2one(related="company_id.currency_id")
-    coin_id = fields.Many2one("account.crypto.coin", string="Crypto asset", readonly=True)
+    coin_id = fields.Many2one(
+        "account.crypto.coin", string="Crypto asset", readonly=True
+    )
     place_id = fields.Many2one("account.crypto.place", string="Place", readonly=True)
     quantity_text = fields.Char(string="Quantity", readonly=True)
     quantity = fields.Float(string="Quantity (display)", digits=(36, 18), readonly=True)
     cost = fields.Monetary(readonly=True)
     carrying_amount = fields.Monetary(readonly=True)
     tax_basis = fields.Monetary(readonly=True)
-    price_id = fields.Many2one("account.crypto.price", string="Price used", readonly=True)
+    price_id = fields.Many2one(
+        "account.crypto.price", string="Price used", readonly=True
+    )
     price_time = fields.Datetime(related="price_id.time", string="Price time")
     price_source = fields.Selection(related="price_id.source", string="Price source")
     price_note = fields.Char(string="Price note", readonly=True)
@@ -189,7 +196,9 @@ class AccountCryptoTaxSummary(models.TransientModel):
     def _crypto_data(self):
         self.ensure_one()
         Policy = self.env["account.crypto.policy"]
-        policy = Policy._crypto_policy_at(self.company_id, self.date_to, raise_if_none=False)
+        policy = Policy._crypto_policy_at(
+            self.company_id, self.date_to, raise_if_none=False
+        )
         allocations = self.env["account.crypto.lot.allocation"].search(
             [
                 ("company_id", "=", self.company_id.id),
@@ -210,7 +219,12 @@ class AccountCryptoTaxSummary(models.TransientModel):
         review = allocations.filtered("tax_gain_empty").movement_id
         choices = []
         if policy:
-            for name in ("cost_method", "lot_pooling", "tax_gain_timing", "tax_gain_class"):
+            for name in (
+                "cost_method",
+                "lot_pooling",
+                "tax_gain_timing",
+                "tax_gain_class",
+            ):
                 field = policy._fields[name]
                 labels = dict(field._description_selection(self.env))
                 choices.append(
@@ -222,11 +236,8 @@ class AccountCryptoTaxSummary(models.TransientModel):
                         "at": policy[f"{name}_chosen_at"],
                     }
                 )
-        terms = dict(
-            self.env["account.crypto.lot.allocation"]._fields["term"]._description_selection(
-                self.env
-            )
-        )
+        Allocation = self.env["account.crypto.lot.allocation"]
+        terms = dict(Allocation._fields["term"]._description_selection(self.env))
         return {
             "policy": policy,
             "choices": choices,
@@ -320,9 +331,8 @@ class AccountCryptoExport(models.TransientModel):
         es_env = self._crypto_spanish_env()
         Movement = self.env["account.crypto.movement"]
         kinds = dict(Movement._fields["kind"]._description_selection(es_env))
-        sources = dict(
-            self.env["account.crypto.price"]._fields["source"]._description_selection(es_env)
-        )
+        Price = self.env["account.crypto.price"]
+        sources = dict(Price._fields["source"]._description_selection(es_env))
         tz = company._crypto_tz()
 
         def money(value):
@@ -388,7 +398,9 @@ class AccountCryptoExport(models.TransientModel):
                             "fecha_adquisicion": acquired.isoformat(),
                             "costo_liberado": money(allocation.cost_released),
                             "ajuste_liberado": money(allocation.adjustment_released),
-                            "base_fiscal_liberada": money(allocation.tax_basis_released),
+                            "base_fiscal_liberada": money(
+                                allocation.tax_basis_released
+                            ),
                             "ganancia_contable": money(allocation.book_gain)
                             if gain_kind
                             else "",
