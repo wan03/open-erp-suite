@@ -17,7 +17,12 @@ async function tourFiles() {
     const records = await rpc("/web/dataset/call_kw/ir.attachment/search_read", {
         model: "ir.attachment",
         method: "search_read",
-        args: [[["name", "in", FILES], ["description", "=", "tour"]]],
+        args: [
+            [
+                ["name", "in", FILES],
+                ["description", "=", "tour"],
+            ],
+        ],
         kwargs: {fields: ["name", "datas", "mimetype"]},
     });
     return FILES.map((name) => {

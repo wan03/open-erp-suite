@@ -128,9 +128,7 @@ class TestSettings(ImportCommon):
             ],
             companies=other,
         )
-        self.assertFalse(
-            self.Batch.with_user(stranger).search([("id", "=", batch.id)])
-        )
+        self.assertFalse(self.Batch.with_user(stranger).search([("id", "=", batch.id)]))
         with self.assertRaises(AccessError):
             batch.with_user(stranger).read(["name"])
         with self.assertRaises(AccessError):
@@ -161,7 +159,9 @@ class TestSettings(ImportCommon):
         activities = self.choice_activities()
         self.assertIn(self.marta, activities.user_id)
         self.assertTrue(
-            all(u.has_group("account.group_account_manager") for u in activities.user_id)
+            all(
+                u.has_group("account.group_account_manager") for u in activities.user_id
+            )
         )
         count = len(activities)
         values = imp.with_values(imp.f32(), Encabezado__IdDoc__eNCF="E320000000202")

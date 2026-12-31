@@ -24,7 +24,12 @@ class L10nDoEcfImportSettingLog(models.Model):
     )
 
     def write(self, vals):
-        raise UserError(self.env._("The history of the e-CF import settings is kept."))
+        # R36.2: nobody edits a history line (an empty write changes nothing).
+        if self:
+            raise UserError(
+                self.env._("The history of the e-CF import settings is kept.")
+            )
+        return super().write(vals)
 
     @api.ondelete(at_uninstall=False)
     def _unlink_never(self):

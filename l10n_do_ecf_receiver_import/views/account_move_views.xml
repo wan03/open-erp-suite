@@ -9,10 +9,7 @@
         />
         <field name="arch" type="xml">
             <!-- R31.3, R44, R53 -->
-            <xpath
-                expr="//div[@name='l10n_do_ecf_rcv_status_banner']"
-                position="after"
-            >
+            <xpath expr="//div[@name='l10n_do_ecf_rcv_status_banner']" position="after">
                 <div
                     class="alert alert-info mb-0"
                     role="status"

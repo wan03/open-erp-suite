@@ -9,7 +9,7 @@ from odoo.addons.l10n_do_ecf_receiver.models.l10n_do_ecf_received_bill import (
 )
 from odoo.addons.l10n_do_ecf_receiver.tools.xmlcheck import text
 
-from ..const import COST_TAX_GOODS, COST_TAX_SERVICES, CONSUMER_PREFIXES
+from ..const import CONSUMER_PREFIXES, COST_TAX_GOODS, COST_TAX_SERVICES
 
 
 def type32_applies(type_code, modified_ncf):

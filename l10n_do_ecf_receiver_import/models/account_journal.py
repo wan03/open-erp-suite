@@ -29,9 +29,7 @@ class AccountJournal(models.Model):
         action = dict(action, domain=[("id", "in", invoices.ids)])
         action.pop("res_id", None)
         if len(invoices) == 1:
-            action.update(
-                views=[[False, "form"]], view_mode="form", res_id=invoices.id
-            )
+            action.update(views=[[False, "form"]], view_mode="form", res_id=invoices.id)
         else:
             action.update(
                 views=[[False, "list"], [False, "kanban"], [False, "form"]],

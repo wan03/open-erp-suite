@@ -21,98 +21,96 @@ def _size(value):
 def reason_text(env, code, params=None):
     """The message of a reason code or line state, in env's language."""
     params = dict(params or {})
-    _ = env._
     texts = {
-        "too_large": lambda: _(
+        "too_large": lambda: env._(
             "The file is larger than %(limit)s and was not read.",
             limit=_size(params.get("limit")),
         ),
-        "unsafe_xml": lambda: _(
+        "unsafe_xml": lambda: env._(
             "The XML contains a DOCTYPE declaration or entities, which are not "
             "accepted."
         ),
-        "unreadable": lambda: _("The issuer's RNC or the e-NCF could not be read."),
-        "dgii_other_document": lambda: _(
+        "unreadable": lambda: env._("The issuer's RNC or the e-NCF could not be read."),
+        "dgii_other_document": lambda: env._(
             "This is a DGII document (%(root)s), not an invoice.",
             root=params.get("root", ""),
         ),
-        "own_document": lambda: _(
-            "The issuer is this company; its own e-CF are not imported as vendor "
-            "bills."
+        "own_document": lambda: env._(
+            "The issuer is this company; its own e-CF are not imported as vendor bills."
         ),
-        "type_not_received": lambda: _(
+        "type_not_received": lambda: env._(
             "Type %(type)s is issued by the buyer, not by a supplier.",
             type=params.get("type", ""),
         ),
-        "buyer_missing": lambda: _("The document does not state the buyer's RNC."),
+        "buyer_missing": lambda: env._("The document does not state the buyer's RNC."),
         "buyer_other_company": lambda: _buyer_other_company(env, params),
-        "buyer_unknown": lambda: _(
+        "buyer_unknown": lambda: env._(
             "The buyer (RNC %(rnc)s) is not this company.", rnc=params.get("rnc", "")
         ),
-        "repeated": lambda: _("The same file appears earlier in this import."),
-        "already_received": lambda: _(
+        "repeated": lambda: env._("The same file appears earlier in this import."),
+        "already_received": lambda: env._(
             "This e-CF was already received; no other bill was created."
         ),
-        "waiting_receipt": lambda: _(
+        "waiting_receipt": lambda: env._(
             "This same file reached the reception service and is waiting for its "
             "receipt there."
         ),
-        "refused_before": lambda: _(
+        "refused_before": lambda: env._(
             "The reception service already refused this same file: %(reason)s",
             reason=_receipt_reason(env, params.get("reason")),
         ),
-        "duplicate_other_file": lambda: _(
+        "duplicate_other_file": lambda: env._(
             "Another file with e-NCF %(encf)s of this supplier was already received.",
             encf=params.get("encf", ""),
         ),
-        "duplicate_manual_bill": lambda: _(
+        "duplicate_manual_bill": lambda: env._(
             "A bill entered by hand already has e-NCF %(encf)s of this supplier: "
             "%(bills)s",
             encf=params.get("encf", ""),
             bills=params.get("bills", ""),
         ),
-        "specification": lambda: _(
+        "specification": lambda: env._(
             "The document does not follow DGII's format: %(detail)s",
             detail=params.get("detail", ""),
         ),
-        "signature": lambda: _(
+        "signature": lambda: env._(
             "The digital signature is not valid: %(detail)s",
             detail=params.get("detail", ""),
         ),
-        "dgii_rejected": lambda: _(
+        "dgii_rejected": lambda: env._(
             "DGII rejected this e-CF (%(answer)s); it has no tax validity.",
             answer=params.get("answer", ""),
         ),
-        "type32_refused": lambda: _(
+        "type32_refused": lambda: env._(
             "The company chose not to import consumer invoices (type 32)."
         ),
-        "zip_invalid": lambda: _(
+        "zip_invalid": lambda: env._(
             "The ZIP file is damaged or uses a format that is not supported."
         ),
-        "zip_nested": lambda: _("A ZIP inside the ZIP is not opened."),
-        "zip_encrypted": lambda: _(
+        "zip_nested": lambda: env._("A ZIP inside the ZIP is not opened."),
+        "zip_encrypted": lambda: env._(
             "The file is encrypted inside the ZIP and cannot be read."
         ),
-        "zip_too_many": lambda: _("The ZIP holds more than 500 files."),
-        "zip_too_large": lambda: _(
+        "zip_too_many": lambda: env._("The ZIP holds more than 500 files."),
+        "zip_too_large": lambda: env._(
             "The ZIP's content exceeds 100 MiB; this file was not read."
         ),
-        "batch_limit": lambda: _(
+        "batch_limit": lambda: env._(
             "This import exceeds 500 files; this one was not processed."
         ),
-        "daily_limit": lambda: _(
+        "daily_limit": lambda: env._(
             "The daily limit of files received by e-mail (%(limit)s) was reached.",
             limit=params.get("limit", ""),
         ),
-        "queued": lambda: _("Queued"),
-        "waiting_setting": lambda: _(
+        "queued": lambda: env._("Queued"),
+        "waiting_setting": lambda: env._(
             "Waiting for a setting: %(setting)s",
             setting=setting_name(env, params.get("setting")),
         ),
-        "imported": lambda: _("Imported"),
-        "passed_on": lambda: _("Sent to the standard import"),
-        "ignored": lambda: _("Ignored (neither XML nor PDF)"),
-        "failed": lambda: _("The bill could not be created"),
+        "imported": lambda: env._("Imported"),
+        "passed_on": lambda: env._("Sent to the standard import"),
+        "ignored": lambda: env._("Ignored (neither XML nor PDF)"),
+        "failed": lambda: env._("The bill could not be created"),
     }
     text = texts.get(code)
     return text() if text else ""

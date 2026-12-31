@@ -150,7 +150,9 @@ def f32():
         "MontoTotal": "1180.00",
     }
     values["DetallesItems"] = {
-        "Item": [fixtures.item(1, "1", "Resma de papel", "1", "1", "1000.00", "1000.00")]
+        "Item": [
+            fixtures.item(1, "1", "Resma de papel", "1", "1", "1000.00", "1000.00")
+        ]
     }
     return values
 
@@ -191,7 +193,9 @@ def email(attachments, sender=SUPPLIER_EMAIL, subject="Factura noviembre"):
     message["From"] = sender
     message["To"] = f"{ALIAS}@{ALIAS_DOMAIN}"
     message["Subject"] = subject
-    message["Message-Id"] = f"<{abs(hash((subject, sender, len(attachments))))}@ficticio>"
+    message["Message-Id"] = (
+        f"<{abs(hash((subject, sender, len(attachments))))}@ficticio>"
+    )
     message.set_content("Adjunto la factura.")
     for name, data in attachments:
         if name.lower().endswith(".pdf"):

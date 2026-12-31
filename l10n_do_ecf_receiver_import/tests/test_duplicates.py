@@ -4,13 +4,13 @@ from datetime import timedelta
 from odoo import Command, fields
 from odoo.exceptions import UserError
 from odoo.sql_db import db_connect
+from odoo.tests import tagged
 from odoo.tools import mute_logger
 
 from odoo.addons.l10n_do_ecf_receiver.tests import fixtures
 
 from . import import_fixtures as imp
 from .common import F31_NAME, P31_NAME, ImportCommon
-from odoo.tests import tagged
 
 
 @tagged("post_install_l10n", "post_install", "-at_install")
@@ -221,7 +221,12 @@ class TestDuplicates(ImportCommon):
         self.assertEqual(record.bill_id, bill)
         self.assertEqual(record.dgii_state, "accepted")
         self.run_cron()
-        self.assertEqual(self.env["account.move"].search_count([("l10n_do_ecf_rcv_received_id", "!=", False)]), 1)
+        self.assertEqual(
+            self.env["account.move"].search_count(
+                [("l10n_do_ecf_rcv_received_id", "!=", False)]
+            ),
+            1,
+        )
         values = imp.f31()
         values["DetallesItems"]["Item"][1]["PrecioUnitarioItem"] = "1001.00"
         values["DetallesItems"]["Item"][1]["MontoItem"] = "1001.00"
@@ -243,7 +248,9 @@ class TestDuplicates(ImportCommon):
             f"l10n_do_ecf_receiver|{self.company.id}|ecf|"
             f"{fixtures.SUPPLIER_RNC}|{fixtures.F31_ENCF}"
         )
-        return int.from_bytes(hashlib.sha256(key.encode()).digest()[:8], "big", signed=True)
+        return int.from_bytes(
+            hashlib.sha256(key.encode()).digest()[:8], "big", signed=True
+        )
 
     def test_22_race(self):
         """R20: an import waits for the receiver's per-document lock that another
@@ -254,7 +261,10 @@ class TestDuplicates(ImportCommon):
         try:
             other.execute("SELECT pg_advisory_lock(%s)", (self._lock_key(),))
             self.env.cr.execute("SET LOCAL lock_timeout = '300ms'")
-            with mute_logger("odoo.sql_db", "odoo.addons.l10n_do_ecf_receiver_import.models.l10n_do_ecf_import_line"):
+            with mute_logger(
+                "odoo.sql_db",
+                "odoo.addons.l10n_do_ecf_receiver_import.models.l10n_do_ecf_import_line",
+            ):
                 _action, batch = self.upload([(F31_NAME, data)])
             line = batch.line_ids
             self.assertEqual(line.state, "failed", "R20: blocked by the lock")

@@ -47,9 +47,7 @@ class ResCompany(models.Model):
     l10n_do_ecf_imp_currency_rate_by_id = fields.Many2one(
         "res.users", string="Exchange rate chosen by"
     )
-    l10n_do_ecf_imp_currency_rate_at = fields.Datetime(
-        string="Exchange rate chosen at"
-    )
+    l10n_do_ecf_imp_currency_rate_at = fields.Datetime(string="Exchange rate chosen at")
     # R39: preset to no_bill at installation (and for new companies), shown as
     # the module's default until a manager changes it.
     l10n_do_ecf_imp_dgii_rejected = fields.Selection(

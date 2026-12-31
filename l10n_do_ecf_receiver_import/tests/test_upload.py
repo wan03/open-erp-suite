@@ -78,14 +78,18 @@ class TestUpload(ImportCommon):
             )
             bill = self.bills_of(action)
             self.assertEqual(len(bill), 1, name)
-            self.assertEqual(self.env["account.move"].search_count([]), moves_before + 1)
+            self.assertEqual(
+                self.env["account.move"].search_count([]), moves_before + 1
+            )
             attachments = self.attachments_of(bill)
             self.assertEqual(
                 sorted(attachments.mapped("name")),
                 sorted([name, f"{fixtures.SUPPLIER_RNC}{encf}.xml"]),
             )
             self.assertIn(data, [a.raw for a in attachments], "byte-identical XML")
-            self.assertEqual(bill.message_main_attachment_id.mimetype, "application/pdf")
+            self.assertEqual(
+                bill.message_main_attachment_id.mimetype, "application/pdf"
+            )
             self.assertEqual(self.states(batch), ["imported", "imported"])
             xml_line, pdf_line = self.lines(batch)
             self.assertEqual(xml_line.paired_line_id, pdf_line)
@@ -117,7 +121,10 @@ class TestUpload(ImportCommon):
         action, batch = self.upload([("factura.pdf", pdf)])
         bill = self.bills_of(action)
         self.assertEqual(len(bill), 1)
-        self.assertEqual(bill.l10n_do_ecf_rcv_received_id.xml_sha256, hashlib.sha256(data).hexdigest())
+        self.assertEqual(
+            bill.l10n_do_ecf_rcv_received_id.xml_sha256,
+            hashlib.sha256(data).hexdigest(),
+        )
         self.assertEqual(bill.message_main_attachment_id.name, "factura.pdf")
         pdf_line, xml_line = self.lines(batch)
         self.assertEqual(xml_line.container_name, "factura.pdf")
@@ -141,12 +148,17 @@ class TestUpload(ImportCommon):
         self.assertFalse(other.bill_id.invoice_line_ids)
         self.assertIn("otro.xml", self.attachments_of(other.bill_id).mapped("name"))
         moves = self.env["account.move"].search_count([])
-        acecf = b'<?xml version="1.0" encoding="utf-8"?><ACECF><DetalleAprobacionComercial/></ACECF>'
+        acecf = (
+            b'<?xml version="1.0" encoding="utf-8"?>'
+            b"<ACECF><DetalleAprobacionComercial/></ACECF>"
+        )
         action, batch = self.upload([("aprobacion.xml", acecf)])
         self.assertEqual(self.env["account.move"].search_count([]), moves)
         self.opened_batch(action, batch)
         line = batch.line_ids
-        self.assertEqual((line.state, line.reason_code), ("refused", "dgii_other_document"))
+        self.assertEqual(
+            (line.state, line.reason_code), ("refused", "dgii_other_document")
+        )
         self.assertEqual(
             self.es(line).reason_message,
             "Es un documento de la DGII (ACECF), no una factura.",
@@ -173,7 +185,9 @@ class TestUpload(ImportCommon):
         f31_bill = self.lines(batch)[0].bill_id
         self.assertIn(P31_NAME, self.attachments_of(f31_bill).mapped("name"))
         self.assertIn("lote.zip", self.attachments_of(batch).mapped("name"))
-        self.assertTrue(all(line.container_name == "lote.zip" for line in batch.line_ids))
+        self.assertTrue(
+            all(line.container_name == "lote.zip" for line in batch.line_ids)
+        )
 
     def test_19_autopost(self):
         """R16: auto-post on and the supplier "always": the bill stays a draft

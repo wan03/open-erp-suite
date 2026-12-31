@@ -48,9 +48,7 @@ class TestEmail(ImportCommon):
     def test_05b_unknown_sender(self):
         """R44: the sender is neither trusted nor used; the banner names it and
         posting is not blocked by it."""
-        batch = self.deliver(
-            [(F31_NAME, self.f31())], sender="alguien@otro.example"
-        )
+        batch = self.deliver([(F31_NAME, self.f31())], sender="alguien@otro.example")
         self.run_import_cron()
         bill = self.lines(batch)[0].bill_id
         self.assertEqual(bill.partner_id, self.supplier)

@@ -1,7 +1,9 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <odoo>
     <record id="res_config_settings_view_form" model="ir.ui.view">
-        <field name="name">res.config.settings.view.form.l10n_do_ecf_receiver_import</field>
+        <field
+            name="name"
+        >res.config.settings.view.form.l10n_do_ecf_receiver_import</field>
         <field name="model">res.config.settings</field>
         <field
             name="inherit_id"
@@ -18,10 +20,7 @@
                     groups="account.group_account_manager"
                 >
                     <field name="l10n_do_ecf_imp_enabled" />
-                    <div
-                        class="content-group"
-                        invisible="not l10n_do_ecf_imp_enabled"
-                    >
+                    <div class="content-group" invisible="not l10n_do_ecf_imp_enabled">
                         <div class="row mt8">
                             <label
                                 for="l10n_do_ecf_imp_daily_limit"

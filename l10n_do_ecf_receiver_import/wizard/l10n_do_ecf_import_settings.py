@@ -50,7 +50,6 @@ class L10nDoEcfImportSettings(models.TransientModel):
     history_ids = fields.Many2many(
         "l10n_do_ecf.import.setting_log",
         compute="_compute_history_ids",
-        string="History",
         groups="account.group_account_manager",
     )
 
@@ -100,9 +99,7 @@ class L10nDoEcfImportSettings(models.TransientModel):
         if not user:
             who = self.env._("module default (Ley 32-23, Art. 20)")
             return f"{who} {date}".strip()
-        return self.env._(
-            "Chosen by %(user)s on %(date)s", user=user.name, date=date
-        )
+        return self.env._("Chosen by %(user)s on %(date)s", user=user.name, date=date)
 
     def action_save(self):
         """R4: accounting managers only (an access error otherwise)."""

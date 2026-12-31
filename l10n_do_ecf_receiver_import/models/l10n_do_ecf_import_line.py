@@ -26,9 +26,7 @@ class L10nDoEcfImportLine(models.Model):
         index=True,
         ondelete="restrict",
     )
-    company_id = fields.Many2one(
-        related="batch_id.company_id", store=True, index=True
-    )
+    company_id = fields.Many2one(related="batch_id.company_id", store=True, index=True)
     channel = fields.Selection(related="batch_id.channel")
     sequence = fields.Integer(readonly=True)
     name = fields.Char(string="File", readonly=True)
@@ -46,7 +44,7 @@ class L10nDoEcfImportLine(models.Model):
     received_id = fields.Many2one(
         "l10n_do_ecf.received", string="Received e-CF", readonly=True
     )
-    bill_id = fields.Many2one("account.move", string="Bill", readonly=True)
+    bill_id = fields.Many2one("account.move", readonly=True)
     existing_bill_ids = fields.Many2many(
         "account.move",
         "l10n_do_ecf_import_line_existing_bill_rel",

@@ -533,12 +533,8 @@ class L10nDoEcfImportBatch(models.Model):
         params = self.env["ir.config_parameter"].sudo()
         run = Run(
             inline=True,
-            files_left=int(
-                params.get_param(PARAM_INLINE_FILES, INLINE_FILES_DEFAULT)
-            ),
-            seconds=int(
-                params.get_param(PARAM_INLINE_SECONDS, INLINE_SECONDS_DEFAULT)
-            ),
+            files_left=int(params.get_param(PARAM_INLINE_FILES, INLINE_FILES_DEFAULT)),
+            seconds=int(params.get_param(PARAM_INLINE_SECONDS, INLINE_SECONDS_DEFAULT)),
         )
         lines = self.line_ids.filtered(
             lambda r: r.kind == "ecf" and r.state == "queued"
@@ -561,10 +557,12 @@ class L10nDoEcfImportBatch(models.Model):
         needs attention; otherwise the batch."""
         self.ensure_one()
         ecf = self.line_ids.filtered(lambda r: r.kind == "ecf")
-        return bool(ecf) and all(
-            line.state == "imported" and line.bill_id for line in ecf
-        ) and not self.line_ids.filtered(
-            lambda r: r.state in ("refused", "failed", "queued", "waiting_setting")
+        return (
+            bool(ecf)
+            and all(line.state == "imported" and line.bill_id for line in ecf)
+            and not self.line_ids.filtered(
+                lambda r: r.state in ("refused", "failed", "queued", "waiting_setting")
+            )
         )
 
     def _l10n_do_ecf_imp_email_target(self):
@@ -651,12 +649,16 @@ class L10nDoEcfImportBatch(models.Model):
             and not draft.l10n_do_ecf_rcv_received_id
             and draft.partner_id == self.email_partner_id
         ):
-            messages = self.env["mail.message"].sudo().search(
-                [
-                    ("model", "=", "account.move"),
-                    ("res_id", "=", draft.id),
-                    ("message_type", "=", "email"),
-                ]
+            messages = (
+                self.env["mail.message"]
+                .sudo()
+                .search(
+                    [
+                        ("model", "=", "account.move"),
+                        ("res_id", "=", draft.id),
+                        ("message_type", "=", "email"),
+                    ]
+                )
             )
             messages.write({"model": self._name, "res_id": self.id})
             self.env["ir.attachment"].sudo().search(
@@ -682,7 +684,9 @@ class L10nDoEcfImportBatch(models.Model):
         if not user:
             return
         env = self.with_context(lang=user.lang or "en_US").env
-        refused = len(self.line_ids.filtered(lambda r: r.state in ("refused", "failed")))
+        refused = len(
+            self.line_ids.filtered(lambda r: r.state in ("refused", "failed"))
+        )
         body = env._(
             "The e-CF import %(batch)s has finished: %(imported)s imported, "
             "%(refused)s refused.",

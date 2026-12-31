@@ -49,5 +49,9 @@ class TestImportJourney(ImportCommon, HttpCase):
         states = {line.name: line.state for line in batch.line_ids}
         self.assertEqual(
             states,
-            {F31_NAME: "imported", P31_NAME: "imported", "otro-comprador.xml": "refused"},
+            {
+                F31_NAME: "imported",
+                P31_NAME: "imported",
+                "otro-comprador.xml": "refused",
+            },
         )

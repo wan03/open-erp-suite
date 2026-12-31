@@ -161,7 +161,10 @@ class TestBills(ImportCommon):
         self.assertFalse(self.received_record("E310000000102"))
         community_reason = typed._reason_cannot_decode_has_invoice_lines()
         self.assertTrue(
-            any(str(community_reason) in body for body in typed.message_ids.mapped("body")),
+            any(
+                str(community_reason) in body
+                for body in typed.message_ids.mapped("body")
+            ),
             typed.message_ids.mapped("body"),
         )
         self.assertEqual(len(self.product_lines(typed)), 1)
@@ -222,7 +225,9 @@ class TestBills(ImportCommon):
         """R51: 91 days after the batch the refused file's content goes; name,
         size, sha256 and reason stay; imported lines keep their file."""
         data = self.f31().replace(b"3950.00</MontoTotal>", b"3951.00</MontoTotal>")
-        _action, batch = self.upload([(F31_NAME, data), ("otra.xml", self.f31("E310000000102"))])
+        _action, batch = self.upload(
+            [(F31_NAME, data), ("otra.xml", self.f31("E310000000102"))]
+        )
         refused, imported = self.lines(batch)
         self.assertEqual(refused.state, "refused")
         attachment = refused.attachment_id

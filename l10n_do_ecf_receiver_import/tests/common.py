@@ -13,7 +13,7 @@ P31_NAME = imp.P31_NAME
 
 
 class ImportCommon(ReceiverCommon):
-    """"Receptora Ficticia SRL", RNC 199009012, e-CF issuing on, production,
+    """ "Receptora Ficticia SRL", RNC 199009012, e-CF issuing on, production,
     import switch on, tax mapping filled, purchase journal "Bills" with alias
     facturas@receptora.example, responsible "Ana Ficticia"; accounting manager
     "Marta Gerente", invoicing user "Luis Cuentas"; supplier "Suministros
@@ -118,9 +118,7 @@ class ImportCommon(ReceiverCommon):
     def setup_alias(cls):
         domain = cls.env["mail.alias.domain"].create({"name": imp.ALIAS_DOMAIN})
         cls.company.alias_domain_id = domain
-        cls.bills_journal.write(
-            {"alias_name": imp.ALIAS, "alias_domain_id": domain.id}
-        )
+        cls.bills_journal.write({"alias_name": imp.ALIAS, "alias_domain_id": domain.id})
 
     def deliver(self, attachments, **options):
         """R7: an e-mail through Community's mail gateway (message_process)."""

@@ -52,13 +52,13 @@ class TestSpanish(ImportCommon):
                 "Este e-CF ya se había recibido; no se creó otra factura.",
             ],
         )
-        states = dict(
-            lines._fields["state"]._description_selection(lines.env)
-        )
+        states = dict(lines._fields["state"]._description_selection(lines.env))
         self.assertEqual(states["queued"], "En cola")
         self.assertEqual(states["passed_on"], "Enviado a la importación estándar")
         self.assertEqual(states["failed"], "No se pudo crear la factura")
-        banner = bill.with_user(self.luis).with_context(lang="es_DO").l10n_do_ecf_imp_banner
+        banner = (
+            bill.with_user(self.luis).with_context(lang="es_DO").l10n_do_ecf_imp_banner
+        )
         self.assertIn(
             "Importado desde un archivo: no se envió acuse de recibo (ARECF) al "
             "proveedor.",
@@ -87,7 +87,9 @@ class TestSpanish(ImportCommon):
         wizard = env["l10n_do_ecf.import.settings"].with_user(self.marta).create({})
         wizard = wizard.with_context(lang="es_DO")
         self.assertEqual(wizard.type32_info, "Aún no elegido")
-        self.assertIn("valor del módulo (Ley 32-23, art. 20)", wizard.dgii_rejected_info)
+        self.assertIn(
+            "valor del módulo (Ley 32-23, art. 20)", wizard.dgii_rejected_info
+        )
         labels = env["l10n_do_ecf.import.settings"].fields_get(["enabled", "type32"])
         self.assertEqual(
             labels["enabled"]["string"],

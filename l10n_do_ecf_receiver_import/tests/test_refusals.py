@@ -73,9 +73,7 @@ class TestRefusals(ImportCommon):
     def test_10c_buyer_missing(self):
         """R18.2"""
         values = imp.with_values(imp.f31(), Encabezado__Comprador=None)
-        _action, batch = self.upload(
-            [(F31_NAME, self.ecf(values, check_xsd=False))]
-        )
+        _action, batch = self.upload([(F31_NAME, self.ecf(values, check_xsd=False))])
         self.assertRefused(batch, "buyer_missing")
         self.assertNothingCreated()
 
@@ -109,9 +107,7 @@ class TestRefusals(ImportCommon):
         """R17 step 10: the XSD message is in the line's message."""
         values = imp.f31()
         values["Encabezado"]["Totales"]["MontoTotal"] = "abc"
-        _action, batch = self.upload(
-            [(F31_NAME, self.ecf(values, check_xsd=False))]
-        )
+        _action, batch = self.upload([(F31_NAME, self.ecf(values, check_xsd=False))])
         line = self.assertRefused(batch, "specification")
         self.assertIn("MontoTotal", line.reason_message)
         self.assertNothingCreated()
@@ -175,7 +171,7 @@ class TestRefusals(ImportCommon):
         entities = b'<!ENTITY a0 "lol">' + b"".join(
             b'<!ENTITY a%d "%s">' % (n, b"&a%d;" % (n - 1) * 10) for n in range(1, 10)
         )
-        data = b"<?xml version=\"1.0\"?><!DOCTYPE ECF [" + entities + b"]><ECF>&a9;</ECF>"
+        data = b'<?xml version="1.0"?><!DOCTYPE ECF [' + entities + b"]><ECF>&a9;</ECF>"
         start = time.monotonic()
         _action, batch = self.upload([("risa.xml", data)])
         self.assertLess(time.monotonic() - start, 2)

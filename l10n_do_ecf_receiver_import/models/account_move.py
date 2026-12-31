@@ -76,9 +76,11 @@ class AccountMove(models.Model):
         }
         try:
             root = record._xml_root()
-            known.add(text(root, "Encabezado/Emisor/CorreoEmisor").lower())
         except Exception:  # pylint: disable=broad-except
-            pass
+            # An unreadable stored file only means CorreoEmisor is unknown.
+            root = None
+        if root is not None:
+            known.add(text(root, "Encabezado/Emisor/CorreoEmisor").lower())
         return sender in known
 
     # ------------------------------------------------------------------
@@ -268,9 +270,7 @@ class AccountMove(models.Model):
             )
         Batch = self.env["l10n_do_ecf.import.batch"]
         Batch._l10n_do_ecf_imp_check_upload(journal)
-        batch, community = Batch._l10n_do_ecf_imp_create(
-            journal, "upload", attachments
-        )
+        batch, community = Batch._l10n_do_ecf_imp_create(journal, "upload", attachments)
         if not batch:
             return super()._create_records_from_attachments(
                 attachments, grouping_method
@@ -305,9 +305,7 @@ class AccountMove(models.Model):
         ):
             return super()._message_post_after_hook(new_message, message_values)
         sender = new_message.email_from or ""
-        batch, community = self.env[
-            "l10n_do_ecf.import.batch"
-        ]._l10n_do_ecf_imp_create(
+        batch, community = self.env["l10n_do_ecf.import.batch"]._l10n_do_ecf_imp_create(
             journal,
             "email",
             attachments,

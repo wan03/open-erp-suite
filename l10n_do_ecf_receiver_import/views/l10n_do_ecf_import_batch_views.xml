@@ -25,7 +25,11 @@
                 <field name="sha256" optional="hide" />
                 <field name="received_id" optional="hide" />
                 <field name="bill_id" />
-                <field name="existing_bill_ids" widget="many2many_tags" optional="show" />
+                <field
+                    name="existing_bill_ids"
+                    widget="many2many_tags"
+                    optional="show"
+                />
                 <field
                     name="error_text"
                     optional="show"
@@ -139,7 +143,11 @@
             <search>
                 <field name="name" />
                 <field name="sender" />
-                <field name="line_ids" string="e-NCF" filter_domain="[('line_ids.encf', 'ilike', self)]" />
+                <field
+                    name="line_ids"
+                    string="e-NCF"
+                    filter_domain="[('line_ids.encf', 'ilike', self)]"
+                />
                 <filter
                     name="has_refused"
                     string="Has refused files"
