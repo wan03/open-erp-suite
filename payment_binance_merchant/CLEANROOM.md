@@ -10,11 +10,11 @@
   #231)
 - Reused code: none. The module extends Odoo Community 19.0 `payment` (LGPL-3) through
   its public hooks (`_get_specific_rendering_values`, `_apply_updates`,
-  `_extract_amount_data`, `_send_refund_request`, `_get_supported_currencies`,
-  `_compute_feature_support_fields`, `setup_provider` and `reset_payment_provider`), its
-  payment logger and its test helpers (`PaymentCommon`). The structure of a redirect
-  provider was learnt from Community's own providers; no code was copied from them. No
-  code was taken from any other Binance Pay module.
+  `_extract_amount_data`, `_refund`, `_send_refund_request`,
+  `_get_supported_currencies`, `_compute_feature_support_fields`, `setup_provider` and
+  `reset_payment_provider`), its payment logger and its test helpers (`PaymentCommon`).
+  The structure of a redirect provider was learnt from Community's own providers; no
+  code was copied from them. No code was taken from any other Binance Pay module.
 - Signature vectors: Appendix B of the spec. The webhook signing key of the tests is
   made at test time.
 - Images: our own, listed in `ATTRIBUTION.md`.
