@@ -40,7 +40,9 @@
                     </tr>
                     <tr>
                         <th>State</th>
-                        <td t-field="o.state" />
+                        <td>
+                            <span t-field="o.state" />
+                        </td>
                     </tr>
                     <tr>
                         <th>Original file</th>
@@ -77,7 +79,9 @@
                     <tbody>
                         <tr t-foreach="o.evidence_event_ids.sorted('seq')" t-as="event">
                             <td t-out="event.seq" />
-                            <td t-field="event.type" />
+                            <td>
+                                <span t-field="event.type" />
+                            </td>
                             <td t-out="event.at.strftime('%Y-%m-%dT%H:%M:%SZ')" />
                             <td t-out="event.signer_key or ''" />
                             <td t-out="event.actor" />

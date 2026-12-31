@@ -1,6 +1,8 @@
 # Copyright 2026 open-erp-suite contributors
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
 
+from datetime import datetime
+
 import pytz
 
 from odoo import api, fields, models
@@ -206,6 +208,12 @@ class ResCompany(models.Model):
             return pytz.timezone(name)
         except pytz.UnknownTimeZoneError:
             return pytz.UTC
+
+    def _sign_workflow_today(self, user=None):
+        """Today in the company's time zone (R5)."""
+        self.ensure_one()
+        tz = self._sign_workflow_tz(user or self.env.user)
+        return datetime.now(pytz.UTC).astimezone(tz).date()
 
     def _sign_workflow_lang(self):
         """R146: the Spanish language used for signers (pages, e-mails, reports).

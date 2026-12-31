@@ -21,6 +21,16 @@ it can show a third party later.
   Repeated guessing from one address is blocked for a while. Users who are not the
   signer need the link's token. Signer pages are not cached or indexed, and they don't
   leak the token to other sites. A signer's page receives only their own data.
+- **Signing order.** Each signer has a step. Signers of the same step sign in any
+  order, and the next step is invited when they have all signed. Templates hold the
+  step of each role.
+- **Deadline and reminders.** A request can have a deadline, checked at every signer
+  action. An hourly job closes expired requests and tells the people involved. It
+  also sends reminders at a set interval, up to a set number.
+- **Refusing, replacing and cancelling.** A signer can refuse with a reason, which
+  closes the request. The responsible can replace a signer who has not signed, and
+  can cancel a request with a reason. The people involved are told, and each step is
+  recorded.
 - **Retention.** Closed requests are kept for the period chosen in the legal settings
   and cannot be deleted before it ends.
 - **Sending from a record.** An abstract mixin lets other modules offer "Send to sign"

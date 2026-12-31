@@ -9,6 +9,30 @@
 3. The request gets its reference. Each signer receives an e-mail with their personal
    link and the SHA-256 fingerprint of the document that was sent.
 
+**Signing order, deadline and reminders**
+
+- In a template, the "Signing order" tab gives the step of each role. Signers of
+  step 1 are invited first. The next step is invited when everyone in the previous
+  one has signed. A signer whose turn has not come sees a page that says so.
+- The deadline, the reminder interval and the number of reminders come from the
+  template, or else from the company's defaults. They can be changed on the draft.
+  On a sent request, "Change the expiry date" sets a later date or removes it, and
+  asks for a reason.
+- After the deadline, nobody can sign. The hourly job "Signature: expiry and
+  reminders" marks the request as expired. It e-mails the responsible and the
+  invited signers, and gives the responsible an activity.
+- "Send the invitation again", on a signer line, sends a reminder at once.
+
+**Refusing, replacing and cancelling**
+
+- A signer can refuse with a reason. The request closes. The responsible gets an
+  e-mail and an activity. Signers who were invited or had signed are told that the
+  request is closed, without the reason.
+- "Replace the signer", on a signer line, gives a waiting or invited signer's place
+  to another contact. The old link stops working.
+- "Cancel the request" asks for a reason, and whether to include it in the notice to
+  the signers who were invited or had signed.
+
 **Following a request**
 
 - The request form shows the reference, the fingerprints of the original and of the

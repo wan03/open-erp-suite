@@ -1,6 +1,8 @@
 # Copyright 2026 open-erp-suite contributors
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
 
+from datetime import timedelta
+
 from odoo import fields, models
 
 
@@ -69,7 +71,14 @@ class SignOcaWorkflowSourceMixin(models.AbstractModel):
         return fields.Date.context_today(self)
 
     def _sign_workflow_default_expiry(self):
-        return False
+        """R20, R116: the expiry date proposed when sending; the company's default
+        validity unless the model says otherwise."""
+        self.ensure_one()
+        company = self._sign_workflow_company()
+        days = company.sign_workflow_validity_days
+        return (
+            company._sign_workflow_today() + timedelta(days=days) if days > 0 else False
+        )
 
     def _sign_workflow_company(self):
         self.ensure_one()

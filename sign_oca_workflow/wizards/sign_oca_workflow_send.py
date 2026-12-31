@@ -35,11 +35,23 @@ class SignOcaWorkflowSend(models.TransientModel):
         "sign.oca.workflow.send.line", "wizard_id", string="Signers"
     )
     message = fields.Html()
+    # R116: expiry and reminders (R20, R23).
+    expiry_date = fields.Date(string="Deadline")
+    reminder_interval_days = fields.Integer(
+        string="Remind every (days)",
+        default=lambda self: self.env.company.sign_workflow_reminder_interval,
+    )
+    reminder_limit = fields.Integer(
+        string="Maximum number of reminders",
+        default=lambda self: self.env.company.sign_workflow_reminder_limit,
+    )
 
     @api.model
     def default_get(self, fields_list):
         values = super().default_get(fields_list)
         record = self._sign_workflow_record_from(values)
+        if record and "expiry_date" in fields_list and "expiry_date" not in values:
+            values["expiry_date"] = record._sign_workflow_default_expiry()
         if record and "line_ids" in fields_list and not values.get("line_ids"):
             values["line_ids"] = [
                 (
@@ -75,7 +87,7 @@ class SignOcaWorkflowSend(models.TransientModel):
         return record
 
     def _request_values(self, record):
-        """The new request's values (R116); later phases add expiry and reminders."""
+        """The new request's values (R116)."""
         lines = self.line_ids
         if not lines:
             raise UserError(self.env._("Add at least one signer."))
@@ -93,6 +105,9 @@ class SignOcaWorkflowSend(models.TransientModel):
             "record_ref": f"{record._name},{record.id}",
             "company_id": company.id,
             "user_id": self.env.user.id,
+            "expiry_date": self.expiry_date,
+            "reminder_interval_days": self.reminder_interval_days,
+            "reminder_limit": self.reminder_limit,
             "signer_ids": [
                 (0, 0, line._signer_values()) for line in lines.sorted("step")
             ],
@@ -190,7 +205,6 @@ class SignOcaWorkflowSendLine(models.TransientModel):
             "partner_id": self.partner_id.id,
             "role_id": self.role_id.id,
             "otp_channel": self.otp_channel,
+            "sign_step": self.step,
         }
-        if "sign_step" in self.env["sign.oca.request.signer"]._fields:
-            values["sign_step"] = self.step
         return values

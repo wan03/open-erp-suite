@@ -11,6 +11,7 @@ from . import sign_oca_workflow_throttle
 from . import sign_oca_evidence_event
 from . import res_company
 from . import res_config_settings
+from . import sign_oca_template
 from . import sign_oca_request
 from . import sign_oca_request_signer
 from . import sign_oca_workflow_source_mixin

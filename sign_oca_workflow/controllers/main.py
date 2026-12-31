@@ -173,7 +173,7 @@ class SignWorkflowPortal(PortalSign):
             return None
         return self._sign_workflow_message_page(
             env._("Signature request"),
-            signer._sign_workflow_closed_message(),
+            signer._sign_workflow_state_message(),
             company=company,
         )
 

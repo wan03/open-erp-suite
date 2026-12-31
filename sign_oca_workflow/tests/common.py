@@ -29,11 +29,12 @@ UA = "Mozilla/5.0 (Prueba)"
 CODES = ["482913", "105577", "730004", "611820", "902417", "350068", "274159"]
 
 
-def make_png():
-    """A small black stroke on white, drawn as the signature image."""
+def make_png(row=8):
+    """A small black stroke on white, drawn as the signature image; `row` gives
+    different images."""
     image = Image.new("RGB", (40, 16), "white")
     for x_pos in range(4, 36):
-        image.putpixel((x_pos, 8), (0, 0, 0))
+        image.putpixel((x_pos, row), (0, 0, 0))
     buffer = io.BytesIO()
     image.save(buffer, format="PNG")
     return buffer.getvalue()
@@ -267,7 +268,13 @@ class SignWorkflowCommon(MailCase):
 
     @classmethod
     def _set_template_steps(cls, template):
-        """Hook for the step table of R14 (Cliente 1, Empresa 2); validity 0."""
+        """The step table of R14 (Cliente 1, Empresa 2) and validity 0."""
+        if "step_ids" not in template._fields:
+            return template
+        steps = {cls.role_cliente: 1, cls.role_empresa: 2}
+        for line in template.step_ids:
+            line.step = steps.get(line.role_id, 1)
+        template.validity_days = 0
         return template
 
     # Requests ------------------------------------------------------------------
@@ -390,11 +397,13 @@ class SignWorkflowCommon(MailCase):
             signers = signers.filtered(lambda s: s.role_id == role)
         return signers.filtered(lambda s: s.workflow_state != "replaced")[:1]
 
-    def items_for(self, signer, text="Cliente Ficticio SRL"):
+    def items_for(self, signer, text="Cliente Ficticio SRL", image=None):
         """The values a signer's page posts: a drawn image for signature fields and
         `text` for text fields of the signer's role."""
         items = {}
-        image = "data:image/png;base64," + base64.b64encode(SIGNATURE_PNG).decode()
+        image = (
+            "data:image/png;base64," + base64.b64encode(image or SIGNATURE_PNG).decode()
+        )
         for key, item in (signer.request_id.signatory_data or {}).items():
             if item["role_id"] != signer.role_id.id:
                 continue
@@ -402,11 +411,11 @@ class SignWorkflowCommon(MailCase):
             items[key] = dict(item, value=value)
         return items
 
-    def sign_by_method(self, signer, text="Cliente Ficticio SRL"):
+    def sign_by_method(self, signer, text="Cliente Ficticio SRL", image=None):
         """The signer signs by method, as their own verified caller (no HTTP)."""
         prepared = self.prepare_signer(signer)
         return prepared._sign_workflow_as_signer().action_sign(
-            self.items_for(signer, text)
+            self.items_for(signer, text, image=image)
         )
 
     def sign_all(self, request):

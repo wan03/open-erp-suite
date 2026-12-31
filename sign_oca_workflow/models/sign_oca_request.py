@@ -49,6 +49,8 @@ PROTECTED_REQUEST_FIELDS = {
     "signer_ids",
     "verification_code",
     "package_sha256",
+    # R27: a sent request's expiry date changes only through the wizard.
+    "expiry_date",
 }
 
 
@@ -87,6 +89,25 @@ class SignOcaRequest(models.Model):
         "sign.oca.evidence.event", "request_id", string="Evidence", readonly=True
     )
     evidence_event_count = fields.Integer(compute="_compute_evidence_event_count")
+    cancel_reason = fields.Text(readonly=True, copy=False)
+    # Flow (R20, R23, R11)
+    expiry_date = fields.Date(string="Deadline", copy=False)
+    reminder_interval_days = fields.Integer(string="Remind every (days)")
+    reminder_limit = fields.Integer(string="Maximum number of reminders")
+    sign_workflow_pending = fields.Char(
+        string="Waiting for", compute="_compute_sign_workflow_pending"
+    )
+
+    _sign_workflow_reminders_positive = models.Constraint(
+        "CHECK(reminder_interval_days >= 0 AND reminder_limit >= 0)",
+        "Reminder days and number cannot be negative.",
+    )
+
+    @api.model_create_multi
+    def create(self, vals_list):
+        for vals in vals_list:
+            self._sign_workflow_flow_defaults(vals)
+        return super().create(vals_list)
 
     def _compute_evidence_event_count(self):
         groups = (
@@ -357,6 +378,9 @@ class SignOcaRequest(models.Model):
         if self.state != "1_draft":
             return super().action_send(sign_now=sign_now, message=message)
         self._sign_workflow_send_checks()
+        if self.expiry_date and self.expiry_date < self._sign_workflow_today():
+            # R20
+            raise UserError(self.env._("The deadline has already passed."))
         self._sign_workflow_before_send()
         raw = self._sign_workflow_data_raw()
         digest = sha256_hex(raw)
@@ -575,7 +599,237 @@ class SignOcaRequest(models.Model):
     def _sign_workflow_date(self, value):
         return value if isinstance(value, date) else fields.Date.to_date(value)
 
-    cancel_reason = fields.Text(readonly=True, copy=False)
+    # Flow: expiry, reminders and the hourly job (R20-R27) --------------------------
+    @api.model
+    def _sign_workflow_flow_defaults(self, vals):
+        """R20, R23: expiry and reminders from the template, else the company."""
+        template = self.env["sign.oca.template"].browse(vals.get("template_id"))
+        company = (
+            self.env["res.company"].browse(vals.get("company_id")) or self.env.company
+        )
+        if template:
+            days = template.validity_days
+            interval = template.reminder_interval_days
+            limit = template.reminder_limit
+        else:
+            days = company.sign_workflow_validity_days
+            interval = company.sign_workflow_reminder_interval
+            limit = company.sign_workflow_reminder_limit
+        if "expiry_date" not in vals:
+            today = company._sign_workflow_today()
+            vals["expiry_date"] = today + timedelta(days=days) if days > 0 else False
+        vals.setdefault("reminder_interval_days", interval)
+        vals.setdefault("reminder_limit", limit)
+        return vals
+
+    @api.depends("signer_ids.workflow_state", "signer_ids.partner_id")
+    def _compute_sign_workflow_pending(self):
+        """R11: who the request is waiting for now."""
+        for request in self:
+            invited = request.signer_ids.filtered(
+                lambda s: s.workflow_state == "invited" and not s.signed_on
+            )
+            request.sign_workflow_pending = ", ".join(invited.partner_id.mapped("name"))
+
+    def _sign_workflow_change_expiry(self, new_date, reason):
+        """R27: a later expiry date, or none, with a reason; never on an expired
+        request."""
+        self.ensure_one()
+        self._sign_workflow_check_manage()
+        new_date = self._sign_workflow_date(new_date) if new_date else False
+        if self.state == "5_expired" or (
+            self.state == "0_sent" and self._sign_workflow_is_past_expiry()
+        ):
+            raise UserError(
+                self.env._("An expired request cannot be reopened. Create a new one.")
+            )
+        if not self.workflow_enabled or self.state != "0_sent":
+            raise UserError(
+                self.env._("Only the expiry date of a sent request can be changed.")
+            )
+        reason = (reason or "").strip()
+        if not reason:
+            raise UserError(self.env._("Enter the reason for the change."))
+        old_date = self.expiry_date
+        if new_date and (
+            (old_date and new_date <= old_date)
+            or new_date < self._sign_workflow_today()
+        ):
+            raise UserError(
+                self.env._("The new expiry date must be later than the current one.")
+            )
+        self._sign_workflow_lock()
+        internal(self).write({"expiry_date": new_date})
+        self._sign_workflow_event(
+            "expiry_changed",
+            data={
+                "old": str(old_date) if old_date else "",
+                "new": str(new_date) if new_date else "",
+                "reason": reason,
+            },
+        )
+        env = self._sign_workflow_es().env
+        self._sign_workflow_note(
+            env._(
+                "Expiry date changed from %(old)s to %(new)s: %(reason)s",
+                old=self._sign_workflow_format_date(old_date) if old_date else "-",
+                new=self._sign_workflow_format_date(new_date) if new_date else "-",
+                reason=reason,
+            )
+        )
+        return True
+
+    def action_sign_workflow_change_expiry(self):
+        self.ensure_one()
+        return {
+            "type": "ir.actions.act_window",
+            "name": self.env._("Change the expiry date"),
+            "res_model": "sign.oca.workflow.expiry",
+            "view_mode": "form",
+            "target": "new",
+            "context": {
+                "default_request_id": self.id,
+                "default_expiry_date": self.expiry_date,
+            },
+        }
+
+    def action_sign_workflow_cancel(self):
+        self.ensure_one()
+        return {
+            "type": "ir.actions.act_window",
+            "name": self.env._("Cancel the request"),
+            "res_model": "sign.oca.workflow.cancel",
+            "view_mode": "form",
+            "target": "new",
+            "context": {"default_request_id": self.id},
+        }
+
+    @api.model
+    def _cron_sign_workflow(self):
+        """R22, R24, R95: «Firma: vencimientos y recordatorios», every hour."""
+        due = self.search(
+            [
+                ("workflow_enabled", "=", True),
+                ("state", "=", "0_sent"),
+                ("expiry_date", "!=", False),
+            ]
+        ).filtered(lambda r: r._sign_workflow_is_past_expiry())
+        for request in due:
+            request._sign_workflow_expire()
+        self.env["sign.oca.request.signer"]._sign_workflow_send_reminders()
+        self.env["sign.oca.workflow.throttle"]._cleanup()
+        self._sign_workflow_cron_hook()
+        return True
+
+    @api.model
+    def _sign_workflow_cron_hook(self):
+        """Hook for later phases (expired codes)."""
+        return True
+
+    def _sign_workflow_expire(self):
+        """R22: the request expired without completing."""
+        self.ensure_one()
+        self._sign_workflow_lock()
+        self.invalidate_recordset(["state"])
+        if self.state != "0_sent":
+            return False
+        internal(self).write({"state": "5_expired"})
+        self._sign_workflow_event(
+            "expired", data={"expiry_date": str(self.expiry_date)}
+        )
+        self._sign_workflow_close()
+        env = self._sign_workflow_es().env
+        date_text = self._sign_workflow_format_date(self.expiry_date)
+        self._sign_workflow_note(
+            env._("Expired on %(date)s without being completed.", date=date_text)
+        )
+        self._sign_workflow_notify_responsible("expired")
+        for signer in self._sign_workflow_signers().filtered(
+            lambda s: s.workflow_state == "invited" and not s.signed_on
+        ):
+            signer._sign_workflow_send_notice("expired")
+        self._sign_workflow_activity(env._("Expired signature request"))
+        return True
+
+    # Notices (R22, R61, R69) ----------------------------------------------------------
+    def _sign_workflow_notify_responsible(self, kind, **values):
+        """E-mail the responsible about the request (R22 expiry, R61 refusal)."""
+        self.ensure_one()
+        if not self.user_id.email:
+            return self.env["mail.mail"]
+        template = self.env.ref(
+            "sign_oca_workflow.mail_template_responsible_notice"
+        ).sudo()
+        mail_id = template.with_context(
+            sign_workflow_notice=kind, sign_workflow_notice_values=values
+        ).send_mail(
+            self.id,
+            email_values={"model": False, "res_id": False, "recipient_ids": []},
+        )
+        return self.env["mail.mail"].sudo().browse(mail_id)
+
+    def _sign_workflow_notice_values(self):
+        """Texts of the notice e-mails to the responsible (R22, R61), in the
+        rendering language."""
+        self.ensure_one()
+        env = self.env
+        kind = env.context.get("sign_workflow_notice") or "expired"
+        extra = env.context.get("sign_workflow_notice_values") or {}
+        document = self.name or ""
+        reference = self.workflow_ref or ""
+        company = self.company_id.name or ""
+        if kind == "refused":
+            return {
+                "subject": env._(
+                    "Signature refused: %(document)s (%(reference)s)",
+                    document=document,
+                    reference=reference,
+                ),
+                "paragraphs": [
+                    env._(
+                        "%(name)s refused to sign «%(document)s» (%(reference)s). "
+                        "The request is closed.",
+                        name=extra.get("name") or "",
+                        document=document,
+                        reference=reference,
+                    ),
+                    env._("Reason: %(reason)s", reason=extra.get("reason") or ""),
+                ],
+            }
+        return {
+            "subject": env._(
+                "Expired request: %(document)s (%(reference)s)",
+                document=document,
+                reference=reference,
+            ),
+            "paragraphs": [
+                self._sign_workflow_expired_sentence(env, company),
+            ],
+        }
+
+    def _sign_workflow_expired_sentence(self, env, company):
+        date_text = (
+            self._sign_workflow_format_date(self.expiry_date)
+            if self.expiry_date
+            else ""
+        )
+        return env._(
+            "The request expired on %(date)s without being completed. It can no "
+            "longer be signed. If the signature is still needed, %(company)s will "
+            "send you a new request.",
+            date=date_text,
+            company=company,
+        )
+
+    def _sign_workflow_cancel_notices(self, reason, include_reason):
+        """R69: who was invited or signed learns of the cancellation."""
+        for signer in self._sign_workflow_signers().filtered(
+            lambda s: s.workflow_state in ("invited", "signed")
+        ):
+            signer._sign_workflow_send_notice(
+                "cancelled", reason=reason if include_reason else ""
+            )
+        return True
 
     # Integrity (R56) ------------------------------------------------------------------
     def _sign_workflow_integrity_failure(self, found):
@@ -636,10 +890,6 @@ class SignOcaRequest(models.Model):
             )
             request._sign_workflow_cancel_notices(reason, include_reason)
         return result
-
-    def _sign_workflow_cancel_notices(self, reason, include_reason):
-        """R69: hook for the notices to the signers."""
-        return True
 
     # Completion (R85, R121) -----------------------------------------------------------
     def _sign_workflow_complete(self):

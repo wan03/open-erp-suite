@@ -34,9 +34,31 @@ msgstr ""
 
 #. module: sign_oca_workflow
 #. odoo-python
+#: code:addons/sign_oca_workflow/models/sign_oca_request.py:0
+msgid ""
+"%(name)s refused to sign «%(document)s» (%(reference)s). The request is "
+"closed."
+msgstr ""
+"%(name)s rechazó firmar «%(document)s» (%(reference)s). La solicitud quedó "
+"cerrada."
+
+#. module: sign_oca_workflow
+#. odoo-python
+#: code:addons/sign_oca_workflow/models/sign_oca_request_signer.py:0
+msgid "%(name)s refused to sign: %(reason)s"
+msgstr "%(name)s rechazó la firma: %(reason)s"
+
+#. module: sign_oca_workflow
+#. odoo-python
 #: code:addons/sign_oca_workflow/models/sign_oca_request_signer.py:0
 msgid "%(name)s signed."
 msgstr "%(name)s firmó."
+
+#. module: sign_oca_workflow
+#. odoo-python
+#: code:addons/sign_oca_workflow/models/sign_oca_request_signer.py:0
+msgid "%(old)s replaced by %(new)s: %(reason)s"
+msgstr "%(old)s reemplazado por %(new)s: %(reason)s"
 
 #. module: sign_oca_workflow
 #. odoo-python
@@ -65,6 +87,7 @@ msgstr "10 años"
 msgid ""
 "<div style=\"margin: 0px; padding: 0px; font-size: 14px;\">\n"
 "                <t t-set=\"values\" t-value=\"object._sign_workflow_mail_values()\"/>\n"
+"                <p t-foreach=\"values['before']\" t-as=\"line\" t-out=\"line\"/>\n"
 "                <p t-out=\"values['intro']\"/>\n"
 "                <div t-if=\"values['message']\" style=\"margin: 16px 0px; padding: 8px 16px; background-color: #F1F1F1;\" t-out=\"values['message']\"/>\n"
 "                <p t-if=\"values['step']\" t-out=\"values['step']\"/>\n"
@@ -79,6 +102,70 @@ msgid ""
 msgstr ""
 "<div style=\"margin: 0px; padding: 0px; font-size: 14px;\">\n"
 "                <t t-set=\"values\" t-value=\"object._sign_workflow_mail_values()\"/>\n"
+"                <p t-foreach=\"values['before']\" t-as=\"line\" t-out=\"line\"/>\n"
+"                <p t-out=\"values['intro']\"/>\n"
+"                <div t-if=\"values['message']\" style=\"margin: 16px 0px; padding: 8px 16px; background-color: #F1F1F1;\" t-out=\"values['message']\"/>\n"
+"                <p t-if=\"values['step']\" t-out=\"values['step']\"/>\n"
+"                <p t-if=\"values['deadline']\" t-out=\"values['deadline']\"/>\n"
+"                <div t-if=\"values['url']\" style=\"margin: 16px 0px; text-align: center;\">\n"
+"                    <a t-att-href=\"values['url']\" style=\"padding: 8px 16px; border-radius: 3px; background-color: #1F6F8B; color: #FFFFFF; text-decoration: none;\" t-out=\"values['button']\"/>\n"
+"                </div>\n"
+"                <p style=\"font-size: 12px;\" t-out=\"values['fingerprint']\"/>\n"
+"                <p style=\"font-size: 12px; color: #666666;\" t-out=\"values['warning']\"/>\n"
+"            </div>\n"
+"        "
+
+#. module: sign_oca_workflow
+#: model:mail.template,body_html:sign_oca_workflow.mail_template_responsible_notice
+msgid ""
+"<div style=\"margin: 0px; padding: 0px; font-size: 14px;\">\n"
+"                <t t-set=\"values\" t-value=\"object._sign_workflow_notice_values()\"/>\n"
+"                <p t-foreach=\"values['paragraphs']\" t-as=\"line\" t-out=\"line\"/>\n"
+"            </div>\n"
+"        "
+msgstr ""
+"<div style=\"margin: 0px; padding: 0px; font-size: 14px;\">\n"
+"                <t t-set=\"values\" t-value=\"object._sign_workflow_notice_values()\"/>\n"
+"                <p t-foreach=\"values['paragraphs']\" t-as=\"line\" t-out=\"line\"/>\n"
+"            </div>\n"
+"        "
+
+#. module: sign_oca_workflow
+#: model:mail.template,body_html:sign_oca_workflow.mail_template_signer_notice
+msgid ""
+"<div style=\"margin: 0px; padding: 0px; font-size: 14px;\">\n"
+"                <t t-set=\"values\" t-value=\"object._sign_workflow_signer_notice_values()\"/>\n"
+"                <p t-foreach=\"values['paragraphs']\" t-as=\"line\" t-out=\"line\"/>\n"
+"            </div>\n"
+"        "
+msgstr ""
+"<div style=\"margin: 0px; padding: 0px; font-size: 14px;\">\n"
+"                <t t-set=\"values\" t-value=\"object._sign_workflow_signer_notice_values()\"/>\n"
+"                <p t-foreach=\"values['paragraphs']\" t-as=\"line\" t-out=\"line\"/>\n"
+"            </div>\n"
+"        "
+
+#. module: sign_oca_workflow
+#: model:mail.template,body_html:sign_oca_workflow.mail_template_reminder
+msgid ""
+"<div style=\"margin: 0px; padding: 0px; font-size: 14px;\">\n"
+"                <t t-set=\"values\" t-value=\"object.with_context(sign_workflow_reminder=True)._sign_workflow_mail_values()\"/>\n"
+"                <p t-foreach=\"values['before']\" t-as=\"line\" t-out=\"line\"/>\n"
+"                <p t-out=\"values['intro']\"/>\n"
+"                <div t-if=\"values['message']\" style=\"margin: 16px 0px; padding: 8px 16px; background-color: #F1F1F1;\" t-out=\"values['message']\"/>\n"
+"                <p t-if=\"values['step']\" t-out=\"values['step']\"/>\n"
+"                <p t-if=\"values['deadline']\" t-out=\"values['deadline']\"/>\n"
+"                <div t-if=\"values['url']\" style=\"margin: 16px 0px; text-align: center;\">\n"
+"                    <a t-att-href=\"values['url']\" style=\"padding: 8px 16px; border-radius: 3px; background-color: #1F6F8B; color: #FFFFFF; text-decoration: none;\" t-out=\"values['button']\"/>\n"
+"                </div>\n"
+"                <p style=\"font-size: 12px;\" t-out=\"values['fingerprint']\"/>\n"
+"                <p style=\"font-size: 12px; color: #666666;\" t-out=\"values['warning']\"/>\n"
+"            </div>\n"
+"        "
+msgstr ""
+"<div style=\"margin: 0px; padding: 0px; font-size: 14px;\">\n"
+"                <t t-set=\"values\" t-value=\"object.with_context(sign_workflow_reminder=True)._sign_workflow_mail_values()\"/>\n"
+"                <p t-foreach=\"values['before']\" t-as=\"line\" t-out=\"line\"/>\n"
 "                <p t-out=\"values['intro']\"/>\n"
 "                <div t-if=\"values['message']\" style=\"margin: 16px 0px; padding: 8px 16px; background-color: #F1F1F1;\" t-out=\"values['message']\"/>\n"
 "                <p t-if=\"values['step']\" t-out=\"values['step']\"/>\n"
@@ -196,6 +283,12 @@ msgid "Alert: the document changed outside the signing process."
 msgstr "Alerta: el documento cambió fuera del proceso de firma."
 
 #. module: sign_oca_workflow
+#. odoo-python
+#: code:addons/sign_oca_workflow/models/sign_oca_request.py:0
+msgid "An expired request cannot be reopened. Create a new one."
+msgstr "Una solicitud vencida no se puede reabrir. Cree una nueva."
+
+#. module: sign_oca_workflow
 #: model:ir.model.fields.selection,name:sign_oca_workflow.selection__res_company__sign_workflow_retention__custom
 msgid "Another period, under the rule your adviser names"
 msgstr "Otro plazo, según la norma que indique su asesor"
@@ -245,6 +338,19 @@ msgid "Cancel Reason"
 msgstr "Motivo de la cancelación"
 
 #. module: sign_oca_workflow
+#: model:ir.model,name:sign_oca_workflow.model_sign_oca_workflow_cancel
+msgid "Cancel a signature request"
+msgstr "Cancelar una solicitud de firma"
+
+#. module: sign_oca_workflow
+#. odoo-python
+#: code:addons/sign_oca_workflow/models/sign_oca_request.py:0
+#: model_terms:ir.ui.view,arch_db:sign_oca_workflow.sign_oca_request_form_view
+#: model_terms:ir.ui.view,arch_db:sign_oca_workflow.sign_oca_workflow_cancel_form_view
+msgid "Cancel the request"
+msgstr "Cancelar solicitud"
+
+#. module: sign_oca_workflow
 #: model:ir.model.fields.selection,name:sign_oca_workflow.selection__sign_oca_evidence_event__type__cancelled
 msgid "Cancelled"
 msgstr "Cancelada"
@@ -274,6 +380,24 @@ msgstr "Declaración del certificado"
 #: model_terms:ir.ui.view,arch_db:sign_oca_workflow.res_config_settings_view_form
 msgid "Certificate statements"
 msgstr "Declaraciones del certificado"
+
+#. module: sign_oca_workflow
+#: model_terms:ir.ui.view,arch_db:sign_oca_workflow.sign_oca_workflow_expiry_form_view
+msgid "Change"
+msgstr "Cambiar"
+
+#. module: sign_oca_workflow
+#. odoo-python
+#: code:addons/sign_oca_workflow/models/sign_oca_request.py:0
+#: model_terms:ir.ui.view,arch_db:sign_oca_workflow.sign_oca_request_form_view
+#: model_terms:ir.ui.view,arch_db:sign_oca_workflow.sign_oca_workflow_expiry_form_view
+msgid "Change the expiry date"
+msgstr "Cambiar fecha límite"
+
+#. module: sign_oca_workflow
+#: model:ir.model,name:sign_oca_workflow.model_sign_oca_workflow_expiry
+msgid "Change the expiry date of a signature request"
+msgstr "Cambiar la fecha límite de una solicitud de firma"
 
 #. module: sign_oca_workflow
 #: model:ir.model.fields.selection,name:sign_oca_workflow.selection__sign_oca_workflow_throttle__kind__check
@@ -418,7 +542,11 @@ msgstr "No se pudo actualizar %(document)s después de la firma"
 #: model:ir.model.fields,field_description:sign_oca_workflow.field_sign_oca_certificate_statement__create_uid
 #: model:ir.model.fields,field_description:sign_oca_workflow.field_sign_oca_consent_text__create_uid
 #: model:ir.model.fields,field_description:sign_oca_workflow.field_sign_oca_prior_agreement__create_uid
+#: model:ir.model.fields,field_description:sign_oca_workflow.field_sign_oca_template_step__create_uid
+#: model:ir.model.fields,field_description:sign_oca_workflow.field_sign_oca_workflow_cancel__create_uid
+#: model:ir.model.fields,field_description:sign_oca_workflow.field_sign_oca_workflow_expiry__create_uid
 #: model:ir.model.fields,field_description:sign_oca_workflow.field_sign_oca_workflow_legal_decision__create_uid
+#: model:ir.model.fields,field_description:sign_oca_workflow.field_sign_oca_workflow_replace__create_uid
 #: model:ir.model.fields,field_description:sign_oca_workflow.field_sign_oca_workflow_send__create_uid
 #: model:ir.model.fields,field_description:sign_oca_workflow.field_sign_oca_workflow_send_line__create_uid
 msgid "Created by"
@@ -428,7 +556,11 @@ msgstr "Creado por"
 #: model:ir.model.fields,field_description:sign_oca_workflow.field_sign_oca_certificate_statement__create_date
 #: model:ir.model.fields,field_description:sign_oca_workflow.field_sign_oca_consent_text__create_date
 #: model:ir.model.fields,field_description:sign_oca_workflow.field_sign_oca_prior_agreement__create_date
+#: model:ir.model.fields,field_description:sign_oca_workflow.field_sign_oca_template_step__create_date
+#: model:ir.model.fields,field_description:sign_oca_workflow.field_sign_oca_workflow_cancel__create_date
+#: model:ir.model.fields,field_description:sign_oca_workflow.field_sign_oca_workflow_expiry__create_date
 #: model:ir.model.fields,field_description:sign_oca_workflow.field_sign_oca_workflow_legal_decision__create_date
+#: model:ir.model.fields,field_description:sign_oca_workflow.field_sign_oca_workflow_replace__create_date
 #: model:ir.model.fields,field_description:sign_oca_workflow.field_sign_oca_workflow_send__create_date
 #: model:ir.model.fields,field_description:sign_oca_workflow.field_sign_oca_workflow_send_line__create_date
 msgid "Created on"
@@ -461,6 +593,11 @@ msgid "Date"
 msgstr "Fecha"
 
 #. module: sign_oca_workflow
+#: model:ir.model.constraint,message:sign_oca_workflow.constraint_sign_oca_template_sign_workflow_positive
+msgid "Days and reminders cannot be negative."
+msgstr "Los días y los recordatorios no pueden ser negativos."
+
+#. module: sign_oca_workflow
 #: model:ir.model.fields,help:sign_oca_workflow.field_res_company__sign_workflow_validity_days
 #: model:ir.model.fields,help:sign_oca_workflow.field_res_config_settings__sign_workflow_validity_days
 msgid ""
@@ -469,6 +606,22 @@ msgid ""
 msgstr ""
 "Días desde la creación hasta la fecha límite por defecto de una solicitud; 0"
 " significa sin fecha límite."
+
+#. module: sign_oca_workflow
+#: model:ir.model.fields,help:sign_oca_workflow.field_sign_oca_template__validity_days
+msgid ""
+"Days from creation to the expiry date of requests made from this template; 0"
+" means no expiry."
+msgstr ""
+"Días desde la creación hasta la fecha límite de las solicitudes hechas con "
+"esta plantilla; 0 significa sin fecha límite."
+
+#. module: sign_oca_workflow
+#: model:ir.model.fields,field_description:sign_oca_workflow.field_sign_oca_request__expiry_date
+#: model:ir.model.fields,field_description:sign_oca_workflow.field_sign_oca_workflow_expiry__current_expiry_date
+#: model:ir.model.fields,field_description:sign_oca_workflow.field_sign_oca_workflow_send__expiry_date
+msgid "Deadline"
+msgstr "Fecha límite"
 
 #. module: sign_oca_workflow
 #. odoo-python
@@ -511,6 +664,9 @@ msgid "Default verification code"
 msgstr "Código de verificación por defecto"
 
 #. module: sign_oca_workflow
+#: model_terms:ir.ui.view,arch_db:sign_oca_workflow.sign_oca_workflow_cancel_form_view
+#: model_terms:ir.ui.view,arch_db:sign_oca_workflow.sign_oca_workflow_expiry_form_view
+#: model_terms:ir.ui.view,arch_db:sign_oca_workflow.sign_oca_workflow_replace_form_view
 #: model_terms:ir.ui.view,arch_db:sign_oca_workflow.sign_oca_workflow_send_form_view
 msgid "Discard"
 msgstr "Descartar"
@@ -526,8 +682,14 @@ msgstr "Descartar"
 #: model:ir.model.fields,field_description:sign_oca_workflow.field_sign_oca_prior_agreement__display_name
 #: model:ir.model.fields,field_description:sign_oca_workflow.field_sign_oca_request__display_name
 #: model:ir.model.fields,field_description:sign_oca_workflow.field_sign_oca_request_signer__display_name
+#: model:ir.model.fields,field_description:sign_oca_workflow.field_sign_oca_template__display_name
+#: model:ir.model.fields,field_description:sign_oca_workflow.field_sign_oca_template_item__display_name
+#: model:ir.model.fields,field_description:sign_oca_workflow.field_sign_oca_template_step__display_name
 #: model:ir.model.fields,field_description:sign_oca_workflow.field_sign_oca_versioned_text_mixin__display_name
+#: model:ir.model.fields,field_description:sign_oca_workflow.field_sign_oca_workflow_cancel__display_name
+#: model:ir.model.fields,field_description:sign_oca_workflow.field_sign_oca_workflow_expiry__display_name
 #: model:ir.model.fields,field_description:sign_oca_workflow.field_sign_oca_workflow_legal_decision__display_name
+#: model:ir.model.fields,field_description:sign_oca_workflow.field_sign_oca_workflow_replace__display_name
 #: model:ir.model.fields,field_description:sign_oca_workflow.field_sign_oca_workflow_send__display_name
 #: model:ir.model.fields,field_description:sign_oca_workflow.field_sign_oca_workflow_send_line__display_name
 #: model:ir.model.fields,field_description:sign_oca_workflow.field_sign_oca_workflow_source_mixin__display_name
@@ -600,6 +762,11 @@ msgid "Each event number appears once per request."
 msgstr "Cada número de evento aparece una sola vez por solicitud."
 
 #. module: sign_oca_workflow
+#: model:ir.model.constraint,message:sign_oca_workflow.constraint_sign_oca_template_step_sign_workflow_unique_role
+msgid "Each role appears once in the signing order."
+msgstr "Cada rol aparece una sola vez en el orden de firma."
+
+#. module: sign_oca_workflow
 #. odoo-python
 #: code:addons/sign_oca_workflow/wizards/sign_oca_workflow_send.py:0
 msgid "Each signer needs a different role on the signature page."
@@ -633,8 +800,21 @@ msgstr "Firma electrónica: decisiones legales"
 #. module: sign_oca_workflow
 #. odoo-python
 #: code:addons/sign_oca_workflow/models/sign_oca_request.py:0
+#: code:addons/sign_oca_workflow/wizards/sign_oca_workflow_manage.py:0
 msgid "Enter the reason for the cancellation."
 msgstr "Indique el motivo de la cancelación."
+
+#. module: sign_oca_workflow
+#. odoo-python
+#: code:addons/sign_oca_workflow/models/sign_oca_request.py:0
+msgid "Enter the reason for the change."
+msgstr "Indique el motivo del cambio."
+
+#. module: sign_oca_workflow
+#. odoo-python
+#: code:addons/sign_oca_workflow/models/sign_oca_request_signer.py:0
+msgid "Enter the reason for the replacement."
+msgstr "Indique el motivo del reemplazo."
 
 #. module: sign_oca_workflow
 #: model_terms:ir.ui.view,arch_db:sign_oca_workflow.sign_oca_request_form_view
@@ -698,9 +878,44 @@ msgid "Expired"
 msgstr "Vencida"
 
 #. module: sign_oca_workflow
+#. odoo-python
+#: code:addons/sign_oca_workflow/models/sign_oca_request.py:0
+msgid "Expired on %(date)s without being completed."
+msgstr "Venció el %(date)s sin completarse."
+
+#. module: sign_oca_workflow
+#. odoo-python
+#: code:addons/sign_oca_workflow/models/sign_oca_request.py:0
+#: code:addons/sign_oca_workflow/models/sign_oca_request_signer.py:0
+msgid "Expired request: %(document)s (%(reference)s)"
+msgstr "Solicitud vencida: %(document)s (%(reference)s)"
+
+#. module: sign_oca_workflow
+#: model_terms:ir.ui.view,arch_db:sign_oca_workflow.sign_oca_request_search_view
+msgid "Expired requests"
+msgstr "Vencidas"
+
+#. module: sign_oca_workflow
+#. odoo-python
+#: code:addons/sign_oca_workflow/models/sign_oca_request.py:0
+msgid "Expired signature request"
+msgstr "Solicitud de firma vencida"
+
+#. module: sign_oca_workflow
+#: model_terms:ir.ui.view,arch_db:sign_oca_workflow.sign_oca_request_search_view
+msgid "Expiring this week"
+msgstr "Vencen esta semana"
+
+#. module: sign_oca_workflow
 #: model:ir.model.fields.selection,name:sign_oca_workflow.selection__sign_oca_evidence_event__type__expiry_changed
 msgid "Expiry date changed"
 msgstr "Fecha límite cambiada"
+
+#. module: sign_oca_workflow
+#. odoo-python
+#: code:addons/sign_oca_workflow/models/sign_oca_request.py:0
+msgid "Expiry date changed from %(old)s to %(new)s: %(reason)s"
+msgstr "Fecha límite cambiada de %(old)s a %(new)s: %(reason)s"
 
 #. module: sign_oca_workflow
 #: model_terms:ir.ui.view,arch_db:sign_oca_workflow.sign_oca_request_form_view
@@ -740,8 +955,14 @@ msgstr "Historial de decisiones"
 #: model:ir.model.fields,field_description:sign_oca_workflow.field_sign_oca_prior_agreement__id
 #: model:ir.model.fields,field_description:sign_oca_workflow.field_sign_oca_request__id
 #: model:ir.model.fields,field_description:sign_oca_workflow.field_sign_oca_request_signer__id
+#: model:ir.model.fields,field_description:sign_oca_workflow.field_sign_oca_template__id
+#: model:ir.model.fields,field_description:sign_oca_workflow.field_sign_oca_template_item__id
+#: model:ir.model.fields,field_description:sign_oca_workflow.field_sign_oca_template_step__id
 #: model:ir.model.fields,field_description:sign_oca_workflow.field_sign_oca_versioned_text_mixin__id
+#: model:ir.model.fields,field_description:sign_oca_workflow.field_sign_oca_workflow_cancel__id
+#: model:ir.model.fields,field_description:sign_oca_workflow.field_sign_oca_workflow_expiry__id
 #: model:ir.model.fields,field_description:sign_oca_workflow.field_sign_oca_workflow_legal_decision__id
+#: model:ir.model.fields,field_description:sign_oca_workflow.field_sign_oca_workflow_replace__id
 #: model:ir.model.fields,field_description:sign_oca_workflow.field_sign_oca_workflow_send__id
 #: model:ir.model.fields,field_description:sign_oca_workflow.field_sign_oca_workflow_send_line__id
 #: model:ir.model.fields,field_description:sign_oca_workflow.field_sign_oca_workflow_source_mixin__id
@@ -771,6 +992,11 @@ msgstr "Dirección IP, navegador y ubicación si el firmante la permite"
 #: model:ir.model.fields.selection,name:sign_oca_workflow.selection__sign_oca_versioned_text_mixin__state__active
 msgid "In force"
 msgstr "Vigente"
+
+#. module: sign_oca_workflow
+#: model:ir.model.fields,field_description:sign_oca_workflow.field_sign_oca_workflow_cancel__include_reason
+msgid "Include the reason in the notice"
+msgstr "Incluir el motivo en el aviso"
 
 #. module: sign_oca_workflow
 #: model:ir.model.fields,field_description:sign_oca_workflow.field_sign_oca_request__integrity_alert
@@ -833,7 +1059,11 @@ msgstr "Idioma"
 #: model:ir.model.fields,field_description:sign_oca_workflow.field_sign_oca_certificate_statement__write_uid
 #: model:ir.model.fields,field_description:sign_oca_workflow.field_sign_oca_consent_text__write_uid
 #: model:ir.model.fields,field_description:sign_oca_workflow.field_sign_oca_prior_agreement__write_uid
+#: model:ir.model.fields,field_description:sign_oca_workflow.field_sign_oca_template_step__write_uid
+#: model:ir.model.fields,field_description:sign_oca_workflow.field_sign_oca_workflow_cancel__write_uid
+#: model:ir.model.fields,field_description:sign_oca_workflow.field_sign_oca_workflow_expiry__write_uid
 #: model:ir.model.fields,field_description:sign_oca_workflow.field_sign_oca_workflow_legal_decision__write_uid
+#: model:ir.model.fields,field_description:sign_oca_workflow.field_sign_oca_workflow_replace__write_uid
 #: model:ir.model.fields,field_description:sign_oca_workflow.field_sign_oca_workflow_send__write_uid
 #: model:ir.model.fields,field_description:sign_oca_workflow.field_sign_oca_workflow_send_line__write_uid
 msgid "Last Updated by"
@@ -843,11 +1073,20 @@ msgstr "Última actualización por"
 #: model:ir.model.fields,field_description:sign_oca_workflow.field_sign_oca_certificate_statement__write_date
 #: model:ir.model.fields,field_description:sign_oca_workflow.field_sign_oca_consent_text__write_date
 #: model:ir.model.fields,field_description:sign_oca_workflow.field_sign_oca_prior_agreement__write_date
+#: model:ir.model.fields,field_description:sign_oca_workflow.field_sign_oca_template_step__write_date
+#: model:ir.model.fields,field_description:sign_oca_workflow.field_sign_oca_workflow_cancel__write_date
+#: model:ir.model.fields,field_description:sign_oca_workflow.field_sign_oca_workflow_expiry__write_date
 #: model:ir.model.fields,field_description:sign_oca_workflow.field_sign_oca_workflow_legal_decision__write_date
+#: model:ir.model.fields,field_description:sign_oca_workflow.field_sign_oca_workflow_replace__write_date
 #: model:ir.model.fields,field_description:sign_oca_workflow.field_sign_oca_workflow_send__write_date
 #: model:ir.model.fields,field_description:sign_oca_workflow.field_sign_oca_workflow_send_line__write_date
 msgid "Last Updated on"
 msgstr "Última actualización el"
+
+#. module: sign_oca_workflow
+#: model:ir.model.fields,field_description:sign_oca_workflow.field_sign_oca_request_signer__last_reminder_on
+msgid "Last reminder"
+msgstr "Último recordatorio"
 
 #. module: sign_oca_workflow
 #. odoo-python
@@ -922,6 +1161,9 @@ msgstr "Enmascarados: parte del correo y de la dirección IP"
 #. module: sign_oca_workflow
 #: model:ir.model.fields,field_description:sign_oca_workflow.field_res_company__sign_workflow_reminder_limit
 #: model:ir.model.fields,field_description:sign_oca_workflow.field_res_config_settings__sign_workflow_reminder_limit
+#: model:ir.model.fields,field_description:sign_oca_workflow.field_sign_oca_request__reminder_limit
+#: model:ir.model.fields,field_description:sign_oca_workflow.field_sign_oca_template__reminder_limit
+#: model:ir.model.fields,field_description:sign_oca_workflow.field_sign_oca_workflow_send__reminder_limit
 msgid "Maximum number of reminders"
 msgstr "Número máximo de recordatorios"
 
@@ -953,6 +1195,16 @@ msgstr "Nombre y cargo"
 #: model:ir.model.fields,field_description:sign_oca_workflow.field_sign_oca_workflow_legal_decision__new_value
 msgid "New Value"
 msgstr "Valor nuevo"
+
+#. module: sign_oca_workflow
+#: model:ir.model.fields,field_description:sign_oca_workflow.field_sign_oca_workflow_replace__partner_id
+msgid "New contact"
+msgstr "Nuevo contacto"
+
+#. module: sign_oca_workflow
+#: model:ir.model.fields,field_description:sign_oca_workflow.field_sign_oca_workflow_expiry__expiry_date
+msgid "New expiry date"
+msgstr "Nueva fecha límite"
 
 #. module: sign_oca_workflow
 #: model_terms:ir.ui.view,arch_db:sign_oca_workflow.sign_oca_certificate_statement_form_view
@@ -1025,10 +1277,22 @@ msgstr ""
 
 #. module: sign_oca_workflow
 #. odoo-python
+#: code:addons/sign_oca_workflow/models/sign_oca_request_signer.py:0
+msgid "Only a signer who is waiting or invited can be replaced."
+msgstr "Solo se puede reemplazar un firmante en espera o invitado."
+
+#. module: sign_oca_workflow
+#. odoo-python
 #: code:addons/sign_oca_workflow/models/res_company.py:0
 msgid "Only sign administrators can change the legal choices."
 msgstr ""
 "Solo los administradores de firmas pueden cambiar las decisiones legales."
+
+#. module: sign_oca_workflow
+#. odoo-python
+#: code:addons/sign_oca_workflow/models/sign_oca_request.py:0
+msgid "Only the expiry date of a sent request can be changed."
+msgstr "Solo se puede cambiar la fecha límite de una solicitud enviada."
 
 #. module: sign_oca_workflow
 #. odoo-python
@@ -1095,6 +1359,30 @@ msgid "Prior agreement to sign electronically"
 msgstr "Acuerdo de firma electrónica"
 
 #. module: sign_oca_workflow
+#: model:ir.model.fields,field_description:sign_oca_workflow.field_sign_oca_workflow_cancel__reason
+#: model:ir.model.fields,field_description:sign_oca_workflow.field_sign_oca_workflow_expiry__reason
+#: model:ir.model.fields,field_description:sign_oca_workflow.field_sign_oca_workflow_replace__reason
+msgid "Reason"
+msgstr "Motivo"
+
+#. module: sign_oca_workflow
+#: model:ir.model.fields,field_description:sign_oca_workflow.field_sign_oca_request_signer__refusal_reason
+msgid "Reason for refusing"
+msgstr "Motivo del rechazo"
+
+#. module: sign_oca_workflow
+#: model:ir.model.fields,field_description:sign_oca_workflow.field_sign_oca_request_signer__replace_reason
+msgid "Reason for replacing"
+msgstr "Motivo del reemplazo"
+
+#. module: sign_oca_workflow
+#. odoo-python
+#: code:addons/sign_oca_workflow/models/sign_oca_request.py:0
+#: code:addons/sign_oca_workflow/models/sign_oca_request_signer.py:0
+msgid "Reason: %(reason)s"
+msgstr "Motivo: %(reason)s"
+
+#. module: sign_oca_workflow
 #: model:ir.model,name:sign_oca_workflow.model_sign_oca_workflow_source_mixin
 msgid "Record that can be sent to sign"
 msgstr "Registro que se puede enviar a firmar"
@@ -1123,13 +1411,30 @@ msgstr "Referencia: %(reference)s · Fecha: %(date)s"
 #. module: sign_oca_workflow
 #: model:ir.model.fields.selection,name:sign_oca_workflow.selection__sign_oca_evidence_event__type__refused
 #: model:ir.model.fields.selection,name:sign_oca_workflow.selection__sign_oca_request__state__4_refused
-#: model:ir.model.fields.selection,name:sign_oca_workflow.selection__sign_oca_request_signer__workflow_state__refused
 msgid "Refused"
 msgstr "Rechazada"
 
 #. module: sign_oca_workflow
+#: model:ir.model.fields,field_description:sign_oca_workflow.field_sign_oca_request_signer__refused_on
+msgid "Refused On"
+msgstr "Rechazó el"
+
+#. module: sign_oca_workflow
+#: model_terms:ir.ui.view,arch_db:sign_oca_workflow.sign_oca_request_search_view
+msgid "Refused requests"
+msgstr "Rechazadas"
+
+#. module: sign_oca_workflow
+#: model:ir.model.fields.selection,name:sign_oca_workflow.selection__sign_oca_request_signer__workflow_state__refused
+msgid "Refused to sign"
+msgstr "Rechazó"
+
+#. module: sign_oca_workflow
 #: model:ir.model.fields,field_description:sign_oca_workflow.field_res_company__sign_workflow_reminder_interval
 #: model:ir.model.fields,field_description:sign_oca_workflow.field_res_config_settings__sign_workflow_reminder_interval
+#: model:ir.model.fields,field_description:sign_oca_workflow.field_sign_oca_request__reminder_interval_days
+#: model:ir.model.fields,field_description:sign_oca_workflow.field_sign_oca_template__reminder_interval_days
+#: model:ir.model.fields,field_description:sign_oca_workflow.field_sign_oca_workflow_send__reminder_interval_days
 msgid "Remind every (days)"
 msgstr "Recordar cada (días)"
 
@@ -1139,9 +1444,43 @@ msgid "Reminded"
 msgstr "Recordado"
 
 #. module: sign_oca_workflow
+#: model:ir.model.constraint,message:sign_oca_workflow.constraint_sign_oca_request_sign_workflow_reminders_positive
+msgid "Reminder days and number cannot be negative."
+msgstr "Los días y el número de recordatorios no pueden ser negativos."
+
+#. module: sign_oca_workflow
+#. odoo-python
+#: code:addons/sign_oca_workflow/models/sign_oca_request_signer.py:0
+msgid "Reminder: %(subject)s"
+msgstr "Recordatorio: %(subject)s"
+
+#. module: sign_oca_workflow
 #: model_terms:ir.ui.view,arch_db:sign_oca_workflow.res_config_settings_view_form
 msgid "Reminders"
 msgstr "Recordatorios"
+
+#. module: sign_oca_workflow
+#: model:ir.model.fields,field_description:sign_oca_workflow.field_sign_oca_request_signer__reminders_sent
+msgid "Reminders Sent"
+msgstr "Recordatorios enviados"
+
+#. module: sign_oca_workflow
+#: model_terms:ir.ui.view,arch_db:sign_oca_workflow.sign_oca_workflow_replace_form_view
+msgid "Replace"
+msgstr "Reemplazar"
+
+#. module: sign_oca_workflow
+#: model:ir.model,name:sign_oca_workflow.model_sign_oca_workflow_replace
+msgid "Replace a signer"
+msgstr "Reemplazar un firmante"
+
+#. module: sign_oca_workflow
+#. odoo-python
+#: code:addons/sign_oca_workflow/models/sign_oca_request_signer.py:0
+#: model_terms:ir.ui.view,arch_db:sign_oca_workflow.sign_oca_request_form_view
+#: model_terms:ir.ui.view,arch_db:sign_oca_workflow.sign_oca_workflow_replace_form_view
+msgid "Replace the signer"
+msgstr "Reemplazar firmante"
 
 #. module: sign_oca_workflow
 #: model:ir.model.fields.selection,name:sign_oca_workflow.selection__sign_oca_request_signer__workflow_state__replaced
@@ -1149,7 +1488,25 @@ msgid "Replaced"
 msgstr "Reemplazado"
 
 #. module: sign_oca_workflow
+#: model:ir.model.fields,field_description:sign_oca_workflow.field_sign_oca_request_signer__replaced_on
+msgid "Replaced On"
+msgstr "Reemplazado el"
+
+#. module: sign_oca_workflow
+#: model:ir.model.fields,field_description:sign_oca_workflow.field_sign_oca_request_signer__replaced_by_id
+msgid "Replaced by"
+msgstr "Reemplazado por"
+
+#. module: sign_oca_workflow
+#: model:ir.model.fields,field_description:sign_oca_workflow.field_sign_oca_request_signer__replaces_id
+msgid "Replaces"
+msgstr "Reemplaza a"
+
+#. module: sign_oca_workflow
 #: model:ir.model.fields,field_description:sign_oca_workflow.field_sign_oca_evidence_event__request_id
+#: model:ir.model.fields,field_description:sign_oca_workflow.field_sign_oca_workflow_cancel__request_id
+#: model:ir.model.fields,field_description:sign_oca_workflow.field_sign_oca_workflow_expiry__request_id
+#: model:ir.model.fields,field_description:sign_oca_workflow.field_sign_oca_workflow_replace__request_id
 msgid "Request"
 msgstr "Solicitud"
 
@@ -1194,6 +1551,8 @@ msgid "Review and sign"
 msgstr "Revisar y firmar"
 
 #. module: sign_oca_workflow
+#: model:ir.model.fields,field_description:sign_oca_workflow.field_sign_oca_template_step__role_id
+#: model:ir.model.fields,field_description:sign_oca_workflow.field_sign_oca_workflow_replace__role_id
 #: model:ir.model.fields,field_description:sign_oca_workflow.field_sign_oca_workflow_send_line__role_id
 msgid "Role"
 msgstr "Rol"
@@ -1234,6 +1593,11 @@ msgstr "Enviar un registro a firmar"
 #: model:ir.model.fields,field_description:sign_oca_workflow.field_res_company__sign_oca_send_sign_request_copy
 msgid "Send signers a copy of the final signed document"
 msgstr "Enviar a los firmantes una copia del documento firmado final"
+
+#. module: sign_oca_workflow
+#: model_terms:ir.ui.view,arch_db:sign_oca_workflow.sign_oca_request_form_view
+msgid "Send the invitation again"
+msgstr "Reenviar invitación"
 
 #. module: sign_oca_workflow
 #: model_terms:ir.ui.view,arch_db:sign_oca_workflow.res_config_settings_view_form
@@ -1283,6 +1647,16 @@ msgid "Setting"
 msgstr "Ajuste"
 
 #. module: sign_oca_workflow
+#: model:ir.model,name:sign_oca_workflow.model_sign_oca_template
+msgid "Sign Oca Template"
+msgstr "Plantilla de firma"
+
+#. module: sign_oca_workflow
+#: model:ir.model,name:sign_oca_workflow.model_sign_oca_template_item
+msgid "Sign Oca Template Item"
+msgstr "Campo de plantilla de firma"
+
+#. module: sign_oca_workflow
 #: model:ir.model,name:sign_oca_workflow.model_sign_oca_request
 msgid "Sign Request"
 msgstr "Solicitud de firma"
@@ -1311,9 +1685,33 @@ msgstr "Página de firmas de %(document)s"
 
 #. module: sign_oca_workflow
 #. odoo-python
+#: code:addons/sign_oca_workflow/models/sign_oca_request_signer.py:0
+msgid "Signature refused"
+msgstr "Firma rechazada"
+
+#. module: sign_oca_workflow
+#. odoo-python
+#: code:addons/sign_oca_workflow/models/sign_oca_request.py:0
+msgid "Signature refused: %(document)s (%(reference)s)"
+msgstr "Firma rechazada: %(document)s (%(reference)s)"
+
+#. module: sign_oca_workflow
+#. odoo-python
 #: code:addons/sign_oca_workflow/controllers/main.py:0
 msgid "Signature request"
 msgstr "Solicitud de firma"
+
+#. module: sign_oca_workflow
+#. odoo-python
+#: code:addons/sign_oca_workflow/models/sign_oca_request_signer.py:0
+msgid "Signature request cancelled: %(document)s (%(reference)s)"
+msgstr "Solicitud de firma cancelada: %(document)s (%(reference)s)"
+
+#. module: sign_oca_workflow
+#. odoo-python
+#: code:addons/sign_oca_workflow/models/sign_oca_request_signer.py:0
+msgid "Signature request closed: %(document)s (%(reference)s)"
+msgstr "Solicitud de firma cerrada: %(document)s (%(reference)s)"
 
 #. module: sign_oca_workflow
 #: model:ir.model.fields,field_description:sign_oca_workflow.field_sign_oca_workflow_source_mixin__sign_workflow_request_ids
@@ -1321,9 +1719,29 @@ msgid "Signature requests"
 msgstr "Solicitudes de firma"
 
 #. module: sign_oca_workflow
+#: model:ir.actions.server,name:sign_oca_workflow.ir_cron_sign_workflow_ir_actions_server
+msgid "Signature: expiry and reminders"
+msgstr "Firma: vencimientos y recordatorios"
+
+#. module: sign_oca_workflow
 #: model:mail.template,name:sign_oca_workflow.mail_template_invitation
 msgid "Signature: invitation"
 msgstr "Firma: invitación"
+
+#. module: sign_oca_workflow
+#: model:mail.template,name:sign_oca_workflow.mail_template_signer_notice
+msgid "Signature: notice to a signer"
+msgstr "Firma: aviso a un firmante"
+
+#. module: sign_oca_workflow
+#: model:mail.template,name:sign_oca_workflow.mail_template_responsible_notice
+msgid "Signature: notice to the responsible"
+msgstr "Firma: aviso al responsable"
+
+#. module: sign_oca_workflow
+#: model:mail.template,name:sign_oca_workflow.mail_template_reminder
+msgid "Signature: reminder"
+msgstr "Firma: recordatorio"
 
 #. module: sign_oca_workflow
 #. odoo-python
@@ -1340,6 +1758,7 @@ msgstr "Firmó"
 
 #. module: sign_oca_workflow
 #: model:ir.model.fields,field_description:sign_oca_workflow.field_sign_oca_evidence_event__signer_key
+#: model:ir.model.fields,field_description:sign_oca_workflow.field_sign_oca_workflow_replace__signer_id
 #: model_terms:ir.ui.view,arch_db:sign_oca_workflow.report_evidence_document
 msgid "Signer"
 msgstr "Firmante"
@@ -1368,6 +1787,19 @@ msgstr "Firmante al que se envía un registro"
 #: model:ir.model.fields,field_description:sign_oca_workflow.field_sign_oca_workflow_send__line_ids
 msgid "Signers"
 msgstr "Firmantes"
+
+#. module: sign_oca_workflow
+#. odoo-python
+#: code:addons/sign_oca_workflow/models/sign_oca_request_signer.py:0
+msgid "Signers can only be replaced on a sent request that is open."
+msgstr ""
+"Solo se pueden reemplazar firmantes de una solicitud enviada y abierta."
+
+#. module: sign_oca_workflow
+#: model:ir.model.fields,field_description:sign_oca_workflow.field_sign_oca_template__step_ids
+#: model_terms:ir.ui.view,arch_db:sign_oca_workflow.sign_oca_template_form_view
+msgid "Signing order"
+msgstr "Orden de firma"
 
 #. module: sign_oca_workflow
 #: model:ir.model.fields,field_description:sign_oca_workflow.field_sign_oca_request__workflow_enabled
@@ -1412,6 +1844,8 @@ msgid "Statement v%(version)s"
 msgstr "Declaración v%(version)s"
 
 #. module: sign_oca_workflow
+#: model:ir.model.fields,field_description:sign_oca_workflow.field_sign_oca_request_signer__sign_step
+#: model:ir.model.fields,field_description:sign_oca_workflow.field_sign_oca_template_step__step
 #: model:ir.model.fields,field_description:sign_oca_workflow.field_sign_oca_workflow_send_line__step
 msgid "Step"
 msgstr "Paso"
@@ -1423,6 +1857,11 @@ msgid "Step %(step)s of %(steps)s"
 msgstr "Paso %(step)s de %(steps)s"
 
 #. module: sign_oca_workflow
+#: model:ir.model,name:sign_oca_workflow.model_sign_oca_template_step
+msgid "Step of a role in a signing template"
+msgstr "Paso de un rol en una plantilla de firma"
+
+#. module: sign_oca_workflow
 #: model:ir.model.fields,field_description:sign_oca_workflow.field_res_company__sign_workflow_technical_data
 #: model:ir.model.fields,field_description:sign_oca_workflow.field_res_config_settings__sign_workflow_technical_data
 #: model:ir.model.fields.selection,name:sign_oca_workflow.selection__sign_oca_workflow_legal_decision__setting__technical_data
@@ -1431,6 +1870,7 @@ msgid "Technical data of the signer that are kept"
 msgstr "Datos técnicos del firmante que se guardan"
 
 #. module: sign_oca_workflow
+#: model:ir.model.fields,field_description:sign_oca_workflow.field_sign_oca_template_step__template_id
 #: model:ir.model.fields,field_description:sign_oca_workflow.field_sign_oca_workflow_send__template_id
 #: model:ir.model.fields.selection,name:sign_oca_workflow.selection__sign_oca_workflow_send__document__template
 msgid "Template"
@@ -1489,6 +1929,12 @@ msgstr ""
 
 #. module: sign_oca_workflow
 #. odoo-python
+#: code:addons/sign_oca_workflow/models/sign_oca_request.py:0
+msgid "The deadline has already passed."
+msgstr "La fecha límite ya pasó."
+
+#. module: sign_oca_workflow
+#. odoo-python
 #: code:addons/sign_oca_workflow/models/sign_oca_request_signer.py:0
 msgid ""
 "The document changed after it was sent and cannot be signed. We told "
@@ -1499,6 +1945,16 @@ msgstr ""
 
 #. module: sign_oca_workflow
 #. odoo-python
+#: code:addons/sign_oca_workflow/models/sign_oca_request_signer.py:0
+msgid ""
+"The invitation can only be sent again to an invited signer who has not "
+"signed."
+msgstr ""
+"Solo se puede reenviar la invitación a un firmante invitado que no ha "
+"firmado."
+
+#. module: sign_oca_workflow
+#. odoo-python
 #: code:addons/sign_oca_workflow/models/legal.py:0
 msgid ""
 "The location is asked when the request asks for it and the signer's browser "
@@ -1506,6 +1962,18 @@ msgid ""
 msgstr ""
 "La ubicación se pide cuando la solicitud lo indica y el navegador del "
 "firmante lo permite."
+
+#. module: sign_oca_workflow
+#. odoo-python
+#: code:addons/sign_oca_workflow/models/sign_oca_request.py:0
+msgid "The new expiry date must be later than the current one."
+msgstr "La nueva fecha límite debe ser posterior a la actual."
+
+#. module: sign_oca_workflow
+#. odoo-python
+#: code:addons/sign_oca_workflow/models/sign_oca_request_signer.py:0
+msgid "The reason must have between 3 and 1000 characters."
+msgstr "El motivo debe tener entre 3 y 1000 caracteres."
 
 #. module: sign_oca_workflow
 #. odoo-python
@@ -1523,12 +1991,46 @@ msgstr "El registro que se iba a firmar ya no existe."
 #. odoo-python
 #: code:addons/sign_oca_workflow/models/sign_oca_request.py:0
 msgid ""
+"The request expired on %(date)s without being completed. It can no longer be"
+" signed. If the signature is still needed, %(company)s will send you a new "
+"request."
+msgstr ""
+"La solicitud venció el %(date)s sin completarse. Ya no se puede firmar. Si "
+"todavía necesita la firma, %(company)s le enviará una nueva solicitud."
+
+#. module: sign_oca_workflow
+#. odoo-python
+#: code:addons/sign_oca_workflow/models/sign_oca_request_signer.py:0
+msgid "The request expires on %(date)s."
+msgstr "La solicitud vence el %(date)s."
+
+#. module: sign_oca_workflow
+#. odoo-python
+#: code:addons/sign_oca_workflow/models/sign_oca_request.py:0
+msgid ""
 "The signature request %(ref)s was cancelled because the document changed."
 msgstr "La solicitud de firma %(ref)s se canceló porque el documento cambió."
 
 #. module: sign_oca_workflow
 #. odoo-python
+#: code:addons/sign_oca_workflow/models/sign_oca_request_signer.py:0
+msgid "The signature request %(reference)s was cancelled by %(company)s."
+msgstr "La solicitud de firma %(reference)s fue cancelada por %(company)s."
+
+#. module: sign_oca_workflow
+#. odoo-python
+#: code:addons/sign_oca_workflow/models/sign_oca_request_signer.py:0
+msgid ""
+"The signature request %(reference)s was closed because one of the signers "
+"refused it."
+msgstr ""
+"La solicitud de firma %(reference)s quedó cerrada porque uno de los "
+"firmantes la rechazó."
+
+#. module: sign_oca_workflow
+#. odoo-python
 #: code:addons/sign_oca_workflow/models/sign_oca_request.py:0
+#: code:addons/sign_oca_workflow/models/sign_oca_request_signer.py:0
 msgid "The signer %(name)s has no e-mail address."
 msgstr "El firmante %(name)s no tiene correo electrónico."
 
@@ -1553,6 +2055,18 @@ msgstr ""
 #: code:addons/sign_oca_workflow/models/sign_oca_request.py:0
 msgid "The source document changed after it was sent to sign."
 msgstr "El documento de origen cambió después de enviarse a firmar."
+
+#. module: sign_oca_workflow
+#: model:ir.model.constraint,message:sign_oca_workflow.constraint_sign_oca_request_signer_sign_workflow_step_positive
+#: model:ir.model.constraint,message:sign_oca_workflow.constraint_sign_oca_template_step_sign_workflow_step_positive
+msgid "The step is a number from 1."
+msgstr "El paso es un número a partir de 1."
+
+#. module: sign_oca_workflow
+#. odoo-python
+#: code:addons/sign_oca_workflow/models/sign_oca_request_signer.py:0
+msgid "This contact already signs with that role."
+msgstr "Este contacto ya firma con ese rol."
 
 #. module: sign_oca_workflow
 #. odoo-python
@@ -1587,6 +2101,12 @@ msgstr "Esta solicitud ya no se puede firmar."
 
 #. module: sign_oca_workflow
 #. odoo-python
+#: code:addons/sign_oca_workflow/models/sign_oca_request_signer.py:0
+msgid "This request expired on %(date)s."
+msgstr "Esta solicitud venció el %(date)s."
+
+#. module: sign_oca_workflow
+#. odoo-python
 #: code:addons/sign_oca_workflow/models/sign_oca_request.py:0
 msgid "This request is open and must be kept; cancel it first."
 msgstr "Esta solicitud está abierta y debe conservarse; cancélela primero."
@@ -1596,6 +2116,18 @@ msgstr "Esta solicitud está abierta y debe conservarse; cancélela primero."
 #: code:addons/sign_oca_workflow/models/sign_oca_request.py:0
 msgid "This request must be kept until %(date)s."
 msgstr "Esta solicitud debe conservarse hasta el %(date)s."
+
+#. module: sign_oca_workflow
+#. odoo-python
+#: code:addons/sign_oca_workflow/models/sign_oca_request_signer.py:0
+msgid "This request was cancelled by %(company)s."
+msgstr "Esta solicitud fue cancelada por %(company)s."
+
+#. module: sign_oca_workflow
+#. odoo-python
+#: code:addons/sign_oca_workflow/models/sign_oca_request_signer.py:0
+msgid "This request was refused and is closed."
+msgstr "Esta solicitud fue rechazada y quedó cerrada."
 
 #. module: sign_oca_workflow
 #: model:ir.model.fields,field_description:sign_oca_workflow.field_sign_oca_evidence_event__at
@@ -1632,12 +2164,18 @@ msgid "Type"
 msgstr "Tipo"
 
 #. module: sign_oca_workflow
+#: model:ir.model.fields,field_description:sign_oca_workflow.field_sign_oca_template__validity_days
+msgid "Validity (days)"
+msgstr "Validez (días)"
+
+#. module: sign_oca_workflow
 #: model:ir.model.fields.selection,name:sign_oca_workflow.selection__sign_oca_evidence_event__type__otp_blocked
 msgid "Verification blocked"
 msgstr "Verificación bloqueada"
 
 #. module: sign_oca_workflow
 #: model:ir.model.fields,field_description:sign_oca_workflow.field_sign_oca_request_signer__otp_channel
+#: model:ir.model.fields,field_description:sign_oca_workflow.field_sign_oca_workflow_replace__otp_channel
 #: model:ir.model.fields,field_description:sign_oca_workflow.field_sign_oca_workflow_send_line__otp_channel
 msgid "Verification code"
 msgstr "Código de verificación"
@@ -1670,6 +2208,16 @@ msgid "Waiting"
 msgstr "En espera"
 
 #. module: sign_oca_workflow
+#: model:ir.model.fields,field_description:sign_oca_workflow.field_sign_oca_request__sign_workflow_pending
+msgid "Waiting for"
+msgstr "Pendiente de"
+
+#. module: sign_oca_workflow
+#: model_terms:ir.ui.view,arch_db:sign_oca_workflow.sign_oca_request_search_view
+msgid "Waiting for my signature"
+msgstr "Esperando mi firma"
+
+#. module: sign_oca_workflow
 #. odoo-python
 #: code:addons/sign_oca_workflow/models/res_company.py:0
 msgid ""
@@ -1694,6 +2242,42 @@ msgstr "Código incorrecto"
 #: model:ir.model.fields,field_description:sign_oca_workflow.field_res_config_settings__sign_workflow_retention_years
 msgid "Years"
 msgstr "Años"
+
+#. module: sign_oca_workflow
+#. odoo-python
+#: code:addons/sign_oca_workflow/models/sign_oca_request_signer.py:0
+msgid ""
+"You have signed. We will send you the signed document when everyone has "
+"signed."
+msgstr "Ya firmó. Le enviaremos el documento firmado cuando firmen todos."
+
+#. module: sign_oca_workflow
+#. odoo-python
+#: code:addons/sign_oca_workflow/models/sign_oca_request_signer.py:0
+msgid "You refused to sign. We told %(company)s."
+msgstr "Rechazó la firma. Avisamos a %(company)s."
+
+#. module: sign_oca_workflow
+#. odoo-python
+#: code:addons/sign_oca_workflow/models/sign_oca_request_signer.py:0
+msgid ""
+"Your signature is no longer needed on %(document)s (%(reference)s). If you "
+"think this is a mistake, tell %(company_email)s."
+msgstr ""
+"Ya no se necesita su firma en %(document)s (%(reference)s). Si cree que es "
+"un error, avise a %(company_email)s."
+
+#. module: sign_oca_workflow
+#. odoo-python
+#: code:addons/sign_oca_workflow/models/sign_oca_request_signer.py:0
+msgid "Your signature is no longer needed: %(document)s (%(reference)s)"
+msgstr "Ya no se necesita su firma: %(document)s (%(reference)s)"
+
+#. module: sign_oca_workflow
+#. odoo-python
+#: code:addons/sign_oca_workflow/models/sign_oca_request_signer.py:0
+msgid "Your signature is still missing."
+msgstr "Todavía falta su firma."
 
 #. module: sign_oca_workflow
 #. odoo-python
@@ -1734,3 +2318,24 @@ msgstr "este canal no está instalado"
 #: model:mail.template,subject:sign_oca_workflow.mail_template_invitation
 msgid "{{ object._sign_workflow_mail_values()['subject'] }}"
 msgstr "{{ object._sign_workflow_mail_values()['subject'] }}"
+
+#. module: sign_oca_workflow
+#: model:mail.template,subject:sign_oca_workflow.mail_template_responsible_notice
+msgid "{{ object._sign_workflow_notice_values()['subject'] }}"
+msgstr "{{ object._sign_workflow_notice_values()['subject'] }}"
+
+#. module: sign_oca_workflow
+#: model:mail.template,subject:sign_oca_workflow.mail_template_signer_notice
+msgid "{{ object._sign_workflow_signer_notice_values()['subject'] }}"
+msgstr "{{ object._sign_workflow_signer_notice_values()['subject'] }}"
+
+#. module: sign_oca_workflow
+#: model:mail.template,subject:sign_oca_workflow.mail_template_reminder
+msgid ""
+"{{ "
+"object.with_context(sign_workflow_reminder=True)._sign_workflow_mail_values()['subject']"
+" }}"
+msgstr ""
+"{{ "
+"object.with_context(sign_workflow_reminder=True)._sign_workflow_mail_values()['subject']"
+" }}"
