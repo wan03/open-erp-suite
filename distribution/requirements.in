@@ -94,6 +94,8 @@ odoo-addon-website_sale_vat_required==19.0.*
 odoo-addon-website_sale_wishlist_keep==19.0.*
 ./account_bill_receipt_match
 ./account_bill_receipt_match_payment_batch
+./account_crypto_ledger
+./account_crypto_reconcile
 ./account_cutoff_start_end_dates
 ./account_loan
 ./automation_oca_ab_test
@@ -120,10 +122,12 @@ odoo-addon-website_sale_wishlist_keep==19.0.*
 ./mail_gateway_whatsapp_crm
 ./mail_gateway_whatsapp_document
 ./mrp_multi_level_schedule
+./payment_binance_merchant
 ./payment_btcpay_coins
 ./payment_btcpay_coins_contract_test
 ./payment_btcpayserver
 ./payment_btcpayserver_flow_test
+./payment_crypto_receipt
 ./rental_base
 ./rental_pricelist
 ./resource_booking_crm_lead
