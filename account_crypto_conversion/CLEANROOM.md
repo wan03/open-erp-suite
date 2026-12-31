@@ -9,9 +9,9 @@
 - Spec session: 2d682c26-4cca-44dc-b79e-9d915ccb44ed, 2026-12-31
 - Implementation session(s): 832157d8-f86b-4802-88fa-9d99d6a24214, 2026-12-31
 - Reused code: none copied. The module extends `account_crypto_ledger` of this
-  repository through its documented extension points and Odoo Community 19.0 (LGPL-3)
-  by inheritance (`res.company`, `mail.thread`, `mail.activity.mixin`, `ir.cron`).
-  Sealing of keys uses Python's standard `hmac` and `hashlib`. `pyproject.toml` follows
-  the other modules of this repository.
+  repository through its documented extension points and Odoo Community 19.0 (LGPL-3) by
+  inheritance (`res.company`, `mail.thread`, `mail.activity.mixin`, `ir.cron`). Sealing
+  of keys uses Python's standard `hmac` and `hashlib`. `pyproject.toml` follows the
+  other modules of this repository.
 - Licence: LGPL-3; the only dependency is `account_crypto_ledger` (LGPL-3).
 - Encountered forbidden material: none

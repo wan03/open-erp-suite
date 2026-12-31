@@ -52,9 +52,10 @@ class TestConversion(CryptoConversionCommon):
         log = self.Log.search(
             [("res_model", "=", conversion._name), ("res_id", "=", conversion.id)]
         )
-        self.assertIn("Orden simulada", log.filtered(
-            lambda row: row.kind == "simulated_order"
-        ).summary)
+        self.assertIn(
+            "Orden simulada",
+            log.filtered(lambda row: row.kind == "simulated_order").summary,
+        )
         # the same queue is not simulated again on every run
         self.run_engine(live=False)
         self.assertEqual(len(self.conversions()), 1)
@@ -137,8 +138,14 @@ class TestConversion(CryptoConversionCommon):
         receipt at 10:00 is converted by the run at 18:00 (22:00 UTC), not
         before."""
         self.tick("2027-01-20 13:00:00")
-        self.rule.write({"trigger": "schedule", "interval_number": 1,
-                         "interval_unit": "days", "time_of_day": 18.0})
+        self.rule.write(
+            {
+                "trigger": "schedule",
+                "interval_number": 1,
+                "interval_unit": "days",
+                "time_of_day": 18.0,
+            }
+        )
         self.assertEqual(str(self.rule.next_run), "2027-01-20 22:00:00")
         self.go_live()
         self.receipt_sim("0.00200000", "2027-01-20 14:00:00")  # 10:00 local
@@ -340,8 +347,13 @@ class TestConversion(CryptoConversionCommon):
             }
         )
         self.account.place_ids = [(4, p_usdt.id)]
-        self.rule.write({"target_kind": "coin", "target_coin_id": self.usdt.id,
-                         "target_currency_id": False})
+        self.rule.write(
+            {
+                "target_kind": "coin",
+                "target_coin_id": self.usdt.id,
+                "target_currency_id": False,
+            }
+        )
         self.account.sim_price = "50000"
         self.price(self.usdt, "1.000000", "2027-01-20 14:00:00")
         self.go_live()

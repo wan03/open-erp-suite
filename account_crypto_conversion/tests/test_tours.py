@@ -45,9 +45,7 @@ class TestTours(CryptoConversionCommon, HttpCase):
         rule = (
             self.env["account.crypto.conversion.rule"]
             .with_context(active_test=False)
-            .search(
-                [("exchange_account_id", "=", account.id)]
-            )
+            .search([("exchange_account_id", "=", account.id)])
         )
         self.assertEqual(rule.target_currency_id, self.usd)
         self.assertFalse(rule.active, "its activation waits for approval")

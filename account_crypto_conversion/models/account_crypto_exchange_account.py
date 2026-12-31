@@ -234,9 +234,7 @@ class AccountCryptoExchangeAccount(models.Model):
         string="Next order: time out",
         help="The next order is recorded but the call times out.",
     )
-    sim_insufficient_funds = fields.Boolean(
-        string="Next orders: insufficient funds"
-    )
+    sim_insufficient_funds = fields.Boolean(string="Next orders: insufficient funds")
     sim_auth_error = fields.Boolean(string="Next calls: key refused")
     sim_withdraw = fields.Selection(
         [("no", "No"), ("yes", "Yes"), ("unknown", "Cannot tell")],
@@ -303,8 +301,7 @@ class AccountCryptoExchangeAccount(models.Model):
 
     def _crypto_withdraw_message(self):
         return self.env._(
-            "This key can withdraw funds. Create a key without withdrawal "
-            "permission."
+            "This key can withdraw funds. Create a key without withdrawal permission."
         )
 
     @api.depends("unknown_orders")
@@ -421,8 +418,7 @@ class AccountCryptoExchangeAccount(models.Model):
         if not self.access_can_trade:
             raise UserError(
                 self.env._(
-                    "This key cannot create orders; the account cannot leave "
-                    "dry run."
+                    "This key cannot create orders; the account cannot leave dry run."
                 )
             )
         attested = (vals or {}).get("withdraw_attested", self.withdraw_attested)

@@ -4,7 +4,10 @@
 <odoo>
     <record id="account_crypto_place_view_form_inherit" model="ir.ui.view">
         <field name="model">account.crypto.place</field>
-        <field name="inherit_id" ref="account_crypto_ledger.account_crypto_place_view_form" />
+        <field
+            name="inherit_id"
+            ref="account_crypto_ledger.account_crypto_place_view_form"
+        />
         <field name="arch" type="xml">
             <field name="public_reference" position="after">
                 <field

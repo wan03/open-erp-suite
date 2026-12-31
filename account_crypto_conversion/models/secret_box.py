@@ -38,7 +38,9 @@ def seal(secret, values):
     enc, mac = _keys(secret)
     plain = json.dumps(values).encode()
     nonce = os.urandom(16)
-    cipher = bytes(a ^ b for a, b in zip(plain, _stream(enc, nonce, len(plain))))
+    cipher = bytes(
+        a ^ b for a, b in zip(plain, _stream(enc, nonce, len(plain)), strict=False)
+    )
     tag = hmac.new(mac, nonce + cipher, hashlib.sha256).digest()
     return base64.b64encode(nonce + tag + cipher).decode()
 
@@ -50,5 +52,7 @@ def unseal(secret, text):
     expected = hmac.new(mac, nonce + cipher, hashlib.sha256).digest()
     if not hmac.compare_digest(tag, expected):
         raise ValueError("the sealed secret was altered")
-    plain = bytes(a ^ b for a, b in zip(cipher, _stream(enc, nonce, len(cipher))))
+    plain = bytes(
+        a ^ b for a, b in zip(cipher, _stream(enc, nonce, len(cipher)), strict=False)
+    )
     return json.loads(plain.decode())

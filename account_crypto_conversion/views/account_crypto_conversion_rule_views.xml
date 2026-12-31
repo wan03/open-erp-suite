@@ -74,7 +74,10 @@
                             <field name="share_pct" />
                             <field name="min_keep_text" />
                             <field name="active" />
-                            <field name="company_id" groups="base.group_multi_company" />
+                            <field
+                                name="company_id"
+                                groups="base.group_multi_company"
+                            />
                         </group>
                         <group>
                             <field name="trigger" widget="radio" />
@@ -91,7 +94,10 @@
                                 name="threshold_quantity_text"
                                 invisible="trigger != 'threshold' or threshold_unit != 'quantity'"
                             />
-                            <label for="interval_number" invisible="trigger != 'schedule'" />
+                            <label
+                                for="interval_number"
+                                invisible="trigger != 'schedule'"
+                            />
                             <div invisible="trigger != 'schedule'" class="o_row">
                                 <field name="interval_number" />
                                 <field name="interval_unit" />

@@ -60,9 +60,7 @@ class TestTranslations(CryptoConversionCommon):
         self.assertEqual(on_receipt["hold"], "Mantener")
         self.assertEqual(on_receipt["convert"], "Convertir")
         self.assertEqual(
-            self.selection("account.crypto.exchange.account", "connector")[
-                "simulator"
-            ],
+            self.selection("account.crypto.exchange.account", "connector")["simulator"],
             "Simulador (sin exchange)",
         )
         self.assertEqual(

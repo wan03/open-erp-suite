@@ -15,9 +15,7 @@ class AccountCryptoConversionSettings(models.TransientModel):
         "res.company", required=True, default=lambda self: self.env.company
     )
     crypto_live_conversions = fields.Boolean(string="Allow real conversions")
-    crypto_two_person = fields.Boolean(
-        string="Require approval by a second person"
-    )
+    crypto_two_person = fields.Boolean(string="Require approval by a second person")
     admin_count = fields.Integer(compute="_compute_admin_count")
     pending_request_count = fields.Integer(compute="_compute_admin_count")
 
@@ -52,9 +50,7 @@ class AccountCryptoConversionSettings(models.TransientModel):
         self.ensure_one()
         if not self.env["account.crypto.change.request"]._crypto_is_admin():
             raise AccessError(
-                self.env._(
-                    "Only crypto treasury administrators change these settings."
-                )
+                self.env._("Only crypto treasury administrators change these settings.")
             )
         company = self.company_id
         before = company.sudo().pending_request_count
@@ -66,10 +62,14 @@ class AccountCryptoConversionSettings(models.TransientModel):
         )
         company.invalidate_recordset(["pending_request_count"])
         if company.sudo().pending_request_count > before:
-            request = self.env["account.crypto.change.request"].sudo().search(
-                [("res_model", "=", "res.company"), ("res_id", "=", company.id)],
-                order="id desc",
-                limit=1,
+            request = (
+                self.env["account.crypto.change.request"]
+                .sudo()
+                .search(
+                    [("res_model", "=", "res.company"), ("res_id", "=", company.id)],
+                    order="id desc",
+                    limit=1,
+                )
             )
             return request._crypto_pending_notification()
         return {"type": "ir.actions.act_window_close"}

@@ -41,7 +41,10 @@
             </form>
         </field>
     </record>
-    <record id="account_crypto_conversion_settings_action" model="ir.actions.act_window">
+    <record
+        id="account_crypto_conversion_settings_action"
+        model="ir.actions.act_window"
+    >
         <field name="name">Conversion settings</field>
         <field name="res_model">account.crypto.conversion.settings</field>
         <field name="view_mode">form</field>

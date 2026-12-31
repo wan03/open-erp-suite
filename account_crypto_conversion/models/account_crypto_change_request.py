@@ -42,7 +42,7 @@ class AccountCryptoChangeRequest(models.Model):
     changes = fields.Json(
         string="New values",
         readonly=True,
-        help="New values; secrets appear as dots and are kept apart."
+        help="New values; secrets appear as dots and are kept apart.",
     )
     old_values = fields.Json(string="Values before", readonly=True)
     changes_display = fields.Text(
@@ -356,10 +356,14 @@ class AccountCryptoChangeRequest(models.Model):
 
     def _crypto_notify_approvers(self):
         self.ensure_one()
-        admins = self.env.ref(ADMIN_GROUP).sudo().all_user_ids.filtered(
-            lambda user: self.company_id in user.company_ids
-            and user != self.requester_id
-            and user.active
+        admins = (
+            self.env.ref(ADMIN_GROUP)
+            .sudo()
+            .all_user_ids.filtered(
+                lambda user: self.company_id in user.company_ids
+                and user != self.requester_id
+                and user.active
+            )
         )
         for user in admins:
             self.sudo().activity_schedule(
@@ -484,9 +488,9 @@ class AccountCryptoChangeRequest(models.Model):
                 self.env._(
                     "%(request)s: %(state)s.",
                     request=request.display_name,
-                    state=dict(
-                        self._fields["state"]._description_selection(self.env)
-                    )[state],
+                    state=dict(self._fields["state"]._description_selection(self.env))[
+                        state
+                    ],
                 ),
                 record=request,
                 company=request.company_id,

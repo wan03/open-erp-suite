@@ -23,8 +23,6 @@ from odoo.addons.account_crypto_ledger.models.crypto_tools import (
     utc_naive,
 )
 
-from .errors import CryptoConnectorError
-
 _logger = logging.getLogger(__name__)
 
 PROTECTED = [
@@ -219,8 +217,10 @@ class AccountCryptoConversionRule(models.Model):
             company = self.env["res.company"].browse(
                 vals.get("company_id") or self.env.company.id
             )
-            wait = guarded and vals.get("active", True) and (
-                company.crypto_two_person or not Request._crypto_is_admin()
+            wait = (
+                guarded
+                and vals.get("active", True)
+                and (company.crypto_two_person or not Request._crypto_is_admin())
             )
             if wait:
                 vals["active"] = False
@@ -269,9 +269,7 @@ class AccountCryptoConversionRule(models.Model):
         if not account.enabled:
             return self.env._("The exchange account is not active")
         if not account._crypto_place_for(coin):
-            return self.env._(
-                "The exchange account has no place for %s.", coin.code
-            )
+            return self.env._("The exchange account has no place for %s.", coin.code)
         if self.target_kind == "money" and not account._crypto_journal_for(
             self.target_currency_id
         ):
@@ -511,8 +509,10 @@ class AccountCryptoConversionRule(models.Model):
             conversion._crypto_step(conversion._crypto_post_movement)
         for rule in self.sudo().search([("active", "=", True)], order="id"):
             rule._crypto_run()
-        accounts = self.env["account.crypto.exchange.account"].sudo().search(
-            [("enabled", "=", True), ("dry_run", "=", False)]
+        accounts = (
+            self.env["account.crypto.exchange.account"]
+            .sudo()
+            .search([("enabled", "=", True), ("dry_run", "=", False)])
         )
         for account in accounts:
             if account._crypto_is_live():
@@ -594,9 +594,7 @@ class AccountCryptoConversionRule(models.Model):
             return True
         if self.trigger == "threshold":
             if self.threshold_unit == "quantity":
-                return queue >= self.coin_id._crypto_parse(
-                    self.threshold_quantity_text
-                )
+                return queue >= self.coin_id._crypto_parse(self.threshold_quantity_text)
             return queue_value >= to_decimal(self.threshold_amount)
         return bool(self.next_run and fields.Datetime.now() >= self.next_run)
 
@@ -725,8 +723,7 @@ class AccountCryptoConversionRule(models.Model):
         if not market or market.get("status") != "online":
             self._crypto_note(
                 self.env._(
-                    "The exchange does not offer %(coin)s/%(target)s for this "
-                    "account.",
+                    "The exchange does not offer %(coin)s/%(target)s for this account.",
                     coin=self.coin_id.code,
                     target=self._crypto_target_code(),
                 )
@@ -783,9 +780,7 @@ class AccountCryptoConversionRule(models.Model):
             return None
         if not conversion._crypto_reserve(unit_value, step, minimum):
             return None
-        self._crypto_note(
-            self.env._("Order sent for %s.", conversion.quantity_display)
-        )
+        self._crypto_note(self.env._("Order sent for %s.", conversion.quantity_display))
         return conversion
 
     def _crypto_unchanged_simulation(self, last, quantity, queue=None):
@@ -804,9 +799,7 @@ class AccountCryptoConversionRule(models.Model):
             return quantity
         used = account._crypto_used_on(self._crypto_today(), exclude=conversion)
         room = to_decimal(account.limit_max_day) - used
-        fitted = (
-            self._crypto_fit(quantity, room, unit_value, step) if room > 0 else 0
-        )
+        fitted = self._crypto_fit(quantity, room, unit_value, step) if room > 0 else 0
         too_small = (
             fitted <= 0
             or fitted < minimum

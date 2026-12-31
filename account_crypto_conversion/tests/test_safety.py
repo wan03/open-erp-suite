@@ -122,9 +122,7 @@ class TestSafety(CryptoConversionCommon):
                 {"name": "Otra", "connector": "simulator", "dry_run": False}
             )
         self.assertTrue(
-            self.env["account.crypto.exchange.account"]
-            .create({"name": "Otra"})
-            .dry_run
+            self.env["account.crypto.exchange.account"].create({"name": "Otra"}).dry_run
         )
 
     def test_r56_limit_exceeded_sends_nothing(self):
@@ -152,8 +150,7 @@ class TestSafety(CryptoConversionCommon):
         def crash(account, coin, quantity, target, quote, client_ref, validate_only):
             conversion = self.Conversion.search([("client_ref", "=", client_ref)])
             self.env.cr.execute(
-                "SELECT state, client_ref FROM account_crypto_conversion "
-                "WHERE id = %s",
+                "SELECT state, client_ref FROM account_crypto_conversion WHERE id = %s",
                 [conversion.id],
             )
             seen.append(self.env.cr.fetchone())
@@ -223,9 +220,11 @@ class TestSafety(CryptoConversionCommon):
         self.assertEqual(self._sent(), 1)
         # the second worker's own preparation finds the conversion in flight
         self.assertIsNone(Rule._crypto_prepare())
-        with self.assertRaises(psycopg2.IntegrityError), mute_logger(
-            "odoo.sql_db"
-        ), self.env.cr.savepoint():
+        with (
+            self.assertRaises(psycopg2.IntegrityError),
+            mute_logger("odoo.sql_db"),
+            self.env.cr.savepoint(),
+        ):
             self.Conversion.sudo().create(
                 {
                     "rule_id": self.rule.id,
@@ -318,9 +317,7 @@ class TestSafety(CryptoConversionCommon):
                 "account_id": self.acc_xmr.id,
             }
         )
-        self.account.write(
-            {"place_ids": [(4, p_xmr.id)], "limit_max_day": 8000.00}
-        )
+        self.account.write({"place_ids": [(4, p_xmr.id)], "limit_max_day": 8000.00})
         rule_xmr = self.env["account.crypto.conversion.rule"].create(
             {
                 "coin_id": self.xmr.id,
@@ -493,8 +490,11 @@ class TestSafety(CryptoConversionCommon):
         )
         self.assertEqual(len(request), 1, "one request for the key and the secret")
         self.assertIn("••••", request.changes_display)
-        texts = [request.changes_display, json.dumps(request.changes),
-                 json.dumps(request.old_values)]
+        texts = [
+            request.changes_display,
+            json.dumps(request.changes),
+            json.dumps(request.old_values),
+        ]
         self.assertTrue(request.sudo().secret_payload)
         request.with_user(self.beto).action_approve()
         self.assertEqual(self.account.sudo().api_key, KEY + "-2")
@@ -553,9 +553,7 @@ class TestSafety(CryptoConversionCommon):
             self.account.with_user(self.ana).dry_run = False
         self.account.with_user(self.ana).withdraw_attested = True
         self.assertEqual(self.account.withdraw_attested_by_id, self.ana)
-        self.assertEqual(
-            self.account.withdraw_attested_at, fields.Datetime.now()
-        )
+        self.assertEqual(self.account.withdraw_attested_at, fields.Datetime.now())
         self.account.with_user(self.ana).dry_run = False
         self.assertFalse(self.account.dry_run)
         self.account.dry_run = True
@@ -587,10 +585,11 @@ class TestSafety(CryptoConversionCommon):
         self.assertFalse(caught.exception.retryable)
         self.assertFalse(requests_seen)
         # the network is blocked while tests run (R89)
-        with patch.object(
-            Account, "_crypto_allowed_paths", return_value={"/ping"}
-        ), self.assertRaisesRegex(
-            CryptoConnectorError, "Llamada de red bloqueada durante las pruebas"
+        with (
+            patch.object(Account, "_crypto_allowed_paths", return_value={"/ping"}),
+            self.assertRaisesRegex(
+                CryptoConnectorError, "Llamada de red bloqueada durante las pruebas"
+            ),
         ):
             self.account._crypto_http_request(
                 "GET", "/ping", params={"nonce": 1, "a": 2}

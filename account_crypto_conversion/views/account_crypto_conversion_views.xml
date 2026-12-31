@@ -56,11 +56,7 @@
                             string="Log"
                         />
                     </div>
-                    <div
-                        class="alert alert-warning"
-                        role="alert"
-                        invisible="not error"
-                    >
+                    <div class="alert alert-warning" role="alert" invisible="not error">
                         <field name="error" readonly="1" />
                     </div>
                     <div class="oe_title">
@@ -126,13 +122,21 @@
                     string="In progress"
                     domain="[('closed', '=', False)]"
                 />
-                <filter name="filled" string="Filled" domain="[('state', '=', 'filled')]" />
+                <filter
+                    name="filled"
+                    string="Filled"
+                    domain="[('state', '=', 'filled')]"
+                />
                 <filter
                     name="simulated"
                     string="Simulated"
                     domain="[('state', '=', 'simulated')]"
                 />
-                <filter name="failed" string="Failed" domain="[('state', '=', 'failed')]" />
+                <filter
+                    name="failed"
+                    string="Failed"
+                    domain="[('state', '=', 'failed')]"
+                />
             </search>
         </field>
     </record>

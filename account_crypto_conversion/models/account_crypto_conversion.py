@@ -115,9 +115,7 @@ class AccountCryptoConversion(models.Model):
     fill_ids = fields.One2many(
         "account.crypto.conversion.fill", "conversion_id", string="Fills"
     )
-    movement_id = fields.Many2one(
-        "account.crypto.movement", readonly=True, copy=False
-    )
+    movement_id = fields.Many2one("account.crypto.movement", readonly=True, copy=False)
     needs_posting = fields.Boolean(readonly=True, copy=False)
     error = fields.Text(readonly=True, copy=False)
     funds_seen_atomic = fields.Char(readonly=True, copy=False)
@@ -285,9 +283,7 @@ class AccountCryptoConversion(models.Model):
                     self.write(values)
                 return False
             firm_expired = (
-                values["quote_firm"]
-                and expires
-                and expires <= fields.Datetime.now()
+                values["quote_firm"] and expires and expires <= fields.Datetime.now()
             )
             if firm_expired:
                 # R59 step 4: an expired firm quote counts as an attempt
@@ -399,8 +395,7 @@ class AccountCryptoConversion(models.Model):
         self._crypto_log(
             "order_sent",
             self.env._(
-                "Order to sell %(qty)s for %(target)s sent with reference "
-                "%(ref)s.",
+                "Order to sell %(qty)s for %(target)s sent with reference %(ref)s.",
                 qty=self.quantity_display,
                 target=self.target_code,
                 ref=self.client_ref,
@@ -680,20 +675,22 @@ class AccountCryptoConversion(models.Model):
                 )
             rate = Movement._crypto_rate(currency, company, date)
             net = quantize_money(gross - target_fees, currency)
-            price = self.env["account.crypto.price"].sudo().create(
-                {
-                    "company_id": company.id,
-                    "coin_id": coin.id,
-                    "quote_currency_id": currency.id,
-                    "price_text": decimal_text(average),
-                    "time": when,
-                    "source": "exchange_fill",
-                    "reference": self.order_ref or self.client_ref,
-                }
+            price = (
+                self.env["account.crypto.price"]
+                .sudo()
+                .create(
+                    {
+                        "company_id": company.id,
+                        "coin_id": coin.id,
+                        "quote_currency_id": currency.id,
+                        "price_text": decimal_text(average),
+                        "time": when,
+                        "source": "exchange_fill",
+                        "reference": self.order_ref or self.client_ref,
+                    }
+                )
             )
-            proceeds = quantize_money(
-                CONTEXT.multiply(net, rate), company.currency_id
-            )
+            proceeds = quantize_money(CONTEXT.multiply(net, rate), company.currency_id)
             movements |= Movement.create(
                 dict(
                     common,
@@ -770,19 +767,25 @@ class AccountCryptoConversion(models.Model):
             movements |= out | incoming
         if coin_fees:
             fee_atomic = int(coin_fees.scaleb(coin.decimals).to_integral_value())
-            fee_price = self.env["account.crypto.price"].sudo().create(
-                {
-                    "company_id": company.id,
-                    "coin_id": coin.id,
-                    "quote_currency_id": (
-                        self.target_currency_id or company.currency_id
-                    ).id,
-                    "price_text": decimal_text(average),
-                    "time": when,
-                    "source": "exchange_fill",
-                    "reference": self.order_ref or self.client_ref,
-                }
-            ) if self.target_currency_id else movements[0].price_id
+            fee_price = (
+                self.env["account.crypto.price"]
+                .sudo()
+                .create(
+                    {
+                        "company_id": company.id,
+                        "coin_id": coin.id,
+                        "quote_currency_id": (
+                            self.target_currency_id or company.currency_id
+                        ).id,
+                        "price_text": decimal_text(average),
+                        "time": when,
+                        "source": "exchange_fill",
+                        "reference": self.order_ref or self.client_ref,
+                    }
+                )
+                if self.target_currency_id
+                else movements[0].price_id
+            )
             movements |= Movement.create(
                 dict(
                     common,
@@ -884,4 +887,3 @@ class AccountCryptoConversionFill(models.Model):
             fill.quantity_display = format_quantity(
                 fill.quantity_atomic or 0, coin.decimals
             )
-
