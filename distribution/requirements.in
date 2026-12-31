@@ -130,6 +130,7 @@ odoo-addon-website_sale_wishlist_keep==19.0.*
 ./resource_booking_policy
 ./resource_booking_question
 ./sale_commission_oca_target
+./sale_payment_btcpay
 ./sale_rental
 ./stock_barcodes
 ./stock_move_line_qty_picked
@@ -139,6 +140,7 @@ odoo-addon-website_sale_wishlist_keep==19.0.*
 ./website_resource_booking
 ./website_sale_contract
 ./website_sale_contract_demo_test
+./website_sale_payment_btcpay
 ./website_sale_resource_booking
 ./website_sale_seo
 ./website_seo_structured_data
