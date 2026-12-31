@@ -95,7 +95,10 @@ class TestJourney(EcfRentalCommon):
             (0.0, 1620.0),
         )
         self._pay(order_invoice, self.bank, "2027-03-01 08:30")
-        self.assertEqual(order_invoice.payment_state, "paid")
+        # "in_payment" until matched on a bank statement, when the payment
+        # method uses an outstanding account.
+        self.assertEqual(order_invoice.amount_residual, 0.0)
+        self.assertIn(order_invoice.payment_state, ("paid", "in_payment"))
         self._deliver(order, "2027-03-01 09:00")
         rental = self._rental(order)
         self.assertEqual(rental.qty_delivered_rental, 2.0)

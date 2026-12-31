@@ -103,7 +103,10 @@ class TestFiscalDocument(RentalDepositCommon):
         self.assertEqual(credit_note.reversed_entry_id, invoice)
         self.assertEqual(credit_note.amount_total, 10000.0)
         self.assertEqual(credit_note.invoice_line_ids.account_id, self.deposit_account)
-        self.assertEqual(credit_note.payment_state, "paid")
+        # "in_payment" until the refund is matched on a bank statement,
+        # when the payment method uses an outstanding account.
+        self.assertIn(credit_note.payment_state, ("paid", "in_payment"))
+        self.assertEqual(credit_note.amount_residual, 0.0)
         # Paid by the credit note: Community calls it "reversed"
         self.assertEqual(charge_invoice.amount_residual, 0.0)
         refund = deposit.payment_ids.filtered(lambda p: p.payment_type == "outbound")
@@ -179,7 +182,10 @@ class TestFiscalDocument(RentalDepositCommon):
         self.assertEqual(refund.amount, 8400.0)
         self.assertEqual(charge_invoice.amount_residual, 0.0)
         self.assertEqual(deposit.state, "settled")
-        self.assertEqual(credit_note.payment_state, "paid")
+        # "in_payment" until the refund is matched on a bank statement,
+        # when the payment method uses an outstanding account.
+        self.assertIn(credit_note.payment_state, ("paid", "in_payment"))
+        self.assertEqual(credit_note.amount_residual, 0.0)
 
     def test_r103_difference_account_required(self):
         """R103.4: the differences account is required in that case."""

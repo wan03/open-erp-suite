@@ -178,7 +178,8 @@ class TestEcfDepositFiscalDocument(EcfRentalCommon):
         refund = deposit.payment_ids.filtered(lambda p: p.payment_type == "outbound")
         self.assertEqual(refund.amount, 10000.0)
         self.assertEqual(deposit.state, "settled")
-        self.assertEqual(credit_note.payment_state, "paid")
+        self.assertEqual(credit_note.amount_residual, 0.0)
+        self.assertIn(credit_note.payment_state, ("paid", "in_payment"))
 
     def test_t28_e_settle_after_45_days(self):
         """T28 (e), R123, R124, R103.4: settled 45 days after the deposit
