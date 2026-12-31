@@ -31,20 +31,43 @@ class DoPayrollData:
         )
         cls.env.user.company_ids |= cls.company
         cls.env.user.company_id = cls.company
-        # OCA payroll numbers payslips with a sequence of the company that
-        # installed it; a company created later needs its own.
-        cls.env.ref("payroll.seq_salary_slip").sudo().copy(
-            {"company_id": cls.company.id}
+        # The fixtures' company uses the chart of l10n_do (R82).
+        cls.env["account.chart.template"].try_loading(
+            "do", cls.company, install_demo=False
         )
-        if "account.journal" in cls.env:
-            cls.journal = cls.env["account.journal"].create(
-                {
-                    "name": "Nómina de prueba",
-                    "code": "NOMP",
-                    "type": "general",
-                    "company_id": cls.company.id,
-                }
-            )
+        cls.journal = cls.env["account.journal"].create(
+            {
+                "name": "Nómina de prueba",
+                "code": "NOMP",
+                "type": "general",
+                "company_id": cls.company.id,
+            }
+        )
+
+    @classmethod
+    def _account(cls, code, company=None):
+        """The account of the company's chart with this code."""
+        company = company or cls.company
+        return (
+            cls.env["account.account"]
+            .with_company(company)
+            .search([("code", "=", code), ("company_ids", "in", company.ids)], limit=1)
+        )
+
+    @classmethod
+    def _analytic_departments(cls):
+        """Fixtures: the analytic accounts "Ventas" and "Administración" of the
+        departments (R84)."""
+        plan = cls.env["account.analytic.plan"].create({"name": "Departamentos"})
+        Analytic = cls.env["account.analytic.account"]
+        cls.analytic_ventas = Analytic.create(
+            {"name": "Ventas", "plan_id": plan.id, "company_id": cls.company.id}
+        )
+        cls.analytic_administracion = Analytic.create(
+            {"name": "Administración", "plan_id": plan.id, "company_id": cls.company.id}
+        )
+        cls.ventas.l10n_do_analytic_account_id = cls.analytic_ventas
+        cls.administracion.l10n_do_analytic_account_id = cls.analytic_administracion
 
     @classmethod
     def _company_figure(cls, code, value, start, company=None, **extra):

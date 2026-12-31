@@ -8,3 +8,4 @@ from . import test_spanish
 from . import test_partial
 from . import test_checks
 from . import test_fortnightly
+from . import test_accounting

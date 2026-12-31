@@ -229,39 +229,12 @@ class DoCorrectionsCase(DoChecksCase):
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
-        cls.env["account.chart.template"].try_loading(
-            "do", cls.company, install_demo=False
-        )
-        # Loading the chart replaces the journals of a company without entries.
-        cls.journal = cls.env["account.journal"].create(
-            {
-                "name": "Nómina de prueba",
-                "code": "NOMP",
-                "type": "general",
-                "company_id": cls.company.id,
-            }
-        )
-        Account = cls.env["account.account"].with_company(cls.company)
+        # The fixtures' company has the l10n_do chart; the rules find their
+        # accounts in it (R82).
         cls.accounts = {
-            code: Account.search(
-                [("code", "=", code), ("company_ids", "in", cls.company.ids)],
-                limit=1,
-            )
+            code: cls._account(code)
             for code in ("61010100", "21030401", "21030402", "21030403", "21010600")
         }
-        # The company maps the rules that this test's entries need (R82: a
-        # company can change the accounts).
-        Rule = cls.env["hr.salary.rule"].with_company(cls.company)
-        for code, field, account in (
-            ("DO_SAL", "account_debit", "61010100"),
-            ("DO_ISR", "account_credit", "21030401"),
-            ("DO_SFS", "account_credit", "21030402"),
-            ("DO_AFP", "account_credit", "21030403"),
-            ("DO_NETO", "account_credit", "21010600"),
-        ):
-            Rule.search([("code", "=", code), ("company_id", "=", False)])[field] = (
-                cls.accounts[account]
-            )
         cls.bank = cls.env["account.journal"].search(
             [("type", "=", "bank"), ("company_id", "=", cls.company.id)], limit=1
         )
