@@ -191,7 +191,7 @@ class ChargeCommon(AccountTestInvoicingCommon, MockEmail, HttpCase):
         cls.brisa = partners.create(
             {
                 "name": "Hotel Brisa SRL",
-                "vat": "199000080",
+                "vat": "199000082",
                 "email": "pagos@brisa.test",
                 "phone": "+1 809 555 0101",
                 "country_id": do.id,

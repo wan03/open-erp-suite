@@ -6,9 +6,8 @@
 certificate made at test time, number ranges, and DGII's servers replaced by
 `l10n_do_ecf`'s fake (nothing leaves the process).
 
-Every value is fictional. Hotel Brisa SRL's RNC is 199000082 rather than the
-spec's 199000080, whose check digit is wrong: `l10n_do_ecf` (its R9) refuses
-a type 31 for a buyer with an invalid RNC (see the PR's questions).
+Every value is fictional. Hotel Brisa SRL's RNC, 199000082, has a valid
+check digit, as `l10n_do_ecf` (its R9) asks of the buyer of a type 31.
 """
 
 import base64
@@ -115,7 +114,6 @@ class EcfChargeCommon(SaleChargeCommon):
         cls.itbis = ref("tax_18_sale")
         cls.mesa.taxes_id = [Command.set(cls.itbis.ids)]
         cls.charge_product.taxes_id = [Command.set(cls.itbis.ids)]
-        cls.brisa.with_context(no_vat_validation=True).vat = BRISA_RNC
         for code in ("31", "32"):
             cls.env["l10n_do_ecf.range"].create(
                 {

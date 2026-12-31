@@ -8,7 +8,7 @@ from odoo.tests import tagged
 
 from odoo.addons.l10n_do_ecf.tools import xmltools
 
-from .common import ENTRY, ID_DOC, TOTALS, EcfChargeCommon
+from .common import BRISA_RNC, ENTRY, ID_DOC, TOTALS, EcfChargeCommon
 
 LOGGER = "odoo.addons.payment_charge_request.models.payment_charge_request"
 
@@ -41,7 +41,7 @@ class TestChargeEcfInvoices(EcfChargeCommon):
                 f"{ID_DOC}/eNCF": invoice.l10n_do_ecf_encf,
                 "Encabezado/Emisor/RNCEmisor": "199000072",
                 "Encabezado/Emisor/RazonSocialEmisor": "Muebles Coral SRL",
-                "Encabezado/Comprador/RNCComprador": "199000082",
+                "Encabezado/Comprador/RNCComprador": BRISA_RNC,
                 "Encabezado/Comprador/RazonSocialComprador": "Hotel Brisa SRL",
                 f"{TOTALS}/MontoGravadoTotal": "5000.00",
                 f"{TOTALS}/MontoGravadoI1": "5000.00",
