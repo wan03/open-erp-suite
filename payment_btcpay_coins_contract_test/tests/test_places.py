@@ -79,6 +79,7 @@ class TestPlaces(BTCPayCoinsHttpCommon):
 
     # === Test 10, place `contract` === #
 
+    @mute_logger(*_LOGGERS, "odoo.http")
     def test_10_contract_invoice(self):
         """Test 10 (R16, R14, R17): an invoice whose line comes from a
         contract line is placed `contract`; its portal page offers the coins
