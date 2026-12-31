@@ -258,3 +258,54 @@ class TestRentalBasePort(BaseCommon):
         order.action_confirm()
         out_move = order.order_line.move_ids
         self.assertEqual(out_move.location_id, warehouse.rental_in_location_id)
+
+    def _monthly_rental_order(self, start, end, qty):
+        month = self.env["sale.order.line"]._get_time_uom()["month"]
+        tent_monthly = self.env["product.product"].create(
+            {
+                "name": "Alquiler mensual de carpa de prueba",
+                "type": "service",
+                "uom_id": month.id,
+                "list_price": 600.0,
+                "taxes_id": [Command.clear()],
+                "must_have_dates": True,
+                "rented_product_id": self.tent.id,
+            }
+        )
+        return (
+            self.env["sale.order"]
+            .with_context(default_type_id=self.rental_type.id)
+            .create(
+                {
+                    "partner_id": self.customer.id,
+                    "order_line": [
+                        Command.create(
+                            {
+                                "product_id": tent_monthly.id,
+                                "product_uom_id": month.id,
+                                "rental": True,
+                                "rental_type": "new_rental",
+                                "rental_qty": 1,
+                                "start_date": start,
+                                "end_date": end,
+                                "product_uom_qty": qty,
+                            }
+                        )
+                    ],
+                }
+            )
+        )
+
+    def test_short_monthly_rental_is_charged_one_month(self):
+        """Bug (maintainer review, round 2, point 4): a rental of 14 days in
+        months counted 0 months, so its quantity and price were 0, and the
+        check of the quantity ignored 0. At least one month is charged."""
+        order = self._monthly_rental_order("2026-05-04", "2026-05-17", 1)
+        self.assertEqual(order.order_line._get_number_of_time_unit(), 1)
+        self.assertEqual(order.amount_untaxed, 600.0)
+        # A single day too.
+        order = self._monthly_rental_order("2026-05-04", "2026-05-04", 1)
+        self.assertEqual(order.order_line._get_number_of_time_unit(), 1)
+        # Longer rentals still count rounded months.
+        order = self._monthly_rental_order("2026-05-01", "2026-07-30", 3)
+        self.assertEqual(order.order_line._get_number_of_time_unit(), 3)

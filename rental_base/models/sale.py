@@ -334,6 +334,9 @@ class SaleOrderLine(models.Model):
             number = days * 8
         elif same_factor(time_uoms["month"]):
             number = float_round(days / 30.4167, precision_rounding=1)
+            # A rental shorter than half a month is charged one month, not 0.
+            if days > 0:
+                number = max(number, 1)
         elif same_factor(time_uoms["week"]):
             number = ceil(days / 7)
         return number
