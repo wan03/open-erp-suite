@@ -365,7 +365,8 @@ class TestLookup(DoPayrollCase):
 class TestScaleForm(DoPayrollCase):
     """R14 and Appendix B: the ISR scale as rows, stored as JSON."""
 
-    def new_scale(self, rows, start=D(2030, 1, 1)):
+    def new_scale(self, rows, start=None):
+        start = start or D(2030, 1, 1)
         figure = self.figure("DO_ISR_ESCALA")
         return self.Version.create(
             {

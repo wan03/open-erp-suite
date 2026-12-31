@@ -270,9 +270,8 @@ class TestFiguresOnPayslips(DoMonthlyCase):
         keeps its ISR.
 
         The SMN and the minimum wage both have the review date 2027-02-26, and the
-        computation reads both (test 6), so both review dates are moved here
-        (question in the PR)."""
-        # TODO(question 2 of the PR): should moving the SMN review date alone do?
+        computation reads both (test 6), so both review dates are moved here, as
+        the maintainer confirmed on issue #282."""
         march_2026 = self.payslip(self.ana, 2026, 3)
         march_2026.action_payslip_done()
         slip = self.payslip(self.ana, 2027, 3)

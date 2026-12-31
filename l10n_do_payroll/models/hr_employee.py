@@ -172,8 +172,8 @@ class HrVersion(models.Model):
 
     def l10n_do_working_day_hours(self):
         """The hours of the normal working day: the longest day of the version's
-        schedule (8 on the 44-hour schedule, whose Saturday is shorter)."""
-        # TODO(question 6 of the PR): longest day, or the schedule's average day?
+        schedule (8 on the 44-hour schedule, whose Saturday is shorter), as the
+        maintainer confirmed on issue #282."""
         self.ensure_one()
         calendar = self.resource_calendar_id
         hours = {}
@@ -202,7 +202,8 @@ class HrVersion(models.Model):
             .sorted("date_start")
         )
         start = version.date_start
-        for previous in reversed(versions.filtered(lambda v: v.date_start < start)):
+        earlier = versions.filtered(lambda v: v.date_start < version.date_start)
+        for previous in reversed(earlier):
             if previous.date_end and previous.date_end + timedelta(days=1) < start:
                 break
             start = min(start, previous.date_start)
