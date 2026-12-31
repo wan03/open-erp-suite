@@ -18,6 +18,10 @@ class TestSetup(DoPayrollCase):
         super().setUpClass()
         cls._users()
         cls.Setup = cls.env["l10n_do.payroll.setup"]
+        cls.env["res.lang"]._activate_lang("es_DO")
+        cls.env["ir.module.module"]._load_module_terms(
+            ["l10n_do_payroll"], ["es_DO"], overwrite=True
+        )
 
     def open_setup(self, user=None):
         action = self.Setup.with_user(user or self.manager).action_open()
@@ -60,7 +64,9 @@ class TestSetup(DoPayrollCase):
         setup.action_apply()
         Parameter = self.env["base.time.parameter"]
         self.assertEqual(
-            Parameter.l10n_do_get_figure("DO_COMPANY_SIZE", D(2026, 3, 1), self.company),
+            Parameter.l10n_do_get_figure(
+                "DO_COMPANY_SIZE", D(2026, 3, 1), self.company
+            ),
             "mediana",
         )
         self.assertEqual(

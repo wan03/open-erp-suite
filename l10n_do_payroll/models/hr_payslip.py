@@ -1,7 +1,7 @@
 # Copyright 2026 open-erp-suite contributors
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
 
-from odoo import fields, models
+from odoo import api, fields, models
 
 from .figure import STATES
 
@@ -15,6 +15,18 @@ class HrPayslip(models.Model):
         string="Figures used",
         readonly=True,
     )
+    l10n_do_decision_ids = fields.One2many(
+        "l10n_do.payroll.payslip.decision",
+        "payslip_id",
+        string="Decisions used",
+        readonly=True,
+    )
+
+    @api.model
+    def _l10n_do_stopped_by_decisions(self, company):
+        """Count of the company's draft payslips stopped by each unanswered
+        decision (R25): decision code -> count."""
+        return {}
 
 
 class HrPayslipFigure(models.Model):

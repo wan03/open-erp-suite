@@ -147,9 +147,12 @@ class TestDecisions(DoPayrollCase):
                 "company_id": self.company.id,
             }
             del values[missing]
-            with self.subTest(missing=missing), self.assertRaises(
-                (ValidationError, IntegrityError)
-            ), mute_logger("odoo.sql_db"), self.cr.savepoint():
+            with (
+                self.subTest(missing=missing),
+                self.assertRaises(IntegrityError),
+                mute_logger("odoo.sql_db"),
+                self.cr.savepoint(),
+            ):
                 self.Answer.create(values)
 
     def test_r26_option_of_its_decision(self):
@@ -218,5 +221,10 @@ class TestDecisions(DoPayrollCase):
         snapshot = payslip.l10n_do_decision_ids
         self.assertEqual(
             (snapshot.code, snapshot.date_from, snapshot.user_id, snapshot.adviser),
-            ("D5", D(2026, 1, 1), self.manager, "Contadora de prueba (Contador externo)"),
+            (
+                "D5",
+                D(2026, 1, 1),
+                self.manager,
+                "Contadora de prueba (Contador externo)",
+            ),
         )

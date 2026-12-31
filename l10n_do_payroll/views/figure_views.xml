@@ -42,11 +42,11 @@
                     <field name="l10n_do_affected_payslip_count" class="oe_inline" />
                     confirmed payslips of periods ending on or after this start date used this figure. They do not change.
                     <button
-                        name="action_l10n_do_affected_payslips"
-                        type="object"
-                        string="List them"
-                        class="btn-link"
-                    />
+                    name="action_l10n_do_affected_payslips"
+                    type="object"
+                    string="List them"
+                    class="btn-link"
+                />
                 </div>
                 <div
                     class="alert alert-info"

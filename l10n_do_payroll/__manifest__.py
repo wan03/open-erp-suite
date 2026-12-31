@@ -20,8 +20,12 @@
     ],
     "data": [
         "security/ir.model.access.csv",
+        "security/security.xml",
         "data/figures.xml",
+        "data/decisions.xml",
         "views/figure_views.xml",
+        "views/decision_views.xml",
+        "views/setup_views.xml",
     ],
     "installable": True,
 }

@@ -468,7 +468,9 @@ class TestFigureAccess(DoPayrollCase):
     def test_r14_menu(self):
         """R14: the figures are under Payroll > Configuration."""
         menu = self.env.ref("l10n_do_payroll.menu_figures")
-        self.assertEqual(menu.parent_id, self.env.ref("payroll.payroll_menu_configuration"))
+        self.assertEqual(
+            menu.parent_id, self.env.ref("payroll.payroll_menu_configuration")
+        )
 
 
 @tagged("post_install", "-at_install")
@@ -548,7 +550,5 @@ class TestUsedVersions(DoPayrollCase):
         version = self.Version.create(dict(values, date_from=D(2026, 3, 1)))
         self.assertEqual(version.l10n_do_affected_payslip_count, 1)
         action = version.action_l10n_do_affected_payslips()
-        self.assertEqual(
-            self.env["hr.payslip"].search(action["domain"]), self.payslip
-        )
+        self.assertEqual(self.env["hr.payslip"].search(action["domain"]), self.payslip)
         self.assertEqual(self.payslip.l10n_do_figure_ids.value, "3.04")

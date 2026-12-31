@@ -99,9 +99,7 @@ class BaseTimeParameter(models.Model):
             code=code,
             date=format_day(date),
         )
-        if not version or (
-            version.l10n_do_date_to and version.l10n_do_date_to < date
-        ):
+        if not version or (version.l10n_do_date_to and version.l10n_do_date_to < date):
             result["errors"].append(missing)
             return result
         result["version"] = version
@@ -407,8 +405,7 @@ class BaseTimeParameterVersion(models.Model):
             if not version._l10n_do_value_ok():
                 raise ValidationError(
                     self.env._(
-                        "The value «%(value)s» is not valid for the figure "
-                        "%(code)s.",
+                        "The value «%(value)s» is not valid for the figure %(code)s.",
                         value=version.value or "",
                         code=version.code,
                     )

@@ -118,10 +118,14 @@ FIGURES = {
         "float",
         [
             _official(
-                "2025-11-01", 1919.78, "Aviso de la TSS del 05/11/2025 (Res. CNSS 624-02)"
+                "2025-11-01",
+                1919.78,
+                "Aviso de la TSS del 05/11/2025 (Res. CNSS 624-02)",
             ),
             _official(
-                "2026-10-01", 1970.42, "Aviso de la TSS del 05/10/2026 (Res. CNSS 645-16)"
+                "2026-10-01",
+                1970.42,
+                "Aviso de la TSS del 05/10/2026 (Res. CNSS 645-16)",
             ),
             {
                 "date_from": "2027-01-01",
