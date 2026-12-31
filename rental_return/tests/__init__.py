@@ -10,3 +10,4 @@ from . import test_rights
 from . import test_ordinary_sale
 from . import test_translations
 from . import test_tour
+from . import test_split_sale

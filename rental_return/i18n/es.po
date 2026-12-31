@@ -590,7 +590,6 @@ msgstr "Declarado el"
 
 #. module: rental_return
 #: model:ir.model.fields,field_description:rental_return.field_rental_return_wizard_line__qty_delivered
-#: model:ir.model.fields,field_description:rental_return.field_sale_rental__qty_delivered_rental
 msgid "Delivered"
 msgstr "Entregado"
 
@@ -2119,3 +2118,23 @@ msgid ""
 msgstr ""
 "Falta elegir «%(setting)s» en los ajustes de alquiler de %(company)s. Solo "
 "un administrador contable puede elegirlo."
+
+#. module: rental_return
+#: model:ir.model.fields,field_description:rental_return.field_sale_rental__qty_delivered_rental
+msgid "Delivered Items"
+msgstr "Artículos entregados"
+
+#. module: rental_return
+#: model:ir.model.fields,help:rental_return.field_sale_rental__qty_sold
+msgid ""
+"Items sold to the customer from this rental, delivered to them or still to "
+"be delivered."
+msgstr ""
+"Artículos de este alquiler vendidos al cliente, ya entregados o aún por "
+"entregar."
+
+#. module: rental_return
+#: model:ir.model.fields,help:rental_return.field_rental_return_wizard_line__qty_returned_before
+#: model:ir.model.fields,help:rental_return.field_sale_rental__qty_returned
+msgid "Items the customer brought back."
+msgstr "Artículos que el cliente ha devuelto."

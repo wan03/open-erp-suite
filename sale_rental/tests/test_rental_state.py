@@ -18,88 +18,11 @@ from dateutil.relativedelta import relativedelta
 from odoo import Command, fields
 from odoo.tests import tagged
 
-from .common import RentalCommon
+from .common import RentalFlowCommon
 
 
 @tagged("post_install", "-at_install")
-class TestRentalState(RentalCommon):
-    @classmethod
-    def setUpClass(cls):
-        super().setUpClass()
-        cls._set_rental_stock(cls.warehouse, cls.tent, 10)
-        cls.rental_in = cls.warehouse.rental_in_location_id
-        cls.rental_out = cls.warehouse.rental_out_location_id
-
-    def _confirmed_rental(self, rental_qty=2):
-        order = self._rental_order(rental_qty=rental_qty)
-        order.action_confirm()
-        rental = self.env["sale.rental"].search([("start_order_id", "=", order.id)])
-        self.assertEqual(len(rental), 1)
-        return order, rental
-
-    def _open_picking(self, order, destination):
-        picking = order.picking_ids.filtered(
-            lambda p: p.state not in ("done", "cancel")
-            and (
-                p.location_dest_id == destination
-                if destination
-                else p.location_dest_id.usage == "customer"
-            )
-        )
-        self.assertEqual(len(picking), 1)
-        return picking
-
-    def _process(self, picking, qty, backorder=True):
-        """Validate ``qty`` units of the single product of ``picking``. The
-        rest goes to a backorder, or is cancelled if ``backorder`` is False."""
-        picking.action_assign()
-        move = picking.move_ids.filtered(lambda m: m.state not in ("done", "cancel"))
-        self.assertEqual(len(move), 1)
-        move.quantity = qty
-        move.picked = True
-        context = {"skip_backorder": True}
-        if not backorder:
-            context["picking_ids_not_to_backorder"] = picking.ids
-        picking.with_context(**context).button_validate()
-        return picking
-
-    def _deliver(self, order, qty, backorder=True):
-        return self._process(self._open_picking(order, self.rental_out), qty, backorder)
-
-    def _return(self, order, qty, backorder=True):
-        return self._process(self._open_picking(order, self.rental_in), qty, backorder)
-
-    def _sell_order(self, rental):
-        return self.env["sale.order"].create(
-            {
-                "partner_id": self.customer.id,
-                "company_id": self.company.id,
-                "warehouse_id": self.warehouse.id,
-                "order_line": [
-                    Command.create(
-                        {
-                            "product_id": self.tent.id,
-                            "product_uom_qty": rental.rental_qty,
-                            "sell_rental_id": rental.id,
-                        }
-                    )
-                ],
-            }
-        )
-
-    def _scrap(self, picking, qty):
-        scrap = self.env["stock.scrap"].create(
-            {
-                "product_id": self.tent.id,
-                "scrap_qty": qty,
-                "picking_id": picking.id,
-                "company_id": self.company.id,
-            }
-        )
-        self.assertEqual(scrap.location_id, self.rental_out)
-        scrap.do_scrap()
-        return scrap
-
+class TestRentalState(RentalFlowCommon):
     # Returns
 
     def test_partial_return_keeps_rental_out(self):
