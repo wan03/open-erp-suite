@@ -16,7 +16,9 @@ class SaleOrderLine(models.Model):
         booking that was held longer keeps its longer hold.
         """
         bookings = self.sudo().with_context(active_test=False).resource_booking_ids
-        holds = {booking: booking.expiration for booking in bookings.filtered("expiration")}
+        holds = {
+            booking: booking.expiration for booking in bookings.filtered("expiration")
+        }
         result = super()._sync_resource_bookings()
         for booking, expiration in holds.items():
             if booking.exists() and booking.active and booking.expiration:
