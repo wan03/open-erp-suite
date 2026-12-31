@@ -18,6 +18,7 @@ from odoo.tests import new_test_user
 from odoo.addons.payment_btcpay_coins.tests.common import BTCPayCoinsHttpCommon
 from odoo.addons.pos_online_payment.controllers.payment_portal import PaymentPortal
 
+PAGE_TIMEOUT = 60
 LANG_COOKIE = {"frontend_lang": "es_DO"}
 
 
@@ -148,7 +149,9 @@ class PosBTCPayCommon(BTCPayCoinsHttpCommon):
         """The page as the customer's phone gets it: no login, in Spanish."""
         self.authenticate(None, None)
         self.opener.cookies.update(LANG_COOKIE)
-        response = self.url_open(url)
+        # The first public page of a test class may wait while Odoo builds the
+        # website assets again, which can take longer than url_open's 12 s.
+        response = self.url_open(url, timeout=PAGE_TIMEOUT)
         self.assertEqual(response.status_code, 200, response.text[:500])
         return response
 
