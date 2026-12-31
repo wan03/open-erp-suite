@@ -27,6 +27,12 @@
         "wizards/sign_oca_workflow_manage_views.xml",
     ],
     "assets": {
+        "web.assets_tests": [
+            # sign_oca 19.0.1.1.0.2 ships a test file written for the removed
+            # legacy tour API; it fails to load in every back-end tour.
+            ("remove", "sign_oca/static/src/tests/sign_tour.esm.js"),
+            "sign_oca_workflow/static/tests/tours/sign_oca_workflow_tour.esm.js",
+        ],
         "sign_oca_workflow.assets_check": [
             "sign_oca_workflow/static/src/check_page/check_page.js",
         ],

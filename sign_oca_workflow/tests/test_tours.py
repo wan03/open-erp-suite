@@ -137,6 +137,32 @@ class TestSignerPageJourneys(CompletionCommon):
         ]
         return steps
 
+    def test_60a_sending_from_the_back_end(self):
+        """R15-R17 (test 60, back end): U1 sends T1 to P1 and P2 from the
+        templates list; the request is sent with its reference and only P1, at
+        step 1, is invited."""
+        with self.mock_mail_gateway():
+            self.start_tour(
+                "/odoo/action-sign_oca.sign_oca_template_act_window",
+                "sign_oca_workflow_send",
+                login=self.u1.login,
+                timeout=180,
+            )
+            self.env["mail.mail"].sudo().process_email_queue()
+            mails = list(self._mails)
+        request = self.env["sign.oca.request"].search(
+            [("template_id", "=", self.t1.id)], order="id desc", limit=1
+        )
+        self.assertEqual(request.state, "0_sent")
+        self.assertTrue(request.workflow_ref.startswith("FIRMA-"))
+        p1, p2 = self.signer(request, self.p1), self.signer(request, self.p2)
+        self.assertEqual((p1.workflow_state, p2.workflow_state), ("invited", "waiting"))
+        self.assertEqual((p1.otp_channel, p2.otp_channel), ("email", "none"))
+        self.assertEqual(
+            [m["email_to"] for m in mails if "Documento para firmar" in m["subject"]],
+            [["cliente@example.com"]],
+        )
+
     def test_60_signing_in_order(self):
         """R15-R18, R33, R39, R43, R51, R91 (test 60): P1 accepts, verifies the
         code, fills the text, signs; then P2 (no code) accepts and signs. The

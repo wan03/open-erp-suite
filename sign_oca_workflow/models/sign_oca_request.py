@@ -254,7 +254,13 @@ class SignOcaRequest(models.Model):
         user = user or self.user_id
         if not user or not user.active:
             return False
-        return self.sudo().activity_schedule(
+        record = self.sudo()
+        if self.env.user._is_public():
+            # From a signer's page the author would be the public user, who has no
+            # address to send Odoo's "activity assigned" e-mail from: the activity
+            # is created without it.
+            record = record.with_context(mail_activity_quick_update=True)
+        return record.activity_schedule(
             "mail.mail_activity_data_todo",
             summary=summary,
             note=note,
