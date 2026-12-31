@@ -17,17 +17,14 @@ class TimeParameter(models.Model):
     description = fields.Text()
     company_id = fields.Many2one(
         "res.company",
-        string="Company",
         default=lambda self: self.env.company,
     )
     country_id = fields.Many2one(
         "res.country",
-        string="Country",
         default=lambda self: self.env.company.country_id,
     )
     model_id = fields.Many2one(
         "ir.model",
-        string="Model",
         help="Filter by model (e.g. hr.payslip)",
     )
     type = fields.Selection(
@@ -51,14 +48,28 @@ class TimeParameter(models.Model):
 
     @api.model
     def _get_from_model_code_date(
-        self, model_name, code, date=None, raise_if_not_found=True, get="value"
+        self,
+        model_name,
+        code,
+        date=None,
+        raise_if_not_found=True,
+        get="value",
+        company=None,
     ):
-        # Filter on company, model, code/name
-        model = self.env["ir.model"].search([("model", "=", model_name)])
+        """Return the value of parameter ``code`` in force on ``date``.
+
+        The parameters of ``company`` (default: the current company) come before
+        the shared ones (no company), and those of ``model_name`` before those of
+        every model. The first one with a version in force on the date gives the
+        value. A value of zero or false is a value: when no version is in force,
+        the result is None or, by default, an error.
+        """
+        company = company or self.env.company
+        if not date:
+            date = fields.Date.today()
+        model = self.env["ir.model"]._get(model_name)
         domain = [
-            "&",
-            ("company_id", "in", (self.env.company.id, False)),
-            "&",
+            ("company_id", "in", (company.id, False)),
             ("model_id", "in", (model.id, False)),
             "|",
             ("code", "=", code),
@@ -66,36 +77,38 @@ class TimeParameter(models.Model):
             ("code", "=", False),
             ("name", "=", code),
         ]
-        parameter = self.env["base.time.parameter"].search(domain)
-        if parameter:
-            value = parameter._get(date, get=get)
-            if value:
-                return value
-        # No value
+        parameters = self.search(domain).sorted(
+            lambda p: (not p.company_id, not p.model_id, not p.code, p.id)
+        )
+        for parameter in parameters:
+            if parameter._get_version(date):
+                return parameter._get(date, get=get)
         if not raise_if_not_found:
-            return
-        # Raise error
-        model_name = model.name
+            return None
         raise UserError(
             self.env._(
-                "No parameter for model '%(model_name)s', code '%(code)s', "
-                "date %(date)s",
-                model_name=model_name,
+                "The parameter '%(code)s' has no value on %(date)s for the company "
+                "%(company)s. Add a version that starts on or before that date.",
                 code=code,
                 date=date,
+                company=company.display_name,
             )
         )
+
+    def _get_version(self, date):
+        """The version of this parameter in force on ``date``, if any."""
+        self.ensure_one()
+        return self.version_ids.filtered(lambda v: v.date_from <= date).sorted(
+            key=lambda v: v.date_from, reverse=True
+        )[:1]
 
     def _get(self, date=None, get="value"):
         self.ensure_one()
         if not date:
             date = fields.Date.today()
-        versions = self.version_ids.filtered(lambda v: v.date_from <= date).sorted(
-            key=lambda v: v.date_from, reverse=True
-        )
-        if not versions:
+        version = self._get_version(date)
+        if not version:
             return False
-        version = versions[0]
         if get == "value":
             if self.type == "boolean":
                 return version.value == "True" and True or False

@@ -62,3 +62,14 @@ class TimeParameterVersion(models.Model):
         selection_add=[("account.account", "Account")],
     )
 ```
+
+## Which value is returned
+
+- The version with the latest start date on or before the date asked for.
+- With several companies: a parameter of the record's company (for example the
+  payslip's company) comes first, then a shared parameter (no company). Without a
+  record, the current company is used. A parameter limited to a model comes before
+  one for every model.
+- A value of zero or false is a value. When no version is valid on that date,
+  `get_time_parameter` raises an error naming the parameter, the date and the
+  company; pass `raise_if_not_found=False` to get `None` instead.

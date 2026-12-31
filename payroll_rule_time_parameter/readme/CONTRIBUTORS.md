@@ -1,3 +1,4 @@
 - Henrik Norlin \<henrik@appstogrow.co\>
 - Nicolas Rodriguez \<nicolarsande@gmail.com\>
 - Panca Putra Pakpahan \<ppakpahan@solusiaglis.co.id\>
+- open-erp-suite contributors (port to 19.0)

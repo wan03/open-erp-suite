@@ -12,7 +12,7 @@
     "license": "LGPL-3",
     "author": "Nimarosa, appstogrow, Odoo Community Association (OCA), "
     "open-erp-suite contributors",
-    "website": "https://github.com/OCA/server-tools",
+    "website": "https://github.com/wan03/open-erp-suite",
     "maintainers": ["appstogrow", "nimarosa"],
     "category": "Technical",
     "depends": [
@@ -24,5 +24,10 @@
         "views/base_time_parameter_views.xml",
         "views/base_time_parameter_version_views.xml",
     ],
+    "assets": {
+        "web.assets_tests": [
+            "base_time_parameter/static/tests/tours/*.esm.js",
+        ],
+    },
     "development_status": "Beta",
 }

@@ -18,6 +18,21 @@ class Base(models.AbstractModel):
             date = date.date()
         assert type(date) is datetime.date or date is None, "Wrong date"
 
+        # The record's own company decides which company's value applies.
+        company = self.env.company
+        company_field = self._fields.get("company_id")
+        if (
+            len(self) == 1
+            and company_field
+            and company_field.comodel_name == "res.company"
+            and self.company_id
+        ):
+            company = self.company_id
         return self.env["base.time.parameter"]._get_from_model_code_date(
-            self._name, code, date, raise_if_not_found=False, get=get
+            self._name,
+            code,
+            date,
+            raise_if_not_found=raise_if_not_found,
+            get=get,
+            company=company,
         )

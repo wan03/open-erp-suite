@@ -11,21 +11,18 @@
         <field name="arch" type="xml">
             <xpath expr="//page[@name='help']/div" position="inside">
                 <h3 name="rule_parameters_help">Rule parameters</h3>
-                <ul>
-                    <li>
-                        <code>payslip.rule_parameter("CODE")</code>:
-                        the value of the rule parameter with that code, at the start date of the payslip
-                    </li>
-                    <li>
-                        <code
-                        >payslip.rule_parameter("CODE", date=payslip.date_to)</code>:
-                        the value at another date
-                    </li>
-                    <li>
-                        <code>payslip.rule_parameter("CODE", get="date")</code>:
-                        the start date of the version the value comes from
-                    </li>
-                </ul>
+                <dl>
+                    <dt t-translation="off">payslip.rule_parameter("CODE")</dt>
+                    <dd>The value of the parameter on the start date of the payslip</dd>
+                    <dt
+                        t-translation="off"
+                    >payslip.rule_parameter("CODE", date=payslip.date_to)</dt>
+                    <dd>The value on another date</dd>
+                    <dt
+                        t-translation="off"
+                    >payslip.rule_parameter("CODE", get="date")</dt>
+                    <dd>The start date of the version the value comes from</dd>
+                </dl>
             </xpath>
         </field>
     </record>
