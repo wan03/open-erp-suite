@@ -83,17 +83,14 @@ class SaleOrderLine(models.Model):
         elif not self.rental and self.display_product_id:
             self.product_id = self.display_product_id
 
+    # Any order type marked as a rental type makes rental orders, not only
+    # this module's own type (which may also have been deleted).
     @api.onchange("display_product_id")
     def onchange_display_product_id(self):
         self.can_sell_rental = False
-        rental_type_id = self.env.ref("rental_base.rental_sale_type").id
-        if (
-            self.env.context.get("type_id", False) == rental_type_id
-            and self.display_product_id.rental
-        ):
-            self.rental = True
-        else:
-            self.rental = False
+        self.rental = bool(
+            self.order_id.is_rental_order and self.display_product_id.rental
+        )
         self._set_product_id()
 
     @api.onchange("rental")
@@ -101,8 +98,7 @@ class SaleOrderLine(models.Model):
         if self.rental:
             self.can_sell_rental = False
             self.sell_rental_id = False
-            rental_type_id = self.env.ref("rental_base.rental_sale_type").id
-            if self.env.context.get("type_id", False) == rental_type_id:
+            if self.order_id.is_rental_order:
                 self.rental_qty = 1
         else:
             self.rental_type = False

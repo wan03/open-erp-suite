@@ -55,6 +55,11 @@ Please also see the usage section of sale_rental and rental_base module.
         "views/res_company_view.xml",
     ],
     "demo": [],
+    "assets": {
+        "web.assets_tests": [
+            "rental_pricelist/static/tests/tours/*.esm.js",
+        ],
+    },
     "qweb": [],
     # "post_init_hook": "set_multi_sales_price",
     "application": False,

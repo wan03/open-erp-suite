@@ -4,34 +4,38 @@
         <field name="model">sale.order</field>
         <field name="inherit_id" ref="rental_base.view_order_form" />
         <field name="arch" type="xml">
+            <xpath expr="//field[@name='is_rental_line']" position="after">
+                <field name="is_rental_order" invisible="1" />
+            </xpath>
+            <!-- Rental orders show the rented product instead of the product
+                 (the rental service); other orders keep Odoo's fields. -->
             <xpath
                 expr="//field[@name='order_line']//list//field[@name='product_id']"
                 position="before"
             >
                 <field
                     name="display_product_id"
-                    required="not display_type"
-                    context="{'type_id': parent.type_id}"
+                    column_invisible="not parent.is_rental_order"
+                    required="parent.is_rental_order and not display_type"
                 />
             </xpath>
             <xpath
                 expr="//field[@name='order_line']//list//field[@name='product_id']"
                 position="attributes"
             >
-                <attribute name="invisible">1</attribute>
+                <attribute name="invisible">parent.is_rental_order</attribute>
             </xpath>
             <xpath
                 expr="//field[@name='order_line']//list//field[@name='product_uom_qty']"
                 position="before"
             >
                 <field name="number_of_time_unit" optional="hide" />
-                <field name="rental_qty" optional="hide" />
             </xpath>
             <xpath
                 expr="//field[@name='order_line']//form//field[@name='product_id']"
                 position="attributes"
             >
-                <attribute name="invisible">True</attribute>
+                <attribute name="invisible">parent.is_rental_order</attribute>
             </xpath>
             <xpath
                 expr="//field[@name='order_line']//form//field[@name='product_id']"
@@ -39,20 +43,14 @@
             >
                 <field
                     name="display_product_id"
-                    required="not display_type"
-                    context="{'type_id': parent.type_id}"
+                    invisible="not parent.is_rental_order"
+                    required="parent.is_rental_order and not display_type"
                 />
                 <field name="rental_ok" invisible="1" />
                 <field name="sale_ok" invisible="1" />
             </xpath>
             <xpath expr="//group[@id='rental_settings']" position="attributes">
                 <attribute name="invisible">not rental_ok</attribute>
-            </xpath>
-            <xpath
-                expr="//group[@id='rental_settings']//field[@name='rental']"
-                position="attributes"
-            >
-                <attribute name="context">{'type_id': parent.type_id}</attribute>
             </xpath>
             <xpath
                 expr="//group[@id='rental_settings']//field[@name='order_type']"
