@@ -104,17 +104,19 @@ class TestOpportunityWizard(CrmChargeCommon):
 
     def test_06_order_of_the_opportunity(self):
         """R3, R4 (test 6): an opportunity linked to one quotation proposes
-        it; clearing it restores the opportunity's defaults."""
+        it, with the quotation's concept (maintainer's answer 2 on #270);
+        clearing it restores the opportunity's defaults."""
         self.set_policy("manual")
         lead = self.create_lead(partner=self.brisa)
         order = self.create_order()
         order.opportunity_id = lead
+        quotation = f"Cotización {order.name}"
         wizard = self.wizard(lead)
         self.assertEqual(wizard.sale_order_id, order)
         self.assertEqual(wizard.amount, 11800.0)
         self.assertEqual(wizard.partner_id, self.brisa)
         self.assertEqual(wizard.currency_id, self.dop)
-        self.assertEqual(wizard.description, "Muebles para lobby")
+        self.assertEqual(wizard.description, quotation)
         self.assertTrue(wizard.partner_readonly)
         self.assertTrue(wizard.currency_readonly)
         with Form(wizard) as form:
@@ -122,10 +124,10 @@ class TestOpportunityWizard(CrmChargeCommon):
             self.assertFalse(form.amount)
             self.assertEqual(form.description, "Muebles para lobby")
             self.assertEqual(form.partner_id, self.brisa)
-            form.description = "Otro concepto"
             form.sale_order_id = order
             self.assertEqual(form.amount, 11800.0)
             self.assertEqual(form.currency_id, self.dop)
+            self.assertEqual(form.description, quotation)
             form.sale_order_id = self.env["sale.order"]
             self.assertEqual(form.description, "Muebles para lobby")
         # Two orders: no default.
@@ -134,6 +136,44 @@ class TestOpportunityWizard(CrmChargeCommon):
         wizard = self.wizard(lead)
         self.assertFalse(wizard.sale_order_id)
         self.assertFalse(wizard.amount)
+        self.assertEqual(wizard.description, "Muebles para lobby")
+
+    def test_06_order_concept_unless_typed(self):
+        """R4 (maintainer's answer 2 on #270): picking one of the
+        opportunity's orders gives its concept, "Cotización S000xx" or
+        "Pedido S000xx", unless the user already typed another."""
+        self.set_policy("manual")
+        lead = self.create_lead(partner=self.brisa)
+        quotation = self.create_order()
+        quotation.opportunity_id = lead
+        order = self.create_order()
+        order.opportunity_id = lead
+        order.action_confirm()
+        wizard = self.wizard(lead)
+        with Form(wizard) as form:
+            self.assertEqual(form.description, "Muebles para lobby")
+            form.sale_order_id = order
+            self.assertEqual(form.description, f"Pedido {order.name}")
+            # Another order replaces the concept the first one gave.
+            form.sale_order_id = quotation
+            self.assertEqual(form.description, f"Cotización {quotation.name}")
+            # A concept the user typed stays.
+            form.description = "Otro concepto"
+            form.sale_order_id = order
+            self.assertEqual(form.description, "Otro concepto")
+            self.assertEqual(form.amount, order.amount_total)
+            form.amount = 1000.0
+        charge = wizard.with_user(self.rosa)
+        charge.action_preview()
+        charge.action_create_link()
+        self.assertEqual(charge.charge_id.description, "Otro concepto")
+        self.assertEqual(charge.charge_id.sale_order_id, order)
+        # Cleared, then empty: the next order gives its concept.
+        wizard = self.wizard(lead)
+        with Form(wizard) as form:
+            form.description = False
+            form.sale_order_id = quotation
+            self.assertEqual(form.description, f"Cotización {quotation.name}")
 
     def test_06_charge_with_order(self):
         """R3, R46, R90: with "Pedido" chosen, the charge is an order charge

@@ -4,7 +4,7 @@
     "name": "Payment charge requests from opportunities",
     "summary": "Charges from opportunities: a contact made from the lead, the "
     "amount collected, notes and tasks, and a stage on payment",
-    "version": "19.0.1.0.0",
+    "version": "19.0.1.0.1",
     "category": "Sales/CRM",
     "website": "https://github.com/wan03/open-erp-suite",
     "author": "open-erp-suite contributors",

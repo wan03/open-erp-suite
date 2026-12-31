@@ -1,11 +1,12 @@
 Lets a salesperson ask for payment straight from an opportunity, with the charges of
 `payment_charge_request`.
 
-**Cobrar** on an opportunity proposes its customer and its name as the concept. When
-the opportunity has exactly one open quotation or order, the charge is made for that
-order (its amount, currency and customer), and Community confirms and invoices the order
-as for any order charge. When the opportunity has no customer yet, Community makes one
-from the opportunity's contact details when the link is created.
+**Cobrar** on an opportunity proposes its customer and its name as the concept. When the
+opportunity has exactly one open quotation or order, the charge is made for that order
+(its amount, currency and customer, and "Cotización S00010" or "Pedido S00010" as the
+concept unless the salesperson typed another), and Community confirms and invoices the
+order as for any order charge. When the opportunity has no customer yet, Community makes
+one from the opportunity's contact details when the link is created.
 
 The opportunity shows what its charges brought in: a **Cobros** smart button with the
 number of charges and the amount collected, the field **Cobrado** under the expected

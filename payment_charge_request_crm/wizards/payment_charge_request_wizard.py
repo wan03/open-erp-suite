@@ -73,25 +73,47 @@ class PaymentChargeRequestWizard(models.TransientModel):
     @api.model
     def _lead_order_values(self, order):
         """R3, R4: an order chosen on an opportunity gives the amount, the
-        currency and the customer; the concept stays the opportunity's."""
-        # TODO: question to the spec: R4 does not name the concept, so it
-        # stays the opportunity's name rather than "Cotización S000xx".
+        currency, the customer and the concept ("Cotización S000xx" or
+        "Pedido S000xx", maintainer's answer 2 on #270)."""
         order_values = self._get_order_defaults(order)
         return {
             key: order_values[key]
-            for key in ("sale_order_id", "partner_id", "currency_id", "amount")
+            for key in (
+                "sale_order_id",
+                "partner_id",
+                "currency_id",
+                "amount",
+                "description",
+            )
         }
+
+    def _lead_default_descriptions(self):
+        """The concepts the wizard itself proposes on an opportunity: its
+        name and the concept of each of its orders. Any other concept was
+        typed by the user."""
+        self.ensure_one()
+        # The user may not read every order of the opportunity; only the
+        # labels are read, in the user's language.
+        lead = self.lead_id._origin.sudo()
+        concepts = {(lead.name or "")[:DESCRIPTION_MAX]}
+        for order in lead.order_ids:
+            concepts.add(order._charge_document_label())
+        return concepts
 
     @api.onchange("sale_order_id")
     def _onchange_sale_order_id_lead(self):
-        """R4: choosing "Pedido" sets amount, currency and customer from the
-        order; clearing it restores the opportunity's."""
+        """R4: choosing "Pedido" sets amount, currency, customer and concept
+        from the order, but keeps a concept the user typed (answer 2 on
+        #270); clearing it restores the opportunity's."""
         if not self._is_lead_source():
             return
         lead = self.lead_id._origin
         if self.sale_order_id:
             values = self._lead_order_values(self.sale_order_id._origin)
             values.pop("sale_order_id")
+            description = (self.description or "").strip()
+            if description and description not in self._lead_default_descriptions():
+                values.pop("description")
             self.update(values)
             return
         company = self.company_id

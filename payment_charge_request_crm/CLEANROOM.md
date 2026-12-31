@@ -6,7 +6,8 @@
 - Spec sources: specs/\_sources/payment_charge_request.md @
   a72b195d42c05c244b4cd723e84a843079a0e317 (not read by the implementation session)
 - Spec session: c3dce7f1-a243-40f6-b35a-700c74820cc7, 2026-12-31
-- Implementation session(s): 1b0e8bf8-793a-4667-93f3-546db11621f2, 2026-12-31
+- Implementation session(s): 1b0e8bf8-793a-4667-93f3-546db11621f2, 2026-12-31;
+  79c0d594-cd7e-4480-b6f7-342e118ba497, 2026-12-31 (concept of the order chosen, #270)
 - Reused code: none copied. The module extends Odoo Community 19.0 (LGPL-3),
   `payment_charge_request` and `payment_charge_request_sale` by inheritance and calls
   Community's APIs: `crm.lead` (`_handle_partner_assignment`, `action_set_won`,
