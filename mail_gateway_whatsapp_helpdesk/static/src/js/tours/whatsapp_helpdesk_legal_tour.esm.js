@@ -56,7 +56,8 @@ registry.category("web_tour.tours").add("whatsapp_helpdesk_legal", {
         },
         {
             content: "No warning: the three choices are made",
-            trigger: ".o_form_view:not(:has(div[name='whatsapp_legal_missing']:visible))",
+            trigger:
+                ".o_form_view:not(:has(div[name='whatsapp_legal_missing']:visible))",
         },
         {
             content: "Each choice says who made it",

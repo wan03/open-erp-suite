@@ -28,7 +28,10 @@
             <group name="consent" position="after">
                 <group name="support" string="Support">
                     <field name="support_blocked" />
-                    <field name="support_block_reason" invisible="not support_blocked" />
+                    <field
+                        name="support_block_reason"
+                        invisible="not support_blocked"
+                    />
                     <field name="support_block_date" invisible="not support_blocked" />
                     <field
                         name="support_block_user_id"
