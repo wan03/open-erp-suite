@@ -49,3 +49,5 @@ Every module of this repository, with a one-line purpose (see `standards/naming.
 | `website_sale_resource_booking`            | OCA's shop booking step, ported here: visitors pick a time for each bookable product before paying (AGPL-3, survey P14).        |
 | `payment_btcpayserver`                     | Payment provider for a BTCPay Server store: crypto checkout, signed webhook, refunds (BTCPay team, ported, GPL-3).              |
 | `payment_btcpayserver_flow_test`           | Test-only: `payment_btcpayserver` paid in the shop, on a quotation, on a portal invoice and by payment link.                    |
+| `hr_employee_calendar_planning`            | Working times that change by date; fixed so Community's time-off demo data loads (OCA, vendored, AGPL-3, survey V9).            |
+| `hr_timesheet_sheet_activity`              | Reminders to submit and review timesheet sheets, at most one per person and period (OCA, ported, AGPL-3, V10).                  |

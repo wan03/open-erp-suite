@@ -965,3 +965,33 @@ covers = "Payments in cryptocurrencies through a BTCPay Server store, with refun
 [module.payment_btcpayserver_flow_test]
 source = "suite"
 licence = "GPL-3"
+
+# Services survey (specs/services-survey.md §6.3, §7 V9 and V10; issue #299): in the
+# catalogue, in no profile.
+
+# P8: OCA's module, vendored here with a fix for Community's hr_holidays demo data
+# (survey §8 finding 1); see its VENDORED.md. Drop this copy for OCA's release once it
+# has the fix.
+[module.hr_employee_calendar_planning]
+source = "suite"
+licence = "AGPL-3"
+covers = "Working times that change by date (seasonal or part-time periods)"
+
+# T4: OCA's 18.0 module, ported here; see its VENDORED.md
+[module.hr_timesheet_sheet_activity]
+source = "suite"
+licence = "AGPL-3"
+covers = "Reminders to submit and review timesheet sheets, one per person and period"
+
+# T2, T3 (services profile, survey §6.1); here only as a dependency of the above
+[module.hr_timesheet_sheet]
+source = "oca"
+repo = "OCA/timesheet"
+licence = "AGPL-3"
+dependency_only = true
+
+[module.web_widget_x2many_2d_matrix]
+source = "oca"
+repo = "OCA/web"
+licence = "AGPL-3"
+dependency_only = true

@@ -36,6 +36,7 @@ odoo-addon-contract_sale==19.0.*
 odoo-addon-contract_termination==19.0.*
 odoo-addon-currency_rate_update==19.0.*
 odoo-addon-date_range==19.0.*
+odoo-addon-hr_timesheet_sheet==19.0.*
 odoo-addon-mail_gateway==19.0.*
 odoo-addon-mail_gateway_whatsapp==19.0.*
 odoo-addon-mass_mailing_partner==19.0.*
@@ -82,6 +83,7 @@ odoo-addon-voip_oca==19.0.*
 odoo-addon-web_calendar_slot_duration==19.0.*
 odoo-addon-web_ir_actions_act_multi==19.0.*
 odoo-addon-web_widget_numeric_step==19.0.*
+odoo-addon-web_widget_x2many_2d_matrix==19.0.*
 odoo-addon-website_google_tag_manager==19.0.*
 odoo-addon-website_sale_b2x_alt_price==19.0.*
 odoo-addon-website_sale_cart_expire==19.0.*
@@ -107,6 +109,8 @@ odoo-addon-website_sale_wishlist_keep==19.0.*
 ./contract_revenue_report
 ./currency_rate_update_bcrd
 ./delivery_easypost_oca
+./hr_employee_calendar_planning
+./hr_timesheet_sheet_activity
 ./l10n_do_bank_payment_file
 ./l10n_do_bank_statement_import
 ./l10n_do_dgii_formats
