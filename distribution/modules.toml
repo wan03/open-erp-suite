@@ -981,3 +981,9 @@ dependency_only = true
 source = "suite"
 licence = "AGPL-3"
 covers = "Helpdesk tickets from a public website form, without signing in"
+
+# H6
+[module.helpdesk_mgmt_assign_method]
+source = "suite"
+licence = "AGPL-3"
+covers = "Automatic assignment of new tickets to available team members"

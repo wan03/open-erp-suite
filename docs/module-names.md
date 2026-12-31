@@ -50,3 +50,4 @@ Every module of this repository, with a one-line purpose (see `standards/naming.
 | `payment_btcpayserver`                     | Payment provider for a BTCPay Server store: crypto checkout, signed webhook, refunds (BTCPay team, ported, GPL-3).              |
 | `payment_btcpayserver_flow_test`           | Test-only: `payment_btcpayserver` paid in the shop, on a quotation, on a portal invoice and by payment link.                    |
 | `website_helpdesk_mgmt`                    | Public website form that opens helpdesk tickets: public teams only, captcha, per-visitor limit (OCA, ported).                   |
+| `helpdesk_mgmt_assign_method`              | Automatic assignment of new tickets to available team members: turns or balance (OCA, ported, AGPL-3).                          |

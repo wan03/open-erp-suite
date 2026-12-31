@@ -108,6 +108,7 @@ odoo-addon-website_sale_wishlist_keep==19.0.*
 ./contract_revenue_report
 ./currency_rate_update_bcrd
 ./delivery_easypost_oca
+./helpdesk_mgmt_assign_method
 ./l10n_do_bank_payment_file
 ./l10n_do_bank_statement_import
 ./l10n_do_dgii_formats
