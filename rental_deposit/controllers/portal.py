@@ -114,6 +114,8 @@ class RentalDepositPaymentPortal(account_payment.PaymentPortal):
         ):
             raise ValidationError(_("The amount to pay is not valid."))
         logged_in = not request.env.user._is_public()
+        # TODO(.fleet/questions.md, question 5): as Community's invoice
+        # payments, a signed-in user pays as their own partner.
         partner = request.env.user.partner_id if logged_in else deposit.partner_id
         kwargs.update(
             {
