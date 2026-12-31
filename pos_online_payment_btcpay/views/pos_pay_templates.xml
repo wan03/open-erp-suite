@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 open-erp-suite contributors
+     License GPL-3.0 or later (https://www.gnu.org/licenses/gpl). -->
+<odoo>
+    <!-- R111: the customer's phone while the network confirms the payment. The
+         page reloads itself every 5 seconds; the server then answers with
+         Community's success page, or with the cancel or error text of R41. -->
+    <template id="pay_waiting" name="Crypto payment: waiting for the network">
+        <t t-call="portal.frontend_layout">
+            <t t-set="head">
+                <meta http-equiv="refresh" content="5" />
+            </t>
+            <t t-set="no_footer" t-value="1" />
+            <t t-set="no_header" t-value="1" />
+            <div class="wrap">
+                <div class="container d-flex flex-column vh-100 pb-3">
+                    <div class="row flex-grow-1">
+                        <div class="col mt-3">
+                            <div
+                                class="o_btcpay_pos_waiting alert alert-info d-flex gap-3 align-items-center"
+                                role="status"
+                            >
+                                <div
+                                    class="spinner-border spinner-border-sm flex-shrink-0"
+                                    aria-hidden="true"
+                                />
+                                <strong
+                                >Payment received. Waiting for the network confirmation…</strong>
+                            </div>
+                            <p t-if="status_message" t-out="status_message" />
+                            <div class="row row-cols-1 row-cols-sm-2">
+                                <div class="col fw-bold">Amount</div>
+                                <div
+                                    class="col mb-2 text-start text-sm-end"
+                                    t-out="amount"
+                                    t-options="{'widget': 'monetary', 'display_currency': currency}"
+                                />
+                                <div class="col fw-bold">Order</div>
+                                <div
+                                    class="col mb-2 text-start text-sm-end"
+                                    t-out="order_reference"
+                                />
+                                <div class="col fw-bold">Payment reference</div>
+                                <div
+                                    class="col mb-2 text-start text-sm-end"
+                                    t-out="tx_reference"
+                                />
+                            </div>
+                            <p class="text-muted small">
+                                This page updates itself. You can keep it open.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </t>
+    </template>
+</odoo>

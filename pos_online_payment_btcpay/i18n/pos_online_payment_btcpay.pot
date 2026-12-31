@@ -1,0 +1,151 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* pos_online_payment_btcpay
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-31 21:20+0000\n"
+"PO-Revision-Date: 2026-12-31 21:20+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: pos_online_payment_btcpay
+#. odoo-python
+#: code:addons/pos_online_payment_btcpay/models/payment_provider.py:0
+msgid ""
+"%(coin)s can take more than 10 minutes to confirm; it is not fit for taking "
+"payments at the counter."
+msgstr ""
+
+#. module: pos_online_payment_btcpay
+#: model_terms:ir.ui.view,arch_db:pos_online_payment_btcpay.pay_waiting
+msgid ""
+"<strong>Payment received. Waiting for the network confirmation…</strong>"
+msgstr ""
+
+#. module: pos_online_payment_btcpay
+#: model_terms:ir.ui.view,arch_db:pos_online_payment_btcpay.pay_waiting
+msgid "Amount"
+msgstr ""
+
+#. module: pos_online_payment_btcpay
+#: model:ir.model.fields,field_description:pos_online_payment_btcpay.field_payment_provider__display_name
+#: model:ir.model.fields,field_description:pos_online_payment_btcpay.field_payment_transaction__display_name
+#: model:ir.model.fields,field_description:pos_online_payment_btcpay.field_pos_config__display_name
+#: model:ir.model.fields,field_description:pos_online_payment_btcpay.field_pos_order__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: pos_online_payment_btcpay
+#: model:ir.model.fields,field_description:pos_online_payment_btcpay.field_payment_provider__id
+#: model:ir.model.fields,field_description:pos_online_payment_btcpay.field_payment_transaction__id
+#: model:ir.model.fields,field_description:pos_online_payment_btcpay.field_pos_config__id
+#: model:ir.model.fields,field_description:pos_online_payment_btcpay.field_pos_order__id
+msgid "ID"
+msgstr ""
+
+#. module: pos_online_payment_btcpay
+#. odoo-python
+#: code:addons/pos_online_payment_btcpay/models/payment_transaction.py:0
+msgid "Incomplete payment: received %(received)s of %(total)s."
+msgstr ""
+
+#. module: pos_online_payment_btcpay
+#: model_terms:ir.ui.view,arch_db:pos_online_payment_btcpay.pay_waiting
+msgid "Order"
+msgstr ""
+
+#. module: pos_online_payment_btcpay
+#: model:ir.model,name:pos_online_payment_btcpay.model_payment_provider
+msgid "Payment Provider"
+msgstr ""
+
+#. module: pos_online_payment_btcpay
+#: model:ir.model,name:pos_online_payment_btcpay.model_payment_transaction
+msgid "Payment Transaction"
+msgstr ""
+
+#. module: pos_online_payment_btcpay
+#: model_terms:ir.ui.view,arch_db:pos_online_payment_btcpay.pay_waiting
+msgid "Payment reference"
+msgstr ""
+
+#. module: pos_online_payment_btcpay
+#. odoo-python
+#: code:addons/pos_online_payment_btcpay/models/payment_transaction.py:0
+msgid "Payment without an open order in the point of sale (%(reason)s)."
+msgstr ""
+
+#. module: pos_online_payment_btcpay
+#: model:ir.model,name:pos_online_payment_btcpay.model_pos_config
+msgid "Point of Sale Configuration"
+msgstr ""
+
+#. module: pos_online_payment_btcpay
+#: model:ir.model,name:pos_online_payment_btcpay.model_pos_order
+msgid "Point of Sale Orders"
+msgstr ""
+
+#. module: pos_online_payment_btcpay
+#: model:ir.model.fields,field_description:pos_online_payment_btcpay.field_payment_provider__btcpay_counter_warning
+msgid "Slow coins at the counter"
+msgstr ""
+
+#. module: pos_online_payment_btcpay
+#. odoo-python
+#: code:addons/pos_online_payment_btcpay/models/payment_transaction.py:0
+msgid "The crypto payment expired without receiving any money."
+msgstr ""
+
+#. module: pos_online_payment_btcpay
+#. odoo-python
+#: code:addons/pos_online_payment_btcpay/models/payment_transaction.py:0
+msgid "The customer paid in %(coin)s; waiting for the network to confirm."
+msgstr ""
+
+#. module: pos_online_payment_btcpay
+#. odoo-python
+#: code:addons/pos_online_payment_btcpay/models/payment_transaction.py:0
+msgid "The payment arrived after the time to pay."
+msgstr ""
+
+#. module: pos_online_payment_btcpay
+#. odoo-python
+#: code:addons/pos_online_payment_btcpay/models/payment_transaction.py:0
+msgid "The payment was not confirmed on the network."
+msgstr ""
+
+#. module: pos_online_payment_btcpay
+#: model_terms:ir.ui.view,arch_db:pos_online_payment_btcpay.pay_waiting
+msgid "This page updates itself. You can keep it open."
+msgstr ""
+
+#. module: pos_online_payment_btcpay
+#. odoo-python
+#: code:addons/pos_online_payment_btcpay/models/payment_transaction.py:0
+msgid "the order is cancelled"
+msgstr ""
+
+#. module: pos_online_payment_btcpay
+#. odoo-python
+#: code:addons/pos_online_payment_btcpay/models/payment_transaction.py:0
+msgid "the order was already paid"
+msgstr ""
+
+#. module: pos_online_payment_btcpay
+#. odoo-python
+#: code:addons/pos_online_payment_btcpay/models/payment_transaction.py:0
+msgid "the order was deleted"
+msgstr ""
+
+#. module: pos_online_payment_btcpay
+#. odoo-python
+#: code:addons/pos_online_payment_btcpay/models/payment_transaction.py:0
+msgid "the session of the point of sale is not open"
+msgstr ""
