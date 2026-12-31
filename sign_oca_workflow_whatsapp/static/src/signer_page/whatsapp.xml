@@ -3,10 +3,7 @@
      License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
 <templates xml:space="preserve">
     <t t-inherit="sign_oca.SignOcaPdfPortal" t-inherit-mode="extension">
-        <xpath
-            expr="//button[hasclass('o_sign_workflow_send_code')]"
-            position="after"
-        >
+        <xpath expr="//button[hasclass('o_sign_workflow_send_code')]" position="after">
             <div t-if="workflowWhatsapp" class="o_sign_workflow_whatsapp mb-2">
                 <p
                     t-if="workflowWhatsapp.status_text"

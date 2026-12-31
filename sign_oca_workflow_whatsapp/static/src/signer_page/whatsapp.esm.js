@@ -29,7 +29,7 @@ patch(SignOcaPdfPortal.prototype, {
         const workflow = this.wf && this.wf.workflow;
         return (workflow && workflow.code && workflow.code.whatsapp) || null;
     },
-    async _workflowCall(step, params) {
+    async _workflowCall() {
         const result = await super._workflowCall(...arguments);
         if (result && "whatsapp" in result && this.wf.workflow) {
             this.wf.workflow.code.whatsapp = result.whatsapp;
