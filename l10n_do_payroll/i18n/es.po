@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-31 20:43+0000\n"
+"POT-Creation-Date: 2026-12-31 21:38+0000\n"
 "PO-Revision-Date: 2026-12-31 17:17+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -639,8 +639,10 @@ msgid "Description"
 msgstr "Descripción"
 
 #. module: l10n_do_payroll
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_account_move__display_name
 #: model:ir.model.fields,field_description:l10n_do_payroll.field_base_time_parameter__display_name
 #: model:ir.model.fields,field_description:l10n_do_payroll.field_base_time_parameter_version__display_name
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_hr_department__display_name
 #: model:ir.model.fields,field_description:l10n_do_payroll.field_hr_employee__display_name
 #: model:ir.model.fields,field_description:l10n_do_payroll.field_hr_leave_type__display_name
 #: model:ir.model.fields,field_description:l10n_do_payroll.field_hr_payroll_structure__display_name
@@ -782,6 +784,8 @@ msgstr "Gastos educativos (IR-18)"
 #: model:ir.model.fields,field_description:l10n_do_payroll.field_l10n_do_payroll_dependant__employee_id
 #: model:ir.model.fields,field_description:l10n_do_payroll.field_l10n_do_payroll_isr_credit__employee_id
 #: model:ir.model.fields,field_description:l10n_do_payroll.field_l10n_do_payroll_withholding_agent__employee_id
+#: model:ir.model.fields.selection,name:l10n_do_payroll.selection__hr_payslip_line__l10n_do_partner__employee
+#: model:ir.model.fields.selection,name:l10n_do_payroll.selection__hr_salary_rule__l10n_do_partner__employee
 #: model_terms:ir.ui.view,arch_db:l10n_do_payroll.hr_payslip_view_form
 msgid "Employee"
 msgstr "Empleado"
@@ -977,8 +981,10 @@ msgstr ""
 " la DGII (IR-18)?"
 
 #. module: l10n_do_payroll
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_account_move__id
 #: model:ir.model.fields,field_description:l10n_do_payroll.field_base_time_parameter__id
 #: model:ir.model.fields,field_description:l10n_do_payroll.field_base_time_parameter_version__id
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_hr_department__id
 #: model:ir.model.fields,field_description:l10n_do_payroll.field_hr_employee__id
 #: model:ir.model.fields,field_description:l10n_do_payroll.field_hr_leave_type__id
 #: model:ir.model.fields,field_description:l10n_do_payroll.field_hr_payroll_structure__id
@@ -1406,7 +1412,9 @@ msgid "No payslip changed after its confirmation."
 msgstr "Ninguna nómina cambió después de su confirmación."
 
 #. module: l10n_do_payroll
+#: model:ir.model.fields.selection,name:l10n_do_payroll.selection__hr_payslip_line__l10n_do_partner__none
 #: model:ir.model.fields.selection,name:l10n_do_payroll.selection__hr_payslip_line__l10n_do_tss_field__none
+#: model:ir.model.fields.selection,name:l10n_do_payroll.selection__hr_salary_rule__l10n_do_partner__none
 #: model:ir.model.fields.selection,name:l10n_do_payroll.selection__hr_salary_rule__l10n_do_tss_field__none
 msgid "None"
 msgstr "Ninguno"
@@ -2928,3 +2936,119 @@ msgstr "nóminas con errores,"
 #: model_terms:ir.ui.view,arch_db:l10n_do_payroll.hr_payslip_run_view_form
 msgid "with warnings."
 msgstr "con avisos."
+
+#. module: l10n_do_payroll
+#. odoo-python
+#: code:addons/l10n_do_payroll/models/accounting.py:0
+msgid ""
+"%(rule)s (%(code)s): the credit account is the placeholder %(account)s; use "
+"the account where the company books advances."
+msgstr ""
+"%(rule)s (%(code)s): la cuenta de crédito es la provisional %(account)s; use"
+" la cuenta donde la empresa registra los anticipos."
+
+#. module: l10n_do_payroll
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll.setup_view_form
+msgid "<strong>Accounts to review:</strong>"
+msgstr "<strong>Cuentas por revisar:</strong>"
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_l10n_do_payroll_setup__accounts_to_review
+msgid "Accounts to review"
+msgstr "Cuentas por revisar"
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields.selection,name:l10n_do_payroll.selection__hr_payslip_line__l10n_do_partner__dgii
+#: model:ir.model.fields.selection,name:l10n_do_payroll.selection__hr_salary_rule__l10n_do_partner__dgii
+msgid "DGII"
+msgstr "DGII"
+
+#. module: l10n_do_payroll
+#: model:ir.model,name:l10n_do_payroll.model_hr_department
+msgid "Department"
+msgstr "Departamento"
+
+#. module: l10n_do_payroll
+#: model:ir.model,name:l10n_do_payroll.model_account_move
+msgid "Journal Entry"
+msgstr "Asiento contable"
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_hr_payslip_line__l10n_do_partner
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_hr_salary_rule__l10n_do_partner
+msgid "Partner of the entry"
+msgstr "Contacto del asiento"
+
+#. module: l10n_do_payroll
+#. odoo-python
+#: code:addons/l10n_do_payroll/models/accounting.py:0
+msgid "Pay run %(run)s"
+msgstr "Lote de nómina %(run)s"
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_hr_department__l10n_do_analytic_account_id
+msgid "Payroll analytic account"
+msgstr "Cuenta analítica de nómina"
+
+#. module: l10n_do_payroll
+#. odoo-python
+#: code:addons/l10n_do_payroll/models/accounting.py:0
+msgid "Payslip of %(employee)s"
+msgstr "Nómina de %(employee)s"
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields.selection,name:l10n_do_payroll.selection__hr_payslip_line__l10n_do_partner__tss
+#: model:ir.model.fields.selection,name:l10n_do_payroll.selection__hr_salary_rule__l10n_do_partner__tss
+msgid "TSS"
+msgstr "TSS"
+
+#. module: l10n_do_payroll
+#. odoo-python
+#: code:addons/l10n_do_payroll/models/accounting.py:0
+msgid ""
+"The entry of %(label)s does not balance: debit %(debit)s, credit %(credit)s."
+" Check the accounts of its rules."
+msgstr ""
+"El asiento de %(label)s no cuadra: débito %(debit)s, crédito %(credit)s. "
+"Revise las cuentas de sus reglas."
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields,help:l10n_do_payroll.field_hr_department__l10n_do_analytic_account_id
+msgid ""
+"The expense lines of the payroll entries of the department's employees go to"
+" it when their version has no analytic account."
+msgstr ""
+"Las líneas de gasto de los asientos de nómina de los empleados del "
+"departamento van a esta cuenta cuando su versión no tiene cuenta analítica."
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields,help:l10n_do_payroll.field_hr_payslip_line__l10n_do_partner
+#: model:ir.model.fields,help:l10n_do_payroll.field_hr_salary_rule__l10n_do_partner
+msgid ""
+"The partner of the liability line this rule posts in a Dominican payroll "
+"entry: the employee's work contact, the TSS or the DGII partner of the "
+"payroll settings, or none. Expense lines never have a partner. Empty: the "
+"partner OCA payroll chooses by account type."
+msgstr ""
+"El contacto de la línea de pasivo que esta regla registra en un asiento de "
+"nómina dominicana: el contacto de trabajo del empleado, el contacto de la "
+"TSS o el de la DGII de los ajustes de nómina, o ninguno. Las líneas de gasto"
+" nunca llevan contacto. Vacío: el contacto que OCA payroll elige según el "
+"tipo de cuenta."
+
+#. module: l10n_do_payroll
+#. odoo-python
+#: code:addons/l10n_do_payroll/models/accounting.py:0
+msgid ""
+"The rule «%(rule)s» (%(code)s) has no %(side)s account for %(company)s."
+msgstr "La regla «%(rule)s» (%(code)s) no tiene %(side)s para %(company)s."
+
+#. module: l10n_do_payroll
+#. odoo-python
+#: code:addons/l10n_do_payroll/models/accounting.py:0
+msgid ""
+"The rule «%(rule)s» has no account: the account %(code)s is missing from the"
+" company's chart."
+msgstr ""
+"La regla «%(rule)s» no tiene cuenta contable: falta la cuenta %(code)s en el"
+" plan de la empresa."

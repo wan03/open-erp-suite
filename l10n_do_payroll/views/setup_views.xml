@@ -34,6 +34,14 @@
                         <strong>Still empty:</strong>
                         <field name="missing_items" nolabel="1" />
                     </div>
+                    <div
+                        class="alert alert-info"
+                        role="alert"
+                        invisible="not accounts_to_review"
+                    >
+                        <strong>Accounts to review:</strong>
+                        <field name="accounts_to_review" nolabel="1" />
+                    </div>
                     <group>
                         <group string="Company">
                             <field name="company_id" />

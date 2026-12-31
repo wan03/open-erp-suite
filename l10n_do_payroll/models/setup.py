@@ -63,6 +63,9 @@ class PayrollSetup(models.TransientModel):
         compute="_compute_fortnight_answer",
     )
     missing_items = fields.Text(string="Still empty", compute="_compute_missing_items")
+    accounts_to_review = fields.Text(
+        string="Accounts to review", compute="_compute_accounts_to_review"
+    )
 
     def _check_manager(self):
         if not self.env.su and not self.env.user.has_group(
@@ -112,9 +115,7 @@ class PayrollSetup(models.TransientModel):
         """Open the page for the current company (menu Payroll > Configuration)."""
         self._check_manager()
         company = self.env.company
-        self._ensure_partners(company)
-        company.l10n_do_payroll_structure("monthly")
-        company.l10n_do_payroll_structure("fortnightly")
+        company._l10n_do_payroll_prepare()
         setup = self.create(
             {
                 "company_id": company.id,
@@ -186,6 +187,12 @@ class PayrollSetup(models.TransientModel):
             if not setup.fortnight_answer_id:
                 missing.append(self.env._("Fortnightly method (decision D10)"))
             setup.missing_items = "\n".join(f"- {item}" for item in missing)
+
+    def _compute_accounts_to_review(self):
+        """Appendix C: the shipped accounts the company should check."""
+        for setup in self:
+            items = setup.company_id._l10n_do_payroll_accounts_to_review()
+            setup.accounts_to_review = "\n".join(f"- {item}" for item in items)
 
     def _set_figure(self, code, value, source):
         """Add a company version from the page's date when the value changes."""

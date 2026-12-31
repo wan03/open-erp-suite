@@ -9,3 +9,4 @@ from . import salary_rule
 from . import holiday
 from . import leave_type
 from . import payslip_control
+from . import accounting

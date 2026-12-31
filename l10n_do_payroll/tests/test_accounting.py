@@ -87,6 +87,12 @@ D_E7 = (
 class DoEntriesMixin:
     """Reading and checking payslip entries."""
 
+    @classmethod
+    def _carla_exception(cls):
+        """Carla's wage is below the minimum of 2026 (D-C5, R71): with an
+        exception reason her payslips can be confirmed."""
+        cls.carla.version_id.l10n_do_min_wage_exception = "Contrato de aprendizaje"
+
     def partner_token(self, partner):
         names = {
             self.company.l10n_do_tss_partner_id: "tss",
@@ -144,6 +150,7 @@ class DoAccountingCase(DoEntriesMixin, DoMonthlyCase):
     def setUpClass(cls):
         super().setUpClass()
         cls._analytic_departments()
+        cls._carla_exception()
 
 
 @tagged("post_install", "-at_install")
@@ -162,7 +169,7 @@ class TestAccounting(DoAccountingCase):
         self.assertEqual(self.rows(move), ENTRY_36)
         self.assertEqual(round(sum(move.line_ids.mapped("debit")), 2), 69774.00)
         analytic_lines = self.env["account.analytic.line"].search(
-            [("account_id", "=", self.analytic_ventas.id)]
+            [("auto_account_id", "=", self.analytic_ventas.id)]
         )
         self.assertEqual(round(sum(analytic_lines.mapped("amount")), 2), -69774.00)
         self.assertEqual(
@@ -245,14 +252,16 @@ class TestAccounting(DoAccountingCase):
         )
         self.assertEqual({row[4] for row in self.rows(move)} - {""}, {"Proyecto"})
         self.assertEqual(len(expense), 5)
-        self.assertFalse((move.line_ids - expense).mapped("analytic_distribution"))
+        self.assertFalse(
+            any((move.line_ids - expense).mapped("analytic_distribution"))
+        )
         # Without a version or department account, the rule's applies.
         nobody = self._employee("Nadia Sin Departamento", 60000.0, "99900000102")
         move = self.confirm_balanced(self.payslip(nobody, 2026, 3))
         salary = move.line_ids.filtered(lambda x: x.account_id.code == "61010100")
         self.assertEqual(salary.analytic_distribution, {str(by_rule.id): 100})
         others = move.line_ids - salary
-        self.assertFalse(others.mapped("analytic_distribution"))
+        self.assertFalse(any(others.mapped("analytic_distribution")))
 
     def test_r83_partners_of_the_rules(self):
         """R83: dependants' charge to TSS, an education refund debits the ISR
@@ -308,7 +317,7 @@ class TestAccounting(DoAccountingCase):
             (self.analytic_ventas, -69774.00),
             (self.analytic_administracion, -341786.92),
         ):
-            lines = Line.search([("account_id", "=", analytic.id)])
+            lines = Line.search([("auto_account_id", "=", analytic.id)])
             self.assertEqual(round(sum(lines.mapped("amount")), 2), amount)
         # R90: the accountant reads the entry.
         entry = move.with_user(self.accountant)
@@ -496,6 +505,7 @@ class TestBalancedPartial(DoEntriesMixin, DoPartialCase):
     def setUpClass(cls):
         super().setUpClass()
         cls._analytic_departments()
+        cls._carla_exception()
 
     def test_18_to_20(self):
         """Tests 18-20: hire, exit and salary change, with each D1 answer."""

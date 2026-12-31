@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-31 20:43+0000\n"
-"PO-Revision-Date: 2026-12-31 20:43+0000\n"
+"POT-Creation-Date: 2026-12-31 21:38+0000\n"
+"PO-Revision-Date: 2026-12-31 21:38+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -56,6 +56,19 @@ msgstr ""
 msgid ""
 "%(employee)s only has a passport but contributes to Social Security: check "
 "their NSS."
+msgstr ""
+
+#. module: l10n_do_payroll
+#. odoo-python
+#: code:addons/l10n_do_payroll/models/accounting.py:0
+msgid ""
+"%(rule)s (%(code)s): the credit account is the placeholder %(account)s; use "
+"the account where the company books advances."
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll.setup_view_form
+msgid "<strong>Accounts to review:</strong>"
 msgstr ""
 
 #. module: l10n_do_payroll
@@ -134,6 +147,11 @@ msgstr ""
 #. module: l10n_do_payroll
 #: model_terms:ir.ui.view,arch_db:l10n_do_payroll.setup_view_form
 msgid "Accounting"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_l10n_do_payroll_setup__accounts_to_review
+msgid "Accounts to review"
 msgstr ""
 
 #. module: l10n_do_payroll
@@ -538,6 +556,12 @@ msgid "Cédula"
 msgstr ""
 
 #. module: l10n_do_payroll
+#: model:ir.model.fields.selection,name:l10n_do_payroll.selection__hr_payslip_line__l10n_do_partner__dgii
+#: model:ir.model.fields.selection,name:l10n_do_payroll.selection__hr_salary_rule__l10n_do_partner__dgii
+msgid "DGII"
+msgstr ""
+
+#. module: l10n_do_payroll
 #: model:l10n_do.payroll.decision.option,basis:l10n_do_payroll.decision_d9_neto_tss
 msgid "DGII IR-3 guide: the base excludes AFP and SFS."
 msgstr ""
@@ -602,13 +626,20 @@ msgid "Deductions"
 msgstr ""
 
 #. module: l10n_do_payroll
+#: model:ir.model,name:l10n_do_payroll.model_hr_department
+msgid "Department"
+msgstr ""
+
+#. module: l10n_do_payroll
 #: model_terms:ir.ui.view,arch_db:l10n_do_payroll.figure_view_form
 msgid "Description"
 msgstr ""
 
 #. module: l10n_do_payroll
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_account_move__display_name
 #: model:ir.model.fields,field_description:l10n_do_payroll.field_base_time_parameter__display_name
 #: model:ir.model.fields,field_description:l10n_do_payroll.field_base_time_parameter_version__display_name
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_hr_department__display_name
 #: model:ir.model.fields,field_description:l10n_do_payroll.field_hr_employee__display_name
 #: model:ir.model.fields,field_description:l10n_do_payroll.field_hr_leave_type__display_name
 #: model:ir.model.fields,field_description:l10n_do_payroll.field_hr_payroll_structure__display_name
@@ -746,6 +777,8 @@ msgstr ""
 #: model:ir.model.fields,field_description:l10n_do_payroll.field_l10n_do_payroll_dependant__employee_id
 #: model:ir.model.fields,field_description:l10n_do_payroll.field_l10n_do_payroll_isr_credit__employee_id
 #: model:ir.model.fields,field_description:l10n_do_payroll.field_l10n_do_payroll_withholding_agent__employee_id
+#: model:ir.model.fields.selection,name:l10n_do_payroll.selection__hr_payslip_line__l10n_do_partner__employee
+#: model:ir.model.fields.selection,name:l10n_do_payroll.selection__hr_salary_rule__l10n_do_partner__employee
 #: model_terms:ir.ui.view,arch_db:l10n_do_payroll.hr_payslip_view_form
 msgid "Employee"
 msgstr ""
@@ -932,8 +965,10 @@ msgid ""
 msgstr ""
 
 #. module: l10n_do_payroll
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_account_move__id
 #: model:ir.model.fields,field_description:l10n_do_payroll.field_base_time_parameter__id
 #: model:ir.model.fields,field_description:l10n_do_payroll.field_base_time_parameter_version__id
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_hr_department__id
 #: model:ir.model.fields,field_description:l10n_do_payroll.field_hr_employee__id
 #: model:ir.model.fields,field_description:l10n_do_payroll.field_hr_leave_type__id
 #: model:ir.model.fields,field_description:l10n_do_payroll.field_hr_payroll_structure__id
@@ -1081,6 +1116,11 @@ msgstr ""
 msgid ""
 "Is there a minimum contribution base (Law 87-01 art. 57: the minimum "
 "contributory salary is one legal minimum wage)?"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model,name:l10n_do_payroll.model_account_move
+msgid "Journal Entry"
 msgstr ""
 
 #. module: l10n_do_payroll
@@ -1339,7 +1379,9 @@ msgid "No payslip changed after its confirmation."
 msgstr ""
 
 #. module: l10n_do_payroll
+#: model:ir.model.fields.selection,name:l10n_do_payroll.selection__hr_payslip_line__l10n_do_partner__none
 #: model:ir.model.fields.selection,name:l10n_do_payroll.selection__hr_payslip_line__l10n_do_tss_field__none
+#: model:ir.model.fields.selection,name:l10n_do_payroll.selection__hr_salary_rule__l10n_do_partner__none
 #: model:ir.model.fields.selection,name:l10n_do_payroll.selection__hr_salary_rule__l10n_do_tss_field__none
 msgid "None"
 msgstr ""
@@ -1586,8 +1628,25 @@ msgid "Part of a payslip locked once confirmed"
 msgstr ""
 
 #. module: l10n_do_payroll
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_hr_payslip_line__l10n_do_partner
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_hr_salary_rule__l10n_do_partner
+msgid "Partner of the entry"
+msgstr ""
+
+#. module: l10n_do_payroll
 #: model:ir.model.fields.selection,name:l10n_do_payroll.selection__hr_payslip__l10n_do_id_type__pasaporte
 msgid "Passport"
+msgstr ""
+
+#. module: l10n_do_payroll
+#. odoo-python
+#: code:addons/l10n_do_payroll/models/accounting.py:0
+msgid "Pay run %(run)s"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_hr_department__l10n_do_analytic_account_id
+msgid "Payroll analytic account"
 msgstr ""
 
 #. module: l10n_do_payroll
@@ -1646,6 +1705,12 @@ msgstr ""
 #. module: l10n_do_payroll
 #: model:ir.model,name:l10n_do_payroll.model_l10n_do_payroll_payslip_check
 msgid "Payslip check"
+msgstr ""
+
+#. module: l10n_do_payroll
+#. odoo-python
+#: code:addons/l10n_do_payroll/models/accounting.py:0
+msgid "Payslip of %(employee)s"
 msgstr ""
 
 #. module: l10n_do_payroll
@@ -2068,6 +2133,12 @@ msgid "Stopped draft payslips"
 msgstr ""
 
 #. module: l10n_do_payroll
+#: model:ir.model.fields.selection,name:l10n_do_payroll.selection__hr_payslip_line__l10n_do_partner__tss
+#: model:ir.model.fields.selection,name:l10n_do_payroll.selection__hr_salary_rule__l10n_do_partner__tss
+msgid "TSS"
+msgstr ""
+
+#. module: l10n_do_payroll
 #: model:hr.salary.rule,name:l10n_do_payroll.rule_do_base_tss
 #: model:ir.model.fields,field_description:l10n_do_payroll.field_hr_payslip__l10n_do_base_tss
 msgid "TSS base"
@@ -2237,6 +2308,21 @@ msgstr ""
 
 #. module: l10n_do_payroll
 #. odoo-python
+#: code:addons/l10n_do_payroll/models/accounting.py:0
+msgid ""
+"The entry of %(label)s does not balance: debit %(debit)s, credit %(credit)s."
+" Check the accounts of its rules."
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields,help:l10n_do_payroll.field_hr_department__l10n_do_analytic_account_id
+msgid ""
+"The expense lines of the payroll entries of the department's employees go to"
+" it when their version has no analytic account."
+msgstr ""
+
+#. module: l10n_do_payroll
+#. odoo-python
 #: code:addons/l10n_do_payroll/models/figure.py:0
 msgid ""
 "The figure «%(name)s» (%(code)s) from %(date)s is waiting to be published "
@@ -2340,6 +2426,16 @@ msgid "The other employers and their monthly pay, from the employee's IR-10."
 msgstr ""
 
 #. module: l10n_do_payroll
+#: model:ir.model.fields,help:l10n_do_payroll.field_hr_payslip_line__l10n_do_partner
+#: model:ir.model.fields,help:l10n_do_payroll.field_hr_salary_rule__l10n_do_partner
+msgid ""
+"The partner of the liability line this rule posts in a Dominican payroll "
+"entry: the employee's work contact, the TSS or the DGII partner of the "
+"payroll settings, or none. Expense lines never have a partner. Empty: the "
+"partner OCA payroll chooses by account type."
+msgstr ""
+
+#. module: l10n_do_payroll
 #. odoo-python
 #: code:addons/l10n_do_payroll/models/salary_rule.py:0
 msgid ""
@@ -2408,6 +2504,21 @@ msgstr ""
 #. module: l10n_do_payroll
 #: model:ir.model.fields,help:l10n_do_payroll.field_hr_payslip__l10n_do_corrects_id
 msgid "The reversed payslip this one corrects."
+msgstr ""
+
+#. module: l10n_do_payroll
+#. odoo-python
+#: code:addons/l10n_do_payroll/models/accounting.py:0
+msgid ""
+"The rule «%(rule)s» (%(code)s) has no %(side)s account for %(company)s."
+msgstr ""
+
+#. module: l10n_do_payroll
+#. odoo-python
+#: code:addons/l10n_do_payroll/models/accounting.py:0
+msgid ""
+"The rule «%(rule)s» has no account: the account %(code)s is missing from the"
+" company's chart."
 msgstr ""
 
 #. module: l10n_do_payroll

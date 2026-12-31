@@ -57,7 +57,11 @@ class ResCompany(models.Model):
         if structure:
             return structure
         template = self.env.ref(f"l10n_do_payroll.structure_{kind}").sudo()
-        return template.copy({"company_id": self.id, "code": template.code})
+        structure = template.copy({"company_id": self.id, "code": template.code})
+        # The company starts using the Dominican payroll: it numbers its
+        # payslips with its own sequence.
+        self._l10n_do_payroll_ensure_sequence()
+        return structure
 
     def l10n_do_min_wage(self, date, collector):
         """The company's minimum wage on ``date`` (R30): the minimum of its size

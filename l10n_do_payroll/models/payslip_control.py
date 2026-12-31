@@ -13,6 +13,7 @@ from dateutil.relativedelta import relativedelta
 from odoo import Command, api, fields, models
 from odoo.exceptions import AccessError, UserError
 
+from .accounting import OWN_POSTING
 from .engine import money
 
 PAYROLL_MANAGER = "payroll.group_payroll_manager"
@@ -200,9 +201,19 @@ class HrPayslip(models.Model):
                     for payslip in blocked
                 )
             )
+        # R82, D-E7: every line that posts has its accounts.
+        dominican._l10n_do_check_accounts()
+        # R92: a payroll officer confirms the payslips the record rules show
+        # them; the entry is then made as the module (R83-R86), so that an
+        # officer without accounting rights can confirm.
+        dominican.check_access("write")
         res = super(
-            HrPayslip, dominican.with_context(without_compute_sheet=True)
+            HrPayslip,
+            dominican.sudo().with_context(
+                without_compute_sheet=True, **{OWN_POSTING: True}
+            ),
         ).action_payslip_done()
+        dominican._l10n_do_post()
         for payslip in dominican:
             payslip.with_context(**{SEALING: True}).write(
                 {
@@ -235,7 +246,11 @@ class HrPayslip(models.Model):
         OCA's "allow cancelling payslips" is on; otherwise it is reversed."""
         locked = self._l10n_do_locked()
         for payslip in locked:
-            if not payslip.allow_cancel_payslips or payslip._l10n_do_is_paid():
+            if (
+                not payslip.allow_cancel_payslips
+                or payslip._l10n_do_is_paid()
+                or payslip._l10n_do_shares_move()
+            ):
                 raise locked_error(self.env)
         return super(
             HrPayslip, self.with_context(**{SEALING: bool(locked)})
@@ -243,7 +258,8 @@ class HrPayslip(models.Model):
 
     def _l10n_do_is_paid(self):
         """Whether the net pay of the payslip has been paid: marked paid, or its
-        net pay line reconciled."""
+        net pay line reconciled (in a pay run's entry, the line of its
+        employee, R86)."""
         self.ensure_one()
         if self.paid:
             return True
@@ -252,10 +268,23 @@ class HrPayslip(models.Model):
             .salary_rule_id.with_company(self.company_id)
             .mapped("account_credit")
         )
+        partner = self.employee_id.work_contact_id
         return any(
             line.reconciled or line.matched_debit_ids or line.matched_credit_ids
-            for line in self.move_id.line_ids
+            for line in self.sudo().move_id.line_ids
             if line.account_id in net_accounts
+            and (not line.partner_id or line.partner_id == partner)
+        )
+
+    def _l10n_do_shares_move(self):
+        """Whether the payslip's entry is its pay run's (R86): cancelling it
+        would delete the entry of the other payslips of the run."""
+        self.ensure_one()
+        return bool(
+            self.move_id
+            and self.sudo().search_count(
+                [("move_id", "=", self.move_id.id), ("id", "!=", self.id)], limit=1
+            )
         )
 
     # Fingerprint (R78) ------------------------------------------------------------
@@ -359,15 +388,24 @@ class HrPayslip(models.Model):
                         "reversed."
                     )
                 )
+        if not dominican:
+            return super().refund_sheet()
         # The rights are checked above: the refund and its entry are made as the
         # module, so that a payroll manager without accounting rights can
-        # reverse.
-        payslips = self.sudo() if dominican else self
-        res = super(HrPayslip, payslips).refund_sheet()
-        if dominican:
-            dominican.write(
-                {"l10n_do_reversal_reason": self.env.context["l10n_do_reversal_reason"]}
-            )
+        # reverse. Each company's refunds take that company's numbering.
+        res = {}
+        refunds = []
+        for company in self.company_id:
+            company._l10n_do_payroll_ensure_sequence()
+            payslips = self.filtered(lambda p, company=company: p.company_id == company)
+            res = super(
+                HrPayslip, payslips.sudo().with_company(company)
+            ).refund_sheet()
+            refunds += payslips.sudo().refunded_id.ids
+        res["domain"] = [("id", "in", refunds)]
+        dominican.write(
+            {"l10n_do_reversal_reason": self.env.context["l10n_do_reversal_reason"]}
+        )
         return res
 
     def copy(self, default=None):
@@ -549,6 +587,9 @@ class HrPayslipRun(models.Model):
         pending.compute_sheet()
         ready = pending.filtered(lambda p: not p.l10n_do_error_count)
         ready.with_context(without_compute_sheet=True).action_payslip_done()
+        # R86: with one entry per pay run, the run's confirmed payslips post
+        # here.
+        self._l10n_do_post()
         blocked = pending - ready
         if not blocked:
             return {

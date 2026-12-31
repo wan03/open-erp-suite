@@ -254,6 +254,7 @@ class HrPayslip(models.Model):
             payslip._l10n_do_check_period()
             payslip._l10n_do_check_first_fortnight()
             payslip._l10n_do_check_inputs()
+        dominican._l10n_do_number()
         stash = self.env.cr.cache.setdefault(STASH, {})
         try:
             res = super().compute_sheet()
@@ -263,6 +264,18 @@ class HrPayslip(models.Model):
             for payslip in dominican:
                 stash.pop(payslip.id, None)
         return res
+
+    def _l10n_do_number(self):
+        """OCA payroll numbers a payslip with the sequence of the current
+        company; a Dominican payslip takes its own company's, made when the
+        company's payroll is set up."""
+        Sequence = self.env["ir.sequence"].sudo()
+        for payslip in self.filtered(lambda p: not p.number):
+            company = payslip.company_id
+            company._l10n_do_payroll_ensure_sequence()
+            payslip.number = Sequence.with_company(company).next_by_code(
+                "salary.slip"
+            )
 
     def _get_baselocaldict(self, contracts):
         localdict = super()._get_baselocaldict(contracts)

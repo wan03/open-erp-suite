@@ -64,7 +64,11 @@ class DoPayrollData:
             {"name": "Ventas", "plan_id": plan.id, "company_id": cls.company.id}
         )
         cls.analytic_administracion = Analytic.create(
-            {"name": "Administración", "plan_id": plan.id, "company_id": cls.company.id}
+            {
+                "name": "Administración",
+                "plan_id": plan.id,
+                "company_id": cls.company.id,
+            }
         )
         cls.ventas.l10n_do_analytic_account_id = cls.analytic_ventas
         cls.administracion.l10n_do_analytic_account_id = cls.analytic_administracion

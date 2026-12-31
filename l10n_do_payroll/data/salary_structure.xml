@@ -55,6 +55,7 @@
         <field name="l10n_do_irregular">no</field>
         <field name="l10n_do_ordinary">yes</field>
         <field name="l10n_do_tss_field">salary</field>
+        <field name="l10n_do_partner">none</field>
     </record>
     <record id="rule_do_sal_lm" model="hr.salary.rule">
         <field name="name">Salary during maternity leave (50 %)</field>
@@ -72,6 +73,7 @@
         <field name="l10n_do_irregular">no</field>
         <field name="l10n_do_ordinary">yes</field>
         <field name="l10n_do_tss_field">salary</field>
+        <field name="l10n_do_partner">none</field>
     </record>
     <record id="rule_do_com" model="hr.salary.rule">
         <field name="name">Commissions</field>
@@ -89,6 +91,7 @@
         <field name="l10n_do_irregular">no</field>
         <field name="l10n_do_ordinary">yes</field>
         <field name="l10n_do_tss_field">salary</field>
+        <field name="l10n_do_partner">none</field>
     </record>
     <record id="rule_do_inc" model="hr.salary.rule">
         <field name="name">Incentives and bonuses</field>
@@ -106,6 +109,7 @@
         <field name="l10n_do_irregular">yes</field>
         <field name="l10n_do_ordinary">no</field>
         <field name="l10n_do_tss_field">other</field>
+        <field name="l10n_do_partner">none</field>
     </record>
     <record id="rule_do_hex" model="hr.salary.rule">
         <field name="name">Overtime</field>
@@ -123,6 +127,7 @@
         <field name="l10n_do_irregular">yes</field>
         <field name="l10n_do_ordinary">no</field>
         <field name="l10n_do_tss_field">other</field>
+        <field name="l10n_do_partner">none</field>
     </record>
     <record id="rule_do_vac" model="hr.salary.rule">
         <field name="name">Vacation</field>
@@ -140,6 +145,7 @@
         <field name="l10n_do_irregular">no</field>
         <field name="l10n_do_ordinary">yes</field>
         <field name="l10n_do_tss_field">d7</field>
+        <field name="l10n_do_partner">none</field>
     </record>
     <record id="rule_do_bvac" model="hr.salary.rule">
         <field name="name">Vacation bonus</field>
@@ -157,6 +163,7 @@
         <field name="l10n_do_irregular">yes</field>
         <field name="l10n_do_ordinary">no</field>
         <field name="l10n_do_tss_field">other</field>
+        <field name="l10n_do_partner">none</field>
     </record>
     <record id="rule_do_otr" model="hr.salary.rule">
         <field name="name">Other taxable pay</field>
@@ -174,6 +181,7 @@
         <field name="l10n_do_irregular">yes</field>
         <field name="l10n_do_ordinary">no</field>
         <field name="l10n_do_tss_field">other</field>
+        <field name="l10n_do_partner">none</field>
     </record>
     <record id="rule_do_viat" model="hr.salary.rule">
         <field name="name">Travel allowances</field>
@@ -192,6 +200,7 @@
         <field name="l10n_do_ordinary">no</field>
         <field name="l10n_do_tss_field">exempt</field>
         <field name="l10n_do_exempt_code">02</field>
+        <field name="l10n_do_partner">none</field>
     </record>
     <record id="rule_do_reemb" model="hr.salary.rule">
         <field name="name">Education credit refund</field>
@@ -209,6 +218,7 @@
         <field name="l10n_do_irregular">no</field>
         <field name="l10n_do_ordinary">no</field>
         <field name="l10n_do_tss_field">none</field>
+        <field name="l10n_do_partner">dgii</field>
     </record>
     <record id="rule_do_bruto" model="hr.salary.rule">
         <field name="name">Total earnings</field>
@@ -251,6 +261,7 @@
         <field name="amount_select">code</field>
         <field name="condition_select">none</field>
         <field name="amount_python_compute">result = do.amount("DO_SFS")</field>
+        <field name="l10n_do_partner">tss</field>
     </record>
     <record id="rule_do_afp" model="hr.salary.rule">
         <field name="name">AFP (employee)</field>
@@ -261,6 +272,7 @@
         <field name="amount_select">code</field>
         <field name="condition_select">none</field>
         <field name="amount_python_compute">result = do.amount("DO_AFP")</field>
+        <field name="l10n_do_partner">tss</field>
     </record>
     <record id="rule_do_dep" model="hr.salary.rule">
         <field name="name">Additional dependants</field>
@@ -274,6 +286,7 @@
         <field
             name="amount_python_compute"
         >result, result_qty = do.dependant_line()</field>
+        <field name="l10n_do_partner">tss</field>
     </record>
     <record id="rule_do_base_isr" model="hr.salary.rule">
         <field name="name">ISR base of the month</field>
@@ -326,6 +339,7 @@
         <field name="amount_select">code</field>
         <field name="condition_select">none</field>
         <field name="amount_python_compute">result = do.amount("DO_ISR")</field>
+        <field name="l10n_do_partner">dgii</field>
     </record>
     <record id="rule_do_ant" model="hr.salary.rule">
         <field name="name">Salary advance</field>
@@ -337,6 +351,7 @@
         <field name="condition_select">python</field>
         <field name="condition_python">result = do.has_input("DO_ANT")</field>
         <field name="amount_python_compute">result = do.input("DO_ANT")</field>
+        <field name="l10n_do_partner">none</field>
     </record>
     <record id="rule_do_desc" model="hr.salary.rule">
         <field name="name">Other deductions</field>
@@ -348,6 +363,7 @@
         <field name="condition_select">python</field>
         <field name="condition_python">result = do.has_input("DO_DESC")</field>
         <field name="amount_python_compute">result = do.input("DO_DESC")</field>
+        <field name="l10n_do_partner">none</field>
     </record>
     <record id="rule_do_total_desc" model="hr.salary.rule">
         <field name="name">Total deductions</field>
@@ -370,6 +386,7 @@
         <field
             name="amount_python_compute"
         >result = do.money(DO_BRUTO - DO_TOTAL_DESC)</field>
+        <field name="l10n_do_partner">employee</field>
     </record>
     <record id="rule_do_sfs_pat" model="hr.salary.rule">
         <field name="name">SFS (employer)</field>
@@ -380,6 +397,7 @@
         <field name="amount_select">code</field>
         <field name="condition_select">none</field>
         <field name="amount_python_compute">result = do.amount("DO_SFS_PAT")</field>
+        <field name="l10n_do_partner">tss</field>
     </record>
     <record id="rule_do_afp_pat" model="hr.salary.rule">
         <field name="name">AFP (employer)</field>
@@ -390,6 +408,7 @@
         <field name="amount_select">code</field>
         <field name="condition_select">none</field>
         <field name="amount_python_compute">result = do.amount("DO_AFP_PAT")</field>
+        <field name="l10n_do_partner">tss</field>
     </record>
     <record id="rule_do_srl" model="hr.salary.rule">
         <field name="name">SRL</field>
@@ -400,6 +419,7 @@
         <field name="amount_select">code</field>
         <field name="condition_select">none</field>
         <field name="amount_python_compute">result = do.amount("DO_SRL")</field>
+        <field name="l10n_do_partner">tss</field>
     </record>
     <record id="rule_do_infotep" model="hr.salary.rule">
         <field name="name">INFOTEP</field>
@@ -410,6 +430,7 @@
         <field name="amount_select">code</field>
         <field name="condition_select">none</field>
         <field name="amount_python_compute">result = do.amount("DO_INFOTEP")</field>
+        <field name="l10n_do_partner">tss</field>
     </record>
     <record id="rule_do_costo_pat" model="hr.salary.rule">
         <field name="name">Employer cost</field>
