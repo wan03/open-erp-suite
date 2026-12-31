@@ -4,8 +4,9 @@
 the company settings of step 4, who may change them, and the Spanish of every
 user-visible string."""
 
+from odoo import Command
 from odoo.exceptions import AccessError, ValidationError
-from odoo.tests import tagged
+from odoo.tests import new_test_user, tagged
 from odoo.tools.misc import file_path
 from odoo.tools.translate import PoFileReader
 
@@ -23,16 +24,24 @@ class TestWhatsAppSettings(ChargeWhatsAppCommon):
         self.assertEqual(settings.charge_reminder_channel, "email")
 
     def test_99a_rights(self):
-        """R99a, R100: reminder settings belong to sales administrators."""
-        with self.assertRaises(AccessError):
-            self.company.with_user(self.carlos).sudo(False).write(
-                {"charge_reminder_channel": "whatsapp"}
-            )
-        self.company.with_user(self.marta).sudo(False).write(
-            {"charge_reminder_channel": "both"}
+        """R99a, R100: reminder settings are changed by a settings
+        administrator who is also a sales administrator."""
+        admin = new_test_user(
+            self.env,
+            login="it.admin",
+            name="Iván Sistemas",
+            groups="base.group_system,account.group_account_manager",
+            company_id=self.company.id,
+            company_ids=[Command.set(self.company.ids)],
         )
-        self.assertEqual(self.company.charge_reminder_channel, "both")
-        # Ana changes it in the settings form.
+        with self.assertRaises(AccessError):
+            self.company.with_user(admin).write({"charge_reminder_channel": "whatsapp"})
+        with self.assertRaises(AccessError):
+            self.company.with_user(admin).write(
+                {"charge_reminder_whatsapp_template_id": self.reminder_template.id}
+            )
+        self.assertEqual(self.company.charge_reminder_channel, "email")
+        # Ana is both: she changes them in the settings form.
         settings = (
             self.env["res.config.settings"]
             .with_user(self.ana)
@@ -105,14 +114,20 @@ class TestWhatsAppTranslations(ChargeWhatsAppCommon):
             "Plantilla de WhatsApp para recordatorios",
         )
         for model in ("payment.charge.request", "payment.charge.request.wizard"):
-            arch = env[model].get_views([(False, "form")])["views"]["form"]["arch"]
+            arch = (
+                env[model]
+                .with_user(self.marta)
+                .get_views([(False, "form")])["views"]["form"]["arch"]
+            )
             self.assertIn("Enviar por WhatsApp", arch, model)
         arch = env["res.config.settings"].get_views([(False, "form")])["views"]["form"][
             "arch"
         ]
+        # The template's label comes from the field (checked above).
         for label in (
             "Canal de los recordatorios",
-            "Plantilla de WhatsApp para recordatorios",
+            "WhatsApp: un recordatorio que WhatsApp rechaza se envía por correo "
+            "electrónico.",
         ):
             self.assertIn(label, arch)
         charge = self.create_charge()

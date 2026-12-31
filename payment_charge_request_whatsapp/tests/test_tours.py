@@ -50,6 +50,10 @@ class TestWhatsAppToursDesktop(WhatsAppTourCommon):
 
     def test_99a_settings(self):
         """R99a, R100: the reminder channel and template in the settings."""
+        # Community's accounting test data has cash-basis taxes; with the
+        # company's cash-basis setting off, any change in the settings form
+        # shows Community's warning about it.
+        self.company.tax_exigibility = True
         self.start_tour(
             "/odoo/action-account.action_account_config",
             "payment_charge_request_whatsapp_settings_tour",

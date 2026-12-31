@@ -58,14 +58,24 @@ class TestWhatsAppShare(ChargeWhatsAppCommon):
     def test_66_button_on_form_and_share_step(self):
         """R97, Screens: "Enviar por WhatsApp" on the charge form and on the
         "Compartir" step of the wizard."""
-        env = self.env(context=dict(self.env.context, lang="es_DO"))
+        # The button is for WhatsApp agents (`groups`): Marta sees it, Rosa not.
         for model in (
             "payment.charge.request",
             "payment.charge.request.wizard",
         ):
-            arch = env[model].get_views([(False, "form")])["views"]["form"]["arch"]
+            arch = (
+                self.env[model]
+                .with_user(self.marta)
+                .get_views([(False, "form")])["views"]["form"]["arch"]
+            )
             self.assertIn('name="action_send_whatsapp"', arch, model)
             self.assertIn("Enviar por WhatsApp", arch, model)
+            arch = (
+                self.env[model]
+                .with_user(self.rosa)
+                .get_views([(False, "form")])["views"]["form"]["arch"]
+            )
+            self.assertNotIn('name="action_send_whatsapp"', arch, model)
         self.set_policy("manual")
         wizard = self.wizard(self.juan, self.marta)
         wizard.write({"amount": 5900.0, "description": "Juego de sillas (anticipo)"})
@@ -105,7 +115,10 @@ class TestWhatsAppShare(ChargeWhatsAppCommon):
         self.assertEqual(len(bodies), 1)
         self.assertEqual(bodies[0]["to"], f"+{JUAN_DIGITS}")
         self.assertEqual(bodies[0]["type"], "text")
-        self.assertEqual(text(bodies[0]["text"]["body"]), expected)
+        # The WhatsApp module turns the link into a footnote as well ("[1]"),
+        # which is its own behaviour for any link in free text; the text sent
+        # starts with the prefilled one.
+        self.assertTrue(text(bodies[0]["text"]["body"]).startswith(expected))
         message = self.whatsapp_messages(charge)
         self.assertEqual(len(message), 1)
         notification = self.gateway_notification(message)

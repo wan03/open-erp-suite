@@ -22,9 +22,7 @@
             name="model_id"
             ref="payment_charge_request.model_payment_charge_request"
         />
-        <field
-            name="body"
-        >Hola {{1}}, puede pagar {{2}} por {{3}} aquí: {{4}}</field>
+        <field name="body">Hola {{1}}, puede pagar {{2}} por {{3}} aquí: {{4}}</field>
         <field
             name="variable_ids"
             eval="[

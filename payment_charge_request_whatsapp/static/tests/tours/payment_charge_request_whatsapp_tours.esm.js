@@ -99,7 +99,8 @@ tours.add("payment_charge_request_whatsapp_share_tour", {
         },
         {
             content: "The share step offers WhatsApp, within the screen's width",
-            trigger: '.modal .o_charge_share_buttons button[name="action_send_whatsapp"]',
+            trigger:
+                '.modal .o_charge_share_buttons button[name="action_send_whatsapp"]',
             run: () => checkNoHorizontalScroll(".modal .modal-content"),
         },
         {
