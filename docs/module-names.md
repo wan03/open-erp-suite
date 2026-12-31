@@ -13,6 +13,7 @@ Every module of this repository, with a one-line purpose (see `standards/naming.
 | `website_seo_structured_data`              | Describe the business (type, contact, address, hours, returns) to search engines with JSON-LD on the home page.                 |
 | `mail_gateway_whatsapp_document`           | WhatsApp templates and replies from any document, with the 24-hour window, consent, statuses and retries.                       |
 | `mail_gateway_whatsapp_crm`                | WhatsApp buttons on leads, quotations and invoices; contacts from leads; leads from new conversations.                          |
+| `mail_gateway_whatsapp_helpdesk`           | Support tickets from WhatsApp: a number per support team, replies kept on the ticket, the `/soporte` command.                   |
 | `website_crm_lead_capture`                 | Website lead forms with tags, source and campaign, landing-page UTM without cookies, marketing consent and a honeypot.          |
 | `account_bill_receipt_match`               | Hold vendor bills that charge more than was received on their purchase orders until goods, a credit or a release arrive.        |
 | `account_bill_receipt_match_payment_batch` | Keep vendor bills on receipt hold out of OCA payment orders (auto-installed glue).                                              |

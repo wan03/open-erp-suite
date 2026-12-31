@@ -41,6 +41,38 @@ def _digits(value):
     return re.sub(r"\D", "", str(value or ""))
 
 
+class WhatsAppIncoming:
+    """What the handlers of R42 step 3 and ``_whatsapp_after_copy`` know of
+    the message being received, in the context key ``whatsapp_incoming``.
+    Handlers may append ``(event, record, other)`` tuples to ``events`` for
+    ``_whatsapp_after_copy``, which runs after the copy is posted."""
+
+    __slots__ = (
+        "message",
+        "kind",
+        "body",
+        "attachments",
+        "keyword_text",
+        "parent_wamid",
+        "copy",
+        "date",
+        "events",
+    )
+
+    def __init__(self, message, content, date):
+        self.message = message
+        self.kind = message.get("type") or ("text" if message.get("text") else "")
+        (
+            self.body,
+            self.attachments,
+            self.keyword_text,
+            self.parent_wamid,
+            self.copy,
+        ) = content
+        self.date = date
+        self.events = []
+
+
 def _timestamp(value):
     try:
         return datetime.fromtimestamp(int(value), tz=timezone.utc).replace(tzinfo=None)
@@ -332,7 +364,24 @@ class MailGatewayWhatsappService(models.AbstractModel):
         content = self._whatsapp_incoming_content(gateway, message)
         if content is None:
             return
-        body, attachments, keyword_text, parent_wamid, copy = content
+        incoming = WhatsAppIncoming(
+            message, content, _timestamp(message.get("timestamp"))
+        )
+        self.with_context(whatsapp_incoming=incoming)._whatsapp_receive_content(
+            gateway, message, contact, phone, bsuid, incoming
+        )
+
+    def _whatsapp_receive_content(
+        self, gateway, message, contact, phone, bsuid, incoming
+    ):
+        """Post a received message in its conversation and copy it to its
+        document (R42-R45)."""
+        wamid = message.get("id")
+        body = incoming.body
+        attachments = incoming.attachments
+        keyword_text = incoming.keyword_text
+        parent_wamid = incoming.parent_wamid
+        date = incoming.date
         author = self._whatsapp_find_author(gateway, phone, bsuid, contact)
         channel = self._whatsapp_find_conversation(gateway, phone, bsuid)
         if not channel:
@@ -348,7 +397,6 @@ class MailGatewayWhatsappService(models.AbstractModel):
         Consent = self.env["mail.whatsapp.consent"]
         phone_e164 = f"+{phone}" if phone else False
         Consent._whatsapp_attach_phone(company, phone_e164, bsuid)
-        date = _timestamp(message.get("timestamp"))
         parent = self._whatsapp_message_by_wamid(channel, parent_wamid)
         context_id = (message.get("context") or {}).get("id")
         quoted = self._whatsapp_message_by_wamid(channel, context_id)
@@ -378,7 +426,7 @@ class MailGatewayWhatsappService(models.AbstractModel):
             self._whatsapp_apply_keyword(
                 gateway, channel, phone_e164, bsuid, keyword_text, date
             )
-        if not copy:
+        if not incoming.copy:
             return
         document = self._whatsapp_reply_document(
             gateway, channel, quoted, author, phone, bsuid, contact
@@ -413,6 +461,13 @@ class MailGatewayWhatsappService(models.AbstractModel):
             new_message,
             {"gateway_thread_data": new_message.sudo().gateway_thread_data},
         ).bus_send()
+        self._whatsapp_after_copy(gateway, channel, document, copy_message)
+
+    def _whatsapp_after_copy(self, gateway, channel, document, copy_message):
+        """Hook run after a received message was copied to its document; the
+        context key ``whatsapp_incoming`` holds the message (WhatsAppIncoming)
+        and the events the handlers of R42 step 3 left."""
+        return None
 
     def _whatsapp_message_by_wamid(self, channel, wamid):
         """The conversation message of a wamid, incoming or outgoing."""

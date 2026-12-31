@@ -759,6 +759,12 @@ source = "suite"
 licence = "AGPL-3"
 covers = "WhatsApp on leads, quotations and invoices"
 
+# Support tickets from WhatsApp (survey V1, issue #274). In no profile.
+[module.mail_gateway_whatsapp_helpdesk]
+source = "suite"
+licence = "AGPL-3"
+covers = "Support tickets from WhatsApp conversations"
+
 [module.website_seo_structured_data]
 source = "suite"
 licence = "LGPL-3"
@@ -778,6 +784,13 @@ dependency_only = true
 [module.mail_gateway_whatsapp]
 source = "oca"
 repo = "OCA/social"
+licence = "AGPL-3"
+dependency_only = true
+
+# Tickets for mail_gateway_whatsapp_helpdesk (specs/mail_gateway_whatsapp_helpdesk.md 1.1)
+[module.helpdesk_mgmt]
+source = "oca"
+repo = "OCA/helpdesk"
 licence = "AGPL-3"
 dependency_only = true
 

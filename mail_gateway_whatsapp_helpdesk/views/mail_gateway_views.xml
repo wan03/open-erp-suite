@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 open-erp-suite contributors
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <record id="mail_gateway_form_view" model="ir.ui.view">
+        <field name="name">mail.gateway.form (in mail_gateway_whatsapp_helpdesk)</field>
+        <field name="model">mail.gateway</field>
+        <field
+            name="inherit_id"
+            ref="mail_gateway_whatsapp_document.mail_gateway_form_view"
+        />
+        <field name="arch" type="xml">
+            <!-- R2-R4, R23 and section 6: shown for the route "support" or when
+                 a support team is set (a number of another route may name one
+                 for /soporte, R26); the groups of steps 3 to 6 follow this one. -->
+            <group name="whatsapp_route" position="after">
+                <group
+                    name="whatsapp_support"
+                    string="Support"
+                    invisible="whatsapp_route != 'support' and not whatsapp_ticket_team_id"
+                >
+                    <field
+                        name="whatsapp_ticket_team_id"
+                        required="whatsapp_route == 'support'"
+                    />
+                    <field name="whatsapp_reopen_days" />
+                    <field name="whatsapp_reopen_stage_id" />
+                </group>
+            </group>
+        </field>
+    </record>
+</odoo>
