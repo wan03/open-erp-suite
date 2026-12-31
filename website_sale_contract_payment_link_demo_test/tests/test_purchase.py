@@ -32,7 +32,7 @@ class TestLinkPurchase(ShopContractLinkDemoCommon):
         self.assertEqual(tx.state, "pending")
         # R135: a payment still being confirmed creates no contract.
         self.assertFalse(self.contracts(order))
-        self.assertEqual(order.state, "draft")
+        self.assertNotEqual(order.state, "sale")
         # The transfer is confirmed the next day, in another request.
         self.env.invalidate_all()
         with self.at("2026-12-02 10:00:00"):

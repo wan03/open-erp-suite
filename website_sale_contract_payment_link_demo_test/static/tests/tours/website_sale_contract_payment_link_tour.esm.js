@@ -9,12 +9,13 @@ import * as tourUtils from "@website_sale/js/tours/tour_utils";
 import {registry} from "@web/core/registry";
 
 const LINK_TEXT = "You will pay each period with a link that we will email to you.";
+const RECURRENCE_LINK = `.o_website_sale_contract_recurrence:contains('${LINK_TEXT}')`;
 
 registry.category("web_tour.tours").add("website_sale_contract_payment_link_tour", {
     steps: () => [
         {
             content: "The product page says how later periods are paid (R134)",
-            trigger: `.o_website_sale_contract_recurrence:contains('${LINK_TEXT}')`,
+            trigger: RECURRENCE_LINK,
         },
         {
             content: "Add Plan Enlace mensual to the cart",
@@ -24,17 +25,12 @@ registry.category("web_tour.tours").add("website_sale_contract_payment_link_tour
         tourUtils.goToCart(),
         {
             content: "The cart line says it too (R134)",
-            trigger: `#cart_products .o_website_sale_contract_recurrence:contains('${LINK_TEXT}')`,
+            trigger: `#cart_products ${RECURRENCE_LINK}`,
         },
         {
-            content: "Check out",
+            content:
+                "Check out; the address is known, so the shop goes to the payment step",
             trigger: "a[name='website_sale_main_button'][href*='/shop/checkout']",
-            run: "click",
-            expectUnloadPage: true,
-        },
-        {
-            content: "Go on to the payment step",
-            trigger: "a[name='website_sale_main_button']",
             run: "click",
             expectUnloadPage: true,
         },
@@ -60,7 +56,8 @@ registry.category("web_tour.tours").add("website_sale_contract_payment_link_tour
         },
         {
             content: "Wire transfer asks nothing about saving (R132)",
-            trigger: "body:not(:has(input[name='o_payment_tokenize_checkbox']:visible))",
+            trigger:
+                "body:not(:has(input[name='o_payment_tokenize_checkbox']:visible))",
         },
         ...tourUtils.pay({expectUnloadPage: true, waitFinalizeYourPayment: true}),
         {

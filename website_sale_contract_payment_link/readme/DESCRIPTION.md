@@ -2,8 +2,8 @@ Contract products sold in the online shop when their contract is paid by a link 
 with each invoice (`contract_payment_link`), for customers who pay with a method that
 cannot be saved: a bank transfer, crypto, a wallet.
 
-- A cart whose contract products all belong to templates set to *Send a payment link
-  with each invoice* does not have to save a payment method. Every published provider is
+- A cart whose contract products all belong to templates set to _Send a payment link
+  with each invoice_ does not have to save a payment method. Every published provider is
   offered, including those that cannot save payment methods.
 - The product page, the cart line and the checkout summary of such a product say that
   each period is paid with a link sent by email.

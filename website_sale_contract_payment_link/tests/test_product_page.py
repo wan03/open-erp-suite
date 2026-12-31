@@ -77,12 +77,13 @@ class TestLinkPages(ShopContractLinkCommon, HttpCase):
         page = self.url_open(url).text
         self.assertIn(LINK_TEXT_EN, page)
         self.assertNotIn(TOKEN_TEXT_EN, page)
-        lang_es = self.env["res.lang"]._lang_get(LANG_ES)
-        page = self.url_open(f"/{lang_es.url_code}{url}").text
-        self.assertIn(LINK_TEXT_ES, page)
         page = self.url_open(self.plan_mensual.product_tmpl_id.website_url).text
         self.assertIn(TOKEN_TEXT_EN, page)
         self.assertNotIn(LINK_TEXT_EN, page)
+        # Last: the page in Spanish sets the visitor's language.
+        lang_es = self.env["res.lang"]._lang_get(LANG_ES)
+        page = self.url_open(f"/{lang_es.url_code}{url}").text
+        self.assertIn(LINK_TEXT_ES, page)
 
     def test_100_cart_line(self):
         """R134 (acceptance test 100): the cart line, and the checkout summary
