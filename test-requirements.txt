@@ -56,3 +56,6 @@ odoo-addon-sale_order_type==19.0.1.6.2.1
 # website_sale_resource_booking (#92, specs/oca-replacements.md §6 P14, W4): the OCA
 # module it extends, at the release the distribution lock resolves for 19.0.
 odoo-addon-sale_resource_booking==19.0.1.0.0.3
+# hr_timesheet_sheet_activity (#299, specs/services-survey.md §7 V10, T4): the OCA
+# timesheet sheets it adds reminders to, at the release it was ported against.
+odoo-addon-hr_timesheet_sheet==19.0.1.0.2

@@ -4,3 +4,4 @@
   - Ilyas \<irazor147@gmail.com\>
 - [PyTech](https://www.pytech.it):
   - Simone Rubino \<<simone.rubino@pytech.it>\>
+- open-erp-suite contributors

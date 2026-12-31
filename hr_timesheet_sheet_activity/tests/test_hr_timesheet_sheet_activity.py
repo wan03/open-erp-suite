@@ -1,5 +1,6 @@
 # Copyright 2020 Brainbean Apps (https://brainbeanapps.com)
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl.html).
+"""OCA's 18.0 tests, ported to 19.0 (``groups_id`` is ``group_ids`` since 19.0)."""
 
 from datetime import date
 
@@ -46,6 +47,17 @@ class TestHrTimesheetSheetActivity(common.TransactionCase):
                 "login": "user_1",
                 "email": "user-1@example.com",
                 "company_id": self.company_id.id,
+                # 19.0: hr_timesheet_sheet lets only timesheet users create sheets
+                "group_ids": [
+                    (
+                        6,
+                        0,
+                        [
+                            self.group_hr_timesheet_user.id,
+                            self.group_project_user.id,
+                        ],
+                    )
+                ],
             }
         )
         user_2 = self.ResUsers.sudo().create(
@@ -54,7 +66,7 @@ class TestHrTimesheetSheetActivity(common.TransactionCase):
                 "login": "user_2",
                 "email": "user-2@example.com",
                 "company_id": self.company_id.id,
-                "groups_id": [
+                "group_ids": [
                     (
                         6,
                         0,
@@ -173,6 +185,17 @@ class TestHrTimesheetSheetActivity(common.TransactionCase):
                 "login": "user_1",
                 "email": "user-1@example.com",
                 "company_id": self.company_id.id,
+                # 19.0: hr_timesheet_sheet lets only timesheet users create sheets
+                "group_ids": [
+                    (
+                        6,
+                        0,
+                        [
+                            self.group_hr_timesheet_user.id,
+                            self.group_project_user.id,
+                        ],
+                    )
+                ],
             }
         )
         user_2 = self.ResUsers.sudo().create(
@@ -181,7 +204,7 @@ class TestHrTimesheetSheetActivity(common.TransactionCase):
                 "login": "user_2",
                 "email": "user-2@example.com",
                 "company_id": self.company_id.id,
-                "groups_id": [
+                "group_ids": [
                     (
                         6,
                         0,
@@ -263,6 +286,17 @@ class TestHrTimesheetSheetActivity(common.TransactionCase):
                 "login": "user_1",
                 "email": "user-1@example.com",
                 "company_id": self.company_id.id,
+                # 19.0: hr_timesheet_sheet lets only timesheet users create sheets
+                "group_ids": [
+                    (
+                        6,
+                        0,
+                        [
+                            self.group_hr_timesheet_user.id,
+                            self.group_project_user.id,
+                        ],
+                    )
+                ],
             }
         )
         user_2 = self.ResUsers.sudo().create(
@@ -271,7 +305,7 @@ class TestHrTimesheetSheetActivity(common.TransactionCase):
                 "login": "user_2",
                 "email": "user-2@example.com",
                 "company_id": self.company_id.id,
-                "groups_id": [
+                "group_ids": [
                     (
                         6,
                         0,
@@ -353,6 +387,17 @@ class TestHrTimesheetSheetActivity(common.TransactionCase):
                 "login": "user_1",
                 "email": "user-1@example.com",
                 "company_id": self.company_id.id,
+                # 19.0: hr_timesheet_sheet lets only timesheet users create sheets
+                "group_ids": [
+                    (
+                        6,
+                        0,
+                        [
+                            self.group_hr_timesheet_user.id,
+                            self.group_project_user.id,
+                        ],
+                    )
+                ],
             }
         )
         user_2 = self.ResUsers.sudo().create(
@@ -361,7 +406,7 @@ class TestHrTimesheetSheetActivity(common.TransactionCase):
                 "login": "user_2",
                 "email": "user-2@example.com",
                 "company_id": self.company_id.id,
-                "groups_id": [
+                "group_ids": [
                     (
                         6,
                         0,
@@ -443,6 +488,17 @@ class TestHrTimesheetSheetActivity(common.TransactionCase):
                 "login": "user_1",
                 "email": "user-1@example.com",
                 "company_id": self.company_id.id,
+                # 19.0: hr_timesheet_sheet lets only timesheet users create sheets
+                "group_ids": [
+                    (
+                        6,
+                        0,
+                        [
+                            self.group_hr_timesheet_user.id,
+                            self.group_project_user.id,
+                        ],
+                    )
+                ],
             }
         )
         user_2 = self.ResUsers.sudo().create(
@@ -451,7 +507,7 @@ class TestHrTimesheetSheetActivity(common.TransactionCase):
                 "login": "user_2",
                 "email": "user-2@example.com",
                 "company_id": self.company_id.id,
-                "groups_id": [
+                "group_ids": [
                     (
                         6,
                         0,
