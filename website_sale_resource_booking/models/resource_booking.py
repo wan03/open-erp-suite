@@ -1,8 +1,8 @@
 # Copyright 2021 Tecnativa - Jairo Llopis
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
 
-from odoo import api, fields, models
-from odoo.tests import Form
+from odoo import Command, api, fields, models
+from odoo.tools import email_normalize
 
 
 class ResourceBooking(models.Model):
@@ -37,13 +37,18 @@ class ResourceBooking(models.Model):
                 "force_company",
                 self.env.user.company_id.id,
             )
-            partner = self.env["res.partner"].search(
-                [
-                    ("email", "=ilike", booking.prereserved_email),
-                    ("company_id", "in", [company_id, False]),
-                ],
-                limit=1,
-            )
+            # Match the whole address, never as a pattern: "_" and "%" are
+            # valid in an email but wildcards for "=ilike".
+            partner = self.env["res.partner"]
+            normalized = email_normalize(booking.prereserved_email)
+            if normalized:
+                partner = partner.search(
+                    [
+                        ("email_normalized", "=", normalized),
+                        ("company_id", "in", [company_id, False]),
+                    ],
+                    limit=1,
+                )
             if not partner:
                 partner = self.env["res.partner"].create(
                     {
@@ -71,20 +76,37 @@ class ResourceBooking(models.Model):
         affected.action_confirm()
         # Notify them
         for booking in affected:
-            share_f = Form(
-                self.env["portal.share"].with_context(
-                    active_id=booking.id,
-                    active_ids=booking.ids,
-                    active_model=booking._name,
-                    default_note=booking.requester_advice,
-                    default_partner_ids=[(4, booking.partner_id.id, 0)],
-                )
+            booking._send_portal_invitation()
+
+    def _send_portal_invitation(self):
+        """Queue the portal share email of this booking to its requester.
+
+        This is what filling the share wizard did: opening it computed the
+        share link, which gave the booking a new access token, so that the
+        wizard sends the tokenised link rather than a signup invitation.
+        """
+        self.ensure_one()
+        self._portal_ensure_token()
+        share = (
+            self.env["portal.share"]
+            .with_context(
+                active_id=self.id,
+                active_ids=self.ids,
+                active_model=self._name,
             )
-            share = share_f.save()
-            # Put invitations in mail queue
-            share.with_context(
-                mail_notify_force_send=False, mail_create_nosubscribe=True
-            ).action_send_mail()
+            .create(
+                {
+                    "res_model": self._name,
+                    "res_id": self.id,
+                    "partner_ids": [Command.link(self.partner_id.id)],
+                    "note": self.requester_advice,
+                }
+            )
+        )
+        # Put invitations in mail queue
+        share.with_context(
+            mail_notify_force_send=False, mail_create_nosubscribe=True
+        ).action_send_mail()
 
     @api.model
     def _cron_cancel_expired(self, domain=None):
