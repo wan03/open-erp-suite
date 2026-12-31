@@ -115,6 +115,7 @@ class PayrollSetup(models.TransientModel):
         self._check_manager()
         company = self.env.company
         self._ensure_partners(company)
+        company.l10n_do_payroll_structure("monthly")
         setup = self.create(
             {
                 "company_id": company.id,

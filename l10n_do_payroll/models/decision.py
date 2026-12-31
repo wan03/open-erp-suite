@@ -107,6 +107,8 @@ class PayrollDecision(models.Model):
         if collector is None:
             raise UserError(message)
         collector.error(message)
+        if code not in collector.missing_decisions:
+            collector.missing_decisions.append(code)
         return None
 
     def action_answer(self):

@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 open-erp-suite contributors
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<!-- R5, Appendix A.4: public holidays of 2026, as published by the Ministry of
+     Labour on 2025-11-05; the names are ours. -->
+<odoo noupdate="1">
+    <record id="holiday_2026_01_01" model="l10n_do.payroll.holiday">
+        <field name="date">2026-01-01</field>
+        <field name="name">Año Nuevo</field>
+        <field name="source">Ministerio de Trabajo, feriados de 2026 (05/11/2025)</field>
+    </record>
+    <record id="holiday_2026_01_05" model="l10n_do.payroll.holiday">
+        <field name="date">2026-01-05</field>
+        <field name="name">Día de los Santos Reyes (trasladado del 6 de enero)</field>
+        <field name="source">Ministerio de Trabajo, feriados de 2026 (05/11/2025)</field>
+    </record>
+    <record id="holiday_2026_01_21" model="l10n_do.payroll.holiday">
+        <field name="date">2026-01-21</field>
+        <field name="name">Día de Nuestra Señora de la Altagracia</field>
+        <field name="source">Ministerio de Trabajo, feriados de 2026 (05/11/2025)</field>
+    </record>
+    <record id="holiday_2026_01_26" model="l10n_do.payroll.holiday">
+        <field name="date">2026-01-26</field>
+        <field name="name">Día de Juan Pablo Duarte</field>
+        <field name="source">Ministerio de Trabajo, feriados de 2026 (05/11/2025)</field>
+    </record>
+    <record id="holiday_2026_02_27" model="l10n_do.payroll.holiday">
+        <field name="date">2026-02-27</field>
+        <field name="name">Día de la Independencia Nacional</field>
+        <field name="source">Ministerio de Trabajo, feriados de 2026 (05/11/2025)</field>
+    </record>
+    <record id="holiday_2026_04_03" model="l10n_do.payroll.holiday">
+        <field name="date">2026-04-03</field>
+        <field name="name">Viernes Santo</field>
+        <field name="source">Ministerio de Trabajo, feriados de 2026 (05/11/2025)</field>
+    </record>
+    <record id="holiday_2026_05_04" model="l10n_do.payroll.holiday">
+        <field name="date">2026-05-04</field>
+        <field name="name">Día del Trabajo (trasladado del 1 de mayo)</field>
+        <field name="source">Ministerio de Trabajo, feriados de 2026 (05/11/2025)</field>
+    </record>
+    <record id="holiday_2026_06_04" model="l10n_do.payroll.holiday">
+        <field name="date">2026-06-04</field>
+        <field name="name">Corpus Christi</field>
+        <field name="source">Ministerio de Trabajo, feriados de 2026 (05/11/2025)</field>
+    </record>
+    <record id="holiday_2026_08_16" model="l10n_do.payroll.holiday">
+        <field name="date">2026-08-16</field>
+        <field name="name">Día de la Restauración</field>
+        <field name="source">Ministerio de Trabajo, feriados de 2026 (05/11/2025)</field>
+    </record>
+    <record id="holiday_2026_09_24" model="l10n_do.payroll.holiday">
+        <field name="date">2026-09-24</field>
+        <field name="name">Día de Nuestra Señora de las Mercedes</field>
+        <field name="source">Ministerio de Trabajo, feriados de 2026 (05/11/2025)</field>
+    </record>
+    <record id="holiday_2026_11_09" model="l10n_do.payroll.holiday">
+        <field name="date">2026-11-09</field>
+        <field name="name">Día de la Constitución (trasladado del 6 de noviembre)</field>
+        <field name="source">Ministerio de Trabajo, feriados de 2026 (05/11/2025)</field>
+    </record>
+    <record id="holiday_2026_12_25" model="l10n_do.payroll.holiday">
+        <field name="date">2026-12-25</field>
+        <field name="name">Navidad</field>
+        <field name="source">Ministerio de Trabajo, feriados de 2026 (05/11/2025)</field>
+    </record>
+</odoo>

@@ -43,6 +43,22 @@ class ResCompany(models.Model):
         POSTING_MODES, string="Posting mode", default="payslip", required=True
     )
 
+    def l10n_do_payroll_structure(self, kind="monthly"):
+        """The company's Dominican structure of this kind (R6): the shipped one,
+        or a copy of it for this company, made when missing. Structures belong to
+        a company in OCA payroll."""
+        self.ensure_one()
+        Structure = self.env["hr.payroll.structure"].sudo()
+        structure = Structure.search(
+            [("company_id", "=", self.id), ("l10n_do_kind", "=", kind)],
+            order="id",
+            limit=1,
+        )
+        if structure:
+            return structure
+        template = self.env.ref(f"l10n_do_payroll.structure_{kind}").sudo()
+        return template.copy({"company_id": self.id, "code": template.code})
+
     def l10n_do_min_wage(self, date, collector):
         """The company's minimum wage on ``date`` (R30): the minimum of its size
         tier in the private non-sectorised sector, or its own sector figure.

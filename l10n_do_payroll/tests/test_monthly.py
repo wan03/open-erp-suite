@@ -3,6 +3,8 @@
 """Sections E and F of specs/l10n_do_payroll.md: the monthly payslip, with the
 acceptance tests 1-13 and 25-29. Every amount is compared to the cent."""
 
+from datetime import datetime
+
 from odoo import Command
 from odoo.exceptions import AccessError, UserError, ValidationError
 from odoo.tests import tagged
@@ -655,6 +657,7 @@ class TestStructure(DoMonthlyCase):
         )
         self.assertTrue(all(shipped.mapped("source")))
         schedule = self.calendar.copy({"name": "Horario de la empresa"})
+        self.manager.tz = "Europe/Madrid"
         Wizard = self.env["l10n_do.payroll.holiday.load"].with_user(self.manager)
         wizard = Wizard.create(
             {"year": 2026, "calendar_ids": [Command.set(schedule.ids)]}
@@ -665,8 +668,15 @@ class TestStructure(DoMonthlyCase):
         )
         self.assertEqual(len(leaves), 12)
         self.assertFalse(leaves.resource_id, "company-wide")
-        Wizard.create({"year": 2026, "calendar_ids": [Command.set(schedule.ids)]})
-        wizard.action_load()
+        new_year = leaves.filtered(lambda leave: leave.name == "Año Nuevo")
+        self.assertEqual(
+            (new_year.date_from, new_year.date_to),
+            (datetime(2026, 1, 1, 4, 0), datetime(2026, 1, 2, 3, 59, 59)),
+            "the whole day in Santo Domingo",
+        )
+        Wizard.create(
+            {"year": 2026, "calendar_ids": [Command.set(schedule.ids)]}
+        ).action_load()
         self.assertEqual(
             self.env["resource.calendar.leaves"].search_count(
                 [("calendar_id", "=", schedule.id)]
@@ -694,7 +704,10 @@ class TestStructure(DoMonthlyCase):
         """R6, R38, R54: the monthly structure has the pay items of R38 and its
         lines in the order of R54; the shipped rules can be changed only by
         payroll managers, and the structure can be copied."""
-        structure = self.env.ref("l10n_do_payroll.structure_monthly")
+        template = self.env.ref("l10n_do_payroll.structure_monthly")
+        structure = self.company.l10n_do_payroll_structure("monthly")
+        self.assertNotEqual(structure, template, "each company has its own")
+        self.assertEqual(structure.rule_ids, template.rule_ids)
         self.assertEqual(structure.name, "Nómina mensual RD")
         codes = structure.rule_ids.sorted("sequence").mapped("code")
         self.assertEqual(
@@ -804,9 +817,10 @@ class TestStructure(DoMonthlyCase):
                 "amount_fix": 100.0,
             }
         )
-        structure = self.env.ref("l10n_do_payroll.structure_monthly").copy()
-        with self.assertRaisesRegex(ValidationError, "PRIMA"):
+        structure = self.company.l10n_do_payroll_structure("monthly")
+        with self.assertRaises(ValidationError) as error:
             structure.rule_ids = [Command.link(rule.id)]
+        self.assertIn("PRIMA", str(error.exception))
         rule.write(
             {
                 "l10n_do_tss_base": "no",
@@ -816,12 +830,14 @@ class TestStructure(DoMonthlyCase):
                 "l10n_do_ordinary": "no",
             }
         )
-        with self.assertRaisesRegex(ValidationError, "PRIMA"):
+        with self.assertRaises(ValidationError) as error:
             structure.rule_ids = [Command.link(rule.id)]
+        self.assertIn("PRIMA", str(error.exception))
         rule.l10n_do_tss_field = "other"
         structure.rule_ids = [Command.link(rule.id)]
-        with self.assertRaisesRegex(ValidationError, "PRIMA"):
+        with self.assertRaises(ValidationError) as error:
             rule.l10n_do_isr = False
+        self.assertIn("PRIMA", str(error.exception))
 
     def test_r42_unknown_input_refused(self):
         """R42: a typed input whose code is not in the structure is refused,

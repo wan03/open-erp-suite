@@ -111,10 +111,7 @@ class DoPayrollData:
                 "date_version": start,
                 "contract_date_start": start,
                 "wage": wage,
-                "struct_id": (
-                    cls.env.ref("l10n_do_payroll.structure_monthly", False)
-                    or cls.env["hr.payroll.structure"]
-                ).id,
+                "struct_id": cls.company.l10n_do_payroll_structure("monthly").id,
                 "schedule_pay": "monthly",
                 "resource_calendar_id": (calendar or cls.calendar).id,
             }

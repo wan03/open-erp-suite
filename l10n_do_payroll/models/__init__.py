@@ -5,3 +5,5 @@ from . import setup
 from . import hr_payslip
 from . import hr_employee
 from . import employee_data
+from . import salary_rule
+from . import holiday

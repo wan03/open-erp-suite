@@ -1,0 +1,219 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 open-erp-suite contributors
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <record id="hr_payslip_view_form" model="ir.ui.view">
+        <field name="name">hr.payslip.form.l10n_do_payroll</field>
+        <field name="model">hr.payslip</field>
+        <field name="inherit_id" ref="payroll.hr_payslip_view_form" />
+        <field name="arch" type="xml">
+            <xpath expr="//sheet" position="before">
+                <field name="l10n_do_structure_kind" invisible="1" />
+            </xpath>
+            <xpath expr="//notebook" position="inside">
+                <page
+                    name="l10n_do_checks"
+                    string="Checks"
+                    invisible="not l10n_do_structure_kind"
+                >
+                    <field name="l10n_do_check_ids" nolabel="1">
+                        <list
+                            decoration-danger="severity == 'error'"
+                            decoration-warning="severity == 'warning'"
+                            decoration-info="severity == 'info'"
+                        >
+                            <field name="severity" />
+                            <field name="code" />
+                            <field name="message" />
+                        </list>
+                    </field>
+                </page>
+                <page
+                    name="l10n_do_payroll"
+                    string="Dominican payroll"
+                    invisible="not l10n_do_structure_kind"
+                >
+                    <group>
+                        <group string="Bases">
+                            <field name="l10n_do_base_tss" />
+                            <field name="l10n_do_sfs_base" />
+                            <field name="l10n_do_afp_base" />
+                            <field name="l10n_do_srl_base" />
+                            <field name="l10n_do_base_infotep" />
+                            <field name="l10n_do_other_pay_total" />
+                        </group>
+                        <group string="ISR">
+                            <field name="l10n_do_base_isr" />
+                            <field name="l10n_do_other_employers_pay" />
+                            <field name="l10n_do_isr_before_credits" />
+                            <field name="l10n_do_credit_ir13" />
+                            <field name="l10n_do_credit_ir18" />
+                            <field name="l10n_do_isr_withheld" />
+                            <field name="l10n_do_agent_rnc" />
+                        </group>
+                        <group string="Employee">
+                            <field name="l10n_do_id_type" />
+                            <field name="l10n_do_id_number" />
+                            <field name="l10n_do_dependant_count" />
+                            <field name="l10n_do_dependant_charge" />
+                        </group>
+                    </group>
+                    <separator string="Figures used" />
+                    <field name="l10n_do_figure_ids" nolabel="1">
+                        <list>
+                            <field name="code" />
+                            <field name="name" />
+                            <field name="value" />
+                            <field name="date_from" />
+                            <field name="state" />
+                            <field name="source" />
+                        </list>
+                    </field>
+                    <separator string="Decisions used" />
+                    <field name="l10n_do_decision_ids" nolabel="1">
+                        <list>
+                            <field name="code" />
+                            <field name="option_code" />
+                            <field name="option_name" />
+                            <field name="date_from" />
+                            <field name="user_id" />
+                            <field name="adviser" />
+                        </list>
+                    </field>
+                    <separator string="ISR credits used" />
+                    <field name="l10n_do_credit_use_ids" nolabel="1">
+                        <list>
+                            <field name="credit_id" />
+                            <field name="use" />
+                            <field name="amount" />
+                        </list>
+                    </field>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="hr_salary_rule_view_form" model="ir.ui.view">
+        <field name="name">hr.salary.rule.form.l10n_do_payroll</field>
+        <field name="model">hr.salary.rule</field>
+        <field name="inherit_id" ref="payroll.hr_salary_rule_view_form" />
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside">
+                <page name="l10n_do_flags" string="Dominican payroll">
+                    <group>
+                        <group>
+                            <field name="l10n_do_tss_base" />
+                            <field name="l10n_do_infotep_base" />
+                            <field name="l10n_do_isr" />
+                        </group>
+                        <group>
+                            <field name="l10n_do_irregular" />
+                            <field name="l10n_do_ordinary" />
+                            <field name="l10n_do_tss_field" />
+                            <field
+                                name="l10n_do_exempt_code"
+                                invisible="l10n_do_tss_field != 'exempt'"
+                                required="l10n_do_tss_field == 'exempt'"
+                            />
+                        </group>
+                    </group>
+                    <div class="text-muted">
+                        A pay item of a Dominican structure needs every one of these set, so that its tax and contribution treatment is known.
+                    </div>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="hr_payroll_structure_view_form" model="ir.ui.view">
+        <field name="name">hr.payroll.structure.form.l10n_do_payroll</field>
+        <field name="model">hr.payroll.structure</field>
+        <field name="inherit_id" ref="payroll.hr_payroll_structure_view_form" />
+        <field name="arch" type="xml">
+            <field name="parent_id" position="after">
+                <field name="l10n_do_kind" />
+            </field>
+        </field>
+    </record>
+
+    <record id="holiday_view_list" model="ir.ui.view">
+        <field name="name">l10n_do.payroll.holiday.list</field>
+        <field name="model">l10n_do.payroll.holiday</field>
+        <field name="arch" type="xml">
+            <list editable="bottom">
+                <field name="date" />
+                <field name="name" />
+                <field name="source" />
+                <field name="year" optional="hide" />
+            </list>
+        </field>
+    </record>
+
+    <record id="holiday_view_search" model="ir.ui.view">
+        <field name="name">l10n_do.payroll.holiday.search</field>
+        <field name="model">l10n_do.payroll.holiday</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name" />
+                <field name="year" />
+                <group>
+                    <filter name="group_year" string="Year" context="{'group_by': 'year'}" />
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_holidays" model="ir.actions.act_window">
+        <field name="name">Public holidays</field>
+        <field name="res_model">l10n_do.payroll.holiday</field>
+        <field name="view_mode">list</field>
+        <field name="context">{'search_default_group_year': 1}</field>
+    </record>
+
+    <menuitem
+        id="menu_holidays"
+        name="Public holidays"
+        parent="payroll.payroll_menu_configuration"
+        action="action_holidays"
+        sequence="42"
+    />
+
+    <record id="holiday_load_view_form" model="ir.ui.view">
+        <field name="name">l10n_do.payroll.holiday.load.form</field>
+        <field name="model">l10n_do.payroll.holiday.load</field>
+        <field name="arch" type="xml">
+            <form string="Load holidays">
+                <group>
+                    <field name="year" options="{'format': false}" />
+                    <field name="calendar_ids" widget="many2many_tags" />
+                </group>
+                <field name="holiday_ids" nolabel="1">
+                    <list>
+                        <field name="date" />
+                        <field name="name" />
+                        <field name="source" />
+                    </list>
+                </field>
+                <div class="text-muted">
+                    The holidays are added to each schedule as time off of the whole company. A holiday already on a schedule is not added twice. Other years are typed or imported in Payroll › Configuration › Public holidays.
+                </div>
+                <footer>
+                    <button
+                        name="action_load"
+                        type="object"
+                        string="Load holidays"
+                        class="btn-primary"
+                    />
+                    <button string="Cancel" special="cancel" class="btn-secondary" />
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_holiday_load" model="ir.actions.act_window">
+        <field name="name">Load holidays</field>
+        <field name="res_model">l10n_do.payroll.holiday.load</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+</odoo>

@@ -19,6 +19,11 @@
                         type="object"
                         string="Legal decisions"
                     />
+                    <button
+                        name="%(l10n_do_payroll.action_holiday_load)d"
+                        type="action"
+                        string="Load holidays"
+                    />
                 </header>
                 <sheet>
                     <div

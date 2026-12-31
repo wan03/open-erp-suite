@@ -1,0 +1,459 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 open-erp-suite contributors
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<!-- Section E of specs/l10n_do_payroll.md: the pay items and lines of the monthly
+     structure, in the order of R54. The rules read figures and decisions only
+     through the computation "do" (R7, R12). -->
+<odoo>
+    <record id="category_earnings" model="hr.salary.rule.category">
+        <field name="name">Earnings</field>
+        <field name="code">DO_DEV</field>
+        <field name="company_id" eval="False" />
+    </record>
+    <record id="category_totals" model="hr.salary.rule.category">
+        <field name="name">Totals</field>
+        <field name="code">DO_TOT</field>
+        <field name="company_id" eval="False" />
+    </record>
+    <record id="category_bases" model="hr.salary.rule.category">
+        <field name="name">Bases</field>
+        <field name="code">DO_BASE</field>
+        <field name="company_id" eval="False" />
+    </record>
+    <record id="category_deductions" model="hr.salary.rule.category">
+        <field name="name">Deductions</field>
+        <field name="code">DO_DED</field>
+        <field name="company_id" eval="False" />
+    </record>
+    <record id="category_isr_detail" model="hr.salary.rule.category">
+        <field name="name">ISR detail</field>
+        <field name="code">DO_ISRD</field>
+        <field name="company_id" eval="False" />
+    </record>
+    <record id="category_net" model="hr.salary.rule.category">
+        <field name="name">Net pay</field>
+        <field name="code">DO_NET</field>
+        <field name="company_id" eval="False" />
+    </record>
+    <record id="category_employer" model="hr.salary.rule.category">
+        <field name="name">Employer contributions</field>
+        <field name="code">DO_PAT</field>
+        <field name="company_id" eval="False" />
+    </record>
+    <record id="rule_do_sal" model="hr.salary.rule">
+        <field name="name">Salary</field>
+        <field name="code">DO_SAL</field>
+        <field name="sequence">100</field>
+        <field name="category_id" ref="category_earnings" />
+        <field name="company_id" eval="False" />
+        <field name="amount_select">code</field>
+        <field name="condition_select">none</field>
+        <field name="amount_python_compute">result = do.salary()</field>
+        <field name="l10n_do_tss_base">yes</field>
+        <field name="l10n_do_infotep_base">yes</field>
+        <field name="l10n_do_isr">taxable</field>
+        <field name="l10n_do_irregular">no</field>
+        <field name="l10n_do_ordinary">yes</field>
+        <field name="l10n_do_tss_field">salary</field>
+    </record>
+    <record id="rule_do_com" model="hr.salary.rule">
+        <field name="name">Commissions</field>
+        <field name="code">DO_COM</field>
+        <field name="sequence">110</field>
+        <field name="category_id" ref="category_earnings" />
+        <field name="company_id" eval="False" />
+        <field name="amount_select">code</field>
+        <field name="condition_select">python</field>
+        <field name="condition_python">result = do.has_input("DO_COM")</field>
+        <field name="amount_python_compute">result = do.input("DO_COM")</field>
+        <field name="l10n_do_tss_base">yes</field>
+        <field name="l10n_do_infotep_base">yes</field>
+        <field name="l10n_do_isr">taxable</field>
+        <field name="l10n_do_irregular">no</field>
+        <field name="l10n_do_ordinary">yes</field>
+        <field name="l10n_do_tss_field">salary</field>
+    </record>
+    <record id="rule_do_inc" model="hr.salary.rule">
+        <field name="name">Incentives and bonuses</field>
+        <field name="code">DO_INC</field>
+        <field name="sequence">120</field>
+        <field name="category_id" ref="category_earnings" />
+        <field name="company_id" eval="False" />
+        <field name="amount_select">code</field>
+        <field name="condition_select">python</field>
+        <field name="condition_python">result = do.has_input("DO_INC")</field>
+        <field name="amount_python_compute">result = do.input("DO_INC")</field>
+        <field name="l10n_do_tss_base">no</field>
+        <field name="l10n_do_infotep_base">no</field>
+        <field name="l10n_do_isr">taxable</field>
+        <field name="l10n_do_irregular">yes</field>
+        <field name="l10n_do_ordinary">no</field>
+        <field name="l10n_do_tss_field">other</field>
+    </record>
+    <record id="rule_do_hex" model="hr.salary.rule">
+        <field name="name">Overtime</field>
+        <field name="code">DO_HEX</field>
+        <field name="sequence">130</field>
+        <field name="category_id" ref="category_earnings" />
+        <field name="company_id" eval="False" />
+        <field name="amount_select">code</field>
+        <field name="condition_select">python</field>
+        <field name="condition_python">result = do.has_input("DO_HEX")</field>
+        <field name="amount_python_compute">result = do.input("DO_HEX")</field>
+        <field name="l10n_do_tss_base">no</field>
+        <field name="l10n_do_infotep_base">no</field>
+        <field name="l10n_do_isr">taxable</field>
+        <field name="l10n_do_irregular">yes</field>
+        <field name="l10n_do_ordinary">no</field>
+        <field name="l10n_do_tss_field">other</field>
+    </record>
+    <record id="rule_do_vac" model="hr.salary.rule">
+        <field name="name">Vacation</field>
+        <field name="code">DO_VAC</field>
+        <field name="sequence">140</field>
+        <field name="category_id" ref="category_earnings" />
+        <field name="company_id" eval="False" />
+        <field name="amount_select">code</field>
+        <field name="condition_select">python</field>
+        <field name="condition_python">result = do.has_input("DO_VAC")</field>
+        <field name="amount_python_compute">result = do.input("DO_VAC")</field>
+        <field name="l10n_do_tss_base">d7</field>
+        <field name="l10n_do_infotep_base">no</field>
+        <field name="l10n_do_isr">taxable</field>
+        <field name="l10n_do_irregular">no</field>
+        <field name="l10n_do_ordinary">yes</field>
+        <field name="l10n_do_tss_field">d7</field>
+    </record>
+    <record id="rule_do_bvac" model="hr.salary.rule">
+        <field name="name">Vacation bonus</field>
+        <field name="code">DO_BVAC</field>
+        <field name="sequence">150</field>
+        <field name="category_id" ref="category_earnings" />
+        <field name="company_id" eval="False" />
+        <field name="amount_select">code</field>
+        <field name="condition_select">python</field>
+        <field name="condition_python">result = do.has_input("DO_BVAC")</field>
+        <field name="amount_python_compute">result = do.input("DO_BVAC")</field>
+        <field name="l10n_do_tss_base">no</field>
+        <field name="l10n_do_infotep_base">no</field>
+        <field name="l10n_do_isr">taxable</field>
+        <field name="l10n_do_irregular">yes</field>
+        <field name="l10n_do_ordinary">no</field>
+        <field name="l10n_do_tss_field">other</field>
+    </record>
+    <record id="rule_do_otr" model="hr.salary.rule">
+        <field name="name">Other taxable pay</field>
+        <field name="code">DO_OTR</field>
+        <field name="sequence">160</field>
+        <field name="category_id" ref="category_earnings" />
+        <field name="company_id" eval="False" />
+        <field name="amount_select">code</field>
+        <field name="condition_select">python</field>
+        <field name="condition_python">result = do.has_input("DO_OTR")</field>
+        <field name="amount_python_compute">result = do.input("DO_OTR")</field>
+        <field name="l10n_do_tss_base">no</field>
+        <field name="l10n_do_infotep_base">no</field>
+        <field name="l10n_do_isr">taxable</field>
+        <field name="l10n_do_irregular">yes</field>
+        <field name="l10n_do_ordinary">no</field>
+        <field name="l10n_do_tss_field">other</field>
+    </record>
+    <record id="rule_do_viat" model="hr.salary.rule">
+        <field name="name">Travel allowances</field>
+        <field name="code">DO_VIAT</field>
+        <field name="sequence">170</field>
+        <field name="category_id" ref="category_earnings" />
+        <field name="company_id" eval="False" />
+        <field name="amount_select">code</field>
+        <field name="condition_select">python</field>
+        <field name="condition_python">result = do.has_input("DO_VIAT")</field>
+        <field name="amount_python_compute">result = do.input("DO_VIAT")</field>
+        <field name="l10n_do_tss_base">no</field>
+        <field name="l10n_do_infotep_base">no</field>
+        <field name="l10n_do_isr">exempt</field>
+        <field name="l10n_do_irregular">no</field>
+        <field name="l10n_do_ordinary">no</field>
+        <field name="l10n_do_tss_field">exempt</field>
+        <field name="l10n_do_exempt_code">02</field>
+    </record>
+    <record id="rule_do_reemb" model="hr.salary.rule">
+        <field name="name">Education credit refund</field>
+        <field name="code">DO_REEMB</field>
+        <field name="sequence">180</field>
+        <field name="category_id" ref="category_earnings" />
+        <field name="company_id" eval="False" />
+        <field name="amount_select">code</field>
+        <field name="condition_select">python</field>
+        <field name="condition_python">result = do.education_refund() &gt; 0</field>
+        <field name="amount_python_compute">result = do.education_refund()</field>
+        <field name="l10n_do_tss_base">no</field>
+        <field name="l10n_do_infotep_base">no</field>
+        <field name="l10n_do_isr">outside</field>
+        <field name="l10n_do_irregular">no</field>
+        <field name="l10n_do_ordinary">no</field>
+        <field name="l10n_do_tss_field">none</field>
+    </record>
+    <record id="rule_do_bruto" model="hr.salary.rule">
+        <field name="name">Total earnings</field>
+        <field name="code">DO_BRUTO</field>
+        <field name="sequence">200</field>
+        <field name="category_id" ref="category_totals" />
+        <field name="company_id" eval="False" />
+        <field name="amount_select">code</field>
+        <field name="condition_select">none</field>
+        <field name="amount_python_compute">result = do.money(categories.DO_DEV)</field>
+    </record>
+    <record id="rule_do_base_tss" model="hr.salary.rule">
+        <field name="name">TSS base</field>
+        <field name="code">DO_BASE_TSS</field>
+        <field name="sequence">210</field>
+        <field name="category_id" ref="category_bases" />
+        <field name="company_id" eval="False" />
+        <field name="amount_select">code</field>
+        <field name="condition_select">none</field>
+        <field name="amount_python_compute">result = do.amount("DO_BASE_TSS")</field>
+    </record>
+    <record id="rule_do_base_infotep" model="hr.salary.rule">
+        <field name="name">INFOTEP base</field>
+        <field name="code">DO_BASE_INFOTEP</field>
+        <field name="sequence">220</field>
+        <field name="category_id" ref="category_bases" />
+        <field name="company_id" eval="False" />
+        <field name="amount_select">code</field>
+        <field name="condition_select">none</field>
+        <field name="amount_python_compute">result = do.amount("DO_BASE_INFOTEP")</field>
+    </record>
+    <record id="rule_do_sfs" model="hr.salary.rule">
+        <field name="name">SFS (employee)</field>
+        <field name="code">DO_SFS</field>
+        <field name="sequence">300</field>
+        <field name="category_id" ref="category_deductions" />
+        <field name="company_id" eval="False" />
+        <field name="amount_select">code</field>
+        <field name="condition_select">none</field>
+        <field name="amount_python_compute">result = do.amount("DO_SFS")</field>
+    </record>
+    <record id="rule_do_afp" model="hr.salary.rule">
+        <field name="name">AFP (employee)</field>
+        <field name="code">DO_AFP</field>
+        <field name="sequence">310</field>
+        <field name="category_id" ref="category_deductions" />
+        <field name="company_id" eval="False" />
+        <field name="amount_select">code</field>
+        <field name="condition_select">none</field>
+        <field name="amount_python_compute">result = do.amount("DO_AFP")</field>
+    </record>
+    <record id="rule_do_dep" model="hr.salary.rule">
+        <field name="name">Additional dependants</field>
+        <field name="code">DO_DEP</field>
+        <field name="sequence">320</field>
+        <field name="category_id" ref="category_deductions" />
+        <field name="company_id" eval="False" />
+        <field name="amount_select">code</field>
+        <field name="condition_select">python</field>
+        <field name="condition_python">result = do.dependants() &gt; 0</field>
+        <field name="amount_python_compute">result = do.amount("DO_DEP_CHARGE")
+result_qty = do.dependants()</field>
+    </record>
+    <record id="rule_do_base_isr" model="hr.salary.rule">
+        <field name="name">ISR base of the month</field>
+        <field name="code">DO_BASE_ISR</field>
+        <field name="sequence">400</field>
+        <field name="category_id" ref="category_bases" />
+        <field name="company_id" eval="False" />
+        <field name="amount_select">code</field>
+        <field name="condition_select">none</field>
+        <field name="amount_python_compute">result = do.amount("DO_BASE_ISR")</field>
+    </record>
+    <record id="rule_do_isr_bruto" model="hr.salary.rule">
+        <field name="name">ISR before credits</field>
+        <field name="code">DO_ISR_BRUTO</field>
+        <field name="sequence">410</field>
+        <field name="category_id" ref="category_isr_detail" />
+        <field name="company_id" eval="False" />
+        <field name="amount_select">code</field>
+        <field name="condition_select">none</field>
+        <field name="amount_python_compute">result = do.amount("DO_ISR_BRUTO")</field>
+    </record>
+    <record id="rule_do_cred_ir13" model="hr.salary.rule">
+        <field name="name">Balance in favour (IR-13)</field>
+        <field name="code">DO_CRED_IR13</field>
+        <field name="sequence">420</field>
+        <field name="category_id" ref="category_isr_detail" />
+        <field name="company_id" eval="False" />
+        <field name="amount_select">code</field>
+        <field name="condition_select">python</field>
+        <field name="condition_python">result = do.amount("DO_CRED_IR13") &gt; 0</field>
+        <field name="amount_python_compute">result = do.amount("DO_CRED_IR13")</field>
+    </record>
+    <record id="rule_do_cred_ir18" model="hr.salary.rule">
+        <field name="name">Education credit (IR-18)</field>
+        <field name="code">DO_CRED_IR18</field>
+        <field name="sequence">430</field>
+        <field name="category_id" ref="category_isr_detail" />
+        <field name="company_id" eval="False" />
+        <field name="amount_select">code</field>
+        <field name="condition_select">python</field>
+        <field name="condition_python">result = do.amount("DO_CRED_IR18") &gt; 0</field>
+        <field name="amount_python_compute">result = do.amount("DO_CRED_IR18")</field>
+    </record>
+    <record id="rule_do_isr" model="hr.salary.rule">
+        <field name="name">ISR withheld</field>
+        <field name="code">DO_ISR</field>
+        <field name="sequence">440</field>
+        <field name="category_id" ref="category_deductions" />
+        <field name="company_id" eval="False" />
+        <field name="amount_select">code</field>
+        <field name="condition_select">none</field>
+        <field name="amount_python_compute">result = do.amount("DO_ISR")</field>
+    </record>
+    <record id="rule_do_ant" model="hr.salary.rule">
+        <field name="name">Salary advance</field>
+        <field name="code">DO_ANT</field>
+        <field name="sequence">500</field>
+        <field name="category_id" ref="category_deductions" />
+        <field name="company_id" eval="False" />
+        <field name="amount_select">code</field>
+        <field name="condition_select">python</field>
+        <field name="condition_python">result = do.has_input("DO_ANT")</field>
+        <field name="amount_python_compute">result = do.input("DO_ANT")</field>
+    </record>
+    <record id="rule_do_desc" model="hr.salary.rule">
+        <field name="name">Other deductions</field>
+        <field name="code">DO_DESC</field>
+        <field name="sequence">510</field>
+        <field name="category_id" ref="category_deductions" />
+        <field name="company_id" eval="False" />
+        <field name="amount_select">code</field>
+        <field name="condition_select">python</field>
+        <field name="condition_python">result = do.has_input("DO_DESC")</field>
+        <field name="amount_python_compute">result = do.input("DO_DESC")</field>
+    </record>
+    <record id="rule_do_total_desc" model="hr.salary.rule">
+        <field name="name">Total deductions</field>
+        <field name="code">DO_TOTAL_DESC</field>
+        <field name="sequence">600</field>
+        <field name="category_id" ref="category_totals" />
+        <field name="company_id" eval="False" />
+        <field name="amount_select">code</field>
+        <field name="condition_select">none</field>
+        <field name="amount_python_compute">result = do.money(categories.DO_DED)</field>
+    </record>
+    <record id="rule_do_neto" model="hr.salary.rule">
+        <field name="name">Net pay</field>
+        <field name="code">DO_NETO</field>
+        <field name="sequence">700</field>
+        <field name="category_id" ref="category_net" />
+        <field name="company_id" eval="False" />
+        <field name="amount_select">code</field>
+        <field name="condition_select">none</field>
+        <field name="amount_python_compute">result = do.money(DO_BRUTO - DO_TOTAL_DESC)</field>
+    </record>
+    <record id="rule_do_sfs_pat" model="hr.salary.rule">
+        <field name="name">SFS (employer)</field>
+        <field name="code">DO_SFS_PAT</field>
+        <field name="sequence">800</field>
+        <field name="category_id" ref="category_employer" />
+        <field name="company_id" eval="False" />
+        <field name="amount_select">code</field>
+        <field name="condition_select">none</field>
+        <field name="amount_python_compute">result = do.amount("DO_SFS_PAT")</field>
+    </record>
+    <record id="rule_do_afp_pat" model="hr.salary.rule">
+        <field name="name">AFP (employer)</field>
+        <field name="code">DO_AFP_PAT</field>
+        <field name="sequence">810</field>
+        <field name="category_id" ref="category_employer" />
+        <field name="company_id" eval="False" />
+        <field name="amount_select">code</field>
+        <field name="condition_select">none</field>
+        <field name="amount_python_compute">result = do.amount("DO_AFP_PAT")</field>
+    </record>
+    <record id="rule_do_srl" model="hr.salary.rule">
+        <field name="name">SRL</field>
+        <field name="code">DO_SRL</field>
+        <field name="sequence">820</field>
+        <field name="category_id" ref="category_employer" />
+        <field name="company_id" eval="False" />
+        <field name="amount_select">code</field>
+        <field name="condition_select">none</field>
+        <field name="amount_python_compute">result = do.amount("DO_SRL")</field>
+    </record>
+    <record id="rule_do_infotep" model="hr.salary.rule">
+        <field name="name">INFOTEP</field>
+        <field name="code">DO_INFOTEP</field>
+        <field name="sequence">830</field>
+        <field name="category_id" ref="category_employer" />
+        <field name="company_id" eval="False" />
+        <field name="amount_select">code</field>
+        <field name="condition_select">none</field>
+        <field name="amount_python_compute">result = do.amount("DO_INFOTEP")</field>
+    </record>
+    <record id="rule_do_costo_pat" model="hr.salary.rule">
+        <field name="name">Employer cost</field>
+        <field name="code">DO_COSTO_PAT</field>
+        <field name="sequence">900</field>
+        <field name="category_id" ref="category_totals" />
+        <field name="company_id" eval="False" />
+        <field name="amount_select">code</field>
+        <field name="condition_select">none</field>
+        <field name="amount_python_compute">result = do.money(categories.DO_PAT)</field>
+    </record>
+    <record id="input_do_com" model="hr.rule.input">
+        <field name="name">Commissions</field>
+        <field name="code">DO_COM</field>
+        <field name="input_id" ref="rule_do_com" />
+    </record>
+    <record id="input_do_inc" model="hr.rule.input">
+        <field name="name">Incentives and bonuses</field>
+        <field name="code">DO_INC</field>
+        <field name="input_id" ref="rule_do_inc" />
+    </record>
+    <record id="input_do_hex" model="hr.rule.input">
+        <field name="name">Overtime</field>
+        <field name="code">DO_HEX</field>
+        <field name="input_id" ref="rule_do_hex" />
+    </record>
+    <record id="input_do_vac" model="hr.rule.input">
+        <field name="name">Vacation</field>
+        <field name="code">DO_VAC</field>
+        <field name="input_id" ref="rule_do_vac" />
+    </record>
+    <record id="input_do_bvac" model="hr.rule.input">
+        <field name="name">Vacation bonus</field>
+        <field name="code">DO_BVAC</field>
+        <field name="input_id" ref="rule_do_bvac" />
+    </record>
+    <record id="input_do_otr" model="hr.rule.input">
+        <field name="name">Other taxable pay</field>
+        <field name="code">DO_OTR</field>
+        <field name="input_id" ref="rule_do_otr" />
+    </record>
+    <record id="input_do_viat" model="hr.rule.input">
+        <field name="name">Travel allowances</field>
+        <field name="code">DO_VIAT</field>
+        <field name="input_id" ref="rule_do_viat" />
+    </record>
+    <record id="input_do_ant" model="hr.rule.input">
+        <field name="name">Salary advance</field>
+        <field name="code">DO_ANT</field>
+        <field name="input_id" ref="rule_do_ant" />
+    </record>
+    <record id="input_do_desc" model="hr.rule.input">
+        <field name="name">Other deductions</field>
+        <field name="code">DO_DESC</field>
+        <field name="input_id" ref="rule_do_desc" />
+    </record>
+    <record id="input_do_otros_empl" model="hr.rule.input">
+        <field name="name">Other employers' pay this month</field>
+        <field name="code">DO_OTROS_EMPL</field>
+        <field name="input_id" ref="rule_do_base_isr" />
+    </record>
+    <record id="structure_monthly" model="hr.payroll.structure">
+        <field name="name">Nómina mensual RD</field>
+        <field name="code">DO_MENSUAL</field>
+        <field name="company_id" ref="base.main_company" />
+        <field name="l10n_do_kind">monthly</field>
+        <field name="rule_ids" eval="[Command.set([ref('rule_do_sal'), ref('rule_do_com'), ref('rule_do_inc'), ref('rule_do_hex'), ref('rule_do_vac'), ref('rule_do_bvac'), ref('rule_do_otr'), ref('rule_do_viat'), ref('rule_do_reemb'), ref('rule_do_bruto'), ref('rule_do_base_tss'), ref('rule_do_base_infotep'), ref('rule_do_sfs'), ref('rule_do_afp'), ref('rule_do_dep'), ref('rule_do_base_isr'), ref('rule_do_isr_bruto'), ref('rule_do_cred_ir13'), ref('rule_do_cred_ir18'), ref('rule_do_isr'), ref('rule_do_ant'), ref('rule_do_desc'), ref('rule_do_total_desc'), ref('rule_do_neto'), ref('rule_do_sfs_pat'), ref('rule_do_afp_pat'), ref('rule_do_srl'), ref('rule_do_infotep'), ref('rule_do_costo_pat')])]" />
+    </record>
+</odoo>

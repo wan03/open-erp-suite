@@ -158,6 +158,18 @@ class HrVersion(models.Model):
         )
         return self.sudo().wage / divisor
 
+    def l10n_do_weekly_hours(self):
+        """The hours a week of the version's schedule (R67, R71)."""
+        self.ensure_one()
+        calendar = self.resource_calendar_id
+        hours = sum(
+            attendance.hour_to - attendance.hour_from
+            for attendance in calendar.attendance_ids.filtered(
+                lambda a: a.day_period != "lunch" and not a.display_type
+            )
+        )
+        return hours / 2 if calendar.two_weeks_calendar else hours
+
     def l10n_do_working_day_hours(self):
         """The hours of the normal working day: the longest day of the version's
         schedule (8 on the 44-hour schedule, whose Saturday is shorter)."""
