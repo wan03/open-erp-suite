@@ -8,6 +8,8 @@
 <odoo>
     <record id="route_warehouse0_rental" model="stock.route">
         <field name="name">Rent</field>
+        <!-- Shared by every company: each warehouse gets its own rules. -->
+        <field name="company_id" eval="False" />
         <field name="sequence">100</field>
         <field name="warehouse_selectable" eval="True" />
         <field name="product_selectable" eval="False" />
@@ -15,6 +17,7 @@
 
     <record id="route_warehouse0_sell_rented_product" model="stock.route">
         <field name="name">Sell Rented Product</field>
+        <field name="company_id" eval="False" />
         <field name="sequence">100</field>
     </record>
 

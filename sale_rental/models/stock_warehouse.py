@@ -33,10 +33,8 @@ class StockWarehouse(models.Model):
         domain="[('usage', '=', 'internal'), ('company_id', '=', company_id)]",
     )
     rental_allowed = fields.Boolean()
-    rental_route_id = fields.Many2one("stock.route", string="Rental Route")
-    sell_rented_product_route_id = fields.Many2one(
-        "stock.route", string="Sell Rented Product Route"
-    )
+    rental_route_id = fields.Many2one("stock.route")
+    sell_rented_product_route_id = fields.Many2one("stock.route")
 
     @api.onchange("rental_allowed")
     def _onchange_rental_allowed(self):
@@ -141,7 +139,7 @@ class StockWarehouse(models.Model):
                         ("name", "ilike", "Rental"),
                         ("location_id", "=", wh.view_location_id.id),
                         ("usage", "=", "view"),
-                        ("company_id", "=", self.company_id.id),
+                        ("company_id", "=", wh.company_id.id),
                     ],
                     limit=1,
                 )
@@ -151,7 +149,7 @@ class StockWarehouse(models.Model):
                             "name": "Rental",
                             "location_id": wh.view_location_id.id,
                             "usage": "view",
-                            "company_id": self.company_id.id,
+                            "company_id": wh.company_id.id,
                         }
                     )
                     slo.browse(view_loc.id).name = self.env._("Rental")
@@ -164,7 +162,7 @@ class StockWarehouse(models.Model):
                     [
                         ("name", "ilike", "Rental In"),
                         ("location_id", "=", wh.rental_view_location_id.id),
-                        ("company_id", "=", self.company_id.id),
+                        ("company_id", "=", wh.company_id.id),
                     ],
                     limit=1,
                 )
@@ -173,7 +171,7 @@ class StockWarehouse(models.Model):
                         {
                             "name": "Rental In",
                             "location_id": wh.rental_view_location_id.id,
-                            "company_id": self.company_id.id,
+                            "company_id": wh.company_id.id,
                         }
                     )
                     slo.browse(in_loc.id).name = self.env._("Rental In")
@@ -186,7 +184,7 @@ class StockWarehouse(models.Model):
                     [
                         ("name", "ilike", "Rental Out"),
                         ("location_id", "=", wh.rental_view_location_id.id),
-                        ("company_id", "=", self.company_id.id),
+                        ("company_id", "=", wh.company_id.id),
                     ],
                     limit=1,
                 )
@@ -195,7 +193,7 @@ class StockWarehouse(models.Model):
                         {
                             "name": "Rental Out",
                             "location_id": wh.rental_view_location_id.id,
-                            "company_id": self.company_id.id,
+                            "company_id": wh.company_id.id,
                         }
                     )
                     slo.browse(out_loc.id).name = self.env._("Rental Out")
@@ -203,6 +201,23 @@ class StockWarehouse(models.Model):
                         "New out rental stock location created ID %d", out_loc.id
                     )
                 wh.rental_out_location_id = out_loc.id
+
+    def _get_rental_rules(self):
+        """The rental rules of this warehouse, archived ones included."""
+        self.ensure_one()
+        routes = self.env.ref("sale_rental.route_warehouse0_rental") | self.env.ref(
+            "sale_rental.route_warehouse0_sell_rented_product"
+        )
+        return (
+            self.env["stock.rule"]
+            .with_context(active_test=False)
+            .search(
+                [
+                    ("route_id", "in", routes.ids),
+                    ("warehouse_id", "=", self.id),
+                ]
+            )
+        )
 
     def write(self, vals):
         if "rental_allowed" in vals:
@@ -219,33 +234,20 @@ class StockWarehouse(models.Model):
                         "sell_rented_product_route_id": sell_rented_route.id,
                     }
                 )
-                rental_rules = self.env["stock.rule"].search(
-                    [
-                        ("route_id", "in", [rental_route.id, sell_rented_route.id]),
-                        ("active", "=", False),
-                    ]
-                )
-                if rental_rules:
-                    rental_rules.write({"active": True})
-                else:
-                    for rule_vals in self._get_rental_push_pull_rules():
-                        self.env["stock.rule"].create(rule_vals)
+                # Each warehouse has its own rules: reactivate them if they were
+                # archived, create them the first time.
+                for wh in self:
+                    rental_rules = wh._get_rental_rules()
+                    if rental_rules:
+                        rental_rules.filtered(lambda rule: not rule.active).write(
+                            {"active": True}
+                        )
+                    else:
+                        for rule_vals in wh._get_rental_push_pull_rules():
+                            self.env["stock.rule"].create(rule_vals)
             else:
                 for wh in self:
-                    rules_to_archive = self.env["stock.rule"].search(
-                        [
-                            (
-                                "route_id",
-                                "in",
-                                (
-                                    wh.rental_route_id.id,
-                                    wh.sell_rented_product_route_id.id,
-                                ),
-                            ),
-                            ("company_id", "=", wh.company_id.id),
-                        ]
-                    )
-                    rules_to_archive.write({"active": False})
+                    wh._get_rental_rules().write({"active": False})
                     wh.write(
                         {
                             "route_ids": [(3, rental_route.id)],

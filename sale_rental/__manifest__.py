@@ -9,8 +9,10 @@
     "category": "Sales",
     "license": "AGPL-3",
     "summary": "Manage Rental of Products",
-    "author": "Akretion, Sodexis, Odoo Community Association (OCA)",
+    "author": "Akretion, Sodexis, Odoo Community Association (OCA), "
+    "open-erp-suite contributors",
     "maintainers": ["alexis-via"],
+    "development_status": "Beta",
     "website": "https://github.com/OCA/vertical-rental",
     "depends": ["sale_start_end_dates", "sale_stock", "sales_team"],
     "data": [
@@ -27,5 +29,5 @@
         "views/res_config_settings_views.xml",
     ],
     "demo": ["demo/rental_demo.xml"],
-    "installable": False,
+    "installable": True,
 }

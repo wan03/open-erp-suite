@@ -24,90 +24,44 @@ msgstr ""
 #: model:ir.model.fields,help:sale_rental.field_sale_rental__out_state
 #: model:ir.model.fields,help:sale_rental.field_sale_rental__sell_state
 msgid ""
-"* New: When the stock move is created and not yet confirmed.\n"
-"* Waiting Another Move: This state can be seen when a move is waiting for "
-"another one, for example in a chained flow.\n"
-"* Waiting Availability: This state is reached when the procurement "
-"resolution is not straight forward. It may need the scheduler to run, a "
-"component to be manufactured...\n"
-"* Available: When products are reserved, it is set to 'Available'.\n"
-"* Done: When the shipment is processed, the state is 'Done'."
+"* New: The stock move is created but not confirmed.\n"
+"* Waiting Another Move: A linked stock move should be done before this one.\n"
+"* Waiting: The stock move is confirmed but the product can't be reserved.\n"
+"* Available: The product of the stock move is reserved.\n"
+"* Done: The product has been transferred and the transfer has been confirmed."
 msgstr ""
-"* Nuovo: quando il movimento di magazzino è creato ma non ancora "
-"confermato.\n"
-"* Attesa altro movimento: questo stato si attiva quando un movimento è in "
-"attesa dI un altro, per esempio in un flusso concatenato.\n"
-"* Attesa disponibilità: questo stato viene raggiunto quando il completamento "
-"dell'approvvigionamento non è semplice. Richiede l'esecuzione della "
-"schedulazione, la lavorazione di un componente...\n"
-"* Disponibile: quando i prodotti sono prenotati, è impostato a "
-"'Disponibile'.\n"
-"* Eseguito: quando la spedizione viene elaborata, lo stato è 'Eseguito'."
 
 #. module: sale_rental
 #: model:mail.template,body_html:sale_rental.mail_template_rental_return_reminder
 msgid ""
 "<div>\n"
-"            <p>Hello <t t-out=\"object.partner_id.name or 'Customer'\"></t>,"
-"</p>\n"
-"            <p>This is a friendly reminder that your rented item\n"
-"                <strong><t t-out=\"object.rented_product_id.display_name\"></"
-"t></strong>\n"
-"                is due for return on <strong><t t-out=\"object.end_date\"></"
-"t></strong>.\n"
+"                <p>Hello <t t-out=\"object.partner_id.name or 'Customer'\"/>,</p>\n"
+"                <p>This is a friendly reminder that your rented item\n"
+"                <strong>\n"
+"                    <t t-out=\"object.rented_product_id.display_name\"/>\n"
+"                </strong>\n"
+"                is due for return on <strong>\n"
+"                    <t t-out=\"object.end_date\"/>\n"
+"                </strong>.\n"
 "            </p>\n"
 "\n"
-"            <p><strong>Rental details</strong></p>\n"
-"            <ul>\n"
-"                <li>Customer: <t t-out=\"object.partner_id.display_name\"></"
-"t></li>\n"
-"                <li>Rental service: <t t-"
-"out=\"object.rental_product_id.display_name\"></t></li>\n"
-"                <li>Start date: <t t-out=\"object.start_date\"></t></li>\n"
-"                <li>Return date: <t t-out=\"object.end_date\"></t></li>\n"
-"                <li>Quantity: <t t-out=\"object.rental_qty\"></t></li>\n"
-"                <li>SO: <t t-out=\"object.start_order_id.name or ''\"></t></"
-"li>\n"
-"            </ul>\n"
+"                <p>\n"
+"                    <strong>Rental details</strong>\n"
+"                </p>\n"
+"                <ul>\n"
+"                    <li>Customer: <t t-out=\"object.partner_id.display_name\"/></li>\n"
+"                    <li>Rental service: <t t-out=\"object.rental_product_id.display_name\"/></li>\n"
+"                    <li>Start date: <t t-out=\"object.start_date\"/></li>\n"
+"                    <li>Return date: <t t-out=\"object.end_date\"/></li>\n"
+"                    <li>Quantity: <t t-out=\"object.rental_qty\"/></li>\n"
+"                    <li>SO: <t t-out=\"object.start_order_id.name or ''\"/></li>\n"
+"                </ul>\n"
 "\n"
-"            <p>If you have any questions or need an extension, please reply "
-"to this email.</p>\n"
-"            <p>Best regards,<br><t t-out=\"object.company_id.name\"></t></"
-"p>\n"
-"        </div>\n"
-"      "
+"                <p>If you have any questions or need an extension, please reply to this email.</p>\n"
+"                <p>Best regards,<br/><t t-out=\"object.company_id.name\"/></p>\n"
+"            </div>\n"
+"        "
 msgstr ""
-"<div>\n"
-"            <p>Salve <t t-out=\"object.partner_id.name or 'Cliente'\"></t>,</"
-"p>\n"
-"            <p>ti ricordiamo che l'articolo che hai noleggiato\n"
-"                <strong><t t-out=\"object.rented_product_id.display_name\"></"
-"t></strong>\n"
-"                deve essere restituito il <strong><t t-"
-"out=\"object.end_date\"></t></strong>.\n"
-"            </p>\n"
-"\n"
-"            <p><strong>Dettagli del noleggio</strong></p>\n"
-"            <ul>\n"
-"                <li>Cliente: <t t-out=\"object.partner_id.display_name\"></t>"
-"</li>\n"
-"                <li>Servizio di noleggio: <t t-"
-"out=\"object.rental_product_id.display_name\"></t></li>\n"
-"                <li>Data di inizio: <t t-out=\"object.start_date\"></t></li>"
-"\n"
-"                <li>Data di restituzione: <t t-out=\"object.end_date\"></t></"
-"li>\n"
-"                <li>Quantità: <t t-out=\"object.rental_qty\"></t></li>\n"
-"                <li>Ordine di vendita: <t t-out=\"object.start_order_id.name "
-"o ''\"></t></li>\n"
-"            </ul>\n"
-"\n"
-"            <p>Per qualsiasi domanda o per richiedere una proroga, si prega "
-"di rispondere a questo messaggio.</p> email.</p>\n"
-"            <p>Cordiali saluti,<br><t t-out=\"object.company_id.name\"></t></"
-"p>\n"
-"        </div>\n"
-"      "
 
 #. module: sale_rental
 #: model:ir.model.fields.selection,name:sale_rental.selection__sale_rental__state__in
@@ -123,14 +77,12 @@ msgstr "Vendita da noleggio"
 #. module: sale_rental
 #. odoo-python
 #: code:addons/sale_rental/models/stock_warehouse.py:0
-#, python-format
 msgid "Can't find any generic 'Rent' route."
 msgstr "Impossibile trovare route \"Noleggio\""
 
 #. module: sale_rental
 #. odoo-python
 #: code:addons/sale_rental/models/stock_warehouse.py:0
-#, python-format
 msgid "Can't find any generic 'Sell Rented Product' route."
 msgstr ""
 "Impossibile trovare un percorso 'Vendita prodotto noleggiato' generico."
@@ -148,10 +100,10 @@ msgstr ""
 #. module: sale_rental
 #. odoo-python
 #: code:addons/sale_rental/models/sale_order.py:0
-#, python-format
-msgid "Cannot sell the rental {} because it has not been delivered"
+msgid "Cannot sell the rental %(name)s because it has not been delivered"
 msgstr ""
-"Impossibile vendere il prodotto noleggiato {} perché non ancora consegnato"
+"Impossibile vendere il prodotto noleggiato %(name)s perché non ancora "
+"consegnato"
 
 #. module: sale_rental
 #: model:ir.model.fields,field_description:sale_rental.field_sale_rental__company_id
@@ -222,7 +174,15 @@ msgstr ""
 
 #. module: sale_rental
 #: model:ir.model.fields,field_description:sale_rental.field_create_rental_product__display_name
+#: model:ir.model.fields,field_description:sale_rental.field_product_product__display_name
+#: model:ir.model.fields,field_description:sale_rental.field_product_template__display_name
+#: model:ir.model.fields,field_description:sale_rental.field_res_config_settings__display_name
+#: model:ir.model.fields,field_description:sale_rental.field_sale_order__display_name
+#: model:ir.model.fields,field_description:sale_rental.field_sale_order_line__display_name
 #: model:ir.model.fields,field_description:sale_rental.field_sale_rental__display_name
+#: model:ir.model.fields,field_description:sale_rental.field_stock_quant__display_name
+#: model:ir.model.fields,field_description:sale_rental.field_stock_rule__display_name
+#: model:ir.model.fields,field_description:sale_rental.field_stock_warehouse__display_name
 msgid "Display Name"
 msgstr "Nome da visualizzare"
 
@@ -241,13 +201,16 @@ msgid ""
 msgstr ""
 
 #. module: sale_rental
-#: model_terms:ir.ui.view,arch_db:sale_rental.sale_rental_search
-msgid "Group By"
-msgstr "Raggruppa per"
-
-#. module: sale_rental
 #: model:ir.model.fields,field_description:sale_rental.field_create_rental_product__id
+#: model:ir.model.fields,field_description:sale_rental.field_product_product__id
+#: model:ir.model.fields,field_description:sale_rental.field_product_template__id
+#: model:ir.model.fields,field_description:sale_rental.field_res_config_settings__id
+#: model:ir.model.fields,field_description:sale_rental.field_sale_order__id
+#: model:ir.model.fields,field_description:sale_rental.field_sale_order_line__id
 #: model:ir.model.fields,field_description:sale_rental.field_sale_rental__id
+#: model:ir.model.fields,field_description:sale_rental.field_stock_quant__id
+#: model:ir.model.fields,field_description:sale_rental.field_stock_rule__id
+#: model:ir.model.fields,field_description:sale_rental.field_stock_warehouse__id
 msgid "ID"
 msgstr "ID"
 
@@ -268,12 +231,6 @@ msgid "Indicate the number of items that will be rented."
 msgstr "Indica il numero di pezzi che verranno noleggiati"
 
 #. module: sale_rental
-#: model:ir.model.fields,field_description:sale_rental.field_create_rental_product____last_update
-#: model:ir.model.fields,field_description:sale_rental.field_sale_rental____last_update
-msgid "Last Modified on"
-msgstr "Ultima modifica il"
-
-#. module: sale_rental
 #: model:ir.model.fields,field_description:sale_rental.field_create_rental_product__write_uid
 #: model:ir.model.fields,field_description:sale_rental.field_sale_rental__write_uid
 msgid "Last Updated by"
@@ -288,9 +245,9 @@ msgstr "Ultimo aggiornamento il"
 #. module: sale_rental
 #. odoo-python
 #: code:addons/sale_rental/models/sale_order.py:0
-#, python-format
 msgid ""
-"Missing 'Rental to Extend' on the sale order line with rental service {}"
+"Missing 'Rental to Extend' on the sale order line with rental service "
+"%(name)s"
 msgstr ""
 
 #. module: sale_rental
@@ -301,28 +258,25 @@ msgstr "Nuovo noleggio"
 #. module: sale_rental
 #. odoo-python
 #: code:addons/sale_rental/models/sale_order.py:0
-#, python-format
 msgid "Not enough stock !"
 msgstr "Non abbastanza stock"
 
 #. module: sale_rental
 #. odoo-python
 #: code:addons/sale_rental/models/sale_order.py:0
-#, python-format
 msgid ""
-"On the 'new rental' sale order line with product '{}', we should have a "
-"rental service product !"
+"On the 'new rental' sale order line with product '%(name)s', we should have "
+"a rental service product !"
 msgstr ""
-"Nella nuova riga dell'ordine di vendita per il prodotto {}, e' necessario "
-"avere un prodotto di tipo \"servizio noleggio\" "
+"Nella nuova riga dell'ordine di vendita per il prodotto %(name)s, e' "
+"necessario avere un prodotto di tipo \"servizio noleggio\" "
 
 #. module: sale_rental
 #. odoo-python
 #: code:addons/sale_rental/models/sale_order.py:0
-#, python-format
 msgid ""
-"On the sale order line with product %(name)s you are trying to sell a rented "
-"product with a quantity (%(uom_qty)s) that is different from the rented "
+"On the sale order line with product %(name)s you are trying to sell a rented"
+" product with a quantity (%(uom_qty)s) that is different from the rented "
 "quantity (%(rental_qty)s). This is not supported."
 msgstr ""
 "Nella riga dell'ordine di vendita con il prodotto %(name)s stai tentando di "
@@ -332,7 +286,6 @@ msgstr ""
 #. module: sale_rental
 #. odoo-python
 #: code:addons/sale_rental/models/sale_order.py:0
-#, python-format
 msgid ""
 "On the sale order line with product '%(name)s' the Product Quantity "
 "(%(uom_qty)s) should be the number of days (%(days)s) multiplied by the "
@@ -345,7 +298,6 @@ msgstr ""
 #. module: sale_rental
 #. odoo-python
 #: code:addons/sale_rental/models/sale_order.py:0
-#, python-format
 msgid ""
 "On the sale order line with rental service %(name)s, you are trying to "
 "extend a rental with a rental quantity %(qty)s that is different from the "
@@ -400,9 +352,8 @@ msgstr "Variante prodotto"
 
 #. module: sale_rental
 #: model:ir.model.fields,field_description:sale_rental.field_create_rental_product__hw_product_id
-#, fuzzy
 msgid "Product to Rent"
-msgstr "Nome Prodotto"
+msgstr ""
 
 #. module: sale_rental
 #: model:ir.model,name:sale_rental.model_stock_quant
@@ -412,9 +363,8 @@ msgstr "Quanti"
 #. module: sale_rental
 #. odoo-python
 #: code:addons/sale_rental/wizard/create_rental_product.py:0
-#, python-format
-msgid "RENT-{}"
-msgstr "NOLEGGIO - {}"
+msgid "RENT-%s"
+msgstr "NOLEGGIO - %s"
 
 #. module: sale_rental
 #: model:ir.model.fields,field_description:sale_rental.field_sale_rental__in_picking_id
@@ -437,14 +387,13 @@ msgid ""
 "Reminder: Return of {{object.rented_product_id.display_name}} on "
 "{{format_date(object.end_date)}}"
 msgstr ""
-"Promemoria: restituzione di {{object.rented_product_id.display_name}} il {"
-"{format_date(object.end_date)}}"
+"Promemoria: restituzione di {{object.rented_product_id.display_name}} il "
+"{{format_date(object.end_date)}}"
 
 #. module: sale_rental
 #. odoo-python
 #: code:addons/sale_rental/models/stock_warehouse.py:0
 #: model:stock.route,name:sale_rental.route_warehouse0_rental
-#, python-format
 msgid "Rent"
 msgstr "Noleggiare"
 
@@ -456,7 +405,6 @@ msgstr "Noleggiare"
 #: model_terms:ir.ui.view,arch_db:sale_rental.product_normal_form_view
 #: model_terms:ir.ui.view,arch_db:sale_rental.product_template_only_form_view
 #: model_terms:ir.ui.view,arch_db:sale_rental.view_warehouse
-#, python-format
 msgid "Rental"
 msgstr "Noleggio"
 
@@ -480,7 +428,6 @@ msgstr "Estensioni noleggio"
 #. odoo-python
 #: code:addons/sale_rental/models/stock_warehouse.py:0
 #: model:ir.model.fields,field_description:sale_rental.field_stock_warehouse__rental_in_location_id
-#, python-format
 msgid "Rental In"
 msgstr "Noleggio In"
 
@@ -488,7 +435,6 @@ msgstr "Noleggio In"
 #. odoo-python
 #: code:addons/sale_rental/models/stock_warehouse.py:0
 #: model:ir.model.fields,field_description:sale_rental.field_stock_warehouse__rental_out_location_id
-#, python-format
 msgid "Rental Out"
 msgstr "Noleggio Out"
 
@@ -510,7 +456,6 @@ msgstr "Giorni promemoria noleggio"
 
 #. module: sale_rental
 #: model:ir.actions.server,name:sale_rental.ir_cron_rental_return_reminder_ir_actions_server
-#: model:ir.cron,cron_name:sale_rental.ir_cron_rental_return_reminder
 #: model:mail.template,name:sale_rental.mail_template_rental_return_reminder
 msgid "Rental Return Reminder"
 msgstr "Promemoria restituzione noleggio"
@@ -522,15 +467,13 @@ msgstr "Route - Noleggio"
 
 #. module: sale_rental
 #: model:ir.model.fields,field_description:sale_rental.field_sale_rental__start_order_id
-#, fuzzy
 msgid "Rental SO"
-msgstr "Noleggio Out"
+msgstr ""
 
 #. module: sale_rental
 #: model:ir.model.fields,field_description:sale_rental.field_sale_rental__start_order_line_id
-#, fuzzy
 msgid "Rental SO Line"
-msgstr "Riga del contratto di noleggio"
+msgstr ""
 
 #. module: sale_rental
 #: model_terms:ir.ui.view,arch_db:sale_rental.sale_rental_calendar
@@ -544,9 +487,8 @@ msgstr ""
 
 #. module: sale_rental
 #: model:ir.model.fields,field_description:sale_rental.field_create_rental_product__name
-#, fuzzy
 msgid "Rental Service Name"
-msgstr "Crea servizio di noleggio"
+msgstr ""
 
 #. module: sale_rental
 #: model:ir.model.fields,field_description:sale_rental.field_product_product__rental_service_tmpl_ids
@@ -564,27 +506,8 @@ msgstr "Tipo di noleggio"
 #. module: sale_rental
 #. odoo-python
 #: code:addons/sale_rental/wizard/create_rental_product.py:0
-#, python-format
-msgid "Rental of a {}"
-msgstr "Noleggio di {}"
-
-#. module: sale_rental
-#: model:product.template,name:sale_rental.rent_product_product_25_product_template
-#, fuzzy
-msgid "Rental of one Acoustic Bloc Screens"
-msgstr "Rental of one iMac"
-
-#. module: sale_rental
-#: model:product.template,name:sale_rental.rent_product_product_20_product_template
-#, fuzzy
-msgid "Rental of one Flipover"
-msgstr "Rental of one iMac"
-
-#. module: sale_rental
-#: model:product.template,name:sale_rental.rent_consu_delivery_01_product_template
-#, fuzzy
-msgid "Rental of one Three-Seat Sofa"
-msgstr "Rental of one iMac"
+msgid "Rental of a %s"
+msgstr "Noleggio di %s"
 
 #. module: sale_rental
 #: model:ir.model.fields,field_description:sale_rental.field_sale_order_line__extension_rental_id
@@ -657,7 +580,6 @@ msgstr ""
 #: model:ir.model.fields,field_description:sale_rental.field_sale_rental__sell_order_line_ids
 #: model:stock.route,name:sale_rental.route_warehouse0_sell_rented_product
 #: model_terms:ir.ui.view,arch_db:sale_rental.sale_rental_form
-#, python-format
 msgid "Sell Rented Product"
 msgstr "Prodotti noleggiati venduti"
 
@@ -679,9 +601,8 @@ msgstr ""
 
 #. module: sale_rental
 #: model_terms:ir.ui.view,arch_db:sale_rental.sale_rental_form
-#, fuzzy
 msgid "Selling Order Line"
-msgstr "Linea d'ordine di vendita"
+msgstr ""
 
 #. module: sale_rental
 #: model:ir.model.fields,field_description:sale_rental.field_res_config_settings__send_return_reminder
@@ -722,45 +643,40 @@ msgstr ""
 #. module: sale_rental
 #. odoo-python
 #: code:addons/sale_rental/models/stock_warehouse.py:0
-#, python-format
-msgid "The Rental Input stock location is not set on the warehouse {}"
-msgstr "La locazione \"Noleggio In\" non fa parte del magazzino {}"
+msgid "The Rental Input stock location is not set on the warehouse %s"
+msgstr "La locazione \"Noleggio In\" non fa parte del magazzino %s"
 
 #. module: sale_rental
 #. odoo-python
 #: code:addons/sale_rental/models/stock_warehouse.py:0
-#, python-format
-msgid "The Rental Output stock location is not set on the warehouse {}"
-msgstr "La locazione \"Noleggio Out\" non fa parte del magazzino {}"
+msgid "The Rental Output stock location is not set on the warehouse %s"
+msgstr "La locazione \"Noleggio Out\" non fa parte del magazzino %s"
 
 #. module: sale_rental
 #. odoo-python
 #: code:addons/sale_rental/models/sale_order.py:0
-#, python-format
 msgid ""
-"The Rental Service of the Rental Extension you just selected is '{}' and "
+"The Rental Service of the Rental Extension you just selected is '%s' and "
 "it's not the same as the Product currently selected in this Sale Order Line."
 msgstr ""
-"L'estensione del servizio di noleggio che e' stato selezionato per '{}' non "
+"L'estensione del servizio di noleggio che e' stato selezionato per '%s' non "
 "e' lo stesso prodotto di quella nell'ordine di vendita"
 
 #. module: sale_rental
 #. odoo-python
 #: code:addons/sale_rental/models/product.py:0
-#, python-format
-msgid "The rental product '{}' must be of type 'Service'."
-msgstr "Il prodotto di noleggio '{}' deve essere di tipo 'Servizio'"
+msgid "The rental product '%s' must be of type 'Service'."
+msgstr "Il prodotto di noleggio '%s' deve essere di tipo 'Servizio'"
 
 #. module: sale_rental
 #. odoo-python
 #: code:addons/sale_rental/models/product.py:0
-#, python-format
 msgid ""
-"The rental product '{}' must have the option 'Must Have Start and End Dates' "
-"checked."
+"The rental product '%s' must have the option 'Must Have Start and End Dates'"
+" checked."
 msgstr ""
-"Il prodotto noleggiabile '{}' deve avere il flag su \"Deve avere una data di "
-"inizio e di fine\""
+"Il prodotto noleggiabile '%s' deve avere il flag su \"Deve avere una data di"
+" inizio e di fine\""
 
 #. module: sale_rental
 #: model:ir.model.constraint,message:sale_rental.constraint_sale_order_line_rental_qty_positive
@@ -770,9 +686,8 @@ msgstr ""
 #. module: sale_rental
 #. odoo-python
 #: code:addons/sale_rental/models/product.py:0
-#, python-format
-msgid "The unit of measure of the rental product '{}' must be 'Day'."
-msgstr "L'unità di misura per il prodotto '{}' deve essere \"Giorno\""
+msgid "The unit of measure of the rental product '%s' must be 'Day'."
+msgstr "L'unità di misura per il prodotto '%s' deve essere \"Giorno\""
 
 #. module: sale_rental
 #: model_terms:ir.ui.view,arch_db:sale_rental.sale_rental_form
@@ -792,14 +707,12 @@ msgstr "Magazzino"
 #. module: sale_rental
 #. odoo-python
 #: code:addons/sale_rental/wizard/create_rental_product.py:0
-#, python-format
 msgid "Wrong active_model. Should never happen."
 msgstr "Modello active_model errato. Non dovrebbe mai accadere."
 
 #. module: sale_rental
 #. odoo-python
 #: code:addons/sale_rental/models/sale_order.py:0
-#, python-format
 msgid ""
 "You want to rent %(rental_qty).2f  %(uom_name)s but you only have "
 "%(available_qty).2f %(uom_name)s currently available on the  stock location "
@@ -810,66 +723,3 @@ msgstr ""
 "solo %(available_qty).2f %(uom_name)s disponibili nella posizione di "
 "magazzino '%(rental_name)s'! Assicurasi di recuperare alcune unità nel "
 "frattempo o di rifornire la posizione di magazzino '%(rental_name)s'."
-
-#~ msgid "Day(s)"
-#~ msgstr "Giorno(i)"
-
-#~ msgid "Inventory"
-#~ msgstr "Inventario"
-
-#, python-format
-#~ msgid ""
-#~ "On the sale order line with product {} you are trying to sell a rented "
-#~ "product with a quantity ({}) that is different from the rented quantity "
-#~ "({}). This is not supported."
-#~ msgstr ""
-#~ "Nell'ordine di vendita per il prodotto {} si sta tentando di vendere un "
-#~ "prodotto noleggiato con quantità ({}) che è diversa da quella noleggiata "
-#~ "({}). Questo non è previsto."
-
-#, python-format
-#~ msgid ""
-#~ "On the sale order line with product '{}' the Product Quantity ({}) should "
-#~ "be the number of days ({}) multiplied by the Rental Quantity ({})."
-#~ msgstr ""
-#~ "Nell'ordine di vendita con il prodotto '{}' la quantità ({}) sarà il "
-#~ "numero di giorni ({}) moltiplicata per la quantità noleggiata ({})."
-
-#, python-format
-#~ msgid ""
-#~ "On the sale order line with rental service {}, you are trying to extend a "
-#~ "rental with a rental quantity ({}) that is different from the quantity of "
-#~ "the original rental ({}). This is not supported."
-#~ msgstr ""
-#~ "Nell'ordine di vendita con il prodotto {}, si sta cercando di estendere "
-#~ "un noleggio con un quantità ({}) che e' diversa dalla quantità prevista "
-#~ "in origine ({}). Questo non e' previsto."
-
-#~ msgid "Sale Order"
-#~ msgstr "Ordine di vendita"
-
-#~ msgid ""
-#~ "You can find a customer by its Name, TIN, Email or Internal Reference."
-#~ msgstr ""
-#~ "Si può trovare un cliente in base al suo nome, P.IVA, e-mail o "
-#~ "riferimento interno."
-
-#, python-format
-#~ msgid ""
-#~ "You want to rent %.2f {} but you only have %.2f {} currently available on "
-#~ "the stock location '{}' ! Make sure that you get some units back in the "
-#~ "mean time or re-supply the stock location '{}'."
-#~ msgstr ""
-#~ "Si vuole noleggiare %.2f {} ma sono disponibili solo %.2f {} "
-#~ "nell'ubicazione di magazzino '{}'. Nel frattempo assicurarsi il rientro "
-#~ "di alcune unità o procedere al rifornimento dell'ubicazione di magazzino "
-#~ "'{}'."
-
-#~ msgid "kg"
-#~ msgstr "kg"
-
-#~ msgid "Rental of one Laptop E5023"
-#~ msgstr "Rental of one Laptop E5023"
-
-#~ msgid "Rental of one iPad Mini"
-#~ msgstr "Rental of one iPad Mini"

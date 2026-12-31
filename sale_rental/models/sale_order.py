@@ -156,12 +156,25 @@ class SaleOrderLine(models.Model):
         }
         return vals
 
-    def _run_rental_procurement(self, vals):
+    def _get_rental_procured_qty(self):
+        """Quantity of the rented product already sent to Rental Out for this
+        line (moves that are not cancelled)."""
+        self.ensure_one()
+        rented_product = self.product_id.rented_product_id
+        out_location = self.order_id.warehouse_id.rental_out_location_id
+        moves = self.move_ids.filtered(
+            lambda move: move.state != "cancel"
+            and move.product_id == rented_product
+            and move.location_dest_id == out_location
+        )
+        return sum(moves.mapped("product_qty"))
+
+    def _run_rental_procurement(self, vals, qty=None):
         self.ensure_one()
         procurements = [
             self.env["stock.rule"].Procurement(
                 self.product_id.rented_product_id,
-                self.rental_qty,
+                self.rental_qty if qty is None else qty,
                 self.product_id.rented_product_id.uom_id,
                 self.order_id.warehouse_id.rental_out_location_id,
                 self.name,
@@ -190,11 +203,16 @@ class SaleOrderLine(models.Model):
                 references = line.order_id.stock_reference_ids
                 if not references:
                     self.env["stock.reference"].create(line._prepare_reference_vals())
-                vals = line._prepare_new_rental_procurement_values()
-                try:
-                    line._run_rental_procurement(vals)
-                except UserError as error:
-                    errors.append(str(error))
+                # Only the quantity not procured yet: this method runs again
+                # when the quantity of a confirmed line changes.
+                qty = line.rental_qty - line._get_rental_procured_qty()
+                rounding = line.product_id.rented_product_id.uom_id.rounding
+                if float_compare(qty, 0, precision_rounding=rounding) > 0:
+                    vals = line._prepare_new_rental_procurement_values()
+                    try:
+                        line._run_rental_procurement(vals, qty=qty)
+                    except UserError as error:
+                        errors.append(str(error))
 
                 self._create_sale_rental(line)
 

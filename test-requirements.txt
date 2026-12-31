@@ -48,3 +48,8 @@ odoo-addon-contract==19.0.1.7.1.4
 odoo-addon-contract_termination==19.0.1.0.2
 odoo-addon-contract_line_successor==19.0.1.0.2
 odoo-addon-product_contract==19.0.2.0.1.1
+# sale_rental, rental_base and rental_pricelist (#87, specs/oca-replacements.md §6 P9):
+# the OCA modules they depend on, released for 19.0. sale_order_type 19.0.1.6.2.1 is the
+# newest 19.0 release (its wheel requires odoo==19.0.*; the 20.0.* releases require 20.0).
+odoo-addon-sale_start_end_dates==19.0.1.0.0.2
+odoo-addon-sale_order_type==19.0.1.6.2.1

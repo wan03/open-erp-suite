@@ -11,8 +11,7 @@ msgstr ""
 "POT-Creation-Date: 2017-06-06 13:17+0000\n"
 "PO-Revision-Date: 2018-06-20 17:40+0000\n"
 "Last-Translator: Thomas Pot <t.pot@open2bizz.nl>\n"
-"Language-Team: Dutch (Netherlands) (https://www.transifex.com/oca/teams/"
-"23907/nl_NL/)\n"
+"Language-Team: Dutch (Netherlands) (https://www.transifex.com/oca/teams/23907/nl_NL/)\n"
 "Language: nl_NL\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -25,58 +24,43 @@ msgstr ""
 #: model:ir.model.fields,help:sale_rental.field_sale_rental__out_state
 #: model:ir.model.fields,help:sale_rental.field_sale_rental__sell_state
 msgid ""
-"* New: When the stock move is created and not yet confirmed.\n"
-"* Waiting Another Move: This state can be seen when a move is waiting for "
-"another one, for example in a chained flow.\n"
-"* Waiting Availability: This state is reached when the procurement "
-"resolution is not straight forward. It may need the scheduler to run, a "
-"component to be manufactured...\n"
-"* Available: When products are reserved, it is set to 'Available'.\n"
-"* Done: When the shipment is processed, the state is 'Done'."
+"* New: The stock move is created but not confirmed.\n"
+"* Waiting Another Move: A linked stock move should be done before this one.\n"
+"* Waiting: The stock move is confirmed but the product can't be reserved.\n"
+"* Available: The product of the stock move is reserved.\n"
+"* Done: The product has been transferred and the transfer has been confirmed."
 msgstr ""
-"* Nieuw: wanneer de voorraadverplaatsing is gemaakt en nog niet is "
-"bevestigd.\n"
-"* Wachten op andere bewerking: deze toestand is te zien wanneer een "
-"verplaatsing  op een andere wacht, bijvoorbeeld in een kettingstroom.\n"
-"* Wachten op beschikbaarheid: deze status wordt bereikt wanneer de "
-"verwerving niet eenvoudig is. Mogelijk moet de planner worden uitgevoerd, "
-"een onderdeel dat moet worden geproduceerd ...\n"
-"* Beschikbaar: wanneer producten zijn gereserveerd, is deze ingesteld op "
-"'Beschikbaar'.\n"
-"* Gereed: wanneer de zending is verwerkt, is de status 'Gereed'."
 
 #. module: sale_rental
 #: model:mail.template,body_html:sale_rental.mail_template_rental_return_reminder
 msgid ""
 "<div>\n"
-"            <p>Hello <t t-out=\"object.partner_id.name or 'Customer'\"></t>,"
-"</p>\n"
-"            <p>This is a friendly reminder that your rented item\n"
-"                <strong><t t-out=\"object.rented_product_id.display_name\"></"
-"t></strong>\n"
-"                is due for return on <strong><t t-out=\"object.end_date\"></"
-"t></strong>.\n"
+"                <p>Hello <t t-out=\"object.partner_id.name or 'Customer'\"/>,</p>\n"
+"                <p>This is a friendly reminder that your rented item\n"
+"                <strong>\n"
+"                    <t t-out=\"object.rented_product_id.display_name\"/>\n"
+"                </strong>\n"
+"                is due for return on <strong>\n"
+"                    <t t-out=\"object.end_date\"/>\n"
+"                </strong>.\n"
 "            </p>\n"
 "\n"
-"            <p><strong>Rental details</strong></p>\n"
-"            <ul>\n"
-"                <li>Customer: <t t-out=\"object.partner_id.display_name\"></"
-"t></li>\n"
-"                <li>Rental service: <t t-"
-"out=\"object.rental_product_id.display_name\"></t></li>\n"
-"                <li>Start date: <t t-out=\"object.start_date\"></t></li>\n"
-"                <li>Return date: <t t-out=\"object.end_date\"></t></li>\n"
-"                <li>Quantity: <t t-out=\"object.rental_qty\"></t></li>\n"
-"                <li>SO: <t t-out=\"object.start_order_id.name or ''\"></t></"
-"li>\n"
-"            </ul>\n"
+"                <p>\n"
+"                    <strong>Rental details</strong>\n"
+"                </p>\n"
+"                <ul>\n"
+"                    <li>Customer: <t t-out=\"object.partner_id.display_name\"/></li>\n"
+"                    <li>Rental service: <t t-out=\"object.rental_product_id.display_name\"/></li>\n"
+"                    <li>Start date: <t t-out=\"object.start_date\"/></li>\n"
+"                    <li>Return date: <t t-out=\"object.end_date\"/></li>\n"
+"                    <li>Quantity: <t t-out=\"object.rental_qty\"/></li>\n"
+"                    <li>SO: <t t-out=\"object.start_order_id.name or ''\"/></li>\n"
+"                </ul>\n"
 "\n"
-"            <p>If you have any questions or need an extension, please reply "
-"to this email.</p>\n"
-"            <p>Best regards,<br><t t-out=\"object.company_id.name\"></t></"
-"p>\n"
-"        </div>\n"
-"      "
+"                <p>If you have any questions or need an extension, please reply to this email.</p>\n"
+"                <p>Best regards,<br/><t t-out=\"object.company_id.name\"/></p>\n"
+"            </div>\n"
+"        "
 msgstr ""
 
 #. module: sale_rental
@@ -93,14 +77,12 @@ msgstr "Mag verkocht worden via verhuur"
 #. module: sale_rental
 #. odoo-python
 #: code:addons/sale_rental/models/stock_warehouse.py:0
-#, python-format
 msgid "Can't find any generic 'Rent' route."
 msgstr "Kan geen generieke 'verhuur'-routing vinden."
 
 #. module: sale_rental
 #. odoo-python
 #: code:addons/sale_rental/models/stock_warehouse.py:0
-#, python-format
 msgid "Can't find any generic 'Sell Rented Product' route."
 msgstr "Kan geen generieke 'Verkoop via verhuur'-routing vinden."
 
@@ -117,9 +99,9 @@ msgstr "Geannuleerd"
 #. module: sale_rental
 #. odoo-python
 #: code:addons/sale_rental/models/sale_order.py:0
-#, python-format
-msgid "Cannot sell the rental {} because it has not been delivered"
-msgstr "Kan de verhuur {} niet verkopen omdat deze nog niet geleverd is."
+msgid "Cannot sell the rental %(name)s because it has not been delivered"
+msgstr ""
+"Kan de verhuur %(name)s niet verkopen omdat deze nog niet geleverd is."
 
 #. module: sale_rental
 #: model:ir.model.fields,field_description:sale_rental.field_sale_rental__company_id
@@ -190,7 +172,15 @@ msgstr "Leveringsopdracht"
 
 #. module: sale_rental
 #: model:ir.model.fields,field_description:sale_rental.field_create_rental_product__display_name
+#: model:ir.model.fields,field_description:sale_rental.field_product_product__display_name
+#: model:ir.model.fields,field_description:sale_rental.field_product_template__display_name
+#: model:ir.model.fields,field_description:sale_rental.field_res_config_settings__display_name
+#: model:ir.model.fields,field_description:sale_rental.field_sale_order__display_name
+#: model:ir.model.fields,field_description:sale_rental.field_sale_order_line__display_name
 #: model:ir.model.fields,field_description:sale_rental.field_sale_rental__display_name
+#: model:ir.model.fields,field_description:sale_rental.field_stock_quant__display_name
+#: model:ir.model.fields,field_description:sale_rental.field_stock_rule__display_name
+#: model:ir.model.fields,field_description:sale_rental.field_stock_warehouse__display_name
 msgid "Display Name"
 msgstr "Weergavenaam"
 
@@ -203,22 +193,22 @@ msgstr "Einddatum"
 
 #. module: sale_rental
 #: model:ir.model.fields,help:sale_rental.field_sale_rental__end_date
-#, fuzzy
 msgid ""
 "End Date of the Rental (extensions included),         taking into account "
 "all the extensions sold to the customer."
 msgstr ""
-"Einddatum van de verhuur, rekening houdend met alle verlengingen die aan de "
-"klant zijn verkocht."
-
-#. module: sale_rental
-#: model_terms:ir.ui.view,arch_db:sale_rental.sale_rental_search
-msgid "Group By"
-msgstr "Groeperen op"
 
 #. module: sale_rental
 #: model:ir.model.fields,field_description:sale_rental.field_create_rental_product__id
+#: model:ir.model.fields,field_description:sale_rental.field_product_product__id
+#: model:ir.model.fields,field_description:sale_rental.field_product_template__id
+#: model:ir.model.fields,field_description:sale_rental.field_res_config_settings__id
+#: model:ir.model.fields,field_description:sale_rental.field_sale_order__id
+#: model:ir.model.fields,field_description:sale_rental.field_sale_order_line__id
 #: model:ir.model.fields,field_description:sale_rental.field_sale_rental__id
+#: model:ir.model.fields,field_description:sale_rental.field_stock_quant__id
+#: model:ir.model.fields,field_description:sale_rental.field_stock_rule__id
+#: model:ir.model.fields,field_description:sale_rental.field_stock_warehouse__id
 msgid "ID"
 msgstr "ID"
 
@@ -239,12 +229,6 @@ msgid "Indicate the number of items that will be rented."
 msgstr "Vermeld het aantal items dat wordt verhuurd."
 
 #. module: sale_rental
-#: model:ir.model.fields,field_description:sale_rental.field_create_rental_product____last_update
-#: model:ir.model.fields,field_description:sale_rental.field_sale_rental____last_update
-msgid "Last Modified on"
-msgstr "Laatst gewijzigd op"
-
-#. module: sale_rental
 #: model:ir.model.fields,field_description:sale_rental.field_create_rental_product__write_uid
 #: model:ir.model.fields,field_description:sale_rental.field_sale_rental__write_uid
 msgid "Last Updated by"
@@ -259,12 +243,12 @@ msgstr "Laatst aangepast op"
 #. module: sale_rental
 #. odoo-python
 #: code:addons/sale_rental/models/sale_order.py:0
-#, python-format
 msgid ""
-"Missing 'Rental to Extend' on the sale order line with rental service {}"
+"Missing 'Rental to Extend' on the sale order line with rental service "
+"%(name)s"
 msgstr ""
 "Ontbrekende 'Verhuur te verlengen' op de verkooporderregel met "
-"verhuurservice {}"
+"verhuurservice %(name)s"
 
 #. module: sale_rental
 #: model:ir.model.fields.selection,name:sale_rental.selection__sale_order_line__rental_type__new_rental
@@ -274,35 +258,31 @@ msgstr "Nieuwe verhuur"
 #. module: sale_rental
 #. odoo-python
 #: code:addons/sale_rental/models/sale_order.py:0
-#, python-format
 msgid "Not enough stock !"
 msgstr "Onvoldoende voorraad !"
 
 #. module: sale_rental
 #. odoo-python
 #: code:addons/sale_rental/models/sale_order.py:0
-#, python-format
 msgid ""
-"On the 'new rental' sale order line with product '{}', we should have a "
-"rental service product !"
+"On the 'new rental' sale order line with product '%(name)s', we should have "
+"a rental service product !"
 msgstr ""
-"Op de verkooporderregel van 'nieuwe verhuur' met product '{}', zou er een "
-"huurserviceproduct moeten zijn!"
+"Op de verkooporderregel van 'nieuwe verhuur' met product '%(name)s', zou er "
+"een huurserviceproduct moeten zijn!"
 
 #. module: sale_rental
 #. odoo-python
 #: code:addons/sale_rental/models/sale_order.py:0
-#, python-format
 msgid ""
-"On the sale order line with product %(name)s you are trying to sell a rented "
-"product with a quantity (%(uom_qty)s) that is different from the rented "
+"On the sale order line with product %(name)s you are trying to sell a rented"
+" product with a quantity (%(uom_qty)s) that is different from the rented "
 "quantity (%(rental_qty)s). This is not supported."
 msgstr ""
 
 #. module: sale_rental
 #. odoo-python
 #: code:addons/sale_rental/models/sale_order.py:0
-#, python-format
 msgid ""
 "On the sale order line with product '%(name)s' the Product Quantity "
 "(%(uom_qty)s) should be the number of days (%(days)s) multiplied by the "
@@ -312,7 +292,6 @@ msgstr ""
 #. module: sale_rental
 #. odoo-python
 #: code:addons/sale_rental/models/sale_order.py:0
-#, python-format
 msgid ""
 "On the sale order line with rental service %(name)s, you are trying to "
 "extend a rental with a rental quantity %(qty)s that is different from the "
@@ -338,9 +317,8 @@ msgstr ""
 
 #. module: sale_rental
 #: model:ir.model.fields,field_description:sale_rental.field_sale_rental__out_move_id
-#, fuzzy
 msgid "Outgoing Move"
-msgstr "Uitgaande voorraadverplaatsing"
+msgstr ""
 
 #. module: sale_rental
 #: model:ir.model.fields,field_description:sale_rental.field_stock_warehouse__rental_view_location_id
@@ -364,9 +342,8 @@ msgstr ""
 
 #. module: sale_rental
 #: model:ir.model.fields,field_description:sale_rental.field_create_rental_product__hw_product_id
-#, fuzzy
 msgid "Product to Rent"
-msgstr "Productnaam"
+msgstr ""
 
 #. module: sale_rental
 #: model:ir.model,name:sale_rental.model_stock_quant
@@ -376,9 +353,8 @@ msgstr ""
 #. module: sale_rental
 #. odoo-python
 #: code:addons/sale_rental/wizard/create_rental_product.py:0
-#, python-format
-msgid "RENT-{}"
-msgstr "HUUR-{}"
+msgid "RENT-%s"
+msgstr "HUUR-%s"
 
 #. module: sale_rental
 #: model:ir.model.fields,field_description:sale_rental.field_sale_rental__in_picking_id
@@ -406,7 +382,6 @@ msgstr ""
 #. odoo-python
 #: code:addons/sale_rental/models/stock_warehouse.py:0
 #: model:stock.route,name:sale_rental.route_warehouse0_rental
-#, python-format
 msgid "Rent"
 msgstr "Verhuur"
 
@@ -418,7 +393,6 @@ msgstr "Verhuur"
 #: model_terms:ir.ui.view,arch_db:sale_rental.product_normal_form_view
 #: model_terms:ir.ui.view,arch_db:sale_rental.product_template_only_form_view
 #: model_terms:ir.ui.view,arch_db:sale_rental.view_warehouse
-#, python-format
 msgid "Rental"
 msgstr "Verhuur"
 
@@ -442,7 +416,6 @@ msgstr "Verhuur verlenging"
 #. odoo-python
 #: code:addons/sale_rental/models/stock_warehouse.py:0
 #: model:ir.model.fields,field_description:sale_rental.field_stock_warehouse__rental_in_location_id
-#, python-format
 msgid "Rental In"
 msgstr "Retouren verhuur"
 
@@ -450,7 +423,6 @@ msgstr "Retouren verhuur"
 #. odoo-python
 #: code:addons/sale_rental/models/stock_warehouse.py:0
 #: model:ir.model.fields,field_description:sale_rental.field_stock_warehouse__rental_out_location_id
-#, python-format
 msgid "Rental Out"
 msgstr "Verhuur uitgaand"
 
@@ -472,7 +444,6 @@ msgstr ""
 
 #. module: sale_rental
 #: model:ir.actions.server,name:sale_rental.ir_cron_rental_return_reminder_ir_actions_server
-#: model:ir.cron,cron_name:sale_rental.ir_cron_rental_return_reminder
 #: model:mail.template,name:sale_rental.mail_template_rental_return_reminder
 msgid "Rental Return Reminder"
 msgstr ""
@@ -484,15 +455,13 @@ msgstr "Verhuur routing"
 
 #. module: sale_rental
 #: model:ir.model.fields,field_description:sale_rental.field_sale_rental__start_order_id
-#, fuzzy
 msgid "Rental SO"
-msgstr "Verhuur uitgaand"
+msgstr ""
 
 #. module: sale_rental
 #: model:ir.model.fields,field_description:sale_rental.field_sale_rental__start_order_line_id
-#, fuzzy
 msgid "Rental SO Line"
-msgstr "Verhuur Orderregel"
+msgstr ""
 
 #. module: sale_rental
 #: model_terms:ir.ui.view,arch_db:sale_rental.sale_rental_calendar
@@ -506,18 +475,16 @@ msgstr "Verhuurservice"
 
 #. module: sale_rental
 #: model:ir.model.fields,field_description:sale_rental.field_create_rental_product__name
-#, fuzzy
 msgid "Rental Service Name"
-msgstr "Verhuurservice"
+msgstr ""
 
 #. module: sale_rental
 #: model:ir.model.fields,field_description:sale_rental.field_product_product__rental_service_tmpl_ids
 #: model:ir.model.fields,field_description:sale_rental.field_product_template__rental_service_tmpl_ids
 #: model_terms:ir.ui.view,arch_db:sale_rental.product_normal_form_view
 #: model_terms:ir.ui.view,arch_db:sale_rental.product_template_only_form_view
-#, fuzzy
 msgid "Rental Services"
-msgstr "Verhuurservice"
+msgstr ""
 
 #. module: sale_rental
 #: model:ir.model.fields,field_description:sale_rental.field_sale_order_line__rental_type
@@ -527,27 +494,8 @@ msgstr "Type verhuur"
 #. module: sale_rental
 #. odoo-python
 #: code:addons/sale_rental/wizard/create_rental_product.py:0
-#, python-format
-msgid "Rental of a {}"
-msgstr "Verhuur van een  {}"
-
-#. module: sale_rental
-#: model:product.template,name:sale_rental.rent_product_product_25_product_template
-#, fuzzy
-msgid "Rental of one Acoustic Bloc Screens"
-msgstr "Verhuur van een iMac"
-
-#. module: sale_rental
-#: model:product.template,name:sale_rental.rent_product_product_20_product_template
-#, fuzzy
-msgid "Rental of one Flipover"
-msgstr "Verhuur van een iMac"
-
-#. module: sale_rental
-#: model:product.template,name:sale_rental.rent_consu_delivery_01_product_template
-#, fuzzy
-msgid "Rental of one Three-Seat Sofa"
-msgstr "Verhuur van een iMac"
+msgid "Rental of a %s"
+msgstr "Verhuur van een  %s"
 
 #. module: sale_rental
 #: model:ir.model.fields,field_description:sale_rental.field_sale_order_line__extension_rental_id
@@ -596,9 +544,8 @@ msgstr "Verkooporderregel"
 
 #. module: sale_rental
 #: model_terms:ir.ui.view,arch_db:sale_rental.sale_rental_form
-#, fuzzy
 msgid "Sales Rentals"
-msgstr "Zoek verhuuropdrachten"
+msgstr ""
 
 #. module: sale_rental
 #: model_terms:ir.ui.view,arch_db:sale_rental.sale_rental_search
@@ -612,9 +559,8 @@ msgstr "Verkoop levering"
 
 #. module: sale_rental
 #: model:ir.model.fields,field_description:sale_rental.field_sale_rental__sell_state
-#, fuzzy
 msgid "Sell Move State"
-msgstr "Verkoop voorraadverplaatsing"
+msgstr ""
 
 #. module: sale_rental
 #. odoo-python
@@ -622,7 +568,6 @@ msgstr "Verkoop voorraadverplaatsing"
 #: model:ir.model.fields,field_description:sale_rental.field_sale_rental__sell_order_line_ids
 #: model:stock.route,name:sale_rental.route_warehouse0_sell_rented_product
 #: model_terms:ir.ui.view,arch_db:sale_rental.sale_rental_form
-#, python-format
 msgid "Sell Rented Product"
 msgstr "Verkoop verhuurd product"
 
@@ -639,15 +584,13 @@ msgstr "Verkoop in behandeling"
 
 #. module: sale_rental
 #: model:ir.model.fields,field_description:sale_rental.field_sale_rental__sell_move_id
-#, fuzzy
 msgid "Selling Move"
-msgstr "Verkoop voorraadverplaatsing"
+msgstr ""
 
 #. module: sale_rental
 #: model_terms:ir.ui.view,arch_db:sale_rental.sale_rental_form
-#, fuzzy
 msgid "Selling Order Line"
-msgstr "Verkooporderregel"
+msgstr ""
 
 #. module: sale_rental
 #: model:ir.model.fields,field_description:sale_rental.field_res_config_settings__send_return_reminder
@@ -686,49 +629,44 @@ msgstr ""
 #. module: sale_rental
 #. odoo-python
 #: code:addons/sale_rental/models/stock_warehouse.py:0
-#, python-format
-msgid "The Rental Input stock location is not set on the warehouse {}"
+msgid "The Rental Input stock location is not set on the warehouse %s"
 msgstr ""
 "De locatie voor inkomende leveringen van verhuur is niet ingesteld voor dit "
-"magazijn {}"
+"magazijn %s"
 
 #. module: sale_rental
 #. odoo-python
 #: code:addons/sale_rental/models/stock_warehouse.py:0
-#, python-format
-msgid "The Rental Output stock location is not set on the warehouse {}"
+msgid "The Rental Output stock location is not set on the warehouse %s"
 msgstr ""
 "De locatie voor uitgaande leveringen van verhuur is niet ingesteld voor dit "
-"magazijn {}"
+"magazijn %s"
 
 #. module: sale_rental
 #. odoo-python
 #: code:addons/sale_rental/models/sale_order.py:0
-#, python-format
 msgid ""
-"The Rental Service of the Rental Extension you just selected is '{}' and "
+"The Rental Service of the Rental Extension you just selected is '%s' and "
 "it's not the same as the Product currently selected in this Sale Order Line."
 msgstr ""
 "De Verhuurservice van de verlenging die u zojuist heeft geselecteerd, is "
-"'{}' en is niet hetzelfde als het Product dat momenteel is geselecteerd op "
+"'%s' en is niet hetzelfde als het Product dat momenteel is geselecteerd op "
 "deze verkooporderregel."
 
 #. module: sale_rental
 #. odoo-python
 #: code:addons/sale_rental/models/product.py:0
-#, python-format
-msgid "The rental product '{}' must be of type 'Service'."
-msgstr "De verhuurservice '{}' moet van het type 'Dienst' zijn ingesteld."
+msgid "The rental product '%s' must be of type 'Service'."
+msgstr "De verhuurservice '%s' moet van het type 'Dienst' zijn ingesteld."
 
 #. module: sale_rental
 #. odoo-python
 #: code:addons/sale_rental/models/product.py:0
-#, python-format
 msgid ""
-"The rental product '{}' must have the option 'Must Have Start and End Dates' "
-"checked."
+"The rental product '%s' must have the option 'Must Have Start and End Dates'"
+" checked."
 msgstr ""
-"De verhuurservice '{}' moet de optie 'Moet start en einddatum bevatten' "
+"De verhuurservice '%s' moet de optie 'Moet start en einddatum bevatten' "
 "hebben aangevinkt."
 
 #. module: sale_rental
@@ -739,9 +677,8 @@ msgstr ""
 #. module: sale_rental
 #. odoo-python
 #: code:addons/sale_rental/models/product.py:0
-#, python-format
-msgid "The unit of measure of the rental product '{}' must be 'Day'."
-msgstr "De eenheid van de verhuurservice '{}' moet zijn 'Dag'."
+msgid "The unit of measure of the rental product '%s' must be 'Day'."
+msgstr "De eenheid van de verhuurservice '%s' moet zijn 'Dag'."
 
 #. module: sale_rental
 #: model_terms:ir.ui.view,arch_db:sale_rental.sale_rental_form
@@ -761,100 +698,15 @@ msgstr "Magazijn"
 #. module: sale_rental
 #. odoo-python
 #: code:addons/sale_rental/wizard/create_rental_product.py:0
-#, python-format
 msgid "Wrong active_model. Should never happen."
 msgstr ""
 
 #. module: sale_rental
 #. odoo-python
 #: code:addons/sale_rental/models/sale_order.py:0
-#, python-format
 msgid ""
 "You want to rent %(rental_qty).2f  %(uom_name)s but you only have "
 "%(available_qty).2f %(uom_name)s currently available on the  stock location "
 "'%(rental_name)s' ! Make sure that you get some units back in the mean time "
 "or re-supply the stock location '%(rental_name)s'."
 msgstr ""
-
-#~ msgid "Inventory"
-#~ msgstr "Voorraad"
-
-#, python-format
-#~ msgid ""
-#~ "On the sale order line with product {} you are trying to sell a rented "
-#~ "product with a quantity ({}) that is different from the rented quantity "
-#~ "({}). This is not supported."
-#~ msgstr ""
-#~ "Op de verkooporderregel met product {} probeert u een verhuurd product te "
-#~ "verkopen met een hoeveelheid ({}) die verschilt van de gehuurde "
-#~ "hoeveelheid ({}). Dit wordt niet ondersteund."
-
-#, python-format
-#~ msgid ""
-#~ "On the sale order line with product '{}' the Product Quantity ({}) should "
-#~ "be the number of days ({}) multiplied by the Rental Quantity ({})."
-#~ msgstr ""
-#~ "Op de verkooporderregel met product '{}' moet de producthoeveelheid ({}) "
-#~ "het aantal dagen ({}) vermenigvuldigd met de huurhoeveelheid ({}) zijn."
-
-#, python-format
-#~ msgid ""
-#~ "On the sale order line with rental service {}, you are trying to extend a "
-#~ "rental with a rental quantity ({}) that is different from the quantity of "
-#~ "the original rental ({}). This is not supported."
-#~ msgstr ""
-#~ "Op de verkooporderregel met huurservice {} probeert u een "
-#~ "huurovereenkomst uit te breiden met een huurhoeveelheid ({}) die "
-#~ "verschilt van de hoeveelheid van de oorspronkelijke huur ({}). Dit wordt "
-#~ "niet ondersteund."
-
-#, fuzzy
-#~ msgid "Sale Order"
-#~ msgstr "Verkooporder"
-
-#, python-format
-#~ msgid ""
-#~ "You want to rent %.2f {} but you only have %.2f {} currently available on "
-#~ "the stock location '{}' ! Make sure that you get some units back in the "
-#~ "mean time or re-supply the stock location '{}'."
-#~ msgstr ""
-#~ "U wilt %.2f {} verhuren maar u hebt momenteel slechts %.2f {} beschikbaar "
-#~ "op de voorraadlocatie '{}'! Zorg ervoor dat u ondertussen enkele "
-#~ "producten terughaalt of zorg voor een voorraad aanvulling op locatie "
-#~ "'{}' ."
-
-#~ msgid "End Date (extensions included)"
-#~ msgstr "Einddatum (verlenging inbegrepen)"
-
-#~ msgid "Procurement"
-#~ msgstr "Verwerving"
-
-#~ msgid "Pushed Flow"
-#~ msgstr "Push regel"
-
-#~ msgid "Rental Sale Order"
-#~ msgstr "Verhuur Order"
-
-#~ msgid "Rental of one Laptop E5023"
-#~ msgstr "Verhuur van een Laptop E5023"
-
-#~ msgid "Rental of one iPad Mini"
-#~ msgstr "Verhuur van een iPad Mini"
-
-#~ msgid "Return Picking"
-#~ msgstr "Retour Levering"
-
-#~ msgid "Return Stock Move"
-#~ msgstr "Retour voorraadverplaatsing"
-
-#~ msgid "Sell Procurement"
-#~ msgstr "Verkoop verwerving"
-
-#~ msgid "State of the Outgoing Stock Move"
-#~ msgstr "Status van de uitgaande levering"
-
-#~ msgid "State of the Return Stock Move"
-#~ msgstr "Status van de Retour levering"
-
-#~ msgid "State of the Sell Stock Move"
-#~ msgstr "Status van de verkoop levering"
