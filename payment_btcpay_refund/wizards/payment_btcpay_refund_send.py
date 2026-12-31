@@ -28,4 +28,12 @@ class PaymentBtcpayRefundSend(models.TransientModel):
     proof_filename = fields.Char(string="Proof file name")
 
     def action_record(self):
-        return True
+        self.ensure_one()
+        self.task_id._btcpay_record_send(
+            self.crypto_amount_sent,
+            self.network_txid,
+            tx_key=self.monero_tx_key,
+            proof=self.proof,
+            filename=self.proof_filename,
+        )
+        return {"type": "ir.actions.act_window_close"}

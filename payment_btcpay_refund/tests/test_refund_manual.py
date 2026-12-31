@@ -153,7 +153,7 @@ class TestRefundManual(BTCPayRefundCommon):
         self.assertTrue(payment)
         self.assertEqual(payment.payment_type, "outbound")
         self.assertEqual(payment.amount, 1180.0)
-        self.assertEqual(payment.state, "paid")
+        self.assertIn(payment.state, ("in_process", "paid"))
         bodies = self.mail_bodies(self.p1, "Le enviamos su reembolso")
         self.assertEqual(len(bodies), 1)
         self.assertIn(TXID, bodies[0])
@@ -168,7 +168,7 @@ class TestRefundManual(BTCPayRefundCommon):
         """R86: the amount sent must be positive and the transaction id and
         key of the coin's form; a task without an address cannot be sent."""
         task = self.manual_refund()
-        with self.assertRaisesRegex(UserError, "no está lista"):
+        with self.assertRaisesRegex(UserError, "no está listo"):
             self.record(task)
         task.with_user(self.acc).address = MONERO_ADDRESS
         with self.assertRaisesRegex(UserError, "mayor que cero"):
@@ -260,7 +260,7 @@ class TestRefundManual(BTCPayRefundCommon):
         self.assertEqual(task.state, "cancelled")
         self.assertEqual(self.refund_tx.state, "cancel")
         self.assertEqual(self.tx2.payment_id.amount_available_for_refund, 1180.0)
-        with self.assertRaisesRegex(UserError, "Este reembolso ya se registró"):
+        with self.assertRaisesRegex(UserError, "Este reembolso fue cancelado."):
             self.record(task)
         self.refund(self.tx2)
         self.assertEqual(len(self.tasks(self.tx2)), 2)

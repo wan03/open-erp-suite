@@ -1,0 +1,1097 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* payment_btcpay_refund
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-31 21:00+0000\n"
+"PO-Revision-Date: 2026-12-31 21:00+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: payment_btcpay_refund
+#: model:mail.template,body_html:payment_btcpay_refund.mail_template_review_refund_claim
+msgid ""
+"<div>\n"
+"                <p>Hello <t t-out=\"object.partner_id.name or ''\"/>,</p>\n"
+"                <p>We are returning the crypto you sent<t t-if=\"object.payment_method_id\"> in <t t-out=\"object.payment_method_id.name or ''\"/></t>, worth <t t-out=\"format_amount(object.btcpay_refund_amount, object.currency_id) if object.currency_id else ''\"/> when it was received.</p>\n"
+"                <p>\n"
+"                    Open the link and enter a Bitcoin address or a Lightning invoice.\n"
+"                </p>\n"
+"                <p t-if=\"object.btcpay_refund_link\">\n"
+"                    <a t-att-href=\"object.btcpay_refund_link\">Claim the refund</a>\n"
+"                    <br/>\n"
+"                    <t t-out=\"object.btcpay_refund_link or ''\"/>\n"
+"                </p>\n"
+"            </div>\n"
+"        "
+msgstr ""
+"<div>\n"
+"                <p>Hola <t t-out=\"object.partner_id.name or ''\"/>,</p>\n"
+"                <p>Le devolvemos las criptomonedas que envió<t t-if=\"object.payment_method_id\"> en <t t-out=\"object.payment_method_id.name or ''\"/></t>, por un valor de <t t-out=\"format_amount(object.btcpay_refund_amount, object.currency_id) if object.currency_id else ''\"/> cuando se recibieron.</p>\n"
+"                <p>\n"
+"                    Abra el enlace e indique una dirección de Bitcoin o una factura Lightning.\n"
+"                </p>\n"
+"                <p t-if=\"object.btcpay_refund_link\">\n"
+"                    <a t-att-href=\"object.btcpay_refund_link\">Reclamar el reembolso</a>\n"
+"                    <br/>\n"
+"                    <t t-out=\"object.btcpay_refund_link or ''\"/>\n"
+"                </p>\n"
+"            </div>\n"
+"        "
+
+#. module: payment_btcpay_refund
+#: model:mail.template,body_html:payment_btcpay_refund.mail_template_refund_sent
+msgid ""
+"<div>\n"
+"                <p>Hello <t t-out=\"object.partner_id.name or ''\"/>,</p>\n"
+"                <p>We sent your refund.</p>\n"
+"                <ul>\n"
+"                    <li>Amount: <t t-out=\"format_amount(object.amount, object.currency_id) if object.currency_id else ''\"/> (<t t-out=\"object.crypto_amount_sent_display or ''\"/>)</li>\n"
+"                    <li t-if=\"object.payment_method_id\">Coin: <t t-out=\"object.payment_method_id.name or ''\"/></li>\n"
+"                    <li t-if=\"object.network\">Network: <t t-out=\"object.network or ''\"/></li>\n"
+"                    <li t-if=\"object.masked_address\">Address: <t t-out=\"object.masked_address or ''\"/></li>\n"
+"                    <li t-if=\"object.network_txid\">Transaction id: <t t-out=\"object.network_txid or ''\"/></li>\n"
+"                    <li t-if=\"object.monero_tx_key\">Transaction key: <t t-out=\"object.monero_tx_key or ''\"/></li>\n"
+"                </ul>\n"
+"                <p t-if=\"object.monero_tx_key\">\n"
+"                    To check the transfer, open the option to check a transaction in your Monero wallet and enter the transaction id, this key and your address.\n"
+"                </p>\n"
+"            </div>\n"
+"        "
+msgstr ""
+"<div>\n"
+"                <p>Hola <t t-out=\"object.partner_id.name or ''\"/>,</p>\n"
+"                <p>Le enviamos su reembolso.</p>\n"
+"                <ul>\n"
+"                    <li>Monto: <t t-out=\"format_amount(object.amount, object.currency_id) if object.currency_id else ''\"/> (<t t-out=\"object.crypto_amount_sent_display or ''\"/>)</li>\n"
+"                    <li t-if=\"object.payment_method_id\">Moneda: <t t-out=\"object.payment_method_id.name or ''\"/></li>\n"
+"                    <li t-if=\"object.network\">Red: <t t-out=\"object.network or ''\"/></li>\n"
+"                    <li t-if=\"object.masked_address\">Dirección: <t t-out=\"object.masked_address or ''\"/></li>\n"
+"                    <li t-if=\"object.network_txid\">Identificador de la transacción: <t t-out=\"object.network_txid or ''\"/></li>\n"
+"                    <li t-if=\"object.monero_tx_key\">Clave de la transacción: <t t-out=\"object.monero_tx_key or ''\"/></li>\n"
+"                </ul>\n"
+"                <p t-if=\"object.monero_tx_key\">\n"
+"                    Para comprobar el envío, abra en su billetera de Monero la opción de comprobar una transacción e indique el identificador de la transacción, esta clave y su dirección.\n"
+"                </p>\n"
+"            </div>\n"
+"        "
+
+#. module: payment_btcpay_refund
+#: model:mail.template,body_html:payment_btcpay_refund.mail_template_refund_address_reminder
+msgid ""
+"<div>\n"
+"                <p>Hello <t t-out=\"object.partner_id.name or ''\"/>,</p>\n"
+"                <p>We still need the address of your wallet to return <t t-out=\"format_amount(object.amount, object.currency_id) if object.currency_id else ''\"/><t t-if=\"object.payment_method_id\"> in <t t-out=\"object.payment_method_id.name or ''\"/></t>.</p>\n"
+"                <p t-if=\"object.btcpay_portal_link\">\n"
+"                    <a t-att-href=\"object.btcpay_portal_link\">Give the address</a>\n"
+"                </p>\n"
+"            </div>\n"
+"        "
+msgstr ""
+"<div>\n"
+"                <p>Hola <t t-out=\"object.partner_id.name or ''\"/>,</p>\n"
+"                <p>Todavía necesitamos la dirección de su billetera para devolverle <t t-out=\"format_amount(object.amount, object.currency_id) if object.currency_id else ''\"/><t t-if=\"object.payment_method_id\"> en <t t-out=\"object.payment_method_id.name or ''\"/></t>.</p>\n"
+"                <p t-if=\"object.btcpay_portal_link\">\n"
+"                    <a t-att-href=\"object.btcpay_portal_link\">Indicar la dirección</a>\n"
+"                </p>\n"
+"            </div>\n"
+"        "
+
+#. module: payment_btcpay_refund
+#: model:mail.template,body_html:payment_btcpay_refund.mail_template_refund_address_request
+msgid ""
+"<div>\n"
+"                <p>Hello <t t-out=\"object.partner_id.name or ''\"/>,</p>\n"
+"                <p>We will return <t t-out=\"format_amount(object.amount, object.currency_id) if object.currency_id else ''\"/><t t-if=\"object.payment_method_id\"> in <t t-out=\"object.payment_method_id.name or ''\"/></t><t t-if=\"object.network\"> on the <t t-out=\"object.network or ''\"/> network</t>.</p>\n"
+"                <p>\n"
+"                    Tell us the address of your wallet on this page. Give only an address of that network: if it belongs to another network, the money is lost.\n"
+"                </p>\n"
+"                <p t-if=\"object.btcpay_portal_link\">\n"
+"                    <a t-att-href=\"object.btcpay_portal_link\">Give the address</a>\n"
+"                </p>\n"
+"            </div>\n"
+"        "
+msgstr ""
+"<div>\n"
+"                <p>Hola <t t-out=\"object.partner_id.name or ''\"/>,</p>\n"
+"                <p>Le devolveremos <t t-out=\"format_amount(object.amount, object.currency_id) if object.currency_id else ''\"/><t t-if=\"object.payment_method_id\"> en <t t-out=\"object.payment_method_id.name or ''\"/></t><t t-if=\"object.network\"> en la red <t t-out=\"object.network or ''\"/></t>.</p>\n"
+"                <p>\n"
+"                    Indíquenos la dirección de su billetera en esta página. Indique solo una dirección de esa red: si es de otra red, el dinero se pierde.\n"
+"                </p>\n"
+"                <p t-if=\"object.btcpay_portal_link\">\n"
+"                    <a t-att-href=\"object.btcpay_portal_link\">Indicar la dirección</a>\n"
+"                </p>\n"
+"            </div>\n"
+"        "
+
+#. module: payment_btcpay_refund
+#: model:mail.template,body_html:payment_btcpay_refund.mail_template_refund_claim
+msgid ""
+"<div>\n"
+"                <p>Hello <t t-out=\"object.partner_name or object.partner_id.name or ''\"/>,</p>\n"
+"                <p>We are returning <t t-out=\"format_amount(-object.amount, object.currency_id) if object.currency_id else ''\"/> to you<t t-if=\"object.source_transaction_id.btcpay_document_names\">\n"
+"                        for <t t-out=\"object.source_transaction_id.btcpay_document_names or ''\"/></t>.</p>\n"
+"                <p>\n"
+"                    Open the link and enter a Bitcoin address or a Lightning invoice.\n"
+"                </p>\n"
+"                <p t-if=\"object.btcpay_refund_link\">\n"
+"                    <a t-att-href=\"object.btcpay_refund_link\">Claim the refund</a>\n"
+"                    <br/>\n"
+"                    <t t-out=\"object.btcpay_refund_link or ''\"/>\n"
+"                </p>\n"
+"            </div>\n"
+"        "
+msgstr ""
+"<div>\n"
+"                <p>Hola <t t-out=\"object.partner_name or object.partner_id.name or ''\"/>,</p>\n"
+"                <p>Le devolvemos <t t-out=\"format_amount(-object.amount, object.currency_id) if object.currency_id else ''\"/><t t-if=\"object.source_transaction_id.btcpay_document_names\">\n"
+"                        por <t t-out=\"object.source_transaction_id.btcpay_document_names or ''\"/></t>.</p>\n"
+"                <p>\n"
+"                    Abra el enlace e indique una dirección de Bitcoin o una factura Lightning.\n"
+"                </p>\n"
+"                <p t-if=\"object.btcpay_refund_link\">\n"
+"                    <a t-att-href=\"object.btcpay_refund_link\">Reclamar el reembolso</a>\n"
+"                    <br/>\n"
+"                    <t t-out=\"object.btcpay_refund_link or ''\"/>\n"
+"                </p>\n"
+"            </div>\n"
+"        "
+
+#. module: payment_btcpay_refund
+#: model:ir.model.constraint,message:payment_btcpay_refund.constraint_payment_btcpay_refund_task_one_task_per_refund
+msgid "A refund transaction has one refund task only."
+msgstr "Una transacción de reembolso tiene una sola tarea de reembolso."
+
+#. module: payment_btcpay_refund
+#: model:ir.model.constraint,message:payment_btcpay_refund.constraint_payment_btcpay_refund_task_one_open_task_per_review
+msgid "A review has one open refund task only."
+msgstr "Una revisión tiene una sola tarea de reembolso abierta."
+
+#. module: payment_btcpay_refund
+#: model:ir.model.fields,field_description:payment_btcpay_refund.field_payment_btcpay_refund_task__access_warning
+msgid "Access warning"
+msgstr "Advertencia de acceso"
+
+#. module: payment_btcpay_refund
+#: model:ir.model.fields,field_description:payment_btcpay_refund.field_payment_btcpay_refund_task__message_needaction
+msgid "Action Needed"
+msgstr "Acción requerida"
+
+#. module: payment_btcpay_refund
+#: model:ir.model.fields,field_description:payment_btcpay_refund.field_payment_btcpay_refund_task__activity_ids
+msgid "Activities"
+msgstr "Actividades"
+
+#. module: payment_btcpay_refund
+#: model:ir.model.fields,field_description:payment_btcpay_refund.field_payment_btcpay_refund_task__activity_exception_decoration
+msgid "Activity Exception Decoration"
+msgstr "Decoración de Actividad de Excepción"
+
+#. module: payment_btcpay_refund
+#: model:ir.model.fields,field_description:payment_btcpay_refund.field_payment_btcpay_refund_task__activity_state
+msgid "Activity State"
+msgstr "Estado de la actividad"
+
+#. module: payment_btcpay_refund
+#: model:ir.model.fields,field_description:payment_btcpay_refund.field_payment_btcpay_refund_task__activity_type_icon
+msgid "Activity Type Icon"
+msgstr "Icono de tipo de actividad"
+
+#. module: payment_btcpay_refund
+#: model:ir.model.fields,field_description:payment_btcpay_refund.field_payment_btcpay_refund_task__address
+#: model_terms:ir.ui.view,arch_db:payment_btcpay_refund.portal_refund_address
+msgid "Address"
+msgstr "Dirección"
+
+#. module: payment_btcpay_refund
+#: model:ir.model.fields,field_description:payment_btcpay_refund.field_payment_btcpay_refund_task__masked_address
+msgid "Address (masked)"
+msgstr "Dirección (oculta)"
+
+#. module: payment_btcpay_refund
+#: model:ir.model.fields,field_description:payment_btcpay_refund.field_payment_btcpay_refund_task__address_unchecked
+msgid "Address cannot be checked"
+msgstr "La dirección no se puede comprobar"
+
+#. module: payment_btcpay_refund
+#: model:ir.model.fields,field_description:payment_btcpay_refund.field_payment_btcpay_refund_task__address_user_id
+msgid "Address entered by"
+msgstr "Dirección indicada por"
+
+#. module: payment_btcpay_refund
+#: model:ir.model.fields,field_description:payment_btcpay_refund.field_payment_btcpay_refund_task__address_date
+msgid "Address entered on"
+msgstr "Dirección indicada el"
+
+#. module: payment_btcpay_refund
+#: model_terms:ir.ui.view,arch_db:payment_btcpay_refund.portal_refund_address
+msgid "Address of your wallet"
+msgstr "Dirección de su billetera"
+
+#. module: payment_btcpay_refund
+#: model:ir.model.fields,field_description:payment_btcpay_refund.field_payment_btcpay_refund_task__btcpay_portal_link
+msgid "Address page"
+msgstr "Página de la dirección"
+
+#. module: payment_btcpay_refund
+#: model:ir.model.fields,field_description:payment_btcpay_refund.field_payment_btcpay_refund_task__address_rule
+msgid "Address rule"
+msgstr "Regla de la dirección"
+
+#. module: payment_btcpay_refund
+#: model:ir.model.fields,field_description:payment_btcpay_refund.field_payment_btcpay_refund_task__amount
+#: model_terms:ir.ui.view,arch_db:payment_btcpay_refund.portal_refund_address
+msgid "Amount"
+msgstr "Monto"
+
+#. module: payment_btcpay_refund
+#: model:ir.model.fields,field_description:payment_btcpay_refund.field_payment_btcpay_review__btcpay_refund_amount
+msgid "Amount to return"
+msgstr "Monto a devolver"
+
+#. module: payment_btcpay_refund
+#: model:ir.model.fields,field_description:payment_btcpay_refund.field_payment_btcpay_refund_task__message_attachment_count
+msgid "Attachment Count"
+msgstr "Número de archivos adjuntos"
+
+#. module: payment_btcpay_refund
+#. odoo-python
+#: code:addons/payment_btcpay_refund/models/payment_btcpay_review.py:0
+msgid "BTCPay could not be reached to create the refund. Try again later."
+msgstr ""
+"No se pudo conectar con BTCPay para crear el reembolso. Inténtelo más tarde."
+
+#. module: payment_btcpay_refund
+#. odoo-python
+#: code:addons/payment_btcpay_refund/models/payment_btcpay_review.py:0
+#: code:addons/payment_btcpay_refund/models/payment_transaction.py:0
+msgid "BTCPay could not create the refund; a refund by hand was created."
+msgstr "BTCPay no pudo crear el reembolso; se creó un reembolso manual."
+
+#. module: payment_btcpay_refund
+#: model_terms:ir.ui.view,arch_db:payment_btcpay_refund.payment_btcpay_refund_send_form
+#: model_terms:ir.ui.view,arch_db:payment_btcpay_refund.payment_btcpay_refund_task_form
+msgid ""
+"BTCPay only has a read-only wallet. Send the refund from your Monero wallet,"
+" the one that holds the spend key."
+msgstr ""
+"BTCPay solo tiene una billetera de solo lectura. Envíe el reembolso desde su"
+" billetera Monero, la que tiene la clave de gasto."
+
+#. module: payment_btcpay_refund
+#: model:ir.model.fields,field_description:payment_btcpay_refund.field_payment_btcpay_review__btcpay_refund_pull_payment_id
+msgid "BTCPay refund"
+msgstr "Reembolso en BTCPay"
+
+#. module: payment_btcpay_refund
+#. odoo-python
+#: code:addons/payment_btcpay_refund/models/payment_btcpay_review.py:0
+msgid "BTCPay sent the refund to the customer."
+msgstr "BTCPay envió el reembolso al cliente."
+
+#. module: payment_btcpay_refund
+#. odoo-python
+#: code:addons/payment_btcpay_refund/models/payment_btcpay_review.py:0
+msgid "BTCPay's answer has no refund id or claim link."
+msgstr ""
+"La respuesta de BTCPay no tiene el identificador del reembolso ni el enlace "
+"para reclamarlo."
+
+#. module: payment_btcpay_refund
+#: model:ir.model.fields,field_description:payment_btcpay_refund.field_payment_btcpay_refund_task__basis
+msgid "Basis"
+msgstr "Base"
+
+#. module: payment_btcpay_refund
+#: model_terms:ir.ui.view,arch_db:payment_btcpay_refund.payment_btcpay_refund_task_form
+msgid "Cancel the refund"
+msgstr "Cancelar el reembolso"
+
+#. module: payment_btcpay_refund
+#: model:ir.model.fields.selection,name:payment_btcpay_refund.selection__payment_btcpay_refund_task__state__cancelled
+msgid "Cancelled"
+msgstr "Cancelada"
+
+#. module: payment_btcpay_refund
+#: model:mail.template,subject:payment_btcpay_refund.mail_template_review_refund_claim
+msgid "Claim your refund {{ object.document_names or object.name or '' }}"
+msgstr "Reclame su reembolso {{ object.document_names or object.name or '' }}"
+
+#. module: payment_btcpay_refund
+#: model:mail.template,subject:payment_btcpay_refund.mail_template_refund_claim
+msgid ""
+"Claim your refund {{ object.source_transaction_id.btcpay_document_names or "
+"object.reference or '' }}"
+msgstr ""
+"Reclame su reembolso {{ object.source_transaction_id.btcpay_document_names "
+"or object.reference or '' }}"
+
+#. module: payment_btcpay_refund
+#: model_terms:ir.ui.view,arch_db:payment_btcpay_refund.payment_btcpay_refund_send_form
+msgid "Close"
+msgstr "Cerrar"
+
+#. module: payment_btcpay_refund
+#: model:ir.model.fields,field_description:payment_btcpay_refund.field_payment_btcpay_refund_task__payment_method_id
+#: model_terms:ir.ui.view,arch_db:payment_btcpay_refund.payment_btcpay_refund_task_search
+#: model_terms:ir.ui.view,arch_db:payment_btcpay_refund.portal_refund_address
+msgid "Coin"
+msgstr "Moneda"
+
+#. module: payment_btcpay_refund
+#: model:ir.model.fields,field_description:payment_btcpay_refund.field_payment_btcpay_refund_task__company_id
+msgid "Company"
+msgstr "Compañía"
+
+#. module: payment_btcpay_refund
+#. odoo-python
+#: code:addons/payment_btcpay_refund/controllers/portal.py:0
+msgid ""
+"Confirm that the address is yours and belongs to the %(network)s network."
+msgstr "Confirme que la dirección es suya y es de la red %(network)s."
+
+#. module: payment_btcpay_refund
+#: model:ir.model.fields,field_description:payment_btcpay_refund.field_payment_btcpay_refund_send__create_uid
+#: model:ir.model.fields,field_description:payment_btcpay_refund.field_payment_btcpay_refund_task__create_uid
+msgid "Created by"
+msgstr "Creado por"
+
+#. module: payment_btcpay_refund
+#: model:ir.model.fields,field_description:payment_btcpay_refund.field_payment_btcpay_refund_send__create_date
+#: model:ir.model.fields,field_description:payment_btcpay_refund.field_payment_btcpay_refund_task__create_date
+msgid "Created on"
+msgstr "Creado el"
+
+#. module: payment_btcpay_refund
+#: model:ir.model.fields,field_description:payment_btcpay_refund.field_payment_btcpay_refund_send__crypto_code
+#: model:ir.model.fields,field_description:payment_btcpay_refund.field_payment_btcpay_refund_task__crypto_code
+msgid "Crypto"
+msgstr "Cripto"
+
+#. module: payment_btcpay_refund
+#: model:ir.model.fields,field_description:payment_btcpay_refund.field_payment_btcpay_refund_send__crypto_amount_sent
+#: model:ir.model.fields,field_description:payment_btcpay_refund.field_payment_btcpay_refund_task__crypto_amount_sent
+msgid "Crypto amount sent"
+msgstr "Cantidad de cripto enviada"
+
+#. module: payment_btcpay_refund
+#: model:ir.model.fields,field_description:payment_btcpay_refund.field_payment_btcpay_refund_task__crypto_amount_fixed
+msgid "Crypto amount to return"
+msgstr "Cantidad de cripto a devolver"
+
+#. module: payment_btcpay_refund
+#: model:ir.model,name:payment_btcpay_refund.model_payment_btcpay_review
+msgid "Crypto payment review"
+msgstr "Revisión de pago en cripto"
+
+#. module: payment_btcpay_refund
+#: model:mail.template,name:payment_btcpay_refund.mail_template_review_refund_claim
+msgid "Crypto refund of a review: claim link"
+msgstr "Reembolso en cripto de una revisión: enlace para reclamarlo"
+
+#. module: payment_btcpay_refund
+#: model:ir.model,name:payment_btcpay_refund.model_payment_btcpay_refund_task
+msgid "Crypto refund sent by hand"
+msgstr "Reembolso en cripto enviado a mano"
+
+#. module: payment_btcpay_refund
+#: model:ir.model.fields,field_description:payment_btcpay_refund.field_payment_transaction__btcpay_refund_task_ids
+msgid "Crypto refund tasks"
+msgstr "Reembolsos en cripto a mano"
+
+#. module: payment_btcpay_refund
+#: model:mail.template,name:payment_btcpay_refund.mail_template_refund_address_reminder
+msgid "Crypto refund: address reminder"
+msgstr "Reembolso en cripto: recordatorio de la dirección"
+
+#. module: payment_btcpay_refund
+#: model:mail.template,name:payment_btcpay_refund.mail_template_refund_address_request
+msgid "Crypto refund: ask for the address"
+msgstr "Reembolso en cripto: pedir la dirección"
+
+#. module: payment_btcpay_refund
+#: model:mail.template,name:payment_btcpay_refund.mail_template_refund_claim
+msgid "Crypto refund: claim link"
+msgstr "Reembolso en cripto: enlace para reclamarlo"
+
+#. module: payment_btcpay_refund
+#: model:mail.template,name:payment_btcpay_refund.mail_template_refund_sent
+msgid "Crypto refund: sent"
+msgstr "Reembolso en cripto: enviado"
+
+#. module: payment_btcpay_refund
+#: model:ir.actions.act_window,name:payment_btcpay_refund.action_payment_btcpay_refund_task
+#: model:ir.model.fields,field_description:payment_btcpay_refund.field_payment_btcpay_review__btcpay_refund_task_ids
+#: model:ir.ui.menu,name:payment_btcpay_refund.menu_payment_btcpay_refund_task
+msgid "Crypto refunds"
+msgstr "Reembolsos en cripto"
+
+#. module: payment_btcpay_refund
+#: model:ir.actions.server,name:payment_btcpay_refund.cron_btcpay_refund_reminders_ir_actions_server
+msgid "Crypto refunds: remind customers of their address"
+msgstr "Reembolsos en cripto: recordar a los clientes su dirección"
+
+#. module: payment_btcpay_refund
+#: model:ir.model.fields,field_description:payment_btcpay_refund.field_payment_btcpay_refund_task__crypto_amount_sent_display
+msgid "Crypto sent"
+msgstr "Cripto enviada"
+
+#. module: payment_btcpay_refund
+#: model:ir.model.fields,field_description:payment_btcpay_refund.field_payment_btcpay_refund_task__currency_id
+msgid "Currency"
+msgstr "Moneda"
+
+#. module: payment_btcpay_refund
+#: model:ir.model.fields,field_description:payment_btcpay_refund.field_payment_btcpay_refund_task__partner_id
+msgid "Customer"
+msgstr "Cliente"
+
+#. module: payment_btcpay_refund
+#: model:ir.model.fields,help:payment_btcpay_refund.field_payment_btcpay_refund_task__access_url
+msgid "Customer Portal URL"
+msgstr "URL del portal de cliente"
+
+#. module: payment_btcpay_refund
+#: model:ir.model.fields,field_description:payment_btcpay_refund.field_payment_btcpay_refund_task__partner_email
+msgid "Customer email"
+msgstr "Correo del cliente"
+
+#. module: payment_btcpay_refund
+#: model_terms:ir.ui.view,arch_db:payment_btcpay_refund.payment_btcpay_refund_task_form
+msgid "Customer's address"
+msgstr "Dirección del cliente"
+
+#. module: payment_btcpay_refund
+#: model_terms:ir.ui.view,arch_db:payment_btcpay_refund.payment_btcpay_refund_task_list
+msgid "Date"
+msgstr "Fecha"
+
+#. module: payment_btcpay_refund
+#: model:ir.model.fields,field_description:payment_btcpay_refund.field_payment_btcpay_refund_send__display_name
+#: model:ir.model.fields,field_description:payment_btcpay_refund.field_payment_btcpay_refund_task__display_name
+#: model:ir.model.fields,field_description:payment_btcpay_refund.field_payment_btcpay_review__display_name
+#: model:ir.model.fields,field_description:payment_btcpay_refund.field_payment_provider__display_name
+#: model:ir.model.fields,field_description:payment_btcpay_refund.field_payment_refund_wizard__display_name
+#: model:ir.model.fields,field_description:payment_btcpay_refund.field_payment_transaction__display_name
+msgid "Display Name"
+msgstr "Nombre a mostrar"
+
+#. module: payment_btcpay_refund
+#: model_terms:ir.ui.view,arch_db:payment_btcpay_refund.portal_refund_address
+msgid "Enter it again"
+msgstr "Escríbala de nuevo"
+
+#. module: payment_btcpay_refund
+#. odoo-python
+#: code:addons/payment_btcpay_refund/controllers/portal.py:0
+msgid "Enter the address of your wallet."
+msgstr "Indique la dirección de su billetera."
+
+#. module: payment_btcpay_refund
+#: model:ir.model.fields,field_description:payment_btcpay_refund.field_payment_btcpay_refund_task__message_follower_ids
+msgid "Followers"
+msgstr "Seguidores"
+
+#. module: payment_btcpay_refund
+#: model:ir.model.fields,field_description:payment_btcpay_refund.field_payment_btcpay_refund_task__message_partner_ids
+msgid "Followers (Partners)"
+msgstr "Seguidores (Contactos)"
+
+#. module: payment_btcpay_refund
+#: model:ir.model.fields,help:payment_btcpay_refund.field_payment_btcpay_refund_task__activity_type_icon
+msgid "Font awesome icon e.g. fa-tasks"
+msgstr "Icono de Font Awesome p. ej. fa-tasks"
+
+#. module: payment_btcpay_refund
+#. odoo-python
+#: code:addons/payment_btcpay_refund/controllers/portal.py:0
+msgid ""
+"Give only a %(coin)s address on the %(network)s network. If the address "
+"belongs to another network, the money is lost and we cannot recover it."
+msgstr ""
+"Indique solo una dirección de %(coin)s en la red %(network)s. Si la "
+"dirección es de otra red, el dinero se pierde y no podremos recuperarlo."
+
+#. module: payment_btcpay_refund
+#: model:ir.model.fields,field_description:payment_btcpay_refund.field_payment_btcpay_refund_task__has_message
+msgid "Has Message"
+msgstr "Tiene un mensaje"
+
+#. module: payment_btcpay_refund
+#. odoo-python
+#: code:addons/payment_btcpay_refund/controllers/portal.py:0
+msgid ""
+"I confirm that this address is mine and belongs to the %(network)s network."
+msgstr "Confirmo que esta dirección es mía y es de la red %(network)s."
+
+#. module: payment_btcpay_refund
+#: model:ir.model.fields,field_description:payment_btcpay_refund.field_payment_btcpay_refund_send__id
+#: model:ir.model.fields,field_description:payment_btcpay_refund.field_payment_btcpay_refund_task__id
+#: model:ir.model.fields,field_description:payment_btcpay_refund.field_payment_btcpay_review__id
+#: model:ir.model.fields,field_description:payment_btcpay_refund.field_payment_provider__id
+#: model:ir.model.fields,field_description:payment_btcpay_refund.field_payment_refund_wizard__id
+#: model:ir.model.fields,field_description:payment_btcpay_refund.field_payment_transaction__id
+msgid "ID"
+msgstr "ID"
+
+#. module: payment_btcpay_refund
+#: model:ir.model.fields,field_description:payment_btcpay_refund.field_payment_btcpay_refund_task__activity_exception_icon
+msgid "Icon"
+msgstr "Icono"
+
+#. module: payment_btcpay_refund
+#: model:ir.model.fields,help:payment_btcpay_refund.field_payment_btcpay_refund_task__activity_exception_icon
+msgid "Icon to indicate an exception activity."
+msgstr "Icono para indicar una actividad de excepción."
+
+#. module: payment_btcpay_refund
+#: model:ir.model.fields,help:payment_btcpay_refund.field_payment_btcpay_refund_task__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr "Si está marcada, hay nuevos mensajes que requieren su atención."
+
+#. module: payment_btcpay_refund
+#: model:ir.model.fields,help:payment_btcpay_refund.field_payment_btcpay_refund_task__message_has_error
+#: model:ir.model.fields,help:payment_btcpay_refund.field_payment_btcpay_refund_task__message_has_sms_error
+msgid "If checked, some messages have a delivery error."
+msgstr "Si está marcada, algunos mensajes tienen error de envío."
+
+#. module: payment_btcpay_refund
+#: model:ir.model.fields,help:payment_btcpay_refund.field_payment_btcpay_refund_send__monero_tx_key
+#: model:ir.model.fields,help:payment_btcpay_refund.field_payment_btcpay_refund_task__monero_tx_key
+msgid ""
+"If your wallet shows it, the transaction key lets the customer check the "
+"transfer."
+msgstr ""
+"Si su billetera la muestra, la clave de la transacción permite al cliente "
+"comprobar el envío."
+
+#. module: payment_btcpay_refund
+#: model_terms:ir.ui.view,arch_db:payment_btcpay_refund.portal_refund_address
+msgid "In crypto"
+msgstr "En cripto"
+
+#. module: payment_btcpay_refund
+#: model:ir.model.fields,field_description:payment_btcpay_refund.field_payment_btcpay_refund_task__message_is_follower
+msgid "Is Follower"
+msgstr "Es un seguidor"
+
+#. module: payment_btcpay_refund
+#: model:ir.model.fields,field_description:payment_btcpay_refund.field_payment_btcpay_refund_send__is_monero
+#: model:ir.model.fields,field_description:payment_btcpay_refund.field_payment_btcpay_refund_task__is_monero
+msgid "Is Monero"
+msgstr "Es Monero"
+
+#. module: payment_btcpay_refund
+#: model:ir.model.fields,field_description:payment_btcpay_refund.field_payment_btcpay_refund_send__write_uid
+#: model:ir.model.fields,field_description:payment_btcpay_refund.field_payment_btcpay_refund_task__write_uid
+msgid "Last Updated by"
+msgstr "Última actualización por"
+
+#. module: payment_btcpay_refund
+#: model:ir.model.fields,field_description:payment_btcpay_refund.field_payment_btcpay_refund_send__write_date
+#: model:ir.model.fields,field_description:payment_btcpay_refund.field_payment_btcpay_refund_task__write_date
+msgid "Last Updated on"
+msgstr "Última actualización el"
+
+#. module: payment_btcpay_refund
+#: model:ir.model.fields,field_description:payment_btcpay_refund.field_payment_btcpay_refund_task__message_has_error
+msgid "Message Delivery error"
+msgstr "Error de envío de mensaje"
+
+#. module: payment_btcpay_refund
+#: model:ir.model.fields,field_description:payment_btcpay_refund.field_payment_btcpay_refund_task__message_ids
+msgid "Messages"
+msgstr "Mensajes"
+
+#. module: payment_btcpay_refund
+#: model:ir.model.fields,field_description:payment_btcpay_refund.field_payment_btcpay_refund_task__my_activity_date_deadline
+msgid "My Activity Deadline"
+msgstr "Fecha límite de mi actividad"
+
+#. module: payment_btcpay_refund
+#: model:ir.model.fields,field_description:payment_btcpay_refund.field_payment_btcpay_refund_task__network
+#: model_terms:ir.ui.view,arch_db:payment_btcpay_refund.portal_refund_address
+msgid "Network"
+msgstr "Red"
+
+#. module: payment_btcpay_refund
+#: model:ir.model.fields,field_description:payment_btcpay_refund.field_payment_btcpay_refund_send__network_txid
+#: model:ir.model.fields,field_description:payment_btcpay_refund.field_payment_btcpay_refund_task__network_txid
+msgid "Network transaction id"
+msgstr "Identificador de la transacción en la red"
+
+#. module: payment_btcpay_refund
+#: model:ir.model.fields,field_description:payment_btcpay_refund.field_payment_btcpay_refund_task__activity_date_deadline
+msgid "Next Activity Deadline"
+msgstr "Fecha límite de la siguiente actividad"
+
+#. module: payment_btcpay_refund
+#: model:ir.model.fields,field_description:payment_btcpay_refund.field_payment_btcpay_refund_task__activity_summary
+msgid "Next Activity Summary"
+msgstr "Resumen de la siguiente actividad"
+
+#. module: payment_btcpay_refund
+#: model:ir.model.fields,field_description:payment_btcpay_refund.field_payment_btcpay_refund_task__activity_type_id
+msgid "Next Activity Type"
+msgstr "Tipo de la siguiente actividad"
+
+#. module: payment_btcpay_refund
+#: model:ir.model.fields,field_description:payment_btcpay_refund.field_payment_btcpay_refund_task__note
+msgid "Note"
+msgstr "Nota"
+
+#. module: payment_btcpay_refund
+#: model_terms:ir.ui.view,arch_db:payment_btcpay_refund.payment_btcpay_refund_task_form
+msgid "Note (required to cancel)"
+msgstr "Nota (obligatoria para cancelar)"
+
+#. module: payment_btcpay_refund
+#: model:ir.model.fields,field_description:payment_btcpay_refund.field_payment_btcpay_refund_task__name
+msgid "Number"
+msgstr "Número"
+
+#. module: payment_btcpay_refund
+#: model:ir.model.fields,field_description:payment_btcpay_refund.field_payment_btcpay_refund_task__message_needaction_counter
+msgid "Number of Actions"
+msgstr "Número de acciones"
+
+#. module: payment_btcpay_refund
+#: model:ir.model.fields,field_description:payment_btcpay_refund.field_payment_btcpay_refund_task__message_has_error_counter
+msgid "Number of errors"
+msgstr "Número de errores"
+
+#. module: payment_btcpay_refund
+#: model:ir.model.fields,help:payment_btcpay_refund.field_payment_btcpay_refund_task__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr "Número de mensajes que requieren una acción"
+
+#. module: payment_btcpay_refund
+#: model:ir.model.fields,help:payment_btcpay_refund.field_payment_btcpay_refund_task__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr "Número de mensajes con error de envío"
+
+#. module: payment_btcpay_refund
+#. odoo-python
+#: code:addons/payment_btcpay_refund/models/payment_btcpay_refund_task.py:0
+msgid "Only billing administrators can send crypto refunds."
+msgstr ""
+"Solo los administradores de facturación pueden enviar reembolsos en cripto."
+
+#. module: payment_btcpay_refund
+#: model:ir.model.fields,field_description:payment_btcpay_refund.field_payment_btcpay_refund_task__overdue_activity_done
+msgid "Overdue Activity Done"
+msgstr "Actividad por demora creada"
+
+#. module: payment_btcpay_refund
+#: model:ir.model,name:payment_btcpay_refund.model_payment_provider
+msgid "Payment Provider"
+msgstr "Proveedor de pago"
+
+#. module: payment_btcpay_refund
+#: model:ir.model,name:payment_btcpay_refund.model_payment_refund_wizard
+msgid "Payment Refund Wizard"
+msgstr "Asistente de reembolso de pago"
+
+#. module: payment_btcpay_refund
+#: model:ir.model,name:payment_btcpay_refund.model_payment_transaction
+msgid "Payment Transaction"
+msgstr "Transacción de pago"
+
+#. module: payment_btcpay_refund
+#: model:ir.model.fields,field_description:payment_btcpay_refund.field_payment_btcpay_refund_task__access_url
+msgid "Portal Access URL"
+msgstr "URL de acceso al portal"
+
+#. module: payment_btcpay_refund
+#: model:ir.model.fields,field_description:payment_btcpay_refund.field_payment_btcpay_refund_send__proof
+#: model:ir.model.fields,field_description:payment_btcpay_refund.field_payment_btcpay_refund_task__proof
+msgid "Proof"
+msgstr "Comprobante"
+
+#. module: payment_btcpay_refund
+#: model:ir.model.fields,field_description:payment_btcpay_refund.field_payment_btcpay_refund_send__proof_filename
+#: model:ir.model.fields,field_description:payment_btcpay_refund.field_payment_btcpay_refund_task__proof_filename
+msgid "Proof file name"
+msgstr "Nombre del comprobante"
+
+#. module: payment_btcpay_refund
+#: model:ir.model.fields,field_description:payment_btcpay_refund.field_payment_btcpay_refund_task__provider_id
+msgid "Provider"
+msgstr "Proveedor"
+
+#. module: payment_btcpay_refund
+#: model:ir.model.fields,field_description:payment_btcpay_refund.field_payment_btcpay_refund_task__suggested_rate_time
+msgid "Rate read on"
+msgstr "Tipo de cambio leído el"
+
+#. module: payment_btcpay_refund
+#: model:ir.model.fields,field_description:payment_btcpay_refund.field_payment_btcpay_refund_task__suggested_rate
+msgid "Rate used"
+msgstr "Tipo de cambio usado"
+
+#. module: payment_btcpay_refund
+#: model:ir.model.fields.selection,name:payment_btcpay_refund.selection__payment_btcpay_refund_task__state__ready
+#: model_terms:ir.ui.view,arch_db:payment_btcpay_refund.payment_btcpay_refund_task_search
+msgid "Ready to send"
+msgstr "Lista para enviar"
+
+#. module: payment_btcpay_refund
+#: model:ir.model,name:payment_btcpay_refund.model_payment_btcpay_refund_send
+msgid "Record a crypto refund sent by hand"
+msgstr "Registrar un reembolso en cripto enviado a mano"
+
+#. module: payment_btcpay_refund
+#. odoo-python
+#: code:addons/payment_btcpay_refund/models/payment_btcpay_refund_task.py:0
+#: model_terms:ir.ui.view,arch_db:payment_btcpay_refund.payment_btcpay_refund_send_form
+#: model_terms:ir.ui.view,arch_db:payment_btcpay_refund.payment_btcpay_refund_task_form
+msgid "Record the transfer"
+msgstr "Registrar envío"
+
+#. module: payment_btcpay_refund
+#. odoo-python
+#: code:addons/payment_btcpay_refund/models/payment_transaction.py:0
+msgid "Refund by hand: waiting for the customer's address."
+msgstr "Reembolso manual: esperando la dirección del cliente."
+
+#. module: payment_btcpay_refund
+#: model:ir.model.fields,field_description:payment_btcpay_refund.field_payment_btcpay_review__btcpay_refund_link
+msgid "Refund claim link"
+msgstr "Enlace para reclamar el reembolso"
+
+#. module: payment_btcpay_refund
+#: model:ir.model.fields,field_description:payment_btcpay_refund.field_payment_btcpay_review__btcpay_refund_route
+#: model:ir.model.fields,field_description:payment_btcpay_refund.field_payment_refund_wizard__btcpay_refund_route
+msgid "Refund route"
+msgstr "Vía del reembolso"
+
+#. module: payment_btcpay_refund
+#. odoo-python
+#: code:addons/payment_btcpay_refund/models/payment_btcpay_refund_task.py:0
+msgid "Refund sent by hand: %(txid)s."
+msgstr "Reembolso enviado a mano: %(txid)s."
+
+#. module: payment_btcpay_refund
+#: model:ir.model.fields,field_description:payment_btcpay_refund.field_payment_btcpay_refund_task__refund_transaction_id
+msgid "Refund transaction"
+msgstr "Transacción de reembolso"
+
+#. module: payment_btcpay_refund
+#: model:ir.model.fields,field_description:payment_btcpay_refund.field_payment_btcpay_refund_task__source_transaction_id
+msgid "Refunded payment"
+msgstr "Pago reembolsado"
+
+#. module: payment_btcpay_refund
+#: model:mail.template,subject:payment_btcpay_refund.mail_template_refund_address_reminder
+msgid "Reminder: tell us where to return your money {{ object.name or '' }}"
+msgstr ""
+"Recordatorio: indíquenos dónde devolverle su dinero {{ object.name or '' }}"
+
+#. module: payment_btcpay_refund
+#: model:ir.model.fields,field_description:payment_btcpay_refund.field_payment_btcpay_refund_task__reminders_sent
+msgid "Reminders Sent"
+msgstr "Recordatorios enviados"
+
+#. module: payment_btcpay_refund
+#: model:ir.model.fields,field_description:payment_btcpay_refund.field_payment_btcpay_refund_task__activity_user_id
+msgid "Responsible User"
+msgstr "Usuario responsable"
+
+#. module: payment_btcpay_refund
+#: model_terms:ir.ui.view,arch_db:payment_btcpay_refund.payment_btcpay_review_form
+msgid "Return the excess"
+msgstr "Devolver el exceso"
+
+#. module: payment_btcpay_refund
+#: model_terms:ir.ui.view,arch_db:payment_btcpay_refund.payment_btcpay_review_form
+msgid "Return what was received"
+msgstr "Devolver lo recibido"
+
+#. module: payment_btcpay_refund
+#: model:ir.model.fields,field_description:payment_btcpay_refund.field_payment_btcpay_refund_task__review_id
+msgid "Review"
+msgstr "Revisión"
+
+#. module: payment_btcpay_refund
+#: model:ir.model.fields,field_description:payment_btcpay_refund.field_payment_btcpay_refund_task__message_has_sms_error
+msgid "SMS Delivery error"
+msgstr "Error de envío del SMS"
+
+#. module: payment_btcpay_refund
+#: model:ir.model.fields,field_description:payment_btcpay_refund.field_payment_btcpay_refund_task__access_token
+msgid "Security Token"
+msgstr "Token de seguridad"
+
+#. module: payment_btcpay_refund
+#: model_terms:ir.ui.view,arch_db:payment_btcpay_refund.portal_refund_address
+msgid "Send the address"
+msgstr "Enviar la dirección"
+
+#. module: payment_btcpay_refund
+#: model:ir.model.fields.selection,name:payment_btcpay_refund.selection__payment_btcpay_refund_task__state__done
+msgid "Sent"
+msgstr "Enviada"
+
+#. module: payment_btcpay_refund
+#: model:ir.model.fields,field_description:payment_btcpay_refund.field_payment_btcpay_refund_task__sent_by_id
+msgid "Sent by"
+msgstr "Enviado por"
+
+#. module: payment_btcpay_refund
+#: model:ir.model.fields,field_description:payment_btcpay_refund.field_payment_btcpay_refund_task__sent_date
+msgid "Sent on"
+msgstr "Enviado el"
+
+#. module: payment_btcpay_refund
+#: model:ir.model.fields,field_description:payment_btcpay_refund.field_payment_btcpay_refund_task__state
+msgid "State"
+msgstr "Estado"
+
+#. module: payment_btcpay_refund
+#: model_terms:ir.ui.view,arch_db:payment_btcpay_refund.payment_btcpay_refund_task_search
+#: model_terms:ir.ui.view,arch_db:payment_btcpay_refund.portal_refund_address
+msgid "Status"
+msgstr "Estado"
+
+#. module: payment_btcpay_refund
+#: model:ir.model.fields,help:payment_btcpay_refund.field_payment_btcpay_refund_task__activity_state
+msgid ""
+"Status based on activities\n"
+"Overdue: Due date is already passed\n"
+"Today: Activity date is today\n"
+"Planned: Future activities."
+msgstr ""
+"Estado según las actividades\n"
+"Vencida: la fecha límite ya ha pasado\n"
+"Hoy: la fecha límite es hoy\n"
+"Planificada: actividades futuras."
+
+#. module: payment_btcpay_refund
+#: model:ir.model.fields,field_description:payment_btcpay_refund.field_payment_btcpay_refund_task__suggested_crypto_amount
+msgid "Suggested crypto amount"
+msgstr "Cantidad de cripto sugerida"
+
+#. module: payment_btcpay_refund
+#: model:ir.model.fields,field_description:payment_btcpay_refund.field_payment_btcpay_refund_send__task_id
+msgid "Task"
+msgstr "Tarea"
+
+#. module: payment_btcpay_refund
+#: model:mail.template,subject:payment_btcpay_refund.mail_template_refund_address_request
+msgid "Tell us where to return your money {{ object.name or '' }}"
+msgstr "Indíquenos dónde devolverle su dinero {{ object.name or '' }}"
+
+#. module: payment_btcpay_refund
+#: model_terms:ir.ui.view,arch_db:payment_btcpay_refund.portal_refund_address
+msgid "Thank you. We will let you know when we send your refund."
+msgstr "Gracias. Le avisaremos cuando enviemos su reembolso."
+
+#. module: payment_btcpay_refund
+#. odoo-python
+#: code:addons/payment_btcpay_refund/models/payment_btcpay_refund_task.py:0
+msgid "That transaction was already recorded in refund %(number)s."
+msgstr "Esa transacción ya se registró en el reembolso %(number)s."
+
+#. module: payment_btcpay_refund
+#. odoo-python
+#: code:addons/payment_btcpay_refund/models/payment_btcpay_refund_task.py:0
+msgid "The address is not valid for %(coin)s."
+msgstr "La dirección no es válida para %(coin)s."
+
+#. module: payment_btcpay_refund
+#. odoo-python
+#: code:addons/payment_btcpay_refund/models/payment_btcpay_refund_task.py:0
+msgid "The address of a refund that was sent or cancelled cannot change."
+msgstr "La dirección de un reembolso enviado o cancelado no se puede cambiar."
+
+#. module: payment_btcpay_refund
+#. odoo-python
+#: code:addons/payment_btcpay_refund/controllers/portal.py:0
+msgid "The addresses do not match."
+msgstr "Las direcciones no coinciden."
+
+#. module: payment_btcpay_refund
+#. odoo-python
+#: code:addons/payment_btcpay_refund/models/payment_btcpay_refund_task.py:0
+msgid "The crypto amount sent must be greater than zero."
+msgstr "La cantidad de cripto enviada debe ser mayor que cero."
+
+#. module: payment_btcpay_refund
+#: model:ir.model.fields,help:payment_btcpay_refund.field_payment_btcpay_refund_task__crypto_amount_fixed
+msgid ""
+"The crypto received, or the excess, for money that was not accepted. It "
+"cannot be changed."
+msgstr ""
+"La cripto recibida, o el exceso, de dinero que no se aceptó. No se puede "
+"cambiar."
+
+#. module: payment_btcpay_refund
+#. odoo-python
+#: code:addons/payment_btcpay_refund/models/payment_btcpay_refund_task.py:0
+msgid "The customer has not said where to return the money"
+msgstr "El cliente no ha indicado dónde devolverle el dinero"
+
+#. module: payment_btcpay_refund
+#: model:ir.model.fields.selection,name:payment_btcpay_refund.selection__payment_btcpay_refund_task__basis__document_amount
+msgid "The document amount at the day's rate"
+msgstr "El monto del documento al tipo de cambio del día"
+
+#. module: payment_btcpay_refund
+#: model_terms:ir.ui.view,arch_db:payment_btcpay_refund.payment_btcpay_review_form
+msgid "The excess goes back to the customer in the coin they used. Continue?"
+msgstr "El exceso se devuelve al cliente en la moneda que usó. ¿Continuar?"
+
+#. module: payment_btcpay_refund
+#: model_terms:ir.ui.view,arch_db:payment_btcpay_refund.payment_btcpay_review_form
+msgid "The money goes back to the customer in the coin they used. Continue?"
+msgstr "El dinero se devuelve al cliente en la moneda que usó. ¿Continuar?"
+
+#. module: payment_btcpay_refund
+#. odoo-python
+#: code:addons/payment_btcpay_refund/models/payment_btcpay_refund_task.py:0
+msgid "The network transaction id does not have the form of %(coin)s."
+msgstr "El identificador de transacción no tiene la forma de %(coin)s."
+
+#. module: payment_btcpay_refund
+#. odoo-python
+#: code:addons/payment_btcpay_refund/models/payment_btcpay_review.py:0
+#: code:addons/payment_btcpay_refund/models/payment_transaction.py:0
+msgid "The refund %(reference)s was cancelled in BTCPay"
+msgstr "El reembolso %(reference)s fue cancelado en BTCPay"
+
+#. module: payment_btcpay_refund
+#: model:ir.model.fields.selection,name:payment_btcpay_refund.selection__payment_btcpay_refund_task__basis__crypto_amount
+msgid "The same crypto amount the customer paid"
+msgstr "La misma cantidad de cripto que pagó el cliente"
+
+#. module: payment_btcpay_refund
+#. odoo-python
+#: code:addons/payment_btcpay_refund/models/payment_btcpay_refund_task.py:0
+msgid "The transaction key must be 64 hexadecimal characters (Monero only)."
+msgstr ""
+"La clave de la transacción debe tener 64 caracteres hexadecimales (solo "
+"Monero)."
+
+#. module: payment_btcpay_refund
+#. odoo-python
+#: code:addons/payment_btcpay_refund/models/payment_transaction.py:0
+#: model:ir.model.constraint,message:payment_btcpay_refund.constraint_payment_btcpay_refund_task_one_open_task_per_payment
+msgid "There is already a refund in progress for this payment."
+msgstr "Ya hay un reembolso en curso para este pago."
+
+#. module: payment_btcpay_refund
+#. odoo-python
+#: code:addons/payment_btcpay_refund/models/payment_btcpay_refund_task.py:0
+msgid "These fields are set by the refund's actions."
+msgstr "Estos campos los fijan las acciones del reembolso."
+
+#. module: payment_btcpay_refund
+#. odoo-python
+#: code:addons/payment_btcpay_refund/models/payment_btcpay_refund_task.py:0
+msgid "This address belongs to a test network."
+msgstr "Esta dirección es de una red de prueba."
+
+#. module: payment_btcpay_refund
+#: model:ir.model.constraint,message:payment_btcpay_refund.constraint_payment_btcpay_refund_task_txid_once_per_coin
+msgid "This network transaction was already recorded for this coin."
+msgstr "Esa transacción ya se registró para esta moneda."
+
+#. module: payment_btcpay_refund
+#. odoo-python
+#: code:addons/payment_btcpay_refund/models/payment_btcpay_refund_task.py:0
+msgid "This refund is not ready to be sent: it needs the customer's address."
+msgstr ""
+"Este reembolso no está listo para enviarse: falta la dirección del cliente."
+
+#. module: payment_btcpay_refund
+#. odoo-python
+#: code:addons/payment_btcpay_refund/models/payment_btcpay_refund_task.py:0
+msgid "This refund was already recorded as sent."
+msgstr "Este reembolso ya se registró como enviado."
+
+#. module: payment_btcpay_refund
+#. odoo-python
+#: code:addons/payment_btcpay_refund/models/payment_btcpay_refund_task.py:0
+msgid "This refund was cancelled."
+msgstr "Este reembolso fue cancelado."
+
+#. module: payment_btcpay_refund
+#. odoo-python
+#: code:addons/payment_btcpay_refund/models/payment_btcpay_review.py:0
+msgid "This review cannot take this decision."
+msgstr "Esta revisión no admite esta decisión."
+
+#. module: payment_btcpay_refund
+#: model_terms:ir.ui.view,arch_db:payment_btcpay_refund.payment_btcpay_refund_task_search
+msgid "To do"
+msgstr "Por hacer"
+
+#. module: payment_btcpay_refund
+#: model:ir.model.fields,field_description:payment_btcpay_refund.field_payment_btcpay_refund_send__monero_tx_key
+#: model:ir.model.fields,field_description:payment_btcpay_refund.field_payment_btcpay_refund_task__monero_tx_key
+msgid "Transaction key"
+msgstr "Clave de la transacción"
+
+#. module: payment_btcpay_refund
+#: model_terms:ir.ui.view,arch_db:payment_btcpay_refund.payment_btcpay_refund_task_form
+msgid "Transfer"
+msgstr "Traslado"
+
+#. module: payment_btcpay_refund
+#: model:ir.model.fields,help:payment_btcpay_refund.field_payment_btcpay_refund_task__activity_exception_decoration
+msgid "Type of the exception activity on record."
+msgstr "Tipo de actividad de excepción en el registro."
+
+#. module: payment_btcpay_refund
+#: model:ir.model.fields,field_description:payment_btcpay_refund.field_payment_btcpay_refund_task__waiting_since
+msgid "Waiting Since"
+msgstr "Esperando desde"
+
+#. module: payment_btcpay_refund
+#: model:ir.model.fields.selection,name:payment_btcpay_refund.selection__payment_btcpay_refund_task__state__waiting_address
+msgid "Waiting for the address"
+msgstr "Esperando dirección"
+
+#. module: payment_btcpay_refund
+#: model_terms:ir.ui.view,arch_db:payment_btcpay_refund.payment_btcpay_refund_task_form
+msgid "We cannot check this address; confirm it with the customer."
+msgstr "No podemos comprobar esta dirección; confírmela con el cliente."
+
+#. module: payment_btcpay_refund
+#: model:mail.template,subject:payment_btcpay_refund.mail_template_refund_sent
+msgid "We sent your refund {{ object.name or '' }}"
+msgstr "Le enviamos su reembolso {{ object.name or '' }}"
+
+#. module: payment_btcpay_refund
+#: model:ir.model.fields,field_description:payment_btcpay_refund.field_payment_btcpay_refund_task__website_message_ids
+msgid "Website Messages"
+msgstr "Mensajes del sitio web"
+
+#. module: payment_btcpay_refund
+#: model:ir.model.fields,help:payment_btcpay_refund.field_payment_btcpay_refund_task__website_message_ids
+msgid "Website communication history"
+msgstr "Historial de comunicación del sitio web"
+
+#. module: payment_btcpay_refund
+#. odoo-python
+#: code:addons/payment_btcpay_refund/models/payment_btcpay_refund_task.py:0
+msgid "Write a note before cancelling the refund."
+msgstr "Escriba una nota antes de cancelar el reembolso."
+
+#. module: payment_btcpay_refund
+#: model_terms:ir.ui.view,arch_db:payment_btcpay_refund.portal_refund_address
+msgid "Your refund"
+msgstr "Su reembolso"
+
+#. module: payment_btcpay_refund
+#: model_terms:ir.ui.view,arch_db:payment_btcpay_refund.portal_refund_address
+msgid "approx."
+msgstr "aprox."

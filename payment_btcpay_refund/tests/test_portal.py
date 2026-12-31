@@ -129,7 +129,11 @@ class TestPortal(BTCPayRefundCommon):
         """Test 55 (R83): staff change the address of a ready task; the task
         records who and when, and the chatter keeps the old address."""
         self.submit(MONERO_ADDRESS)
+        self.env.flush_all()
+        self.env.cr.precommit.run()
         self.task.with_user(self.acc).address = OTHER_MONERO
+        self.env.flush_all()
+        self.env.cr.precommit.run()  # tracking is written at commit
         self.env.invalidate_all()
         self.assertEqual(self.task.address, OTHER_MONERO)
         self.assertEqual(self.task.address_user_id, self.acc)

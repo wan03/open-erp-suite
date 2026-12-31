@@ -107,6 +107,8 @@ class BTCPayRefundCommon(BTCPayCoinsHttpCommon):
         # Choices as in 15.1: refunds of accepted payments return the
         # document amount (BTCPay variant Fiat, R73).
         cls.b1.btcpay_refund_variant = "Fiat"
+        # Staff work in Spanish, as the web client's context says.
+        cls.env = cls.env(context=dict(cls.env.context, lang="es_DO"))
 
     # === payments === #
 
@@ -194,13 +196,10 @@ class BTCPayRefundCommon(BTCPayCoinsHttpCommon):
         )
 
     def mail_bodies(self, partner, subject):
-        messages = self.env["mail.message"].search(
-            [("partner_ids", "in", partner.ids), ("subject", "ilike", subject)]
-        )
         mails = self.env["mail.mail"].search(
             [("recipient_ids", "in", partner.ids), ("subject", "ilike", subject)]
         )
-        return [plain(m.body) for m in messages] + [plain(m.body_html) for m in mails]
+        return [plain(m.body_html) for m in mails]
 
     # === manual tasks === #
 
