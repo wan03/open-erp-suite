@@ -38,6 +38,16 @@ msgid "Amount"
 msgstr "Monto"
 
 #. module: pos_online_payment_btcpay
+#: model_terms:ir.ui.view,arch_db:pos_online_payment_btcpay.pay_orphan
+msgid "Amount received"
+msgstr "Monto recibido"
+
+#. module: pos_online_payment_btcpay
+#: model_terms:ir.ui.view,arch_db:pos_online_payment_btcpay.pay_orphan
+msgid "Back"
+msgstr "Volver"
+
+#. module: pos_online_payment_btcpay
 #: model:ir.model.fields,field_description:pos_online_payment_btcpay.field_payment_provider__display_name
 #: model:ir.model.fields,field_description:pos_online_payment_btcpay.field_payment_transaction__display_name
 #: model:ir.model.fields,field_description:pos_online_payment_btcpay.field_pos_config__display_name
@@ -60,6 +70,7 @@ msgid "Incomplete payment: received %(received)s of %(total)s."
 msgstr "Pago incompleto: se recibió %(received)s de %(total)s."
 
 #. module: pos_online_payment_btcpay
+#: model_terms:ir.ui.view,arch_db:pos_online_payment_btcpay.pay_orphan
 #: model_terms:ir.ui.view,arch_db:pos_online_payment_btcpay.pay_waiting
 msgid "Order"
 msgstr "Pedido"
@@ -75,6 +86,12 @@ msgid "Payment Transaction"
 msgstr "Transacción de pago"
 
 #. module: pos_online_payment_btcpay
+#: model_terms:ir.ui.view,arch_db:pos_online_payment_btcpay.pay_orphan
+msgid "Payment received: please speak to the staff"
+msgstr "Pago recibido: hable con el personal"
+
+#. module: pos_online_payment_btcpay
+#: model_terms:ir.ui.view,arch_db:pos_online_payment_btcpay.pay_orphan
 #: model_terms:ir.ui.view,arch_db:pos_online_payment_btcpay.pay_waiting
 msgid "Payment reference"
 msgstr "Referencia del pago"
@@ -94,6 +111,11 @@ msgstr "Configuración del TPV"
 #: model:ir.model,name:pos_online_payment_btcpay.model_pos_order
 msgid "Point of Sale Orders"
 msgstr "Pedidos de TPV"
+
+#. module: pos_online_payment_btcpay
+#: model_terms:ir.ui.view,arch_db:pos_online_payment_btcpay.pay_orphan
+msgid "Show this page to the staff."
+msgstr "Muestre esta página al personal."
 
 #. module: pos_online_payment_btcpay
 #: model:ir.model.fields,field_description:pos_online_payment_btcpay.field_payment_provider__btcpay_counter_warning
@@ -128,6 +150,16 @@ msgstr "El pago no se confirmó en la red."
 #: model_terms:ir.ui.view,arch_db:pos_online_payment_btcpay.pay_waiting
 msgid "This page updates itself. You can keep it open."
 msgstr "Esta página se actualiza sola. Puede dejarla abierta."
+
+#. module: pos_online_payment_btcpay
+#: model_terms:ir.ui.view,arch_db:pos_online_payment_btcpay.pay_orphan
+msgid ""
+"We received your payment, but this order can no longer take it. Please speak"
+" to the staff: they will apply the payment to your purchase or return your "
+"money."
+msgstr ""
+"Recibimos su pago, pero este pedido ya no puede recibirlo. Hable con el "
+"personal: aplicarán el pago a su compra o le devolverán el dinero."
 
 #. module: pos_online_payment_btcpay
 #. odoo-python

@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-31 21:20+0000\n"
-"PO-Revision-Date: 2026-12-31 21:20+0000\n"
+"POT-Creation-Date: 2026-12-31 23:43+0000\n"
+"PO-Revision-Date: 2026-12-31 23:43+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -35,6 +35,16 @@ msgid "Amount"
 msgstr ""
 
 #. module: pos_online_payment_btcpay
+#: model_terms:ir.ui.view,arch_db:pos_online_payment_btcpay.pay_orphan
+msgid "Amount received"
+msgstr ""
+
+#. module: pos_online_payment_btcpay
+#: model_terms:ir.ui.view,arch_db:pos_online_payment_btcpay.pay_orphan
+msgid "Back"
+msgstr ""
+
+#. module: pos_online_payment_btcpay
 #: model:ir.model.fields,field_description:pos_online_payment_btcpay.field_payment_provider__display_name
 #: model:ir.model.fields,field_description:pos_online_payment_btcpay.field_payment_transaction__display_name
 #: model:ir.model.fields,field_description:pos_online_payment_btcpay.field_pos_config__display_name
@@ -57,6 +67,7 @@ msgid "Incomplete payment: received %(received)s of %(total)s."
 msgstr ""
 
 #. module: pos_online_payment_btcpay
+#: model_terms:ir.ui.view,arch_db:pos_online_payment_btcpay.pay_orphan
 #: model_terms:ir.ui.view,arch_db:pos_online_payment_btcpay.pay_waiting
 msgid "Order"
 msgstr ""
@@ -72,6 +83,12 @@ msgid "Payment Transaction"
 msgstr ""
 
 #. module: pos_online_payment_btcpay
+#: model_terms:ir.ui.view,arch_db:pos_online_payment_btcpay.pay_orphan
+msgid "Payment received: please speak to the staff"
+msgstr ""
+
+#. module: pos_online_payment_btcpay
+#: model_terms:ir.ui.view,arch_db:pos_online_payment_btcpay.pay_orphan
 #: model_terms:ir.ui.view,arch_db:pos_online_payment_btcpay.pay_waiting
 msgid "Payment reference"
 msgstr ""
@@ -90,6 +107,11 @@ msgstr ""
 #. module: pos_online_payment_btcpay
 #: model:ir.model,name:pos_online_payment_btcpay.model_pos_order
 msgid "Point of Sale Orders"
+msgstr ""
+
+#. module: pos_online_payment_btcpay
+#: model_terms:ir.ui.view,arch_db:pos_online_payment_btcpay.pay_orphan
+msgid "Show this page to the staff."
 msgstr ""
 
 #. module: pos_online_payment_btcpay
@@ -124,6 +146,14 @@ msgstr ""
 #. module: pos_online_payment_btcpay
 #: model_terms:ir.ui.view,arch_db:pos_online_payment_btcpay.pay_waiting
 msgid "This page updates itself. You can keep it open."
+msgstr ""
+
+#. module: pos_online_payment_btcpay
+#: model_terms:ir.ui.view,arch_db:pos_online_payment_btcpay.pay_orphan
+msgid ""
+"We received your payment, but this order can no longer take it. Please speak"
+" to the staff: they will apply the payment to your purchase or return your "
+"money."
 msgstr ""
 
 #. module: pos_online_payment_btcpay

@@ -106,6 +106,25 @@ class TestPhoneTour(PosBTCPayTourCommon):
         self.assertEqual(tx.state, "done")
         self.assertEqual(self.po1.state, "paid")
 
+    def test_phone_payment_without_an_open_order(self):
+        """R115, as decided on issue #290: the session of PO1 closed before the
+        payment settled. The phone says that the payment arrived and to speak
+        to the staff, and shows nothing of a finished purchase."""
+        tx = self.pos_pay(self.po1, self.coin_ln)
+        self.pos_session.sudo().state = "closed"
+        self.settle(tx, method="BTC-LN", paid=LN_PAID)
+        self.assertEqual(tx.state, "done")
+        self.start_tour(
+            self.confirmation_url(self.po1, tx),
+            "pos_online_payment_btcpay_phone_orphan",
+            login=None,
+            cookies=LANG_COOKIE,
+            timeout=180,
+        )
+        self.env.invalidate_all()
+        self.assertFalse(self.po1.payment_ids)
+        self.assertEqual(self.reviews(tx).kind, "orphan")
+
 
 @tagged("post_install", "-at_install")
 class TestTillTour(PosBTCPayTourCommon):
