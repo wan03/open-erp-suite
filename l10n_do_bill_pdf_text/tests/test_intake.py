@@ -14,6 +14,7 @@ from odoo.tests import tagged
 
 from ..tools import isolate
 from .common import MIB, BillReadingCommon
+from .fixtures import make_fixtures
 
 TOOLS = os.path.dirname(isolate.__file__)
 
@@ -151,7 +152,7 @@ class TestIntake(BillReadingCommon):
         """Test 13, R15: a 21 MiB PDF fails with too_large before the child
         process (and so pypdf) runs; an empty draft with the file exists, and
         the upload opens its readings."""
-        big = b"%PDF-1.4\n" + b"0" * (21 * MIB)
+        big = make_fixtures.large_pdf(21 * MIB)
         with patch.object(
             type(self.Reading), "_l10n_do_bill_run_child", autospec=True
         ) as child:
@@ -353,7 +354,7 @@ class TestIntake(BillReadingCommon):
         reading are removed by the scheduled action after 90 days; name, size
         and sha256 stay. A reading to review keeps them."""
         self.set_param("max_file_mib", 1)
-        big = b"%PDF-1.4\n" + b"0" * (2 * MIB)
+        big = make_fixtures.large_pdf(2 * MIB)
         _action, failed = self.upload_files([("grande.pdf", big)])
         kept, _bill = self.upload("B01")
         self.assertEqual(failed.state, "failed")

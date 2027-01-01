@@ -201,6 +201,20 @@ def text_pdf(lines, encrypt=None):
     return buffer.getvalue()
 
 
+def large_pdf(size):
+    """A well-formed one-page PDF of more than `size` bytes: its page content
+    carries a long comment, left uncompressed."""
+    from reportlab.lib.pagesizes import A4
+    from reportlab.pdfgen import canvas
+
+    buffer = io.BytesIO()
+    pdf = canvas.Canvas(buffer, pagesize=A4, invariant=1, pageCompression=0)
+    pdf.addLiteral("%" + "0" * size)
+    pdf.showPage()
+    pdf.save()
+    return buffer.getvalue()
+
+
 def scan_pdf():
     """SCAN: a page holding only a raster image of text (no text layer)."""
     from PIL import Image, ImageDraw
