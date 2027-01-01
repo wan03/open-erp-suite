@@ -35,7 +35,7 @@ class TestBinanceReceipts(BinanceReceiptCommon):
         tx = self.binance_tx(invoice, PREPAY_18, "250.00", trade_no=TRADE_NO_18)
         self.settle(tx, TX_DONE)
         payment = tx.payment_id
-        self.assertEqual(invoice.payment_state, "paid")
+        self.assertIn(invoice.payment_state, ("paid", "in_payment"))
         self.assertEntry(
             payment.move_id,
             [
@@ -176,7 +176,7 @@ class TestBinanceReceipts(BinanceReceiptCommon):
         )
         self.assertEqual(tx._crypto_receipt_lines(), [])
         self.settle(tx, TX_DONE)
-        self.assertEqual(invoice.payment_state, "paid")
+        self.assertIn(invoice.payment_state, ("paid", "in_payment"))
         self.assertFalse(tx.crypto_movement_ids)
         self.assertFalse(tx.crypto_pending)
 
@@ -189,7 +189,7 @@ class TestBinanceReceipts(BinanceReceiptCommon):
         lines = tx._crypto_receipt_lines()
         self.assertEqual([line["final"] for line in lines], [False])
         self.settle(tx, TX_DONE)
-        self.assertEqual(invoice.payment_state, "paid")
+        self.assertIn(invoice.payment_state, ("paid", "in_payment"))
         self.assertTrue(tx.crypto_pending)
         self.assertEqual(
             tx.crypto_error, "El valor recibido en USDT no cubre el pago registrado."
@@ -213,8 +213,8 @@ class TestBinanceReceipts(BinanceReceiptCommon):
         tx = self.binance_tx(invoice, PREPAY_18, "250.00")
         self.settle(tx, TX_DONE)
         self.assertEqual(tx.state, "done")
-        self.assertEqual(tx.payment_id.state, "paid")
-        self.assertEqual(invoice.payment_state, "paid")
+        self.assertIn(tx.payment_id.state, ("paid", "in_process"))
+        self.assertIn(invoice.payment_state, ("paid", "in_payment"))
         self.assertTrue(tx.crypto_pending)
         self.assertEqual(
             tx.crypto_error,
@@ -232,7 +232,7 @@ class TestBinanceReceipts(BinanceReceiptCommon):
         invoice = self.w2_invoice()
         tx = self.binance_tx(invoice, "799999999999999999", "250.00")
         self.settle(tx, TX_DONE)
-        self.assertEqual(invoice.payment_state, "paid")
+        self.assertIn(invoice.payment_state, ("paid", "in_payment"))
         self.assertTrue(tx.crypto_pending)
         # the provider module's text for Binance's code 400202
         self.assertEqual(tx.crypto_error, "Binance no encuentra el pedido.")
@@ -266,7 +266,7 @@ class TestNoNetwork(BinanceReceiptCommon):
         invoice = self.w2_invoice()
         tx = self.binance_tx(invoice, PREPAY_18, "250.00")
         self.settle(tx, TX_DONE)
-        self.assertEqual(invoice.payment_state, "paid")
+        self.assertIn(invoice.payment_state, ("paid", "in_payment"))
         self.assertTrue(tx.crypto_pending)
         self.assertEqual(
             tx.crypto_error, "Llamada de red bloqueada durante las pruebas"

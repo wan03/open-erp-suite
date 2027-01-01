@@ -877,11 +877,15 @@ msgstr ""
 "materia); Ley 172-13 arts. 8 y 15"
 
 #. module: sign_oca_workflow
-#: model:ir.model.fields,field_description:sign_oca_workflow.field_res_company__sign_workflow_validity_days
-#: model:ir.model.fields,field_description:sign_oca_workflow.field_res_config_settings__sign_workflow_validity_days
 #: model_terms:ir.ui.view,arch_db:sign_oca_workflow.res_config_settings_view_form
 msgid "Default validity (days)"
 msgstr "Validez por defecto (días)"
+
+#. module: sign_oca_workflow
+#: model:ir.model.fields,field_description:sign_oca_workflow.field_res_company__sign_workflow_validity_days
+#: model:ir.model.fields,field_description:sign_oca_workflow.field_res_config_settings__sign_workflow_validity_days
+msgid "Signature request validity (days)"
+msgstr "Validez de la solicitud de firma (días)"
 
 #. module: sign_oca_workflow
 #: model:ir.model.fields,field_description:sign_oca_workflow.field_res_company__sign_workflow_otp_channel

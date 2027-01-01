@@ -377,7 +377,7 @@ class BTCPayCoinsCommon(AccountPaymentCommon):
             {
                 "name": "Ana Pérez",
                 "email": "ana@ejemplo.test",
-                "vat": "X0000001",
+                "vat": "199000082",
                 "lang": "es_DO",
                 "country_id": cls.env.ref("base.do").id,
             }

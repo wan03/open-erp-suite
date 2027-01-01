@@ -42,7 +42,7 @@ class ResCompany(models.Model):
     sign_workflow_retention_rule = fields.Char(string="Rule that sets the period")
     # Company defaults (R145): ordinary settings, no history.
     sign_workflow_validity_days = fields.Integer(
-        string="Default validity (days)",
+        string="Signature request validity (days)",
         default=30,
         help="Days from creation to the default expiry date of a request; 0 means "
         "no expiry.",

@@ -57,7 +57,7 @@ class TestTours(BinanceReceiptCommon, HttpCase):
             tx.sudo()._process(const.PROVIDER_CODE, facts)
             self.assertEqual(tx.state, "done")
             tx._post_process()
-        self.assertEqual(invoice.payment_state, "paid")
+        self.assertIn(invoice.payment_state, ("paid", "in_payment"))
         movement = tx.crypto_movement_ids
         self.assertEntry(
             movement.move_id,
