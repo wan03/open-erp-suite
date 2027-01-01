@@ -36,8 +36,9 @@ class TestMail(PayrollPortalData, TransactionCase):
         self.assertEqual(mails.subject, SUBJECT)
         body = " ".join(str(mails.body_html).split())
         self.assertIn(f"/my/payslips/{self.s111.id}", body)
-        self.assertIn("Prueba Pagos SRL publicó tu volante de pago del período", body)
+        self.assertIn("Prueba Pagos SRL publicó su volante de pago del período", body)
         self.assertIn("01/04/2026 – 30/04/2026", body)
+        self.assertIn("Puede verlo aquí:", body)
         self.assertNotIn("60,000", body)
         self.assertNotIn("60.000", body)
         self.assertFalse(mails.attachment_ids)
@@ -63,8 +64,7 @@ class TestMail(PayrollPortalData, TransactionCase):
         self.s111.paid = True
         self.assertEqual(len(self._mails(self.s111)), 1)
         self.company.payroll_portal_publish = "confirm"
-        # OCA's refund is a copy, which takes the company the user works in.
-        self.s101.with_company(self.company).refund_sheet()
+        self.s101.refund_sheet()
         self.assertEqual(len(self._mails(self.s101.refunded_id)), 1)
 
     def test_64_nobody_to_tell(self):

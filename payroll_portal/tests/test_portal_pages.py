@@ -36,6 +36,10 @@ class TestPortalPages(PayrollPortalData, PortalPageMixin, HttpCase):
         text = " ".join(card[0].text_content().split())
         self.assertIn("Volantes de pago", text)
         self.assertTrue(text.startswith("2 "), text)
+        self.assertIn(
+            "Sus volantes de pago confirmados, para ver y descargar",
+            " ".join(home.text.split()),
+        )
         page = self._get("/my/payslips")
         self.assertEqual(page.status_code, 200)
         headers, rows = self._table(page)
@@ -204,8 +208,7 @@ class TestPortalPages(PayrollPortalData, PortalPageMixin, HttpCase):
     def test_33_refund(self):
         """Test 33 (R57): the refund of SLIP/091 is listed as Reverso, and the
         two payslips link to each other."""
-        # OCA's refund is a copy, which takes the company the user works in.
-        self.s091.with_user(self.manager).with_company(self.company).refund_sheet()
+        self.s091.with_user(self.manager).refund_sheet()
         refund = self.s091.refunded_id
         refund.number = "SLIP/092"
         self.authenticate(ANA, ANA)
@@ -229,6 +232,49 @@ class TestPortalPages(PayrollPortalData, PortalPageMixin, HttpCase):
             "Reversado por SLIP/092",
             " ".join(link[0].getparent().text_content().split()),
         )
+
+    def test_33_refund_made_in_other_company(self):
+        """Issue #340: the payroll manager also works for "Otra Empresa SRL",
+        which publishes payslips only when paid, and refunds SLIP/091 while
+        that company is active. The refund belongs to Ana's company: it is
+        numbered by it, published by its rule and listed without the Empresa
+        column."""
+        other = self._company("Otra Empresa SRL", code="O")
+        other.payroll_portal_publish = "paid"
+        Sequence = self.env["ir.sequence"]
+        for company, prefix in ((self.company, "PAGOS/"), (other, "OTRA/")):
+            Sequence.create(
+                {
+                    "name": f"Volantes de {company.name}",
+                    "code": "salary.slip",
+                    "prefix": prefix,
+                    "padding": 3,
+                    "company_id": company.id,
+                }
+            )
+        self.manager.company_ids |= other
+        self.manager.company_id = other
+        self.s091.with_user(self.manager).with_context(
+            allowed_company_ids=[other.id, self.company.id]
+        ).refund_sheet()
+        refund = self.s091.refunded_id
+        self.assertEqual(refund.company_id, self.company)
+        self.assertTrue((refund.number or "").startswith("PAGOS/"), refund.number)
+        self.authenticate(ANA, ANA)
+        headers, rows = self._table(self._get("/my/payslips"))
+        self.assertNotIn("Empresa", headers)
+        self.assertEqual(
+            [(row["Número"], row["Tipo"]) for row in rows],
+            [
+                ("SLIP/101", "Volante"),
+                (refund.number, "Reverso"),
+                ("SLIP/091", "Volante"),
+            ],
+        )
+        self.assertEqual(self._get(f"/my/payslips/{refund.id}").status_code, 200)
+        pdf = self._get(f"/my/payslips/{refund.id}/pdf")
+        self.assertEqual(pdf.status_code, 200)
+        self.assertEqual(self._filename(pdf), f"Volante {refund.number.replace('/', '-')}.pdf")
 
     def test_34_published_when_paid(self):
         """Test 34 (R56): with "Al pagarlo", SLIP/101 is hidden until it is
@@ -315,9 +361,9 @@ class TestPortalPages(PayrollPortalData, PortalPageMixin, HttpCase):
         self.assertTrue(" ".join(card[0].text_content().split()).startswith("0 "))
         page = self._get("/my/payslips")
         self.assertEqual(self._numbers(page), [])
-        self.assertIn("Todavía no tienes volantes de pago publicados.", page.text)
+        self.assertIn("Todavía no tiene volantes de pago publicados.", page.text)
         self.authenticate(nadie.login, nadie.login)
         self.assertFalse(self._links(self._get("/my"), "/my/payslips"))
         page = self._get("/my/payslips")
         self.assertEqual(page.status_code, 200)
-        self.assertIn("Todavía no tienes volantes de pago publicados.", page.text)
+        self.assertIn("Todavía no tiene volantes de pago publicados.", page.text)

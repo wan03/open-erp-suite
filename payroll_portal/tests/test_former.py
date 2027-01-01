@@ -12,15 +12,15 @@ from .common import ELENA, D, PayrollPortalData, PortalPageMixin
 
 ADVISER = "Abogada laboral (ficticia)"
 P_M1 = (
-    "Tus volantes de pago no están disponibles en este momento. Consulta con "
+    "Sus volantes de pago no están disponibles en este momento. Consulte con "
     "Recursos Humanos de Prueba Pagos SRL."
 )
 
 
 def p_m2(day):
     return (
-        "Tu acceso a los volantes de pago de Prueba Pagos SRL terminó el "
-        f"{day}. Puedes pedir copias a Recursos Humanos."
+        "Su acceso a los volantes de pago de Prueba Pagos SRL terminó el "
+        f"{day}. Puede pedir copias a Recursos Humanos."
     )
 
 
@@ -262,7 +262,7 @@ class TestFormerPages(FormerCase, PortalPageMixin, HttpCase):
             page = self.url_open("/my/payslips")
             self.assertEqual(self._numbers(page), [])
             self.assertIn(P_M1, self._page_text(page))
-            self.assertNotIn("Todavía no tienes", page.text)
+            self.assertNotIn("Todavía no tiene", page.text)
             for slip in self.s121 | self.s131:
                 self.assertEqual(
                     self.url_open(f"/my/payslips/{slip.id}").status_code, 404

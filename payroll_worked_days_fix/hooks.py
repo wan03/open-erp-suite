@@ -42,3 +42,8 @@ def fix_payslip_template(env):
 
 def post_init_hook(env):
     fix_payslip_template(env)
+
+
+def report_foreign_refunds(env):
+    """Issue #340: not written yet (tests first)."""
+    return env["hr.payslip"]

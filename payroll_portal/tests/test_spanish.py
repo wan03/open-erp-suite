@@ -3,6 +3,8 @@
 """R74: every user-visible string has a Spanish translation, with the texts
 of Appendix A of specs/payroll_payment_batch.md."""
 
+import re
+
 from odoo.tests import TransactionCase, tagged
 from odoo.tools.misc import file_path
 from odoo.tools.translate import PoFileReader
@@ -80,3 +82,14 @@ class TestSpanish(PayrollPortalData, TransactionCase):
             self._label(settings, "policy_in_force"), "Acceso de ex empleados"
         )
         self.assertEqual(self._label(settings, "policy_ids"), "Historial")
+
+    def test_340_usted(self):
+        """Issue #340: the portal speaks to the employee as «usted», like the
+        rest of the suite: no Spanish text of the module uses «tú»."""
+        tu = re.compile(
+            r"\b(tú|tu|tus|ti|contigo|tienes|puedes|quieres|debes|consulta|pide|"
+            r"eres|estás)\b",
+            re.IGNORECASE,
+        )
+        po = PoFileReader(file_path(f"{MODULE}/i18n/es.po")).pofile
+        self.assertFalse([entry.msgstr for entry in po if tu.search(entry.msgstr)])
