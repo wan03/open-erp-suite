@@ -1,0 +1,21 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_isr_bracket_user,isr bracket user,model_l10n_do_payroll_isr_bracket,payroll.group_payroll_user,1,0,0,0
+access_isr_bracket_manager,isr bracket manager,model_l10n_do_payroll_isr_bracket,payroll.group_payroll_manager,1,1,1,1
+access_payslip_figure_user,payslip figure user,model_l10n_do_payroll_payslip_figure,payroll.group_payroll_user,1,1,1,1
+access_decision_user,decision user,model_l10n_do_payroll_decision,payroll.group_payroll_user,1,0,0,0
+access_decision_option_user,decision option user,model_l10n_do_payroll_decision_option,payroll.group_payroll_user,1,0,0,0
+access_decision_answer_user,decision answer user,model_l10n_do_payroll_decision_answer,payroll.group_payroll_user,1,0,0,0
+access_decision_answer_manager,decision answer manager,model_l10n_do_payroll_decision_answer,payroll.group_payroll_manager,1,1,1,0
+access_payslip_decision_user,payslip decision user,model_l10n_do_payroll_payslip_decision,payroll.group_payroll_user,1,1,1,1
+access_setup_manager,setup manager,model_l10n_do_payroll_setup,payroll.group_payroll_manager,1,1,1,1
+access_dependant_user,dependant user,model_l10n_do_payroll_dependant,payroll.group_payroll_user,1,1,1,1
+access_withholding_agent_user,withholding agent user,model_l10n_do_payroll_withholding_agent,payroll.group_payroll_user,1,1,1,1
+access_other_employer_user,other employer user,model_l10n_do_payroll_other_employer,payroll.group_payroll_user,1,1,1,1
+access_isr_credit_user,isr credit user,model_l10n_do_payroll_isr_credit,payroll.group_payroll_user,1,1,1,1
+access_payslip_credit_user,payslip credit user,model_l10n_do_payroll_payslip_credit,payroll.group_payroll_user,1,1,1,1
+access_payslip_check_user,payslip check user,model_l10n_do_payroll_payslip_check,payroll.group_payroll_user,1,1,1,1
+access_holiday_user,holiday user,model_l10n_do_payroll_holiday,payroll.group_payroll_user,1,0,0,0
+access_holiday_manager,holiday manager,model_l10n_do_payroll_holiday,payroll.group_payroll_manager,1,1,1,1
+access_holiday_load_manager,holiday load manager,model_l10n_do_payroll_holiday_load,payroll.group_payroll_manager,1,1,1,1
+access_payslip_reverse_manager,payslip reverse manager,model_l10n_do_payroll_payslip_reverse,payroll.group_payroll_manager,1,1,1,1
+access_payslip_run_user,payslip run user,payroll.model_hr_payslip_run,payroll.group_payroll_user,1,1,1,0

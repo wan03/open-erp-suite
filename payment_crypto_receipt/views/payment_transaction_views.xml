@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 open-erp-suite contributors
+     License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl). -->
+<odoo>
+    <record id="payment_transaction_form" model="ir.ui.view">
+        <field name="name">payment.transaction.form.crypto</field>
+        <field name="model">payment.transaction</field>
+        <field name="inherit_id" ref="payment.payment_transaction_form" />
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <button
+                    name="action_crypto_retry"
+                    type="object"
+                    string="Retry"
+                    class="oe_highlight"
+                    invisible="not crypto_pending"
+                    groups="account_crypto_ledger.group_crypto_manager"
+                />
+            </xpath>
+            <xpath expr="//div[@name='button_box']" position="after">
+                <div
+                    class="alert alert-warning o_crypto_receipt_pending"
+                    role="alert"
+                    invisible="not crypto_pending"
+                >
+                    <field name="crypto_pending" invisible="1" />
+                    <strong>Crypto receipt pending</strong>
+                    <field name="crypto_error" class="d-block" />
+                </div>
+            </xpath>
+            <xpath expr="//sheet" position="after">
+                <chatter />
+            </xpath>
+            <xpath expr="//sheet" position="inside">
+                <group
+                    string="Crypto assets"
+                    name="crypto_receipts"
+                    class="o_crypto_receipt_section"
+                    invisible="not crypto_movement_ids"
+                    groups="account_crypto_ledger.group_crypto_manager,account_crypto_ledger.group_crypto_accountant"
+                >
+                    <field name="crypto_movement_ids" nolabel="1" colspan="2">
+                        <list>
+                            <field name="name" />
+                            <field name="kind" />
+                            <field name="place_id" />
+                            <field name="quantity_display" />
+                            <field name="price_id" />
+                            <field name="created_lot_ids" widget="many2many_tags" />
+                            <field name="move_id" optional="show" />
+                            <field name="state" />
+                        </list>
+                    </field>
+                </group>
+            </xpath>
+        </field>
+    </record>
+    <record id="payment_transaction_search" model="ir.ui.view">
+        <field name="name">payment.transaction.search.crypto</field>
+        <field name="model">payment.transaction</field>
+        <field name="inherit_id" ref="payment.payment_transaction_search" />
+        <field name="arch" type="xml">
+            <xpath expr="//search" position="inside">
+                <filter
+                    name="crypto_pending"
+                    string="Crypto receipt pending"
+                    domain="[('crypto_pending', '=', True)]"
+                />
+            </xpath>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!-- Copyright 2026 open-erp-suite contributors
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <record id="rental_charge_waive_wizard_form" model="ir.ui.view">
+        <field name="name">rental.charge.waive.wizard.form</field>
+        <field name="model">rental.charge.waive.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Waive">
+                <group>
+                    <field name="charge_id" readonly="1" />
+                    <field name="current_amount" />
+                    <field name="currency_id" invisible="1" />
+                    <field name="mode" widget="radio" />
+                    <field
+                        name="new_amount"
+                        invisible="mode != 'reduce'"
+                        required="mode == 'reduce'"
+                    />
+                    <field name="category" widget="radio" />
+                    <field name="reason" />
+                </group>
+                <footer>
+                    <button
+                        name="action_apply"
+                        type="object"
+                        string="Apply"
+                        class="btn-primary"
+                        data-hotkey="q"
+                    />
+                    <button special="cancel" string="Cancel" data-hotkey="x" />
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

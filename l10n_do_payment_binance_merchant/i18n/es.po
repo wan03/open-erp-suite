@@ -1,0 +1,290 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* l10n_do_payment_binance_merchant
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-31 18:19+0000\n"
+"PO-Revision-Date: 2026-12-31 18:19+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: l10n_do_payment_binance_merchant
+#. odoo-python
+#: code:addons/l10n_do_payment_binance_merchant/models/payment_provider.py:0
+msgid "- DGII's 607 format, field 18."
+msgstr "- Formato 607 de la DGII, campo 18."
+
+#. module: l10n_do_payment_binance_merchant
+#. odoo-python
+#: code:addons/l10n_do_payment_binance_merchant/models/payment_provider.py:0
+msgid "- DGII's 607 format, field 22."
+msgstr "- Formato 607 de la DGII, campo 22."
+
+#. module: l10n_do_payment_binance_merchant
+#. odoo-python
+#: code:addons/l10n_do_payment_binance_merchant/models/payment_provider.py:0
+msgid ""
+"- DGII's 607 format, field 23, as recorded in specs/l10n_do_dgii_formats.md,"
+" Appendix B."
+msgstr ""
+"- Formato 607 de la DGII, campo 23, según consta en "
+"specs/l10n_do_dgii_formats.md, apéndice B."
+
+#. module: l10n_do_payment_binance_merchant
+#. odoo-python
+#: code:addons/l10n_do_payment_binance_merchant/models/payment_provider.py:0
+msgid ""
+"- l10n_do_dgii_formats R41, which gives every bank journal this default: a "
+"design choice of that module, not an official rule."
+msgstr ""
+"- l10n_do_dgii_formats R41, que da este valor por defecto a todo diario de "
+"banco: una decisión de diseño de ese módulo, no una norma oficial."
+
+#. module: l10n_do_payment_binance_merchant
+#: model_terms:payment.provider,l10n_do_binance_notice:payment_binance_merchant.payment_provider_binance_merchant
+msgid "<strong>Dominican Republic: crypto assets, money and taxes</strong>"
+msgstr ""
+"<strong>República Dominicana: criptoactivos, dinero e impuestos</strong>"
+
+#. module: l10n_do_payment_binance_merchant
+#. odoo-python
+#: code:addons/l10n_do_payment_binance_merchant/models/payment_provider.py:0
+msgid "Barter"
+msgstr "Permuta"
+
+#. module: l10n_do_payment_binance_merchant
+#: model_terms:payment.provider,l10n_do_binance_notice:payment_binance_merchant.payment_provider_binance_merchant
+msgid "Central Bank communiqués of 27 June 2017 and 30 September 2021."
+msgstr ""
+"Comunicados del Banco Central del 27 de junio de 2017 y del 30 de septiembre"
+" de 2021."
+
+#. module: l10n_do_payment_binance_merchant
+#. odoo-python
+#: code:addons/l10n_do_payment_binance_merchant/models/payment_provider.py:0
+msgid "Cheque/transfer/deposit"
+msgstr "Cheque/transferencia/depósito"
+
+#. module: l10n_do_payment_binance_merchant
+#: model_terms:ir.ui.view,arch_db:l10n_do_payment_binance_merchant.payment_provider_form
+msgid "Choose how the journal is reported to DGII"
+msgstr "Elegir cómo se informa el diario a la DGII"
+
+#. module: l10n_do_payment_binance_merchant
+#. odoo-python
+#: code:addons/l10n_do_payment_binance_merchant/models/payment_provider.py:0
+#: model_terms:ir.ui.view,arch_db:l10n_do_payment_binance_merchant.payment_provider_form
+msgid ""
+"Choose how this journal is reported to DGII before you enable Binance Pay."
+msgstr ""
+"Elija cómo se informa este diario a la DGII antes de activar Binance Pay."
+
+#. module: l10n_do_payment_binance_merchant
+#: model_terms:payment.provider,l10n_do_binance_notice:payment_binance_merchant.payment_provider_binance_merchant
+msgid "Constitution of the Dominican Republic, articles 228 to 230."
+msgstr "Constitución de la República Dominicana, artículos 228 a 230."
+
+#. module: l10n_do_payment_binance_merchant
+#: model:ir.model.fields,field_description:l10n_do_payment_binance_merchant.field_payment_provider__l10n_do_binance_dgii_decided
+msgid "DGII Column Chosen"
+msgstr "Columna de la DGII elegida"
+
+#. module: l10n_do_payment_binance_merchant
+#: model_terms:payment.provider,l10n_do_binance_notice:payment_binance_merchant.payment_provider_binance_merchant
+msgid "DGII letters of 10 October 2023 and 16 September 2024."
+msgstr ""
+"Comunicaciones de la DGII del 10 de octubre de 2023 y del 16 de septiembre "
+"de 2024."
+
+#. module: l10n_do_payment_binance_merchant
+#. odoo-python
+#: code:addons/l10n_do_payment_binance_merchant/models/payment_provider.py:0
+msgid ""
+"DGII letters of 10 October 2023 and 16 September 2024: crypto is not legal "
+"tender and is not a currency under the exchange regime."
+msgstr ""
+"Comunicaciones de la DGII del 10 de octubre de 2023 y del 16 de septiembre "
+"de 2024: las criptomonedas no son moneda de curso legal ni divisas bajo el "
+"régimen cambiario."
+
+#. module: l10n_do_payment_binance_merchant
+#: model_terms:ir.ui.view,arch_db:l10n_do_payment_binance_merchant.payment_provider_form
+msgid "DGII reports"
+msgstr "Reportes a la DGII"
+
+#. module: l10n_do_payment_binance_merchant
+#: model_terms:payment.provider,l10n_do_binance_notice:payment_binance_merchant.payment_provider_binance_merchant
+msgid ""
+"DGII's position: when crypto assets received in a wallet are converted into "
+"money, the gain is taxable income."
+msgstr ""
+"Posición de la DGII: cuando los criptoactivos recibidos en una billetera se "
+"convierten en dinero, la ganancia es un ingreso gravado."
+
+#. module: l10n_do_payment_binance_merchant
+#: model:ir.model.fields,field_description:l10n_do_payment_binance_merchant.field_payment_provider__display_name
+#: model:ir.model.fields,field_description:l10n_do_payment_binance_merchant.field_payment_provider_decision__display_name
+#: model:ir.model.fields,field_description:l10n_do_payment_binance_merchant.field_payment_provider_decision_wizard_line__display_name
+msgid "Display Name"
+msgstr "Nombre mostrado"
+
+#. module: l10n_do_payment_binance_merchant
+#: model:ir.model.fields,field_description:l10n_do_payment_binance_merchant.field_payment_provider__l10n_do_binance_is_do
+msgid "Dominican Company"
+msgstr "Empresa dominicana"
+
+#. module: l10n_do_payment_binance_merchant
+#: model:ir.model.fields,field_description:l10n_do_payment_binance_merchant.field_payment_provider__l10n_do_binance_notice
+msgid "Dominican Republic Notice"
+msgstr "Aviso para la República Dominicana"
+
+#. module: l10n_do_payment_binance_merchant
+#. odoo-python
+#: code:addons/l10n_do_payment_binance_merchant/models/payment_provider.py:0
+msgid "How this journal is reported to DGII"
+msgstr "Cómo se informa este diario a la DGII"
+
+#. module: l10n_do_payment_binance_merchant
+#: model:ir.model.fields,field_description:l10n_do_payment_binance_merchant.field_payment_provider__id
+#: model:ir.model.fields,field_description:l10n_do_payment_binance_merchant.field_payment_provider_decision__id
+#: model:ir.model.fields,field_description:l10n_do_payment_binance_merchant.field_payment_provider_decision_wizard_line__id
+msgid "ID"
+msgstr "ID"
+
+#. module: l10n_do_payment_binance_merchant
+#: model:ir.model.fields,field_description:l10n_do_payment_binance_merchant.field_payment_provider_decision__journal_id
+msgid "Journal"
+msgstr "Diario"
+
+#. module: l10n_do_payment_binance_merchant
+#: model_terms:payment.provider,l10n_do_binance_notice:payment_binance_merchant.payment_provider_binance_merchant
+msgid "Law 183-02 (Monetary and Financial Law), article 24."
+msgstr "Ley 183-02, Monetaria y Financiera, artículo 24."
+
+#. module: l10n_do_payment_binance_merchant
+#. odoo-python
+#: code:addons/l10n_do_payment_binance_merchant/models/payment_provider.py:0
+msgid "Other forms of sale"
+msgstr "Otras formas de venta"
+
+#. module: l10n_do_payment_binance_merchant
+#: model:ir.model,name:l10n_do_payment_binance_merchant.model_payment_provider
+msgid "Payment Provider"
+msgstr "Proveedor de pago"
+
+#. module: l10n_do_payment_binance_merchant
+#: model:ir.model,name:l10n_do_payment_binance_merchant.model_payment_provider_decision
+msgid "Payment Provider Setup Decision"
+msgstr "Decisión de configuración del proveedor de pago"
+
+#. module: l10n_do_payment_binance_merchant
+#: model_terms:payment.provider,l10n_do_binance_notice:payment_binance_merchant.payment_provider_binance_merchant
+msgid ""
+"Payment Systems Regulation, article 11, letter v (Monetary Board resolution "
+"JM 210129-02 of 29 January 2021)."
+msgstr ""
+"Reglamento de Sistemas de Pago, artículo 11, literal v (resolución de la "
+"Junta Monetaria JM 210129-02 del 29 de enero de 2021)."
+
+#. module: l10n_do_payment_binance_merchant
+#. odoo-python
+#: code:addons/l10n_do_payment_binance_merchant/models/payment_provider.py:0
+msgid "Reads crypto as a means of payment that DGII's columns do not list."
+msgstr ""
+"Trata las criptomonedas como un medio de pago que las columnas de la DGII no"
+" recogen."
+
+#. module: l10n_do_payment_binance_merchant
+#. odoo-python
+#: code:addons/l10n_do_payment_binance_merchant/models/payment_provider.py:0
+msgid "Reads goods exchanged for an asset that is not money as a barter."
+msgstr ""
+"Trata la entrega de bienes a cambio de un activo que no es dinero como una "
+"permuta."
+
+#. module: l10n_do_payment_binance_merchant
+#. odoo-python
+#: code:addons/l10n_do_payment_binance_merchant/models/payment_provider.py:0
+msgid "Reads the Binance balance as an account the money is deposited into."
+msgstr ""
+"Trata el saldo en Binance como una cuenta en la que se deposita el dinero."
+
+#. module: l10n_do_payment_binance_merchant
+#: model:ir.model.fields,field_description:l10n_do_payment_binance_merchant.field_payment_provider__l10n_do_binance_dgii_choice
+msgid "Reported to DGII As"
+msgstr "Se informa a la DGII como"
+
+#. module: l10n_do_payment_binance_merchant
+#. odoo-python
+#: code:addons/l10n_do_payment_binance_merchant/models/payment_provider_decision.py:0
+msgid ""
+"Set the provider's payment journal before you choose how it is reported to "
+"DGII."
+msgstr ""
+"Indique el diario de pago del proveedor antes de elegir cómo se informa a la"
+" DGII."
+
+#. module: l10n_do_payment_binance_merchant
+#: model:ir.model,name:l10n_do_payment_binance_merchant.model_payment_provider_decision_wizard_line
+msgid "Setup Decision Option"
+msgstr "Opción de decisión de configuración"
+
+#. module: l10n_do_payment_binance_merchant
+#: model_terms:payment.provider,l10n_do_binance_notice:payment_binance_merchant.payment_provider_binance_merchant
+msgid ""
+"Sources, as cited in DGII's letters of 10 October 2023 and 16 September "
+"2024:"
+msgstr ""
+"Fuentes, según las citan las comunicaciones de la DGII del 10 de octubre de "
+"2023 y del 16 de septiembre de 2024:"
+
+#. module: l10n_do_payment_binance_merchant
+#: model_terms:payment.provider,l10n_do_binance_notice:payment_binance_merchant.payment_provider_binance_merchant
+msgid "Sources:"
+msgstr "Fuentes:"
+
+#. module: l10n_do_payment_binance_merchant
+#: model_terms:payment.provider,l10n_do_binance_notice:payment_binance_merchant.payment_provider_binance_merchant
+msgid "Tax Code (Código Tributario), articles 267, 268, 296 and 297."
+msgstr "Código Tributario, artículos 267, 268, 296 y 297."
+
+#. module: l10n_do_payment_binance_merchant
+#: model_terms:payment.provider,l10n_do_binance_notice:payment_binance_merchant.payment_provider_binance_merchant
+msgid ""
+"The Dominican peso is the only legal tender in the country. Crypto assets "
+"are not legal tender: they are not regulated or supervised, they are not "
+"foreign currency under the exchange regime, and nothing guarantees them as a"
+" means of payment."
+msgstr ""
+"El peso dominicano es la única moneda de curso legal en el país. Los "
+"criptoactivos no son moneda de curso legal: no están regulados ni "
+"supervisados, no son divisas bajo el régimen cambiario y nada los garantiza "
+"como medio de pago."
+
+#. module: l10n_do_payment_binance_merchant
+#. odoo-python
+#: code:addons/l10n_do_payment_binance_merchant/wizards/payment_provider_decision_wizard.py:0
+msgid ""
+"The new choice applies from now on. Reports already filed are not changed."
+msgstr ""
+"La nueva elección se aplica desde ahora. Los reportes ya presentados no "
+"cambian."
+
+#. module: l10n_do_payment_binance_merchant
+#: model_terms:payment.provider,l10n_do_binance_notice:payment_binance_merchant.payment_provider_binance_merchant
+msgid ""
+"Your business remains responsible for its own legal and tax treatment of "
+"crypto payments. This notice is for information only and blocks nothing; it "
+"does not decide how received crypto is booked."
+msgstr ""
+"Su empresa sigue siendo responsable de su propio tratamiento legal y fiscal "
+"de los pagos en criptomonedas. Este aviso es solo informativo y no bloquea "
+"nada; no decide cómo se contabilizan las criptomonedas recibidas."

@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 open-erp-suite contributors
+     License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl). -->
+<odoo>
+    <menuitem
+        id="menu_crypto_conversions"
+        name="Conversions"
+        parent="account_crypto_ledger.menu_crypto_root"
+        action="account_crypto_conversion_action"
+        sequence="15"
+    />
+    <menuitem
+        id="menu_crypto_conversion_rules"
+        name="Conversion rules"
+        parent="account_crypto_ledger.menu_crypto_root"
+        action="account_crypto_conversion_rule_action"
+        sequence="16"
+        groups="account_crypto_ledger.group_crypto_manager,account_crypto_ledger.group_crypto_accountant"
+    />
+    <menuitem
+        id="menu_crypto_change_requests"
+        name="Change requests"
+        parent="account_crypto_ledger.menu_crypto_root"
+        action="account_crypto_change_request_action"
+        sequence="65"
+    />
+    <menuitem
+        id="menu_crypto_exchange_accounts"
+        name="Exchange accounts"
+        parent="account_crypto_ledger.menu_crypto_config"
+        action="account_crypto_exchange_account_action"
+        sequence="40"
+    />
+    <menuitem
+        id="menu_crypto_conversion_settings"
+        name="Conversion settings"
+        parent="account_crypto_ledger.menu_crypto_config"
+        action="account_crypto_conversion_settings_action"
+        sequence="50"
+        groups="account_crypto_conversion.group_crypto_admin"
+    />
+</odoo>

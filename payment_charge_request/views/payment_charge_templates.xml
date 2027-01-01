@@ -1,0 +1,187 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 open-erp-suite contributors
+     License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl). -->
+<odoo>
+    <!-- R42 items 1-5: what the customer sees at the top of the page; the
+         wizard's preview (R9) renders the same block. -->
+    <template id="charge_summary" name="Charge summary">
+        <div class="o_charge_summary card border-0 shadow-sm">
+            <div class="card-body">
+                <div class="o_charge_company d-flex align-items-center gap-3 mb-3">
+                    <img
+                        t-if="logo_src"
+                        t-att-src="logo_src"
+                        class="o_charge_logo"
+                        t-att-alt="company.name"
+                    />
+                    <div class="min-w-0">
+                        <div
+                            class="o_charge_company_name fw-bold"
+                            t-out="company.name"
+                        />
+                        <div
+                            t-if="company_email"
+                            class="o_charge_company_email small text-break"
+                            t-out="company_email"
+                        />
+                        <div
+                            t-if="company_phone"
+                            class="o_charge_company_phone small"
+                            t-out="company_phone"
+                        />
+                    </div>
+                </div>
+                <div class="o_charge_what mb-2">
+                    <div
+                        t-if="reference"
+                        class="o_charge_reference small text-muted"
+                        t-out="reference"
+                    />
+                    <div
+                        class="o_charge_description fw-semibold text-break"
+                        t-out="description"
+                    />
+                    <div
+                        t-if="document"
+                        class="o_charge_document small"
+                        t-out="document"
+                    />
+                </div>
+                <div class="o_charge_amount fs-3 fw-bold" t-out="amount_text" />
+                <div t-if="paid_text" class="o_charge_paid_lines small">
+                    <div class="o_charge_paid">
+                        <span>Paid:</span>
+                        <span t-out="paid_text" />
+                    </div>
+                    <div class="o_charge_pending">
+                        <span>Pending:</span>
+                        <span t-out="pending_text" />
+                    </div>
+                </div>
+                <div
+                    t-if="expiry_text"
+                    class="o_charge_expiry small mt-2"
+                    t-out="expiry_text"
+                />
+                <div
+                    t-if="test_mode"
+                    class="o_charge_test_banner alert alert-warning mt-3 mb-0"
+                    role="alert"
+                >This is a test payment: it is not real.</div>
+            </div>
+        </div>
+    </template>
+
+    <!-- R31, R42-R44: the public page. -->
+    <template id="charge_page" name="Charge page">
+        <t t-call="portal.frontend_layout">
+            <t t-set="no_header" t-value="True" />
+            <t t-set="no_footer" t-value="True" />
+            <t t-set="head">
+                <meta name="robots" content="noindex, nofollow" />
+            </t>
+            <t t-set="title" t-value="summary['company'].name" />
+            <div id="wrap" class="o_charge_page">
+                <div class="container o_charge_container py-3">
+                    <div
+                        class="o_charge_root"
+                        t-att-data-seen-url="'/cobro/%s/visto' % key"
+                    >
+                        <t t-call="payment_charge_request.charge_summary">
+                            <t t-set="company" t-value="summary['company']" />
+                            <t t-set="logo_src" t-value="summary['logo_src']" />
+                            <t
+                                t-set="company_email"
+                                t-value="summary['company_email']"
+                            />
+                            <t
+                                t-set="company_phone"
+                                t-value="summary['company_phone']"
+                            />
+                            <t t-set="reference" t-value="summary['reference']" />
+                            <t t-set="description" t-value="summary['description']" />
+                            <t t-set="document" t-value="summary['document']" />
+                            <t t-set="amount_text" t-value="summary['amount_text']" />
+                            <t t-set="paid_text" t-value="summary['paid_text']" />
+                            <t t-set="pending_text" t-value="summary['pending_text']" />
+                            <t t-set="expiry_text" t-value="summary['expiry_text']" />
+                            <t t-set="test_mode" t-value="summary['test_mode']" />
+                        </t>
+                        <div class="o_charge_body mt-3">
+                            <div
+                                t-if="page_state"
+                                t-attf-class="o_charge_state o_charge_state_#{page_state} alert #{'alert-success' if page_state == 'paid' else 'alert-info' if page_state == 'in_progress' else 'alert-warning'}"
+                                role="status"
+                                t-out="page_state_text"
+                            />
+                            <t t-else="">
+                                <div
+                                    t-if="in_progress_text"
+                                    class="o_charge_in_progress alert alert-info"
+                                    role="status"
+                                    t-out="in_progress_text"
+                                />
+                                <div t-if="partial" class="o_charge_partial mb-3">
+                                    <label
+                                        for="o_charge_amount"
+                                        class="form-label fw-semibold"
+                                    >Amount to pay</label>
+                                    <input
+                                        type="number"
+                                        id="o_charge_amount"
+                                        name="charge_amount"
+                                        class="form-control"
+                                        inputmode="decimal"
+                                        t-att-step="currency.rounding"
+                                        t-att-min="partial_min"
+                                        t-att-max="partial_max"
+                                        t-att-value="partial_max"
+                                    />
+                                </div>
+                                <t t-call="payment.form" />
+                            </t>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </t>
+    </template>
+
+    <!-- R32: the same page for every unknown key. -->
+    <template id="charge_page_not_found" name="Unknown charge link">
+        &lt;!DOCTYPE html&gt;
+        <html>
+        <head>
+            <meta charset="utf-8" />
+            <meta name="viewport" content="width=device-width, initial-scale=1" />
+            <meta name="robots" content="noindex, nofollow" />
+            <title>404</title>
+        </head>
+        <body style="font-family: sans-serif; padding: 2rem; text-align: center;">
+            <p class="o_charge_not_found" t-out="message" />
+        </body>
+    </html>
+    </template>
+
+    <!-- R20.2: the QR code alone, full screen. -->
+    <template id="charge_qr_page" name="Charge QR code">
+        &lt;!DOCTYPE html&gt;
+        <html>
+        <head>
+            <meta charset="utf-8" />
+            <meta name="viewport" content="width=device-width, initial-scale=1" />
+            <meta name="robots" content="noindex, nofollow" />
+            <title t-out="charge.name" />
+        </head>
+        <body
+            style="margin: 0; background: #fff; display: flex; align-items: center; justify-content: center; min-height: 100vh;"
+        >
+            <img
+                t-att-src="qr_src"
+                t-att-alt="charge.public_url"
+                style="width: min(95vw, 95vh); height: auto;"
+            />
+        </body>
+    </html>
+    </template>
+</odoo>

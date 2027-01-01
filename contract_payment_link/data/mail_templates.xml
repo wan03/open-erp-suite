@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 open-erp-suite contributors
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <!-- R122: sent with the invoice PDF by Community's invoice sending. -->
+    <record id="mail_template_link_sent" model="mail.template">
+        <field name="name">Contract: invoice ready to pay by link</field>
+        <field name="model_id" ref="account.model_account_move" />
+        <field name="subject">Your invoice {{ object.name }} is ready to pay</field>
+        <field
+            name="email_from"
+        >{{ (object.invoice_user_id.email_formatted or object.company_id.email_formatted or user.email_formatted) }}</field>
+        <field name="partner_to">{{ object.partner_id.id }}</field>
+        <field name="lang">{{ object.partner_id.lang }}</field>
+        <field name="auto_delete" eval="True" />
+        <field name="body_html" type="html">
+            <div style="margin: 0px; padding: 0px;">
+                <t t-set="contract" t-value="object.contract_charge_contract_id" />
+                <p>
+        Hello <t t-out="object.partner_id.name or ''" />,
+    </p>
+                <p>
+        Invoice <strong t-out="object.name" /> of your contract <strong
+                    t-out="contract.name or ''"
+                /> is attached. The amount due is <strong
+                    t-out="format_amount(object.amount_residual, object.currency_id)"
+                />.
+    </p>
+                <p>
+        You can pay it online with the button below, with any of the payment methods we accept.
+    </p>
+                <p>
+                    <a
+                        t-att-href="object.contract_link_url"
+                        style="background-color: #875A7B; padding: 8px 16px; color: #fff; border-radius: 5px;"
+                    >Pay the invoice</a>
+                </p>
+                <p style="font-size: 12px;">
+        If the button does not work, copy this address into your browser: <t
+                    t-out="object.contract_link_url"
+                />
+    </p>
+            </div>
+        </field>
+    </record>
+
+    <!-- R125 -->
+    <record id="mail_template_link_reminder" model="mail.template">
+        <field name="name">Contract: payment link reminder</field>
+        <field name="model_id" ref="account.model_account_move" />
+        <field
+            name="subject"
+        >Reminder: your invoice {{ object.name }} is still unpaid</field>
+        <field
+            name="email_from"
+        >{{ (object.invoice_user_id.email_formatted or object.company_id.email_formatted or user.email_formatted) }}</field>
+        <field name="partner_to">{{ object.partner_id.id }}</field>
+        <field name="lang">{{ object.partner_id.lang }}</field>
+        <field name="auto_delete" eval="True" />
+        <field name="body_html" type="html">
+            <div style="margin: 0px; padding: 0px;">
+                <t t-set="contract" t-value="object.contract_charge_contract_id" />
+                <p>
+        Hello <t t-out="object.partner_id.name or ''" />,
+    </p>
+                <p>
+        We have not yet received the payment of invoice <strong
+                    t-out="object.name"
+                /> of your contract <strong
+                    t-out="contract.name or ''"
+                />. The amount due is <strong
+                    t-out="format_amount(object.amount_residual, object.currency_id)"
+                />.
+    </p>
+                <p>
+        If you have already paid, please ignore this message.
+    </p>
+                <p>
+                    <a
+                        t-att-href="object.contract_link_url"
+                        style="background-color: #875A7B; padding: 8px 16px; color: #fff; border-radius: 5px;"
+                    >Pay the invoice</a>
+                </p>
+                <p style="font-size: 12px;">
+        If the button does not work, copy this address into your browser: <t
+                    t-out="object.contract_link_url"
+                />
+    </p>
+            </div>
+        </field>
+    </record>
+</odoo>

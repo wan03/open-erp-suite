@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo noupdate="1">
+    <!-- R3, R30 (our design): inline limits of an upload. -->
+    <record id="param_inline_files" model="ir.config_parameter">
+        <field name="key">l10n_do_ecf_receiver_import.inline_files</field>
+        <field name="value">10</field>
+    </record>
+    <record id="param_inline_seconds" model="ir.config_parameter">
+        <field name="key">l10n_do_ecf_receiver_import.inline_seconds</field>
+        <field name="value">60</field>
+    </record>
+</odoo>

@@ -1,0 +1,2054 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* rental_deposit
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-31 18:59+0000\n"
+"PO-Revision-Date: 2026-12-31 18:59+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: rental_deposit
+#. odoo-python
+#: code:addons/rental_deposit/models/sale_order.py:0
+msgid "%(amount)s, to be paid %(due)s"
+msgstr ""
+
+#. module: rental_deposit
+#. odoo-python
+#: code:addons/rental_deposit/models/res_company.py:0
+msgid "%(company)s has no miscellaneous journal to apply deposits."
+msgstr ""
+
+#. module: rental_deposit
+#. odoo-python
+#: code:addons/rental_deposit/models/rental_deposit.py:0
+msgid "%(document)s is not an open document of this customer."
+msgstr ""
+
+#. module: rental_deposit
+#: model:ir.actions.report,print_report_name:rental_deposit.action_report_rental_deposit_request
+#: model:ir.actions.report,print_report_name:rental_deposit.action_report_rental_deposit_settlement
+msgid "'%s' % (object.name)"
+msgstr ""
+
+#. module: rental_deposit
+#: model:ir.actions.report,print_report_name:rental_deposit.action_report_rental_deposit_receipt
+msgid "'%s' % (object.rental_deposit_receipt_number or object.name)"
+msgstr ""
+
+#. module: rental_deposit
+#: model:mail.template,body_html:rental_deposit.mail_template_rental_deposit_settlement
+msgid ""
+"<div>\n"
+"                <p>Hello <t t-out=\"object.partner_id.name or ''\"/>,</p>\n"
+"                <p>\n"
+"                    The security deposit <strong t-out=\"object.name or ''\"/> of\n"
+"                    your rental order <strong t-out=\"object.order_id.name or ''\"/>\n"
+"                    is settled:\n"
+"                    <t t-out=\"format_amount(object.amount_applied, object.currency_id) if object.currency_id else ''\"/> applied to your invoices and\n"
+"                    <t t-out=\"format_amount(object.amount_refunded, object.currency_id) if object.currency_id else ''\"/> returned. The statement is attached.\n"
+"                </p>\n"
+"                <p>Thank you.</p>\n"
+"            </div>\n"
+"        "
+msgstr ""
+
+#. module: rental_deposit
+#: model:mail.template,body_html:rental_deposit.mail_template_rental_deposit_receipt
+msgid ""
+"<div>\n"
+"                <p>Hello <t t-out=\"object.partner_id.name or ''\"/>,</p>\n"
+"                <p>\n"
+"                    We have received a payment for the security deposit\n"
+"                    <strong t-out=\"object.name or ''\"/> of your rental order\n"
+"                    <strong t-out=\"object.order_id.name or ''\"/>. We now hold\n"
+"                    <strong t-out=\"format_amount(object.amount_held, object.currency_id) if object.currency_id else ''\"/>. The receipt is attached.\n"
+"                </p>\n"
+"                <p t-if=\"object.tax_treatment == 'guarantee'\">\n"
+"                    This receipt is not a fiscal document.\n"
+"                </p>\n"
+"                <p>Thank you.</p>\n"
+"            </div>\n"
+"        "
+msgstr ""
+
+#. module: rental_deposit
+#: model:mail.template,body_html:rental_deposit.mail_template_rental_deposit_request
+msgid ""
+"<div>\n"
+"                <p>Hello <t t-out=\"object.partner_id.name or ''\"/>,</p>\n"
+"                <p>\n"
+"                    Your rental order\n"
+"                    <strong t-out=\"object.order_id.name or ''\"/> needs a refundable\n"
+"                    security deposit of\n"
+"                    <strong t-out=\"format_amount(object.amount_required, object.currency_id) if object.currency_id else ''\"/>. It is not part of the order's total and is given back, in\n"
+"                    whole or in part, when the items are returned.\n"
+"                </p>\n"
+"                <p t-if=\"object.order_id.rental_deposit_due\">\n"
+"                    It is to be paid:\n"
+"                    <t t-out=\"dict(object.order_id._fields['rental_deposit_due']._description_selection(object.env)).get(object.order_id.rental_deposit_due) or ''\"/>.\n"
+"                </p>\n"
+"                <p t-if=\"object.order_id._rental_terms_text()\">\n"
+"                    <t t-out=\"object.order_id._rental_terms_text() or ''\"/>\n"
+"                </p>\n"
+"                <p t-if=\"object.payment_url\">\n"
+"                    <a t-att-href=\"object.payment_url\" style=\"background-color: #875A7B; padding: 8px 16px; color: #fff; border-radius: 5px; text-decoration: none;\">Pay the deposit</a>\n"
+"                </p>\n"
+"                <p>Thank you.</p>\n"
+"            </div>\n"
+"        "
+msgstr ""
+
+#. module: rental_deposit
+#: model_terms:ir.ui.view,arch_db:rental_deposit.sale_order_portal_content
+msgid ""
+"<i class=\"fa fa-download me-1\"/>\n"
+"                            <span>Deposit settlement</span>"
+msgstr ""
+
+#. module: rental_deposit
+#: model_terms:ir.ui.view,arch_db:rental_deposit.sale_order_portal_content
+msgid ""
+"<i class=\"fa fa-download me-1\"/>\n"
+"                            <span>Receipt</span>"
+msgstr ""
+
+#. module: rental_deposit
+#: model_terms:ir.ui.view,arch_db:rental_deposit.view_order_form
+msgid "<span class=\"o_stat_text\">Deposit held</span>"
+msgstr ""
+
+#. module: rental_deposit
+#: model_terms:ir.ui.view,arch_db:rental_deposit.report_rental_deposit_receipt_document
+msgid "<span>Amount received</span>:"
+msgstr ""
+
+#. module: rental_deposit
+#: model_terms:ir.ui.view,arch_db:rental_deposit.report_rental_deposit_settlement_document
+msgid "<span>Deposit settlement</span>"
+msgstr ""
+
+#. module: rental_deposit
+#: model_terms:ir.ui.view,arch_db:rental_deposit.report_rental_deposit_settlement_document
+msgid "<span>Difference borne by the company</span>:"
+msgstr ""
+
+#. module: rental_deposit
+#: model_terms:ir.ui.view,arch_db:rental_deposit.report_rental_deposit_request_document
+#: model_terms:ir.ui.view,arch_db:rental_deposit.report_rental_deposit_settlement_document
+msgid "<span>Order</span>:"
+msgstr ""
+
+#. module: rental_deposit
+#: model_terms:ir.ui.view,arch_db:rental_deposit.report_rental_deposit_request_document
+msgid "<span>Pay online</span>:"
+msgstr ""
+
+#. module: rental_deposit
+#: model_terms:ir.ui.view,arch_db:rental_deposit.report_rental_deposit_receipt_document
+msgid "<span>Security deposit receipt</span>"
+msgstr ""
+
+#. module: rental_deposit
+#: model_terms:ir.ui.view,arch_db:rental_deposit.report_rental_deposit_request_document
+msgid "<span>Security deposit request</span>"
+msgstr ""
+
+#. module: rental_deposit
+#: model_terms:ir.ui.view,arch_db:rental_deposit.report_rental_deposit_request_document
+msgid "<span>Security deposit</span>:"
+msgstr ""
+
+#. module: rental_deposit
+#: model_terms:ir.ui.view,arch_db:rental_deposit.report_rental_deposit_request_document
+msgid "<span>To be paid</span>:"
+msgstr ""
+
+#. module: rental_deposit
+#: model_terms:ir.ui.view,arch_db:rental_deposit.report_rental_deposit_receipt_document
+msgid "<span>Total deposit held</span>:"
+msgstr ""
+
+#. module: rental_deposit
+#: model_terms:ir.ui.view,arch_db:rental_deposit.report_rental_deposit_request_document
+#: model_terms:ir.ui.view,arch_db:rental_deposit.report_rental_deposit_terms
+msgid "<strong>Conditions of return</strong>"
+msgstr ""
+
+#. module: rental_deposit
+#: model_terms:ir.ui.view,arch_db:rental_deposit.report_rental_deposit_receipt_document
+msgid "<strong>Customer</strong>:"
+msgstr ""
+
+#. module: rental_deposit
+#: model_terms:ir.ui.view,arch_db:rental_deposit.report_rental_deposit_receipt_document
+msgid "<strong>Date</strong>:"
+msgstr ""
+
+#. module: rental_deposit
+#: model_terms:ir.ui.view,arch_db:rental_deposit.report_rental_deposit_receipt_document
+msgid "<strong>Method</strong>:"
+msgstr ""
+
+#. module: rental_deposit
+#: model_terms:ir.ui.view,arch_db:rental_deposit.report_rental_deposit_receipt_document
+msgid "<strong>Order</strong>:"
+msgstr ""
+
+#. module: rental_deposit
+#: model_terms:ir.ui.view,arch_db:rental_deposit.report_rental_deposit_settlement_document
+msgid "<strong>Total received</strong>"
+msgstr ""
+
+#. module: rental_deposit
+#: model_terms:ir.ui.view,arch_db:rental_deposit.report_rental_deposit_settlement_document
+msgid "<strong>Total returned</strong>"
+msgstr ""
+
+#. module: rental_deposit
+#: model_terms:ir.ui.view,arch_db:rental_deposit.rental_deposit_account_wizard_view_form
+msgid ""
+"A current liability account with reconciliation is created and\n"
+"                    chosen as the customer deposits account."
+msgstr ""
+
+#. module: rental_deposit
+#: model_terms:ir.ui.view,arch_db:rental_deposit.res_config_settings_view_form
+msgid ""
+"A current liability account, with reconciliation, where the deposits "
+"received are held until they are applied or returned."
+msgstr ""
+
+#. module: rental_deposit
+#. odoo-python
+#: code:addons/rental_deposit/models/sale_order.py:0
+msgid "A deposit cannot be negative."
+msgstr ""
+
+#. module: rental_deposit
+#. odoo-python
+#: code:addons/rental_deposit/models/rental_deposit.py:0
+msgid "A requested deposit cannot be deleted. Cancel its order instead."
+msgstr ""
+
+#. module: rental_deposit
+#: model:ir.model.fields,field_description:rental_deposit.field_rental_deposit__access_warning
+msgid "Access warning"
+msgstr ""
+
+#. module: rental_deposit
+#: model:ir.model.fields,field_description:rental_deposit.field_rental_deposit__message_needaction
+msgid "Action Needed"
+msgstr ""
+
+#. module: rental_deposit
+#: model:ir.model.fields,field_description:rental_deposit.field_rental_deposit__activity_ids
+msgid "Activities"
+msgstr ""
+
+#. module: rental_deposit
+#: model:ir.model.fields,field_description:rental_deposit.field_rental_deposit__activity_exception_decoration
+msgid "Activity Exception Decoration"
+msgstr ""
+
+#. module: rental_deposit
+#: model:ir.model.fields,field_description:rental_deposit.field_rental_deposit__activity_state
+msgid "Activity State"
+msgstr ""
+
+#. module: rental_deposit
+#: model:ir.model.fields,field_description:rental_deposit.field_rental_deposit__activity_type_icon
+msgid "Activity Type Icon"
+msgstr ""
+
+#. module: rental_deposit
+#: model_terms:ir.ui.view,arch_db:rental_deposit.res_config_settings_view_form
+msgid "After these days without a settlement, the salesperson gets a to-do."
+msgstr ""
+
+#. module: rental_deposit
+#: model:ir.model.fields,field_description:rental_deposit.field_rental_deposit_register_wizard__amount
+msgid "Amount"
+msgstr ""
+
+#. module: rental_deposit
+#: model:ir.model.fields,field_description:rental_deposit.field_rental_deposit__amount_required_settled
+msgid "Amount Required Settled"
+msgstr ""
+
+#. module: rental_deposit
+#: model:ir.model.fields,field_description:rental_deposit.field_rental_deposit_application__amount
+msgid "Amount applied"
+msgstr ""
+
+#. module: rental_deposit
+#: model:ir.model.fields,field_description:rental_deposit.field_rental_deposit_settle_wizard_line__amount_residual
+msgid "Amount due"
+msgstr ""
+
+#. module: rental_deposit
+#: model:ir.model.fields,field_description:rental_deposit.field_rental_deposit_settle_wizard_line__amount_apply
+msgid "Amount to apply"
+msgstr ""
+
+#. module: rental_deposit
+#: model:ir.model.fields,help:rental_deposit.field_product_product__rental_deposit_value
+#: model:ir.model.fields,help:rental_deposit.field_product_template__rental_deposit_value
+msgid "An amount in the company's currency, or a percent."
+msgstr ""
+
+#. module: rental_deposit
+#: model:ir.model.constraint,message:rental_deposit.constraint_rental_deposit_order_uniq
+msgid "An order has only one security deposit."
+msgstr ""
+
+#. module: rental_deposit
+#: model:ir.model.fields,field_description:rental_deposit.field_rental_deposit_application__entry_id
+msgid "Application entry"
+msgstr ""
+
+#. module: rental_deposit
+#: model:ir.model.fields,field_description:rental_deposit.field_rental_deposit__application_ids
+msgid "Applications"
+msgstr ""
+
+#. module: rental_deposit
+#: model:ir.model.fields,field_description:rental_deposit.field_rental_deposit__amount_applied
+#: model_terms:ir.ui.view,arch_db:rental_deposit.sale_order_portal_content
+msgid "Applied"
+msgstr ""
+
+#. module: rental_deposit
+#: model_terms:ir.ui.view,arch_db:rental_deposit.rental_deposit_view_form
+#: model_terms:ir.ui.view,arch_db:rental_deposit.report_rental_deposit_settlement_document
+msgid "Applied to"
+msgstr ""
+
+#. module: rental_deposit
+#: model:ir.model.fields,field_description:rental_deposit.field_rental_deposit__message_attachment_count
+msgid "Attachment Count"
+msgstr ""
+
+#. module: rental_deposit
+#: model_terms:ir.ui.view,arch_db:rental_deposit.rental_deposit_override_wizard_view_form
+msgid "Authorise"
+msgstr ""
+
+#. module: rental_deposit
+#: model:ir.model,name:rental_deposit.model_rental_deposit_override_wizard
+msgid "Authorise a handover without deposit"
+msgstr ""
+
+#. module: rental_deposit
+#. odoo-python
+#: code:addons/rental_deposit/models/sale_order.py:0
+#: model_terms:ir.ui.view,arch_db:rental_deposit.view_order_form
+msgid "Authorise without deposit"
+msgstr ""
+
+#. module: rental_deposit
+#: model:ir.model.fields.selection,name:rental_deposit.selection__res_company__rental_deposit_due_default__before_pickup
+#: model:ir.model.fields.selection,name:rental_deposit.selection__sale_order__rental_deposit_due__before_pickup
+msgid "Before the items are handed over"
+msgstr ""
+
+#. module: rental_deposit
+#: model:ir.model.fields.selection,name:rental_deposit.selection__res_company__rental_deposit_due_default__before_confirmation
+#: model:ir.model.fields.selection,name:rental_deposit.selection__sale_order__rental_deposit_due__before_confirmation
+msgid "Before the order is confirmed"
+msgstr ""
+
+#. module: rental_deposit
+#: model_terms:ir.ui.view,arch_db:rental_deposit.rental_deposit_account_wizard_view_form
+#: model_terms:ir.ui.view,arch_db:rental_deposit.rental_deposit_override_wizard_view_form
+#: model_terms:ir.ui.view,arch_db:rental_deposit.rental_deposit_register_wizard_view_form
+#: model_terms:ir.ui.view,arch_db:rental_deposit.rental_deposit_settle_wizard_view_form
+msgid "Cancel"
+msgstr ""
+
+#. module: rental_deposit
+#: model:ir.model.fields,field_description:rental_deposit.field_rental_deposit__cancelled
+#: model:ir.model.fields.selection,name:rental_deposit.selection__rental_deposit__state__cancel
+msgid "Cancelled"
+msgstr ""
+
+#. module: rental_deposit
+#. odoo-python
+#: code:addons/rental_deposit/wizards/rental_deposit_settle_wizard.py:0
+#: model:ir.model.fields,field_description:rental_deposit.field_rental_deposit_application__is_charge_invoice
+#: model_terms:ir.ui.view,arch_db:rental_deposit.report_rental_deposit_settlement_document
+msgid "Charge invoice"
+msgstr ""
+
+#. module: rental_deposit
+#: model:ir.model.fields,field_description:rental_deposit.field_rental_deposit_settle_wizard__charges_warning
+msgid "Charges Warning"
+msgstr ""
+
+#. module: rental_deposit
+#. odoo-python
+#: code:addons/rental_deposit/models/rental_deposit.py:0
+msgid "Choose how the rest is returned."
+msgstr ""
+
+#. module: rental_deposit
+#. odoo-python
+#: code:addons/rental_deposit/models/res_company.py:0
+msgid ""
+"Choose the customer deposits account in the rental settings of %(company)s "
+"first."
+msgstr ""
+
+#. module: rental_deposit
+#. odoo-python
+#: code:addons/rental_deposit/models/rental_deposit.py:0
+msgid ""
+"Choose the deposit settlement differences account in the rental settings of "
+"%(company)s first."
+msgstr ""
+
+#. module: rental_deposit
+#: model:ir.model.fields,field_description:rental_deposit.field_rental_deposit_account_wizard__code
+msgid "Code"
+msgstr ""
+
+#. module: rental_deposit
+#: model:ir.model.fields.selection,name:rental_deposit.selection__rental_deposit__state__paid
+msgid "Collected"
+msgstr ""
+
+#. module: rental_deposit
+#: model:ir.model.fields.selection,name:rental_deposit.selection__rental_deposit__tax_treatment__fiscal_document
+msgid "Collection backed by a fiscal document"
+msgstr ""
+
+#. module: rental_deposit
+#: model:ir.model,name:rental_deposit.model_res_company
+msgid "Companies"
+msgstr ""
+
+#. module: rental_deposit
+#: model:ir.model.fields,field_description:rental_deposit.field_rental_deposit__company_id
+#: model:ir.model.fields,field_description:rental_deposit.field_rental_deposit_account_wizard__company_id
+#: model:ir.model.fields,field_description:rental_deposit.field_rental_deposit_application__company_id
+#: model:ir.model.fields,field_description:rental_deposit.field_rental_deposit_register_wizard__company_id
+#: model:ir.model.fields,field_description:rental_deposit.field_rental_deposit_settle_wizard__company_id
+msgid "Company"
+msgstr ""
+
+#. module: rental_deposit
+#: model:ir.model,name:rental_deposit.model_res_config_settings
+msgid "Config Settings"
+msgstr ""
+
+#. module: rental_deposit
+#: model:ir.model,name:rental_deposit.model_res_partner
+msgid "Contact"
+msgstr ""
+
+#. module: rental_deposit
+#: model_terms:ir.ui.view,arch_db:rental_deposit.rental_deposit_account_wizard_view_form
+msgid "Create"
+msgstr ""
+
+#. module: rental_deposit
+#: model_terms:ir.ui.view,arch_db:rental_deposit.res_config_settings_view_form
+msgid "Create account"
+msgstr ""
+
+#. module: rental_deposit
+#. odoo-python
+#: code:addons/rental_deposit/models/res_config_settings.py:0
+#: model:ir.model,name:rental_deposit.model_rental_deposit_account_wizard
+msgid "Create the customer deposits account"
+msgstr ""
+
+#. module: rental_deposit
+#: model:ir.model.fields,field_description:rental_deposit.field_rental_deposit__create_uid
+#: model:ir.model.fields,field_description:rental_deposit.field_rental_deposit_account_wizard__create_uid
+#: model:ir.model.fields,field_description:rental_deposit.field_rental_deposit_application__create_uid
+#: model:ir.model.fields,field_description:rental_deposit.field_rental_deposit_override_wizard__create_uid
+#: model:ir.model.fields,field_description:rental_deposit.field_rental_deposit_register_wizard__create_uid
+#: model:ir.model.fields,field_description:rental_deposit.field_rental_deposit_settle_wizard__create_uid
+#: model:ir.model.fields,field_description:rental_deposit.field_rental_deposit_settle_wizard_line__create_uid
+msgid "Created by"
+msgstr ""
+
+#. module: rental_deposit
+#: model:ir.model.fields,field_description:rental_deposit.field_rental_deposit__create_date
+#: model:ir.model.fields,field_description:rental_deposit.field_rental_deposit_account_wizard__create_date
+#: model:ir.model.fields,field_description:rental_deposit.field_rental_deposit_application__create_date
+#: model:ir.model.fields,field_description:rental_deposit.field_rental_deposit_override_wizard__create_date
+#: model:ir.model.fields,field_description:rental_deposit.field_rental_deposit_register_wizard__create_date
+#: model:ir.model.fields,field_description:rental_deposit.field_rental_deposit_settle_wizard__create_date
+#: model:ir.model.fields,field_description:rental_deposit.field_rental_deposit_settle_wizard_line__create_date
+msgid "Created on"
+msgstr ""
+
+#. module: rental_deposit
+#: model:ir.model.fields.selection,name:rental_deposit.selection__account_move__rental_deposit_role__decrease
+msgid "Credit note of a deposit decrease"
+msgstr ""
+
+#. module: rental_deposit
+#: model:ir.model.fields,field_description:rental_deposit.field_rental_deposit__currency_id
+#: model:ir.model.fields,field_description:rental_deposit.field_rental_deposit_application__currency_id
+#: model:ir.model.fields,field_description:rental_deposit.field_rental_deposit_register_wizard__currency_id
+#: model:ir.model.fields,field_description:rental_deposit.field_rental_deposit_settle_wizard__currency_id
+#: model:ir.model.fields,field_description:rental_deposit.field_rental_deposit_settle_wizard_line__currency_id
+msgid "Currency"
+msgstr ""
+
+#. module: rental_deposit
+#: model:ir.model.fields,help:rental_deposit.field_res_company__rental_deposit_account_id
+#: model:ir.model.fields,help:rental_deposit.field_res_config_settings__rental_deposit_account_id
+msgid ""
+"Current liability account where the security deposits received are held "
+"until they are applied or returned."
+msgstr ""
+
+#. module: rental_deposit
+#: model:ir.model.fields,field_description:rental_deposit.field_rental_deposit__partner_id
+#: model_terms:ir.ui.view,arch_db:rental_deposit.rental_deposit_view_search
+msgid "Customer"
+msgstr ""
+
+#. module: rental_deposit
+#: model:ir.model.fields,help:rental_deposit.field_rental_deposit__access_url
+msgid "Customer Portal URL"
+msgstr ""
+
+#. module: rental_deposit
+#: model:ir.model.fields,field_description:rental_deposit.field_res_company__rental_deposit_account_id
+#: model:ir.model.fields,field_description:rental_deposit.field_res_config_settings__rental_deposit_account_id
+#: model_terms:ir.ui.view,arch_db:rental_deposit.res_config_settings_view_form
+msgid "Customer deposits account"
+msgstr ""
+
+#. module: rental_deposit
+#. odoo-python
+#: code:addons/rental_deposit/wizards/rental_deposit_account_wizard.py:0
+msgid "Customer security deposits"
+msgstr ""
+
+#. module: rental_deposit
+#: model:ir.model.fields,field_description:rental_deposit.field_rental_deposit_application__date
+#: model:ir.model.fields,field_description:rental_deposit.field_rental_deposit_register_wizard__date
+#: model:ir.model.fields,field_description:rental_deposit.field_rental_deposit_settle_wizard__date
+#: model:ir.model.fields,field_description:rental_deposit.field_rental_deposit_settle_wizard_line__move_date
+msgid "Date"
+msgstr ""
+
+#. module: rental_deposit
+#: model:ir.model.fields,field_description:rental_deposit.field_res_company__rental_deposit_settle_days
+#: model:ir.model.fields,field_description:rental_deposit.field_res_config_settings__rental_deposit_settle_days
+#: model_terms:ir.ui.view,arch_db:rental_deposit.res_config_settings_view_form
+msgid "Days to settle the deposit after the return"
+msgstr ""
+
+#. module: rental_deposit
+#: model:ir.model.fields,field_description:rental_deposit.field_res_company__rental_deposit_mode_default
+#: model:ir.model.fields,field_description:rental_deposit.field_res_config_settings__rental_deposit_mode_default
+#: model_terms:ir.ui.view,arch_db:rental_deposit.res_config_settings_view_form
+msgid "Default deposit mode"
+msgstr ""
+
+#. module: rental_deposit
+#: model:ir.model.fields,field_description:rental_deposit.field_product_product__rental_deposit_type
+#: model:ir.model.fields,field_description:rental_deposit.field_product_template__rental_deposit_type
+#: model:ir.model.fields,field_description:rental_deposit.field_rental_deposit_application__deposit_id
+#: model:ir.model.fields,field_description:rental_deposit.field_rental_deposit_register_wizard__deposit_id
+#: model:ir.model.fields,field_description:rental_deposit.field_rental_deposit_settle_wizard__deposit_id
+#: model_terms:ir.ui.view,arch_db:rental_deposit.view_move_form
+msgid "Deposit"
+msgstr ""
+
+#. module: rental_deposit
+#. odoo-python
+#: code:addons/rental_deposit/models/rental_deposit.py:0
+msgid "Deposit %(deposit)s applied"
+msgstr ""
+
+#. module: rental_deposit
+#. odoo-python
+#: code:addons/rental_deposit/models/rental_deposit.py:0
+msgid "Deposit %(deposit)s applied to %(document)s"
+msgstr ""
+
+#. module: rental_deposit
+#. odoo-python
+#: code:addons/rental_deposit/models/rental_deposit.py:0
+msgid "Deposit %(deposit)s returned — %(order)s"
+msgstr ""
+
+#. module: rental_deposit
+#. odoo-python
+#: code:addons/rental_deposit/models/rental_deposit.py:0
+#: code:addons/rental_deposit/wizards/rental_deposit_register_wizard.py:0
+msgid "Deposit %(deposit)s — %(order)s"
+msgstr ""
+
+#. module: rental_deposit
+#. odoo-python
+#: code:addons/rental_deposit/models/rental_deposit.py:0
+msgid "Deposit %(deposit)s: difference"
+msgstr ""
+
+#. module: rental_deposit
+#. odoo-python
+#: code:addons/rental_deposit/models/rental_deposit.py:0
+msgid "Deposit %(deposit)s: difference borne by the company"
+msgstr ""
+
+#. module: rental_deposit
+#. odoo-python
+#: code:addons/rental_deposit/models/rental_deposit.py:0
+msgid "Deposit %(name)s"
+msgstr ""
+
+#. module: rental_deposit
+#: model_terms:ir.ui.view,arch_db:rental_deposit.res_config_settings_view_form
+msgid "Deposit accounting"
+msgstr ""
+
+#. module: rental_deposit
+#: model:ir.model.fields,field_description:rental_deposit.field_sale_order__rental_deposit_fixed
+msgid "Deposit amount"
+msgstr ""
+
+#. module: rental_deposit
+#: model:ir.model.fields.selection,name:rental_deposit.selection__account_move__rental_deposit_role__apply
+msgid "Deposit application"
+msgstr ""
+
+#. module: rental_deposit
+#: model:ir.model.fields,field_description:rental_deposit.field_res_company__rental_deposit_apply_journal_id
+#: model:ir.model.fields,field_description:rental_deposit.field_res_config_settings__rental_deposit_apply_journal_id
+msgid "Deposit application journal"
+msgstr ""
+
+#. module: rental_deposit
+#: model:ir.model,name:rental_deposit.model_rental_deposit_application
+msgid "Deposit applied to a document"
+msgstr ""
+
+#. module: rental_deposit
+#: model:ir.model.fields,field_description:rental_deposit.field_res_company__rental_deposit_due_default
+#: model:ir.model.fields,field_description:rental_deposit.field_res_config_settings__rental_deposit_due_default
+#: model:ir.model.fields,field_description:rental_deposit.field_sale_order__rental_deposit_due
+msgid "Deposit collection"
+msgstr ""
+
+#. module: rental_deposit
+#: model:ir.model.fields,field_description:rental_deposit.field_sale_rental__rental_deposit_currency_id
+msgid "Deposit currency"
+msgstr ""
+
+#. module: rental_deposit
+#: model_terms:ir.ui.view,arch_db:rental_deposit.res_config_settings_view_form
+msgid "Deposit emails"
+msgstr ""
+
+#. module: rental_deposit
+#: model:ir.model.fields,field_description:rental_deposit.field_sale_order__rental_deposit_held
+#: model:ir.model.fields,field_description:rental_deposit.field_sale_rental__rental_deposit_held
+msgid "Deposit held"
+msgstr ""
+
+#. module: rental_deposit
+#: model:ir.model.fields.selection,name:rental_deposit.selection__account_move__rental_deposit_role__invoice
+msgid "Deposit invoice"
+msgstr ""
+
+#. module: rental_deposit
+#: model:ir.model.fields,field_description:rental_deposit.field_sale_order__rental_deposit_mode
+msgid "Deposit mode"
+msgstr ""
+
+#. module: rental_deposit
+#. odoo-python
+#: code:addons/rental_deposit/models/sale_order.py:0
+msgid "Deposit not collected yet: %(amount)s"
+msgstr ""
+
+#. module: rental_deposit
+#: model:ir.model.fields,field_description:rental_deposit.field_sale_order__rental_deposit_outstanding
+msgid "Deposit outstanding"
+msgstr ""
+
+#. module: rental_deposit
+#. odoo-python
+#: code:addons/rental_deposit/models/rental_deposit.py:0
+msgid "Deposit payment received: %(amounts)s."
+msgstr ""
+
+#. module: rental_deposit
+#. odoo-python
+#: code:addons/rental_deposit/models/rental_deposit.py:0
+msgid "Deposit payments"
+msgstr ""
+
+#. module: rental_deposit
+#: model:ir.model.fields,field_description:rental_deposit.field_sale_order__rental_deposit_percent
+msgid "Deposit percent"
+msgstr ""
+
+#. module: rental_deposit
+#: model:ir.model.fields,field_description:rental_deposit.field_account_payment__rental_deposit_receipt_number
+msgid "Deposit receipt"
+msgstr ""
+
+#. module: rental_deposit
+#. odoo-python
+#: code:addons/rental_deposit/models/rental_deposit.py:0
+msgid "Deposit receipt %(number)s"
+msgstr ""
+
+#. module: rental_deposit
+#: model:ir.model.fields,field_description:rental_deposit.field_account_payment__rental_deposit_receipt_attachment_id
+msgid "Deposit receipt file"
+msgstr ""
+
+#. module: rental_deposit
+#: model:ir.model.fields,field_description:rental_deposit.field_sale_order__rental_deposit_received
+#: model:ir.model.fields,field_description:rental_deposit.field_sale_rental__rental_deposit_received
+#: model_terms:ir.ui.view,arch_db:rental_deposit.report_rental_deposit_settlement_document
+msgid "Deposit received"
+msgstr ""
+
+#. module: rental_deposit
+#: model:ir.model.fields,field_description:rental_deposit.field_sale_order__rental_deposit_id
+msgid "Deposit record"
+msgstr ""
+
+#. module: rental_deposit
+#: model:ir.model.fields,field_description:rental_deposit.field_sale_rental__rental_deposit_required
+#: model_terms:ir.ui.view,arch_db:rental_deposit.sale_order_tree
+msgid "Deposit required"
+msgstr ""
+
+#. module: rental_deposit
+#: model:ir.model.fields,field_description:rental_deposit.field_res_company__rental_deposit_sequence_id
+msgid "Deposit sequence"
+msgstr ""
+
+#. module: rental_deposit
+#. odoo-python
+#: code:addons/rental_deposit/models/rental_deposit.py:0
+msgid "Deposit settled: %(applied)s applied, %(refunded)s returned."
+msgstr ""
+
+#. module: rental_deposit
+#: model:ir.actions.report,name:rental_deposit.action_report_rental_deposit_settlement
+#: model:mail.template,name:rental_deposit.mail_template_rental_deposit_settlement
+msgid "Deposit settlement"
+msgstr ""
+
+#. module: rental_deposit
+#. odoo-python
+#: code:addons/rental_deposit/models/rental_deposit.py:0
+msgid "Deposit settlement %(deposit)s"
+msgstr ""
+
+#. module: rental_deposit
+#: model:ir.model.fields.selection,name:rental_deposit.selection__account_move__rental_deposit_role__settlement
+msgid "Deposit settlement credit note"
+msgstr ""
+
+#. module: rental_deposit
+#: model:ir.model.fields,field_description:rental_deposit.field_res_company__rental_deposit_difference_account_id
+#: model:ir.model.fields,field_description:rental_deposit.field_res_config_settings__rental_deposit_difference_account_id
+msgid "Deposit settlement differences account"
+msgstr ""
+
+#. module: rental_deposit
+#: model:mail.template,subject:rental_deposit.mail_template_rental_deposit_settlement
+msgid "Deposit settlement — {{ object.order_id.name or '' }}"
+msgstr ""
+
+#. module: rental_deposit
+#: model:ir.model.fields,field_description:rental_deposit.field_sale_order__rental_deposit_state
+msgid "Deposit status"
+msgstr ""
+
+#. module: rental_deposit
+#. odoo-python
+#: code:addons/rental_deposit/models/sale_order.py:0
+msgid "Deposit still to be returned: %(amount)s"
+msgstr ""
+
+#. module: rental_deposit
+#: model:ir.model.fields,field_description:rental_deposit.field_product_product__rental_deposit_value
+#: model:ir.model.fields,field_description:rental_deposit.field_product_template__rental_deposit_value
+msgid "Deposit value"
+msgstr ""
+
+#. module: rental_deposit
+#: model:ir.actions.act_window,name:rental_deposit.rental_deposit_action
+#: model:ir.ui.menu,name:rental_deposit.menu_rental_deposits
+msgid "Deposits"
+msgstr ""
+
+#. module: rental_deposit
+#: model_terms:ir.actions.act_window,help:rental_deposit.rental_deposit_action
+msgid ""
+"Deposits are created when a rental order that needs one is\n"
+"                confirmed."
+msgstr ""
+
+#. module: rental_deposit
+#: model:ir.model.fields,field_description:rental_deposit.field_rental_deposit_settle_wizard__difference_message
+msgid "Difference Message"
+msgstr ""
+
+#. module: rental_deposit
+#: model:ir.model.fields,field_description:rental_deposit.field_rental_deposit__amount_difference
+msgid "Difference borne by the company"
+msgstr ""
+
+#. module: rental_deposit
+#. odoo-python
+#: code:addons/rental_deposit/wizards/rental_deposit_settle_wizard.py:0
+msgid "Difference borne by the company: %(amount)s"
+msgstr ""
+
+#. module: rental_deposit
+#: model:ir.model.fields,field_description:rental_deposit.field_account_move__display_name
+#: model:ir.model.fields,field_description:rental_deposit.field_account_move_line__display_name
+#: model:ir.model.fields,field_description:rental_deposit.field_account_payment__display_name
+#: model:ir.model.fields,field_description:rental_deposit.field_payment_link_wizard__display_name
+#: model:ir.model.fields,field_description:rental_deposit.field_payment_transaction__display_name
+#: model:ir.model.fields,field_description:rental_deposit.field_product_template__display_name
+#: model:ir.model.fields,field_description:rental_deposit.field_rental_deposit__display_name
+#: model:ir.model.fields,field_description:rental_deposit.field_rental_deposit_account_wizard__display_name
+#: model:ir.model.fields,field_description:rental_deposit.field_rental_deposit_application__display_name
+#: model:ir.model.fields,field_description:rental_deposit.field_rental_deposit_override_wizard__display_name
+#: model:ir.model.fields,field_description:rental_deposit.field_rental_deposit_register_wizard__display_name
+#: model:ir.model.fields,field_description:rental_deposit.field_rental_deposit_settle_wizard__display_name
+#: model:ir.model.fields,field_description:rental_deposit.field_rental_deposit_settle_wizard_line__display_name
+#: model:ir.model.fields,field_description:rental_deposit.field_res_company__display_name
+#: model:ir.model.fields,field_description:rental_deposit.field_res_config_settings__display_name
+#: model:ir.model.fields,field_description:rental_deposit.field_res_partner__display_name
+#: model:ir.model.fields,field_description:rental_deposit.field_sale_order__display_name
+#: model:ir.model.fields,field_description:rental_deposit.field_sale_order_line__display_name
+#: model:ir.model.fields,field_description:rental_deposit.field_sale_rental__display_name
+#: model:ir.model.fields,field_description:rental_deposit.field_stock_picking__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: rental_deposit
+#: model:ir.model.fields,field_description:rental_deposit.field_rental_deposit_application__move_id
+#: model:ir.model.fields,field_description:rental_deposit.field_rental_deposit_settle_wizard_line__move_id
+msgid "Document"
+msgstr ""
+
+#. module: rental_deposit
+#: model:ir.model,name:rental_deposit.model_rental_deposit_settle_wizard_line
+msgid "Document to apply a deposit to"
+msgstr ""
+
+#. module: rental_deposit
+#: model:ir.model.fields,field_description:rental_deposit.field_rental_deposit__move_ids
+#: model_terms:ir.ui.view,arch_db:rental_deposit.rental_deposit_view_form
+msgid "Documents"
+msgstr ""
+
+#. module: rental_deposit
+#: model:ir.model.fields.selection,name:rental_deposit.selection__rental_deposit__state__draft
+msgid "Draft"
+msgstr ""
+
+#. module: rental_deposit
+#: model_terms:ir.ui.view,arch_db:rental_deposit.res_config_settings_view_form
+msgid "Emails sent to the customer."
+msgstr ""
+
+#. module: rental_deposit
+#: model:ir.model.fields,help:rental_deposit.field_res_company__rental_deposit_difference_account_id
+#: model:ir.model.fields,help:rental_deposit.field_res_config_settings__rental_deposit_difference_account_id
+msgid ""
+"Expense account of the part of a deposit that a credit note does not give "
+"back, for example a tax a localisation removed."
+msgstr ""
+
+#. module: rental_deposit
+#: model:ir.model.fields.selection,name:rental_deposit.selection__res_company__rental_deposit_mode_default__fixed
+#: model:ir.model.fields.selection,name:rental_deposit.selection__sale_order__rental_deposit_mode__fixed
+msgid "Fixed amount"
+msgstr ""
+
+#. module: rental_deposit
+#: model:ir.model.fields.selection,name:rental_deposit.selection__product_template__rental_deposit_type__fixed
+msgid "Fixed amount per item"
+msgstr ""
+
+#. module: rental_deposit
+#: model:ir.model.fields,field_description:rental_deposit.field_rental_deposit__message_follower_ids
+msgid "Followers"
+msgstr ""
+
+#. module: rental_deposit
+#: model:ir.model.fields,field_description:rental_deposit.field_rental_deposit__message_partner_ids
+msgid "Followers (Partners)"
+msgstr ""
+
+#. module: rental_deposit
+#: model:ir.model.fields,help:rental_deposit.field_rental_deposit__activity_type_icon
+msgid "Font awesome icon e.g. fa-tasks"
+msgstr ""
+
+#. module: rental_deposit
+#: model_terms:ir.ui.view,arch_db:rental_deposit.report_rental_deposit_items
+msgid "From"
+msgstr ""
+
+#. module: rental_deposit
+#: model:ir.model.fields.selection,name:rental_deposit.selection__res_company__rental_deposit_mode_default__products
+#: model:ir.model.fields.selection,name:rental_deposit.selection__sale_order__rental_deposit_mode__products
+msgid "From the products"
+msgstr ""
+
+#. module: rental_deposit
+#: model:ir.model,name:rental_deposit.model_payment_link_wizard
+msgid "Generate Sales Payment Link"
+msgstr ""
+
+#. module: rental_deposit
+#. odoo-python
+#: code:addons/rental_deposit/models/rental_deposit.py:0
+msgid "Generate a payment link"
+msgstr ""
+
+#. module: rental_deposit
+#. odoo-python
+#: code:addons/rental_deposit/models/res_partner.py:0
+msgid "Give the reason why this customer pays no deposit."
+msgstr ""
+
+#. module: rental_deposit
+#. odoo-python
+#: code:addons/rental_deposit/models/sale_order.py:0
+msgid "Give the reason why this order has no deposit."
+msgstr ""
+
+#. module: rental_deposit
+#. odoo-python
+#: code:addons/rental_deposit/models/sale_order.py:0
+msgid "Give the reason."
+msgstr ""
+
+#. module: rental_deposit
+#: model:ir.model.fields,field_description:rental_deposit.field_sale_order__rental_deposit_override_user_id
+msgid "Handed over without deposit by"
+msgstr ""
+
+#. module: rental_deposit
+#: model:ir.model.fields,field_description:rental_deposit.field_sale_order__rental_deposit_override_date
+msgid "Handed over without deposit on"
+msgstr ""
+
+#. module: rental_deposit
+#. odoo-python
+#: code:addons/rental_deposit/models/sale_order.py:0
+msgid ""
+"Handover without the security deposit authorised by %(user)s on %(date)s. "
+"Reason: %(reason)s"
+msgstr ""
+
+#. module: rental_deposit
+#: model:ir.model.fields,field_description:rental_deposit.field_rental_deposit__has_message
+msgid "Has Message"
+msgstr ""
+
+#. module: rental_deposit
+#: model:ir.model.fields,field_description:rental_deposit.field_rental_deposit__amount_held
+#: model:ir.model.fields,field_description:rental_deposit.field_rental_deposit_settle_wizard__amount_held
+#: model_terms:ir.ui.view,arch_db:rental_deposit.rental_deposit_view_search
+#: model_terms:ir.ui.view,arch_db:rental_deposit.sale_order_portal_content
+msgid "Held"
+msgstr ""
+
+#. module: rental_deposit
+#: model_terms:ir.ui.view,arch_db:rental_deposit.res_config_settings_view_form
+msgid "How the deposit of a new rental order is computed."
+msgstr ""
+
+#. module: rental_deposit
+#: model:ir.model.fields,field_description:rental_deposit.field_account_move__id
+#: model:ir.model.fields,field_description:rental_deposit.field_account_move_line__id
+#: model:ir.model.fields,field_description:rental_deposit.field_account_payment__id
+#: model:ir.model.fields,field_description:rental_deposit.field_payment_link_wizard__id
+#: model:ir.model.fields,field_description:rental_deposit.field_payment_transaction__id
+#: model:ir.model.fields,field_description:rental_deposit.field_product_template__id
+#: model:ir.model.fields,field_description:rental_deposit.field_rental_deposit__id
+#: model:ir.model.fields,field_description:rental_deposit.field_rental_deposit_account_wizard__id
+#: model:ir.model.fields,field_description:rental_deposit.field_rental_deposit_application__id
+#: model:ir.model.fields,field_description:rental_deposit.field_rental_deposit_override_wizard__id
+#: model:ir.model.fields,field_description:rental_deposit.field_rental_deposit_register_wizard__id
+#: model:ir.model.fields,field_description:rental_deposit.field_rental_deposit_settle_wizard__id
+#: model:ir.model.fields,field_description:rental_deposit.field_rental_deposit_settle_wizard_line__id
+#: model:ir.model.fields,field_description:rental_deposit.field_res_company__id
+#: model:ir.model.fields,field_description:rental_deposit.field_res_config_settings__id
+#: model:ir.model.fields,field_description:rental_deposit.field_res_partner__id
+#: model:ir.model.fields,field_description:rental_deposit.field_sale_order__id
+#: model:ir.model.fields,field_description:rental_deposit.field_sale_order_line__id
+#: model:ir.model.fields,field_description:rental_deposit.field_sale_rental__id
+#: model:ir.model.fields,field_description:rental_deposit.field_stock_picking__id
+msgid "ID"
+msgstr ""
+
+#. module: rental_deposit
+#: model:ir.model.fields,field_description:rental_deposit.field_rental_deposit__activity_exception_icon
+msgid "Icon"
+msgstr ""
+
+#. module: rental_deposit
+#: model:ir.model.fields,help:rental_deposit.field_rental_deposit__activity_exception_icon
+msgid "Icon to indicate an exception activity."
+msgstr ""
+
+#. module: rental_deposit
+#: model:ir.model.fields,help:rental_deposit.field_rental_deposit__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr ""
+
+#. module: rental_deposit
+#: model:ir.model.fields,help:rental_deposit.field_rental_deposit__message_has_error
+#: model:ir.model.fields,help:rental_deposit.field_rental_deposit__message_has_sms_error
+msgid "If checked, some messages have a delivery error."
+msgstr ""
+
+#. module: rental_deposit
+#: model:ir.model.fields,field_description:rental_deposit.field_rental_deposit__invoice_count
+msgid "Invoice Count"
+msgstr ""
+
+#. module: rental_deposit
+#: model:ir.model.fields,field_description:rental_deposit.field_rental_deposit__message_is_follower
+msgid "Is Follower"
+msgstr ""
+
+#. module: rental_deposit
+#: model_terms:ir.ui.view,arch_db:rental_deposit.report_rental_deposit_items
+msgid "Item"
+msgstr ""
+
+#. module: rental_deposit
+#: model:ir.model.fields,field_description:rental_deposit.field_sale_order__rental_has_pending_items
+msgid "Items still out"
+msgstr ""
+
+#. module: rental_deposit
+#: model:ir.model.fields,field_description:rental_deposit.field_rental_deposit_register_wizard__journal_id
+msgid "Journal"
+msgstr ""
+
+#. module: rental_deposit
+#: model:ir.model,name:rental_deposit.model_account_move
+msgid "Journal Entry"
+msgstr ""
+
+#. module: rental_deposit
+#: model:ir.model,name:rental_deposit.model_account_move_line
+msgid "Journal Item"
+msgstr ""
+
+#. module: rental_deposit
+#: model:ir.model.fields,field_description:rental_deposit.field_rental_deposit__move_line_ids
+msgid "Journal items"
+msgstr ""
+
+#. module: rental_deposit
+#: model:ir.model.fields,help:rental_deposit.field_res_company__rental_deposit_apply_journal_id
+#: model:ir.model.fields,help:rental_deposit.field_res_config_settings__rental_deposit_apply_journal_id
+msgid ""
+"Journal of the entries that apply deposits to invoices. Empty means the "
+"company's miscellaneous journal."
+msgstr ""
+
+#. module: rental_deposit
+#: model:ir.model.fields,field_description:rental_deposit.field_rental_deposit_application__move_type
+#: model:ir.model.fields,field_description:rental_deposit.field_rental_deposit_settle_wizard_line__kind
+msgid "Kind"
+msgstr ""
+
+#. module: rental_deposit
+#: model:ir.model.fields,field_description:rental_deposit.field_rental_deposit__write_uid
+#: model:ir.model.fields,field_description:rental_deposit.field_rental_deposit_account_wizard__write_uid
+#: model:ir.model.fields,field_description:rental_deposit.field_rental_deposit_application__write_uid
+#: model:ir.model.fields,field_description:rental_deposit.field_rental_deposit_override_wizard__write_uid
+#: model:ir.model.fields,field_description:rental_deposit.field_rental_deposit_register_wizard__write_uid
+#: model:ir.model.fields,field_description:rental_deposit.field_rental_deposit_settle_wizard__write_uid
+#: model:ir.model.fields,field_description:rental_deposit.field_rental_deposit_settle_wizard_line__write_uid
+msgid "Last Updated by"
+msgstr ""
+
+#. module: rental_deposit
+#: model:ir.model.fields,field_description:rental_deposit.field_rental_deposit__write_date
+#: model:ir.model.fields,field_description:rental_deposit.field_rental_deposit_account_wizard__write_date
+#: model:ir.model.fields,field_description:rental_deposit.field_rental_deposit_application__write_date
+#: model:ir.model.fields,field_description:rental_deposit.field_rental_deposit_override_wizard__write_date
+#: model:ir.model.fields,field_description:rental_deposit.field_rental_deposit_register_wizard__write_date
+#: model:ir.model.fields,field_description:rental_deposit.field_rental_deposit_settle_wizard__write_date
+#: model:ir.model.fields,field_description:rental_deposit.field_rental_deposit_settle_wizard_line__write_date
+msgid "Last Updated on"
+msgstr ""
+
+#. module: rental_deposit
+#: model:ir.model.fields,field_description:rental_deposit.field_rental_deposit_settle_wizard__line_ids
+msgid "Line"
+msgstr ""
+
+#. module: rental_deposit
+#: model:ir.model.fields,field_description:rental_deposit.field_rental_deposit__lock_count
+msgid "Lock Count"
+msgstr ""
+
+#. module: rental_deposit
+#: model:ir.model.fields,field_description:rental_deposit.field_rental_deposit_register_wizard__memo
+msgid "Memo"
+msgstr ""
+
+#. module: rental_deposit
+#: model:ir.model.fields,field_description:rental_deposit.field_rental_deposit__message_has_error
+msgid "Message Delivery error"
+msgstr ""
+
+#. module: rental_deposit
+#: model:ir.model.fields,field_description:rental_deposit.field_rental_deposit__message_ids
+msgid "Messages"
+msgstr ""
+
+#. module: rental_deposit
+#: model:ir.model.fields,field_description:rental_deposit.field_rental_deposit__my_activity_date_deadline
+msgid "My Activity Deadline"
+msgstr ""
+
+#. module: rental_deposit
+#: model:ir.model.fields,field_description:rental_deposit.field_rental_deposit_account_wizard__name
+msgid "Name"
+msgstr ""
+
+#. module: rental_deposit
+#: model:ir.model.fields,field_description:rental_deposit.field_rental_deposit__activity_date_deadline
+msgid "Next Activity Deadline"
+msgstr ""
+
+#. module: rental_deposit
+#: model:ir.model.fields,field_description:rental_deposit.field_rental_deposit__activity_summary
+msgid "Next Activity Summary"
+msgstr ""
+
+#. module: rental_deposit
+#: model:ir.model.fields,field_description:rental_deposit.field_rental_deposit__activity_type_id
+msgid "Next Activity Type"
+msgstr ""
+
+#. module: rental_deposit
+#: model:ir.model.fields.selection,name:rental_deposit.selection__res_company__rental_deposit_due_default__no_block
+#: model:ir.model.fields.selection,name:rental_deposit.selection__sale_order__rental_deposit_due__no_block
+msgid "No block, warning only"
+msgstr ""
+
+#. module: rental_deposit
+#: model:ir.model.fields,field_description:rental_deposit.field_res_partner__rental_no_deposit
+#: model:ir.model.fields,field_description:rental_deposit.field_res_users__rental_no_deposit
+#: model:ir.model.fields.selection,name:rental_deposit.selection__product_template__rental_deposit_type__none
+#: model:ir.model.fields.selection,name:rental_deposit.selection__sale_order__rental_deposit_mode__none
+msgid "No deposit"
+msgstr ""
+
+#. module: rental_deposit
+#. odoo-python
+#: code:addons/rental_deposit/models/res_partner.py:0
+msgid ""
+"No security deposit for rentals of %(partner)s in %(company)s, set by "
+"%(user)s. Reason: %(reason)s"
+msgstr ""
+
+#. module: rental_deposit
+#. odoo-python
+#: code:addons/rental_deposit/models/sale_order.py:0
+msgid "No security deposit for this order (%(user)s). Reason: %(reason)s"
+msgstr ""
+
+#. module: rental_deposit
+#: model_terms:ir.actions.act_window,help:rental_deposit.rental_deposit_action
+msgid "No security deposit yet"
+msgstr ""
+
+#. module: rental_deposit
+#: model:ir.model.fields,field_description:rental_deposit.field_rental_deposit_settle_wizard__note
+msgid "Note"
+msgstr ""
+
+#. module: rental_deposit
+#: model_terms:ir.ui.view,arch_db:rental_deposit.rental_deposit_settle_wizard_view_form
+msgid "Note..."
+msgstr ""
+
+#. module: rental_deposit
+#: model_terms:ir.ui.view,arch_db:rental_deposit.report_rental_deposit_settlement_document
+msgid "Nothing applied."
+msgstr ""
+
+#. module: rental_deposit
+#: model:ir.model.fields,field_description:rental_deposit.field_rental_deposit__name
+msgid "Number"
+msgstr ""
+
+#. module: rental_deposit
+#: model:ir.model.fields,field_description:rental_deposit.field_rental_deposit__message_needaction_counter
+msgid "Number of Actions"
+msgstr ""
+
+#. module: rental_deposit
+#: model:ir.model.fields,field_description:rental_deposit.field_rental_deposit__message_has_error_counter
+msgid "Number of errors"
+msgstr ""
+
+#. module: rental_deposit
+#: model:ir.model.fields,help:rental_deposit.field_rental_deposit__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr ""
+
+#. module: rental_deposit
+#: model:ir.model.fields,help:rental_deposit.field_rental_deposit__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr ""
+
+#. module: rental_deposit
+#. odoo-python
+#: code:addons/rental_deposit/models/sale_order.py:0
+msgid ""
+"Only a charges and deposits manager of rentals can authorise a handover "
+"without a deposit."
+msgstr ""
+
+#. module: rental_deposit
+#. odoo-python
+#: code:addons/rental_deposit/models/sale_order.py:0
+msgid ""
+"Only a charges and deposits manager of rentals can change the deposit of a "
+"confirmed order."
+msgstr ""
+
+#. module: rental_deposit
+#. odoo-python
+#: code:addons/rental_deposit/models/sale_order.py:0
+msgid "Only a charges and deposits manager of rentals can choose no deposit."
+msgstr ""
+
+#. module: rental_deposit
+#. odoo-python
+#: code:addons/rental_deposit/models/res_partner.py:0
+msgid ""
+"Only a charges and deposits manager of rentals can exempt a customer from "
+"deposits."
+msgstr ""
+
+#. module: rental_deposit
+#. odoo-python
+#: code:addons/rental_deposit/models/rental_deposit.py:0
+msgid "Only a charges and deposits manager of rentals can settle a deposit."
+msgstr ""
+
+#. module: rental_deposit
+#. odoo-python
+#: code:addons/rental_deposit/models/rental_deposit.py:0
+msgid "Only users who can invoice can register or settle a deposit."
+msgstr ""
+
+#. module: rental_deposit
+#: model:ir.model.fields,field_description:rental_deposit.field_rental_deposit__order_id
+#: model:ir.model.fields,field_description:rental_deposit.field_rental_deposit_override_wizard__order_id
+#: model_terms:ir.ui.view,arch_db:rental_deposit.rental_deposit_view_form
+msgid "Order"
+msgstr ""
+
+#. module: rental_deposit
+#. odoo-python
+#: code:addons/rental_deposit/models/sale_order.py:0
+msgid "Order %(order)s needs no deposit."
+msgstr ""
+
+#. module: rental_deposit
+#. odoo-python
+#: code:addons/rental_deposit/wizards/rental_deposit_settle_wizard.py:0
+#: model_terms:ir.ui.view,arch_db:rental_deposit.report_rental_deposit_settlement_document
+msgid "Order invoice"
+msgstr ""
+
+#. module: rental_deposit
+#: model:ir.model.fields,field_description:rental_deposit.field_rental_deposit__amount_outstanding
+#: model:ir.model.fields,field_description:rental_deposit.field_rental_deposit_register_wizard__amount_outstanding
+msgid "Outstanding"
+msgstr ""
+
+#. module: rental_deposit
+#: model:ir.model.fields,help:rental_deposit.field_rental_deposit__amount_difference
+msgid ""
+"Part of the deposit that the settlement credit note did not give back, "
+"posted as an expense of the company."
+msgstr ""
+
+#. module: rental_deposit
+#: model:ir.model.fields.selection,name:rental_deposit.selection__rental_deposit__state__partial
+msgid "Partly collected"
+msgstr ""
+
+#. module: rental_deposit
+#: model_terms:ir.ui.view,arch_db:rental_deposit.sale_order_portal_content
+msgid "Pay deposit"
+msgstr ""
+
+#. module: rental_deposit
+#: model:ir.model,name:rental_deposit.model_payment_transaction
+msgid "Payment Transaction"
+msgstr ""
+
+#. module: rental_deposit
+#: model:ir.model.fields,field_description:rental_deposit.field_rental_deposit__payment_url
+#: model_terms:ir.ui.view,arch_db:rental_deposit.rental_deposit_view_form
+msgid "Payment link"
+msgstr ""
+
+#. module: rental_deposit
+#: model:ir.model.fields,field_description:rental_deposit.field_rental_deposit_register_wizard__payment_method_line_id
+msgid "Payment method"
+msgstr ""
+
+#. module: rental_deposit
+#: model:ir.model,name:rental_deposit.model_account_payment
+#: model:ir.model.fields,field_description:rental_deposit.field_rental_deposit__payment_ids
+#: model_terms:ir.ui.view,arch_db:rental_deposit.rental_deposit_view_form
+msgid "Payments"
+msgstr ""
+
+#. module: rental_deposit
+#: model:ir.model.fields.selection,name:rental_deposit.selection__product_template__rental_deposit_type__percent_rental
+#: model:ir.model.fields.selection,name:rental_deposit.selection__res_company__rental_deposit_mode_default__percent
+#: model:ir.model.fields.selection,name:rental_deposit.selection__sale_order__rental_deposit_mode__percent
+msgid "Percent of the rental"
+msgstr ""
+
+#. module: rental_deposit
+#: model:ir.model.fields.selection,name:rental_deposit.selection__product_template__rental_deposit_type__percent_value
+msgid "Percent of the replacement value"
+msgstr ""
+
+#. module: rental_deposit
+#: model:ir.model.fields,field_description:rental_deposit.field_rental_deposit__access_url
+msgid "Portal Access URL"
+msgstr ""
+
+#. module: rental_deposit
+#: model_terms:ir.ui.view,arch_db:rental_deposit.rental_deposit_view_form
+msgid "Print request"
+msgstr ""
+
+#. module: rental_deposit
+#: model:ir.model,name:rental_deposit.model_product_template
+msgid "Product"
+msgstr ""
+
+#. module: rental_deposit
+#: model:ir.model.fields,field_description:rental_deposit.field_res_company__rental_deposit_product_id
+#: model:ir.model.fields,field_description:rental_deposit.field_res_config_settings__rental_deposit_product_id
+msgid "Product for deposits"
+msgstr ""
+
+#. module: rental_deposit
+#: model_terms:ir.ui.view,arch_db:rental_deposit.res_config_settings_view_form
+msgid ""
+"Product of deposit invoices, journal of the applications, and account of "
+"settlement differences."
+msgstr ""
+
+#. module: rental_deposit
+#: model:ir.model.fields,help:rental_deposit.field_res_company__rental_deposit_product_id
+#: model:ir.model.fields,help:rental_deposit.field_res_config_settings__rental_deposit_product_id
+msgid ""
+"Product of the deposit invoices, when deposits are backed by a fiscal "
+"document."
+msgstr ""
+
+#. module: rental_deposit
+#: model:ir.model.fields,field_description:rental_deposit.field_rental_deposit_settle_wizard__provider_refund_available
+msgid "Provider Refund Available"
+msgstr ""
+
+#. module: rental_deposit
+#: model_terms:ir.ui.view,arch_db:rental_deposit.report_rental_deposit_items
+msgid "Quantity"
+msgstr ""
+
+#. module: rental_deposit
+#: model:ir.model.fields,field_description:rental_deposit.field_rental_deposit_override_wizard__reason
+msgid "Reason"
+msgstr ""
+
+#. module: rental_deposit
+#: model:ir.model.fields,field_description:rental_deposit.field_sale_order__rental_deposit_override_reason
+msgid "Reason for handing over without deposit"
+msgstr ""
+
+#. module: rental_deposit
+#: model:ir.model.fields,field_description:rental_deposit.field_res_partner__rental_no_deposit_reason
+#: model:ir.model.fields,field_description:rental_deposit.field_res_users__rental_no_deposit_reason
+#: model:ir.model.fields,field_description:rental_deposit.field_sale_order__rental_deposit_mode_reason
+msgid "Reason for no deposit"
+msgstr ""
+
+#. module: rental_deposit
+#: model:ir.model.fields,field_description:rental_deposit.field_rental_deposit__receipt_count
+msgid "Receipt Count"
+msgstr ""
+
+#. module: rental_deposit
+#: model:ir.model.fields,field_description:rental_deposit.field_rental_deposit__receipt_payment_ids
+#: model_terms:ir.ui.view,arch_db:rental_deposit.rental_deposit_view_form
+msgid "Receipts"
+msgstr ""
+
+#. module: rental_deposit
+#: model:ir.model.fields,field_description:rental_deposit.field_rental_deposit__amount_received
+#: model_terms:ir.ui.view,arch_db:rental_deposit.sale_order_portal_content
+msgid "Received"
+msgstr ""
+
+#. module: rental_deposit
+#: model:ir.model.fields,field_description:rental_deposit.field_rental_deposit_application__reconciled
+msgid "Reconciled"
+msgstr ""
+
+#. module: rental_deposit
+#: model:ir.model.fields,field_description:rental_deposit.field_rental_deposit_settle_wizard__amount_refund
+msgid "Refund"
+msgstr ""
+
+#. module: rental_deposit
+#: model:ir.model.fields,field_description:rental_deposit.field_rental_deposit_settle_wizard__journal_id
+msgid "Refund journal"
+msgstr ""
+
+#. module: rental_deposit
+#: model:ir.model.fields,field_description:rental_deposit.field_rental_deposit_settle_wizard__payment_method_line_id
+msgid "Refund method"
+msgstr ""
+
+#. module: rental_deposit
+#: model:ir.model.fields,field_description:rental_deposit.field_rental_deposit_settle_wizard__refund_via_provider
+msgid "Refund through the provider"
+msgstr ""
+
+#. module: rental_deposit
+#: model:ir.model.fields.selection,name:rental_deposit.selection__rental_deposit__tax_treatment__guarantee
+msgid "Refundable guarantee"
+msgstr ""
+
+#. module: rental_deposit
+#: model:ir.model.fields,help:rental_deposit.field_sale_order__rental_deposit_required
+msgid ""
+"Refundable security deposit asked for this order. It is not part of the "
+"order's total."
+msgstr ""
+
+#. module: rental_deposit
+#: model_terms:ir.ui.view,arch_db:rental_deposit.sale_order_portal_content
+msgid "Refundable: it is not part of the order's total."
+msgstr ""
+
+#. module: rental_deposit
+#: model:ir.model.fields,field_description:rental_deposit.field_rental_deposit__amount_refunded
+msgid "Refunded"
+msgstr ""
+
+#. module: rental_deposit
+#: model_terms:ir.ui.view,arch_db:rental_deposit.rental_deposit_register_wizard_view_form
+msgid "Register"
+msgstr ""
+
+#. module: rental_deposit
+#: model:ir.model,name:rental_deposit.model_rental_deposit_register_wizard
+msgid "Register a security deposit"
+msgstr ""
+
+#. module: rental_deposit
+#. odoo-python
+#: code:addons/rental_deposit/models/rental_deposit.py:0
+#: model_terms:ir.ui.view,arch_db:rental_deposit.rental_deposit_view_form
+#: model_terms:ir.ui.view,arch_db:rental_deposit.view_order_form
+msgid "Register deposit"
+msgstr ""
+
+#. module: rental_deposit
+#: model:ir.model,name:rental_deposit.model_sale_rental
+msgid "Rental"
+msgstr ""
+
+#. module: rental_deposit
+#: model:ir.model.fields,field_description:rental_deposit.field_sale_order__rental_deposit_applies
+msgid "Rental Deposit Applies"
+msgstr ""
+
+#. module: rental_deposit
+#: model:ir.model.fields,field_description:rental_deposit.field_account_payment__rental_deposit_receipt_seq
+msgid "Rental Deposit Receipt Seq"
+msgstr ""
+
+#. module: rental_deposit
+#: model:ir.model.fields,field_description:rental_deposit.field_sale_order__rental_deposit_warning
+msgid "Rental Deposit Warning"
+msgstr ""
+
+#. module: rental_deposit
+#: model:ir.model.fields,help:rental_deposit.field_res_partner__rental_no_deposit
+#: model:ir.model.fields,help:rental_deposit.field_res_users__rental_no_deposit
+msgid "Rental orders of this customer have no security deposit by default."
+msgstr ""
+
+#. module: rental_deposit
+#: model:ir.model.fields,field_description:rental_deposit.field_rental_deposit__rental_ids
+msgid "Rentals"
+msgstr ""
+
+#. module: rental_deposit
+#. odoo-python
+#: code:addons/rental_deposit/models/res_partner.py:0
+msgid ""
+"Rentals of %(partner)s in %(company)s ask for a security deposit again "
+"(%(user)s)."
+msgstr ""
+
+#. module: rental_deposit
+#: model:ir.actions.server,name:rental_deposit.ir_cron_rental_deposit_settle_reminder_ir_actions_server
+msgid "Rentals: deposits to settle"
+msgstr ""
+
+#. module: rental_deposit
+#: model_terms:ir.ui.view,arch_db:rental_deposit.view_order_form
+msgid "Request deposit"
+msgstr ""
+
+#. module: rental_deposit
+#: model:ir.model.fields.selection,name:rental_deposit.selection__rental_deposit__state__requested
+msgid "Requested"
+msgstr ""
+
+#. module: rental_deposit
+#: model:ir.model.fields,field_description:rental_deposit.field_rental_deposit__requested_at
+msgid "Requested on"
+msgstr ""
+
+#. module: rental_deposit
+#: model:ir.model.fields,field_description:rental_deposit.field_rental_deposit__amount_required
+#: model_terms:ir.ui.view,arch_db:rental_deposit.sale_order_portal_content
+msgid "Required"
+msgstr ""
+
+#. module: rental_deposit
+#: model:ir.model.fields,field_description:rental_deposit.field_rental_deposit__activity_user_id
+msgid "Responsible User"
+msgstr ""
+
+#. module: rental_deposit
+#: model_terms:ir.ui.view,arch_db:rental_deposit.report_rental_deposit_settlement_document
+#: model_terms:ir.ui.view,arch_db:rental_deposit.sale_order_portal_content
+msgid "Returned"
+msgstr ""
+
+#. module: rental_deposit
+#. odoo-python
+#: code:addons/rental_deposit/models/rental_deposit.py:0
+msgid "Review the pending charges of %(order)s before settling the deposit."
+msgstr ""
+
+#. module: rental_deposit
+#: model:ir.model.fields,field_description:rental_deposit.field_account_bank_statement_line__rental_deposit_role
+#: model:ir.model.fields,field_description:rental_deposit.field_account_move__rental_deposit_role
+msgid "Role in the deposit"
+msgstr ""
+
+#. module: rental_deposit
+#: model:ir.model.fields,field_description:rental_deposit.field_rental_deposit__message_has_sms_error
+msgid "SMS Delivery error"
+msgstr ""
+
+#. module: rental_deposit
+#: model:ir.model,name:rental_deposit.model_sale_order
+msgid "Sales Order"
+msgstr ""
+
+#. module: rental_deposit
+#: model:ir.model,name:rental_deposit.model_sale_order_line
+msgid "Sales Order Line"
+msgstr ""
+
+#. module: rental_deposit
+#: model:ir.model.fields,field_description:rental_deposit.field_rental_deposit__user_id
+msgid "Salesperson"
+msgstr ""
+
+#. module: rental_deposit
+#: model:ir.model.fields,field_description:rental_deposit.field_rental_deposit__access_token
+msgid "Security Token"
+msgstr ""
+
+#. module: rental_deposit
+#. odoo-python
+#: code:addons/rental_deposit/models/res_company.py:0
+#: model:ir.model,name:rental_deposit.model_rental_deposit
+#: model:ir.model.fields,field_description:rental_deposit.field_account_bank_statement_line__rental_deposit_id
+#: model:ir.model.fields,field_description:rental_deposit.field_account_move__rental_deposit_id
+#: model:ir.model.fields,field_description:rental_deposit.field_account_move_line__rental_deposit_id
+#: model:ir.model.fields,field_description:rental_deposit.field_account_payment__rental_deposit_id
+#: model:ir.model.fields,field_description:rental_deposit.field_payment_transaction__rental_deposit_id
+#: model:ir.model.fields,field_description:rental_deposit.field_sale_order__rental_deposit_required
+#: model:ir.model.fields,field_description:rental_deposit.field_sale_rental__rental_deposit_id
+#: model_terms:ir.ui.view,arch_db:rental_deposit.sale_order_portal_content
+#: model_terms:ir.ui.view,arch_db:rental_deposit.sale_rental_form
+#: model_terms:ir.ui.view,arch_db:rental_deposit.view_order_form
+msgid "Security deposit"
+msgstr ""
+
+#. module: rental_deposit
+#. odoo-python
+#: code:addons/rental_deposit/models/rental_deposit.py:0
+msgid "Security deposit %(deposit)s — %(order)s"
+msgstr ""
+
+#. module: rental_deposit
+#: model:ir.model.fields,help:rental_deposit.field_product_product__rental_deposit_type
+#: model:ir.model.fields,help:rental_deposit.field_product_template__rental_deposit_type
+msgid ""
+"Security deposit asked when this item is rented: none, an amount per item, a"
+" percent of the rental line's untaxed subtotal, or a percent of the item's "
+"replacement value."
+msgstr ""
+
+#. module: rental_deposit
+#. odoo-python
+#: code:addons/rental_deposit/models/rental_deposit.py:0
+msgid "Security deposit of %(amount)s requested for %(order)s."
+msgstr ""
+
+#. module: rental_deposit
+#: model:ir.actions.report,name:rental_deposit.action_report_rental_deposit_receipt
+#: model:mail.template,name:rental_deposit.mail_template_rental_deposit_receipt
+msgid "Security deposit receipt"
+msgstr ""
+
+#. module: rental_deposit
+#: model:mail.template,subject:rental_deposit.mail_template_rental_deposit_receipt
+msgid "Security deposit receipt — {{ object.order_id.name or '' }}"
+msgstr ""
+
+#. module: rental_deposit
+#: model:ir.actions.report,name:rental_deposit.action_report_rental_deposit_request
+#: model:mail.template,name:rental_deposit.mail_template_rental_deposit_request
+msgid "Security deposit request"
+msgstr ""
+
+#. module: rental_deposit
+#: model:mail.template,subject:rental_deposit.mail_template_rental_deposit_request
+msgid "Security deposit request — {{ object.order_id.name or '' }}"
+msgstr ""
+
+#. module: rental_deposit
+#: model_terms:ir.ui.view,arch_db:rental_deposit.res_config_settings_view_form
+msgid "Security deposits"
+msgstr ""
+
+#. module: rental_deposit
+#. odoo-python
+#: code:addons/rental_deposit/models/res_company.py:0
+msgid "Security deposits of %(company)s"
+msgstr ""
+
+#. module: rental_deposit
+#: model:ir.model.fields,field_description:rental_deposit.field_res_company__rental_deposit_send_receipt
+#: model:ir.model.fields,field_description:rental_deposit.field_res_config_settings__rental_deposit_send_receipt
+msgid "Send the deposit receipt"
+msgstr ""
+
+#. module: rental_deposit
+#: model:ir.model.fields,field_description:rental_deposit.field_res_company__rental_deposit_send_request
+#: model:ir.model.fields,field_description:rental_deposit.field_res_config_settings__rental_deposit_send_request
+msgid "Send the deposit request"
+msgstr ""
+
+#. module: rental_deposit
+#: model:ir.model.fields,field_description:rental_deposit.field_res_company__rental_deposit_send_settlement
+#: model:ir.model.fields,field_description:rental_deposit.field_res_config_settings__rental_deposit_send_settlement
+msgid "Send the settlement"
+msgstr ""
+
+#. module: rental_deposit
+#: model:mail.template,description:rental_deposit.mail_template_rental_deposit_settlement
+msgid "Sent when a deposit is settled"
+msgstr ""
+
+#. module: rental_deposit
+#: model:mail.template,description:rental_deposit.mail_template_rental_deposit_request
+msgid "Sent when the deposit of a rental order is requested"
+msgstr ""
+
+#. module: rental_deposit
+#: model:mail.template,description:rental_deposit.mail_template_rental_deposit_receipt
+msgid "Sent with each payment received for a deposit"
+msgstr ""
+
+#. module: rental_deposit
+#: model_terms:ir.ui.view,arch_db:rental_deposit.rental_deposit_settle_wizard_view_form
+msgid "Settle"
+msgstr ""
+
+#. module: rental_deposit
+#: model:ir.model,name:rental_deposit.model_rental_deposit_settle_wizard
+msgid "Settle a security deposit"
+msgstr ""
+
+#. module: rental_deposit
+#. odoo-python
+#: code:addons/rental_deposit/models/rental_deposit.py:0
+#: model_terms:ir.ui.view,arch_db:rental_deposit.rental_deposit_view_form
+msgid "Settle deposit"
+msgstr ""
+
+#. module: rental_deposit
+#: model:ir.model.fields.selection,name:rental_deposit.selection__rental_deposit__state__settled
+#: model_terms:ir.ui.view,arch_db:rental_deposit.rental_deposit_view_search
+msgid "Settled"
+msgstr ""
+
+#. module: rental_deposit
+#: model:ir.model.fields,field_description:rental_deposit.field_rental_deposit__settled_at
+msgid "Settled on"
+msgstr ""
+
+#. module: rental_deposit
+#: model:ir.model.fields,field_description:rental_deposit.field_rental_deposit__settle_date
+msgid "Settlement date"
+msgstr ""
+
+#. module: rental_deposit
+#: model:ir.model.fields.selection,name:rental_deposit.selection__account_move__rental_deposit_role__difference
+msgid "Settlement difference"
+msgstr ""
+
+#. module: rental_deposit
+#: model:ir.model.fields,field_description:rental_deposit.field_rental_deposit__settle_note
+#: model_terms:ir.ui.view,arch_db:rental_deposit.rental_deposit_view_form
+msgid "Settlement note"
+msgstr ""
+
+#. module: rental_deposit
+#. odoo-python
+#: code:addons/rental_deposit/models/rental_deposit.py:0
+msgid "Settlement of deposit %(deposit)s"
+msgstr ""
+
+#. module: rental_deposit
+#: model:ir.model.fields,field_description:rental_deposit.field_rental_deposit__settlement_attachment_id
+msgid "Settlement statement"
+msgstr ""
+
+#. module: rental_deposit
+#. odoo-python
+#: code:addons/rental_deposit/models/rental_deposit.py:0
+msgid "Some rented items of %(order)s have not been returned yet."
+msgstr ""
+
+#. module: rental_deposit
+#: model:ir.model.fields,field_description:rental_deposit.field_rental_deposit__state
+#: model_terms:ir.ui.view,arch_db:rental_deposit.rental_deposit_view_search
+#: model_terms:ir.ui.view,arch_db:rental_deposit.sale_order_portal_content
+msgid "Status"
+msgstr ""
+
+#. module: rental_deposit
+#: model:ir.model.fields,help:rental_deposit.field_rental_deposit__activity_state
+msgid ""
+"Status based on activities\n"
+"Overdue: Due date is already passed\n"
+"Today: Activity date is today\n"
+"Planned: Future activities."
+msgstr ""
+
+#. module: rental_deposit
+#: model:ir.model.fields,help:rental_deposit.field_sale_order__rental_deposit_applies
+msgid "Technical: a rental order with at least one new-rental line."
+msgstr ""
+
+#. module: rental_deposit
+#: model:ir.model.fields,help:rental_deposit.field_rental_deposit__lock_count
+msgid ""
+"Technical: written each time money is registered or settled, so that two "
+"concurrent operations on the deposit cannot both succeed."
+msgstr ""
+
+#. module: rental_deposit
+#. odoo-python
+#: code:addons/rental_deposit/models/res_company.py:0
+msgid "The account %(account)s does not belong to %(company)s."
+msgstr ""
+
+#. module: rental_deposit
+#. odoo-python
+#: code:addons/rental_deposit/models/rental_deposit.py:0
+msgid ""
+"The amount applied to %(document)s must be between 0 and its amount due."
+msgstr ""
+
+#. module: rental_deposit
+#. odoo-python
+#: code:addons/rental_deposit/wizards/rental_deposit_register_wizard.py:0
+msgid "The amount is above the required deposit"
+msgstr ""
+
+#. module: rental_deposit
+#. odoo-python
+#: code:addons/rental_deposit/models/rental_deposit.py:0
+msgid "The amount must be above 0."
+msgstr ""
+
+#. module: rental_deposit
+#. odoo-python
+#: code:addons/rental_deposit/controllers/portal.py:0
+msgid "The amount to pay is not valid."
+msgstr ""
+
+#. module: rental_deposit
+#. odoo-python
+#: code:addons/rental_deposit/models/rental_deposit.py:0
+msgid "The amounts applied exceed the amount held."
+msgstr ""
+
+#. module: rental_deposit
+#. odoo-python
+#: code:addons/rental_deposit/models/res_company.py:0
+msgid ""
+"The customer deposits account must be a current liability account that "
+"allows reconciliation."
+msgstr ""
+
+#. module: rental_deposit
+#: model:ir.model.constraint,message:rental_deposit.constraint_res_company_rental_deposit_settle_days_positive
+msgid "The days to settle a deposit cannot be negative."
+msgstr ""
+
+#. module: rental_deposit
+#. odoo-python
+#: code:addons/rental_deposit/models/rental_deposit.py:0
+msgid "The deposit %(deposit)s cannot receive payments in its current state."
+msgstr ""
+
+#. module: rental_deposit
+#. odoo-python
+#: code:addons/rental_deposit/models/rental_deposit.py:0
+msgid "The deposit %(deposit)s has no open invoice to pay."
+msgstr ""
+
+#. module: rental_deposit
+#. odoo-python
+#: code:addons/rental_deposit/models/rental_deposit.py:0
+msgid "The deposit %(deposit)s holds nothing to settle."
+msgstr ""
+
+#. module: rental_deposit
+#. odoo-python
+#: code:addons/rental_deposit/models/sale_order.py:0
+msgid "The deposit percent cannot be above 1000."
+msgstr ""
+
+#. module: rental_deposit
+#. odoo-python
+#: code:addons/rental_deposit/models/product_template.py:0
+msgid "The deposit percent of %(product)s cannot be above 1000."
+msgstr ""
+
+#. module: rental_deposit
+#. odoo-python
+#: code:addons/rental_deposit/models/product_template.py:0
+msgid "The deposit value of %(product)s must be above 0."
+msgstr ""
+
+#. module: rental_deposit
+#. odoo-python
+#: code:addons/rental_deposit/models/rental_deposit.py:0
+msgid "The deposit was not paid through a provider that refunds."
+msgstr ""
+
+#. module: rental_deposit
+#: model:ir.model.fields,help:rental_deposit.field_rental_deposit_application__entry_id
+msgid "The entry (or credit note) that applies the deposit."
+msgstr ""
+
+#. module: rental_deposit
+#. odoo-python
+#: code:addons/rental_deposit/models/sale_order.py:0
+msgid "The handover of %(order)s without a deposit was already authorised."
+msgstr ""
+
+#. module: rental_deposit
+#: model_terms:ir.ui.view,arch_db:rental_deposit.rental_deposit_override_wizard_view_form
+msgid ""
+"The items can be handed over once without the deposit. The\n"
+"                    deposit stays requested."
+msgstr ""
+
+#. module: rental_deposit
+#. odoo-python
+#: code:addons/rental_deposit/models/res_company.py:0
+msgid "The journal %(journal)s does not belong to %(company)s."
+msgstr ""
+
+#. module: rental_deposit
+#: model:ir.model.fields,help:rental_deposit.field_rental_deposit__tax_treatment
+msgid "The legal setting the deposit was created under."
+msgstr ""
+
+#. module: rental_deposit
+#. odoo-python
+#: code:addons/rental_deposit/models/res_company.py:0
+msgid "The product %(product)s does not belong to %(company)s."
+msgstr ""
+
+#. module: rental_deposit
+#. odoo-python
+#: code:addons/rental_deposit/controllers/portal.py:0
+msgid "The provided parameters are invalid."
+msgstr ""
+
+#. module: rental_deposit
+#. odoo-python
+#: code:addons/rental_deposit/models/rental_deposit.py:0
+msgid "The provider cannot refund this amount."
+msgstr ""
+
+#. module: rental_deposit
+#. odoo-python
+#: code:addons/rental_deposit/models/rental_deposit.py:0
+msgid "The provider refused the refund: %(message)s"
+msgstr ""
+
+#. module: rental_deposit
+#. odoo-python
+#: code:addons/rental_deposit/wizards/rental_deposit_settle_wizard.py:0
+msgid "The refund cannot be made through the provider."
+msgstr ""
+
+#. module: rental_deposit
+#. odoo-python
+#: code:addons/rental_deposit/models/sale_order.py:0
+msgid ""
+"The security deposit of order %(order)s has not been fully collected "
+"(outstanding: %(amount)s). Register it or ask a manager to authorise the "
+"handover without a deposit."
+msgstr ""
+
+#. module: rental_deposit
+#. odoo-python
+#: code:addons/rental_deposit/wizards/rental_deposit_settle_wizard.py:0
+msgid ""
+"There are confirmed charges not invoiced yet: invoice the charges before "
+"applying the deposit."
+msgstr ""
+
+#. module: rental_deposit
+#: model_terms:ir.ui.view,arch_db:rental_deposit.report_rental_deposit_terms
+msgid "This receipt is not a fiscal document."
+msgstr ""
+
+#. module: rental_deposit
+#: model_terms:ir.ui.view,arch_db:rental_deposit.report_rental_deposit_items
+msgid "To"
+msgstr ""
+
+#. module: rental_deposit
+#: model_terms:ir.ui.view,arch_db:rental_deposit.rental_deposit_view_search
+msgid "To collect"
+msgstr ""
+
+#. module: rental_deposit
+#: model_terms:ir.ui.view,arch_db:rental_deposit.rental_deposit_view_search
+msgid "To settle"
+msgstr ""
+
+#. module: rental_deposit
+#: model_terms:ir.ui.view,arch_db:rental_deposit.rental_deposit_view_list
+msgid "Total"
+msgstr ""
+
+#. module: rental_deposit
+#: model:ir.model.fields,field_description:rental_deposit.field_rental_deposit_settle_wizard__amount_applied
+msgid "Total applied"
+msgstr ""
+
+#. module: rental_deposit
+#: model:ir.model.fields,field_description:rental_deposit.field_rental_deposit__transaction_ids
+msgid "Transactions"
+msgstr ""
+
+#. module: rental_deposit
+#: model:ir.model,name:rental_deposit.model_stock_picking
+msgid "Transfer"
+msgstr ""
+
+#. module: rental_deposit
+#: model:ir.model.fields,field_description:rental_deposit.field_rental_deposit__tax_treatment
+msgid "Treatment when collected"
+msgstr ""
+
+#. module: rental_deposit
+#: model:ir.model.constraint,message:rental_deposit.constraint_account_payment_rental_deposit_receipt_uniq
+msgid "Two receipts of a deposit cannot have the same number."
+msgstr ""
+
+#. module: rental_deposit
+#: model:ir.model.fields,help:rental_deposit.field_rental_deposit__activity_exception_decoration
+msgid "Type of the exception activity on record."
+msgstr ""
+
+#. module: rental_deposit
+#: model:ir.model.fields,field_description:rental_deposit.field_res_partner__user_is_rental_manager
+#: model:ir.model.fields,field_description:rental_deposit.field_res_users__user_is_rental_manager
+msgid "User Is Rental Manager"
+msgstr ""
+
+#. module: rental_deposit
+#: model:ir.model.fields,field_description:rental_deposit.field_rental_deposit_register_wizard__warning
+msgid "Warning"
+msgstr ""
+
+#. module: rental_deposit
+#: model:ir.model.fields,field_description:rental_deposit.field_rental_deposit__website_message_ids
+msgid "Website Messages"
+msgstr ""
+
+#. module: rental_deposit
+#: model:ir.model.fields,help:rental_deposit.field_rental_deposit__website_message_ids
+msgid "Website communication history"
+msgstr ""
+
+#. module: rental_deposit
+#. odoo-python
+#: code:addons/rental_deposit/models/rental_deposit.py:0
+msgid ""
+"With deposits backed by a fiscal document, only one document can receive "
+"part of its amount due."
+msgstr ""
+
+#. module: rental_deposit
+#: model:ir.model.fields,field_description:rental_deposit.field_rental_deposit_settle_wizard_line__wizard_id
+msgid "Wizard"
+msgstr ""
