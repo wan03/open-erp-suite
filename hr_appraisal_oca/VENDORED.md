@@ -49,5 +49,22 @@
   merged with it; `readme/USAGE.md` rewritten in our own words; tests added in
   `tests/test_access.py`, `tests/test_confidential.py`, `tests/test_mail.py`,
   `tests/test_spanish.py` and `tests/test_tour.py` (browser tours).
+- Issue #327 (19.0.1.1.0), each with a test that failed first:
+  - what the employee writes was hidden from the assigned manager by the form view only:
+    a direct call, an export or a search showed the draft to any manager, and a manager
+    above saw it on the screen too. It is now kept in a field only the system reads, and
+    shown through a computed field: before it is published, to the employee and the
+    appraisal HR officers only; a search on it, for anyone else, looks only at what they
+    may read;
+  - it started published, and confirming withdrew it: what the employee wrote before
+    confirmation was open to the managers, and a manager confirming again, after a
+    reopening, withdrew what the employee had published. It starts unpublished, and
+    confirming leaves it as it is (a migration script turns appraisals not yet confirmed
+    into drafts);
+  - a manager could publish the draft (by the confirmation dialog, meant for officers),
+    withdraw a published one, publish it by closing the appraisal, overwrite it, or
+    replace it with a template's text. Only the employee and appraisal HR officers
+    publish it, only the employee withdraws it, and closing does not publish it;
+  - the employee's screen says who can read a draft.
 - Not done: no migration script from an 18.0 database (the manager's feedback and note
   moved to new columns).

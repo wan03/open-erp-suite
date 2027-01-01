@@ -5,6 +5,7 @@ import datetime
 
 from odoo import api, fields, models, tools
 from odoo.exceptions import AccessError
+from odoo.fields import Domain
 
 
 def _same_html(value, other):
@@ -77,7 +78,19 @@ class HrAppraisal(models.Model):
         required=True,
         tracking=True,
     )
-    employee_feedback = fields.Html(readonly=False, copy=False)
+    # What the employee writes is kept in a field only the system reads
+    # directly; the field of the screen shows the draft to the employee and
+    # the appraisal HR officers only, and to the managers once the employee
+    # publishes it (#327). Upstream hid the draft in the form view only.
+    employee_feedback = fields.Html(
+        compute="_compute_employee_feedback",
+        inverse="_inverse_employee_feedback",
+        search="_search_employee_feedback",
+        copy=False,
+    )
+    employee_feedback_stored = fields.Html(
+        string="Stored Employee Feedback", copy=False, groups="base.group_system"
+    )
     # What the managers write is kept in fields only the system reads directly;
     # the fields of the screen show it to the employee once it is shared (the
     # feedback) or never (the note). Upstream hid them in the form view only.
@@ -89,7 +102,13 @@ class HrAppraisal(models.Model):
     manager_feedback_stored = fields.Html(
         string="Stored Manager Feedback", copy=False, groups="base.group_system"
     )
-    employee_feedback_published = fields.Boolean(default=True, tracking=True)
+    # Upstream started published and confirming withdrew it: what the
+    # employee wrote before confirmation was open to the managers, and a
+    # manager confirming again withdrew what the employee had published.
+    employee_feedback_published = fields.Boolean(default=False, tracking=True)
+    can_publish_employee_feedback = fields.Boolean(
+        compute="_compute_can_publish_employee_feedback",
+    )
     # Upstream started shared: what a manager wrote before confirming was open
     # to the employee.
     manager_feedback_published = fields.Boolean(default=False, tracking=True)
@@ -163,6 +182,59 @@ class HrAppraisal(models.Model):
             or user in record.manager_ids.user_id
         )
 
+    def _is_appraisal_officer(self):
+        return self.env.user.has_group("hr_appraisal_oca.group_appraisal_hr_officer")
+
+    def _is_appraised_user(self):
+        """True if the current user is the employee appraised."""
+        self.ensure_one()
+        employee_user = self.sudo().employee_id.user_id
+        return bool(employee_user) and employee_user == self.env.user
+
+    def _can_read_employee_feedback(self):
+        """True if the current user reads what the employee wrote: anyone
+        who reads the appraisal once it is published; before, only the
+        employee and the appraisal HR officers (#327)."""
+        self.ensure_one()
+        return bool(
+            self.env.su
+            or self.employee_feedback_published
+            or not self.employee_id
+            or self._is_appraised_user()
+            or self._is_appraisal_officer()
+        )
+
+    def _check_may_publish_employee_feedback(self):
+        """Refuse the current user unless they may publish the employee's
+        feedback of every appraisal: the employee, or an appraisal HR officer
+        (who is asked to confirm it, and it is logged)."""
+        if self.env.su or self._is_appraisal_officer():
+            return
+        for record in self:
+            if not record._is_appraised_user():
+                raise AccessError(
+                    self.env._(
+                        "Only %(employee)s and the appraisal HR officers can "
+                        "publish this self-assessment.",
+                        employee=record.sudo().employee_id.name,
+                    )
+                )
+
+    def _check_may_withdraw_employee_feedback(self):
+        """Refuse the current user unless they are the employee of every
+        appraisal: once published, no manager withdraws it (#327)."""
+        if self.env.su:
+            return
+        for record in self:
+            if not record._is_appraised_user():
+                raise AccessError(
+                    self.env._(
+                        "Only %(employee)s can withdraw a published "
+                        "self-assessment.",
+                        employee=record.sudo().employee_id.name,
+                    )
+                )
+
     def _check_reviewer(self):
         """Refuse the current user unless they review every appraisal."""
         if self.env.su:
@@ -212,6 +284,57 @@ class HrAppraisal(models.Model):
         # Read it again through the compute: what was just written may not be
         # the writer's to see (an employee starting their own appraisal).
         self.invalidate_recordset(["manager_feedback"])
+
+    @api.depends_context("uid")
+    @api.depends("employee_feedback_stored", "employee_feedback_published")
+    def _compute_employee_feedback(self):
+        for record in self:
+            if record._can_read_employee_feedback():
+                record.employee_feedback = record.sudo().employee_feedback_stored
+            else:
+                record.employee_feedback = False
+
+    def _inverse_employee_feedback(self):
+        for record in self:
+            stored = record.sudo().employee_feedback_stored
+            # A draft the user cannot read is not theirs to replace, even
+            # with the same text; an empty one is filled with the template's
+            # text when the appraisal is started.
+            if not (
+                record._can_read_employee_feedback() or tools.is_html_empty(stored)
+            ):
+                raise AccessError(
+                    self.env._(
+                        "Only %(employee)s and the appraisal HR officers can "
+                        "change this self-assessment until it is published.",
+                        employee=record.sudo().employee_id.name,
+                    )
+                )
+            if _same_html(record.employee_feedback, stored):
+                continue
+            record.sudo().employee_feedback_stored = record.employee_feedback
+        self.invalidate_recordset(["employee_feedback"])
+
+    def _search_employee_feedback(self, operator, value):
+        """Search the stored text: an appraisal HR officer among every
+        appraisal, anyone else among the self-assessments they may read
+        only, so that a search finds no draft of someone else's, nor tells
+        what it does not contain (#327)."""
+        domain = Domain("employee_feedback_stored", operator, value)
+        if not (self.env.su or self._is_appraisal_officer()):
+            domain &= Domain("employee_feedback_published", "=", True) | Domain(
+                "employee_id.user_id", "=", self.env.uid
+            )
+        return Domain("id", "in", self.sudo()._search(domain, active_test=False))
+
+    @api.depends_context("uid")
+    @api.depends("employee_id")
+    def _compute_can_publish_employee_feedback(self):
+        officer = self._is_appraisal_officer()
+        for record in self:
+            record.can_publish_employee_feedback = (
+                officer or record._is_appraised_user()
+            )
 
     @api.depends_context("uid")
     @api.depends("note_stored")
@@ -351,7 +474,25 @@ class HrAppraisal(models.Model):
         managers wrote (upstream let them)."""
         self._check_reviewer()
 
+    @api.model_create_multi
+    def create(self, vals_list):
+        records = super().create(vals_list)
+        if not self.env.su:
+            records.filtered(
+                "employee_feedback_published"
+            )._check_may_publish_employee_feedback()
+        return records
+
     def write(self, vals):
+        if not self.env.su and "employee_feedback_published" in vals:
+            if vals["employee_feedback_published"]:
+                self.filtered(
+                    lambda r: not r.employee_feedback_published
+                )._check_may_publish_employee_feedback()
+            else:
+                self.filtered(
+                    "employee_feedback_published"
+                )._check_may_withdraw_employee_feedback()
         if not self.env.su and (
             "manager_ids" in vals
             or vals.get("manager_feedback_published")
@@ -387,7 +528,9 @@ class HrAppraisal(models.Model):
             tmpl = rec.appraisal_template_id
             if not tmpl:
                 continue
-            rec.employee_feedback = tmpl.appraisal_employee_feedback_template or ""
+            # A draft the user cannot read stays as the employee left it.
+            if not rec._origin or rec._origin._can_read_employee_feedback():
+                rec.employee_feedback = tmpl.appraisal_employee_feedback_template or ""
             rec.manager_feedback = tmpl.appraisal_manager_feedback_template or ""
 
     @api.depends_context("uid")
@@ -428,9 +571,12 @@ class HrAppraisal(models.Model):
         user_id = self.env.user.id
         for rec in self:
             role = self._visibility_role(rec, user_employee, user_id)
-            rec.can_see_employee_publish, rec.can_see_manager_publish = MAPPING.get(
-                (rec.state, role), (False, False)
+            see_employee, see_manager = MAPPING.get((rec.state, role), (False, False))
+            # A draft is shown to the employee and appraisal HR officers only.
+            rec.can_see_employee_publish = (
+                see_employee and rec._can_read_employee_feedback()
             )
+            rec.can_see_manager_publish = see_manager
 
     @api.onchange("employee_id", "manager_ids", "state")
     def _onchange_visibility_flags(self):
@@ -451,10 +597,11 @@ class HrAppraisal(models.Model):
         """
         template = "hr_appraisal_oca.mail_template_appraisal_confirmation"
         for record in self:
+            # The employee's feedback is left as it is: a manager confirming
+            # again does not withdraw what the employee published (#327).
             record.write(
                 {
                     "state": "2_pending",
-                    "employee_feedback_published": False,
                     "manager_feedback_published": False,
                 }
             )
@@ -480,6 +627,8 @@ class HrAppraisal(models.Model):
 
         - Sends completion email to employee only if visible.
         - Managers are always notified.
+        - The employee's feedback is not published: a draft stays the
+          employee's (#327).
         """
         self._check_reviewer()
         template = "hr_appraisal_oca.mail_template_appraisal_completed"
@@ -487,7 +636,6 @@ class HrAppraisal(models.Model):
             record.write(
                 {
                     "state": "3_done",
-                    "employee_feedback_published": True,
                     "manager_feedback_published": True,
                 }
             )
@@ -548,10 +696,11 @@ class HrAppraisal(models.Model):
         }
 
     def action_publish_employee_feedback(self):
-        if (
-            not self.employee_feedback_published
-            and self.employee_id.user_id.id != self.env.user.id
-        ):
+        """The employee publishes or withdraws their feedback; an appraisal HR
+        officer publishes it after confirming. write() refuses anyone else."""
+        self.ensure_one()
+        if not self.employee_feedback_published and not self._is_appraised_user():
+            self._check_may_publish_employee_feedback()
             view_id = self.env.ref("hr_appraisal_oca.hr_appraisal_wizard_form_view").id
             view_item = [(view_id, "form")]
             return {

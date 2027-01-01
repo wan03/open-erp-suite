@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 16.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2027-01-01 00:30+0000\n"
+"POT-Creation-Date: 2027-01-01 01:20+0000\n"
 "PO-Revision-Date: 2026-07-01 11:46+0000\n"
 "Last-Translator: mymage <stefano.consolaro@mymage.it>\n"
 "Language-Team: none\n"
@@ -477,6 +477,11 @@ msgstr "Può modificare il corpo"
 #: model:ir.model.fields,field_description:hr_appraisal_oca.field_hr_employee_public__can_open_last_appraisal
 msgid "Can Open Last Appraisal"
 msgstr "Può aprire l'ultima valutazione"
+
+#. module: hr_appraisal_oca
+#: model:ir.model.fields,field_description:hr_appraisal_oca.field_hr_appraisal__can_publish_employee_feedback
+msgid "Can Publish Employee Feedback"
+msgstr ""
 
 #. module: hr_appraisal_oca
 #: model:ir.model.fields,field_description:hr_appraisal_oca.field_hr_appraisal__can_see_employee_publish
@@ -977,7 +982,36 @@ msgstr "Conteggio valutazioni in corso"
 #. module: hr_appraisal_oca
 #. odoo-python
 #: code:addons/hr_appraisal_oca/models/hr_appraisal.py:0
+msgid ""
+"Only %(employee)s and the appraisal HR officers can change this self-"
+"assessment until it is published."
+msgstr ""
+
+#. module: hr_appraisal_oca
+#. odoo-python
+#: code:addons/hr_appraisal_oca/models/hr_appraisal.py:0
+msgid ""
+"Only %(employee)s and the appraisal HR officers can publish this self-"
+"assessment."
+msgstr ""
+
+#. module: hr_appraisal_oca
+#. odoo-python
+#: code:addons/hr_appraisal_oca/models/hr_appraisal.py:0
+msgid "Only %(employee)s can withdraw a published self-assessment."
+msgstr ""
+
+#. module: hr_appraisal_oca
+#. odoo-python
+#: code:addons/hr_appraisal_oca/models/hr_appraisal.py:0
 msgid "Only the managers of the appraisal of %(employee)s can do this."
+msgstr ""
+
+#. module: hr_appraisal_oca
+#: model_terms:ir.ui.view,arch_db:hr_appraisal_oca.hr_appraisal_form_view
+msgid ""
+"Only you and the appraisal HR officers can read this draft. Your managers "
+"will read it once you publish it."
 msgstr ""
 
 #. module: hr_appraisal_oca
@@ -1136,6 +1170,11 @@ msgstr ""
 "Scaduto: la data richiesta è trascorsa\n"
 "Oggi: la data attività è oggi\n"
 "Pianificato: attività future."
+
+#. module: hr_appraisal_oca
+#: model:ir.model.fields,field_description:hr_appraisal_oca.field_hr_appraisal__employee_feedback_stored
+msgid "Stored Employee Feedback"
+msgstr ""
 
 #. module: hr_appraisal_oca
 #: model:ir.model.fields,field_description:hr_appraisal_oca.field_hr_appraisal__manager_feedback_stored

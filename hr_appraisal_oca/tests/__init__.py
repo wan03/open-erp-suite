@@ -6,3 +6,4 @@ from . import test_spanish
 from . import test_tour
 from . import test_self_assessment
 from . import test_tour_self_assessment
+from . import test_migration

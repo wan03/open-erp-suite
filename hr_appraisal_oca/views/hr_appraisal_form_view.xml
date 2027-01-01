@@ -151,7 +151,7 @@
                                                     name="action_publish_employee_feedback"
                                                     type="object"
                                                     icon="fa-circle-o"
-                                                    invisible="employee_feedback_published or (state == '1_new' and employee_user_id == uid)"
+                                                    invisible="employee_feedback_published or not can_publish_employee_feedback or (state == '1_new' and employee_user_id == uid)"
                                                 >
                                                     <field
                                                         name="employee_feedback_published"
@@ -164,7 +164,7 @@
                                                     name="action_publish_employee_feedback"
                                                     type="object"
                                                     icon="fa-check-circle"
-                                                    invisible="not employee_feedback_published or (state == '1_new' and employee_user_id == uid)"
+                                                    invisible="not employee_feedback_published or employee_user_id != uid or state == '1_new'"
                                                 >
                                                     <field
                                                         name="employee_feedback_published"
@@ -190,6 +190,12 @@
                                                     style="font-size: 1.5em;"
                                                 >once published</div>
                                             </span>
+                                            <p
+                                                class="text-muted o_appraisal_draft_readers"
+                                                invisible="employee_feedback_published or employee_user_id != uid"
+                                            >
+                                                Only you and the appraisal HR officers can read this draft. Your managers will read it once you publish it.
+                                            </p>
                                             <field
                                                 name="employee_feedback"
                                                 widget="html"
@@ -298,6 +304,7 @@
                     <field name="active" invisible="1" />
                     <field name="is_manager" invisible="1" />
                     <field name="can_see_employee_publish" invisible="1" />
+                    <field name="can_publish_employee_feedback" invisible="1" />
                     <field name="can_see_manager_publish" invisible="1" />
                     <field name="employee_feedback_published" invisible="1" />
                     <field name="manager_feedback_published" invisible="1" />

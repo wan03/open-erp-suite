@@ -1078,7 +1078,7 @@ covers = "Dominican payroll: dated legal figures, legal decisions, employee TSS 
 [module.hr_appraisal_oca]
 source = "suite"
 licence = "AGPL-3"
-covers = "Employee appraisals: templates, self-assessment and manager feedback shared when the manager decides"
+covers = "Employee appraisals: templates, a self-assessment private until the employee publishes it, manager feedback shared when the manager decides"
 
 # Language models the business chooses (specs/crm_lead_suggestion.md, step 1). In no
 # profile.

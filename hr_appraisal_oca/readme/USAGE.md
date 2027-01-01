@@ -7,21 +7,29 @@ template and tags. The template fills both feedback areas with its questions. A
 manager can also send a request by email with **Send by email**.
 
 **Confirm.** Press **Confirm**. The employee (unless the appraisal is visible to
-managers only) and each manager get an email and an activity to fill it in. From now
-on neither side's feedback is shared.
+managers only) and each manager get an email and an activity to fill it in. The
+manager's feedback is not shared from now on; the employee's stays as the employee left
+it.
 
 **Feedback.**
 
-- The employee writes in the employee's area and shares it with the round button next
-  to its title. A manager may share it for them after a confirmation; the chatter
-  records who did it.
+- The employee writes in the employee's area. It is a draft, which only they and the
+  appraisal HR officers can read, on the screen, through the API or by searching; the
+  employee's screen says so. Once the appraisal is confirmed, the employee publishes it
+  with the round button next to its title, and the managers can read it. Only the
+  employee can withdraw it again; a manager cannot, not even by closing, reopening or
+  confirming the appraisal again.
+- A manager can neither read, publish nor overwrite the employee's draft. An appraisal
+  HR officer may publish it for the employee after a confirmation; the chatter records
+  who did it.
 - A manager writes in the manager's area and shares it with the round button. Until
   then the employee cannot read it, neither on the screen nor through the API, and
   cannot share it themselves.
 - The **Private Note** tab is for the managers only; the employee never sees it.
 
-**Close.** A manager presses **Mark as Done**. Both areas are then shared with the
-employee, and the date becomes today. **Reopen** sets it back to be confirmed again.
+**Close.** A manager presses **Mark as Done**. The manager's area is then shared with
+the employee, and the date becomes today. The employee's area is not published by
+closing: a draft stays private. **Reopen** sets it back to be confirmed again.
 
 **Who sees what.**
 

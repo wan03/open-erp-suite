@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 16.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2027-01-01 00:30+0000\n"
+"POT-Creation-Date: 2027-01-01 01:20+0000\n"
 "PO-Revision-Date: 2026-04-13 07:59+0000\n"
 "Last-Translator: Ed-Spain <eduamoros@gmail.com>\n"
 "Language-Team: \n"
@@ -479,6 +479,11 @@ msgstr "Puede editar el cuerpo"
 #: model:ir.model.fields,field_description:hr_appraisal_oca.field_hr_employee_public__can_open_last_appraisal
 msgid "Can Open Last Appraisal"
 msgstr "Puede abrir la última evaluación"
+
+#. module: hr_appraisal_oca
+#: model:ir.model.fields,field_description:hr_appraisal_oca.field_hr_appraisal__can_publish_employee_feedback
+msgid "Can Publish Employee Feedback"
+msgstr "Puede publicar los comentarios del empleado"
 
 #. module: hr_appraisal_oca
 #: model:ir.model.fields,field_description:hr_appraisal_oca.field_hr_appraisal__can_see_employee_publish
@@ -980,8 +985,43 @@ msgstr "Número de evaluaciones en curso"
 #. module: hr_appraisal_oca
 #. odoo-python
 #: code:addons/hr_appraisal_oca/models/hr_appraisal.py:0
+msgid ""
+"Only %(employee)s and the appraisal HR officers can change this self-"
+"assessment until it is published."
+msgstr ""
+"Solo %(employee)s y los oficiales de Recursos Humanos de valoraciones "
+"pueden cambiar esta autoevaluación hasta que se publique."
+
+#. module: hr_appraisal_oca
+#. odoo-python
+#: code:addons/hr_appraisal_oca/models/hr_appraisal.py:0
+msgid ""
+"Only %(employee)s and the appraisal HR officers can publish this self-"
+"assessment."
+msgstr ""
+"Solo %(employee)s y los oficiales de Recursos Humanos de valoraciones "
+"pueden publicar esta autoevaluación."
+
+#. module: hr_appraisal_oca
+#. odoo-python
+#: code:addons/hr_appraisal_oca/models/hr_appraisal.py:0
+msgid "Only %(employee)s can withdraw a published self-assessment."
+msgstr "Solo %(employee)s puede retirar una autoevaluación publicada."
+
+#. module: hr_appraisal_oca
+#. odoo-python
+#: code:addons/hr_appraisal_oca/models/hr_appraisal.py:0
 msgid "Only the managers of the appraisal of %(employee)s can do this."
 msgstr "Solo los gerentes de la valoración de %(employee)s pueden hacer esto."
+
+#. module: hr_appraisal_oca
+#: model_terms:ir.ui.view,arch_db:hr_appraisal_oca.hr_appraisal_form_view
+msgid ""
+"Only you and the appraisal HR officers can read this draft. Your managers "
+"will read it once you publish it."
+msgstr ""
+"Solo usted y los oficiales de Recursos Humanos de valoraciones pueden leer "
+"este borrador. Sus gerentes lo leerán cuando usted lo publique."
 
 #. module: hr_appraisal_oca
 #: model:ir.model.fields,help:hr_appraisal_oca.field_hr_appraisal_request_wizard__lang
@@ -1144,6 +1184,11 @@ msgstr ""
 "Vencida: la fecha límite ya ha pasado\n"
 "Hoy: La fecha límite es hoy\n"
 "Planificada: futuras actividades."
+
+#. module: hr_appraisal_oca
+#: model:ir.model.fields,field_description:hr_appraisal_oca.field_hr_appraisal__employee_feedback_stored
+msgid "Stored Employee Feedback"
+msgstr "Comentarios del empleado (guardados)"
 
 #. module: hr_appraisal_oca
 #: model:ir.model.fields,field_description:hr_appraisal_oca.field_hr_appraisal__manager_feedback_stored
