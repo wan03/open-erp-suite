@@ -26,6 +26,7 @@ from odoo.tools.misc import format_date
 
 # R72, in the order of the Labour Code: each reason by the first article of the
 # Code that table R72 cites for it (see REASON_ARTICLES).
+# TODO: question 1 of issue #345 (this order or the order of table R72).
 REASONS = [
     ("mutuo_consentimiento", "Mutual consent"),
     ("fin_contrato", "End of a contract for a fixed time or for a work"),
@@ -56,6 +57,7 @@ REASON_ARTICLES = {
     "dimision_justificada": 101,
 }
 
+# TODO: question 2 of issue #345 (the spec describes ordinals 2 and 5 only).
 ART82_ORDINALS = [
     ("1", "Ordinal 1"),
     ("2", "Ordinal 2 (death of the worker)"),

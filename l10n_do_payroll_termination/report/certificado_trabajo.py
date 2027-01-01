@@ -26,6 +26,7 @@ class ReportCertificadoTrabajo(models.AbstractModel):
                 )
             employee = termination.employee_id
             version = employee.l10n_do_version_on(termination.date_end)
+            # TODO: question 5 of issue #345 (cédula or date of issue).
             certificates[termination.id] = {
                 "entry": format_date(
                     self.env, version.l10n_do_service_start(), date_format="dd/MM/yyyy"
