@@ -974,3 +974,12 @@ licence = "GPL-3"
 source = "suite"
 licence = "AGPL-3"
 covers = "Worksheets on field service orders: required checks, readings and photos"
+
+# The technician's day on the phone (specs/fieldservice_worksheet.md, steps I2 and I3,
+# issues #325 and the I2 issue): the page /mi-dia, which keeps working without signal
+# and sends later, over OCA's field service orders. AGPL-3 because it extends OCA's
+# fieldservice. In no profile yet.
+[module.fieldservice_worker_day]
+source = "suite"
+licence = "AGPL-3"
+covers = "The technician's day on the phone, offline: orders, worksheets, time, signature"

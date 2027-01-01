@@ -50,3 +50,4 @@ Every module of this repository, with a one-line purpose (see `standards/naming.
 | `payment_btcpayserver`                     | Payment provider for a BTCPay Server store: crypto checkout, signed webhook, refunds (BTCPay team, ported, GPL-3).              |
 | `payment_btcpayserver_flow_test`           | Test-only: `payment_btcpayserver` paid in the shop, on a quotation, on a portal invoice and by payment link.                    |
 | `fieldservice_worksheet`                   | Worksheet templates copied into OCA field service orders; required answers block completion; report and retention.              |
+| `fieldservice_worker_day`                  | The technician's day on the phone: own orders, worksheet answers, time, materials and signature, kept offline, sent later.      |
