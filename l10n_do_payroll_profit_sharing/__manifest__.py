@@ -24,5 +24,10 @@
         "views/hr_contract_type_views.xml",
         "views/filing_views.xml",
     ],
+    "assets": {
+        "web.assets_tests": [
+            "l10n_do_payroll_profit_sharing/static/tests/tours/*.esm.js",
+        ],
+    },
     "installable": True,
 }
