@@ -85,7 +85,6 @@ odoo-addon-dms==19.0.1.3.1
 pdfminer.six==20220319
 # sign_oca_workflow (specs/sign_oca_workflow.md, issue #275): OCA's sign_oca, released on
 # PyPI; the version the module was written and tested against.
-odoo-addon-sign_oca==19.0.1.1.0.2
 # website_helpdesk_mgmt, helpdesk_mgmt_assign_method and its hr_holidays add-on (#298,
 # specs/services-survey.md V2, V3): OCA's helpdesk at the release the survey pins (§6.1).
 easypost==7.15.0
