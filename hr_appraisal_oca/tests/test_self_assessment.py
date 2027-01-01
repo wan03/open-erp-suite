@@ -197,6 +197,32 @@ class TestSelfAssessmentPrivate(AppraisalPeopleMixin, TransactionCase):
                 )
         self.assertIn(DRAFT_WORDS, self._stored())
 
+    def test_r327_managers_cannot_write_empty(self):
+        """#327: nor write in a self-assessment still empty, which the
+        employee would then take for their own: whoever starts the appraisal
+        sets its starting text, the template's; after that, only those who
+        read the draft change it."""
+        record = self.colleague_appraisal
+        record.employee_feedback = False
+        self.assertFalse(self._stored(record))
+        for user in (self.manager_user, self.boss_user):
+            with self.assertRaises(AccessError):
+                record.with_user(user).write({"employee_feedback": "<p>Puesto</p>"})
+        self.assertNotIn("Puesto", self._stored(record))
+        started = (
+            self.env["hr.appraisal"]
+            .with_user(self.manager_user)
+            .create(
+                {
+                    "employee_id": self.colleague.id,
+                    "date_close": "2027-09-30",
+                    "employee_feedback": "<p>Pregunta inicial</p>",
+                }
+            )
+        )
+        self.assertIn("Pregunta inicial", self._stored(started))
+        self.assertFalse(started.with_user(self.manager_user).employee_feedback)
+
     def test_r327_new_appraisal_starts_private(self):
         """#327: a new appraisal starts with the self-assessment unpublished
         (upstream started it published until confirmation): what the employee
