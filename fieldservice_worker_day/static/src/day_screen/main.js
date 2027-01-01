@@ -57,6 +57,7 @@ export async function startDayScreen(boot) {
     target.className = "o_fsm_day_root";
     document.body.appendChild(target);
     await mountComponent(DayScreen, target, {props: {controller}});
+    document.getElementById("fsm_day_shell_loading")?.remove();
     registerServiceWorker(controller, boot);
     return controller;
 }

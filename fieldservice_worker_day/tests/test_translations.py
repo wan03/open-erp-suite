@@ -88,7 +88,7 @@ class TestTranslations(TransactionCase):
             "Se usa en servicio de campo",
         )
         self.assertEqual(
-            env.ref("fieldservice_worker_day.group_fsm_technician").name,
+            env.ref("fieldservice_worker_day.group_fsm_day_technician").name,
             "Técnico de campo",
         )
         arch = env["fsm.order"].get_view(view_type="form")["arch"]

@@ -222,35 +222,69 @@ class TestSignatureAndMaterials(DayCase):
         self.assertFalse(self.valid_signatures(self.o1))
 
     def test_34_other_changes_after_signing(self):
-        """R73: materials, notes and time from the same phone after signing
-        void the signature; from another phone they do not."""
-        for other_kind, same_kind, payload in (
+        """R73 (as settled in issue #335): materials, notes and time changed
+        after the signature void it, whoever changes them: the same phone
+        (with a later device sequence number) or another phone, whatever its
+        numbers. What the customer signed is no longer what the order says."""
+        other_phone = "22222222-2222-4222-8222-222222222222"
+        for kind, payload in (
             (
-                "material_add",
                 "material_add",
                 {"material": "x1", "product_id": self.m1.id, "quantity": 1},
             ),
-            ("notes", "notes", {"text": "Todo bien"}),
-            ("timer_start", "timer_stop", {}),
+            ("notes", {"text": "Todo bien"}),
+            ("timer_start", {}),
         ):
             self.sign(self.o1, seq=self.next_seq())
             signature = self.valid_signatures(self.o1)
+            # Another phone numbers its changes on its own: a low number
+            # still comes after the signature.
             other = self.sync_one(
-                self.change(other_kind, self.o1, payload, seq=self.next_seq()),
-                device_id="22222222-2222-4222-8222-222222222222",
+                self.change(kind, self.o1, payload, seq=1, id=f"other-{kind}"),
+                device_id=other_phone,
             )
-            self.assertEqual(other["state"], "applied", other_kind)
-            self.assertEqual(signature.state, "valid", other_kind)
+            self.assertEqual(other["state"], "applied", kind)
+            self.assertEqual(signature.state, "superseded", kind)
+            self.assertEqual(
+                signature.superseded_reason, "Cambios después de la firma"
+            )
+        for kind, payload in (
+            (
+                "material_add",
+                {"material": "y1", "product_id": self.m1.id, "quantity": 1},
+            ),
+            ("notes", {"text": "Todo muy bien"}),
+            ("timer_stop", {}),
+        ):
+            self.sign(self.o1, seq=self.next_seq())
+            signature = self.valid_signatures(self.o1)
             same = self.sync_one(
-                self.change(
-                    same_kind,
-                    self.o1,
-                    dict(payload, material="y1", text="Todo muy bien"),
-                    seq=self.next_seq(),
-                )
+                self.change(kind, self.o1, payload, seq=self.next_seq())
             )
-            self.assertEqual(same["state"], "applied", same_kind)
-            self.assertEqual(signature.state, "superseded", same_kind)
+            self.assertEqual(same["state"], "applied", kind)
+            self.assertEqual(signature.state, "superseded", kind)
+
+    def test_34_another_technicians_phone(self):
+        """R73 (issue #335): on an order two technicians share, an answer
+        from the other technician's phone after ANA's signature voids it,
+        even with a device sequence number below the signature's."""
+        result = self.sign(self.o5, seq=50)
+        self.assertEqual(result["state"], "applied")
+        signature = self.valid_signatures(self.o5)
+        self.assertEqual(signature.user_id, self.user_ana)
+        luis = self.sync_one(
+            self.answer(self.o5, self.q(1, self.o5), "yes", seq=3, id="luis-1"),
+            user=self.user_luis,
+            device_id="33333333-3333-4333-8333-333333333333",
+        )
+        self.assertEqual(luis["state"], "applied")
+        self.assertEqual(signature.state, "superseded")
+        self.assertFalse(self.o5.signed_by)
+        day = self.order_of(self.day(), self.o5)
+        self.assertEqual(day["signature"]["state"], "superseded")
+        self.assertIn(
+            "Falta la firma del cliente.", [b["message"] for b in day["blockers"]]
+        )
 
     def test_35_complete(self):
         """Test 35 (R64, R75, R77): completion is refused with the combined

@@ -26,7 +26,7 @@ from odoo.tools.mimetypes import guess_mimetype
 
 _logger = logging.getLogger(__name__)
 
-TECHNICIAN_GROUP = "fieldservice_worker_day.group_fsm_technician"
+TECHNICIAN_GROUP = "fieldservice_worker_day.group_fsm_day_technician"
 DAY_LANG = "es_DO"
 # R60: offsets up to this many seconds either way are not corrected.
 CLOCK_TOLERANCE = 120
@@ -43,7 +43,8 @@ MAX_BLOB_BYTES = 10 * 1024 * 1024
 NOTES_MAX = 5000
 DESCRIPTION_MAX = 200
 SIGNER_NAME_MIN, SIGNER_NAME_MAX = 2, 100
-SIGNER_ID_RE = re.compile(r"[A-Za-z0-9-]{5,20}")
+SIGNER_ID_MIN, SIGNER_ID_MAX = 5, 20
+SIGNER_ID_RE = re.compile(rf"[A-Za-z0-9-]{{{SIGNER_ID_MIN},{SIGNER_ID_MAX}}}")
 CLIENT_ID_MAX = 64
 SYNC_KINDS = {
     "answer",
@@ -370,28 +371,32 @@ class FsmDayApi(models.AbstractModel):
                 ],
             }
             or None,
+            # Section R (issue #335): a material by the reference the phone
+            # gave it, the one ``material_remove`` names.
             "materials": [
                 {
-                    "id": material.id,
-                    "material": material.client_id or None,
+                    "id": material.client_id or f"server-{material.id}",
                     "product_id": material.product_id.id or None,
+                    "name": material.name or "",
                     "code": material.product_id.default_code or "",
-                    "description": material.name or "",
                     "quantity": material.quantity,
                     "uom": material.uom_id.name or "",
-                    "user_id": material.user_id.id or None,
+                    "mine": material.user_id == user,
                 }
                 for material in order.fsm_day_material_ids
             ],
+            # R58: only the user's own time, so that another technician's
+            # running interval is not taken for the user's.
             "intervals": [
                 {
                     "id": interval.id,
-                    "user_id": interval.user_id.id,
                     "start": iso(interval.start),
                     "stop": iso(interval.stop),
                     "state": interval.state,
                 }
-                for interval in order.sudo().fsm_day_interval_ids.sorted("start")
+                for interval in order.sudo()
+                .fsm_day_interval_ids.filtered(lambda i: i.user_id == user)
+                .sorted("start")
             ],
             "signature_capture": company.fsm_signature_capture,
             "signature_required": bool(
@@ -798,11 +803,18 @@ class FsmDayApi(models.AbstractModel):
             if kind == "section":
                 raise ValidationError(self.env._("This question takes no such answer."))
             return None
-        if kind == "yes_no" and value in ("yes", "no"):
-            return value
+        # The phone's texts for the same cases (R54).
+        if kind == "yes_no":
+            if value in ("yes", "no"):
+                return value
+            raise ValidationError(
+                self.env._("The chosen option does not belong to this question.")
+            )
         if kind == "number":
             if not is_number(value) or not math.isfinite(value):
-                raise ValidationError(self.env._("The value must be a number."))
+                raise ValidationError(
+                    self.env._("Enter a number; use a dot for decimals.")
+                )
             return value
         if kind == "text" and isinstance(value, str):
             return value
@@ -1261,8 +1273,8 @@ class FsmDayApi(models.AbstractModel):
         if not SIGNER_NAME_MIN <= len(name) <= SIGNER_NAME_MAX:
             raise ValidationError(
                 self.env._(
-                    "The signer's name must have between %(min)s and %(max)s "
-                    "characters.",
+                    "Write the name of the person who signs (%(min)s to %(max)s "
+                    "characters).",
                     min=SIGNER_NAME_MIN,
                     max=SIGNER_NAME_MAX,
                 )
@@ -1279,8 +1291,10 @@ class FsmDayApi(models.AbstractModel):
             if not SIGNER_ID_RE.fullmatch(number):
                 raise ValidationError(
                     self.env._(
-                        "The identity card or passport number must have 5 to 20 "
-                        "letters, digits or dashes."
+                        "Write the identity card or passport number (%(min)s to "
+                        "%(max)s letters, digits or dashes).",
+                        min=SIGNER_ID_MIN,
+                        max=SIGNER_ID_MAX,
                     )
                 )
         if guess_mimetype(blob["raw"]) != "image/png":

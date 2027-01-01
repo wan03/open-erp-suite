@@ -46,7 +46,7 @@
             </section>
 
             <section class="o_fsm_day_block o_fsm_day_time">
-                <h3>Time</h3>
+                <h3>Time worked</h3>
                 <p class="o_fsm_day_total_time" t-esc="totalTime" />
                 <ul class="list-unstyled">
                     <li
@@ -267,7 +267,7 @@
                 >
                     <t t-if="timerAction === 'pause'">Pause</t>
                     <t t-elif="timerAction === 'resume'">Resume</t>
-                    <t t-else="">Start</t>
+                    <t t-else="">Start work</t>
                 </button>
                 <button
                     type="button"

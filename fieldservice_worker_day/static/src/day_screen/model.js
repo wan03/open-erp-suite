@@ -352,12 +352,9 @@ export function runningInterval(order) {
     return (order.intervals || []).find((interval) => !interval.stop) || null;
 }
 
+/** Section R: the sections are `today`, `late` and `done`. */
 export function isDone(order) {
-    return (
-        order.section === "done" ||
-        order.section === "completed" ||
-        Boolean(order.completed)
-    );
+    return order.section === "done";
 }
 
 export function orderStatus(order) {

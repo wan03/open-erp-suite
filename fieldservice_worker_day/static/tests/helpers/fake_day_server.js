@@ -1,9 +1,12 @@
 /**
  * A fake server that follows the day screen API of spec section R
  * (/mi-dia/session, /mi-dia/api/day, /products, /sync, /blob), with the
- * spec's common test data for ANA (acceptance tests, "Common data"). It keeps
- * every change it receives by (user, change id) and answers a change received
- * again with `duplicate` (R85). It never opens a network connection.
+ * spec's common test data for ANA (acceptance tests, "Common data"). Its
+ * answers have the shapes the real server sends (section R as settled in
+ * issue #335): materials by the phone's reference, the user's own intervals,
+ * results with null code and message when applied. It keeps every change it
+ * receives by (user, change id) and answers a change received again with
+ * `duplicate` (R85). It never opens a network connection.
  */
 
 import {sha256Hex} from "./day_test_helpers";
@@ -151,6 +154,7 @@ function jsonResponse(body, status = 200) {
         status,
         type: "basic",
         redirected: false,
+        headers: new Headers({"Content-Type": "application/json"}),
         json: async () => JSON.parse(JSON.stringify(body)),
     };
 }
@@ -183,10 +187,17 @@ export class FakeDayServer {
         this.callError = null;
         this.corruptBlobs = 0;
         this.attachmentSeq = 9000;
+        this.recordSeq = 500;
+        /** Attachment id of each photo received, by change id. */
+        this.photoAttachments = new Map();
         this.hang = false;
     }
 
-    /** The next `count` requests fail with `mode`: "network", "500" or "timeout". */
+    /**
+     * The next `count` requests fail with `mode`: "network", "500", "timeout",
+     * "413" (a plain answer of a proxy that refuses the size), "html" (a page
+     * instead of JSON, as a login page) or "redirect" (to the login page).
+     */
     failNext(count, mode = "network") {
         for (let i = 0; i < count; i++) {
             this.failures.push(mode);
@@ -227,6 +238,23 @@ export class FakeDayServer {
         }
         if (failure === "500") {
             return jsonResponse({message: "Internal Server Error"}, 500);
+        }
+        if (failure === "413" || failure === "html") {
+            const status = failure === "413" ? 413 : 200;
+            return {
+                ok: status === 200,
+                status,
+                type: "basic",
+                redirected: false,
+                headers: new Headers({"Content-Type": "text/html; charset=utf-8"}),
+                json: async () => {
+                    throw new SyntaxError("Unexpected token '<'");
+                },
+                text: async () => "<html><body>…</body></html>",
+            };
+        }
+        if (failure === "redirect") {
+            return {ok: false, status: 0, type: "opaqueredirect", redirected: false};
         }
         if (failure === "timeout" || this.hang) {
             return new Promise((resolve, reject) => {
@@ -323,8 +351,9 @@ export class FakeDayServer {
                 state: "rejected",
                 code,
                 message,
-                data: {},
+                data: null,
             });
+        let data = {};
         if (!order) {
             return reject("not_own_order", "Esta orden no está asignada a usted.");
         }
@@ -355,26 +384,30 @@ export class FakeDayServer {
             }[line.kind];
             line.answer = value === null ? null : {[keyName]: value};
             line.version++;
+            data = {line_id: line.id, version: line.version};
         } else if (change.kind === "notes") {
             order.notes = change.payload.text;
         } else if (change.kind === "material_add") {
+            const product = this.products.find(
+                (p) => p.id === change.payload.product_id
+            );
             order.materials.push({
                 id: change.payload.material,
-                product_id: change.payload.product_id || false,
-                name:
-                    this.products.find((p) => p.id === change.payload.product_id)
-                        ?.name || change.payload.description,
+                product_id: product ? product.id : null,
+                name: product ? product.name : change.payload.description,
+                code: product ? product.code : "",
                 quantity: change.payload.quantity,
-                uom:
-                    this.products.find((p) => p.id === change.payload.product_id)
-                        ?.uom || "Unidades",
+                uom: product ? product.uom : "Unidades",
+                mine: true,
             });
+            data = {material_id: ++this.recordSeq, added: true};
         } else if (change.kind === "material_remove") {
             order.materials = order.materials.filter(
                 (m) => m.id !== change.payload.material
             );
         } else if (change.kind === "timer_start") {
             order.intervals.push({
+                id: ++this.recordSeq,
                 start: change.device_time,
                 stop: null,
                 state: "running",
@@ -387,26 +420,24 @@ export class FakeDayServer {
             }
         } else if (change.kind === "photo_remove") {
             const line = this.findLine(order, change.payload.line_id);
+            // An attachment id, or the change id of a photo the server has.
+            const photo =
+                this.photoAttachments.get(change.payload.photo) ?? change.payload.photo;
             if (line?.answer?.photos) {
-                line.answer.photos = line.answer.photos.filter(
-                    (p) =>
-                        p.id !== change.payload.photo &&
-                        p.client_id !== change.payload.photo
-                );
+                line.answer.photos = line.answer.photos.filter((p) => p.id !== photo);
             }
         } else if (change.kind === "complete") {
             if (this.blockComplete) {
                 return reject("blocked", this.blockComplete);
             }
             order.section = "done";
-            order.completed = true;
         }
         return this.remember(change, {
             id: change.id,
             state: "applied",
-            code: false,
-            message: "",
-            data: {},
+            code: null,
+            message: null,
+            data,
         });
     }
 
@@ -435,7 +466,7 @@ export class FakeDayServer {
                 state: "rejected",
                 code: "corrupt",
                 message: "El archivo llegó dañado; se enviará de nuevo.",
-                data: {},
+                data: null,
             };
         }
         const order = this.findOrder(change.order_id);
@@ -445,31 +476,41 @@ export class FakeDayServer {
                 state: "rejected",
                 code: "not_own_order",
                 message: "Esta orden no está asignada a usted.",
-                data: {},
+                data: null,
             });
         }
-        const attachmentId = ++this.attachmentSeq;
+        let data;
         if (fields.kind === "photo") {
+            const attachmentId = ++this.attachmentSeq;
             const line = this.findLine(order, Number(fields.line_id));
             line.answer = line.answer || {photos: []};
-            line.answer.photos.push({
-                id: attachmentId,
-                client_id: fields.id,
+            line.answer.photos.push({id: attachmentId, url: `/web/image/${attachmentId}`});
+            line.version++;
+            this.photoAttachments.set(fields.id, attachmentId);
+            data = {
+                line_id: line.id,
+                attachment_id: attachmentId,
                 url: `/web/image/${attachmentId}`,
-            });
+                version: line.version,
+            };
         } else {
+            const signatureId = ++this.recordSeq;
             order.signature = {
+                id: signatureId,
                 state: "valid",
                 signer_name: fields.signer_name,
+                captured_at: fields.device_time,
                 summary_sha256: fields.summary_sha256,
+                superseded_reason: null,
             };
+            data = {signature_id: signatureId};
         }
         return this.remember(change, {
             id: fields.id,
             state: "applied",
-            code: false,
-            message: "",
-            data: {attachment_id: attachmentId},
+            code: null,
+            message: null,
+            data,
         });
     }
 }

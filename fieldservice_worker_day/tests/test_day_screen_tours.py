@@ -1,46 +1,17 @@
 # Copyright 2027 open-erp-suite contributors
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
-"""Browser tours 50-58 of specs/fieldservice_worksheet.md (I3), on a phone
-sized screen with touch (spec "Browser tours", C6).
-
-The journeys need the server API of the day screen (spec section R), which
-is built in step I2. Until I2 is in the module, TestDayScreenTours is skipped
-with that reason; TestDayScreenOffline needs only the page and runs now.
-"""
+"""Browser tours 50-58 of specs/fieldservice_worksheet.md on a phone sized
+screen with touch (spec "Browser tours", C6), against the real server, and
+the journey through both halves of the module (issue #335)."""
 
 import io
-import unittest
-from datetime import datetime
+from datetime import timedelta
 
 from PIL import Image
 
 from odoo.tests import HttpCase, freeze_time, new_test_user, tagged
 
-from odoo.addons.fieldservice_worksheet.tests.common import (
-    FROZEN,
-    LANG,
-    TZ,
-    build_common_data,
-)
-
-# I2 creates the group «Técnico de campo» (R36). The spec does not name its
-# xml id; this is the one asked for in the pull request of I3.
-TECHNICIAN_GROUP = "fieldservice_worker_day.group_fsm_day_technician"
-# Models of I2 (spec "Data") the tours read back.
-I2_MODELS = (
-    "fsm.day.change",
-    "fsm.day.signature",
-    "fsm.day.material",
-    "fsm.day.interval",
-)
-
-
-def setup_spanish(env):
-    """R3: the back office texts the tours read are the Spanish ones."""
-    env["res.lang"]._activate_lang(LANG)
-    env["ir.module.module"]._load_module_terms(
-        ["fieldservice_worksheet", "fieldservice_worker_day"], [LANG], overwrite=True
-    )
+from .common import FROZEN, TZ, build_day_data, setup_spanish
 
 
 class PhoneTourCase(HttpCase):
@@ -78,19 +49,16 @@ class TestDayScreenTours(PhoneTourCase):
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
-        missing = [name for name in I2_MODELS if name not in cls.env]
-        if missing or not cls.env.ref(TECHNICIAN_GROUP, raise_if_not_found=False):
-            raise unittest.SkipTest(
-                "needs the day screen server of step I2 (spec section R): "
-                f"missing {', '.join(missing) or TECHNICIAN_GROUP}"
-            )
         setup_spanish(cls.env)
         build_day_data(cls)
 
     # --- 50 -----------------------------------------------------------------
 
     def test_50_normal_day(self):
-        self.start_tour("/mi-dia", "fsm_day_50_normal_day", login="ana.tecnico")
+        # The work lasts a minute of real time (R62), hence the longer limit.
+        self.start_tour(
+            "/mi-dia", "fsm_day_50_normal_day", login="ana.tecnico", timeout=300
+        )
         o1 = self.o1
         self.assertEqual(o1.stage_id, self.stage_completed)
         answered = o1.worksheet_id.line_ids.filtered(
@@ -175,7 +143,9 @@ class TestDayScreenTours(PhoneTourCase):
 
     def test_57_session_ended(self):
         self.start_tour("/mi-dia", "fsm_day_57_session_ended", login="ana.tecnico")
-        self.assertEqual(self.line(self.o2, "¿El equipo enciende?").value_yes_no, "yes")
+        self.assertEqual(
+            self.line(self.o2, "¿El equipo enciende?").value_yes_no, "yes"
+        )
         q3 = self.line(self.o2, "Estado del filtro")
         self.assertEqual(q3.value_option_id.label, "Sucio")
 
@@ -186,97 +156,58 @@ class TestDayScreenTours(PhoneTourCase):
         self.company.fsm_day_location_mode = False
         self.start_tour("/mi-dia", "fsm_day_58_setup_incomplete", login="ana.tecnico")
 
+    # --- both halves (issue #335) ----------------------------------------------
+
+    def test_joined_journey(self):
+        """Issue #335, nothing faked (R57-R62, R72, R77, R84, R85, R93,
+        R102): ANA starts OS-0101, loses the connection in the middle of an
+        answer and of a photo, reloads without signal, comes back, the
+        customer signs and the order is completed; the office then sees the
+        time, the materials, the answers and the signature."""
+        self.start_tour(
+            "/mi-dia", "fsm_day_joined_journey", login="ana.tecnico", timeout=300
+        )
+        o1 = self.o1
+        self.assertEqual(o1.stage_id, self.stage_completed)
+        self.assertTrue(o1.date_end)
+        q1 = self.line(o1, "¿El equipo enciende?")
+        q2 = self.line(o1, "Presión de refrigerante")
+        q3 = self.line(o1, "Estado del filtro")
+        q4 = self.line(o1, "Foto del filtro dañado")
+        self.assertEqual(q1.value_yes_no, "yes")
+        self.assertEqual(q2.value_number, 245.5)
+        self.assertEqual(q3.value_option_id.label, "Dañado")
+        # R85: the answer and the photo whose replies were lost are applied
+        # once each.
+        Log = self.env["fsm.worksheet.answer.log"]
+        self.assertEqual(Log.search_count([("line_id", "=", q2.id)]), 1)
+        self.assertEqual(len(q4.photo_ids), 1)
+        image = Image.open(io.BytesIO(q4.photo_ids.raw))
+        self.assertLessEqual(max(image.size), 1600)
+        Change = self.env["fsm.day.change"]
+        self.assertFalse(
+            Change.search([("order_id", "=", o1.id), ("state", "=", "rejected")])
+        )
+        interval = self.env["fsm.day.interval"].search([("order_id", "=", o1.id)])
+        self.assertEqual(interval.state, "logged")
+        self.assertGreaterEqual(interval.stop - interval.start, timedelta(minutes=1))
+        self.assertEqual(interval.timesheet_id.employee_id, self.e_ana)
+        material = self.env["fsm.day.material"].search([("order_id", "=", o1.id)])
+        self.assertEqual((material.product_id, material.quantity), (self.m1, 1))
+        signature = self.env["fsm.day.signature"].search([("order_id", "=", o1.id)])
+        self.assertEqual(signature.mapped("state"), ["valid"])
+        self.assertEqual(o1.signed_by, "Pedro Almonte")
+        # The office, at a desk.
+        self.browser_size = "1366x768"
+        self.touch_enabled = False
+        self.start_tour(
+            f"/odoo/action-fieldservice.action_fsm_operation_order/{o1.id}",
+            "fieldservice_worker_day_office_sees_the_day",
+            login="marta.despacho",
+        )
+
     # --- helpers ------------------------------------------------------------
 
     def line(self, order, label):
         return order.worksheet_id.line_ids.filtered(lambda line: line.label == label)
 
-
-def build_day_data(cls):
-    """The common data of the spec ("Common data") that the tours need, on top
-    of the part I1 builds."""
-    build_common_data(cls)
-    env = cls.env
-    technician = env.ref(TECHNICIAN_GROUP)
-    user_values = {"company_id": cls.company.id, "tz": TZ, "lang": LANG}
-    cls.user_ana.group_ids = [(4, technician.id)]
-    cls.user_luis = new_test_user(
-        env, login="luis.tecnico", name="Luis Batista", **user_values
-    )
-    cls.user_sinp = new_test_user(
-        env, login="pedro.sinvinculo", name="Pedro Ozuna", **user_values
-    )
-    (cls.user_luis | cls.user_sinp).group_ids = [(4, technician.id)]
-    cls.e_ana = env["hr.employee"].create(
-        {
-            "name": "Ana Rosario",
-            "user_id": cls.user_ana.id,
-            "company_id": cls.company.id,
-        }
-    )
-    cls.p_luis = env["fsm.person"].create(
-        {"name": "Luis Batista", "partner_id": cls.user_luis.partner_id.id}
-    )
-    cls.company.write(
-        {
-            "fsm_day_location_mode": "events",
-            "fsm_day_signer_id_mode": "name",
-            "fsm_day_directions_app": "google",
-            "fsm_signature_capture": True,
-            "fsm_require_signature_to_complete": True,
-        }
-    )
-    cls.project = env["project.project"].create(
-        {
-            "name": "Servicio de campo",
-            "allow_timesheets": True,
-            "company_id": cls.company.id,
-        }
-    )
-    Product = env["product.product"]
-    cls.m1 = Product.create(
-        {
-            "name": "Filtro de aire 20x25",
-            "default_code": "FIL-2025",
-            "type": "consu",
-            "fsm_day_material_ok": True,
-        }
-    )
-    cls.m2 = Product.create(
-        {
-            "name": "Gas refrigerante R-410A",
-            "default_code": "GAS-410",
-            "type": "consu",
-            "uom_id": env.ref("uom.product_uom_kgm").id,
-            "fsm_day_material_ok": True,
-        }
-    )
-    cls.m3 = Product.create({"name": "Servicio de instalación", "type": "service"})
-    Order = env["fsm.order"]
-
-    def order(name, location, person, start, **extra):
-        return Order.create(
-            {
-                "name": name,
-                "type": cls.type_mant.id,
-                "location_id": location.id,
-                "person_id": person.id,
-                "scheduled_date_start": start,
-                **extra,
-            }
-        )
-
-    cls.o3 = order("OS-0103", cls.loc_pinos, cls.p_luis, datetime(2027, 3, 15, 14, 0))
-    cls.o5 = order(
-        "OS-0105",
-        cls.loc_pinos,
-        cls.p_luis,
-        datetime(2027, 3, 15, 17, 0),
-        person_ids=[(6, 0, cls.p_ana.ids)],
-    )
-    cls.o6 = order("OS-0106", cls.loc_pinos, cls.p_ana, datetime(2027, 3, 16, 13, 0))
-    cls.o7 = order("OS-0107", cls.loc_pinos, cls.p_ana, False)
-    cls.o8 = order("OS-0108", cls.loc_pinos, cls.p_ana, datetime(2027, 3, 15, 19, 0))
-    cls.o8.stage_id = cls.stage_cancelled
-    orders = cls.o1 | cls.o2 | cls.o3 | cls.o4 | cls.o5 | cls.o6 | cls.o7 | cls.o8
-    orders.write({"project_id": cls.project.id})

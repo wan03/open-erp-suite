@@ -10,3 +10,5 @@ from . import test_day_screen_js
 from . import test_day_screen_page
 from . import test_day_screen_tours
 from . import test_day_screen_translations
+from . import test_contract
+from . import test_same_texts

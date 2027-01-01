@@ -1,9 +1,9 @@
 /* Copyright 2027 open-erp-suite contributors
  * License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
  *
- * Browser tours 50-58 of specs/fieldservice_worksheet.md (I3), run on a phone
- * sized screen by tests/test_day_screen_tours.py. The tours that need the
- * server API of I2 run once both halves of the module are joined.
+ * Browser tours 50-58 of specs/fieldservice_worksheet.md, and the journey
+ * through both halves of the module (issue #335), run on a phone sized screen
+ * by tests/test_day_screen_tours.py against the real server.
  */
 
 import {registry} from "@web/core/registry";
@@ -214,6 +214,22 @@ function completeOrder() {
     ];
 }
 
+/**
+ * R62: an interval under one minute is «Muy corto» and gives no timesheet
+ * line. The work on site lasts a minute of real time, on the phone's clock
+ * and on the server's alike.
+ */
+function workForAMinute() {
+    return {
+        content: "The work on site takes a minute",
+        trigger: ".o_fsm_day_timer_action:contains(Pausar)",
+        timeout: 80000,
+        async run() {
+            await new Promise((resolve) => setTimeout(resolve, 62000));
+        },
+    };
+}
+
 function understoodLocation() {
     return {
         content: "The location notice: «Entendido»",
@@ -328,6 +344,7 @@ tours.add("fsm_day_50_normal_day", {
             content: "The material is listed",
             trigger: '.o_fsm_day_material:contains("Filtro de aire 20x25")',
         },
+        workForAMinute(),
         ...sign("Pedro Almonte"),
         ...completeOrder(),
         status("Todo enviado"),
@@ -636,6 +653,113 @@ tours.add("fsm_day_58_setup_incomplete", {
             content: "R43: the company has not finished the setup",
             trigger:
                 '.o_fsm_day_gate:contains("La empresa aún no completó la configuración de la jornada del técnico. Avise a su supervisor.")',
+        },
+    ],
+});
+
+// The journey through both halves (issue #335), nothing faked: ANA starts
+// OS-0101, the connection is lost in the middle of an answer and of a photo,
+// she reloads the page without signal, comes back, the customer signs and
+// the order is completed. The test then shows it to the office.
+tours.add("fsm_day_joined_journey", {
+    steps: () => [
+        ...openOrder("OS-0101"),
+        {
+            content: "Tap «Iniciar»",
+            trigger: ".o_fsm_day_timer_action:contains(Iniciar)",
+            run: "click",
+        },
+        understoodLocation(),
+        {content: "The time runs", trigger: ".o_fsm_day_timer_action:contains(Pausar)"},
+        ...tapYes(Q1),
+        status("Todo enviado"),
+        {
+            content: "The answer to the next request will be lost",
+            trigger: Q2,
+            run() {
+                dayNetwork.dropNextResponse();
+            },
+        },
+        ...typeIn(`${Q2} input`, "245.5"),
+        {
+            content: "R84: the answer was lost on the way back",
+            trigger: '.o_fsm_day_status:contains("Sin conexión — 1 por enviar")',
+        },
+        status("Todo enviado"),
+        ...chooseOption(Q3, "Dañado"),
+        status("Todo enviado"),
+        {
+            content: "The answer to the photo will be lost",
+            trigger: `${Q4} .o_fsm_day_photo_notice`,
+            run() {
+                dayNetwork.dropNextResponse();
+            },
+        },
+        {
+            content: "Add a photo from the gallery",
+            trigger: `${Q4} .o_fsm_day_choose_photo`,
+            async run() {
+                const input = this.anchor.querySelector("input[type=file]");
+                const transfer = new DataTransfer();
+                transfer.items.add(await testPhoto());
+                input.files = transfer.files;
+                input.dispatchEvent(new Event("change", {bubbles: true}));
+            },
+        },
+        {
+            content: "The photo reached the server, its answer was lost",
+            trigger: '.o_fsm_day_status:contains("Sin conexión — 1 por enviar")',
+        },
+        block(),
+        reload(),
+        {
+            content: "R93: without signal, the kept day",
+            trigger:
+                '.o_fsm_day_offline:contains("Sin conexión. Datos del 15/03/2027 a las 08:00.")',
+        },
+        {
+            content: "The photo is still on the phone, not sent",
+            trigger: `${Q4} .o_fsm_day_photo .o_fsm_day_unsent:contains("Sin enviar")`,
+        },
+        {
+            content: "The pressure is still there",
+            trigger: `${Q2} input`,
+            run() {
+                if (this.anchor.value !== "245.5") {
+                    throw new Error(`Q2 reads «${this.anchor.value}»`);
+                }
+            },
+        },
+        workForAMinute(),
+        unblock(),
+        status("Todo enviado"),
+        {content: "The photo is sent", trigger: `${Q4}:not(:has(.o_fsm_day_unsent))`},
+        {
+            content: "Search a material",
+            trigger: ".o_fsm_day_material_search",
+            run: "edit Filtro",
+        },
+        {
+            content: "Choose «Filtro de aire 20x25»",
+            trigger: '.o_fsm_day_product:contains("Filtro de aire 20x25")',
+            run: "click",
+        },
+        {
+            content: "Quantity 1",
+            trigger: ".o_fsm_day_material_qty_input",
+            run: "edit 1",
+        },
+        {content: "Add it", trigger: ".o_fsm_day_add_material:enabled", run: "click"},
+        status("Todo enviado"),
+        ...sign("Pedro Almonte"),
+        status("Todo enviado"),
+        ...completeOrder(),
+        status("Todo enviado"),
+        ...backToDay(),
+        {content: "«Completadas hoy»", trigger: ".o_fsm_day_done_toggle", run: "click"},
+        {
+            content: "OS-0101 is completed today",
+            trigger: `.o_fsm_day_section_done ${card("OS-0101")}`,
         },
     ],
 });

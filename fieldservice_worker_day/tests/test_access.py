@@ -37,7 +37,7 @@ class TestAccess(DayCase):
             lines.with_user(self.user_ana).read(["label"])
         with self.assertRaises(AccessError):
             self.o3.with_user(self.user_ana).read(["name"])
-        technician = self.env.ref("fieldservice_worker_day.group_fsm_technician")
+        technician = self.env.ref("fieldservice_worker_day.group_fsm_day_technician")
         own = self.env.ref("fieldservice.group_fsm_user_own")
         timesheet = self.env.ref("hr_timesheet.group_hr_timesheet_user")
         self.assertEqual(self.user_ana.group_ids, technician)

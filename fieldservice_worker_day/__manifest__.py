@@ -28,7 +28,6 @@
         "views/fsm_day_change_views.xml",
         "views/product_template_views.xml",
         "views/res_config_settings_views.xml",
-        "views/day_page_templates.xml",
         "report/fsm_order_report.xml",
         "views/day_screen_templates.xml",
     ],

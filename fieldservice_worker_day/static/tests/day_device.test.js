@@ -459,6 +459,7 @@ describe("what loses data in real life", () => {
         const {ctl, server, clock} = await startDay();
         const posted = [];
         ctl.updates.registration = {
+            active: {state: "activated"},
             waiting: {postMessage: (message) => posted.push(message)},
         };
         server.failNext(1, "network");
@@ -481,6 +482,20 @@ describe("what loses data in real life", () => {
         input.remove();
         expect(ctl.updates.tryActivate()).toBe(true);
         expect(posted).toEqual([{type: "FSM_DAY_ACTIVATE"}]);
+    });
+
+    test("R99: the first service worker of a phone takes over without reloading the page", async () => {
+        // On the first install the new worker is briefly "waiting" while no
+        // worker is active yet: there is no old version to replace.
+        const {ctl} = await startDay();
+        const posted = [];
+        ctl.updates.registration = {
+            active: null,
+            waiting: {postMessage: (message) => posted.push(message)},
+        };
+        expect(ctl.updates.tryActivate()).toBe(false);
+        expect(ctl.updates.activated).toBe(false);
+        expect(posted).toEqual([]);
     });
 });
 

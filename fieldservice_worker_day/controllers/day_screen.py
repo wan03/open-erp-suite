@@ -72,6 +72,7 @@ class DayScreenController(http.Controller):
         values = {
             "bundle": BUNDLE,
             "manifest_url": manifest_url(),
+            "loading": catalogue.get("Loading…", "Loading…"),
             "boot": {
                 "app_version": self._app_version(),
                 "shell_version": self._shell_version(catalogue),

@@ -264,22 +264,26 @@ class FsmOrder(models.Model):
         return True
 
     def _fsm_day_supersede_after_phone(self, device_id, device_seq):
-        """R73: a change from the same phone, made after the signature
-        (higher device sequence number), voids it. Changes queued before
-        the signature do not."""
+        """R73: a change from a phone voids the signature unless the phone
+        that took the signature had queued it before signing (a lower device
+        sequence number: the signed summary already showed it). A change
+        from any other phone, another technician's included, voids it
+        whatever its number: what the customer signed is no longer what the
+        order says (issue #335)."""
         for order in self.sudo():
-            later = order.fsm_day_signature_ids.filtered(
+            voided = order.fsm_day_signature_ids.filtered(
                 lambda s: s.state == "valid"
-                and s.device_id == device_id
-                and s.device_seq < device_seq
+                and not (
+                    device_id and s.device_id == device_id and s.device_seq > device_seq
+                )
             )
-            if later:
-                order._fsm_day_supersede_signature(later)
+            if voided:
+                order._fsm_day_supersede_signature(voided)
         return True
 
     def _fsm_worksheet_answers_changed(self, lines, origin):
-        """R73: answers changed in the office void the signature; from the
-        phone only when made after it."""
+        """R73: answers changed in the office void the signature; from a
+        phone too, unless the signing phone had queued them before."""
         result = super()._fsm_worksheet_answers_changed(lines, origin)
         change = self.env.context.get("fsm_day_phone_change")
         if origin == "phone" and isinstance(change, dict):

@@ -5,10 +5,14 @@
  * network through `networkHooks` (test-only asset, spec "Browser tours").
  */
 
-export const networkHooks = {
-    /** @type {null | ((url, init, fetch) => Promise<Response>)} */
-    intercept: null,
-};
+import {registry} from "@web/core/registry";
+
+/**
+ * Where a test-only asset may put an `intercept(url, init, fetch)` function.
+ * A registry, not an import: the tour assets are also loaded in the back
+ * office, where this module is not.
+ */
+export const networkHooks = registry.category("fieldservice_worker_day.network");
 
 export const MAX_PHOTO_SIDE = 1600;
 export const PHOTO_QUALITY = 0.8;
@@ -56,8 +60,8 @@ export function makeBrowserPlatform() {
     const nativeFetch = window.fetch.bind(window);
     return {
         fetch: (url, init) =>
-            networkHooks.intercept
-                ? networkHooks.intercept(url, init, nativeFetch)
+            networkHooks.get("intercept", null)
+                ? networkHooks.get("intercept")(url, init, nativeFetch)
                 : nativeFetch(url, init),
         setTimeout: (fn, ms) => window.setTimeout(fn, ms),
         clearTimeout: (id) => window.clearTimeout(id),

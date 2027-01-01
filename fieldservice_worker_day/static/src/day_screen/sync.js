@@ -270,7 +270,9 @@ export class Sender {
                 order_id: change.order_id,
                 kind: change.kind,
                 sha256: blob.sha256,
+                // R60: when it was made, and the phone's clock now.
                 device_time: change.device_time,
+                sent_time: ctl.nowIso(),
             };
             if (change.kind === "photo") {
                 fields.line_id = change.payload.line_id;

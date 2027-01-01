@@ -3,7 +3,7 @@
      License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
 <odoo>
     <!-- R36 -->
-    <record id="group_fsm_technician" model="res.groups">
+    <record id="group_fsm_day_technician" model="res.groups">
         <field name="name">Field technician</field>
         <field name="privilege_id" ref="fieldservice.privilege_fsm" />
         <field

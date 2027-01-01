@@ -9,7 +9,7 @@
  * sessionStorage so that it survives a reload of the page.
  */
 
-import {networkHooks} from "@fieldservice_worker_day/day_screen/platform";
+import {registry} from "@web/core/registry";
 
 const KEY = "fsm_day_tour_network";
 
@@ -47,7 +47,9 @@ function isDayScreenRequest(url) {
     return path.startsWith("/mi-dia/");
 }
 
-networkHooks.intercept = async (url, init, fetch) => {
+// Read by the day screen's platform.js; a registry, so that this file also
+// loads in the back office, where the day screen is not.
+registry.category("fieldservice_worker_day.network").add("intercept", async (url, init, fetch) => {
     if (!isDayScreenRequest(url)) {
         return fetch(url, init);
     }
@@ -61,4 +63,4 @@ networkHooks.intercept = async (url, init, fetch) => {
         throw new TypeError("Failed to fetch (answer dropped by the tour)");
     }
     return fetch(url, init);
-};
+});

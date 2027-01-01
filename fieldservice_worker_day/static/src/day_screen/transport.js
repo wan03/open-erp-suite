@@ -4,6 +4,8 @@
  * user signs in again (R89), and what concerns the whole call (R43, R40).
  */
 
+import {_t} from "@web/core/l10n/translation";
+
 export const BATCH_TIMEOUT = 30_000;
 export const BLOB_TIMEOUT = 120_000;
 
@@ -28,6 +30,11 @@ function isSessionError(error) {
         (error.code === 100 ||
             String(error.data?.name || "").endsWith("SessionExpiredException"))
     );
+}
+
+function isHtml(response) {
+    const type = response.headers?.get?.("Content-Type") || "";
+    return type.toLowerCase().startsWith("text/html");
 }
 
 export class Transport {
@@ -148,13 +155,19 @@ export class Transport {
             throw new TransportError("csrf", "csrf");
         }
         if (response.status === 413) {
+            // A plain 413 (a proxy refusing the size): the same as the
+            // server's «too_large»; the file stays on the phone.
             return {
                 id: fields.id,
                 state: "rejected",
                 code: "too_large",
-                message: "",
-                data: {},
+                message: String(_t("The file is too large.")),
+                data: null,
             };
+        }
+        if (response.ok && isHtml(response)) {
+            // A page instead of an answer: the login page, the session ended.
+            throw new TransportError("session", "session");
         }
         if (!response.ok) {
             throw new TransportError("server", `HTTP ${response.status}`, {

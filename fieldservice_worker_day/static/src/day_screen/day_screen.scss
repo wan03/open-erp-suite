@@ -185,6 +185,11 @@ body.o_fsm_day_body {
     display: flex;
     gap: 8px;
     align-items: center;
+
+    .o_fsm_day_unit {
+        flex: none;
+        white-space: nowrap;
+    }
 }
 
 .o_fsm_day_counter {

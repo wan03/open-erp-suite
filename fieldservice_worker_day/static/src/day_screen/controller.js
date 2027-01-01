@@ -85,7 +85,9 @@ export class UpdateWatcher {
 
     tryActivate() {
         const waiting = this.registration?.waiting;
-        if (!waiting || this.activated) {
+        // With no active worker this is the phone's first one: it takes over
+        // by itself, and nothing is reloaded.
+        if (!waiting || !this.registration.active || this.activated) {
             return false;
         }
         const ctl = this.ctl;
@@ -1063,9 +1065,11 @@ export class DayController {
             error =
                 length > NOTES_MAX
                     ? fmt(
-                          _t("The text has %(n)s characters; the maximum is %(max)s."),
+                          _t(
+                              "The closing notes have %(count)s characters; the maximum is %(max)s."
+                          ),
                           {
-                              n: length,
+                              count: length,
                               max: NOTES_MAX,
                           }
                       )
@@ -1221,8 +1225,9 @@ export class DayController {
         }
         const text = String(description || "").trim();
         if (!product_id && (!text || Array.from(text).length > 200)) {
-            this.state.materialError = String(
-                _t("Describe the material in at most 200 characters.")
+            this.state.materialError = fmt(
+                _t("Describe the material in at most %(max)s characters."),
+                {max: 200}
             );
             return null;
         }
@@ -1369,17 +1374,26 @@ export class DayController {
         const name = String(signerName || "").trim();
         const length = Array.from(name).length;
         if (length < 2 || length > 100) {
-            return String(
-                _t("Write the name of the person who signs (2 to 100 characters).")
+            return fmt(
+                _t(
+                    "Write the name of the person who signs (%(min)s to %(max)s characters)."
+                ),
+                {min: 2, max: 100}
             );
         }
         if (this.state.settings.signer_id_mode === "name_id") {
             const number = String(signerIdNumber || "").trim();
-            if (!/^[A-Za-z0-9-]{5,20}$/.test(number)) {
+            if (!number) {
                 return String(
+                    _t("The identity card or passport number of the signer is missing.")
+                );
+            }
+            if (!/^[A-Za-z0-9-]{5,20}$/.test(number)) {
+                return fmt(
                     _t(
-                        "Write the identity card or passport number (5 to 20 letters, digits or dashes)."
-                    )
+                        "Write the identity card or passport number (%(min)s to %(max)s letters, digits or dashes)."
+                    ),
+                    {min: 5, max: 20}
                 );
             }
         }

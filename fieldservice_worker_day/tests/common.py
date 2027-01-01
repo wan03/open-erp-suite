@@ -31,6 +31,8 @@ __all__ = [
     "LANG",
     "TZ",
     "DayCase",
+    "build_day_data",
+    "setup_spanish",
     "jpeg_bytes",
     "make_company",
     "pdf_bytes",
@@ -39,7 +41,7 @@ __all__ = [
 ]
 
 DEVICE = "11111111-1111-4111-8111-111111111111"
-TECHNICIAN = "fieldservice_worker_day.group_fsm_technician"
+TECHNICIAN = "fieldservice_worker_day.group_fsm_day_technician"
 MODULES = ["fieldservice", "fieldservice_worksheet", "fieldservice_worker_day"]
 
 

@@ -592,8 +592,9 @@ invoice, a fiscal receipt or an e-CF.
   the **same phone** with a higher device sequence number (R82) to answers, photos,
   materials, notes or time; or any change to answers, materials or notes from the back
   office. Changes queued on the phone **before** the signature but received after it do
-  not count. The phone then shows «La firma ya no corresponde porque hubo cambios
-  después de firmar. Pida al cliente que firme de nuevo.»
+  not count. A change from any other phone counts too, another technician's included
+  (settled in issue #335, section R.1). The phone then shows «La firma ya no corresponde
+  porque hubo cambios después de firmar. Pida al cliente que firme de nuevo.»
 - **R74. Re-signing** creates a new record; old ones stay (R30).
 - **R75. Signature blockers.** `fieldservice_worker_day` adds to R23: with
   `fsm_require_signature_to_complete`, no valid signature → `signature_missing` «Falta
@@ -935,6 +936,55 @@ Fields: `device_id`, `id`, `seq`, `order_id`, `kind` (`photo`/`signature`), `sha
 result object as above. Maximum request size 10 MB (`too_large`).
 
 **`/mi-dia`** — the page shell; **`/mi-dia/sw.js`** — the service worker (R99).
+
+**`/mi-dia/session`** — `type="jsonrpc"`, `auth="user"`, never cached by the service
+worker. Returns `{"db", "uid", "csrf_token"}`: the page needs the database and the user
+to open the device store (R79) and the token for `/mi-dia/api/blob`. A closed session
+answers Community's session-expired error (R89).
+
+### R.1 Settled when the server and the phone screen were joined (issue #335)
+
+- **Names.** The group of R36 is `fieldservice_worker_day.group_fsm_day_technician`.
+  `section` is one of `today`, `late`, `done`; `role` is `assigned` or `support`.
+- **An answer as the server sends it.** A line's `answer` is `null` or an object with
+  one key: `{"yes_no": "yes"|"no"}`, `{"number": 245.5}`, `{"text": "…"}`,
+  `{"option_id": 7}` or `{"photos": [{"id", "url"}]}`.
+- **Materials**: `[{"id", "product_id", "name", "code", "quantity", "uom", "mine"}]`.
+  `id` is the reference the phone gave the line (`material` in `material_add`), the one
+  `material_remove` names; `product_id` is null for «Otro material»; `name` is the
+  product's name or the description; `mine` is true when the user added the line (R66:
+  only those can be removed).
+- **Intervals**: `[{"id", "start", "stop", "state"}]`, only the user's own on the order
+  (R58: another technician's running time is not the user's).
+- **Signature**: the latest signature record of the order,
+  `{"id", "state", "signer_name", "captured_at", "summary_sha256", "superseded_reason"}`,
+  or null.
+- **Rejected changes**: the user's unresolved rejected changes of the order,
+  `[{"id", "kind", "code", "message", "received_at"}]`; `id` is the change id.
+- **Results** of `/sync` and `/blob`: `{"id", "state", "code", "message", "data"}`;
+  `code` and `message` are null when the change was applied. `data` of a photo is
+  `{"line_id", "attachment_id", "url", "version"}`, of a signature `{"signature_id"}`,
+  of an answer `{"line_id", "version"}`; null when rejected.
+- **Times of a photo or a signature.** `device_time` is when the photo was taken or the
+  signature accepted; the phone also sends `sent_time`, its clock when it sends the
+  file, which gives the offset of R60 for that request (without it, the offset measured
+  at the phone's last sending is used).
+- **What a blob's answer means.** A redirect, or an HTML page instead of JSON, means the
+  session ended (R89): sending stops and the file waits on the phone. A plain HTTP 413
+  (for example from a proxy) is treated as `too_large`: the file stays on the phone and
+  the change is listed under «No aplicados» with «El archivo es demasiado grande.»; it
+  is not sent again.
+- **R73, whoever makes the change.** A change applied after the signature voids it,
+  whichever phone sends it, another technician's included: what the customer signed is
+  no longer what the order says. The only exception stays the one of R73: a change the
+  signing phone had queued before the signature (lower device sequence number of that
+  phone), which the signed summary already showed.
+- **The same words on both sides.** For the same case the phone and the server give the
+  same Spanish message (R19, R54, R66, R70, R87, the blockers of R23 and R75). The
+  Spanish terms that differ by place stay in their place: «Iniciar», «Tiempo» and «No
+  aplicados» on the phone (R51, R88); «Inicio», «Hora» and «No aplicado» for the
+  interval's start, the checkpoint's time and a change's state in the office.
+- **Open questions** of issues #324 and #325 take their defaults.
 
 ---
 
