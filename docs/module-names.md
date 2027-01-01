@@ -82,6 +82,9 @@ Every module of this repository, with a one-line purpose (see `standards/naming.
 | `payroll_worked_days_fix`                      | Fixes OCA payroll's worked days (public holidays, employment dates) and payslip email until OCA releases them (LGPL-3, survey H1). |
 | `l10n_do_payroll`                              | Dominican payroll on OCA payroll: figures, decisions, TSS, ISR, entries, pay stub; monthly or fortnightly (AGPL-3, survey H3).     |
 | `l10n_do_payroll_termination`                  | Dominican termination records: the reason a person chooses, checks, payees, work certificate (AGPL-3, survey H8).                  |
+| `l10n_do_payroll_vacation`                     | Dominican vacation: yearly days, day counting, pay before the leave, paid once, plan, payout (AGPL-3, statutory pay V1, V2).       |
+| `l10n_do_payroll_christmas`                    | Dominican Christmas salary: December run, five-minimum-wage cap, tax limit, leavers, differences (AGPL-3, survey H5).              |
+| `l10n_do_payroll_overtime`                     | Dominican overtime: weekly hours sheets, overtime tiers, night, holiday and rest work on payslips (AGPL-3, survey H6).             |
 | `language_model_provider`                      | Language models the business chooses: providers, legal choices, consent, masking, a request log without content, limits.           |
 | `crm_lead_suggestion`                          | A next step, a summary and a draft reply on opportunities, from a language model; a person sends.                                  |
 | `language_model_provider_ollama`               | Provider kind for language models on the business's own server, through Ollama's HTTP API.                                         |

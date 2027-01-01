@@ -1,0 +1,677 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2027-01-01 04:42+0000\n"
+"PO-Revision-Date: 2027-01-01 04:42+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Language: es\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+
+#. module: l10n_do_payroll_christmas
+#. odoo-python
+#: code:addons/l10n_do_payroll_christmas/models/payslip_run.py:0
+msgid "%(count)s Christmas payslips added."
+msgstr "%(count)s nóminas de Navidad agregadas."
+
+#. module: l10n_do_payroll_christmas
+#. odoo-python
+#: code:addons/l10n_do_payroll_christmas/models/payslip_run.py:0
+msgid "%(count)s payslips confirmed."
+msgstr "%(count)s nóminas confirmadas."
+
+#. module: l10n_do_payroll_christmas
+#. odoo-python
+#: code:addons/l10n_do_payroll_christmas/models/hr_payslip.py:0
+msgid ""
+"%(employee)s already has a confirmed Christmas salary for %(year)s: "
+"%(number)s."
+msgstr ""
+"%(employee)s ya tiene un salario de Navidad confirmado para %(year)s: "
+"%(number)s."
+
+#. module: l10n_do_payroll_christmas
+#. odoo-python
+#: code:addons/l10n_do_payroll_christmas/models/report_statement.py:0
+msgid ""
+"%(employee)s has no end of contract: the statement is for an employee who "
+"leaves."
+msgstr ""
+"%(employee)s no tiene fin de contrato: la constancia es para quien sale de "
+"la empresa."
+
+#. module: l10n_do_payroll_christmas
+#: model:ir.actions.report,print_report_name:l10n_do_payroll_christmas.action_report_constancia_navidad
+msgid "'Constancia de salario de Navidad - %s' % (object.name)"
+msgstr "'Constancia de salario de Navidad - %s' % (object.name)"
+
+#. module: l10n_do_payroll_christmas
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll_christmas.report_constancia_navidad
+msgid "(RNC"
+msgstr "(RNC"
+
+#. module: l10n_do_payroll_christmas
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll_christmas.report_constancia_navidad
+msgid "(cédula"
+msgstr "(cédula"
+
+#. module: l10n_do_payroll_christmas
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll_christmas.report_constancia_navidad
+msgid "<strong>Christmas salary owed</strong>"
+msgstr "<strong>Salario de Navidad adeudado</strong>"
+
+#. module: l10n_do_payroll_christmas
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll_christmas.report_constancia_navidad
+msgid "<strong>Company</strong>"
+msgstr "<strong>Empresa</strong>"
+
+#. module: l10n_do_payroll_christmas
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll_christmas.report_constancia_navidad
+msgid "<strong>Employee</strong>"
+msgstr "<strong>Empleado</strong>"
+
+#. module: l10n_do_payroll_christmas
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll_christmas.report_constancia_navidad
+msgid "<strong>Period</strong>"
+msgstr "<strong>Período</strong>"
+
+#. module: l10n_do_payroll_christmas
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll_christmas.report_constancia_navidad
+msgid "<strong>Year</strong>"
+msgstr "<strong>Año</strong>"
+
+#. module: l10n_do_payroll_christmas
+#. odoo-python
+#: code:addons/l10n_do_payroll_christmas/models/difference.py:0
+msgid "A negative difference is not deducted from the employee's pay."
+msgstr "Una diferencia negativa no se descuenta del pago del empleado."
+
+#. module: l10n_do_payroll_christmas
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll_christmas.christmas_run_view_form
+msgid "Add employees"
+msgstr "Agregar empleados"
+
+#. module: l10n_do_payroll_christmas
+#: model:hr.salary.rule,name:l10n_do_payroll_christmas.rule_do_nav_extra
+msgid "Additional Christmas salary"
+msgstr "Salario de Navidad adicional"
+
+#. module: l10n_do_payroll_christmas
+#: model:hr.salary.rule,name:l10n_do_payroll_christmas.rule_do_nav_grav
+msgid "Additional Christmas salary, taxable part"
+msgstr "Salario de Navidad adicional, parte gravada"
+
+#. module: l10n_do_payroll_christmas
+#: model:ir.model.fields,field_description:l10n_do_payroll_christmas.field_hr_payslip__l10n_do_christmas_extra
+msgid "Amount above the legal one"
+msgstr "Monto por encima del legal"
+
+#. module: l10n_do_payroll_christmas
+#: model:l10n_do.payroll.decision,condition:l10n_do_payroll_christmas.decision_d13
+msgid "An employee with ordinary salary in the year leaves the company."
+msgstr "Sale de la empresa un empleado con salario ordinario en el año."
+
+#. module: l10n_do_payroll_christmas
+#: model:ir.model.fields,field_description:l10n_do_payroll_christmas.field_hr_payslip__l10n_do_christmas_cap
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll_christmas.report_constancia_navidad
+msgid "Cap of five minimum wages"
+msgstr "Tope de cinco salarios mínimos"
+
+#. module: l10n_do_payroll_christmas
+#: model_terms:ir.actions.act_window,help:l10n_do_payroll_christmas.action_christmas_runs
+msgid ""
+"Choose the year and the pay date, then add the employees whose Christmas "
+"salary is due."
+msgstr ""
+"Elija el año y la fecha de pago y luego agregue a los empleados a quienes "
+"se debe el salario de Navidad."
+
+#. module: l10n_do_payroll_christmas
+#: model:ir.ui.menu,name:l10n_do_payroll_christmas.menu_christmas
+msgid "Christmas"
+msgstr "Navidad"
+
+#. module: l10n_do_payroll_christmas
+#: model:ir.actions.act_window,name:l10n_do_payroll_christmas.action_christmas_runs
+#: model:ir.model.fields,field_description:l10n_do_payroll_christmas.field_hr_payslip_run__l10n_do_christmas
+#: model:ir.ui.menu,name:l10n_do_payroll_christmas.menu_christmas_runs
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll_christmas.christmas_run_view_form
+msgid "Christmas payroll"
+msgstr "Nómina de Navidad"
+
+#. module: l10n_do_payroll_christmas
+#: model:ir.model.fields,field_description:l10n_do_payroll_christmas.field_l10n_do_payroll_christmas_difference__payslip_id
+msgid "Christmas payslip"
+msgstr "Nómina de Navidad"
+
+#. module: l10n_do_payroll_christmas
+#: model:hr.salary.rule,name:l10n_do_payroll_christmas.rule_do_nav
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll_christmas.hr_payslip_view_form
+msgid "Christmas salary"
+msgstr "Salario de Navidad"
+
+#. module: l10n_do_payroll_christmas
+#: model:ir.model.fields,field_description:l10n_do_payroll_christmas.field_hr_payslip__l10n_do_christmas_complement
+msgid "Christmas salary complement"
+msgstr "Complemento del salario de Navidad"
+
+#. module: l10n_do_payroll_christmas
+#: model:ir.model,name:l10n_do_payroll_christmas.model_l10n_do_payroll_christmas_difference
+msgid "Christmas salary difference"
+msgstr "Diferencia del salario de Navidad"
+
+#. module: l10n_do_payroll_christmas
+#. odoo-python
+#: code:addons/l10n_do_payroll_christmas/models/computation.py:0
+msgid "Christmas salary limited to five minimum wages: %(cap)s (%(option)s)."
+msgstr ""
+"Salario de Navidad limitado a cinco salarios mínimos: %(cap)s (%(option)s)."
+
+#. module: l10n_do_payroll_christmas
+#. odoo-python
+#: code:addons/l10n_do_payroll_christmas/models/hr_payslip.py:0
+msgid "Christmas salary of %(employee)s for %(year)s"
+msgstr "Salario de Navidad de %(employee)s para %(year)s"
+
+#. module: l10n_do_payroll_christmas
+#: model:ir.actions.report,name:l10n_do_payroll_christmas.action_report_constancia_navidad
+#: model:ir.model,name:l10n_do_payroll_christmas.model_report_l10n_do_payroll_christmas_report_constancia_navidad
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll_christmas.report_constancia_navidad
+msgid "Christmas salary statement"
+msgstr "Constancia de salario de Navidad"
+
+#. module: l10n_do_payroll_christmas
+#: model:ir.model.fields,field_description:l10n_do_payroll_christmas.field_l10n_do_payroll_setup__christmas_uncapped
+#: model:ir.model.fields,field_description:l10n_do_payroll_christmas.field_res_company__l10n_do_christmas_uncapped
+msgid "Christmas salary: pay one twelfth without the cap"
+msgstr "Salario de Navidad: pagar la doceava parte sin tope"
+
+#. module: l10n_do_payroll_christmas
+#: model:ir.model,name:l10n_do_payroll_christmas.model_res_company
+msgid "Companies"
+msgstr "Empresas"
+
+#. module: l10n_do_payroll_christmas
+#: model:ir.model.fields,field_description:l10n_do_payroll_christmas.field_l10n_do_payroll_christmas_difference__company_id
+msgid "Company"
+msgstr "Empresa"
+
+#. module: l10n_do_payroll_christmas
+#: model:ir.model.fields,field_description:l10n_do_payroll_christmas.field_l10n_do_payroll_christmas_difference__complement_id
+msgid "Complement"
+msgstr "Complemento"
+
+#. module: l10n_do_payroll_christmas
+#: model:ir.model.fields,field_description:l10n_do_payroll_christmas.field_hr_payslip__l10n_do_christmas_origin_id
+msgid "Complements"
+msgstr "Complementos"
+
+#. module: l10n_do_payroll_christmas
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll_christmas.christmas_run_view_form
+msgid "Confirm payslips"
+msgstr "Confirmar nóminas"
+
+#. module: l10n_do_payroll_christmas
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll_christmas.christmas_difference_view_list
+msgid "Create complement"
+msgstr "Crear complemento"
+
+#. module: l10n_do_payroll_christmas
+#: model_terms:ir.actions.act_window,help:l10n_do_payroll_christmas.action_christmas_runs
+msgid "Create the Christmas payroll"
+msgstr "Cree la nómina de Navidad"
+
+#. module: l10n_do_payroll_christmas
+#: model:ir.model.fields,field_description:l10n_do_payroll_christmas.field_l10n_do_payroll_christmas_difference__create_uid
+msgid "Created by"
+msgstr "Creado por"
+
+#. module: l10n_do_payroll_christmas
+#: model:ir.model.fields,field_description:l10n_do_payroll_christmas.field_l10n_do_payroll_christmas_difference__create_date
+msgid "Created on"
+msgstr "Creado el"
+
+#. module: l10n_do_payroll_christmas
+#: model:ir.model.fields,field_description:l10n_do_payroll_christmas.field_l10n_do_payroll_christmas_difference__difference
+msgid "Difference"
+msgstr "Diferencia"
+
+#. module: l10n_do_payroll_christmas
+#: model:ir.actions.act_window,name:l10n_do_payroll_christmas.action_christmas_differences
+#: model:ir.ui.menu,name:l10n_do_payroll_christmas.menu_christmas_differences
+msgid "Differences"
+msgstr "Diferencias"
+
+#. module: l10n_do_payroll_christmas
+#: model:ir.model.fields,field_description:l10n_do_payroll_christmas.field_hr_employee__display_name
+#: model:ir.model.fields,field_description:l10n_do_payroll_christmas.field_hr_payslip__display_name
+#: model:ir.model.fields,field_description:l10n_do_payroll_christmas.field_hr_payslip_run__display_name
+#: model:ir.model.fields,field_description:l10n_do_payroll_christmas.field_l10n_do_payroll_christmas_difference__display_name
+#: model:ir.model.fields,field_description:l10n_do_payroll_christmas.field_l10n_do_payroll_setup__display_name
+#: model:ir.model.fields,field_description:l10n_do_payroll_christmas.field_report_l10n_do_payroll_christmas_report_constancia_navidad__display_name
+#: model:ir.model.fields,field_description:l10n_do_payroll_christmas.field_res_company__display_name
+msgid "Display Name"
+msgstr "Nombre mostrado"
+
+#. module: l10n_do_payroll_christmas
+#: model:ir.model,name:l10n_do_payroll_christmas.model_l10n_do_payroll_setup
+msgid "Dominican payroll settings"
+msgstr "Ajustes de nómina dominicana"
+
+#. module: l10n_do_payroll_christmas
+#: model:ir.model,name:l10n_do_payroll_christmas.model_hr_employee
+#: model:ir.model.fields,field_description:l10n_do_payroll_christmas.field_l10n_do_payroll_christmas_difference__employee_id
+msgid "Employee"
+msgstr "Empleado"
+
+#. module: l10n_do_payroll_christmas
+#. odoo-python
+#: code:addons/l10n_do_payroll_christmas/models/computation.py:0
+msgid "Exempt Christmas salary: %(exempt)s. Taxable part: %(taxable)s."
+msgstr "Salario de Navidad exento: %(exempt)s. Parte gravada: %(taxable)s."
+
+#. module: l10n_do_payroll_christmas
+#: model:ir.model.fields,field_description:l10n_do_payroll_christmas.field_hr_payslip__l10n_do_christmas_exempt
+msgid "Exempt from ISR"
+msgstr "Exento del ISR"
+
+#. module: l10n_do_payroll_christmas
+#: model:l10n_do.payroll.decision.option,name:l10n_do_payroll_christmas.decision_d12_exento_hasta_doceava
+msgid "Exempt up to one twelfth of the annual salary; the rest is taxable"
+msgstr "Exento hasta la doceava parte del salario anual; el resto está gravado"
+
+#. module: l10n_do_payroll_christmas
+#: model:l10n_do.payroll.decision.option,name:l10n_do_payroll_christmas.decision_d12_exento
+msgid ""
+"Exempt: the whole Christmas salary is exempt, even above five minimum wages"
+msgstr ""
+"Exento: todo el salario de Navidad está exento, aun por encima de cinco "
+"salarios mínimos"
+
+#. module: l10n_do_payroll_christmas
+#: model:ir.model.fields,help:l10n_do_payroll_christmas.field_hr_payslip_run__l10n_do_christmas_uncapped
+msgid ""
+"For each employee whose Christmas salary is limited to five minimum wages, "
+"the additional Christmas salary pays the rest of one twelfth of the year's "
+"ordinary salary (by agreement, CT art. 219)."
+msgstr ""
+"Para cada empleado cuyo salario de Navidad queda limitado a cinco salarios "
+"mínimos, el salario de Navidad adicional paga el resto de la doceava parte "
+"del salario ordinario del año (por acuerdo, CT art. 219)."
+
+#. module: l10n_do_payroll_christmas
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll_christmas.report_constancia_navidad
+msgid "For the employer"
+msgstr "Por el empleador"
+
+#. module: l10n_do_payroll_christmas
+#. odoo-python
+#: code:addons/l10n_do_payroll_christmas/models/payslip_run.py:0
+msgid "Give the year and the pay date of the Christmas salary."
+msgstr "Indique el año y la fecha de pago del salario de Navidad."
+
+#. module: l10n_do_payroll_christmas
+#: model:ir.model.fields,field_description:l10n_do_payroll_christmas.field_hr_employee__id
+#: model:ir.model.fields,field_description:l10n_do_payroll_christmas.field_hr_payslip__id
+#: model:ir.model.fields,field_description:l10n_do_payroll_christmas.field_hr_payslip_run__id
+#: model:ir.model.fields,field_description:l10n_do_payroll_christmas.field_l10n_do_payroll_christmas_difference__id
+#: model:ir.model.fields,field_description:l10n_do_payroll_christmas.field_l10n_do_payroll_setup__id
+#: model:ir.model.fields,field_description:l10n_do_payroll_christmas.field_report_l10n_do_payroll_christmas_report_constancia_navidad__id
+#: model:ir.model.fields,field_description:l10n_do_payroll_christmas.field_res_company__id
+msgid "ID"
+msgstr "ID"
+
+#. module: l10n_do_payroll_christmas
+#: model:l10n_do.payroll.decision.option,name:l10n_do_payroll_christmas.decision_d13_en_diciembre
+msgid ""
+"In the December Christmas payroll; when the contract ends the employer gives"
+" a written statement of the amount"
+msgstr ""
+"En la nómina de Navidad de diciembre; al terminar el contrato el empleador "
+"entrega una constancia escrita del monto"
+
+#. module: l10n_do_payroll_christmas
+#: model:l10n_do.payroll.decision,question:l10n_do_payroll_christmas.decision_d12
+msgid ""
+"Is the part of the Christmas salary above one twelfth of the annual salary "
+"exempt from ISR?"
+msgstr ""
+"¿La parte del salario de Navidad que supera la doceava parte del salario "
+"anual está exenta del ISR?"
+
+#. module: l10n_do_payroll_christmas
+#: model:l10n_do.payroll.decision.option,basis:l10n_do_payroll_christmas.decision_d11_minimo_empresa
+msgid ""
+"Labour Code art. 219; resolution CNS-01-2025 of the National Wage Committee."
+msgstr ""
+"Código de Trabajo art. 219; resolución CNS-01-2025 del Comité Nacional de "
+"Salarios."
+
+#. module: l10n_do_payroll_christmas
+#: model:l10n_do.payroll.decision.option,basis:l10n_do_payroll_christmas.decision_d13_con_liquidacion
+msgid "Labour Code art. 220: 20 December is the latest date to pay it."
+msgstr ""
+"Código de Trabajo art. 220: el 20 de diciembre es la fecha límite para "
+"pagarlo."
+
+#. module: l10n_do_payroll_christmas
+#: model:l10n_do.payroll.decision.option,basis:l10n_do_payroll_christmas.decision_d12_exento
+msgid "Labour Code art. 222, paragraph (Law 204-97)."
+msgstr "Código de Trabajo art. 222, párrafo (Ley 204-97)."
+
+#. module: l10n_do_payroll_christmas
+#: model:l10n_do.payroll.decision.option,basis:l10n_do_payroll_christmas.decision_d13_en_diciembre
+msgid "Labour Code arts. 220 and 221."
+msgstr "Código de Trabajo arts. 220 y 221."
+
+#. module: l10n_do_payroll_christmas
+#: model:ir.model.fields,field_description:l10n_do_payroll_christmas.field_l10n_do_payroll_christmas_difference__write_uid
+msgid "Last Updated by"
+msgstr "Última actualización por"
+
+#. module: l10n_do_payroll_christmas
+#: model:ir.model.fields,field_description:l10n_do_payroll_christmas.field_l10n_do_payroll_christmas_difference__write_date
+msgid "Last Updated on"
+msgstr "Última actualización el"
+
+#. module: l10n_do_payroll_christmas
+#: model:l10n_do.payroll.decision.option,basis:l10n_do_payroll_christmas.decision_d11_smn
+msgid "Law 87-01 art. 18."
+msgstr "Ley 87-01 art. 18."
+
+#. module: l10n_do_payroll_christmas
+#: model:ir.model.fields,field_description:l10n_do_payroll_christmas.field_hr_payslip__l10n_do_christmas_amount
+msgid "Legal Christmas salary"
+msgstr "Salario de Navidad legal"
+
+#. module: l10n_do_payroll_christmas
+#: model:ir.model.fields,field_description:l10n_do_payroll_christmas.field_hr_payslip__l10n_do_christmas_cap_option
+msgid "Minimum wage of the cap"
+msgstr "Salario mínimo del tope"
+
+#. module: l10n_do_payroll_christmas
+#. odoo-python
+#: code:addons/l10n_do_payroll_christmas/models/christmas.py:0
+msgid "Month projected at the wage in force: %(month)s, %(amount)s."
+msgstr "Mes proyectado con el salario vigente: %(month)s, %(amount)s."
+
+#. module: l10n_do_payroll_christmas
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll_christmas.christmas_run_view_form
+msgid "Navidad 2026"
+msgstr "Navidad 2026"
+
+#. module: l10n_do_payroll_christmas
+#: model_terms:ir.actions.act_window,help:l10n_do_payroll_christmas.action_christmas_differences
+msgid "No difference to review"
+msgstr "No hay diferencias que revisar"
+
+#. module: l10n_do_payroll_christmas
+#: model:ir.model.fields,field_description:l10n_do_payroll_christmas.field_hr_payslip__l10n_do_christmas_twelfth
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll_christmas.report_constancia_navidad
+msgid "One twelfth"
+msgstr "Doceava parte"
+
+#. module: l10n_do_payroll_christmas
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll_christmas.report_constancia_navidad
+msgid "Ordinary salary of the period"
+msgstr "Salario ordinario del período"
+
+#. module: l10n_do_payroll_christmas
+#: model:ir.model.fields,field_description:l10n_do_payroll_christmas.field_hr_payslip__l10n_do_christmas_ordinary
+msgid "Ordinary salary of the year"
+msgstr "Salario ordinario del año"
+
+#. module: l10n_do_payroll_christmas
+#: model:ir.model.fields,field_description:l10n_do_payroll_christmas.field_l10n_do_payroll_christmas_difference__paid
+msgid "Paid"
+msgstr "Pagado"
+
+#. module: l10n_do_payroll_christmas
+#: model:ir.model.fields,field_description:l10n_do_payroll_christmas.field_hr_payslip_run__l10n_do_pay_date
+msgid "Pay date"
+msgstr "Fecha de pago"
+
+#. module: l10n_do_payroll_christmas
+#: model:ir.model.fields,field_description:l10n_do_payroll_christmas.field_hr_payslip__l10n_do_christmas_uncapped
+#: model:ir.model.fields,field_description:l10n_do_payroll_christmas.field_hr_payslip_run__l10n_do_christmas_uncapped
+msgid "Pay one twelfth without the cap"
+msgstr "Pagar la doceava parte sin tope"
+
+#. module: l10n_do_payroll_christmas
+#: model:ir.model.fields,help:l10n_do_payroll_christmas.field_hr_payslip__l10n_do_christmas_complement
+msgid "Pays the difference found after December's payslip."
+msgstr "Paga la diferencia hallada después de la nómina de diciembre."
+
+#. module: l10n_do_payroll_christmas
+#: model:ir.model,name:l10n_do_payroll_christmas.model_hr_payslip
+msgid "Payslip"
+msgstr "Nómina"
+
+#. module: l10n_do_payroll_christmas
+#: model:ir.model,name:l10n_do_payroll_christmas.model_hr_payslip_run
+msgid "Payslip Batches"
+msgstr "Lotes de nómina"
+
+#. module: l10n_do_payroll_christmas
+#: model:ir.model.fields,field_description:l10n_do_payroll_christmas.field_hr_payslip__l10n_do_christmas_projected
+msgid "Projected months"
+msgstr "Meses proyectados"
+
+#. module: l10n_do_payroll_christmas
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll_christmas.report_constancia_navidad
+msgid "Received by the employee"
+msgstr "Recibido por el empleado"
+
+#. module: l10n_do_payroll_christmas
+#: model:ir.model.fields,field_description:l10n_do_payroll_christmas.field_l10n_do_payroll_christmas_difference__recomputed
+msgid "Recomputed"
+msgstr "Recalculado"
+
+#. module: l10n_do_payroll_christmas
+#: model:l10n_do.payroll.decision.option,basis:l10n_do_payroll_christmas.decision_d12_exento_hasta_doceava
+msgid "Regulation 139-98 art. 48."
+msgstr "Reglamento 139-98 art. 48."
+
+#. module: l10n_do_payroll_christmas
+#: model:l10n_do.payroll.decision.option,basis:l10n_do_payroll_christmas.decision_d11_minimo_micro
+msgid "Resolution CNS-01-2025, micro tier: the smallest amount the law sets."
+msgstr "Resolución CNS-01-2025, nivel micro: el menor monto que fija la ley."
+
+#. module: l10n_do_payroll_christmas
+#: model:ir.model.fields,field_description:l10n_do_payroll_christmas.field_hr_payslip__l10n_do_christmas_taxable
+msgid "Taxable for ISR"
+msgstr "Gravado por el ISR"
+
+#. module: l10n_do_payroll_christmas
+#: model:l10n_do.payroll.decision,condition:l10n_do_payroll_christmas.decision_d12
+msgid ""
+"The Christmas amounts of the year are above the year's ordinary salary ÷ 12."
+msgstr ""
+"Los montos de Navidad del año superan el salario ordinario del año ÷ 12."
+
+#. module: l10n_do_payroll_christmas
+#: model:ir.model.fields,help:l10n_do_payroll_christmas.field_hr_payslip__l10n_do_christmas_origin_id
+msgid "The Christmas payslip whose difference this complement pays."
+msgstr "La nómina de Navidad cuya diferencia paga este complemento."
+
+#. module: l10n_do_payroll_christmas
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll_christmas.christmas_run_view_form
+msgid ""
+"The Christmas salary is one twelfth of the ordinary salary the employee "
+"earned in the year, limited to five minimum wages; months from the pay "
+"date's month on that are not paid yet count at the wage in force. Employees "
+"who left are paid here only when the company pays leavers in December "
+"(decision D13)."
+msgstr ""
+"El salario de Navidad es la doceava parte del salario ordinario que el "
+"empleado devengó en el año, limitada a cinco salarios mínimos; los meses "
+"desde el mes de la fecha de pago que aún no se han pagado cuentan con el "
+"salario vigente. Quienes salieron de la empresa se pagan aquí solo cuando "
+"la empresa paga en diciembre a quienes salen (decisión D13)."
+
+#. module: l10n_do_payroll_christmas
+#. odoo-python
+#: code:addons/l10n_do_payroll_christmas/models/computation.py:0
+msgid ""
+"The Christmas salary is paid by 20 December at the latest (CT art. 220). Pay"
+" date: %(date)s."
+msgstr ""
+"El salario de Navidad se paga a más tardar el 20 de diciembre (CT art. "
+"220). Fecha de pago: %(date)s."
+
+#. module: l10n_do_payroll_christmas
+#. odoo-python
+#: code:addons/l10n_do_payroll_christmas/models/difference.py:0
+msgid ""
+"The Christmas salary of %(employee)s for %(year)s was %(paid)s; with "
+"December's payslip it comes to %(recomputed)s."
+msgstr ""
+"El salario de Navidad de %(employee)s para %(year)s fue %(paid)s; con la "
+"nómina de diciembre resulta %(recomputed)s."
+
+#. module: l10n_do_payroll_christmas
+#: model:ir.model.fields,help:l10n_do_payroll_christmas.field_hr_payslip__l10n_do_christmas_year
+msgid "The calendar year whose Christmas salary the payslip pays."
+msgstr "El año calendario cuyo salario de Navidad paga la nómina."
+
+#. module: l10n_do_payroll_christmas
+#: model:ir.model.fields,help:l10n_do_payroll_christmas.field_hr_payslip_run__l10n_do_pay_date
+msgid ""
+"The day the Christmas salary is paid: by 20 December at the latest (CT art. "
+"220)."
+msgstr ""
+"El día en que se paga el salario de Navidad: a más tardar el 20 de "
+"diciembre (CT art. 220)."
+
+#. module: l10n_do_payroll_christmas
+#: model:ir.model.fields,help:l10n_do_payroll_christmas.field_l10n_do_payroll_setup__christmas_uncapped
+#: model:ir.model.fields,help:l10n_do_payroll_christmas.field_res_company__l10n_do_christmas_uncapped
+msgid ""
+"The default of new Christmas runs: when the cap of five minimum wages "
+"applies, pay the rest of one twelfth of the year's ordinary salary as "
+"additional Christmas salary."
+msgstr ""
+"El valor inicial de las nuevas nóminas de Navidad: cuando se aplica el tope "
+"de cinco salarios mínimos, pagar el resto de la doceava parte del salario "
+"ordinario del año como salario de Navidad adicional."
+
+#. module: l10n_do_payroll_christmas
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll_christmas.report_constancia_navidad
+msgid ""
+"The employer states that this amount of Christmas salary is owed to the "
+"employee for the period above (Labour Code arts. 219 to 221)."
+msgstr ""
+"El empleador hace constar que adeuda al empleado este monto de salario de "
+"Navidad por el período indicado (Código de Trabajo arts. 219 a 221)."
+
+#. module: l10n_do_payroll_christmas
+#: model:l10n_do.payroll.decision.option,name:l10n_do_payroll_christmas.decision_d11_minimo_micro
+msgid ""
+"The lowest private non-sectorised minimum wage, that of micro companies"
+msgstr ""
+"El menor salario mínimo privado no sectorizado, el de las microempresas"
+
+#. module: l10n_do_payroll_christmas
+#: model:l10n_do.payroll.decision.option,name:l10n_do_payroll_christmas.decision_d11_minimo_empresa
+msgid ""
+"The minimum wage of the company's size tier or sector, the one that applies "
+"to the worker"
+msgstr ""
+"El salario mínimo del tamaño o del sector de la empresa, el que corresponde "
+"al trabajador"
+
+#. module: l10n_do_payroll_christmas
+#: model:l10n_do.payroll.decision.option,name:l10n_do_payroll_christmas.decision_d11_smn
+msgid ""
+"The national minimum wage for contributions that the TSS publishes, the "
+"average of the private minimum wages"
+msgstr ""
+"El salario mínimo nacional para cotizar que publica la TSS, el promedio de "
+"los salarios mínimos privados"
+
+#. module: l10n_do_payroll_christmas
+#. odoo-python
+#: code:addons/l10n_do_payroll_christmas/models/payslip_run.py:0
+msgid "The run is closed."
+msgstr "La nómina está cerrada."
+
+#. module: l10n_do_payroll_christmas
+#: model:l10n_do.payroll.decision,condition:l10n_do_payroll_christmas.decision_d11
+msgid ""
+"The year's ordinary salary ÷ 12 is above the smallest of the three caps."
+msgstr "El salario ordinario del año ÷ 12 supera el menor de los tres topes."
+
+#. module: l10n_do_payroll_christmas
+#. odoo-python
+#: code:addons/l10n_do_payroll_christmas/models/payslip_run.py:0
+msgid ""
+"These payslips stay in draft:\n"
+"%(lines)s"
+msgstr "Estas nóminas quedan en borrador:\n%(lines)s"
+
+#. module: l10n_do_payroll_christmas
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll_christmas.christmas_difference_view_search
+msgid "To pay"
+msgstr "A pagar"
+
+#. module: l10n_do_payroll_christmas
+#: model:ir.model.fields,field_description:l10n_do_payroll_christmas.field_l10n_do_payroll_christmas_difference__message
+msgid "Warning"
+msgstr "Advertencia"
+
+#. module: l10n_do_payroll_christmas
+#: model_terms:ir.actions.act_window,help:l10n_do_payroll_christmas.action_christmas_differences
+msgid ""
+"When December's payslip is confirmed, each Christmas salary of the year is "
+"computed again with the salary actually paid; a difference appears here."
+msgstr ""
+"Al confirmar la nómina de diciembre, cada salario de Navidad del año se "
+"calcula de nuevo con el salario realmente pagado; aquí aparece la "
+"diferencia."
+
+#. module: l10n_do_payroll_christmas
+#: model:l10n_do.payroll.decision,question:l10n_do_payroll_christmas.decision_d13
+msgid "When is the Christmas salary of an employee who leaves paid?"
+msgstr "¿Cuándo se paga el salario de Navidad de quien sale de la empresa?"
+
+#. module: l10n_do_payroll_christmas
+#: model:ir.model.fields,help:l10n_do_payroll_christmas.field_hr_payslip__l10n_do_christmas_uncapped
+msgid ""
+"When the cap of five minimum wages applies, the additional Christmas salary "
+"pays the rest of one twelfth of the year's ordinary salary."
+msgstr ""
+"Cuando se aplica el tope de cinco salarios mínimos, el salario de Navidad "
+"adicional paga el resto de la doceava parte del salario ordinario del año."
+
+#. module: l10n_do_payroll_christmas
+#: model:l10n_do.payroll.decision,question:l10n_do_payroll_christmas.decision_d11
+msgid "Which minimum wage limits the Christmas salary to five minimum wages?"
+msgstr ""
+"¿Qué salario mínimo limita el salario de Navidad a cinco salarios mínimos?"
+
+#. module: l10n_do_payroll_christmas
+#: model:l10n_do.payroll.decision.option,name:l10n_do_payroll_christmas.decision_d13_con_liquidacion
+msgid "With the settlement"
+msgstr "Con la liquidación"
+
+#. module: l10n_do_payroll_christmas
+#: model:ir.model.fields,field_description:l10n_do_payroll_christmas.field_l10n_do_payroll_christmas_difference__year
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll_christmas.christmas_difference_view_search
+msgid "Year"
+msgstr "Año"
+
+#. module: l10n_do_payroll_christmas
+#: model:ir.model.fields,field_description:l10n_do_payroll_christmas.field_hr_payslip__l10n_do_christmas_year
+#: model:ir.model.fields,field_description:l10n_do_payroll_christmas.field_hr_payslip_run__l10n_do_christmas_year
+msgid "Year of the Christmas salary"
+msgstr "Año del salario de Navidad"
+
+#. module: l10n_do_payroll_christmas
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll_christmas.report_constancia_navidad
+msgid "to"
+msgstr "al"

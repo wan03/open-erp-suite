@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2027 open-erp-suite contributors
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<!-- R55, R60, R90: payroll officers read every employee's vacations and their
+     allocations, to pay them and to list the pending ones. -->
+<odoo>
+    <record id="rule_vacation_leave_payroll" model="ir.rule">
+        <field name="name">Vacations: payroll officers</field>
+        <field name="model_id" ref="hr_holidays.model_hr_leave" />
+        <field
+            name="domain_force"
+        >[('holiday_status_id.l10n_do_vacation', '=', True)]</field>
+        <field name="groups" eval="[(4, ref('payroll.group_payroll_user'))]" />
+        <field name="perm_read" eval="True" />
+        <field name="perm_write" eval="False" />
+        <field name="perm_create" eval="False" />
+        <field name="perm_unlink" eval="False" />
+    </record>
+    <record id="rule_vacation_allocation_payroll" model="ir.rule">
+        <field name="name">Vacation allocations: payroll officers</field>
+        <field name="model_id" ref="hr_holidays.model_hr_leave_allocation" />
+        <field
+            name="domain_force"
+        >[('holiday_status_id.l10n_do_vacation', '=', True)]</field>
+        <field name="groups" eval="[(4, ref('payroll.group_payroll_user'))]" />
+        <field name="perm_read" eval="True" />
+        <field name="perm_write" eval="False" />
+        <field name="perm_create" eval="False" />
+        <field name="perm_unlink" eval="False" />
+    </record>
+</odoo>

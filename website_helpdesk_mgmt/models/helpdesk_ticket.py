@@ -57,6 +57,10 @@ class HelpdeskTicket(models.Model):
             limit = DEFAULT_LIMIT
         if limit <= 0:
             return
+        # Another module may prepare the same form twice in one request, as
+        # website_crm does: count it once.
+        if getattr(request, "_website_helpdesk_counted", False):
+            return
         key = self._website_form_visitor_key(request)
         submissions = self.env["website.helpdesk.submission"].sudo()
         sent = submissions.search_count(
@@ -73,3 +77,4 @@ class HelpdeskTicket(models.Model):
                 )
             )
         submissions.create({"visitor_key": key})
+        request._website_helpdesk_counted = True

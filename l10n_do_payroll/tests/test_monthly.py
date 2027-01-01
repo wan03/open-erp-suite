@@ -843,9 +843,10 @@ class TestStructure(DoMonthlyCase):
 
     def test_r42_unknown_input_refused(self):
         """R42: a typed input whose code is not in the structure is refused,
-        naming the code."""
-        slip = self.new_payslip(self.ana, 2026, 3, inputs={"DO_HEX35": 1000.0})
-        self.assertIn("DO_HEX35", self.compute_error(slip))
+        naming the code. The code is one that no module defines, so that the
+        test holds whatever modules are installed (issue #347)."""
+        slip = self.new_payslip(self.ana, 2026, 3, inputs={"DO_NO_DEFINIDO": 1000.0})
+        self.assertIn("DO_NO_DEFINIDO", self.compute_error(slip))
 
     def test_r56_monthly_only(self):
         """R56: the monthly structure refuses other pay schedules and periods that
