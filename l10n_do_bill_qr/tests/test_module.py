@@ -28,7 +28,7 @@ class TestDependencies(NoNetworkCase):
         declared; pypdfium2 is not, because it is optional."""
         python = get_manifest(MODULE)["external_dependencies"]["python"]
         self.assertIn("zxing-cpp", python)
-        self.assertIn("pypdf", python)
+        self.assertIn("pypdf<7", python)
         self.assertNotIn("pypdfium2", [name.split("=")[0].strip() for name in python])
 
     def test_r14_finder_imports_no_odoo(self):

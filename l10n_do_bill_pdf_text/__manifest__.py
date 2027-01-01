@@ -10,7 +10,9 @@
     "development_status": "Alpha",
     "countries": ["do"],
     "depends": ["l10n_do_ecf_receiver_import"],
-    "external_dependencies": {"python": ["pypdf"]},
+    # Where PyPDF2 2.x is missing (Python 3.10, 3.13), Odoo uses pypdf for every
+    # PDF once it is installed, and OCA's sign_oca cannot sign with pypdf 7.
+    "external_dependencies": {"python": ["pypdf<7"]},
     "data": [
         "security/ir.model.access.csv",
         "security/l10n_do_bill_pdf_text_security.xml",

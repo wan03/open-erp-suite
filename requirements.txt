@@ -6,6 +6,6 @@ numpy>=1.15
 openpyxl
 pdfminer.six
 phonenumbers
-pypdf
+pypdf<7
 vobject
 zxing-cpp

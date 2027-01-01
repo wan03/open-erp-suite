@@ -45,7 +45,9 @@ class TestSource(SignWorkflowCommon):
         )
         reader = PdfReader(io.BytesIO(pdf))
         self.assertEqual(len(reader.pages), 4)
-        text = reader.pages[2].extractText()
+        page = reader.pages[2]
+        # PyPDF2 or pypdf, whichever Odoo uses
+        text = (getattr(page, "extract_text", None) or page.extractText)()
         self.assertIn("Página de firmas de Presupuesto S00001", text)
         self.assertIn("S00001", text)
         self.assertIn("01/03/2027", text)

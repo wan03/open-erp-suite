@@ -14,7 +14,9 @@
     "depends": ["l10n_do_bill_pdf_text"],
     # R1: zxing-cpp decodes; pypdf takes the images out of PDF pages (R31.1).
     # pypdfium2 is optional (Q2) and imported only when present (R31.3).
-    "external_dependencies": {"python": ["pypdf", "zxing-cpp"]},
+    # Where PyPDF2 2.x is missing (Python 3.10, 3.13), Odoo uses pypdf for every
+    # PDF once it is installed, and OCA's sign_oca cannot sign with pypdf 7.
+    "external_dependencies": {"python": ["pypdf<7", "zxing-cpp"]},
     "data": [
         "views/l10n_do_bill_reading_views.xml",
         "views/l10n_do_bill_settings_views.xml",

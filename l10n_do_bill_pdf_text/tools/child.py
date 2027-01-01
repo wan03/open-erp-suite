@@ -27,6 +27,8 @@ PRELOAD = (
     "pypdf.filters",
     "pypdf.generic",
     "pypdf._crypt_providers",
+    # A protected PDF: cryptography finds its backend at the first decryption
+    "cryptography.hazmat.backends.openssl",
     "pypdf._text_extraction",
     "pypdf._cmap",
     "pypdf._text_extraction._text_extractor",

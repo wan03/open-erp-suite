@@ -1057,7 +1057,7 @@ class SignOcaRequest(models.Model):
         writer = PdfWriter()
         for page in reader.pages:
             box = page.mediaBox
-            left, bottom = float(box.getLowerLeft_x()), float(box.getLowerLeft_y())
+            left, bottom = float(box[0]), float(box[1])
             width, height = float(box.getWidth()), float(box.getHeight())
             buffer = io.BytesIO()
             overlay = canvas.Canvas(buffer, pagesize=(left + width, bottom + height))
