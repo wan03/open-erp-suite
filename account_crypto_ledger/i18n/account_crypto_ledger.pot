@@ -1640,6 +1640,11 @@ msgid "Linked document"
 msgstr ""
 
 #. module: account_crypto_ledger
+#: model:ir.model.fields.selection,name:account_crypto_ledger.selection__account_crypto_place__network__liquid
+msgid "Liquid"
+msgstr ""
+
+#. module: account_crypto_ledger
 #: model:ir.ui.menu,name:account_crypto_ledger.menu_crypto_log
 msgid "Log"
 msgstr ""

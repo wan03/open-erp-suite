@@ -67,3 +67,56 @@ class TestTours(CryptoConversionCommon, HttpCase):
         self.assertEqual(request.state, "approved")
         self.assertEqual(request.approver_id, self.beto)
         self.assertFalse(account.dry_run)
+
+    def test_tour_292_key_refused(self):
+        """Issue #292, point 1: Ana sees why the exchange account went back
+        to dry run, checks the permissions (the refusal is lifted, dry run
+        stays on) and turns dry run off; with the two-person rule, Beto
+        approves."""
+        account = self.account
+        account.with_context(crypto_change_apply=True).enabled = True
+        account.action_check_access()
+        account._crypto_key_refused("auth", "Rechazo de ejemplo (auth)")
+        self.assertTrue(account.dry_run)
+        self.start_tour(
+            ACTION % "exchange_account" + f"/{account.id}",
+            "account_crypto_conversion_key_refused_tour",
+            login="ana_admin",
+        )
+        self.assertFalse(account.key_refused_at)
+        self.assertTrue(account.access_passed)
+        self.assertTrue(account.dry_run, "a person turns it off, with approval")
+        request = self.env["account.crypto.change.request"].search(
+            [
+                ("res_model", "=", account._name),
+                ("res_id", "=", account.id),
+                ("state", "=", "pending"),
+            ]
+        )
+        self.assertEqual(request.requester_id, self.ana)
+        request.with_user(self.beto).action_approve()
+        self.assertFalse(account.dry_run)
+
+    def test_tour_292_retry(self):
+        """Issue #292, point 2: Ana sees that the exchange refused an order
+        and that its queue is held, then retries; the log names her."""
+        self.company.with_context(crypto_change_apply=True).write(
+            {"crypto_live_conversions": True}
+        )
+        self.account.with_context(crypto_change_apply=True).enabled = True
+        conversion = self.Conversion._crypto_create(
+            self.rule, 200000, {"state": "draft"}
+        )
+        conversion._crypto_finish("failed", "Rechazo de ejemplo (min_size)")
+        self.rule._crypto_hold_refused(
+            conversion, "min_size", "Rechazo de ejemplo (min_size)"
+        )
+        self.start_tour(
+            ACTION % "conversion_rule" + f"/{self.rule.id}",
+            "account_crypto_conversion_retry_tour",
+            login="ana_admin",
+        )
+        self.assertFalse(self.rule.refused_conversion_id)
+        row = self.Log.search([("kind", "=", "retry")])
+        self.assertIn("Ana Admin", row.summary)
+        self.assertIn(conversion.name, row.summary)

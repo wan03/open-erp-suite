@@ -22,6 +22,9 @@ class Collector:
 
     def __init__(self):
         self.errors = []
+        # (code, message) of the checks of severity error (section I): they do not
+        # stop the computation, they stop the confirmation
+        self.check_errors = []
         # (code, message) of warnings (D-W1, D-W2) and information (D-I1...)
         self.warnings = []
         self.infos = []
@@ -35,6 +38,10 @@ class Collector:
     def error(self, message):
         if message not in self.errors:
             self.errors.append(message)
+
+    def check_error(self, code, message):
+        if (code, message) not in self.check_errors:
+            self.check_errors.append((code, message))
 
     def warning(self, code, message):
         if (code, message) not in self.warnings:

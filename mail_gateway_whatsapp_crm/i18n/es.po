@@ -90,10 +90,82 @@ msgid "Whatsapp Gateway services"
 msgstr "Servicios de pasarela de WhatsApp"
 
 #. module: mail_gateway_whatsapp_crm
+#. odoo-python
+#: code:addons/mail_gateway_whatsapp_crm/models/mail_gateway.py:0
+msgid "Choose the sales team that receives the leads of this number."
+msgstr "Elija el equipo de ventas que recibe los leads de este número."
+
+#. module: mail_gateway_whatsapp_crm
+#. odoo-python
+#: code:addons/mail_gateway_whatsapp_crm/models/discuss_channel.py:0
+msgid "Conversation linked to %(lead)s."
+msgstr "Conversación enlazada a %(lead)s."
+
+#. module: mail_gateway_whatsapp_crm
+#: model:ir.model.fields.selection,name:mail_gateway_whatsapp_crm.selection__mail_gateway__whatsapp_route__sales
+msgid "Create or continue a lead"
+msgstr "Crear o continuar un lead"
+
+#. module: mail_gateway_whatsapp_crm
+#: model:ir.model,name:mail_gateway_whatsapp_crm.model_discuss_channel
+msgid "Discussion Channel"
+msgstr "Canal de conversación"
+
+#. module: mail_gateway_whatsapp_crm
+#. odoo-javascript
+#: code:addons/mail_gateway_whatsapp_crm/static/src/js/channel_commands.esm.js:0
+msgid "Link this conversation to a lead (/ventas, or /ventas and a lead id)"
+msgstr ""
+"Enlazar esta conversación a un lead (/ventas, o /ventas y el número del lead)"
+
+#. module: mail_gateway_whatsapp_crm
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_crm.field_mail_gateway__whatsapp_route
+msgid "New messages without a document"
+msgstr "Mensajes nuevos sin documento"
+
+#. module: mail_gateway_whatsapp_crm
+#. odoo-python
+#: code:addons/mail_gateway_whatsapp_crm/models/discuss_channel.py:0
+msgid "No lead %(text)s was found."
+msgstr "No se encontró el lead %(text)s."
+
+#. module: mail_gateway_whatsapp_crm
+#: model:ir.model.fields,help:mail_gateway_whatsapp_crm.field_mail_gateway__whatsapp_route
+msgid ""
+"One number serves sales or support, never both. For both, use two numbers."
+msgstr ""
+"Un número atiende ventas o soporte, nunca ambos. Para ambos use dos números."
+
+#. module: mail_gateway_whatsapp_crm
+#. odoo-python
+#: code:addons/mail_gateway_whatsapp_crm/models/discuss_channel.py:0
+msgid "Only WhatsApp agents who sell can use this command."
+msgstr "Solo los agentes de WhatsApp que venden pueden usar este comando."
+
+#. module: mail_gateway_whatsapp_crm
+#. odoo-python
+#: code:addons/mail_gateway_whatsapp_crm/models/discuss_channel.py:0
+msgid "The WhatsApp conversation moved to %(lead)s."
+msgstr "La conversación de WhatsApp pasó a %(lead)s."
+
+#. module: mail_gateway_whatsapp_crm
+#. odoo-python
+#: code:addons/mail_gateway_whatsapp_crm/models/discuss_channel.py:0
+msgid "This number has no sales team for hand-overs."
+msgstr "Este número no tiene un equipo de ventas para traspasos."
+
+#. module: mail_gateway_whatsapp_crm
+#: model:ir.model,name:mail_gateway_whatsapp_crm.model_res_users
+msgid "User"
+msgstr "Usuario"
+
+#. module: mail_gateway_whatsapp_crm
 #: model:ir.model.fields,help:mail_gateway_whatsapp_crm.field_mail_gateway__whatsapp_lead_team_id
 msgid ""
-"When set, a message that reaches no document creates a lead in this sales "
-"team, or goes to the open lead of its contact."
+"With the route that creates leads, a message that reaches no document "
+"creates a lead in this sales team, or goes to the open lead of its contact. "
+"With another route it only serves the /ventas command."
 msgstr ""
-"Si se indica, un mensaje que no llega a ningún documento crea un lead en "
-"este equipo de ventas, o se agrega al lead abierto de su contacto."
+"Con la ruta que crea leads, un mensaje que no llega a ningún documento crea "
+"un lead en este equipo de ventas o va al lead abierto de su contacto. Con "
+"otra ruta solo sirve para el comando /ventas."

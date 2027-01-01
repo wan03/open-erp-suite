@@ -93,3 +93,6 @@ docs/_build/
 !/distribution/secrets/README
 /distribution/.env
 /distribution/backups/
+
+# Working copies that coding agents make
+.claude/worktrees/

@@ -131,6 +131,19 @@ class PaymentProvider(models.Model):
         selection=const.GOODS_CATEGORIES,
         default="Z000",
     )
+    # R80 (S3): where the customer pays.
+    binance_checkout_page = fields.Selection(
+        string="Payment Screen",
+        selection=[
+            ("binance", "Binance's page"),
+            ("own", "Own page with QR code"),
+        ],
+        default="binance",
+        required=True,
+        help="Binance's page sends the customer to Binance's checkout. The own page "
+        "stays on this website and shows a QR code, a button to open the Binance app "
+        "and a link to Binance's web checkout.",
+    )
     # R53: certificate store.
     binance_cert_new = fields.Json(
         string="New Certificates", copy=False, groups="base.group_system"

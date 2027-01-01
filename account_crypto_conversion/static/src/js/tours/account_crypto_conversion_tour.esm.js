@@ -161,3 +161,76 @@ tours.add("account_crypto_conversion_approve_tour", {
         },
     ],
 });
+
+/* Issue #292, point 1: the exchange refused the key; the account is back in
+ * dry run and says why. A passed access check lifts the stop but leaves dry
+ * run on; turning it off waits for a second administrator. */
+tours.add("account_crypto_conversion_key_refused_tour", {
+    steps: () => [
+        {
+            content: "The form says the exchange refused the key, and why",
+            trigger:
+                ".o_crypto_key_refused:contains('El exchange rechazó la clave'):contains('Rechazo de ejemplo')",
+        },
+        {
+            content: "The account is back in dry run",
+            trigger: ".o_form_view div[name='dry_run'] input:checked",
+        },
+        {
+            content: "Check the key's permissions",
+            trigger:
+                "button[name='action_check_access']:contains('Verificar permisos')",
+            run: "click",
+        },
+        {
+            content: "The check passed: the refusal is lifted",
+            trigger: ".o_form_view:not(:has(.o_crypto_key_refused))",
+        },
+        {
+            content: "The account is still in dry run",
+            trigger: ".o_form_view div[name='dry_run'] input:checked",
+        },
+        {
+            content: "A person turns off dry run",
+            trigger: ".o_form_view div[name='dry_run'] input",
+            run: "click",
+        },
+        {
+            content: "Save",
+            trigger: ".o_form_button_save",
+            run: "click",
+        },
+        {
+            content: "The change waits for a second administrator",
+            trigger:
+                ".o_crypto_pending_request:contains('espera la aprobación de otro administrador')",
+        },
+    ],
+});
+
+/* Issue #292, point 2: the exchange refused an order; the rule holds its
+ * queue and says why; a person retries. */
+tours.add("account_crypto_conversion_retry_tour", {
+    steps: () => [
+        {
+            content: "The rule says the queue is held, and why",
+            trigger:
+                ".o_crypto_rule_status:contains('no se vuelve a enviar'):contains('Rechazo de ejemplo')",
+        },
+        {
+            content: "The refused conversion is shown",
+            trigger: ".o_form_view div[name='refused_conversion_id']:contains('CNV/')",
+        },
+        {
+            content: "Only Retry is offered, not Run now",
+            trigger:
+                ".o_form_view:not(:has(button[name='action_run_now'])) button[name='action_retry']:contains('Reintentar')",
+            run: "click",
+        },
+        {
+            content: "The queue is no longer held; the rule ran again",
+            trigger:
+                ".o_form_view:not(:has(button[name='action_retry'])) .o_crypto_rule_status:contains('Nada que convertir')",
+        },
+    ],
+});

@@ -1,4 +1,5 @@
 from . import test_order
+from . import test_own_page
 from . import test_provider
 from . import test_refunds
 from . import test_signing

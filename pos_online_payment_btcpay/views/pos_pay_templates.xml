@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 open-erp-suite contributors
+     License GPL-3.0 or later (https://www.gnu.org/licenses/gpl). -->
+<odoo>
+    <!-- R111: the customer's phone while the network confirms the payment. The
+         page reloads itself every 5 seconds; the server then answers with
+         Community's success page, or with the cancel or error text of R41. -->
+    <template id="pay_waiting" name="Crypto payment: waiting for the network">
+        <t t-call="portal.frontend_layout">
+            <t t-set="head">
+                <meta http-equiv="refresh" content="5" />
+            </t>
+            <t t-set="no_footer" t-value="1" />
+            <t t-set="no_header" t-value="1" />
+            <div class="wrap">
+                <div class="container d-flex flex-column vh-100 pb-3">
+                    <div class="row flex-grow-1">
+                        <div class="col mt-3">
+                            <div
+                                class="o_btcpay_pos_waiting alert alert-info d-flex gap-3 align-items-center"
+                                role="status"
+                            >
+                                <div
+                                    class="spinner-border spinner-border-sm flex-shrink-0"
+                                    aria-hidden="true"
+                                />
+                                <strong
+                                >Payment received. Waiting for the network confirmation…</strong>
+                            </div>
+                            <p t-if="status_message" t-out="status_message" />
+                            <div class="row row-cols-1 row-cols-sm-2">
+                                <div class="col fw-bold">Amount</div>
+                                <div
+                                    class="col mb-2 text-start text-sm-end"
+                                    t-out="amount"
+                                    t-options="{'widget': 'monetary', 'display_currency': currency}"
+                                />
+                                <div class="col fw-bold">Order</div>
+                                <div
+                                    class="col mb-2 text-start text-sm-end"
+                                    t-out="order_reference"
+                                />
+                                <div class="col fw-bold">Payment reference</div>
+                                <div
+                                    class="col mb-2 text-start text-sm-end"
+                                    t-out="tx_reference"
+                                />
+                            </div>
+                            <p class="text-muted small">
+                                This page updates itself. You can keep it open.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </t>
+    </template>
+    <!-- R115, as decided on issue #290: the payment arrived for an order that
+         cannot take it (gone, cancelled, already paid or in a closed
+         session). The customer speaks to the staff: nothing here looks like
+         a finished purchase, because the cashier has no paid order. -->
+    <template id="pay_orphan" name="Crypto payment: speak to the staff">
+        <t t-call="portal.frontend_layout">
+            <t t-set="no_footer" t-value="1" />
+            <t t-set="no_header" t-value="1" />
+            <div class="wrap">
+                <div class="container d-flex flex-column vh-100 pb-3">
+                    <div class="row flex-grow-1">
+                        <div class="col mt-3">
+                            <div
+                                class="o_btcpay_pos_orphan alert alert-warning"
+                                role="status"
+                            >
+                                <h4
+                                    class="alert-heading"
+                                >Payment received: please speak to the staff</h4>
+                                <p
+                                    class="mb-0"
+                                >We received your payment, but this order can no longer take it. Please speak to the staff: they will apply the payment to your purchase or return your money.</p>
+                            </div>
+                            <div class="row row-cols-1 row-cols-sm-2">
+                                <div class="col fw-bold">Amount received</div>
+                                <div
+                                    class="col mb-2 text-start text-sm-end"
+                                    t-out="amount"
+                                    t-options="{'widget': 'monetary', 'display_currency': currency}"
+                                />
+                                <t t-if="order_reference">
+                                    <div class="col fw-bold">Order</div>
+                                    <div
+                                        class="col mb-2 text-start text-sm-end"
+                                        t-out="order_reference"
+                                    />
+                                </t>
+                                <div class="col fw-bold">Payment reference</div>
+                                <div
+                                    class="col mb-2 text-start text-sm-end"
+                                    t-out="tx_reference"
+                                />
+                            </div>
+                            <p class="text-muted small">
+                                Show this page to the staff.
+                            </p>
+                        </div>
+                    </div>
+                    <div t-if="exit_route" class="row g-2 row-cols-1">
+                        <div class="col col-sm-auto me-auto">
+                            <a
+                                role="button"
+                                class="btn btn-lg btn-light border w-100"
+                                t-att-href="exit_route"
+                            >Back</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </t>
+    </template>
+</odoo>

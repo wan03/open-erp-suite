@@ -130,6 +130,10 @@ class RentalReturnCommon(TransactionCase):
         cls.env["account.chart.template"].try_loading(
             "generic_coa", company=company, install_demo=False
         )
+        # Loading a chart gives the company the currency of its fiscal
+        # country; T0 wants DOP (maintainer's answer on #269). No entry is
+        # posted yet, so the currency may still change.
+        company.currency_id = currency
         return company
 
     @classmethod

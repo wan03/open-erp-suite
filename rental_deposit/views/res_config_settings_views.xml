@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!-- Copyright 2026 open-erp-suite contributors
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <record id="res_config_settings_view_form" model="ir.ui.view">
+        <field name="name">res.config.settings.form.rental_deposit</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="rental_base.res_config_settings_view_form" />
+        <field name="arch" type="xml">
+            <xpath expr="//app[@name='rental_base']" position="inside">
+                <block title="Security deposits" name="rental_deposit_settings">
+                    <!-- R92 -->
+                    <setting
+                        id="rental_deposit_account_setting"
+                        string="Customer deposits account"
+                        help="A current liability account, with reconciliation, where the deposits received are held until they are applied or returned."
+                    >
+                        <field name="rental_deposit_account_id" />
+                        <div class="mt8">
+                            <button
+                                name="action_rental_deposit_create_account"
+                                type="object"
+                                string="Create account"
+                                icon="oi-arrow-right"
+                                class="btn-link"
+                                invisible="rental_deposit_account_id"
+                            />
+                        </div>
+                    </setting>
+                    <!-- R87, R88 -->
+                    <setting
+                        id="rental_deposit_mode_setting"
+                        string="Default deposit mode"
+                        help="How the deposit of a new rental order is computed."
+                    >
+                        <field name="rental_deposit_mode_default" />
+                        <div class="mt8">
+                            <label
+                                for="rental_deposit_due_default"
+                                class="o_light_label me-2"
+                            />
+                            <field name="rental_deposit_due_default" />
+                        </div>
+                    </setting>
+                    <!-- R97, R102, R103 -->
+                    <setting
+                        id="rental_deposit_accounting_setting"
+                        string="Deposit accounting"
+                        help="Product of deposit invoices, journal of the applications, and account of settlement differences."
+                    >
+                        <div class="row mt8">
+                            <label
+                                for="rental_deposit_product_id"
+                                class="col-lg-5 o_light_label"
+                            />
+                            <field name="rental_deposit_product_id" />
+                        </div>
+                        <div class="row">
+                            <label
+                                for="rental_deposit_apply_journal_id"
+                                class="col-lg-5 o_light_label"
+                            />
+                            <field name="rental_deposit_apply_journal_id" />
+                        </div>
+                        <div class="row">
+                            <label
+                                for="rental_deposit_difference_account_id"
+                                class="col-lg-5 o_light_label"
+                            />
+                            <field name="rental_deposit_difference_account_id" />
+                        </div>
+                    </setting>
+                    <!-- R90, R98, R105, R34 -->
+                    <setting
+                        id="rental_deposit_emails_setting"
+                        string="Deposit emails"
+                        help="Emails sent to the customer."
+                    >
+                        <div>
+                            <field name="rental_deposit_send_request" />
+                            <label
+                                for="rental_deposit_send_request"
+                                class="o_light_label"
+                            />
+                        </div>
+                        <div>
+                            <field name="rental_deposit_send_receipt" />
+                            <label
+                                for="rental_deposit_send_receipt"
+                                class="o_light_label"
+                            />
+                        </div>
+                        <div>
+                            <field name="rental_deposit_send_settlement" />
+                            <label
+                                for="rental_deposit_send_settlement"
+                                class="o_light_label"
+                            />
+                        </div>
+                    </setting>
+                    <!-- R100 -->
+                    <setting
+                        id="rental_deposit_settle_days_setting"
+                        string="Days to settle the deposit after the return"
+                        help="After these days without a settlement, the salesperson gets a to-do."
+                    >
+                        <field name="rental_deposit_settle_days" />
+                    </setting>
+                </block>
+            </xpath>
+        </field>
+    </record>
+</odoo>

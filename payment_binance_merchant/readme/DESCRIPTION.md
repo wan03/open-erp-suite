@@ -4,6 +4,11 @@ Pay merchant account.
 - A customer who pays a document online can choose Binance Pay. The module creates an
   order in Binance and sends the customer to Binance's checkout page, where they pay
   from the Binance app, a QR code or the web.
+- Instead of Binance's checkout page, the customer can stay on this website, on a page
+  that shows the amount, a QR code to scan with the Binance app, a button that opens
+  the app (shown first on a phone), a link to Binance's web checkout and the time left
+  to pay. The QR code is drawn on this server. The page needs the transaction's access
+  token, and moves on by itself once the payment is confirmed.
 - Binance confirms the payment with a signed notification. The module checks the
   signature with Binance's platform certificate, checks the amount and currency, and
   marks the payment confirmed, cancelled or in error.
