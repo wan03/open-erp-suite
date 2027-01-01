@@ -1,0 +1,5 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_hours_sheet_user,hours sheet user,model_l10n_do_payroll_hours_sheet,payroll.group_payroll_user,1,1,1,1
+access_hours_line_user,hours line user,model_l10n_do_payroll_hours_line,payroll.group_payroll_user,1,1,1,1
+access_hours_result_user,hours result user,model_l10n_do_payroll_hours_result,payroll.group_payroll_user,1,0,0,0
+access_hours_detail_user,hours detail user,model_l10n_do_payroll_hours_detail,payroll.group_payroll_user,1,1,1,1

@@ -1,0 +1,839 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2027-01-01 02:22+0000\n"
+"PO-Revision-Date: 2027-01-01 02:22+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: l10n_do_payroll_overtime
+#. odoo-python
+#: code:addons/l10n_do_payroll_overtime/models/hours_sheet.py:0
+msgid "%(employee)s, week of %(day)s"
+msgstr "%(employee)s, semana del %(day)s"
+
+#. module: l10n_do_payroll_overtime
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll_overtime.hours_sheet_view_form
+msgid "<span>Decisions this week needs without an answer: </span>"
+msgstr "<span>Decisiones sin respuesta que necesita esta semana: </span>"
+
+#. module: l10n_do_payroll_overtime
+#: model:l10n_do.payroll.decision,condition:l10n_do_payroll_overtime.decision_d16
+msgid "A sheet with hours worked on a public holiday."
+msgstr "Una hoja con horas trabajadas en un día feriado."
+
+#. module: l10n_do_payroll_overtime
+#: model:l10n_do.payroll.decision,condition:l10n_do_payroll_overtime.decision_d17
+msgid "A sheet with weekly-rest hours whose worker chose pay."
+msgstr ""
+"Una hoja con horas en el descanso semanal cuyo trabajador eligió el pago."
+
+#. module: l10n_do_payroll_overtime
+#. odoo-python
+#: code:addons/l10n_do_payroll_overtime/models/hours_sheet.py:0
+msgid "A week starts on a Monday (R40)."
+msgstr "La semana empieza un lunes (R40)."
+
+#. module: l10n_do_payroll_overtime
+#: model:l10n_do.payroll.decision,condition:l10n_do_payroll_overtime.decision_d14
+msgid ""
+"A week whose hours beyond each day's schedule are more than its hours beyond"
+" the week's schedule."
+msgstr ""
+"Una semana cuyas horas por encima del horario de cada día son más que sus "
+"horas por encima del horario de la semana."
+
+#. module: l10n_do_payroll_overtime
+#: model:l10n_do.payroll.decision,condition:l10n_do_payroll_overtime.decision_d15
+msgid "A week with a shift for which the two options give different hours."
+msgstr ""
+"Una semana con una jornada para la que las dos opciones dan horas distintas."
+
+#. module: l10n_do_payroll_overtime
+#: model:ir.model.fields,field_description:l10n_do_payroll_overtime.field_l10n_do_payroll_hours_sheet__message_needaction
+msgid "Action Needed"
+msgstr "Acción requerida"
+
+#. module: l10n_do_payroll_overtime
+#: model:ir.model.fields,field_description:l10n_do_payroll_overtime.field_l10n_do_payroll_hours_detail__amount
+msgid "Amount"
+msgstr "Monto"
+
+#. module: l10n_do_payroll_overtime
+#: model:ir.model.constraint,message:l10n_do_payroll_overtime.constraint_l10n_do_payroll_hours_sheet_employee_week_unique
+msgid "An employee has one hours sheet per week."
+msgstr "Un empleado tiene una sola hoja de horas por semana."
+
+#. module: l10n_do_payroll_overtime
+#. odoo-python
+#: code:addons/l10n_do_payroll_overtime/models/hours_sheet.py:0
+msgid "An interval ends after it starts."
+msgstr "Un intervalo termina después de empezar."
+
+#. module: l10n_do_payroll_overtime
+#. odoo-python
+#: code:addons/l10n_do_payroll_overtime/models/hours_sheet.py:0
+msgid ""
+"An interval of the week of %(day)s lies between Monday 00:00 and Sunday "
+"24:00 of that week."
+msgstr ""
+"Un intervalo de la semana del %(day)s está entre el lunes a las 00:00 y el "
+"domingo a las 24:00 de esa semana."
+
+#. module: l10n_do_payroll_overtime
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll_overtime.hours_sheet_view_form
+msgid "Approve"
+msgstr "Aprobar"
+
+#. module: l10n_do_payroll_overtime
+#: model:ir.model.fields.selection,name:l10n_do_payroll_overtime.selection__l10n_do_payroll_hours_sheet__state__aprobada
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll_overtime.hours_sheet_view_search
+msgid "Approved"
+msgstr "Aprobada"
+
+#. module: l10n_do_payroll_overtime
+#: model:ir.model.fields,field_description:l10n_do_payroll_overtime.field_l10n_do_payroll_hours_sheet__approved_on
+msgid "Approved On"
+msgstr "Aprobada el"
+
+#. module: l10n_do_payroll_overtime
+#: model:ir.model.fields,field_description:l10n_do_payroll_overtime.field_l10n_do_payroll_hours_sheet__approved_by_id
+msgid "Approved by"
+msgstr "Aprobada por"
+
+#. module: l10n_do_payroll_overtime
+#: model:ir.model.fields,field_description:l10n_do_payroll_overtime.field_l10n_do_payroll_hours_sheet__message_attachment_count
+msgid "Attachment Count"
+msgstr "Número de adjuntos"
+
+#. module: l10n_do_payroll_overtime
+#: model:ir.model.fields,field_description:l10n_do_payroll_overtime.field_l10n_do_payroll_hours_line__attendance_id
+#: model:ir.model.fields.selection,name:l10n_do_payroll_overtime.selection__l10n_do_payroll_hours_line__source__attendance
+msgid "Attendance"
+msgstr "Asistencia"
+
+#. module: l10n_do_payroll_overtime
+#: model:ir.model.fields,field_description:l10n_do_payroll_overtime.field_l10n_do_payroll_hours_sheet__open_attendance_note
+msgid "Attendances without check-out"
+msgstr "Asistencias sin salida"
+
+#. module: l10n_do_payroll_overtime
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll_overtime.hours_sheet_view_form
+msgid "Back to draft"
+msgstr "Volver a borrador"
+
+#. module: l10n_do_payroll_overtime
+#: model:l10n_do.payroll.decision.option,name:l10n_do_payroll_overtime.decision_d15_por_hora
+msgid "By the hour: every hour worked between 21:00 and 07:00"
+msgstr "Por hora: cada hora trabajada entre las 21:00 y las 07:00"
+
+#. module: l10n_do_payroll_overtime
+#: model:l10n_do.payroll.decision.option,name:l10n_do_payroll_overtime.decision_d15_por_jornada
+msgid ""
+"By the shift: every hour of a shift with 3 or more night hours; none of a "
+"shift with fewer"
+msgstr ""
+"Por jornada: todas las horas de una jornada con 3 o más horas nocturnas; "
+"ninguna de una jornada con menos"
+
+#. module: l10n_do_payroll_overtime
+#: model:ir.model,name:l10n_do_payroll_overtime.model_l10n_do_payroll_hours_result
+#: model:ir.model.fields,field_description:l10n_do_payroll_overtime.field_l10n_do_payroll_hours_sheet__result_ids
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll_overtime.hours_sheet_view_form
+msgid "Classified hours"
+msgstr "Horas clasificadas"
+
+#. module: l10n_do_payroll_overtime
+#: model:ir.model.fields,field_description:l10n_do_payroll_overtime.field_l10n_do_payroll_hours_detail__code
+msgid "Code"
+msgstr "Código"
+
+#. module: l10n_do_payroll_overtime
+#: model:ir.model,name:l10n_do_payroll_overtime.model_res_company
+msgid "Companies"
+msgstr "Empresas"
+
+#. module: l10n_do_payroll_overtime
+#: model:ir.model.fields,field_description:l10n_do_payroll_overtime.field_l10n_do_payroll_hours_line__company_id
+#: model:ir.model.fields,field_description:l10n_do_payroll_overtime.field_l10n_do_payroll_hours_sheet__company_id
+msgid "Company"
+msgstr "Empresa"
+
+#. module: l10n_do_payroll_overtime
+#: model:ir.model.fields.selection,name:l10n_do_payroll_overtime.selection__l10n_do_payroll_hours_line__rest_choice__descanso_compensatorio
+msgid "Compensatory rest"
+msgstr "Descanso compensatorio"
+
+#. module: l10n_do_payroll_overtime
+#. odoo-python
+#: code:addons/l10n_do_payroll_overtime/models/hr_payslip.py:0
+msgid "Compensatory rest chosen by the worker for %(day)s."
+msgstr "Descanso compensatorio elegido por el trabajador por el %(day)s."
+
+#. module: l10n_do_payroll_overtime
+#: model:ir.model.fields,field_description:l10n_do_payroll_overtime.field_l10n_do_payroll_hours_detail__create_uid
+#: model:ir.model.fields,field_description:l10n_do_payroll_overtime.field_l10n_do_payroll_hours_line__create_uid
+#: model:ir.model.fields,field_description:l10n_do_payroll_overtime.field_l10n_do_payroll_hours_result__create_uid
+#: model:ir.model.fields,field_description:l10n_do_payroll_overtime.field_l10n_do_payroll_hours_sheet__create_uid
+msgid "Created by"
+msgstr "Creado por"
+
+#. module: l10n_do_payroll_overtime
+#: model:ir.model.fields,field_description:l10n_do_payroll_overtime.field_l10n_do_payroll_hours_detail__create_date
+#: model:ir.model.fields,field_description:l10n_do_payroll_overtime.field_l10n_do_payroll_hours_line__create_date
+#: model:ir.model.fields,field_description:l10n_do_payroll_overtime.field_l10n_do_payroll_hours_result__create_date
+#: model:ir.model.fields,field_description:l10n_do_payroll_overtime.field_l10n_do_payroll_hours_sheet__create_date
+msgid "Created on"
+msgstr "Creado el"
+
+#. module: l10n_do_payroll_overtime
+#: model:l10n_do.payroll.decision.option,name:l10n_do_payroll_overtime.decision_d14_diaria_y_semanal
+msgid ""
+"Daily and weekly: the hours beyond the scheduled day or the scheduled week, "
+"whichever are more"
+msgstr ""
+"Diaria y semanal: las horas por encima de la jornada o de la semana del "
+"horario, las que sean más"
+
+#. module: l10n_do_payroll_overtime
+#: model:ir.model.fields,field_description:l10n_do_payroll_overtime.field_l10n_do_payroll_hours_line__date
+#: model:ir.model.fields,field_description:l10n_do_payroll_overtime.field_l10n_do_payroll_hours_result__date
+msgid "Date"
+msgstr "Fecha"
+
+#. module: l10n_do_payroll_overtime
+#: model:ir.model.fields,help:l10n_do_payroll_overtime.field_l10n_do_payroll_hours_sheet__pending_decisions
+msgid ""
+"Decisions this week needs that the company has not answered: the hours shown"
+" take no option of them, and the payslip will stop until they are answered."
+msgstr ""
+"Decisiones que necesita esta semana y que la empresa no ha respondido: las "
+"horas mostradas no aplican ninguna de sus opciones, y la nómina se detendrá "
+"hasta que se respondan."
+
+#. module: l10n_do_payroll_overtime
+#: model:ir.model.fields,field_description:l10n_do_payroll_overtime.field_hr_payroll_structure__display_name
+#: model:ir.model.fields,field_description:l10n_do_payroll_overtime.field_hr_payslip__display_name
+#: model:ir.model.fields,field_description:l10n_do_payroll_overtime.field_l10n_do_payroll_hours_detail__display_name
+#: model:ir.model.fields,field_description:l10n_do_payroll_overtime.field_l10n_do_payroll_hours_line__display_name
+#: model:ir.model.fields,field_description:l10n_do_payroll_overtime.field_l10n_do_payroll_hours_result__display_name
+#: model:ir.model.fields,field_description:l10n_do_payroll_overtime.field_l10n_do_payroll_hours_sheet__display_name
+#: model:ir.model.fields,field_description:l10n_do_payroll_overtime.field_res_company__display_name
+msgid "Display Name"
+msgstr "Nombre mostrado"
+
+#. module: l10n_do_payroll_overtime
+#: model:l10n_do.payroll.decision.option,name:l10n_do_payroll_overtime.decision_d17_doble
+msgid "Double: twice the hourly value"
+msgstr "Doble: dos veces el valor de la hora"
+
+#. module: l10n_do_payroll_overtime
+#: model:l10n_do.payroll.decision.option,name:l10n_do_payroll_overtime.decision_d16_doble
+msgid ""
+"Double: twice the hourly value, besides the monthly salary that already pays"
+" the holiday"
+msgstr ""
+"Doble: dos veces el valor de la hora, además del salario mensual que ya paga"
+" el feriado"
+
+#. module: l10n_do_payroll_overtime
+#: model:ir.model.fields.selection,name:l10n_do_payroll_overtime.selection__l10n_do_payroll_hours_sheet__state__borrador
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll_overtime.hours_sheet_view_search
+msgid "Draft"
+msgstr "Borrador"
+
+#. module: l10n_do_payroll_overtime
+#: model:ir.model.fields,field_description:l10n_do_payroll_overtime.field_l10n_do_payroll_hours_line__employee_id
+#: model:ir.model.fields,field_description:l10n_do_payroll_overtime.field_l10n_do_payroll_hours_sheet__employee_id
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll_overtime.hours_sheet_view_search
+msgid "Employee"
+msgstr "Empleado"
+
+#. module: l10n_do_payroll_overtime
+#: model:ir.model.fields,field_description:l10n_do_payroll_overtime.field_l10n_do_payroll_hours_line__end
+msgid "End"
+msgstr "Fin"
+
+#. module: l10n_do_payroll_overtime
+#: model:ir.model.fields,field_description:l10n_do_payroll_overtime.field_l10n_do_payroll_hours_detail__factor
+msgid "Factor"
+msgstr "Factor"
+
+#. module: l10n_do_payroll_overtime
+#: model:ir.model.fields,field_description:l10n_do_payroll_overtime.field_l10n_do_payroll_hours_sheet__message_follower_ids
+msgid "Followers"
+msgstr "Seguidores"
+
+#. module: l10n_do_payroll_overtime
+#: model:ir.model.fields,field_description:l10n_do_payroll_overtime.field_l10n_do_payroll_hours_sheet__message_partner_ids
+msgid "Followers (Partners)"
+msgstr "Seguidores (contactos)"
+
+#. module: l10n_do_payroll_overtime
+#: model:ir.model.fields,help:l10n_do_payroll_overtime.field_l10n_do_payroll_hours_line__rest_choice
+msgid ""
+"For work on the weekly rest: paid, or an equal rest in the following week "
+"(CT art. 164). There is no default."
+msgstr ""
+"Para el trabajo en el descanso semanal: pago, o un descanso igual en la "
+"semana siguiente (CT art. 164). No hay valor por defecto."
+
+#. module: l10n_do_payroll_overtime
+#: model:ir.model.fields,field_description:l10n_do_payroll_overtime.field_l10n_do_payroll_hours_sheet__has_message
+msgid "Has Message"
+msgstr "Tiene mensajes"
+
+#. module: l10n_do_payroll_overtime
+#: model:ir.model.fields,field_description:l10n_do_payroll_overtime.field_l10n_do_payroll_hours_sheet__holiday_hours
+msgid "Holiday Hours"
+msgstr "Horas en feriado"
+
+#. module: l10n_do_payroll_overtime
+#: model:ir.model.fields,field_description:l10n_do_payroll_overtime.field_l10n_do_payroll_hours_detail__hourly_rate
+msgid "Hourly Rate"
+msgstr "Valor de la hora"
+
+#. module: l10n_do_payroll_overtime
+#: model:ir.model.fields,field_description:l10n_do_payroll_overtime.field_l10n_do_payroll_hours_detail__hours
+#: model:ir.model.fields,field_description:l10n_do_payroll_overtime.field_l10n_do_payroll_hours_line__duration
+#: model:ir.model.fields,field_description:l10n_do_payroll_overtime.field_l10n_do_payroll_hours_result__hours
+#: model:ir.ui.menu,name:l10n_do_payroll_overtime.menu_hours
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll_overtime.hr_payslip_view_form
+msgid "Hours"
+msgstr "Horas"
+
+#. module: l10n_do_payroll_overtime
+#: model:ir.model.fields,field_description:l10n_do_payroll_overtime.field_hr_payslip__l10n_do_hours_detail_ids
+msgid "Hours paid"
+msgstr "Horas pagadas"
+
+#. module: l10n_do_payroll_overtime
+#: model:ir.model,name:l10n_do_payroll_overtime.model_l10n_do_payroll_hours_detail
+msgid "Hours paid on a payslip"
+msgstr "Horas pagadas en una nómina"
+
+#. module: l10n_do_payroll_overtime
+#: model:ir.actions.act_window,name:l10n_do_payroll_overtime.action_hours_sheets
+#: model:ir.ui.menu,name:l10n_do_payroll_overtime.menu_hours_sheets
+msgid "Hours sheets"
+msgstr "Hojas de horas"
+
+#. module: l10n_do_payroll_overtime
+#: model:ir.model.fields,field_description:l10n_do_payroll_overtime.field_l10n_do_payroll_hours_sheet__night_hours
+msgid "Hours with night increase"
+msgstr "Horas con aumento nocturno"
+
+#. module: l10n_do_payroll_overtime
+#: model:l10n_do.payroll.decision,question:l10n_do_payroll_overtime.decision_d16
+msgid "How much is paid for each hour worked on a public holiday?"
+msgstr "¿Cuánto se paga por hora trabajada en un día feriado?"
+
+#. module: l10n_do_payroll_overtime
+#: model:l10n_do.payroll.decision,question:l10n_do_payroll_overtime.decision_d17
+msgid ""
+"How much is paid for each hour worked on the weekly rest, when the worker "
+"chooses pay?"
+msgstr ""
+"¿Cuánto se paga por hora trabajada en el descanso semanal, cuando el "
+"trabajador elige el pago?"
+
+#. module: l10n_do_payroll_overtime
+#: model:ir.model.fields,field_description:l10n_do_payroll_overtime.field_hr_payroll_structure__id
+#: model:ir.model.fields,field_description:l10n_do_payroll_overtime.field_hr_payslip__id
+#: model:ir.model.fields,field_description:l10n_do_payroll_overtime.field_l10n_do_payroll_hours_detail__id
+#: model:ir.model.fields,field_description:l10n_do_payroll_overtime.field_l10n_do_payroll_hours_line__id
+#: model:ir.model.fields,field_description:l10n_do_payroll_overtime.field_l10n_do_payroll_hours_result__id
+#: model:ir.model.fields,field_description:l10n_do_payroll_overtime.field_l10n_do_payroll_hours_sheet__id
+#: model:ir.model.fields,field_description:l10n_do_payroll_overtime.field_res_company__id
+msgid "ID"
+msgstr "ID"
+
+#. module: l10n_do_payroll_overtime
+#: model:ir.model.fields,help:l10n_do_payroll_overtime.field_l10n_do_payroll_hours_sheet__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr "Si está marcado, hay mensajes nuevos que requieren su atención."
+
+#. module: l10n_do_payroll_overtime
+#: model:ir.model.fields,help:l10n_do_payroll_overtime.field_l10n_do_payroll_hours_sheet__message_has_error
+#: model:ir.model.fields,help:l10n_do_payroll_overtime.field_l10n_do_payroll_hours_sheet__message_has_sms_error
+msgid "If checked, some messages have a delivery error."
+msgstr "Si está marcado, algunos mensajes tienen un error de entrega."
+
+#. module: l10n_do_payroll_overtime
+#: model:l10n_do.payroll.decision.option,name:l10n_do_payroll_overtime.decision_d17_recargo
+msgid "Increase only: the hourly value once more (the 100 % increase)"
+msgstr ""
+"Solo el recargo: el valor de la hora una vez más (el aumento del 100 %)"
+
+#. module: l10n_do_payroll_overtime
+#: model:l10n_do.payroll.decision.option,name:l10n_do_payroll_overtime.decision_d16_recargo
+msgid ""
+"Increase only: the hourly value once more, on a day the salary already pays"
+msgstr ""
+"Solo el recargo: el valor de la hora una vez más, en un día que el salario "
+"ya paga"
+
+#. module: l10n_do_payroll_overtime
+#: model:ir.model.fields,field_description:l10n_do_payroll_overtime.field_l10n_do_payroll_hours_result__line_id
+msgid "Interval"
+msgstr "Intervalo"
+
+#. module: l10n_do_payroll_overtime
+#: model:ir.model.fields,field_description:l10n_do_payroll_overtime.field_l10n_do_payroll_hours_sheet__message_is_follower
+msgid "Is Follower"
+msgstr "Es seguidor"
+
+#. module: l10n_do_payroll_overtime
+#: model:ir.model.fields,field_description:l10n_do_payroll_overtime.field_l10n_do_payroll_hours_result__kind
+msgid "Kind of time"
+msgstr "Tipo de tiempo"
+
+#. module: l10n_do_payroll_overtime
+#: model:l10n_do.payroll.decision.option,basis:l10n_do_payroll_overtime.decision_d15_por_jornada
+msgid ""
+"Labour Code art. 149 defines night and mixed shifts; art. 204 pays the hours"
+" of the night shift."
+msgstr ""
+"El Código de Trabajo, art. 149, define las jornadas nocturna y mixta; el "
+"art. 204 paga las horas de la jornada nocturna."
+
+#. module: l10n_do_payroll_overtime
+#: model:l10n_do.payroll.decision.option,basis:l10n_do_payroll_overtime.decision_d17_recargo
+msgid "Labour Code art. 164."
+msgstr "Código de Trabajo, art. 164."
+
+#. module: l10n_do_payroll_overtime
+#: model:l10n_do.payroll.decision.option,basis:l10n_do_payroll_overtime.decision_d17_doble
+msgid ""
+"Labour Code art. 164: the ordinary salary increased by one hundred per cent,"
+" for time the salary does not pay."
+msgstr ""
+"Código de Trabajo, art. 164: el salario ordinario aumentado en un ciento por"
+" ciento, por un tiempo que el salario no paga."
+
+#. module: l10n_do_payroll_overtime
+#: model:l10n_do.payroll.decision.option,basis:l10n_do_payroll_overtime.decision_d16_recargo
+msgid ""
+"Labour Code art. 205: the 100 % increase on a day the salary already pays."
+msgstr ""
+"Código de Trabajo, art. 205: el aumento del 100 % en un día que el salario "
+"ya paga."
+
+#. module: l10n_do_payroll_overtime
+#: model:l10n_do.payroll.decision.option,basis:l10n_do_payroll_overtime.decision_d14_diaria_y_semanal
+msgid ""
+"Labour Code arts. 147 and 203: the normal day has its own limit, and art. "
+"203 pays the hours in excess of the working day."
+msgstr ""
+"Código de Trabajo, arts. 147 y 203: la jornada normal tiene su propio "
+"límite, y el art. 203 paga las horas en exceso de la jornada."
+
+#. module: l10n_do_payroll_overtime
+#: model:l10n_do.payroll.decision.option,basis:l10n_do_payroll_overtime.decision_d14_semanal
+msgid ""
+"Labour Code arts. 147 and 203: the tiers of art. 203 are counted by the "
+"week."
+msgstr ""
+"Código de Trabajo, arts. 147 y 203: los tramos del art. 203 se cuentan por "
+"semana."
+
+#. module: l10n_do_payroll_overtime
+#: model:l10n_do.payroll.decision.option,basis:l10n_do_payroll_overtime.decision_d15_por_hora
+msgid "Labour Code arts. 149 and 204."
+msgstr "Código de Trabajo, arts. 149 y 204."
+
+#. module: l10n_do_payroll_overtime
+#: model:l10n_do.payroll.decision.option,basis:l10n_do_payroll_overtime.decision_d16_doble
+msgid ""
+"Labour Code arts. 165 and 205: the holiday is paid rest; the work adds the "
+"day's pay plus 100 %."
+msgstr ""
+"Código de Trabajo, arts. 165 y 205: el feriado es descanso pagado; el "
+"trabajo añade el pago del día más el 100 %."
+
+#. module: l10n_do_payroll_overtime
+#: model:ir.model.fields,field_description:l10n_do_payroll_overtime.field_l10n_do_payroll_hours_detail__write_uid
+#: model:ir.model.fields,field_description:l10n_do_payroll_overtime.field_l10n_do_payroll_hours_line__write_uid
+#: model:ir.model.fields,field_description:l10n_do_payroll_overtime.field_l10n_do_payroll_hours_result__write_uid
+#: model:ir.model.fields,field_description:l10n_do_payroll_overtime.field_l10n_do_payroll_hours_sheet__write_uid
+msgid "Last Updated by"
+msgstr "Última actualización por"
+
+#. module: l10n_do_payroll_overtime
+#: model:ir.model.fields,field_description:l10n_do_payroll_overtime.field_l10n_do_payroll_hours_detail__write_date
+#: model:ir.model.fields,field_description:l10n_do_payroll_overtime.field_l10n_do_payroll_hours_line__write_date
+#: model:ir.model.fields,field_description:l10n_do_payroll_overtime.field_l10n_do_payroll_hours_result__write_date
+#: model:ir.model.fields,field_description:l10n_do_payroll_overtime.field_l10n_do_payroll_hours_sheet__write_date
+msgid "Last Updated on"
+msgstr "Última actualización el"
+
+#. module: l10n_do_payroll_overtime
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll_overtime.hours_sheet_view_form
+msgid "Load attendances"
+msgstr "Cargar asistencias"
+
+#. module: l10n_do_payroll_overtime
+#: model:ir.model.fields,field_description:l10n_do_payroll_overtime.field_l10n_do_payroll_hours_sheet__message_has_error
+msgid "Message Delivery error"
+msgstr "Error de entrega del mensaje"
+
+#. module: l10n_do_payroll_overtime
+#: model:ir.model.fields,field_description:l10n_do_payroll_overtime.field_l10n_do_payroll_hours_sheet__message_ids
+msgid "Messages"
+msgstr "Mensajes"
+
+#. module: l10n_do_payroll_overtime
+#: model:ir.model.fields,field_description:l10n_do_payroll_overtime.field_l10n_do_payroll_hours_sheet__name
+msgid "Name"
+msgstr "Nombre"
+
+#. module: l10n_do_payroll_overtime
+#: model:hr.salary.rule,name:l10n_do_payroll_overtime.rule_do_noct_hex
+#: model:ir.model.fields.selection,name:l10n_do_payroll_overtime.selection__l10n_do_payroll_hours_result__code__do_noct_hex
+msgid "Night increase on overtime"
+msgstr "Aumento nocturno en horas extraordinarias"
+
+#. module: l10n_do_payroll_overtime
+#: model:hr.salary.rule,name:l10n_do_payroll_overtime.rule_do_noct
+#: model:ir.model.fields.selection,name:l10n_do_payroll_overtime.selection__l10n_do_payroll_hours_result__code__do_noct
+msgid "Night work increase"
+msgstr "Aumento por trabajo nocturno"
+
+#. module: l10n_do_payroll_overtime
+#: model:ir.model.fields,field_description:l10n_do_payroll_overtime.field_l10n_do_payroll_hours_sheet__message_needaction_counter
+msgid "Number of Actions"
+msgstr "Número de acciones"
+
+#. module: l10n_do_payroll_overtime
+#: model:ir.model.fields,field_description:l10n_do_payroll_overtime.field_l10n_do_payroll_hours_sheet__message_has_error_counter
+msgid "Number of errors"
+msgstr "Número de errores"
+
+#. module: l10n_do_payroll_overtime
+#: model:ir.model.fields,help:l10n_do_payroll_overtime.field_l10n_do_payroll_hours_sheet__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr "Número de mensajes que requieren una acción"
+
+#. module: l10n_do_payroll_overtime
+#: model:ir.model.fields,help:l10n_do_payroll_overtime.field_l10n_do_payroll_hours_sheet__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr "Número de mensajes con error de entrega"
+
+#. module: l10n_do_payroll_overtime
+#. odoo-python
+#: code:addons/l10n_do_payroll_overtime/models/hours_sheet.py:0
+msgid "Only draft hours sheets can be deleted."
+msgstr "Solo se pueden eliminar las hojas de horas en borrador."
+
+#. module: l10n_do_payroll_overtime
+#: model:hr.salary.rule,name:l10n_do_payroll_overtime.rule_do_hex35
+#: model:ir.model.fields.selection,name:l10n_do_payroll_overtime.selection__l10n_do_payroll_hours_result__code__do_hex35
+msgid "Overtime (35 %)"
+msgstr "Horas extraordinarias (35 %)"
+
+#. module: l10n_do_payroll_overtime
+#: model:ir.model.fields,field_description:l10n_do_payroll_overtime.field_l10n_do_payroll_hours_sheet__overtime_100_hours
+msgid "Overtime hours (100 %)"
+msgstr "Horas extraordinarias (100 %)"
+
+#. module: l10n_do_payroll_overtime
+#: model:ir.model.fields,field_description:l10n_do_payroll_overtime.field_l10n_do_payroll_hours_sheet__overtime_35_hours
+msgid "Overtime hours (35 %)"
+msgstr "Horas extraordinarias (35 %)"
+
+#. module: l10n_do_payroll_overtime
+#: model:hr.salary.rule,name:l10n_do_payroll_overtime.rule_do_hex100
+#: model:ir.model.fields.selection,name:l10n_do_payroll_overtime.selection__l10n_do_payroll_hours_result__code__do_hex100
+msgid "Overtime over 68 hours (100 %)"
+msgstr "Horas extraordinarias sobre 68 horas (100 %)"
+
+#. module: l10n_do_payroll_overtime
+#: model:ir.model.fields.selection,name:l10n_do_payroll_overtime.selection__l10n_do_payroll_hours_sheet__state__pagada
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll_overtime.hours_sheet_view_search
+msgid "Paid"
+msgstr "Pagada"
+
+#. module: l10n_do_payroll_overtime
+#: model:ir.model.fields,field_description:l10n_do_payroll_overtime.field_l10n_do_payroll_hours_line__payslip_id
+msgid "Paid by"
+msgstr "Pagado en"
+
+#. module: l10n_do_payroll_overtime
+#: model:ir.model.fields.selection,name:l10n_do_payroll_overtime.selection__l10n_do_payroll_hours_line__rest_choice__pago
+msgid "Pay"
+msgstr "Pago"
+
+#. module: l10n_do_payroll_overtime
+#: model:ir.model.fields,field_description:l10n_do_payroll_overtime.field_l10n_do_payroll_hours_result__code
+msgid "Pay item"
+msgstr "Concepto de pago"
+
+#. module: l10n_do_payroll_overtime
+#: model:ir.model,name:l10n_do_payroll_overtime.model_hr_payslip
+#: model:ir.model.fields,field_description:l10n_do_payroll_overtime.field_l10n_do_payroll_hours_detail__payslip_id
+#: model:ir.model.fields,field_description:l10n_do_payroll_overtime.field_l10n_do_payroll_hours_sheet__payslip_ids
+msgid "Payslip"
+msgstr "Nómina"
+
+#. module: l10n_do_payroll_overtime
+#: model:ir.model.fields,field_description:l10n_do_payroll_overtime.field_l10n_do_payroll_hours_sheet__pending_decisions
+msgid "Pending Decisions"
+msgstr "Decisiones pendientes"
+
+#. module: l10n_do_payroll_overtime
+#: model:ir.model.fields.selection,name:l10n_do_payroll_overtime.selection__l10n_do_payroll_hours_result__kind__holiday
+msgid "Public holiday"
+msgstr "Día feriado"
+
+#. module: l10n_do_payroll_overtime
+#. odoo-python
+#: code:addons/l10n_do_payroll_overtime/models/hours_sheet.py:0
+msgid ""
+"Record the choice of %(employee)s for the work on their weekly rest of "
+"%(day)s: pay or compensatory rest (CT art. 164)."
+msgstr ""
+"Registre la elección de %(employee)s para el trabajo en su descanso semanal "
+"del %(day)s: pago o descanso compensatorio (CT art. 164)."
+
+#. module: l10n_do_payroll_overtime
+#: model:ir.model.fields,field_description:l10n_do_payroll_overtime.field_l10n_do_payroll_hours_sheet__message_has_sms_error
+msgid "SMS Delivery error"
+msgstr "Error de entrega del SMS"
+
+#. module: l10n_do_payroll_overtime
+#: model:ir.model,name:l10n_do_payroll_overtime.model_hr_payroll_structure
+msgid "Salary Structure"
+msgstr "Estructura salarial"
+
+#. module: l10n_do_payroll_overtime
+#: model:ir.model.fields,field_description:l10n_do_payroll_overtime.field_l10n_do_payroll_hours_sheet__scheduled_hours
+msgid "Scheduled Hours"
+msgstr "Horas del horario"
+
+#. module: l10n_do_payroll_overtime
+#: model:ir.model.fields,field_description:l10n_do_payroll_overtime.field_l10n_do_payroll_hours_line__sheet_id
+#: model:ir.model.fields,field_description:l10n_do_payroll_overtime.field_l10n_do_payroll_hours_result__sheet_id
+msgid "Sheet"
+msgstr "Hoja"
+
+#. module: l10n_do_payroll_overtime
+#: model:ir.model.fields,field_description:l10n_do_payroll_overtime.field_l10n_do_payroll_hours_line__source
+msgid "Source"
+msgstr "Origen"
+
+#. module: l10n_do_payroll_overtime
+#: model:ir.model.fields,field_description:l10n_do_payroll_overtime.field_l10n_do_payroll_hours_line__start
+msgid "Start"
+msgstr "Inicio"
+
+#. module: l10n_do_payroll_overtime
+#: model:ir.model.fields,field_description:l10n_do_payroll_overtime.field_l10n_do_payroll_hours_line__state
+#: model:ir.model.fields,field_description:l10n_do_payroll_overtime.field_l10n_do_payroll_hours_sheet__state
+msgid "State"
+msgstr "Estado"
+
+#. module: l10n_do_payroll_overtime
+#: model:ir.model.fields,help:l10n_do_payroll_overtime.field_l10n_do_payroll_hours_sheet__week_start
+msgid "The Monday the week starts on; the week ends on Sunday at 24:00."
+msgstr ""
+"El lunes en que empieza la semana; la semana termina el domingo a las 24:00."
+
+#. module: l10n_do_payroll_overtime
+#. odoo-python
+#: code:addons/l10n_do_payroll_overtime/models/hours_sheet.py:0
+msgid ""
+"The attendance that starts on %(moment)s has no check-out: it is not in the "
+"sheet. Record the check-out in Attendances and load them again, or type the "
+"interval."
+msgstr ""
+"La asistencia que empieza el %(moment)s no tiene salida: no está en la hoja."
+" Registre la salida en Asistencias y cárguelas de nuevo, o escriba el "
+"intervalo."
+
+#. module: l10n_do_payroll_overtime
+#: model:ir.model.fields,help:l10n_do_payroll_overtime.field_l10n_do_payroll_hours_line__date
+msgid ""
+"The day the interval starts on, in the company's time zone: its hours count "
+"for that day."
+msgstr ""
+"El día en que empieza el intervalo, en la zona horaria de la empresa: sus "
+"horas cuentan para ese día."
+
+#. module: l10n_do_payroll_overtime
+#. odoo-python
+#: code:addons/l10n_do_payroll_overtime/models/hours_sheet.py:0
+msgid "The hours sheet %(sheet)s is not a draft: set it back to draft first."
+msgstr ""
+"La hoja de horas %(sheet)s no está en borrador: vuélvala a borrador primero."
+
+#. module: l10n_do_payroll_overtime
+#. odoo-python
+#: code:addons/l10n_do_payroll_overtime/models/hours_sheet.py:0
+msgid ""
+"The hours sheet %(sheet)s was paid by the confirmed payslip %(payslip)s: it "
+"cannot go back to draft."
+msgstr ""
+"La hoja de horas %(sheet)s se pagó en la nómina confirmada %(payslip)s: no "
+"puede volver a borrador."
+
+#. module: l10n_do_payroll_overtime
+#. odoo-python
+#: code:addons/l10n_do_payroll_overtime/models/hr_payslip.py:0
+msgid ""
+"The hours sheet of %(employee)s for the week of %(day)s is not approved and "
+"was not paid."
+msgstr ""
+"La hoja de horas de %(employee)s de la semana del %(day)s no está aprobada y"
+" no se pagó."
+
+#. module: l10n_do_payroll_overtime
+#. odoo-python
+#: code:addons/l10n_do_payroll_overtime/models/hours_sheet.py:0
+msgid "The intervals of a sheet do not overlap."
+msgstr "Los intervalos de una hoja no se superponen."
+
+#. module: l10n_do_payroll_overtime
+#. odoo-python
+#: code:addons/l10n_do_payroll_overtime/models/hr_payslip.py:0
+msgid ""
+"The overtime typed by hand replaces the hours sheet of the week of %(day)s."
+msgstr ""
+"Las horas extraordinarias escritas a mano reemplazan la hoja de horas de la "
+"semana del %(day)s."
+
+#. module: l10n_do_payroll_overtime
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll_overtime.hours_sheet_view_form
+msgid ""
+"The sheet's intervals will be replaced by the employee's attendances of the "
+"week."
+msgstr ""
+"Los intervalos de la hoja se reemplazarán por las asistencias del empleado "
+"en la semana."
+
+#. module: l10n_do_payroll_overtime
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll_overtime.hours_sheet_view_form
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll_overtime.hours_sheet_view_list
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll_overtime.hr_payslip_view_form
+msgid "Total"
+msgstr "Total"
+
+#. module: l10n_do_payroll_overtime
+#: model:ir.model.fields.selection,name:l10n_do_payroll_overtime.selection__l10n_do_payroll_hours_line__source__typed
+msgid "Typed"
+msgstr "Escrito a mano"
+
+#. module: l10n_do_payroll_overtime
+#: model:ir.model.fields,field_description:l10n_do_payroll_overtime.field_l10n_do_payroll_hours_detail__version_id
+msgid "Version"
+msgstr "Versión"
+
+#. module: l10n_do_payroll_overtime
+#: model:ir.model.fields,field_description:l10n_do_payroll_overtime.field_l10n_do_payroll_hours_sheet__website_message_ids
+msgid "Website Messages"
+msgstr "Mensajes del sitio web"
+
+#. module: l10n_do_payroll_overtime
+#: model:ir.model.fields,help:l10n_do_payroll_overtime.field_l10n_do_payroll_hours_sheet__website_message_ids
+msgid "Website communication history"
+msgstr "Historial de comunicación del sitio web"
+
+#. module: l10n_do_payroll_overtime
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll_overtime.hours_sheet_view_search
+msgid "Week"
+msgstr "Semana"
+
+#. module: l10n_do_payroll_overtime
+#: model:ir.model.fields,field_description:l10n_do_payroll_overtime.field_l10n_do_payroll_hours_sheet__week_end
+msgid "Week End"
+msgstr "Fin de la semana"
+
+#. module: l10n_do_payroll_overtime
+#: model:ir.model.fields,field_description:l10n_do_payroll_overtime.field_l10n_do_payroll_hours_sheet__week_start
+msgid "Week of"
+msgstr "Semana del"
+
+#. module: l10n_do_payroll_overtime
+#: model:ir.model,name:l10n_do_payroll_overtime.model_l10n_do_payroll_hours_sheet
+msgid "Weekly hours sheet"
+msgstr "Hoja de horas semanal"
+
+#. module: l10n_do_payroll_overtime
+#: model:ir.model.fields.selection,name:l10n_do_payroll_overtime.selection__l10n_do_payroll_hours_result__kind__rest
+msgid "Weekly rest"
+msgstr "Descanso semanal"
+
+#. module: l10n_do_payroll_overtime
+#: model:ir.model.fields,field_description:l10n_do_payroll_overtime.field_l10n_do_payroll_hours_line__rest_hours
+#: model:ir.model.fields,field_description:l10n_do_payroll_overtime.field_l10n_do_payroll_hours_sheet__rest_hours
+msgid "Weekly-rest hours"
+msgstr "Horas en el descanso semanal"
+
+#. module: l10n_do_payroll_overtime
+#: model:l10n_do.payroll.decision.option,name:l10n_do_payroll_overtime.decision_d14_semanal
+msgid "Weekly: the hours beyond the week's scheduled hours"
+msgstr "Semanal: las horas por encima de las horas del horario de la semana"
+
+#. module: l10n_do_payroll_overtime
+#: model:l10n_do.payroll.decision,question:l10n_do_payroll_overtime.decision_d14
+msgid "Which hours are overtime?"
+msgstr "¿Qué horas son extraordinarias?"
+
+#. module: l10n_do_payroll_overtime
+#: model:l10n_do.payroll.decision,question:l10n_do_payroll_overtime.decision_d15
+msgid "Which hours get the increase for night work?"
+msgstr "¿Qué horas reciben el aumento por trabajo nocturno?"
+
+#. module: l10n_do_payroll_overtime
+#: model:hr.salary.rule,name:l10n_do_payroll_overtime.rule_do_feriado
+#: model:ir.model.fields.selection,name:l10n_do_payroll_overtime.selection__l10n_do_payroll_hours_result__code__do_feriado
+msgid "Work on a public holiday"
+msgstr "Trabajo en día feriado"
+
+#. module: l10n_do_payroll_overtime
+#: model:hr.salary.rule,name:l10n_do_payroll_overtime.rule_do_descanso
+#: model:ir.model.fields.selection,name:l10n_do_payroll_overtime.selection__l10n_do_payroll_hours_result__code__do_descanso
+msgid "Work on the weekly rest"
+msgstr "Trabajo en el descanso semanal"
+
+#. module: l10n_do_payroll_overtime
+#: model:ir.model.fields,field_description:l10n_do_payroll_overtime.field_l10n_do_payroll_hours_sheet__worked_hours
+msgid "Worked Hours"
+msgstr "Horas trabajadas"
+
+#. module: l10n_do_payroll_overtime
+#: model:ir.model,name:l10n_do_payroll_overtime.model_l10n_do_payroll_hours_line
+msgid "Worked interval"
+msgstr "Intervalo trabajado"
+
+#. module: l10n_do_payroll_overtime
+#: model:ir.model.fields,field_description:l10n_do_payroll_overtime.field_l10n_do_payroll_hours_sheet__line_ids
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll_overtime.hours_sheet_view_form
+msgid "Worked intervals"
+msgstr "Intervalos trabajados"
+
+#. module: l10n_do_payroll_overtime
+#: model:ir.model.fields,field_description:l10n_do_payroll_overtime.field_hr_payslip__l10n_do_hours_line_ids
+msgid "Worked intervals paid"
+msgstr "Intervalos trabajados pagados"
+
+#. module: l10n_do_payroll_overtime
+#: model:ir.model.fields,field_description:l10n_do_payroll_overtime.field_l10n_do_payroll_hours_line__rest_choice
+msgid "Worker's choice"
+msgstr "Elección del trabajador"
+
+#. module: l10n_do_payroll_overtime
+#: model:ir.model.fields,field_description:l10n_do_payroll_overtime.field_l10n_do_payroll_hours_sheet__working_week_hours
+msgid "Working Week Hours"
+msgstr "Horas de la semana laboral"
+
+#. module: l10n_do_payroll_overtime
+#: model:ir.model.fields.selection,name:l10n_do_payroll_overtime.selection__l10n_do_payroll_hours_result__kind__work
+msgid "Working week"
+msgstr "Semana laboral"

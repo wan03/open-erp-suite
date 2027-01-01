@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2027 open-erp-suite contributors
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<!-- R12, Appendix B of specs/l10n_do_payroll_statutory_pay.md: the pay items of
+     the hours sheets, with their flags (H3 R37). Each is also a payslip input,
+     in hours, that replaces the sheets for that payslip (R47). Inputs have no
+     translation in OCA payroll: their names are written in Spanish. -->
+<odoo>
+    <record id="rule_do_hex35" model="hr.salary.rule">
+        <field name="name">Overtime (35 %)</field>
+        <field name="code">DO_HEX35</field>
+        <field name="sequence">131</field>
+        <field name="category_id" ref="l10n_do_payroll.category_earnings" />
+        <field name="company_id" eval="False" />
+        <field name="amount_select">code</field>
+        <field name="condition_select">python</field>
+        <field name="condition_python">result = do_hours.has("DO_HEX35")</field>
+        <field name="amount_python_compute">result = do_hours.amount("DO_HEX35")</field>
+        <field name="l10n_do_tss_base">no</field>
+        <field name="l10n_do_infotep_base">no</field>
+        <field name="l10n_do_isr">taxable</field>
+        <field name="l10n_do_irregular">yes</field>
+        <field name="l10n_do_ordinary">no</field>
+        <field name="l10n_do_tss_field">other</field>
+        <field name="l10n_do_partner">none</field>
+    </record>
+    <record id="input_do_hex35" model="hr.rule.input">
+        <field name="name">Horas extraordinarias (35 %): horas</field>
+        <field name="code">DO_HEX35</field>
+        <field name="input_id" ref="rule_do_hex35" />
+    </record>
+    <record id="rule_do_hex100" model="hr.salary.rule">
+        <field name="name">Overtime over 68 hours (100 %)</field>
+        <field name="code">DO_HEX100</field>
+        <field name="sequence">132</field>
+        <field name="category_id" ref="l10n_do_payroll.category_earnings" />
+        <field name="company_id" eval="False" />
+        <field name="amount_select">code</field>
+        <field name="condition_select">python</field>
+        <field name="condition_python">result = do_hours.has("DO_HEX100")</field>
+        <field
+            name="amount_python_compute"
+        >result = do_hours.amount("DO_HEX100")</field>
+        <field name="l10n_do_tss_base">no</field>
+        <field name="l10n_do_infotep_base">no</field>
+        <field name="l10n_do_isr">taxable</field>
+        <field name="l10n_do_irregular">yes</field>
+        <field name="l10n_do_ordinary">no</field>
+        <field name="l10n_do_tss_field">other</field>
+        <field name="l10n_do_partner">none</field>
+    </record>
+    <record id="input_do_hex100" model="hr.rule.input">
+        <field name="name">Horas extraordinarias sobre 68 horas (100 %): horas</field>
+        <field name="code">DO_HEX100</field>
+        <field name="input_id" ref="rule_do_hex100" />
+    </record>
+    <record id="rule_do_noct" model="hr.salary.rule">
+        <field name="name">Night work increase</field>
+        <field name="code">DO_NOCT</field>
+        <field name="sequence">133</field>
+        <field name="category_id" ref="l10n_do_payroll.category_earnings" />
+        <field name="company_id" eval="False" />
+        <field name="amount_select">code</field>
+        <field name="condition_select">python</field>
+        <field name="condition_python">result = do_hours.has("DO_NOCT")</field>
+        <field name="amount_python_compute">result = do_hours.amount("DO_NOCT")</field>
+        <field name="l10n_do_tss_base">yes</field>
+        <field name="l10n_do_infotep_base">yes</field>
+        <field name="l10n_do_isr">taxable</field>
+        <field name="l10n_do_irregular">no</field>
+        <field name="l10n_do_ordinary">yes</field>
+        <field name="l10n_do_tss_field">salary</field>
+        <field name="l10n_do_partner">none</field>
+    </record>
+    <record id="input_do_noct" model="hr.rule.input">
+        <field name="name">Aumento por trabajo nocturno: horas</field>
+        <field name="code">DO_NOCT</field>
+        <field name="input_id" ref="rule_do_noct" />
+    </record>
+    <record id="rule_do_noct_hex" model="hr.salary.rule">
+        <field name="name">Night increase on overtime</field>
+        <field name="code">DO_NOCT_HEX</field>
+        <field name="sequence">134</field>
+        <field name="category_id" ref="l10n_do_payroll.category_earnings" />
+        <field name="company_id" eval="False" />
+        <field name="amount_select">code</field>
+        <field name="condition_select">python</field>
+        <field name="condition_python">result = do_hours.has("DO_NOCT_HEX")</field>
+        <field
+            name="amount_python_compute"
+        >result = do_hours.amount("DO_NOCT_HEX")</field>
+        <field name="l10n_do_tss_base">no</field>
+        <field name="l10n_do_infotep_base">no</field>
+        <field name="l10n_do_isr">taxable</field>
+        <field name="l10n_do_irregular">yes</field>
+        <field name="l10n_do_ordinary">no</field>
+        <field name="l10n_do_tss_field">other</field>
+        <field name="l10n_do_partner">none</field>
+    </record>
+    <record id="input_do_noct_hex" model="hr.rule.input">
+        <field name="name">Aumento nocturno en horas extraordinarias: horas</field>
+        <field name="code">DO_NOCT_HEX</field>
+        <field name="input_id" ref="rule_do_noct_hex" />
+    </record>
+    <record id="rule_do_feriado" model="hr.salary.rule">
+        <field name="name">Work on a public holiday</field>
+        <field name="code">DO_FERIADO</field>
+        <field name="sequence">135</field>
+        <field name="category_id" ref="l10n_do_payroll.category_earnings" />
+        <field name="company_id" eval="False" />
+        <field name="amount_select">code</field>
+        <field name="condition_select">python</field>
+        <field name="condition_python">result = do_hours.has("DO_FERIADO")</field>
+        <field
+            name="amount_python_compute"
+        >result = do_hours.amount("DO_FERIADO")</field>
+        <field name="l10n_do_tss_base">no</field>
+        <field name="l10n_do_infotep_base">no</field>
+        <field name="l10n_do_isr">taxable</field>
+        <field name="l10n_do_irregular">yes</field>
+        <field name="l10n_do_ordinary">no</field>
+        <field name="l10n_do_tss_field">other</field>
+        <field name="l10n_do_partner">none</field>
+    </record>
+    <record id="input_do_feriado" model="hr.rule.input">
+        <field name="name">Trabajo en día feriado: horas</field>
+        <field name="code">DO_FERIADO</field>
+        <field name="input_id" ref="rule_do_feriado" />
+    </record>
+    <record id="rule_do_descanso" model="hr.salary.rule">
+        <field name="name">Work on the weekly rest</field>
+        <field name="code">DO_DESCANSO</field>
+        <field name="sequence">136</field>
+        <field name="category_id" ref="l10n_do_payroll.category_earnings" />
+        <field name="company_id" eval="False" />
+        <field name="amount_select">code</field>
+        <field name="condition_select">python</field>
+        <field name="condition_python">result = do_hours.has("DO_DESCANSO")</field>
+        <field
+            name="amount_python_compute"
+        >result = do_hours.amount("DO_DESCANSO")</field>
+        <field name="l10n_do_tss_base">no</field>
+        <field name="l10n_do_infotep_base">no</field>
+        <field name="l10n_do_isr">taxable</field>
+        <field name="l10n_do_irregular">yes</field>
+        <field name="l10n_do_ordinary">no</field>
+        <field name="l10n_do_tss_field">other</field>
+        <field name="l10n_do_partner">none</field>
+    </record>
+    <record id="input_do_descanso" model="hr.rule.input">
+        <field name="name">Trabajo en el descanso semanal: horas</field>
+        <field name="code">DO_DESCANSO</field>
+        <field name="input_id" ref="rule_do_descanso" />
+    </record>
+    <function model="hr.payroll.structure" name="_l10n_do_overtime_link_rules" />
+</odoo>

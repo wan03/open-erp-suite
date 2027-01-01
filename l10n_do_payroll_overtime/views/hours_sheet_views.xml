@@ -1,0 +1,224 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2027 open-erp-suite contributors
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<!-- R40-R47 of specs/l10n_do_payroll_statutory_pay.md: weekly hours sheets. -->
+<odoo>
+    <record id="hours_sheet_view_list" model="ir.ui.view">
+        <field name="name">l10n_do.payroll.hours.sheet.list</field>
+        <field name="model">l10n_do.payroll.hours.sheet</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="employee_id" />
+                <field name="week_start" />
+                <field name="worked_hours" sum="Total" />
+                <field name="overtime_35_hours" sum="Total" />
+                <field name="overtime_100_hours" sum="Total" />
+                <field name="night_hours" optional="show" />
+                <field name="holiday_hours" optional="show" />
+                <field name="rest_hours" optional="show" />
+                <field
+                    name="company_id"
+                    groups="base.group_multi_company"
+                    optional="hide"
+                />
+                <field
+                    name="state"
+                    widget="badge"
+                    decoration-info="state == 'borrador'"
+                    decoration-success="state == 'pagada'"
+                />
+            </list>
+        </field>
+    </record>
+    <record id="hours_sheet_view_search" model="ir.ui.view">
+        <field name="name">l10n_do.payroll.hours.sheet.search</field>
+        <field name="model">l10n_do.payroll.hours.sheet</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="employee_id" />
+                <field name="week_start" />
+                <filter
+                    name="draft"
+                    string="Draft"
+                    domain="[('state', '=', 'borrador')]"
+                />
+                <filter
+                    name="approved"
+                    string="Approved"
+                    domain="[('state', '=', 'aprobada')]"
+                />
+                <filter name="paid" string="Paid" domain="[('state', '=', 'pagada')]" />
+                <group>
+                    <filter
+                        name="group_employee"
+                        string="Employee"
+                        context="{'group_by': 'employee_id'}"
+                    />
+                    <filter
+                        name="group_week"
+                        string="Week"
+                        context="{'group_by': 'week_start:week'}"
+                    />
+                </group>
+            </search>
+        </field>
+    </record>
+    <record id="hours_sheet_view_form" model="ir.ui.view">
+        <field name="name">l10n_do.payroll.hours.sheet.form</field>
+        <field name="model">l10n_do.payroll.hours.sheet</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button
+                        name="action_load_attendances"
+                        type="object"
+                        string="Load attendances"
+                        invisible="state != 'borrador'"
+                        confirm="The sheet's intervals will be replaced by the employee's attendances of the week."
+                    />
+                    <button
+                        name="action_approve"
+                        type="object"
+                        string="Approve"
+                        class="btn-primary"
+                        invisible="state != 'borrador'"
+                    />
+                    <button
+                        name="action_draft"
+                        type="object"
+                        string="Back to draft"
+                        invisible="state != 'aprobada'"
+                    />
+                    <field name="state" widget="statusbar" />
+                </header>
+                <sheet>
+                    <div
+                        class="alert alert-warning"
+                        role="alert"
+                        invisible="not open_attendance_note"
+                    >
+                        <field name="open_attendance_note" />
+                    </div>
+                    <div
+                        class="alert alert-warning"
+                        role="alert"
+                        invisible="not pending_decisions"
+                    >
+                        <span>Decisions this week needs without an answer: </span>
+                        <field name="pending_decisions" class="o_inline" />
+                    </div>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" readonly="1" />
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="employee_id" readonly="state != 'borrador'" />
+                            <field name="week_start" readonly="state != 'borrador'" />
+                            <field name="week_end" />
+                            <field
+                                name="company_id"
+                                groups="base.group_multi_company"
+                                readonly="state != 'borrador'"
+                            />
+                        </group>
+                        <group>
+                            <field
+                                name="approved_by_id"
+                                invisible="not approved_by_id"
+                            />
+                            <field name="approved_on" invisible="not approved_on" />
+                            <field name="payslip_ids" widget="many2many_tags" />
+                        </group>
+                    </group>
+                    <notebook>
+                        <page name="lines" string="Worked intervals">
+                            <field name="line_ids" readonly="state != 'borrador'">
+                                <list editable="bottom">
+                                    <field name="start" />
+                                    <field name="end" />
+                                    <field name="date" />
+                                    <field name="duration" widget="float_time" />
+                                    <field name="source" />
+                                    <field name="rest_hours" widget="float_time" />
+                                    <field name="rest_choice" />
+                                    <field name="payslip_id" optional="hide" />
+                                </list>
+                            </field>
+                        </page>
+                        <page name="results" string="Classified hours">
+                            <group>
+                                <group>
+                                    <field name="worked_hours" />
+                                    <field name="working_week_hours" />
+                                    <field name="scheduled_hours" />
+                                    <field name="overtime_35_hours" />
+                                    <field name="overtime_100_hours" />
+                                </group>
+                                <group>
+                                    <field name="night_hours" />
+                                    <field name="holiday_hours" />
+                                    <field name="rest_hours" />
+                                </group>
+                            </group>
+                            <field name="result_ids">
+                                <list>
+                                    <field name="date" />
+                                    <field name="kind" />
+                                    <field name="code" />
+                                    <field name="hours" sum="Total" />
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter />
+            </form>
+        </field>
+    </record>
+    <record id="action_hours_sheets" model="ir.actions.act_window">
+        <field name="name">Hours sheets</field>
+        <field name="res_model">l10n_do.payroll.hours.sheet</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="hours_sheet_view_search" />
+    </record>
+    <record id="hr_payslip_view_form" model="ir.ui.view">
+        <field name="name">hr.payslip.form.l10n_do_payroll_overtime</field>
+        <field name="model">hr.payslip</field>
+        <field name="inherit_id" ref="payroll.hr_payslip_view_form" />
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside">
+                <page
+                    name="l10n_do_hours"
+                    string="Hours"
+                    invisible="not l10n_do_hours_detail_ids"
+                >
+                    <field name="l10n_do_hours_detail_ids" nolabel="1">
+                        <list>
+                            <field name="code" />
+                            <field name="version_id" optional="hide" />
+                            <field name="hours" />
+                            <field name="hourly_rate" />
+                            <field name="factor" />
+                            <field name="amount" sum="Total" />
+                        </list>
+                    </field>
+                </page>
+            </xpath>
+        </field>
+    </record>
+    <menuitem
+        id="menu_hours"
+        name="Hours"
+        parent="payroll.payroll_menu_root"
+        sequence="30"
+    />
+    <menuitem
+        id="menu_hours_sheets"
+        name="Hours sheets"
+        parent="menu_hours"
+        action="action_hours_sheets"
+        sequence="10"
+    />
+</odoo>

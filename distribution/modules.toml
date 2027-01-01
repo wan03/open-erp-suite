@@ -1133,6 +1133,13 @@ source = "suite"
 licence = "AGPL-3"
 covers = "Dominican payroll: dated legal figures, legal decisions, employee TSS and ISR data, monthly and fortnightly payslips with TSS, INFOTEP and ISR, part months and leave, locked payslips with reversal and correction, entries on the l10n_do chart, payroll-only access, the pay stub"
 
+# Survey H6 (specs/l10n_do_payroll_statutory_pay.md, issue #336): Dominican overtime,
+# AGPL-3 as it depends on l10n_do_payroll; in no profile yet.
+[module.l10n_do_payroll_overtime]
+source = "suite"
+licence = "AGPL-3"
+covers = "Dominican overtime: weekly hours sheets from attendance or typed, overtime tiers, night, holiday and weekly-rest work on payslips, decisions D14 to D17"
+
 # Language models the business chooses (specs/crm_lead_suggestion.md, step 1). In no
 # profile.
 [module.language_model_provider]
