@@ -11,6 +11,7 @@ from odoo.exceptions import AccessError, UserError, ValidationError
 
 from .engine import check_scale, dec
 from .figure_data import COMPANY_FIGURES, FIGURES
+from .lookup import shared
 
 _logger = logging.getLogger(__name__)
 
@@ -74,8 +75,21 @@ class BaseTimeParameter(models.Model):
         Returns a dict with ``value`` (None when the figure cannot be used),
         ``version``, ``name``, ``errors`` (D-E2, D-E3) and ``warnings``
         ((code, message) of D-W1 and D-W2). Never falls back to zero, to an
-        older version or to another figure."""
+        older version or to another figure.
+
+        While payslips are computed together, each figure is looked up once
+        for all of them (issue #346)."""
         company = company or self.env.company
+        lookups = shared(self.env, "figure")
+        if lookups is None:
+            return self._l10n_do_lookup(code, date, company)
+        key = (code, date, company.id, self.env.lang)
+        if key not in lookups:
+            lookups[key] = self._l10n_do_lookup(code, date, company)
+        return lookups[key]
+
+    @api.model
+    def _l10n_do_lookup(self, code, date, company):
         result = {
             "value": None,
             "version": self.env["base.time.parameter.version"],
@@ -84,11 +98,11 @@ class BaseTimeParameter(models.Model):
             "warnings": [],
         }
         version = self.env["base.time.parameter.version"]
-        for parameter in self._l10n_do_candidates(code, company):
+        candidates = self._l10n_do_candidates(code, company)
+        for parameter in candidates:
             version = parameter._get_version(date)
             if version:
                 break
-        candidates = self._l10n_do_candidates(code, company)
         name = (version.parameter_id or candidates[:1]).name or code
         result["name"] = name
         missing = self.env._(

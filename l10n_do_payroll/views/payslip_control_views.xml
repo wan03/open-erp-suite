@@ -98,10 +98,37 @@
                     type="object"
                     string="Confirm payslips"
                     class="oe_highlight"
-                    invisible="state != 'draft'"
+                    invisible="state != 'draft' or l10n_do_confirm_state == 'queued'"
                 />
             </xpath>
             <xpath expr="//field[@name='slip_ids']" position="before">
+                <!-- Issue #346: the confirmation of a large run in the background. -->
+                <field name="l10n_do_confirm_state" invisible="1" />
+                <field name="l10n_do_unconfirmed_ids" invisible="1" />
+                <div
+                    class="alert alert-info o_l10n_do_confirm_progress"
+                    role="status"
+                    invisible="l10n_do_confirm_state != 'queued'"
+                >
+                    <p>The payslips are being confirmed in the background.</p>
+                    <field name="l10n_do_confirm_progress" />
+                </div>
+                <div
+                    class="alert alert-warning o_l10n_do_unconfirmed"
+                    role="alert"
+                    invisible="l10n_do_confirm_state != 'done' or not l10n_do_unconfirmed_ids"
+                >
+                    <p>
+                        The background confirmation left these payslips unconfirmed:
+                    </p>
+                    <field name="l10n_do_confirm_report" />
+                    <button
+                        name="action_l10n_do_unconfirmed"
+                        type="object"
+                        string="See them"
+                        class="btn-link"
+                    />
+                </div>
                 <div
                     class="alert alert-warning d-flex align-items-center gap-2"
                     role="alert"

@@ -13,3 +13,4 @@ from . import test_privacy
 from . import test_document
 from . import test_shared_definitions
 from . import test_offcycle
+from . import test_pay_run

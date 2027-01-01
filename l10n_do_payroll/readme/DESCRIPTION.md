@@ -38,7 +38,10 @@ This first part covers:
 - off-cycle payslips, with the structure "Nómina complementaria RD": each one has its
   kind and pay date, shares the TSS and ISR of its month with the month's other
   payslips, and can pay in advance the salary of days of a regular period, which that
-  period's payslip then deducts.
+  period's payslip then deducts;
+- pay runs of any size: the payslips of a run are computed together, with each figure
+  and decision looked up once, and a run too large for one request is confirmed in the
+  background, with its progress and the payslips it could not confirm.
 
 The TSS and IR-3 files, the payment of net pay and the employee's own access to their
 payslips come in later modules.
@@ -69,6 +72,11 @@ The Christmas salary, overtime, vacation and termination modules use these, by n
   `severance_fraction_days` and `assistance_fraction_days` (they ask decisions D21 and
   D23 through a function only when needed), `amount` (days × a daily value, rounded to
   the cent) and the `format_*` functions (six decimals for daily and hourly values).
+
+While payslips are computed together, `lookup.SharedLookups` keeps each figure
+(`base.time.parameter.l10n_do_lookup`) and decision answer looked up once for all of
+them; a module that changes a figure or an answer during a computation must not rely on
+seeing the change in the same computation.
 
 Each helper records the figures and decisions it used, and what is missing, in the
 payslip's collector (`lookup.Collector`); without one, the average daily wage and the

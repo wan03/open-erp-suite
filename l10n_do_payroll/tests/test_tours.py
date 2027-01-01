@@ -3,9 +3,12 @@
 """Browser journeys (acceptance test 43; the employee and payslip screens of I3
 and I4), in Spanish."""
 
+from unittest.mock import patch
+
 from odoo import Command
 from odoo.tests import HttpCase, tagged
 
+from ..models.payslip_control import LIMIT_PARAMETER
 from .common import D, DoPayrollData
 
 
@@ -133,6 +136,45 @@ class TestTours(DoPayrollData, HttpCase):
             login="nomina_admin",
         )
         self.assertEqual((ana.state, carla.state), ("done", "verify"))
+
+    def test_run_confirmed_in_the_background(self):
+        """Issue #346: the payroll manager confirms a run larger than the limit
+        of one request: it is queued and shows its progress; after the
+        scheduled job, the run names the payslip it left unconfirmed."""
+        self._setup_people()
+        self._answer("D2", "ninguno")
+        self.env["ir.config_parameter"].sudo().set_param(LIMIT_PARAMETER, "1")
+        run = self.env["hr.payslip.run"].create(
+            {
+                "name": "Nómina marzo 2026",
+                "date_start": D(2026, 3, 1),
+                "date_end": D(2026, 3, 31),
+                "company_id": self.company.id,
+                "journal_id": self.journal.id,
+            }
+        )
+        ana = self.payslip(self.ana, 2026, 3, compute=False)
+        carla = self.payslip(
+            self.carla, 2026, 3, inputs={"DO_ANT": 30000.0}, compute=False
+        )
+        (ana | carla).payslip_run_id = run
+        self.start_tour(
+            f"/odoo/action-payroll.hr_payslip_run_action/{run.id}",
+            "l10n_do_payroll_background_run_tour",
+            login="nomina_admin",
+        )
+        self.assertEqual(run.l10n_do_confirm_state, "queued")
+        self.assertEqual(run.l10n_do_confirm_user_id, self.manager)
+        with patch.object(
+            type(self.env["ir.cron"]), "_commit_progress", lambda *a, **k: 60.0
+        ):
+            run._cron_l10n_do_confirm_runs()
+        self.assertEqual((ana.state, carla.state), ("done", "verify"))
+        self.start_tour(
+            f"/odoo/action-payroll.hr_payslip_run_action/{run.id}",
+            "l10n_do_payroll_background_report_tour",
+            login="nomina_admin",
+        )
 
     def test_44_run_by_the_officer(self):
         """Test 44 (R75, R79, R92): the payroll officer creates the run of March

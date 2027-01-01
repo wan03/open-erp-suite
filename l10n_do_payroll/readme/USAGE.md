@@ -25,7 +25,12 @@
    payslip and one per pay run. Give each department its analytic account in its form.
 9. A payroll officer creates a pay run, generates its payslips, and confirms them with
    **Confirmar nóminas**: those without errors are confirmed and posted, the others are
-   listed.
+   listed. A run with more payslips to confirm than one request can take (40 by
+   default; system parameter `l10n_do_payroll.run_confirm_limit`) is confirmed in the
+   background, 25 payslips at a time (`l10n_do_payroll.run_confirm_batch`): the run
+   shows how many are done, and at the end names those it could not confirm and why.
+   If the job stops halfway, it goes on from where it stopped; no payslip is confirmed
+   twice.
 10. Print the pay stub from the payslip's print menu (**Volante de pago**) or send it
     with **Enviar volante**.
 11. When the company starts using this payroll during a year, a payroll manager enters

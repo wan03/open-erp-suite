@@ -25,6 +25,20 @@ msgstr ""
 #. odoo-python
 #: code:addons/l10n_do_payroll/models/payslip_control.py:0
 msgid ""
+"%(done)s of %(total)s payslips processed. Reload the page to see the "
+"progress."
+msgstr ""
+
+#. module: l10n_do_payroll
+#. odoo-python
+#: code:addons/l10n_do_payroll/models/payslip_control.py:0
+msgid "%(employee)s (%(payslip)s): %(reason)s"
+msgstr ""
+
+#. module: l10n_do_payroll
+#. odoo-python
+#: code:addons/l10n_do_payroll/models/payslip_control.py:0
+msgid ""
 "%(employee)s already has a confirmed payslip for this period: %(number)s."
 msgstr ""
 
@@ -399,6 +413,11 @@ msgid "Attachments"
 msgstr ""
 
 #. module: l10n_do_payroll
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_hr_payslip_run__l10n_do_confirm_state
+msgid "Background confirmation"
+msgstr ""
+
+#. module: l10n_do_payroll
 #: model:ir.model.fields,field_description:l10n_do_payroll.field_l10n_do_payroll_isr_credit__balance
 msgid "Balance"
 msgstr ""
@@ -547,6 +566,11 @@ msgid "Confirmation"
 msgstr ""
 
 #. module: l10n_do_payroll
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_hr_payslip_run__l10n_do_confirm_user_id
+msgid "Confirmation asked by"
+msgstr ""
+
+#. module: l10n_do_payroll
 #. odoo-python
 #: code:addons/l10n_do_payroll/models/decision.py:0
 #: code:addons/l10n_do_payroll/models/figure.py:0
@@ -567,6 +591,11 @@ msgstr ""
 #. module: l10n_do_payroll
 #: model:ir.model.fields,field_description:l10n_do_payroll.field_l10n_do_payroll_decision_answer__affected_payslip_count
 msgid "Confirmed payslips with another answer"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields.selection,name:l10n_do_payroll.selection__hr_payslip_run__l10n_do_confirm_state__queued
+msgid "Confirming in the background"
 msgstr ""
 
 #. module: l10n_do_payroll
@@ -846,6 +875,11 @@ msgid "Dominican payroll settings"
 msgstr ""
 
 #. module: l10n_do_payroll
+#: model:ir.actions.server,name:l10n_do_payroll.cron_confirm_runs_ir_actions_server
+msgid "Dominican payroll: confirm pay runs in the background"
+msgstr ""
+
+#. module: l10n_do_payroll
 #: model:ir.actions.server,name:l10n_do_payroll.cron_verify_integrity_ir_actions_server
 msgid "Dominican payroll: verify the integrity of payslips"
 msgstr ""
@@ -995,6 +1029,11 @@ msgstr ""
 #. module: l10n_do_payroll
 #: model:ir.model.fields,field_description:l10n_do_payroll.field_hr_payslip__l10n_do_fingerprint
 msgid "Fingerprint"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields.selection,name:l10n_do_payroll.selection__hr_payslip_run__l10n_do_confirm_state__done
+msgid "Finished"
 msgstr ""
 
 #. module: l10n_do_payroll
@@ -1948,13 +1987,35 @@ msgstr ""
 #. module: l10n_do_payroll
 #. odoo-python
 #: code:addons/l10n_do_payroll/models/payslip_control.py:0
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_hr_payslip_run__l10n_do_unconfirmed_ids
+msgid "Payslips not confirmed"
+msgstr ""
+
+#. module: l10n_do_payroll
+#. odoo-python
+#: code:addons/l10n_do_payroll/models/payslip_control.py:0
 msgid "Payslips not confirmed because of errors"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_hr_payslip_run__l10n_do_confirm_done
+msgid "Payslips processed"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_hr_payslip_run__l10n_do_confirm_total
+msgid "Payslips to confirm"
 msgstr ""
 
 #. module: l10n_do_payroll
 #. odoo-python
 #: code:addons/l10n_do_payroll/models/payslip_control.py:0
 msgid "Payslips to review"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_hr_payslip_run__l10n_do_queued_slip_ids
+msgid "Payslips waiting"
 msgstr ""
 
 #. module: l10n_do_payroll
@@ -1983,6 +2044,11 @@ msgstr ""
 #: model:ir.model.fields.selection,name:l10n_do_payroll.selection__l10n_do_payroll_setup__sector__privado_no_sectorizado
 #: model:ir.model.fields.selection,name:l10n_do_payroll.selection__res_company__l10n_do_payroll_sector__privado_no_sectorizado
 msgid "Private, non-sectorised"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_hr_payslip_run__l10n_do_confirm_progress
+msgid "Progress"
 msgstr ""
 
 #. module: l10n_do_payroll
@@ -2498,6 +2564,14 @@ msgid "Taxable"
 msgstr ""
 
 #. module: l10n_do_payroll
+#. odoo-python
+#: code:addons/l10n_do_payroll/models/payslip_control.py:0
+msgid ""
+"The %(count)s payslips will be confirmed in the background. The run shows "
+"the progress."
+msgstr ""
+
+#. module: l10n_do_payroll
 #: model_terms:ir.actions.act_window,help:l10n_do_payroll.action_salary_history
 msgid ""
 "The Christmas salary, the average daily wage and other amounts add up the "
@@ -2508,6 +2582,11 @@ msgstr ""
 #. module: l10n_do_payroll
 #: model:ir.model.fields,help:l10n_do_payroll.field_l10n_do_payroll_isr_credit__balance
 msgid "The amount less what confirmed payslips used of it."
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll.hr_payslip_run_view_form
+msgid "The background confirmation left these payslips unconfirmed:"
 msgstr ""
 
 #. module: l10n_do_payroll
@@ -2569,8 +2648,8 @@ msgstr ""
 #. odoo-python
 #: code:addons/l10n_do_payroll/models/computation.py:0
 msgid ""
-"The check digit of the cédula %(cedula)s of %(employee)s is not the expected "
-"one. Compare the number with the identity document."
+"The check digit of the cédula %(cedula)s of %(employee)s is not the expected"
+" one. Compare the number with the identity document."
 msgstr ""
 
 #. module: l10n_do_payroll
@@ -2830,6 +2909,18 @@ msgstr ""
 #. module: l10n_do_payroll
 #: model:l10n_do.payroll.decision,condition:l10n_do_payroll.decision_d10
 msgid "The payslip uses the fortnightly structure."
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll.hr_payslip_run_view_form
+msgid "The payslips are being confirmed in the background."
+msgstr ""
+
+#. module: l10n_do_payroll
+#. odoo-python
+#: code:addons/l10n_do_payroll/models/payslip_control.py:0
+msgid ""
+"The payslips of this run are already being confirmed in the background."
 msgstr ""
 
 #. module: l10n_do_payroll
@@ -3155,6 +3246,11 @@ msgstr ""
 #. module: l10n_do_payroll
 #: model_terms:ir.ui.view,arch_db:l10n_do_payroll.payslip_reverse_view_form
 msgid "Why the payslip is reversed, for example a wrong salary"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_hr_payslip_run__l10n_do_confirm_report
+msgid "Why they were not confirmed"
 msgstr ""
 
 #. module: l10n_do_payroll
