@@ -210,6 +210,20 @@ class TestWhoIsInTheFile(AmArCase):
         third = self.spanish(self.filing())
         self.assertMessage(third, "T-E19", "0009", employee=self.carla)
 
+    def test_r47_period_without_payslips(self):
+        """R47, T-E3: a period with no payslip in force gives a document with
+        no line, an error, and no file."""
+        self.march()
+        self.answers()
+        filing = self.filing(month=5)
+        self.assertFalse(filing.line_ids)
+        self.assertMessage(
+            filing, "T-E3", "El documento no tiene ninguna línea.", severity="error"
+        )
+        with self.assertRaises(UserError):
+            filing.action_generate()
+        self.assertFalse(filing.output_ids)
+
     def test_05_draft_payslip_stops_compute(self):
         """Test 5 (R26, T-E2): Bruno's March payslip in draft stops Calcular
         with T-E2 naming it; a payslip waiting for verification does too."""
