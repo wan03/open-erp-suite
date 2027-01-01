@@ -7,6 +7,9 @@
   `standards/role-impl.md` requires)
 - Spec session: 89095f7a-3aa9-48e6-9558-a271944425cc, 2026-11-30
 - Implementation session(s): bb6f31e6-8375-4a46-80d2-a09e6da5cf58, 2026-11-30
+  and 29959c1d-3e2b-4115-88dc-5c89eb70f857, 2027-01-01 (issue #342: the hooks for the
+  identification, contact data and transaction type of a beneficiary, step 5 of
+  specs/payroll_payment_batch.md @ d6211f6c2c1ad725b7c85091c213d6461aabd557, R48-R50)
 - Reused code: none copied. The module extends by inheritance OCA
   `account_payment_batch_oca` 19.0.2.2.0.3 and `account_payment_base_oca` (AGPL-3):
   `account.payment.order.generate_payment_file` and `draft2open`,

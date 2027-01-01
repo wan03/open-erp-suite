@@ -222,7 +222,7 @@ class AccountPaymentOrder(models.Model):
                         name=holder or "",
                     )
                 )
-        vat = line.partner_id.commercial_partner_id.vat
+        vat = self._l10n_do_line_identification(line)
         identification = normalize_identification(vat)
         if not identification:
             add(self.env._("the partner has no tax ID (RNC or cédula)."))
@@ -236,6 +236,40 @@ class AccountPaymentOrder(models.Model):
                 )
             )
         return errors
+
+    # ------------------------------------------------------------------
+    # What the file says about a beneficiary. Other modules override these
+    # hooks (a payroll order identifies an employee by the identity document
+    # of their payslip); by default they return the partner's data.
+    # ------------------------------------------------------------------
+
+    def _l10n_do_line_identification(self, line):
+        """R26, R43: the identification of a payment line's beneficiary, before
+        normalisation: the tax ID of the partner's commercial entity."""
+        self.ensure_one()
+        return line.partner_id.commercial_partner_id.vat or ""
+
+    def _l10n_do_payment_identification(self, payment):
+        """R37, R43: the identification of a payment's beneficiary, before
+        normalisation: the tax ID of the partner's commercial entity."""
+        self.ensure_one()
+        return payment.partner_id.commercial_partner_id.vat or ""
+
+    def _l10n_do_payment_contact(self, payment):
+        """R45, R46: the email and phone of a payment's beneficiary, before
+        normalisation: the partner's, or its commercial entity's."""
+        self.ensure_one()
+        partner = payment.partner_id
+        commercial = partner.commercial_partner_id
+        return (
+            partner.email or commercial.email or "",
+            partner.phone or commercial.phone or "",
+        )
+
+    def _l10n_do_banesco_transaction_type(self):
+        """R19, R36.3: the transaction type of the header, from the method line."""
+        self.ensure_one()
+        return self.payment_method_line_id.l10n_do_transaction_type or "PP"
 
     def _l10n_do_banesco_lot_errors(self, lines):
         """R25: one execution date and one currency for the whole order."""
@@ -356,12 +390,11 @@ class AccountPaymentOrder(models.Model):
     def _l10n_do_banesco_header(self, lot, total, count):
         """R36 and Appendix B.1."""
         self.ensure_one()
-        method_line = self.payment_method_line_id
         record = "".join(
             [
                 "C",
                 normalize_text(self.description or self.name, 30).ljust(30),
-                (method_line.l10n_do_transaction_type or "PP").ljust(2),
+                self._l10n_do_banesco_transaction_type().ljust(2),
                 (self.journal_id.bank_account_id.sanitized_acc_number or "").ljust(12),
                 lot.date.strftime("%d/%m/%Y"),
                 lot.currency_id.name,
@@ -383,7 +416,7 @@ class AccountPaymentOrder(models.Model):
         else:
             indicator, bank_code = "A", bank.l10n_do_ach_routing
         partner = payment.partner_id
-        commercial = partner.commercial_partner_id
+        email, phone = self._l10n_do_payment_contact(payment)
         cents = amount_to_cents(payment.amount, payment.currency_id)
         record = "".join(
             [
@@ -396,12 +429,14 @@ class AccountPaymentOrder(models.Model):
                 account._l10n_do_account_type_code(),
                 (bank_code or "").ljust(12),
                 str(cents).zfill(12),
-                normalize_identification(commercial.vat).ljust(IDENTIFICATION_LENGTH),
+                normalize_identification(
+                    self._l10n_do_payment_identification(payment)
+                ).ljust(IDENTIFICATION_LENGTH),
                 normalize_text(payment.payment_reference, DESCRIPTION_LENGTH).ljust(
                     DESCRIPTION_LENGTH
                 ),
-                normalize_email(partner.email or commercial.email).ljust(50),
-                normalize_phone(partner.phone or commercial.phone).ljust(16),
+                normalize_email(email).ljust(50),
+                normalize_phone(phone).ljust(16),
             ]
         )
         return self._l10n_do_check_length(record, DETAIL_LENGTH), cents
