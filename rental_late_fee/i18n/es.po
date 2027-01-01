@@ -1,0 +1,734 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* rental_late_fee
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-31 18:23+0000\n"
+"PO-Revision-Date: 2026-12-31 18:23+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: rental_late_fee
+#. odoo-python
+#: code:addons/rental_late_fee/models/sale_rental.py:0
+msgid "%(cap)s per item, applied"
+msgstr "%(cap)s por unidad, aplicado"
+
+#. module: rental_late_fee
+#. odoo-python
+#: code:addons/rental_late_fee/models/sale_rental.py:0
+msgid "%(cap)s per item, not applied"
+msgstr "%(cap)s por unidad, no aplicado"
+
+#. module: rental_late_fee
+#. odoo-python
+#: code:addons/rental_late_fee/models/sale_order.py:0
+msgid ""
+"%(product)s: %(rate)s per %(unit)s and item from %(due_time)s of the end "
+"date%(grace)s%(cap)s"
+msgstr ""
+"%(product)s: %(rate)s por %(unit)s y unidad a partir de %(due_time)s del día"
+" de fin%(grace)s%(cap)s"
+
+#. module: rental_late_fee
+#. odoo-python
+#: code:addons/rental_late_fee/models/sale_order.py:0
+msgid ", up to %(cap)s per item"
+msgstr ", hasta un máximo de %(cap)s por unidad"
+
+#. module: rental_late_fee
+#. odoo-python
+#: code:addons/rental_late_fee/models/sale_order.py:0
+msgid ", with %(hours)s hour(s) of grace"
+msgstr ", con %(hours)s hora(s) de tolerancia"
+
+#. module: rental_late_fee
+#. odoo-python
+#: code:addons/rental_late_fee/models/rental_late_fee_policy.py:0
+msgid "A cap in percent cannot be above 1000."
+msgstr "Un tope en porcentaje no puede superar 1000."
+
+#. module: rental_late_fee
+#: model_terms:ir.actions.act_window,help:rental_late_fee.rental_late_fee_policy_action
+msgid ""
+"A policy turns the lateness of a return into a charge. Set it on\n"
+"                rented products, on their categories or as the company's default."
+msgstr ""
+"Una política convierte el retraso de una devolución en un cargo. Asígnela a\n"
+"                los productos alquilados, a sus categorías o como política por defecto de la compañía."
+
+#. module: rental_late_fee
+#: model:ir.model.fields,field_description:rental_late_fee.field_rental_late_fee_policy__active
+msgid "Active"
+msgstr "Activa"
+
+#. module: rental_late_fee
+#: model:ir.model.fields.selection,name:rental_late_fee.selection__rental_late_fee_policy__cap_type__amount
+msgid "Amount per item"
+msgstr "Importe por unidad"
+
+#. module: rental_late_fee
+#: model:ir.model.fields,help:rental_late_fee.field_rental_late_fee_policy__cap_value
+msgid ""
+"Amount per item in the company's currency, or percent of the rental amount "
+"per item."
+msgstr ""
+"Importe por unidad en la moneda de la compañía, o porcentaje del importe del"
+" alquiler por unidad."
+
+#. module: rental_late_fee
+#: model:ir.model.fields,help:rental_late_fee.field_rental_late_fee_policy__rate
+msgid "Amount per period and per item, in the company's currency."
+msgstr "Importe por periodo y por unidad, en la moneda de la compañía."
+
+#. module: rental_late_fee
+#. odoo-python
+#: code:addons/rental_late_fee/models/sale_rental.py:0
+msgid "Amount: %(amount)s"
+msgstr "Importe: %(amount)s"
+
+#. module: rental_late_fee
+#: model:ir.model.fields,help:rental_late_fee.field_res_company__rental_late_fee_policy_id
+#: model:ir.model.fields,help:rental_late_fee.field_res_config_settings__rental_late_fee_policy_id
+msgid ""
+"Applies to rented items whose product and categories have no late-fee "
+"policy."
+msgstr ""
+"Se aplica a los artículos alquilados cuyo producto y categorías no tienen "
+"política de cargos por retraso."
+
+#. module: rental_late_fee
+#: model_terms:ir.ui.view,arch_db:rental_late_fee.rental_late_fee_policy_form
+#: model_terms:ir.ui.view,arch_db:rental_late_fee.rental_late_fee_policy_search
+msgid "Archived"
+msgstr "Archivada"
+
+#. module: rental_late_fee
+#: model:ir.model.fields,field_description:rental_late_fee.field_rental_late_fee_policy__cap_type
+msgid "Cap"
+msgstr "Tope"
+
+#. module: rental_late_fee
+#: model:ir.model.fields,field_description:rental_late_fee.field_rental_charge__late_cap_applied
+msgid "Cap applied"
+msgstr "Tope aplicado"
+
+#. module: rental_late_fee
+#: model:ir.model.fields,field_description:rental_late_fee.field_rental_charge__late_cap_per_item
+msgid "Cap per item"
+msgstr "Tope por unidad"
+
+#. module: rental_late_fee
+#: model:ir.model.fields,field_description:rental_late_fee.field_rental_late_fee_policy__cap_value
+msgid "Cap value"
+msgstr "Valor del tope"
+
+#. module: rental_late_fee
+#. odoo-python
+#: code:addons/rental_late_fee/models/sale_rental.py:0
+msgid "Cap: %(cap)s"
+msgstr "Tope: %(cap)s"
+
+#. module: rental_late_fee
+#: model:ir.model.fields,field_description:rental_late_fee.field_rental_late_fee_policy__product_id
+msgid "Charge product"
+msgstr "Producto del cargo"
+
+#. module: rental_late_fee
+#: model:ir.model,name:rental_late_fee.model_res_company
+msgid "Companies"
+msgstr "Compañías"
+
+#. module: rental_late_fee
+#: model:ir.model.fields,field_description:rental_late_fee.field_rental_late_fee_policy__company_id
+msgid "Company"
+msgstr "Compañía"
+
+#. module: rental_late_fee
+#: model:ir.model.fields,field_description:rental_late_fee.field_rental_charge__company_currency_id
+msgid "Company currency"
+msgstr "Moneda de la compañía"
+
+#. module: rental_late_fee
+#: model:ir.model,name:rental_late_fee.model_res_config_settings
+msgid "Config Settings"
+msgstr "Ajustes de configuración"
+
+#. module: rental_late_fee
+#: model:ir.model.fields,field_description:rental_late_fee.field_rental_late_fee_policy__create_uid
+msgid "Created by"
+msgstr "Creado por"
+
+#. module: rental_late_fee
+#: model:ir.model.fields,field_description:rental_late_fee.field_rental_late_fee_policy__create_date
+msgid "Created on"
+msgstr "Creado el"
+
+#. module: rental_late_fee
+#: model:ir.model.fields,field_description:rental_late_fee.field_rental_late_fee_policy__currency_id
+#: model:ir.model.fields,field_description:rental_late_fee.field_sale_rental__late_fee_currency_id
+msgid "Currency"
+msgstr "Moneda"
+
+#. module: rental_late_fee
+#: model:ir.model.fields.selection,name:rental_late_fee.selection__rental_charge__late_grace_mode__deducted
+#: model:ir.model.fields.selection,name:rental_late_fee.selection__rental_late_fee_policy__grace_mode__deducted
+msgid "Deducted from the lateness"
+msgstr "Se descuenta del retraso"
+
+#. module: rental_late_fee
+#: model:ir.model.fields,field_description:rental_late_fee.field_res_company__rental_late_fee_policy_id
+#: model:ir.model.fields,field_description:rental_late_fee.field_res_config_settings__rental_late_fee_policy_id
+#: model_terms:ir.ui.view,arch_db:rental_late_fee.res_config_settings_view_form
+msgid "Default late-fee policy"
+msgstr "Política de cargos por retraso por defecto"
+
+#. module: rental_late_fee
+#: model:ir.model.fields,field_description:rental_late_fee.field_product_category__display_name
+#: model:ir.model.fields,field_description:rental_late_fee.field_product_template__display_name
+#: model:ir.model.fields,field_description:rental_late_fee.field_rental_charge__display_name
+#: model:ir.model.fields,field_description:rental_late_fee.field_rental_late_fee_policy__display_name
+#: model:ir.model.fields,field_description:rental_late_fee.field_rental_return_wizard__display_name
+#: model:ir.model.fields,field_description:rental_late_fee.field_rental_return_wizard_line__display_name
+#: model:ir.model.fields,field_description:rental_late_fee.field_res_company__display_name
+#: model:ir.model.fields,field_description:rental_late_fee.field_res_config_settings__display_name
+#: model:ir.model.fields,field_description:rental_late_fee.field_sale_order__display_name
+#: model:ir.model.fields,field_description:rental_late_fee.field_sale_rental__display_name
+msgid "Display Name"
+msgstr "Nombre mostrado"
+
+#. module: rental_late_fee
+#: model:ir.model.fields,field_description:rental_late_fee.field_rental_return_wizard__late_fee_waive
+msgid "Do not charge lateness on this return"
+msgstr "No cobrar retraso en esta devolución"
+
+#. module: rental_late_fee
+#: model:ir.model.fields,field_description:rental_late_fee.field_rental_charge__late_due_at
+msgid "Due moment"
+msgstr "Momento de vencimiento"
+
+#. module: rental_late_fee
+#. odoo-python
+#: code:addons/rental_late_fee/models/sale_rental.py:0
+msgid "Due moment: %(moment)s"
+msgstr "Vencía: %(moment)s"
+
+#. module: rental_late_fee
+#: model:ir.model.fields.selection,name:rental_late_fee.selection__rental_late_fee_policy__rounding__started
+msgid "Each started period counts in full"
+msgstr "Cada periodo empezado cuenta entero"
+
+#. module: rental_late_fee
+#: model:ir.model.fields,field_description:rental_late_fee.field_sale_rental__late_fee_estimate
+msgid "Estimated charge to date"
+msgstr "Cargo estimado a la fecha"
+
+#. module: rental_late_fee
+#. odoo-python
+#: code:addons/rental_late_fee/models/sale_rental.py:0
+msgid ""
+"Estimated late-return charge to date: %(amount)s. It follows the terms of "
+"your order and is charged when the items come back."
+msgstr ""
+"Cargo estimado por retraso a la fecha: %(amount)s. Sigue las condiciones de "
+"su pedido y se cobra cuando se devuelvan los artículos."
+
+#. module: rental_late_fee
+#: model:ir.model.fields.selection,name:rental_late_fee.selection__rental_late_fee_policy__rounding__exact
+msgid "Exact fraction of periods"
+msgstr "Fracción exacta de periodos"
+
+#. module: rental_late_fee
+#. odoo-python
+#: code:addons/rental_late_fee/models/rental_late_fee_policy.py:0
+msgid "Exact fractions of periods cannot be used with monthly periods."
+msgstr ""
+"Las fracciones exactas de periodos no se pueden usar con periodos mensuales."
+
+#. module: rental_late_fee
+#: model:ir.model.fields,help:rental_late_fee.field_rental_late_fee_policy__rounding
+msgid ""
+"Exact: the number of periods is rounded to two decimals. It cannot be used "
+"with monthly periods."
+msgstr ""
+"Exacto: el número de periodos se redondea a dos decimales. No se puede usar "
+"con periodos mensuales."
+
+#. module: rental_late_fee
+#: model_terms:ir.ui.view,arch_db:rental_late_fee.res_config_settings_view_form
+msgid "For rented items whose product and categories have no policy."
+msgstr ""
+"Para los artículos alquilados cuyo producto y categorías no tienen política."
+
+#. module: rental_late_fee
+#: model:ir.model.fields.selection,name:rental_late_fee.selection__rental_charge__late_policy_origin__category
+msgid "From the category"
+msgstr "De la categoría"
+
+#. module: rental_late_fee
+#: model:ir.model.fields.selection,name:rental_late_fee.selection__rental_charge__late_policy_origin__company
+msgid "From the company"
+msgstr "De la compañía"
+
+#. module: rental_late_fee
+#: model:ir.model.fields.selection,name:rental_late_fee.selection__rental_charge__late_policy_origin__product
+msgid "From the product"
+msgstr "Del producto"
+
+#. module: rental_late_fee
+#. odoo-python
+#: code:addons/rental_late_fee/models/rental_late_fee_policy.py:0
+msgid "Give a cap value above 0, or choose no cap."
+msgstr "Indique un valor del tope mayor que 0, o elija sin tope."
+
+#. module: rental_late_fee
+#: model:ir.model.fields,field_description:rental_late_fee.field_rental_charge__late_grace_hours
+#: model:ir.model.fields,field_description:rental_late_fee.field_rental_late_fee_policy__grace_hours
+msgid "Grace (hours)"
+msgstr "Tolerancia (horas)"
+
+#. module: rental_late_fee
+#. odoo-python
+#: code:addons/rental_late_fee/models/sale_rental.py:0
+msgid "Grace: %(hours)s hour(s), %(mode)s"
+msgstr "Tolerancia: %(hours)s hora(s), %(mode)s"
+
+#. module: rental_late_fee
+#: model:ir.model.fields,field_description:rental_late_fee.field_product_category__id
+#: model:ir.model.fields,field_description:rental_late_fee.field_product_template__id
+#: model:ir.model.fields,field_description:rental_late_fee.field_rental_charge__id
+#: model:ir.model.fields,field_description:rental_late_fee.field_rental_late_fee_policy__id
+#: model:ir.model.fields,field_description:rental_late_fee.field_rental_return_wizard__id
+#: model:ir.model.fields,field_description:rental_late_fee.field_rental_return_wizard_line__id
+#: model:ir.model.fields,field_description:rental_late_fee.field_res_company__id
+#: model:ir.model.fields,field_description:rental_late_fee.field_res_config_settings__id
+#: model:ir.model.fields,field_description:rental_late_fee.field_sale_order__id
+#: model:ir.model.fields,field_description:rental_late_fee.field_sale_rental__id
+msgid "ID"
+msgstr "ID"
+
+#. module: rental_late_fee
+#: model_terms:ir.ui.view,arch_db:rental_late_fee.rental_charge_form
+msgid "Items"
+msgstr "Unidades"
+
+#. module: rental_late_fee
+#. odoo-python
+#: code:addons/rental_late_fee/models/sale_rental.py:0
+msgid "Items: %(qty)s"
+msgstr "Unidades: %(qty)s"
+
+#. module: rental_late_fee
+#: model:ir.model.fields,field_description:rental_late_fee.field_rental_late_fee_policy__write_uid
+msgid "Last Updated by"
+msgstr "Última actualización por"
+
+#. module: rental_late_fee
+#: model:ir.model.fields,field_description:rental_late_fee.field_rental_late_fee_policy__write_date
+msgid "Last Updated on"
+msgstr "Última actualización el"
+
+#. module: rental_late_fee
+#: model_terms:ir.ui.view,arch_db:rental_late_fee.rental_charge_form
+msgid "Late return"
+msgstr "Retraso"
+
+#. module: rental_late_fee
+#. odoo-python
+#: code:addons/rental_late_fee/models/sale_rental.py:0
+msgid ""
+"Late return charge — %(product)s: %(qty)s item(s), %(periods)s %(unit)s late"
+" (due %(due)s, returned %(returned)s)"
+msgstr ""
+"Cargo por devolución tardía — %(product)s: %(qty)s unidad(es), %(periods)s "
+"%(unit)s de retraso (vencía %(due)s, devuelto %(returned)s)"
+
+#. module: rental_late_fee
+#: model:ir.actions.act_window,name:rental_late_fee.rental_late_fee_policy_action
+#: model:ir.ui.menu,name:rental_late_fee.menu_rental_late_fee_policies
+#: model_terms:ir.ui.view,arch_db:rental_late_fee.res_config_settings_view_form
+msgid "Late-fee policies"
+msgstr "Políticas de cargos por retraso"
+
+#. module: rental_late_fee
+#: model:ir.model.fields,field_description:rental_late_fee.field_product_category__rental_late_fee_policy_id
+#: model:ir.model.fields,field_description:rental_late_fee.field_product_product__rental_late_fee_policy_id
+#: model:ir.model.fields,field_description:rental_late_fee.field_product_template__rental_late_fee_policy_id
+#: model:ir.model.fields,field_description:rental_late_fee.field_rental_charge__late_policy_id
+#: model:ir.model.fields,field_description:rental_late_fee.field_rental_return_wizard_line__late_fee_policy
+#: model:ir.model.fields,field_description:rental_late_fee.field_sale_rental__late_fee_policy_id
+msgid "Late-fee policy"
+msgstr "Política de cargos por retraso"
+
+#. module: rental_late_fee
+#: model:ir.model.fields,field_description:rental_late_fee.field_sale_order__rental_late_fee_warning
+msgid "Late-fee warning"
+msgstr "Aviso de cargos por retraso"
+
+#. module: rental_late_fee
+#: model:ir.model,name:rental_late_fee.model_rental_late_fee_policy
+msgid "Late-return fee policy"
+msgstr "Política de cargos por retraso"
+
+#. module: rental_late_fee
+#: model:ir.model.fields,help:rental_late_fee.field_product_category__rental_late_fee_policy_id
+msgid ""
+"Late-return fee policy of the rented items of this category and of its sub-"
+"categories, in the current company, unless a product or a nearer category "
+"has one."
+msgstr ""
+"Política de cargos por retraso de los artículos alquilados de esta categoría"
+" y de sus subcategorías, en la compañía actual, salvo que un producto o una "
+"categoría más cercana tenga una."
+
+#. module: rental_late_fee
+#: model:ir.model.fields,help:rental_late_fee.field_product_product__rental_late_fee_policy_id
+#: model:ir.model.fields,help:rental_late_fee.field_product_template__rental_late_fee_policy_id
+msgid ""
+"Late-return fee policy of this rented item, in the current company. Empty: "
+"the policy of its category, else the company's."
+msgstr ""
+"Política de cargos por retraso de este artículo alquilado, en la compañía "
+"actual. Vacía: la política de su categoría o, si no hay, la de la compañía."
+
+#. module: rental_late_fee
+#: model_terms:ir.ui.view,arch_db:rental_late_fee.res_config_settings_view_form
+msgid "Late-return fees"
+msgstr "Cargos por retraso"
+
+#. module: rental_late_fee
+#: model:ir.model.fields,field_description:rental_late_fee.field_rental_charge__late_duration
+msgid "Lateness"
+msgstr "Retraso"
+
+#. module: rental_late_fee
+#: model:ir.model.fields,field_description:rental_late_fee.field_rental_charge__late_seconds
+msgid "Lateness (seconds)"
+msgstr "Retraso (segundos)"
+
+#. module: rental_late_fee
+#. odoo-python
+#: code:addons/rental_late_fee/models/sale_rental.py:0
+msgid "Lateness: %(lateness)s"
+msgstr "Retraso: %(lateness)s"
+
+#. module: rental_late_fee
+#: model:ir.model.fields,field_description:rental_late_fee.field_rental_late_fee_policy__name
+msgid "Name"
+msgstr "Nombre"
+
+#. module: rental_late_fee
+#. odoo-python
+#: code:addons/rental_late_fee/models/sale_rental.py:0
+#: model:ir.model.fields.selection,name:rental_late_fee.selection__rental_late_fee_policy__cap_type__none
+msgid "No cap"
+msgstr "Sin tope"
+
+#. module: rental_late_fee
+#: model_terms:ir.actions.act_window,help:rental_late_fee.rental_late_fee_policy_action
+msgid "No late-fee policy yet"
+msgstr "Aún no hay políticas de cargos por retraso"
+
+#. module: rental_late_fee
+#: model_terms:ir.ui.view,arch_db:rental_late_fee.res_config_settings_view_form
+msgid ""
+"Overdue reminders state the late-return charge of the items still out if "
+"they came back now."
+msgstr ""
+"Los avisos de devolución atrasada indican el cargo por retraso de los "
+"artículos aún fuera si se devolvieran ahora."
+
+#. module: rental_late_fee
+#: model:ir.model.fields,help:rental_late_fee.field_res_company__rental_reminder_show_estimate
+#: model:ir.model.fields,help:rental_late_fee.field_res_config_settings__rental_reminder_show_estimate
+msgid ""
+"Overdue reminders state the late-return charge the items still out would "
+"cost if they came back now."
+msgstr ""
+"Los avisos de devolución atrasada indican el cargo por retraso que costarían"
+" los artículos aún fuera si se devolvieran ahora."
+
+#. module: rental_late_fee
+#: model:ir.model.fields.selection,name:rental_late_fee.selection__rental_charge__late_period__day
+#: model:ir.model.fields.selection,name:rental_late_fee.selection__rental_late_fee_policy__period__day
+msgid "Per day"
+msgstr "Por día"
+
+#. module: rental_late_fee
+#: model:ir.model.fields.selection,name:rental_late_fee.selection__rental_charge__late_period__hour
+#: model:ir.model.fields.selection,name:rental_late_fee.selection__rental_late_fee_policy__period__hour
+msgid "Per hour"
+msgstr "Por hora"
+
+#. module: rental_late_fee
+#: model:ir.model.fields.selection,name:rental_late_fee.selection__rental_charge__late_period__month
+#: model:ir.model.fields.selection,name:rental_late_fee.selection__rental_late_fee_policy__period__month
+msgid "Per month"
+msgstr "Por mes"
+
+#. module: rental_late_fee
+#: model:ir.model.fields.selection,name:rental_late_fee.selection__rental_late_fee_policy__cap_type__percent_rental
+msgid "Percent of the rental amount per item"
+msgstr "Porcentaje del importe del alquiler por unidad"
+
+#. module: rental_late_fee
+#: model:ir.model.fields,field_description:rental_late_fee.field_rental_charge__late_period
+#: model:ir.model.fields,field_description:rental_late_fee.field_rental_late_fee_policy__period
+#: model_terms:ir.ui.view,arch_db:rental_late_fee.rental_late_fee_policy_search
+msgid "Period"
+msgstr "Periodo"
+
+#. module: rental_late_fee
+#: model:ir.model.fields,field_description:rental_late_fee.field_rental_charge__late_periods
+msgid "Periods"
+msgstr "Periodos"
+
+#. module: rental_late_fee
+#. odoo-python
+#: code:addons/rental_late_fee/models/sale_rental.py:0
+msgid "Periods: %(periods)s %(unit)s"
+msgstr "Periodos: %(periods)s %(unit)s"
+
+#. module: rental_late_fee
+#: model:ir.model.fields,field_description:rental_late_fee.field_rental_charge__late_policy_categ_id
+msgid "Policy category"
+msgstr "Categoría de la política"
+
+#. module: rental_late_fee
+#: model:ir.model.fields,field_description:rental_late_fee.field_rental_charge__late_policy_origin
+#: model:ir.model.fields,field_description:rental_late_fee.field_sale_rental__late_fee_policy_origin
+msgid "Policy found"
+msgstr "Origen de la política"
+
+#. module: rental_late_fee
+#. odoo-python
+#: code:addons/rental_late_fee/models/sale_rental.py:0
+msgid "Policy: %(policy)s (%(origin)s)"
+msgstr "Política: %(policy)s (%(origin)s)"
+
+#. module: rental_late_fee
+#: model:ir.model,name:rental_late_fee.model_product_template
+msgid "Product"
+msgstr "Producto"
+
+#. module: rental_late_fee
+#: model:ir.model,name:rental_late_fee.model_product_category
+msgid "Product Category"
+msgstr "Categoría de producto"
+
+#. module: rental_late_fee
+#: model:ir.model.fields,help:rental_late_fee.field_rental_late_fee_policy__product_id
+msgid ""
+"Product of the invoice lines of the charges. Empty: the company's product "
+"for late-return charges."
+msgstr ""
+"Producto de las líneas de factura de los cargos. Vacío: el producto de la "
+"compañía para cargos por retraso."
+
+#. module: rental_late_fee
+#: model:ir.model.fields,field_description:rental_late_fee.field_rental_charge__late_rate
+#: model:ir.model.fields,field_description:rental_late_fee.field_rental_late_fee_policy__rate
+msgid "Rate"
+msgstr "Tarifa"
+
+#. module: rental_late_fee
+#. odoo-python
+#: code:addons/rental_late_fee/models/sale_rental.py:0
+msgid "Rate: %(rate)s per period and item"
+msgstr "Tarifa: %(rate)s por periodo y unidad"
+
+#. module: rental_late_fee
+#: model:ir.model.fields,field_description:rental_late_fee.field_rental_return_wizard__late_fee_waive_reason
+msgid "Reason for not charging lateness"
+msgstr "Motivo para no cobrar el retraso"
+
+#. module: rental_late_fee
+#: model:ir.model,name:rental_late_fee.model_rental_return_wizard
+msgid "Record return"
+msgstr "Registrar devolución"
+
+#. module: rental_late_fee
+#: model:ir.model,name:rental_late_fee.model_rental_return_wizard_line
+msgid "Record return: item"
+msgstr "Registrar devolución: artículo"
+
+#. module: rental_late_fee
+#: model:ir.model,name:rental_late_fee.model_sale_rental
+msgid "Rental"
+msgstr "Alquiler"
+
+#. module: rental_late_fee
+#: model:ir.model,name:rental_late_fee.model_rental_charge
+msgid "Rental charge"
+msgstr "Cargo de alquiler"
+
+#. module: rental_late_fee
+#: model_terms:ir.ui.view,arch_db:rental_late_fee.product_category_form_view
+msgid "Rentals"
+msgstr "Alquileres"
+
+#. module: rental_late_fee
+#: model:ir.model.fields,field_description:rental_late_fee.field_rental_charge__late_returned_at
+msgid "Return moment"
+msgstr "Momento de la devolución"
+
+#. module: rental_late_fee
+#. odoo-python
+#: code:addons/rental_late_fee/models/sale_rental.py:0
+msgid "Return moment: %(moment)s"
+msgstr "Devuelto: %(moment)s"
+
+#. module: rental_late_fee
+#: model:ir.model.fields,field_description:rental_late_fee.field_rental_late_fee_policy__rounding
+msgid "Rounding"
+msgstr "Redondeo"
+
+#. module: rental_late_fee
+#: model:ir.model.fields,field_description:rental_late_fee.field_rental_charge__late_sale_line_id
+msgid "Sale of the item"
+msgstr "Venta del artículo"
+
+#. module: rental_late_fee
+#: model:ir.model,name:rental_late_fee.model_sale_order
+msgid "Sales Order"
+msgstr "Pedido de venta"
+
+#. module: rental_late_fee
+#: model:ir.model.fields,field_description:rental_late_fee.field_res_company__rental_reminder_show_estimate
+#: model:ir.model.fields,field_description:rental_late_fee.field_res_config_settings__rental_reminder_show_estimate
+msgid "Show the estimated charge in reminders"
+msgstr "Mostrar el cargo estimado en los avisos"
+
+#. module: rental_late_fee
+#. odoo-python
+#: code:addons/rental_late_fee/models/rental_late_fee_policy.py:0
+msgid "The grace cannot be negative."
+msgstr "La tolerancia no puede ser negativa."
+
+#. module: rental_late_fee
+#: model:ir.model.fields,help:rental_late_fee.field_sale_rental__late_fee_estimate
+msgid "The late-return charge of the items still out if they came back now."
+msgstr ""
+"El cargo por retraso de los artículos aún fuera si se devolvieran ahora."
+
+#. module: rental_late_fee
+#: model:ir.model.fields,help:rental_late_fee.field_rental_charge__late_sale_line_id
+msgid "The order line that sold the late items."
+msgstr "La línea de pedido que vendió los artículos atrasados."
+
+#. module: rental_late_fee
+#. odoo-python
+#: code:addons/rental_late_fee/models/rental_late_fee_policy.py:0
+msgid "The rate must be above 0."
+msgstr "La tarifa debe ser mayor que 0."
+
+#. module: rental_late_fee
+#. odoo-python
+#: code:addons/rental_late_fee/wizards/rental_return_wizard.py:0
+msgid "The reason must have at least 10 characters."
+msgstr "El motivo debe tener al menos 10 caracteres."
+
+#. module: rental_late_fee
+#. odoo-python
+#: code:addons/rental_late_fee/models/sale_order.py:0
+msgid ""
+"These late-return charges were computed with an earlier due moment. They are confirmed or invoiced, so they were not computed again; waive them or credit their invoice if needed:\n"
+"%(charges)s"
+msgstr ""
+"Estos cargos por retraso se calcularon con un vencimiento anterior. Están confirmados o facturados, por lo que no se han vuelto a calcular; condónelos o emita una nota de crédito de su factura si hace falta:\n"
+"%(charges)s"
+
+#. module: rental_late_fee
+#: model:ir.model.fields,help:rental_late_fee.field_rental_late_fee_policy__grace_mode
+msgid ""
+"Tolerance: a return within the grace pays nothing, a later one pays for all "
+"of its lateness. Deducted: the grace is subtracted from the lateness of "
+"every return."
+msgstr ""
+"Tolerancia: una devolución dentro de la tolerancia no paga nada; una "
+"posterior paga todo su retraso. Se descuenta: la tolerancia se resta del "
+"retraso de cada devolución."
+
+#. module: rental_late_fee
+#: model:ir.model.fields.selection,name:rental_late_fee.selection__rental_charge__late_grace_mode__tolerance
+#: model:ir.model.fields.selection,name:rental_late_fee.selection__rental_late_fee_policy__grace_mode__tolerance
+msgid "Tolerance: no fee within the grace"
+msgstr "Tolerancia: sin cargo dentro de la tolerancia"
+
+#. module: rental_late_fee
+#: model:ir.model.fields,field_description:rental_late_fee.field_rental_charge__late_grace_mode
+#: model:ir.model.fields,field_description:rental_late_fee.field_rental_late_fee_policy__grace_mode
+msgid "Use of the grace"
+msgstr "Uso de la tolerancia"
+
+#. module: rental_late_fee
+#: model:ir.model.fields,field_description:rental_late_fee.field_rental_charge__late_policy_origin_label
+msgid "Where the policy comes from"
+msgstr "Origen de la política"
+
+#. module: rental_late_fee
+#. odoo-python
+#: code:addons/rental_late_fee/models/sale_order.py:0
+msgid "day"
+msgstr "día"
+
+#. module: rental_late_fee
+#. odoo-python
+#: code:addons/rental_late_fee/models/sale_rental.py:0
+msgid "day(s)"
+msgstr "día(s)"
+
+#. module: rental_late_fee
+#: model_terms:ir.ui.view,arch_db:rental_late_fee.rental_late_fee_policy_form
+msgid "e.g. Generators per day"
+msgstr "p. ej. Generadores por día"
+
+#. module: rental_late_fee
+#. odoo-python
+#: code:addons/rental_late_fee/models/rental_late_fee_policy.py:0
+msgid "from the category %(category)s"
+msgstr "de la categoría %(category)s"
+
+#. module: rental_late_fee
+#. odoo-python
+#: code:addons/rental_late_fee/models/rental_late_fee_policy.py:0
+msgid "from the company"
+msgstr "de la compañía"
+
+#. module: rental_late_fee
+#. odoo-python
+#: code:addons/rental_late_fee/models/rental_late_fee_policy.py:0
+msgid "from the product"
+msgstr "del producto"
+
+#. module: rental_late_fee
+#. odoo-python
+#: code:addons/rental_late_fee/models/sale_order.py:0
+msgid "hour"
+msgstr "hora"
+
+#. module: rental_late_fee
+#. odoo-python
+#: code:addons/rental_late_fee/models/sale_rental.py:0
+msgid "hour(s)"
+msgstr "hora(s)"
+
+#. module: rental_late_fee
+#. odoo-python
+#: code:addons/rental_late_fee/models/sale_order.py:0
+msgid "month"
+msgstr "mes"
+
+#. module: rental_late_fee
+#. odoo-python
+#: code:addons/rental_late_fee/models/sale_rental.py:0
+msgid "month(s)"
+msgstr "mes(es)"

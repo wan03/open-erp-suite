@@ -86,6 +86,11 @@ msgstr ""
 "no acepta)."
 
 #. module: payment_binance_merchant
+#: model:ir.model.fields,field_description:payment_binance_merchant.field_payment_provider__binance_api_key
+msgid "Binance API Key"
+msgstr "Clave de API de Binance"
+
+#. module: payment_binance_merchant
 #: model:ir.model.fields,field_description:payment_binance_merchant.field_payment_provider__binance_api_url
 msgid "API URL"
 msgstr "URL de la API"
@@ -104,11 +109,6 @@ msgstr "Enlace a la app"
 #: model:ir.model.fields.selection,name:payment_binance_merchant.selection__payment_provider__binance_goods_category__a000
 msgid "Beauty"
 msgstr "Belleza"
-
-#. module: payment_binance_merchant
-#: model:ir.model.fields,field_description:payment_binance_merchant.field_payment_provider__binance_api_key
-msgid "Binance API Key"
-msgstr "Clave de API"
 
 #. module: payment_binance_merchant
 #: model:ir.model.fields,field_description:payment_binance_merchant.field_payment_transaction__binance_commission

@@ -1,0 +1,4 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_crm_lead_suggestion_salesman,crm.lead.suggestion salesman,model_crm_lead_suggestion,sales_team.group_sale_salesman,1,0,0,0
+access_crm_lead_suggestion_preview_user,crm.lead.suggestion.preview user,model_crm_lead_suggestion_preview,group_lead_suggestion_user,1,1,1,1
+access_crm_lead_suggestion_feedback_user,crm.lead.suggestion.feedback user,model_crm_lead_suggestion_feedback,group_lead_suggestion_user,1,1,1,1

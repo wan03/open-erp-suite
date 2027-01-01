@@ -122,9 +122,11 @@ class TestTranslations(CryptoLedgerCommon):
                 "manual": "Precio ingresado por el usuario",
             },
         )
+        # other modules add choices here (account_crypto_conversion adds
+        # "convert"): check this module's choice, whatever else is installed
         self.assertEqual(
-            self.selection("account.crypto.coin.setting", "on_receipt"),
-            {"hold": "Mantener"},
+            self.selection("account.crypto.coin.setting", "on_receipt")["hold"],
+            "Mantener",
         )
         self.assertEqual(
             self.selection("account.crypto.pay.wizard", "refund_mode"),

@@ -118,7 +118,7 @@ class TestSpanish(BinanceCommon):
             ],
             ["string"],
         )
-        self.assertEqual(labels["binance_api_key"]["string"], "Clave de API")
+        self.assertEqual(labels["binance_api_key"]["string"], "Clave de API de Binance")
         self.assertEqual(labels["binance_secret_key"]["string"], "Clave secreta")
         self.assertEqual(labels["binance_trade_prefix"]["string"], "Prefijo de pedidos")
         self.assertEqual(
