@@ -1,0 +1,301 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* payroll_portal
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2027-01-01 02:32+0000\n"
+"PO-Revision-Date: 2027-01-01 02:32+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: payroll_portal
+#: model:mail.template,body_html:payroll_portal.mail_template_payslip_published
+msgid ""
+"<div>\n"
+"    <t t-set=\"start\" t-value=\"format_date(object.date_from, 'dd/MM/yyyy') or ''\"/>\n"
+"    <t t-set=\"end\" t-value=\"format_date(object.date_to, 'dd/MM/yyyy') or ''\"/>\n"
+"    <t t-set=\"url\" t-value=\"object.get_base_url() + '/my/payslips/%s' % object.id\"/>\n"
+"    <p>\n"
+"        <t t-out=\"object.company_id.name or ''\">Company</t> published your payslip for\n"
+"        the period <t t-out=\"start\">01/03/2026</t> – <t t-out=\"end\">31/03/2026</t>.\n"
+"        You can see it here: <a t-att-href=\"url\" t-out=\"url\">/my/payslips</a>\n"
+"    </p>\n"
+"</div>\n"
+"        "
+msgstr ""
+
+#. module: payroll_portal
+#: model_terms:ir.ui.view,arch_db:payroll_portal.portal_my_payslip
+msgid "<i class=\"fa fa-download me-1\"/>Download"
+msgstr ""
+
+#. module: payroll_portal
+#: model_terms:ir.ui.view,arch_db:payroll_portal.portal_my_payslips
+msgid "<span class=\"small me-1 navbar-text\">Year:</span>"
+msgstr ""
+
+#. module: payroll_portal
+#: model:ir.model.constraint,message:payroll_portal.constraint_payroll_portal_payslip_view_payslip_unique
+msgid "A payslip has only one first view."
+msgstr ""
+
+#. module: payroll_portal
+#: model_terms:ir.ui.view,arch_db:payroll_portal.portal_my_payslips
+msgid "All"
+msgstr ""
+
+#. module: payroll_portal
+#: model:ir.model,name:payroll_portal.model_res_company
+msgid "Companies"
+msgstr ""
+
+#. module: payroll_portal
+#: model:ir.model.fields,field_description:payroll_portal.field_payroll_portal_settings__company_id
+#: model_terms:ir.ui.view,arch_db:payroll_portal.portal_my_payslip
+#: model_terms:ir.ui.view,arch_db:payroll_portal.portal_my_payslips
+msgid "Company"
+msgstr ""
+
+#. module: payroll_portal
+#: model:ir.model.fields,field_description:payroll_portal.field_payroll_portal_payslip_view__create_uid
+#: model:ir.model.fields,field_description:payroll_portal.field_payroll_portal_settings__create_uid
+msgid "Created by"
+msgstr ""
+
+#. module: payroll_portal
+#: model:ir.model.fields,field_description:payroll_portal.field_payroll_portal_payslip_view__create_date
+#: model:ir.model.fields,field_description:payroll_portal.field_payroll_portal_settings__create_date
+msgid "Created on"
+msgstr ""
+
+#. module: payroll_portal
+#: model:ir.model.fields,field_description:payroll_portal.field_hr_employee__display_name
+#: model:ir.model.fields,field_description:payroll_portal.field_hr_payslip__display_name
+#: model:ir.model.fields,field_description:payroll_portal.field_payroll_portal_payslip_view__display_name
+#: model:ir.model.fields,field_description:payroll_portal.field_payroll_portal_settings__display_name
+#: model:ir.model.fields,field_description:payroll_portal.field_res_company__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: payroll_portal
+#: model:ir.model,name:payroll_portal.model_hr_employee
+msgid "Employee"
+msgstr ""
+
+#. module: payroll_portal
+#: model:ir.model,name:payroll_portal.model_payroll_portal_payslip_view
+msgid "First view of a payslip in the portal"
+msgstr ""
+
+#. module: payroll_portal
+#: model:ir.model.fields,field_description:payroll_portal.field_hr_employee__id
+#: model:ir.model.fields,field_description:payroll_portal.field_hr_payslip__id
+#: model:ir.model.fields,field_description:payroll_portal.field_payroll_portal_payslip_view__id
+#: model:ir.model.fields,field_description:payroll_portal.field_payroll_portal_settings__id
+#: model:ir.model.fields,field_description:payroll_portal.field_res_company__id
+msgid "ID"
+msgstr ""
+
+#. module: payroll_portal
+#: model:ir.model.fields,field_description:payroll_portal.field_payroll_portal_payslip_view__write_uid
+#: model:ir.model.fields,field_description:payroll_portal.field_payroll_portal_settings__write_uid
+msgid "Last Updated by"
+msgstr ""
+
+#. module: payroll_portal
+#: model:ir.model.fields,field_description:payroll_portal.field_payroll_portal_payslip_view__write_date
+#: model:ir.model.fields,field_description:payroll_portal.field_payroll_portal_settings__write_date
+msgid "Last Updated on"
+msgstr ""
+
+#. module: payroll_portal
+#: model:mail.template,subject:payroll_portal.mail_template_payslip_published
+msgid "New payslip available"
+msgstr ""
+
+#. module: payroll_portal
+#: model:ir.model.fields,field_description:payroll_portal.field_payroll_portal_settings__notify
+#: model:ir.model.fields,field_description:payroll_portal.field_res_company__payroll_portal_notify
+msgid "Notify by email"
+msgstr ""
+
+#. module: payroll_portal
+#: model_terms:ir.ui.view,arch_db:payroll_portal.portal_my_payslip
+#: model_terms:ir.ui.view,arch_db:payroll_portal.portal_my_payslips
+msgid "Number"
+msgstr ""
+
+#. module: payroll_portal
+#: model_terms:ir.ui.view,arch_db:payroll_portal.portal_my_payslip
+#: model_terms:ir.ui.view,arch_db:payroll_portal.portal_my_payslips
+msgid "Paid"
+msgstr ""
+
+#. module: payroll_portal
+#: model_terms:ir.ui.view,arch_db:payroll_portal.portal_my_payslip
+#: model_terms:ir.ui.view,arch_db:payroll_portal.portal_my_payslips
+msgid "Payment"
+msgstr ""
+
+#. module: payroll_portal
+#. odoo-python
+#: code:addons/payroll_portal/controllers/portal.py:0
+#: model:ir.model,name:payroll_portal.model_hr_payslip
+#: model:ir.model.fields,field_description:payroll_portal.field_payroll_portal_payslip_view__payslip_id
+msgid "Payslip"
+msgstr ""
+
+#. module: payroll_portal
+#. odoo-python
+#: code:addons/payroll_portal/controllers/portal.py:0
+msgid "Payslip %(number)s.pdf"
+msgstr ""
+
+#. module: payroll_portal
+#: model:ir.model.fields,field_description:payroll_portal.field_payroll_portal_settings__report_id
+#: model:ir.model.fields,field_description:payroll_portal.field_res_company__payroll_portal_report_id
+msgid "Payslip format in the portal"
+msgstr ""
+
+#. module: payroll_portal
+#: model:mail.template,name:payroll_portal.mail_template_payslip_published
+msgid "Payslip published in the portal"
+msgstr ""
+
+#. module: payroll_portal
+#: model_terms:ir.ui.view,arch_db:payroll_portal.portal_breadcrumbs
+#: model_terms:ir.ui.view,arch_db:payroll_portal.portal_my_home_payslips
+#: model_terms:ir.ui.view,arch_db:payroll_portal.portal_my_payslips
+msgid "Payslips"
+msgstr ""
+
+#. module: payroll_portal
+#: model:ir.actions.act_window,name:payroll_portal.action_portal_settings
+#: model:ir.ui.menu,name:payroll_portal.menu_portal_settings
+#: model_terms:ir.ui.view,arch_db:payroll_portal.portal_settings_view_form
+msgid "Payslips in the portal"
+msgstr ""
+
+#. module: payroll_portal
+#: model:ir.model,name:payroll_portal.model_payroll_portal_settings
+msgid "Payslips in the portal: settings"
+msgstr ""
+
+#. module: payroll_portal
+#: model_terms:ir.ui.view,arch_db:payroll_portal.portal_my_payslip
+#: model_terms:ir.ui.view,arch_db:payroll_portal.portal_my_payslips
+msgid "Pending"
+msgstr ""
+
+#. module: payroll_portal
+#: model_terms:ir.ui.view,arch_db:payroll_portal.portal_my_payslip
+#: model_terms:ir.ui.view,arch_db:payroll_portal.portal_my_payslips
+msgid "Period"
+msgstr ""
+
+#. module: payroll_portal
+#: model:ir.model.fields,field_description:payroll_portal.field_payroll_portal_settings__publish
+#: model:ir.model.fields,field_description:payroll_portal.field_res_company__payroll_portal_publish
+msgid "Publish the payslip"
+msgstr ""
+
+#. module: payroll_portal
+#. odoo-python
+#: code:addons/payroll_portal/controllers/portal.py:0
+msgid "Refund"
+msgstr ""
+
+#. module: payroll_portal
+#: model_terms:ir.ui.view,arch_db:payroll_portal.portal_my_payslip
+msgid "Refund of"
+msgstr ""
+
+#. module: payroll_portal
+#: model_terms:ir.ui.view,arch_db:payroll_portal.portal_my_payslip
+msgid "Refunded by"
+msgstr ""
+
+#. module: payroll_portal
+#: model_terms:ir.ui.view,arch_db:payroll_portal.portal_settings_view_form
+msgid "Save"
+msgstr ""
+
+#. module: payroll_portal
+#: model:ir.model.fields,field_description:payroll_portal.field_hr_payslip__payroll_portal_viewed_at
+#: model:ir.model.fields,field_description:payroll_portal.field_payroll_portal_payslip_view__viewed_at
+msgid "Seen by the employee on"
+msgstr ""
+
+#. module: payroll_portal
+#: model:ir.model.fields,help:payroll_portal.field_payroll_portal_settings__notify
+#: model:ir.model.fields,help:payroll_portal.field_res_company__payroll_portal_notify
+msgid ""
+"Send an email to the employee each time a payslip becomes visible in the "
+"portal. It carries no amount and no attachment."
+msgstr ""
+
+#. module: payroll_portal
+#: model:ir.model.fields,help:payroll_portal.field_payroll_portal_settings__report_id
+msgid "The PDF report employees get in the portal."
+msgstr ""
+
+#. module: payroll_portal
+#: model:ir.model.fields,help:payroll_portal.field_res_company__payroll_portal_report_id
+msgid ""
+"The PDF report employees get in the portal. Empty: the payslip report of the"
+" payroll application."
+msgstr ""
+
+#. module: payroll_portal
+#. odoo-python
+#: code:addons/payroll_portal/models/res_company.py:0
+msgid "The payslip format in the portal must be a PDF report of payslips."
+msgstr ""
+
+#. module: payroll_portal
+#: model_terms:ir.ui.view,arch_db:payroll_portal.portal_my_payslip
+#: model_terms:ir.ui.view,arch_db:payroll_portal.portal_my_payslips
+msgid "Type"
+msgstr ""
+
+#. module: payroll_portal
+#: model:ir.model.fields.selection,name:payroll_portal.selection__payroll_portal_settings__publish__confirm
+#: model:ir.model.fields.selection,name:payroll_portal.selection__res_company__payroll_portal_publish__confirm
+msgid "When confirmed"
+msgstr ""
+
+#. module: payroll_portal
+#: model:ir.model.fields,help:payroll_portal.field_payroll_portal_settings__publish
+#: model:ir.model.fields,help:payroll_portal.field_res_company__payroll_portal_publish
+msgid ""
+"When employees can see a payslip in the portal: once it is confirmed, or "
+"only once it is paid."
+msgstr ""
+
+#. module: payroll_portal
+#: model:ir.model.fields.selection,name:payroll_portal.selection__payroll_portal_settings__publish__paid
+#: model:ir.model.fields.selection,name:payroll_portal.selection__res_company__payroll_portal_publish__paid
+msgid "When paid"
+msgstr ""
+
+#. module: payroll_portal
+#: model:ir.model.fields,help:payroll_portal.field_hr_payslip__payroll_portal_viewed_at
+msgid "When the employee first opened the PDF of this payslip in the portal."
+msgstr ""
+
+#. module: payroll_portal
+#: model_terms:ir.ui.view,arch_db:payroll_portal.portal_my_payslips
+msgid "You have no published payslips yet."
+msgstr ""
+
+#. module: payroll_portal
+#: model_terms:ir.ui.view,arch_db:payroll_portal.portal_my_home_payslips
+msgid "Your confirmed payslips, to see and download"
+msgstr ""

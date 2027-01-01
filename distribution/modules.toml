@@ -1133,6 +1133,13 @@ source = "suite"
 licence = "AGPL-3"
 covers = "Dominican payroll: dated legal figures, legal decisions, employee TSS and ISR data, monthly and fortnightly payslips with TSS, INFOTEP and ISR, part months and leave, locked payslips with reversal and correction, entries on the l10n_do chart, payroll-only access, the pay stub"
 
+# Survey H9, H11 (specs/payroll_payment_batch.md, steps 7 and 8; issue #331): employees'
+# payslips in the portal. In no profile.
+[module.payroll_portal]
+source = "suite"
+licence = "LGPL-3"
+covers = "Employees see and download their own confirmed payslips in the portal, with publication, report and email settings and the former-employee access policy"
+
 # Language models the business chooses (specs/crm_lead_suggestion.md, step 1). In no
 # profile.
 [module.language_model_provider]

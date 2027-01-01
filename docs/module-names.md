@@ -85,3 +85,4 @@ Every module of this repository, with a one-line purpose (see `standards/naming.
 | `crm_lead_suggestion`                          | A next step, a summary and a draft reply on opportunities, from a language model; a person sends.                                  |
 | `language_model_provider_ollama`               | Provider kind for language models on the business's own server, through Ollama's HTTP API.                                         |
 | `language_model_provider_openai`               | Provider kind for paid hosted language models through the OpenAI-compatible API, own key.                                          |
+| `payroll_portal`                               | Employees' own confirmed payslips in the portal, PDF and email; how long former employees keep access.                             |

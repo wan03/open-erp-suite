@@ -1,0 +1,170 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2027 open-erp-suite contributors
+     License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl). -->
+<odoo>
+    <template
+        id="portal_breadcrumbs"
+        name="Portal breadcrumbs: payslips"
+        inherit_id="portal.portal_breadcrumbs"
+        priority="60"
+    >
+        <xpath expr="//ol[hasclass('o_portal_submenu')]" position="inside">
+            <li
+                t-if="page_name == 'payslips'"
+                class="breadcrumb-item active"
+            >Payslips</li>
+            <li t-if="page_name == 'payslip'" class="breadcrumb-item">
+                <a href="/my/payslips">Payslips</a>
+            </li>
+            <li
+                t-if="page_name == 'payslip'"
+                class="breadcrumb-item active"
+                t-out="row['number']"
+            />
+        </xpath>
+    </template>
+
+    <!-- R55: the home card, with the number of payslips the person can see.
+         It shows to everyone linked to an employee record, also when there is
+         nothing to see, so that the page's explanation can be reached. -->
+    <template
+        id="portal_my_home_payslips"
+        name="Payslips"
+        inherit_id="portal.portal_my_home"
+        priority="60"
+    >
+        <div id="portal_common_category" position="inside">
+            <t t-if="payroll_portal_card" t-call="portal.portal_docs_entry">
+                <t t-set="title">Payslips</t>
+                <t t-set="text">Your confirmed payslips, to see and download</t>
+                <t t-set="url" t-value="'/my/payslips'" />
+                <t t-set="count" t-value="payroll_portal_count or '0'" />
+                <t t-set="config_card" t-value="True" />
+            </t>
+        </div>
+    </template>
+
+    <template id="portal_my_payslips" name="My payslips">
+        <t t-call="portal.portal_layout">
+            <t t-set="breadcrumbs_searchbar" t-value="True" />
+            <t t-call="portal.portal_searchbar">
+                <t t-set="title">Payslips</t>
+                <div t-if="years" class="ms-lg-2 o_payroll_portal_years">
+                    <span class="small me-1 navbar-text">Year:</span>
+                    <div class="btn-group">
+                        <button
+                            id="payroll_portal_year"
+                            type="button"
+                            data-bs-toggle="dropdown"
+                            class="btn btn-light dropdown-toggle"
+                        >
+                            <t t-if="year" t-out="year" />
+                            <t t-else="">All</t>
+                        </button>
+                        <div
+                            class="dropdown-menu dropdown-menu-end"
+                            aria-labelledby="payroll_portal_year"
+                        >
+                            <a
+                                href="/my/payslips"
+                                t-attf-class="dropdown-item #{'' if year else 'active'}"
+                            >All</a>
+                            <t t-foreach="years" t-as="option">
+                                <a
+                                    t-att-href="'/my/payslips?year=%s' % option"
+                                    t-attf-class="dropdown-item #{'active' if option == year else ''}"
+                                    t-out="option"
+                                />
+                            </t>
+                        </div>
+                    </div>
+                </div>
+            </t>
+            <div
+                t-foreach="notices"
+                t-as="notice"
+                class="alert alert-info o_payroll_portal_notice"
+                role="status"
+                t-out="notice"
+            />
+            <div
+                t-if="not rows and not notices"
+                class="alert alert-light o_payroll_portal_empty"
+                role="status"
+            >You have no published payslips yet.</div>
+            <t t-if="rows" t-call="portal.portal_table">
+                <t t-set="classes" t-value="'o_payroll_portal_payslips'" />
+                <thead>
+                    <tr>
+                        <th>Number</th>
+                        <th>Period</th>
+                        <th t-if="show_company">Company</th>
+                        <th>Type</th>
+                        <th>Payment</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr t-foreach="rows" t-as="row">
+                        <td>
+                            <a t-att-href="row['url']" t-out="row['number']" />
+                        </td>
+                        <td t-out="row['period']" />
+                        <td t-if="show_company" t-out="row['company']" />
+                        <td t-out="row['kind']" />
+                        <td>
+                            <t t-if="row['paid']">Paid</t>
+                            <t t-else="">Pending</t>
+                        </td>
+                    </tr>
+                </tbody>
+            </t>
+        </t>
+    </template>
+
+    <template id="portal_my_payslip" name="My payslip">
+        <t t-call="portal.portal_layout">
+            <t t-set="breadcrumbs_searchbar" t-value="True" />
+            <t t-call="portal.portal_searchbar">
+                <t t-set="title" t-value="row['number']" />
+            </t>
+            <div class="o_payroll_portal_payslip">
+                <div
+                    class="d-flex flex-wrap justify-content-between align-items-start gap-3 mb-3"
+                >
+                    <dl class="row mb-0 flex-grow-1">
+                        <dt class="col-5 col-md-3">Number</dt>
+                        <dd class="col-7 col-md-9" t-out="row['number']" />
+                        <dt class="col-5 col-md-3">Period</dt>
+                        <dd class="col-7 col-md-9" t-out="row['period']" />
+                        <t t-if="show_company">
+                            <dt class="col-5 col-md-3">Company</dt>
+                            <dd class="col-7 col-md-9" t-out="row['company']" />
+                        </t>
+                        <dt class="col-5 col-md-3">Type</dt>
+                        <dd class="col-7 col-md-9" t-out="row['kind']" />
+                        <dt class="col-5 col-md-3">Payment</dt>
+                        <dd class="col-7 col-md-9">
+                            <t t-if="row['paid']">Paid</t>
+                            <t t-else="">Pending</t>
+                        </dd>
+                    </dl>
+                    <a
+                        t-att-href="pdf_url + '?download=1'"
+                        class="btn btn-primary o_payroll_portal_download"
+                    ><i class="fa fa-download me-1" />Download</a>
+                </div>
+                <p t-if="related" class="o_payroll_portal_related">
+                    <t t-if="related[0] == 'refund_of'">Refund of</t>
+                    <t t-else="">Refunded by</t>
+                    <a t-att-href="related[1]['url']" t-out="related[1]['number']" />
+                </p>
+                <iframe
+                    t-att-src="pdf_url"
+                    class="w-100 border rounded o_payroll_portal_pdf"
+                    style="height: 80vh;"
+                    t-att-title="row['number']"
+                />
+            </div>
+        </t>
+    </template>
+</odoo>
