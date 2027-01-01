@@ -5,7 +5,8 @@
 - Spec sources: specs/\_sources/payment_btcpay_coins.md @
   ccf0b3443d4509e00d3d3d630de1960fa9bd96e4 (not read by the implementer)
 - Spec session: 1e5143b7-1f48-4029-ac22-890c425f0f8f, 2026-12-31
-- Implementation session(s): 0ca19788-f838-402f-a3dd-5046511c27a4, 2026-12-31
+- Implementation session(s): 0ca19788-f838-402f-a3dd-5046511c27a4, 2026-12-31;
+  f9ed92e5-d250-4683-b3b7-7d194259d597, 2026-12-31 (issue #310: the maintainer's decisions on #290)
 - Reused code: none copied. The module extends Odoo Community 19.0
   (`pos_online_payment`, `point_of_sale`, `payment`; LGPL-3) and `payment_btcpay_coins`
   (GPL-3) through inheritance, read in their source (`/pos/pay` routes,

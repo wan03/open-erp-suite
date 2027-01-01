@@ -15,7 +15,8 @@ customer what is happening while the network confirms the payment:
   kiosk sees the payment as in progress, not as failed;
 - a payment that is confirmed after its order was deleted, cancelled or paid in another
   way, or after its session was closed, is not added to the order: it opens a review
-  "Payment without an open order" for the staff;
+  "Payment without an open order" for the staff, and the customer's phone says that the
+  payment arrived and to speak to the staff, not that the purchase is finished;
 - the coins tab of the provider warns when a coin that is slow to confirm is offered at
   the counter.
 

@@ -9,4 +9,5 @@
   another payment.
 - Payments that arrive for an order that can no longer take them are listed under
   Invoicing › Customers › Crypto payment reviews, with the kind "Payment without an open
-  order". Refund them or apply them by hand.
+  order". Refund them or apply them by hand. The customer's phone tells them to speak to
+  the staff in that case.

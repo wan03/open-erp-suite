@@ -10,5 +10,11 @@
 - Cancelling a refund task needs a note; its refund is cancelled and can be asked again.
 - On a crypto payment review, **Return what was received** (or **Return the excess** for
   an overpayment) sends back the crypto that was received, through BTCPay or by hand.
+- When the customer never uses the claim link of such a return, a billing administrator
+  can write a note and use **Close by hand** on the review. The dialog warns that the
+  link stays valid in BTCPay and may still pay: cancel the refund in BTCPay as well if it
+  must not be paid. The button is not offered while BTCPay reports a payout of the
+  refund in progress. If the link pays later anyway, the review says so and its
+  responsible gets an activity.
 - Customers who do not give their address are reminded after 3 and 10 days; after 30
   days the review responsible gets an activity.
