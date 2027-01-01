@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 open-erp-suite contributors
+     License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl). -->
+<odoo noupdate="1">
+    <!-- R47: link previews and robots do not count as openings. -->
+    <record id="param_ignored_user_agents" model="ir.config_parameter">
+        <field name="key">payment_charge_request.ignored_user_agents</field>
+        <field
+            name="value"
+        >bot,crawler,spider,preview,facebookexternalhit,meta-externalfetcher,whatsapp,telegrambot,slackbot,discordbot,twitterbot,linkedinbot,skypeuripreview</field>
+    </record>
+</odoo>

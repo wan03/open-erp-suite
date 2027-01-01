@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 open-erp-suite contributors
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <record id="res_config_settings_view_form" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.fsm.worksheet</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="fieldservice.res_config_settings_view_form" />
+        <field name="arch" type="xml">
+            <xpath expr="//app[@name='fieldservice']" position="inside">
+                <block
+                    title="Legal decisions for worksheets and the technician's day"
+                    name="fsm_legal_decisions"
+                    groups="fieldservice.group_fsm_manager"
+                >
+                    <setting
+                        id="fsm_worksheet_retention_setting"
+                        string="Minimum retention of worksheets"
+                        help="Minimum time a completed worksheet, its photos and its signature are kept."
+                    >
+                        <field name="fsm_worksheet_retention" widget="radio" />
+                        <div
+                            class="mt-2"
+                            invisible="fsm_worksheet_retention != 'custom'"
+                        >
+                            <div class="row">
+                                <label
+                                    for="fsm_worksheet_retention_years"
+                                    class="col-lg-5 o_light_label"
+                                />
+                                <field
+                                    name="fsm_worksheet_retention_years"
+                                    required="fsm_worksheet_retention == 'custom'"
+                                />
+                            </div>
+                            <div class="row">
+                                <label
+                                    for="fsm_worksheet_retention_norm"
+                                    class="col-lg-5 o_light_label"
+                                />
+                                <field
+                                    name="fsm_worksheet_retention_norm"
+                                    required="fsm_worksheet_retention == 'custom'"
+                                />
+                            </div>
+                        </div>
+                        <div class="text-muted small mt-2">
+                            <p>
+                                <strong
+                            >10 years.</strong> Completed worksheets are kept ten years from the day they were completed. Sources: Law 11-92, art. 50, item h (as amended by Law 495-06): documents about the taxpayer's operations.
+                            </p>
+                            <p>
+                                <strong
+                            >Another period, under the rule your adviser names.</strong> Give the years (1 to 50) and the rule that sets them; completed worksheets are kept that many years. Sources: Law 172-13, art. 5, items 2 and 8: data adequate, relevant and not excessive for their purpose.
+                            </p>
+                            <p>
+                                Choose with your legal adviser's judgement. The application does not decide for you and keeps who chose and when.
+                            </p>
+                        </div>
+                    </setting>
+                    <setting
+                        id="fsm_legal_decision_note_setting"
+                        string="Note on the decision"
+                        help="Optional. Kept with each legal decision saved now, in the history of legal decisions."
+                    >
+                        <field name="fsm_legal_decision_note" />
+                    </setting>
+                    <setting
+                        id="fsm_photo_notice_setting"
+                        string="Photo notice"
+                        help="Shown above each photo question on the technician's phone. Empty: the standard notice."
+                    >
+                        <field name="fsm_photo_notice" />
+                    </setting>
+                </block>
+            </xpath>
+        </field>
+    </record>
+</odoo>

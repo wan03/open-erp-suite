@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 open-erp-suite contributors
+     License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl). -->
+<odoo>
+    <!-- R90: the kind's own fields, only for this kind. -->
+    <record id="language_model_provider_view_form" model="ir.ui.view">
+        <field name="name">language.model.provider.form.openai</field>
+        <field name="model">language.model.provider</field>
+        <field
+            name="inherit_id"
+            ref="language_model_provider.language_model_provider_view_form"
+        />
+        <field name="arch" type="xml">
+            <field name="max_output_tokens" position="after">
+                <field name="openai_token_field" invisible="kind != 'openai'" />
+                <field name="openai_response_format" invisible="kind != 'openai'" />
+                <field name="openai_store_false" invisible="kind != 'openai'" />
+            </field>
+        </field>
+    </record>
+</odoo>

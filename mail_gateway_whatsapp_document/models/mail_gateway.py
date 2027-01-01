@@ -49,6 +49,18 @@ class MailGateway(models.Model):
         string="Opt-out confirmation",
         help="When set, this text is sent back after a customer opts out by keyword.",
     )
+    # S1-R1 (specs/mail_gateway_whatsapp_helpdesk.md): what a message that
+    # reaches no document creates. Other modules add values with
+    # selection_add and ondelete={"<value>": "set default"}, and a handler
+    # named _whatsapp_incoming_document_<value> on mail.gateway.whatsapp.
+    whatsapp_route = fields.Selection(
+        [("none", "Only in the conversation")],
+        string="New messages without a document",
+        required=True,
+        default="none",
+        help="One number serves sales or support, never both. For both, use two "
+        "numbers.",
+    )
     whatsapp_document_link_days = fields.Integer(
         string="Document link lifetime (days)",
         default=30,

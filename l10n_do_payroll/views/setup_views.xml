@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 open-erp-suite contributors
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <record id="setup_view_form" model="ir.ui.view">
+        <field name="name">l10n_do.payroll.setup.form</field>
+        <field name="model">l10n_do.payroll.setup</field>
+        <field name="arch" type="xml">
+            <form string="Dominican payroll settings">
+                <header>
+                    <button
+                        name="action_apply"
+                        type="object"
+                        string="Save"
+                        class="btn-primary"
+                    />
+                    <button
+                        name="action_decisions"
+                        type="object"
+                        string="Legal decisions"
+                    />
+                    <button
+                        name="%(l10n_do_payroll.action_holiday_load)d"
+                        type="action"
+                        string="Load holidays"
+                    />
+                </header>
+                <sheet>
+                    <div
+                        class="alert alert-warning"
+                        role="alert"
+                        invisible="not missing_items"
+                    >
+                        <strong>Still empty:</strong>
+                        <field name="missing_items" nolabel="1" />
+                    </div>
+                    <div
+                        class="alert alert-info"
+                        role="alert"
+                        invisible="not accounts_to_review"
+                    >
+                        <strong>Accounts to review:</strong>
+                        <field name="accounts_to_review" nolabel="1" />
+                    </div>
+                    <group>
+                        <group string="Company">
+                            <field name="company_id" />
+                            <field name="date_from" />
+                            <field name="size" />
+                            <field name="size_source" />
+                            <field name="srl_rate" />
+                            <field name="srl_source" />
+                        </group>
+                        <group string="Minimum wage">
+                            <field name="sector" />
+                            <field
+                                name="min_wage_company"
+                                invisible="sector != 'otro_sector'"
+                            />
+                            <field
+                                name="min_wage_source"
+                                invisible="sector != 'otro_sector'"
+                                required="sector == 'otro_sector' and min_wage_company"
+                            />
+                        </group>
+                    </group>
+                    <div class="text-muted">
+                        The size tier follows resolution CNS-01-2025: by number of workers or by gross yearly sales; when the two give different tiers, the higher one applies. A new size, SRL rate or sector minimum wage applies from the date above.
+                    </div>
+                    <group>
+                        <group string="Accounting">
+                            <field name="tss_partner_id" />
+                            <field name="dgii_partner_id" />
+                            <field name="journal_id" />
+                            <field name="posting_mode" />
+                        </group>
+                        <group string="Fortnightly pay">
+                            <field name="fortnight_answer_id" />
+                        </group>
+                    </group>
+                    <div class="text-muted">
+                        With one entry per payslip, accountants see each employee's amounts in the entries; with one entry per pay run, they see totals by account and department, and the net pay of each employee.
+                    </div>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_setup" model="ir.actions.server">
+        <field name="name">Dominican payroll settings</field>
+        <field name="model_id" ref="model_l10n_do_payroll_setup" />
+        <field name="state">code</field>
+        <field name="code">action = model.action_open()</field>
+        <field name="group_ids" eval="[(4, ref('payroll.group_payroll_manager'))]" />
+    </record>
+
+    <menuitem
+        id="menu_setup"
+        name="Dominican payroll settings"
+        parent="payroll.payroll_menu_configuration"
+        action="action_setup"
+        sequence="39"
+    />
+</odoo>

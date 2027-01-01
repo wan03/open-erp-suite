@@ -1,0 +1,3 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_rental_late_fee_policy_user,rental.late.fee.policy user,model_rental_late_fee_policy,base.group_user,1,0,0,0
+access_rental_late_fee_policy_manager,rental.late.fee.policy manager,model_rental_late_fee_policy,rental_return.group_rental_charge_manager,1,1,1,1

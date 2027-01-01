@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 open-erp-suite contributors
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<!-- R64: the leave types the Dominican structures read from the worked days, with
+     the change codes of the TSS file. -->
+<odoo noupdate="1">
+    <record id="leave_type_unpaid" model="hr.leave.type">
+        <field name="name">Unpaid leave</field>
+        <field name="l10n_do_work_entry_code">DO_LV</field>
+        <field name="l10n_do_tss_change_code">LV</field>
+        <field name="requires_allocation" eval="False" />
+        <field name="request_unit">day</field>
+        <field name="unpaid" eval="True" />
+        <field name="company_id" eval="False" />
+        <field name="country_id" ref="base.do" />
+        <field name="sequence">200</field>
+    </record>
+    <record id="leave_type_sick" model="hr.leave.type">
+        <field name="name">Sick leave</field>
+        <field name="l10n_do_work_entry_code">DO_LD</field>
+        <field name="l10n_do_tss_change_code">LD</field>
+        <field name="requires_allocation" eval="False" />
+        <field name="request_unit">day</field>
+        <field name="support_document" eval="True" />
+        <field name="company_id" eval="False" />
+        <field name="country_id" ref="base.do" />
+        <field name="sequence">201</field>
+    </record>
+    <record id="leave_type_maternity" model="hr.leave.type">
+        <field name="name">Maternity leave</field>
+        <field name="l10n_do_work_entry_code">DO_LM</field>
+        <field name="l10n_do_tss_change_code">LM</field>
+        <field name="requires_allocation" eval="False" />
+        <field name="request_unit">day</field>
+        <field name="support_document" eval="True" />
+        <field name="company_id" eval="False" />
+        <field name="country_id" ref="base.do" />
+        <field name="sequence">202</field>
+    </record>
+</odoo>

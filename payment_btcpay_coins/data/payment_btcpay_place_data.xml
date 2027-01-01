@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 open-erp-suite contributors
+     License GPL-3.0 or later (https://www.gnu.org/licenses/gpl). -->
+<odoo noupdate="1">
+    <record id="place_shop" model="payment.btcpay.place">
+        <field name="code">shop</field>
+        <field name="name">Online shop</field>
+        <field name="sequence">10</field>
+    </record>
+    <record id="place_quotation" model="payment.btcpay.place">
+        <field name="code">quotation</field>
+        <field name="name">Quotations and orders in the portal</field>
+        <field name="sequence">20</field>
+    </record>
+    <record id="place_invoice" model="payment.btcpay.place">
+        <field name="code">invoice</field>
+        <field name="name">Invoices in the portal</field>
+        <field name="sequence">30</field>
+    </record>
+    <record id="place_link" model="payment.btcpay.place">
+        <field name="code">link</field>
+        <field name="name">Payment links</field>
+        <field name="sequence">40</field>
+    </record>
+    <record id="place_donation" model="payment.btcpay.place">
+        <field name="code">donation</field>
+        <field name="name">Donations</field>
+        <field name="sequence">50</field>
+    </record>
+    <record id="place_pos" model="payment.btcpay.place">
+        <field name="code">pos</field>
+        <field name="name">Point of sale: online payment</field>
+        <field name="sequence">60</field>
+    </record>
+    <record id="place_self_order" model="payment.btcpay.place">
+        <field name="code">self_order</field>
+        <field name="name">Self-order: online payment</field>
+        <field name="sequence">70</field>
+    </record>
+    <record id="place_contract" model="payment.btcpay.place">
+        <field name="code">contract</field>
+        <field name="name">Contract invoices</field>
+        <field name="sequence">80</field>
+    </record>
+</odoo>

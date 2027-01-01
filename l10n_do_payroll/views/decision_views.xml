@@ -1,0 +1,168 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 open-erp-suite contributors
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <record id="decision_answer_view_form" model="ir.ui.view">
+        <field name="name">l10n_do.payroll.decision.answer.form</field>
+        <field name="model">l10n_do.payroll.decision.answer</field>
+        <field name="arch" type="xml">
+            <form string="Answer to a legal decision">
+                <div
+                    class="alert alert-warning"
+                    role="alert"
+                    invisible="not affected_payslip_count"
+                >
+                    <field name="affected_payslip_count" class="oe_inline" />
+                    confirmed payslips of later periods used another answer. They do not change.
+                    <button
+                    name="action_affected_payslips"
+                    type="object"
+                    string="List them"
+                    class="btn-link"
+                />
+                </div>
+                <sheet>
+                    <group>
+                        <field name="decision_id" readonly="1" force_save="1" />
+                        <field
+                            name="decision_question"
+                            string="Question"
+                            readonly="1"
+                        />
+                    </group>
+                    <field name="decision_option_ids" readonly="1" nolabel="1">
+                        <list>
+                            <field name="code" />
+                            <field name="name" />
+                            <field name="basis" />
+                        </list>
+                    </field>
+                    <group>
+                        <group>
+                            <field
+                                name="option_id"
+                                widget="radio"
+                                options="{'no_create': True}"
+                            />
+                            <field name="date_from" />
+                            <field
+                                name="company_id"
+                                groups="base.group_multi_company"
+                            />
+                        </group>
+                        <group>
+                            <field name="adviser_name" />
+                            <field name="adviser_role" />
+                            <field name="user_id" />
+                            <field name="create_date" string="Recorded on" />
+                        </group>
+                    </group>
+                    <field name="note" placeholder="Notes" />
+                    <field name="attachment_ids" widget="many2many_binary" />
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="decision_answer_view_list" model="ir.ui.view">
+        <field name="name">l10n_do.payroll.decision.answer.list</field>
+        <field name="model">l10n_do.payroll.decision.answer</field>
+        <field name="arch" type="xml">
+            <list create="0">
+                <field name="decision_code" />
+                <field name="option_id" />
+                <field name="date_from" />
+                <field name="adviser_name" />
+                <field name="adviser_role" />
+                <field name="user_id" />
+                <field name="create_date" string="Recorded on" />
+                <field name="company_id" groups="base.group_multi_company" />
+            </list>
+        </field>
+    </record>
+
+    <record id="decision_view_list" model="ir.ui.view">
+        <field name="name">l10n_do.payroll.decision.list</field>
+        <field name="model">l10n_do.payroll.decision</field>
+        <field name="arch" type="xml">
+            <list create="0" delete="0">
+                <field name="code" />
+                <field name="question" />
+                <field name="answered" />
+                <field name="option_in_force_id" />
+                <field name="stopped_payslip_count" />
+                <button
+                    name="action_answer"
+                    type="object"
+                    string="Answer"
+                    icon="fa-pencil"
+                    groups="payroll.group_payroll_manager"
+                />
+            </list>
+        </field>
+    </record>
+
+    <record id="decision_view_form" model="ir.ui.view">
+        <field name="name">l10n_do.payroll.decision.form</field>
+        <field name="model">l10n_do.payroll.decision</field>
+        <field name="arch" type="xml">
+            <form string="Legal decision" create="0" delete="0">
+                <header>
+                    <button
+                        name="action_answer"
+                        type="object"
+                        string="Answer"
+                        class="btn-primary"
+                        groups="payroll.group_payroll_manager"
+                    />
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="code" />
+                        </h1>
+                        <field name="question" readonly="1" />
+                    </div>
+                    <group>
+                        <field name="condition" readonly="1" />
+                        <field name="answered" />
+                        <field name="option_in_force_id" />
+                        <field name="stopped_payslip_count" />
+                    </group>
+                    <notebook>
+                        <page string="Options" name="options">
+                            <field name="option_ids" readonly="1">
+                                <list>
+                                    <field name="code" />
+                                    <field name="name" />
+                                    <field name="basis" />
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Answers" name="answers">
+                            <field
+                                name="answer_ids"
+                                readonly="1"
+                                context="{'list_view_ref': 'l10n_do_payroll.decision_answer_view_list'}"
+                            />
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_decisions" model="ir.actions.act_window">
+        <field name="name">Legal decisions</field>
+        <field name="res_model">l10n_do.payroll.decision</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem
+        id="menu_decisions"
+        name="Legal decisions"
+        parent="payroll.payroll_menu_configuration"
+        action="action_decisions"
+        sequence="41"
+    />
+</odoo>

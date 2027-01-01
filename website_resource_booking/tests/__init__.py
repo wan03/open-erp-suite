@@ -5,3 +5,4 @@ from . import test_public_pages
 from . import test_tours
 from . import test_portal_cancel
 from . import test_portal_confirm
+from . import test_mail_templates

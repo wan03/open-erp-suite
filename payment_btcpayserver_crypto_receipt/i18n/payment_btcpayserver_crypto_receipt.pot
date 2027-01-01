@@ -1,0 +1,148 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* payment_btcpayserver_crypto_receipt
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-31 21:30+0000\n"
+"PO-Revision-Date: 2026-12-31 21:30+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: payment_btcpayserver_crypto_receipt
+#. odoo-python
+#: code:addons/payment_btcpayserver_crypto_receipt/models/payment_provider.py:0
+msgid "BTCPay Server answered with status %(status)s to the request %(path)s."
+msgstr ""
+
+#. module: payment_btcpayserver_crypto_receipt
+#. odoo-python
+#: code:addons/payment_btcpayserver_crypto_receipt/models/payment_provider.py:0
+msgid "BTCPay Server did not answer (%s)."
+msgstr ""
+
+#. module: payment_btcpayserver_crypto_receipt
+#. odoo-python
+#: code:addons/payment_btcpayserver_crypto_receipt/models/payment_provider.py:0
+msgid "BTCPay Server's answer to %s cannot be read."
+msgstr ""
+
+#. module: payment_btcpayserver_crypto_receipt
+#: model:ir.model.fields,field_description:payment_btcpayserver_crypto_receipt.field_account_crypto_movement__btcpay_payment_fee
+msgid "BTCPay payment fee"
+msgstr ""
+
+#. module: payment_btcpayserver_crypto_receipt
+#: model:ir.model,name:payment_btcpayserver_crypto_receipt.model_account_crypto_place
+msgid "Crypto asset place"
+msgstr ""
+
+#. module: payment_btcpayserver_crypto_receipt
+#: model:ir.model,name:payment_btcpayserver_crypto_receipt.model_account_crypto_movement
+msgid "Crypto movement"
+msgstr ""
+
+#. module: payment_btcpayserver_crypto_receipt
+#: model:ir.model.fields,field_description:payment_btcpayserver_crypto_receipt.field_account_crypto_movement__display_name
+#: model:ir.model.fields,field_description:payment_btcpayserver_crypto_receipt.field_account_crypto_place__display_name
+#: model:ir.model.fields,field_description:payment_btcpayserver_crypto_receipt.field_payment_provider__display_name
+#: model:ir.model.fields,field_description:payment_btcpayserver_crypto_receipt.field_payment_transaction__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: payment_btcpayserver_crypto_receipt
+#: model:ir.model.fields,field_description:payment_btcpayserver_crypto_receipt.field_account_crypto_movement__id
+#: model:ir.model.fields,field_description:payment_btcpayserver_crypto_receipt.field_account_crypto_place__id
+#: model:ir.model.fields,field_description:payment_btcpayserver_crypto_receipt.field_payment_provider__id
+#: model:ir.model.fields,field_description:payment_btcpayserver_crypto_receipt.field_payment_transaction__id
+msgid "ID"
+msgstr ""
+
+#. module: payment_btcpayserver_crypto_receipt
+#: model:ir.model.fields,help:payment_btcpayserver_crypto_receipt.field_payment_provider__btcpay_crypto_api_key
+msgid ""
+"Key of the BTCPay store used to read invoices, payments and the on-chain "
+"wallet for the crypto sub-ledger. Reading needs only the permissions "
+"btcpay.store.canviewinvoices and btcpay.store.canviewwallet: use a key "
+"without any other permission. When empty, the provider's API key is used."
+msgstr ""
+
+#. module: payment_btcpayserver_crypto_receipt
+#. odoo-python
+#: code:addons/payment_btcpayserver_crypto_receipt/models/payment_provider.py:0
+msgid "Network call blocked during tests"
+msgstr ""
+
+#. module: payment_btcpayserver_crypto_receipt
+#. odoo-python
+#: code:addons/payment_btcpayserver_crypto_receipt/models/payment_provider.py:0
+msgid "Path not allowed by design: %s"
+msgstr ""
+
+#. module: payment_btcpayserver_crypto_receipt
+#: model:ir.model,name:payment_btcpayserver_crypto_receipt.model_payment_provider
+msgid "Payment Provider"
+msgstr ""
+
+#. module: payment_btcpayserver_crypto_receipt
+#: model:ir.model,name:payment_btcpayserver_crypto_receipt.model_payment_transaction
+msgid "Payment Transaction"
+msgstr ""
+
+#. module: payment_btcpayserver_crypto_receipt
+#: model:ir.model.fields,field_description:payment_btcpayserver_crypto_receipt.field_payment_provider__btcpay_crypto_api_key
+msgid "Read-only API key"
+msgstr ""
+
+#. module: payment_btcpayserver_crypto_receipt
+#: model_terms:ir.ui.view,arch_db:payment_btcpayserver_crypto_receipt.payment_provider_form
+msgid "Reading BTCPay"
+msgstr ""
+
+#. module: payment_btcpayserver_crypto_receipt
+#: model_terms:ir.ui.view,arch_db:payment_btcpayserver_crypto_receipt.payment_provider_form
+msgid ""
+"Reading what BTCPay reports needs only the permissions "
+"btcpay.store.canviewinvoices and btcpay.store.canviewwallet. Use a key "
+"without any other permission; when this field is empty, the provider's API "
+"key is used."
+msgstr ""
+
+#. module: payment_btcpayserver_crypto_receipt
+#. odoo-python
+#: code:addons/payment_btcpayserver_crypto_receipt/models/payment_transaction.py:0
+msgid ""
+"The currency of the BTCPay invoice (%(invoice)s) does not match the "
+"payment's (%(payment)s)."
+msgstr ""
+
+#. module: payment_btcpayserver_crypto_receipt
+#: model:ir.model.fields,help:payment_btcpayserver_crypto_receipt.field_account_crypto_movement__btcpay_payment_fee
+msgid ""
+"The fee BTCPay reports for the payment, for information: it is not used in "
+"the movement's values."
+msgstr ""
+
+#. module: payment_btcpayserver_crypto_receipt
+#. odoo-python
+#: code:addons/payment_btcpayserver_crypto_receipt/models/payment_transaction.py:0
+msgid "The network of BTCPay payment method %s is not known."
+msgstr ""
+
+#. module: payment_btcpayserver_crypto_receipt
+#. odoo-python
+#: code:addons/payment_btcpayserver_crypto_receipt/models/payment_provider.py:0
+msgid "The provider %s has no BTCPay Server address, store or key."
+msgstr ""
+
+#. module: payment_btcpayserver_crypto_receipt
+#. odoo-python
+#: code:addons/payment_btcpayserver_crypto_receipt/models/payment_provider.py:0
+msgid "The provider %s has no crypto source."
+msgstr ""

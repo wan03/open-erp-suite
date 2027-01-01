@@ -1,0 +1,1483 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-31 20:49+0000\n"
+"PO-Revision-Date: 2026-12-31 20:49+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: payment_btcpay_setup
+#. odoo-python
+#: code:addons/payment_btcpay_setup/models/payment_provider.py:0
+msgid ""
+"%(coin)s is not enabled on the BTCPay store. Enable it in the store's "
+"wallets, or unlink the coin here."
+msgstr ""
+"%(coin)s no está activada en la tienda de BTCPay. Actívela en las billeteras"
+" de la tienda o quite la moneda aquí."
+
+#. module: payment_btcpay_setup
+#. odoo-python
+#: code:addons/payment_btcpay_setup/models/payment_provider.py:0
+msgid ""
+"%(coin)s: the BTCPay node or wallet is not available. Check the node and the"
+" wallet in BTCPay."
+msgstr ""
+"%(coin)s: el nodo o la billetera de BTCPay no está disponible. Revise el "
+"nodo y la billetera en BTCPay."
+
+#. module: payment_btcpay_setup
+#: model:ir.model.fields,field_description:payment_btcpay_setup.field_payment_provider__btcpay_step_address
+msgid "1. BTCPay address"
+msgstr "1. Dirección de BTCPay"
+
+#. module: payment_btcpay_setup
+#: model_terms:ir.ui.view,arch_db:payment_btcpay_setup.setup_guide
+msgid "1. What you need"
+msgstr "1. Qué necesita"
+
+#. module: payment_btcpay_setup
+#: model_terms:ir.ui.view,arch_db:payment_btcpay_setup.setup_guide
+msgid "10. Times"
+msgstr "10. Tiempos"
+
+#. module: payment_btcpay_setup
+#: model_terms:ir.ui.view,arch_db:payment_btcpay_setup.setup_guide
+msgid "11. Legal and tax choices"
+msgstr "11. Decisiones legales y fiscales"
+
+#. module: payment_btcpay_setup
+#: model_terms:ir.ui.view,arch_db:payment_btcpay_setup.setup_guide
+msgid "12. Test payment"
+msgstr "12. Pago de prueba"
+
+#. module: payment_btcpay_setup
+#: model_terms:ir.ui.view,arch_db:payment_btcpay_setup.setup_guide
+msgid "13. Day to day"
+msgstr "13. Día a día"
+
+#. module: payment_btcpay_setup
+#: model:ir.model.fields,field_description:payment_btcpay_setup.field_payment_provider__btcpay_step_connected
+msgid "2. Connected"
+msgstr "2. Conectado"
+
+#. module: payment_btcpay_setup
+#: model_terms:ir.ui.view,arch_db:payment_btcpay_setup.setup_guide
+msgid "2. Size of the server"
+msgstr "2. Tamaño del servidor"
+
+#. module: payment_btcpay_setup
+#: model_terms:ir.ui.view,arch_db:payment_btcpay_setup.setup_guide
+msgid "3. Wallet"
+msgstr "3. Billetera"
+
+#. module: payment_btcpay_setup
+#: model:ir.model.fields,field_description:payment_btcpay_setup.field_payment_provider__btcpay_step_webhook
+msgid "3. Webhook"
+msgstr "3. Webhook"
+
+#. module: payment_btcpay_setup
+#: model:ir.model.fields,field_description:payment_btcpay_setup.field_payment_provider__btcpay_step_coins
+msgid "4. Coins enabled in BTCPay"
+msgstr "4. Monedas activas en BTCPay"
+
+#. module: payment_btcpay_setup
+#: model_terms:ir.ui.view,arch_db:payment_btcpay_setup.setup_guide
+msgid "4. Lightning"
+msgstr "4. Lightning"
+
+#. module: payment_btcpay_setup
+#: model:ir.model.fields,field_description:payment_btcpay_setup.field_payment_provider__btcpay_step_rates
+msgid "5. Exchange rates"
+msgstr "5. Tipos de cambio"
+
+#. module: payment_btcpay_setup
+#: model_terms:ir.ui.view,arch_db:payment_btcpay_setup.setup_guide
+msgid "5. USDT"
+msgstr "5. USDT"
+
+#. module: payment_btcpay_setup
+#: model:ir.model.fields,field_description:payment_btcpay_setup.field_payment_provider__btcpay_step_policies
+msgid "6. Legal and tax choices"
+msgstr "6. Decisiones legales y fiscales"
+
+#. module: payment_btcpay_setup
+#: model_terms:ir.ui.view,arch_db:payment_btcpay_setup.setup_guide
+msgid "6. Monero"
+msgstr "6. Monero"
+
+#. module: payment_btcpay_setup
+#: model_terms:ir.ui.view,arch_db:payment_btcpay_setup.setup_guide
+msgid "7. Exchange rate"
+msgstr "7. Tipo de cambio"
+
+#. module: payment_btcpay_setup
+#: model:ir.model.fields,field_description:payment_btcpay_setup.field_payment_provider__btcpay_step_test_payment
+msgid "7. Test payment"
+msgstr "7. Pago de prueba"
+
+#. module: payment_btcpay_setup
+#: model_terms:ir.ui.view,arch_db:payment_btcpay_setup.setup_guide
+msgid "8. Connect"
+msgstr "8. Conectar"
+
+#. module: payment_btcpay_setup
+#: model:ir.model.fields,field_description:payment_btcpay_setup.field_payment_provider__btcpay_step_enabled
+msgid "8. Enabled"
+msgstr "8. Activado"
+
+#. module: payment_btcpay_setup
+#: model_terms:ir.ui.view,arch_db:payment_btcpay_setup.setup_guide
+msgid "9. Coins and places"
+msgstr "9. Monedas y lugares"
+
+#. module: payment_btcpay_setup
+#: model_terms:ir.ui.view,arch_db:payment_btcpay_setup.payment_provider_form
+msgid ""
+"<span>\n"
+"                            Crypto payments cannot be enabled until a choice is made in:\n"
+"                        </span>"
+msgstr ""
+"<span>\n"
+"                            Los pagos con cripto no se pueden activar hasta que se elija una opción en:\n"
+"                        </span>"
+
+#. module: payment_btcpay_setup
+#: model_terms:ir.ui.view,arch_db:payment_btcpay_setup.payment_btcpay_policy_choice_wizard_form
+msgid "<strong>Rules that always apply</strong>"
+msgstr "<strong>Reglas que siempre se aplican</strong>"
+
+#. module: payment_btcpay_setup
+#: model_terms:ir.ui.view,arch_db:payment_btcpay_setup.setup_guide
+msgid ""
+"A BTCPay server: your own, on a virtual server with BTCPay's official Docker"
+" installer, or an account on a server of a third party, who then sees your "
+"sales data and cannot be used for Monero. A domain with HTTPS for BTCPay, "
+"and a public HTTPS address for this database. BTCPay is free; you pay for "
+"the server."
+msgstr ""
+"Un servidor BTCPay (propio, en un servidor virtual con el instalador oficial"
+" de BTCPay en Docker, o una cuenta en un servidor de un tercero, que conoce "
+"sus datos de venta y no sirve para Monero), un dominio con HTTPS para "
+"BTCPay, y que esta base de datos tenga una dirección pública con HTTPS. "
+"BTCPay es gratuito; usted paga el servidor."
+
+#. module: payment_btcpay_setup
+#. odoo-python
+#: code:addons/payment_btcpay_setup/models/payment_btcpay_policy_choice.py:0
+msgid ""
+"A legal or tax choice cannot be changed. Make a new choice: the old one is "
+"kept."
+msgstr ""
+"Una decisión legal o fiscal no se puede cambiar. Tome una decisión nueva: la"
+" anterior se conserva."
+
+#. module: payment_btcpay_setup
+#: model:ir.model.fields.selection,name:payment_btcpay_setup.selection__payment_btcpay_check__check__c3
+msgid "API key"
+msgstr "Clave de API"
+
+#. module: payment_btcpay_setup
+#: model:ir.model.fields,field_description:payment_btcpay_setup.field_payment_btcpay_policy_choice__threshold_amount
+#: model:ir.model.fields,field_description:payment_btcpay_setup.field_payment_btcpay_policy_choice_wizard__threshold_amount
+msgid "Amount"
+msgstr "Monto"
+
+#. module: payment_btcpay_setup
+#: model:ir.model.fields.selection,name:payment_btcpay_setup.selection__payment_btcpay_policy_choice__option__none
+#: model:ir.model.fields.selection,name:payment_btcpay_setup.selection__payment_btcpay_policy_choice_wizard__option_identification__none
+#: model:ir.model.fields.selection,name:payment_btcpay_setup.selection__payment_provider__btcpay_crypto_identification__none
+msgid "Ask for no additional data"
+msgstr "No pedir datos adicionales"
+
+#. module: payment_btcpay_setup
+#: model:ir.model.fields.selection,name:payment_btcpay_setup.selection__payment_btcpay_policy_choice__option__threshold
+#: model:ir.model.fields.selection,name:payment_btcpay_setup.selection__payment_btcpay_policy_choice_wizard__option_identification__threshold
+#: model:ir.model.fields.selection,name:payment_btcpay_setup.selection__payment_provider__btcpay_crypto_identification__threshold
+msgid ""
+"Ask for the full name and the ID card number or RNC when the payment is "
+"above an amount"
+msgstr "Pedir nombre completo y cédula o RNC cuando el pago supere un monto"
+
+#. module: payment_btcpay_setup
+#. odoo-python
+#: code:addons/payment_btcpay_setup/models/payment_provider.py:0
+msgid "BTCPay"
+msgstr "BTCPay"
+
+#. module: payment_btcpay_setup
+#. odoo-python
+#: code:addons/payment_btcpay_setup/models/payment_provider.py:0
+msgid "BTCPay Server %(version)s."
+msgstr "BTCPay Server %(version)s."
+
+#. module: payment_btcpay_setup
+#. odoo-python
+#: code:addons/payment_btcpay_setup/models/payment_provider.py:0
+msgid ""
+"BTCPay Server 2.0 or later is needed (it has %(version)s). Update the "
+"server."
+msgstr ""
+"Se necesita BTCPay Server 2.0 o posterior (tiene %(version)s). Actualice el "
+"servidor."
+
+#. module: payment_btcpay_setup
+#. odoo-python
+#: code:addons/payment_btcpay_setup/models/payment_provider.py:0
+msgid "BTCPay Server answers."
+msgstr "BTCPay Server responde."
+
+#. module: payment_btcpay_setup
+#. odoo-python
+#: code:addons/payment_btcpay_setup/models/payment_btcpay_policy_choice.py:0
+msgid ""
+"BTCPay Server's frequently asked questions: the fee covers the business's "
+"later cost of spending many small payments; by default BTCPay adds it only "
+"after a first partial payment."
+msgstr ""
+"Preguntas frecuentes de BTCPay Server: la comisión cubre el costo que tendrá"
+" el negocio al gastar muchos pagos pequeños; por defecto BTCPay la añade "
+"solo después de un primer pago incompleto."
+
+#. module: payment_btcpay_setup
+#: model:ir.model.fields.selection,name:payment_btcpay_setup.selection__payment_btcpay_check__check__c1
+msgid "BTCPay address"
+msgstr "Dirección de BTCPay"
+
+#. module: payment_btcpay_setup
+#. odoo-python
+#: code:addons/payment_btcpay_setup/models/payment_provider.py:0
+msgid ""
+"BTCPay answered with an error (HTTP %(status)s). Run the test again in a few"
+" minutes; if it goes on, look at the BTCPay server's logs."
+msgstr ""
+"BTCPay respondió con un error (HTTP %(status)s). Vuelva a probar en unos "
+"minutos; si sigue igual, revise los registros del servidor BTCPay."
+
+#. module: payment_btcpay_setup
+#: model:ir.model,name:payment_btcpay_setup.model_payment_btcpay_check
+msgid "BTCPay connection test result"
+msgstr "Resultado de la prueba de conexión con BTCPay"
+
+#. module: payment_btcpay_setup
+#. odoo-python
+#: code:addons/payment_btcpay_setup/models/payment_provider.py:0
+msgid ""
+"BTCPay did not give its version. Check that the server runs BTCPay Server "
+"2.0 or later."
+msgstr ""
+"BTCPay no indicó su versión. Compruebe que el servidor tiene BTCPay Server "
+"2.0 o posterior."
+
+#. module: payment_btcpay_setup
+#. odoo-python
+#: code:addons/payment_btcpay_setup/models/payment_provider.py:0
+msgid ""
+"BTCPay has no exchange rate for %(pair)s. Set a rate rule in the BTCPay "
+"store."
+msgstr ""
+"BTCPay no tiene tipo de cambio para %(pair)s. Configure una regla de cambio "
+"en la tienda de BTCPay."
+
+#. module: payment_btcpay_setup
+#. odoo-python
+#: code:addons/payment_btcpay_setup/models/payment_provider.py:0
+msgid ""
+"BTCPay is synchronising with the network; payments may take a while to show."
+" Wait until the synchronisation ends."
+msgstr ""
+"BTCPay se está sincronizando con la red; los pagos pueden tardar en verse. "
+"Espere a que termine la sincronización."
+
+#. module: payment_btcpay_setup
+#: model_terms:ir.ui.view,arch_db:payment_btcpay_setup.setup_guide
+msgid ""
+"BTCPay must be able to convert Dominican pesos (DOP) and any other currency "
+"you invoice in. In the BTCPay store, look at the rate rules and check with "
+"the preview that you get a value for BTC_DOP (and USDT_DOP, XMR_DOP if you "
+"use them). The connection test checks it."
+msgstr ""
+"BTCPay debe poder convertir pesos dominicanos (DOP) y cualquier otra moneda "
+"en la que usted facture. En la tienda de BTCPay, revise las reglas de cambio"
+" y compruebe con la vista previa que obtiene un valor para BTC_DOP (y "
+"USDT_DOP, XMR_DOP si los usa). La prueba de conexión lo comprueba."
+
+#. module: payment_btcpay_setup
+#. odoo-python
+#: code:addons/payment_btcpay_setup/models/payment_provider.py:0
+msgid ""
+"BTCPay will not be able to notify this database: the address %(url)s cannot "
+"be reached from the Internet. Give this database a public https:// address "
+"and set it in the system parameter web.base.url."
+msgstr ""
+"BTCPay no podrá avisar a esta base de datos: la dirección %(url)s no es "
+"accesible desde Internet. Dé a esta base de datos una dirección pública con "
+"https:// y póngala en el parámetro del sistema web.base.url."
+
+#. module: payment_btcpay_setup
+#: model:ir.model.fields,field_description:payment_btcpay_setup.field_payment_provider__btcpay_refund_basis
+#: model:ir.model.fields.selection,name:payment_btcpay_setup.selection__payment_btcpay_policy_choice__policy__refund_basis
+#: model:ir.model.fields.selection,name:payment_btcpay_setup.selection__payment_btcpay_policy_choice_wizard__policy__refund_basis
+msgid "Basis of the refunds of accepted payments"
+msgstr "Base de los reembolsos de pagos aceptados"
+
+#. module: payment_btcpay_setup
+#. odoo-python
+#: code:addons/payment_btcpay_setup/models/payment_provider.py:0
+msgid "Before enabling crypto payments, choose an option in: %(policies)s."
+msgstr ""
+"Antes de activar los pagos con cripto, elija una opción en: %(policies)s."
+
+#. module: payment_btcpay_setup
+#: model_terms:ir.ui.view,arch_db:payment_btcpay_setup.payment_btcpay_policy_choice_wizard_form
+msgid "Cancel"
+msgstr "Cancelar"
+
+#. module: payment_btcpay_setup
+#. odoo-python
+#: code:addons/payment_btcpay_setup/models/payment_btcpay_policy_choice.py:0
+msgid ""
+"Central Bank of the Dominican Republic, communiqué of 30 September 2021, "
+"which repeats the one of 27 June 2017: crypto currencies are not legal "
+"tender, the Central Bank does not back them, nobody is obliged to accept "
+"them, and whoever accepts them does so at their own risk."
+msgstr ""
+"Banco Central de la República Dominicana, comunicado del 30 de septiembre de"
+" 2021, que repite el del 27 de junio de 2017: las criptomonedas no son "
+"moneda de curso legal, el Banco Central no las respalda, nadie está obligado"
+" a aceptarlas y quien las acepta lo hace por su cuenta y riesgo."
+
+#. module: payment_btcpay_setup
+#: model:ir.model.fields,field_description:payment_btcpay_setup.field_payment_btcpay_check__check
+msgid "Check"
+msgstr "Comprobación"
+
+#. module: payment_btcpay_setup
+#: model_terms:ir.ui.view,arch_db:payment_btcpay_setup.setup_guide
+msgid ""
+"Choose an option in each one. The system shows the sources of each option. "
+"This is not legal advice: ask your accountant or lawyer."
+msgstr ""
+"Elija una opción en cada una. El sistema muestra las fuentes de cada opción."
+" No es asesoría legal: consulte a su contador o abogado."
+
+#. module: payment_btcpay_setup
+#. odoo-python
+#: code:addons/payment_btcpay_setup/wizards/payment_btcpay_policy_choice_wizard.py:0
+msgid "Choose one of the options."
+msgstr "Elija una de las opciones."
+
+#. module: payment_btcpay_setup
+#: model:ir.model.fields,field_description:payment_btcpay_setup.field_payment_btcpay_policy_choice__user_id
+msgid "Chosen by"
+msgstr "Elegida por"
+
+#. module: payment_btcpay_setup
+#: model:ir.model.fields,field_description:payment_btcpay_setup.field_payment_btcpay_policy_choice__chosen_at
+msgid "Chosen on"
+msgstr "Elegida el"
+
+#. module: payment_btcpay_setup
+#: model_terms:ir.ui.view,arch_db:payment_btcpay_setup.payment_btcpay_setup_guide_form
+msgid "Close"
+msgstr "Cerrar"
+
+#. module: payment_btcpay_setup
+#: model:ir.model.fields.selection,name:payment_btcpay_setup.selection__payment_btcpay_check__check__c9
+msgid "Coins on the store"
+msgstr "Monedas de la tienda"
+
+#. module: payment_btcpay_setup
+#: model:ir.model.fields,field_description:payment_btcpay_setup.field_payment_btcpay_policy_choice__company_id
+#: model:ir.model.fields,field_description:payment_btcpay_setup.field_payment_btcpay_policy_choice_wizard__company_id
+msgid "Company"
+msgstr "Empresa"
+
+#. module: payment_btcpay_setup
+#. odoo-python
+#: code:addons/payment_btcpay_setup/models/payment_provider.py:0
+msgid ""
+"Connection test finished with %(warnings)s warning(s). See the Diagnosis "
+"tab."
+msgstr ""
+"Prueba de conexión terminada con %(warnings)s aviso(s). Vea la pestaña "
+"Diagnóstico."
+
+#. module: payment_btcpay_setup
+#. odoo-python
+#: code:addons/payment_btcpay_setup/models/payment_provider.py:0
+msgid ""
+"Connection test finished: %(errors)s error(s) and %(warnings)s warning(s). "
+"See the Diagnosis tab."
+msgstr ""
+"Prueba de conexión terminada: %(errors)s error(es) y %(warnings)s aviso(s). "
+"Vea la pestaña Diagnóstico."
+
+#. module: payment_btcpay_setup
+#. odoo-python
+#: code:addons/payment_btcpay_setup/models/payment_provider.py:0
+msgid "Connection test passed."
+msgstr "Prueba de conexión terminada: todo correcto."
+
+#. module: payment_btcpay_setup
+#: model:ir.model.fields,field_description:payment_btcpay_setup.field_payment_provider__btcpay_check_ids
+msgid "Connection test results"
+msgstr "Resultados de la prueba de conexión"
+
+#. module: payment_btcpay_setup
+#: model:ir.model.fields,field_description:payment_btcpay_setup.field_payment_btcpay_setup_guide__content
+msgid "Content"
+msgstr "Contenido"
+
+#. module: payment_btcpay_setup
+#. odoo-python
+#: code:addons/payment_btcpay_setup/models/payment_provider.py:0
+msgid ""
+"Could not connect to %(address)s: %(reason)s. Check the address and that the"
+" server is running."
+msgstr ""
+"No se pudo conectar con %(address)s: %(reason)s. Revise la dirección y que "
+"el servidor esté encendido."
+
+#. module: payment_btcpay_setup
+#. odoo-python
+#: code:addons/payment_btcpay_setup/models/payment_provider.py:0
+msgid ""
+"Could not read the rate %(pair)s from BTCPay. Run the test again in a few "
+"minutes."
+msgstr ""
+"No se pudo leer el tipo de cambio %(pair)s en BTCPay. Vuelva a probar en "
+"unos minutos."
+
+#. module: payment_btcpay_setup
+#: model_terms:ir.ui.view,arch_db:payment_btcpay_setup.setup_guide
+msgid ""
+"Create the store in BTCPay and connect a Bitcoin wallet whose recovery words"
+" you hold, kept away from the server. To refund in Bitcoin without touching "
+"the server, use a watch-only wallet and sign the payouts with your own "
+"wallet; for automatic payouts BTCPay offers a wallet on the server, easier "
+"to use and more exposed."
+msgstr ""
+"Cree la tienda en BTCPay y conecte una billetera de Bitcoin de la que usted "
+"tenga las palabras de recuperación, guardadas fuera del servidor. Para "
+"devolver dinero en Bitcoin sin tocar el servidor, use una billetera de solo "
+"lectura y firme los envíos con su billetera; para envíos automáticos, BTCPay"
+" ofrece una billetera en el servidor, más cómoda y más expuesta."
+
+#. module: payment_btcpay_setup
+#: model:ir.model.fields,field_description:payment_btcpay_setup.field_payment_btcpay_check__create_uid
+#: model:ir.model.fields,field_description:payment_btcpay_setup.field_payment_btcpay_policy_choice__create_uid
+#: model:ir.model.fields,field_description:payment_btcpay_setup.field_payment_btcpay_policy_choice_wizard__create_uid
+#: model:ir.model.fields,field_description:payment_btcpay_setup.field_payment_btcpay_setup_guide__create_uid
+msgid "Created by"
+msgstr "Creado por"
+
+#. module: payment_btcpay_setup
+#: model:ir.model.fields,field_description:payment_btcpay_setup.field_payment_btcpay_check__create_date
+#: model:ir.model.fields,field_description:payment_btcpay_setup.field_payment_btcpay_policy_choice__create_date
+#: model:ir.model.fields,field_description:payment_btcpay_setup.field_payment_btcpay_policy_choice_wizard__create_date
+#: model:ir.model.fields,field_description:payment_btcpay_setup.field_payment_btcpay_setup_guide__create_date
+msgid "Created on"
+msgstr "Creado el"
+
+#. module: payment_btcpay_setup
+#. odoo-python
+#: code:addons/payment_btcpay_setup/models/payment_provider.py:0
+msgid ""
+"Crypto currencies are not legal tender in the Dominican Republic and are not"
+" backed by the Central Bank. Their value can change. By paying with them you"
+" accept that risk."
+msgstr ""
+"Las criptomonedas no son moneda de curso legal en la República Dominicana y "
+"no están respaldadas por el Banco Central. Su valor puede cambiar. Al pagar "
+"con ellas acepta ese riesgo."
+
+#. module: payment_btcpay_setup
+#: model:ir.ui.menu,name:payment_btcpay_setup.menu_payment_btcpay_settings
+msgid "Crypto payments"
+msgstr "Pagos con cripto"
+
+#. module: payment_btcpay_setup
+#: model:ir.actions.act_window,name:payment_btcpay_setup.action_payment_btcpay_setup_guide
+#: model:ir.model,name:payment_btcpay_setup.model_payment_btcpay_setup_guide
+msgid "Crypto payments setup guide"
+msgstr "Guía de puesta en marcha de los pagos con cripto"
+
+#. module: payment_btcpay_setup
+#: model:ir.model.fields,field_description:payment_btcpay_setup.field_payment_btcpay_policy_choice__currency_id
+#: model:ir.model.fields,field_description:payment_btcpay_setup.field_payment_btcpay_policy_choice_wizard__currency_id
+msgid "Currency"
+msgstr "Moneda"
+
+#. module: payment_btcpay_setup
+#: model:ir.model.fields,field_description:payment_btcpay_setup.field_payment_btcpay_policy_choice__is_current
+msgid "Current"
+msgstr "Vigente"
+
+#. module: payment_btcpay_setup
+#: model:ir.model.fields,field_description:payment_btcpay_setup.field_payment_btcpay_policy_choice_wizard__current_option
+msgid "Current choice"
+msgstr "Decisión vigente"
+
+#. module: payment_btcpay_setup
+#: model_terms:ir.ui.view,arch_db:payment_btcpay_setup.payment_btcpay_policy_choice_search
+msgid "Current choices"
+msgstr "Decisiones vigentes"
+
+#. module: payment_btcpay_setup
+#: model:ir.model.fields,field_description:payment_btcpay_setup.field_payment_btcpay_policy_choice_wizard__policy
+#: model_terms:ir.ui.view,arch_db:payment_btcpay_setup.payment_btcpay_policy_choice_search
+msgid "Decision"
+msgstr "Decisión"
+
+#. module: payment_btcpay_setup
+#: model_terms:ir.ui.view,arch_db:payment_btcpay_setup.payment_provider_form
+msgid "Diagnosis"
+msgstr "Diagnóstico"
+
+#. module: payment_btcpay_setup
+#: model:ir.model.fields,field_description:payment_btcpay_setup.field_payment_btcpay_check__display_name
+#: model:ir.model.fields,field_description:payment_btcpay_setup.field_payment_btcpay_policy_choice__display_name
+#: model:ir.model.fields,field_description:payment_btcpay_setup.field_payment_btcpay_policy_choice_wizard__display_name
+#: model:ir.model.fields,field_description:payment_btcpay_setup.field_payment_btcpay_setup_guide__display_name
+#: model:ir.model.fields,field_description:payment_btcpay_setup.field_payment_provider__display_name
+#: model:ir.model.fields,field_description:payment_btcpay_setup.field_payment_transaction__display_name
+msgid "Display Name"
+msgstr "Nombre mostrado"
+
+#. module: payment_btcpay_setup
+#: model:ir.model.fields.selection,name:payment_btcpay_setup.selection__payment_btcpay_policy_choice__option__never
+#: model:ir.model.fields.selection,name:payment_btcpay_setup.selection__payment_btcpay_policy_choice_wizard__option_fee__never
+#: model:ir.model.fields.selection,name:payment_btcpay_setup.selection__payment_provider__btcpay_network_fee__never
+msgid "Do not charge it"
+msgstr "No cobrarla"
+
+#. module: payment_btcpay_setup
+#: model:ir.model.fields.selection,name:payment_btcpay_setup.selection__payment_btcpay_policy_choice__option__hide
+#: model:ir.model.fields.selection,name:payment_btcpay_setup.selection__payment_btcpay_policy_choice_wizard__option_notice__hide
+#: model:ir.model.fields.selection,name:payment_btcpay_setup.selection__payment_provider__btcpay_crypto_notice__hide
+msgid "Do not show the notice"
+msgstr "No mostrar el aviso"
+
+#. module: payment_btcpay_setup
+#: model_terms:ir.actions.act_window,help:payment_btcpay_setup.action_payment_btcpay_policy_choice
+msgid ""
+"Each choice shows its options with their sources. A new choice is added to "
+"the list; the old ones are kept, with who made them and when."
+msgstr ""
+"Cada decisión muestra sus opciones con sus fuentes. Una decisión nueva se "
+"añade a la lista; las anteriores se conservan, con quién las tomó y cuándo."
+
+#. module: payment_btcpay_setup
+#. odoo-python
+#: code:addons/payment_btcpay_setup/models/payment_provider.py:0
+msgid ""
+"Each open payment reserves one address of your list in BTCPay. Load as many "
+"addresses as payments you expect at the same time."
+msgstr ""
+"Cada pago abierto reserva una dirección de su lista en BTCPay. Cargue tantas"
+" direcciones como pagos simultáneos espere."
+
+#. module: payment_btcpay_setup
+#. odoo-python
+#: code:addons/payment_btcpay_setup/models/payment_provider.py:0
+msgid "Enabled on the store: %(methods)s."
+msgstr "Activas en la tienda: %(methods)s."
+
+#. module: payment_btcpay_setup
+#. odoo-python
+#: code:addons/payment_btcpay_setup/models/payment_btcpay_policy_choice.py:0
+msgid ""
+"Enter the amount above which the customer's full name and ID card number or "
+"RNC are asked for."
+msgstr ""
+"Indique el monto a partir del cual se piden el nombre completo y la cédula o"
+" RNC del cliente."
+
+#. module: payment_btcpay_setup
+#: model:ir.model.fields.selection,name:payment_btcpay_setup.selection__payment_btcpay_check__result__error
+msgid "Error"
+msgstr "Error"
+
+#. module: payment_btcpay_setup
+#. odoo-python
+#: code:addons/payment_btcpay_setup/models/payment_provider.py:0
+msgid "Every legal and tax choice is made."
+msgstr "Todas las decisiones legales y fiscales están tomadas."
+
+#. module: payment_btcpay_setup
+#: model:ir.model.fields.selection,name:payment_btcpay_setup.selection__payment_btcpay_check__check__c10
+msgid "Exchange rates"
+msgstr "Tipos de cambio"
+
+#. module: payment_btcpay_setup
+#: model_terms:ir.ui.view,arch_db:payment_btcpay_setup.setup_guide
+msgid ""
+"For Bitcoin with a pruned node: at least 2 GB of memory and 80 GB of disk "
+"(requirements published by BTCPay). If you add Monero: the pruned Monero "
+"node takes about 105 GB (measured in July 2026 in a public guide); plan for "
+"250 GB of SSD disk and 4 GB of memory or more. USDT needs no node of its "
+"own, but it does need a network access service (for example a key from a "
+"Tron access provider) for real use."
+msgstr ""
+"Para Bitcoin con nodo podado: al menos 2 GB de memoria y 80 GB de disco "
+"(requisitos publicados por BTCPay). Si añade Monero: el nodo de Monero "
+"podado ocupa unos 105 GB (medición de julio de 2026 en una guía pública); "
+"cuente con 250 GB de disco SSD y 4 GB de memoria o más. USDT no necesita "
+"nodo propio, pero sí un servicio de acceso a la red (por ejemplo una clave "
+"de un proveedor de acceso a Tron) para uso real."
+
+#. module: payment_btcpay_setup
+#. odoo-python
+#: code:addons/payment_btcpay_setup/models/payment_provider.py:0
+msgid ""
+"For crypto payments of more than %(amount)s we need your full name and your "
+"ID card number or RNC."
+msgstr ""
+"Para pagos con cripto de más de %(amount)s necesitamos su nombre completo y "
+"su cédula o RNC."
+
+#. module: payment_btcpay_setup
+#. odoo-python
+#: code:addons/payment_btcpay_setup/models/payment_btcpay_policy_choice.py:0
+msgid ""
+"GAFILAT, guide on the regulation of virtual assets and their service "
+"providers (2023), which repeats the threshold of USD or EUR 1,000 that the "
+"FATF sets for virtual-asset service providers."
+msgstr ""
+"GAFILAT, guía sobre la regulación de los activos virtuales y sus proveedores"
+" de servicios (2023), que repite el umbral de 1.000 USD o EUR que el GAFI "
+"fija para los proveedores de servicios de activos virtuales."
+
+#. module: payment_btcpay_setup
+#: model_terms:ir.ui.view,arch_db:payment_btcpay_setup.payment_provider_form
+msgid "Getting started"
+msgstr "Puesta en marcha"
+
+#. module: payment_btcpay_setup
+#: model_terms:ir.ui.view,arch_db:payment_btcpay_setup.payment_provider_form
+msgid "Guide"
+msgstr "Guía"
+
+#. module: payment_btcpay_setup
+#. odoo-python
+#: code:addons/payment_btcpay_setup/models/payment_provider.py:0
+msgid "HTTP answer %(status)s"
+msgstr "respuesta HTTP %(status)s"
+
+#. module: payment_btcpay_setup
+#: model:ir.model.fields,field_description:payment_btcpay_setup.field_payment_btcpay_check__id
+#: model:ir.model.fields,field_description:payment_btcpay_setup.field_payment_btcpay_policy_choice__id
+#: model:ir.model.fields,field_description:payment_btcpay_setup.field_payment_btcpay_policy_choice_wizard__id
+#: model:ir.model.fields,field_description:payment_btcpay_setup.field_payment_btcpay_setup_guide__id
+#: model:ir.model.fields,field_description:payment_btcpay_setup.field_payment_provider__id
+#: model:ir.model.fields,field_description:payment_btcpay_setup.field_payment_transaction__id
+msgid "ID"
+msgstr "ID"
+
+#. module: payment_btcpay_setup
+#: model:ir.model.fields,field_description:payment_btcpay_setup.field_payment_provider__btcpay_identification_amount
+msgid "Identification above"
+msgstr "Identificación a partir de"
+
+#. module: payment_btcpay_setup
+#: model:ir.model.fields,field_description:payment_btcpay_setup.field_payment_provider__btcpay_crypto_identification
+#: model:ir.model.fields.selection,name:payment_btcpay_setup.selection__payment_btcpay_policy_choice__policy__crypto_identification
+#: model:ir.model.fields.selection,name:payment_btcpay_setup.selection__payment_btcpay_policy_choice_wizard__policy__crypto_identification
+msgid "Identification of the customer in crypto payments"
+msgstr "Identificación del cliente en pagos con cripto"
+
+#. module: payment_btcpay_setup
+#: model:ir.model.fields,field_description:payment_btcpay_setup.field_payment_btcpay_policy_choice_wizard__option_identification
+msgid "Identification option"
+msgstr "Opción de identificación"
+
+#. module: payment_btcpay_setup
+#: model_terms:ir.ui.view,arch_db:payment_btcpay_setup.setup_guide
+msgid ""
+"In the «Coins» tab, choose which coins you accept and where. At the point of"
+" sale, use fast coins only (Lightning, USDT on Tron or Polygon)."
+msgstr ""
+"En la pestaña «Monedas», elija qué monedas acepta y dónde. En el punto de "
+"venta, use solo monedas rápidas (Lightning, USDT en Tron o Polygon)."
+
+#. module: payment_btcpay_setup
+#: model_terms:ir.ui.view,arch_db:payment_btcpay_setup.setup_guide
+msgid ""
+"In this system: Invoicing › Configuration › Payment providers › BTCPay. Type"
+" the BTCPay address, save, click «Connect BTCPay Server», choose the store "
+"and authorise. Come back and click «Run the connection test». Fix what shows"
+" in red."
+msgstr ""
+"En este sistema: Facturación › Configuración › Proveedores de pago › BTCPay."
+" Escriba la dirección de BTCPay, guarde, pulse «Conectar BTCPay Server», "
+"elija la tienda y autorice. Vuelva y pulse «Probar conexión». Corrija lo que"
+" salga en rojo."
+
+#. module: payment_btcpay_setup
+#: model_terms:ir.ui.view,arch_db:payment_btcpay_setup.setup_guide
+msgid ""
+"Install the «Tether USDt» plugin from BTCPay's plugins, enable the networks "
+"you want to accept (Tron, Ethereum, Polygon) and load a list of addresses of"
+" your USDT wallet: each open payment reserves one. BTCPay cannot send USDT: "
+"refunds are made by hand from your wallet."
+msgstr ""
+"Instale el complemento «Tether USDt» desde Complementos de BTCPay, active "
+"las redes que quiera aceptar (Tron, Ethereum, Polygon) y cargue una lista de"
+" direcciones de su billetera de USDT: cada pago abierto reserva una. BTCPay "
+"no puede enviar USDT: las devoluciones se hacen a mano desde su billetera."
+
+#. module: payment_btcpay_setup
+#: model:ir.model.fields,field_description:payment_btcpay_setup.field_payment_btcpay_check__write_uid
+#: model:ir.model.fields,field_description:payment_btcpay_setup.field_payment_btcpay_policy_choice__write_uid
+#: model:ir.model.fields,field_description:payment_btcpay_setup.field_payment_btcpay_policy_choice_wizard__write_uid
+#: model:ir.model.fields,field_description:payment_btcpay_setup.field_payment_btcpay_setup_guide__write_uid
+msgid "Last Updated by"
+msgstr "Última actualización por"
+
+#. module: payment_btcpay_setup
+#: model:ir.model.fields,field_description:payment_btcpay_setup.field_payment_btcpay_check__write_date
+#: model:ir.model.fields,field_description:payment_btcpay_setup.field_payment_btcpay_policy_choice__write_date
+#: model:ir.model.fields,field_description:payment_btcpay_setup.field_payment_btcpay_policy_choice_wizard__write_date
+#: model:ir.model.fields,field_description:payment_btcpay_setup.field_payment_btcpay_setup_guide__write_date
+msgid "Last Updated on"
+msgstr "Última actualización el"
+
+#. module: payment_btcpay_setup
+#: model:ir.model.fields,field_description:payment_btcpay_setup.field_payment_provider__btcpay_checked_at
+msgid "Last connection test"
+msgstr "Última prueba de conexión"
+
+#. module: payment_btcpay_setup
+#. odoo-python
+#: code:addons/payment_btcpay_setup/models/payment_btcpay_policy_choice.py:0
+msgid ""
+"Law 155-17, articles 32 and 33: the list of the persons who must apply anti-"
+"money-laundering checks. Ordinary merchants are not on it; some trades are, "
+"such as dealers in precious metals and in vehicles, and real-estate agents."
+msgstr ""
+"Ley 155-17, artículos 32 y 33: la lista de los sujetos obligados a aplicar "
+"controles contra el lavado de activos. Los comerciantes ordinarios no están "
+"en ella; algunas actividades sí, como los comerciantes de metales preciosos "
+"y de vehículos y los agentes inmobiliarios."
+
+#. module: payment_btcpay_setup
+#. odoo-python
+#: code:addons/payment_btcpay_setup/models/payment_btcpay_policy_choice.py:0
+msgid "Law 155-17, articles 32, 33 and 45."
+msgstr "Ley 155-17, artículos 32, 33 y 45."
+
+#. module: payment_btcpay_setup
+#. odoo-python
+#: code:addons/payment_btcpay_setup/models/payment_btcpay_policy_choice.py:0
+msgid ""
+"Law 358-05, article 62: sales at a distance, including over the internet, "
+"are returned through the same channel as the sale; the law does not say in "
+"which currency or by which means a refund is paid. Article 87: prices in "
+"national currency. BTCPay Server's documentation on refunds, which describes"
+" the ways of computing a refund."
+msgstr ""
+"Ley 358-05, artículo 62: las ventas a distancia, también por internet, se "
+"devuelven por el mismo canal que la venta; la ley no dice en qué moneda ni "
+"por qué medio se paga un reembolso. Artículo 87: precios en moneda nacional."
+" Documentación de BTCPay Server sobre reembolsos, que describe las formas de"
+" calcular un reembolso."
+
+#. module: payment_btcpay_setup
+#. odoo-python
+#: code:addons/payment_btcpay_setup/models/payment_btcpay_policy_choice.py:0
+msgid ""
+"Law 358-05, article 87: a price must not change with the means of payment."
+msgstr ""
+"Ley 358-05, artículo 87: un precio no debe cambiar según el medio de pago."
+
+#. module: payment_btcpay_setup
+#: model:ir.actions.act_window,name:payment_btcpay_setup.action_payment_btcpay_policy_choice
+#: model:ir.model.fields.selection,name:payment_btcpay_setup.selection__payment_btcpay_check__check__c12
+#: model:ir.ui.menu,name:payment_btcpay_setup.menu_payment_btcpay_policy_choice
+#: model_terms:ir.ui.view,arch_db:payment_btcpay_setup.payment_provider_form
+msgid "Legal and tax choices"
+msgstr "Decisiones legales y fiscales"
+
+#. module: payment_btcpay_setup
+#. odoo-python
+#: code:addons/payment_btcpay_setup/models/payment_btcpay_policy_choice.py:0
+msgid ""
+"Legal and tax choices are kept. Make a new choice instead of deleting one."
+msgstr ""
+"Las decisiones legales y fiscales se conservan. Tome una decisión nueva en "
+"lugar de borrar una."
+
+#. module: payment_btcpay_setup
+#. odoo-python
+#: code:addons/payment_btcpay_setup/models/payment_provider.py:0
+msgid ""
+"Legal and tax choices are missing: %(policies)s. Make them in Settings › "
+"Crypto payments › Legal and tax choices."
+msgstr ""
+"Faltan decisiones legales y fiscales: %(policies)s. Tómelas en Ajustes › "
+"Pagos con cripto › Decisiones legales y fiscales."
+
+#. module: payment_btcpay_setup
+#: model:ir.model,name:payment_btcpay_setup.model_payment_btcpay_policy_choice
+msgid "Legal or tax choice for crypto payments"
+msgstr "Decisión legal o fiscal sobre pagos con cripto"
+
+#. module: payment_btcpay_setup
+#: model:ir.model.fields.selection,name:payment_btcpay_setup.selection__payment_btcpay_policy_choice__option__btcpay
+#: model:ir.model.fields.selection,name:payment_btcpay_setup.selection__payment_btcpay_policy_choice_wizard__option_fee__btcpay
+#: model:ir.model.fields.selection,name:payment_btcpay_setup.selection__payment_provider__btcpay_network_fee__btcpay
+msgid "Let BTCPay charge it according to its settings"
+msgstr "Dejar que BTCPay la cobre según su configuración"
+
+#. module: payment_btcpay_setup
+#: model_terms:ir.ui.view,arch_db:payment_btcpay_setup.setup_guide
+msgid ""
+"Look at «Crypto payment reviews» and «Crypto refunds» in Invoicing. Never "
+"mark an invoice as paid in BTCPay to confirm an order: use the review in "
+"this system."
+msgstr ""
+"Revise «Revisiones de pagos en cripto» y «Reembolsos en cripto» en "
+"Facturación. Nunca marque una factura como pagada en BTCPay para confirmar "
+"un pedido: use la revisión en este sistema."
+
+#. module: payment_btcpay_setup
+#: model:ir.model.fields,field_description:payment_btcpay_setup.field_payment_transaction__btcpay_test_mode
+msgid "Made in test mode"
+msgstr "Hecho en modo de prueba"
+
+#. module: payment_btcpay_setup
+#: model_terms:ir.ui.view,arch_db:payment_btcpay_setup.payment_btcpay_policy_choice_list
+msgid "Make a choice"
+msgstr "Tomar una decisión"
+
+#. module: payment_btcpay_setup
+#: model:ir.actions.act_window,name:payment_btcpay_setup.action_payment_btcpay_policy_choice_wizard
+msgid "Make a legal or tax choice"
+msgstr "Tomar una decisión legal o fiscal"
+
+#. module: payment_btcpay_setup
+#: model:ir.model,name:payment_btcpay_setup.model_payment_btcpay_policy_choice_wizard
+msgid "Make a legal or tax choice for crypto payments"
+msgstr "Tomar una decisión legal o fiscal sobre pagos con cripto"
+
+#. module: payment_btcpay_setup
+#: model_terms:ir.ui.view,arch_db:payment_btcpay_setup.payment_provider_form
+msgid "Make or see the choices"
+msgstr "Tomar o ver las decisiones"
+
+#. module: payment_btcpay_setup
+#: model_terms:ir.actions.act_window,help:payment_btcpay_setup.action_payment_btcpay_policy_choice
+msgid "Make the four legal and tax choices before enabling crypto payments"
+msgstr ""
+"Tome las cuatro decisiones legales y fiscales antes de activar los pagos con"
+" cripto"
+
+#. module: payment_btcpay_setup
+#: model:ir.model.fields,field_description:payment_btcpay_setup.field_payment_btcpay_check__message
+msgid "Message"
+msgstr "Mensaje"
+
+#. module: payment_btcpay_setup
+#: model:ir.model.fields,field_description:payment_btcpay_setup.field_payment_provider__btcpay_missing_policies
+msgid "Missing legal and tax choices"
+msgstr "Decisiones legales y fiscales pendientes"
+
+#. module: payment_btcpay_setup
+#. odoo-python
+#: code:addons/payment_btcpay_setup/models/payment_provider.py:0
+msgid ""
+"Monero uses one wallet for the whole BTCPay server. Use a server of your "
+"own, not one shared with other businesses."
+msgstr ""
+"Monero usa una sola billetera para todo el servidor BTCPay. Use un servidor "
+"propio, no uno compartido con otros negocios."
+
+#. module: payment_btcpay_setup
+#: model:ir.model.fields,field_description:payment_btcpay_setup.field_payment_provider__btcpay_monero_warning
+msgid "Monero warning"
+msgstr "Advertencia de Monero"
+
+#. module: payment_btcpay_setup
+#: model:ir.model.fields,field_description:payment_btcpay_setup.field_payment_provider__btcpay_network_fee
+#: model:ir.model.fields.selection,name:payment_btcpay_setup.selection__payment_btcpay_policy_choice__policy__network_fee
+#: model:ir.model.fields.selection,name:payment_btcpay_setup.selection__payment_btcpay_policy_choice_wizard__policy__network_fee
+msgid "Network fee charged to the customer"
+msgstr "Comisión de red cobrada al cliente"
+
+#. module: payment_btcpay_setup
+#: model:ir.model.fields,field_description:payment_btcpay_setup.field_payment_btcpay_policy_choice_wizard__option_fee
+msgid "Network fee option"
+msgstr "Opción de comisión de red"
+
+#. module: payment_btcpay_setup
+#: model:ir.model.fields.selection,name:payment_btcpay_setup.selection__payment_btcpay_check__result__skipped
+msgid "Not checked"
+msgstr "No comprobado"
+
+#. module: payment_btcpay_setup
+#. odoo-python
+#: code:addons/payment_btcpay_setup/models/payment_provider.py:0
+msgid "Not checked because «%(check)s» did not pass."
+msgstr "No comprobado porque «%(check)s» no salió bien."
+
+#. module: payment_btcpay_setup
+#: model:ir.model.fields,field_description:payment_btcpay_setup.field_payment_btcpay_policy_choice__note
+#: model:ir.model.fields,field_description:payment_btcpay_setup.field_payment_btcpay_policy_choice_wizard__note
+msgid "Note"
+msgstr "Nota"
+
+#. module: payment_btcpay_setup
+#: model:ir.model.fields,field_description:payment_btcpay_setup.field_payment_provider__btcpay_crypto_notice
+#: model:ir.model.fields.selection,name:payment_btcpay_setup.selection__payment_btcpay_policy_choice__policy__crypto_notice
+#: model:ir.model.fields.selection,name:payment_btcpay_setup.selection__payment_btcpay_policy_choice_wizard__policy__crypto_notice
+msgid "Notice about crypto currencies"
+msgstr "Aviso sobre criptomonedas"
+
+#. module: payment_btcpay_setup
+#: model:ir.model.fields,field_description:payment_btcpay_setup.field_payment_btcpay_policy_choice_wizard__option_notice
+msgid "Notice option"
+msgstr "Opción del aviso"
+
+#. module: payment_btcpay_setup
+#: model:ir.model.fields,field_description:payment_btcpay_setup.field_payment_provider__btcpay_notice_text
+msgid "Notice text"
+msgstr "Texto del aviso"
+
+#. module: payment_btcpay_setup
+#: model_terms:ir.ui.view,arch_db:payment_btcpay_setup.setup_guide
+msgid ""
+"Only with a server of your own: the Monero plugin uses one wallet for every "
+"store of the server. Enable Monero in BTCPay's installer (variable "
+"BTCPAYGEN_CRYPTO2=xmr), install the Monero plugin, and in the store create a"
+" view-only wallet with your primary address, your private view key and the "
+"restore height. The spend key never goes to the server. Choose how many "
+"confirmations to ask for (recommended: at least 1; 10 for large amounts). "
+"Refunds: by hand, from your wallet."
+msgstr ""
+"Solo con un servidor propio: el complemento de Monero usa una sola billetera"
+" para todas las tiendas del servidor. Active Monero en el instalador de "
+"BTCPay (variable BTCPAYGEN_CRYPTO2=xmr), instale el complemento de Monero, y"
+" en la tienda cree una billetera de solo lectura con su dirección principal,"
+" su clave privada de vista y la altura de restauración. La clave de gasto "
+"nunca va al servidor. Elija cuántas confirmaciones pedir (recomendado: al "
+"menos 1; 10 para montos altos). Devoluciones: a mano, desde su billetera."
+
+#. module: payment_btcpay_setup
+#: model:ir.model.fields,field_description:payment_btcpay_setup.field_payment_btcpay_policy_choice__option
+msgid "Option"
+msgstr "Opción"
+
+#. module: payment_btcpay_setup
+#: model_terms:ir.ui.view,arch_db:payment_btcpay_setup.setup_guide
+msgid ""
+"Optional. Connect a Lightning node to the store. Lightning payments are "
+"confirmed at once, and refunds can be made over Lightning."
+msgstr ""
+"Opcional. Conecte un nodo Lightning a la tienda. Los pagos por Lightning se "
+"confirman al instante y las devoluciones pueden hacerse por Lightning."
+
+#. module: payment_btcpay_setup
+#: model:ir.model.fields,field_description:payment_btcpay_setup.field_payment_btcpay_policy_choice_wizard__sources_html
+msgid "Options and their sources"
+msgstr "Opciones y sus fuentes"
+
+#. module: payment_btcpay_setup
+#: model:ir.model.fields.selection,name:payment_btcpay_setup.selection__payment_btcpay_check__result__ok
+msgid "Passed"
+msgstr "Correcto"
+
+#. module: payment_btcpay_setup
+#. odoo-python
+#: code:addons/payment_btcpay_setup/models/payment_btcpay_policy_choice.py:0
+msgid ""
+"Paying in crypto adds no surcharge and gives no discount (Law 358-05, "
+"article 87)."
+msgstr ""
+"Pagar con cripto no añade recargo ni da descuento (Ley 358-05, artículo 87)."
+
+#. module: payment_btcpay_setup
+#: model:ir.model,name:payment_btcpay_setup.model_payment_provider
+msgid "Payment Provider"
+msgstr "Proveedor de pago"
+
+#. module: payment_btcpay_setup
+#: model:ir.model,name:payment_btcpay_setup.model_payment_transaction
+msgid "Payment Transaction"
+msgstr "Transacción de pago"
+
+#. module: payment_btcpay_setup
+#: model:ir.model.fields.selection,name:payment_btcpay_setup.selection__payment_btcpay_check__check__c4
+msgid "Permissions"
+msgstr "Permisos"
+
+#. module: payment_btcpay_setup
+#: model:ir.model.fields,field_description:payment_btcpay_setup.field_payment_btcpay_policy_choice__policy
+msgid "Policy"
+msgstr "Decisión"
+
+#. module: payment_btcpay_setup
+#. odoo-python
+#: code:addons/payment_btcpay_setup/models/payment_btcpay_policy_choice.py:0
+msgid ""
+"Prices and the amount to pay stay in the currency of the document (Law "
+"358-05, articles 46 and 87)."
+msgstr ""
+"El precio y el monto a pagar se mantienen en la moneda del documento (Ley "
+"358-05, artículos 46 y 87)."
+
+#. module: payment_btcpay_setup
+#: model:ir.model.fields,field_description:payment_btcpay_setup.field_payment_btcpay_check__provider_id
+msgid "Provider"
+msgstr "Proveedor"
+
+#. module: payment_btcpay_setup
+#. odoo-python
+#: code:addons/payment_btcpay_setup/models/payment_provider.py:0
+msgid "Rates found: %(pairs)s."
+msgstr "Tipos de cambio encontrados: %(pairs)s."
+
+#. module: payment_btcpay_setup
+#: model:ir.model.fields,field_description:payment_btcpay_setup.field_payment_btcpay_policy_choice_wizard__option_refund
+msgid "Refund option"
+msgstr "Opción de reembolso"
+
+#. module: payment_btcpay_setup
+#: model_terms:ir.ui.view,arch_db:payment_btcpay_setup.payment_provider_form
+msgid "Register the webhook again"
+msgstr "Registrar webhook de nuevo"
+
+#. module: payment_btcpay_setup
+#: model:ir.model.fields,field_description:payment_btcpay_setup.field_payment_btcpay_check__result
+msgid "Result"
+msgstr "Resultado"
+
+#. module: payment_btcpay_setup
+#: model:ir.model.fields,field_description:payment_btcpay_setup.field_payment_btcpay_policy_choice_wizard__rules_html
+msgid "Rules that always apply"
+msgstr "Reglas que siempre se aplican"
+
+#. module: payment_btcpay_setup
+#: model_terms:ir.ui.view,arch_db:payment_btcpay_setup.payment_provider_form
+msgid "Run the connection test"
+msgstr "Probar conexión"
+
+#. module: payment_btcpay_setup
+#: model_terms:ir.ui.view,arch_db:payment_btcpay_setup.payment_btcpay_policy_choice_wizard_form
+msgid "Save the choice"
+msgstr "Guardar la decisión"
+
+#. module: payment_btcpay_setup
+#: model:ir.model.fields,field_description:payment_btcpay_setup.field_payment_btcpay_check__sequence
+msgid "Sequence"
+msgstr "Secuencia"
+
+#. module: payment_btcpay_setup
+#: model:ir.model.fields.selection,name:payment_btcpay_setup.selection__payment_btcpay_check__check__c2
+msgid "Server reachable"
+msgstr "Servidor accesible"
+
+#. module: payment_btcpay_setup
+#: model:ir.model.fields.selection,name:payment_btcpay_setup.selection__payment_btcpay_check__check__c6
+msgid "Server version and nodes"
+msgstr "Versión del servidor y nodos"
+
+#. module: payment_btcpay_setup
+#: model:ir.ui.menu,name:payment_btcpay_setup.menu_payment_btcpay_setup_guide
+msgid "Setup guide"
+msgstr "Guía de puesta en marcha"
+
+#. module: payment_btcpay_setup
+#: model:ir.model.fields.selection,name:payment_btcpay_setup.selection__payment_btcpay_policy_choice__option__show
+#: model:ir.model.fields.selection,name:payment_btcpay_setup.selection__payment_btcpay_policy_choice_wizard__option_notice__show
+#: model:ir.model.fields.selection,name:payment_btcpay_setup.selection__payment_provider__btcpay_crypto_notice__show
+msgid "Show the notice under the coins"
+msgstr "Mostrar el aviso debajo de las monedas"
+
+#. module: payment_btcpay_setup
+#: model:ir.model.fields,help:payment_btcpay_setup.field_payment_provider__btcpay_notice_text
+msgid ""
+"Shown to customers under the coins when the notice is shown. Leave it empty "
+"to show the standard text."
+msgstr ""
+"Se muestra a los clientes debajo de las monedas cuando el aviso está activo."
+" Déjelo vacío para mostrar el texto estándar."
+
+#. module: payment_btcpay_setup
+#: model:ir.model.fields,field_description:payment_btcpay_setup.field_payment_btcpay_policy_choice__sources
+msgid "Sources shown"
+msgstr "Fuentes mostradas"
+
+#. module: payment_btcpay_setup
+#: model:ir.model.fields.selection,name:payment_btcpay_setup.selection__payment_btcpay_check__check__c5
+msgid "Store"
+msgstr "Tienda"
+
+#. module: payment_btcpay_setup
+#: model:ir.model.fields.selection,name:payment_btcpay_setup.selection__payment_btcpay_check__check__c11
+msgid "Store settings"
+msgstr "Configuración de la tienda"
+
+#. module: payment_btcpay_setup
+#. odoo-python
+#: code:addons/payment_btcpay_setup/models/payment_provider.py:0
+msgid "Store: %(name)s."
+msgstr "Tienda: %(name)s."
+
+#. module: payment_btcpay_setup
+#. odoo-python
+#: code:addons/payment_btcpay_setup/models/payment_btcpay_policy_choice.py:0
+msgid ""
+"Taxes and fiscal documents do not change: an order or invoice paid in crypto"
+" keeps its taxes, its currency and its e-CF. How the crypto received is "
+"valued and taxed belongs to the accounting of the crypto held."
+msgstr ""
+"Los impuestos y los comprobantes fiscales no cambian: un pedido o una "
+"factura pagados con cripto conservan sus impuestos, su moneda y su e-CF. "
+"Cómo se valora y tributa la cripto recibida corresponde a la contabilidad de"
+" la cripto en cartera."
+
+#. module: payment_btcpay_setup
+#: model_terms:ir.ui.view,arch_db:payment_btcpay_setup.payment_form
+msgid "Test mode: configuration choices are missing"
+msgstr "Modo de prueba: faltan decisiones de configuración"
+
+#. module: payment_btcpay_setup
+#: model:ir.model.fields,field_description:payment_btcpay_setup.field_payment_provider__btcpay_checked_by_id
+msgid "Tested by"
+msgstr "Probado por"
+
+#. module: payment_btcpay_setup
+#. odoo-python
+#: code:addons/payment_btcpay_setup/models/payment_provider.py:0
+msgid ""
+"The %(plugin)s plugin is not installed in BTCPay. Install it from the "
+"plugins of BTCPay Server."
+msgstr ""
+"El complemento de %(plugin)s no está instalado en BTCPay. Instálelo desde "
+"los complementos de BTCPay Server."
+
+#. module: payment_btcpay_setup
+#. odoo-python
+#: code:addons/payment_btcpay_setup/models/payment_provider.py:0
+msgid "The API key is not valid or was deleted. Connect BTCPay again."
+msgstr "La clave de API no es válida o fue borrada. Conecte BTCPay de nuevo."
+
+#. module: payment_btcpay_setup
+#. odoo-python
+#: code:addons/payment_btcpay_setup/models/payment_provider.py:0
+msgid "The API key is valid."
+msgstr "La clave de API es válida."
+
+#. module: payment_btcpay_setup
+#. odoo-python
+#: code:addons/payment_btcpay_setup/models/payment_provider.py:0
+msgid ""
+"The BTCPay address must not contain «?» or «#». Write only https:// and the "
+"name of the server."
+msgstr ""
+"La dirección de BTCPay no debe llevar «?» ni «#». Escriba solo https:// y el"
+" nombre del servidor."
+
+#. module: payment_btcpay_setup
+#. odoo-python
+#: code:addons/payment_btcpay_setup/models/payment_provider.py:0
+msgid "The BTCPay address must start with https://."
+msgstr "La dirección de BTCPay debe empezar por https://."
+
+#. module: payment_btcpay_setup
+#: model:ir.model.fields,help:payment_btcpay_setup.field_payment_transaction__btcpay_test_mode
+msgid "The BTCPay provider was in test mode when this payment was created."
+msgstr ""
+"El proveedor BTCPay estaba en modo de prueba cuando se creó este pago."
+
+#. module: payment_btcpay_setup
+#. odoo-python
+#: code:addons/payment_btcpay_setup/models/payment_provider.py:0
+msgid ""
+"The HTTPS certificate of %(address)s is not valid. Renew or correct it on "
+"the BTCPay server."
+msgstr ""
+"El certificado HTTPS de %(address)s no es válido. Renuévelo o corríjalo en "
+"el servidor de BTCPay."
+
+#. module: payment_btcpay_setup
+#. odoo-python
+#: code:addons/payment_btcpay_setup/models/payment_provider.py:0
+msgid ""
+"The address uses http://, allowed in test mode only. Use https:// before "
+"enabling the provider."
+msgstr ""
+"La dirección usa http://, que solo se permite en modo de prueba. Use "
+"https:// antes de activar el proveedor."
+
+#. module: payment_btcpay_setup
+#: model:ir.model.fields.selection,name:payment_btcpay_setup.selection__payment_btcpay_policy_choice__option__document_amount
+#: model:ir.model.fields.selection,name:payment_btcpay_setup.selection__payment_btcpay_policy_choice_wizard__option_refund__document_amount
+#: model:ir.model.fields.selection,name:payment_btcpay_setup.selection__payment_provider__btcpay_refund_basis__document_amount
+msgid ""
+"The amount of the document in its currency, converted to crypto at the rate "
+"of the day of the refund"
+msgstr ""
+"El monto del documento en su moneda, convertido a cripto al tipo de cambio "
+"del día del reembolso"
+
+#. module: payment_btcpay_setup
+#. odoo-python
+#: code:addons/payment_btcpay_setup/models/payment_provider.py:0
+msgid ""
+"The automatic notice (webhook) does not exist or does not point to this "
+"database. Click «Register the webhook again»."
+msgstr ""
+"El aviso automático (webhook) no existe o no apunta a esta base de datos. "
+"Pulse «Registrar webhook de nuevo»."
+
+#. module: payment_btcpay_setup
+#. odoo-python
+#: code:addons/payment_btcpay_setup/models/payment_provider.py:0
+msgid ""
+"The connection with BTCPay was lost (%(reason)s). Run the test again in a "
+"few minutes."
+msgstr ""
+"Se perdió la conexión con BTCPay (%(reason)s). Vuelva a probar en unos "
+"minutos."
+
+#. module: payment_btcpay_setup
+#. odoo-python
+#: code:addons/payment_btcpay_setup/models/payment_provider.py:0
+msgid "The key has every permission needed."
+msgstr "La clave tiene todos los permisos necesarios."
+
+#. module: payment_btcpay_setup
+#. odoo-python
+#: code:addons/payment_btcpay_setup/models/payment_provider.py:0
+msgid "The key lacks permissions: %(permissions)s. Connect BTCPay again."
+msgstr ""
+"A la clave le faltan permisos: %(permissions)s. Conecte BTCPay de nuevo."
+
+#. module: payment_btcpay_setup
+#. odoo-python
+#: code:addons/payment_btcpay_setup/models/payment_provider.py:0
+msgid ""
+"The key works for every store of the server; it is safer to limit it to this"
+" store. Connect BTCPay again and choose only this store."
+msgstr ""
+"La clave sirve para todas las tiendas del servidor; es más seguro limitarla "
+"a esta tienda. Conecte BTCPay de nuevo y elija solo esta tienda."
+
+#. module: payment_btcpay_setup
+#: model:ir.model.fields.selection,name:payment_btcpay_setup.selection__payment_btcpay_policy_choice__option__crypto_amount
+#: model:ir.model.fields.selection,name:payment_btcpay_setup.selection__payment_btcpay_policy_choice_wizard__option_refund__crypto_amount
+#: model:ir.model.fields.selection,name:payment_btcpay_setup.selection__payment_provider__btcpay_refund_basis__crypto_amount
+msgid "The same quantity of crypto the customer paid"
+msgstr "La misma cantidad de cripto que pagó el cliente"
+
+#. module: payment_btcpay_setup
+#: model:ir.model.fields,help:payment_btcpay_setup.field_payment_btcpay_policy_choice__sources
+msgid ""
+"The sources of every option, as they were shown when the choice was made."
+msgstr ""
+"Las fuentes de cada opción, tal como se mostraron cuando se tomó la "
+"decisión."
+
+#. module: payment_btcpay_setup
+#. odoo-python
+#: code:addons/payment_btcpay_setup/models/payment_provider.py:0
+msgid ""
+"The store %(store)s does not exist or the key has no access to it. Connect "
+"BTCPay again and choose the store."
+msgstr ""
+"La tienda %(store)s no existe o la clave no tiene acceso a ella. Conecte "
+"BTCPay de nuevo y elija la tienda."
+
+#. module: payment_btcpay_setup
+#. odoo-python
+#: code:addons/payment_btcpay_setup/models/payment_provider.py:0
+msgid ""
+"The store accepts incomplete payments; this system sends a tolerance of 0 "
+"with each payment. Set it to 0 in BTCPay to avoid confusion."
+msgstr ""
+"La tienda acepta pagos incompletos; este sistema envía tolerancia 0 en cada "
+"pago. Póngala en 0 en BTCPay para evitar confusiones."
+
+#. module: payment_btcpay_setup
+#. odoo-python
+#: code:addons/payment_btcpay_setup/models/payment_provider.py:0
+msgid ""
+"The store charges the network fee to the customer, but you chose not to "
+"charge it. Change it in BTCPay: Store settings › Checkout."
+msgstr ""
+"La tienda cobra comisión de red al cliente, pero usted eligió no cobrarla. "
+"Cámbielo en BTCPay: Ajustes de la tienda › Pago."
+
+#. module: payment_btcpay_setup
+#. odoo-python
+#: code:addons/payment_btcpay_setup/models/payment_provider.py:0
+msgid "The store settings fit."
+msgstr "La configuración de la tienda es compatible."
+
+#. module: payment_btcpay_setup
+#. odoo-python
+#: code:addons/payment_btcpay_setup/models/payment_provider.py:0
+msgid ""
+"The webhook does not receive every event needed, or it is disabled. Click "
+"«Register the webhook again»."
+msgstr ""
+"El webhook no recibe todos los eventos necesarios o está desactivado. Pulse "
+"«Registrar webhook de nuevo»."
+
+#. module: payment_btcpay_setup
+#. odoo-python
+#: code:addons/payment_btcpay_setup/models/payment_provider.py:0
+msgid ""
+"The webhook was created by hand in BTCPay and cannot be read from here. "
+"Check in BTCPay that it points to %(url)s and receives the invoice and "
+"payout events."
+msgstr ""
+"El webhook se creó a mano en BTCPay y no se puede leer desde aquí. Compruebe"
+" en BTCPay que apunta a %(url)s y recibe los eventos de facturas y de pagos "
+"de reembolso."
+
+#. module: payment_btcpay_setup
+#. odoo-python
+#: code:addons/payment_btcpay_setup/models/payment_provider.py:0
+msgid ""
+"There is no API key or store yet. Click «Connect BTCPay Server» and "
+"authorise this database on your store."
+msgstr ""
+"Todavía no hay clave de API ni tienda. Pulse «Conectar BTCPay Server» y "
+"autorice esta base de datos en su tienda."
+
+#. module: payment_btcpay_setup
+#. odoo-python
+#: code:addons/payment_btcpay_setup/wizards/payment_btcpay_policy_choice_wizard.py:0
+msgid "These options are not legal advice. Ask your accountant or lawyer."
+msgstr ""
+"Estas opciones no son asesoría legal: consulte a su contador o abogado."
+
+#. module: payment_btcpay_setup
+#: model:ir.model.fields.selection,name:payment_btcpay_setup.selection__payment_btcpay_check__check__c8
+msgid "This database can be reached"
+msgstr "Esta base de datos es accesible"
+
+#. module: payment_btcpay_setup
+#: model_terms:ir.ui.view,arch_db:payment_btcpay_setup.setup_guide
+msgid ""
+"This guide is for a small business without a specialist. Follow the steps in"
+" order. After each one, the connection test of the provider tells you what "
+"is still wrong."
+msgstr ""
+"Esta guía es para un negocio pequeño sin especialista. Siga los pasos en "
+"orden. Después de cada uno, la prueba de conexión del proveedor le dice qué "
+"falta corregir."
+
+#. module: payment_btcpay_setup
+#. odoo-python
+#: code:addons/payment_btcpay_setup/models/payment_btcpay_policy_choice.py:0
+msgid "This option does not belong to this decision."
+msgstr "Esta opción no corresponde a esta decisión."
+
+#. module: payment_btcpay_setup
+#: model_terms:ir.ui.view,arch_db:payment_btcpay_setup.setup_guide
+msgid ""
+"Time to pay: 15 minutes is usual. Watching for late payments: 24 hours. "
+"Confirmations: «Normal», except for large amounts."
+msgstr ""
+"Tiempo para pagar: 15 minutos es lo habitual. Vigilar pagos tardíos: 24 "
+"horas. Confirmaciones: «Normal» salvo para montos altos."
+
+#. module: payment_btcpay_setup
+#: model:ir.model.fields,field_description:payment_btcpay_setup.field_payment_provider__btcpay_usdt_warning
+msgid "USDT warning"
+msgstr "Advertencia de USDT"
+
+#. module: payment_btcpay_setup
+#: model:ir.model.fields.selection,name:payment_btcpay_setup.selection__payment_btcpay_check__result__warning
+msgid "Warning"
+msgstr "Aviso"
+
+#. module: payment_btcpay_setup
+#: model:ir.model.fields.selection,name:payment_btcpay_setup.selection__payment_btcpay_check__check__c7
+msgid "Webhook"
+msgstr "Webhook"
+
+#. module: payment_btcpay_setup
+#. odoo-python
+#: code:addons/payment_btcpay_setup/models/payment_provider.py:0
+msgid "Webhook %(id)s is active."
+msgstr "El webhook %(id)s está activo."
+
+#. module: payment_btcpay_setup
+#. odoo-python
+#: code:addons/payment_btcpay_setup/models/payment_provider.py:0
+msgid ""
+"What a refund returns is set by the legal and tax choice «%(policy)s». Make "
+"a new choice to change it."
+msgstr ""
+"Lo que devuelve un reembolso lo fija la decisión legal y fiscal "
+"«%(policy)s». Tome una decisión nueva para cambiarlo."
+
+#. module: payment_btcpay_setup
+#: model_terms:ir.ui.view,arch_db:payment_btcpay_setup.setup_guide
+msgid ""
+"With the provider in test mode and a BTCPay store on a test network, make a "
+"small payment from the online shop and check that the order is confirmed. "
+"Then enable the provider."
+msgstr ""
+"Con el proveedor en modo de prueba y una tienda BTCPay en una red de prueba,"
+" haga un pago pequeño desde la tienda en línea y compruebe que el pedido se "
+"confirma. Luego active el proveedor."
+
+#. module: payment_btcpay_setup
+#. odoo-python
+#: code:addons/payment_btcpay_setup/models/payment_provider.py:0
+msgid ""
+"Write it as in your browser's address bar when you open BTCPay, for example "
+"https://btcpay.example.com."
+msgstr ""
+"Escríbala como aparece en la barra de direcciones del navegador cuando abre "
+"BTCPay, por ejemplo https://btcpay.ejemplo.com."
+
+#. module: payment_btcpay_setup
+#: model_terms:ir.ui.view,arch_db:payment_btcpay_setup.payment_form
+msgid "You can fill them in under My account."
+msgstr "Puede completarlos en Mi cuenta."
+
+#. module: payment_btcpay_setup
+#. odoo-python
+#: code:addons/payment_btcpay_setup/models/payment_provider.py:0
+msgid "network error"
+msgstr "error de red"
+
+#. module: payment_btcpay_setup
+#. odoo-python
+#: code:addons/payment_btcpay_setup/models/payment_provider.py:0
+msgid "no answer within %(seconds)s seconds"
+msgstr "sin respuesta en %(seconds)s segundos"
+
+#. module: payment_btcpay_setup
+#. odoo-python
+#: code:addons/payment_btcpay_setup/models/payment_provider.py:0
+msgid "the server does not answer"
+msgstr "el servidor no responde"
+
+#. module: payment_btcpay_setup
+#. odoo-python
+#: code:addons/payment_btcpay_setup/models/payment_provider.py:0
+msgid "✅ Connection test passed."
+msgstr "✅ Prueba de conexión correcta."
+
+#. module: payment_btcpay_setup
+#. odoo-python
+#: code:addons/payment_btcpay_setup/models/payment_provider.py:0
+msgid "❌ Connection test: %(count)s check(s) failed. See the Diagnosis tab."
+msgstr ""
+"❌ Prueba de conexión: %(count)s comprobación(es) con error. Vea la pestaña "
+"Diagnóstico."

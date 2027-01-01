@@ -3,3 +3,4 @@ access_mail_whatsapp_consent_user,mail.whatsapp.consent user,model_mail_whatsapp
 access_mail_whatsapp_consent_agent,mail.whatsapp.consent agent,model_mail_whatsapp_consent,mail_gateway.gateway_user,1,1,1,0
 access_mail_whatsapp_consent_system,mail.whatsapp.consent system,model_mail_whatsapp_consent,base.group_system,1,1,1,1
 access_whatsapp_consent_record_agent,whatsapp.consent.record agent,model_whatsapp_consent_record,mail_gateway.gateway_user,1,1,1,1
+access_mail_whatsapp_identity_lock_system,mail.whatsapp.identity.lock system,model_mail_whatsapp_identity_lock,base.group_system,1,0,0,0

@@ -1,0 +1,1276 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* payment_binance_merchant
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-31 17:50+0000\n"
+"PO-Revision-Date: 2026-12-31 17:50+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: payment_binance_merchant
+#: model_terms:payment.provider,binance_eligibility_note:payment_binance_merchant.payment_provider_binance_merchant
+msgid ""
+"<strong>API keys.</strong> Create them in the merchant portal, under "
+"Developers, API, API Keys. Keep the secret key when the portal shows it: "
+"afterwards it is only shown masked. Refunds need a key with the refund "
+"(payment processing) permission."
+msgstr ""
+
+#. module: payment_binance_merchant
+#: model_terms:payment.provider,binance_eligibility_note:payment_binance_merchant.payment_provider_binance_merchant
+msgid ""
+"<strong>Merchant requirements</strong> (Binance's merchant application page,"
+" updated on 17 December 2025):"
+msgstr ""
+
+#. module: payment_binance_merchant
+#. odoo-python
+#: code:addons/payment_binance_merchant/models/payment_transaction.py:0
+msgid ""
+"A Binance payment for this document is already under way. Wait a few minutes"
+" and check the document again."
+msgstr ""
+
+#. module: payment_binance_merchant
+#. odoo-python
+#: code:addons/payment_binance_merchant/models/payment_provider.py:0
+msgid "A required value is missing or badly formed."
+msgstr ""
+
+#. module: payment_binance_merchant
+#. odoo-python
+#: code:addons/payment_binance_merchant/models/payment_provider_decision.py:0
+msgid "A setup decision cannot be changed."
+msgstr ""
+
+#. module: payment_binance_merchant
+#. odoo-python
+#: code:addons/payment_binance_merchant/models/payment_provider_decision.py:0
+msgid "A setup decision cannot be deleted."
+msgstr ""
+
+#. module: payment_binance_merchant
+#. odoo-python
+#: code:addons/payment_binance_merchant/models/payment_provider.py:0
+msgid "A value contains characters that are not allowed."
+msgstr ""
+
+#. module: payment_binance_merchant
+#. odoo-python
+#: code:addons/payment_binance_merchant/models/payment_provider.py:0
+msgid "A value has a length or format that is not valid."
+msgstr ""
+
+#. module: payment_binance_merchant
+#. odoo-python
+#: code:addons/payment_binance_merchant/models/payment_provider.py:0
+msgid ""
+"A value is out of the allowed range (for example, a currency that Binance "
+"does not accept)."
+msgstr ""
+
+#. module: payment_binance_merchant
+#: model:ir.model.fields,field_description:payment_binance_merchant.field_payment_provider__binance_api_key
+msgid "Binance API Key"
+msgstr ""
+
+#. module: payment_binance_merchant
+#: model:ir.model.fields,field_description:payment_binance_merchant.field_payment_provider__binance_api_url
+msgid "API URL"
+msgstr ""
+
+#. module: payment_binance_merchant
+#: model:ir.model.fields,field_description:payment_binance_merchant.field_payment_provider__binance_pay_codes
+msgid "Allowed Payment Coins"
+msgstr ""
+
+#. module: payment_binance_merchant
+#: model:ir.model.fields,field_description:payment_binance_merchant.field_payment_transaction__binance_deeplink
+msgid "App Link"
+msgstr ""
+
+#. module: payment_binance_merchant
+#: model_terms:ir.ui.view,arch_db:payment_binance_merchant.pay_page
+msgid "Back to the document"
+msgstr ""
+
+#. module: payment_binance_merchant
+#: model:ir.model.fields.selection,name:payment_binance_merchant.selection__payment_provider__binance_goods_category__a000
+msgid "Beauty"
+msgstr ""
+
+#. module: payment_binance_merchant
+#: model:ir.model.fields,field_description:payment_binance_merchant.field_payment_transaction__binance_commission
+msgid "Binance Commission"
+msgstr ""
+
+#. module: payment_binance_merchant
+#: model:ir.model.fields,field_description:payment_binance_merchant.field_payment_provider__binance_prohibited_list_date
+msgid "Binance List Date"
+msgstr ""
+
+#. module: payment_binance_merchant
+#: model:ir.model.fields,field_description:payment_binance_merchant.field_payment_transaction__binance_order_amount
+msgid "Binance Order Amount"
+msgstr ""
+
+#. module: payment_binance_merchant
+#: model:ir.model.fields,field_description:payment_binance_merchant.field_payment_transaction__binance_order_currency
+msgid "Binance Order Currency"
+msgstr ""
+
+#. module: payment_binance_merchant
+#: model:ir.model.fields,field_description:payment_binance_merchant.field_payment_transaction__binance_trade_no
+msgid "Binance Order Number"
+msgstr ""
+
+#. module: payment_binance_merchant
+#: model:ir.model.fields,field_description:payment_binance_merchant.field_payment_provider__binance_pricing_mode
+msgid "Binance Order Price"
+msgstr ""
+
+#. module: payment_binance_merchant
+#: model:ir.model.fields.selection,name:payment_binance_merchant.selection__payment_provider__code__binance_merchant
+#: model:payment.method,name:payment_binance_merchant.payment_method_binance_merchant
+#: model:payment.provider,name:payment_binance_merchant.payment_provider_binance_merchant
+#: model_terms:ir.ui.view,arch_db:payment_binance_merchant.payment_provider_form
+#: model_terms:ir.ui.view,arch_db:payment_binance_merchant.payment_transaction_form
+msgid "Binance Pay"
+msgstr ""
+
+#. module: payment_binance_merchant
+#: model:ir.model.fields,field_description:payment_binance_merchant.field_payment_transaction__binance_pay_method
+msgid "Binance Payment Means"
+msgstr ""
+
+#. module: payment_binance_merchant
+#: model:ir.model.fields,field_description:payment_binance_merchant.field_payment_transaction__binance_refund_id
+msgid "Binance Refund Id"
+msgstr ""
+
+#. module: payment_binance_merchant
+#: model:ir.model.fields,field_description:payment_binance_merchant.field_payment_provider__binance_eligibility_note
+msgid "Binance Requirements"
+msgstr ""
+
+#. module: payment_binance_merchant
+#: model:ir.model.fields,field_description:payment_binance_merchant.field_payment_transaction__binance_status
+msgid "Binance Status"
+msgstr ""
+
+#. module: payment_binance_merchant
+#: model:ir.model.fields,field_description:payment_binance_merchant.field_payment_transaction__binance_transaction_id
+msgid "Binance Transaction Id"
+msgstr ""
+
+#. module: payment_binance_merchant
+#. odoo-python
+#: code:addons/payment_binance_merchant/models/payment_transaction.py:0
+msgid ""
+"Binance accepted to close the order. The final state comes with Binance's "
+"notification or the next query."
+msgstr ""
+
+#. module: payment_binance_merchant
+#. odoo-python
+#: code:addons/payment_binance_merchant/models/payment_provider.py:0
+msgid "Binance cannot find the account."
+msgstr ""
+
+#. module: payment_binance_merchant
+#. odoo-python
+#: code:addons/payment_binance_merchant/models/payment_provider.py:0
+msgid "Binance cannot find the order."
+msgstr ""
+
+#. module: payment_binance_merchant
+#. odoo-python
+#: code:addons/payment_binance_merchant/models/payment_provider.py:0
+msgid "Binance cannot find the payment."
+msgstr ""
+
+#. module: payment_binance_merchant
+#. odoo-python
+#: code:addons/payment_binance_merchant/models/payment_transaction.py:0
+msgid ""
+"Binance confirmed a payment for an order that had been closed. Check whether"
+" the customer paid twice."
+msgstr ""
+
+#. module: payment_binance_merchant
+#: model:ir.model.fields.selection,name:payment_binance_merchant.selection__payment_provider__binance_pricing_mode__binance
+msgid "Binance converts the document currency"
+msgstr ""
+
+#. module: payment_binance_merchant
+#. odoo-python
+#: code:addons/payment_binance_merchant/models/payment_provider.py:0
+msgid "Binance could not be reached. Try again in a few minutes."
+msgstr ""
+
+#. module: payment_binance_merchant
+#. odoo-python
+#: code:addons/payment_binance_merchant/models/payment_provider.py:0
+msgid "Binance did not accept the HTTP method."
+msgstr ""
+
+#. module: payment_binance_merchant
+#. odoo-python
+#: code:addons/payment_binance_merchant/models/payment_provider.py:0
+msgid "Binance did not accept the body of the request."
+msgstr ""
+
+#. module: payment_binance_merchant
+#. odoo-python
+#: code:addons/payment_binance_merchant/models/payment_provider.py:0
+msgid "Binance did not accept the content type."
+msgstr ""
+
+#. module: payment_binance_merchant
+#. odoo-python
+#: code:addons/payment_binance_merchant/models/payment_provider.py:0
+msgid "Binance did not accept the format of the request."
+msgstr ""
+
+#. module: payment_binance_merchant
+#. odoo-python
+#: code:addons/payment_binance_merchant/models/payment_transaction.py:0
+msgid "Binance did not make the refund."
+msgstr ""
+
+#. module: payment_binance_merchant
+#. odoo-python
+#: code:addons/payment_binance_merchant/models/payment_provider.py:0
+msgid "Binance had an unknown error. Try again later."
+msgstr ""
+
+#. module: payment_binance_merchant
+#: model_terms:ir.ui.view,arch_db:payment_binance_merchant.payment_provider_form
+msgid "Binance has no test environment: payments made in test state are real."
+msgstr ""
+
+#. module: payment_binance_merchant
+#. odoo-python
+#: code:addons/payment_binance_merchant/models/payment_transaction.py:0
+msgid ""
+"Binance has not confirmed the final status of this order. Check it in "
+"Binance."
+msgstr ""
+
+#. module: payment_binance_merchant
+#: model_terms:payment.provider,binance_eligibility_note:payment_binance_merchant.payment_provider_binance_merchant
+msgid ""
+"Binance may change its list of prohibited countries without notice. Binance,"
+" not this module, decides who may pay or be paid."
+msgstr ""
+
+#. module: payment_binance_merchant
+#: model_terms:ir.ui.view,arch_db:payment_binance_merchant.payment_provider_form
+msgid "Binance orders"
+msgstr ""
+
+#. module: payment_binance_merchant
+#. odoo-python
+#: code:addons/payment_binance_merchant/models/payment_provider.py:0
+msgid "Binance rejected the order (code %(code)s): %(message)s"
+msgstr ""
+
+#. module: payment_binance_merchant
+#. odoo-python
+#: code:addons/payment_binance_merchant/models/payment_transaction.py:0
+msgid "Binance reported an error on this order."
+msgstr ""
+
+#. module: payment_binance_merchant
+#: model_terms:payment.provider,binance_eligibility_note:payment_binance_merchant.payment_provider_binance_merchant
+msgid ""
+"Binance turns down applications that do not meet regulatory requirements. "
+"The same page restricts stablecoins that are not authorised for users in the"
+" European Economic Area."
+msgstr ""
+
+#. module: payment_binance_merchant
+#. odoo-python
+#: code:addons/payment_binance_merchant/models/payment_transaction.py:0
+msgid ""
+"Binance will refund the whole remaining amount on the next refund of this "
+"order, so only a full refund is possible."
+msgstr ""
+
+#. module: payment_binance_merchant
+#. odoo-python
+#: code:addons/payment_binance_merchant/models/payment_provider.py:0
+msgid ""
+"Binance's list of prohibited countries has changed. Confirm Binance's "
+"requirements again."
+msgstr ""
+
+#. module: payment_binance_merchant
+#: model:ir.model.fields.selection,name:payment_binance_merchant.selection__payment_provider__binance_checkout_page__binance
+msgid "Binance's page"
+msgstr ""
+
+#. module: payment_binance_merchant
+#: model:ir.model.fields,help:payment_binance_merchant.field_payment_provider__binance_checkout_page
+msgid ""
+"Binance's page sends the customer to Binance's checkout. The own page stays "
+"on this website and shows a QR code, a button to open the Binance app and a "
+"link to Binance's web checkout."
+msgstr ""
+
+#. module: payment_binance_merchant
+#. odoo-python
+#: code:addons/payment_binance_merchant/models/payment_provider.py:0
+msgid "Binance's requirements"
+msgstr ""
+
+#. module: payment_binance_merchant
+#: model:ir.model.fields.selection,name:payment_binance_merchant.selection__payment_provider__binance_goods_category__1000
+msgid "Books, music and films"
+msgstr ""
+
+#. module: payment_binance_merchant
+#: model_terms:ir.ui.view,arch_db:payment_binance_merchant.payment_provider_decision_wizard_form
+msgid "Cancel"
+msgstr ""
+
+#. module: payment_binance_merchant
+#: model:ir.model.fields.selection,name:payment_binance_merchant.selection__payment_provider__binance_goods_category__5000
+msgid "Cars and car accessories"
+msgstr ""
+
+#. module: payment_binance_merchant
+#: model:ir.model.fields,field_description:payment_binance_merchant.field_payment_provider__binance_cert_refreshed_at
+msgid "Certificates Refreshed On"
+msgstr ""
+
+#. module: payment_binance_merchant
+#: model:ir.model.fields,field_description:payment_binance_merchant.field_payment_transaction__binance_checkout_url
+msgid "Checkout Link"
+msgstr ""
+
+#. module: payment_binance_merchant
+#: model:ir.model.fields,field_description:payment_binance_merchant.field_payment_provider_decision__option_label
+msgid "Choice"
+msgstr ""
+
+#. module: payment_binance_merchant
+#: model_terms:ir.ui.view,arch_db:payment_binance_merchant.payment_provider_decision_wizard_form
+msgid "Choose"
+msgstr ""
+
+#. module: payment_binance_merchant
+#: model:ir.model.fields,field_description:payment_binance_merchant.field_payment_provider_decision__user_id
+msgid "Chosen By"
+msgstr ""
+
+#. module: payment_binance_merchant
+#: model:ir.model.fields,field_description:payment_binance_merchant.field_payment_provider_decision__decided_at
+msgid "Chosen On"
+msgstr ""
+
+#. module: payment_binance_merchant
+#: model_terms:ir.ui.view,arch_db:payment_binance_merchant.payment_transaction_form
+msgid "Close in Binance"
+msgstr ""
+
+#. module: payment_binance_merchant
+#: model_terms:ir.ui.view,arch_db:payment_binance_merchant.payment_transaction_form
+msgid ""
+"Close this order in Binance? The customer will not be able to pay it any "
+"more."
+msgstr ""
+
+#. module: payment_binance_merchant
+#: model:ir.model.fields.selection,name:payment_binance_merchant.selection__payment_provider__binance_goods_category__3000
+msgid "Clothes, shoes and bags"
+msgstr ""
+
+#. module: payment_binance_merchant
+#: model:ir.model.fields,field_description:payment_binance_merchant.field_payment_provider__code
+msgid "Code"
+msgstr ""
+
+#. module: payment_binance_merchant
+#: model:ir.model.fields,help:payment_binance_merchant.field_payment_provider__binance_pay_codes
+msgid ""
+"Coins the customer may pay with, as upper-case codes separated by commas. "
+"Leave empty to allow every coin Binance supports."
+msgstr ""
+
+#. module: payment_binance_merchant
+#: model:ir.model.fields,field_description:payment_binance_merchant.field_payment_provider_decision__company_id
+msgid "Company"
+msgstr ""
+
+#. module: payment_binance_merchant
+#: model_terms:ir.ui.view,arch_db:payment_binance_merchant.payment_provider_form
+msgid "Confirm Binance's requirements"
+msgstr ""
+
+#. module: payment_binance_merchant
+#. odoo-python
+#: code:addons/payment_binance_merchant/models/payment_provider.py:0
+msgid ""
+"Confirm Binance's requirements (the eligibility tab) before you enable "
+"Binance Pay."
+msgstr ""
+
+#. module: payment_binance_merchant
+#. odoo-python
+#: code:addons/payment_binance_merchant/models/payment_provider.py:0
+msgid ""
+"Connected to Binance: %(count)s certificate(s) received. Binance has not "
+"turned the new certificate on yet."
+msgstr ""
+
+#. module: payment_binance_merchant
+#. odoo-python
+#: code:addons/payment_binance_merchant/models/payment_provider.py:0
+msgid ""
+"Connected to Binance: %(count)s certificate(s) received. Binance has turned "
+"the new certificate on."
+msgstr ""
+
+#. module: payment_binance_merchant
+#: model:ir.model.fields.selection,name:payment_binance_merchant.selection__payment_provider__binance_pricing_mode__local_rate
+msgid "Convert here to a crypto currency"
+msgstr ""
+
+#. module: payment_binance_merchant
+#: model:ir.model.fields,field_description:payment_binance_merchant.field_payment_provider__binance_prohibited_country_ids
+msgid "Countries Prohibited by Binance"
+msgstr ""
+
+#. module: payment_binance_merchant
+#. odoo-python
+#: code:addons/payment_binance_merchant/models/payment_provider.py:0
+msgid "Countries on Binance's list"
+msgstr ""
+
+#. module: payment_binance_merchant
+#: model:ir.model.fields,field_description:payment_binance_merchant.field_payment_provider__binance_country_warning
+msgid "Country Warning"
+msgstr ""
+
+#. module: payment_binance_merchant
+#: model:ir.model.fields,field_description:payment_binance_merchant.field_payment_provider_decision__create_uid
+#: model:ir.model.fields,field_description:payment_binance_merchant.field_payment_provider_decision_wizard__create_uid
+#: model:ir.model.fields,field_description:payment_binance_merchant.field_payment_provider_decision_wizard_line__create_uid
+msgid "Created by"
+msgstr ""
+
+#. module: payment_binance_merchant
+#: model:ir.model.fields,field_description:payment_binance_merchant.field_payment_provider_decision__create_date
+#: model:ir.model.fields,field_description:payment_binance_merchant.field_payment_provider_decision_wizard__create_date
+#: model:ir.model.fields,field_description:payment_binance_merchant.field_payment_provider_decision_wizard_line__create_date
+msgid "Created on"
+msgstr ""
+
+#. module: payment_binance_merchant
+#: model:payment.provider,binance_prohibited_regions:payment_binance_merchant.payment_provider_binance_merchant
+msgid "Crimea, and the so-called Donetsk and Luhansk People's Republics"
+msgstr ""
+
+#. module: payment_binance_merchant
+#: model:ir.model.fields,help:payment_binance_merchant.field_payment_provider__binance_crypto_codes
+msgid ""
+"Crypto currencies a Binance order may be priced in, as upper-case codes "
+"separated by commas."
+msgstr ""
+
+#. module: payment_binance_merchant
+#: model:ir.model.fields,field_description:payment_binance_merchant.field_payment_provider__binance_decision_ids
+#: model_terms:ir.ui.view,arch_db:payment_binance_merchant.payment_provider_form
+msgid "Decisions"
+msgstr ""
+
+#. module: payment_binance_merchant
+#: model:ir.model.fields.selection,name:payment_binance_merchant.selection__payment_provider__binance_goods_type__02
+msgid "Digital goods or services"
+msgstr ""
+
+#. module: payment_binance_merchant
+#: model:ir.model.fields,field_description:payment_binance_merchant.field_payment_provider__display_name
+#: model:ir.model.fields,field_description:payment_binance_merchant.field_payment_provider_decision__display_name
+#: model:ir.model.fields,field_description:payment_binance_merchant.field_payment_provider_decision_wizard__display_name
+#: model:ir.model.fields,field_description:payment_binance_merchant.field_payment_provider_decision_wizard_line__display_name
+#: model:ir.model.fields,field_description:payment_binance_merchant.field_payment_transaction__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: payment_binance_merchant
+#: model:ir.model.fields.selection,name:payment_binance_merchant.selection__payment_provider__binance_goods_category__0000
+msgid "Electronics and computers"
+msgstr ""
+
+#. module: payment_binance_merchant
+#: model_terms:ir.ui.view,arch_db:payment_binance_merchant.payment_provider_form
+msgid "Eligibility"
+msgstr ""
+
+#. module: payment_binance_merchant
+#: model:ir.model.fields.selection,name:payment_binance_merchant.selection__payment_provider__binance_goods_category__7000
+msgid "Entertainment and collectibles"
+msgstr ""
+
+#. module: payment_binance_merchant
+#: model_terms:ir.ui.view,arch_db:payment_binance_merchant.payment_provider_form
+msgid "Exclude the listed countries"
+msgstr ""
+
+#. module: payment_binance_merchant
+#: model:ir.model.fields,field_description:payment_binance_merchant.field_payment_transaction__binance_expire_at
+msgid "Expires On"
+msgstr ""
+
+#. module: payment_binance_merchant
+#: model:ir.model.fields,field_description:payment_binance_merchant.field_payment_provider__binance_extra_fiat_codes
+msgid "Extra Fiat Currencies"
+msgstr ""
+
+#. module: payment_binance_merchant
+#: model:ir.model.fields,field_description:payment_binance_merchant.field_payment_transaction__binance_fiat_amount
+msgid "Fiat Amount"
+msgstr ""
+
+#. module: payment_binance_merchant
+#: model:ir.model.fields,field_description:payment_binance_merchant.field_payment_transaction__binance_fiat_currency
+msgid "Fiat Currency"
+msgstr ""
+
+#. module: payment_binance_merchant
+#: model:ir.model.fields,help:payment_binance_merchant.field_payment_provider__binance_extra_fiat_codes
+msgid ""
+"Fiat currencies Binance added after this module's list was taken, as upper-"
+"case ISO codes separated by commas."
+msgstr ""
+
+#. module: payment_binance_merchant
+#: model:ir.model.fields.selection,name:payment_binance_merchant.selection__payment_provider__binance_goods_category__d000
+msgid "Food, groceries and health"
+msgstr ""
+
+#. module: payment_binance_merchant
+#: model:ir.model.fields,help:payment_binance_merchant.field_payment_provider_decision__list_date
+msgid ""
+"For the eligibility acknowledgement: the date of Binance's list of "
+"prohibited countries that was read."
+msgstr ""
+
+#. module: payment_binance_merchant
+#: model:ir.model.fields.selection,name:payment_binance_merchant.selection__payment_provider__binance_goods_category__6000
+msgid "Games and top-ups"
+msgstr ""
+
+#. module: payment_binance_merchant
+#: model:ir.model.fields,field_description:payment_binance_merchant.field_payment_provider__binance_goods_category
+msgid "Goods Category"
+msgstr ""
+
+#. module: payment_binance_merchant
+#: model:ir.model.fields,field_description:payment_binance_merchant.field_payment_provider__binance_goods_type
+msgid "Goods Type"
+msgstr ""
+
+#. module: payment_binance_merchant
+#: model:ir.model.fields.selection,name:payment_binance_merchant.selection__payment_provider__binance_goods_category__9000
+msgid "Home services"
+msgstr ""
+
+#. module: payment_binance_merchant
+#: model:ir.model.fields.selection,name:payment_binance_merchant.selection__payment_provider__binance_goods_category__2000
+msgid "Home, garden and tools"
+msgstr ""
+
+#. module: payment_binance_merchant
+#: model:ir.model.fields,field_description:payment_binance_merchant.field_payment_provider__id
+#: model:ir.model.fields,field_description:payment_binance_merchant.field_payment_provider_decision__id
+#: model:ir.model.fields,field_description:payment_binance_merchant.field_payment_provider_decision_wizard__id
+#: model:ir.model.fields,field_description:payment_binance_merchant.field_payment_provider_decision_wizard_line__id
+#: model:ir.model.fields,field_description:payment_binance_merchant.field_payment_transaction__id
+msgid "ID"
+msgstr ""
+
+#. module: payment_binance_merchant
+#: model:ir.model.fields,field_description:payment_binance_merchant.field_payment_transaction__binance_implied_rate
+msgid "Implied Rate"
+msgstr ""
+
+#. module: payment_binance_merchant
+#: model:ir.model.fields.selection,name:payment_binance_merchant.selection__payment_provider__binance_goods_category__f000
+msgid "Industry and science"
+msgstr ""
+
+#. module: payment_binance_merchant
+#: model:ir.model.fields.selection,name:payment_binance_merchant.selection__payment_provider__binance_goods_category__8000
+msgid "Jewellery"
+msgstr ""
+
+#. module: payment_binance_merchant
+#: model:ir.model.fields,field_description:payment_binance_merchant.field_payment_transaction__binance_last_query_at
+msgid "Last Query"
+msgstr ""
+
+#. module: payment_binance_merchant
+#: model:ir.model.fields,field_description:payment_binance_merchant.field_payment_provider_decision__write_uid
+#: model:ir.model.fields,field_description:payment_binance_merchant.field_payment_provider_decision_wizard__write_uid
+#: model:ir.model.fields,field_description:payment_binance_merchant.field_payment_provider_decision_wizard_line__write_uid
+msgid "Last Updated by"
+msgstr ""
+
+#. module: payment_binance_merchant
+#: model:ir.model.fields,field_description:payment_binance_merchant.field_payment_provider_decision__write_date
+#: model:ir.model.fields,field_description:payment_binance_merchant.field_payment_provider_decision_wizard__write_date
+#: model:ir.model.fields,field_description:payment_binance_merchant.field_payment_provider_decision_wizard_line__write_date
+msgid "Last Updated on"
+msgstr ""
+
+#. module: payment_binance_merchant
+#: model:ir.model.fields,field_description:payment_binance_merchant.field_payment_provider__binance_prohibited_list_url
+msgid "Link to the List"
+msgstr ""
+
+#. module: payment_binance_merchant
+#: model:ir.model.fields,field_description:payment_binance_merchant.field_payment_provider__binance_list_changed_warning
+msgid "List Change Warning"
+msgstr ""
+
+#. module: payment_binance_merchant
+#: model:ir.model.fields,field_description:payment_binance_merchant.field_payment_provider__binance_prohibited_checked_on
+msgid "List Checked On"
+msgstr ""
+
+#. module: payment_binance_merchant
+#: model:ir.model.fields,field_description:payment_binance_merchant.field_payment_provider_decision__list_date
+msgid "List Date Confirmed"
+msgstr ""
+
+#. module: payment_binance_merchant
+#: model:ir.model.fields,field_description:payment_binance_merchant.field_payment_provider__binance_prohibited_pdf_url
+msgid "List Document"
+msgstr ""
+
+#. module: payment_binance_merchant
+#. odoo-python
+#: code:addons/payment_binance_merchant/models/payment_provider.py:0
+msgid ""
+"List the coins as upper-case codes separated by commas, for example "
+"USDT,BTC."
+msgstr ""
+
+#. module: payment_binance_merchant
+#. odoo-python
+#: code:addons/payment_binance_merchant/models/payment_provider.py:0
+msgid ""
+"List the extra fiat currencies as upper-case ISO codes separated by commas, "
+"for example ISK,NOK."
+msgstr ""
+
+#. module: payment_binance_merchant
+#. odoo-python
+#: code:addons/payment_binance_merchant/models/payment_provider.py:0
+msgid "Listed countries left out of the countries"
+msgstr ""
+
+#. module: payment_binance_merchant
+#: model:ir.model.fields,field_description:payment_binance_merchant.field_payment_provider__binance_cert_new
+msgid "New Certificates"
+msgstr ""
+
+#. module: payment_binance_merchant
+#. odoo-python
+#: code:addons/payment_binance_merchant/models/payment_transaction.py:0
+msgid "No rate is available to convert %(from_code)s to %(to_code)s."
+msgstr ""
+
+#. module: payment_binance_merchant
+#: model:ir.model.fields,field_description:payment_binance_merchant.field_payment_provider__binance_cert_old
+msgid "Old Certificates"
+msgstr ""
+
+#. module: payment_binance_merchant
+#. odoo-python
+#: code:addons/payment_binance_merchant/models/payment_provider.py:0
+#: code:addons/payment_binance_merchant/models/payment_provider_decision.py:0
+msgid "Only administrators make setup decisions."
+msgstr ""
+
+#. module: payment_binance_merchant
+#: model_terms:ir.ui.view,arch_db:payment_binance_merchant.pay_page
+msgid "Open the Binance app"
+msgstr ""
+
+#. module: payment_binance_merchant
+#: model:ir.model.fields,field_description:payment_binance_merchant.field_payment_provider_decision__option
+#: model:ir.model.fields,field_description:payment_binance_merchant.field_payment_provider_decision_wizard_line__label
+msgid "Option"
+msgstr ""
+
+#. module: payment_binance_merchant
+#: model:ir.model.fields,field_description:payment_binance_merchant.field_payment_provider_decision_wizard_line__option
+msgid "Option Key"
+msgstr ""
+
+#. module: payment_binance_merchant
+#: model:ir.model.fields,field_description:payment_binance_merchant.field_payment_provider_decision_wizard__line_ids
+msgid "Options"
+msgstr ""
+
+#. module: payment_binance_merchant
+#: model:ir.model.fields,field_description:payment_binance_merchant.field_payment_provider__binance_crypto_codes
+msgid "Order Crypto Currencies"
+msgstr ""
+
+#. module: payment_binance_merchant
+#: model:ir.model.fields,field_description:payment_binance_merchant.field_payment_provider__binance_order_currency_id
+msgid "Order Crypto Currency"
+msgstr ""
+
+#. module: payment_binance_merchant
+#: model:ir.model.fields,field_description:payment_binance_merchant.field_payment_provider__binance_trade_prefix
+msgid "Order Prefix"
+msgstr ""
+
+#. module: payment_binance_merchant
+#: model:ir.model.fields.selection,name:payment_binance_merchant.selection__payment_provider__binance_goods_category__z000
+msgid "Other"
+msgstr ""
+
+#. module: payment_binance_merchant
+#: model:ir.model.fields.selection,name:payment_binance_merchant.selection__payment_provider__binance_checkout_page__own
+msgid "Own page with QR code"
+msgstr ""
+
+#. module: payment_binance_merchant
+#: model:ir.model.fields,field_description:payment_binance_merchant.field_payment_transaction__binance_transact_time
+msgid "Paid On (Binance)"
+msgstr ""
+
+#. module: payment_binance_merchant
+#: model:ir.model.fields,field_description:payment_binance_merchant.field_payment_transaction__binance_paid_with
+msgid "Paid With"
+msgstr ""
+
+#. module: payment_binance_merchant
+#: model:ir.model.fields,field_description:payment_binance_merchant.field_payment_transaction__binance_paid_with_text
+msgid "Paid With (coins)"
+msgstr ""
+
+#. module: payment_binance_merchant
+#: model_terms:ir.ui.view,arch_db:payment_binance_merchant.pay_page
+msgid "Pay on Binance's website"
+msgstr ""
+
+#. module: payment_binance_merchant
+#: model_terms:ir.ui.view,arch_db:payment_binance_merchant.pay_page
+msgid "Pay with Binance Pay"
+msgstr ""
+
+#. module: payment_binance_merchant
+#: model:ir.model,name:payment_binance_merchant.model_payment_provider
+msgid "Payment Provider"
+msgstr ""
+
+#. module: payment_binance_merchant
+#: model:ir.model,name:payment_binance_merchant.model_payment_provider_decision
+msgid "Payment Provider Setup Decision"
+msgstr ""
+
+#. module: payment_binance_merchant
+#: model:ir.model.fields,field_description:payment_binance_merchant.field_payment_provider__binance_checkout_page
+msgid "Payment Screen"
+msgstr ""
+
+#. module: payment_binance_merchant
+#: model:ir.model,name:payment_binance_merchant.model_payment_transaction
+msgid "Payment Transaction"
+msgstr ""
+
+#. module: payment_binance_merchant
+#: model:ir.model.fields.selection,name:payment_binance_merchant.selection__payment_provider__binance_goods_category__e000
+msgid "Pets"
+msgstr ""
+
+#. module: payment_binance_merchant
+#: model:ir.model.fields.selection,name:payment_binance_merchant.selection__payment_provider__binance_goods_category__b000
+msgid "Pharmacy"
+msgstr ""
+
+#. module: payment_binance_merchant
+#: model:ir.model.fields.selection,name:payment_binance_merchant.selection__payment_provider__binance_goods_type__01
+msgid "Physical goods"
+msgstr ""
+
+#. module: payment_binance_merchant
+#: model:ir.model.fields,field_description:payment_binance_merchant.field_payment_provider__binance_prohibited_regions
+msgid "Prohibited Regions"
+msgstr ""
+
+#. module: payment_binance_merchant
+#: model:ir.model.fields,field_description:payment_binance_merchant.field_payment_provider_decision__provider_id
+#: model:ir.model.fields,field_description:payment_binance_merchant.field_payment_provider_decision_wizard__provider_id
+msgid "Provider"
+msgstr ""
+
+#. module: payment_binance_merchant
+#: model:ir.model.fields,field_description:payment_binance_merchant.field_payment_transaction__binance_qr_content
+msgid "QR Content"
+msgstr ""
+
+#. module: payment_binance_merchant
+#: model:ir.model.fields,field_description:payment_binance_merchant.field_payment_transaction__binance_qr_link
+msgid "QR Image Link"
+msgstr ""
+
+#. module: payment_binance_merchant
+#: model_terms:ir.ui.view,arch_db:payment_binance_merchant.pay_page
+msgid "QR code to pay with Binance"
+msgstr ""
+
+#. module: payment_binance_merchant
+#: model_terms:ir.ui.view,arch_db:payment_binance_merchant.payment_transaction_form
+msgid "Query Binance"
+msgstr ""
+
+#. module: payment_binance_merchant
+#: model:ir.model.fields,field_description:payment_binance_merchant.field_payment_transaction__binance_last_query_result
+msgid "Query Result"
+msgstr ""
+
+#. module: payment_binance_merchant
+#: model:ir.actions.server,name:payment_binance_merchant.cron_binance_query_pending_ir_actions_server
+msgid "Query pending Binance orders"
+msgstr ""
+
+#. module: payment_binance_merchant
+#: model:ir.model.fields,field_description:payment_binance_merchant.field_payment_provider_decision__topic_title
+#: model:ir.model.fields,field_description:payment_binance_merchant.field_payment_provider_decision_wizard__topic_title
+msgid "Question"
+msgstr ""
+
+#. module: payment_binance_merchant
+#: model_terms:ir.ui.view,arch_db:payment_binance_merchant.payment_provider_decision_wizard_form
+msgid ""
+"Read each option and its sources, then choose one. Your choice is recorded "
+"with your name and the time, and cannot be changed afterwards: choosing "
+"again adds a new record."
+msgstr ""
+
+#. module: payment_binance_merchant
+#: model_terms:ir.ui.view,arch_db:payment_binance_merchant.pay_page
+msgid "Reference:"
+msgstr ""
+
+#. module: payment_binance_merchant
+#: model:ir.actions.server,name:payment_binance_merchant.cron_binance_refresh_certificates_ir_actions_server
+msgid "Refresh Binance certificates"
+msgstr ""
+
+#. module: payment_binance_merchant
+#: model:ir.model.fields,field_description:payment_binance_merchant.field_payment_transaction__binance_remaining_attempts
+msgid "Refunds Left"
+msgstr ""
+
+#. module: payment_binance_merchant
+#: model:ir.model.fields,field_description:payment_binance_merchant.field_payment_transaction__binance_remaining_attempts_known
+msgid "Refunds Left Known"
+msgstr ""
+
+#. module: payment_binance_merchant
+#: model:ir.model.fields,field_description:payment_binance_merchant.field_payment_provider_decision__is_superseded
+msgid "Replaced"
+msgstr ""
+
+#. module: payment_binance_merchant
+#: model:ir.model.fields,field_description:payment_binance_merchant.field_payment_provider_decision__superseded_by_id
+msgid "Replaced By"
+msgstr ""
+
+#. module: payment_binance_merchant
+#: model:ir.model.fields,field_description:payment_binance_merchant.field_payment_provider__binance_eligibility_confirmed
+msgid "Requirements Confirmed"
+msgstr ""
+
+#. module: payment_binance_merchant
+#: model_terms:ir.ui.view,arch_db:payment_binance_merchant.pay_page
+msgid "Scan the code with the Binance app."
+msgstr ""
+
+#. module: payment_binance_merchant
+#: model:ir.model.fields,field_description:payment_binance_merchant.field_payment_provider__binance_secret_key
+msgid "Secret Key"
+msgstr ""
+
+#. module: payment_binance_merchant
+#: model:ir.model.fields,field_description:payment_binance_merchant.field_payment_transaction__binance_refund_request_id
+msgid "Sent Refund Id"
+msgstr ""
+
+#. module: payment_binance_merchant
+#: model:ir.model.fields,help:payment_binance_merchant.field_payment_provider__binance_api_key
+msgid "Sent to Binance as the certificate serial header of every request."
+msgstr ""
+
+#. module: payment_binance_merchant
+#: model:ir.model.fields,field_description:payment_binance_merchant.field_payment_provider_decision_wizard_line__sequence
+msgid "Sequence"
+msgstr ""
+
+#. module: payment_binance_merchant
+#: model:ir.model,name:payment_binance_merchant.model_payment_provider_decision_wizard
+msgid "Setup Decision Form"
+msgstr ""
+
+#. module: payment_binance_merchant
+#: model:ir.model,name:payment_binance_merchant.model_payment_provider_decision_wizard_line
+msgid "Setup Decision Option"
+msgstr ""
+
+#. module: payment_binance_merchant
+#: model_terms:ir.ui.view,arch_db:payment_binance_merchant.payment_provider_decision_wizard_form
+msgid "Setup decision"
+msgstr ""
+
+#. module: payment_binance_merchant
+#. odoo-python
+#: code:addons/payment_binance_merchant/models/payment_provider_decision.py:0
+msgid "Setup decisions are only made through the decision form."
+msgstr ""
+
+#. module: payment_binance_merchant
+#: model:ir.model.fields,help:payment_binance_merchant.field_payment_provider__binance_secret_key
+msgid "Signs every request sent to Binance."
+msgstr ""
+
+#. module: payment_binance_merchant
+#: model:ir.model.fields,field_description:payment_binance_merchant.field_payment_provider_decision__sources
+#: model:ir.model.fields,field_description:payment_binance_merchant.field_payment_provider_decision_wizard_line__sources
+msgid "Sources"
+msgstr ""
+
+#. module: payment_binance_merchant
+#: model:ir.model.fields.selection,name:payment_binance_merchant.selection__payment_provider__binance_goods_category__c000
+msgid "Sport and outdoors"
+msgstr ""
+
+#. module: payment_binance_merchant
+#: model:ir.model.fields,help:payment_binance_merchant.field_payment_provider__binance_trade_prefix
+msgid ""
+"Starts every order number sent to Binance, so that two databases sharing one"
+" merchant account never send the same number."
+msgstr ""
+
+#. module: payment_binance_merchant
+#: model_terms:ir.ui.view,arch_db:payment_binance_merchant.payment_provider_form
+msgid "Test connection"
+msgstr ""
+
+#. module: payment_binance_merchant
+#. odoo-python
+#: code:addons/payment_binance_merchant/models/payment_provider.py:0
+msgid "The API key has a format that is not valid."
+msgstr ""
+
+#. module: payment_binance_merchant
+#. odoo-python
+#: code:addons/payment_binance_merchant/models/payment_provider.py:0
+msgid ""
+"The API key is not allowed to make refunds. Turn the permission on in "
+"Binance's merchant portal."
+msgstr ""
+
+#. module: payment_binance_merchant
+#. odoo-python
+#: code:addons/payment_binance_merchant/models/payment_provider.py:0
+msgid ""
+"The API key is not valid, or its IP restriction does not include this "
+"server."
+msgstr ""
+
+#. module: payment_binance_merchant
+#. odoo-python
+#: code:addons/payment_binance_merchant/models/payment_provider.py:0
+msgid "The Binance API URL must start with https://."
+msgstr ""
+
+#. module: payment_binance_merchant
+#: model:ir.model.constraint,message:payment_binance_merchant.constraint_payment_transaction_binance_trade_no_uniq
+msgid "The Binance order number must be unique per provider."
+msgstr ""
+
+#. module: payment_binance_merchant
+#. odoo-python
+#: code:addons/payment_binance_merchant/models/payment_provider.py:0
+msgid "The amount of the last refund is not valid."
+msgstr ""
+
+#. module: payment_binance_merchant
+#. odoo-python
+#: code:addons/payment_binance_merchant/models/payment_transaction.py:0
+msgid ""
+"The amount or currency confirmed by Binance does not match: expected "
+"%(expected)s, received %(received)s."
+msgstr ""
+
+#. module: payment_binance_merchant
+#: model:ir.model.fields,help:payment_binance_merchant.field_payment_provider__binance_order_currency_id
+msgid ""
+"The crypto currency the document amount is converted to, with this "
+"database's own rate."
+msgstr ""
+
+#. module: payment_binance_merchant
+#. odoo-python
+#: code:addons/payment_binance_merchant/models/payment_provider.py:0
+msgid ""
+"The merchant account does not allow this operation; check its status in "
+"Binance."
+msgstr ""
+
+#. module: payment_binance_merchant
+#. odoo-python
+#: code:addons/payment_binance_merchant/models/payment_provider.py:0
+msgid ""
+"The order cannot be closed because it is already paid or a payment is under "
+"way."
+msgstr ""
+
+#. module: payment_binance_merchant
+#. odoo-python
+#: code:addons/payment_binance_merchant/models/payment_transaction.py:0
+msgid "The order expired in Binance without being paid."
+msgstr ""
+
+#. module: payment_binance_merchant
+#. odoo-python
+#: code:addons/payment_binance_merchant/models/payment_provider.py:0
+msgid "The order number is not valid or was already used."
+msgstr ""
+
+#. module: payment_binance_merchant
+#. odoo-python
+#: code:addons/payment_binance_merchant/models/payment_provider.py:0
+msgid "The order prefix must have 1 to 6 letters or digits."
+msgstr ""
+
+#. module: payment_binance_merchant
+#. odoo-python
+#: code:addons/payment_binance_merchant/models/payment_transaction.py:0
+msgid "The order was closed in Binance."
+msgstr ""
+
+#. module: payment_binance_merchant
+#. odoo-python
+#: code:addons/payment_binance_merchant/models/payment_provider.py:0
+msgid "The payment has already expired."
+msgstr ""
+
+#. module: payment_binance_merchant
+#. odoo-python
+#: code:addons/payment_binance_merchant/models/payment_provider.py:0
+msgid "The payment is still being processed; try again later."
+msgstr ""
+
+#. module: payment_binance_merchant
+#. odoo-python
+#: code:addons/payment_binance_merchant/models/payment_provider.py:0
+msgid "The refund amount has too many decimals."
+msgstr ""
+
+#. module: payment_binance_merchant
+#. odoo-python
+#: code:addons/payment_binance_merchant/models/payment_provider.py:0
+msgid "The refund amount is not valid."
+msgstr ""
+
+#. module: payment_binance_merchant
+#. odoo-python
+#: code:addons/payment_binance_merchant/models/payment_provider.py:0
+msgid ""
+"The refund is over your limit; an administrator must approve it in Binance."
+msgstr ""
+
+#. module: payment_binance_merchant
+#. odoo-python
+#: code:addons/payment_binance_merchant/models/payment_provider.py:0
+msgid "The request is too large."
+msgstr ""
+
+#. module: payment_binance_merchant
+#. odoo-python
+#: code:addons/payment_binance_merchant/models/payment_provider.py:0
+msgid "The server clock is not in step with Binance (server UTC time: %s)."
+msgstr ""
+
+#. module: payment_binance_merchant
+#. odoo-python
+#: code:addons/payment_binance_merchant/models/payment_provider.py:0
+msgid "The signature is not valid: check the secret key."
+msgstr ""
+
+#. module: payment_binance_merchant
+#. odoo-python
+#: code:addons/payment_binance_merchant/models/payment_provider.py:0
+msgid "The sub-merchant does not exist or is not available."
+msgstr ""
+
+#. module: payment_binance_merchant
+#: model:ir.model.fields,help:payment_binance_merchant.field_payment_provider__code
+msgid "The technical code of this payment provider."
+msgstr ""
+
+#. module: payment_binance_merchant
+#: model_terms:ir.ui.view,arch_db:payment_binance_merchant.pay_page
+msgid ""
+"The time to pay this order has ended. Go back to the document to try again."
+msgstr ""
+
+#. module: payment_binance_merchant
+#. odoo-python
+#: code:addons/payment_binance_merchant/models/payment_provider.py:0
+msgid "The transaction does not exist or is not valid."
+msgstr ""
+
+#. module: payment_binance_merchant
+#. odoo-python
+#: code:addons/payment_binance_merchant/models/payment_provider.py:0
+msgid "There is not enough balance in Binance for the refund."
+msgstr ""
+
+#. module: payment_binance_merchant
+#. odoo-python
+#: code:addons/payment_binance_merchant/models/payment_provider_decision.py:0
+msgid "This option is not one of the topic's."
+msgstr ""
+
+#. module: payment_binance_merchant
+#. odoo-python
+#: code:addons/payment_binance_merchant/models/payment_provider.py:0
+msgid "This order has already had the most refunds allowed."
+msgstr ""
+
+#. module: payment_binance_merchant
+#. odoo-python
+#: code:addons/payment_binance_merchant/models/payment_transaction.py:0
+msgid "This order has no refunds left in Binance."
+msgstr ""
+
+#. module: payment_binance_merchant
+#. odoo-python
+#: code:addons/payment_binance_merchant/models/payment_provider.py:0
+#: code:addons/payment_binance_merchant/models/payment_provider_decision.py:0
+msgid "This setup decision is not known."
+msgstr ""
+
+#. module: payment_binance_merchant
+#: model_terms:ir.ui.view,arch_db:payment_binance_merchant.pay_page
+msgid "Time left to pay: <strong name=\"binance_countdown\"/>"
+msgstr ""
+
+#. module: payment_binance_merchant
+#. odoo-python
+#: code:addons/payment_binance_merchant/models/payment_provider.py:0
+msgid ""
+"To convert here, choose an order crypto currency that is in the list of "
+"order crypto currencies."
+msgstr ""
+
+#. module: payment_binance_merchant
+#: model:ir.model.fields,field_description:payment_binance_merchant.field_payment_provider_decision__topic
+#: model:ir.model.fields,field_description:payment_binance_merchant.field_payment_provider_decision_wizard__topic
+msgid "Topic"
+msgstr ""
+
+#. module: payment_binance_merchant
+#: model:ir.model.fields,field_description:payment_binance_merchant.field_payment_transaction__binance_refunded_total
+msgid "Total Refunded in Binance"
+msgstr ""
+
+#. module: payment_binance_merchant
+#: model:ir.model.fields.selection,name:payment_binance_merchant.selection__payment_provider__binance_goods_category__4000
+msgid "Toys, children and babies"
+msgstr ""
+
+#. module: payment_binance_merchant
+#: model:ir.model.fields,field_description:payment_binance_merchant.field_payment_transaction__binance_universal_url
+msgid "Universal Link"
+msgstr ""
+
+#. module: payment_binance_merchant
+#. odoo-python
+#: code:addons/payment_binance_merchant/models/payment_transaction.py:0
+msgid "Waiting for the payment in Binance."
+msgstr ""
+
+#. module: payment_binance_merchant
+#. odoo-python
+#: code:addons/payment_binance_merchant/models/payment_provider.py:0
+msgid "We hold an approved Binance merchant account and have read the notice"
+msgstr ""
+
+#. module: payment_binance_merchant
+#: model:ir.model.fields,field_description:payment_binance_merchant.field_payment_provider_decision_wizard_line__wizard_id
+msgid "Wizard"
+msgstr ""
+
+#. module: payment_binance_merchant
+#. odoo-python
+#: code:addons/payment_binance_merchant/models/payment_provider.py:0
+msgid ""
+"Your company's country (%(country)s) is on Binance's list of prohibited "
+"countries dated %(date)s. Check with Binance before you use this provider."
+msgstr ""
+
+#. module: payment_binance_merchant
+#: model_terms:payment.provider,auth_msg:payment_binance_merchant.payment_provider_binance_merchant
+msgid "Your payment has been authorized."
+msgstr ""
+
+#. module: payment_binance_merchant
+#: model_terms:payment.provider,cancel_msg:payment_binance_merchant.payment_provider_binance_merchant
+msgid "Your payment has been cancelled."
+msgstr ""
+
+#. module: payment_binance_merchant
+#: model_terms:payment.provider,pending_msg:payment_binance_merchant.payment_provider_binance_merchant
+msgid "Your payment has been processed but is waiting for approval."
+msgstr ""
+
+#. module: payment_binance_merchant
+#: model_terms:payment.provider,done_msg:payment_binance_merchant.payment_provider_binance_merchant
+msgid "Your payment has been processed."
+msgstr ""
+
+#. module: payment_binance_merchant
+#: model_terms:payment.provider,binance_eligibility_note:payment_binance_merchant.payment_provider_binance_merchant
+msgid "a merchant application approved as a direct merchant;"
+msgstr ""
+
+#. module: payment_binance_merchant
+#: model_terms:payment.provider,binance_eligibility_note:payment_binance_merchant.payment_provider_binance_merchant
+msgid "an entity account in Binance;"
+msgstr ""
+
+#. module: payment_binance_merchant
+#: model_terms:payment.provider,binance_eligibility_note:payment_binance_merchant.payment_provider_binance_merchant
+msgid "no more than one merchant account per person."
+msgstr ""
+
+#. module: payment_binance_merchant
+#: model_terms:payment.provider,binance_eligibility_note:payment_binance_merchant.payment_provider_binance_merchant
+msgid "the Binance Pay agreement, signed in Binance's merchant portal;"
+msgstr ""
+
+#. module: payment_binance_merchant
+#: model_terms:payment.provider,binance_eligibility_note:payment_binance_merchant.payment_provider_binance_merchant
+msgid "verification of the entity (KYB);"
+msgstr ""

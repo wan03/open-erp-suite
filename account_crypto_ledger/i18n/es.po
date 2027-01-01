@@ -1,0 +1,3469 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* account_crypto_ledger
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-31 15:51+0000\n"
+"PO-Revision-Date: 2026-12-31 15:51+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: account_crypto_ledger
+#. odoo-python
+#: code:addons/account_crypto_ledger/models/account_crypto_movement.py:0
+msgid "%(name)s posted: %(label)s."
+msgstr "%(name)s registrado: %(label)s."
+
+#. module: account_crypto_ledger
+#. odoo-python
+#: code:addons/account_crypto_ledger/models/account_crypto_coin.py:0
+msgid ""
+"%(qty)s is not a valid quantity of %(coin)s (at most %(dec)s decimals)."
+msgstr ""
+"%(qty)s no es una cantidad válida de %(coin)s (como máximo %(dec)s "
+"decimales)."
+
+#. module: account_crypto_ledger
+#. odoo-python
+#: code:addons/account_crypto_ledger/models/account_crypto_movement.py:0
+msgid "%s cancelled."
+msgstr "%s anulado."
+
+#. module: account_crypto_ledger
+#: model:ir.model.constraint,message:account_crypto_ledger.constraint_account_crypto_coin_setting_company_coin_unique
+msgid "A company has one setting per crypto asset."
+msgstr "Una empresa tiene un solo ajuste por criptoactivo."
+
+#. module: account_crypto_ledger
+#. odoo-python
+#: code:addons/account_crypto_ledger/models/account_crypto_policy.py:0
+msgid ""
+"A confirmed policy version cannot be changed. Create a new version from a "
+"later date."
+msgstr ""
+"Una versión confirmada de la política no se puede cambiar. Cree una versión "
+"nueva desde una fecha posterior."
+
+#. module: account_crypto_ledger
+#. odoo-python
+#: code:addons/account_crypto_ledger/models/account_crypto_policy.py:0
+msgid "A confirmed policy version cannot be deleted."
+msgstr "Una versión confirmada de la política no se puede eliminar."
+
+#. module: account_crypto_ledger
+#. odoo-python
+#: code:addons/account_crypto_ledger/models/account_crypto_coin.py:0
+msgid "A crypto asset has 0 to 18 decimals."
+msgstr "Un criptoactivo tiene de 0 a 18 decimales."
+
+#. module: account_crypto_ledger
+#: model:ir.model.constraint,message:account_crypto_ledger.constraint_account_crypto_coin_code_unique
+msgid "A crypto asset with this code already exists."
+msgstr "Ya existe un criptoactivo con este código."
+
+#. module: account_crypto_ledger
+#. odoo-python
+#: code:addons/account_crypto_ledger/models/account_crypto_place.py:0
+msgid ""
+"A crypto holding account cannot have a currency: quantities are kept in the "
+"sub-ledger."
+msgstr ""
+"La cuenta de un criptoactivo no puede tener una moneda: el saldo en unidades"
+" se lleva en el submayor."
+
+#. module: account_crypto_ledger
+#. odoo-python
+#: code:addons/account_crypto_ledger/models/policy_texts.py:0
+msgid "A disposal takes lots of every place of the company."
+msgstr "Una disposición toma lotes de todas las ubicaciones de la empresa."
+
+#. module: account_crypto_ledger
+#. odoo-python
+#: code:addons/account_crypto_ledger/models/policy_texts.py:0
+msgid "A disposal takes only lots of the place the coins leave."
+msgstr ""
+"Una disposición toma solo lotes de la ubicación de donde salen las unidades."
+
+#. module: account_crypto_ledger
+#. odoo-python
+#: code:addons/account_crypto_ledger/wizards/account_crypto_operation.py:0
+msgid "A fee paid in crypto assets needs a price."
+msgstr "Una comisión pagada en criptoactivos necesita un precio."
+
+#. module: account_crypto_ledger
+#. odoo-python
+#: code:addons/account_crypto_ledger/models/policy_texts.py:0
+msgid "A later rise reverses the write-down, up to cost."
+msgstr "Una subida posterior revierte el deterioro, hasta el costo."
+
+#. module: account_crypto_ledger
+#. odoo-python
+#: code:addons/account_crypto_ledger/models/account_crypto_movement.py:0
+msgid "A movement in has a positive quantity."
+msgstr "Un movimiento de entrada tiene una cantidad positiva."
+
+#. module: account_crypto_ledger
+#. odoo-python
+#: code:addons/account_crypto_ledger/models/account_crypto_movement.py:0
+msgid "A movement out has a negative quantity."
+msgstr "Un movimiento de salida tiene una cantidad negativa."
+
+#. module: account_crypto_ledger
+#. odoo-python
+#: code:addons/account_crypto_ledger/models/account_crypto_policy.py:0
+msgid "A new version must start after the version in force from %s."
+msgstr ""
+"Una versión nueva debe empezar después de la versión vigente desde %s."
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields,help:account_crypto_ledger.field_account_crypto_policy__selling_costs_pct
+msgid "A percentage from 0 to 10 with up to 2 decimals, for example 0.50."
+msgstr "Un porcentaje de 0 a 10 con hasta 2 decimales, por ejemplo 0.50."
+
+#. module: account_crypto_ledger
+#. odoo-python
+#: code:addons/account_crypto_ledger/models/account_crypto_price.py:0
+msgid "A price is a positive decimal number, like 50000.00."
+msgstr "Un precio es un número decimal positivo, como 50000.00."
+
+#. module: account_crypto_ledger
+#. odoo-python
+#: code:addons/account_crypto_ledger/wizards/account_crypto_operation.py:0
+msgid "A price is a positive number."
+msgstr "Un precio es un número positivo."
+
+#. module: account_crypto_ledger
+#. odoo-python
+#: code:addons/account_crypto_ledger/models/policy_texts.py:0
+msgid "A price typed by a person."
+msgstr "Un precio escrito por una persona."
+
+#. module: account_crypto_ledger
+#. odoo-python
+#: code:addons/account_crypto_ledger/models/policy_texts.py:0
+msgid ""
+"A setting of this module, not an accounting rule: choose it with your "
+"accountant."
+msgstr ""
+"Un ajuste de este módulo, no una norma contable: elíjalo con su contador."
+
+#. module: account_crypto_ledger
+#. odoo-python
+#: code:addons/account_crypto_ledger/wizards/account_crypto_operation.py:0
+msgid "A transfer goes to a place of the same asset and company."
+msgstr ""
+"Un traslado va a una ubicación del mismo criptoactivo y de la misma empresa."
+
+#. module: account_crypto_ledger
+#. odoo-python
+#: code:addons/account_crypto_ledger/models/account_crypto_movement.py:0
+msgid "A transfer in is posted with its transfer out."
+msgstr "Una entrada por traslado se registra junto con su salida."
+
+#. module: account_crypto_ledger
+#. odoo-python
+#: code:addons/account_crypto_ledger/models/account_crypto_movement.py:0
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_other_out_wizard__account_id
+msgid "Account"
+msgstr "Cuenta"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_place__account_warning
+msgid "Account Warning"
+msgstr "Advertencia sobre la cuenta"
+
+#. module: account_crypto_ledger
+#: model_terms:ir.ui.view,arch_db:account_crypto_ledger.account_crypto_policy_view_form
+msgid "Accounts"
+msgstr "Cuentas"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_lot__acquired_at
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_lot_pick__acquired_at
+msgid "Acquired At"
+msgstr "Adquirido el"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_opening_line__acquired_at
+msgid "Acquired at"
+msgstr "Adquirido el"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_coin__active
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_place__active
+msgid "Active"
+msgstr "Activo"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields,help:account_crypto_ledger.field_account_crypto_place__public_reference
+msgid "Address, account label or store id. Never a secret key."
+msgstr ""
+"Dirección, nombre de la cuenta o id de la tienda. Nunca una clave secreta."
+
+#. module: account_crypto_ledger
+#. odoo-python
+#: code:addons/account_crypto_ledger/wizards/account_crypto_remeasure.py:0
+msgid "Adjustment"
+msgstr "Ajuste"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_lot_allocation__adjustment_released
+msgid "Adjustment Released"
+msgstr "Ajuste liberado"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_lot__allocation_ids
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_movement__allocation_ids
+msgid "Allocation"
+msgstr "Asignación"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_pay_wizard__amount_due
+msgid "Amount Due"
+msgstr "Importe pendiente"
+
+#. module: account_crypto_ledger
+#. odoo-python
+#: code:addons/account_crypto_ledger/models/account_crypto_movement.py:0
+msgid "Amount in currency"
+msgstr "Importe en divisa"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_purchase_wizard__amount
+msgid "Amount paid"
+msgstr "Importe pagado"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_pay_wizard__amount
+msgid "Amount to pay"
+msgstr "Importe a pagar"
+
+#. module: account_crypto_ledger
+#. odoo-python
+#: code:addons/account_crypto_ledger/models/account_crypto_movement.py:0
+msgid "An account of the crypto policy is missing for this movement."
+msgstr ""
+"Falta una cuenta de la política de criptoactivos para este movimiento."
+
+#. module: account_crypto_ledger
+#. odoo-python
+#: code:addons/account_crypto_ledger/wizards/account_crypto_operation.py:0
+msgid "An other out needs a price for its fair value."
+msgstr "Otra salida necesita un precio para su valor razonable."
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields.selection,name:account_crypto_ledger.selection__account_crypto_sale_wizard__target__coin
+msgid "Another crypto asset"
+msgstr "Otro criptoactivo"
+
+#. module: account_crypto_ledger
+#: model_terms:ir.ui.view,arch_db:account_crypto_ledger.account_crypto_place_view_form
+msgid "Archived"
+msgstr "Archivado"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields.selection,name:account_crypto_ledger.selection__account_crypto_place__network__bsc
+msgid "BNB Smart Chain"
+msgstr "BNB Smart Chain"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_movement__basis_delta
+msgid "Basis Delta"
+msgstr "Cambio de la base fiscal"
+
+#. module: account_crypto_ledger
+#. odoo-python
+#: code:addons/account_crypto_ledger/models/account_crypto_policy.py:0
+msgid ""
+"Before recording crypto asset movements, the company must choose its "
+"accounting and tax policy (Accounting ‣ Configuration ‣ Crypto assets ‣ "
+"Policy)."
+msgstr ""
+"Antes de registrar movimientos de criptoactivos, la empresa debe elegir su "
+"política contable y fiscal (Contabilidad ‣ Configuración ‣ Criptoactivos ‣ "
+"Política)."
+
+#. module: account_crypto_ledger
+#: model:account.crypto.coin,name:account_crypto_ledger.coin_btc
+#: model:ir.model.fields.selection,name:account_crypto_ledger.selection__account_crypto_place__network__bitcoin
+msgid "Bitcoin"
+msgstr "Bitcoin"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_lot_allocation__book_gain
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_movement__book_gain
+#: model_terms:ir.ui.view,arch_db:account_crypto_ledger.tax_summary_body
+msgid "Book gain or loss"
+msgstr "Ganancia o pérdida contable"
+
+#. module: account_crypto_ledger
+#. odoo-python
+#: code:addons/account_crypto_ledger/models/account_crypto_movement.py:0
+msgid "Both sides of a transfer have the same quantity."
+msgstr "Los dos lados de un traslado tienen la misma cantidad."
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields.selection,name:account_crypto_ledger.selection__account_crypto_policy__measurement__broker_fv_less_costs
+msgid "Broker-trader inventory at fair value less costs to sell"
+msgstr "Inventario de intermediario a valor razonable menos costos de venta"
+
+#. module: account_crypto_ledger
+#. odoo-python
+#: code:addons/account_crypto_ledger/models/policy_texts.py:0
+msgid "Broker-trader inventory at fair value less costs to sell."
+msgstr "Inventario de intermediario a valor razonable menos costos de venta."
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields.selection,name:account_crypto_ledger.selection__account_crypto_policy__lot_pooling__company
+msgid "By company (all places together)"
+msgstr "Por empresa (todas las ubicaciones juntas)"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields.selection,name:account_crypto_ledger.selection__account_crypto_policy__lot_pooling__place
+msgid "By place (wallet or account)"
+msgstr "Por ubicación (billetera o cuenta)"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_policy__can_confirm
+msgid "Can Confirm"
+msgstr "Se puede confirmar"
+
+#. module: account_crypto_ledger
+#: model_terms:ir.ui.view,arch_db:account_crypto_ledger.account_crypto_movement_view_form
+msgid "Cancel movement"
+msgstr "Anular movimiento"
+
+#. module: account_crypto_ledger
+#: model_terms:ir.ui.view,arch_db:account_crypto_ledger.account_crypto_movement_view_form
+msgid "Cancel this movement and reverse its journal entry?"
+msgstr "¿Anular este movimiento y revertir su asiento?"
+
+#. module: account_crypto_ledger
+#. odoo-python
+#: code:addons/account_crypto_ledger/models/account_crypto_movement.py:0
+msgid "Cancellation of %s"
+msgstr "Anulación de %s"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields.selection,name:account_crypto_ledger.selection__account_crypto_movement__state__cancelled
+msgid "Cancelled"
+msgstr "Anulado"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields.selection,name:account_crypto_ledger.selection__account_crypto_policy__tax_gain_class__capital
+msgid "Capital gain"
+msgstr "Ganancia de capital"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_holding_line__carrying_amount
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_lot__carrying_amount
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_place__carrying_amount
+msgid "Carrying Amount"
+msgstr "Valor en libros"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_movement__carrying_delta
+msgid "Carrying Delta"
+msgstr "Cambio del valor en libros"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_movement__adjustment_released
+msgid "Carrying adjustment released"
+msgstr "Ajuste de valor en libros liberado"
+
+#. module: account_crypto_ledger
+#. odoo-python
+#: code:addons/account_crypto_ledger/models/account_crypto_movement.py:0
+#: code:addons/account_crypto_ledger/wizards/account_crypto_remeasure.py:0
+msgid "Carrying amount"
+msgstr "Valor en libros"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_lot_allocation__carrying_released
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_movement__carrying_released
+msgid "Carrying amount released"
+msgstr "Valor en libros liberado"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_lot_allocation__remeasure_surplus
+msgid "Change in revaluation surplus"
+msgstr "Cambio en el superávit por revaluación"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields,help:account_crypto_ledger.field_account_crypto_movement__carrying_delta
+msgid "Change of the place's carrying amount made by this movement."
+msgstr ""
+"Cambio del valor en libros de la ubicación causado por este movimiento."
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields,help:account_crypto_ledger.field_account_crypto_movement__cost_delta
+msgid "Change of the place's cost."
+msgstr "Cambio del costo de la ubicación."
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields,help:account_crypto_ledger.field_account_crypto_movement__basis_delta
+msgid "Change of the place's tax basis."
+msgstr "Cambio de la base fiscal de la ubicación."
+
+#. module: account_crypto_ledger
+#: model:ir.actions.act_window,name:account_crypto_ledger.account_crypto_check_action
+#: model:ir.ui.menu,name:account_crypto_ledger.menu_crypto_check
+msgid "Check sub-ledger"
+msgstr "Verificar submayor"
+
+#. module: account_crypto_ledger
+#: model:ir.model,name:account_crypto_ledger.model_account_crypto_check
+msgid "Check the crypto sub-ledger"
+msgstr "Verificar el submayor de criptoactivos"
+
+#. module: account_crypto_ledger
+#: model_terms:ir.ui.view,arch_db:account_crypto_ledger.tax_summary_body
+msgid "Choice"
+msgstr "Elección"
+
+#. module: account_crypto_ledger
+#: model_terms:ir.ui.view,arch_db:account_crypto_ledger.account_crypto_policy_view_form
+msgid "Choices"
+msgstr "Elecciones"
+
+#. module: account_crypto_ledger
+#. odoo-python
+#: code:addons/account_crypto_ledger/models/account_crypto_policy.py:0
+msgid ""
+"Choose an option for every choice before confirming:\n"
+"%s"
+msgstr ""
+"Elija una opción en cada elección antes de confirmar:\n"
+"%s"
+
+#. module: account_crypto_ledger
+#. odoo-python
+#: code:addons/account_crypto_ledger/wizards/account_crypto_pay.py:0
+msgid "Choose or type a price."
+msgstr "Elija o escriba un precio."
+
+#. module: account_crypto_ledger
+#: model_terms:ir.ui.view,arch_db:account_crypto_ledger.tax_summary_body
+msgid "Chosen at"
+msgstr "Elegido el"
+
+#. module: account_crypto_ledger
+#: model_terms:ir.ui.view,arch_db:account_crypto_ledger.tax_summary_body
+msgid "Chosen by"
+msgstr "Elegido por"
+
+#. module: account_crypto_ledger
+#: model_terms:ir.ui.view,arch_db:account_crypto_ledger.account_crypto_check_form
+#: model_terms:ir.ui.view,arch_db:account_crypto_ledger.account_crypto_export_form
+#: model_terms:ir.ui.view,arch_db:account_crypto_ledger.account_crypto_tax_summary_form
+msgid "Close"
+msgstr "Cerrar"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields.selection,name:account_crypto_ledger.selection__account_crypto_lot__state__closed
+msgid "Closed"
+msgstr "Cerrado"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_policy__closing_price_source_chosen_at
+msgid "Closing Price Source Chosen At"
+msgstr "Precio de cierre: elegido el"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_policy__closing_price_source_chosen_by
+msgid "Closing Price Source Chosen By"
+msgstr "Precio de cierre: elegido por"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_policy__closing_price_source_help
+msgid "Closing Price Source Help"
+msgstr "Precio de cierre: opciones"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_policy__closing_price_source_source
+msgid "Closing Price Source Source"
+msgstr "Precio de cierre: fuente"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_policy__closing_price_source
+msgid "Closing price"
+msgstr "Precio de cierre"
+
+#. module: account_crypto_ledger
+#: model:ir.model,name:account_crypto_ledger.model_account_crypto_remeasure_price
+msgid "Closing price typed in the remeasurement"
+msgstr "Precio de cierre escrito en la revaluación"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_remeasure_wizard__price_line_ids
+msgid "Closing prices typed"
+msgstr "Precios de cierre escritos"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_coin__code
+msgid "Code"
+msgstr "Código"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_coin_setting__coin_id
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_lot__coin_id
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_price__coin_id
+msgid "Coin"
+msgstr "Criptoactivo"
+
+#. module: account_crypto_ledger
+#: model:ir.model,name:account_crypto_ledger.model_res_company
+msgid "Companies"
+msgstr "Empresas"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_check__company_id
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_coin_setting__company_id
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_export__company_id
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_holding_line__company_id
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_holding_wizard__company_id
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_log__company_id
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_lot__company_id
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_lot_allocation__company_id
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_movement__company_id
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_opening_wizard__company_id
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_operation_mixin__company_id
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_other_out_wizard__company_id
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_pay_wizard__company_id
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_place__company_id
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_policy__company_id
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_price__company_id
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_purchase_wizard__company_id
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_remeasure_wizard__company_id
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_sale_wizard__company_id
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_tax_summary__company_id
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_transfer_wizard__company_id
+msgid "Company"
+msgstr "Empresa"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_pay_wizard__invoice_company_id
+msgid "Company of the document"
+msgstr "Empresa del documento"
+
+#. module: account_crypto_ledger
+#: model_terms:ir.ui.view,arch_db:account_crypto_ledger.account_crypto_policy_view_form
+msgid "Confirm policy"
+msgstr "Confirmar política"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields.selection,name:account_crypto_ledger.selection__account_crypto_policy__state__confirmed
+msgid "Confirmed"
+msgstr "Confirmada"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_policy__confirmed_at
+msgid "Confirmed At"
+msgstr "Confirmada el"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_policy__confirmed_by_id
+msgid "Confirmed By"
+msgstr "Confirmada por"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_pay_wizard__settle_in_full
+msgid "Consider the credit note settled"
+msgstr "Dar por saldada la nota de crédito"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields,help:account_crypto_ledger.field_account_crypto_price__price
+msgid "Copy of the price for display and search; no computation reads it."
+msgstr "Copia del precio para mostrar y buscar; ningún cálculo la usa."
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields,help:account_crypto_ledger.field_account_crypto_movement__quantity
+msgid "Copy of the quantity for display, search and grouping only."
+msgstr "Copia de la cantidad solo para mostrar, buscar y agrupar."
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_holding_line__cost
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_lot__cost
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_opening_line__cost
+msgid "Cost"
+msgstr "Costo"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_movement__cost_delta
+msgid "Cost Delta"
+msgstr "Cambio del costo"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_policy__cost_method_chosen_at
+msgid "Cost Method Chosen At"
+msgstr "Método de costo: elegido el"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_policy__cost_method_chosen_by
+msgid "Cost Method Chosen By"
+msgstr "Método de costo: elegido por"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_policy__cost_method_help
+msgid "Cost Method Help"
+msgstr "Método de costo: opciones"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_policy__cost_method_source
+msgid "Cost Method Source"
+msgstr "Método de costo: fuente"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_lot_allocation__cost_released
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_movement__cost_released
+msgid "Cost Released"
+msgstr "Costo liberado"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields.selection,name:account_crypto_ledger.selection__account_crypto_policy__measurement__cost_impairment
+msgid "Cost less impairment"
+msgstr "Costo menos deterioro"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_policy__cost_method
+msgid "Cost method"
+msgstr "Método de costo"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_movement__cost
+msgid "Cost of the lots received"
+msgstr "Costo de los lotes recibidos"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields.selection,name:account_crypto_ledger.selection__account_crypto_policy__measurement__cost
+msgid "Cost, with no period-end adjustment"
+msgstr "Costo, sin ajustes de cierre"
+
+#. module: account_crypto_ledger
+#. odoo-python
+#: code:addons/account_crypto_ledger/models/policy_texts.py:0
+msgid "Cost, with no period-end adjustment."
+msgstr "Costo, sin ajustes de cierre."
+
+#. module: account_crypto_ledger
+#. odoo-python
+#: code:addons/account_crypto_ledger/models/policy_texts.py:0
+msgid "Cost, written down when the fair value is lower."
+msgstr "Costo, reducido cuando el valor razonable es menor."
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_movement__partner_id
+msgid "Counterpart"
+msgstr "Contraparte"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_opening_wizard__account_id
+msgid "Counterpart account"
+msgstr "Cuenta de contrapartida"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_movement__created_lot_ids
+msgid "Created Lot"
+msgstr "Lote creado"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_check__create_uid
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_coin__create_uid
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_coin_setting__create_uid
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_export__create_uid
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_holding_line__create_uid
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_holding_wizard__create_uid
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_log__create_uid
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_lot__create_uid
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_lot_allocation__create_uid
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_lot_pick__create_uid
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_movement__create_uid
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_opening_line__create_uid
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_opening_wizard__create_uid
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_other_out_wizard__create_uid
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_pay_wizard__create_uid
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_place__create_uid
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_policy__create_uid
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_price__create_uid
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_purchase_wizard__create_uid
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_remeasure_price__create_uid
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_remeasure_wizard__create_uid
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_sale_wizard__create_uid
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_tax_summary__create_uid
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_transfer_wizard__create_uid
+msgid "Created by"
+msgstr "Creado por"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_check__create_date
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_coin__create_date
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_coin_setting__create_date
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_export__create_date
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_holding_line__create_date
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_holding_wizard__create_date
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_log__create_date
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_lot__create_date
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_lot_allocation__create_date
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_lot_pick__create_date
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_movement__create_date
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_opening_line__create_date
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_opening_wizard__create_date
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_other_out_wizard__create_date
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_pay_wizard__create_date
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_place__create_date
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_policy__create_date
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_price__create_date
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_purchase_wizard__create_date
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_remeasure_price__create_date
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_remeasure_wizard__create_date
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_sale_wizard__create_date
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_tax_summary__create_date
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_transfer_wizard__create_date
+msgid "Created on"
+msgstr "Creado el"
+
+#. module: account_crypto_ledger
+#. odoo-python
+#: code:addons/account_crypto_ledger/models/account_crypto_movement.py:0
+msgid "Credit"
+msgstr "Crédito"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_bank_statement_line__crypto_can_pay
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_move__crypto_can_pay
+msgid "Crypto Can Pay"
+msgstr "Se puede pagar con criptoactivos"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_bank_statement_line__crypto_can_refund
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_move__crypto_can_refund
+msgid "Crypto Can Refund"
+msgstr "Se puede devolver en criptoactivos"
+
+#. module: account_crypto_ledger
+#: model:res.groups,name:account_crypto_ledger.group_crypto_accountant
+msgid "Crypto accountant"
+msgstr "Contador de criptoactivos"
+
+#. module: account_crypto_ledger
+#: model:ir.model,name:account_crypto_ledger.model_account_crypto_policy
+msgid "Crypto accounting and tax policy"
+msgstr "Política contable y fiscal de criptoactivos"
+
+#. module: account_crypto_ledger
+#. odoo-python
+#: code:addons/account_crypto_ledger/wizards/account_crypto_remeasure.py:0
+#: model:ir.model,name:account_crypto_ledger.model_account_crypto_coin
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_holding_line__coin_id
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_lot_allocation__coin_id
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_movement__coin_id
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_opening_wizard__coin_id
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_operation_mixin__coin_id
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_other_out_wizard__coin_id
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_pay_wizard__coin_id
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_place__coin_id
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_purchase_wizard__coin_id
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_remeasure_price__coin_id
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_sale_wizard__coin_id
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_transfer_wizard__coin_id
+#: model_terms:ir.ui.view,arch_db:account_crypto_ledger.account_crypto_allocation_view_search
+#: model_terms:ir.ui.view,arch_db:account_crypto_ledger.account_crypto_price_view_search
+#: model_terms:ir.ui.view,arch_db:account_crypto_ledger.tax_summary_body
+msgid "Crypto asset"
+msgstr "Criptoactivo"
+
+#. module: account_crypto_ledger
+#: model:ir.model,name:account_crypto_ledger.model_account_crypto_log
+msgid "Crypto asset log"
+msgstr "Registro de actividad de criptoactivos"
+
+#. module: account_crypto_ledger
+#: model:ir.model,name:account_crypto_ledger.model_account_crypto_lot
+msgid "Crypto asset lot"
+msgstr "Lote de criptoactivo"
+
+#. module: account_crypto_ledger
+#: model:ir.model,name:account_crypto_ledger.model_account_crypto_place
+msgid "Crypto asset place"
+msgstr "Ubicación de criptoactivo"
+
+#. module: account_crypto_ledger
+#: model:ir.model,name:account_crypto_ledger.model_account_crypto_price
+msgid "Crypto asset price"
+msgstr "Precio de criptoactivo"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_movement__target_coin_id
+msgid "Crypto asset received"
+msgstr "Criptoactivo recibido"
+
+#. module: account_crypto_ledger
+#: model:ir.model,name:account_crypto_ledger.model_account_crypto_coin_setting
+msgid "Crypto asset setting of a company"
+msgstr "Ajuste de un criptoactivo en una empresa"
+
+#. module: account_crypto_ledger
+#: model:ir.actions.act_window,name:account_crypto_ledger.account_crypto_coin_setting_action
+#: model:ir.ui.menu,name:account_crypto_ledger.menu_crypto_coin_settings
+msgid "Crypto asset settings"
+msgstr "Ajustes por criptoactivo"
+
+#. module: account_crypto_ledger
+#. odoo-python
+#: code:addons/account_crypto_ledger/models/res_company.py:0
+#: model:ir.actions.act_window,name:account_crypto_ledger.account_crypto_coin_action
+#: model:ir.ui.menu,name:account_crypto_ledger.menu_crypto_coins
+#: model:ir.ui.menu,name:account_crypto_ledger.menu_crypto_config
+#: model:ir.ui.menu,name:account_crypto_ledger.menu_crypto_root
+#: model:res.groups.privilege,name:account_crypto_ledger.res_groups_privilege_crypto
+msgid "Crypto assets"
+msgstr "Criptoactivos"
+
+#. module: account_crypto_ledger
+#: model:ir.actions.act_window,name:account_crypto_ledger.account_crypto_gains_action
+#: model:ir.ui.menu,name:account_crypto_ledger.menu_crypto_gains
+msgid "Crypto gains and losses"
+msgstr "Ganancias y pérdidas de criptoactivos"
+
+#. module: account_crypto_ledger
+#: model:ir.model,name:account_crypto_ledger.model_account_crypto_holding_line
+msgid "Crypto holding as of a date"
+msgstr "Tenencia de criptoactivos a una fecha"
+
+#. module: account_crypto_ledger
+#: model:ir.actions.act_window,name:account_crypto_ledger.account_crypto_holding_wizard_action
+#: model:ir.ui.menu,name:account_crypto_ledger.menu_crypto_holdings
+msgid "Crypto holdings"
+msgstr "Tenencias de criptoactivos"
+
+#. module: account_crypto_ledger
+#: model:ir.model,name:account_crypto_ledger.model_account_crypto_holding_wizard
+msgid "Crypto holdings as of a date"
+msgstr "Tenencias de criptoactivos a una fecha"
+
+#. module: account_crypto_ledger
+#. odoo-python
+#: code:addons/account_crypto_ledger/wizards/account_crypto_reports.py:0
+msgid "Crypto holdings at %s"
+msgstr "Tenencias de criptoactivos al %s"
+
+#. module: account_crypto_ledger
+#: model:ir.actions.act_window,name:account_crypto_ledger.account_crypto_log_action
+msgid "Crypto log"
+msgstr "Registro de actividad"
+
+#. module: account_crypto_ledger
+#. odoo-python
+#: code:addons/account_crypto_ledger/models/account_crypto_log.py:0
+msgid "Crypto log rows cannot be changed."
+msgstr "Las filas del registro de actividad no se pueden cambiar."
+
+#. module: account_crypto_ledger
+#. odoo-python
+#: code:addons/account_crypto_ledger/models/account_crypto_log.py:0
+msgid "Crypto log rows cannot be deleted."
+msgstr "Las filas del registro de actividad no se pueden eliminar."
+
+#. module: account_crypto_ledger
+#: model:ir.model,name:account_crypto_ledger.model_account_crypto_lot_allocation
+msgid "Crypto lot allocation"
+msgstr "Asignación de lote de criptoactivo"
+
+#. module: account_crypto_ledger
+#: model:ir.model,name:account_crypto_ledger.model_account_crypto_movement
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_move_line__crypto_movement_id
+msgid "Crypto movement"
+msgstr "Movimiento de criptoactivo"
+
+#. module: account_crypto_ledger
+#. odoo-python
+#: code:addons/account_crypto_ledger/wizards/account_crypto_operation.py:0
+#: model:ir.actions.act_window,name:account_crypto_ledger.account_crypto_movement_action
+msgid "Crypto movements"
+msgstr "Movimientos de criptoactivos"
+
+#. module: account_crypto_ledger
+#: model:ir.model,name:account_crypto_ledger.model_account_crypto_operation_mixin
+msgid "Crypto operation wizard"
+msgstr "Asistente de operación con criptoactivos"
+
+#. module: account_crypto_ledger
+#. odoo-python
+#: code:addons/account_crypto_ledger/models/res_company.py:0
+msgid "Crypto payments"
+msgstr "Pagos con criptoactivos"
+
+#. module: account_crypto_ledger
+#. odoo-python
+#: code:addons/account_crypto_ledger/wizards/account_crypto_pay.py:0
+msgid "Crypto refund difference"
+msgstr "Diferencia en devolución en criptoactivos"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_policy__refund_difference_account_id
+msgid "Crypto refund difference account"
+msgstr "Cuenta de diferencia en devoluciones en criptoactivos"
+
+#. module: account_crypto_ledger
+#: model:ir.actions.act_window,name:account_crypto_ledger.account_crypto_tax_summary_action
+#: model:ir.actions.report,name:account_crypto_ledger.action_report_crypto_tax_summary
+#: model:ir.model,name:account_crypto_ledger.model_account_crypto_tax_summary
+#: model:ir.ui.menu,name:account_crypto_ledger.menu_crypto_tax_summary
+#: model_terms:ir.ui.view,arch_db:account_crypto_ledger.tax_summary_body
+msgid "Crypto tax summary"
+msgstr "Resumen fiscal de criptoactivos"
+
+#. module: account_crypto_ledger
+#: model:res.groups,name:account_crypto_ledger.group_crypto_manager
+msgid "Crypto treasury manager"
+msgstr "Gestor de tesorería en criptoactivos"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_holding_line__currency_id
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_lot__currency_id
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_lot_allocation__currency_id
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_lot_pick__currency_id
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_movement__currency_id
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_opening_line__currency_id
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_opening_wizard__company_currency_id
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_operation_mixin__company_currency_id
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_other_out_wizard__company_currency_id
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_pay_wizard__company_currency_id
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_place__currency_id
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_purchase_wizard__company_currency_id
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_remeasure_price__currency_id
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_remeasure_wizard__currency_id
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_sale_wizard__company_currency_id
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_tax_summary__currency_id
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_transfer_wizard__company_currency_id
+msgid "Currency"
+msgstr "Moneda"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_policy__cutoff_time
+msgid "Cut-off time"
+msgstr "Hora de corte"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_policy__cutoff_time_chosen_at
+msgid "Cutoff Time Chosen At"
+msgstr "Hora de corte: elegida el"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_policy__cutoff_time_chosen_by
+msgid "Cutoff Time Chosen By"
+msgstr "Hora de corte: elegida por"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_policy__cutoff_time_help
+msgid "Cutoff Time Help"
+msgstr "Hora de corte: ayuda"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_policy__cutoff_time_source
+msgid "Cutoff Time Source"
+msgstr "Hora de corte: fuente"
+
+#. module: account_crypto_ledger
+#. odoo-python
+#: code:addons/account_crypto_ledger/models/policy_texts.py:0
+msgid ""
+"DGII technical answers of October 2021, October 2023 and September 2024: "
+"crypto assets are not legal tender nor foreign currency in the Dominican "
+"Republic; the income is taxable when the holdings are turned into money "
+"recognised in the country (Código Tributario arts. 267, 268, 296 and 297); "
+"there is no specific register or form."
+msgstr ""
+"Consultas técnicas de la DGII de octubre de 2021, octubre de 2023 y "
+"septiembre de 2024: los criptoactivos no son moneda de curso legal ni divisa"
+" en la República Dominicana; el ingreso se grava cuando las tenencias se "
+"convierten en dinero reconocido en el país (Código Tributario arts. 267, "
+"268, 296 y 297); no existe un registro ni un formulario específico."
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_holding_wizard__date
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_lot_allocation__date
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_movement__date
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_remeasure_wizard__date
+#: model_terms:ir.ui.view,arch_db:account_crypto_ledger.account_crypto_movement_view_search
+#: model_terms:ir.ui.view,arch_db:account_crypto_ledger.tax_summary_body
+msgid "Date"
+msgstr "Fecha"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_export__date_from
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_tax_summary__date_from
+msgid "Date From"
+msgstr "Desde"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_export__date_to
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_tax_summary__date_to
+msgid "Date To"
+msgstr "Hasta"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_policy__long_term_days
+msgid "Days for long term"
+msgstr "Días para largo plazo"
+
+#. module: account_crypto_ledger
+#. odoo-python
+#: code:addons/account_crypto_ledger/models/account_crypto_movement.py:0
+msgid "Debit"
+msgstr "Débito"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_coin__decimals
+msgid "Decimals"
+msgstr "Decimales"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields,help:account_crypto_ledger.field_account_crypto_coin__decimals
+msgid "Decimals of the smallest unit: 8 for BTC, 6 for USDT, 12 for XMR."
+msgstr "Decimales de la unidad mínima: 8 para BTC, 6 para USDT, 12 para XMR."
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_log__details
+msgid "Details"
+msgstr "Detalles"
+
+#. module: account_crypto_ledger
+#. odoo-python
+#: code:addons/account_crypto_ledger/wizards/account_crypto_reports.py:0
+msgid "Difference"
+msgstr "Diferencia"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_check__difference_count
+msgid "Difference Count"
+msgstr "Número de diferencias"
+
+#. module: account_crypto_ledger
+#: model_terms:ir.ui.view,arch_db:account_crypto_ledger.account_crypto_holding_wizard_form
+#: model_terms:ir.ui.view,arch_db:account_crypto_ledger.account_crypto_opening_wizard_form
+#: model_terms:ir.ui.view,arch_db:account_crypto_ledger.account_crypto_other_out_wizard_form
+#: model_terms:ir.ui.view,arch_db:account_crypto_ledger.account_crypto_pay_wizard_form
+#: model_terms:ir.ui.view,arch_db:account_crypto_ledger.account_crypto_purchase_wizard_form
+#: model_terms:ir.ui.view,arch_db:account_crypto_ledger.account_crypto_remeasure_wizard_form
+#: model_terms:ir.ui.view,arch_db:account_crypto_ledger.account_crypto_sale_wizard_form
+#: model_terms:ir.ui.view,arch_db:account_crypto_ledger.account_crypto_transfer_wizard_form
+msgid "Discard"
+msgstr "Descartar"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_check__display_name
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_coin__display_name
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_coin_setting__display_name
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_export__display_name
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_holding_line__display_name
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_holding_wizard__display_name
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_log__display_name
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_lot__display_name
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_lot_allocation__display_name
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_lot_pick__display_name
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_movement__display_name
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_opening_line__display_name
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_opening_wizard__display_name
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_operation_mixin__display_name
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_other_out_wizard__display_name
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_pay_wizard__display_name
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_place__display_name
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_policy__display_name
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_price__display_name
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_purchase_wizard__display_name
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_remeasure_price__display_name
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_remeasure_wizard__display_name
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_sale_wizard__display_name
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_tax_summary__display_name
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_transfer_wizard__display_name
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_move__display_name
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_move_line__display_name
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_res_company__display_name
+msgid "Display Name"
+msgstr "Nombre mostrado"
+
+#. module: account_crypto_ledger
+#: model_terms:ir.ui.view,arch_db:account_crypto_ledger.tax_summary_body
+msgid "Disposals not converted into money - review with your accountant"
+msgstr "Disposiciones no convertidas en dinero – revisar con su contador"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields.selection,name:account_crypto_ledger.selection__account_crypto_pay_wizard__refund_mode__document_amount
+msgid "Document amount at today's price"
+msgstr "Importe del documento al precio actual"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_pay_wizard__invoice_currency_id
+msgid "Document currency"
+msgstr "Moneda del documento"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields.selection,name:account_crypto_ledger.selection__account_crypto_movement__state__draft
+#: model:ir.model.fields.selection,name:account_crypto_ledger.selection__account_crypto_policy__state__draft
+msgid "Draft"
+msgstr "Borrador"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_log__duration
+msgid "Duration (s)"
+msgstr "Duración (s)"
+
+#. module: account_crypto_ledger
+#. odoo-python
+#: code:addons/account_crypto_ledger/wizards/account_crypto_operation.py:0
+msgid "Each lot has a positive quantity."
+msgstr "Cada lote tiene una cantidad positiva."
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_policy__effective_date
+msgid "Effective Date"
+msgstr "Fecha de vigencia"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields.selection,name:account_crypto_ledger.selection__account_crypto_log__kind__error
+msgid "Error"
+msgstr "Error"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_policy__selling_costs_pct
+msgid "Estimated costs to sell, %"
+msgstr "Costos de venta estimados, %"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields.selection,name:account_crypto_ledger.selection__account_crypto_place__network__ethereum
+msgid "Ethereum"
+msgstr "Ethereum"
+
+#. module: account_crypto_ledger
+#. odoo-python
+#: code:addons/account_crypto_ledger/models/policy_texts.py:0
+msgid "Every sale, swap, payment or fee is a taxable disposal."
+msgstr "Cada venta, permuta, pago o comisión es una disposición gravada."
+
+#. module: account_crypto_ledger
+#. odoo-python
+#: code:addons/account_crypto_ledger/models/policy_texts.py:0
+msgid "Every unit of the pool carries the same average cost."
+msgstr "Cada unidad del grupo lleva el mismo costo promedio."
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields.selection,name:account_crypto_ledger.selection__account_crypto_place__kind__exchange
+msgid "Exchange account"
+msgstr "Cuenta en exchange"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields.selection,name:account_crypto_ledger.selection__account_crypto_movement__kind__exchange_fee
+msgid "Exchange fee"
+msgstr "Comisión del exchange"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields.selection,name:account_crypto_ledger.selection__account_crypto_price__source__exchange_fill
+msgid "Exchange fill"
+msgstr "Ejecución en el exchange"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields.selection,name:account_crypto_ledger.selection__account_crypto_policy__closing_price_source__connector_ticker
+msgid "Exchange price at the cut-off time"
+msgstr "Precio del exchange a la hora de corte"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields.selection,name:account_crypto_ledger.selection__account_crypto_price__source__exchange_ticker
+msgid "Exchange ticker"
+msgstr "Cotización del exchange"
+
+#. module: account_crypto_ledger
+#: model_terms:ir.ui.view,arch_db:account_crypto_ledger.account_crypto_export_form
+msgid "Export"
+msgstr "Exportar"
+
+#. module: account_crypto_ledger
+#: model:ir.model,name:account_crypto_ledger.model_account_crypto_export
+msgid "Export crypto movements for the accountant"
+msgstr "Exportar movimientos de criptoactivos para el contador"
+
+#. module: account_crypto_ledger
+#: model:ir.actions.act_window,name:account_crypto_ledger.account_crypto_export_action
+#: model:ir.ui.menu,name:account_crypto_ledger.menu_crypto_export
+msgid "Export movements for the accountant"
+msgstr "Exportar movimientos para el contador"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_movement__external_refs
+msgid "External references"
+msgstr "Referencias externas"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_movement__external_refs_text
+msgid "External references (text)"
+msgstr "Referencias externas (texto)"
+
+#. module: account_crypto_ledger
+#. odoo-python
+#: code:addons/account_crypto_ledger/models/policy_texts.py:0
+msgid ""
+"FASB ASU 2023-08 (Subtopic 350-60), as summarised by the AICPA's Journal of "
+"Accountancy (July 2024): for years starting after 15 December 2024, in-scope"
+" crypto assets at fair value with changes in net income; before, cost less "
+"impairment."
+msgstr ""
+"FASB ASU 2023-08 (Subtema 350-60), según el resumen del Journal of "
+"Accountancy del AICPA (julio de 2024): para los ejercicios que empiezan "
+"después del 15 de diciembre de 2024, los criptoactivos incluidos se miden a "
+"valor razonable con cambios en el resultado neto; antes, a costo menos "
+"deterioro."
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_holding_line__fair_value
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_movement__fair_value
+msgid "Fair Value"
+msgstr "Valor razonable"
+
+#. module: account_crypto_ledger
+#. odoo-python
+#: code:addons/account_crypto_ledger/wizards/account_crypto_remeasure.py:0
+#: model_terms:ir.ui.view,arch_db:account_crypto_ledger.account_crypto_other_out_wizard_form
+#: model_terms:ir.ui.view,arch_db:account_crypto_ledger.tax_summary_body
+msgid "Fair value"
+msgstr "Valor razonable"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields.selection,name:account_crypto_ledger.selection__account_crypto_policy__measurement__fair_value_pl
+msgid "Fair value through profit or loss"
+msgstr "Valor razonable con cambios en resultados"
+
+#. module: account_crypto_ledger
+#. odoo-python
+#: code:addons/account_crypto_ledger/models/policy_texts.py:0
+msgid "Fair value, with every change in profit or loss."
+msgstr "Valor razonable, con cada cambio en resultados."
+
+#. module: account_crypto_ledger
+#. odoo-python
+#: code:addons/account_crypto_ledger/models/policy_texts.py:0
+msgid "Fair value, with increases in a surplus in equity."
+msgstr "Valor razonable, con los aumentos en un superávit en el patrimonio."
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_sale_wizard__fee_amount
+msgid "Fee"
+msgstr "Comisión"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_movement__fee_asset
+msgid "Fee Asset"
+msgstr "Activo de la comisión"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_movement__fee_quantity
+msgid "Fee Quantity"
+msgstr "Cantidad de la comisión"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_movement__fee_value
+msgid "Fee Value"
+msgstr "Valor de la comisión"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields,help:account_crypto_ledger.field_account_crypto_sale_wizard__fee_amount
+msgid "Fee kept by the buyer."
+msgstr "Comisión retenida por el comprador."
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_movement__fee_quantity_atomic
+msgid "Fee quantity (atomic units)"
+msgstr "Cantidad de la comisión (unidades mínimas)"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_policy__fee_account_id
+msgid "Fees paid in crypto account"
+msgstr "Cuenta de comisiones pagadas en criptoactivos"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_export__file_data
+msgid "File"
+msgstr "Archivo"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_export__file_name
+msgid "File Name"
+msgstr "Nombre del archivo"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields.selection,name:account_crypto_ledger.selection__account_crypto_policy__cost_method__fifo
+msgid "First in, first out"
+msgstr "Primero en entrar, primero en salir"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields,help:account_crypto_ledger.field_account_crypto_movement__target_coin_id
+msgid "For conversions into another crypto asset."
+msgstr "Para conversiones a otro criptoactivo."
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields,help:account_crypto_ledger.field_account_crypto_movement__target_currency_id
+msgid "For conversions into money."
+msgstr "Para conversiones a dinero."
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields,help:account_crypto_ledger.field_account_crypto_movement__lot_acquired_at
+msgid ""
+"For opening balances: when the lot was acquired, if before the movement."
+msgstr ""
+"Para saldos iniciales: cuándo se adquirió el lote, si fue antes del "
+"movimiento."
+
+#. module: account_crypto_ledger
+#: model_terms:ir.ui.view,arch_db:account_crypto_ledger.tax_summary_body
+msgid "Gains"
+msgstr "Ganancias"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_log__http_status
+msgid "HTTP status"
+msgstr "Estado HTTP"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields.selection,name:account_crypto_ledger.selection__account_crypto_policy__specific_order__hifo
+msgid "Highest cost first"
+msgstr "Costo más alto primero"
+
+#. module: account_crypto_ledger
+#. odoo-python
+#: code:addons/account_crypto_ledger/models/policy_texts.py:0
+msgid "Highest cost per unit first."
+msgstr "Primero el costo por unidad más alto."
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields.selection,name:account_crypto_ledger.selection__account_crypto_coin_setting__on_receipt__hold
+msgid "Hold"
+msgstr "Mantener"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_lot_allocation__holding_days
+msgid "Holding Days"
+msgstr "Días de tenencia"
+
+#. module: account_crypto_ledger
+#. odoo-python
+#: code:addons/account_crypto_ledger/models/account_crypto_place.py:0
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_place__account_id
+msgid "Holding account"
+msgstr "Cuenta del criptoactivo"
+
+#. module: account_crypto_ledger
+#. odoo-python
+#: code:addons/account_crypto_ledger/models/policy_texts.py:0
+msgid ""
+"IAS 2.3(b): commodity broker-traders may measure their inventory at fair "
+"value less costs to sell, with changes in profit or loss."
+msgstr ""
+"NIC 2.3(b): los intermediarios que comercian materias primas pueden medir su"
+" inventario a valor razonable menos costos de venta, con cambios en "
+"resultados."
+
+#. module: account_crypto_ledger
+#. odoo-python
+#: code:addons/account_crypto_ledger/models/policy_texts.py:0
+msgid ""
+"IAS 2.9 and 2.28-2.33: inventory at the lower of cost and net realisable "
+"value; a write-down is reversed only up to the original write-down."
+msgstr ""
+"NIC 2.9 y 2.28-2.33: inventario al menor entre costo y valor neto "
+"realizable; una rebaja se revierte solo hasta la rebaja original."
+
+#. module: account_crypto_ledger
+#. odoo-python
+#: code:addons/account_crypto_ledger/models/policy_texts.py:0
+msgid ""
+"IAS 38.74 (cost model) and IAS 36 (impairment, reversal up to the amount "
+"before impairment), as cited by the IFRS Interpretations Committee's 2019 "
+"decision."
+msgstr ""
+"NIC 38.74 (modelo del costo) y NIC 36 (deterioro, reversión hasta el importe"
+" anterior al deterioro), citadas en la decisión de 2019 del Comité de "
+"Interpretaciones de las NIIF."
+
+#. module: account_crypto_ledger
+#. odoo-python
+#: code:addons/account_crypto_ledger/models/policy_texts.py:0
+msgid ""
+"IAS 38.75-87 (revaluation model): needs an active market; increases go to a "
+"surplus in equity, decreases first reduce that surplus; the surplus may be "
+"moved to retained earnings when the asset is sold."
+msgstr ""
+"NIC 38.75-87 (modelo de revaluación): necesita un mercado activo; los "
+"aumentos van a un superávit en el patrimonio y las disminuciones reducen "
+"primero ese superávit; el superávit puede trasladarse a resultados "
+"acumulados cuando se vende el activo."
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_check__id
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_coin__id
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_coin_setting__id
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_export__id
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_holding_line__id
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_holding_wizard__id
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_log__id
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_lot__id
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_lot_allocation__id
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_lot_pick__id
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_movement__id
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_opening_line__id
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_opening_wizard__id
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_operation_mixin__id
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_other_out_wizard__id
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_pay_wizard__id
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_place__id
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_policy__id
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_price__id
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_purchase_wizard__id
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_remeasure_price__id
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_remeasure_wizard__id
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_sale_wizard__id
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_tax_summary__id
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_transfer_wizard__id
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_move__id
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_move_line__id
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_res_company__id
+msgid "ID"
+msgstr "ID"
+
+#. module: account_crypto_ledger
+#. odoo-python
+#: code:addons/account_crypto_ledger/models/policy_texts.py:0
+msgid ""
+"IFRS Interpretations Committee, agenda decision on holdings of "
+"cryptocurrencies (June 2019): not cash and not a financial asset; an "
+"intangible asset under IAS 38, or inventory under IAS 2 when held for sale "
+"in the ordinary course of business; a broker-trader may use fair value less "
+"costs to sell (IAS 2.3(b))."
+msgstr ""
+"Comité de Interpretaciones de las NIIF, decisión de agenda sobre tenencias "
+"de criptomonedas (junio de 2019): no es efectivo ni un activo financiero; es"
+" un activo intangible según la NIC 38, o inventario según la NIC 2 cuando se"
+" mantiene para la venta en el curso ordinario del negocio; un intermediario "
+"puede usar el valor razonable menos costos de venta (NIC 2.3(b))."
+
+#. module: account_crypto_ledger
+#. odoo-python
+#: code:addons/account_crypto_ledger/models/policy_texts.py:0
+msgid ""
+"IRS Notice 2014-21: virtual currency is property for US federal tax "
+"purposes."
+msgstr ""
+"IRS, Notice 2014-21: la moneda virtual es un bien a efectos del impuesto "
+"federal de los Estados Unidos."
+
+#. module: account_crypto_ledger
+#. odoo-python
+#: code:addons/account_crypto_ledger/models/policy_texts.py:0
+msgid ""
+"IRS Rev. Proc. 2024-28: from 1 January 2025 basis is tracked wallet by "
+"wallet (account by account), with standing orders for specific "
+"identification."
+msgstr ""
+"IRS, Rev. Proc. 2024-28: desde el 1 de enero de 2025 la base se lleva "
+"billetera por billetera (cuenta por cuenta), con órdenes permanentes para la"
+" identificación específica."
+
+#. module: account_crypto_ledger
+#. odoo-python
+#: code:addons/account_crypto_ledger/models/policy_texts.py:0
+msgid ""
+"IRS, frequently asked questions on virtual currency transactions: receiving "
+"crypto for goods or services is income at its fair value, which becomes the "
+"basis; selling, exchanging or paying with it is a disposal; held more than "
+"one year is long term; units may be specifically identified, otherwise first"
+" in, first out; moving between one's own wallets is not taxable."
+msgstr ""
+"IRS, preguntas frecuentes sobre transacciones con moneda virtual: recibir "
+"criptoactivos por bienes o servicios es un ingreso a su valor razonable, que"
+" pasa a ser la base; venderlos, permutarlos o pagar con ellos es una "
+"disposición; más de un año de tenencia es largo plazo; las unidades pueden "
+"identificarse específicamente, si no, primero en entrar, primero en salir; "
+"moverlos entre billeteras propias no está gravado."
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_policy__impairment_reversal_chosen_at
+msgid "Impairment Reversal Chosen At"
+msgstr "Reversión de deterioros: elegida el"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_policy__impairment_reversal_chosen_by
+msgid "Impairment Reversal Chosen By"
+msgstr "Reversión de deterioros: elegida por"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_policy__impairment_reversal_help
+msgid "Impairment Reversal Help"
+msgstr "Reversión de deterioros: opciones"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_policy__impairment_reversal_source
+msgid "Impairment Reversal Source"
+msgstr "Reversión de deterioros: fuente"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields.selection,name:account_crypto_ledger.selection__account_crypto_movement__kind__conversion_in
+msgid "In from a conversion"
+msgstr "Entrada por conversión"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields.selection,name:account_crypto_ledger.selection__account_crypto_movement__kind__transfer_in
+msgid "In from a transfer"
+msgstr "Entrada por traslado"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields.selection,name:account_crypto_ledger.selection__account_crypto_place__network__internal
+msgid "Internal (within the provider)"
+msgstr "Interna (dentro del proveedor)"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields.selection,name:account_crypto_ledger.selection__account_crypto_policy__measurement__inventory_nrv
+msgid "Inventory at the lower of cost and net realisable value"
+msgstr "Inventario al menor entre costo y valor neto realizable"
+
+#. module: account_crypto_ledger
+#. odoo-python
+#: code:addons/account_crypto_ledger/models/policy_texts.py:0
+msgid "Inventory at the lower of cost and net realisable value."
+msgstr "Inventario al menor entre costo y valor neto realizable."
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_pay_wizard__invoice_id
+msgid "Invoice"
+msgstr "Factura"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_purchase_wizard__journal_currency_id
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_sale_wizard__journal_currency_id
+msgid "Journal Currency"
+msgstr "Moneda del diario"
+
+#. module: account_crypto_ledger
+#: model:ir.model,name:account_crypto_ledger.model_account_move
+msgid "Journal Entry"
+msgstr "Asiento contable"
+
+#. module: account_crypto_ledger
+#: model:ir.model,name:account_crypto_ledger.model_account_move_line
+msgid "Journal Item"
+msgstr "Apunte contable"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_movement__move_id
+msgid "Journal entry"
+msgstr "Asiento contable"
+
+#. module: account_crypto_ledger
+#. odoo-python
+#: code:addons/account_crypto_ledger/models/account_crypto_movement.py:0
+msgid "Journal entry or invoice"
+msgstr "Asiento o factura"
+
+#. module: account_crypto_ledger
+#: model_terms:ir.ui.view,arch_db:account_crypto_ledger.account_crypto_opening_wizard_form
+#: model_terms:ir.ui.view,arch_db:account_crypto_ledger.account_crypto_other_out_wizard_form
+#: model_terms:ir.ui.view,arch_db:account_crypto_ledger.account_crypto_pay_wizard_form
+#: model_terms:ir.ui.view,arch_db:account_crypto_ledger.account_crypto_purchase_wizard_form
+#: model_terms:ir.ui.view,arch_db:account_crypto_ledger.account_crypto_sale_wizard_form
+#: model_terms:ir.ui.view,arch_db:account_crypto_ledger.account_crypto_transfer_wizard_form
+msgid "Journal entry preview"
+msgstr "Vista previa del asiento"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_policy__journal_id
+msgid "Journal for crypto entries"
+msgstr "Diario de asientos de criptoactivos"
+
+#. module: account_crypto_ledger
+#: model_terms:ir.ui.view,arch_db:account_crypto_ledger.account_crypto_movement_view_form
+msgid "Journal items"
+msgstr "Apuntes contables"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_log__kind
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_lot_allocation__kind
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_movement__kind
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_place__kind
+#: model_terms:ir.ui.view,arch_db:account_crypto_ledger.account_crypto_allocation_view_search
+#: model_terms:ir.ui.view,arch_db:account_crypto_ledger.account_crypto_movement_view_search
+#: model_terms:ir.ui.view,arch_db:account_crypto_ledger.tax_summary_body
+msgid "Kind"
+msgstr "Tipo"
+
+#. module: account_crypto_ledger
+#. odoo-python
+#: code:addons/account_crypto_ledger/models/account_crypto_movement.py:0
+msgid "Label"
+msgstr "Etiqueta"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_check__write_uid
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_coin__write_uid
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_coin_setting__write_uid
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_export__write_uid
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_holding_line__write_uid
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_holding_wizard__write_uid
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_log__write_uid
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_lot__write_uid
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_lot_allocation__write_uid
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_lot_pick__write_uid
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_movement__write_uid
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_opening_line__write_uid
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_opening_wizard__write_uid
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_other_out_wizard__write_uid
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_pay_wizard__write_uid
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_place__write_uid
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_policy__write_uid
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_price__write_uid
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_purchase_wizard__write_uid
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_remeasure_price__write_uid
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_remeasure_wizard__write_uid
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_sale_wizard__write_uid
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_tax_summary__write_uid
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_transfer_wizard__write_uid
+msgid "Last Updated by"
+msgstr "Última actualización por"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_check__write_date
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_coin__write_date
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_coin_setting__write_date
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_export__write_date
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_holding_line__write_date
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_holding_wizard__write_date
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_log__write_date
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_lot__write_date
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_lot_allocation__write_date
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_lot_pick__write_date
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_movement__write_date
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_opening_line__write_date
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_opening_wizard__write_date
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_other_out_wizard__write_date
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_pay_wizard__write_date
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_place__write_date
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_policy__write_date
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_price__write_date
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_purchase_wizard__write_date
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_remeasure_price__write_date
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_remeasure_wizard__write_date
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_sale_wizard__write_date
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_tax_summary__write_date
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_transfer_wizard__write_date
+msgid "Last Updated on"
+msgstr "Última actualización el"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields,help:account_crypto_ledger.field_account_crypto_pay_wizard__amount
+msgid "Leave the quantity empty to compute it from this amount at the price."
+msgstr ""
+"Deje la cantidad vacía para calcularla a partir de este importe al precio."
+
+#. module: account_crypto_ledger
+#. odoo-python
+#: code:addons/account_crypto_ledger/wizards/account_crypto_reports.py:0
+msgid "Ledger"
+msgstr "Mayor"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields,help:account_crypto_ledger.field_account_crypto_policy__journal_id
+msgid ""
+"Left empty, confirming creates or reuses the journal Criptoactivos (CRIP)."
+msgstr ""
+"Si se deja vacío, al confirmar se crea o se reutiliza el diario "
+"Criptoactivos (CRIP)."
+
+#. module: account_crypto_ledger
+#. odoo-python
+#: code:addons/account_crypto_ledger/models/policy_texts.py:0
+msgid ""
+"Ley 30-26 (18 June 2026) and the published draft of its regulation (art. 18)"
+" bring digital assets and crypto assets into capital assets (Código "
+"Tributario art. 289); check the official text."
+msgstr ""
+"La Ley 30-26 (18 de junio de 2026) y el borrador publicado de su reglamento "
+"(art. 18) incluyen los bienes digitales y criptoactivos entre los bienes de "
+"capital (Código Tributario art. 289); verifique el texto oficial."
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields.selection,name:account_crypto_ledger.selection__account_crypto_place__network__lightning
+msgid "Lightning"
+msgstr "Lightning"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_movement__document_ref
+msgid "Linked document"
+msgstr "Documento vinculado"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields.selection,name:account_crypto_ledger.selection__account_crypto_place__network__liquid
+msgid "Liquid"
+msgstr "Liquid"
+
+#. module: account_crypto_ledger
+#: model:ir.ui.menu,name:account_crypto_ledger.menu_crypto_log
+msgid "Log"
+msgstr "Registro de actividad"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_policy__long_term_days_chosen_at
+msgid "Long Term Days Chosen At"
+msgstr "Días para largo plazo: elegidos el"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_policy__long_term_days_chosen_by
+msgid "Long Term Days Chosen By"
+msgstr "Días para largo plazo: elegidos por"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_policy__long_term_days_help
+msgid "Long Term Days Help"
+msgstr "Días para largo plazo: ayuda"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_policy__long_term_days_source
+msgid "Long Term Days Source"
+msgstr "Días para largo plazo: fuente"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields.selection,name:account_crypto_ledger.selection__account_crypto_lot_allocation__term__long
+#: model_terms:ir.ui.view,arch_db:account_crypto_ledger.account_crypto_allocation_view_search
+msgid "Long term"
+msgstr "Largo plazo"
+
+#. module: account_crypto_ledger
+#: model_terms:ir.ui.view,arch_db:account_crypto_ledger.tax_summary_body
+msgid "Losses"
+msgstr "Pérdidas"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_lot_allocation__lot_id
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_lot_pick__lot_id
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_place__lot_ids
+msgid "Lot"
+msgstr "Lote"
+
+#. module: account_crypto_ledger
+#. odoo-python
+#: code:addons/account_crypto_ledger/models/account_crypto_movement.py:0
+msgid "Lot %s does not have that quantity."
+msgstr "El lote %s no tiene esa cantidad."
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_policy__lot_pooling_chosen_at
+msgid "Lot Pooling Chosen At"
+msgstr "Agrupación de lotes: elegida el"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_policy__lot_pooling_chosen_by
+msgid "Lot Pooling Chosen By"
+msgstr "Agrupación de lotes: elegida por"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_policy__lot_pooling_help
+msgid "Lot Pooling Help"
+msgstr "Agrupación de lotes: opciones"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_policy__lot_pooling_source
+msgid "Lot Pooling Source"
+msgstr "Agrupación de lotes: fuente"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_movement__lot_snapshot
+msgid "Lot Snapshot"
+msgstr "Estado previo de los lotes"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_movement__lot_acquired_at
+msgid "Lot acquired at"
+msgstr "Lote adquirido el"
+
+#. module: account_crypto_ledger
+#: model:ir.model,name:account_crypto_ledger.model_account_crypto_lot_pick
+msgid "Lot picked for a disposal"
+msgstr "Lote elegido para una disposición"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_policy__lot_pooling
+msgid "Lot pooling"
+msgstr "Agrupación de lotes"
+
+#. module: account_crypto_ledger
+#: model:ir.actions.act_window,name:account_crypto_ledger.account_crypto_lot_action
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_opening_wizard__line_ids
+#: model:ir.ui.menu,name:account_crypto_ledger.menu_crypto_lots
+#: model_terms:ir.ui.view,arch_db:account_crypto_ledger.account_crypto_place_view_form
+msgid "Lots"
+msgstr "Lotes"
+
+#. module: account_crypto_ledger
+#: model_terms:ir.ui.view,arch_db:account_crypto_ledger.account_crypto_movement_view_form
+msgid "Lots created"
+msgstr "Lotes creados"
+
+#. module: account_crypto_ledger
+#. odoo-python
+#: code:addons/account_crypto_ledger/models/account_crypto_policy.py:0
+msgid ""
+"Lots pooled by company need every place of %s to use the same holding "
+"account."
+msgstr ""
+"Agrupar los lotes por empresa requiere que todas las ubicaciones de %s usen "
+"la misma cuenta del criptoactivo."
+
+#. module: account_crypto_ledger
+#: model_terms:ir.ui.view,arch_db:account_crypto_ledger.account_crypto_sale_wizard_form
+msgid "Lots to take"
+msgstr "Lotes a tomar"
+
+#. module: account_crypto_ledger
+#: model_terms:ir.ui.view,arch_db:account_crypto_ledger.account_crypto_movement_view_form
+msgid "Lots used"
+msgstr "Lotes usados"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields.selection,name:account_crypto_ledger.selection__account_crypto_policy__specific_order__lofo
+msgid "Lowest cost first"
+msgstr "Costo más bajo primero"
+
+#. module: account_crypto_ledger
+#. odoo-python
+#: code:addons/account_crypto_ledger/models/policy_texts.py:0
+msgid "Lowest cost per unit first."
+msgstr "Primero el costo por unidad más bajo."
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields.selection,name:account_crypto_ledger.selection__account_crypto_price__source__manual
+#: model_terms:ir.ui.view,arch_db:account_crypto_ledger.account_crypto_price_view_search
+msgid "Manual"
+msgstr "Manual"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_policy__measurement_chosen_at
+msgid "Measurement Chosen At"
+msgstr "Medición posterior: elegida el"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_policy__measurement_chosen_by
+msgid "Measurement Chosen By"
+msgstr "Medición posterior: elegida por"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_policy__measurement_help
+msgid "Measurement Help"
+msgstr "Medición posterior: opciones"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_policy__measurement_source
+msgid "Measurement Source"
+msgstr "Medición posterior: fuente"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_policy__missing_text
+msgid "Missing Text"
+msgstr "Elecciones pendientes"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_pay_wizard__mode
+msgid "Mode"
+msgstr "Modo"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_log__res_model
+msgid "Model"
+msgstr "Modelo"
+
+#. module: account_crypto_ledger
+#: model:account.crypto.coin,name:account_crypto_ledger.coin_xmr
+#: model:ir.model.fields.selection,name:account_crypto_ledger.selection__account_crypto_place__network__monero
+msgid "Monero"
+msgstr "Monero"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields.selection,name:account_crypto_ledger.selection__account_crypto_sale_wizard__target__money
+msgid "Money"
+msgstr "Dinero"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_movement__target_currency_id
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_sale_wizard__journal_id
+msgid "Money received in"
+msgstr "Dinero recibido en"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_movement__move_line_ids
+msgid "Move Line"
+msgstr "Apunte contable"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_lot_allocation__movement_id
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_place__movement_ids
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_policy__movement_ids
+#: model_terms:ir.ui.view,arch_db:account_crypto_ledger.tax_summary_body
+msgid "Movement"
+msgstr "Movimiento"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields.selection,name:account_crypto_ledger.selection__account_crypto_log__kind__movement_cancelled
+msgid "Movement cancelled"
+msgstr "Movimiento anulado"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields.selection,name:account_crypto_ledger.selection__account_crypto_log__kind__movement_posted
+msgid "Movement posted"
+msgstr "Movimiento registrado"
+
+#. module: account_crypto_ledger
+#: model:ir.ui.menu,name:account_crypto_ledger.menu_crypto_movements
+#: model_terms:ir.ui.view,arch_db:account_crypto_ledger.account_crypto_place_view_form
+msgid "Movements"
+msgstr "Movimientos"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_pay_wizard__movement_ids
+msgid "Movements posted"
+msgstr "Movimientos registrados"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_coin__name
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_lot__name
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_movement__name
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_place__name
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_policy__name
+msgid "Name"
+msgstr "Nombre"
+
+#. module: account_crypto_ledger
+#: model_terms:ir.ui.view,arch_db:account_crypto_ledger.account_crypto_place_view_form
+msgid "Name of the place"
+msgstr "Nombre de la ubicación"
+
+#. module: account_crypto_ledger
+#. odoo-python
+#: code:addons/account_crypto_ledger/models/account_crypto_movement.py:0
+msgid "Negative quantity"
+msgstr "Cantidad negativa"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_sale_wizard__net_amount
+msgid "Net amount received"
+msgstr "Importe neto recibido"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_movement__proceeds
+msgid "Net proceeds"
+msgstr "Producto neto"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_movement__network
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_place__network
+msgid "Network"
+msgstr "Red"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_pay_wizard__fee_text
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_transfer_wizard__fee_text
+#: model:ir.model.fields.selection,name:account_crypto_ledger.selection__account_crypto_movement__kind__network_fee
+msgid "Network fee"
+msgstr "Comisión de red"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_policy__surcharge_account_id
+msgid "Network-fee surcharge income account"
+msgstr "Cuenta de ingreso por recargo de comisión de red"
+
+#. module: account_crypto_ledger
+#: model_terms:ir.ui.view,arch_db:account_crypto_ledger.account_crypto_policy_view_form
+msgid "New version"
+msgstr "Nueva versión"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields.selection,name:account_crypto_ledger.selection__account_crypto_policy__specific_order__lifo
+msgid "Newest first"
+msgstr "Más reciente primero"
+
+#. module: account_crypto_ledger
+#. odoo-python
+#: code:addons/account_crypto_ledger/models/policy_texts.py:0
+msgid "Newest lot first."
+msgstr "Primero el lote más reciente."
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields.selection,name:account_crypto_ledger.selection__account_crypto_policy__impairment_reversal__no
+#: model:ir.model.fields.selection,name:account_crypto_ledger.selection__account_crypto_policy__surplus_transfer__no
+msgid "No"
+msgstr "No"
+
+#. module: account_crypto_ledger
+#. odoo-python
+#: code:addons/account_crypto_ledger/wizards/account_crypto_remeasure.py:0
+msgid "No crypto assets are held."
+msgstr "No hay tenencias de criptoactivos."
+
+#. module: account_crypto_ledger
+#: model_terms:ir.ui.view,arch_db:account_crypto_ledger.tax_summary_body
+msgid "No policy confirmed for this period."
+msgstr "No hay una política confirmada para este período."
+
+#. module: account_crypto_ledger
+#. odoo-python
+#: code:addons/account_crypto_ledger/wizards/account_crypto_reports.py:0
+msgid "No price"
+msgstr "Sin precio"
+
+#. module: account_crypto_ledger
+#: model_terms:ir.ui.view,arch_db:account_crypto_ledger.account_crypto_allocation_view_search
+msgid "Not converted into money - review with your accountant"
+msgstr "No convertidas en dinero – revisar con su contador"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields.selection,name:account_crypto_ledger.selection__account_crypto_policy__tax_gain_class__undecided
+msgid "Not decided (ask your accountant)"
+msgstr "Sin definir (consultar)"
+
+#. module: account_crypto_ledger
+#. odoo-python
+#: code:addons/account_crypto_ledger/models/policy_texts.py:0
+msgid "Not decided yet; ask your accountant."
+msgstr "Aún sin definir; consulte a su contador."
+
+#. module: account_crypto_ledger
+#. odoo-python
+#: code:addons/account_crypto_ledger/models/account_crypto_movement.py:0
+msgid ""
+"Not enough %(coin)s at %(place)s: available %(available)s, required "
+"%(required)s."
+msgstr ""
+"No hay suficiente saldo de %(coin)s en %(place)s: disponible %(available)s, "
+"requerido %(required)s."
+
+#. module: account_crypto_ledger
+#. odoo-python
+#: code:addons/account_crypto_ledger/models/policy_texts.py:0
+msgid ""
+"Not prescribed by the sources above: allowed because some accountants use "
+"it; the business takes this choice."
+msgstr ""
+"No prescrito por las fuentes anteriores: se permite porque algunos "
+"contadores lo usan; la elección es de la empresa."
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields.selection,name:account_crypto_ledger.selection__account_crypto_movement__reconcile_state__none
+msgid "Not reconciled"
+msgstr "Sin conciliar"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_policy__impairment_reversal_note
+msgid "Note on impairment reversals"
+msgstr "Nota sobre la reversión de deterioros"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_policy__lot_pooling_note
+msgid "Note on lot pooling"
+msgstr "Nota sobre la agrupación de lotes"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_policy__closing_price_source_note
+msgid "Note on the closing price"
+msgstr "Nota sobre el precio de cierre"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_policy__cost_method_note
+msgid "Note on the cost method"
+msgstr "Nota sobre el método de costo"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_policy__selling_costs_pct_note
+msgid "Note on the costs to sell"
+msgstr "Nota sobre los costos de venta"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_policy__cutoff_time_note
+msgid "Note on the cut-off time"
+msgstr "Nota sobre la hora de corte"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_policy__long_term_days_note
+msgid "Note on the long term"
+msgstr "Nota sobre el largo plazo"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_policy__measurement_note
+msgid "Note on the measurement"
+msgstr "Nota sobre la medición"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_policy__specific_order_note
+msgid "Note on the standing order"
+msgstr "Nota sobre la orden permanente"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_policy__surplus_transfer_note
+msgid "Note on the surplus transfer"
+msgstr "Nota sobre el traslado del superávit"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_policy__tax_gain_class_note
+msgid "Note on the tax classification"
+msgstr "Nota sobre la clasificación fiscal"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_policy__tax_gain_timing_note
+msgid "Note on the tax gain timing"
+msgstr "Nota sobre el momento de la ganancia fiscal"
+
+#. module: account_crypto_ledger
+#. odoo-python
+#: code:addons/account_crypto_ledger/models/account_crypto_movement.py:0
+msgid "Nothing to post."
+msgstr "No hay nada que registrar."
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields.selection,name:account_crypto_ledger.selection__account_crypto_policy__specific_order__fifo
+msgid "Oldest first"
+msgstr "Más antiguo primero"
+
+#. module: account_crypto_ledger
+#. odoo-python
+#: code:addons/account_crypto_ledger/models/policy_texts.py:0
+msgid "Oldest lot first."
+msgstr "Primero el lote más antiguo."
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_policy__surplus_transfer
+msgid "On a sale under revaluation, move the surplus to retained earnings"
+msgstr ""
+"Al vender bajo revaluación, trasladar el superávit a resultados acumulados"
+
+#. module: account_crypto_ledger
+#. odoo-python
+#: code:addons/account_crypto_ledger/models/policy_texts.py:0
+msgid "On a sale, the lot's surplus moves to retained earnings."
+msgstr "Al vender, el superávit del lote pasa a resultados acumulados."
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields.selection,name:account_crypto_ledger.selection__account_crypto_policy__tax_gain_timing__each_disposal
+msgid "On each disposal (sale, swap, payment or fee)"
+msgstr "En cada disposición (venta, permuta, pago o comisión)"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_coin_setting__on_receipt
+msgid "On receipt"
+msgstr "Al recibir"
+
+#. module: account_crypto_ledger
+#. odoo-python
+#: code:addons/account_crypto_ledger/models/account_crypto_policy.py:0
+msgid "Only a draft version can be confirmed."
+msgstr "Solo se puede confirmar una versión en borrador."
+
+#. module: account_crypto_ledger
+#. odoo-python
+#: code:addons/account_crypto_ledger/models/account_crypto_movement.py:0
+msgid "Only a posted movement can be cancelled."
+msgstr "Solo se puede anular un movimiento registrado."
+
+#. module: account_crypto_ledger
+#. odoo-python
+#: code:addons/account_crypto_ledger/wizards/account_crypto_operation.py:0
+#: code:addons/account_crypto_ledger/wizards/account_crypto_pay.py:0
+msgid "Only crypto treasury managers record crypto operations."
+msgstr ""
+"Solo los gestores de tesorería en criptoactivos registran operaciones con "
+"criptoactivos."
+
+#. module: account_crypto_ledger
+#. odoo-python
+#: code:addons/account_crypto_ledger/models/account_crypto_movement.py:0
+msgid "Only draft movements can be posted."
+msgstr "Solo se pueden registrar movimientos en borrador."
+
+#. module: account_crypto_ledger
+#. odoo-python
+#: code:addons/account_crypto_ledger/models/policy_texts.py:0
+msgid "Only turning coins into money gives a taxable gain."
+msgstr "Solo convertir criptoactivos en dinero da una ganancia gravada."
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields.selection,name:account_crypto_ledger.selection__account_crypto_policy__tax_gain_timing__on_money
+msgid "Only when converted into money"
+msgstr "Solo al convertir en dinero"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields.selection,name:account_crypto_ledger.selection__account_crypto_lot__state__open
+#: model_terms:ir.ui.view,arch_db:account_crypto_ledger.account_crypto_lot_view_search
+msgid "Open"
+msgstr "Abierto"
+
+#. module: account_crypto_ledger
+#. odoo-python
+#: code:addons/account_crypto_ledger/models/account_crypto_place.py:0
+#: model:ir.model,name:account_crypto_ledger.model_account_crypto_opening_wizard
+#: model:ir.model.fields.selection,name:account_crypto_ledger.selection__account_crypto_movement__kind__opening
+#: model_terms:ir.ui.view,arch_db:account_crypto_ledger.account_crypto_place_view_form
+msgid "Opening balance"
+msgstr "Saldo inicial"
+
+#. module: account_crypto_ledger
+#. odoo-python
+#: code:addons/account_crypto_ledger/wizards/account_crypto_operation.py:0
+msgid "Opening balance of %s"
+msgstr "Saldo inicial de %s"
+
+#. module: account_crypto_ledger
+#: model:ir.model,name:account_crypto_ledger.model_account_crypto_opening_line
+msgid "Opening lot"
+msgstr "Lote inicial"
+
+#. module: account_crypto_ledger
+#: model_terms:ir.ui.view,arch_db:account_crypto_ledger.tax_summary_body
+msgid "Option"
+msgstr "Opción"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields.selection,name:account_crypto_ledger.selection__account_crypto_policy__tax_gain_class__ordinary
+msgid "Ordinary income"
+msgstr "Renta ordinaria"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_lot__origin_movement_id
+msgid "Origin Movement"
+msgstr "Movimiento de origen"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_lot__quantity
+msgid "Original quantity"
+msgstr "Cantidad original"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_lot__quantity_atomic
+msgid "Original quantity (atomic)"
+msgstr "Cantidad original (unidades mínimas)"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_pay_wizard__receipt_movement_id
+msgid "Original receipt"
+msgstr "Cobro original"
+
+#. module: account_crypto_ledger
+#. odoo-python
+#: code:addons/account_crypto_ledger/wizards/account_crypto_operation.py:0
+#: model:ir.model.fields.selection,name:account_crypto_ledger.selection__account_crypto_movement__kind__other_out
+msgid "Other out"
+msgstr "Otra salida"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_movement__paired_movement_id
+msgid "Other side"
+msgstr "Otro lado"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields.selection,name:account_crypto_ledger.selection__account_crypto_movement__kind__conversion_out
+msgid "Out by conversion"
+msgstr "Salida por conversión"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields.selection,name:account_crypto_ledger.selection__account_crypto_movement__kind__transfer_out
+msgid "Out by transfer"
+msgstr "Salida por traslado"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields.selection,name:account_crypto_ledger.selection__account_crypto_place__kind__own_wallet
+msgid "Own wallet"
+msgstr "Billetera propia"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_purchase_wizard__journal_id
+msgid "Paid from"
+msgstr "Pagado desde"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_log__request_params
+msgid "Parameters"
+msgstr "Parámetros"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_lot__parent_id
+msgid "Parent lot"
+msgstr "Lote de origen"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_pay_wizard__partner_id
+msgid "Partner"
+msgstr "Contacto"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields.selection,name:account_crypto_ledger.selection__account_crypto_pay_wizard__mode__pay
+msgid "Pay a vendor bill"
+msgstr "Pagar una factura de proveedor"
+
+#. module: account_crypto_ledger
+#: model:ir.model,name:account_crypto_ledger.model_account_crypto_pay_wizard
+msgid "Pay or refund with crypto assets"
+msgstr "Pagar o devolver con criptoactivos"
+
+#. module: account_crypto_ledger
+#. odoo-python
+#: code:addons/account_crypto_ledger/models/account_move.py:0
+#: model_terms:ir.ui.view,arch_db:account_crypto_ledger.view_move_form_crypto
+msgid "Pay with crypto assets"
+msgstr "Pagar con criptoactivos"
+
+#. module: account_crypto_ledger
+#. odoo-python
+#: code:addons/account_crypto_ledger/models/account_crypto_movement.py:0
+msgid "Payment"
+msgstr "Pago"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields.selection,name:account_crypto_ledger.selection__account_crypto_price__source__processor
+msgid "Payment processor"
+msgstr "Procesador de pagos"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields.selection,name:account_crypto_ledger.selection__account_crypto_place__kind__processor
+msgid "Payment processor balance"
+msgstr "Saldo en procesador de pagos"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields.selection,name:account_crypto_ledger.selection__account_crypto_movement__kind__supplier_payment
+msgid "Payment to a supplier"
+msgstr "Pago a proveedor"
+
+#. module: account_crypto_ledger
+#: model_terms:ir.ui.view,arch_db:account_crypto_ledger.account_crypto_allocation_view_search
+msgid "Period"
+msgstr "Período"
+
+#. module: account_crypto_ledger
+#: model:ir.actions.act_window,name:account_crypto_ledger.account_crypto_remeasure_action
+#: model:ir.model,name:account_crypto_ledger.model_account_crypto_remeasure_wizard
+#: model:ir.model.fields.selection,name:account_crypto_ledger.selection__account_crypto_movement__kind__remeasurement
+#: model:ir.ui.menu,name:account_crypto_ledger.menu_crypto_remeasure
+msgid "Period-end remeasurement"
+msgstr "Revaluación de cierre"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_sale_wizard__pick_ids
+msgid "Pick"
+msgstr "Elección"
+
+#. module: account_crypto_ledger
+#. odoo-python
+#: code:addons/account_crypto_ledger/wizards/account_crypto_remeasure.py:0
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_holding_line__place_id
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_lot__place_id
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_lot_allocation__place_id
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_movement__place_id
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_opening_wizard__place_id
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_operation_mixin__place_id
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_other_out_wizard__place_id
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_pay_wizard__place_id
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_purchase_wizard__place_id
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_sale_wizard__place_id
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_transfer_wizard__place_id
+#: model_terms:ir.ui.view,arch_db:account_crypto_ledger.account_crypto_lot_view_search
+#: model_terms:ir.ui.view,arch_db:account_crypto_ledger.account_crypto_movement_view_search
+msgid "Place"
+msgstr "Ubicación"
+
+#. module: account_crypto_ledger
+#. odoo-python
+#: code:addons/account_crypto_ledger/wizards/account_crypto_reports.py:0
+msgid "Place or account"
+msgstr "Ubicación o cuenta"
+
+#. module: account_crypto_ledger
+#: model:ir.actions.act_window,name:account_crypto_ledger.account_crypto_place_action
+#: model:ir.ui.menu,name:account_crypto_ledger.menu_crypto_places
+msgid "Places"
+msgstr "Ubicaciones"
+
+#. module: account_crypto_ledger
+#: model:res.groups,comment:account_crypto_ledger.group_crypto_manager
+msgid ""
+"Places, prices, manual operations, payments and refunds in crypto assets."
+msgstr ""
+"Ubicaciones, precios, operaciones manuales, pagos y devoluciones en "
+"criptoactivos."
+
+#. module: account_crypto_ledger
+#: model:res.groups,comment:account_crypto_ledger.group_crypto_accountant
+msgid "Policies, remeasurement and reports; reads the rest."
+msgstr "Políticas, revaluación de cierre e informes; consulta el resto."
+
+#. module: account_crypto_ledger
+#: model:ir.actions.act_window,name:account_crypto_ledger.account_crypto_policy_action
+#: model:ir.ui.menu,name:account_crypto_ledger.menu_crypto_policy
+msgid "Policy"
+msgstr "Política"
+
+#. module: account_crypto_ledger
+#: model_terms:ir.ui.view,arch_db:account_crypto_ledger.tax_summary_body
+msgid "Policy in force"
+msgstr "Política vigente"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_movement__policy_id
+msgid "Policy version"
+msgstr "Versión de la política"
+
+#. module: account_crypto_ledger
+#. odoo-python
+#: code:addons/account_crypto_ledger/models/account_crypto_policy.py:0
+msgid "Policy version from %s confirmed."
+msgstr "Versión de la política desde el %s confirmada."
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields.selection,name:account_crypto_ledger.selection__account_crypto_place__network__polygon
+msgid "Polygon"
+msgstr "Polygon"
+
+#. module: account_crypto_ledger
+#: model_terms:ir.ui.view,arch_db:account_crypto_ledger.account_crypto_opening_wizard_form
+#: model_terms:ir.ui.view,arch_db:account_crypto_ledger.account_crypto_other_out_wizard_form
+#: model_terms:ir.ui.view,arch_db:account_crypto_ledger.account_crypto_pay_wizard_form
+#: model_terms:ir.ui.view,arch_db:account_crypto_ledger.account_crypto_purchase_wizard_form
+#: model_terms:ir.ui.view,arch_db:account_crypto_ledger.account_crypto_remeasure_wizard_form
+#: model_terms:ir.ui.view,arch_db:account_crypto_ledger.account_crypto_sale_wizard_form
+#: model_terms:ir.ui.view,arch_db:account_crypto_ledger.account_crypto_transfer_wizard_form
+msgid "Post"
+msgstr "Registrar"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields.selection,name:account_crypto_ledger.selection__account_crypto_movement__state__posted
+#: model_terms:ir.ui.view,arch_db:account_crypto_ledger.account_crypto_movement_view_search
+msgid "Posted"
+msgstr "Registrado"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_opening_wizard__preview_html
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_operation_mixin__preview_html
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_other_out_wizard__preview_html
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_pay_wizard__preview_html
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_purchase_wizard__preview_html
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_sale_wizard__preview_html
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_transfer_wizard__preview_html
+msgid "Preview"
+msgstr "Vista previa"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_opening_wizard__price_text
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_operation_mixin__price_text
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_other_out_wizard__price_text
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_pay_wizard__price_text
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_price__price_text
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_purchase_wizard__price_text
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_remeasure_price__price_text
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_sale_wizard__price_text
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_transfer_wizard__price_text
+msgid "Price"
+msgstr "Precio"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_price__price
+msgid "Price (display)"
+msgstr "Precio (visualización)"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_opening_wizard__price_currency_id
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_operation_mixin__price_currency_id
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_other_out_wizard__price_currency_id
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_pay_wizard__price_currency_id
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_purchase_wizard__price_currency_id
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_sale_wizard__price_currency_id
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_transfer_wizard__price_currency_id
+msgid "Price currency"
+msgstr "Moneda del precio"
+
+#. module: account_crypto_ledger
+#: model_terms:ir.ui.view,arch_db:account_crypto_ledger.account_crypto_transfer_wizard_form
+msgid "Price for the fee"
+msgstr "Precio para la comisión"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_holding_line__price_note
+msgid "Price note"
+msgstr "Nota del precio"
+
+#. module: account_crypto_ledger
+#: model_terms:ir.ui.view,arch_db:account_crypto_ledger.account_crypto_sale_wizard_form
+msgid "Price of the asset received"
+msgstr "Precio del activo recibido"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_holding_line__price_source
+msgid "Price source"
+msgstr "Fuente del precio"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_holding_line__price_time
+msgid "Price time"
+msgstr "Hora del precio"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields.selection,name:account_crypto_ledger.selection__account_crypto_policy__closing_price_source__manual
+msgid "Price typed by the user"
+msgstr "Precio ingresado por el usuario"
+
+#. module: account_crypto_ledger
+#. odoo-python
+#: code:addons/account_crypto_ledger/wizards/account_crypto_remeasure.py:0
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_holding_line__price_id
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_movement__price_id
+msgid "Price used"
+msgstr "Precio usado"
+
+#. module: account_crypto_ledger
+#: model:ir.actions.act_window,name:account_crypto_ledger.account_crypto_price_action
+#: model:ir.ui.menu,name:account_crypto_ledger.menu_crypto_prices
+msgid "Prices"
+msgstr "Precios"
+
+#. module: account_crypto_ledger
+#: model_terms:ir.ui.view,arch_db:account_crypto_ledger.account_crypto_tax_summary_form
+msgid "Print PDF"
+msgstr "Imprimir PDF"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_lot_allocation__proceeds
+msgid "Proceeds or fair value given"
+msgstr "Producto o valor razonable entregado"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields.selection,name:account_crypto_ledger.selection__account_crypto_movement__kind__processor_fee
+msgid "Processor fee"
+msgstr "Comisión del procesador"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields,help:account_crypto_ledger.field_account_crypto_price__reference
+msgid ""
+"Processor invoice, exchange order or the name of the user who typed the "
+"price."
+msgstr ""
+"Factura del procesador, orden del exchange o nombre del usuario que ingresó "
+"el precio."
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_place__public_reference
+msgid "Public Reference"
+msgstr "Referencia pública"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields.selection,name:account_crypto_ledger.selection__account_crypto_movement__kind__purchase
+msgid "Purchase"
+msgstr "Compra"
+
+#. module: account_crypto_ledger
+#. odoo-python
+#: code:addons/account_crypto_ledger/wizards/account_crypto_operation.py:0
+msgid "Purchase of %(coin)s"
+msgstr "Compra de %(coin)s"
+
+#. module: account_crypto_ledger
+#. odoo-python
+#: code:addons/account_crypto_ledger/wizards/account_crypto_remeasure.py:0
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_holding_line__quantity_text
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_lot_allocation__quantity
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_movement__quantity_display
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_opening_line__quantity_text
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_other_out_wizard__quantity_text
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_pay_wizard__quantity_text
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_place__quantity_display
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_purchase_wizard__quantity_text
+#: model_terms:ir.ui.view,arch_db:account_crypto_ledger.tax_summary_body
+msgid "Quantity"
+msgstr "Cantidad"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_movement__quantity_atomic
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_place__quantity_atomic
+msgid "Quantity (atomic units)"
+msgstr "Cantidad (unidades mínimas)"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_lot_allocation__quantity_atomic
+msgid "Quantity (atomic)"
+msgstr "Cantidad (unidades mínimas)"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_holding_line__quantity
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_movement__quantity
+msgid "Quantity (display)"
+msgstr "Cantidad (visualización)"
+
+#. module: account_crypto_ledger
+#. odoo-python
+#: code:addons/account_crypto_ledger/models/account_crypto_movement.py:0
+msgid "Quantity in lots and in movements"
+msgstr "Cantidad en lotes y en movimientos"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_sale_wizard__received_text
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_transfer_wizard__quantity_text
+msgid "Quantity received"
+msgstr "Cantidad recibida"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_sale_wizard__quantity_text
+msgid "Quantity sold"
+msgstr "Cantidad vendida"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_lot_allocation__quantity_display
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_lot_pick__quantity_text
+msgid "Quantity taken"
+msgstr "Cantidad tomada"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_price__quote_currency_id
+msgid "Quote currency"
+msgstr "Moneda de cotización"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields,help:account_crypto_ledger.field_account_crypto_price__price_text
+msgid "Quote currency per unit of the crypto asset, as an exact decimal."
+msgstr ""
+"Moneda de cotización por unidad del criptoactivo, como decimal exacto."
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_policy__gain_account_id
+msgid "Realised gain account"
+msgstr "Cuenta de ganancias realizadas"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_lot_allocation__gain_amount
+msgid "Realised gains"
+msgstr "Ganancias realizadas"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_policy__loss_account_id
+msgid "Realised loss account"
+msgstr "Cuenta de pérdidas realizadas"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_lot_allocation__loss_amount
+msgid "Realised losses"
+msgstr "Pérdidas realizadas"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_other_out_wizard__reason
+msgid "Reason"
+msgstr "Motivo"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields.selection,name:account_crypto_ledger.selection__account_crypto_movement__kind__receipt
+msgid "Receipt from a customer"
+msgstr "Cobro recibido"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_sale_wizard__destination_id
+msgid "Received at"
+msgstr "Recibido en"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields.selection,name:account_crypto_ledger.selection__account_crypto_movement__reconcile_state__reconciled
+msgid "Reconciled with the source"
+msgstr "Conciliado con la fuente"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_movement__reconcile_state
+msgid "Reconciliation with the source"
+msgstr "Conciliación con la fuente"
+
+#. module: account_crypto_ledger
+#. odoo-python
+#: code:addons/account_crypto_ledger/models/account_crypto_place.py:0
+#: model:ir.model,name:account_crypto_ledger.model_account_crypto_sale_wizard
+#: model_terms:ir.ui.view,arch_db:account_crypto_ledger.account_crypto_place_view_form
+msgid "Record manual sale"
+msgstr "Registrar venta manual"
+
+#. module: account_crypto_ledger
+#. odoo-python
+#: code:addons/account_crypto_ledger/models/account_crypto_place.py:0
+#: model:ir.model,name:account_crypto_ledger.model_account_crypto_other_out_wizard
+#: model_terms:ir.ui.view,arch_db:account_crypto_ledger.account_crypto_place_view_form
+msgid "Record other out"
+msgstr "Registrar salida"
+
+#. module: account_crypto_ledger
+#. odoo-python
+#: code:addons/account_crypto_ledger/models/account_crypto_place.py:0
+#: model:ir.model,name:account_crypto_ledger.model_account_crypto_purchase_wizard
+#: model_terms:ir.ui.view,arch_db:account_crypto_ledger.account_crypto_place_view_form
+msgid "Record purchase"
+msgstr "Registrar compra"
+
+#. module: account_crypto_ledger
+#. odoo-python
+#: code:addons/account_crypto_ledger/models/account_crypto_place.py:0
+#: model:ir.model,name:account_crypto_ledger.model_account_crypto_transfer_wizard
+#: model_terms:ir.ui.view,arch_db:account_crypto_ledger.account_crypto_place_view_form
+msgid "Record transfer"
+msgstr "Registrar traslado"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_opening_wizard__price_id
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_operation_mixin__price_id
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_other_out_wizard__price_id
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_pay_wizard__price_id
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_purchase_wizard__price_id
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_sale_wizard__price_id
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_transfer_wizard__price_id
+msgid "Recorded price"
+msgstr "Precio registrado"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_price__reference
+msgid "Reference"
+msgstr "Referencia"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_pay_wizard__refund_mode
+msgid "Refund"
+msgstr "Devolución"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields.selection,name:account_crypto_ledger.selection__account_crypto_pay_wizard__mode__refund
+msgid "Refund a credit note"
+msgstr "Devolver una nota de crédito"
+
+#. module: account_crypto_ledger
+#. odoo-python
+#: code:addons/account_crypto_ledger/models/account_move.py:0
+#: model_terms:ir.ui.view,arch_db:account_crypto_ledger.view_move_form_crypto
+msgid "Refund in crypto assets"
+msgstr "Devolver en criptoactivos"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields.selection,name:account_crypto_ledger.selection__account_crypto_movement__kind__refund
+msgid "Refund to a customer"
+msgstr "Devolución a cliente"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_lot__remaining_display
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_lot_pick__remaining_display
+msgid "Remaining"
+msgstr "Restante"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_lot__remaining_cost
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_lot_pick__remaining_cost
+msgid "Remaining Cost"
+msgstr "Costo restante"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_lot__remaining_quantity
+msgid "Remaining Quantity"
+msgstr "Cantidad restante"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_lot__remaining_tax_basis
+msgid "Remaining Tax Basis"
+msgstr "Base fiscal restante"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_lot__remaining_adjustment
+msgid "Remaining carrying adjustment"
+msgstr "Ajuste de valor en libros restante"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_lot__remaining_atomic
+msgid "Remaining quantity (atomic)"
+msgstr "Cantidad restante (unidades mínimas)"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_lot__remaining_surplus
+msgid "Remaining revaluation surplus"
+msgstr "Superávit por revaluación restante"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_lot_allocation__remeasure_amount
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_movement__remeasure_amount
+msgid "Remeasurement adjustment"
+msgstr "Ajuste de revaluación"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_policy__adjustment_account_id
+msgid "Remeasurement adjustment account"
+msgstr "Cuenta de ajuste por revaluación"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_policy__remeasure_gain_account_id
+msgid "Remeasurement gain or reversal account"
+msgstr "Cuenta de ganancia o reversión por revaluación"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_lot_allocation__remeasure_pl
+msgid "Remeasurement in profit or loss"
+msgstr "Revaluación en resultados"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_policy__remeasure_loss_account_id
+msgid "Remeasurement loss account"
+msgstr "Cuenta de pérdida por revaluación"
+
+#. module: account_crypto_ledger
+#: model:ir.ui.menu,name:account_crypto_ledger.menu_crypto_reports
+msgid "Reports"
+msgstr "Informes"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_log__request_method
+msgid "Request Method"
+msgstr "Método de la solicitud"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_log__request_path
+msgid "Request Path"
+msgstr "Ruta de la solicitud"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_log__res_id
+msgid "Res"
+msgstr "Registro"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_check__result_html
+msgid "Result Html"
+msgstr "Resultado (HTML)"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_policy__retained_account_id
+msgid "Retained earnings account"
+msgstr "Cuenta de resultados acumulados"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_policy__surplus_account_id
+msgid "Revaluation surplus account"
+msgstr "Cuenta de superávit por revaluación"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_movement__surplus_released
+msgid "Revaluation surplus released"
+msgstr "Superávit por revaluación liberado"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields.selection,name:account_crypto_ledger.selection__account_crypto_policy__measurement__revaluation
+msgid "Revaluation with surplus in equity"
+msgstr "Revaluación con superávit en patrimonio"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_policy__impairment_reversal
+msgid "Reverse impairments up to cost"
+msgstr "Revertir deterioros hasta el costo"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_lot_pick__sale_wizard_id
+msgid "Sale Wizard"
+msgstr "Asistente de venta"
+
+#. module: account_crypto_ledger
+#. odoo-python
+#: code:addons/account_crypto_ledger/wizards/account_crypto_operation.py:0
+msgid "Sale of %(coin)s"
+msgstr "Venta de %(coin)s"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields.selection,name:account_crypto_ledger.selection__account_crypto_pay_wizard__refund_mode__same_quantity
+msgid "Same quantity of crypto asset"
+msgstr "Misma cantidad de criptoactivo"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_policy__selling_costs_pct_chosen_at
+msgid "Selling Costs Pct Chosen At"
+msgstr "Costos de venta estimados: elegidos el"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_policy__selling_costs_pct_chosen_by
+msgid "Selling Costs Pct Chosen By"
+msgstr "Costos de venta estimados: elegidos por"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_policy__selling_costs_pct_help
+msgid "Selling Costs Pct Help"
+msgstr "Costos de venta estimados: ayuda"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_policy__selling_costs_pct_source
+msgid "Selling Costs Pct Source"
+msgstr "Costos de venta estimados: fuente"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_lot_allocation__sequence
+msgid "Sequence"
+msgstr "Secuencia"
+
+#. module: account_crypto_ledger
+#. odoo-python
+#: code:addons/account_crypto_ledger/models/account_crypto_policy.py:0
+msgid ""
+"Set these accounts before confirming:\n"
+"%s"
+msgstr ""
+"Configure estas cuentas antes de confirmar:\n"
+"%s"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields.selection,name:account_crypto_ledger.selection__account_crypto_log__kind__setting_change
+msgid "Setting change"
+msgstr "Cambio de configuración"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields.selection,name:account_crypto_ledger.selection__account_crypto_lot_allocation__term__short
+#: model_terms:ir.ui.view,arch_db:account_crypto_ledger.account_crypto_allocation_view_search
+msgid "Short term"
+msgstr "Corto plazo"
+
+#. module: account_crypto_ledger
+#: model_terms:ir.ui.view,arch_db:account_crypto_ledger.account_crypto_holding_wizard_form
+msgid "Show"
+msgstr "Mostrar"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_sale_wizard__show_picks
+msgid "Show Picks"
+msgstr "Mostrar elección de lotes"
+
+#. module: account_crypto_ledger
+#. odoo-python
+#: code:addons/account_crypto_ledger/models/policy_texts.py:0
+msgid "Shown as a capital gain."
+msgstr "Se muestra como ganancia de capital."
+
+#. module: account_crypto_ledger
+#. odoo-python
+#: code:addons/account_crypto_ledger/models/policy_texts.py:0
+msgid "Shown as ordinary income."
+msgstr "Se muestra como renta ordinaria."
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields,help:account_crypto_ledger.field_account_crypto_movement__quantity_atomic
+msgid "Signed whole number of the coin's smallest units."
+msgstr "Número entero con signo, en las unidades mínimas del criptoactivo."
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields.selection,name:account_crypto_ledger.selection__account_crypto_place__network__solana
+msgid "Solana"
+msgstr "Solana"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_sale_wizard__target
+msgid "Sold for"
+msgstr "Vendido por"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_price__source
+#: model_terms:ir.ui.view,arch_db:account_crypto_ledger.tax_summary_body
+msgid "Source"
+msgstr "Fuente"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_policy__specific_order_chosen_at
+msgid "Specific Order Chosen At"
+msgstr "Orden permanente: elegida el"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_policy__specific_order_chosen_by
+msgid "Specific Order Chosen By"
+msgstr "Orden permanente: elegida por"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_policy__specific_order_help
+msgid "Specific Order Help"
+msgstr "Orden permanente: opciones"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_policy__specific_order_source
+msgid "Specific Order Source"
+msgstr "Orden permanente: fuente"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields.selection,name:account_crypto_ledger.selection__account_crypto_policy__cost_method__specific
+msgid "Specific identification"
+msgstr "Identificación específica"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_policy__specific_order
+msgid "Standing order for specific identification"
+msgstr "Orden permanente para identificación específica"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_lot__state
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_lot_allocation__state
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_movement__state
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_policy__state
+msgid "State"
+msgstr "Estado"
+
+#. module: account_crypto_ledger
+#: model_terms:ir.ui.view,arch_db:account_crypto_ledger.account_crypto_policy_view_form
+msgid "Still to choose:"
+msgstr "Falta elegir:"
+
+#. module: account_crypto_ledger
+#. odoo-python
+#: code:addons/account_crypto_ledger/wizards/account_crypto_reports.py:0
+msgid "Sub-ledger"
+msgstr "Submayor"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_policy__measurement
+msgid "Subsequent measurement"
+msgstr "Medición posterior"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_log__summary
+msgid "Summary"
+msgstr "Resumen"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_remeasure_wizard__summary_html
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_tax_summary__summary_html
+msgid "Summary Html"
+msgstr "Resumen (HTML)"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields.selection,name:account_crypto_ledger.selection__account_crypto_policy__state__superseded
+msgid "Superseded"
+msgstr "Reemplazada"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_lot_allocation__surplus_released
+msgid "Surplus Released"
+msgstr "Superávit liberado"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_policy__surplus_transfer_chosen_at
+msgid "Surplus Transfer Chosen At"
+msgstr "Traslado del superávit: elegido el"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_policy__surplus_transfer_chosen_by
+msgid "Surplus Transfer Chosen By"
+msgstr "Traslado del superávit: elegido por"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_policy__surplus_transfer_help
+msgid "Surplus Transfer Help"
+msgstr "Traslado del superávit: opciones"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_policy__surplus_transfer_source
+msgid "Surplus Transfer Source"
+msgstr "Traslado del superávit: fuente"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields.selection,name:account_crypto_ledger.selection__account_crypto_place__kind__swap
+msgid "Swap service"
+msgstr "Servicio de intercambio"
+
+#. module: account_crypto_ledger
+#. odoo-python
+#: code:addons/account_crypto_ledger/wizards/account_crypto_remeasure.py:0
+msgid "Target carrying amount"
+msgstr "Valor en libros objetivo"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_holding_line__tax_basis
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_lot__tax_basis
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_opening_line__tax_basis
+msgid "Tax Basis"
+msgstr "Base fiscal"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_lot_allocation__tax_basis_released
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_movement__tax_basis_released
+msgid "Tax Basis Released"
+msgstr "Base fiscal liberada"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_policy__tax_gain_class_chosen_at
+msgid "Tax Gain Class Chosen At"
+msgstr "Clasificación fiscal: elegida el"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_policy__tax_gain_class_chosen_by
+msgid "Tax Gain Class Chosen By"
+msgstr "Clasificación fiscal: elegida por"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_policy__tax_gain_class_help
+msgid "Tax Gain Class Help"
+msgstr "Clasificación fiscal: opciones"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_policy__tax_gain_class_source
+msgid "Tax Gain Class Source"
+msgstr "Clasificación fiscal: fuente"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_policy__tax_gain_timing_chosen_at
+msgid "Tax Gain Timing Chosen At"
+msgstr "Momento de la ganancia fiscal: elegido el"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_policy__tax_gain_timing_chosen_by
+msgid "Tax Gain Timing Chosen By"
+msgstr "Momento de la ganancia fiscal: elegido por"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_policy__tax_gain_timing_help
+msgid "Tax Gain Timing Help"
+msgstr "Momento de la ganancia fiscal: opciones"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_policy__tax_gain_timing_source
+msgid "Tax Gain Timing Source"
+msgstr "Momento de la ganancia fiscal: fuente"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_movement__tax_basis
+msgid "Tax basis of the lots received"
+msgstr "Base fiscal de los lotes recibidos"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_policy__tax_gain_class
+msgid "Tax classification of the gain"
+msgstr "Clasificación de la ganancia fiscal"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_lot_allocation__tax_gain
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_movement__tax_gain
+msgid "Tax gain or loss"
+msgstr "Ganancia o pérdida fiscal"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_lot_allocation__tax_gain_empty
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_movement__tax_gain_empty
+msgid "Tax gain to review"
+msgstr "Ganancia fiscal a revisar"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_lot_allocation__tax_gain_long
+msgid "Tax gain, long term"
+msgstr "Ganancia fiscal, largo plazo"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_lot_allocation__tax_gain_short
+msgid "Tax gain, short term"
+msgstr "Ganancia fiscal, corto plazo"
+
+#. module: account_crypto_ledger
+#: model_terms:ir.ui.view,arch_db:account_crypto_ledger.tax_summary_body
+msgid "Tax gains and losses"
+msgstr "Ganancias y pérdidas fiscales"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_lot_allocation__term
+#: model_terms:ir.ui.view,arch_db:account_crypto_ledger.tax_summary_body
+msgid "Term"
+msgstr "Plazo"
+
+#. module: account_crypto_ledger
+#: model:account.crypto.coin,name:account_crypto_ledger.coin_usdt
+msgid "Tether USD"
+msgstr "Tether USD"
+
+#. module: account_crypto_ledger
+#. odoo-python
+#: code:addons/account_crypto_ledger/wizards/account_crypto_pay.py:0
+msgid "The amount to pay is zero."
+msgstr "El importe a pagar es cero."
+
+#. module: account_crypto_ledger
+#. odoo-python
+#: code:addons/account_crypto_ledger/models/account_crypto_movement.py:0
+msgid "The closing price of %(coin)s for %(date)s is missing."
+msgstr "Falta el precio de cierre de %(coin)s para el %(date)s."
+
+#. module: account_crypto_ledger
+#. odoo-python
+#: code:addons/account_crypto_ledger/models/account_crypto_coin.py:0
+msgid "The code of a crypto asset has 1 to 10 upper-case letters or digits."
+msgstr ""
+"El código de un criptoactivo tiene de 1 a 10 letras mayúsculas o dígitos."
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields,help:account_crypto_ledger.field_account_move_line__crypto_movement_id
+msgid ""
+"The crypto movement whose holding or adjustment amount this item books (spec"
+" R6, R22)."
+msgstr ""
+"El movimiento de criptoactivos cuyo importe de tenencia o de ajuste registra"
+" este apunte (spec R6, R22)."
+
+#. module: account_crypto_ledger
+#. odoo-python
+#: code:addons/account_crypto_ledger/models/account_crypto_policy.py:0
+msgid "The cut-off time is written HH:MM:SS, like 23:59:59."
+msgstr "La hora de corte se escribe HH:MM:SS, por ejemplo 23:59:59."
+
+#. module: account_crypto_ledger
+#. odoo-python
+#: code:addons/account_crypto_ledger/models/account_crypto_policy.py:0
+msgid "The days for long term are a positive whole number."
+msgstr "Los días para largo plazo son un número entero positivo."
+
+#. module: account_crypto_ledger
+#. odoo-python
+#: code:addons/account_crypto_ledger/models/account_crypto_policy.py:0
+msgid ""
+"The estimated costs to sell are a percentage from 0 to 10 with at most 2 "
+"decimals."
+msgstr ""
+"Los costos de venta estimados son un porcentaje de 0 a 10 con 2 decimales "
+"como máximo."
+
+#. module: account_crypto_ledger
+#. odoo-python
+#: code:addons/account_crypto_ledger/models/policy_texts.py:0
+msgid "The exchange's price at the cut-off time, through a connector."
+msgstr "El precio del exchange a la hora de corte, mediante un conector."
+
+#. module: account_crypto_ledger
+#. odoo-python
+#: code:addons/account_crypto_ledger/models/account_crypto_movement.py:0
+msgid "The journal entry does not balance by %s."
+msgstr "El asiento contable no cuadra por %s."
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields,help:account_crypto_ledger.field_account_crypto_movement__lot_snapshot
+msgid "The lots before this movement, to restore them on cancellation."
+msgstr "Los lotes antes de este movimiento, para restaurarlos al anularlo."
+
+#. module: account_crypto_ledger
+#. odoo-python
+#: code:addons/account_crypto_ledger/models/account_crypto_movement.py:0
+msgid "The lots of %(place)s do not hold %(qty)s %(coin)s."
+msgstr "Los lotes de %(place)s no tienen %(qty)s %(coin)s."
+
+#. module: account_crypto_ledger
+#. odoo-python
+#: code:addons/account_crypto_ledger/models/policy_texts.py:0
+msgid "The oldest units are the first to leave."
+msgstr "Las unidades más antiguas son las primeras en salir."
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields,help:account_crypto_ledger.field_account_crypto_movement__paired_movement_id
+msgid "The other side of a transfer or conversion."
+msgstr "El otro lado de un traslado o una conversión."
+
+#. module: account_crypto_ledger
+#. odoo-python
+#: code:addons/account_crypto_ledger/wizards/account_crypto_pay.py:0
+msgid "The payment has no single outstanding line to clear."
+msgstr "El pago no tiene un único apunte pendiente que saldar."
+
+#. module: account_crypto_ledger
+#. odoo-python
+#: code:addons/account_crypto_ledger/models/policy_texts.py:0
+msgid ""
+"The person picks the lots; automatic disposals follow the standing order."
+msgstr ""
+"La persona elige los lotes; las disposiciones automáticas siguen la orden "
+"permanente."
+
+#. module: account_crypto_ledger
+#. odoo-python
+#: code:addons/account_crypto_ledger/wizards/account_crypto_pay.py:0
+msgid "The place belongs to another company than the document."
+msgstr "La ubicación pertenece a una empresa distinta de la del documento."
+
+#. module: account_crypto_ledger
+#. odoo-python
+#: code:addons/account_crypto_ledger/models/account_crypto_movement.py:0
+msgid ""
+"The quantities picked from the lots must add up to the movement's quantity."
+msgstr ""
+"Las cantidades elegidas de los lotes deben sumar la cantidad del movimiento."
+
+#. module: account_crypto_ledger
+#. odoo-python
+#: code:addons/account_crypto_ledger/wizards/account_crypto_pay.py:0
+msgid "The quantity cannot exceed the original receipt's."
+msgstr "La cantidad no puede superar la del cobro original."
+
+#. module: account_crypto_ledger
+#. odoo-python
+#: code:addons/account_crypto_ledger/wizards/account_crypto_operation.py:0
+#: code:addons/account_crypto_ledger/wizards/account_crypto_pay.py:0
+msgid "The quantity must be positive."
+msgstr "La cantidad debe ser positiva."
+
+#. module: account_crypto_ledger
+#. odoo-python
+#: code:addons/account_crypto_ledger/wizards/account_crypto_operation.py:0
+msgid "The quantity received must be positive."
+msgstr "La cantidad recibida debe ser positiva."
+
+#. module: account_crypto_ledger
+#. odoo-python
+#: code:addons/account_crypto_ledger/wizards/account_crypto_reports.py:0
+msgid "The sub-ledger and the ledger agree."
+msgstr "El submayor y el mayor coinciden."
+
+#. module: account_crypto_ledger
+#. odoo-python
+#: code:addons/account_crypto_ledger/models/policy_texts.py:0
+msgid "The surplus stays in equity."
+msgstr "El superávit queda en el patrimonio."
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields,help:account_crypto_ledger.field_account_crypto_lot_allocation__tax_gain_empty
+msgid "The tax policy gives no tax gain for this disposal (R33)."
+msgstr "La política fiscal no da ganancia fiscal para esta disposición (R33)."
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields,help:account_crypto_ledger.field_account_crypto_movement__tax_gain_empty
+msgid ""
+"The tax policy gives no tax gain for this disposal: it is listed for review "
+"with the accountant (R33)."
+msgstr ""
+"La política fiscal no da ganancia fiscal para esta disposición: se lista "
+"para revisarla con el contador (R33)."
+
+#. module: account_crypto_ledger
+#. odoo-python
+#: code:addons/account_crypto_ledger/wizards/account_crypto_pay.py:0
+msgid "This document is not open for a crypto payment or refund."
+msgstr ""
+"Este documento no está abierto para un pago o una devolución en "
+"criptoactivos."
+
+#. module: account_crypto_ledger
+#. odoo-python
+#: code:addons/account_crypto_ledger/models/account_crypto_movement.py:0
+msgid "This movement cannot be cancelled: its lots were already used in %s."
+msgstr "Este movimiento no se puede anular: sus lotes ya se usaron en %s."
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_log__time
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_lot_allocation__movement_time
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_movement__time
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_opening_wizard__time
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_operation_mixin__time
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_other_out_wizard__time
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_pay_wizard__time
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_price__time
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_purchase_wizard__time
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_sale_wizard__time
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_transfer_wizard__time
+msgid "Time"
+msgstr "Hora"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields,help:account_crypto_ledger.field_account_crypto_policy__cutoff_time
+msgid ""
+"Time of day in the company's time zone, HH:MM:SS. Suggestion: 23:59:59."
+msgstr ""
+"Hora del día en la zona horaria de la empresa, HH:MM:SS. Sugerencia: "
+"23:59:59."
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_transfer_wizard__destination_id
+msgid "To"
+msgstr "Hacia"
+
+#. module: account_crypto_ledger
+#: model_terms:ir.ui.view,arch_db:account_crypto_ledger.account_crypto_allocation_view_list
+#: model_terms:ir.ui.view,arch_db:account_crypto_ledger.account_crypto_holding_line_list
+#: model_terms:ir.ui.view,arch_db:account_crypto_ledger.account_crypto_lot_view_list
+#: model_terms:ir.ui.view,arch_db:account_crypto_ledger.account_crypto_movement_view_list
+msgid "Total"
+msgstr "Total"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields.selection,name:account_crypto_ledger.selection__account_crypto_place__network__tron
+msgid "Tron"
+msgstr "Tron"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields,help:account_crypto_ledger.field_account_crypto_opening_wizard__price_text
+#: model:ir.model.fields,help:account_crypto_ledger.field_account_crypto_operation_mixin__price_text
+#: model:ir.model.fields,help:account_crypto_ledger.field_account_crypto_other_out_wizard__price_text
+#: model:ir.model.fields,help:account_crypto_ledger.field_account_crypto_pay_wizard__price_text
+#: model:ir.model.fields,help:account_crypto_ledger.field_account_crypto_purchase_wizard__price_text
+#: model:ir.model.fields,help:account_crypto_ledger.field_account_crypto_sale_wizard__price_text
+#: model:ir.model.fields,help:account_crypto_ledger.field_account_crypto_transfer_wizard__price_text
+msgid "Typed price per unit; recorded as a manual price."
+msgstr "Precio por unidad ingresado; se registra como precio manual."
+
+#. module: account_crypto_ledger
+#. odoo-python
+#: code:addons/account_crypto_ledger/models/account_crypto_place.py:0
+msgid ""
+"Under the IFRS Interpretations Committee's decision of June 2019, a holding "
+"of crypto assets is not cash. Check this account's type with your "
+"accountant."
+msgstr ""
+"Según la decisión del Comité de Interpretaciones de las NIIF de junio de "
+"2019, una tenencia de criptoactivos no es efectivo. Revise el tipo de esta "
+"cuenta con su contador."
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_holding_line__unrecorded_difference
+msgid "Unrecorded Difference"
+msgstr "Diferencia no registrada"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_log__user_id
+msgid "User"
+msgstr "Usuario"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields.selection,name:account_crypto_ledger.selection__account_crypto_policy__cost_method__average
+msgid "Weighted average cost"
+msgstr "Costo promedio ponderado"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_policy__tax_gain_timing
+msgid "When the tax gain arises"
+msgstr "Momento de la ganancia fiscal"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields,help:account_crypto_ledger.field_account_crypto_policy__long_term_days
+msgid ""
+"Whole number of days; a holding longer than this is long term. Suggestion: "
+"365."
+msgstr ""
+"Número entero de días; una tenencia más larga es de largo plazo. Sugerencia:"
+" 365."
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_opening_line__wizard_id
+#: model:ir.model.fields,field_description:account_crypto_ledger.field_account_crypto_remeasure_price__wizard_id
+msgid "Wizard"
+msgstr "Asistente"
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields,help:account_crypto_ledger.field_account_crypto_pay_wizard__settle_in_full
+msgid ""
+"Write off what stays open on the credit note to the crypto refund difference"
+" account (R47)."
+msgstr ""
+"Cancelar lo que queda abierto en la nota de crédito contra la cuenta de "
+"diferencias en devoluciones de criptoactivos (R47)."
+
+#. module: account_crypto_ledger
+#. odoo-python
+#: code:addons/account_crypto_ledger/models/policy_texts.py:0
+msgid "Write-downs are never reversed."
+msgstr "Las rebajas nunca se revierten."
+
+#. module: account_crypto_ledger
+#: model:ir.model.fields.selection,name:account_crypto_ledger.selection__account_crypto_policy__impairment_reversal__yes
+#: model:ir.model.fields.selection,name:account_crypto_ledger.selection__account_crypto_policy__surplus_transfer__yes
+msgid "Yes"
+msgstr "Sí"
