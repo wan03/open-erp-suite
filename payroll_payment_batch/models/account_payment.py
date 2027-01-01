@@ -9,6 +9,11 @@ from .common import PAYROLL_GROUPS
 class AccountPayment(models.Model):
     _inherit = "account.payment"
 
+    # Odoo's point_of_sale looks a module up in this compute, which only
+    # administrators may read: without this, an accountant could not open an order
+    # with payments when the point of sale is installed.
+    available_payment_method_line_ids = fields.Many2many(compute_sudo=True)
+
     payroll_hold_id = fields.Many2one(
         "payroll.payment.hold",
         string="Held amount confirmed paid",

@@ -73,12 +73,10 @@ class HrEmployee(models.Model):
         leave_type = self.env["hr.leave.type"]._l10n_do_vacation_type()
         eve = day - ONE_DAY
         if employees is None:
-            companies = (
-                self.env["res.company"]
-                .sudo()
-                .search([])  # pylint: disable=no-search-all
-                .filtered(lambda c: c.country_id.code == "DO")
-            )
+            # The country of a company is not stored: read it from each
+            Company = self.env["res.company"].sudo()
+            companies = Company.search([])  # pylint: disable=no-search-all
+            companies = companies.filtered(lambda c: c.country_id.code == "DO")
             employees = self.sudo().search(
                 [("company_id", "in", companies.ids)], order="id"
             )

@@ -209,7 +209,9 @@ class TestDominican(DoPaymentCase):
     def test_q5_other_country(self):
         """Question 5 of issue #330: the Labour Code sentence is Dominican; a
         company of another country gets the warning without it."""
-        self.company.country_id = self.env.ref("base.es")
+        # base_vat, when installed, checks the tax ID against the new country
+        company = self.company.with_context(no_vat_validation=True)
+        company.country_id = self.env.ref("base.es")
         warning = self._company()._payroll_date_warning(D(2026, 3, 29))
         self.assertTrue(warning)
         self.assertNotIn("196", warning)

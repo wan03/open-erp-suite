@@ -16,7 +16,7 @@
   such pull request: the session that made the fix has no access to GitHub. Offer the
   fix to OCA/hr; once OCA releases a version that has it, drop this copy, give the
   catalogue entry `source = "oca"` and re-run `scripts/lock`.
-- Version: 19.0.1.4.6, above OCA's release, so that a database that has OCA's 19.0.1.4.3
+- Version: 19.0.1.4.7, above OCA's release, so that a database that has OCA's 19.0.1.4.3
   is updated to this copy. The fixes change no data and need no migration.
 
 ## The failure
@@ -205,3 +205,21 @@ Changes:
   and checks the copy's holidays.
 - `readme/USAGE.md`: a paragraph on who may change a planning; `__manifest__.py`:
   version 19.0.1.4.6.
+
+## Reading whether a version is flexible
+
+Community computes `hr.version.is_flexible` and `is_fully_flexible` in one method. This
+module gives `is_fully_flexible` a compute method of its own, but its
+`_compute_is_flexible()` still calls Community's, which also assigns
+`is_fully_flexible`. Outside that field's own computation the assignment is an ordinary
+`write()`, so reading `is_flexible` changed the version's `write_date` and `write_uid`.
+On a screen that only reads, such as a time off, Odoo runs the request in a read-only
+transaction: it logged "cannot execute UPDATE in a read-only transaction" and ran the
+request again. Found with every module of the suite installed, in the tour of
+`l10n_do_payroll_vacation` that pays a vacation.
+
+- `models/hr_version.py`: `is_fully_flexible` is protected while Community's method
+  runs, so its value is not written.
+- `tests/test_flexible_read.py` (new): reading both fields leaves `write_date` alone;
+  seen failing before the fix.
+- `__manifest__.py`: version 19.0.1.4.7.

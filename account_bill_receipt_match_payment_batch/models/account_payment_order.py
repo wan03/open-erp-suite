@@ -10,7 +10,9 @@ class AccountPaymentOrder(models.Model):
 
     def draft2open(self):
         """R49: do not confirm an order that pays a bill now on receipt hold."""
-        held_lines = self.payment_line_ids.filtered(
+        # As superuser: whoever confirms an order may not read its journal items (a
+        # payroll officer, with payroll_payment_batch).
+        held_lines = self.sudo().payment_line_ids.filtered(
             lambda line: line.move_line_id.move_id.receipt_check_state == "hold"
         )
         if held_lines:

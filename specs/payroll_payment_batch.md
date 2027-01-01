@@ -179,12 +179,15 @@ the **accountant**, and **employees**, current and former.
   changes, when an order is confirmed, approved and its file generated. A violation
   raises P-E1, naming the payslip, the employee and the other orders. Uploading an order
   reconciles its payments with the net-pay items (OCA), so the residual falls by what
-  was paid.
+  was paid. A reconciliation or a payment made by hand that would break the invariant is
+  refused with P-E1 too.
 - **R20.** **Corrections** (our design within CT art. 201, which lists what may be
   deducted from salary [official, S2]): before lines are computed, for each employee of
   the payslips concerned:
   1. the net-pay item of each refund R of an original O is reconciled first with O's
-     net-pay item while O's residual is above zero;
+     net-pay item while O's residual is above zero; this step is skipped while O's
+     amount is held (R24) or in a live order, so that the employee cannot be paid both O
+     and its corrected payslip in full;
   2. what remains of R is reconciled with the net-pay item of O's **corrected payslip**:
      a confirmed, non-refund payslip of the same employee and company with the same
      first and last day as O, confirmed after R and not itself refunded (the oldest if
@@ -195,7 +198,7 @@ the **accountant**, and **employees**, current and former.
      period's pay would be a deduction that art. 201 does not plainly cover; see Q5).
 
   So after a correction, the employee receives in total exactly the corrected net pay
-  (tests 7–9).
+  (tests 7–9). These steps also run when a payslip is confirmed or refunded.
 
 - **R21.** Refunding or cancelling a payslip whose net-pay item has a line in a live
   order is refused with P-E2, naming the order. (`l10n_do_payroll` R77 already refuses
@@ -239,7 +242,7 @@ the **accountant**, and **employees**, current and former.
 - **R29.** A confirmed payroll order has an approval status: **Por aprobar**, then
   **Aprobada** or **Rechazada**. Only an approver may approve or reject. Generating the
   file (or moving to "file generated" with a method that makes no file) requires
-  **Aprobada** (P-E8).
+  **Aprobada** (P-E8), and so does marking the order as uploaded.
 - **R30.** When the company setting **Aprobador distinto de quien prepara** is on (the
   default; our design), the user who confirmed the order cannot approve it (P-E6).
 - **R31.** Rejecting needs a reason; the order goes back to draft (OCA removes its
@@ -266,8 +269,9 @@ the **accountant**, and **employees**, current and former.
 - **R35.** If the fingerprint no longer matches (a line or amount changed, an account's
   number, bank or holder name was edited), the approval is void: status back to **Por
   aprobar**, a chatter message says so without amounts, and R29 blocks the file until a
-  new approval. Community's own lock (number and partner of a trusted account cannot
-  change while trusted) stays.
+  new approval; an order whose file was already generated can be approved again.
+  Community's own lock (number and partner of a trusted account cannot change while
+  trusted) stays.
 - **R36.** When an order is uploaded, each line stores a snapshot of its account:
   sanitised number, bank, holder name.
 

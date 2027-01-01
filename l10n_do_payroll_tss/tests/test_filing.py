@@ -172,7 +172,9 @@ class TestChecks(TssCase):
         self.frank.l10n_do_tss_first_names = "Frank"
 
         with self.subTest(check="T-E1"):
-            self.company.vat = "19900001"
+            # base_vat, when installed, refuses a number with a wrong length
+            company = self.company.with_context(no_vat_validation=True)
+            company.vat = "19900001"
             filing = self.filing()
             self.spanish(filing).action_check()
             self.assertEqual(
@@ -182,7 +184,7 @@ class TestChecks(TssCase):
             )
             with self.assertRaises(UserError):
                 filing.action_generate()
-            self.company.vat = "199000013"
+            company.vat = "199000013"
         self.assertFalse(self.checks(self.filing(), severity="error"))
 
     def test_r47_line_checks(self):
