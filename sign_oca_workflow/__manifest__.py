@@ -30,6 +30,9 @@
         "web.assets_tests": [
             # sign_oca 19.0.1.1.0.2 ships a test file written for the removed
             # legacy tour API; it fails to load in every back-end tour.
+            # Listed first, so that removing it works when another module has
+            # removed it already.
+            "sign_oca/static/src/tests/sign_tour.esm.js",
             ("remove", "sign_oca/static/src/tests/sign_tour.esm.js"),
             "sign_oca_workflow/static/tests/tours/sign_oca_workflow_tour.esm.js",
         ],

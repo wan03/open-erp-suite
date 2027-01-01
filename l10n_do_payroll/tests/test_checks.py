@@ -92,7 +92,7 @@ class TestChecks(DoChecksCase):
         stops the confirmation with D-C2; a check-digit warning is not added."""
         employee = self._employee("Eva Sinpapeles Cruz", 60000.0, nss="199000021")
         slip = self.payslip(employee, 2026, 3, compute=False)
-        for cedula in ("9990000001", "999000000111", "999000000AB", "ABC-1234567"):
+        for cedula in ("9990000001", "999000000111", "9990000AB01", "ABC-1234567"):
             with self.subTest(cedula=cedula):
                 employee.identification_id = cedula
                 slip.compute_sheet()

@@ -9,7 +9,6 @@
 import {beforeEach} from "@odoo/hoot";
 import {patchTranslations} from "@web/../tests/web_test_helpers";
 
-// Prettier-ignore
 export const DAY_SCREEN_ES = {
     "%(n)s not applied": "%(n)s no aplicados",
     "%(n)s of at most %(max)s photos": "%(n)s de %(max)s fotos como máximo",

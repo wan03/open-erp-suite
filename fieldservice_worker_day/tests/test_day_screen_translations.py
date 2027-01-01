@@ -2,18 +2,23 @@
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
 """Section 1 and R3: every string of the day screen is in Spanish."""
 
+import json
+import re
+
 from odoo.tests import TransactionCase, tagged
 
 from ..controllers.day_screen import day_screen_catalogue
 from .day_screen_catalogue import (
     FIXTURE_PATH,
+    FIXTURE_START,
     PO_PATH,
     POT_PATH,
-    fixture_source,
     javascript_catalogue,
     read_catalog,
     source_terms,
 )
+
+FIXTURE_ENTRY = re.compile(r'(?:"((?:[^"\\]|\\.)*)"|(\w+)):\s*"((?:[^"\\]|\\.)*)"')
 
 # The Spanish texts the spec writes for the day screen (sections J-P and R),
 # with the placeholders the implementation uses. Oracle for es.po.
@@ -135,8 +140,16 @@ class TestDayScreenTranslations(TransactionCase):
 
     def test_catalogue_fixture_matches_es_po(self):
         """The unit tests' Spanish fixture is generated from es.po."""
+        # The entries, not their layout: prettier wraps the long ones and takes
+        # the quotes off single words.
+        text = FIXTURE_PATH.read_text(encoding="utf-8")
+        body = text[text.index(FIXTURE_START) + len(FIXTURE_START) :]
+        entries = {
+            json.loads(f'"{quoted or bare}"'): json.loads(f'"{spanish}"')
+            for quoted, bare, spanish in FIXTURE_ENTRY.findall(body)
+        }
         self.assertEqual(
-            FIXTURE_PATH.read_text(encoding="utf-8"),
-            fixture_source(javascript_catalogue()),
-            "Run: python fieldservice_worker_day/tests/test_day_screen_translations.py",
+            entries,
+            javascript_catalogue(),
+            "Run: python3 fieldservice_worker_day/tests/day_screen_catalogue.py",
         )
