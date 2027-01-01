@@ -70,9 +70,7 @@ class TestRun(ProfitSharingCase):
             self.line_of(run, self.ana).daily_salary, 60000.0 / 23.83, places=6
         )
         self.assertFalse(self.checks(run, "P-W2"))
-        self.assertEqual(
-            sorted(run.decision_ids.mapped("code")), ["DP1", "DP2", "DP3"]
-        )
+        self.assertEqual(sorted(run.decision_ids.mapped("code")), ["DP1", "DP2", "DP3"])
 
     def test_23_pool_below_the_caps(self):
         """Test 23 (R57): when the pool does not cover the caps, each share is
@@ -251,8 +249,7 @@ class TestRun(ProfitSharingCase):
         self.assertEqual(info.severity, "info")
         self.assertEqual(
             self.spanish(info).message,
-            "El beneficio neto es cero o negativo: no hay participación que "
-            "repartir.",
+            "El beneficio neto es cero o negativo: no hay participación que repartir.",
         )
         run.with_user(self.manager).action_confirm()
         self.assertEqual(run.state, "confirmed")
@@ -283,9 +280,7 @@ class TestRun(ProfitSharingCase):
         with self.assertRaises(AccessError), mute_logger("odoo.models"):
             run.with_user(self.officer).action_confirm()
         run.with_user(self.manager).action_confirm()
-        self.assertEqual(
-            (run.state, run.confirmed_by_id), ("confirmed", self.manager)
-        )
+        self.assertEqual((run.state, run.confirmed_by_id), ("confirmed", self.manager))
         self.assertTrue(run.report_attachment_id)
         self.assertEqual(run.report_attachment_id.res_id, run.id)
         self.assertIn(b"113,302.56", run.report_attachment_id.raw)
@@ -390,9 +385,9 @@ class TestRun(ProfitSharingCase):
         with self.assertRaises(AccessError), mute_logger("odoo.models"):
             kind.with_user(self.officer).write({"l10n_do_indefinite": False})
         self.assertEqual(
-            self.spanish(kind)._fields["l10n_do_indefinite"].get_description(
-                self.spanish(kind).env
-            )["string"],
+            self.spanish(kind)
+            ._fields["l10n_do_indefinite"]
+            .get_description(self.spanish(kind).env)["string"],
             "Por tiempo indefinido (CT art. 223)",
         )
 

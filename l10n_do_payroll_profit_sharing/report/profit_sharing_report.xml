@@ -32,34 +32,38 @@
                             <tr>
                                 <th>Company</th>
                                 <td><span t-field="run.company_id.name" /> (RNC <span
-                                        t-field="run.company_id.vat"
-                                    />)</td>
+                                    t-field="run.company_id.vat"
+                                />)</td>
                             </tr>
                             <tr>
                                 <th>Fiscal year</th>
                                 <td><span
-                                        t-out="run.date_from.strftime('%d/%m/%Y')"
-                                    /> – <span
-                                        t-out="run.date_to.strftime('%d/%m/%Y')"
-                                    /></td>
+                                    t-out="run.date_from.strftime('%d/%m/%Y')"
+                                /> – <span
+                                    t-out="run.date_to.strftime('%d/%m/%Y')"
+                                /></td>
                             </tr>
                             <tr>
                                 <th>Net profit before ISR</th>
-                                <td><span
-                                        t-out="'{:,.2f}'.format(run.profit)"
-                                    /> (<span t-field="run.profit_source" />)</td>
+                                <td><span t-out="'{:,.2f}'.format(run.profit)" /> (<span
+                                    t-field="run.profit_source"
+                                />)</td>
                             </tr>
                             <tr>
                                 <th>Amount to share</th>
-                                <td><span t-out="'{:,.2f}'.format(run.amount_to_share)" /> (<span
-                                        t-out="'{:g}'.format(run.percentage)"
-                                    /> %)</td>
+                                <td><span
+                                    t-out="'{:,.2f}'.format(run.amount_to_share)"
+                                /> (<span
+                                    t-out="'{:g}'.format(run.percentage)"
+                                /> %)</td>
                             </tr>
                             <tr>
                                 <th>Payment date</th>
-                                <td><span
+                                <td>
+                                    <span
                                         t-out="run.payment_date.strftime('%d/%m/%Y')"
-                                    /></td>
+                                    />
+                                </td>
                             </tr>
                         </table>
                         <p t-if="run.no_sharing">Without profit sharing.</p>
@@ -80,47 +84,61 @@
                             </thead>
                             <tbody>
                                 <tr t-foreach="run.line_ids" t-as="line">
-                                    <td><span t-field="line.employee_id.name" /></td>
-                                    <td><span
+                                    <td>
+                                        <span t-field="line.employee_id.name" />
+                                    </td>
+                                    <td>
+                                        <span
                                             t-out="line.service_start and line.service_start.strftime('%d/%m/%Y')"
-                                        /></td>
-                                    <td class="text-end"><span
-                                            t-out="line.service_years"
-                                        /></td>
-                                    <td class="text-end"><span t-out="line.days" /></td>
+                                        />
+                                    </td>
+                                    <td class="text-end">
+                                        <span t-out="line.service_years" />
+                                    </td>
+                                    <td class="text-end">
+                                        <span t-out="line.days" />
+                                    </td>
                                     <td>
                                         <span t-if="line.whole_year">Yes</span>
                                         <span t-else="">No</span>
                                     </td>
-                                    <td class="text-end"><span
+                                    <td class="text-end">
+                                        <span
                                             t-out="'{:,.2f}'.format(line.ordinary_salary)"
-                                        /></td>
-                                    <td class="text-end"><span
+                                        />
+                                    </td>
+                                    <td class="text-end">
+                                        <span
                                             t-out="'{:,.6f}'.format(line.daily_salary)"
-                                        /></td>
-                                    <td class="text-end"><span
-                                            t-out="'{:,.2f}'.format(line.cap)"
-                                        /></td>
-                                    <td class="text-end"><span
-                                            t-out="'{:,.2f}'.format(line.share)"
-                                        /></td>
-                                    <td class="text-end"><span
-                                            t-out="'{:,.2f}'.format(line.infotep)"
-                                        /></td>
+                                        />
+                                    </td>
+                                    <td class="text-end">
+                                        <span t-out="'{:,.2f}'.format(line.cap)" />
+                                    </td>
+                                    <td class="text-end">
+                                        <span t-out="'{:,.2f}'.format(line.share)" />
+                                    </td>
+                                    <td class="text-end">
+                                        <span t-out="'{:,.2f}'.format(line.infotep)" />
+                                    </td>
                                 </tr>
                             </tbody>
                             <tfoot>
                                 <tr>
                                     <th colspan="7">Totals</th>
-                                    <th class="text-end"><span
-                                            t-out="'{:,.2f}'.format(run.total_cap)"
-                                        /></th>
-                                    <th class="text-end"><span
+                                    <th class="text-end">
+                                        <span t-out="'{:,.2f}'.format(run.total_cap)" />
+                                    </th>
+                                    <th class="text-end">
+                                        <span
                                             t-out="'{:,.2f}'.format(run.total_share)"
-                                        /></th>
-                                    <th class="text-end"><span
+                                        />
+                                    </th>
+                                    <th class="text-end">
+                                        <span
                                             t-out="'{:,.2f}'.format(run.total_infotep)"
-                                        /></th>
+                                        />
+                                    </th>
                                 </tr>
                             </tfoot>
                         </table>
@@ -128,16 +146,16 @@
                         <ul>
                             <li t-foreach="run.decision_ids" t-as="decision">
                                 <span t-out="decision.code" />: <span
-                                    t-out="decision.option_name"
-                                /> (<span t-out="decision.adviser" />)
+                                t-out="decision.option_name"
+                            /> (<span t-out="decision.adviser" />)
                             </li>
                         </ul>
                         <p t-foreach="run.check_ids" t-as="check">
                             <span t-out="check.code" />: <span t-out="check.message" />
                         </p>
-                        <p>Confirmed by <span t-field="run.confirmed_by_id.name" /> on <span
-                                t-field="run.confirmed_at"
-                            />.</p>
+                        <p>Confirmed by <span
+                            t-field="run.confirmed_by_id.name"
+                        /> on <span t-field="run.confirmed_at" />.</p>
                     </div>
                 </t>
             </t>

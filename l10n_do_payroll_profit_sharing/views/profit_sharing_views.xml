@@ -29,7 +29,11 @@
         <field name="arch" type="xml">
             <search>
                 <field name="name" />
-                <field name="line_ids" string="Employee" filter_domain="[('line_ids.employee_id', 'ilike', self)]" />
+                <field
+                    name="line_ids"
+                    string="Employee"
+                    filter_domain="[('line_ids.employee_id', 'ilike', self)]"
+                />
                 <filter
                     name="not_confirmed"
                     string="Not confirmed"
@@ -97,7 +101,11 @@
                         class="oe_inline"
                     /> warnings: see the tab «Checks».
                     </div>
-                    <div class="alert alert-info" role="alert" invisible="not no_sharing">
+                    <div
+                        class="alert alert-info"
+                        role="alert"
+                        invisible="not no_sharing"
+                    >
                         Without profit sharing: the net profit is zero or negative.
                     </div>
                     <div class="oe_title">
@@ -107,23 +115,48 @@
                     </div>
                     <group>
                         <group>
-                            <field name="company_id" groups="base.group_multi_company" readonly="state not in ('draft', 'computed')" />
-                            <field name="date_from" readonly="state not in ('draft', 'computed')" />
-                            <field name="date_to" readonly="state not in ('draft', 'computed')" />
-                            <field name="payment_date" readonly="state not in ('draft', 'computed')" />
+                            <field
+                                name="company_id"
+                                groups="base.group_multi_company"
+                                readonly="state not in ('draft', 'computed')"
+                            />
+                            <field
+                                name="date_from"
+                                readonly="state not in ('draft', 'computed')"
+                            />
+                            <field
+                                name="date_to"
+                                readonly="state not in ('draft', 'computed')"
+                            />
+                            <field
+                                name="payment_date"
+                                readonly="state not in ('draft', 'computed')"
+                            />
                             <field name="corrects_id" invisible="not corrects_id" />
                         </group>
                         <group>
                             <field name="currency_id" invisible="1" />
-                            <field name="profit" readonly="state not in ('draft', 'computed')" />
-                            <field name="profit_source" readonly="state not in ('draft', 'computed')" />
+                            <field
+                                name="profit"
+                                readonly="state not in ('draft', 'computed')"
+                            />
+                            <field
+                                name="profit_source"
+                                readonly="state not in ('draft', 'computed')"
+                            />
                             <field
                                 name="profit_attachment_ids"
                                 widget="many2many_binary"
                                 readonly="state not in ('draft', 'computed')"
                             />
-                            <field name="amount_to_share" invisible="state == 'draft'" />
-                            <field name="confirmed_by_id" invisible="not confirmed_by_id" />
+                            <field
+                                name="amount_to_share"
+                                invisible="state == 'draft'"
+                            />
+                            <field
+                                name="confirmed_by_id"
+                                invisible="not confirmed_by_id"
+                            />
                             <field name="confirmed_at" invisible="not confirmed_at" />
                             <field
                                 name="report_attachment_id"

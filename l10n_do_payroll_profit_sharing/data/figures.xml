@@ -4,8 +4,5 @@
 <odoo>
     <!-- R54, R55, R59: adds the shipped figures that are missing; never changes a
          version that exists. Runs on install and on every update. -->
-    <function
-        model="base.time.parameter"
-        name="_l10n_do_profit_sharing_load_figures"
-    />
+    <function model="base.time.parameter" name="_l10n_do_profit_sharing_load_figures" />
 </odoo>

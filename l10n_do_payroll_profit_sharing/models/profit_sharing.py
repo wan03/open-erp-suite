@@ -147,8 +147,7 @@ class ProfitSharing(models.Model):
     profit_source = fields.Char(
         string="Source of the profit",
         tracking=True,
-        help="Where the profit comes from, for example the IR-2 return of the "
-        "year.",
+        help="Where the profit comes from, for example the IR-2 return of the year.",
     )
     profit_attachment_ids = fields.Many2many(
         "ir.attachment",
@@ -244,9 +243,7 @@ class ProfitSharing(models.Model):
 
     @api.model
     def _l10n_do_today(self):
-        return self.env.context.get("l10n_do_today") or fields.Date.context_today(
-            self
-        )
+        return self.env.context.get("l10n_do_today") or fields.Date.context_today(self)
 
     @api.model
     def _l10n_do_last_closed_year(self, company):
@@ -398,9 +395,7 @@ class ProfitSharing(models.Model):
                 )
             )
         if self.date_from >= self.date_to:
-            raise UserError(
-                self.env._("The fiscal year must end after it starts.")
-            )
+            raise UserError(self.env._("The fiscal year must end after it starts."))
         figures, decisions = Collector(), Collector()
         day = self.date_to
         Decision = self.env["l10n_do.payroll.decision"]
@@ -416,8 +411,10 @@ class ProfitSharing(models.Model):
                 )
             )
         service_rule = Decision.l10n_do_get_decision("DP2", day, company, decisions)
-        if not self.env["hr.contract.type"].sudo().search_count(
-            [("l10n_do_indefinite", "=", True)], limit=1
+        if (
+            not self.env["hr.contract.type"]
+            .sudo()
+            .search_count([("l10n_do_indefinite", "=", True)], limit=1)
         ):
             raise UserError(
                 self.env._(
@@ -449,9 +446,7 @@ class ProfitSharing(models.Model):
         self._l10n_do_raise_missing(figures, decisions)
         if lines:
             checks += self._l10n_do_split(lines, pool)
-            rate = self._l10n_do_figure(
-                "DO_INFOTEP_BONIF", self.payment_date, figures
-            )
+            rate = self._l10n_do_figure("DO_INFOTEP_BONIF", self.payment_date, figures)
             self._l10n_do_raise_missing(figures, decisions)
             for line in lines:
                 line["infotep"] = float(
@@ -471,21 +466,16 @@ class ProfitSharing(models.Model):
                     ),
                 )
             )
-        checks += [
-            ("warning", code, message) for code, message in figures.warnings
-        ]
+        checks += [("warning", code, message) for code, message in figures.warnings]
         return {
             "state": "computed",
             "amount_to_share": float(pool),
             "percentage": float(percentage or 0),
             "divisor": float(divisor or 0),
-            "line_ids": [Command.clear()]
-            + [Command.create(line) for line in lines],
+            "line_ids": [Command.clear()] + [Command.create(line) for line in lines],
             "check_ids": [Command.clear()]
             + [
-                Command.create(
-                    {"severity": severity, "code": code, "message": message}
-                )
+                Command.create({"severity": severity, "code": code, "message": message})
                 for severity, code, message in checks
             ],
             "decision_ids": [Command.clear()]
@@ -552,9 +542,7 @@ class ProfitSharing(models.Model):
         """R56, R64: each worker's line, without the share."""
         versions = self._l10n_do_versions()
         days_by_service = {
-            False: self._l10n_do_figure(
-                "DO_BONIF_DIAS_MENOS_3", self.date_to, figures
-            ),
+            False: self._l10n_do_figure("DO_BONIF_DIAS_MENOS_3", self.date_to, figures),
             True: self._l10n_do_figure("DO_BONIF_DIAS_3_O_MAS", self.date_to, figures),
         }
         lines = []
@@ -641,9 +629,7 @@ class ProfitSharing(models.Model):
                 and p.contract_id.contract_type_id.l10n_do_indefinite
             )
         )
-        return cents(
-            sum((p._l10n_do_ordinary_lines() for p in payslips), ZERO)
-        )
+        return cents(sum((p._l10n_do_ordinary_lines() for p in payslips), ZERO))
 
     def _l10n_do_split(self, lines, pool):
         """R57: each worker gets the cap if the pool covers the sum of the
@@ -762,7 +748,6 @@ class ProfitSharing(models.Model):
             "views": [(False, "form")],
             "target": "current",
         }
-
 
     # Crear pagos (R66) ----------------------------------------------------------------
 
@@ -930,9 +915,7 @@ class ProfitSharingPart(models.AbstractModel):
     @api.model_create_multi
     def create(self, vals_list):
         ids = {vals.get("run_id") for vals in vals_list if vals.get("run_id")}
-        self._l10n_do_check_runs(
-            self.env["l10n_do.payroll.profit.sharing"].browse(ids)
-        )
+        self._l10n_do_check_runs(self.env["l10n_do.payroll.profit.sharing"].browse(ids))
         return super().create(vals_list)
 
     def write(self, vals):
@@ -973,9 +956,7 @@ class ProfitSharingLine(models.Model):
     service_years = fields.Integer(string="Years of service")
     days = fields.Integer()
     whole_year = fields.Boolean(string="Whole fiscal year")
-    ordinary_salary = fields.Float(
-        string="Ordinary salary of the year", digits=(16, 2)
-    )
+    ordinary_salary = fields.Float(string="Ordinary salary of the year", digits=(16, 2))
     daily_salary = fields.Float(digits=(16, 6))
     cap = fields.Float(digits=(16, 2))
     share = fields.Float(digits=(16, 2))
