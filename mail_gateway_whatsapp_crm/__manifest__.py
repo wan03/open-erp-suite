@@ -4,7 +4,7 @@
     "name": "WhatsApp on leads, quotations and invoices",
     "summary": "WhatsApp buttons on leads, sales orders and invoices, contacts "
     "created from leads, and leads from new WhatsApp conversations",
-    "version": "19.0.1.0.0",
+    "version": "19.0.1.1.0",
     "category": "Sales/CRM",
     "website": "https://github.com/wan03/open-erp-suite",
     "author": "open-erp-suite contributors",
@@ -20,6 +20,9 @@
     ],
     "demo": ["demo/mail_whatsapp_template_demo.xml"],
     "assets": {
+        "web.assets_backend": [
+            "mail_gateway_whatsapp_crm/static/src/js/channel_commands.esm.js",
+        ],
         "web.assets_tests": [
             "mail_gateway_whatsapp_crm/static/src/js/tours/*.esm.js",
         ],

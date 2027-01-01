@@ -80,6 +80,17 @@
                         >A change of a protected setting waits for the approval of another administrator.</span>
                     </div>
                     <div
+                        class="alert alert-danger o_crypto_key_refused"
+                        role="alert"
+                        invisible="not key_refused_at"
+                    >
+                        <strong>The exchange refused the key</strong>
+                        <field name="key_refused_at" readonly="1" />
+                        <field name="key_refused_reason" readonly="1" />
+                        <span
+                        >The account is back in dry run. Check the key's permissions; once the check passes, a person can turn off dry run.</span>
+                    </div>
+                    <div
                         class="alert alert-danger o_crypto_access_warning"
                         role="alert"
                         invisible="not access_warning"

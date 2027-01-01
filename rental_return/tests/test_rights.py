@@ -16,6 +16,37 @@ class TestRights(RentalReturnCommon):
         self.assertIn(self.env.ref("sales_team.group_sale_salesman"), group.implied_ids)
         self.assertIn(self.env.ref("base.user_admin"), group.all_user_ids)
 
+    def test_r5_manager_reviews_team_charges(self):
+        """R5, maintainer's answer 3 on #269: a charges and deposits manager
+        reviews the charges of the whole team, so the group gives the rights
+        on every salesperson's orders (all leads)."""
+        group = self.env.ref("rental_return.group_rental_charge_manager")
+        self.assertIn(
+            self.env.ref("sales_team.group_sale_salesman_all_leads"),
+            group.all_implied_ids,
+        )
+        manager = self._create_user(
+            "u_mgr_team",
+            "Gestora del Equipo Ficticia",
+            "rental_return.group_rental_charge_manager",
+        )
+        order, rental = self._rental_ra()
+        self.assertEqual(order.user_id, self.user_sal)
+        wizard = self._return_wizard(order, "2027-03-03 16:00", user=self.user_sal)
+        wizard.line_ids.write(
+            {
+                "qty_good": 1,
+                "qty_damaged": 1,
+                "damage_amount": 1000.0,
+                "damage_reason": "Carcasa abollada",
+            }
+        )
+        self._confirm_wizard(wizard, "2027-03-03 16:00")
+        charge = rental.charge_ids.with_user(manager)
+        self.assertEqual(charge.order_id.with_user(manager).name, order.name)
+        charge.action_confirm()
+        self.assertEqual(charge.state, "confirmed")
+
     def test_t26_stock_user_records_returns_and_losses(self):
         """T26 (R5): a stock user records a return with damage and a loss;
         the charges are created "To review"."""

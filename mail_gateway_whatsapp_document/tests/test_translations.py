@@ -78,3 +78,18 @@ class TestTranslations(WhatsAppCommon):
         summary = consent._whatsapp_summary()
         self.assertTrue(summary.startswith("Aceptó el "), summary)
         self.assertNotIn("(", summary)
+
+    def test_s1_route_labels(self):
+        """S1-R1, S1-R5 (specs/mail_gateway_whatsapp_helpdesk.md, section 11):
+        the route field, its value and its help are in Spanish."""
+        field = self.env_es["mail.gateway"]._fields["whatsapp_route"]
+        self.assertEqual(
+            field._description_string(self.env_es), "Mensajes nuevos sin documento"
+        )
+        self.assertEqual(
+            field._description_help(self.env_es),
+            "Un número atiende ventas o soporte, nunca ambos. Para ambos use dos "
+            "números.",
+        )
+        values = dict(field._description_selection(self.env_es))
+        self.assertEqual(values["none"], "Solo en la conversación")

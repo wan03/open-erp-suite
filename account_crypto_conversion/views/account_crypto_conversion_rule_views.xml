@@ -29,7 +29,15 @@
                         name="action_run_now"
                         type="object"
                         string="Run now"
-                        invisible="not id or not active"
+                        invisible="not id or not active or refused_conversion_id"
+                        groups="account_crypto_ledger.group_crypto_manager"
+                    />
+                    <button
+                        name="action_retry"
+                        type="object"
+                        string="Retry"
+                        class="btn-primary"
+                        invisible="not refused_conversion_id or not active"
                         groups="account_crypto_ledger.group_crypto_manager"
                     />
                 </header>
@@ -110,6 +118,10 @@
                             <field name="next_run" invisible="trigger != 'schedule'" />
                             <field name="queue_display" />
                             <field name="last_run_at" />
+                            <field
+                                name="refused_conversion_id"
+                                invisible="not refused_conversion_id"
+                            />
                         </group>
                     </group>
                     <field name="conversion_ids" readonly="1">

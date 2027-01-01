@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!-- Copyright 2026 open-erp-suite contributors
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <record id="rental_deposit_override_wizard_view_form" model="ir.ui.view">
+        <field name="name">rental.deposit.override.wizard.form</field>
+        <field name="model">rental.deposit.override.wizard</field>
+        <field name="arch" type="xml">
+            <form>
+                <p>
+                    The items can be handed over once without the deposit. The
+                    deposit stays requested.
+                </p>
+                <group>
+                    <field name="order_id" />
+                    <field name="reason" />
+                </group>
+                <footer>
+                    <button
+                        name="action_confirm"
+                        type="object"
+                        string="Authorise"
+                        class="btn-primary"
+                        data-hotkey="q"
+                    />
+                    <button special="cancel" string="Cancel" data-hotkey="x" />
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>
