@@ -1,0 +1,538 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* l10n_do_payroll_vacation
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2027-01-01 04:58+0000\n"
+"PO-Revision-Date: 2027-01-01 04:58+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: l10n_do_payroll_vacation
+#. odoo-python
+#: code:addons/l10n_do_payroll_vacation/models/hr_payslip.py:0
+msgid ""
+"%(days)s days of the vacation from %(date)s were paid before, with a "
+"vacation that was shortened or cancelled."
+msgstr ""
+
+#. module: l10n_do_payroll_vacation
+#. odoo-python
+#: code:addons/l10n_do_payroll_vacation/models/hr_payslip.py:0
+msgid "%(days)s days × %(rate)s"
+msgstr ""
+
+#. module: l10n_do_payroll_vacation
+#. odoo-python
+#: code:addons/l10n_do_payroll_vacation/models/hr_leave_allocation.py:0
+msgid "%(employee)s already has an opening vacation balance."
+msgstr ""
+
+#. module: l10n_do_payroll_vacation
+#. odoo-python
+#: code:addons/l10n_do_payroll_vacation/models/hr_leave_allocation.py:0
+msgid ""
+"%(employee)s has %(days)s vacation days acquired on %(date)s not taken after"
+" six months (Labour Code art. 188)."
+msgstr ""
+
+#. module: l10n_do_payroll_vacation
+#. odoo-python
+#: code:addons/l10n_do_payroll_vacation/models/hr_leave.py:0
+msgid ""
+"%(employee)s is a minor and their vacation cannot be split (Labour Code art."
+" 177)."
+msgstr ""
+
+#. module: l10n_do_payroll_vacation
+#. odoo-python
+#: code:addons/l10n_do_payroll_vacation/models/hr_leave.py:0
+msgid "%(start)s to %(end)s (%(days)s days)"
+msgstr ""
+
+#. module: l10n_do_payroll_vacation
+#: model:ir.actions.report,print_report_name:l10n_do_payroll_vacation.action_report_vacation_plan
+msgid "'Plan de vacaciones %s' % object.year"
+msgstr ""
+
+#. module: l10n_do_payroll_vacation
+#: model:ir.model.fields.selection,name:l10n_do_payroll_vacation.selection__hr_leave_allocation__l10n_do_vacation_rule__14
+msgid "14 days (anniversaries 1 to 4)"
+msgstr ""
+
+#. module: l10n_do_payroll_vacation
+#: model:ir.model.fields.selection,name:l10n_do_payroll_vacation.selection__hr_leave_allocation__l10n_do_vacation_rule__18
+msgid "18 days (from the 5th anniversary)"
+msgstr ""
+
+#. module: l10n_do_payroll_vacation
+#: model:l10n_do.payroll.decision,condition:l10n_do_payroll_vacation.decision_d18
+msgid ""
+"A vacation includes a Saturday of a schedule whose Saturday is shorter than "
+"the other days."
+msgstr ""
+
+#. module: l10n_do_payroll_vacation
+#: model:ir.model.fields,field_description:l10n_do_payroll_vacation.field_l10n_do_payroll_vacation_opening__date
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll_vacation.hr_leave_allocation_view_list_pending
+msgid "Acquired on"
+msgstr ""
+
+#. module: l10n_do_payroll_vacation
+#. odoo-python
+#: code:addons/l10n_do_payroll_vacation/models/hr_leave_allocation.py:0
+msgid "An opening vacation balance is an allocation of vacation."
+msgstr ""
+
+#. module: l10n_do_payroll_vacation
+#: model:ir.model.fields,field_description:l10n_do_payroll_vacation.field_hr_leave_allocation__l10n_do_service_year
+msgid "Anniversary"
+msgstr ""
+
+#. module: l10n_do_payroll_vacation
+#: model:l10n_do.payroll.decision.option,name:l10n_do_payroll_vacation.decision_d18_dia_completo
+msgid "As a whole day"
+msgstr ""
+
+#. module: l10n_do_payroll_vacation
+#: model:l10n_do.payroll.decision.option,name:l10n_do_payroll_vacation.decision_d18_medio_dia
+msgid "As half a day"
+msgstr ""
+
+#. module: l10n_do_payroll_vacation
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll_vacation.vacation_opening_view_form
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll_vacation.vacation_plan_view_form
+msgid "Cancel"
+msgstr ""
+
+#. module: l10n_do_payroll_vacation
+#. odoo-python
+#: code:addons/l10n_do_payroll_vacation/wizards/pay_vacation.py:0
+msgid "Choose the regular payslip."
+msgstr ""
+
+#. module: l10n_do_payroll_vacation
+#: model:ir.model.fields,field_description:l10n_do_payroll_vacation.field_l10n_do_payroll_vacation_plan__company_id
+msgid "Company"
+msgstr ""
+
+#. module: l10n_do_payroll_vacation
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll_vacation.vacation_opening_view_form
+msgid "Create"
+msgstr ""
+
+#. module: l10n_do_payroll_vacation
+#: model:ir.model.fields,field_description:l10n_do_payroll_vacation.field_l10n_do_payroll_vacation_opening__create_uid
+#: model:ir.model.fields,field_description:l10n_do_payroll_vacation.field_l10n_do_payroll_vacation_plan__create_uid
+msgid "Created by"
+msgstr ""
+
+#. module: l10n_do_payroll_vacation
+#: model:ir.model.fields,field_description:l10n_do_payroll_vacation.field_l10n_do_payroll_vacation_opening__create_date
+#: model:ir.model.fields,field_description:l10n_do_payroll_vacation.field_l10n_do_payroll_vacation_plan__create_date
+msgid "Created on"
+msgstr ""
+
+#. module: l10n_do_payroll_vacation
+#. odoo-python
+#: code:addons/l10n_do_payroll_vacation/wizards/vacation_plan.py:0
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll_vacation.report_vacation_plan
+msgid "Cédula"
+msgstr ""
+
+#. module: l10n_do_payroll_vacation
+#: model:ir.model.fields,field_description:l10n_do_payroll_vacation.field_l10n_do_payroll_vacation_opening__number_of_days
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll_vacation.hr_leave_allocation_view_list_pending
+msgid "Days"
+msgstr ""
+
+#. module: l10n_do_payroll_vacation
+#: model:ir.model.fields,field_description:l10n_do_payroll_vacation.field_hr_leave_allocation__l10n_do_vacation_remaining
+msgid "Days not taken"
+msgstr ""
+
+#. module: l10n_do_payroll_vacation
+#: model:ir.model.fields,field_description:l10n_do_payroll_vacation.field_hr_employee__display_name
+#: model:ir.model.fields,field_description:l10n_do_payroll_vacation.field_hr_leave__display_name
+#: model:ir.model.fields,field_description:l10n_do_payroll_vacation.field_hr_leave_allocation__display_name
+#: model:ir.model.fields,field_description:l10n_do_payroll_vacation.field_hr_leave_type__display_name
+#: model:ir.model.fields,field_description:l10n_do_payroll_vacation.field_l10n_do_payroll_vacation_opening__display_name
+#: model:ir.model.fields,field_description:l10n_do_payroll_vacation.field_l10n_do_payroll_vacation_plan__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: l10n_do_payroll_vacation
+#: model:ir.actions.server,name:l10n_do_payroll_vacation.cron_vacation_entitlement_ir_actions_server
+msgid "Dominican payroll: vacation earned on anniversaries"
+msgstr ""
+
+#. module: l10n_do_payroll_vacation
+#: model:ir.model.fields,field_description:l10n_do_payroll_vacation.field_hr_leave__l10n_do_vacation
+#: model:ir.model.fields,field_description:l10n_do_payroll_vacation.field_hr_leave_allocation__l10n_do_vacation
+#: model:ir.model.fields,field_description:l10n_do_payroll_vacation.field_hr_leave_type__l10n_do_vacation
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll_vacation.hr_leave_allocation_view_form
+msgid "Dominican vacation"
+msgstr ""
+
+#. module: l10n_do_payroll_vacation
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll_vacation.vacation_plan_view_form
+msgid ""
+"Each employee's name, cédula, position and planned vacations for the year, "
+"to post and file as the Labour Code asks (arts. 186 and 187)."
+msgstr ""
+
+#. module: l10n_do_payroll_vacation
+#. odoo-python
+#: code:addons/l10n_do_payroll_vacation/wizards/vacation_plan.py:0
+#: model:ir.model,name:l10n_do_payroll_vacation.model_hr_employee
+#: model:ir.model.fields,field_description:l10n_do_payroll_vacation.field_l10n_do_payroll_vacation_opening__employee_id
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll_vacation.report_vacation_plan
+msgid "Employee"
+msgstr ""
+
+#. module: l10n_do_payroll_vacation
+#: model:ir.model.fields,field_description:l10n_do_payroll_vacation.field_l10n_do_payroll_vacation_plan__file_name
+msgid "File Name"
+msgstr ""
+
+#. module: l10n_do_payroll_vacation
+#. odoo-python
+#: code:addons/l10n_do_payroll_vacation/wizards/pay_vacation.py:0
+msgid "Give the pay date."
+msgstr ""
+
+#. module: l10n_do_payroll_vacation
+#: model:l10n_do.payroll.decision,question:l10n_do_payroll_vacation.decision_d18
+msgid "How does a half-day Saturday count in the days of a vacation?"
+msgstr ""
+
+#. module: l10n_do_payroll_vacation
+#: model:ir.model.fields,field_description:l10n_do_payroll_vacation.field_hr_employee__id
+#: model:ir.model.fields,field_description:l10n_do_payroll_vacation.field_hr_leave__id
+#: model:ir.model.fields,field_description:l10n_do_payroll_vacation.field_hr_leave_allocation__id
+#: model:ir.model.fields,field_description:l10n_do_payroll_vacation.field_hr_leave_type__id
+#: model:ir.model.fields,field_description:l10n_do_payroll_vacation.field_l10n_do_payroll_vacation_opening__id
+#: model:ir.model.fields,field_description:l10n_do_payroll_vacation.field_l10n_do_payroll_vacation_plan__id
+msgid "ID"
+msgstr ""
+
+#. module: l10n_do_payroll_vacation
+#: model:ir.model.fields,field_description:l10n_do_payroll_vacation.field_l10n_do_payroll_vacation_opening__write_uid
+#: model:ir.model.fields,field_description:l10n_do_payroll_vacation.field_l10n_do_payroll_vacation_plan__write_uid
+msgid "Last Updated by"
+msgstr ""
+
+#. module: l10n_do_payroll_vacation
+#: model:ir.model.fields,field_description:l10n_do_payroll_vacation.field_l10n_do_payroll_vacation_opening__write_date
+#: model:ir.model.fields,field_description:l10n_do_payroll_vacation.field_l10n_do_payroll_vacation_plan__write_date
+msgid "Last Updated on"
+msgstr ""
+
+#. module: l10n_do_payroll_vacation
+#: model_terms:ir.actions.act_window,help:l10n_do_payroll_vacation.action_pending_vacations
+msgid "No pending vacation"
+msgstr ""
+
+#. module: l10n_do_payroll_vacation
+#: model:ir.model.fields,field_description:l10n_do_payroll_vacation.field_l10n_do_payroll_vacation_opening__note
+msgid "Note"
+msgstr ""
+
+#. module: l10n_do_payroll_vacation
+#: model:ir.model.fields,field_description:l10n_do_payroll_vacation.field_hr_leave_allocation__l10n_do_vacation_note
+msgid "Note on the balance"
+msgstr ""
+
+#. module: l10n_do_payroll_vacation
+#. odoo-python
+#: code:addons/l10n_do_payroll_vacation/models/hr_leave.py:0
+msgid "Only a vacation can be paid as a vacation."
+msgstr ""
+
+#. module: l10n_do_payroll_vacation
+#. odoo-python
+#: code:addons/l10n_do_payroll_vacation/models/hr_leave_allocation.py:0
+msgid "Only payroll managers record an opening vacation balance."
+msgstr ""
+
+#. module: l10n_do_payroll_vacation
+#. odoo-python
+#: code:addons/l10n_do_payroll_vacation/wizards/pay_vacation.py:0
+msgid "Only payroll officers pay vacations."
+msgstr ""
+
+#. module: l10n_do_payroll_vacation
+#: model:ir.model.fields.selection,name:l10n_do_payroll_vacation.selection__hr_leave_allocation__l10n_do_vacation_rule__opening
+#: model:ir.ui.menu,name:l10n_do_payroll_vacation.menu_vacation_opening
+msgid "Opening balance"
+msgstr ""
+
+#. module: l10n_do_payroll_vacation
+#: model:ir.actions.act_window,name:l10n_do_payroll_vacation.action_vacation_opening
+#: model:ir.model,name:l10n_do_payroll_vacation.model_l10n_do_payroll_vacation_opening
+msgid "Opening vacation balance"
+msgstr ""
+
+#. module: l10n_do_payroll_vacation
+#. odoo-python
+#: code:addons/l10n_do_payroll_vacation/models/hr_leave.py:0
+msgid "Pay vacation"
+msgstr ""
+
+#. module: l10n_do_payroll_vacation
+#: model:ir.model.fields,field_description:l10n_do_payroll_vacation.field_hr_leave_allocation__l10n_do_vacation_pending
+msgid "Pending vacation"
+msgstr ""
+
+#. module: l10n_do_payroll_vacation
+#: model:ir.actions.act_window,name:l10n_do_payroll_vacation.action_pending_vacations
+#: model:ir.ui.menu,name:l10n_do_payroll_vacation.menu_pending_vacations
+msgid "Pending vacations"
+msgstr ""
+
+#. module: l10n_do_payroll_vacation
+#. odoo-python
+#: code:addons/l10n_do_payroll_vacation/wizards/vacation_plan.py:0
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll_vacation.report_vacation_plan
+msgid "Planned vacations"
+msgstr ""
+
+#. module: l10n_do_payroll_vacation
+#. odoo-python
+#: code:addons/l10n_do_payroll_vacation/wizards/vacation_plan.py:0
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll_vacation.report_vacation_plan
+msgid "Position"
+msgstr ""
+
+#. module: l10n_do_payroll_vacation
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll_vacation.vacation_plan_view_form
+msgid "Print"
+msgstr ""
+
+#. module: l10n_do_payroll_vacation
+#. odoo-python
+#: code:addons/l10n_do_payroll_vacation/models/hr_leave_allocation.py:0
+msgid "Say where the days of the opening balance come from."
+msgstr ""
+
+#. module: l10n_do_payroll_vacation
+#: model:ir.model.fields,field_description:l10n_do_payroll_vacation.field_hr_leave_allocation__l10n_do_service_year_start
+msgid "Service year from"
+msgstr ""
+
+#. module: l10n_do_payroll_vacation
+#: model:ir.model.fields,field_description:l10n_do_payroll_vacation.field_hr_leave_allocation__l10n_do_service_year_end
+msgid "Service year to"
+msgstr ""
+
+#. module: l10n_do_payroll_vacation
+#: model:ir.model.fields,field_description:l10n_do_payroll_vacation.field_l10n_do_payroll_vacation_plan__file_data
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll_vacation.vacation_plan_view_form
+msgid "Spreadsheet"
+msgstr ""
+
+#. module: l10n_do_payroll_vacation
+#: model:l10n_do.payroll.decision.option,basis:l10n_do_payroll_vacation.decision_d18_medio_dia
+msgid ""
+"The 23.83 divisor assumes five and a half working days a week (Regulation "
+"258-93 art. 32 d; our inference)."
+msgstr ""
+
+#. module: l10n_do_payroll_vacation
+#: model:l10n_do.payroll.decision.option,basis:l10n_do_payroll_vacation.decision_d18_dia_completo
+msgid ""
+"The Saturday morning is a working day (Labour Code arts. 147 and 177, "
+"\"working days\")."
+msgstr ""
+
+#. module: l10n_do_payroll_vacation
+#: model:ir.model.fields,help:l10n_do_payroll_vacation.field_l10n_do_payroll_vacation_opening__date
+msgid "The day the balance was acquired, for the list of pending vacations."
+msgstr ""
+
+#. module: l10n_do_payroll_vacation
+#: model:ir.model.fields,help:l10n_do_payroll_vacation.field_hr_leave_allocation__l10n_do_vacation_remaining
+msgid ""
+"The days of this allocation not taken yet; vacations take the oldest days "
+"first."
+msgstr ""
+
+#. module: l10n_do_payroll_vacation
+#. odoo-python
+#: code:addons/l10n_do_payroll_vacation/models/hr_leave.py:0
+msgid ""
+"The first vacation of the service year lasts less than a week (Labour Code "
+"art. 177)."
+msgstr ""
+
+#. module: l10n_do_payroll_vacation
+#: model:ir.model.fields,help:l10n_do_payroll_vacation.field_hr_leave_allocation__l10n_do_service_year
+msgid "The number of the anniversary of service that completed the year."
+msgstr ""
+
+#. module: l10n_do_payroll_vacation
+#: model:ir.model.fields,help:l10n_do_payroll_vacation.field_hr_leave__l10n_do_vacation
+#: model:ir.model.fields,help:l10n_do_payroll_vacation.field_hr_leave_allocation__l10n_do_vacation
+#: model:ir.model.fields,help:l10n_do_payroll_vacation.field_hr_leave_type__l10n_do_vacation
+msgid ""
+"The paid yearly vacation of the Labour Code: earned on each anniversary, "
+"counted in working days and paid before it starts."
+msgstr ""
+
+#. module: l10n_do_payroll_vacation
+#: model:ir.model.fields,help:l10n_do_payroll_vacation.field_hr_leave_allocation__l10n_do_vacation_rule
+msgid ""
+"The rule that gave these vacation days: the yearly vacation of Labour Code "
+"art. 177 on an anniversary of service, or the days acquired before this "
+"payroll was used."
+msgstr ""
+
+#. module: l10n_do_payroll_vacation
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll_vacation.vacation_opening_view_form
+msgid ""
+"The vacation days the employee acquired before this payroll was used. Each "
+"employee has one opening balance."
+msgstr ""
+
+#. module: l10n_do_payroll_vacation
+#. odoo-python
+#: code:addons/l10n_do_payroll_vacation/wizards/pay_vacation.py:0
+msgid ""
+"The vacation is paid on a draft regular payslip of %(employee)s whose period"
+" ends before %(date)s."
+msgstr ""
+
+#. module: l10n_do_payroll_vacation
+#. odoo-python
+#: code:addons/l10n_do_payroll_vacation/models/hr_leave.py:0
+msgid ""
+"The vacation of %(employee)s changes days of periods whose regular payslip "
+"is confirmed: %(payslips)s. Reverse those payslips first."
+msgstr ""
+
+#. module: l10n_do_payroll_vacation
+#. odoo-python
+#: code:addons/l10n_do_payroll_vacation/models/hr_leave.py:0
+msgid ""
+"The vacation of %(employee)s from %(date)s is already paid by %(payslip)s."
+msgstr ""
+
+#. module: l10n_do_payroll_vacation
+#. odoo-python
+#: code:addons/l10n_do_payroll_vacation/models/hr_leave.py:0
+msgid "The vacation of %(employee)s is not approved yet."
+msgstr ""
+
+#. module: l10n_do_payroll_vacation
+#. odoo-python
+#: code:addons/l10n_do_payroll_vacation/models/hr_leave.py:0
+msgid ""
+"The vacation of %(employee)s is paid by %(payslip)s: refuse or cancel it "
+"instead of deleting it."
+msgstr ""
+
+#. module: l10n_do_payroll_vacation
+#. odoo-python
+#: code:addons/l10n_do_payroll_vacation/models/hr_leave.py:0
+msgid ""
+"The vacation of %(employee)s starts on %(date)s; it is paid at the latest "
+"the day before (Labour Code art. 181)."
+msgstr ""
+
+#. module: l10n_do_payroll_vacation
+#: model:ir.model,name:l10n_do_payroll_vacation.model_hr_leave
+msgid "Time Off"
+msgstr ""
+
+#. module: l10n_do_payroll_vacation
+#: model:ir.model,name:l10n_do_payroll_vacation.model_hr_leave_allocation
+msgid "Time Off Allocation"
+msgstr ""
+
+#. module: l10n_do_payroll_vacation
+#: model:ir.model,name:l10n_do_payroll_vacation.model_hr_leave_type
+msgid "Time Off Type"
+msgstr ""
+
+#. module: l10n_do_payroll_vacation
+#. odoo-python
+#: code:addons/l10n_do_payroll_vacation/models/hr_leave_allocation.py:0
+msgid "Unsupported search on pending vacations."
+msgstr ""
+
+#. module: l10n_do_payroll_vacation
+#: model:hr.leave.type,name:l10n_do_payroll_vacation.leave_type_vacation
+#: model:ir.ui.menu,name:l10n_do_payroll_vacation.menu_vacation
+msgid "Vacation"
+msgstr ""
+
+#. module: l10n_do_payroll_vacation
+#: model:ir.model.fields,field_description:l10n_do_payroll_vacation.field_hr_leave_allocation__l10n_do_vacation_rule
+msgid "Vacation rule"
+msgstr ""
+
+#. module: l10n_do_payroll_vacation
+#: model:ir.model.fields,field_description:l10n_do_payroll_vacation.field_hr_leave__l10n_do_vacation_warnings
+msgid "Vacation warnings"
+msgstr ""
+
+#. module: l10n_do_payroll_vacation
+#. odoo-python
+#: code:addons/l10n_do_payroll_vacation/models/hr_payslip.py:0
+msgid "Vacation: %(detail)s"
+msgstr ""
+
+#. module: l10n_do_payroll_vacation
+#: model_terms:ir.actions.act_window,help:l10n_do_payroll_vacation.action_pending_vacations
+msgid ""
+"Vacations acquired more than six months ago and not fully taken are listed "
+"here."
+msgstr ""
+
+#. module: l10n_do_payroll_vacation
+#: model:ir.model.fields,field_description:l10n_do_payroll_vacation.field_hr_leave_allocation__l10n_do_vacation_pending_message
+msgid "Warning"
+msgstr ""
+
+#. module: l10n_do_payroll_vacation
+#: model:ir.model.fields,help:l10n_do_payroll_vacation.field_l10n_do_payroll_vacation_opening__note
+msgid "Where the days come from, for example the former payroll's register."
+msgstr ""
+
+#. module: l10n_do_payroll_vacation
+#: model:ir.model.fields,help:l10n_do_payroll_vacation.field_hr_leave_allocation__l10n_do_vacation_note
+msgid "Where the days of the opening balance come from."
+msgstr ""
+
+#. module: l10n_do_payroll_vacation
+#: model:ir.model.fields,field_description:l10n_do_payroll_vacation.field_l10n_do_payroll_vacation_plan__year
+msgid "Year"
+msgstr ""
+
+#. module: l10n_do_payroll_vacation
+#: model:ir.actions.act_window,name:l10n_do_payroll_vacation.action_vacation_plan
+#: model:ir.actions.report,name:l10n_do_payroll_vacation.action_report_vacation_plan
+#: model:ir.model,name:l10n_do_payroll_vacation.model_l10n_do_payroll_vacation_plan
+#: model:ir.ui.menu,name:l10n_do_payroll_vacation.menu_vacation_plan
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll_vacation.report_vacation_plan
+msgid "Yearly vacation plan"
+msgstr ""
+
+#. module: l10n_do_payroll_vacation
+#. odoo-python
+#: code:addons/l10n_do_payroll_vacation/wizards/vacation_plan.py:0
+msgid "Yearly vacation plan %(year)s"
+msgstr ""
+
+#. module: l10n_do_payroll_vacation
+#. odoo-python
+#: code:addons/l10n_do_payroll_vacation/wizards/vacation_plan.py:0
+msgid "vacation_plan_%(year)s.xlsx"
+msgstr ""

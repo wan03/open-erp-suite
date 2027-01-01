@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2027 open-erp-suite contributors
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<!-- R52, R60, R61: Payroll › Vacation. -->
+<odoo>
+    <menuitem
+        id="menu_vacation"
+        name="Vacation"
+        parent="payroll.payroll_menu_root"
+        sequence="60"
+        groups="payroll.group_payroll_user"
+    />
+    <menuitem
+        id="menu_pending_vacations"
+        name="Pending vacations"
+        parent="menu_vacation"
+        action="action_pending_vacations"
+        sequence="10"
+    />
+    <menuitem
+        id="menu_vacation_plan"
+        name="Yearly vacation plan"
+        parent="menu_vacation"
+        action="action_vacation_plan"
+        sequence="20"
+    />
+    <menuitem
+        id="menu_vacation_opening"
+        name="Opening balance"
+        parent="menu_vacation"
+        action="action_vacation_opening"
+        sequence="30"
+        groups="payroll.group_payroll_manager"
+    />
+</odoo>

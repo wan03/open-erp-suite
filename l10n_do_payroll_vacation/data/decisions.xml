@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2027 open-erp-suite contributors
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<!-- R10 and Appendix A of specs/l10n_do_payroll_statutory_pay.md: the decisions of
+     the vacation module. Options in the order of the spec; none is chosen. -->
+<odoo>
+    <record id="decision_d18" model="l10n_do.payroll.decision">
+        <field name="code">D18</field>
+        <field name="sequence">18</field>
+        <field
+            name="question"
+        >How does a half-day Saturday count in the days of a vacation?</field>
+        <field
+            name="condition"
+        >A vacation includes a Saturday of a schedule whose Saturday is shorter than the other days.</field>
+    </record>
+    <record id="decision_d18_medio_dia" model="l10n_do.payroll.decision.option">
+        <field name="decision_id" ref="decision_d18" />
+        <field name="code">medio_dia</field>
+        <field name="sequence">1</field>
+        <field name="name">As half a day</field>
+        <field
+            name="basis"
+        >The 23.83 divisor assumes five and a half working days a week (Regulation 258-93 art. 32 d; our inference).</field>
+    </record>
+    <record id="decision_d18_dia_completo" model="l10n_do.payroll.decision.option">
+        <field name="decision_id" ref="decision_d18" />
+        <field name="code">dia_completo</field>
+        <field name="sequence">2</field>
+        <field name="name">As a whole day</field>
+        <field
+            name="basis"
+        >The Saturday morning is a working day (Labour Code arts. 147 and 177, "working days").</field>
+    </record>
+</odoo>

@@ -1133,6 +1133,12 @@ source = "suite"
 licence = "AGPL-3"
 covers = "Dominican payroll: dated legal figures, legal decisions, employee TSS and ISR data, monthly and fortnightly payslips with TSS, INFOTEP and ISR, part months and leave, locked payslips with reversal and correction, entries on the l10n_do chart, payroll-only access, the pay stub"
 
+# Statutory pay V1 (issue #344): Dominican vacation, AGPL-3; in no profile yet.
+[module.l10n_do_payroll_vacation]
+source = "suite"
+licence = "AGPL-3"
+covers = "Dominican vacation: yearly days by anniversary, opening balances, day counting with half Saturdays, pending and short vacation checks, the vacation plan"
+
 # Language models the business chooses (specs/crm_lead_suggestion.md, step 1). In no
 # profile.
 [module.language_model_provider]
