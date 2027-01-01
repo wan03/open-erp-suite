@@ -579,9 +579,7 @@ class PaymentChargeRequest(models.Model):
         The charge's own messages and tasks use `_internal_lang`."""
         self.ensure_one()
         partner = (partner or self.partner_id).sudo()
-        return (
-            partner.lang or self.company_id.partner_id.lang or self._internal_lang()
-        )
+        return partner.lang or self.company_id.partner_id.lang or self._internal_lang()
 
     def _write_internal(self, vals):
         """Write fields that users may not change themselves (R11)."""
