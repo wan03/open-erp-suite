@@ -14,6 +14,7 @@ from .common import (
     PAYMENT_GROUPS_OR_PAYROLL,
     PAYROLL_GROUPS,
 )
+from .payroll_payment_file import CANCEL_ANSWERS
 
 # R37: what users without a payroll group (approvers, payment handlers) may read
 # of a payroll order. Everything else of a payroll order is refused to them.
@@ -68,7 +69,6 @@ APPROVER_FIELDS = frozenset(
 # The chatter holds no amount of a single employee (R43).
 CHATTER_PREFIXES = ("message_", "activity_", "has_message", "my_activity")
 TOTAL_FIELD = "total_company_currency"
-from .payroll_payment_file import CANCEL_ANSWERS
 
 
 class AccountPaymentOrder(models.Model):

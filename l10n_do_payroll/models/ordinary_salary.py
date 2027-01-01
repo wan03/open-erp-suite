@@ -305,36 +305,10 @@ class HrPayslip(models.Model):
         return float(money(sum((decimal(row["amount"]) for row in rows), ZERO)))
 
     @api.model
-    def l10n_do_ordinary_salary_months(
-        self, employee, date_from, date_to, payslip=None, collector=None
-    ):
-        """R1, R2: the ordinary salary from ``date_from`` to ``date_to``, one row
-        per calendar month the dates touch while the employee is in service.
-
-        Each row is a dict: ``month`` (its first day), ``amount`` (a Decimal,
-        unrounded), ``source`` (``payslips``, ``history``, ``missing`` or
-        ``none``), ``days`` (the days of the month inside the dates and the
-        service), ``service_days`` (the days of the month in service) and
-        ``history`` (the salary-history entry, if any).
-
-        Payslips: the lines of rules flagged as ordinary salary on the
-        employee's confirmed Dominican payslips, regular and off-cycle,
-        refunds counted negative, and on ``payslip`` (the payslip being
-        computed). A payslip counts in proportion to the days of its period
-        in service that lie inside the dates.
-
-        History (R2): a month uses its history amount only if no confirmed
-        Dominican payslip covers any day of it (if both exist, S-W1 warns);
-        it counts for the days of the month in service inside the dates. A
-        month in service before the month being paid (the month of
-        ``payslip``; every month without one) that has neither is missing:
-        with a ``collector``, S-E1 names every such month and stops the
-        computation; without one, it counts as nothing (H3 R99).
-
-        A module may override this method to change the rows, for example to
-        project the months not yet paid (the Christmas salary, R22)."""
-        employee = employee.sudo()
-        payslip = payslip.sudo() if payslip else None
+    def _l10n_do_ordinary_salary_rows(self, employee, date_from, date_to, payslip=None):
+        """R1, R2: the rows of ``l10n_do_ordinary_salary_months`` by month, with
+        what the payslips paid, whether a payslip covers the month (``covered``)
+        and its salary-history entry, before choosing between the two."""
         slips = self._l10n_do_confirmed_payslips(employee, date_from, date_to)
         if payslip:
             slips -= payslip
@@ -386,7 +360,42 @@ class HrPayslip(models.Model):
         for entry in histories:
             if entry.month in rows:
                 rows[entry.month]["history"] = entry
+        return rows
 
+    @api.model
+    def l10n_do_ordinary_salary_months(
+        self, employee, date_from, date_to, payslip=None, collector=None
+    ):
+        """R1, R2: the ordinary salary from ``date_from`` to ``date_to``, one row
+        per calendar month the dates touch while the employee is in service.
+
+        Each row is a dict: ``month`` (its first day), ``amount`` (a Decimal,
+        unrounded), ``source`` (``payslips``, ``history``, ``missing`` or
+        ``none``), ``days`` (the days of the month inside the dates and the
+        service), ``service_days`` (the days of the month in service) and
+        ``history`` (the salary-history entry, if any).
+
+        Payslips: the lines of rules flagged as ordinary salary on the
+        employee's confirmed Dominican payslips, regular and off-cycle,
+        refunds counted negative, and on ``payslip`` (the payslip being
+        computed). A payslip counts in proportion to the days of its period
+        in service that lie inside the dates.
+
+        History (R2): a month uses its history amount only if no confirmed
+        Dominican payslip covers any day of it (if both exist, S-W1 warns);
+        it counts for the days of the month in service inside the dates. A
+        month in service before the month being paid (the month of
+        ``payslip``; every month without one) that has neither is missing:
+        with a ``collector``, S-E1 names every such month and stops the
+        computation; without one, it counts as nothing (H3 R99).
+
+        A module may override this method to change the rows, for example to
+        project the months not yet paid (the Christmas salary, R22)."""
+        employee = employee.sudo()
+        payslip = payslip.sudo() if payslip else None
+        rows = self._l10n_do_ordinary_salary_rows(
+            employee, date_from, date_to, payslip=payslip
+        )
         paid_month = payslip._l10n_do_pay_month() if payslip else None
         missing = []
         result = []

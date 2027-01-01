@@ -35,8 +35,8 @@ D4_JULY = {
 
 @tagged("post_install", "-at_install")
 class TestVacationPay(DoVacationCase):
-    def tomas_vacation(self, end=D(2026, 8, 5)):
-        return self.vacation(self.tomas, D(2026, 7, 20), end)
+    def tomas_vacation(self, end=None):
+        return self.vacation(self.tomas, D(2026, 7, 20), end or D(2026, 8, 5))
 
     def test_d2_daily_rate(self):
         """D2 (R5, R54): 60,000.00 ÷ 23.83 = 2,517.834662: Tomás 14 days

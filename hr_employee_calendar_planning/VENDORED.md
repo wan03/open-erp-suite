@@ -127,7 +127,11 @@ Causes:
 - Community, not changed here. An HR officer cannot copy an employee even without this
   module: `copy_data()` reads every copied field, and some fields of the version (the
   wage, for example) are for HR managers only. The officer gets Community's
-  `AccessError`, a clear message, not a database error.
+  `AccessError`, a clear message, not a database error. In the same way, with
+  `hr_attendance` installed an HR manager who is not also an attendance officer cannot
+  copy an employee (`attendance_manager_id`), nor one who is not a payroll user with
+  `l10n_do_payroll_tss` (`l10n_do_tss_payroll_id`); the tests give the manager every
+  role that is installed.
 
 Changes:
 

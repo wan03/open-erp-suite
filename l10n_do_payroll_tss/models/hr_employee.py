@@ -20,17 +20,20 @@ class HrEmployee(models.Model):
     l10n_do_tss_first_names = fields.Char(
         string="Names (TSS)",
         groups=PAYROLL_USER,
+        copy=False,
         help="Only for a worker registered with the TSS by passport: the names as "
         "the TSS has them.",
     )
     l10n_do_tss_last_name1 = fields.Char(
         string="First surname (TSS)",
         groups=PAYROLL_USER,
+        copy=False,
         help="Only for a worker registered with the TSS by passport.",
     )
     l10n_do_tss_last_name2 = fields.Char(
         string="Second surname (TSS)",
         groups=PAYROLL_USER,
+        copy=False,
         help="Only for a worker registered with the TSS by passport.",
     )
 

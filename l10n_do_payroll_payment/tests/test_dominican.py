@@ -130,6 +130,18 @@ class TestDominican(DoPaymentCase):
         self.ana.l10n_do_transfer_accepted_date = D(2026, 3, 31)
         self.assertTrue(self.pay(self.slip_ana)["order"])
 
+    def test_47_acceptance_is_not_duplicated(self):
+        """R47: duplicating an employee does not copy the acceptance."""
+        self.ana.write(
+            {
+                "l10n_do_transfer_accepted_date": D(2025, 1, 2),
+                "l10n_do_transfer_document": b"UERGIGZpY3RpY2lv",
+                "l10n_do_transfer_document_name": "aceptacion.pdf",
+            }
+        )
+        copied = [name for name in self.ana.copy_data()[0] if "transfer" in name]
+        self.assertFalse(copied)
+
     def test_47_payroll_users_only(self):
         """R47: the acceptance date and document are read and written by payroll
         users only."""
