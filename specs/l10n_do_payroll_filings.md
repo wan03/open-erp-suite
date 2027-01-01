@@ -59,24 +59,24 @@ list the dependency. Its manifest declares **AGPL-3** (H3 R1 asked for LGPL-3; s
 
 What this spec reads from the built module [checked in its source, S10]:
 
-| Stored value (H3 R98)             | Field on `hr.payslip`                                                      | Used by            |
-| --------------------------------- | -------------------------------------------------------------------------- | ------------------ |
-| TSS base of the month             | `l10n_do_base_tss`                                                         | AM, AR, NV         |
-| INFOTEP base                      | `l10n_do_base_infotep`                                                     | AM, AR, NV         |
-| ISR base, ISR before credits      | `l10n_do_base_isr`, `l10n_do_isr_before_credits`                           | reports            |
-| Credits applied (IR-13, IR-18)    | `l10n_do_credit_ir13`, `l10n_do_credit_ir18`                               | AM, AR, NV, RT     |
-| ISR withheld                      | `l10n_do_isr_withheld`                                                     | reports            |
-| Other employers' pay              | `l10n_do_other_employers_pay`                                              | AM, AR, NV, RT     |
-| RNC of the single agent           | `l10n_do_agent_rnc`                                                        | AM, AR, NV, RT     |
-| Exempt income by TSS code         | `l10n_do_exempt_income` (JSON `{"02": 5000.0}`)                            | AM, AR, NV, RT     |
-| "Other pay" total                 | `l10n_do_other_pay_total`                                                  | AM, AR, NV, RT     |
-| Dependants and their charge       | `l10n_do_dependant_count`, `l10n_do_dependant_charge`                      | reports            |
-| Capped SFS, AFP, SRL bases        | `l10n_do_sfs_base`, `l10n_do_afp_base`, `l10n_do_srl_base`                 | reports            |
-| Identity document used            | `l10n_do_id_type` (`cedula`, `pasaporte`), `l10n_do_id_number`             | all files          |
-| Rule flags (H3 R37)               | `hr.salary.rule.l10n_do_*`, `l10n_do_exempt_code`                          | R23, R68           |
-| Ordinary salary helper (H3 R99)   | `hr.payslip.l10n_do_ordinary_salary(employee, date_from, date_to)`         | profit sharing     |
-| Service start (H3 R100)           | `hr.version.l10n_do_service_start()`                                       | NV, profit sharing |
-| Figure and decision lookup (R104) | `base.time.parameter.l10n_do_get_figure`, `…decision.l10n_do_get_decision` | all                |
+| Stored value (H3 R98)                | Field on `hr.payslip`                                                      | Used by            |
+| ------------------------------------ | -------------------------------------------------------------------------- | ------------------ |
+| TSS base of the month                | `l10n_do_base_tss`                                                         | AM, AR, NV         |
+| INFOTEP base                         | `l10n_do_base_infotep`                                                     | AM, AR, NV         |
+| ISR base, ISR before credits         | `l10n_do_base_isr`, `l10n_do_isr_before_credits`                           | reports            |
+| Credits applied (IR-13, IR-18)       | `l10n_do_credit_ir13`, `l10n_do_credit_ir18`                               | AM, AR, NV, RT     |
+| ISR withheld                         | `l10n_do_isr_withheld`                                                     | reports            |
+| Other employers' pay                 | `l10n_do_other_employers_pay`                                              | AM, AR, NV, RT     |
+| RNC of the single agent              | `l10n_do_agent_rnc`                                                        | AM, AR, NV, RT     |
+| Exempt income by TSS code            | `l10n_do_exempt_income` (JSON `{"02": 5000.0}`)                            | AM, AR, NV, RT     |
+| "Other pay" total                    | `l10n_do_other_pay_total`                                                  | AM, AR, NV, RT     |
+| Dependants and their charge          | `l10n_do_dependant_count`, `l10n_do_dependant_charge`                      | reports            |
+| Capped SFS, AFP, SRL bases           | `l10n_do_sfs_base`, `l10n_do_afp_base`, `l10n_do_srl_base`                 | reports            |
+| Identity document used               | `l10n_do_id_type` (`cedula`, `pasaporte`), `l10n_do_id_number`             | all files          |
+| Rule flags (H3 R37)                  | `hr.salary.rule.l10n_do_*`, `l10n_do_exempt_code`                          | R23, R68           |
+| Ordinary salary helper (H3 R99)      | `hr.payslip.l10n_do_ordinary_salary(employee, date_from, date_to)`         | profit sharing     |
+| Service start (H3 R100)              | `hr.version.l10n_do_service_start()`                                       | NV, profit sharing |
+| Figure and decision lookup (H3 R104) | `base.time.parameter.l10n_do_get_figure`, `…decision.l10n_do_get_decision` | all                |
 
 From OCA `payroll` 19.0: a refund is a copy of the payslip with `credit_note` set, and
 the refunded payslip gets `refunded_id` [checked, S11]. From Community 19.0: identity
@@ -511,7 +511,7 @@ as amended by Decreto 565-99) [official, S4]:
   `DO_INFOTEP_BONIF`, the ISR of H3 R51 with a regular base of zero and irregular pay
   equal to `DO_BONIF` (so D6 `anualizar_todo` gives round(tax(12 × B) ÷ 12) and
   `marginal` gives round(tax(B))), and net pay. It has no SFS, AFP, SRL or employer
-  INFOTEP. H3's stored values of R98 are written as for any payslip.
+  INFOTEP. the stored values of H3 R98 are written as for any payslip.
 - **R69.** Accounts [official: codes of Community's `l10n_do` chart, S12]: `DO_BONIF`
   debits **61010800** "Bonificaciones y Gratificaciones"; `DO_INFOTEP_BONIF` credits
   **21030404** "Retención de INFOTEP (0.5%)" with the TSS partner (H3 R83, R88). These
@@ -931,8 +931,9 @@ PR's questions.
   foreigners under `C`; H3's D-C2 refuses such payslips. Should H3 turn D-C2 into a
   warning? _Default: no change here; a separate issue for H3 is suggested._
 - **Q3. Fortnightly stored values.** R22 sums the payslips of a month; this is right
-  only if each fortnightly payslip stores its own share of the R98 values (H3 step I7).
-  _Default: H3 I7 stores each fortnight's own share; F3 adds a test when I7 is merged._
+  only if each fortnightly payslip stores its own share of the H3 R98 values (H3 step
+  I7). _Default: H3 I7 stores each fortnight's own share; F3 adds a test when I7 is
+  merged._
 - **Q4. Leave lines in NV.** They need the TSS change code on leave types (H3 step I5).
   _Default: F4 ships without them (R42) and adds them when I5 is merged._
 - **Q5. Encoding and line ends.** No source states them; the defaults come from how
