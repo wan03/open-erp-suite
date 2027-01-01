@@ -9,7 +9,7 @@
     <record id="rent_consu_delivery_01" model="product.product">
         <field name="name">Rental of one Three-Seat Sofa</field>
         <field name="default_code">RENT-FURN_8999</field>
-        <field name="categ_id" ref="product.product_category_5" />
+        <field name="categ_id" ref="product.product_category_office" />
         <field name="sale_ok" eval="True" />
         <field name="purchase_ok" eval="False" />
         <field name="list_price">5</field>
@@ -24,7 +24,7 @@
     <record id="rent_product_product_20" model="product.product">
         <field name="name">Rental of one Flipover</field>
         <field name="default_code">RENT-FURN_9001</field>
-        <field name="categ_id" ref="product.product_category_5" />
+        <field name="categ_id" ref="product.product_category_office" />
         <field name="sale_ok" eval="True" />
         <field name="purchase_ok" eval="False" />
         <field name="list_price">4</field>
@@ -37,7 +37,7 @@
     <record id="rent_product_product_25" model="product.product">
         <field name="name">Rental of one Acoustic Bloc Screens</field>
         <field name="default_code">RENT-FURN_6666</field>
-        <field name="categ_id" ref="product.product_category_5" />
+        <field name="categ_id" ref="product.product_category_office" />
         <field name="sale_ok" eval="True" />
         <field name="purchase_ok" eval="False" />
         <field name="list_price">60</field>

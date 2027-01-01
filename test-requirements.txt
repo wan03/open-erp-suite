@@ -89,3 +89,8 @@ odoo==19.0.*
 openpyxl
 phonenumbers
 vobject
+# base_time_parameter, payroll_rule_time_parameter and payroll_worked_days_fix (issue
+# #239, specs/hr-payroll-survey.md §5.2, §6 H1 and H2): OCA's payroll engine and its
+# accounting bridge, at the 19.0 releases the survey's install test used (§7). LGPL-3.
+odoo-addon-payroll==19.0.1.0.2.8
+odoo-addon-payroll_account==19.0.1.0.0.2

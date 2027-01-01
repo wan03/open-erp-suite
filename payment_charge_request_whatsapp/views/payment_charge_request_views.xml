@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 open-erp-suite contributors
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <!-- R97, Screens: "Send by WhatsApp" next to "Send by email". -->
+    <record id="payment_charge_request_view_form" model="ir.ui.view">
+        <field name="name">payment.charge.request.form (WhatsApp)</field>
+        <field name="model">payment.charge.request</field>
+        <field
+            name="inherit_id"
+            ref="payment_charge_request.payment_charge_request_view_form"
+        />
+        <field name="arch" type="xml">
+            <xpath expr="//header/button[@name='action_send_email']" position="after">
+                <field name="whatsapp_charge_available" invisible="1" />
+                <button
+                    name="action_send_whatsapp"
+                    type="object"
+                    string="Send by WhatsApp"
+                    icon="fa-whatsapp"
+                    groups="mail_gateway.gateway_user"
+                    invisible="not whatsapp_charge_available or state in ('paid', 'partly_refunded', 'refunded', 'cancelled', 'expired')"
+                />
+            </xpath>
+        </field>
+    </record>
+</odoo>

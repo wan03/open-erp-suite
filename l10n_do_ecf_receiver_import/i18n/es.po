@@ -1,0 +1,1662 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* l10n_do_ecf_receiver_import
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-31 16:52+0000\n"
+"PO-Revision-Date: 2026-12-31 16:52+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: l10n_do_ecf_receiver_import
+#. odoo-python
+#: code:addons/l10n_do_ecf_receiver_import/models/l10n_do_ecf_import_batch.py:0
+msgid "%(imported)s imported, %(refused)s refused"
+msgstr "%(imported)s importados, %(refused)s rechazados"
+
+#. module: l10n_do_ecf_receiver_import
+#. odoo-python
+#: code:addons/l10n_do_ecf_receiver_import/tools/texts.py:0
+msgid "A ZIP inside the ZIP is not opened."
+msgstr "No se abre un ZIP que está dentro de otro ZIP."
+
+#. module: l10n_do_ecf_receiver_import
+#. odoo-python
+#: code:addons/l10n_do_ecf_receiver_import/tools/texts.py:0
+msgid ""
+"A bill entered by hand already has e-NCF %(encf)s of this supplier: "
+"%(bills)s"
+msgstr ""
+"Ya existe una factura registrada a mano con el e-NCF %(encf)s de este "
+"proveedor: %(bills)s"
+
+#. module: l10n_do_ecf_receiver_import
+#: model_terms:ir.ui.view,arch_db:l10n_do_ecf_receiver_import.view_l10n_do_ecf_import_settings_form
+msgid ""
+"A bill from an e-CF is posted only once DGII has accepted the document, "
+"fully or conditionally. Sources: Ley 32-23, art. 14 and 20; Decreto 254-06, "
+"art. 27."
+msgstr ""
+"Una factura de un e-CF se contabiliza solo cuando la DGII ha aceptado el "
+"documento, total o condicionalmente. Fuentes: Ley 32-23, art. 14 y 20; "
+"Decreto 254-06, art. 27."
+
+#. module: l10n_do_ecf_receiver_import
+#. odoo-python
+#: code:addons/l10n_do_ecf_receiver_import/models/res_company.py:0
+msgid ""
+"A legal setting of the e-CF import cannot be left unchosen once it has a "
+"value."
+msgstr ""
+"Una configuración legal de la importación de e-CF no puede quedar sin elegir"
+" una vez que tiene un valor."
+
+#. module: l10n_do_ecf_receiver_import
+#: model:ir.model.fields,field_description:l10n_do_ecf_receiver_import.field_l10n_do_ecf_import_batch__message_needaction
+msgid "Action Needed"
+msgstr "Acción requerida"
+
+#. module: l10n_do_ecf_receiver_import
+#: model:ir.model.fields,field_description:l10n_do_ecf_receiver_import.field_l10n_do_ecf_import_batch__activity_ids
+msgid "Activities"
+msgstr "Actividades"
+
+#. module: l10n_do_ecf_receiver_import
+#: model:ir.model.fields,field_description:l10n_do_ecf_receiver_import.field_l10n_do_ecf_import_batch__activity_exception_decoration
+msgid "Activity Exception Decoration"
+msgstr "Decoración de excepción de actividad"
+
+#. module: l10n_do_ecf_receiver_import
+#: model:ir.model.fields,field_description:l10n_do_ecf_receiver_import.field_l10n_do_ecf_import_batch__activity_state
+msgid "Activity State"
+msgstr "Estado de la actividad"
+
+#. module: l10n_do_ecf_receiver_import
+#: model:ir.model.fields,field_description:l10n_do_ecf_receiver_import.field_l10n_do_ecf_import_batch__activity_type_icon
+msgid "Activity Type Icon"
+msgstr "Icono del tipo de actividad"
+
+#. module: l10n_do_ecf_receiver_import
+#: model:ir.model.fields.selection,name:l10n_do_ecf_receiver_import.selection__l10n_do_ecf_import_line__reason_code__already_received
+#: model:ir.model.fields.selection,name:l10n_do_ecf_receiver_import.selection__l10n_do_ecf_import_line__state__already_received
+msgid "Already received"
+msgstr "Ya recibido"
+
+#. module: l10n_do_ecf_receiver_import
+#: model_terms:ir.ui.view,arch_db:l10n_do_ecf_receiver_import.view_l10n_do_ecf_import_settings_form
+msgid ""
+"An e-CF that DGII rejected has no tax validity; the setting below is preset "
+"accordingly. Source: Ley 32-23, art. 20."
+msgstr ""
+"Un e-CF que la DGII rechazó no tiene validez fiscal; la configuración de "
+"abajo viene ajustada en consecuencia. Fuente: Ley 32-23, art. 20."
+
+#. module: l10n_do_ecf_receiver_import
+#. odoo-python
+#: code:addons/l10n_do_ecf_receiver_import/tools/texts.py:0
+msgid ""
+"Another file with e-NCF %(encf)s of this supplier was already received."
+msgstr "Ya se recibió otro archivo con el e-NCF %(encf)s de este proveedor."
+
+#. module: l10n_do_ecf_receiver_import
+#: model:ir.model.fields.selection,name:l10n_do_ecf_receiver_import.selection__l10n_do_ecf_import_line__reason_code__duplicate_other_file
+msgid "Another file with this e-NCF"
+msgstr "Otro archivo con este e-NCF"
+
+#. module: l10n_do_ecf_receiver_import
+#: model:ir.model.fields,field_description:l10n_do_ecf_receiver_import.field_l10n_do_ecf_import_batch__message_attachment_count
+msgid "Attachment Count"
+msgstr "Número de adjuntos"
+
+#. module: l10n_do_ecf_receiver_import
+#. odoo-python
+#: code:addons/l10n_do_ecf_receiver_import/models/account_move.py:0
+msgid ""
+"Automatic posting was skipped: a bill from an e-CF is posted only after "
+"review and DGII's acceptance."
+msgstr ""
+"Se omitió la contabilización automática: una factura de un e-CF se "
+"contabiliza solo después de su revisión y de la aceptación de la DGII."
+
+#. module: l10n_do_ecf_receiver_import
+#: model:ir.model.fields,field_description:l10n_do_ecf_receiver_import.field_l10n_do_ecf_import_line__batch_id
+msgid "Batch"
+msgstr "Importación"
+
+#. module: l10n_do_ecf_receiver_import
+#: model:ir.model.fields,field_description:l10n_do_ecf_receiver_import.field_l10n_do_ecf_import_line__bill_id
+msgid "Bill"
+msgstr "Factura"
+
+#. module: l10n_do_ecf_receiver_import
+#: model:ir.model.fields.selection,name:l10n_do_ecf_receiver_import.selection__l10n_do_ecf_import_line__reason_code__duplicate_manual_bill
+msgid "Bill entered by hand"
+msgstr "Factura registrada a mano"
+
+#. module: l10n_do_ecf_receiver_import
+#: model:ir.model.fields.selection,name:l10n_do_ecf_receiver_import.selection__l10n_do_ecf_import_line__reason_code__failed
+msgid "Bill not created"
+msgstr "Factura no creada"
+
+#. module: l10n_do_ecf_receiver_import
+#: model:ir.model.fields.selection,name:l10n_do_ecf_receiver_import.selection__l10n_do_ecf_import_line__reason_code__buyer_other_company
+msgid "Buyer is another company"
+msgstr "El comprador es otra empresa"
+
+#. module: l10n_do_ecf_receiver_import
+#: model:ir.model.fields.selection,name:l10n_do_ecf_receiver_import.selection__l10n_do_ecf_import_line__reason_code__buyer_missing
+msgid "Buyer missing"
+msgstr "Falta el comprador"
+
+#. module: l10n_do_ecf_receiver_import
+#: model:ir.model.fields.selection,name:l10n_do_ecf_receiver_import.selection__l10n_do_ecf_import_line__reason_code__buyer_unknown
+msgid "Buyer unknown"
+msgstr "Comprador desconocido"
+
+#. module: l10n_do_ecf_receiver_import
+#: model:ir.model.fields,field_description:l10n_do_ecf_receiver_import.field_l10n_do_ecf_import_line__can_create_bill
+msgid "Can Create Bill"
+msgstr "Puede crear la factura"
+
+#. module: l10n_do_ecf_receiver_import
+#: model:ir.model.fields,field_description:l10n_do_ecf_receiver_import.field_l10n_do_ecf_import_settings__can_edit
+msgid "Can Edit"
+msgstr "Puede editar"
+
+#. module: l10n_do_ecf_receiver_import
+#: model:ir.model.fields,field_description:l10n_do_ecf_receiver_import.field_l10n_do_ecf_import_line__can_link
+msgid "Can Link"
+msgstr "Puede vincular"
+
+#. module: l10n_do_ecf_receiver_import
+#: model:ir.model.fields,field_description:l10n_do_ecf_receiver_import.field_l10n_do_ecf_import_line__can_retry
+msgid "Can Retry"
+msgstr "Puede reintentar"
+
+#. module: l10n_do_ecf_receiver_import
+#: model:ir.model.fields.selection,name:l10n_do_ecf_receiver_import.selection__l10n_do_ecf_import_settings__type32__cost
+#: model:ir.model.fields.selection,name:l10n_do_ecf_receiver_import.selection__res_company__l10n_do_ecf_imp_type32__cost
+msgid "Carry the ITBIS to cost"
+msgstr "Llevar el ITBIS al costo"
+
+#. module: l10n_do_ecf_receiver_import
+#: model_terms:ir.ui.view,arch_db:l10n_do_ecf_receiver_import.view_l10n_do_ecf_import_settings_form
+msgid ""
+"Carry the ITBIS to cost: 18 % ITBIS lines get the purchase tax that carries "
+"ITBIS to cost (goods or services), reported as such in the 606. Sources: "
+"Decreto 254-06, art. 4(b); Ley 32-23, art. 15."
+msgstr ""
+"Llevar el ITBIS al costo: las líneas con ITBIS del 18 % reciben el impuesto "
+"de compra que lleva el ITBIS al costo (bienes o servicios), y así se "
+"reportan en el 606. Fuentes: Decreto 254-06, art. 4(b); Ley 32-23, art. 15."
+
+#. module: l10n_do_ecf_receiver_import
+#: model:ir.model.fields,field_description:l10n_do_ecf_receiver_import.field_l10n_do_ecf_import_setting_log__changed_at
+msgid "Changed at"
+msgstr "Cambiado el"
+
+#. module: l10n_do_ecf_receiver_import
+#: model:ir.model.fields,field_description:l10n_do_ecf_receiver_import.field_l10n_do_ecf_import_setting_log__user_id
+msgid "Changed by"
+msgstr "Cambiado por"
+
+#. module: l10n_do_ecf_receiver_import
+#: model:ir.model.fields,field_description:l10n_do_ecf_receiver_import.field_l10n_do_ecf_import_batch__channel
+#: model:ir.model.fields,field_description:l10n_do_ecf_receiver_import.field_l10n_do_ecf_import_line__channel
+#: model:ir.model.fields,field_description:l10n_do_ecf_receiver_import.field_l10n_do_ecf_received__l10n_do_ecf_imp_channel
+#: model_terms:ir.ui.view,arch_db:l10n_do_ecf_receiver_import.view_l10n_do_ecf_received_search
+msgid "Channel"
+msgstr "Canal"
+
+#. module: l10n_do_ecf_receiver_import
+#: model:ir.model.fields.selection,name:l10n_do_ecf_receiver_import.selection__l10n_do_ecf_received__l10n_do_ecf_imp_channel__chatter
+msgid "Chatter"
+msgstr "Mensaje en la factura"
+
+#. module: l10n_do_ecf_receiver_import
+#: model_terms:ir.ui.view,arch_db:l10n_do_ecf_receiver_import.view_l10n_do_ecf_import_settings_form
+msgid "Choice"
+msgstr "Elección"
+
+#. module: l10n_do_ecf_receiver_import
+#. odoo-python
+#: code:addons/l10n_do_ecf_receiver_import/models/l10n_do_ecf_import_batch.py:0
+msgid "Choose the e-CF import settings"
+msgstr "Elegir la configuración de importación de e-CF"
+
+#. module: l10n_do_ecf_receiver_import
+#. odoo-python
+#: code:addons/l10n_do_ecf_receiver_import/wizard/l10n_do_ecf_import_settings.py:0
+msgid "Chosen by %(user)s on %(date)s"
+msgstr "Elegido por %(user)s el %(date)s"
+
+#. module: l10n_do_ecf_receiver_import
+#: model:ir.model.fields,field_description:l10n_do_ecf_receiver_import.field_l10n_do_ecf_import_batch__community_used
+msgid "Community Used"
+msgstr "Importación estándar usada"
+
+#. module: l10n_do_ecf_receiver_import
+#: model:ir.model,name:l10n_do_ecf_receiver_import.model_res_company
+msgid "Companies"
+msgstr "Empresas"
+
+#. module: l10n_do_ecf_receiver_import
+#: model:ir.model.fields,field_description:l10n_do_ecf_receiver_import.field_l10n_do_ecf_import_batch__company_id
+#: model:ir.model.fields,field_description:l10n_do_ecf_receiver_import.field_l10n_do_ecf_import_line__company_id
+#: model:ir.model.fields,field_description:l10n_do_ecf_receiver_import.field_l10n_do_ecf_import_setting_log__company_id
+#: model:ir.model.fields,field_description:l10n_do_ecf_receiver_import.field_l10n_do_ecf_import_settings__company_id
+msgid "Company"
+msgstr "Empresa"
+
+#. module: l10n_do_ecf_receiver_import
+#: model:ir.model,name:l10n_do_ecf_receiver_import.model_res_config_settings
+msgid "Config Settings"
+msgstr "Ajustes de configuración"
+
+#. module: l10n_do_ecf_receiver_import
+#. odoo-python
+#: code:addons/l10n_do_ecf_receiver_import/tools/texts.py:0
+#: model:ir.model.fields,field_description:l10n_do_ecf_receiver_import.field_l10n_do_ecf_import_settings__type32
+#: model:ir.model.fields,field_description:l10n_do_ecf_receiver_import.field_res_company__l10n_do_ecf_imp_type32
+#: model:ir.model.fields.selection,name:l10n_do_ecf_receiver_import.selection__l10n_do_ecf_import_line__waiting_setting__type32
+#: model:ir.model.fields.selection,name:l10n_do_ecf_receiver_import.selection__l10n_do_ecf_import_setting_log__setting__type32
+#: model_terms:ir.ui.view,arch_db:l10n_do_ecf_receiver_import.view_l10n_do_ecf_import_settings_form
+msgid "Consumer invoices (type 32) from suppliers"
+msgstr "Facturas de consumo (tipo 32) de proveedores"
+
+#. module: l10n_do_ecf_receiver_import
+#: model:ir.model.fields.selection,name:l10n_do_ecf_receiver_import.selection__l10n_do_ecf_import_line__reason_code__type32_refused
+msgid "Consumer invoices not imported"
+msgstr "Facturas de consumo no importadas"
+
+#. module: l10n_do_ecf_receiver_import
+#: model:ir.model.fields,field_description:l10n_do_ecf_receiver_import.field_l10n_do_ecf_import_line__content_purged
+msgid "Content Purged"
+msgstr "Contenido eliminado"
+
+#. module: l10n_do_ecf_receiver_import
+#: model:ir.model.fields,field_description:l10n_do_ecf_receiver_import.field_l10n_do_ecf_import_line__counted
+msgid "Counted"
+msgstr "Contado"
+
+#. module: l10n_do_ecf_receiver_import
+#: model_terms:ir.ui.view,arch_db:l10n_do_ecf_receiver_import.view_l10n_do_ecf_import_line_list
+msgid "Create bill"
+msgstr "Crear factura"
+
+#. module: l10n_do_ecf_receiver_import
+#: model:ir.model.fields.selection,name:l10n_do_ecf_receiver_import.selection__l10n_do_ecf_import_settings__dgii_rejected__flag
+#: model:ir.model.fields.selection,name:l10n_do_ecf_receiver_import.selection__res_company__l10n_do_ecf_imp_dgii_rejected__flag
+msgid "Create the bill flagged for review"
+msgstr "Crear la factura marcada para revisión"
+
+#. module: l10n_do_ecf_receiver_import
+#: model:ir.model.fields,field_description:l10n_do_ecf_receiver_import.field_l10n_do_ecf_import_batch__create_uid
+#: model:ir.model.fields,field_description:l10n_do_ecf_receiver_import.field_l10n_do_ecf_import_line__create_uid
+#: model:ir.model.fields,field_description:l10n_do_ecf_receiver_import.field_l10n_do_ecf_import_setting_log__create_uid
+#: model:ir.model.fields,field_description:l10n_do_ecf_receiver_import.field_l10n_do_ecf_import_settings__create_uid
+msgid "Created by"
+msgstr "Creado por"
+
+#. module: l10n_do_ecf_receiver_import
+#: model:ir.model.fields,field_description:l10n_do_ecf_receiver_import.field_l10n_do_ecf_import_batch__create_date
+#: model:ir.model.fields,field_description:l10n_do_ecf_receiver_import.field_l10n_do_ecf_import_line__create_date
+#: model:ir.model.fields,field_description:l10n_do_ecf_receiver_import.field_l10n_do_ecf_import_setting_log__create_date
+#: model:ir.model.fields,field_description:l10n_do_ecf_receiver_import.field_l10n_do_ecf_import_settings__create_date
+msgid "Created on"
+msgstr "Creado el"
+
+#. module: l10n_do_ecf_receiver_import
+#: model:ir.model.fields.selection,name:l10n_do_ecf_receiver_import.selection__l10n_do_ecf_import_line__reason_code__dgii_other_document
+msgid "DGII document, not an invoice"
+msgstr "Documento de la DGII, no una factura"
+
+#. module: l10n_do_ecf_receiver_import
+#: model:ir.model,name:l10n_do_ecf_receiver_import.model_l10n_do_ecf_client
+msgid "DGII e-CF web service client"
+msgstr "Cliente de los servicios web de e-CF de la DGII"
+
+#. module: l10n_do_ecf_receiver_import
+#. odoo-python
+#: code:addons/l10n_do_ecf_receiver_import/tools/texts.py:0
+msgid "DGII rejected this e-CF (%(answer)s); it has no tax validity."
+msgstr "La DGII rechazó este e-CF (%(answer)s); no tiene validez fiscal."
+
+#. module: l10n_do_ecf_receiver_import
+#: model:ir.model.fields.selection,name:l10n_do_ecf_receiver_import.selection__l10n_do_ecf_import_line__reason_code__daily_limit
+msgid "Daily e-mail limit"
+msgstr "Límite diario por correo"
+
+#. module: l10n_do_ecf_receiver_import
+#: model_terms:ir.ui.view,arch_db:l10n_do_ecf_receiver_import.view_l10n_do_ecf_import_batch_form
+#: model_terms:ir.ui.view,arch_db:l10n_do_ecf_receiver_import.view_l10n_do_ecf_import_batch_list
+msgid "Date"
+msgstr "Fecha"
+
+#. module: l10n_do_ecf_receiver_import
+#: model:ir.model.fields,field_description:l10n_do_ecf_receiver_import.field_account_journal__display_name
+#: model:ir.model.fields,field_description:l10n_do_ecf_receiver_import.field_account_move__display_name
+#: model:ir.model.fields,field_description:l10n_do_ecf_receiver_import.field_l10n_do_ecf_client__display_name
+#: model:ir.model.fields,field_description:l10n_do_ecf_receiver_import.field_l10n_do_ecf_import_batch__display_name
+#: model:ir.model.fields,field_description:l10n_do_ecf_receiver_import.field_l10n_do_ecf_import_line__display_name
+#: model:ir.model.fields,field_description:l10n_do_ecf_receiver_import.field_l10n_do_ecf_import_setting_log__display_name
+#: model:ir.model.fields,field_description:l10n_do_ecf_receiver_import.field_l10n_do_ecf_import_settings__display_name
+#: model:ir.model.fields,field_description:l10n_do_ecf_receiver_import.field_l10n_do_ecf_received__display_name
+#: model:ir.model.fields,field_description:l10n_do_ecf_receiver_import.field_res_company__display_name
+#: model:ir.model.fields,field_description:l10n_do_ecf_receiver_import.field_res_config_settings__display_name
+msgid "Display Name"
+msgstr "Nombre mostrado"
+
+#. module: l10n_do_ecf_receiver_import
+#: model:ir.model.fields.selection,name:l10n_do_ecf_receiver_import.selection__l10n_do_ecf_import_settings__dgii_rejected__no_bill
+#: model:ir.model.fields.selection,name:l10n_do_ecf_receiver_import.selection__res_company__l10n_do_ecf_imp_dgii_rejected__no_bill
+msgid "Do not create the bill"
+msgstr "No crear la factura"
+
+#. module: l10n_do_ecf_receiver_import
+#: model:ir.model.fields.selection,name:l10n_do_ecf_receiver_import.selection__l10n_do_ecf_import_settings__type32__refuse
+#: model:ir.model.fields.selection,name:l10n_do_ecf_receiver_import.selection__res_company__l10n_do_ecf_imp_type32__refuse
+msgid "Do not import consumer invoices"
+msgstr "No importar facturas de consumo"
+
+#. module: l10n_do_ecf_receiver_import
+#: model_terms:ir.ui.view,arch_db:l10n_do_ecf_receiver_import.view_l10n_do_ecf_import_settings_form
+msgid ""
+"Do not import consumer invoices: type-32 files are refused. Source: Ley "
+"32-23, art. 15; a business buyer asks for a credit-fiscal e-CF."
+msgstr ""
+"No importar facturas de consumo: los archivos de tipo 32 se rechazan. "
+"Fuente: Ley 32-23, art. 15; un comprador empresarial pide un e-CF de crédito"
+" fiscal."
+
+#. module: l10n_do_ecf_receiver_import
+#: model:ir.model.fields.selection,name:l10n_do_ecf_receiver_import.selection__l10n_do_ecf_import_batch__channel__email
+#: model:ir.model.fields.selection,name:l10n_do_ecf_receiver_import.selection__l10n_do_ecf_received__l10n_do_ecf_imp_channel__email
+#: model_terms:ir.ui.view,arch_db:l10n_do_ecf_receiver_import.view_l10n_do_ecf_import_batch_search
+msgid "E-mail"
+msgstr "Correo"
+
+#. module: l10n_do_ecf_receiver_import
+#: model:ir.model.fields,field_description:l10n_do_ecf_receiver_import.field_l10n_do_ecf_import_batch__email_move_id
+msgid "E-mail draft"
+msgstr "Borrador del correo"
+
+#. module: l10n_do_ecf_receiver_import
+#: model:ir.model.fields,field_description:l10n_do_ecf_receiver_import.field_l10n_do_ecf_received__l10n_do_ecf_imp_subject
+msgid "E-mail subject"
+msgstr "Asunto del correo"
+
+#. module: l10n_do_ecf_receiver_import
+#: model:ir.model.fields,field_description:l10n_do_ecf_receiver_import.field_l10n_do_ecf_import_batch__email_partner_id
+msgid "Email Partner"
+msgstr "Contacto del correo"
+
+#. module: l10n_do_ecf_receiver_import
+#: model:ir.model.fields.selection,name:l10n_do_ecf_receiver_import.selection__l10n_do_ecf_import_line__reason_code__zip_encrypted
+msgid "Encrypted ZIP member"
+msgstr "Archivo cifrado en el ZIP"
+
+#. module: l10n_do_ecf_receiver_import
+#: model:ir.model.fields,field_description:l10n_do_ecf_receiver_import.field_l10n_do_ecf_import_line__error_text
+msgid "Error Text"
+msgstr "Texto del error"
+
+#. module: l10n_do_ecf_receiver_import
+#: model:ir.model.fields,field_description:l10n_do_ecf_receiver_import.field_l10n_do_ecf_import_settings__currency_rate_info
+msgid "Exchange rate choice"
+msgstr "Elección de la tasa de cambio"
+
+#. module: l10n_do_ecf_receiver_import
+#: model:ir.model.fields,field_description:l10n_do_ecf_receiver_import.field_res_company__l10n_do_ecf_imp_currency_rate_at
+msgid "Exchange rate chosen at"
+msgstr "Tasa de cambio elegida el"
+
+#. module: l10n_do_ecf_receiver_import
+#: model:ir.model.fields,field_description:l10n_do_ecf_receiver_import.field_res_company__l10n_do_ecf_imp_currency_rate_by_id
+msgid "Exchange rate chosen by"
+msgstr "Tasa de cambio elegida por"
+
+#. module: l10n_do_ecf_receiver_import
+#. odoo-python
+#: code:addons/l10n_do_ecf_receiver_import/tools/texts.py:0
+#: model:ir.model.fields,field_description:l10n_do_ecf_receiver_import.field_l10n_do_ecf_import_settings__currency_rate
+#: model:ir.model.fields,field_description:l10n_do_ecf_receiver_import.field_res_company__l10n_do_ecf_imp_currency_rate
+#: model:ir.model.fields.selection,name:l10n_do_ecf_receiver_import.selection__l10n_do_ecf_import_line__waiting_setting__currency_rate
+#: model:ir.model.fields.selection,name:l10n_do_ecf_receiver_import.selection__l10n_do_ecf_import_setting_log__setting__currency_rate
+#: model_terms:ir.ui.view,arch_db:l10n_do_ecf_receiver_import.view_l10n_do_ecf_import_settings_form
+msgid "Exchange rate of e-CF in another currency"
+msgstr "Tasa de cambio de e-CF en otra moneda"
+
+#. module: l10n_do_ecf_receiver_import
+#: model:ir.model.fields,field_description:l10n_do_ecf_receiver_import.field_l10n_do_ecf_import_line__existing_bill_ids
+msgid "Existing bills"
+msgstr "Facturas existentes"
+
+#. module: l10n_do_ecf_receiver_import
+#: model:ir.model.fields,field_description:l10n_do_ecf_receiver_import.field_l10n_do_ecf_import_batch__count_failed
+msgid "Failed"
+msgstr "Fallidos"
+
+#. module: l10n_do_ecf_receiver_import
+#: model:ir.model.fields,field_description:l10n_do_ecf_receiver_import.field_l10n_do_ecf_import_line__name
+msgid "File"
+msgstr "Archivo"
+
+#. module: l10n_do_ecf_receiver_import
+#: model:ir.model,name:l10n_do_ecf_receiver_import.model_l10n_do_ecf_import_line
+msgid "File of an e-CF import"
+msgstr "Archivo de una importación de e-CF"
+
+#. module: l10n_do_ecf_receiver_import
+#: model:ir.model.fields,field_description:l10n_do_ecf_receiver_import.field_l10n_do_ecf_import_batch__count_total
+msgid "Files"
+msgstr "Archivos"
+
+#. module: l10n_do_ecf_receiver_import
+#: model:ir.model.fields,field_description:l10n_do_ecf_receiver_import.field_l10n_do_ecf_import_batch__count_imported
+msgid "Files imported"
+msgstr "Importados"
+
+#. module: l10n_do_ecf_receiver_import
+#: model:ir.model.fields,field_description:l10n_do_ecf_receiver_import.field_l10n_do_ecf_import_settings__daily_limit
+#: model:ir.model.fields,field_description:l10n_do_ecf_receiver_import.field_res_company__l10n_do_ecf_imp_daily_limit
+#: model:ir.model.fields,field_description:l10n_do_ecf_receiver_import.field_res_config_settings__l10n_do_ecf_imp_daily_limit
+msgid "Files per day from e-mail"
+msgstr "Archivos por día recibidos por correo"
+
+#. module: l10n_do_ecf_receiver_import
+#: model:ir.model.fields,field_description:l10n_do_ecf_receiver_import.field_l10n_do_ecf_import_batch__count_queued
+msgid "Files queued"
+msgstr "En cola"
+
+#. module: l10n_do_ecf_receiver_import
+#: model:ir.model.fields,field_description:l10n_do_ecf_receiver_import.field_l10n_do_ecf_import_batch__count_refused
+msgid "Files refused"
+msgstr "Rechazados"
+
+#. module: l10n_do_ecf_receiver_import
+#: model:ir.model.fields,field_description:l10n_do_ecf_receiver_import.field_l10n_do_ecf_import_batch__finished
+msgid "Finished"
+msgstr "Terminada"
+
+#. module: l10n_do_ecf_receiver_import
+#: model:ir.model.fields,field_description:l10n_do_ecf_receiver_import.field_l10n_do_ecf_import_line__first_line_id
+msgid "First line with this file"
+msgstr "Primera línea con este archivo"
+
+#. module: l10n_do_ecf_receiver_import
+#: model:ir.model.fields,field_description:l10n_do_ecf_receiver_import.field_l10n_do_ecf_import_batch__message_follower_ids
+msgid "Followers"
+msgstr "Seguidores"
+
+#. module: l10n_do_ecf_receiver_import
+#: model:ir.model.fields,field_description:l10n_do_ecf_receiver_import.field_l10n_do_ecf_import_batch__message_partner_ids
+msgid "Followers (Partners)"
+msgstr "Seguidores (contactos)"
+
+#. module: l10n_do_ecf_receiver_import
+#: model:ir.model.fields,help:l10n_do_ecf_receiver_import.field_l10n_do_ecf_import_batch__activity_type_icon
+msgid "Font awesome icon e.g. fa-tasks"
+msgstr "Icono de Font Awesome, p. ej. fa-tasks"
+
+#. module: l10n_do_ecf_receiver_import
+#: model:ir.model.fields,field_description:l10n_do_ecf_receiver_import.field_l10n_do_ecf_import_line__container_name
+msgid "From"
+msgstr "De"
+
+#. module: l10n_do_ecf_receiver_import
+#: model:ir.model.fields,field_description:l10n_do_ecf_receiver_import.field_l10n_do_ecf_import_batch__has_message
+msgid "Has Message"
+msgstr "Tiene mensaje"
+
+#. module: l10n_do_ecf_receiver_import
+#: model:ir.model.fields,field_description:l10n_do_ecf_receiver_import.field_l10n_do_ecf_import_batch__has_refused
+msgid "Has Refused"
+msgstr "Tiene rechazados"
+
+#. module: l10n_do_ecf_receiver_import
+#: model:ir.model.fields,field_description:l10n_do_ecf_receiver_import.field_l10n_do_ecf_import_batch__has_waiting
+msgid "Has Waiting"
+msgstr "Tiene en espera"
+
+#. module: l10n_do_ecf_receiver_import
+#: model_terms:ir.ui.view,arch_db:l10n_do_ecf_receiver_import.view_l10n_do_ecf_import_batch_search
+msgid "Has refused files"
+msgstr "Tiene archivos rechazados"
+
+#. module: l10n_do_ecf_receiver_import
+#: model:ir.model.fields,field_description:l10n_do_ecf_receiver_import.field_l10n_do_ecf_import_settings__history_ids
+#: model_terms:ir.ui.view,arch_db:l10n_do_ecf_receiver_import.view_l10n_do_ecf_import_settings_form
+msgid "History"
+msgstr "Historial"
+
+#. module: l10n_do_ecf_receiver_import
+#: model:ir.model,name:l10n_do_ecf_receiver_import.model_l10n_do_ecf_import_setting_log
+msgid "History of the e-CF import settings"
+msgstr "Historial de la configuración de importación de e-CF"
+
+#. module: l10n_do_ecf_receiver_import
+#: model:ir.model.fields,field_description:l10n_do_ecf_receiver_import.field_account_journal__id
+#: model:ir.model.fields,field_description:l10n_do_ecf_receiver_import.field_account_move__id
+#: model:ir.model.fields,field_description:l10n_do_ecf_receiver_import.field_l10n_do_ecf_client__id
+#: model:ir.model.fields,field_description:l10n_do_ecf_receiver_import.field_l10n_do_ecf_import_batch__id
+#: model:ir.model.fields,field_description:l10n_do_ecf_receiver_import.field_l10n_do_ecf_import_line__id
+#: model:ir.model.fields,field_description:l10n_do_ecf_receiver_import.field_l10n_do_ecf_import_setting_log__id
+#: model:ir.model.fields,field_description:l10n_do_ecf_receiver_import.field_l10n_do_ecf_import_settings__id
+#: model:ir.model.fields,field_description:l10n_do_ecf_receiver_import.field_l10n_do_ecf_received__id
+#: model:ir.model.fields,field_description:l10n_do_ecf_receiver_import.field_res_company__id
+#: model:ir.model.fields,field_description:l10n_do_ecf_receiver_import.field_res_config_settings__id
+msgid "ID"
+msgstr "ID"
+
+#. module: l10n_do_ecf_receiver_import
+#: model:ir.model.fields,field_description:l10n_do_ecf_receiver_import.field_l10n_do_ecf_import_batch__activity_exception_icon
+msgid "Icon"
+msgstr "Icono"
+
+#. module: l10n_do_ecf_receiver_import
+#: model:ir.model.fields,help:l10n_do_ecf_receiver_import.field_l10n_do_ecf_import_batch__activity_exception_icon
+msgid "Icon to indicate an exception activity."
+msgstr "Icono que indica una actividad de excepción."
+
+#. module: l10n_do_ecf_receiver_import
+#: model:ir.model.fields,help:l10n_do_ecf_receiver_import.field_l10n_do_ecf_import_batch__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr "Si está marcado, hay mensajes nuevos que requieren su atención."
+
+#. module: l10n_do_ecf_receiver_import
+#: model:ir.model.fields,help:l10n_do_ecf_receiver_import.field_l10n_do_ecf_import_batch__message_has_error
+#: model:ir.model.fields,help:l10n_do_ecf_receiver_import.field_l10n_do_ecf_import_batch__message_has_sms_error
+msgid "If checked, some messages have a delivery error."
+msgstr "Si está marcado, algunos mensajes tienen un error de entrega."
+
+#. module: l10n_do_ecf_receiver_import
+#. odoo-python
+#: code:addons/l10n_do_ecf_receiver_import/tools/texts.py:0
+#: model:ir.model.fields.selection,name:l10n_do_ecf_receiver_import.selection__l10n_do_ecf_import_line__state__ignored
+msgid "Ignored (neither XML nor PDF)"
+msgstr "Ignorado (no es XML ni PDF)"
+
+#. module: l10n_do_ecf_receiver_import
+#: model:ir.model.fields,field_description:l10n_do_ecf_receiver_import.field_l10n_do_ecf_received__l10n_do_ecf_imp_batch_id
+msgid "Import"
+msgstr "Importación"
+
+#. module: l10n_do_ecf_receiver_import
+#. odoo-python
+#: code:addons/l10n_do_ecf_receiver_import/models/l10n_do_ecf_import_batch.py:0
+msgid "Import %s"
+msgstr "Importación %s"
+
+#. module: l10n_do_ecf_receiver_import
+#: model:ir.model.fields.selection,name:l10n_do_ecf_receiver_import.selection__l10n_do_ecf_import_line__reason_code__batch_limit
+msgid "Import limit"
+msgstr "Límite de la importación"
+
+#. module: l10n_do_ecf_receiver_import
+#: model:ir.model.fields,field_description:l10n_do_ecf_receiver_import.field_l10n_do_ecf_received__l10n_do_ecf_imp_line_id
+msgid "Import line"
+msgstr "Línea de importación"
+
+#. module: l10n_do_ecf_receiver_import
+#: model:ir.model.fields,field_description:l10n_do_ecf_receiver_import.field_l10n_do_ecf_import_settings__enabled
+#: model:ir.model.fields,field_description:l10n_do_ecf_receiver_import.field_res_company__l10n_do_ecf_imp_enabled
+#: model:ir.model.fields,field_description:l10n_do_ecf_receiver_import.field_res_config_settings__l10n_do_ecf_imp_enabled
+msgid "Import suppliers' e-CF from files and e-mail"
+msgstr "Importar e-CF de proveedores desde archivos y correo"
+
+#. module: l10n_do_ecf_receiver_import
+#. odoo-python
+#: code:addons/l10n_do_ecf_receiver_import/tools/texts.py:0
+#: model:ir.model.fields.selection,name:l10n_do_ecf_receiver_import.selection__l10n_do_ecf_import_line__state__imported
+#: model:ir.model.fields.selection,name:l10n_do_ecf_receiver_import.selection__l10n_do_ecf_received__receipt_state__imported
+msgid "Imported"
+msgstr "Importado"
+
+#. module: l10n_do_ecf_receiver_import
+#: model:ir.model.fields,field_description:l10n_do_ecf_receiver_import.field_l10n_do_ecf_received__l10n_do_ecf_imp_user_id
+msgid "Imported by"
+msgstr "Importado por"
+
+#. module: l10n_do_ecf_receiver_import
+#: model_terms:ir.ui.view,arch_db:l10n_do_ecf_receiver_import.view_l10n_do_ecf_received_search
+msgid "Imported e-CF"
+msgstr "Importados"
+
+#. module: l10n_do_ecf_receiver_import
+#: model:ir.model.fields,field_description:l10n_do_ecf_receiver_import.field_l10n_do_ecf_received__l10n_do_ecf_imp_filename
+msgid "Imported file name"
+msgstr "Nombre del archivo importado"
+
+#. module: l10n_do_ecf_receiver_import
+#. odoo-python
+#: code:addons/l10n_do_ecf_receiver_import/models/importer.py:0
+msgid "Imported from %(file)s by %(user)s (import %(batch)s)."
+msgstr "Importado desde %(file)s por %(user)s (importación %(batch)s)."
+
+#. module: l10n_do_ecf_receiver_import
+#. odoo-python
+#: code:addons/l10n_do_ecf_receiver_import/models/account_move.py:0
+msgid ""
+"Imported from a file: no receipt (ARECF) was sent to the supplier. Once DGII"
+" accepts it you can post the bill. If the supplier needs a receipt, ask it "
+"to deliver the e-CF to your reception service."
+msgstr ""
+"Importado desde un archivo: no se envió acuse de recibo (ARECF) al "
+"proveedor. Cuando la DGII lo acepte podrá contabilizar la factura. Si el "
+"proveedor necesita el acuse, pídale que envíe el e-CF a su servicio de "
+"recepción."
+
+#. module: l10n_do_ecf_receiver_import
+#: model:ir.model.fields.selection,name:l10n_do_ecf_receiver_import.selection__l10n_do_ecf_import_line__reason_code__zip_invalid
+msgid "Invalid ZIP"
+msgstr "ZIP no válido"
+
+#. module: l10n_do_ecf_receiver_import
+#: model:ir.model.fields,field_description:l10n_do_ecf_receiver_import.field_l10n_do_ecf_import_batch__message_is_follower
+msgid "Is Follower"
+msgstr "Es seguidor"
+
+#. module: l10n_do_ecf_receiver_import
+#: model:ir.model,name:l10n_do_ecf_receiver_import.model_account_journal
+#: model:ir.model.fields,field_description:l10n_do_ecf_receiver_import.field_l10n_do_ecf_import_batch__journal_id
+msgid "Journal"
+msgstr "Diario"
+
+#. module: l10n_do_ecf_receiver_import
+#: model:ir.model,name:l10n_do_ecf_receiver_import.model_account_move
+msgid "Journal Entry"
+msgstr "Asiento contable"
+
+#. module: l10n_do_ecf_receiver_import
+#: model:ir.model.fields,field_description:l10n_do_ecf_receiver_import.field_l10n_do_ecf_import_line__kind
+msgid "Kind"
+msgstr "Clase"
+
+#. module: l10n_do_ecf_receiver_import
+#: model:ir.model.fields,field_description:l10n_do_ecf_receiver_import.field_account_bank_statement_line__l10n_do_ecf_imp_banner
+#: model:ir.model.fields,field_description:l10n_do_ecf_receiver_import.field_account_move__l10n_do_ecf_imp_banner
+msgid "L10N Do Ecf Imp Banner"
+msgstr "Aviso de importación de e-CF"
+
+#. module: l10n_do_ecf_receiver_import
+#: model:ir.model.fields,field_description:l10n_do_ecf_receiver_import.field_account_bank_statement_line__l10n_do_ecf_imp_sender_warning
+#: model:ir.model.fields,field_description:l10n_do_ecf_receiver_import.field_account_move__l10n_do_ecf_imp_sender_warning
+msgid "L10N Do Ecf Imp Sender Warning"
+msgstr "Aviso sobre el remitente"
+
+#. module: l10n_do_ecf_receiver_import
+#: model:ir.model.fields,field_description:l10n_do_ecf_receiver_import.field_res_company__l10n_do_ecf_imp_waiting_notified
+msgid "L10N Do Ecf Imp Waiting Notified"
+msgstr "Avisos de configuración pendiente enviados"
+
+#. module: l10n_do_ecf_receiver_import
+#: model:ir.model.fields,field_description:l10n_do_ecf_receiver_import.field_l10n_do_ecf_import_batch__write_uid
+#: model:ir.model.fields,field_description:l10n_do_ecf_receiver_import.field_l10n_do_ecf_import_line__write_uid
+#: model:ir.model.fields,field_description:l10n_do_ecf_receiver_import.field_l10n_do_ecf_import_setting_log__write_uid
+#: model:ir.model.fields,field_description:l10n_do_ecf_receiver_import.field_l10n_do_ecf_import_settings__write_uid
+msgid "Last Updated by"
+msgstr "Última actualización por"
+
+#. module: l10n_do_ecf_receiver_import
+#: model:ir.model.fields,field_description:l10n_do_ecf_receiver_import.field_l10n_do_ecf_import_batch__write_date
+#: model:ir.model.fields,field_description:l10n_do_ecf_receiver_import.field_l10n_do_ecf_import_line__write_date
+#: model:ir.model.fields,field_description:l10n_do_ecf_receiver_import.field_l10n_do_ecf_import_setting_log__write_date
+#: model:ir.model.fields,field_description:l10n_do_ecf_receiver_import.field_l10n_do_ecf_import_settings__write_date
+msgid "Last Updated on"
+msgstr "Última actualización el"
+
+#. module: l10n_do_ecf_receiver_import
+#: model_terms:ir.ui.view,arch_db:l10n_do_ecf_receiver_import.res_config_settings_view_form
+msgid "Legal settings of the import"
+msgstr "Configuración legal de la importación"
+
+#. module: l10n_do_ecf_receiver_import
+#: model:ir.model.fields,field_description:l10n_do_ecf_receiver_import.field_l10n_do_ecf_import_batch__line_ids
+msgid "Line"
+msgstr "Línea"
+
+#. module: l10n_do_ecf_receiver_import
+#: model_terms:ir.ui.view,arch_db:l10n_do_ecf_receiver_import.view_l10n_do_ecf_import_line_list
+msgid "Link to the existing bill"
+msgstr "Vincular a la factura existente"
+
+#. module: l10n_do_ecf_receiver_import
+#: model:ir.model.fields,field_description:l10n_do_ecf_receiver_import.field_l10n_do_ecf_import_batch__message_has_error
+msgid "Message Delivery error"
+msgstr "Error de entrega del mensaje"
+
+#. module: l10n_do_ecf_receiver_import
+#: model:ir.model.fields,field_description:l10n_do_ecf_receiver_import.field_l10n_do_ecf_import_batch__message_ref
+msgid "Message-Id"
+msgstr "Message-Id"
+
+#. module: l10n_do_ecf_receiver_import
+#: model:ir.model.fields,field_description:l10n_do_ecf_receiver_import.field_l10n_do_ecf_import_batch__message_ids
+msgid "Messages"
+msgstr "Mensajes"
+
+#. module: l10n_do_ecf_receiver_import
+#: model:ir.model.fields,field_description:l10n_do_ecf_receiver_import.field_l10n_do_ecf_import_batch__my_activity_date_deadline
+msgid "My Activity Deadline"
+msgstr "Fecha límite de mi actividad"
+
+#. module: l10n_do_ecf_receiver_import
+#: model:ir.model.fields,field_description:l10n_do_ecf_receiver_import.field_l10n_do_ecf_import_batch__name
+msgid "Name"
+msgstr "Nombre"
+
+#. module: l10n_do_ecf_receiver_import
+#: model:ir.model.fields,field_description:l10n_do_ecf_receiver_import.field_l10n_do_ecf_import_setting_log__new_value
+msgid "New Value"
+msgstr "Valor nuevo"
+
+#. module: l10n_do_ecf_receiver_import
+#: model:ir.model.fields,field_description:l10n_do_ecf_receiver_import.field_l10n_do_ecf_import_batch__activity_date_deadline
+msgid "Next Activity Deadline"
+msgstr "Fecha límite de la siguiente actividad"
+
+#. module: l10n_do_ecf_receiver_import
+#: model:ir.model.fields,field_description:l10n_do_ecf_receiver_import.field_l10n_do_ecf_import_batch__activity_summary
+msgid "Next Activity Summary"
+msgstr "Resumen de la siguiente actividad"
+
+#. module: l10n_do_ecf_receiver_import
+#: model:ir.model.fields,field_description:l10n_do_ecf_receiver_import.field_l10n_do_ecf_import_batch__activity_type_id
+msgid "Next Activity Type"
+msgstr "Tipo de la siguiente actividad"
+
+#. module: l10n_do_ecf_receiver_import
+#. odoo-python
+#: code:addons/l10n_do_ecf_receiver_import/models/bill_builder.py:0
+msgid "No bill with the fiscal number %s was found."
+msgstr "No se encontró ninguna factura con el número fiscal %s."
+
+#. module: l10n_do_ecf_receiver_import
+#: model_terms:ir.actions.act_window,help:l10n_do_ecf_receiver_import.action_l10n_do_ecf_import_batch
+msgid "No e-CF import yet"
+msgstr "Todavía no hay importaciones de e-CF"
+
+#. module: l10n_do_ecf_receiver_import
+#. odoo-python
+#: code:addons/l10n_do_ecf_receiver_import/models/bill_builder.py:0
+msgid "No purchase tax carries %(indicator)s to cost for %(label)s."
+msgstr ""
+"Ningún impuesto de compra lleva %(indicator)s al costo para %(label)s."
+
+#. module: l10n_do_ecf_receiver_import
+#. odoo-python
+#: code:addons/l10n_do_ecf_receiver_import/wizard/l10n_do_ecf_import_settings.py:0
+msgid "Not chosen yet"
+msgstr "Aún no elegido"
+
+#. module: l10n_do_ecf_receiver_import
+#: model:ir.model.fields,field_description:l10n_do_ecf_receiver_import.field_l10n_do_ecf_import_batch__notify_pending
+msgid "Notify Pending"
+msgstr "Aviso pendiente"
+
+#. module: l10n_do_ecf_receiver_import
+#: model:ir.model.fields,field_description:l10n_do_ecf_receiver_import.field_l10n_do_ecf_import_batch__message_needaction_counter
+msgid "Number of Actions"
+msgstr "Número de acciones"
+
+#. module: l10n_do_ecf_receiver_import
+#: model:ir.model.fields,field_description:l10n_do_ecf_receiver_import.field_l10n_do_ecf_import_batch__message_has_error_counter
+msgid "Number of errors"
+msgstr "Número de errores"
+
+#. module: l10n_do_ecf_receiver_import
+#: model:ir.model.fields,help:l10n_do_ecf_receiver_import.field_l10n_do_ecf_import_batch__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr "Número de mensajes que requieren una acción"
+
+#. module: l10n_do_ecf_receiver_import
+#: model:ir.model.fields,help:l10n_do_ecf_receiver_import.field_l10n_do_ecf_import_batch__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr "Número de mensajes con error de entrega"
+
+#. module: l10n_do_ecf_receiver_import
+#: model:ir.model.fields,field_description:l10n_do_ecf_receiver_import.field_l10n_do_ecf_import_setting_log__old_value
+msgid "Old Value"
+msgstr "Valor anterior"
+
+#. module: l10n_do_ecf_receiver_import
+#. odoo-python
+#: code:addons/l10n_do_ecf_receiver_import/models/res_company.py:0
+msgid "Only an accounting manager can change these settings."
+msgstr ""
+"Solo un administrador de contabilidad puede cambiar esta configuración."
+
+#. module: l10n_do_ecf_receiver_import
+#. odoo-python
+#: code:addons/l10n_do_ecf_receiver_import/models/l10n_do_ecf_import_line.py:0
+msgid "Only invoicing users can act on e-CF imports."
+msgstr ""
+"Solo los usuarios de facturación pueden actuar sobre las importaciones de "
+"e-CF."
+
+#. module: l10n_do_ecf_receiver_import
+#: model_terms:ir.ui.view,arch_db:l10n_do_ecf_receiver_import.view_l10n_do_ecf_import_line_list
+msgid "Open bill"
+msgstr "Abrir factura"
+
+#. module: l10n_do_ecf_receiver_import
+#: model:ir.model.fields.selection,name:l10n_do_ecf_receiver_import.selection__l10n_do_ecf_import_line__kind__dgii_other
+msgid "Other DGII document"
+msgstr "Otro documento de la DGII"
+
+#. module: l10n_do_ecf_receiver_import
+#: model:ir.model.fields.selection,name:l10n_do_ecf_receiver_import.selection__l10n_do_ecf_import_line__kind__other_xml
+msgid "Other XML"
+msgstr "Otro XML"
+
+#. module: l10n_do_ecf_receiver_import
+#: model:ir.model.fields.selection,name:l10n_do_ecf_receiver_import.selection__l10n_do_ecf_import_line__kind__other
+msgid "Other file"
+msgstr "Otro archivo"
+
+#. module: l10n_do_ecf_receiver_import
+#: model:ir.model.fields,field_description:l10n_do_ecf_receiver_import.field_l10n_do_ecf_import_batch__count_other
+msgid "Other results"
+msgstr "Otros resultados"
+
+#. module: l10n_do_ecf_receiver_import
+#: model:ir.model.fields.selection,name:l10n_do_ecf_receiver_import.selection__l10n_do_ecf_import_line__kind__pdf
+msgid "PDF"
+msgstr "PDF"
+
+#. module: l10n_do_ecf_receiver_import
+#: model:ir.model.fields,field_description:l10n_do_ecf_receiver_import.field_l10n_do_ecf_import_line__paired_line_id
+msgid "Paired file"
+msgstr "Archivo emparejado"
+
+#. module: l10n_do_ecf_receiver_import
+#. odoo-python
+#: code:addons/l10n_do_ecf_receiver_import/tools/texts.py:0
+#: model:ir.model.fields.selection,name:l10n_do_ecf_receiver_import.selection__l10n_do_ecf_import_line__state__queued
+msgid "Queued"
+msgstr "En cola"
+
+#. module: l10n_do_ecf_receiver_import
+#: model:ir.model.fields,field_description:l10n_do_ecf_receiver_import.field_l10n_do_ecf_import_line__reason_code
+msgid "Reason Code"
+msgstr "Código del motivo"
+
+#. module: l10n_do_ecf_receiver_import
+#: model:ir.model.fields,field_description:l10n_do_ecf_receiver_import.field_l10n_do_ecf_import_line__reason_params
+msgid "Reason Params"
+msgstr "Datos del motivo"
+
+#. module: l10n_do_ecf_receiver_import
+#: model:ir.model.fields,field_description:l10n_do_ecf_receiver_import.field_l10n_do_ecf_received__receipt_state
+msgid "Receipt verdict"
+msgstr "Resultado de la recepción"
+
+#. module: l10n_do_ecf_receiver_import
+#. odoo-python
+#: code:addons/l10n_do_ecf_receiver_import/models/importer.py:0
+msgid ""
+"Received by e-mail from %(sender)s, subject \"%(subject)s\" (import "
+"%(batch)s)."
+msgstr ""
+"Recibido por correo de %(sender)s, asunto \"%(subject)s\" (importación "
+"%(batch)s)."
+
+#. module: l10n_do_ecf_receiver_import
+#: model:ir.model,name:l10n_do_ecf_receiver_import.model_l10n_do_ecf_received
+#: model:ir.model.fields,field_description:l10n_do_ecf_receiver_import.field_l10n_do_ecf_import_line__received_id
+msgid "Received e-CF"
+msgstr "e-CF recibido"
+
+#. module: l10n_do_ecf_receiver_import
+#: model_terms:ir.ui.view,arch_db:l10n_do_ecf_receiver_import.view_l10n_do_ecf_import_settings_form
+msgid "Received e-CF are kept and never deleted. Source: Ley 32-23, art. 13."
+msgstr ""
+"Los e-CF recibidos se conservan y nunca se eliminan. Fuente: Ley 32-23, art."
+" 13."
+
+#. module: l10n_do_ecf_receiver_import
+#: model:ir.model.fields.selection,name:l10n_do_ecf_receiver_import.selection__l10n_do_ecf_received__l10n_do_ecf_imp_channel__service
+msgid "Reception service"
+msgstr "Servicio de recepción"
+
+#. module: l10n_do_ecf_receiver_import
+#: model:ir.model.fields.selection,name:l10n_do_ecf_receiver_import.selection__l10n_do_ecf_import_settings__type32__credit
+#: model:ir.model.fields.selection,name:l10n_do_ecf_receiver_import.selection__res_company__l10n_do_ecf_imp_type32__credit
+msgid "Record the ITBIS as tax credit"
+msgstr "Registrar el ITBIS como crédito fiscal"
+
+#. module: l10n_do_ecf_receiver_import
+#: model_terms:ir.ui.view,arch_db:l10n_do_ecf_receiver_import.view_l10n_do_ecf_import_settings_form
+msgid ""
+"Record the ITBIS as tax credit: the lines get the taxes of the received e-CF"
+" tax mapping, as for type 31. Sources: Ley 32-23, art. 14; DGII's 606 format"
+" accepts type 32 as a purchase document."
+msgstr ""
+"Registrar el ITBIS como crédito fiscal: las líneas reciben los impuestos de "
+"la correspondencia de impuestos de e-CF recibidos, como en el tipo 31. "
+"Fuentes: Ley 32-23, art. 14; el formato 606 de la DGII acepta el tipo 32 "
+"como documento de compra."
+
+#. module: l10n_do_ecf_receiver_import
+#: model:ir.model.fields.selection,name:l10n_do_ecf_receiver_import.selection__l10n_do_ecf_import_line__state__refused
+msgid "Refused"
+msgstr "Rechazado"
+
+#. module: l10n_do_ecf_receiver_import
+#: model:ir.model.fields.selection,name:l10n_do_ecf_receiver_import.selection__l10n_do_ecf_import_line__reason_code__refused_before
+msgid "Refused before"
+msgstr "Rechazado antes"
+
+#. module: l10n_do_ecf_receiver_import
+#: model:ir.model.fields.selection,name:l10n_do_ecf_receiver_import.selection__l10n_do_ecf_import_line__reason_code__dgii_rejected
+msgid "Rejected by DGII"
+msgstr "Rechazado por la DGII"
+
+#. module: l10n_do_ecf_receiver_import
+#: model:ir.model.fields,field_description:l10n_do_ecf_receiver_import.field_l10n_do_ecf_import_settings__dgii_rejected_info
+msgid "Rejected e-CF choice"
+msgstr "Elección para e-CF rechazados"
+
+#. module: l10n_do_ecf_receiver_import
+#: model:ir.model.fields,field_description:l10n_do_ecf_receiver_import.field_res_company__l10n_do_ecf_imp_dgii_rejected_at
+msgid "Rejected e-CF setting chosen at"
+msgstr "Configuración de e-CF rechazados elegida el"
+
+#. module: l10n_do_ecf_receiver_import
+#: model:ir.model.fields,field_description:l10n_do_ecf_receiver_import.field_res_company__l10n_do_ecf_imp_dgii_rejected_by_id
+msgid "Rejected e-CF setting chosen by"
+msgstr "Configuración de e-CF rechazados elegida por"
+
+#. module: l10n_do_ecf_receiver_import
+#: model:ir.model.fields.selection,name:l10n_do_ecf_receiver_import.selection__l10n_do_ecf_import_line__state__repeated
+msgid "Repeated"
+msgstr "Repetido"
+
+#. module: l10n_do_ecf_receiver_import
+#: model:ir.model.fields.selection,name:l10n_do_ecf_receiver_import.selection__l10n_do_ecf_import_line__reason_code__repeated
+msgid "Repeated in this import"
+msgstr "Repetido en esta importación"
+
+#. module: l10n_do_ecf_receiver_import
+#: model:ir.model.fields,field_description:l10n_do_ecf_receiver_import.field_l10n_do_ecf_import_batch__activity_user_id
+msgid "Responsible User"
+msgstr "Usuario responsable"
+
+#. module: l10n_do_ecf_receiver_import
+#: model:ir.model.fields,field_description:l10n_do_ecf_receiver_import.field_l10n_do_ecf_import_line__reason_message
+msgid "Result"
+msgstr "Resultado"
+
+#. module: l10n_do_ecf_receiver_import
+#: model_terms:ir.ui.view,arch_db:l10n_do_ecf_receiver_import.view_l10n_do_ecf_import_line_list
+msgid "Retry"
+msgstr "Reintentar"
+
+#. module: l10n_do_ecf_receiver_import
+#. odoo-python
+#: code:addons/l10n_do_ecf_receiver_import/models/l10n_do_ecf_import_batch.py:0
+msgid "Review e-CF import"
+msgstr "Revisar importación de e-CF"
+
+#. module: l10n_do_ecf_receiver_import
+#: model_terms:ir.ui.view,arch_db:l10n_do_ecf_receiver_import.view_l10n_do_ecf_import_settings_form
+msgid "Rules set by law"
+msgstr "Reglas fijadas por la ley"
+
+#. module: l10n_do_ecf_receiver_import
+#: model:ir.model.fields,field_description:l10n_do_ecf_receiver_import.field_l10n_do_ecf_import_line__sha256
+msgid "SHA-256"
+msgstr "SHA-256"
+
+#. module: l10n_do_ecf_receiver_import
+#: model:ir.model.fields,field_description:l10n_do_ecf_receiver_import.field_l10n_do_ecf_import_batch__message_has_sms_error
+msgid "SMS Delivery error"
+msgstr "Error de entrega del SMS"
+
+#. module: l10n_do_ecf_receiver_import
+#: model_terms:ir.ui.view,arch_db:l10n_do_ecf_receiver_import.view_l10n_do_ecf_import_settings_form
+msgid "Save"
+msgstr "Guardar"
+
+#. module: l10n_do_ecf_receiver_import
+#: model:ir.model.fields,field_description:l10n_do_ecf_receiver_import.field_l10n_do_ecf_import_batch__sender
+#: model:ir.model.fields,field_description:l10n_do_ecf_receiver_import.field_l10n_do_ecf_received__l10n_do_ecf_imp_sender
+msgid "Sender address"
+msgstr "Dirección del remitente"
+
+#. module: l10n_do_ecf_receiver_import
+#. odoo-python
+#: code:addons/l10n_do_ecf_receiver_import/tools/texts.py:0
+#: model:ir.model.fields.selection,name:l10n_do_ecf_receiver_import.selection__l10n_do_ecf_import_line__state__passed_on
+msgid "Sent to the standard import"
+msgstr "Enviado a la importación estándar"
+
+#. module: l10n_do_ecf_receiver_import
+#: model:ir.model.fields,field_description:l10n_do_ecf_receiver_import.field_l10n_do_ecf_import_line__sequence
+msgid "Sequence"
+msgstr "Secuencia"
+
+#. module: l10n_do_ecf_receiver_import
+#: model:ir.model.fields,field_description:l10n_do_ecf_receiver_import.field_l10n_do_ecf_import_setting_log__setting
+msgid "Setting"
+msgstr "Configuración"
+
+#. module: l10n_do_ecf_receiver_import
+#. odoo-python
+#: code:addons/l10n_do_ecf_receiver_import/models/bill_builder.py:0
+msgid ""
+"Several bills entered by hand have the fiscal number %(ncf)s: %(bills)s."
+msgstr ""
+"Varias facturas registradas a mano tienen el número fiscal %(ncf)s: "
+"%(bills)s."
+
+#. module: l10n_do_ecf_receiver_import
+#: model:ir.model.fields.selection,name:l10n_do_ecf_receiver_import.selection__l10n_do_ecf_import_line__reason_code__signature
+msgid "Signature"
+msgstr "Firma"
+
+#. module: l10n_do_ecf_receiver_import
+#: model:ir.model.fields,field_description:l10n_do_ecf_receiver_import.field_l10n_do_ecf_import_line__size
+msgid "Size"
+msgstr "Tamaño"
+
+#. module: l10n_do_ecf_receiver_import
+#: model:ir.model.fields,help:l10n_do_ecf_receiver_import.field_l10n_do_ecf_import_batch__community_used
+msgid "Some files of the e-mail went to the standard import."
+msgstr "Algunos archivos del correo pasaron a la importación estándar."
+
+#. module: l10n_do_ecf_receiver_import
+#: model:ir.model.fields.selection,name:l10n_do_ecf_receiver_import.selection__l10n_do_ecf_import_line__reason_code__specification
+msgid "Specification"
+msgstr "Especificación"
+
+#. module: l10n_do_ecf_receiver_import
+#: model:ir.model.fields,field_description:l10n_do_ecf_receiver_import.field_l10n_do_ecf_import_line__state
+msgid "State"
+msgstr "Estado"
+
+#. module: l10n_do_ecf_receiver_import
+#: model:ir.model.fields,help:l10n_do_ecf_receiver_import.field_l10n_do_ecf_import_batch__activity_state
+msgid ""
+"Status based on activities\n"
+"Overdue: Due date is already passed\n"
+"Today: Activity date is today\n"
+"Planned: Future activities."
+msgstr ""
+"Estado según las actividades\n"
+"Vencida: la fecha límite ya pasó\n"
+"Hoy: la actividad es para hoy\n"
+"Planificada: actividades futuras."
+
+#. module: l10n_do_ecf_receiver_import
+#: model:ir.model.fields,field_description:l10n_do_ecf_receiver_import.field_l10n_do_ecf_import_line__attachment_id
+msgid "Stored file"
+msgstr "Archivo guardado"
+
+#. module: l10n_do_ecf_receiver_import
+#: model:ir.model.fields,field_description:l10n_do_ecf_receiver_import.field_l10n_do_ecf_import_batch__subject
+msgid "Subject"
+msgstr "Asunto"
+
+#. module: l10n_do_ecf_receiver_import
+#: model:ir.model.fields,field_description:l10n_do_ecf_receiver_import.field_l10n_do_ecf_import_batch__summary
+msgid "Summary"
+msgstr "Resumen"
+
+#. module: l10n_do_ecf_receiver_import
+#: model:ir.model.fields,field_description:l10n_do_ecf_receiver_import.field_l10n_do_ecf_import_line__supplier_rnc
+msgid "Supplier RNC"
+msgstr "RNC del proveedor"
+
+#. module: l10n_do_ecf_receiver_import
+#. odoo-python
+#: code:addons/l10n_do_ecf_receiver_import/wizard/l10n_do_ecf_import_settings.py:0
+#: model:ir.actions.act_window,name:l10n_do_ecf_receiver_import.action_l10n_do_ecf_import_settings
+#: model:ir.ui.menu,name:l10n_do_ecf_receiver_import.menu_l10n_do_ecf_import_settings
+#: model_terms:ir.ui.view,arch_db:l10n_do_ecf_receiver_import.res_config_settings_view_form
+#: model_terms:ir.ui.view,arch_db:l10n_do_ecf_receiver_import.view_l10n_do_ecf_import_settings_form
+msgid "Supplier e-CF import"
+msgstr "Importación de e-CF de proveedores"
+
+#. module: l10n_do_ecf_receiver_import
+#: model:ir.model,name:l10n_do_ecf_receiver_import.model_l10n_do_ecf_import_settings
+msgid "Supplier e-CF import settings"
+msgstr "Configuración de la importación de e-CF de proveedores"
+
+#. module: l10n_do_ecf_receiver_import
+#. odoo-python
+#: code:addons/l10n_do_ecf_receiver_import/tools/texts.py:0
+msgid ""
+"The XML contains a DOCTYPE declaration or entities, which are not accepted."
+msgstr ""
+"El XML contiene una declaración DOCTYPE o entidades, que no se aceptan."
+
+#. module: l10n_do_ecf_receiver_import
+#. odoo-python
+#: code:addons/l10n_do_ecf_receiver_import/tools/texts.py:0
+msgid "The ZIP file is damaged or uses a format that is not supported."
+msgstr "El archivo ZIP está dañado o usa un formato no admitido."
+
+#. module: l10n_do_ecf_receiver_import
+#. odoo-python
+#: code:addons/l10n_do_ecf_receiver_import/tools/texts.py:0
+msgid "The ZIP holds more than 500 files."
+msgstr "El ZIP contiene más de 500 archivos."
+
+#. module: l10n_do_ecf_receiver_import
+#. odoo-python
+#: code:addons/l10n_do_ecf_receiver_import/tools/texts.py:0
+msgid "The ZIP's content exceeds 100 MiB; this file was not read."
+msgstr "El contenido del ZIP supera 100 MiB; este archivo no se leyó."
+
+#. module: l10n_do_ecf_receiver_import
+#. odoo-python
+#: code:addons/l10n_do_ecf_receiver_import/tools/texts.py:0
+#: model:ir.model.fields.selection,name:l10n_do_ecf_receiver_import.selection__l10n_do_ecf_import_line__state__failed
+msgid "The bill could not be created"
+msgstr "No se pudo crear la factura"
+
+#. module: l10n_do_ecf_receiver_import
+#. odoo-python
+#: code:addons/l10n_do_ecf_receiver_import/models/account_move.py:0
+msgid "The bill is not a draft."
+msgstr "La factura no es un borrador."
+
+#. module: l10n_do_ecf_receiver_import
+#. odoo-python
+#: code:addons/l10n_do_ecf_receiver_import/models/l10n_do_ecf_received.py:0
+msgid "The bill of e-CF %s needs review."
+msgstr "La factura del e-CF %s necesita revisión."
+
+#. module: l10n_do_ecf_receiver_import
+#. odoo-python
+#: code:addons/l10n_do_ecf_receiver_import/tools/texts.py:0
+msgid "The buyer (RNC %(rnc)s) is another company of this database."
+msgstr "El comprador (RNC %(rnc)s) es otra empresa de esta base de datos."
+
+#. module: l10n_do_ecf_receiver_import
+#. odoo-python
+#: code:addons/l10n_do_ecf_receiver_import/tools/texts.py:0
+msgid "The buyer (RNC %(rnc)s) is not this company."
+msgstr "El comprador (RNC %(rnc)s) no es esta empresa."
+
+#. module: l10n_do_ecf_receiver_import
+#. odoo-python
+#: code:addons/l10n_do_ecf_receiver_import/models/l10n_do_ecf_received.py:0
+msgid "The company %s has no purchase journal."
+msgstr "La empresa %s no tiene diario de compras."
+
+#. module: l10n_do_ecf_receiver_import
+#. odoo-python
+#: code:addons/l10n_do_ecf_receiver_import/tools/texts.py:0
+msgid "The company chose not to import consumer invoices (type 32)."
+msgstr "La empresa eligió no importar facturas de consumo (tipo 32)."
+
+#. module: l10n_do_ecf_receiver_import
+#: model:ir.model.fields.selection,name:l10n_do_ecf_receiver_import.selection__l10n_do_ecf_import_line__reason_code__own_document
+msgid "The company's own document"
+msgstr "Documento de la propia empresa"
+
+#. module: l10n_do_ecf_receiver_import
+#. odoo-python
+#: code:addons/l10n_do_ecf_receiver_import/models/res_company.py:0
+msgid "The daily limit of e-mailed files cannot be negative."
+msgstr "El límite diario de archivos por correo no puede ser negativo."
+
+#. module: l10n_do_ecf_receiver_import
+#. odoo-python
+#: code:addons/l10n_do_ecf_receiver_import/tools/texts.py:0
+msgid "The daily limit of files received by e-mail (%(limit)s) was reached."
+msgstr ""
+"Se alcanzó el límite diario de archivos recibidos por correo (%(limit)s)."
+
+#. module: l10n_do_ecf_receiver_import
+#. odoo-python
+#: code:addons/l10n_do_ecf_receiver_import/tools/texts.py:0
+msgid "The digital signature is not valid: %(detail)s"
+msgstr "La firma digital no es válida: %(detail)s"
+
+#. module: l10n_do_ecf_receiver_import
+#. odoo-python
+#: code:addons/l10n_do_ecf_receiver_import/tools/texts.py:0
+msgid "The document does not follow DGII's format: %(detail)s"
+msgstr "El documento no cumple el formato de la DGII: %(detail)s"
+
+#. module: l10n_do_ecf_receiver_import
+#. odoo-python
+#: code:addons/l10n_do_ecf_receiver_import/tools/texts.py:0
+msgid "The document does not state the buyer's RNC."
+msgstr "El documento no indica el RNC del comprador."
+
+#. module: l10n_do_ecf_receiver_import
+#. odoo-python
+#: code:addons/l10n_do_ecf_receiver_import/models/l10n_do_ecf_import_batch.py:0
+msgid ""
+"The e-CF import %(batch)s has finished: %(imported)s imported, %(refused)s "
+"refused."
+msgstr ""
+"La importación de e-CF %(batch)s terminó: %(imported)s importados, "
+"%(refused)s rechazados."
+
+#. module: l10n_do_ecf_receiver_import
+#. odoo-python
+#: code:addons/l10n_do_ecf_receiver_import/tools/texts.py:0
+msgid "The file is encrypted inside the ZIP and cannot be read."
+msgstr "El archivo está cifrado dentro del ZIP y no se puede leer."
+
+#. module: l10n_do_ecf_receiver_import
+#. odoo-python
+#: code:addons/l10n_do_ecf_receiver_import/tools/texts.py:0
+msgid "The file is larger than %(limit)s and was not read."
+msgstr "El archivo pesa más de %(limit)s y no se leyó."
+
+#. module: l10n_do_ecf_receiver_import
+#. odoo-python
+#: code:addons/l10n_do_ecf_receiver_import/models/l10n_do_ecf_import_setting_log.py:0
+msgid "The history of the e-CF import settings is kept."
+msgstr "El historial de la configuración de importación de e-CF se conserva."
+
+#. module: l10n_do_ecf_receiver_import
+#. odoo-python
+#: code:addons/l10n_do_ecf_receiver_import/models/res_company.py:0
+msgid "The import of suppliers' e-CF cannot be switched on. Missing: %s"
+msgstr "No se puede activar la importación de e-CF de proveedores. Falta: %s"
+
+#. module: l10n_do_ecf_receiver_import
+#. odoo-python
+#: code:addons/l10n_do_ecf_receiver_import/tools/texts.py:0
+msgid ""
+"The issuer is this company; its own e-CF are not imported as vendor bills."
+msgstr ""
+"El emisor es esta misma empresa; sus propios e-CF no se importan como "
+"facturas de proveedor."
+
+#. module: l10n_do_ecf_receiver_import
+#. odoo-python
+#: code:addons/l10n_do_ecf_receiver_import/tools/texts.py:0
+msgid "The issuer's RNC or the e-NCF could not be read."
+msgstr "No se pudo leer el RNC del emisor o el e-NCF."
+
+#. module: l10n_do_ecf_receiver_import
+#. odoo-python
+#: code:addons/l10n_do_ecf_receiver_import/tools/texts.py:0
+msgid "The reception service already refused this same file: %(reason)s"
+msgstr "El servicio de recepción ya rechazó este mismo archivo: %(reason)s"
+
+#. module: l10n_do_ecf_receiver_import
+#. odoo-python
+#: code:addons/l10n_do_ecf_receiver_import/tools/texts.py:0
+msgid "The same file appears earlier in this import."
+msgstr "El mismo archivo aparece antes en esta importación."
+
+#. module: l10n_do_ecf_receiver_import
+#. odoo-python
+#: code:addons/l10n_do_ecf_receiver_import/models/account_move.py:0
+msgid "The sender %(sender)s is not a known address of this supplier."
+msgstr ""
+"El remitente %(sender)s no es una dirección conocida de este proveedor."
+
+#. module: l10n_do_ecf_receiver_import
+#. odoo-python
+#: code:addons/l10n_do_ecf_receiver_import/models/res_company.py:0
+msgid "These fields cannot be changed here: %s"
+msgstr "Estos campos no se pueden cambiar aquí: %s"
+
+#. module: l10n_do_ecf_receiver_import
+#. odoo-python
+#: code:addons/l10n_do_ecf_receiver_import/models/bill_builder.py:0
+msgid ""
+"This credit note only corrects texts (code 2); decide whether to keep it."
+msgstr ""
+"Esta nota de crédito solo corrige textos (código 2); decida si la conserva."
+
+#. module: l10n_do_ecf_receiver_import
+#. odoo-python
+#: code:addons/l10n_do_ecf_receiver_import/tools/texts.py:0
+msgid "This e-CF was already received; no other bill was created."
+msgstr "Este e-CF ya se había recibido; no se creó otra factura."
+
+#. module: l10n_do_ecf_receiver_import
+#. odoo-python
+#: code:addons/l10n_do_ecf_receiver_import/models/l10n_do_ecf_import_line.py:0
+msgid "This file cannot be linked to a bill."
+msgstr "Este archivo no se puede vincular a una factura."
+
+#. module: l10n_do_ecf_receiver_import
+#. odoo-python
+#: code:addons/l10n_do_ecf_receiver_import/tools/texts.py:0
+msgid "This import exceeds 500 files; this one was not processed."
+msgstr "Esta importación supera 500 archivos; este no se procesó."
+
+#. module: l10n_do_ecf_receiver_import
+#. odoo-python
+#: code:addons/l10n_do_ecf_receiver_import/tools/texts.py:0
+msgid "This is a DGII document (%(root)s), not an invoice."
+msgstr "Es un documento de la DGII (%(root)s), no una factura."
+
+#. module: l10n_do_ecf_receiver_import
+#. odoo-python
+#: code:addons/l10n_do_ecf_receiver_import/tools/texts.py:0
+msgid ""
+"This same file reached the reception service and is waiting for its receipt "
+"there."
+msgstr ""
+"Este mismo archivo llegó al servicio de recepción y espera allí su acuse de "
+"recibo."
+
+#. module: l10n_do_ecf_receiver_import
+#: model:ir.model.fields.selection,name:l10n_do_ecf_receiver_import.selection__l10n_do_ecf_import_line__reason_code__too_large
+msgid "Too large"
+msgstr "Demasiado grande"
+
+#. module: l10n_do_ecf_receiver_import
+#: model:ir.model.fields.selection,name:l10n_do_ecf_receiver_import.selection__l10n_do_ecf_import_line__reason_code__zip_too_many
+msgid "Too many ZIP members"
+msgstr "Demasiados archivos en el ZIP"
+
+#. module: l10n_do_ecf_receiver_import
+#: model:ir.model.fields,help:l10n_do_ecf_receiver_import.field_res_company__l10n_do_ecf_imp_enabled
+#: model:ir.model.fields,help:l10n_do_ecf_receiver_import.field_res_config_settings__l10n_do_ecf_imp_enabled
+msgid ""
+"Turn suppliers' e-CF XML files uploaded on the bills screen or e-mailed to a"
+" purchase journal into draft bills, after the receiver's checks."
+msgstr ""
+"Convierte en facturas borrador los archivos XML de e-CF de proveedores "
+"cargados en la pantalla de facturas o enviados por correo a un diario de "
+"compras, después de las verificaciones de la recepción."
+
+#. module: l10n_do_ecf_receiver_import
+#: model_terms:ir.ui.view,arch_db:l10n_do_ecf_receiver_import.res_config_settings_view_form
+msgid ""
+"Turn suppliers' e-CF XML files, uploaded on the bills or e-mailed to a "
+"purchase journal, into draft bills after the receiver's checks. No receipt "
+"is sent to the supplier."
+msgstr ""
+"Convierta en facturas borrador los archivos XML de e-CF de proveedores, "
+"cargados en las facturas o enviados por correo a un diario de compras, "
+"después de las verificaciones de la recepción. No se envía acuse de recibo "
+"al proveedor."
+
+#. module: l10n_do_ecf_receiver_import
+#: model:ir.model.fields,field_description:l10n_do_ecf_receiver_import.field_l10n_do_ecf_import_line__ecf_type
+msgid "Type"
+msgstr "Tipo"
+
+#. module: l10n_do_ecf_receiver_import
+#. odoo-python
+#: code:addons/l10n_do_ecf_receiver_import/tools/texts.py:0
+msgid "Type %(type)s is issued by the buyer, not by a supplier."
+msgstr "El tipo %(type)s lo emite el comprador, no un proveedor."
+
+#. module: l10n_do_ecf_receiver_import
+#: model:ir.model.fields,field_description:l10n_do_ecf_receiver_import.field_l10n_do_ecf_import_settings__type32_info
+msgid "Type 32 choice"
+msgstr "Elección para el tipo 32"
+
+#. module: l10n_do_ecf_receiver_import
+#: model:ir.model.fields,field_description:l10n_do_ecf_receiver_import.field_res_company__l10n_do_ecf_imp_type32_at
+msgid "Type 32 chosen at"
+msgstr "Tipo 32 elegido el"
+
+#. module: l10n_do_ecf_receiver_import
+#: model:ir.model.fields,field_description:l10n_do_ecf_receiver_import.field_res_company__l10n_do_ecf_imp_type32_by_id
+msgid "Type 32 chosen by"
+msgstr "Tipo 32 elegido por"
+
+#. module: l10n_do_ecf_receiver_import
+#: model:ir.model.fields.selection,name:l10n_do_ecf_receiver_import.selection__l10n_do_ecf_import_line__reason_code__type_not_received
+msgid "Type not received"
+msgstr "Tipo que no se recibe"
+
+#. module: l10n_do_ecf_receiver_import
+#: model:ir.model.fields,help:l10n_do_ecf_receiver_import.field_l10n_do_ecf_import_batch__activity_exception_decoration
+msgid "Type of the exception activity on record."
+msgstr "Tipo de la actividad de excepción en el registro."
+
+#. module: l10n_do_ecf_receiver_import
+#. odoo-python
+#: code:addons/l10n_do_ecf_receiver_import/models/l10n_do_ecf_received.py:0
+msgid "Unexpected answer: %s"
+msgstr "Respuesta inesperada: %s"
+
+#. module: l10n_do_ecf_receiver_import
+#: model:ir.model.fields.selection,name:l10n_do_ecf_receiver_import.selection__l10n_do_ecf_import_line__reason_code__unreadable
+msgid "Unreadable"
+msgstr "Ilegible"
+
+#. module: l10n_do_ecf_receiver_import
+#: model:ir.model.fields.selection,name:l10n_do_ecf_receiver_import.selection__l10n_do_ecf_import_line__reason_code__unsafe_xml
+msgid "Unsafe XML"
+msgstr "XML inseguro"
+
+#. module: l10n_do_ecf_receiver_import
+#: model:ir.model.fields.selection,name:l10n_do_ecf_receiver_import.selection__l10n_do_ecf_import_batch__channel__upload
+#: model:ir.model.fields.selection,name:l10n_do_ecf_receiver_import.selection__l10n_do_ecf_received__l10n_do_ecf_imp_channel__upload
+#: model_terms:ir.ui.view,arch_db:l10n_do_ecf_receiver_import.view_l10n_do_ecf_import_batch_search
+msgid "Upload"
+msgstr "Carga de archivo"
+
+#. module: l10n_do_ecf_receiver_import
+#. odoo-python
+#: code:addons/l10n_do_ecf_receiver_import/tools/texts.py:0
+msgid "Upload it from a journal of %(company)s."
+msgstr "Súbalo desde un diario de %(company)s."
+
+#. module: l10n_do_ecf_receiver_import
+#: model_terms:ir.actions.act_window,help:l10n_do_ecf_receiver_import.action_l10n_do_ecf_import_batch
+msgid ""
+"Upload suppliers' e-CF XML files (one, many or a ZIP) on the vendor\n"
+"                bills, or have suppliers e-mail them to the purchase journal: each\n"
+"                upload or e-mail is listed here with the result of every file."
+msgstr ""
+"Cargue en las facturas de proveedor los archivos XML de e-CF de proveedores "
+"(uno, varios o un ZIP), o pida a los proveedores que los envíen por correo "
+"al diario de compras: cada carga o correo aparece aquí con el resultado de "
+"cada archivo."
+
+#. module: l10n_do_ecf_receiver_import
+#: model:ir.model.fields,field_description:l10n_do_ecf_receiver_import.field_l10n_do_ecf_import_batch__user_id
+msgid "Uploaded by"
+msgstr "Cargado por"
+
+#. module: l10n_do_ecf_receiver_import
+#: model:ir.model.fields.selection,name:l10n_do_ecf_receiver_import.selection__l10n_do_ecf_import_settings__currency_rate__company
+#: model:ir.model.fields.selection,name:l10n_do_ecf_receiver_import.selection__res_company__l10n_do_ecf_imp_currency_rate__company
+msgid "Use the company's rate for the document date"
+msgstr "Usar la tasa de la empresa para la fecha del documento"
+
+#. module: l10n_do_ecf_receiver_import
+#: model_terms:ir.ui.view,arch_db:l10n_do_ecf_receiver_import.view_l10n_do_ecf_import_settings_form
+msgid ""
+"Use the company's rate for the document date: the bill keeps the foreign "
+"prices and takes the company's currency rate. Source: DGII accepts the rate "
+"agreed by the parties or the central bank's rate of the day."
+msgstr ""
+"Usar la tasa de la empresa para la fecha del documento: la factura conserva "
+"los precios en moneda extranjera y toma la tasa de cambio de la empresa. "
+"Fuente: la DGII acepta la tasa acordada entre las partes o la tasa del día "
+"del Banco Central."
+
+#. module: l10n_do_ecf_receiver_import
+#: model:ir.model.fields.selection,name:l10n_do_ecf_receiver_import.selection__l10n_do_ecf_import_settings__currency_rate__document
+#: model:ir.model.fields.selection,name:l10n_do_ecf_receiver_import.selection__res_company__l10n_do_ecf_imp_currency_rate__document
+msgid "Use the document's rate (TipoCambio)"
+msgstr "Usar la tasa del documento (TipoCambio)"
+
+#. module: l10n_do_ecf_receiver_import
+#: model_terms:ir.ui.view,arch_db:l10n_do_ecf_receiver_import.view_l10n_do_ecf_import_settings_form
+msgid ""
+"Use the document's rate (TipoCambio): the bill's amounts in pesos equal "
+"those of the e-CF. Source: DGII's e-CF format states every amount in pesos "
+"with the issuer's rate."
+msgstr ""
+"Usar la tasa del documento (TipoCambio): los montos en pesos de la factura "
+"son los del e-CF. Fuente: el formato de e-CF de la DGII expresa cada monto "
+"en pesos con la tasa del emisor."
+
+#. module: l10n_do_ecf_receiver_import
+#: model_terms:ir.ui.view,arch_db:l10n_do_ecf_receiver_import.view_l10n_do_ecf_import_batch_search
+msgid "Waiting"
+msgstr "En espera"
+
+#. module: l10n_do_ecf_receiver_import
+#: model:ir.model.fields,field_description:l10n_do_ecf_receiver_import.field_l10n_do_ecf_import_line__waiting_setting
+msgid "Waiting Setting"
+msgstr "Configuración en espera"
+
+#. module: l10n_do_ecf_receiver_import
+#: model:ir.model.fields,field_description:l10n_do_ecf_receiver_import.field_l10n_do_ecf_import_batch__count_waiting
+#: model:ir.model.fields.selection,name:l10n_do_ecf_receiver_import.selection__l10n_do_ecf_import_line__reason_code__waiting_setting
+#: model:ir.model.fields.selection,name:l10n_do_ecf_receiver_import.selection__l10n_do_ecf_import_line__state__waiting_setting
+msgid "Waiting for a setting"
+msgstr "En espera de configuración"
+
+#. module: l10n_do_ecf_receiver_import
+#. odoo-python
+#: code:addons/l10n_do_ecf_receiver_import/tools/texts.py:0
+msgid "Waiting for a setting: %(setting)s"
+msgstr "En espera de configuración: %(setting)s"
+
+#. module: l10n_do_ecf_receiver_import
+#: model:ir.model.fields.selection,name:l10n_do_ecf_receiver_import.selection__l10n_do_ecf_import_line__reason_code__waiting_receipt
+msgid "Waiting for its receipt"
+msgstr "En espera de su acuse"
+
+#. module: l10n_do_ecf_receiver_import
+#: model:ir.model.fields,field_description:l10n_do_ecf_receiver_import.field_l10n_do_ecf_import_batch__website_message_ids
+msgid "Website Messages"
+msgstr "Mensajes del sitio web"
+
+#. module: l10n_do_ecf_receiver_import
+#: model:ir.model.fields,help:l10n_do_ecf_receiver_import.field_l10n_do_ecf_import_batch__website_message_ids
+msgid "Website communication history"
+msgstr "Historial de comunicación del sitio web"
+
+#. module: l10n_do_ecf_receiver_import
+#: model_terms:ir.ui.view,arch_db:l10n_do_ecf_receiver_import.view_l10n_do_ecf_import_settings_form
+msgid ""
+"With the company's rate, the bill's amounts in pesos, which the 606 reports,"
+" may differ from the amounts in pesos written in the e-CF."
+msgstr ""
+"Con la tasa de la empresa, los montos en pesos de la factura, que se "
+"reportan en el 606, pueden diferir de los montos en pesos escritos en el "
+"e-CF."
+
+#. module: l10n_do_ecf_receiver_import
+#. odoo-python
+#: code:addons/l10n_do_ecf_receiver_import/models/l10n_do_ecf_import_batch.py:0
+msgid "You cannot create bills in %s."
+msgstr "No puede crear facturas en %s."
+
+#. module: l10n_do_ecf_receiver_import
+#. odoo-python
+#: code:addons/l10n_do_ecf_receiver_import/models/res_company.py:0
+msgid "You have no access to this company."
+msgstr "No tiene acceso a esta empresa."
+
+#. module: l10n_do_ecf_receiver_import
+#: model:ir.model.fields.selection,name:l10n_do_ecf_receiver_import.selection__l10n_do_ecf_import_line__reason_code__zip_too_large
+msgid "ZIP content too large"
+msgstr "Contenido del ZIP demasiado grande"
+
+#. module: l10n_do_ecf_receiver_import
+#: model:ir.model.fields.selection,name:l10n_do_ecf_receiver_import.selection__l10n_do_ecf_import_line__reason_code__zip_nested
+msgid "ZIP inside a ZIP"
+msgstr "ZIP dentro de un ZIP"
+
+#. module: l10n_do_ecf_receiver_import
+#. odoo-python
+#: code:addons/l10n_do_ecf_receiver_import/models/res_company.py:0
+msgid "a usable signing certificate (%s)"
+msgstr "un certificado de firma utilizable (%s)"
+
+#. module: l10n_do_ecf_receiver_import
+#. odoo-python
+#: code:addons/l10n_do_ecf_receiver_import/tools/texts.py:0
+msgid "digital signature error"
+msgstr "error de firma digital"
+
+#. module: l10n_do_ecf_receiver_import
+#. odoo-python
+#: code:addons/l10n_do_ecf_receiver_import/tools/texts.py:0
+msgid "duplicate submission"
+msgstr "envío duplicado"
+
+#. module: l10n_do_ecf_receiver_import
+#: model:ir.model.fields.selection,name:l10n_do_ecf_receiver_import.selection__l10n_do_ecf_import_line__kind__ecf
+msgid "e-CF"
+msgstr "e-CF"
+
+#. module: l10n_do_ecf_receiver_import
+#: model:ir.model,name:l10n_do_ecf_receiver_import.model_l10n_do_ecf_import_batch
+msgid "e-CF import"
+msgstr "Importación de e-CF"
+
+#. module: l10n_do_ecf_receiver_import
+#: model:ir.actions.act_window,name:l10n_do_ecf_receiver_import.action_l10n_do_ecf_import_batch
+#: model:ir.ui.menu,name:l10n_do_ecf_receiver_import.menu_l10n_do_ecf_import_batch
+msgid "e-CF imports"
+msgstr "Importaciones de e-CF"
+
+#. module: l10n_do_ecf_receiver_import
+#. odoo-python
+#: code:addons/l10n_do_ecf_receiver_import/models/l10n_do_ecf_import_batch.py:0
+#: code:addons/l10n_do_ecf_receiver_import/models/l10n_do_ecf_import_line.py:0
+msgid "e-CF imports are kept and cannot be deleted."
+msgstr "Las importaciones de e-CF se conservan y no se pueden eliminar."
+
+#. module: l10n_do_ecf_receiver_import
+#: model:ir.actions.server,name:l10n_do_ecf_receiver_import.ir_cron_import_ir_actions_server
+msgid "e-CF imports: queued files, e-mail drafts, purge"
+msgstr ""
+"Importaciones de e-CF: archivos en cola, borradores de correo, depuración"
+
+#. module: l10n_do_ecf_receiver_import
+#. odoo-python
+#: code:addons/l10n_do_ecf_receiver_import/models/res_company.py:0
+msgid "e-CF issuing switched on"
+msgstr "la emisión de e-CF activada"
+
+#. module: l10n_do_ecf_receiver_import
+#. odoo-python
+#: code:addons/l10n_do_ecf_receiver_import/tools/texts.py:0
+#: model:ir.model.fields,field_description:l10n_do_ecf_receiver_import.field_l10n_do_ecf_import_settings__dgii_rejected
+#: model:ir.model.fields,field_description:l10n_do_ecf_receiver_import.field_res_company__l10n_do_ecf_imp_dgii_rejected
+#: model:ir.model.fields.selection,name:l10n_do_ecf_receiver_import.selection__l10n_do_ecf_import_line__waiting_setting__dgii_rejected
+#: model:ir.model.fields.selection,name:l10n_do_ecf_receiver_import.selection__l10n_do_ecf_import_setting_log__setting__dgii_rejected
+#: model_terms:ir.ui.view,arch_db:l10n_do_ecf_receiver_import.view_l10n_do_ecf_import_settings_form
+msgid "e-CF rejected by DGII"
+msgstr "e-CF rechazados por la DGII"
+
+#. module: l10n_do_ecf_receiver_import
+#: model:ir.model.fields,field_description:l10n_do_ecf_receiver_import.field_l10n_do_ecf_import_line__encf
+#: model_terms:ir.ui.view,arch_db:l10n_do_ecf_receiver_import.view_l10n_do_ecf_import_batch_search
+msgid "e-NCF"
+msgstr "e-NCF"
+
+#. module: l10n_do_ecf_receiver_import
+#. odoo-python
+#: code:addons/l10n_do_ecf_receiver_import/wizard/l10n_do_ecf_import_settings.py:0
+msgid "module default (Ley 32-23, Art. 20)"
+msgstr "valor del módulo (Ley 32-23, art. 20)"
+
+#. module: l10n_do_ecf_receiver_import
+#. odoo-python
+#: code:addons/l10n_do_ecf_receiver_import/tools/texts.py:0
+msgid "specification error"
+msgstr "error de especificación"
+
+#. module: l10n_do_ecf_receiver_import
+#. odoo-python
+#: code:addons/l10n_do_ecf_receiver_import/tools/texts.py:0
+msgid "the buyer's RNC does not correspond"
+msgstr "el RNC del comprador no corresponde"

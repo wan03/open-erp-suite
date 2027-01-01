@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!-- Copyright 2026 open-erp-suite contributors
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <!-- R67, R76 -->
+    <record id="sale_rental_form" model="ir.ui.view">
+        <field name="name">sale.rental.form.rental_late_fee</field>
+        <field name="model">sale.rental</field>
+        <field name="inherit_id" ref="rental_return.sale_rental_form" />
+        <field name="arch" type="xml">
+            <field name="due_at" position="after">
+                <field name="late_fee_currency_id" invisible="1" />
+                <field name="late_fee_policy_id" />
+                <field
+                    name="late_fee_policy_origin"
+                    invisible="not late_fee_policy_id"
+                />
+                <field
+                    name="late_fee_estimate"
+                    invisible="not late_fee_policy_id or qty_pending &lt;= 0"
+                />
+            </field>
+        </field>
+    </record>
+
+    <!-- R15, R76 -->
+    <record id="sale_rental_overdue_list" model="ir.ui.view">
+        <field name="name">sale.rental.overdue.list.rental_late_fee</field>
+        <field name="model">sale.rental</field>
+        <field name="inherit_id" ref="rental_return.sale_rental_overdue_list" />
+        <field name="arch" type="xml">
+            <field name="late_days" position="after">
+                <field name="late_fee_currency_id" column_invisible="1" />
+                <field name="late_fee_estimate" />
+            </field>
+        </field>
+    </record>
+</odoo>
