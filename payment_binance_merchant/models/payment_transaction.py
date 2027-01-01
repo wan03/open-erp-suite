@@ -1,14 +1,15 @@
 # Copyright 2026 open-erp-suite contributors
 # License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl).
 
+import re
 from datetime import datetime, timedelta, timezone
 from decimal import Decimal, InvalidOperation
-from urllib.parse import parse_qsl, urlsplit, urlunsplit
+from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 
 from odoo import api, fields, models
 from odoo.exceptions import UserError
 from odoo.fields import Domain
-from odoo.tools import float_compare
+from odoo.tools import consteq, float_compare
 
 from odoo.addons.payment import utils as payment_utils
 from odoo.addons.payment.logging import get_payment_logger
@@ -25,6 +26,7 @@ CRON_LONG_EXPIRED = timedelta(hours=25)
 CRON_LONG_EXPIRED_DELAY = timedelta(days=1)
 CRON_GIVE_UP = timedelta(days=7)
 CRON_BATCH = 100
+TRADE_NO_RE = re.compile(r"^[A-Za-z0-9]{1,32}$")
 
 
 class BinanceNoRate(Exception):
@@ -175,11 +177,74 @@ class PaymentTransaction(models.Model):
 
     def _binance_redirect_values(self):
         """R34: the form action without its query string, and the query
-        parameters as hidden inputs."""
+        parameters as hidden inputs. R80: with the own page, the form goes there
+        with the transaction's access token."""
+        if self.provider_id.sudo().binance_checkout_page == "own":
+            return {
+                "binance_action_url": f"{const.PAY_ROUTE}/{self.binance_trade_no}",
+                "binance_params": [("access_token", self._binance_page_token())],
+            }
         parts = urlsplit(self.binance_checkout_url)
         action = urlunsplit((parts.scheme, parts.netloc, parts.path, "", ""))
         params = parse_qsl(parts.query, keep_blank_values=True)
         return {"binance_action_url": action, "binance_params": params}
+
+    # === OWN PAYMENT PAGE (R80, R81) === #
+
+    def _binance_page_token(self):
+        """R80: the token of the payment page and of its state route."""
+        self.ensure_one()
+        return payment_utils.generate_access_token(self.reference, env=self.env)
+
+    @api.model
+    def _binance_find_for_page(self, trade_no, access_token):
+        """R80: the transaction of the payment page, or an empty recordset when
+        the trade number or the token is wrong. Both cases look the same."""
+        empty = self.browse()
+        if not isinstance(trade_no, str) or not TRADE_NO_RE.match(trade_no):
+            return empty
+        if not isinstance(access_token, str) or not access_token:
+            return empty
+        tx = self._binance_find_by_trade_no(trade_no)
+        if not tx or tx.operation == "refund":
+            return empty
+        if not consteq(access_token, tx._binance_page_token()):
+            return empty
+        return tx
+
+    def _binance_pay_page_values(self):
+        """R80: what the payment page shows. The QR code is drawn by Community's
+        barcode route on this server, never loaded from Binance."""
+        self.ensure_one()
+        qr_src = False
+        if self.binance_qr_content:
+            qr_src = "/report/barcode/?" + urlencode(
+                {
+                    "barcode_type": "QR",
+                    "value": self.binance_qr_content,
+                    "width": const.QR_SIZE,
+                    "height": const.QR_SIZE,
+                }
+            )
+        expire_ms = 0
+        if self.binance_expire_at:
+            expire_ms = int(
+                self.binance_expire_at.replace(tzinfo=timezone.utc).timestamp() * 1000
+            )
+        token = self._binance_page_token()
+        return {
+            "tx": self,
+            "order_amount": utils.format8(
+                self.binance_order_amount, self.binance_order_currency
+            ),
+            "qr_src": qr_src,
+            "app_url": self.binance_universal_url or self.binance_deeplink or False,
+            "web_url": self.binance_checkout_url or False,
+            "expire_ms": expire_ms,
+            "state_url": f"{const.STATE_ROUTE}/{self.binance_trade_no}?"
+            + urlencode({"access_token": token}),
+            "back_url": self.landing_route or "/",
+        }
 
     def _binance_create_order(self):
         """R31-R33, R35: send Create Order and move to pending or error."""

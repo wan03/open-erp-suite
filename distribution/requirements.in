@@ -123,6 +123,7 @@ odoo-addon-website_sale_wishlist_keep==19.0.*
 ./l10n_do_ecf_receiver_import
 ./l10n_do_ecf_website_sale
 ./l10n_do_mis_reports
+./l10n_do_payment_binance_merchant
 ./l10n_do_payroll
 ./l10n_do_rnc_registry
 ./l10n_do_rnc_registry_dgii_formats
@@ -133,6 +134,7 @@ odoo-addon-website_sale_wishlist_keep==19.0.*
 ./mail_gateway_whatsapp_document
 ./mrp_multi_level_schedule
 ./payment_binance_merchant
+./payment_binance_merchant_places_test
 ./payment_btcpayserver
 ./payment_btcpayserver_flow_test
 ./payment_charge_request

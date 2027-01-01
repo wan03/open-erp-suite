@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 open-erp-suite contributors
+     License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl). -->
+<odoo>
+    <record id="payment_provider_form" model="ir.ui.view">
+        <field name="name">payment.provider.form.l10n_do_binance_merchant</field>
+        <field name="model">payment.provider</field>
+        <field name="inherit_id" ref="payment_binance_merchant.payment_provider_form" />
+        <field name="arch" type="xml">
+            <field name="binance_eligibility_note" position="after">
+                <field name="l10n_do_binance_is_do" invisible="1" />
+                <!-- R110, R111: how the current journal is reported to DGII. -->
+                <div
+                    name="l10n_do_binance_dgii"
+                    class="mt-3"
+                    invisible="not l10n_do_binance_is_do"
+                >
+                    <h3>DGII reports</h3>
+                    <div
+                        class="alert alert-info"
+                        role="alert"
+                        name="l10n_do_binance_dgii_missing"
+                        invisible="l10n_do_binance_dgii_decided"
+                    >Choose how this journal is reported to DGII before you enable Binance Pay.</div>
+                    <group>
+                        <group>
+                            <field name="journal_id" readonly="1" />
+                            <field name="l10n_do_binance_dgii_decided" />
+                            <field
+                                name="l10n_do_binance_dgii_choice"
+                                invisible="not l10n_do_binance_dgii_decided"
+                            />
+                        </group>
+                    </group>
+                    <button
+                        name="action_open_decision_form"
+                        type="object"
+                        string="Choose how the journal is reported to DGII"
+                        class="btn-primary"
+                        context="{'decision_topic': 'do_dgii_payment_method'}"
+                        groups="base.group_system"
+                    />
+                </div>
+                <!-- R112: the Dominican notice, next to the eligibility notice. -->
+                <div
+                    name="l10n_do_binance_notice_box"
+                    class="mt-3"
+                    invisible="not l10n_do_binance_is_do"
+                >
+                    <field name="l10n_do_binance_notice" />
+                </div>
+            </field>
+            <xpath
+                expr="//field[@name='binance_decision_ids']/list/field[@name='option_label']"
+                position="after"
+            >
+                <field name="journal_id" optional="show" />
+            </xpath>
+        </field>
+    </record>
+</odoo>

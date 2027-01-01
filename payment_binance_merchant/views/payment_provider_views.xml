@@ -81,6 +81,7 @@
                     <field name="binance_pay_codes" />
                     <field name="binance_goods_type" />
                     <field name="binance_goods_category" />
+                    <field name="binance_checkout_page" widget="radio" />
                 </group>
             </group>
             <notebook position="inside">

@@ -1033,6 +1033,21 @@ source = "suite"
 licence = "LGPL-3"
 covers = "Binance Pay for businesses with a Binance merchant account: orders, webhooks, states, refunds"
 
+# Test-only: holds the payment_binance_merchant tests at every place that takes online
+# payments (spec #218, issue #264: step S4). It is in no profile and must not be
+# installed on a database in use. It is listed only because every installable addon at
+# the repository root needs a catalogue entry (R20).
+[module.payment_binance_merchant_places_test]
+source = "suite"
+licence = "AGPL-3"
+
+# Dominican setup for Binance Pay (spec #218, issue #264: step S5). Installed
+# automatically with payment_binance_merchant and l10n_do_dgii_formats. In no profile.
+[module.l10n_do_payment_binance_merchant]
+source = "suite"
+licence = "LGPL-3"
+covers = "Binance Pay in the Dominican Republic: how the provider's journal is reported to DGII, and a notice on crypto assets"
+
 # Payroll foundation (specs/hr-payroll-survey.md §5.2 and §6 H1, H2; issue #239). In no
 # profile yet: the survey's do-payroll profile is a separate issue (survey R3).
 # E1-E4, E6, E10, E12 (part)
