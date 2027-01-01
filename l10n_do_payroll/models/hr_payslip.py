@@ -465,28 +465,7 @@ class HrPayslip(models.Model):
         self.filtered(lambda p: p._l10n_do_applies())._l10n_do_check_company()
         return super().action_payslip_done()
 
-    # For later items (R25, R99) ---------------------------------------------------
-
-    @api.model
-    def l10n_do_ordinary_salary(self, employee, date_from, date_to):
-        """R99: the sum of the employee's confirmed lines of rules flagged as
-        ordinary salary, on payslips within the dates."""
-        lines = (
-            self.env["hr.payslip.line"]
-            .sudo()
-            .search(
-                [
-                    ("slip_id.employee_id", "=", employee.id),
-                    ("slip_id.state", "=", "done"),
-                    ("slip_id.date_from", ">=", date_from),
-                    ("slip_id.date_to", "<=", date_to),
-                    ("salary_rule_id.l10n_do_ordinary", "=", "yes"),
-                ]
-            )
-        )
-        return sum(
-            -line.total if line.slip_id.credit_note else line.total for line in lines
-        )
+    # For later items (R25) ------------------------------------------------------
 
     @api.model
     def _l10n_do_stopped_by_decisions(self, company):

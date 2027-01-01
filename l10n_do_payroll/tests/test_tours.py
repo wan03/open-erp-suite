@@ -251,6 +251,22 @@ class TestTours(DoPayrollData, HttpCase):
             places=2,
         )
 
+    def test_salary_history_journey(self):
+        """R2 of the statutory pay spec: the payroll manager records, in
+        Spanish, Bruno's ordinary salary of December 2025; the month is kept
+        as its first day, with the user who recorded it."""
+        self._setup_people()
+        self.start_tour(
+            "/odoo", "l10n_do_payroll_salary_history_tour", login="nomina_admin"
+        )
+        entry = self.env["l10n_do.payroll.salary.history"].search(
+            [("employee_id", "=", self.bruno.id)]
+        )
+        self.assertEqual(
+            (entry.month, entry.amount, entry.note, entry.user_id),
+            (D(2025, 12, 1), 300000.0, "Registro del sistema anterior", self.manager),
+        )
+
     def _answer(self, code, option):
         decision = self.env["l10n_do.payroll.decision"].search([("code", "=", code)])
         self.env["l10n_do.payroll.decision.answer"].create(

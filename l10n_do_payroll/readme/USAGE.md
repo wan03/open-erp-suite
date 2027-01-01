@@ -26,3 +26,8 @@
    listed.
 10. Print the pay stub from the payslip's print menu (**Volante de pago**) or send it
     with **Enviar volante**.
+11. When the company starts using this payroll during a year, a payroll manager enters
+    in **Nómina › Configuración › Historial de salario ordinario** the ordinary salary
+    of each earlier month, with its source. A month with a confirmed payslip uses the
+    payslip; a month of service with neither stops the computations that need it
+    (Christmas salary, average daily wage) and names the month.
