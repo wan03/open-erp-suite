@@ -360,18 +360,6 @@ msgstr ""
 #. odoo-python
 #: code:addons/rental_pricelist/models/sale.py:0
 msgid ""
-"On the sale order line with product %(product)s you are trying to sell a "
-"rented product with a quantity (%(sold_qty)s) that is different from the "
-"rented quantity (%(rented_qty)s). This is not supported."
-msgstr ""
-"En la línea de pedido de venta con el producto %(product)s intenta vender un"
-" producto alquilado con una cantidad (%(sold_qty)s) distinta de la cantidad "
-"alquilada (%(rented_qty)s). Esto no está permitido."
-
-#. module: rental_pricelist
-#. odoo-python
-#: code:addons/rental_pricelist/models/sale.py:0
-msgid ""
 "On the sale order line with rental service %(product)s, you are trying to "
 "extend a rental with a rental quantity (%(qty)s) that is different from the "
 "quantity of the original rental (%(extension_qty)s). This is not supported."

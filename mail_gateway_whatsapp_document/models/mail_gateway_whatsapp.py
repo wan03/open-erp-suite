@@ -41,6 +41,38 @@ def _digits(value):
     return re.sub(r"\D", "", str(value or ""))
 
 
+class WhatsAppIncoming:
+    """What the handlers of R42 step 3 and ``_whatsapp_after_copy`` know of
+    the message being received, in the context key ``whatsapp_incoming``.
+    Handlers may append ``(event, record, other)`` tuples to ``events`` for
+    ``_whatsapp_after_copy``, which runs after the copy is posted."""
+
+    __slots__ = (
+        "message",
+        "kind",
+        "body",
+        "attachments",
+        "keyword_text",
+        "parent_wamid",
+        "copy",
+        "date",
+        "events",
+    )
+
+    def __init__(self, message, content, date):
+        self.message = message
+        self.kind = message.get("type") or ("text" if message.get("text") else "")
+        (
+            self.body,
+            self.attachments,
+            self.keyword_text,
+            self.parent_wamid,
+            self.copy,
+        ) = content
+        self.date = date
+        self.events = []
+
+
 def _timestamp(value):
     try:
         return datetime.fromtimestamp(int(value), tz=timezone.utc).replace(tzinfo=None)
@@ -281,6 +313,7 @@ class MailGatewayWhatsappService(models.AbstractModel):
 
     def _whatsapp_receive_messages(self, gateway, value):
         contacts = value.get("contacts") or []
+        self._whatsapp_lock_senders(gateway, value)
         for message in value.get("messages") or []:
             self._whatsapp_isolated(
                 message.get("id"),
@@ -295,6 +328,25 @@ class MailGatewayWhatsappService(models.AbstractModel):
                 self._whatsapp_receive_status,
                 gateway,
                 status,
+            )
+
+    def _whatsapp_lock_senders(self, gateway, value):
+        """Before any message of the delivery is handled, take the rows of its
+        senders (see mail.whatsapp.identity.lock), outside the per-message
+        savepoints, so that two deliveries of one identity at the same time
+        never make two conversations or two documents: Odoo runs the later
+        one again, and it then sees the earlier one's work."""
+        identities = []
+        for message in value.get("messages") or []:
+            if isinstance(message, dict):
+                phone, bsuid, _contact = self._whatsapp_identity(
+                    message, value.get("contacts")
+                )
+                if phone or bsuid:
+                    identities.append(phone or bsuid)
+        if identities:
+            self.env["mail.whatsapp.identity.lock"].sudo()._whatsapp_lock(
+                gateway.id, identities
             )
 
     def _whatsapp_is_duplicate(self, gateway, wamid):
@@ -332,7 +384,24 @@ class MailGatewayWhatsappService(models.AbstractModel):
         content = self._whatsapp_incoming_content(gateway, message)
         if content is None:
             return
-        body, attachments, keyword_text, parent_wamid, copy = content
+        incoming = WhatsAppIncoming(
+            message, content, _timestamp(message.get("timestamp"))
+        )
+        self.with_context(whatsapp_incoming=incoming)._whatsapp_receive_content(
+            gateway, message, contact, phone, bsuid, incoming
+        )
+
+    def _whatsapp_receive_content(
+        self, gateway, message, contact, phone, bsuid, incoming
+    ):
+        """Post a received message in its conversation and copy it to its
+        document (R42-R45)."""
+        wamid = message.get("id")
+        body = incoming.body
+        attachments = incoming.attachments
+        keyword_text = incoming.keyword_text
+        parent_wamid = incoming.parent_wamid
+        date = incoming.date
         author = self._whatsapp_find_author(gateway, phone, bsuid, contact)
         channel = self._whatsapp_find_conversation(gateway, phone, bsuid)
         if not channel:
@@ -348,7 +417,6 @@ class MailGatewayWhatsappService(models.AbstractModel):
         Consent = self.env["mail.whatsapp.consent"]
         phone_e164 = f"+{phone}" if phone else False
         Consent._whatsapp_attach_phone(company, phone_e164, bsuid)
-        date = _timestamp(message.get("timestamp"))
         parent = self._whatsapp_message_by_wamid(channel, parent_wamid)
         context_id = (message.get("context") or {}).get("id")
         quoted = self._whatsapp_message_by_wamid(channel, context_id)
@@ -378,7 +446,7 @@ class MailGatewayWhatsappService(models.AbstractModel):
             self._whatsapp_apply_keyword(
                 gateway, channel, phone_e164, bsuid, keyword_text, date
             )
-        if not copy:
+        if not incoming.copy:
             return
         document = self._whatsapp_reply_document(
             gateway, channel, quoted, author, phone, bsuid, contact
@@ -413,6 +481,13 @@ class MailGatewayWhatsappService(models.AbstractModel):
             new_message,
             {"gateway_thread_data": new_message.sudo().gateway_thread_data},
         ).bus_send()
+        self._whatsapp_after_copy(gateway, channel, document, copy_message)
+
+    def _whatsapp_after_copy(self, gateway, channel, document, copy_message):
+        """Hook run after a received message was copied to its document; the
+        context key ``whatsapp_incoming`` holds the message (WhatsAppIncoming)
+        and the events the handlers of R42 step 3 left."""
+        return None
 
     def _whatsapp_message_by_wamid(self, channel, wamid):
         """The conversation message of a wamid, incoming or outgoing."""
@@ -463,8 +538,17 @@ class MailGatewayWhatsappService(models.AbstractModel):
     def _whatsapp_incoming_document(
         self, gateway, channel, author, phone, bsuid, contact
     ):
-        """R42 step 3: hook for mail_gateway_whatsapp_crm (R61)."""
-        return None
+        """R42 step 3, S1-R1 of specs/mail_gateway_whatsapp_helpdesk.md: only
+        the handler of the gateway's route runs, and none for ``none``. A
+        module adding a route value defines
+        ``_whatsapp_incoming_document_<value>`` with the same arguments."""
+        route = gateway.whatsapp_route
+        if not route or route == "none":
+            return None
+        handler = getattr(self, f"_whatsapp_incoming_document_{route}", None)
+        if handler is None:
+            return None
+        return handler(gateway, channel, author, phone, bsuid, contact)
 
     def _whatsapp_incoming_content(self, gateway, message):
         """R47: body, attachments, keyword text, reacted wamid and whether the

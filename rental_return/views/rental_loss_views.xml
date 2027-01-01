@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!-- Copyright 2026 open-erp-suite contributors
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <record id="rental_loss_form" model="ir.ui.view">
+        <field name="name">rental.loss.form</field>
+        <field name="model">rental.loss</field>
+        <field name="arch" type="xml">
+            <form create="false" edit="false">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="rental_id" />
+                            <field name="order_id" />
+                            <field name="product_id" />
+                            <field name="quantity" />
+                            <field name="moment" />
+                        </group>
+                        <group>
+                            <field name="amount" />
+                            <field name="currency_id" invisible="1" />
+                            <field name="treatment" />
+                            <field name="scrap_id" invisible="not scrap_id" />
+                            <field name="move_id" invisible="not move_id" />
+                            <field name="reason" />
+                        </group>
+                    </group>
+                    <field name="charge_ids" />
+                </sheet>
+            </form>
+        </field>
+    </record>
+</odoo>

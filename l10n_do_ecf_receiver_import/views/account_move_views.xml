@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="view_move_form_inherit_l10n_do_ecf_receiver_import" model="ir.ui.view">
+        <field name="name">account.move.form.l10n_do_ecf_receiver_import</field>
+        <field name="model">account.move</field>
+        <field
+            name="inherit_id"
+            ref="l10n_do_ecf_receiver.view_move_form_inherit_l10n_do_ecf_receiver"
+        />
+        <field name="arch" type="xml">
+            <!-- R31.3, R44, R53 -->
+            <xpath expr="//div[@name='l10n_do_ecf_rcv_status_banner']" position="after">
+                <div
+                    class="alert alert-info mb-0"
+                    role="status"
+                    name="l10n_do_ecf_imp_banner"
+                    invisible="not l10n_do_ecf_imp_banner"
+                >
+                    <field name="l10n_do_ecf_imp_banner" class="d-inline" />
+                </div>
+                <div
+                    class="alert alert-secondary mb-0"
+                    role="status"
+                    name="l10n_do_ecf_imp_sender_warning"
+                    invisible="not l10n_do_ecf_imp_sender_warning"
+                >
+                    <field name="l10n_do_ecf_imp_sender_warning" class="d-inline" />
+                </div>
+            </xpath>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,160 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!-- Copyright 2026 open-erp-suite contributors
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <record id="res_config_settings_view_form" model="ir.ui.view">
+        <field name="name">res.config.settings.form.rental_return</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="rental_base.res_config_settings_view_form" />
+        <field name="arch" type="xml">
+            <xpath expr="//app[@name='rental_base']" position="inside">
+                <!-- R10 -->
+                <block title="Returns" name="rental_return_returns">
+                    <setting
+                        id="rental_return_cutoff_setting"
+                        string="Return cut-off time"
+                        help="Rented items are due back on their end date at this time."
+                    >
+                        <field name="rental_return_cutoff" widget="float_time" />
+                        <div class="mt8">
+                            <label for="rental_tz" class="o_light_label me-2" />
+                            <field name="rental_tz" />
+                        </div>
+                    </setting>
+                    <!-- R23 -->
+                    <setting
+                        id="rental_late_fee_auto_confirm_setting"
+                        help="Late-return charges are confirmed as soon as they are created. Other charges always wait for a manager."
+                    >
+                        <field name="rental_late_fee_auto_confirm" />
+                    </setting>
+                </block>
+                <!-- R16, R17 -->
+                <block title="Reminders" name="rental_return_reminders">
+                    <setting
+                        id="rental_return_before_due_setting"
+                        string="Reminders before the due date"
+                        help="Sent by the rental module, a number of days before the end date."
+                    >
+                        <field name="send_return_reminder" />
+                        <div class="mt8" invisible="not send_return_reminder">
+                            <label for="reminder_days" class="o_light_label me-2" />
+                            <field name="reminder_days" />
+                        </div>
+                    </setting>
+                    <setting
+                        id="rental_return_after_due_setting"
+                        string="Reminders after the due date"
+                        help="Steps of overdue reminders, in days after the due date."
+                    >
+                        <button
+                            name="action_rental_reminder_steps"
+                            type="object"
+                            string="Reminder steps"
+                            icon="oi-arrow-right"
+                            class="btn-link"
+                        />
+                    </setting>
+                </block>
+                <!-- R26 -->
+                <block title="Charges" name="rental_return_charges">
+                    <setting
+                        id="rental_charge_products_setting"
+                        string="Charge products"
+                        help="The products of the invoice lines of each kind of charge."
+                    >
+                        <div class="row mt8">
+                            <label
+                                for="rental_charge_product_late_id"
+                                class="col-lg-5 o_light_label"
+                            />
+                            <field name="rental_charge_product_late_id" />
+                        </div>
+                        <div class="row">
+                            <label
+                                for="rental_charge_product_damage_id"
+                                class="col-lg-5 o_light_label"
+                            />
+                            <field name="rental_charge_product_damage_id" />
+                        </div>
+                        <div class="row">
+                            <label
+                                for="rental_charge_product_loss_id"
+                                class="col-lg-5 o_light_label"
+                            />
+                            <field name="rental_charge_product_loss_id" />
+                        </div>
+                        <div class="row">
+                            <label
+                                for="rental_charge_product_other_id"
+                                class="col-lg-5 o_light_label"
+                            />
+                            <field name="rental_charge_product_other_id" />
+                        </div>
+                    </setting>
+                    <!-- R34 -->
+                    <setting
+                        id="rental_terms_setting"
+                        string="Return, late-return and deposit terms"
+                        help="Printed on rental quotations and orders. Placeholders: {cutoff}, {late_fees}, {deposit}."
+                    >
+                        <field name="rental_terms_text" class="w-100" />
+                    </setting>
+                </block>
+                <!-- R30, R31 -->
+                <block title="Legal settings" name="rental_return_legal">
+                    <setting
+                        id="rental_legal_settings"
+                        string="Tax and fiscal treatment"
+                        help="Open to interpretation: no default. Only an accounting administrator chooses them; every choice is logged."
+                    >
+                        <div class="row mt8">
+                            <label
+                                for="rental_tax_treatment_deposit"
+                                class="col-lg-5 o_light_label"
+                            />
+                            <field name="rental_tax_treatment_deposit" />
+                        </div>
+                        <div class="row">
+                            <label
+                                for="rental_tax_treatment_late"
+                                class="col-lg-5 o_light_label"
+                            />
+                            <field name="rental_tax_treatment_late" />
+                        </div>
+                        <div class="row">
+                            <label
+                                for="rental_tax_treatment_damage"
+                                class="col-lg-5 o_light_label"
+                            />
+                            <field name="rental_tax_treatment_damage" />
+                        </div>
+                        <div class="row">
+                            <label
+                                for="rental_tax_treatment_loss"
+                                class="col-lg-5 o_light_label"
+                            />
+                            <field name="rental_tax_treatment_loss" />
+                        </div>
+                        <div class="row">
+                            <label
+                                for="rental_compensation_tax_id"
+                                class="col-lg-5 o_light_label"
+                            />
+                            <field name="rental_compensation_tax_id" />
+                            <field name="rental_compensation_tax_none" invisible="1" />
+                        </div>
+                        <button
+                            name="action_rental_legal_settings"
+                            type="object"
+                            string="Choose the legal settings"
+                            icon="oi-arrow-right"
+                            class="btn-link"
+                            groups="account.group_account_manager"
+                        />
+                    </setting>
+                </block>
+            </xpath>
+        </field>
+    </record>
+</odoo>

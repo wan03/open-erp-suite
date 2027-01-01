@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 open-erp-suite contributors
+     License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl). -->
+<odoo>
+    <!-- R34: a GET form drops the query string of its action, so each parameter
+         of the checkout URL travels as a hidden input. -->
+    <template id="redirect_form">
+        <form t-att-action="binance_action_url" method="get">
+            <t t-foreach="binance_params or []" t-as="param">
+                <input type="hidden" t-att-name="param[0]" t-att-value="param[1]" />
+            </t>
+        </form>
+    </template>
+</odoo>

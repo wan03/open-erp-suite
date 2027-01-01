@@ -377,8 +377,11 @@ class ResourceBooking(models.Model):
         tz_name = self.booker_tz or self.type_id.resource_calendar_id.tz or "UTC"
         start = self.start or old_start
         duration = timedelta(hours=self.duration or 0.0)
-        when = self._booking_format_when(
-            start, start + duration if start else None, tz_name, lang
+        # A booking with no time yet has none to show (issue #242).
+        when = (
+            self._booking_format_when(start, start + duration, tz_name, lang)
+            if start
+            else None
         )
         old_when = (
             self._booking_format_when(old_start, old_start + duration, tz_name, lang)

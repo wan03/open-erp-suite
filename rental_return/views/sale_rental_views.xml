@@ -1,0 +1,288 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!-- Copyright 2026 open-erp-suite contributors
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <record id="sale_rental_form" model="ir.ui.view">
+        <field name="name">sale.rental.form.rental_return</field>
+        <field name="model">sale.rental</field>
+        <field name="inherit_id" ref="sale_rental.sale_rental_form" />
+        <field name="arch" type="xml">
+            <field name="state" position="before">
+                <button
+                    name="action_rental_return"
+                    type="object"
+                    string="Record return"
+                    class="btn-primary"
+                    invisible="qty_pending &lt;= 0"
+                    groups="sales_team.group_sale_salesman,stock.group_stock_user"
+                />
+                <button
+                    name="action_rental_damage_loss"
+                    type="object"
+                    string="Record damage or loss"
+                    invisible="qty_delivered_rental &lt;= 0"
+                    groups="sales_team.group_sale_salesman,stock.group_stock_user"
+                />
+                <button
+                    name="action_rental_extend"
+                    type="object"
+                    string="Extend rental"
+                    invisible="qty_pending &lt;= 0 or not end_date"
+                    groups="sales_team.group_sale_salesman"
+                />
+                <button
+                    name="action_rental_send_reminder"
+                    type="object"
+                    string="Send overdue reminder"
+                    invisible="not is_overdue"
+                    groups="sales_team.group_sale_salesman"
+                />
+                <button
+                    name="action_rental_stop_reminders"
+                    type="object"
+                    string="Do not send reminders"
+                    invisible="no_reminders or qty_pending &lt;= 0"
+                    groups="rental_return.group_rental_charge_manager"
+                />
+                <button
+                    name="action_rental_restart_reminders"
+                    type="object"
+                    string="Send reminders again"
+                    invisible="not no_reminders"
+                    groups="rental_return.group_rental_charge_manager"
+                />
+            </field>
+            <xpath expr="//sheet" position="before">
+                <div
+                    class="alert alert-danger mb-0"
+                    role="alert"
+                    invisible="not is_overdue"
+                >
+                    <span>Overdue:</span>
+                    <field name="late_hours" class="oe_inline" />
+                    <span>hours</span>
+                    <span>/</span>
+                    <field name="late_days" class="oe_inline" />
+                    <span>days</span>
+                </div>
+            </xpath>
+            <xpath expr="//sheet" position="inside">
+                <field name="is_overdue" invisible="1" />
+                <field name="no_reminders" invisible="1" />
+                <field name="is_tracked" invisible="1" />
+            </xpath>
+            <xpath expr="//sheet/group[@name='main']" position="before">
+                <div class="oe_button_box" name="button_box">
+                    <button
+                        name="action_view_rental_charges"
+                        type="object"
+                        class="oe_stat_button"
+                        icon="fa-money"
+                    >
+                        <field name="charge_count" widget="statinfo" string="Charges" />
+                    </button>
+                </div>
+            </xpath>
+            <field name="end_date" position="after">
+                <field name="due_at" />
+                <field name="return_status" />
+                <field name="user_id" />
+            </field>
+            <xpath expr="//sheet/group[@name='transfer']" position="after">
+                <group name="rental_return_quantities" string="Items">
+                    <group>
+                        <field name="qty_delivered_rental" />
+                        <field name="qty_returned" />
+                        <field name="qty_lost" />
+                        <field name="qty_sold" />
+                        <field name="qty_pending" />
+                    </group>
+                    <group>
+                        <field name="last_reminder_at" />
+                        <field
+                            name="no_reminders"
+                            readonly="1"
+                            string="Reminders stopped"
+                        />
+                    </group>
+                </group>
+            </xpath>
+            <xpath expr="//notebook" position="inside">
+                <page name="rental_charges" string="Charges">
+                    <field name="charge_ids" readonly="1">
+                        <list>
+                            <field name="kind" />
+                            <field name="description" />
+                            <field name="quantity" />
+                            <field name="amount" />
+                            <field name="currency_id" column_invisible="1" />
+                            <field name="state" widget="badge" />
+                        </list>
+                    </field>
+                </page>
+                <page name="rental_losses" string="Losses">
+                    <field name="loss_ids" readonly="1">
+                        <list>
+                            <field name="moment" />
+                            <field name="quantity" />
+                            <field name="amount" />
+                            <field name="currency_id" column_invisible="1" />
+                            <field name="treatment" />
+                            <field name="reason" />
+                        </list>
+                    </field>
+                </page>
+                <page name="rental_reminders" string="Reminders">
+                    <field name="reminder_log_ids" readonly="1">
+                        <list>
+                            <field name="date" />
+                            <field name="step_id" />
+                            <field name="due_at" />
+                            <field name="mail_message_id" />
+                            <field name="manual" />
+                        </list>
+                    </field>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="sale_rental_tree" model="ir.ui.view">
+        <field name="name">sale.rental.list.rental_return</field>
+        <field name="model">sale.rental</field>
+        <field name="inherit_id" ref="sale_rental.sale_rental_tree" />
+        <field name="arch" type="xml">
+            <field name="end_date" position="after">
+                <field name="due_at" optional="hide" />
+                <field name="qty_pending" optional="show" />
+                <field name="return_status" optional="show" />
+            </field>
+        </field>
+    </record>
+
+    <!-- R15: the overdue list -->
+    <record id="sale_rental_overdue_list" model="ir.ui.view">
+        <field name="name">sale.rental.overdue.list</field>
+        <field name="model">sale.rental</field>
+        <field name="priority" eval="50" />
+        <field name="arch" type="xml">
+            <list
+                create="false"
+                edit="false"
+                default_order="due_at asc"
+                decoration-danger="is_overdue"
+            >
+                <field name="is_overdue" column_invisible="1" />
+                <field name="partner_id" />
+                <field name="start_order_id" />
+                <field name="rented_product_id" />
+                <field name="qty_pending" />
+                <field name="due_at" />
+                <field name="late_hours" />
+                <field name="late_days" />
+                <field name="last_reminder_at" />
+                <field name="user_id" widget="many2one_avatar_user" />
+                <field name="return_status" optional="hide" />
+                <field
+                    name="company_id"
+                    groups="base.group_multi_company"
+                    optional="hide"
+                />
+                <button
+                    name="action_rental_return"
+                    type="object"
+                    string="Record return"
+                    icon="fa-sign-in"
+                    groups="sales_team.group_sale_salesman,stock.group_stock_user"
+                />
+            </list>
+        </field>
+    </record>
+
+    <record id="sale_rental_overdue_search" model="ir.ui.view">
+        <field name="name">sale.rental.overdue.search</field>
+        <field name="model">sale.rental</field>
+        <field name="priority" eval="50" />
+        <field name="arch" type="xml">
+            <search>
+                <field name="partner_id" />
+                <field name="start_order_id" />
+                <field name="rented_product_id" />
+                <field name="user_id" />
+                <filter
+                    name="overdue"
+                    string="Overdue"
+                    domain="[('is_overdue', '=', True)]"
+                />
+                <filter
+                    name="due_today"
+                    string="Due today"
+                    domain="[('is_due_today', '=', True)]"
+                />
+                <filter
+                    name="due_soon"
+                    string="Due within 3 days"
+                    domain="[('is_due_soon', '=', True)]"
+                />
+                <filter
+                    name="partly_returned"
+                    string="Partly returned"
+                    domain="[('return_status', '=', 'partial')]"
+                />
+                <separator />
+                <filter
+                    name="pending"
+                    string="Pending returns"
+                    domain="[('qty_pending', '&gt;', 0)]"
+                />
+                <group>
+                    <filter
+                        name="group_partner"
+                        string="Customer"
+                        context="{'group_by': 'partner_id'}"
+                    />
+                    <filter
+                        name="group_user"
+                        string="Salesperson"
+                        context="{'group_by': 'user_id'}"
+                    />
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="sale_rental_overdue_action" model="ir.actions.act_window">
+        <field name="name">Overdue returns</field>
+        <field name="path">rental_overdue_returns</field>
+        <field name="res_model">sale.rental</field>
+        <field name="view_mode">list,form</field>
+        <field
+            name="view_ids"
+            eval="[Command.clear(),
+                   Command.create({'view_mode': 'list', 'view_id': ref('sale_rental_overdue_list')}),
+                   Command.create({'view_mode': 'form', 'view_id': ref('sale_rental.sale_rental_form')})]"
+        />
+        <field name="search_view_id" ref="sale_rental_overdue_search" />
+        <field name="context">{'search_default_overdue': 1}</field>
+        <field name="domain">[('qty_pending', '&gt;', 0)]</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No overdue return</p>
+            <p>Rentals whose items are still out after their due moment show here.</p>
+        </field>
+    </record>
+
+    <record id="sale_rental_pending_action" model="ir.actions.act_window">
+        <field name="name">All pending returns</field>
+        <field name="path">rental_pending_returns</field>
+        <field name="res_model">sale.rental</field>
+        <field name="view_mode">list,form</field>
+        <field
+            name="view_ids"
+            eval="[Command.clear(),
+                   Command.create({'view_mode': 'list', 'view_id': ref('sale_rental_overdue_list')}),
+                   Command.create({'view_mode': 'form', 'view_id': ref('sale_rental.sale_rental_form')})]"
+        />
+        <field name="search_view_id" ref="sale_rental_overdue_search" />
+        <field name="domain">[('qty_pending', '&gt;', 0)]</field>
+    </record>
+</odoo>
