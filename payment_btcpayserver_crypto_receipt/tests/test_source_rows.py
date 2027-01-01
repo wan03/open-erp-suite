@@ -298,7 +298,7 @@ class TestSourceRows(BTCPayReceiptCommon):
             created=unix("2026-12-31 23:55:00"),
         )
         server.add_invoice(
-            "InvFebrero00000000001",
+            "InvFebrero0000000001",
             "100.00",
             [
                 server.method(

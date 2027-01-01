@@ -385,13 +385,13 @@ class TestBTCPayReceipts(BTCPayReceiptCommon):
         """R49: an error answer of BTCPay (here: the invoice is not found)
         keeps the receipt pending with BTCPay's status, never the payment."""
         invoice = self.w1_invoice()
-        tx = self.pay("InvDesconocida000000001", invoice)
+        tx = self.pay("InvDesconocida00000001", invoice)
         self.assertEqual(invoice.payment_state, "paid")
         self.assertTrue(tx.crypto_pending)
         self.assertEqual(
             tx.crypto_error,
             "BTCPay Server respondió con el estado 404 a la consulta "
-            "/stores/TiendaEjemploStore0001/invoices/InvDesconocida000000001.",
+            "/stores/TiendaEjemploStore0001/invoices/InvDesconocida00000001.",
         )
 
     def test_unknown_payment_method(self):
