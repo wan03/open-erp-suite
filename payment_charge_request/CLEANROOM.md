@@ -6,7 +6,12 @@
 - Spec sources: specs/\_sources/payment_charge_request.md @
   a72b195d42c05c244b4cd723e84a843079a0e317 (not read by the implementation session)
 - Spec session: c3dce7f1-a243-40f6-b35a-700c74820cc7, 2026-12-31
-- Implementation session(s): 7e80dbc7-a05b-4fbe-87a2-4cbd5450a97c, 2026-12-31
+- Implementation session(s): 7e80dbc7-a05b-4fbe-87a2-4cbd5450a97c, 2026-12-31;
+  79c0d594-cd7e-4480-b6f7-342e118ba497, 2026-12-31 (section E in the users' language,
+  since replaced); 7674d01d-72a2-46f5-9044-500aee59ad0f, 2026-12-31 (section E's
+  invoices in the customer's language, else the company's, as the maintainer decided in
+  issue #308; Hotel Brisa's RNC of the spec's common data changed to 199000082 at the
+  issue's request)
 - Reused code: none copied. The module extends Odoo Community 19.0 (LGPL-3) by
   inheritance and calls its APIs: `payment.transaction` (`_update_state`,
   `_post_process`, `_create_child_transaction`, `_refund`), the controller

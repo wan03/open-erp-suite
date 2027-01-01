@@ -59,6 +59,24 @@ odoo-addon-sale_order_type==19.0.1.6.2.1
 # website_sale_resource_booking (#92, specs/oca-replacements.md §6 P14, W4): the OCA
 # module it extends, at the release the distribution lock resolves for 19.0.
 odoo-addon-sale_resource_booking==19.0.1.0.0.3
+# hr_timesheet_sheet_activity (#299, specs/services-survey.md §7 V10, T4): the OCA
+# timesheet sheets it adds reminders to, at the release it was ported against.
+odoo-addon-hr_timesheet_sheet==19.0.1.0.2
+# fieldservice_worksheet (specs/fieldservice_worksheet.md, 0.1, issue #307): OCA's field
+# service orders it extends, at the release its tests ran on. AGPL-3, used as a module
+# dependency only.
+odoo-addon-fieldservice==19.0.1.5.1.3
+# dms_file_search (#300, specs/office-tools-survey.md T6): OCA's document management
+# system, at the 19.0 release the survey read (section 2.2). LGPL-3.
+odoo-addon-dms==19.0.1.3.1
+# dms_file_search (#300, survey R5): Community's attachment_indexation reads PDFs with
+# pdfminer.six. 20220319 is the newest release that works with the CI image's
+# cryptography 3.4.8 (Odoo's pin for Python 3.10); later releases need cryptography>=36
+# and break pyOpenSSL 21.0.0, so Odoo does not start. MIT.
+pdfminer.six==20220319
+# sign_oca_workflow (specs/sign_oca_workflow.md, issue #275): OCA's sign_oca, released on
+# PyPI; the version the module was written and tested against.
+odoo-addon-sign_oca==19.0.1.1.0.2
 # website_helpdesk_mgmt, helpdesk_mgmt_assign_method and its hr_holidays add-on (#298,
 # specs/services-survey.md V2, V3): OCA's helpdesk at the release the survey pins (§6.1).
 easypost==7.15.0

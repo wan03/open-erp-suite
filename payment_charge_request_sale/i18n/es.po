@@ -1,0 +1,263 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: payment_charge_request_sale
+#: model_terms:ir.ui.view,arch_db:payment_charge_request_sale.sale_order_view_form_charge
+msgid "<span class=\"o_stat_text\">Charges</span>"
+msgstr "<span class=\"o_stat_text\">Cobros</span>"
+
+#. module: payment_charge_request_sale
+#: model:ir.model.fields,field_description:payment_charge_request_sale.field_payment_charge_assign_order__allowed_order_ids
+msgid "Allowed Order"
+msgstr "Pedidos permitidos"
+
+#. module: payment_charge_request_sale
+#: model_terms:ir.ui.view,arch_db:payment_charge_request_sale.payment_charge_assign_order_view_form
+msgid "Assign"
+msgstr "Asignar"
+
+#. module: payment_charge_request_sale
+#: model:ir.model,name:payment_charge_request_sale.model_payment_charge_assign_order
+msgid "Assign a charge to an order"
+msgstr "Asignar un cobro a un pedido"
+
+#. module: payment_charge_request_sale
+#: model_terms:ir.ui.view,arch_db:payment_charge_request_sale.payment_charge_assign_order_view_form
+#: model_terms:ir.ui.view,arch_db:payment_charge_request_sale.payment_charge_request_view_form_sale
+msgid "Assign to an order"
+msgstr "Asignar a un pedido"
+
+#. module: payment_charge_request_sale
+#: model_terms:ir.ui.view,arch_db:payment_charge_request_sale.res_config_settings_view_form_charge_sale
+msgid ""
+"Automatic invoicing of Sales is on: order payments are invoiced and posted "
+"when received, whatever this option says."
+msgstr ""
+"La facturación automática de Ventas está activa: los pagos de pedidos se "
+"facturan y validan al recibirse, sea cual sea esta opción."
+
+#. module: payment_charge_request_sale
+#: model:ir.model.fields,field_description:payment_charge_request_sale.field_payment_charge_request__can_assign_order
+msgid "Can Assign Order"
+msgstr "Puede asignarse a un pedido"
+
+#. module: payment_charge_request_sale
+#: model:ir.model.fields,field_description:payment_charge_request_sale.field_sale_order__can_charge
+msgid "Can Charge"
+msgstr "Se puede cobrar"
+
+#. module: payment_charge_request_sale
+#: model:ir.model,name:payment_charge_request_sale.model_payment_charge_request
+#: model:ir.model.fields,field_description:payment_charge_request_sale.field_payment_charge_assign_order__charge_id
+msgid "Charge"
+msgstr "Cobro"
+
+#. module: payment_charge_request_sale
+#. odoo-python
+#: code:addons/payment_charge_request_sale/models/payment_charge_request.py:0
+msgid "Charge %(ref)s (%(amount)s) assigned to order %(order)s."
+msgstr "Cobro %(ref)s (%(amount)s) asignado al pedido %(order)s."
+
+#. module: payment_charge_request_sale
+#: model:ir.model.fields,field_description:payment_charge_request_sale.field_res_config_settings__charge_auto_invoice_warning
+msgid "Charge Auto Invoice Warning"
+msgstr "Aviso de facturación automática"
+
+#. module: payment_charge_request_sale
+#. odoo-python
+#: code:addons/payment_charge_request_sale/models/payment_charge_request.py:0
+msgid "Charge assigned to order %(order)s."
+msgstr "Cobro asignado al pedido %(order)s."
+
+#. module: payment_charge_request_sale
+#: model:ir.model,name:payment_charge_request_sale.model_payment_charge_request_wizard
+msgid "Charge wizard"
+msgstr "Asistente de cobro"
+
+#. module: payment_charge_request_sale
+#: model:ir.model.fields,field_description:payment_charge_request_sale.field_sale_order__charge_request_count
+#: model:ir.ui.menu,name:payment_charge_request_sale.menu_payment_charge_sale
+msgid "Charges"
+msgstr "Cobros"
+
+#. module: payment_charge_request_sale
+#: model:ir.model.fields,field_description:payment_charge_request_sale.field_sale_order__charge_request_ids
+msgid "Charges of the order"
+msgstr "Cobros del pedido"
+
+#. module: payment_charge_request_sale
+#: model:ir.model,name:payment_charge_request_sale.model_res_config_settings
+msgid "Config Settings"
+msgstr "Ajustes de configuración"
+
+#. module: payment_charge_request_sale
+#: model:ir.model.fields,field_description:payment_charge_request_sale.field_payment_charge_assign_order__create_uid
+msgid "Created by"
+msgstr "Creado por"
+
+#. module: payment_charge_request_sale
+#: model:ir.model.fields,field_description:payment_charge_request_sale.field_payment_charge_assign_order__create_date
+msgid "Created on"
+msgstr "Creado el"
+
+#. module: payment_charge_request_sale
+#: model_terms:ir.ui.view,arch_db:payment_charge_request_sale.payment_charge_assign_order_view_form
+msgid "Discard"
+msgstr "Descartar"
+
+#. module: payment_charge_request_sale
+#: model:ir.model.fields,field_description:payment_charge_request_sale.field_payment_charge_assign_order__display_name
+#: model:ir.model.fields,field_description:payment_charge_request_sale.field_payment_charge_request__display_name
+#: model:ir.model.fields,field_description:payment_charge_request_sale.field_payment_charge_request_wizard__display_name
+#: model:ir.model.fields,field_description:payment_charge_request_sale.field_payment_transaction__display_name
+#: model:ir.model.fields,field_description:payment_charge_request_sale.field_res_config_settings__display_name
+#: model:ir.model.fields,field_description:payment_charge_request_sale.field_sale_order__display_name
+msgid "Display Name"
+msgstr "Nombre mostrado"
+
+#. module: payment_charge_request_sale
+#: model:ir.model.fields,field_description:payment_charge_request_sale.field_payment_charge_assign_order__id
+#: model:ir.model.fields,field_description:payment_charge_request_sale.field_payment_charge_request__id
+#: model:ir.model.fields,field_description:payment_charge_request_sale.field_payment_charge_request_wizard__id
+#: model:ir.model.fields,field_description:payment_charge_request_sale.field_payment_transaction__id
+#: model:ir.model.fields,field_description:payment_charge_request_sale.field_res_config_settings__id
+#: model:ir.model.fields,field_description:payment_charge_request_sale.field_sale_order__id
+msgid "ID"
+msgstr "ID"
+
+#. module: payment_charge_request_sale
+#: model:ir.model.fields,field_description:payment_charge_request_sale.field_payment_charge_assign_order__write_uid
+msgid "Last Updated by"
+msgstr "Última actualización por"
+
+#. module: payment_charge_request_sale
+#: model:ir.model.fields,field_description:payment_charge_request_sale.field_payment_charge_assign_order__write_date
+msgid "Last Updated on"
+msgstr "Última actualización el"
+
+#. module: payment_charge_request_sale
+#: model:ir.model.fields,field_description:payment_charge_request_sale.field_sale_order__charge_amount_net
+msgid "Net collected"
+msgstr "Neto cobrado"
+
+#. module: payment_charge_request_sale
+#. odoo-python
+#: code:addons/payment_charge_request_sale/models/payment_charge_request.py:0
+msgid ""
+"Only a charge without order or invoice, with a payment received, can be "
+"assigned to an order."
+msgstr ""
+"Solo un cobro sin pedido ni factura, con un pago recibido, puede asignarse a"
+" un pedido."
+
+#. module: payment_charge_request_sale
+#. odoo-python
+#: code:addons/payment_charge_request_sale/wizards/payment_charge_request_wizard.py:0
+msgid "Only quotations and orders with a balance to pay can be charged."
+msgstr "Solo se pueden cobrar cotizaciones y pedidos con saldo pendiente."
+
+#. module: payment_charge_request_sale
+#: model:ir.model.fields,field_description:payment_charge_request_sale.field_payment_charge_assign_order__sale_order_id
+#: model:ir.model.fields,field_description:payment_charge_request_sale.field_payment_charge_request__sale_order_id
+#: model:ir.model.fields,field_description:payment_charge_request_sale.field_payment_charge_request_wizard__sale_order_id
+msgid "Order"
+msgstr "Pedido"
+
+#. module: payment_charge_request_sale
+#. odoo-python
+#: code:addons/payment_charge_request_sale/models/sale_order.py:0
+msgid "Order %(number)s"
+msgstr "Pedido %(number)s"
+
+#. module: payment_charge_request_sale
+#: model:ir.model,name:payment_charge_request_sale.model_payment_transaction
+msgid "Payment Transaction"
+msgstr "Transacción de pago"
+
+#. module: payment_charge_request_sale
+#. odoo-python
+#: code:addons/payment_charge_request_sale/models/payment_charge_request.py:0
+msgid ""
+"Payment received on an unconfirmed quotation: confirm the order and invoice "
+"the advance."
+msgstr ""
+"Pago recibido en una cotización sin confirmar: confirme el pedido y facture "
+"el anticipo."
+
+#. module: payment_charge_request_sale
+#. odoo-python
+#: code:addons/payment_charge_request_sale/models/sale_order.py:0
+msgid "Quotation %(number)s"
+msgstr "Cotización %(number)s"
+
+#. module: payment_charge_request_sale
+#: model_terms:ir.ui.view,arch_db:payment_charge_request_sale.sale_order_view_form_charge
+msgid "Request payment"
+msgstr "Cobrar"
+
+#. module: payment_charge_request_sale
+#. odoo-python
+#: code:addons/payment_charge_request_sale/models/payment_charge_request.py:0
+msgid "Review and post the invoice of charge %(ref)s."
+msgstr "Revise y valide la factura del cobro %(ref)s."
+
+#. module: payment_charge_request_sale
+#: model:ir.model,name:payment_charge_request_sale.model_sale_order
+msgid "Sales Order"
+msgstr "Pedido de venta"
+
+#. module: payment_charge_request_sale
+#. odoo-python
+#: code:addons/payment_charge_request_sale/models/payment_charge_request.py:0
+msgid "The charge %(ref)s could not be invoiced: %(error)s"
+msgstr "No se pudo facturar el cobro %(ref)s: %(error)s"
+
+#. module: payment_charge_request_sale
+#. odoo-python
+#: code:addons/payment_charge_request_sale/models/payment_charge_request.py:0
+msgid ""
+"The order must be of the same company, customer and currency as the charge, "
+"and not cancelled."
+msgstr ""
+"El pedido debe ser de la misma compañía, cliente y moneda que el cobro, y no"
+" estar cancelado."
+
+#. module: payment_charge_request_sale
+#: model_terms:ir.ui.view,arch_db:payment_charge_request_sale.payment_charge_assign_order_view_form
+msgid ""
+"The payment counts on the order and stays on account: it is\n"
+"                    offered on the order's invoices. Nothing is confirmed or invoiced."
+msgstr ""
+"El pago cuenta en el pedido y queda como pago a cuenta: se ofrece en las "
+"facturas del pedido. No se confirma ni se factura nada."
+
+#. module: payment_charge_request_sale
+#. odoo-python
+#: code:addons/payment_charge_request_sale/wizards/payment_charge_request_wizard.py:0
+msgid "The quotation has expired."
+msgstr "La cotización está vencida."
+
+#. module: payment_charge_request_sale
+#. odoo-python
+#: code:addons/payment_charge_request_sale/wizards/payment_charge_request_wizard.py:0
+msgid ""
+"This payment does not reach the required prepayment; the quotation will not "
+"be confirmed."
+msgstr ""
+"Este pago no alcanza el anticipo requerido; la cotización no se confirmará."
+
+#. module: payment_charge_request_sale
+#. odoo-python
+#: code:addons/payment_charge_request_sale/wizards/payment_charge_request_wizard.py:0
+msgid "This payment will confirm the quotation."
+msgstr "Este pago confirmará la cotización."

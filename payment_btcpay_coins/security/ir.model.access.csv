@@ -1,0 +1,10 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_btcpay_place_user,btcpay place user,model_payment_btcpay_place,base.group_user,1,0,0,0
+access_btcpay_place_system,btcpay place system,model_payment_btcpay_place,base.group_system,1,1,1,0
+access_btcpay_availability_user,btcpay availability user,model_payment_btcpay_coin_availability,base.group_user,1,0,0,0
+access_btcpay_availability_system,btcpay availability system,model_payment_btcpay_coin_availability,base.group_system,1,1,1,1
+access_btcpay_rate_cache_system,btcpay rate cache system,model_payment_btcpay_rate_cache,base.group_system,1,0,0,0
+access_btcpay_audit_system,btcpay audit system,model_payment_btcpay_audit,base.group_system,1,0,0,0
+access_btcpay_delivery_system,btcpay delivery system,model_payment_btcpay_delivery,base.group_system,1,0,0,0
+access_btcpay_review_invoice,btcpay review billing,model_payment_btcpay_review,account.group_account_invoice,1,0,0,0
+access_btcpay_review_manager,btcpay review manager,model_payment_btcpay_review,account.group_account_manager,1,1,0,0

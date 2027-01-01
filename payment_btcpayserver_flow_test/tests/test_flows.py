@@ -108,7 +108,7 @@ class TestBTCPayFlows(BTCPayCommon, AccountPaymentCommon, PaymentHttpCommon):
         invoice = self.fake.invoices[tx.btcpay_invoiceId]
         self.assertEqual(response.headers["Location"], invoice["checkoutLink"])
         # The customer pays on BTCPay; BTCPay notifies.
-        self.fake.set_invoice(invoice["id"], status="Settled")
+        self.fake.settle(invoice["id"])
         body = self._webhook_body(invoice["id"])
         response = self.url_open(
             "/payment/btcpay/webhook",

@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 open-erp-suite contributors
+     License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl). -->
+<odoo>
+    <record id="search_dms_file" model="ir.ui.view">
+        <field name="model">dms.file</field>
+        <field name="inherit_id" ref="dms.search_dms_file" />
+        <field name="arch" type="xml">
+            <field name="name" position="after">
+                <field
+                    name="content_search"
+                    filter_domain="[('content_search', 'ilike', self)]"
+                    context="{'dms_content_search': self}"
+                />
+            </field>
+            <filter name="filter_active" position="before">
+                <filter
+                    string="Indexed files"
+                    name="filter_indexed"
+                    domain="[('index_state', '=', 'indexed')]"
+                />
+                <filter
+                    string="Not indexed"
+                    name="filter_not_indexed"
+                    domain="[('index_state', '=', 'not_indexed')]"
+                />
+                <separator />
+                <!-- A text search returns only the files that match; this
+                     adds the ones whose text could not be read (#309). -->
+                <filter
+                    string="Include not indexed"
+                    name="filter_include_not_indexed"
+                    context="{'dms_include_not_indexed': True}"
+                />
+                <separator />
+            </filter>
+        </field>
+    </record>
+    <record id="view_dms_file_tree" model="ir.ui.view">
+        <field name="model">dms.file</field>
+        <field name="inherit_id" ref="dms.view_dms_file_tree" />
+        <field name="arch" type="xml">
+            <field name="name" position="after">
+                <field
+                    name="content_excerpt"
+                    column_invisible="not context.get('dms_content_search')"
+                />
+            </field>
+            <field name="mimetype" position="after">
+                <field
+                    name="index_state"
+                    widget="badge"
+                    decoration-success="index_state == 'indexed'"
+                    decoration-warning="index_state == 'not_indexed'"
+                    optional="show"
+                />
+            </field>
+        </field>
+    </record>
+    <record id="view_dms_file_kanban" model="ir.ui.view">
+        <field name="model">dms.file</field>
+        <field name="inherit_id" ref="dms.view_dms_file_kanban" />
+        <field name="arch" type="xml">
+            <xpath expr="//templates" position="before">
+                <field name="index_state" />
+                <field name="content_excerpt" />
+            </xpath>
+            <!-- The date widget does not support datetime fields: the web
+                 client shows a datetime and logs a warning on every load of
+                 this view (dms 19.0.1.3.1). Its tour now opens it (#309). -->
+            <xpath
+                expr="//t[@t-name='card']//field[@name='write_date']"
+                position="attributes"
+            >
+                <attribute name="widget">datetime</attribute>
+            </xpath>
+            <xpath
+                expr="//t[@t-name='card']//field[@name='write_date']"
+                position="after"
+            >
+                <span
+                    t-if="record.index_state.raw_value == 'not_indexed'"
+                    class="badge text-bg-warning o_dms_file_search_not_indexed"
+                >Not indexed</span>
+                <div
+                    t-if="record.content_excerpt.raw_value"
+                    class="small text-muted text-break o_dms_file_search_excerpt"
+                >
+                    <field name="content_excerpt" />
+                </div>
+            </xpath>
+        </field>
+    </record>
+    <record id="view_dms_file_form" model="ir.ui.view">
+        <field name="model">dms.file</field>
+        <field name="inherit_id" ref="dms.view_dms_file_form" />
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <button
+                    name="action_reindex"
+                    type="object"
+                    string="Read the text again"
+                    invisible="index_state != 'not_indexed' or not permission_write"
+                />
+            </xpath>
+            <field name="mimetype" position="after">
+                <field name="index_state" />
+            </field>
+        </field>
+    </record>
+    <record id="action_dms_file_reindex" model="ir.actions.server">
+        <field name="name">Read the text again</field>
+        <field name="model_id" ref="dms.model_dms_file" />
+        <field name="binding_model_id" ref="dms.model_dms_file" />
+        <field name="binding_view_types">list,kanban</field>
+        <field name="group_ids" eval="[(6, 0, [ref('dms.group_dms_user')])]" />
+        <field name="state">code</field>
+        <field name="code">records.action_reindex()</field>
+    </record>
+</odoo>

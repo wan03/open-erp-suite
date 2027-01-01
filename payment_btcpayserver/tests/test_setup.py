@@ -28,8 +28,7 @@ NEW_STORE = "StoreFakeN9"
 NEW_KEY = "fake-new-key-0987654321"
 
 
-@tagged("post_install", "-at_install")
-class TestBTCPaySetup(BTCPayCommon, PaymentHttpCommon):
+class BTCPaySetupCase(BTCPayCommon, PaymentHttpCommon):
     def setUp(self):
         super().setUp()
         self.fake.add_store(NEW_STORE, "Tienda Nueva", NEW_KEY)
@@ -60,6 +59,9 @@ class TestBTCPaySetup(BTCPayCommon, PaymentHttpCommon):
         self.env.invalidate_all()
         return response
 
+
+@tagged("post_install", "-at_install")
+class TestBTCPaySetup(BTCPaySetupCase):
     @mute_logger(*_ALL_LOGGERS)
     def test_setup_applies_the_new_store(self):
         """#222 (3): the setup callback stores the new key and store, registers
@@ -144,6 +146,16 @@ class TestBTCPaySetup(BTCPayCommon, PaymentHttpCommon):
             f"provider={self.btcpay.id}", "provider=999999"
         )
         self.assertIn("unknown payment provider", self._callback(redirect).text)
+
+
+@tagged("at_install", "-post_install")
+class TestBTCPaySetupOwnLogs(BTCPaySetupCase):
+    """Secrets in the logs through a payment this module confirms by itself.
+    A module built on it may replace on purpose how a payment is confirmed
+    (payment_btcpay_coins: its spec's R31, R45 and R50), and guards its own
+    logs (its test 44). This test runs at install, which Odoo does right
+    after loading this module and before any module that depends on it: it
+    checks this module's behaviour whatever else is installed (#295)."""
 
     def test_secrets_stay_out_of_the_logs(self):
         """#222 (6): the API key and the webhook secret never appear in the

@@ -16,8 +16,7 @@ _PAYMENT_TX = "odoo.addons.payment.models.payment_transaction"
 _ALL_LOGGERS = (_CONTROLLER, _TX_MODEL, _PAYMENT_TX, "odoo.http")
 
 
-@tagged("post_install", "-at_install")
-class TestBTCPayCheckout(BTCPayCommon, PaymentHttpCommon):
+class BTCPayCheckoutCase(BTCPayCommon, PaymentHttpCommon):
     def _redirect_form(self, tx):
         processing_values = tx._get_processing_values()
         return self._extract_values_from_html_form(
@@ -35,6 +34,9 @@ class TestBTCPayCheckout(BTCPayCommon, PaymentHttpCommon):
         self.env.invalidate_all()
         return response
 
+
+@tagged("post_install", "-at_install")
+class TestBTCPayCheckout(BTCPayCheckoutCase):
     def test_redirect_form_carries_no_amount(self):
         """#222 (3): the redirect form posts only the reference and an access
         token to the checkout route; the amount never travels through the
@@ -45,34 +47,6 @@ class TestBTCPayCheckout(BTCPayCommon, PaymentHttpCommon):
         self.assertEqual(form["method"], "post")
         self.assertEqual(set(form["inputs"]), {"reference", "access_token"})
         self.assertEqual(form["inputs"]["reference"], tx.reference)
-
-    @mute_logger(*_ALL_LOGGERS)
-    def test_checkout_creates_the_invoice(self):
-        """#222 (3, 5): the checkout creates a BTCPay invoice for the
-        transaction's amount and currency, tagged with its reference, binds it
-        to the transaction and sends the buyer to its checkout page."""
-        tx = self._create_transaction("redirect")
-        response = self._checkout(tx)
-        self.assertEqual(response.status_code, 303)
-        invoice = self.fake.invoices[tx.btcpay_invoiceId]
-        self.assertEqual(response.headers["Location"], invoice["checkoutLink"])
-        self.assertEqual(float(invoice["amount"]), tx.amount)
-        self.assertEqual(invoice["currency"], "EUR")
-        self.assertEqual(invoice["metadata"], {"orderId": tx.reference})
-        self.assertTrue(
-            invoice["checkout"]["redirectURL"].endswith("/payment/btcpay/return")
-        )
-        self.assertEqual(tx.provider_reference, invoice["id"])
-        self.assertEqual(tx.state, "draft")
-
-    @mute_logger(*_ALL_LOGGERS)
-    def test_checkout_does_not_choose_the_coin(self):
-        """#222 (4): the invoice does not restrict the payment methods: the
-        BTCPay store offers the coins it has enabled."""
-        tx = self._create_transaction("redirect")
-        self._checkout(tx)
-        (call,) = self.fake.calls_to("POST", "/invoices")
-        self.assertNotIn("paymentMethods", call[2].get("checkout", {}))
 
     @mute_logger(*_ALL_LOGGERS)
     def test_checkout_needs_the_access_token(self):
@@ -115,30 +89,6 @@ class TestBTCPayCheckout(BTCPayCommon, PaymentHttpCommon):
             self.assertNotEqual(tx.btcpay_invoiceId, old_id)
             old_id = tx.btcpay_invoiceId
         self.assertEqual(len(self.fake.invoices), 3)
-
-    @mute_logger(*_ALL_LOGGERS)
-    def test_two_checkouts_at_once(self):
-        """#222 (5): two transactions for the same amount started at once (two
-        tabs) get one invoice each, and settling one confirms only that
-        one."""
-        tx_1 = self._create_transaction("redirect", reference="S0001-1")
-        tx_2 = self._create_transaction("redirect", reference="S0001-2")
-        self._checkout(tx_1)
-        self._checkout(tx_2)
-        self.assertTrue(tx_1.btcpay_invoiceId)
-        self.assertTrue(tx_2.btcpay_invoiceId)
-        self.assertNotEqual(tx_1.btcpay_invoiceId, tx_2.btcpay_invoiceId)
-        self.fake.set_invoice(tx_2.btcpay_invoiceId, status="Settled")
-        body = self._webhook_body(tx_2.btcpay_invoiceId)
-        self.url_open(
-            "/payment/btcpay/webhook",
-            data=body,
-            headers={"BTCPay-Sig": sign(body, self.btcpay.btcpay_webhook_secret)},
-            method="POST",
-        )
-        self.env.invalidate_all()
-        self.assertEqual(tx_2.state, "done")
-        self.assertEqual(tx_1.state, "draft")
 
     @mute_logger(*_ALL_LOGGERS)
     def test_invoice_id_bound_to_another_transaction(self):
@@ -189,3 +139,67 @@ class TestBTCPayCheckout(BTCPayCommon, PaymentHttpCommon):
         response = self.url_open("/payment/btcpay/return", allow_redirects=False)
         self.assertEqual(response.status_code, 303)
         self.assertTrue(response.headers["Location"].endswith("/payment/status"))
+
+
+@tagged("at_install", "-post_install")
+class TestBTCPayCheckoutOwnInvoice(BTCPayCheckoutCase):
+    """The invoice this module asks BTCPay for, and its outcome, which a
+    module built on it may replace on purpose (payment_btcpay_coins adds
+    ``itemDesc`` and the invoice options, its spec's R27 and R29, offers only
+    the chosen coin, R8, and confirms a payment from the facts it reads from
+    BTCPay, R31, R45 and R50). These tests run at install, which Odoo does
+    right after loading this module and before any module that depends on
+    it: they check this module's behaviour whatever else is installed
+    (#295)."""
+
+    @mute_logger(*_ALL_LOGGERS)
+    def test_checkout_creates_the_invoice(self):
+        """#222 (3, 5): the checkout creates a BTCPay invoice for the
+        transaction's amount and currency, tagged with its reference, binds it
+        to the transaction and sends the buyer to its checkout page."""
+        tx = self._create_transaction("redirect")
+        response = self._checkout(tx)
+        self.assertEqual(response.status_code, 303)
+        invoice = self.fake.invoices[tx.btcpay_invoiceId]
+        self.assertEqual(response.headers["Location"], invoice["checkoutLink"])
+        self.assertEqual(float(invoice["amount"]), tx.amount)
+        self.assertEqual(invoice["currency"], "EUR")
+        self.assertEqual(invoice["metadata"], {"orderId": tx.reference})
+        self.assertTrue(
+            invoice["checkout"]["redirectURL"].endswith("/payment/btcpay/return")
+        )
+        self.assertEqual(tx.provider_reference, invoice["id"])
+        self.assertEqual(tx.state, "draft")
+
+    @mute_logger(*_ALL_LOGGERS)
+    def test_checkout_does_not_choose_the_coin(self):
+        """#222 (4): the invoice does not restrict the payment methods: the
+        BTCPay store offers the coins it has enabled."""
+        tx = self._create_transaction("redirect")
+        self._checkout(tx)
+        (call,) = self.fake.calls_to("POST", "/invoices")
+        self.assertNotIn("paymentMethods", call[2].get("checkout", {}))
+
+    @mute_logger(*_ALL_LOGGERS)
+    def test_two_checkouts_at_once(self):
+        """#222 (5): two transactions for the same amount started at once (two
+        tabs) get one invoice each, and settling one confirms only that
+        one."""
+        tx_1 = self._create_transaction("redirect", reference="S0001-1")
+        tx_2 = self._create_transaction("redirect", reference="S0001-2")
+        self._checkout(tx_1)
+        self._checkout(tx_2)
+        self.assertTrue(tx_1.btcpay_invoiceId)
+        self.assertTrue(tx_2.btcpay_invoiceId)
+        self.assertNotEqual(tx_1.btcpay_invoiceId, tx_2.btcpay_invoiceId)
+        self.fake.set_invoice(tx_2.btcpay_invoiceId, status="Settled")
+        body = self._webhook_body(tx_2.btcpay_invoiceId)
+        self.url_open(
+            "/payment/btcpay/webhook",
+            data=body,
+            headers={"BTCPay-Sig": sign(body, self.btcpay.btcpay_webhook_secret)},
+            method="POST",
+        )
+        self.env.invalidate_all()
+        self.assertEqual(tx_2.state, "done")
+        self.assertEqual(tx_1.state, "draft")

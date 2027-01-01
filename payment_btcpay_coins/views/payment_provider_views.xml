@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 open-erp-suite contributors
+     License GPL-3.0 or later (https://www.gnu.org/licenses/gpl). -->
+<odoo>
+    <record id="payment_provider_form" model="ir.ui.view">
+        <field name="name">payment.provider.form.btcpay.coins</field>
+        <field name="model">payment.provider</field>
+        <field name="inherit_id" ref="payment.payment_provider_form" />
+        <field name="arch" type="xml">
+            <xpath expr="//sheet" position="before">
+                <div
+                    class="alert alert-warning mb-0"
+                    role="alert"
+                    invisible="code != 'btcpayserver' or not btcpay_snapshot_warning"
+                >
+                    <field name="btcpay_snapshot_warning" readonly="1" />
+                </div>
+                <div
+                    class="alert alert-warning mb-0"
+                    role="alert"
+                    invisible="code != 'btcpayserver' or not btcpay_rate_warning"
+                >
+                    <field name="btcpay_rate_warning" readonly="1" />
+                </div>
+            </xpath>
+            <field name="btcpay_api_key" position="after">
+                <field
+                    name="btcpay_api_key_hint"
+                    invisible="not btcpay_api_key_hint"
+                    nolabel="1"
+                    colspan="2"
+                />
+            </field>
+            <field name="btcpay_webhook_secret" position="after">
+                <field
+                    name="btcpay_webhook_secret_hint"
+                    invisible="not btcpay_webhook_secret_hint"
+                    nolabel="1"
+                    colspan="2"
+                />
+            </field>
+            <group name="provider_config" position="after">
+                <group
+                    name="btcpay_crypto"
+                    string="Crypto payments"
+                    invisible="code != 'btcpayserver'"
+                >
+                    <field name="btcpay_payment_window" />
+                    <field name="btcpay_monitoring_hours" />
+                    <field name="btcpay_speed_policy" />
+                    <field name="btcpay_speed_summary" nolabel="1" colspan="2" />
+                    <field name="btcpay_late_payment" widget="radio" />
+                    <field name="btcpay_send_buyer_data" />
+                    <field name="btcpay_review_user_id" />
+                </group>
+            </group>
+            <xpath expr="//page[@name='configuration']" position="after">
+                <page
+                    string="Coins"
+                    name="btcpay_coins"
+                    invisible="code != 'btcpayserver'"
+                >
+                    <field name="btcpay_availability_ids">
+                        <list editable="bottom" create="0" delete="0">
+                            <field name="sequence" widget="handle" />
+                            <field name="payment_method_id" readonly="1" />
+                            <field name="place_ids" widget="many2many_tags" />
+                            <field name="minimum_amount" />
+                            <field name="maximum_amount" />
+                            <field name="currency_id" column_invisible="1" />
+                            <field name="is_active_in_store" />
+                            <field name="rate" />
+                            <field name="refund_route" />
+                        </list>
+                    </field>
+                    <group>
+                        <field name="btcpay_store_methods_read_at" />
+                        <field name="btcpay_store_method_codes" />
+                    </group>
+                </page>
+                <page
+                    string="Change log"
+                    name="btcpay_audit"
+                    invisible="code != 'btcpayserver'"
+                    groups="base.group_system"
+                >
+                    <field name="btcpay_audit_ids" readonly="1">
+                        <list>
+                            <field name="changed_at" />
+                            <field name="user_id" />
+                            <field name="field_label" />
+                            <field name="coin_id" optional="show" />
+                            <field name="old_value" />
+                            <field name="new_value" />
+                        </list>
+                    </field>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>
