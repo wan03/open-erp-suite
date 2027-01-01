@@ -1323,8 +1323,20 @@ export class DayController {
             await this._waitForUser((resolve) => this._noticeWaiters.push(resolve));
         }
         let location;
+        let timer = null;
         try {
-            const position = await this.platform.getPosition(POSITION_OPTIONS);
+            // The browser's timeout starts only once its permission prompt is
+            // answered; a prompt nobody answers must not hold the work (R105).
+            const tooLate = new Promise((resolve, reject) => {
+                timer = this.platform.setTimeout(
+                    () => reject(new Error("no position in time")),
+                    POSITION_OPTIONS.timeout
+                );
+            });
+            const position = await Promise.race([
+                this.platform.getPosition(POSITION_OPTIONS),
+                tooLate,
+            ]);
             location = {
                 latitude: position.latitude,
                 longitude: position.longitude,
@@ -1332,6 +1344,8 @@ export class DayController {
             };
         } catch {
             location = {available: false};
+        } finally {
+            this.platform.clearTimeout(timer);
         }
         await this._setLocation(change.id, location);
     }

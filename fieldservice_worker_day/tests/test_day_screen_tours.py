@@ -17,6 +17,23 @@ from .common import FROZEN, TZ, build_day_data, setup_spanish
 class PhoneTourCase(HttpCase):
     browser_size = "390x844"
     touch_enabled = True
+    #: Where the phone is (R105). Headless Chrome never answers its own
+    #: permission prompt, so the test answers it and gives this position.
+    position = {"latitude": 19.4517, "longitude": -70.697, "accuracy": 25}
+
+    def authenticate(self, user, password, *, browser=None, session_extra=None):
+        session = super().authenticate(
+            user, password, browser=browser, session_extra=session_extra
+        )
+        if browser is not None:
+            browser._websocket_request(
+                "Browser.grantPermissions",
+                params={"origin": self.base_url(), "permissions": ["geolocation"]},
+            )
+            browser._websocket_request(
+                "Emulation.setGeolocationOverride", params=self.position
+            )
+        return session
 
 
 @tagged("post_install", "-at_install")
@@ -51,6 +68,14 @@ class TestDayScreenTours(PhoneTourCase):
         super().setUpClass()
         setup_spanish(cls.env)
         build_day_data(cls)
+
+    def setUp(self):
+        super().setUp()
+        # The clock ticks; tour 50 works a real minute (R62). Each tour
+        # starts again at the same moment, as its texts expect.
+        freezer = freeze_time(FROZEN, tick=True)
+        freezer.start()
+        self.addCleanup(freezer.stop)
 
     # --- 50 -----------------------------------------------------------------
 
@@ -197,6 +222,11 @@ class TestDayScreenTours(PhoneTourCase):
         signature = self.env["fsm.day.signature"].search([("order_id", "=", o1.id)])
         self.assertEqual(signature.mapped("state"), ["valid"])
         self.assertEqual(o1.signed_by, "Pedro Almonte")
+        # R105: the phone's position at the start and at the completion.
+        checkpoints = self.env["fsm.day.checkpoint"].search([("order_id", "=", o1.id)])
+        self.assertEqual(sorted(checkpoints.mapped("event")), ["complete", "start"])
+        self.assertEqual(checkpoints.mapped("available"), [True, True])
+        self.assertEqual(checkpoints.mapped("latitude"), [19.4517, 19.4517])
         # The office, at a desk.
         self.browser_size = "1366x768"
         self.touch_enabled = False

@@ -11,8 +11,7 @@
 
             <header class="o_fsm_day_order_header">
                 <h2 class="o_fsm_day_order_title">
-                    <t t-esc="time" />
-                    <t t-esc="order.name" />
+                    <t t-esc="time ? time + ' ' + order.name : order.name" />
                 </h2>
                 <p t-if="order.role === 'support'" class="o_fsm_day_role">Support</p>
                 <p class="o_fsm_day_place">

@@ -131,6 +131,11 @@ export function makeTestPlatform({server, clock = new ManualClock(), dbName} = {
             platform.positionCalls++;
             platform.lastPositionOptions = options;
             const next = platform.positions.shift();
+            if (next === "never") {
+                // The browser's permission prompt nobody answers: the
+                // browser's own timeout has not even started.
+                return new Promise(() => {});
+            }
             if (!next) {
                 throw new Error("no position");
             }

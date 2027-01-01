@@ -667,6 +667,10 @@ tours.add("fsm_day_joined_journey", {
     steps: () => [
         ...openOrder("OS-0101"),
         {
+            content: "The title: time and number",
+            trigger: '.o_fsm_day_order_title:contains("09:00 OS-0101")',
+        },
+        {
             content: "Tap «Iniciar»",
             trigger: ".o_fsm_day_timer_action:contains(Iniciar)",
             run: "click",

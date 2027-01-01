@@ -1,4 +1,5 @@
 import {afterEach, describe, expect, test} from "@odoo/hoot";
+import {waitUntil} from "@odoo/hoot-dom";
 import {patchWithCleanup} from "@web/../tests/web_test_helpers";
 
 import {DayController} from "@fieldservice_worker_day/day_screen/controller";
@@ -419,6 +420,25 @@ describe("what loses data in real life", () => {
         expect(server.findLine(server.findOrder(102), LINE.Q3(102)).answer).toEqual({
             option_id: LINE.SUCIO(102),
         });
+    });
+
+    test("R105: a position nobody gives holds the start 10 s at most", async () => {
+        const {ctl, clock, server, platform} = await startDay();
+        await ctl.acknowledgeLocationNotice();
+        platform.positions.push("never");
+        ctl.startTimer(101);
+        await waitUntil(() => platform.positionCalls === 1);
+        const start = () => ctl.data.outbox.find((c) => c.kind === "timer_start");
+        await waitUntil(start);
+        await clock.advance(10000);
+        await waitUntil(() => !start().awaiting_location, {
+            message: "the start still waits for a position after 10 s",
+        });
+        expect(start().payload.location).toEqual({available: false});
+        const id = start().id;
+        await clock.advance(1000);
+        await ctl.idle();
+        expect(syncedChanges(server).flat()).toInclude(id);
     });
 
     test("the status line claims nothing before the phone has read what it holds", async () => {
