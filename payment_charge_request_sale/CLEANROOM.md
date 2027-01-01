@@ -7,7 +7,9 @@
 - Spec sources: specs/\_sources/payment_charge_request.md @
   a72b195d42c05c244b4cd723e84a843079a0e317 (not read by the implementation session)
 - Spec session: c3dce7f1-a243-40f6-b35a-700c74820cc7, 2026-12-31
-- Implementation session(s): 1b0e8bf8-793a-4667-93f3-546db11621f2, 2026-12-31
+- Implementation session(s): 1b0e8bf8-793a-4667-93f3-546db11621f2, 2026-12-31;
+  7674d01d-72a2-46f5-9044-500aee59ad0f, 2026-12-31 (R57.2's invoices in the customer's
+  language, else the company's, as the maintainer decided in issue #308)
 - Reused code: none copied. The module extends Odoo Community 19.0 (LGPL-3) and
   `payment_charge_request` by inheritance and calls Community's APIs: `sale.order`
   (`amount_paid`, `is_expired`, `require_payment`, `_get_prepayment_required_amount`,

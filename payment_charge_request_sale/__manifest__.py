@@ -5,7 +5,7 @@
     "summary": "Charges from quotations and sales orders: the quotation is "
     "confirmed at its prepayment, advance invoices, payments on account "
     "assigned to an order",
-    "version": "19.0.1.0.0",
+    "version": "19.0.1.0.1",
     "category": "Sales/Sales",
     "website": "https://github.com/wan03/open-erp-suite",
     "author": "open-erp-suite contributors",

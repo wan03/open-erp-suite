@@ -109,7 +109,12 @@ class PaymentChargeRequest(models.Model):
         order is paid in full. R62: a failure leaves the payment, keeps any
         invoice as a draft and tells the accounting contact."""
         env = self._in_internal_lang().env
-        tx = tx.sudo()
+        # Made and posted as by hand: Community writes an order's invoices
+        # in its customer's language; ours is the fallback for a customer
+        # with none, instead of the language of whoever processes the
+        # payment.
+        lang = self._invoice_lang(order.partner_invoice_id)
+        tx = tx.sudo().with_context(lang=lang)
         try:
             with self.env.cr.savepoint():
                 tx.with_company(tx.company_id)._invoice_sale_orders()
@@ -132,7 +137,9 @@ class PaymentChargeRequest(models.Model):
             return
         try:
             with self.env.cr.savepoint():
-                invoices.with_context(charge_skip_reconcile=True).action_post()
+                invoices.with_context(
+                    lang=lang, charge_skip_reconcile=True
+                ).action_post()
                 if tx.payment_id:
                     for invoice in invoices:
                         self._reconcile_invoice_payments(invoice, tx.payment_id)
