@@ -1,0 +1,5 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_btcpay_policy_choice_system,btcpay policy choice system,model_payment_btcpay_policy_choice,base.group_system,1,1,1,0
+access_btcpay_check_system,btcpay check system,model_payment_btcpay_check,base.group_system,1,0,0,0
+access_btcpay_policy_choice_wizard_system,btcpay policy choice wizard system,model_payment_btcpay_policy_choice_wizard,base.group_system,1,1,1,0
+access_btcpay_setup_guide_system,btcpay setup guide system,model_payment_btcpay_setup_guide,base.group_system,1,1,1,0

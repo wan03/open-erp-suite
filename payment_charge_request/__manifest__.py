@@ -4,7 +4,7 @@
     "name": "Payment charge requests",
     "summary": "Ask a customer to pay from a contact or an invoice: a link, a QR "
     "code, a public page with every enabled payment method, and tracking",
-    "version": "19.0.1.0.0",
+    "version": "19.0.1.0.2",
     "category": "Accounting/Payment Providers",
     "website": "https://github.com/wan03/open-erp-suite",
     "author": "open-erp-suite contributors",

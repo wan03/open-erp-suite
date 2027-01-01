@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 open-erp-suite contributors
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <record id="fsm_legal_decision_view_list" model="ir.ui.view">
+        <field name="name">fsm.legal.decision.list</field>
+        <field name="model">fsm.legal.decision</field>
+        <field name="arch" type="xml">
+            <list create="0" edit="0" delete="0">
+                <field name="date" />
+                <field name="company_id" groups="base.group_multi_company" />
+                <field name="setting" />
+                <field name="old_display" />
+                <field name="new_display" />
+                <field name="user_id" />
+                <field name="note" optional="show" />
+            </list>
+        </field>
+    </record>
+
+    <record id="fsm_legal_decision_view_form" model="ir.ui.view">
+        <field name="name">fsm.legal.decision.form</field>
+        <field name="model">fsm.legal.decision</field>
+        <field name="arch" type="xml">
+            <form create="0" edit="0" delete="0">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="setting" />
+                            <field name="company_id" />
+                            <field name="user_id" />
+                            <field name="date" />
+                        </group>
+                        <group>
+                            <field name="old_value" />
+                            <field name="new_value" />
+                        </group>
+                    </group>
+                    <group>
+                        <field name="old_display" />
+                        <field name="new_display" />
+                        <field name="sources_text" />
+                        <field name="note" />
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="fsm_legal_decision_view_search" model="ir.ui.view">
+        <field name="name">fsm.legal.decision.search</field>
+        <field name="model">fsm.legal.decision</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="setting" />
+                <field name="user_id" />
+                <field name="company_id" groups="base.group_multi_company" />
+                <filter
+                    string="Setting"
+                    name="group_setting"
+                    context="{'group_by': 'setting'}"
+                />
+            </search>
+        </field>
+    </record>
+
+    <record id="fsm_legal_decision_action" model="ir.actions.act_window">
+        <field name="name">History of Legal Decisions</field>
+        <field name="res_model">fsm.legal.decision</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 open-erp-suite contributors
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <!-- R122, R127, R145: the quotation settings beside the signing defaults. -->
+    <record id="res_config_settings_view_form" model="ir.ui.view">
+        <field name="name">res.config.settings.form (in sale_sign_oca_workflow)</field>
+        <field name="model">res.config.settings</field>
+        <field
+            name="inherit_id"
+            ref="sign_oca_workflow.res_config_settings_view_form"
+        />
+        <field name="arch" type="xml">
+            <xpath expr="//block[@id='sign_workflow_defaults']" position="after">
+                <block id="sign_workflow_sale" title="Electronic signature: quotations">
+                    <setting
+                        id="sign_workflow_sale_company_signs"
+                        help="The salesperson signs for the company after the customer."
+                    >
+                        <field name="sign_workflow_sale_company_signs" />
+                    </setting>
+                    <setting
+                        id="sign_workflow_sale_confirm"
+                        help="Unless the quotation is past its expiration date or must be paid first."
+                    >
+                        <field name="sign_workflow_sale_confirm" />
+                    </setting>
+                </block>
+            </xpath>
+        </field>
+    </record>
+</odoo>

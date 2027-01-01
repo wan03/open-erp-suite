@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo noupdate="1">
+    <!-- R3.4, Q7: the limits, readable and editable by administrators only
+         (system parameters). -->
+    <record id="param_inline_files" model="ir.config_parameter">
+        <field name="key">l10n_do_bill.inline_files</field>
+        <field name="value">5</field>
+    </record>
+    <record id="param_inline_seconds" model="ir.config_parameter">
+        <field name="key">l10n_do_bill.inline_seconds</field>
+        <field name="value">30</field>
+    </record>
+    <record id="param_max_file_mib" model="ir.config_parameter">
+        <field name="key">l10n_do_bill.max_file_mib</field>
+        <field name="value">20</field>
+    </record>
+    <record id="param_max_pages" model="ir.config_parameter">
+        <field name="key">l10n_do_bill.max_pages</field>
+        <field name="value">20</field>
+    </record>
+    <record id="param_max_text_chars" model="ir.config_parameter">
+        <field name="key">l10n_do_bill.max_text_chars</field>
+        <field name="value">200000</field>
+    </record>
+    <record id="param_child_cpu_seconds" model="ir.config_parameter">
+        <field name="key">l10n_do_bill.child_cpu_seconds</field>
+        <field name="value">30</field>
+    </record>
+    <record id="param_child_memory_mib" model="ir.config_parameter">
+        <field name="key">l10n_do_bill.child_memory_mib</field>
+        <field name="value">1024</field>
+    </record>
+    <record id="param_max_image_megapixels" model="ir.config_parameter">
+        <field name="key">l10n_do_bill.max_image_megapixels</field>
+        <field name="value">40</field>
+    </record>
+</odoo>
