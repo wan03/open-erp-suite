@@ -49,11 +49,14 @@ Every module of this repository, with a one-line purpose (see `standards/naming.
 | `website_sale_resource_booking`                | OCA's shop booking step, ported here: visitors pick a time for each bookable product before paying (AGPL-3, survey P14).           |
 | `payment_btcpayserver`                         | Payment provider for a BTCPay Server store: crypto checkout, signed webhook, refunds (BTCPay team, ported, GPL-3).                 |
 | `payment_btcpayserver_flow_test`               | Test-only: `payment_btcpayserver` paid in the shop, on a quotation, on a portal invoice and by payment link.                       |
-| `hr_employee_calendar_planning`                | Working times that change by date; fixed so Community's time-off demo data loads (OCA, vendored, AGPL-3, survey V9).               |
-| `hr_timesheet_sheet_activity`                  | Reminders to submit and review timesheet sheets, at most one per person and period (OCA, ported, AGPL-3, V10).                     |
-| `fieldservice_worksheet`                       | Worksheet templates copied into OCA field service orders; required answers block completion; report and retention.                 |
 | `dms_file_search`                              | Search OCA `dms` files by the text inside them, in the three storage types, within each user's access (survey T6).                 |
 | `dms_field`                                    | A document folder inside contacts (and other records), shown to users who may open the record (OCA, ported, AGPL-3).               |
+| `account_dms_field`                            | A documents tab on invoices with the invoice's `dms_field` folder, shown to users who may open the invoice (AGPL-3).               |
+| `project_dms_field`                            | A documents tab on projects with the project's `dms_field` folder, shown to users who may open the project (AGPL-3).               |
+| `fieldservice_worksheet`                       | Worksheet templates copied into OCA field service orders; required answers block completion; report and retention.                 |
+| `fieldservice_worker_day`                      | The technician's own orders of the day on a phone: answers, timer and timesheets, materials, signature, offline sending.           |
+| `hr_employee_calendar_planning`                | Working times that change by date; fixed so Community's time-off demo data loads (OCA, vendored, AGPL-3, survey V9).               |
+| `hr_timesheet_sheet_activity`                  | Reminders to submit and review timesheet sheets, at most one per person and period (OCA, ported, AGPL-3, V10).                     |
 | `sign_oca_workflow`                            | Signing workflow on OCA `sign_oca`: legal choices, consent, evidence record with hash chain, integrity checks, safer links.        |
 | `sign_oca_workflow_whatsapp`                   | One-time signing codes of `sign_oca_workflow` by WhatsApp, with Meta's delivery status and fallback to e-mail.                     |
 | `sale_sign_oca_workflow`                       | Send quotations to sign with the signing workflow; the order keeps the signature and can be confirmed.                             |
@@ -83,6 +86,7 @@ Every module of this repository, with a one-line purpose (see `standards/naming.
 | `website_sale_contract_payment_link`           | Contract products sold in the shop without a saved payment method when the contract is paid by link.                               |
 | `website_sale_contract_payment_link_demo_test` | Test-only: the payment tests of `website_sale_contract_payment_link`, with wire transfer and demo.                                 |
 | `l10n_do_ecf_receiver_import`                  | Import suppliers' e-CF XML files (upload, ZIP, e-mail) into draft bills with the receiver's checks; never answers the supplier.    |
+| `l10n_do_bill_pdf_text`                        | Read Dominican vendor bills from a PDF's text layer into draft bills a person reviews and confirms; never posts.                   |
 | `website_sale_resource_booking_payment_hold`   | Shop bookings stay held while their online payment is confirmed; staff are told when a payment comes after the release.            |
 | `account_crypto_conversion`                    | Sells received crypto assets on an exchange by rules, with limits, safety switches, two-person approval and a simulator.           |
 | `account_crypto_conversion_kraken`             | Kraken connector for crypto conversions: markets, limit sell orders, fills, errors that never resend, the ledger.                  |
@@ -107,3 +111,5 @@ Every module of this repository, with a one-line purpose (see `standards/naming.
 | `crm_lead_suggestion`                          | A next step, a summary and a draft reply on opportunities, from a language model; a person sends.                                  |
 | `language_model_provider_ollama`               | Provider kind for language models on the business's own server, through Ollama's HTTP API.                                         |
 | `language_model_provider_openai`               | Provider kind for paid hosted language models through the OpenAI-compatible API, own key.                                          |
+| `l10n_do_bill_qr`                              | Find DGII's e-CF QR code in suppliers' PDF files and photos, on the company's server, and check it is DGII's own.                  |
+| `l10n_do_bill_pdf_text_rnc_registry`           | Supplier names from the local DGII taxpayer list on read vendor bills; create a supplier from the list in one click.               |

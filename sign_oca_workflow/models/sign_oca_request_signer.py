@@ -170,7 +170,7 @@ class SignOcaRequestSigner(models.Model):
 
     def _sign_workflow_channel_name(self):
         """R50: the channel's short name, for sentences («correo electrónico»,
-        «WhatsApp»); the labels of the field («Por correo electrónico») stay for
+        a short name); the labels of the field («Por correo electrónico») stay for
         lists and forms. Channel modules add `_sign_workflow_channel_name_<channel>`
         (R49)."""
         self.ensure_one()

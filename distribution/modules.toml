@@ -90,6 +90,11 @@ source = "suite"
 licence = "LGPL-3"
 covers = "Import suppliers' e-CF XML files into draft bills"
 
+[module.l10n_do_bill_pdf_text]
+source = "suite"
+licence = "LGPL-3"
+covers = "Read Dominican vendor bills from the text of PDF files into draft bills"
+
 [module.l10n_do_dgii_formats]
 source = "suite"
 licence = "LGPL-3"
@@ -880,6 +885,34 @@ repo = "OCA/field-service"
 licence = "AGPL-3"
 dependency_only = true
 
+# For fieldservice_worker_day (specs/fieldservice_worksheet.md).
+[module.fieldservice_project]
+source = "oca"
+repo = "OCA/field-service"
+licence = "AGPL-3"
+dependency_only = true
+
+# For fieldservice_worker_day (specs/fieldservice_worksheet.md).
+[module.fieldservice_route]
+source = "oca"
+repo = "OCA/field-service"
+licence = "AGPL-3"
+dependency_only = true
+
+# For fieldservice_worker_day (specs/fieldservice_worksheet.md).
+[module.fieldservice_sign]
+source = "oca"
+repo = "OCA/field-service"
+licence = "AGPL-3"
+dependency_only = true
+
+# For fieldservice_worker_day (specs/fieldservice_worksheet.md).
+[module.fieldservice_timesheet]
+source = "oca"
+repo = "OCA/field-service"
+licence = "AGPL-3"
+dependency_only = true
+
 # Territories, a dependency of fieldservice.
 [module.base_territory]
 source = "oca"
@@ -1301,6 +1334,22 @@ covers = "Crypto payments in the web shop, with the payment's status on the conf
 source = "suite"
 licence = "GPL-3"
 
+# Reading Dominican vendor bills, the QR part (specs/l10n_do_bill_pdf_text.md, step I5,
+# issue #319). pypdfium2 stays optional (Q2) and is not in the lock. In no profile.
+[module.l10n_do_bill_qr]
+source = "suite"
+licence = "LGPL-3"
+covers = "Find and check the e-CF QR code in suppliers' PDF files and photos"
+python = ["pypdf", "zxing-cpp"]
+
+# Reading Dominican vendor bills with the DGII taxpayer list
+# (specs/l10n_do_bill_pdf_text.md, step I7, issue #337). Installs by itself with both
+# modules. In no profile.
+[module.l10n_do_bill_pdf_text_rnc_registry]
+source = "suite"
+licence = "LGPL-3"
+covers = "Supplier names from the DGII taxpayer list on vendor bills read from PDF files"
+
 # P8: OCA's module, vendored here with a fix for Community's hr_holidays demo data
 # (survey §8 finding 1); see its VENDORED.md. Drop this copy for OCA's release once it
 # has the fix.
@@ -1337,6 +1386,15 @@ source = "suite"
 licence = "AGPL-3"
 covers = "Worksheets on field service orders: required checks, readings and photos"
 
+# The technician's day on the phone (specs/fieldservice_worksheet.md, steps I2 and I3,
+# issues #324, #325 and #335): the page /mi-dia, which keeps working without signal
+# and sends later, over OCA's field service orders. AGPL-3 because it extends OCA's
+# fieldservice. In no profile yet.
+[module.fieldservice_worker_day]
+source = "suite"
+licence = "AGPL-3"
+covers = "The technician's day on the phone, offline: orders, worksheets, time, signature"
+
 # Document storage (issue #300, specs/office-tools-survey.md T6): search DMS files by
 # their text. Needs OCA's dms and pdfminer.six, which enter the lock through
 # ./dms_file_search when scripts/lock runs. In no profile.
@@ -1352,6 +1410,20 @@ covers = "D6: find document management files by the text inside them"
 source = "suite"
 licence = "AGPL-3"
 covers = "D5: a document folder inside each contact's form"
+
+# Document storage (issue #323, follow-up of #309): the documents tab of dms_field on
+# invoices. AGPL-3 because dms_field is. In no profile.
+[module.account_dms_field]
+source = "suite"
+licence = "AGPL-3"
+covers = "D5: a document folder inside each invoice's form"
+
+# Document storage (issue #323, follow-up of #309): the documents tab of dms_field on
+# projects. AGPL-3 because dms_field is. In no profile.
+[module.project_dms_field]
+source = "suite"
+licence = "AGPL-3"
+covers = "D5: a document folder inside each project's form"
 
 # Crypto treasury, step 3b (issue #291, specs/payment_crypto_treasury.md M6). GPL-3,
 # because it depends on the GPL-3 payment_btcpayserver. In no profile.

@@ -82,15 +82,18 @@ class HrEmployee(models.Model):
     def write(self, vals):
         return super().write(normalise_identity(vals))
 
-    def l10n_do_cedula_is_valid(self):
-        """Whether the cédula has 11 digits and a valid check digit (R28)."""
+    def l10n_do_cedula_is_well_formed(self):
+        """Whether the cédula has 11 digits, whatever its check digit (R28, R70)."""
         self.ensure_one()
         number = self.sudo().identification_id
-        return bool(
-            number
-            and len(number) == 11
-            and number.isdigit()
-            and stdnum_cedula.is_valid(number)
+        return bool(number and len(number) == 11 and number.isdigit())
+
+    def l10n_do_cedula_is_valid(self):
+        """Whether the cédula has 11 digits and a valid check digit (R28). A real
+        cédula can fail the check digit, so this only gives a warning (R70)."""
+        self.ensure_one()
+        return self.l10n_do_cedula_is_well_formed() and stdnum_cedula.is_valid(
+            self.sudo().identification_id
         )
 
     def l10n_do_dependant_count(self, day):

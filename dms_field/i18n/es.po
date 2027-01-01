@@ -232,6 +232,11 @@ msgid "Last Updated on"
 msgstr "Última actualización el"
 
 #. module: dms_field
+#: model:ir.model.fields,field_description:dms_field.field_dms_access_group__dms_field_record_readable
+msgid "Linked record readable"
+msgstr "Registro vinculado visible"
+
+#. module: dms_field
 #: model:ir.model,name:dms_field.model_base_partner_merge_automatic_wizard
 msgid "Merge Partner Wizard"
 msgstr "Asistente para fusionar contactos"
@@ -261,6 +266,11 @@ msgstr "Modelo no encontrado: %(model)s"
 #: model:ir.model.fields,field_description:dms_field.field_dms_field_template__name
 msgid "Name"
 msgstr "Nombre"
+
+#. module: dms_field
+#: model:ir.model.fields,field_description:dms_field.field_dms_directory__dms_field_name
+msgid "Name given from the record"
+msgstr "Nombre dado a partir del registro"
 
 #. module: dms_field
 #. odoo-javascript
@@ -333,6 +343,26 @@ msgstr "Almacenamiento"
 #: code:addons/dms_field/static/src/views/dms_list/dms_list_renderer.xml:0
 msgid "Subdirectories:"
 msgstr "Subdirectorios:"
+
+#. module: dms_field
+#: model:ir.model.fields,help:dms_field.field_dms_access_group__dms_field_record_readable
+msgid ""
+"The current user may open the record this group was made for, or the group "
+"was made for no record."
+msgstr ""
+"El usuario actual puede abrir el registro para el que se creó este grupo, o "
+"el grupo no se creó para ningún registro."
+
+#. module: dms_field
+#: model:ir.model.fields,help:dms_field.field_dms_directory__dms_field_name
+msgid ""
+"The name this folder got from the name of its record. While the folder keeps"
+" it, the folder follows the record's name; once someone renames the folder, "
+"it keeps the name they gave it."
+msgstr ""
+"El nombre que la carpeta recibió a partir del nombre de su registro. "
+"Mientras lo conserve, la carpeta sigue el nombre del registro; cuando "
+"alguien cambia el nombre de la carpeta, conserva el que le dio."
 
 #. module: dms_field
 #. odoo-python

@@ -92,9 +92,14 @@ class HrEmployee(models.Model):
             return
         current_calendar = planning_to_use.calendar_id
         two_weeks = bool(current_calendar.two_weeks_calendar)
-        if self.resource_id.calendar_id.auto_generate:
-            self.resource_calendar_id.attendance_ids.unlink()
-            self.resource_calendar_id.two_weeks_calendar = two_weeks
+        # Only the calendar generated for the employee is rewritten, never one that
+        # people edit by hand, even when the version is not the current one and the
+        # resource has the generated calendar of the current version
+        # (open-erp-suite #341: this may run as superuser).
+        generated = self._get_generated_calendar()
+        if generated:
+            generated.attendance_ids.unlink()
+            generated.two_weeks_calendar = two_weeks
         seq = 0
         for week in ["0", "1"] if two_weeks else ["0"]:
             if two_weeks:
@@ -120,8 +125,8 @@ class HrEmployee(models.Model):
                 )[0]
                 seq += 1
                 vals_list.append((0, 0, data))
-        if not self.resource_id.calendar_id.auto_generate:
-            calendar = self.env["resource.calendar"].create(
+        if not generated:
+            generated = self.env["resource.calendar"].create(
                 {
                     "active": False,
                     "company_id": self.company_id.id,
@@ -138,15 +143,27 @@ class HrEmployee(models.Model):
             # employee.resource_id.calendar_id
             # We also don't need to define the employee's self.resource_calendar_id
             # because it is a related version_id.resource_calendar_id
-            self.version_id.resource_calendar_id = calendar
+            self.version_id.resource_calendar_id = generated
         else:
-            self.resource_calendar_id.attendance_ids = vals_list
+            generated.attendance_ids = vals_list
         if planning_to_use:
-            self.resource_id.calendar_id.hours_per_day = current_calendar.hours_per_day
+            generated.hours_per_day = current_calendar.hours_per_day
             self.copy_global_leaves()
+
+    def _get_generated_calendar(self):
+        """The calendar generated for this employee from its planning, or no
+        calendar when the employee's calendar is one that people edit by hand."""
+        self.ensure_one()
+        calendar = self.resource_calendar_id
+        return calendar if calendar.auto_generate else calendar.browse()
 
     def copy_global_leaves(self):
         self.ensure_one()
+        generated = self._get_generated_calendar()
+        if not generated:
+            # Never add or remove public holidays of a calendar that people edit by
+            # hand (open-erp-suite #341).
+            return []
         leave_ids = []
         for calendar in self.calendar_ids:
             global_leaves = calendar.calendar_id.global_leave_ids
@@ -160,14 +177,12 @@ class HrEmployee(models.Model):
                 )
             leave_ids += global_leaves.ids
         vals = [
-            leave.copy_data({"calendar_id": self.resource_id.calendar_id.id})[0]
+            leave.copy_data({"calendar_id": generated.id})[0]
             for leave in self.env["resource.calendar.leaves"].search(
                 [("id", "in", leave_ids)], order="date_from asc"
             )
         ]
-        existing_leaves_mapping = {
-            e.date_from: e for e in self.resource_id.calendar_id.global_leave_ids
-        }
+        existing_leaves_mapping = {e.date_from: e for e in generated.global_leave_ids}
         requested_create_dates = [(e.get("date_from"), e.get("date_to")) for e in vals]
         new_vals = [
             v
@@ -178,7 +193,7 @@ class HrEmployee(models.Model):
                 == existing_leaves_mapping[v.get("date_from")].date_to
             )
         ]
-        to_unlink = self.resource_id.calendar_id.global_leave_ids.filtered(
+        to_unlink = generated.global_leave_ids.filtered(
             lambda x: (x.date_from, x.date_to) not in requested_create_dates
         )
         to_unlink.unlink()
@@ -187,6 +202,21 @@ class HrEmployee(models.Model):
     def regenerate_calendar(self):
         for item in self:
             item._regenerate_calendar()
+
+    def _regenerate_calendar_after_planning_change(self):
+        """Regenerate the calendars of these employees after their planning lines
+        were changed or removed (open-erp-suite #341).
+
+        The regeneration creates and deletes public holidays of the generated
+        calendar, which Community lets only time off officers and access rights
+        administrators do, so an HR manager could not change a planning whose
+        calendars have public holidays. It runs as superuser, as the creation of a
+        planning line already did, once the user is known to be allowed to change
+        these employees; `_regenerate_calendar` only writes the generated calendar.
+        """
+        self.check_access("write")
+        for employee in self.sudo():
+            employee._regenerate_calendar()
 
     def _plan_calendar(self, calendar, date_start, date_end):
         """Plan the working time between both dates, cutting the planning lines
@@ -221,12 +251,27 @@ class HrEmployee(models.Model):
                 line.unlink()
         return self.env["hr.employee.calendar"].create(vals_list)
 
+    def copy_data(self, default=None):
+        # hr.version's employee_id is copied with the other fields of the version
+        # (hr/models/hr_version.py), so the new employee's version is first created
+        # for this employee, on the same date as its current version, which breaks
+        # the unique index hr_version_check_unique_date_version. Leave it empty:
+        # hr.employee._create links the version to the new employee.
+        default = dict(default or {})
+        default.setdefault("employee_id", False)
+        return super().copy_data(default)
+
     def copy(self, default=None):
         self.ensure_one()
+        default = dict(default or {})
+        planned_calendar = self.calendar_ids[:1].calendar_id
+        if planned_calendar and "resource_calendar_id" not in default:
+            # Start the copy on a planned calendar, not on this employee's generated
+            # one: regenerating the copy's calendar would rewrite this employee's.
+            default["resource_calendar_id"] = planned_calendar.id
         new = super().copy(default)
-        # Define a good main calendar for being able to regenerate it later
-        new.resource_id.calendar_id = fields.first(new.calendar_ids).calendar_id
-        new.filtered("calendar_ids").regenerate_calendar()
+        if new.calendar_ids and not new.resource_calendar_id.auto_generate:
+            new.regenerate_calendar()
         return new
 
     def _test_module_hr_attendance_employee_calendar_planning(self):
@@ -337,13 +382,11 @@ class HrEmployeeCalendar(models.Model):
 
     def write(self, vals):
         res = super().write(vals)
-        for employee in self.mapped("employee_id"):
-            employee._regenerate_calendar()
+        self.employee_id._regenerate_calendar_after_planning_change()
         return res
 
     def unlink(self):
-        employees = self.mapped("employee_id")
+        employees = self.employee_id
         res = super().unlink()
-        for employee in employees:
-            employee._regenerate_calendar()
+        employees._regenerate_calendar_after_planning_change()
         return res

@@ -14,8 +14,12 @@
   recording its id (I1 and I2, commits dcce0ea to 74ad00b), and
   6d351494-7a4a-472f-bed5-e17e408c7c86, 2026-12-31 (issue #253: review of I1 and I2, I3,
   I4, Spanish texts and tours), fe269619-4dd2-4866-b880-08bbad2c2be6, 2026-12-31 (issue
-  #282: I5, I6 and I7), and 628aa038-beef-4207-8a2b-cb10a1a385f2, 2026-12-31 (issue
-  #293: I8, I9 and I10)
+  #282: I5, I6 and I7), 628aa038-beef-4207-8a2b-cb10a1a385f2, 2026-12-31 (issue #293:
+  I8, I9 and I10), and d86a110d-57a2-452b-9721-0c698f7c2626, 2027-01-01 (issue #333: a
+  failing cédula check digit becomes warning D-C10; this session also wrote the R28,
+  R70, test 30 and Appendix D changes to the spec that the issue asked for, from the
+  issue and `specs/l10n_do_payroll_filings.md` R48 and Q2 only, without reading any
+  source)
 - Reused code: none copied. The module inherits OCA `payroll` and `payroll_account` 19.0
   (LGPL-3, read from their released wheels; the entry of a payslip is built with
   `payroll_account`'s own line helpers), this repository's `base_time_parameter`,

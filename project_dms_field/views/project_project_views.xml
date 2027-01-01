@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!-- Copyright 2027 open-erp-suite contributors
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <record id="edit_project" model="ir.ui.view">
+        <field name="name">project.project.form (in project_dms_field)</field>
+        <field name="model">project.project</field>
+        <field name="inherit_id" ref="project.edit_project" />
+        <field name="arch" type="xml">
+            <notebook position="inside">
+                <page
+                    name="dms_documents"
+                    string="Documents"
+                    invisible="not id"
+                    groups="dms.group_dms_user"
+                >
+                    <field name="dms_directory_ids" mode="dms_list" />
+                </page>
+            </notebook>
+        </field>
+    </record>
+</odoo>

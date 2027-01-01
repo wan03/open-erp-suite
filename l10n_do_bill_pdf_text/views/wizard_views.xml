@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <!-- R46.2 -->
+    <record id="view_l10n_do_bill_confirm_form" model="ir.ui.view">
+        <field name="name">l10n_do_bill.confirm.form</field>
+        <field name="model">l10n_do_bill.confirm</field>
+        <field name="arch" type="xml">
+            <form>
+                <field name="reading_id" invisible="1" />
+                <field name="warnings_html" readonly="1" />
+                <footer>
+                    <button
+                        name="action_confirm"
+                        string="Confirm"
+                        type="object"
+                        class="btn-primary"
+                    />
+                    <button string="Cancel" special="cancel" class="btn-secondary" />
+                </footer>
+            </form>
+        </field>
+    </record>
+    <!-- R37, R49 -->
+    <record id="view_l10n_do_bill_dgii_check_wizard_form" model="ir.ui.view">
+        <field name="name">l10n_do_bill.dgii_check.wizard.form</field>
+        <field name="model">l10n_do_bill.dgii_check.wizard</field>
+        <field name="arch" type="xml">
+            <form>
+                <field name="move_id" invisible="1" />
+                <field name="link_html" readonly="1" />
+                <group>
+                    <field name="result" widget="radio" />
+                    <field name="note" />
+                </group>
+                <footer>
+                    <button
+                        name="action_record"
+                        string="Record the check"
+                        type="object"
+                        class="btn-primary"
+                        invisible="not result"
+                    />
+                    <button string="Close" special="cancel" class="btn-secondary" />
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

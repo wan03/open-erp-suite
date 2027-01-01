@@ -2,13 +2,11 @@
 # Copyright 2021-2026 Tecnativa - Víctor Martínez
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
 
-import unittest
 from datetime import date, datetime, time
 
 import pytz
 from dateutil.relativedelta import relativedelta
 from freezegun import freeze_time
-from psycopg2 import IntegrityError
 
 from odoo import Command, exceptions, fields
 from odoo.exceptions import AccessError
@@ -544,38 +542,16 @@ class TestHrEmployeeCalendarPlanning(TestHrEmployeeCalendarPlanningCommon):
         }
         self.assertEqual(generated_leaves_2, {"Global Leave 1", "Global Leave 3"})
 
-    @mute_logger("odoo.models.unlink", "odoo.sql_db")
+    @mute_logger("odoo.models.unlink")
     def test_employee_copy(self):
         self.employee.calendar_ids = [(5, 0, 0)]
         self.employee.calendar_ids = [(0, 0, {"calendar_id": self.calendar1.id})]
-        try:
-            employee2 = self.employee.copy()
-            self.assertIn(self.calendar1, employee2.mapped("calendar_ids.calendar_id"))
-            self.assertTrue(employee2.resource_calendar_id.auto_generate)
-            self.assertNotEqual(
-                self.employee.resource_calendar_id, employee2.resource_calendar_id
-            )
-
-        except (IntegrityError, Exception) as e:
-            err_msg = str(e)
-            if "duplicate key" in err_msg or "hr_version" in err_msg:
-                raise unittest.SkipTest(
-                    f"Test skipped due to external module conflict: {err_msg}"
-                ) from e
-            raise
-
-    def test_employee_copy_exception_coverage(self):
-        from unittest.mock import patch
-
-        with patch.object(
-            type(self.employee),
-            "copy",
-            side_effect=IntegrityError(
-                "duplicate key value violates unique constraint"
-            ),
-        ):
-            with self.assertRaises(unittest.SkipTest):
-                self.test_employee_copy()
+        employee2 = self.employee.copy()
+        self.assertIn(self.calendar1, employee2.mapped("calendar_ids.calendar_id"))
+        self.assertTrue(employee2.resource_calendar_id.auto_generate)
+        self.assertNotEqual(
+            self.employee.resource_calendar_id, employee2.resource_calendar_id
+        )
 
     @mute_logger("odoo.models.unlink")
     def test_user_action_create_employee(self):

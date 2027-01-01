@@ -35,10 +35,39 @@
   - tests added: `tests/test_record_access.py`, `tests/test_record_lifecycle.py`,
     `tests/test_storage.py`, `tests/test_tour.py` (with
     `static/tests/tours/dms_field_tours.esm.js`) and `tests/test_translations.py`.
-- jsTree 3.3.17 (checked 2026-12-31, without web access): no advisory database could be
-  queried from the porting session, so known CVEs were not looked up. Reading the
-  library: node text is inserted as HTML unless `core.force_text` is set (now set, see
+- jsTree 3.3.17, known vulnerabilities: checked by the maintainer on 2026-12-31 (answer
+  to issue #309, question 6). The OSV database (osv.dev) has no advisory for the npm
+  package `jstree`, and 3.3.17 is its latest release. Reading the library (porting
+  session): node text is inserted as HTML unless `core.force_text` is set (now set, see
   above); the `dnd` plugin, which also builds HTML from node text, is not enabled; the
   context menu labels are the module's own strings. jQuery comes from Odoo's
   `web._assets_jquery`, not from this module.
+- Changed by issue #323 (documents tab on invoices and projects, in `account_dms_field`
+  and `project_dms_field`):
+  - an access group made for a record is named after the record and counts its folders,
+    so it follows the record's access as the folder does: a user who cannot open the
+    record does not see the group; once the record is deleted, only DMS managers do
+    (rule `rule_dms_access_group_record`, field `dms_field_record_readable`). Before,
+    every internal user could read the group, and with it the record's name;
+  - `dms.field.mixin._dms_field_template_records` lets a model choose which new records
+    the template makes a folder for (all of them by default; invoices only for journal
+    entries);
+  - a record's folder gets a valid name of its own: a name already used by a folder next
+    to it gets the record's number ("Draft Invoice #57"), and a "/" becomes a "-".
+    Before, `dms` refused the folder, and with it the creation of the record: every
+    second draft invoice (all are named "Draft Invoice"), a bill whose reference holds a
+    "/", two contacts of the same name.
+- Changed by issue #328 (a folder follows the name of its record):
+  - a folder made for a record remembers the name it was given (`dms.directory` field
+    `dms_field_name`). When a write on the record changes the name the template's format
+    gives it, in the language of whoever writes (a translated name changed in one
+    language is not undone by a write in another), the folder takes the new name, with
+    the rules of #323, among the folders next to it now, as long as it still has the
+    name it was given: a name a person typed is never changed. The renaming runs as
+    superuser, so whoever renames the record need not see the folder. The template's own
+    folder follows the template's name;
+  - `dms.field.mixin._dms_field_folder_name_records` lets a model say which records have
+    their final name (all by default; invoices once posted, so that a draft's folder, or
+    an invoice reset to draft, is not renamed);
+  - folders made before this change have no remembered name and keep their names.
 - Dependency: `dms` (OCA/dms, released for 19.0, LGPL-3).

@@ -137,3 +137,57 @@ registry.category("web_tour.tours").add("dms_field_files_list_tour", {
         },
     ],
 });
+
+// Issue #328: a contact renamed on screen gives its folder the new name.
+registry.category("web_tour.tours").add("dms_field_rename_tour", {
+    steps: () => [
+        {
+            content: "The contact form is open",
+            trigger: ".o_form_view .o_notebook",
+        },
+        {
+            content: "Type the contact's new name",
+            trigger: ".o_form_view .o_field_widget[name='name'] :is(textarea, input)",
+            run: "edit Cliente Renombrado SRL",
+        },
+        {
+            content: "Save the contact",
+            trigger: ".o_form_view .o_form_button_save",
+            run: "click",
+        },
+        {
+            content: "The contact is saved",
+            trigger: ".o_form_saved",
+        },
+        ...openDocumentsTab,
+        {
+            content: "The contact's folder still holds its file",
+            trigger: ".dms_tree .jstree-anchor:contains(contrato.pdf)",
+        },
+    ],
+});
+
+// Issue #328: the renamed contact's folder, in the folders list, carries the new name.
+registry.category("web_tour.tours").add("dms_field_renamed_folder_list_tour", {
+    steps: () => [
+        {
+            content: "The folders list is shown",
+            trigger: ".o_list_view .o_data_row td[name='name']",
+        },
+        {
+            content: "The contact's folder is listed under the contact's new name",
+            trigger: ".o_list_view .o_data_row td[name='name']",
+            run() {
+                const names = [
+                    ...document.querySelectorAll(".o_data_row td[name='name']"),
+                ].map((cell) => cell.textContent.trim());
+                if (!names.some((name) => name === "Cliente Renombrado SRL")) {
+                    throw new Error(`Folders listed: ${names.join(", ")}`);
+                }
+                if (names.includes("Cliente Ficticio SRL")) {
+                    throw new Error(`Old name listed: ${names.join(", ")}`);
+                }
+            },
+        },
+    ],
+});

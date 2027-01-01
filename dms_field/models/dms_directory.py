@@ -12,6 +12,16 @@ class DmsDirectory(models.Model):
     _inherit = "dms.directory"
 
     parent_id = fields.Many2one(default=lambda self: self._default_parent())
+    # Issue #328: a record's folder follows the record's name while it keeps
+    # the name it was given; see `dms.field.template._rename_record_folders`.
+    dms_field_name = fields.Char(
+        string="Name given from the record",
+        copy=False,
+        readonly=True,
+        help="The name this folder got from the name of its record. While the "
+        "folder keeps it, the folder follows the record's name; once someone "
+        "renames the folder, it keeps the name they gave it.",
+    )
 
     @api.model
     def _default_parent(self):
