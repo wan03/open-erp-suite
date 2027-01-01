@@ -210,9 +210,12 @@
                                     <field name="agent_rnc" optional="hide" />
                                     <field name="other_employers_pay" optional="hide" />
                                     <field name="balance_applied" optional="hide" />
+                                    <field name="balance_available" optional="hide" />
+                                    <field name="credit_ir18" optional="hide" />
                                     <field name="salary_infotep" sum="1" />
                                     <field name="income_type" />
                                     <field name="exempt_summary" />
+                                    <field name="no_version" optional="hide" />
                                 </list>
                             </field>
                         </page>

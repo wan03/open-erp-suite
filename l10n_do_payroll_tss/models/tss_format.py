@@ -75,6 +75,11 @@ def day(value):
     return value.strftime("%d%m%Y") if value else " " * 8
 
 
+def human_date(value):
+    """A date as people read it in the Dominican Republic: DD/MM/AAAA."""
+    return value.strftime("%d/%m/%Y")
+
+
 def period(value):
     """R51: a period as MMAAAA."""
     return value.strftime("%m%Y")

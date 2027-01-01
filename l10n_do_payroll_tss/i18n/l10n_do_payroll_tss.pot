@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2027-01-01 02:27+0000\n"
-"PO-Revision-Date: 2027-01-01 02:27+0000\n"
+"POT-Creation-Date: 2027-01-01 03:15+0000\n"
+"PO-Revision-Date: 2027-01-01 03:15+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -18,7 +18,23 @@ msgstr ""
 #. module: l10n_do_payroll_tss
 #. odoo-python
 #: code:addons/l10n_do_payroll_tss/models/filing.py:0
+msgid ""
+"%(document)s already exists for this period; when this file is uploaded, the"
+" TSS will replace it entirely."
+msgstr ""
+
+#. module: l10n_do_payroll_tss
+#. odoo-python
+#: code:addons/l10n_do_payroll_tss/models/filing.py:0
 msgid "%(employee)s appears more than once in the document (%(detail)s)."
+msgstr ""
+
+#. module: l10n_do_payroll_tss
+#. odoo-python
+#: code:addons/l10n_do_payroll_tss/models/filing.py:0
+msgid ""
+"%(employee)s has a contract in force in the period but no confirmed payslip:"
+" they will not be in the file, and the TSS may take it as an exit."
 msgstr ""
 
 #. module: l10n_do_payroll_tss
@@ -39,6 +55,15 @@ msgstr ""
 #. odoo-python
 #: code:addons/l10n_do_payroll_tss/models/tss_line.py:0
 msgid "%(employee)s is registered with a passport and lacks: %(fields)s."
+msgstr ""
+
+#. module: l10n_do_payroll_tss
+#. odoo-python
+#: code:addons/l10n_do_payroll_tss/models/filing.py:0
+msgid ""
+"%(employee)s received in this period an education credit (IR-18) of "
+"%(amount)s. The file has no field for it, and DGII's IR-4 will show more "
+"ISR."
 msgstr ""
 
 #. module: l10n_do_payroll_tss
@@ -213,6 +238,11 @@ msgstr ""
 #. module: l10n_do_payroll_tss
 #: model:ir.model.fields,field_description:l10n_do_payroll_tss.field_l10n_do_payroll_tss_line__balance_applied
 msgid "Balance in favour applied"
+msgstr ""
+
+#. module: l10n_do_payroll_tss
+#: model:ir.model.fields,field_description:l10n_do_payroll_tss.field_l10n_do_payroll_tss_line__balance_available
+msgid "Balance in favour available"
 msgstr ""
 
 #. module: l10n_do_payroll_tss
@@ -896,6 +926,11 @@ msgid "No"
 msgstr ""
 
 #. module: l10n_do_payroll_tss
+#: model:ir.model.fields,field_description:l10n_do_payroll_tss.field_l10n_do_payroll_tss_line__no_version
+msgid "No contract in force"
+msgstr ""
+
+#. module: l10n_do_payroll_tss
 #: model_terms:ir.ui.view,arch_db:l10n_do_payroll_tss.filing_view_search
 msgid "Not discarded"
 msgstr ""
@@ -989,8 +1024,21 @@ msgid "P: passport"
 msgstr ""
 
 #. module: l10n_do_payroll_tss
+#: model:ir.model.fields,help:l10n_do_payroll_tss.field_l10n_do_payroll_tss_line__no_version
+msgid "Paid in the period without a contract in force in it (decision DT5)."
+msgstr ""
+
+#. module: l10n_do_payroll_tss
 #: model:ir.model,name:l10n_do_payroll_tss.model_l10n_do_payroll_filing_part
 msgid "Part of a filed document"
+msgstr ""
+
+#. module: l10n_do_payroll_tss
+#. odoo-python
+#: code:addons/l10n_do_payroll_tss/models/filing.py:0
+msgid ""
+"Payments to people without a contract in force are not included: %(list)s. "
+"The ISR withheld on them will not reach DGII through this file."
 msgstr ""
 
 #. module: l10n_do_payroll_tss
@@ -1324,6 +1372,14 @@ msgid "The line of %(employee)s has no amount above zero."
 msgstr ""
 
 #. module: l10n_do_payroll_tss
+#. odoo-python
+#: code:addons/l10n_do_payroll_tss/models/filing.py:0
+msgid ""
+"The monthly self-declaration of %(period)s is sent until %(date)s; after "
+"that the retroactive one is used."
+msgstr ""
+
+#. module: l10n_do_payroll_tss
 #: model:ir.model.fields,help:l10n_do_payroll_tss.field_l10n_do_payroll_tss_payroll__key
 msgid ""
 "The number under which the workers are registered in SUIR: 1 to 3 digits, "
@@ -1363,6 +1419,14 @@ msgid ""
 msgstr ""
 
 #. module: l10n_do_payroll_tss
+#. odoo-python
+#: code:addons/l10n_do_payroll_tss/models/filing.py:0
+msgid ""
+"The period %(period)s is still within the time for the monthly self-"
+"declaration (until %(date)s)."
+msgstr ""
+
+#. module: l10n_do_payroll_tss
 #: model:l10n_do.payroll.decision.option,basis:l10n_do_payroll_tss.decision_dt5_excluir
 msgid ""
 "The self-declaration is for the workers registered in the payroll, and it "
@@ -1384,6 +1448,14 @@ msgstr ""
 msgid ""
 "The type of income reported to the TSS. Empty means 0001 Normal, which both "
 "lists of codes share."
+msgstr ""
+
+#. module: l10n_do_payroll_tss
+#. odoo-python
+#: code:addons/l10n_do_payroll_tss/models/filing.py:0
+msgid ""
+"There are payslips of this period that are not confirmed: %(list)s. Confirm "
+"or delete them before preparing the file."
 msgstr ""
 
 #. module: l10n_do_payroll_tss

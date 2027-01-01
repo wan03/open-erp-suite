@@ -58,6 +58,13 @@ class TssLine(models.Model):
     other_employers_pay = fields.Float(string="Other employers' pay", digits=(16, 2))
     salary_infotep = fields.Float(string="INFOTEP salary", digits=(16, 2))
     balance_applied = fields.Float(string="Balance in favour applied", digits=(16, 2))
+    balance_available = fields.Float(
+        string="Balance in favour available", digits=(16, 2)
+    )
+    no_version = fields.Boolean(
+        string="No contract in force",
+        help="Paid in the period without a contract in force in it (decision DT5).",
+    )
     credit_ir18 = fields.Float(string="Education credit applied", digits=(16, 2))
     exempt_income = fields.Json(string="Exempt income by code")
     exempt_summary = fields.Char(
@@ -91,7 +98,14 @@ class TssLine(models.Model):
         (an unanswered decision leaves the amount as stored)."""
         self.ensure_one()
         kind = self.filing_id.kind
+        include = True
         salary_ss = fmt.money(self.salary_ss)
+        if self.no_version:
+            # R25, DT5: a payee with no contract in force in the period.
+            dt5 = answers.get("DT5")
+            include = dt5 != "excluir"
+            if dt5 == "incluir":
+                salary_ss = fmt.ZERO
         if not self.contributes and answers.get("DT4") == "ss_cero":
             salary_ss = fmt.ZERO
         salary_isr = fmt.money(self.salary_isr)
@@ -106,7 +120,7 @@ class TssLine(models.Model):
         if infotep == salary_ss:
             infotep = fmt.ZERO
         return {
-            "include": True,
+            "include": include,
             "salary_ss": salary_ss,
             "salary_isr": salary_isr,
             "other_pay": fmt.money(self.other_pay),
@@ -120,7 +134,10 @@ class TssLine(models.Model):
         }
 
     def _l10n_do_balance(self, answers):
-        """R32, DT3: the balance in favour applied in the period."""
+        """R32, DT3: the balance in favour the payroll applied in the period,
+        or the one available at its start."""
+        if answers.get("DT3") == "disponible":
+            return fmt.money(self.balance_available)
         return fmt.money(self.balance_applied)
 
     def _l10n_do_needs_dt2(self, answers):
@@ -134,10 +151,13 @@ class TssLine(models.Model):
         )
 
     def _l10n_do_needs_dt3(self):
-        """DT3 is needed when the employee used an IR-13 balance in the
-        period."""
+        """DT3 is needed when the employee has an IR-13 balance available in
+        the period or used one in it."""
         self.ensure_one()
-        return fmt.money(self.balance_applied) > fmt.ZERO
+        return (
+            fmt.money(self.balance_applied) > fmt.ZERO
+            or fmt.money(self.balance_available) > fmt.ZERO
+        )
 
     # Checks (R47) -----------------------------------------------------------------
 

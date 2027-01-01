@@ -494,7 +494,7 @@ class TestLifecycle(TssCase):
             {
                 "type": "ir.actions.act_url",
                 "url": f"/l10n_do_payroll_tss/download/{output.id}",
-                "target": "self",
+                "target": "download",
             },
         )
         log = filing.message_ids.filtered(lambda m: output.sha256 in (m.body or ""))

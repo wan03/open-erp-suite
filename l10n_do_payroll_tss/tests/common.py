@@ -46,7 +46,9 @@ class TssCase(DoPayrollCase):
         super().setUpClass()
         cls._users()
         cls._setup_people()
-        # Darío belongs to the payroll's fixtures, not to these.
+        # Darío belongs to the payroll's fixtures, not to these: his contract
+        # ended before 2026 and he is archived.
+        cls.dario.version_id.contract_date_end = D(2025, 12, 31)
         cls.dario.active = False
         cls._spanish()
         cls.env["ir.module.module"]._load_module_terms(

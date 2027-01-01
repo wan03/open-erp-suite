@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2027-01-01 02:27+0000\n"
-"PO-Revision-Date: 2027-01-01 02:27+0000\n"
+"POT-Creation-Date: 2027-01-01 03:15+0000\n"
+"PO-Revision-Date: 2027-01-01 03:15+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "Language: es\n"
@@ -19,8 +19,28 @@ msgstr ""
 #. module: l10n_do_payroll_tss
 #. odoo-python
 #: code:addons/l10n_do_payroll_tss/models/filing.py:0
+msgid ""
+"%(document)s already exists for this period; when this file is uploaded, the"
+" TSS will replace it entirely."
+msgstr ""
+"Ya existe %(document)s para este período; al cargar este archivo, la TSS lo "
+"reemplazará por completo."
+
+#. module: l10n_do_payroll_tss
+#. odoo-python
+#: code:addons/l10n_do_payroll_tss/models/filing.py:0
 msgid "%(employee)s appears more than once in the document (%(detail)s)."
 msgstr "%(employee)s aparece más de una vez en el documento (%(detail)s)."
+
+#. module: l10n_do_payroll_tss
+#. odoo-python
+#: code:addons/l10n_do_payroll_tss/models/filing.py:0
+msgid ""
+"%(employee)s has a contract in force in the period but no confirmed payslip:"
+" they will not be in the file, and the TSS may take it as an exit."
+msgstr ""
+"%(employee)s tiene contrato vigente en el período pero ninguna nómina "
+"confirmada: no irá en el archivo, y la TSS puede tomarlo como una salida."
 
 #. module: l10n_do_payroll_tss
 #. odoo-python
@@ -43,6 +63,18 @@ msgstr "%(employee)s no tiene cédula, NSS ni pasaporte."
 #: code:addons/l10n_do_payroll_tss/models/tss_line.py:0
 msgid "%(employee)s is registered with a passport and lacks: %(fields)s."
 msgstr "%(employee)s está registrado con pasaporte y le falta: %(fields)s."
+
+#. module: l10n_do_payroll_tss
+#. odoo-python
+#: code:addons/l10n_do_payroll_tss/models/filing.py:0
+msgid ""
+"%(employee)s received in this period an education credit (IR-18) of "
+"%(amount)s. The file has no field for it, and DGII's IR-4 will show more "
+"ISR."
+msgstr ""
+"%(employee)s recibió en este período un crédito educativo (IR-18) de "
+"%(amount)s. El archivo no tiene campo para él, y el IR-4 de la DGII mostrará"
+" más ISR."
 
 #. module: l10n_do_payroll_tss
 #: model_terms:ir.ui.view,arch_db:l10n_do_payroll_tss.hr_employee_view_form
@@ -232,6 +264,11 @@ msgstr "Agosto"
 #: model:ir.model.fields,field_description:l10n_do_payroll_tss.field_l10n_do_payroll_tss_line__balance_applied
 msgid "Balance in favour applied"
 msgstr "Saldo a favor aplicado"
+
+#. module: l10n_do_payroll_tss
+#: model:ir.model.fields,field_description:l10n_do_payroll_tss.field_l10n_do_payroll_tss_line__balance_available
+msgid "Balance in favour available"
+msgstr "Saldo a favor disponible"
 
 #. module: l10n_do_payroll_tss
 #. odoo-python
@@ -920,6 +957,11 @@ msgid "No"
 msgstr "No"
 
 #. module: l10n_do_payroll_tss
+#: model:ir.model.fields,field_description:l10n_do_payroll_tss.field_l10n_do_payroll_tss_line__no_version
+msgid "No contract in force"
+msgstr "Sin contrato vigente"
+
+#. module: l10n_do_payroll_tss
 #: model_terms:ir.ui.view,arch_db:l10n_do_payroll_tss.filing_view_search
 msgid "Not discarded"
 msgstr "No descartados"
@@ -1019,9 +1061,24 @@ msgid "P: passport"
 msgstr "P: pasaporte"
 
 #. module: l10n_do_payroll_tss
+#: model:ir.model.fields,help:l10n_do_payroll_tss.field_l10n_do_payroll_tss_line__no_version
+msgid "Paid in the period without a contract in force in it (decision DT5)."
+msgstr "Cobró en el período sin tener contrato vigente en él (decisión DT5)."
+
+#. module: l10n_do_payroll_tss
 #: model:ir.model,name:l10n_do_payroll_tss.model_l10n_do_payroll_filing_part
 msgid "Part of a filed document"
 msgstr "Parte de un documento de presentación"
+
+#. module: l10n_do_payroll_tss
+#. odoo-python
+#: code:addons/l10n_do_payroll_tss/models/filing.py:0
+msgid ""
+"Payments to people without a contract in force are not included: %(list)s. "
+"The ISR withheld on them will not reach DGII through this file."
+msgstr ""
+"No se incluyen pagos a personas sin contrato vigente: %(list)s. El ISR "
+"retenido sobre ellos no llegará a la DGII por este archivo."
 
 #. module: l10n_do_payroll_tss
 #: model:ir.model.fields,field_description:l10n_do_payroll_tss.field_l10n_do_payroll_tss_line__payroll_key
@@ -1386,6 +1443,16 @@ msgid "The line of %(employee)s has no amount above zero."
 msgstr "La línea de %(employee)s no tiene ningún monto mayor que cero."
 
 #. module: l10n_do_payroll_tss
+#. odoo-python
+#: code:addons/l10n_do_payroll_tss/models/filing.py:0
+msgid ""
+"The monthly self-declaration of %(period)s is sent until %(date)s; after "
+"that the retroactive one is used."
+msgstr ""
+"La autodeterminación mensual de %(period)s se envía hasta el %(date)s; "
+"después se usa la retroactiva."
+
+#. module: l10n_do_payroll_tss
 #: model:ir.model.fields,help:l10n_do_payroll_tss.field_l10n_do_payroll_tss_payroll__key
 msgid ""
 "The number under which the workers are registered in SUIR: 1 to 3 digits, "
@@ -1433,6 +1500,16 @@ msgstr ""
 "están gravados con ISR."
 
 #. module: l10n_do_payroll_tss
+#. odoo-python
+#: code:addons/l10n_do_payroll_tss/models/filing.py:0
+msgid ""
+"The period %(period)s is still within the time for the monthly self-"
+"declaration (until %(date)s)."
+msgstr ""
+"El período %(period)s aún está en plazo para la autodeterminación mensual "
+"(hasta el %(date)s)."
+
+#. module: l10n_do_payroll_tss
 #: model:l10n_do.payroll.decision.option,basis:l10n_do_payroll_tss.decision_dt5_excluir
 msgid ""
 "The self-declaration is for the workers registered in the payroll, and it "
@@ -1462,6 +1539,16 @@ msgid ""
 msgstr ""
 "El tipo de ingreso que se reporta a la TSS. Vacío significa 0001 Normal, que"
 " comparten ambas listas de códigos."
+
+#. module: l10n_do_payroll_tss
+#. odoo-python
+#: code:addons/l10n_do_payroll_tss/models/filing.py:0
+msgid ""
+"There are payslips of this period that are not confirmed: %(list)s. Confirm "
+"or delete them before preparing the file."
+msgstr ""
+"Hay nóminas de este período sin confirmar: %(list)s. Confírmelas o "
+"elimínelas antes de preparar el archivo."
 
 #. module: l10n_do_payroll_tss
 #. odoo-python

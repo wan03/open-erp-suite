@@ -31,6 +31,8 @@ KINDS = [
 ]
 TSS_KINDS = ("AM", "AR")
 SELF_DECLARATIONS = ("AM", "AR")
+# R25, DT5: the files whose employees are those of R25.
+DT5_KINDS = ("AM", "AR")
 STATES = [
     ("draft", "Draft"),
     ("generated", "Generated"),
@@ -130,7 +132,9 @@ class PayrollFiling(models.Model):
     _check_company_auto = True
 
     name = fields.Char(compute="_compute_name", store=True)
-    kind = fields.Selection(KINDS, required=True, tracking=True)
+    kind = fields.Selection(
+        KINDS, required=True, tracking=True, default=lambda self: self._default_kind()
+    )
     company_id = fields.Many2one(
         "res.company", required=True, default=lambda self: self.env.company, index=True
     )
@@ -218,6 +222,33 @@ class PayrollFiling(models.Model):
     @api.model
     def _default_year(self):
         return (self._l10n_do_today() - relativedelta(months=1)).year
+
+    @api.model
+    def _default_kind(self):
+        """R29: AM or AR for the default period, from today's date."""
+        company = self.env["res.company"].browse(
+            self.env.context.get("default_company_id")
+        )
+        start = date(self._default_year(), int(self._default_month()), 1)
+        return self._l10n_do_proposed_kind(start, company or self.env.company)
+
+    @api.model
+    def _l10n_do_proposed_kind(self, start, company):
+        """R29: the AM while its window is not over, the AR after."""
+        window = self.new({"company_id": company.id})._l10n_do_window(start)
+        return "AR" if self._l10n_do_today() > window[1] else "AM"
+
+    @api.onchange("period_month", "period_year", "company_id")
+    def _onchange_period_propose_kind(self):
+        """R29: the new-document form proposes AM or AR for the period."""
+        if (
+            self.kind in SELF_DECLARATIONS
+            and self.period_month
+            and self.period_year
+            and self.company_id
+        ):
+            start = date(self.period_year, int(self.period_month), 1)
+            self.kind = self._l10n_do_proposed_kind(start, self.company_id)
 
     @api.depends("kind", "period_code")
     def _compute_name(self):
@@ -313,6 +344,9 @@ class PayrollFiling(models.Model):
         for filing in self:
             filing._l10n_do_check_draft()
             filing.company_id._l10n_do_payroll_check_filing_company()
+            unconfirmed = filing._l10n_do_unconfirmed_payslips()
+            if unconfirmed:
+                raise UserError(filing._l10n_do_unconfirmed_message(unconfirmed))
             values = filing._l10n_do_compute_lines()
             # R13: an officer prepares the file of the whole company, including
             # payslips OCA's rules do not show them; the lines link them as the
@@ -550,12 +584,13 @@ class PayrollFiling(models.Model):
 
     # The AM window (R29) ----------------------------------------------------------
 
-    def _l10n_do_window(self):
-        """The first and last day on which the AM of the period can be sent: the
-        day after the third working day of the period, and the third working
-        day of the next month."""
+    def _l10n_do_window(self, start=None):
+        """The first and last day on which the AM of the period (starting on
+        ``start``, the document's by default) can be sent: the day after the
+        third working day of the period, and the third working day of the
+        next month."""
         self.ensure_one()
-        start = self.date_from
+        start = start or self.date_from
         return (
             self._l10n_do_working_day(start, WINDOW_WORKING_DAYS) + timedelta(days=1),
             self._l10n_do_working_day(
@@ -624,17 +659,70 @@ class PayrollFiling(models.Model):
             .filtered(lambda p: p._l10n_do_applies())
         )
 
+    def _l10n_do_unconfirmed_payslips(self):
+        """R26: the company's Dominican payslips of the period in draft or
+        waiting."""
+        self.ensure_one()
+        return (
+            self.env["hr.payslip"]
+            .sudo()
+            .search(
+                [
+                    ("company_id", "=", self.company_id.id),
+                    ("date_from", ">=", self.date_from),
+                    ("date_from", "<=", self.date_to),
+                    ("state", "in", ("draft", "verify")),
+                ],
+                order="date_from, id",
+            )
+            .filtered(lambda p: p._l10n_do_applies())
+        )
+
+    def _l10n_do_unconfirmed_message(self, payslips):
+        """T-E2."""
+        return self.env._(
+            "There are payslips of this period that are not confirmed: %(list)s. "
+            "Confirm or delete them before preparing the file.",
+            list="; ".join(
+                f"{p.employee_id.name} ({fmt.human_date(p.date_from)}–"
+                f"{fmt.human_date(p.date_to)})"
+                for p in payslips
+            ),
+        )
+
+    def _l10n_do_versions_in_force(self):
+        """R25, R27: the company's versions (of active or archived employees)
+        whose contract covers at least one day of the period."""
+        self.ensure_one()
+        return (
+            self.env["hr.version"]
+            .sudo()
+            .search(
+                [
+                    ("company_id", "=", self.company_id.id),
+                    ("employee_id", "!=", False),
+                    ("contract_date_start", "!=", False),
+                    ("contract_date_start", "<=", self.date_to),
+                    "|",
+                    ("contract_date_end", "=", False),
+                    ("contract_date_end", ">=", self.date_from),
+                ]
+            )
+        )
+
     def _l10n_do_tss_lines(self):
         """R22, R28: one line per employee with payslips in force, ordered by
         TSS payroll key, document type and document number."""
         self.ensure_one()
         payslips = self._l10n_do_payslips_in_force()
+        in_force = self._l10n_do_versions_in_force().employee_id
         values = [
             self._l10n_do_tss_line_values(
                 employee,
                 payslips.filtered(
                     lambda p, employee=employee: p.employee_id == employee
                 ),
+                employee not in in_force,
             )
             for employee in payslips.employee_id
         ]
@@ -649,9 +737,11 @@ class PayrollFiling(models.Model):
             line["sequence"] = sequence
         return values
 
-    def _l10n_do_tss_line_values(self, employee, payslips):
+    def _l10n_do_tss_line_values(self, employee, payslips, no_version=False):
         """R22-R24: the sum over the payslips in force of each stored value;
-        identity and text from the latest payslip and its version."""
+        identity and text from the latest payslip and its version. R25:
+        ``no_version`` marks a payee with no version in force in the
+        period."""
         employee = employee.sudo()
         latest = payslips.sorted(lambda p: (p.date_from, p.id))[-1]
         version = latest.contract_id.sudo()
@@ -684,6 +774,8 @@ class PayrollFiling(models.Model):
             "other_employers_pay": total("l10n_do_other_employers_pay"),
             "salary_infotep": total("l10n_do_base_infotep"),
             "balance_applied": total("l10n_do_credit_ir13"),
+            "balance_available": self._l10n_do_balance_available(employee),
+            "no_version": no_version,
             "credit_ir18": total("l10n_do_credit_ir18"),
             "exempt_income": {
                 code: float(amount) for code, amount in sorted(exempt.items())
@@ -700,6 +792,31 @@ class PayrollFiling(models.Model):
                 birthday=employee.birthday,
             )
         return values
+
+    def _l10n_do_balance_available(self, employee):
+        """R32, DT3 disponible: the employee's IR-13 credits notified on or
+        before the last day of the period, less what confirmed payslips of
+        earlier periods used of them (a refund gives its use back), never
+        below zero."""
+        self.ensure_one()
+        ir13 = (
+            self.env["l10n_do.payroll.isr.credit"]
+            .sudo()
+            .search(
+                [
+                    ("employee_id", "=", employee.id),
+                    ("credit_type", "=", "saldo_favor_ir13"),
+                    ("date_notified", "<=", self.date_to),
+                ]
+            )
+        )
+        available = sum((fmt.money(c.amount) for c in ir13), fmt.ZERO)
+        for use in ir13.use_ids:
+            payslip = use.payslip_id
+            if payslip.state == "done" and payslip.date_from < self.date_from:
+                amount = fmt.money(use.amount)
+                available += amount if payslip.credit_note else -amount
+        return float(max(available, fmt.ZERO))
 
     @api.model
     def _l10n_do_identity(self, payslip, version):
@@ -730,7 +847,6 @@ class PayrollFiling(models.Model):
         self.ensure_one()
         Decision = self.env["l10n_do.payroll.decision"]
         company, day = self.company_id, self.date_from
-        lines = self.line_ids
         answers = {}
 
         def decide(code):
@@ -738,6 +854,11 @@ class PayrollFiling(models.Model):
                 code, day, company, collector=collector
             )
 
+        if self.kind in DT5_KINDS and self.line_ids.filtered("no_version"):
+            decide("DT5")
+        lines = self.line_ids.filtered(
+            lambda line: line._l10n_do_written(answers)["include"]
+        )
         if self.kind in SELF_DECLARATIONS and lines.filtered(
             lambda line: not line.contributes
         ):
@@ -766,6 +887,9 @@ class PayrollFiling(models.Model):
                     value=self.company_id.vat or "",
                 ),
             )
+        unconfirmed = self._l10n_do_unconfirmed_payslips()
+        if unconfirmed:
+            checks.add("error", "T-E2", self._l10n_do_unconfirmed_message(unconfirmed))
         if not self.line_ids:
             checks.add("error", "T-E3", self.env._("The document has no line."))
         answers = self._l10n_do_tss_decisions(collector)
@@ -810,7 +934,111 @@ class PayrollFiling(models.Model):
                     line.employee_id,
                 )
             seen.setdefault(key, line)
+        self._l10n_do_tss_warnings(checks, answers)
         return answers
+
+    def _l10n_do_tss_warnings(self, checks, answers):
+        """T-W1, T-W2, T-W5, T-W6 and T-W7."""
+        included = self.line_ids.filtered(
+            lambda line: line._l10n_do_written(answers)["include"]
+        )
+        if self.kind in SELF_DECLARATIONS:
+            self._l10n_do_check_window(checks)
+            paid = self.line_ids.employee_id
+            for employee in (
+                self._l10n_do_versions_in_force().employee_id - paid
+            ).sorted("name"):
+                checks.add(
+                    "warning",
+                    "T-W1",
+                    self.env._(
+                        "%(employee)s has a contract in force in the period but no "
+                        "confirmed payslip: they will not be in the file, and the TSS "
+                        "may take it as an exit.",
+                        employee=employee.name,
+                    ),
+                    employee,
+                )
+        for line in included.filtered(lambda line: line.credit_ir18 > 0):
+            checks.add(
+                "warning",
+                "T-W5",
+                self.env._(
+                    "%(employee)s received in this period an education credit "
+                    "(IR-18) of %(amount)s. The file has no field for it, and "
+                    "DGII's IR-4 will show more ISR.",
+                    employee=line._l10n_do_name(),
+                    amount=format_amount(line.credit_ir18),
+                ),
+                line.employee_id,
+            )
+        earlier = self._l10n_do_replaced_documents()
+        if earlier:
+            checks.add(
+                "warning",
+                "T-W6",
+                self.env._(
+                    "%(document)s already exists for this period; when this file is "
+                    "uploaded, the TSS will replace it entirely.",
+                    document=", ".join(earlier.mapped("name")),
+                ),
+            )
+        left_out = self.line_ids - included
+        if left_out:
+            checks.add(
+                "warning",
+                "T-W7",
+                self.env._(
+                    "Payments to people without a contract in force are not "
+                    "included: %(list)s. The ISR withheld on them will not reach "
+                    "DGII through this file.",
+                    list=", ".join(line._l10n_do_name() for line in left_out),
+                ),
+            )
+
+    def _l10n_do_check_window(self, checks):
+        """R29, T-W2: an AM after its window, an AR before its end."""
+        end = self._l10n_do_window()[1]
+        today = self._l10n_do_today()
+        period = self.date_from.strftime("%m/%Y")
+        if self.kind == "AM" and today > end:
+            checks.add(
+                "warning",
+                "T-W2",
+                self.env._(
+                    "The monthly self-declaration of %(period)s is sent until "
+                    "%(date)s; after that the retroactive one is used.",
+                    period=period,
+                    date=fmt.human_date(end),
+                ),
+            )
+        elif self.kind == "AR" and today <= end:
+            checks.add(
+                "warning",
+                "T-W2",
+                self.env._(
+                    "The period %(period)s is still within the time for the "
+                    "monthly self-declaration (until %(date)s).",
+                    period=period,
+                    date=fmt.human_date(end),
+                ),
+            )
+
+    def _l10n_do_replaced_documents(self):
+        """R34, T-W6: the generated or presented documents of the same company
+        and period that this file replaces when uploaded."""
+        self.ensure_one()
+        kinds = SELF_DECLARATIONS if self.kind in SELF_DECLARATIONS else (self.kind,)
+        return self.search(
+            [
+                ("id", "!=", self.id),
+                ("company_id", "=", self.company_id.id),
+                ("date_from", "=", self.date_from),
+                ("kind", "in", kinds),
+                ("state", "in", ("generated", "presented")),
+            ],
+            order="generated_at, id",
+        )
 
     # TSS files: writing (R33, R50-R53, Appendix A) ---------------------------------
 
@@ -986,5 +1214,5 @@ class PayrollFilingOutput(models.Model):
         return {
             "type": "ir.actions.act_url",
             "url": f"/l10n_do_payroll_tss/download/{self.id}",
-            "target": "self",
+            "target": "download",
         }
