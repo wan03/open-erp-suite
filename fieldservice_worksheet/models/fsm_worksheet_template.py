@@ -57,6 +57,36 @@ class FsmWorksheetTemplate(models.Model):
                     )
                 )
 
+    def copy(self, default=None):
+        """R8: a copy's conditions refer to its own questions."""
+        copies = super().copy(default)
+        for template, copy in zip(self, copies, strict=True):
+            old = template.question_ids.sorted(lambda q: (q.sequence, q.id))
+            new = copy.question_ids.sorted(lambda q: (q.sequence, q.id))
+            question_of = dict(zip(old, new, strict=True))
+            option_of = {}
+            for question in old:
+                option_of.update(
+                    zip(
+                        question.option_ids,
+                        question_of[question].option_ids,
+                        strict=True,
+                    )
+                )
+            for question in old.filtered("condition_question_id"):
+                question_of[question].write(
+                    {
+                        "condition_question_id": question_of[
+                            question.condition_question_id
+                        ].id,
+                        "condition_option_id": option_of.get(
+                            question.condition_option_id,
+                            self.env["fsm.worksheet.question.option"],
+                        ).id,
+                    }
+                )
+        return copies
+
     @api.ondelete(at_uninstall=False)
     def _unlink_except_used(self):
         """R10: a template copied into any worksheet cannot be deleted."""
@@ -101,6 +131,7 @@ class FsmWorksheetQuestion(models.Model):
         "fsm.worksheet.question",
         string="Show Only If",
         ondelete="set null",
+        copy=False,
         domain="[('template_id', '=', template_id), "
         "('kind', 'in', ('yes_no', 'choice')), ('id', '!=', id)]",
     )
@@ -112,6 +143,7 @@ class FsmWorksheetQuestion(models.Model):
         "fsm.worksheet.question.option",
         string="Expected Option",
         ondelete="set null",
+        copy=False,
         domain="[('question_id', '=', condition_question_id)]",
     )
 

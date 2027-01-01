@@ -173,3 +173,15 @@ class TestRetention(WorksheetCase):
         )
         self.complete(order)
         self.assertFalse(order.worksheet_id)
+
+    def test_r31_manager_deletes_after_the_date(self):
+        """R31: after the date a manager may delete the worksheet, with its
+        answered lines; the history stays on the order."""
+        self.answer_o1()
+        self.complete(self.o1)
+        worksheet = self.o1.worksheet_id
+        with freeze_time("2037-03-16 12:00:00"):
+            worksheet.with_user(self.user_jefe).unlink()
+        self.assertFalse(worksheet.exists())
+        self.assertEqual(len(self.o1.worksheet_log_ids), 3)
+        self.assertFalse(self.o1.worksheet_log_ids.line_id)

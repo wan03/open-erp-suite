@@ -179,3 +179,16 @@ class TestTemplate(WorksheetCase):
         self.assertEqual(order_template.worksheet_template_id, self.wt2)
         domain = order_template._fields["worksheet_template_id"].domain
         self.assertIn("company_id", domain)
+
+    def test_r8_r13_duplicate_keeps_conditions(self):
+        """R8: a duplicated template keeps its conditions, on its own
+        questions."""
+        copy = self.wt.copy()
+        self.assertFalse(copy.used)
+        q3 = copy.question_ids.filtered(lambda q: q.kind == "choice")
+        q4 = copy.question_ids.filtered(lambda q: q.kind == "photo")
+        self.assertEqual(q4.condition_question_id, q3)
+        self.assertEqual(
+            q4.condition_option_id,
+            q3.option_ids.filtered(lambda o: o.label == "Dañado"),
+        )

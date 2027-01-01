@@ -3,7 +3,7 @@
 
 from datetime import datetime
 
-from odoo.exceptions import UserError, ValidationError
+from odoo.exceptions import AccessError, UserError, ValidationError
 from odoo.tests import tagged
 
 from .common import WorksheetCase, jpeg_bytes, pdf_bytes, png_bytes
@@ -294,3 +294,37 @@ class TestAnswers(WorksheetCase):
             self.line(self.o1, "Estado del filtro")._fsm_answer_text(), "Sucio"
         )
         self.assertEqual(self.line(self.o1, "Observaciones")._fsm_answer_text(), "")
+
+    def test_r17_r23_settings_of_a_line_are_not_answers(self):
+        """R13, R23: only the answer of a line can be written; its copied
+        settings (which decide the blockers) and the worksheet's retention
+        date cannot, except by the module itself."""
+        q1 = self.line(self.o1, "¿El equipo enciende?")
+        for user in (self.user_ana, self.user_marta, self.user_jefe):
+            with self.assertRaises(AccessError):
+                q1.with_user(user).write({"required": False})
+            with self.assertRaises(AccessError):
+                self.o1.worksheet_id.with_user(user).write(
+                    {"retention_until": "2027-03-16"}
+                )
+        self.assertTrue(q1.required)
+        q1.with_user(self.user_ana).value_yes_no = "yes"
+        self.assertEqual(q1.value_yes_no, "yes")
+
+    def test_r19_photo_must_be_uploaded_to_the_question(self):
+        """R19: an attachment of another record cannot be taken as a
+        photo (it would be moved away from that record)."""
+        q4 = self.line(self.o1, "Foto del filtro dañado")
+        foreign = self.env["ir.attachment"].create(
+            {
+                "name": "ajena.jpg",
+                "raw": jpeg_bytes(),
+                "res_model": "res.partner",
+                "res_id": self.user_ana.partner_id.id,
+            }
+        )
+        with self.assertRaisesText(
+            ValidationError, r"^La foto debe subirse a esta pregunta\.$"
+        ):
+            q4.photo_ids = [(4, foreign.id)]
+        self.assertEqual(foreign.res_model, "res.partner")

@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-31 23:56+0000\n"
-"PO-Revision-Date: 2026-12-31 23:56+0000\n"
+"POT-Creation-Date: 2027-01-01 00:01+0000\n"
+"PO-Revision-Date: 2027-01-01 00:01+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "Language: es\n"
@@ -121,6 +121,12 @@ msgid ""
 msgstr ""
 "Una plantilla reúne las comprobaciones, lecturas y fotos de un tipo de trabajo.\n"
 "                Las órdenes de sus tipos o categorías reciben una copia."
+
+#. module: fieldservice_worksheet
+#. odoo-python
+#: code:addons/fieldservice_worksheet/models/fsm_worksheet.py:0
+msgid "A worksheet changes only through its answers."
+msgstr "Una hoja de trabajo solo cambia a través de sus respuestas."
 
 #. module: fieldservice_worksheet
 #: model:ir.model.fields,field_description:fieldservice_worksheet.field_fsm_worksheet_template__active
@@ -672,6 +678,12 @@ msgstr ""
 " orden."
 
 #. module: fieldservice_worksheet
+#. odoo-python
+#: code:addons/fieldservice_worksheet/models/fsm_worksheet.py:0
+msgid "Only the answer of a worksheet line can be changed."
+msgstr "Solo se puede cambiar la respuesta de una línea de hoja de trabajo."
+
+#. module: fieldservice_worksheet
 #: model_terms:ir.ui.view,arch_db:fieldservice_worksheet.fsm_order_form
 msgid "Option"
 msgstr "Opción"
@@ -969,6 +981,12 @@ msgstr "La orden está cerrada; las respuestas no se pueden cambiar."
 #: code:addons/fieldservice_worksheet/models/fsm_worksheet.py:0
 msgid "The photo is larger than 8 MB."
 msgstr "La foto supera 8 MB."
+
+#. module: fieldservice_worksheet
+#. odoo-python
+#: code:addons/fieldservice_worksheet/models/fsm_worksheet.py:0
+msgid "The photo must be uploaded to this question."
+msgstr "La foto debe subirse a esta pregunta."
 
 #. module: fieldservice_worksheet
 #. odoo-python

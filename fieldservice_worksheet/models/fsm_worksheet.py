@@ -5,7 +5,7 @@ import math
 from collections import defaultdict
 
 from odoo import api, fields, models
-from odoo.exceptions import UserError, ValidationError
+from odoo.exceptions import AccessError, UserError, ValidationError
 from odoo.tools import float_round
 from odoo.tools.mimetypes import guess_mimetype
 
@@ -92,6 +92,15 @@ class FsmWorksheet(models.Model):
     _order_uniq = models.Constraint(
         "UNIQUE(order_id)", "An order has at most one worksheet."
     )
+
+    def write(self, vals):
+        """R13, R29: a worksheet is written only by the module (copy,
+        retention date), never directly by a user."""
+        if not self.env.su:
+            raise AccessError(
+                self.env._("A worksheet changes only through its answers.")
+            )
+        return super().write(vals)
 
     @api.depends(
         "line_ids.visible",
@@ -469,8 +478,16 @@ class FsmWorksheetLine(models.Model):
         if len(self.photo_ids) > self.photo_max:
             raise self._fsm_photo_limit_error()
         if added:
-            # Only attachments the user may read can become photos.
+            # Only attachments the user may read, uploaded to this question,
+            # can become photos: others belong to another record.
             added.check_access("read")
+            if any(
+                a.res_model != self._name or a.res_id not in (0, self.id)
+                for a in added.sudo()
+            ):
+                raise ValidationError(
+                    self.env._("The photo must be uploaded to this question.")
+                )
             for attachment in added.sudo():
                 self._fsm_check_photo_content(attachment.raw)
             added.sudo().write({"res_model": self._name, "res_id": self.id})
@@ -481,6 +498,12 @@ class FsmWorksheetLine(models.Model):
             owned.with_env(self.env).unlink()
 
     def write(self, vals):
+        if not self.env.su and set(vals) - ANSWER_FIELDS - {"number_input"}:
+            # R13, R23: the copied question decides the blockers; only the
+            # module changes it.
+            raise AccessError(
+                self.env._("Only the answer of a worksheet line can be changed.")
+            )
         if not ANSWER_FIELDS & set(vals):
             return super().write(vals)
         origin = self._fsm_answer_origin()
