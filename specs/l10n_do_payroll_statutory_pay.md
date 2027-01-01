@@ -50,8 +50,9 @@ pay run, TSS, ISR, SMN, size tier. In addition:
   line, as in H3 section F; daily and hourly values are kept unrounded and only the
   amount that uses them is rounded (survey Example F). People, companies, identity
   numbers and amounts in examples are made up.
-- Every user-visible string is Spanish. Appendix C gives the texts; codes (`DO_NAV`,
-  `D11`…) are not translated.
+- Every user-visible string is shown in Spanish: written in English in the source and
+  shipped with a complete Spanish translation, as in H3 (R91). Appendix C gives the
+  Spanish texts; codes (`DO_NAV`, `D11`…) are not translated.
 
 ### What these modules rest on
 
