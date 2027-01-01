@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2027 open-erp-suite contributors
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<!-- Section A of specs/l10n_do_payroll_statutory_pay.md: decision D22 (R4,
+     R10) and the precision of daily and hourly values (R13). -->
+<odoo>
+    <record id="decimal_daily_value" model="decimal.precision">
+        <field name="name">Dominican payroll daily value</field>
+        <field name="digits">6</field>
+    </record>
+    <record id="decision_d22" model="l10n_do.payroll.decision">
+        <field name="code">D22</field>
+        <field name="sequence">22</field>
+        <field
+            name="question"
+        >How do months with unpaid leave count in the average daily wage?</field>
+        <field
+            name="condition"
+        >The last year before the end of the contract has unpaid leave.</field>
+    </record>
+    <record id="decision_d22_meses_calendario" model="l10n_do.payroll.decision.option">
+        <field name="decision_id" ref="decision_d22" />
+        <field name="code">meses_calendario</field>
+        <field name="sequence">1</field>
+        <field
+            name="name"
+        >Calendar months: every month of the last year counts; a suspension is time of service</field>
+        <field
+            name="basis"
+        >Labour Code art. 84; Regulation 258-93 art. 14, paragraph: the last year ends on the date the contract ends.</field>
+    </record>
+    <record id="decision_d22_meses_con_salario" model="l10n_do.payroll.decision.option">
+        <field name="decision_id" ref="decision_d22" />
+        <field name="code">meses_con_salario</field>
+        <field name="sequence">2</field>
+        <field
+            name="name"
+        >Months with salary: a month counts only for its paid days; the divisor is the months worked</field>
+        <field
+            name="basis"
+        >Regulation 258-93 art. 14 e: the divisor is the number of months worked.</field>
+    </record>
+</odoo>

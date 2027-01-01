@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2027 open-erp-suite contributors
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <!-- R16, R17: what the TSS files read on the employee and the version. -->
+    <record id="hr_employee_view_form" model="ir.ui.view">
+        <field name="name">hr.employee.form.l10n_do_payroll_tss</field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="l10n_do_payroll.hr_employee_view_form" />
+        <field name="arch" type="xml">
+            <field name="l10n_do_tss_income_type" position="attributes">
+                <attribute name="placeholder">0001 Normal</attribute>
+            </field>
+            <field name="l10n_do_tss_income_type" position="after">
+                <field
+                    name="l10n_do_tss_payroll_id"
+                    options="{'no_create': True}"
+                    placeholder="Company default"
+                />
+            </field>
+            <field name="l10n_do_contributes" position="after">
+                <field name="l10n_do_tss_first_names" />
+                <field name="l10n_do_tss_last_name1" />
+                <field name="l10n_do_tss_last_name2" />
+            </field>
+        </field>
+    </record>
+</odoo>

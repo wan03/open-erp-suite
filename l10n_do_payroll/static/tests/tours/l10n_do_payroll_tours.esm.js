@@ -699,3 +699,93 @@ registry.category("web_tour.tours").add("l10n_do_payroll_department_tour", {
         ...stepUtils.saveForm(),
     ],
 });
+
+/* R2 of specs/l10n_do_payroll_statutory_pay.md: the payroll manager records
+ * the ordinary salary of a month earned before the suite was used, in
+ * Spanish. */
+registry.category("web_tour.tours").add("l10n_do_payroll_salary_history_tour", {
+    steps: () => [
+        ...stepUtils.goToAppSteps("payroll.payroll_menu_root", "Abrir Nómina"),
+        ...openConfiguration(
+            "l10n_do_payroll.menu_salary_history",
+            "Abrir Historial de salario ordinario"
+        ),
+        {
+            content: "La lista del historial está abierta, en español",
+            trigger: ".o_breadcrumb .active:contains(Historial de salario ordinario)",
+        },
+        {
+            content: "Nuevo registro",
+            trigger: ".o_control_panel .o_list_button_add",
+            run: "click",
+        },
+        {
+            content: "El formulario está en español",
+            trigger: ".o_form_view label:contains(Salario ordinario)",
+        },
+        {
+            content: "Empleado",
+            trigger: ".o_field_widget[name=employee_id] input",
+            run: "edit Bruno Inventado",
+        },
+        {
+            content: "Elegir a Bruno",
+            trigger: ".o-autocomplete--dropdown-item a:contains(Bruno Inventado Gómez)",
+            run: "click",
+        },
+        ...editDate(".o_form_view .o_field_widget[name=month]", "17/12/2025", "Mes"),
+        {
+            content: "Salario ordinario del mes",
+            trigger: ".o_field_widget[name=amount] input",
+            run: "edit 300000",
+        },
+        {
+            content: "Fuente",
+            trigger: ".o_field_widget[name=note] textarea",
+            run: "edit Registro del sistema anterior",
+        },
+        ...stepUtils.saveForm(),
+        {
+            content: "Guardado como el mes de diciembre de 2025",
+            trigger: ".o_breadcrumb .active:contains(Bruno Inventado Gómez 12/2025)",
+        },
+    ],
+});
+
+/* R8 of specs/l10n_do_payroll_statutory_pay.md: the payroll officer gives an
+ * off-cycle payslip its pay date and computes it; the payslip shares the
+ * withholding of the month of its pay date. */
+registry.category("web_tour.tours").add("l10n_do_payroll_offcycle_tour", {
+    steps: () => [
+        {
+            content: "Una nómina complementaria",
+            trigger:
+                ".o_field_widget[name=l10n_do_payslip_kind]:contains(Complemento), " +
+                ".o_field_widget[name=l10n_do_payslip_kind] input:value(Complemento)",
+        },
+        {
+            content: "Los campos están en español",
+            trigger: ".o_form_view label:contains(Salario adelantado desde)",
+        },
+        ...editDate(
+            ".o_form_view .o_field_widget[name=l10n_do_pay_date]",
+            "10/03/2026",
+            "Fecha de pago"
+        ),
+        {
+            content: "El mes de retención es el de la fecha de pago",
+            trigger:
+                ".o_form_view .o_field_widget[name=l10n_do_month]:contains(mar de 2026)",
+        },
+        ...stepUtils.saveForm(),
+        {
+            content: "Calcular",
+            trigger: ".o_form_view button[name=compute_sheet]",
+            run: "click",
+        },
+        {
+            content: "Calculada",
+            trigger: ".o_statusbar_status .o_arrow_button_current[data-value=verify]",
+        },
+    ],
+});

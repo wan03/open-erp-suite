@@ -11,3 +11,5 @@ from . import test_fortnightly
 from . import test_accounting
 from . import test_privacy
 from . import test_document
+from . import test_shared_definitions
+from . import test_offcycle
