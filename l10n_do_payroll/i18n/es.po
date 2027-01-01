@@ -23,6 +23,22 @@ msgstr "%(count)s nóminas confirmadas."
 #. odoo-python
 #: code:addons/l10n_do_payroll/models/payslip_control.py:0
 msgid ""
+"%(done)s of %(total)s payslips processed. Reload the page to see the "
+"progress."
+msgstr ""
+"%(done)s de %(total)s nóminas procesadas. Vuelva a cargar la página para ver"
+" el avance."
+
+#. module: l10n_do_payroll
+#. odoo-python
+#: code:addons/l10n_do_payroll/models/payslip_control.py:0
+msgid "%(employee)s (%(payslip)s): %(reason)s"
+msgstr "%(employee)s (%(payslip)s): %(reason)s"
+
+#. module: l10n_do_payroll
+#. odoo-python
+#: code:addons/l10n_do_payroll/models/payslip_control.py:0
+msgid ""
 "%(employee)s already has a confirmed payslip for this period: %(number)s."
 msgstr ""
 "%(employee)s ya tiene una nómina confirmada para este período: %(number)s."
@@ -299,6 +315,11 @@ msgid "Attachments"
 msgstr "Adjuntos"
 
 #. module: l10n_do_payroll
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_hr_payslip_run__l10n_do_confirm_state
+msgid "Background confirmation"
+msgstr "Confirmación en segundo plano"
+
+#. module: l10n_do_payroll
 #: model:ir.model.fields,field_description:l10n_do_payroll.field_l10n_do_payroll_isr_credit__balance
 msgid "Balance"
 msgstr "Saldo"
@@ -435,6 +456,11 @@ msgid "Confirmation"
 msgstr "Confirmación"
 
 #. module: l10n_do_payroll
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_hr_payslip_run__l10n_do_confirm_user_id
+msgid "Confirmation asked by"
+msgstr "Confirmación pedida por"
+
+#. module: l10n_do_payroll
 #. odoo-python
 #: code:addons/l10n_do_payroll/models/decision.py:0
 #: code:addons/l10n_do_payroll/models/figure.py:0
@@ -456,6 +482,11 @@ msgstr "Nóminas confirmadas que usaron esta versión."
 #: model:ir.model.fields,field_description:l10n_do_payroll.field_l10n_do_payroll_decision_answer__affected_payslip_count
 msgid "Confirmed payslips with another answer"
 msgstr "Nóminas confirmadas con otra respuesta"
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields.selection,name:l10n_do_payroll.selection__hr_payslip_run__l10n_do_confirm_state__queued
+msgid "Confirming in the background"
+msgstr "Confirmando en segundo plano"
 
 #. module: l10n_do_payroll
 #: model:ir.model.fields,field_description:l10n_do_payroll.field_hr_employee__l10n_do_contributes
@@ -719,6 +750,11 @@ msgid "Dominican payroll settings"
 msgstr "Ajustes de nómina dominicana"
 
 #. module: l10n_do_payroll
+#: model:ir.actions.server,name:l10n_do_payroll.cron_confirm_runs_ir_actions_server
+msgid "Dominican payroll: confirm pay runs in the background"
+msgstr "Nómina dominicana: confirmar lotes de nómina en segundo plano"
+
+#. module: l10n_do_payroll
 #: model:ir.actions.server,name:l10n_do_payroll.cron_verify_integrity_ir_actions_server
 msgid "Dominican payroll: verify the integrity of payslips"
 msgstr "Nómina dominicana: verificar la integridad de las nóminas"
@@ -869,6 +905,11 @@ msgstr "Cifras usadas"
 #: model:ir.model.fields,field_description:l10n_do_payroll.field_hr_payslip__l10n_do_fingerprint
 msgid "Fingerprint"
 msgstr "Huella"
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields.selection,name:l10n_do_payroll.selection__hr_payslip_run__l10n_do_confirm_state__done
+msgid "Finished"
+msgstr "Terminada"
 
 #. module: l10n_do_payroll
 #: model:ir.model.fields,field_description:l10n_do_payroll.field_l10n_do_payroll_isr_bracket__fixed_amount
@@ -1740,14 +1781,36 @@ msgstr "Las nóminas desde esta fecha avisan de que hay que revisar la cifra."
 #. module: l10n_do_payroll
 #. odoo-python
 #: code:addons/l10n_do_payroll/models/payslip_control.py:0
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_hr_payslip_run__l10n_do_unconfirmed_ids
+msgid "Payslips not confirmed"
+msgstr "Nóminas no confirmadas"
+
+#. module: l10n_do_payroll
+#. odoo-python
+#: code:addons/l10n_do_payroll/models/payslip_control.py:0
 msgid "Payslips not confirmed because of errors"
 msgstr "Nóminas no confirmadas por errores"
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_hr_payslip_run__l10n_do_confirm_done
+msgid "Payslips processed"
+msgstr "Nóminas procesadas"
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_hr_payslip_run__l10n_do_confirm_total
+msgid "Payslips to confirm"
+msgstr "Nóminas por confirmar"
 
 #. module: l10n_do_payroll
 #. odoo-python
 #: code:addons/l10n_do_payroll/models/payslip_control.py:0
 msgid "Payslips to review"
 msgstr "Nóminas por revisar"
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_hr_payslip_run__l10n_do_queued_slip_ids
+msgid "Payslips waiting"
+msgstr "Nóminas en espera"
 
 #. module: l10n_do_payroll
 #: model:ir.model.fields,field_description:l10n_do_payroll.field_hr_payslip_run__l10n_do_error_count
@@ -1776,6 +1839,11 @@ msgstr "Modo de contabilización"
 #: model:ir.model.fields.selection,name:l10n_do_payroll.selection__res_company__l10n_do_payroll_sector__privado_no_sectorizado
 msgid "Private, non-sectorised"
 msgstr "Privado no sectorizado"
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_hr_payslip_run__l10n_do_confirm_progress
+msgid "Progress"
+msgstr "Avance"
 
 #. module: l10n_do_payroll
 #: model:l10n_do.payroll.decision.option,name:l10n_do_payroll.decision_d10_proporcional
@@ -2235,9 +2303,24 @@ msgid "Taxable"
 msgstr "Gravado"
 
 #. module: l10n_do_payroll
+#. odoo-python
+#: code:addons/l10n_do_payroll/models/payslip_control.py:0
+msgid ""
+"The %(count)s payslips will be confirmed in the background. The run shows "
+"the progress."
+msgstr ""
+"Las %(count)s nóminas se confirmarán en segundo plano. El lote muestra el "
+"avance."
+
+#. module: l10n_do_payroll
 #: model:ir.model.fields,help:l10n_do_payroll.field_l10n_do_payroll_isr_credit__balance
 msgid "The amount less what confirmed payslips used of it."
 msgstr "El monto menos lo que usaron las nóminas confirmadas."
+
+#. module: l10n_do_payroll
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll.hr_payslip_run_view_form
+msgid "The background confirmation left these payslips unconfirmed:"
+msgstr "La confirmación en segundo plano dejó sin confirmar estas nóminas:"
 
 #. module: l10n_do_payroll
 #. odoo-python
@@ -2312,8 +2395,8 @@ msgstr "El contenido de la nómina cambió después de confirmarla."
 #. odoo-python
 #: code:addons/l10n_do_payroll/models/computation.py:0
 msgid ""
-"The check digit of the cédula %(cedula)s of %(employee)s is not the expected "
-"one. Compare the number with the identity document."
+"The check digit of the cédula %(cedula)s of %(employee)s is not the expected"
+" one. Compare the number with the identity document."
 msgstr ""
 "El dígito verificador de la cédula %(cedula)s de %(employee)s no es el "
 "esperado. Compare el número con el documento de identidad."
@@ -2535,6 +2618,18 @@ msgid "The payslip uses the fortnightly structure."
 msgstr "La nómina usa la estructura quincenal."
 
 #. module: l10n_do_payroll
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll.hr_payslip_run_view_form
+msgid "The payslips are being confirmed in the background."
+msgstr "Las nóminas se están confirmando en segundo plano."
+
+#. module: l10n_do_payroll
+#. odoo-python
+#: code:addons/l10n_do_payroll/models/payslip_control.py:0
+msgid ""
+"The payslips of this run are already being confirmed in the background."
+msgstr "Las nóminas de este lote ya se están confirmando en segundo plano."
+
+#. module: l10n_do_payroll
 #: model:l10n_do.payroll.decision,condition:l10n_do_payroll.decision_d4
 msgid "The period has maternity leave."
 msgstr "El período tiene licencia por maternidad."
@@ -2617,12 +2712,6 @@ msgstr ""
 "ventas brutas anuales; cuando ambos dan tamaños distintos, se aplica el "
 "mayor. Un nuevo tamaño, tasa SRL o salario mínimo del sector aplica desde la"
 " fecha indicada arriba."
-
-#. module: l10n_do_payroll
-#: model:ir.model.fields,help:l10n_do_payroll.field_hr_payroll_structure__l10n_do_kind
-msgid "The structure computes Dominican payslips: monthly, or twice a month."
-msgstr ""
-"La estructura calcula nóminas dominicanas: mensuales o dos veces al mes."
 
 #. module: l10n_do_payroll
 #. odoo-python
@@ -3208,3 +3297,296 @@ msgid "{{ object.company_id.name or '' }}: Pay stub {{ object.number or '' }}"
 msgstr ""
 "{{ object.company_id.name or '' }}: Volante de pago {{ object.number or '' "
 "}}"
+
+#. module: l10n_do_payroll
+#. odoo-python
+#: code:addons/l10n_do_payroll/models/ordinary_salary.py:0
+msgid "%(employee)s already has an ordinary salary for %(month)s."
+msgstr "%(employee)s ya tiene un salario ordinario para %(month)s."
+
+#. module: l10n_do_payroll
+#. odoo-python
+#: code:addons/l10n_do_payroll/models/ordinary_salary.py:0
+msgid ""
+"%(employee)s has a confirmed payslip and history for %(month)s; the payslip "
+"was used."
+msgstr ""
+"%(employee)s tiene nómina confirmada e historial para %(month)s; se usó la "
+"nómina."
+
+#. module: l10n_do_payroll
+#: model:l10n_do.payroll.decision.option,name:l10n_do_payroll.decision_d22_meses_calendario
+msgid ""
+"Calendar months: every month of the last year counts; a suspension is time "
+"of service"
+msgstr ""
+"Meses calendario: cuentan todos los meses del último año; una suspensión es "
+"tiempo de servicio"
+
+#. module: l10n_do_payroll
+#: model:l10n_do.payroll.decision,question:l10n_do_payroll.decision_d22
+msgid "How do months with unpaid leave count in the average daily wage?"
+msgstr ""
+"¿Cómo cuentan los meses con licencia sin sueldo en el salario diario "
+"promedio?"
+
+#. module: l10n_do_payroll
+#: model:l10n_do.payroll.decision.option,basis:l10n_do_payroll.decision_d22_meses_calendario
+msgid ""
+"Labour Code art. 84; Regulation 258-93 art. 14, paragraph: the last year "
+"ends on the date the contract ends."
+msgstr ""
+"Código de Trabajo, art. 84; Reglamento 258-93, art. 14, párrafo: el último "
+"año termina en la fecha en que termina el contrato."
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_l10n_do_payroll_salary_history__month
+msgid "Month"
+msgstr "Mes"
+
+#. module: l10n_do_payroll
+#: model:l10n_do.payroll.decision.option,name:l10n_do_payroll.decision_d22_meses_con_salario
+msgid ""
+"Months with salary: a month counts only for its paid days; the divisor is "
+"the months worked"
+msgstr ""
+"Meses con salario: un mes cuenta solo por sus días pagados; el divisor son "
+"los meses trabajados"
+
+#. module: l10n_do_payroll
+#: model:ir.actions.act_window,name:l10n_do_payroll.action_salary_history
+#: model:ir.model,name:l10n_do_payroll.model_l10n_do_payroll_salary_history
+#: model:ir.ui.menu,name:l10n_do_payroll.menu_salary_history
+msgid "Ordinary salary history"
+msgstr "Historial de salario ordinario"
+
+#. module: l10n_do_payroll
+#: model_terms:ir.actions.act_window,help:l10n_do_payroll.action_salary_history
+msgid "Record the ordinary salary earned before this payroll was used"
+msgstr "Registre el salario ordinario devengado antes de usar esta nómina"
+
+#. module: l10n_do_payroll
+#: model:l10n_do.payroll.decision.option,basis:l10n_do_payroll.decision_d22_meses_con_salario
+msgid ""
+"Regulation 258-93 art. 14 e: the divisor is the number of months worked."
+msgstr ""
+"Reglamento 258-93, art. 14 e: el divisor es el número de meses trabajados."
+
+#. module: l10n_do_payroll
+#. odoo-python
+#: code:addons/l10n_do_payroll/models/ordinary_salary.py:0
+msgid "Say where the ordinary salary of the month comes from."
+msgstr "Indique de dónde viene el salario ordinario del mes."
+
+#. module: l10n_do_payroll
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll.salary_history_view_form
+msgid "Source of the amount"
+msgstr "Fuente del monto"
+
+#. module: l10n_do_payroll
+#: model_terms:ir.actions.act_window,help:l10n_do_payroll.action_salary_history
+msgid ""
+"The Christmas salary, the average daily wage and other amounts add up the "
+"ordinary salary of past months. A month without a confirmed payslip takes "
+"its amount from here."
+msgstr ""
+"El salario de Navidad, el salario diario promedio y otros montos suman el "
+"salario ordinario de meses pasados. Un mes sin nómina confirmada toma su "
+"monto de aquí."
+
+#. module: l10n_do_payroll
+#: model:l10n_do.payroll.decision,condition:l10n_do_payroll.decision_d22
+msgid "The last year before the end of the contract has unpaid leave."
+msgstr "El último año antes del fin del contrato tiene licencia sin sueldo."
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields,help:l10n_do_payroll.field_l10n_do_payroll_salary_history__month
+msgid ""
+"The month of the salary; any day of it can be given, the first is kept."
+msgstr ""
+"El mes del salario; puede indicarse cualquier día del mes, se guarda el "
+"primero."
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields,help:l10n_do_payroll.field_l10n_do_payroll_salary_history__amount
+msgid ""
+"The ordinary salary earned in the month: salary, commissions and the other "
+"pay that counts as ordinary salary; no overtime, profit sharing or Christmas"
+" salary. Zero is a valid amount."
+msgstr ""
+"El salario ordinario devengado en el mes: salario, comisiones y los demás "
+"pagos que cuentan como salario ordinario; sin horas extraordinarias, "
+"participación en los beneficios ni salario de Navidad. Cero es un monto "
+"válido."
+
+#. module: l10n_do_payroll
+#. odoo-python
+#: code:addons/l10n_do_payroll/models/ordinary_salary.py:0
+msgid ""
+"The ordinary salary of %(employee)s for %(months)s is missing. Confirm the "
+"payslips of those months or record it in Payroll › Configuration › Ordinary "
+"salary history."
+msgstr ""
+"Falta el salario ordinario de %(employee)s para %(months)s. Confirme las "
+"nóminas de esos meses o regístrelo en Nómina › Configuración › Historial de "
+"salario ordinario."
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields,help:l10n_do_payroll.field_l10n_do_payroll_salary_history__note
+msgid ""
+"Where the amount comes from, for example the former payroll system's "
+"register."
+msgstr ""
+"De dónde viene el monto, por ejemplo el registro del sistema de nómina "
+"anterior."
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields,help:l10n_do_payroll.field_hr_payslip__l10n_do_advance_date_from
+msgid ""
+"An off-cycle payslip can pay the salary of days of a regular period before "
+"that period's payslip, for example with the vacation pay; that payslip then "
+"deducts it."
+msgstr ""
+"Una nómina complementaria puede pagar el salario de días de un período "
+"regular antes que la nómina de ese período, por ejemplo con el pago de "
+"vacaciones; esa nómina lo descuenta después."
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields.selection,name:l10n_do_payroll.selection__hr_payroll_structure__l10n_do_payslip_kind__christmas
+#: model:ir.model.fields.selection,name:l10n_do_payroll.selection__hr_payslip__l10n_do_payslip_kind__christmas
+msgid "Christmas salary"
+msgstr "Salario de Navidad"
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields.selection,name:l10n_do_payroll.selection__hr_payroll_structure__l10n_do_payslip_kind__complement
+#: model:ir.model.fields.selection,name:l10n_do_payroll.selection__hr_payslip__l10n_do_payslip_kind__complement
+msgid "Complement"
+msgstr "Complemento"
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields,help:l10n_do_payroll.field_hr_payroll_structure__l10n_do_payslip_kind
+msgid "For an off-cycle structure: the kind of the payslips it computes."
+msgstr "En una estructura complementaria: el tipo de las nóminas que calcula."
+
+#. module: l10n_do_payroll
+#. odoo-python
+#: code:addons/l10n_do_payroll/models/offcycle.py:0
+msgid "Give the first and the last day of the salary paid in advance."
+msgstr "Indique el primer y el último día del salario pagado por adelantado."
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_hr_payroll_structure__l10n_do_payslip_kind
+msgid "Kind of its payslips"
+msgstr "Tipo de sus nóminas"
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_hr_payslip__l10n_do_payslip_kind
+msgid "Kind of payslip"
+msgstr "Tipo de nómina"
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_hr_payslip__l10n_do_month
+msgid "Month of withholding"
+msgstr "Mes de retención"
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields.selection,name:l10n_do_payroll.selection__hr_payroll_structure__l10n_do_kind__offcycle
+#: model:ir.model.fields.selection,name:l10n_do_payroll.selection__hr_payslip__l10n_do_structure_kind__offcycle
+msgid "Off-cycle"
+msgstr "Complementaria"
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_hr_payslip__l10n_do_pay_date
+msgid "Pay date"
+msgstr "Fecha de pago"
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields.selection,name:l10n_do_payroll.selection__hr_payslip__l10n_do_payslip_kind__regular
+msgid "Regular"
+msgstr "Regular"
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields,help:l10n_do_payroll.field_hr_payslip__l10n_do_payslip_kind
+msgid ""
+"Regular: the month's or the fortnight's payslip. The other kinds are off-"
+"cycle payslips, paid between regular ones."
+msgstr ""
+"Regular: la nómina del mes o de la quincena. Los demás tipos son nóminas "
+"complementarias, pagadas entre las regulares."
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_hr_payslip__l10n_do_advance_date_from
+msgid "Salary in advance from"
+msgstr "Salario adelantado desde"
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_hr_payslip__l10n_do_advance_date_to
+msgid "Salary in advance to"
+msgstr "Salario adelantado hasta"
+
+#. module: l10n_do_payroll
+#: model:hr.salary.rule,name:l10n_do_payroll.rule_do_sal_adel
+msgid "Salary paid in advance"
+msgstr "Salario pagado por adelantado"
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields.selection,name:l10n_do_payroll.selection__hr_payroll_structure__l10n_do_payslip_kind__settlement
+#: model:ir.model.fields.selection,name:l10n_do_payroll.selection__hr_payslip__l10n_do_payslip_kind__settlement
+msgid "Settlement"
+msgstr "Liquidación"
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields,help:l10n_do_payroll.field_hr_payslip__l10n_do_pay_date
+msgid ""
+"The day an off-cycle payslip is paid: it shares the withholding of that "
+"month with the month's other payslips."
+msgstr ""
+"El día en que se paga una nómina complementaria: comparte la retención de "
+"ese mes con las demás nóminas del mes."
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields,help:l10n_do_payroll.field_hr_payslip__l10n_do_month
+msgid ""
+"The month whose contributions and ISR the payslip shares: the month of the "
+"period of a regular payslip, of the pay date of an off-cycle one, and of the"
+" end of a settlement."
+msgstr ""
+"El mes cuyos aportes e ISR comparte la nómina: el mes del período de una "
+"nómina regular, el de la fecha de pago de una complementaria y el del fin de"
+" una liquidación."
+
+#. module: l10n_do_payroll
+#. odoo-python
+#: code:addons/l10n_do_payroll/models/offcycle.py:0
+msgid "The off-cycle payslip of %(employee)s needs its pay date."
+msgstr "La nómina complementaria de %(employee)s necesita su fecha de pago."
+
+#. module: l10n_do_payroll
+#. odoo-python
+#: code:addons/l10n_do_payroll/models/offcycle.py:0
+msgid ""
+"The salary paid in advance must lie in a single regular period, from "
+"%(start)s to %(end)s."
+msgstr ""
+"El salario pagado por adelantado debe estar en un mismo período regular, del"
+" %(start)s al %(end)s."
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields,help:l10n_do_payroll.field_hr_payroll_structure__l10n_do_kind
+msgid ""
+"The structure computes Dominican payslips: monthly, twice a month, or off-"
+"cycle (paid between regular payslips)."
+msgstr ""
+"La estructura calcula nóminas dominicanas: mensuales, quincenales o "
+"complementarias (pagadas entre las nóminas regulares)."
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields.selection,name:l10n_do_payroll.selection__hr_payroll_structure__l10n_do_payslip_kind__vacation
+#: model:ir.model.fields.selection,name:l10n_do_payroll.selection__hr_payslip__l10n_do_payslip_kind__vacation
+msgid "Vacation pay"
+msgstr "Pago de vacaciones"
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_hr_payslip_run__l10n_do_confirm_report
+msgid "Why they were not confirmed"
+msgstr "Motivos por los que no se confirmaron"

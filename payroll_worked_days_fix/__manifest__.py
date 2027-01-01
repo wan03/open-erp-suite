@@ -2,9 +2,10 @@
 # License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl).
 {
     "name": "Payroll Worked Days Fix",
-    "summary": "Worked days with public holidays and employment dates, and payslip "
-    "emails that reach the employee, until OCA payroll releases the fixes",
-    "version": "19.0.1.0.0",
+    "summary": "Worked days with public holidays and employment dates, payslip "
+    "emails that reach the employee and refunds in their payslip's company, until "
+    "OCA payroll releases the fixes",
+    "version": "19.0.1.0.1",
     "category": "Payroll",
     "website": "https://github.com/wan03/open-erp-suite",
     "author": "open-erp-suite contributors",

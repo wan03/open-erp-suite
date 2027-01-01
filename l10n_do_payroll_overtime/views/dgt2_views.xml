@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2027 open-erp-suite contributors
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <record id="dgt2_view_form" model="ir.ui.view">
+        <field name="name">l10n_do.payroll.dgt2.form</field>
+        <field name="model">l10n_do.payroll.dgt2</field>
+        <field name="arch" type="xml">
+            <form>
+                <p>
+                    Overtime hours of the approved hours sheets, by employee, day and
+                    kind, for the month chosen.
+                </p>
+                <group>
+                    <field name="month" />
+                    <field name="year" options="{'format': false}" />
+                    <field name="company_id" groups="base.group_multi_company" />
+                </group>
+                <footer>
+                    <button
+                        name="action_print"
+                        type="object"
+                        string="Print"
+                        class="btn-primary"
+                    />
+                    <button
+                        name="action_spreadsheet"
+                        type="object"
+                        string="Spreadsheet"
+                    />
+                    <button special="cancel" string="Close" />
+                </footer>
+            </form>
+        </field>
+    </record>
+    <record id="action_dgt2" model="ir.actions.act_window">
+        <field name="name">Overtime (DGT-2)</field>
+        <field name="res_model">l10n_do.payroll.dgt2</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+    <menuitem
+        id="menu_dgt2"
+        name="Overtime (DGT-2)"
+        parent="l10n_do_payroll.menu_reports"
+        action="action_dgt2"
+        sequence="30"
+    />
+</odoo>

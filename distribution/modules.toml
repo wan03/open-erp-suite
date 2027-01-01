@@ -1236,17 +1236,99 @@ licence = "LGPL-3"
 covers = "Dated figures for salary rules: a rule reads the value valid on the payslip's start date"
 
 # E4, E10 (survey H1): our corrections of released payroll until OCA releases PRs #345,
-# #336 and #330; see payroll_worked_days_fix/readme/DESCRIPTION.md for when to remove it.
+# #336 and #330, and refunds in their payslip's company (issue #340); see
+# payroll_worked_days_fix/readme/DESCRIPTION.md for when to remove it.
 [module.payroll_worked_days_fix]
 source = "suite"
 licence = "LGPL-3"
-covers = "Payslips in months with public holidays, payslip emails that reach the employee, worked days within the employment dates"
+covers = "Payslips in months with public holidays, payslip emails that reach the employee, worked days within the employment dates, refunds in the company of the payslip they refund"
 
 # Survey H3 (issue #253): Dominican payroll, AGPL-3; in no profile yet.
 [module.l10n_do_payroll]
 source = "suite"
 licence = "AGPL-3"
 covers = "Dominican payroll: dated legal figures, legal decisions, employee TSS and ISR data, monthly and fortnightly payslips with TSS, INFOTEP and ISR, part months and leave, locked payslips with reversal and correction, entries on the l10n_do chart, payroll-only access, the pay stub"
+
+# Survey H9, H11 (specs/payroll_payment_batch.md, steps 7 and 8; issue #331): employees'
+# payslips in the portal. In no profile.
+[module.payroll_portal]
+source = "suite"
+licence = "LGPL-3"
+covers = "Employees see and download their own confirmed payslips in the portal, with publication, report and email settings and the former-employee access policy"
+
+# Payroll payments by bank (specs/payroll_payment_batch.md, steps 1-4; issue #330).
+# AGPL-3 (it depends on account_payment_batch_oca); in no profile.
+[module.payroll_payment_batch]
+source = "suite"
+licence = "AGPL-3"
+covers = "Net pay of confirmed payslips paid through OCA payment orders, never twice: corrections, held amounts, files made again, rejected payments, approval of changed salary accounts, payroll confidentiality for payment handlers"
+
+# Dominican glue of payroll payments by bank (specs/payroll_payment_batch.md, step 6;
+# issue #342). Installs itself with payroll_payment_batch, l10n_do_payroll and
+# l10n_do_bank_payment_file. AGPL-3; in no profile.
+[module.l10n_do_payroll_payment]
+source = "suite"
+licence = "AGPL-3"
+covers = "Dominican salaries paid by Banesco payroll file: DO_NETO as net pay, the payslip's identity document in the file, decision DB1 on payment by transfer, employees' contact data in the file"
+
+# Test-only: holds acceptance test 43 of specs/payroll_payment_batch.md, the
+# Dominican pay stub downloaded from the portal, which needs both payroll_portal and
+# l10n_do_payroll. It is in no profile and must not be installed on a database in
+# use. It is listed only because every installable addon at the repository root needs
+# a catalogue entry (R20).
+[module.l10n_do_payroll_portal_test]
+source = "suite"
+licence = "AGPL-3"
+
+# Dominican payroll filings (specs/l10n_do_payroll_filings.md, issue #332), AGPL-3 as
+# l10n_do_payroll; in no profile yet.
+[module.l10n_do_payroll_tss]
+source = "suite"
+licence = "AGPL-3"
+covers = "TSS files of Dominican payroll: the monthly and retroactive self-declarations (AM, AR), the changes of the month (NV) and the ISR correction (RT), checked and kept as filed documents that never change once generated"
+
+[module.l10n_do_payroll_profit_sharing]
+source = "suite"
+licence = "AGPL-3"
+covers = "Yearly Dominican profit sharing: pool, caps and split, payment through the payroll, INFOTEP withholding and bonus file (BO)"
+
+[module.l10n_do_payroll_reports]
+source = "suite"
+licence = "AGPL-3"
+covers = "Dominican payroll reports: register, year to date, employer cost, headcount, IR-3 and IR-13 checks"
+
+[module.l10n_do_payroll_labour_forms]
+source = "suite"
+licence = "AGPL-3"
+covers = "Dominican Ministry of Labour staff lists DGT-3, DGT-4 and DGT-5, printable and as spreadsheets"
+
+# Survey H8, steps T1 (issue #345) and T2 (issue #351) of
+# specs/l10n_do_payroll_statutory_pay.md: termination records and the settlement,
+# AGPL-3; in no profile yet.
+[module.l10n_do_payroll_termination]
+source = "suite"
+licence = "AGPL-3"
+covers = "Dominican termination: the reason a person chooses and who chose it, checks before confirming, payees of a worker's death, the settlement with notice, severance, assistance, vacation and Christmas salary paid once, late days, the TSS exit, the settlement document and the work certificate, payroll-only access"
+
+# Statutory pay V1 and V2 (issue #344): Dominican vacation, AGPL-3; in no profile yet.
+[module.l10n_do_payroll_vacation]
+source = "suite"
+licence = "AGPL-3"
+covers = "Dominican vacation: yearly days by anniversary, opening balances, day counting with half Saturdays, pending and short vacation checks, the vacation plan, vacation pay before the leave paid once, unused vacation on termination"
+
+# Survey H5 (issue #343, spec l10n_do_payroll_statutory_pay step N1): the Christmas
+# salary, AGPL-3; in no profile yet.
+[module.l10n_do_payroll_christmas]
+source = "suite"
+licence = "AGPL-3"
+covers = "Dominican Christmas salary: December run with the month still to pay projected, the cap of five minimum wages, the tax limit, leavers paid once, the written statement, differences after December and complements"
+
+# Survey H6 (specs/l10n_do_payroll_statutory_pay.md, issue #336): Dominican overtime,
+# AGPL-3 as it depends on l10n_do_payroll; in no profile yet.
+[module.l10n_do_payroll_overtime]
+source = "suite"
+licence = "AGPL-3"
+covers = "Dominican overtime: weekly hours sheets from attendance or typed, overtime tiers, night, holiday and weekly-rest work on payslips, decisions D14 to D17"
 
 # Survey H13 (issue #315): OCA's appraisals, ported here from its 18.0 release;
 # AGPL-3; in no profile. See hr_appraisal_oca/VENDORED.md.

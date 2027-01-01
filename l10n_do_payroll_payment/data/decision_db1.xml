@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2027 open-erp-suite contributors
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<!-- R46 of specs/payroll_payment_batch.md: decision DB1, answered by each company
+     with l10n_do_payroll's decisions (its section C); nothing is pre-selected. -->
+<odoo>
+    <record id="decision_db1" model="l10n_do.payroll.decision">
+        <field name="code">DB1</field>
+        <field name="sequence">100</field>
+        <field
+            name="question"
+        >How is it on record that salary may be paid by bank transfer?</field>
+        <field
+            name="condition"
+        >Pay by bank for the payslips of a Dominican company, on the execution date.</field>
+    </record>
+    <record
+        id="decision_db1_aceptacion_individual"
+        model="l10n_do.payroll.decision.option"
+    >
+        <field name="decision_id" ref="decision_db1" />
+        <field name="code">aceptacion_individual</field>
+        <field name="sequence">1</field>
+        <field
+            name="name"
+        >Each employee accepts being paid by transfer; the date goes on their employee record.</field>
+        <field
+            name="basis"
+        >ILO Convention 95, art. 5 (salary is paid directly to the worker unless the law, a collective agreement or an award provides otherwise, or the worker accepts another method); Labour Code, art. 196.</field>
+    </record>
+    <record
+        id="decision_db1_convenio_colectivo"
+        model="l10n_do.payroll.decision.option"
+    >
+        <field name="decision_id" ref="decision_db1" />
+        <field name="code">convenio_colectivo</field>
+        <field name="sequence">2</field>
+        <field
+            name="name"
+        >A collective agreement or an arbitral award provides payment by transfer; write down its reference.</field>
+        <field name="basis">ILO Convention 95, art. 5.</field>
+    </record>
+</odoo>

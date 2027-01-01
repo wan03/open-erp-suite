@@ -36,7 +36,10 @@ class HrVersion(models.Model):
         "flexible_hours_to_date",
     )
     def _compute_is_flexible(self):
-        res = super()._compute_is_flexible()
+        # Community's method also assigns is_fully_flexible, which has a compute
+        # method of its own here: unprotected, reading is_flexible would write it
+        with self.env.protecting([self._fields["is_fully_flexible"]], self):
+            res = super()._compute_is_flexible()
         for item in self:
             item.is_flexible = (
                 item.stored_is_flexible or item.resource_calendar_id.flexible_hours

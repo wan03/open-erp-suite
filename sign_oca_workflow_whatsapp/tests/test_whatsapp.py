@@ -6,6 +6,7 @@ to the responsible."""
 
 import json
 import logging
+import re
 
 import requests
 
@@ -510,7 +511,9 @@ class TestWhatsAppCode(WhatsAppSignCommon):
             self.env.cr.execute(SQL("SELECT * FROM %s", SQL.identifier(table)))
             dump = repr(self.env.cr.fetchall())
             for code in CODES[:3]:
-                self.assertNotIn(code, dump, f"{code} in {table}")
+                # Not inside a longer number, such as a random message id
+                found = re.search(rf"(?<!\d){code}(?!\d)", dump)
+                self.assertFalse(found, f"{code} in {table}")
         log = "\n".join(capture.lines)
         for code in CODES[:3]:
             self.assertNotIn(code, log)

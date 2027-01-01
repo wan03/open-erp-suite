@@ -55,3 +55,40 @@ class Collector:
         """Stop the computation with every error found, in one message."""
         if self.errors:
             raise MissingItemsError("\n".join(self.errors), self)
+
+
+# Key of the lookups shared by the payslips of one computation, in the cursor's
+# cache (issue #346).
+LOOKUPS = "l10n_do_payroll_lookups"
+
+
+class SharedLookups:
+    """While several payslips are computed together, each figure, decision and
+    snapshot is looked up once for all of them instead of once per payslip and
+    rule (issue #346). Nothing a computation reads changes while it runs, and
+    the lookups are dropped when it ends; what each payslip used, and the
+    errors and warnings it found, are still recorded in its own collector."""
+
+    def __init__(self, env):
+        self.cache = env.cr.cache
+        self.owner = False
+
+    def __enter__(self):
+        if LOOKUPS not in self.cache:
+            self.cache[LOOKUPS] = {}
+            self.owner = True
+        return self.cache[LOOKUPS]
+
+    def __exit__(self, *_exc):
+        if self.owner:
+            self.cache.pop(LOOKUPS, None)
+        return False
+
+
+def shared(env, *key):
+    """The shared lookups of ``key`` while a computation runs (a dict), or None
+    outside one."""
+    lookups = env.cr.cache.get(LOOKUPS)
+    if lookups is None:
+        return None
+    return lookups.setdefault(key, {})

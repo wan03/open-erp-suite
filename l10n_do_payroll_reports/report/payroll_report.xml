@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2027 open-erp-suite contributors
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <!-- Section C: the same tables as on screen, printed. -->
+    <record id="paperformat_payroll_report" model="report.paperformat">
+        <field name="name">Dominican payroll reports (A4, landscape)</field>
+        <field name="format">A4</field>
+        <field name="orientation">Landscape</field>
+        <field name="margin_top">30</field>
+        <field name="margin_bottom">15</field>
+        <field name="margin_left">7</field>
+        <field name="margin_right">7</field>
+        <field name="header_spacing">25</field>
+        <field name="dpi">90</field>
+    </record>
+
+    <record id="action_report_payroll_report" model="ir.actions.report">
+        <field name="name">Payroll report</field>
+        <field name="model">l10n_do.payroll.report</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">l10n_do_payroll_reports.report_payroll_report</field>
+        <field name="report_file">l10n_do_payroll_reports.report_payroll_report</field>
+        <field name="print_report_name">object._l10n_do_file_name('pdf')</field>
+        <field name="paperformat_id" ref="paperformat_payroll_report" />
+    </record>
+
+    <template id="report_payroll_report">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="web.external_layout">
+                    <t t-set="o" t-value="doc" />
+                    <t t-set="company" t-value="doc.company_id" />
+                    <div class="page" style="font-size: 9px;">
+                        <t t-out="doc._l10n_do_html(doc._l10n_do_tables())" />
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2027 open-erp-suite contributors
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<!-- R45: l10n_do_payroll's DO_NETO is the net-pay rule; no other rule is. -->
+<odoo>
+    <record id="l10n_do_payroll.rule_do_neto" model="hr.salary.rule">
+        <field name="is_net_pay" eval="True" />
+    </record>
+</odoo>

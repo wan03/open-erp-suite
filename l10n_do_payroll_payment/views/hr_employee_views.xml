@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2027 open-erp-suite contributors
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <record id="hr_employee_view_form" model="ir.ui.view">
+        <field name="name">hr.employee.form.l10n_do_payroll_payment</field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="l10n_do_payroll.hr_employee_view_form" />
+        <field name="arch" type="xml">
+            <xpath expr="//page[@name='l10n_do_payroll']/group" position="after">
+                <group
+                    name="l10n_do_payroll_payment"
+                    string="Payment by transfer"
+                    groups="payroll.group_payroll_user"
+                >
+                    <field name="l10n_do_transfer_accepted_date" />
+                    <field
+                        name="l10n_do_transfer_document"
+                        filename="l10n_do_transfer_document_name"
+                    />
+                    <field name="l10n_do_transfer_document_name" invisible="1" />
+                </group>
+            </xpath>
+        </field>
+    </record>
+</odoo>

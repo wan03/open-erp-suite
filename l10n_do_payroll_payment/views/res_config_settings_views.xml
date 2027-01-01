@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2027 open-erp-suite contributors
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <record id="res_config_settings_view_form" model="ir.ui.view">
+        <field name="name">res.config.settings.form.l10n_do_payroll_payment</field>
+        <field name="model">res.config.settings</field>
+        <field
+            name="inherit_id"
+            ref="payroll_payment_batch.res_config_settings_view_form"
+        />
+        <field name="arch" type="xml">
+            <xpath expr="//block[@id='payroll_payment_batch']" position="inside">
+                <setting
+                    id="l10n_do_payroll_bank_contact"
+                    help="What the Banesco file of a payroll order says about how to reach each employee."
+                >
+                    <field name="l10n_do_payroll_bank_contact" />
+                </setting>
+            </xpath>
+        </field>
+    </record>
+</odoo>

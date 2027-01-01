@@ -1,0 +1,154 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2027 open-erp-suite contributors
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<!-- R10, Appendix A of specs/l10n_do_payroll_statutory_pay.md: decisions D14 to
+     D17 and D26, through the decisions of l10n_do_payroll. No option is
+     pre-selected. -->
+<odoo>
+    <record id="decision_d14" model="l10n_do.payroll.decision">
+        <field name="code">D14</field>
+        <field name="sequence">14</field>
+        <field name="question">Which hours are overtime?</field>
+        <field
+            name="condition"
+        >A week whose hours beyond each day's schedule are more than its hours beyond the week's schedule.</field>
+    </record>
+    <record id="decision_d14_semanal" model="l10n_do.payroll.decision.option">
+        <field name="decision_id" ref="decision_d14" />
+        <field name="code">semanal</field>
+        <field name="sequence">1</field>
+        <field name="name">Weekly: the hours beyond the week's scheduled hours</field>
+        <field
+            name="basis"
+        >Labour Code arts. 147 and 203: the tiers of art. 203 are counted by the week.</field>
+    </record>
+    <record id="decision_d14_diaria_y_semanal" model="l10n_do.payroll.decision.option">
+        <field name="decision_id" ref="decision_d14" />
+        <field name="code">diaria_y_semanal</field>
+        <field name="sequence">2</field>
+        <field
+            name="name"
+        >Daily and weekly: the hours beyond the scheduled day or the scheduled week, whichever are more</field>
+        <field
+            name="basis"
+        >Labour Code arts. 147 and 203: the normal day has its own limit, and art. 203 pays the hours in excess of the working day.</field>
+    </record>
+    <record id="decision_d15" model="l10n_do.payroll.decision">
+        <field name="code">D15</field>
+        <field name="sequence">15</field>
+        <field name="question">Which hours get the increase for night work?</field>
+        <field
+            name="condition"
+        >A week with a shift for which the two options give different hours.</field>
+    </record>
+    <record id="decision_d15_por_hora" model="l10n_do.payroll.decision.option">
+        <field name="decision_id" ref="decision_d15" />
+        <field name="code">por_hora</field>
+        <field name="sequence">1</field>
+        <field
+            name="name"
+        >By the hour: every hour worked between 21:00 and 07:00</field>
+        <field name="basis">Labour Code arts. 149 and 204.</field>
+    </record>
+    <record id="decision_d15_por_jornada" model="l10n_do.payroll.decision.option">
+        <field name="decision_id" ref="decision_d15" />
+        <field name="code">por_jornada</field>
+        <field name="sequence">2</field>
+        <field
+            name="name"
+        >By the shift: every hour of a shift with 3 or more night hours; none of a shift with fewer</field>
+        <field
+            name="basis"
+        >Labour Code art. 149 defines night and mixed shifts; art. 204 pays the hours of the night shift.</field>
+    </record>
+    <record id="decision_d16" model="l10n_do.payroll.decision">
+        <field name="code">D16</field>
+        <field name="sequence">16</field>
+        <field
+            name="question"
+        >How much is paid for each hour worked on a public holiday?</field>
+        <field name="condition">A sheet with hours worked on a public holiday.</field>
+    </record>
+    <record id="decision_d16_doble" model="l10n_do.payroll.decision.option">
+        <field name="decision_id" ref="decision_d16" />
+        <field name="code">doble</field>
+        <field name="sequence">1</field>
+        <field
+            name="name"
+        >Double: twice the hourly value, besides the monthly salary that already pays the holiday</field>
+        <field
+            name="basis"
+        >Labour Code arts. 165 and 205: the holiday is paid rest; the work adds the day's pay plus 100 %.</field>
+    </record>
+    <record id="decision_d16_recargo" model="l10n_do.payroll.decision.option">
+        <field name="decision_id" ref="decision_d16" />
+        <field name="code">recargo</field>
+        <field name="sequence">2</field>
+        <field
+            name="name"
+        >Increase only: the hourly value once more, on a day the salary already pays</field>
+        <field
+            name="basis"
+        >Labour Code art. 205: the 100 % increase on a day the salary already pays.</field>
+    </record>
+    <record id="decision_d17" model="l10n_do.payroll.decision">
+        <field name="code">D17</field>
+        <field name="sequence">17</field>
+        <field
+            name="question"
+        >How much is paid for each hour worked on the weekly rest, when the worker chooses pay?</field>
+        <field
+            name="condition"
+        >A sheet with weekly-rest hours whose worker chose pay.</field>
+    </record>
+    <record id="decision_d17_doble" model="l10n_do.payroll.decision.option">
+        <field name="decision_id" ref="decision_d17" />
+        <field name="code">doble</field>
+        <field name="sequence">1</field>
+        <field name="name">Double: twice the hourly value</field>
+        <field
+            name="basis"
+        >Labour Code art. 164: the ordinary salary increased by one hundred per cent, for time the salary does not pay.</field>
+    </record>
+    <record id="decision_d17_recargo" model="l10n_do.payroll.decision.option">
+        <field name="decision_id" ref="decision_d17" />
+        <field name="code">recargo</field>
+        <field name="sequence">2</field>
+        <field
+            name="name"
+        >Increase only: the hourly value once more (the 100 % increase)</field>
+        <field name="basis">Labour Code art. 164.</field>
+    </record>
+    <record id="decision_d26" model="l10n_do.payroll.decision">
+        <field name="code">D26</field>
+        <field name="sequence">26</field>
+        <field
+            name="question"
+        >Do night hours worked on a public holiday or on the weekly rest also get the increase for night work?</field>
+        <field
+            name="condition"
+        >A week with hours on a public holiday, or on the weekly rest paid by the worker's choice, that get the night increase.</field>
+    </record>
+    <record id="decision_d26_con_aumento" model="l10n_do.payroll.decision.option">
+        <field name="decision_id" ref="decision_d26" />
+        <field name="code">con_aumento</field>
+        <field name="sequence">1</field>
+        <field
+            name="name"
+        >With the increase: every night hour gets it, on holidays and on the weekly rest too</field>
+        <field
+            name="basis"
+        >Labour Code arts. 164, 204 and 205: each increase is computed on the normal hourly value and they add up.</field>
+    </record>
+    <record id="decision_d26_sin_aumento" model="l10n_do.payroll.decision.option">
+        <field name="decision_id" ref="decision_d26" />
+        <field name="code">sin_aumento</field>
+        <field name="sequence">2</field>
+        <field
+            name="name"
+        >Without the increase: the pay for holiday or weekly-rest work covers those hours whole</field>
+        <field
+            name="basis"
+        >Labour Code arts. 164, 204 and 205: the pay set for work on a holiday or on the weekly rest is read as the whole pay of those hours.</field>
+    </record>
+</odoo>

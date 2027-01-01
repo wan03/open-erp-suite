@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2027 open-erp-suite contributors
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<!-- R27 of specs/l10n_do_payroll_statutory_pay.md: the written statement of
+     the Christmas salary owed to an employee who leaves (CT art. 221). -->
+<odoo>
+    <record id="action_report_constancia_navidad" model="ir.actions.report">
+        <field name="name">Christmas salary statement</field>
+        <field name="model">hr.employee</field>
+        <field name="report_type">qweb-pdf</field>
+        <field
+            name="report_name"
+        >l10n_do_payroll_christmas.report_constancia_navidad</field>
+        <field
+            name="report_file"
+        >l10n_do_payroll_christmas.report_constancia_navidad</field>
+        <field
+            name="print_report_name"
+        >'Constancia de salario de Navidad - %s' % (object.name)</field>
+        <field name="binding_model_id" ref="hr.model_hr_employee" />
+        <field name="binding_type">report</field>
+        <field
+            name="group_ids"
+            eval="[Command.set([ref('payroll.group_payroll_user')])]"
+        />
+    </record>
+
+    <template id="report_constancia_navidad">
+        <t t-call="web.html_container">
+            <t t-foreach="statements" t-as="s">
+                <t t-call="web.external_layout">
+                    <t t-set="company" t-value="s['company']" />
+                    <div class="page">
+                        <h2>Christmas salary statement</h2>
+                        <table class="table table-sm table-borderless">
+                            <tr>
+                                <td>
+                                    <strong>Company</strong>
+                                </td>
+                                <td>
+                                    <span t-out="s['company'].name" />
+                                    <t t-if="s['company'].vat">
+                                        (RNC <span t-out="s['company'].vat" />)
+                                    </t>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <strong>Employee</strong>
+                                </td>
+                                <td>
+                                    <span t-out="s['employee'].name" />
+                                    <t t-if="s['employee'].identification_id">
+                                        (cédula <span
+                                        t-out="s['employee'].identification_id"
+                                    />)
+                                    </t>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <strong>Year</strong>
+                                </td>
+                                <td>
+                                    <span t-out="s['year']" />
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <strong>Period</strong>
+                                </td>
+                                <td>
+                                    <span t-out="s['date_from']" /> to <span
+                                    t-out="s['date_to']"
+                                />
+                                </td>
+                            </tr>
+                        </table>
+                        <table class="table table-sm">
+                            <tr>
+                                <td>Ordinary salary of the period</td>
+                                <td class="text-end">
+                                    <span t-out="s['ordinary']" />
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>One twelfth</td>
+                                <td class="text-end">
+                                    <span t-out="s['twelfth']" />
+                                </td>
+                            </tr>
+                            <tr t-if="s['cap']">
+                                <td>Cap of five minimum wages</td>
+                                <td class="text-end">
+                                    <span t-out="s['cap']" />
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <strong>Christmas salary owed</strong>
+                                </td>
+                                <td class="text-end">
+                                    <strong t-out="s['amount']" />
+                                </td>
+                            </tr>
+                        </table>
+                        <p>
+                            The employer states that this amount of Christmas salary is owed to the employee for the period above (Labour Code arts. 219 to 221).
+                        </p>
+                        <div class="row mt-5">
+                            <div class="col-6 text-center">
+                                <p>______________________________</p>
+                                <p>For the employer</p>
+                            </div>
+                            <div class="col-6 text-center">
+                                <p>______________________________</p>
+                                <p>Received by the employee</p>
+                            </div>
+                        </div>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

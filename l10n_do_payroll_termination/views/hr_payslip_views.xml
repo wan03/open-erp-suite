@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2027 open-erp-suite contributors
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<!-- R80, R81, R13: on a settlement, its termination and what its amounts are
+     made of: service, the last year, months worked, the average daily wage and
+     the daily rate with six decimals, and the payment deadline. -->
+<odoo>
+    <record id="hr_payslip_view_form" model="ir.ui.view">
+        <field name="name">hr.payslip.form.l10n_do_termination</field>
+        <field name="model">hr.payslip</field>
+        <field name="inherit_id" ref="payroll.hr_payslip_view_form" />
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside">
+                <page
+                    name="l10n_do_settlement"
+                    string="Settlement"
+                    invisible="not l10n_do_termination_id"
+                >
+                    <group>
+                        <group>
+                            <field name="l10n_do_termination_id" />
+                            <field name="l10n_do_term_service_years" />
+                            <field name="l10n_do_term_service_months" />
+                            <field name="l10n_do_term_service_days" />
+                            <field name="l10n_do_term_deadline" />
+                            <field
+                                name="l10n_do_late_days"
+                                invisible="not l10n_do_late_days"
+                            />
+                        </group>
+                        <group>
+                            <field name="l10n_do_term_window_from" />
+                            <field name="l10n_do_term_window_to" />
+                            <field name="l10n_do_term_ordinary" />
+                            <field name="l10n_do_term_months" />
+                            <field name="l10n_do_term_adw" class="o_l10n_do_term_adw" />
+                            <field name="l10n_do_term_daily_rate" />
+                        </group>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

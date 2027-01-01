@@ -40,5 +40,35 @@ def fix_payslip_template(env):
         template.write(values)
 
 
+def report_foreign_refunds(env):
+    """Issue #340: released payroll gave a refund the company the user was
+    working in, not the refunded payslip's. Such refunds are listed in the
+    server log and left as they are: their number, entry and portal page were
+    made in that company, and only people who know why can correct them
+    (readme/USAGE.md). Returns them."""
+    Payslip = env["hr.payslip"].sudo()
+    refunded = Payslip.search(
+        [("refunded_id", "!=", False), ("company_id", "!=", False)], order="id"
+    )
+    wrong = refunded.filtered(
+        lambda payslip: payslip.refunded_id.company_id != payslip.company_id
+    )
+    if wrong:
+        _logger.warning(
+            "%s refund(s) belong to another company than the payslip they "
+            "refund; they are left as they are (see the module's usage notes). "
+            "Payslip -> refund: %s",
+            len(wrong),
+            "; ".join(
+                f"{payslip.number or payslip.id} ({payslip.company_id.name}) -> "
+                f"{payslip.refunded_id.number or payslip.refunded_id.id} "
+                f"({payslip.refunded_id.company_id.name or '-'})"
+                for payslip in wrong
+            ),
+        )
+    return wrong.refunded_id
+
+
 def post_init_hook(env):
     fix_payslip_template(env)
+    report_foreign_refunds(env)

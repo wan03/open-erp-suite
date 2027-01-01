@@ -3,9 +3,12 @@
 """Browser journeys (acceptance test 43; the employee and payslip screens of I3
 and I4), in Spanish."""
 
+from unittest.mock import patch
+
 from odoo import Command
 from odoo.tests import HttpCase, tagged
 
+from ..models.payslip_control import LIMIT_PARAMETER
 from .common import D, DoPayrollData
 
 
@@ -134,6 +137,45 @@ class TestTours(DoPayrollData, HttpCase):
         )
         self.assertEqual((ana.state, carla.state), ("done", "verify"))
 
+    def test_run_confirmed_in_the_background(self):
+        """Issue #346: the payroll manager confirms a run larger than the limit
+        of one request: it is queued and shows its progress; after the
+        scheduled job, the run names the payslip it left unconfirmed."""
+        self._setup_people()
+        self._answer("D2", "ninguno")
+        self.env["ir.config_parameter"].sudo().set_param(LIMIT_PARAMETER, "1")
+        run = self.env["hr.payslip.run"].create(
+            {
+                "name": "Nómina marzo 2026",
+                "date_start": D(2026, 3, 1),
+                "date_end": D(2026, 3, 31),
+                "company_id": self.company.id,
+                "journal_id": self.journal.id,
+            }
+        )
+        ana = self.payslip(self.ana, 2026, 3, compute=False)
+        carla = self.payslip(
+            self.carla, 2026, 3, inputs={"DO_ANT": 30000.0}, compute=False
+        )
+        (ana | carla).payslip_run_id = run
+        self.start_tour(
+            f"/odoo/action-payroll.hr_payslip_run_action/{run.id}",
+            "l10n_do_payroll_background_run_tour",
+            login="nomina_admin",
+        )
+        self.assertEqual(run.l10n_do_confirm_state, "queued")
+        self.assertEqual(run.l10n_do_confirm_user_id, self.manager)
+        with patch.object(
+            type(self.env["ir.cron"]), "_commit_progress", lambda *a, **k: 60.0
+        ):
+            run._cron_l10n_do_confirm_runs()
+        self.assertEqual((ana.state, carla.state), ("done", "verify"))
+        self.start_tour(
+            f"/odoo/action-payroll.hr_payslip_run_action/{run.id}",
+            "l10n_do_payroll_background_report_tour",
+            login="nomina_admin",
+        )
+
     def test_44_run_by_the_officer(self):
         """Test 44 (R75, R79, R92): the payroll officer creates the run of March
         2026 with Ana and Carla in the browser, types Carla's advance of test
@@ -250,6 +292,67 @@ class TestTours(DoPayrollData, HttpCase):
             26483.68,
             places=2,
         )
+
+    def test_salary_history_journey(self):
+        """R2 of the statutory pay spec: the payroll manager records, in
+        Spanish, Bruno's ordinary salary of December 2025; the month is kept
+        as its first day, with the user who recorded it."""
+        self._setup_people()
+        self.start_tour(
+            "/odoo", "l10n_do_payroll_salary_history_tour", login="nomina_admin"
+        )
+        entry = self.env["l10n_do.payroll.salary.history"].search(
+            [("employee_id", "=", self.bruno.id)]
+        )
+        self.assertEqual(
+            (entry.month, entry.amount, entry.note, entry.user_id),
+            (D(2025, 12, 1), 300000.0, "Registro del sistema anterior", self.manager),
+        )
+
+    def test_offcycle_journey(self):
+        """R8 of the statutory pay spec: the payroll officer gives Ana's
+        off-cycle payslip with a commission of 10,000.00 its pay date,
+        10 March 2026, and computes it: it withholds the TSS of its own pay
+        only (test A6)."""
+        self._setup_people()
+        self._officer_manages_ventas()
+        self._answer("D2", "ninguno")
+        version = self.ana.version_id
+        slip = self.env["hr.payslip"].create(
+            {
+                "employee_id": self.ana.id,
+                "company_id": self.company.id,
+                "date_from": D(2026, 3, 10),
+                "date_to": D(2026, 3, 10),
+                "contract_id": version.id,
+                "struct_id": self.company.l10n_do_payroll_structure("offcycle").id,
+                "journal_id": self.journal.id,
+                "input_line_ids": [
+                    Command.create(
+                        {
+                            "code": "DO_COM",
+                            "name": "Comisión",
+                            "contract_id": version.id,
+                            "amount": 10000.0,
+                        }
+                    )
+                ],
+            }
+        )
+        self.start_tour(
+            f"/odoo/action-payroll.hr_payslip_action/{slip.id}",
+            "l10n_do_payroll_offcycle_tour",
+            login="nomina_oficial",
+        )
+        self.assertEqual(slip.state, "verify")
+        self.assertEqual(
+            (slip.l10n_do_pay_date, slip.l10n_do_month),
+            (D(2026, 3, 10), D(2026, 3, 1)),
+        )
+        totals = {line.code: line.total for line in slip.line_ids}
+        self.assertAlmostEqual(totals["DO_SFS"], 304.00, places=2)
+        self.assertAlmostEqual(totals["DO_AFP"], 287.00, places=2)
+        self.assertNotIn("DO_SAL", totals)
 
     def _answer(self, code, option):
         decision = self.env["l10n_do.payroll.decision"].search([("code", "=", code)])

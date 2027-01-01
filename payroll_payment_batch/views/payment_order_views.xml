@@ -1,0 +1,460 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 open-erp-suite contributors
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <!-- R10: OCA's menu of outgoing orders lists supplier orders only. -->
+    <record
+        id="account_payment_batch_oca.account_payment_order_outbound_action"
+        model="ir.actions.act_window"
+    >
+        <field
+            name="domain"
+        >[('payment_type', '=', 'outbound'), ('payroll_order', '=', False)]</field>
+    </record>
+
+    <record id="payroll_payment_order_view_list" model="ir.ui.view">
+        <field name="name">account.payment.order.list.payroll</field>
+        <field name="model">account.payment.order</field>
+        <field name="priority">100</field>
+        <field name="arch" type="xml">
+            <list create="0">
+                <field name="name" decoration-bf="1" />
+                <field name="description" />
+                <field name="journal_id" />
+                <field name="company_id" groups="base.group_multi_company" />
+                <field name="date_scheduled" />
+                <field name="payroll_employee_count" />
+                <field name="payment_count" optional="show" />
+                <field name="payroll_total_display" optional="show" />
+                <field
+                    name="payroll_approval_state"
+                    widget="badge"
+                    decoration-warning="payroll_approval_state == 'to_approve'"
+                    decoration-success="payroll_approval_state == 'approved'"
+                    decoration-danger="payroll_approval_state == 'rejected'"
+                />
+                <field
+                    name="state"
+                    widget="badge"
+                    decoration-info="state == 'draft'"
+                    decoration-success="state == 'uploaded'"
+                    decoration-warning="state == 'open'"
+                    decoration-danger="state == 'generated'"
+                    decoration-muted="state == 'cancel'"
+                />
+            </list>
+        </field>
+    </record>
+
+    <record id="payroll_payment_order_view_search" model="ir.ui.view">
+        <field name="name">account.payment.order.search.payroll</field>
+        <field name="model">account.payment.order</field>
+        <field name="priority">100</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name" />
+                <field name="description" />
+                <field name="journal_id" />
+                <filter
+                    name="to_approve"
+                    string="To approve"
+                    domain="[('state', '=', 'open'), ('payroll_approval_state', '=', 'to_approve')]"
+                />
+                <filter
+                    name="draft"
+                    string="Draft"
+                    domain="[('state', '=', 'draft')]"
+                />
+                <filter
+                    name="open"
+                    string="Confirmed"
+                    domain="[('state', '=', 'open')]"
+                />
+                <filter
+                    name="generated"
+                    string="File Generated"
+                    domain="[('state', '=', 'generated')]"
+                />
+                <filter
+                    name="uploaded"
+                    string="File Uploaded"
+                    domain="[('state', '=', 'uploaded')]"
+                />
+            </search>
+        </field>
+    </record>
+
+    <record id="payroll_payment_order_view_form" model="ir.ui.view">
+        <field name="name">account.payment.order.form.payroll</field>
+        <field name="model">account.payment.order</field>
+        <field name="priority">100</field>
+        <field name="arch" type="xml">
+            <form create="0">
+                <header>
+                    <button
+                        name="draft2open"
+                        type="object"
+                        string="Confirm"
+                        class="oe_highlight"
+                        invisible="state != 'draft'"
+                        groups="payroll.group_payroll_user"
+                    />
+                    <button
+                        name="action_payroll_open_approval"
+                        type="object"
+                        string="Approve"
+                        class="oe_highlight"
+                        invisible="state not in ('open', 'generated') or payroll_approval_state != 'to_approve'"
+                        groups="payroll_payment_batch.group_payroll_payment_approver"
+                    />
+                    <button
+                        name="action_payroll_generate"
+                        type="object"
+                        string="Generate the file"
+                        class="oe_highlight"
+                        invisible="state != 'open' or payroll_approval_state != 'approved'"
+                        groups="payroll.group_payroll_user"
+                    />
+                    <button
+                        name="generated2uploaded"
+                        type="object"
+                        string="Mark as uploaded"
+                        class="oe_highlight"
+                        invisible="state != 'generated'"
+                        groups="payroll.group_payroll_user,account_payment_batch_oca.group_account_payment"
+                    />
+                    <button
+                        name="cancel2draft"
+                        type="object"
+                        string="Back to draft"
+                        invisible="state != 'cancel'"
+                        groups="payroll.group_payroll_user"
+                    />
+                    <button
+                        name="action_payroll_cancel"
+                        type="object"
+                        string="Cancel"
+                        invisible="state == 'cancel'"
+                        groups="payroll.group_payroll_user"
+                    />
+                    <field
+                        name="state"
+                        widget="statusbar"
+                        statusbar_visible="draft,open,generated,uploaded"
+                    />
+                </header>
+                <div
+                    class="alert alert-warning"
+                    role="alert"
+                    name="date_warning"
+                    invisible="not payroll_date_warning"
+                >
+                    <field name="payroll_date_warning" />
+                </div>
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" readonly="1" />
+                        </h1>
+                    </div>
+                    <field name="payroll_order" invisible="1" />
+                    <field name="payment_type" invisible="1" />
+                    <field name="company_currency_id" invisible="1" />
+                    <group name="summary">
+                        <group name="summary_left">
+                            <field name="description" readonly="state != 'draft'" />
+                            <field
+                                name="company_id"
+                                readonly="1"
+                                groups="base.group_multi_company"
+                            />
+                            <field name="journal_id" readonly="1" />
+                            <field name="company_partner_bank_id" />
+                            <field name="payment_method_line_id" readonly="1" />
+                            <field
+                                name="date_scheduled"
+                                string="Execution date"
+                                readonly="state != 'draft'"
+                                required="1"
+                            />
+                        </group>
+                        <group name="summary_right">
+                            <field name="payroll_employee_count" />
+                            <field name="payment_count" />
+                            <field name="payroll_total_display" />
+                            <field name="payroll_confirm_uid" />
+                            <field name="payroll_confirm_date" />
+                            <field
+                                name="payroll_generate_uid"
+                                invisible="not payroll_generate_uid"
+                            />
+                            <field
+                                name="payroll_approval_state"
+                                widget="badge"
+                                decoration-warning="payroll_approval_state == 'to_approve'"
+                                decoration-success="payroll_approval_state == 'approved'"
+                                decoration-danger="payroll_approval_state == 'rejected'"
+                            />
+                            <field
+                                name="payroll_approve_uid"
+                                invisible="not payroll_approve_uid"
+                            />
+                            <field
+                                name="payroll_approve_date"
+                                invisible="not payroll_approve_uid"
+                            />
+                            <field name="date_generated" />
+                            <field name="date_uploaded" />
+                        </group>
+                    </group>
+                    <group
+                        name="rejection"
+                        string="Rejection"
+                        invisible="payroll_approval_state != 'rejected'"
+                        groups="payroll.group_payroll_user,payroll_payment_batch.group_payroll_payment_approver"
+                    >
+                        <field name="payroll_reject_reason" />
+                        <field name="payroll_reject_uid" />
+                        <field name="payroll_reject_date" />
+                    </group>
+                    <group
+                        name="cancellation"
+                        string="Cancellation"
+                        invisible="not payroll_cancel_answer"
+                        groups="payroll.group_payroll_user"
+                    >
+                        <field name="payroll_cancel_answer" />
+                        <field name="payroll_cancel_note" />
+                        <field name="payroll_cancel_uid" />
+                        <field name="payroll_cancel_date" />
+                    </group>
+                    <notebook>
+                        <page
+                            name="account_changes"
+                            string="Account changes"
+                            invisible="not payroll_change_ids"
+                            groups="payroll.group_payroll_user,payroll_payment_batch.group_payroll_payment_approver"
+                        >
+                            <field name="payroll_change_ids" readonly="1">
+                                <list>
+                                    <field name="employee_name" />
+                                    <field name="kind" />
+                                    <field name="bank_name" />
+                                    <field name="account_masked" />
+                                    <field name="previous_account" />
+                                    <field name="edited" />
+                                    <field name="trusted" />
+                                </list>
+                            </field>
+                        </page>
+                        <page
+                            name="lines"
+                            string="Lines"
+                            groups="payroll.group_payroll_user"
+                        >
+                            <field name="payment_line_ids" readonly="state != 'draft'">
+                                <list editable="bottom" create="0">
+                                    <field name="payroll_payslip_id" />
+                                    <field name="partner_id" readonly="1" />
+                                    <field
+                                        name="partner_bank_id"
+                                        domain="[('partner_id', '=', partner_id)]"
+                                        options="{'no_create': True}"
+                                    />
+                                    <field name="communication" readonly="1" />
+                                    <field name="currency_id" column_invisible="1" />
+                                    <field
+                                        name="company_currency_id"
+                                        column_invisible="1"
+                                    />
+                                    <field name="amount_currency" sum="1" />
+                                </list>
+                            </field>
+                        </page>
+                        <page
+                            name="payments"
+                            string="Payments"
+                            invisible="state == 'draft'"
+                            groups="payroll.group_payroll_user"
+                        >
+                            <field name="payment_ids" readonly="1">
+                                <list>
+                                    <field name="name" />
+                                    <field name="partner_id" />
+                                    <field name="partner_bank_id" />
+                                    <field name="date" />
+                                    <field name="currency_id" column_invisible="1" />
+                                    <field name="amount" sum="1" />
+                                    <field name="state" />
+                                    <field name="payroll_rejected" optional="show" />
+                                    <field
+                                        name="payroll_reject_reason"
+                                        optional="hide"
+                                    />
+                                    <button
+                                        name="action_payroll_open_reject"
+                                        type="object"
+                                        string="Payment rejected by the bank"
+                                        icon="fa-ban"
+                                        invisible="payroll_rejected or state not in ('in_process', 'paid') or parent.state != 'uploaded'"
+                                    />
+                                </list>
+                            </field>
+                        </page>
+                        <page
+                            name="holds"
+                            string="Held amounts"
+                            invisible="not payroll_hold_ids"
+                            groups="payroll.group_payroll_user"
+                        >
+                            <field name="payroll_hold_ids" readonly="1">
+                                <list>
+                                    <field name="payslip_id" />
+                                    <field name="employee_id" />
+                                    <field name="partner_bank_id" />
+                                    <field name="currency_id" column_invisible="1" />
+                                    <field name="amount" sum="1" />
+                                    <field name="state" />
+                                    <field name="reason" optional="show" />
+                                    <field name="resolve_uid" optional="show" />
+                                    <field name="resolve_date" optional="show" />
+                                    <button
+                                        name="action_open_release"
+                                        type="object"
+                                        string="Release"
+                                        invisible="state != 'held'"
+                                        groups="payroll.group_payroll_manager"
+                                    />
+                                    <button
+                                        name="action_open_confirm_paid"
+                                        type="object"
+                                        string="Confirm paid"
+                                        invisible="state != 'held'"
+                                        groups="payroll.group_payroll_manager"
+                                    />
+                                </list>
+                            </field>
+                        </page>
+                        <page
+                            name="files"
+                            string="Files generated"
+                            invisible="not payroll_file_ids"
+                            groups="payroll.group_payroll_user"
+                        >
+                            <field name="payroll_file_ids" readonly="1">
+                                <list>
+                                    <field name="sequence" />
+                                    <field name="date" />
+                                    <field name="user_id" />
+                                    <field name="payment_count" />
+                                    <field name="currency_id" column_invisible="1" />
+                                    <field name="total" />
+                                    <field name="size" optional="hide" />
+                                    <field name="sha256" optional="show" />
+                                    <field name="cancel_answer" />
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter />
+            </form>
+        </field>
+    </record>
+
+    <record id="action_payroll_payment_order" model="ir.actions.act_window">
+        <field name="name">Payroll payments</field>
+        <field name="res_model">account.payment.order</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('payroll_order', '=', True)]</field>
+        <field name="context">{'default_payment_type': 'outbound'}</field>
+        <field name="search_view_id" ref="payroll_payment_order_view_search" />
+        <field
+            name="view_ids"
+            eval="[Command.clear(),
+                   Command.create({'view_mode': 'list', 'view_id': ref('payroll_payment_order_view_list')}),
+                   Command.create({'view_mode': 'form', 'view_id': ref('payroll_payment_order_view_form')})]"
+        />
+    </record>
+
+    <menuitem
+        id="menu_payroll_payment_root"
+        name="Payroll payments"
+        sequence="46"
+        groups="payroll.group_payroll_user,payroll_payment_batch.group_payroll_payment_approver,account_payment_batch_oca.group_account_payment"
+    />
+    <record id="payroll_payment_hold_view_list" model="ir.ui.view">
+        <field name="name">payroll.payment.hold.list</field>
+        <field name="model">payroll.payment.hold</field>
+        <field name="arch" type="xml">
+            <list create="0">
+                <field name="payslip_id" />
+                <field name="employee_id" />
+                <field name="order_id" />
+                <field name="partner_bank_id" />
+                <field name="currency_id" column_invisible="1" />
+                <field name="amount" sum="1" />
+                <field name="state" />
+                <field name="reason" optional="show" />
+                <field name="resolve_uid" optional="show" />
+                <field name="resolve_date" optional="show" />
+                <button
+                    name="action_open_release"
+                    type="object"
+                    string="Release"
+                    invisible="state != 'held'"
+                    groups="payroll.group_payroll_manager"
+                />
+                <button
+                    name="action_open_confirm_paid"
+                    type="object"
+                    string="Confirm paid"
+                    invisible="state != 'held'"
+                    groups="payroll.group_payroll_manager"
+                />
+            </list>
+        </field>
+    </record>
+
+    <record id="payroll_payment_hold_view_search" model="ir.ui.view">
+        <field name="name">payroll.payment.hold.search</field>
+        <field name="model">payroll.payment.hold</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="employee_id" />
+                <field name="payslip_id" />
+                <field name="order_id" />
+                <filter
+                    name="held"
+                    string="To resolve"
+                    domain="[('state', '=', 'held')]"
+                />
+            </search>
+        </field>
+    </record>
+
+    <record id="action_payroll_payment_hold" model="ir.actions.act_window">
+        <field name="name">Held amounts</field>
+        <field name="res_model">payroll.payment.hold</field>
+        <field name="view_mode">list</field>
+        <field name="context">{'search_default_held': 1}</field>
+    </record>
+
+    <menuitem
+        id="menu_payroll_payment_holds"
+        name="Held amounts"
+        parent="menu_payroll_payment_root"
+        action="action_payroll_payment_hold"
+        sequence="20"
+        groups="payroll.group_payroll_user"
+    />
+
+    <menuitem
+        id="menu_payroll_payment_orders"
+        name="Payroll payments"
+        parent="menu_payroll_payment_root"
+        action="action_payroll_payment_order"
+        sequence="10"
+        groups="payroll.group_payroll_user,payroll_payment_batch.group_payroll_payment_approver,account_payment_batch_oca.group_account_payment"
+    />
+</odoo>

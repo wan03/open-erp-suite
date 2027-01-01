@@ -25,6 +25,24 @@
    payslip and one per pay run. Give each department its analytic account in its form.
 9. A payroll officer creates a pay run, generates its payslips, and confirms them with
    **Confirmar nóminas**: those without errors are confirmed and posted, the others are
-   listed.
+   listed. A run with more payslips to confirm than one request can take (40 by
+   default; system parameter `l10n_do_payroll.run_confirm_limit`) is confirmed in the
+   background, 25 payslips at a time (`l10n_do_payroll.run_confirm_batch`): the run
+   shows how many are done, and at the end names those it could not confirm and why.
+   If the job stops halfway, it goes on from where it stopped; no payslip is confirmed
+   twice.
 10. Print the pay stub from the payslip's print menu (**Volante de pago**) or send it
     with **Enviar volante**.
+11. When the company starts using this payroll during a year, a payroll manager enters
+    in **Nómina › Configuración › Historial de salario ordinario** the ordinary salary
+    of each earlier month, with its source. A month with a confirmed payslip uses the
+    payslip; a month of service with neither stops the computations that need it
+    (Christmas salary, average daily wage) and names the month.
+12. To pay something between two regular payslips (a commission, or the vacation pay
+    with the salary of the coming days), create a payslip with the structure "Nómina
+    complementaria RD" and give it its **Fecha de pago**. It shares the TSS and ISR of
+    the month of that date with the month's other payslips: each one withholds what
+    the month owes so far less what the confirmed ones withheld, so that the month adds
+    up to a single payslip. When it pays the salary of days of a coming regular period,
+    give those days in **Salario adelantado desde** and **hasta**; that period's payslip
+    then deducts it.

@@ -5,7 +5,7 @@
 Each test runs released payroll's own code, with this module's corrections switched
 off, and asserts that the defect is still there. When OCA releases payroll with the
 fix, the test of that fix fails: remove the correction (and the test). When all
-three fail, uninstall the module and delete it."""
+four fail, uninstall the module and delete it."""
 
 from datetime import date
 
@@ -70,3 +70,35 @@ class TestStillNeeded(PayrollFixCase):
         self.assertEqual(
             self._upstream_lines(self.version)["WORK100"]["number_of_days"], 22.0
         )
+
+    def test_refund_company_still_needed(self):
+        """Issue #340: released payroll copies a payslip to refund it without
+        its company, so the refund takes the company the user is working in."""
+        self.assertFalse(self.env["hr.payslip"]._fields["company_id"].copy)
+        other = self.env["res.company"].create({"name": "Otra Prueba SRL"})
+        self.env.user.company_ids |= other
+        if "account.journal" in self.env:
+            # account_payment_base_oca, when installed, wants a bank journal.
+            self.env["account.journal"].create(
+                {
+                    "name": "Banco de la otra empresa",
+                    "code": "BNKB",
+                    "type": "bank",
+                    "company_id": other.id,
+                }
+            )
+        values = {
+            "employee_id": self.ana.id,
+            "company_id": self.company.id,
+            "contract_id": self.version.id,
+            "struct_id": self.structure.id,
+            "date_from": date(2026, 3, 1),
+            "date_to": date(2026, 3, 31),
+        }
+        payslip = self.env["hr.payslip"].create(values)
+        payslip.compute_sheet()
+        payslip.action_payslip_done()
+        payslip.with_context(
+            allowed_company_ids=[other.id, self.company.id], **{OFF: True}
+        ).refund_sheet()
+        self.assertEqual(payslip.refunded_id.company_id, other)

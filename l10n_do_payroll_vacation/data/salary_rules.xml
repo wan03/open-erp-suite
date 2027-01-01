@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2027 open-erp-suite contributors
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<!-- R62 and Appendix B: the payout of unused vacation at termination, with the
+     flags of DO_VAC except that it is not ordinary salary (Q5). Its amount is
+     computed by hr.employee.l10n_do_vacation_payout and given as an input; the
+     settlement structure of the termination module uses it, after the
+     Christmas salary (R80). -->
+<odoo>
+    <record id="rule_do_vac_nod" model="hr.salary.rule">
+        <field name="name">Payout of unused vacation</field>
+        <field name="code">DO_VAC_NOD</field>
+        <field name="sequence">190</field>
+        <field name="category_id" ref="l10n_do_payroll.category_earnings" />
+        <field name="company_id" eval="False" />
+        <field name="amount_select">code</field>
+        <field name="condition_select">python</field>
+        <field name="condition_python">result = do.has_input("DO_VAC_NOD")</field>
+        <field name="amount_python_compute">result = do.input("DO_VAC_NOD")</field>
+        <field name="l10n_do_tss_base">d7</field>
+        <field name="l10n_do_infotep_base">no</field>
+        <field name="l10n_do_isr">taxable</field>
+        <field name="l10n_do_irregular">no</field>
+        <field name="l10n_do_ordinary">no</field>
+        <field name="l10n_do_tss_field">d7</field>
+        <field name="l10n_do_partner">none</field>
+    </record>
+    <record id="input_do_vac_nod" model="hr.rule.input">
+        <field name="name">Payout of unused vacation</field>
+        <field name="code">DO_VAC_NOD</field>
+        <field name="input_id" ref="rule_do_vac_nod" />
+    </record>
+</odoo>

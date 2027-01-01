@@ -15,6 +15,8 @@ from .salary_rule import EARNINGS
 ACCOUNTS = {
     "rule_do_sal": ("61010100", None),
     "rule_do_sal_lm": ("61010100", None),
+    # Appendix B of the statutory pay spec: a negative debit, i.e. a credit.
+    "rule_do_sal_adel": ("61010100", None),
     "rule_do_com": ("61010600", None),
     "rule_do_inc": ("61011200", None),
     "rule_do_otr": ("61011200", None),
@@ -68,6 +70,7 @@ class ResCompany(models.Model):
             self.env["l10n_do.payroll.setup"]._ensure_partners(company)
             company.l10n_do_payroll_structure("monthly")
             company.l10n_do_payroll_structure("fortnightly")
+            company.l10n_do_payroll_structure("offcycle")
             company._l10n_do_payroll_ensure_sequence()
             company._l10n_do_payroll_map_accounts()
 
@@ -247,7 +250,9 @@ class HrPayslip(models.Model):
     _inherit = "hr.payslip"  # pylint: disable=consider-merging-classes-inherited
 
     def _l10n_do_line_values(self, line, values, account):
-        if line.slip_id._l10n_do_applies():
+        # Under OWN_POSTING, OCA payroll_account prepares an entry that is never
+        # created: this module posts its own (issue #346).
+        if not self.env.context.get(OWN_POSTING) and line.slip_id._l10n_do_applies():
             account = self.env["account.account"].browse(account)
             partner = line._l10n_do_partner_id(account)
             if partner is not None:
@@ -321,7 +326,11 @@ class HrPayslip(models.Model):
         """The lines of the payslip's entry, as OCA payroll_account prepares
         them, with the partners of R83 and the analytic accounts of R84."""
         self.ensure_one()
-        slip = self.sudo().with_company(self.company_id)
+        slip = (
+            self.sudo()
+            .with_company(self.company_id)
+            .with_context(**{OWN_POSTING: False})
+        )
         currency = slip.company_id.currency_id
         date = slip.date or slip.date_to
         values = []
@@ -371,30 +380,40 @@ class HrPayslip(models.Model):
 
     def _l10n_do_post(self):
         """R85: one entry per confirmed payslip, its reference the payslip's
-        number; none for a payslip without amounts (R68)."""
+        number; none for a payslip without amounts (R68). The entries of the
+        payslips are created and posted together (issue #346)."""
         Move = self.env["account.move"].sudo()
+        todo = {}
         for slip in self.sudo():
             if slip.move_id or slip._l10n_do_posted_by_run():
                 continue
             lines = slip._l10n_do_entry_lines()
             if not lines:
                 continue
-            label = slip._l10n_do_label()
-            slip._l10n_do_check_balanced(lines, label)
+            slip._l10n_do_check_balanced(lines, slip._l10n_do_label())
             date = slip.date or slip.date_to
-            move = Move.with_company(slip.company_id).create(
-                {
-                    "narration": self.env._(
-                        "Payslip of %(employee)s", employee=slip.employee_id.name
-                    ),
-                    "ref": slip.number,
-                    "journal_id": slip.journal_id.id,
-                    "date": date,
-                    "line_ids": [Command.create(values) for values in lines],
-                }
+            todo.setdefault(slip.company_id, []).append(
+                (
+                    slip,
+                    date,
+                    {
+                        "narration": self.env._(
+                            "Payslip of %(employee)s", employee=slip.employee_id.name
+                        ),
+                        "ref": slip.number,
+                        "journal_id": slip.journal_id.id,
+                        "date": date,
+                        "line_ids": [Command.create(values) for values in lines],
+                    },
+                )
             )
-            move.action_post()
-            slip.write({"move_id": move.id, "date": date})
+        for company, entries in todo.items():
+            moves = Move.with_company(company).create(
+                [values for _slip, _date, values in entries]
+            )
+            moves.action_post()
+            for (slip, date, _values), move in zip(entries, moves, strict=True):
+                slip.write({"move_id": move.id, "date": date})
 
 
 class HrPayslipRun(models.Model):

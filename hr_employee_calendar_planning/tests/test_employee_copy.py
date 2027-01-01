@@ -28,6 +28,16 @@ class EmployeeCopyCommon(TestHrEmployeeCalendarPlanningCommon):
             name="Gerente de Personal Ficticio",
             groups="base.group_user,hr.group_hr_manager",
         )
+        # Copying reads every copied field, as in Community. With other modules
+        # installed some are for other roles only: attendance_manager_id
+        # (hr_attendance), l10n_do_tss_payroll_id (l10n_do_payroll_tss).
+        for role in (
+            "hr_attendance.group_hr_attendance_officer",
+            "payroll.group_payroll_user",
+        ):
+            group = cls.env.ref(role, raise_if_not_found=False)
+            if group:
+                cls.hr_manager.group_ids += group
         cls.first = cls.env["hr.employee"].create(
             {
                 "name": "Empleada Ficticia Original",
