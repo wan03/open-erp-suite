@@ -90,7 +90,11 @@ def text_pdf(pages, pagesize=A4):
         _write_lines(pdf, lines)
         if raster:
             pdf.drawImage(
-                ImageReader(qr_image(raster, pixels)), 20 * mm, 20 * mm, 25 * mm, 25 * mm
+                ImageReader(qr_image(raster, pixels)),
+                20 * mm,
+                20 * mm,
+                25 * mm,
+                25 * mm,
             )
         if vector:
             widget = reportlab_qr.QrCodeWidget(vector, barLevel="M")

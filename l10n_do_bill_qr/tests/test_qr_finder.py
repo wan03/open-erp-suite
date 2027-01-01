@@ -9,7 +9,7 @@ import json
 import sys
 from unittest import mock
 
-from PIL import Image, ImageFile
+from PIL import Image, ImageFile, features
 
 from odoo.tests import tagged
 from odoo.tools import mute_logger
@@ -217,7 +217,9 @@ class TestQrFinder(FixtureCase):
         """R31.2, test 23: PHOTO-E32, a QR rotated by 7 degrees on grey."""
         result = qr.find_in_image(self.fixture("photo-e32.png"))
         self.assertCodes(result, [(None, PHOTO_E32_URL)])
-        for kind in ("JPEG", "WEBP"):
+        # WebP only where Pillow was built with it (the distribution's wheel is;
+        # the CI image's Pillow 9.0.1 is not).
+        for kind in ["JPEG"] + (["WEBP"] if features.check("webp") else []):
             buffer = io.BytesIO()
             Image.open(self.fixtures["photo-e32.png"]).save(buffer, kind, quality=90)
             result = qr.find_in_image(buffer.getvalue())
@@ -334,8 +336,8 @@ class TestQrFinder(FixtureCase):
         for name in ("huge.png", "truncated.png", "photo-e32.png"):
             try:
                 qr.find_in_image(self.fixture(name))
-            except qr.QrReadError:
-                pass
+            except qr.QrReadError as error:
+                self.assertIn(error.code, ("too_large", "unreadable_file"))
             self.assertEqual(
                 (Image.MAX_IMAGE_PIXELS, ImageFile.LOAD_TRUNCATED_IMAGES), before
             )

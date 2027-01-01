@@ -108,9 +108,7 @@ class TestQrParser(NoNetworkCase):
         result = qr.parse_dgii_qr(E31_QR_URL.replace("/ecf/", "/certecf/"))
         self.assertEqual(result.environment, "certecf")
         self.assertTrue(result.is_test_environment)
-        self.assertNotRecognised(
-            E31_QR_URL.replace("/ecf/", "/prodecf/"), "path"
-        )
+        self.assertNotRecognised(E31_QR_URL.replace("/ecf/", "/prodecf/"), "path")
 
     def test_22_not_dgii(self):
         """Test 22: QR-EVIL, plain http, javascript and a 5-character code are not
@@ -120,7 +118,9 @@ class TestQrParser(NoNetworkCase):
             "https://ecf.dgii.gov.do.evil.example/ecf/ConsultaTimbre?" + FULL_QUERY,
             "host",
         )
-        self.assertNotRecognised("http://ecf.dgii.gov.do/ecf/ConsultaTimbre?" + FULL_QUERY)
+        self.assertNotRecognised(
+            "http://ecf.dgii.gov.do/ecf/ConsultaTimbre?" + FULL_QUERY
+        )
         self.assertNotRecognised("javascript:alert(1)")
         self.assertNotRecognised(
             E31_QR_URL.replace("CodigoSeguridad=Xy7%2BpQ", "CodigoSeguridad=Xy7+p"),
@@ -140,9 +140,7 @@ class TestQrParser(NoNetworkCase):
             "ecf.dgii.gov.do@evil.example",
             "evil.example#@ecf.dgii.gov.do",
         ):
-            self.assertNotRecognised(
-                E31_QR_URL.replace("ecf.dgii.gov.do", netloc, 1)
-            )
+            self.assertNotRecognised(E31_QR_URL.replace("ecf.dgii.gov.do", netloc, 1))
 
     def test_r32_path(self):
         """R32: /<env>/ConsultaTimbre or /<env>/ConsultaTimbreFC, nothing else."""
@@ -189,7 +187,7 @@ class TestQrParser(NoNetworkCase):
             "ENCF": [
                 "B0100000123",
                 "E300000000101",
-                "E31000000010",
+                "E3100000001",
                 "E3100000001011",
                 "e310000000101",
                 "E350000000101",
@@ -199,11 +197,17 @@ class TestQrParser(NoNetworkCase):
             "MontoTotal": ["3950.001", "3,950.00", "-3950.00", "3950.", ".50", "1e3"],
             "FechaFirma": [
                 "10-11-2026",
-                "10-11-2026 25:15:00",
+                "10-11-2026%2025:15:00",
                 "10-11-2026+09:15:00",
                 "10-11-2026T09:15:00",
             ],
-            "CodigoSeguridad": ["Xy7%2BpQ7", "Xy7p", "Xy7%20pQ", "Xy7%0ApQ", "Xy7p%C3%A9x"],
+            "CodigoSeguridad": [
+                "Xy7%2BpQ7",
+                "Xy7p",
+                "Xy7%20pQ",
+                "Xy7%0ApQ",
+                "Xy7p%C3%A9x",
+            ],
         }
         original = dict(part.split("=", 1) for part in FULL_QUERY.split("&"))
         for name, values in cases.items():
@@ -216,8 +220,9 @@ class TestQrParser(NoNetworkCase):
 
     def test_r32_non_ascii_digits(self):
         """R32, R68: only ASCII digits count as digits."""
+        arabic_indic = "".join(chr(0x0660 + int(digit)) for digit in "199009029")
         self.assertNotRecognised(
-            E31_QR_URL.replace("199009029", "١٩٩٠٠٩٠٢٩"), "characters"
+            E31_QR_URL.replace("199009029", arabic_indic), "characters"
         )
         self.assertNotRecognised(
             E31_QR_URL.replace("199009029", "%D9%A1%D9%A9%D9%A9009029"), "RncEmisor"

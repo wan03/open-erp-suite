@@ -1116,3 +1116,11 @@ covers = "Payments in cryptocurrencies through a BTCPay Server store, with refun
 [module.payment_btcpayserver_flow_test]
 source = "suite"
 licence = "GPL-3"
+
+# Reading Dominican vendor bills, the QR part (specs/l10n_do_bill_pdf_text.md, step I5,
+# issue #319). pypdfium2 stays optional (Q2) and is not in the lock. In no profile.
+[module.l10n_do_bill_qr]
+source = "suite"
+licence = "LGPL-3"
+covers = "Find and check the e-CF QR code in suppliers' PDF files and photos"
+python = ["pypdf", "zxing-cpp"]

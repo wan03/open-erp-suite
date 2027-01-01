@@ -1,0 +1,26 @@
+Finds the QR code that DGII requires on the printed representation of an e-CF, in
+suppliers' PDF files and in photos, and tells whether it is DGII's own verification
+code. Everything runs on the company's own server: no file, code or address is sent
+anywhere, and a QR code is never opened.
+
+This first step ships the search and the check as functions (`tools/qr.py`), with no
+screen yet:
+
+- **In a PDF**: every embedded image of at least 100 × 100 pixels on the pages read is
+  decoded, in page order. When none of them is DGII's code and the optional renderer
+  `pypdfium2` is installed, the first and last pages are drawn at 200 dpi and searched
+  too, which finds QR codes drawn as vector graphics. Without `pypdfium2` the result
+  says that drawn codes were not searched.
+- **In a photo** (JPEG, PNG or WebP, recognised by its first bytes): the whole image,
+  then the image in grayscale with auto-contrast.
+- **DGII's code**: an `https` address on `ecf.dgii.gov.do` or `fc.dgii.gov.do`, in the
+  production or a test environment, with exactly the parameters of the full or the
+  short form and valid values (RNC, e-NCF, dates, amount, security code). Any other
+  text is not recognised; it can be listed, escaped and cut to 300 characters, and is
+  never used.
+- **Untrusted files**: a photo larger than the pixel limit is refused before its pixels
+  are decoded; embedded images larger than the limit are skipped; truncated and
+  malformed files are reported as unreadable.
+
+The reading of vendor bills (`l10n_do_bill_pdf_text`) will call these functions when the
+next step connects them.

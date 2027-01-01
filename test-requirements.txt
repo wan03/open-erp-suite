@@ -61,3 +61,8 @@ odoo-addon-sale_resource_booking==19.0.1.0.0.3
 # accounting bridge, at the 19.0 releases the survey's install test used (§7). LGPL-3.
 odoo-addon-payroll==19.0.1.0.2.8
 odoo-addon-payroll_account==19.0.1.0.0.2
+# l10n_do_bill_qr (specs/l10n_do_bill_pdf_text.md R1, issue #319): zxing-cpp 3.2 ships
+# wheels for Python 3.12 and later only, so on the CI image's Python 3.10 pip would try
+# to build it from source. 3.1.1 is the last release with 3.10 wheels. The distribution
+# (Python 3.12) is not constrained.
+zxing-cpp<3.2 ; python_version < "3.12"
