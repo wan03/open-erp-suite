@@ -4,6 +4,8 @@
 of each option and the source that supports it (spec C.2, C.3). The texts
 are ours; they summarise the sources the spec names."""
 
+# Constants: there is no env here, and the texts are translated when shown.
+# pylint: disable=prefer-env-translation
 from odoo.tools.translate import LazyTranslate
 
 _lt = LazyTranslate(__name__)

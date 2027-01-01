@@ -760,7 +760,10 @@ class AccountCryptoExchangeAccount(models.Model):
                 self.env._("Network call blocked during tests"),
                 False,
             )
-        return requests.request(method, url, **kwargs)  # pragma: no cover
+        timeout = kwargs.pop("timeout", None) or 30
+        return requests.request(  # pragma: no cover
+            method, url, timeout=timeout, **kwargs
+        )
 
     # ------------------------------------------------------------------
     # the interface of F.2; connector modules override each method and

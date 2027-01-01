@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 open-erp-suite contributors
+     License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl). -->
+<odoo noupdate="1">
+    <!-- R73 -->
+    <record id="ir_cron_charge_expire_remind" model="ir.cron">
+        <field name="name">Charges: expiries and reminders</field>
+        <field name="model_id" ref="model_payment_charge_request" />
+        <field name="state">code</field>
+        <field name="code">model._cron_expire_and_remind()</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">hours</field>
+        <field name="active" eval="True" />
+    </record>
+</odoo>
