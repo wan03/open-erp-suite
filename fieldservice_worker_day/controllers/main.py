@@ -30,9 +30,15 @@ class FsmDayController(http.Controller):
             {"app_id": APP_ID, "path": APP_PATH, "app_name": "Mi jornada"}
         )
         request.update_context(lang=lang if lang.startswith("es_") else DAY_LANG)
+        env = request.env
         return request.render(
             "fieldservice_worker_day.day_page",
-            {"manifest_url": manifest_url, "app_path": APP_PATH},
+            {
+                "manifest_url": manifest_url,
+                "app_path": APP_PATH,
+                "title": env._("My day"),
+                "loading": env._("Loading…"),
+            },
         )
 
     @http.route(f"{APP_PATH}/api/day", type="jsonrpc", auth="user")

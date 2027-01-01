@@ -121,9 +121,7 @@ def build_day_data(cls):
             "fsm_day_material_ok": True,
         }
     )
-    cls.m3 = Product.create(
-        {"name": "Servicio de instalación", "type": "service"}
-    )
+    cls.m3 = Product.create({"name": "Servicio de instalación", "type": "service"})
     Order = env["fsm.order"]
 
     def order(name, location, person, start, **values):

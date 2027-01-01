@@ -66,9 +66,15 @@ class TestTranslations(TransactionCase):
             {"valid": "Válida", "superseded": "Sustituida"},
         )
         fields = env["res.company"].fields_get(
-            ["fsm_day_location_mode", "fsm_day_signer_id_mode", "fsm_day_directions_app"]
+            [
+                "fsm_day_location_mode",
+                "fsm_day_signer_id_mode",
+                "fsm_day_directions_app",
+            ]
         )
-        self.assertEqual(fields["fsm_day_location_mode"]["string"], "Ubicación del técnico")
+        self.assertEqual(
+            fields["fsm_day_location_mode"]["string"], "Ubicación del técnico"
+        )
         self.assertEqual(
             fields["fsm_day_signer_id_mode"]["string"], "Datos de quien firma en sitio"
         )

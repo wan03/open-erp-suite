@@ -25,22 +25,18 @@ class FsmDaySignature(models.Model):
     )
     company_id = fields.Many2one(related="order_id.company_id", store=True)
     signer_name = fields.Char(string="Signed by", readonly=True)
-    signer_id_number = fields.Char(
-        string="Identity card or passport", readonly=True
-    )
+    signer_id_number = fields.Char(string="Identity card or passport", readonly=True)
     image = fields.Binary(string="Signature", attachment=True, readonly=True)
     summary_json = fields.Text(string="Signed Summary", readonly=True)
     summary_sha256 = fields.Char(string="Summary SHA-256", readonly=True)
-    summary_file = fields.Binary(
-        string="Summary File", compute="_compute_summary_file"
-    )
+    summary_file = fields.Binary(compute="_compute_summary_file")
     summary_filename = fields.Char(compute="_compute_summary_file")
     captured_at = fields.Datetime(string="Signed on", readonly=True)
     captured_device_time = fields.Datetime(
         string="Signed on (phone time)", readonly=True
     )
     received_at = fields.Datetime(readonly=True)
-    device_id = fields.Char(string="Device", readonly=True)
+    device_id = fields.Char(readonly=True)
     device_seq = fields.Integer(string="Device Sequence", readonly=True)
     user_id = fields.Many2one("res.users", string="Technician", readonly=True)
     state = fields.Selection(
@@ -67,6 +63,4 @@ class FsmDaySignature(models.Model):
         tz = timezone(
             self.order_id.company_id.partner_id.tz or self.env.user.tz or "UTC"
         )
-        return (
-            utc.localize(self.captured_at).astimezone(tz).strftime("%d/%m/%Y %H:%M")
-        )
+        return utc.localize(self.captured_at).astimezone(tz).strftime("%d/%m/%Y %H:%M")

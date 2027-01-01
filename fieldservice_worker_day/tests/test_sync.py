@@ -2,6 +2,7 @@
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
 
 import json
+import random
 
 from odoo.exceptions import ValidationError
 from odoo.tests import tagged
@@ -52,9 +53,7 @@ class TestSync(DayCase):
             self.sync(
                 [
                     self.answer(self.o1, self.q(2), 700, id="c3"),
-                    self.answer(
-                        self.o1, q3, self.option(q3, "Limpio").id, id="c4"
-                    ),
+                    self.answer(self.o1, q3, self.option(q3, "Limpio").id, id="c4"),
                 ]
             )
         )
@@ -82,13 +81,17 @@ class TestSync(DayCase):
                     self.answer(self.o1, q3, 999999, id="w5"),
                     self.answer(self.o1, self.q(5), 12, id="w6"),
                     self.answer(self.o1, self.q(5), "x" * 501, id="w7"),
-                    self.answer(self.o1, self.line(self.o1, "Inspección"), "yes", id="w8"),
+                    self.answer(
+                        self.o1, self.line(self.o1, "Inspección"), "yes", id="w8"
+                    ),
                     self.change("answer", self.o1, {"value": "yes"}, id="w9"),
                     self.answer(self.o1, other_option, "yes", id="w10"),
                 ]
             )
         )
-        states = {key: (value["state"], value["code"]) for key, value in results.items()}
+        states = {
+            key: (value["state"], value["code"]) for key, value in results.items()
+        }
         self.assertEqual(
             states,
             {
@@ -136,7 +139,6 @@ class TestSync(DayCase):
     def test_28_photo_blob(self):
         """Test 28 (R85, R19): a file whose hash does not match is not kept;
         the same id with the right hash is applied once."""
-        q3 = self.q(3)
         self.answer_all(q3="Dañado")
         raw = jpeg_bytes(400, 300) + b"\0" * (200 * 1024)
         fields = self.photo_fields(self.o1, self.q(4), raw, id="p1")
@@ -173,8 +175,18 @@ class TestSync(DayCase):
         kept = self.kept(result)
         self.assertEqual(kept.order_id, self.o1)
         self.assertEqual(kept.attachment_ids.raw, raw)
-        self.assertEqual(kept.attachment_ids.mimetype, "application/octet-stream")
+        self.assertEqual(kept.attachment_ids.mimetype, "application/pdf")
         self.assertIn(kept, self.o1.fsm_day_unapplied_change_ids)
+        # A page posing as a photo is kept as plain text, never served as a
+        # page.
+        page = b"<html><body><script>alert(1)</script></body></html>"
+        result = self.blob(
+            self.photo_fields(self.o1, self.q(4), page, id="p-html"),
+            page,
+            filename="filtro.jpg",
+        )
+        self.assertEqual(result["code"], "invalid_value")
+        self.assertEqual(self.kept(result).attachment_ids.mimetype, "text/plain")
 
     def test_28_photo_removed(self):
         """R52, section R: a photo is removed by attachment id or by the id
@@ -221,9 +233,7 @@ class TestSync(DayCase):
             {"value_number": 250, "value_number_set": True}
         )
         self.assertEqual(self.q(2).version, 1)
-        result = self.sync_one(
-            self.answer(self.o1, self.q(2), 245.5, base_version=0)
-        )
+        result = self.sync_one(self.answer(self.o1, self.q(2), 245.5, base_version=0))
         self.assertEqual(result["state"], "applied")
         self.assertEqual(self.q(2).value_number, 245.5)
         bodies = self.o1.message_ids.mapped("body")
@@ -239,7 +249,9 @@ class TestSync(DayCase):
             self.o1.worksheet_log_ids.mapped("new_value"), ["245.5 psi", "250.0 psi"]
         )
         result = self.sync_one(
-            self.change("notes", self.o1, {"text": "Se limpió el filtro.\nTodo <b>bien</b>."})
+            self.change(
+                "notes", self.o1, {"text": "Se limpió el filtro.\nTodo <b>bien</b>."}
+            )
         )
         self.assertEqual(result["state"], "applied")
         self.assertEqual(
@@ -254,7 +266,10 @@ class TestSync(DayCase):
         self.sync_one(self.change("notes", self.o1, {"text": "Nota del técnico"}))
         self.assertEqual(str(self.o1.resolution), "<p>Nota del técnico</p>")
         self.assertTrue(
-            any("Nota de la oficina" in str(body) for body in self.o1.message_ids.mapped("body"))
+            any(
+                "Nota de la oficina" in str(body)
+                for body in self.o1.message_ids.mapped("body")
+            )
         )
         result = self.sync_one(self.change("notes", self.o1, {"text": "x" * 5001}))
         self.assertEqual(result["code"], "invalid_value")
@@ -395,7 +410,9 @@ class TestSync(DayCase):
         """Test 45 (R87): a blob over 10 MB is refused and its file is not
         kept; the office still sees that it came."""
         self.answer_all(q3="Dañado")
-        raw = jpeg_bytes() + b"\0" * (11 * 1024 * 1024)
+        # Photo-like bytes (werkzeug 2.0 keeps a run without line breaks
+        # in memory and refuses it with its own 413 before our code runs).
+        raw = jpeg_bytes() + random.Random(45).randbytes(11 * 1024 * 1024)
         result = self.blob(
             self.photo_fields(self.o1, self.q(4), raw, sha256=sha256(raw)), raw
         )
@@ -415,7 +432,11 @@ class TestSync(DayCase):
             pending={
                 "total": 3,
                 "orders": [
-                    {"order_id": self.o1.id, "count": 3, "oldest": "2027-03-15T11:42:00Z"},
+                    {
+                        "order_id": self.o1.id,
+                        "count": 3,
+                        "oldest": "2027-03-15T11:42:00Z",
+                    },
                     {"order_id": "nada", "count": 1},
                     {"order_id": 987654321, "count": 2},
                 ],

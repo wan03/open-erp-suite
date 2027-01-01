@@ -38,8 +38,7 @@ class ResCompany(models.Model):
     fsm_day_signature_statement = fields.Text(
         string="Text with the signature",
         translate=True,
-        help="Shown to the customer above the signature pad. Empty: the "
-        "standard text.",
+        help="Shown to the customer above the signature pad. Empty: the standard text.",
     )
 
     def _fsm_signature_statement_text(self):
@@ -57,3 +56,34 @@ class ResCompany(models.Model):
             and self.fsm_day_location_mode
             and self.fsm_day_signer_id_mode
         )
+
+    def _fsm_legal_settings(self):
+        """R34: changes of L2 and L3 are kept as decisions too."""
+        settings = super()._fsm_legal_settings()
+        only_needed = self.env._(
+            "Law 172-13, art. 5, item 8: only data that are adequate, relevant "
+            "and not excessive."
+        )
+        settings["fsm_day_location_mode"] = {
+            "fields": ["fsm_day_location_mode"],
+            "sources": {
+                "none": only_needed,
+                "events": self.env._(
+                    "Law 172-13, art. 27, item 4: no consent is needed for data "
+                    "of an employment or contractual relationship that are "
+                    "necessary for it; art. 5, item 3: duty to inform."
+                ),
+            },
+        }
+        settings["fsm_day_signer_id_mode"] = {
+            "fields": ["fsm_day_signer_id_mode"],
+            "sources": {
+                "name": only_needed,
+                "name_id": self.env._(
+                    "Law 172-13, art. 5, item 2, letter a: data adequate and "
+                    "relevant to the purpose; art. 27, item 4: data of a "
+                    "commercial or contractual relationship necessary for it."
+                ),
+            },
+        }
+        return settings

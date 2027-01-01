@@ -15,7 +15,7 @@ class FsmDayDevice(models.Model):
     user_id = fields.Many2one(
         "res.users", string="Technician", required=True, index=True, readonly=True
     )
-    device_id = fields.Char(string="Device", required=True, readonly=True)
+    device_id = fields.Char(required=True, readonly=True)
     app_version = fields.Char(readonly=True)
     last_seen = fields.Datetime(string="Last Connection", readonly=True)
     pending_count = fields.Integer(string="Unsent Changes", readonly=True)

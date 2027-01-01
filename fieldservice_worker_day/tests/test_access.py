@@ -48,8 +48,7 @@ class TestAccess(DayCase):
         """R37: only an active worker makes an order own."""
         self.p_ana.active = False
         self.assertFalse(
-            self.env["fsm.order"].with_user(self.user_ana).search([])
-            & self.all_orders
+            self.env["fsm.order"].with_user(self.user_ana).search([]) & self.all_orders
         )
 
     def test_20_own_rule_on_day_records(self):
@@ -124,6 +123,11 @@ class TestAccess(DayCase):
         self.assertEqual(query["app_id"], ["fieldservice_worker_day"])
         self.assertEqual(query["path"], ["/mi-dia"])
         self.assertEqual(query["app_name"], ["Mi jornada"])
+        self.assertEqual(page.xpath("//title/text()"), ["Mi jornada"])
+        self.assertEqual(
+            page.xpath("//p[@class='o_fsm_day_loading']/text()"), ["Cargando…"]
+        )
+        # R99: the shell holds no data of the user.
         self.assertNotIn(b"Ana Rosario", response.content)
 
     def test_22_gate_uses_default_company(self):

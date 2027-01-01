@@ -50,7 +50,11 @@ class TestSignatureAndMaterials(DayCase):
                     self.change(
                         "material_add",
                         self.o1,
-                        {"material": "mat-4", "description": "Cinta aislante", "quantity": 1},
+                        {
+                            "material": "mat-4",
+                            "description": "Cinta aislante",
+                            "quantity": 1,
+                        },
                         id="m4",
                     ),
                 ]
@@ -59,7 +63,10 @@ class TestSignatureAndMaterials(DayCase):
         self.assertEqual(results["m1"]["state"], "applied")
         self.assertEqual(
             (results["m3"]["code"], results["m3"]["message"]),
-            ("invalid_value", "Este producto no está disponible para servicio de campo."),
+            (
+                "invalid_value",
+                "Este producto no está disponible para servicio de campo.",
+            ),
         )
         self.assertEqual(
             results["m2"]["message"], "La cantidad debe ser mayor que cero."
@@ -89,7 +96,9 @@ class TestSignatureAndMaterials(DayCase):
             self.change("material_remove", self.o1, {"material": "mat-4"})
         )
         self.assertTrue(result["data"]["removed"])
-        self.assertEqual(self.o1.fsm_day_material_ids.mapped("name"), ["Filtro de aire 20x25"])
+        self.assertEqual(
+            self.o1.fsm_day_material_ids.mapped("name"), ["Filtro de aire 20x25"]
+        )
         self.assertTrue(
             self.env["fsm.day.material"]
             .with_context(active_test=False)
@@ -248,7 +257,9 @@ class TestSignatureAndMaterials(DayCase):
         message until the signature; then the order is completed at the
         corrected time and the running interval stops."""
         self.answer_all()
-        self.sync_one(self.change("timer_start", self.o1, device_time="2027-03-15T11:00:00Z"))
+        self.sync_one(
+            self.change("timer_start", self.o1, device_time="2027-03-15T11:00:00Z")
+        )
         result = self.sync_one(self.change("complete", self.o1))
         self.assertEqual(
             (result["state"], result["code"], result["message"]),
@@ -327,9 +338,13 @@ class TestSignatureAndMaterials(DayCase):
             [],
             pending={"total": 1, "orders": [{"order_id": self.o1.id, "count": 1}]},
         )
-        lines = self.o1.with_context(tz="America/Santo_Domingo")._fsm_completion_info_lines()
+        lines = self.o1.with_context(
+            tz="America/Santo_Domingo"
+        )._fsm_completion_info_lines()
         self.assertEqual(len(lines), 1)
-        self.assertTrue(lines[0].startswith("Teléfono de Ana Rosario: 1 cambio sin enviar"))
+        self.assertTrue(
+            lines[0].startswith("Teléfono de Ana Rosario: 1 cambio sin enviar")
+        )
 
     def test_40_location(self):
         """Test 40 (R104, R105): positions at start and completion only
@@ -338,7 +353,13 @@ class TestSignatureAndMaterials(DayCase):
             self.change(
                 "timer_start",
                 self.o1,
-                {"location": {"latitude": 19.4517, "longitude": -70.697, "accuracy": 25}},
+                {
+                    "location": {
+                        "latitude": 19.4517,
+                        "longitude": -70.697,
+                        "accuracy": 25,
+                    }
+                },
             )
         )
         checkpoint = self.o1.fsm_day_checkpoint_ids
@@ -410,7 +431,9 @@ class TestSignatureAndMaterials(DayCase):
             )
         )
         self.sign(self.o1)
-        self.assertEqual(self.sync_one(self.change("complete", self.o1))["state"], "applied")
+        self.assertEqual(
+            self.sync_one(self.change("complete", self.o1))["state"], "applied"
+        )
         self.assertEqual(str(self.o1.worksheet_id.retention_until), "2037-03-15")
         message = "Esta hoja de trabajo se conserva hasta el 15/03/2037."
         with self.assertRaisesText(UserError, message):

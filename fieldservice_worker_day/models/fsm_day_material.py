@@ -23,14 +23,14 @@ class FsmDayMaterial(models.Model):
     uom_id = fields.Many2one("uom.uom", string="Unit", readonly=True)
     user_id = fields.Many2one("res.users", string="Technician", readonly=True)
     client_id = fields.Char(string="Phone Reference", readonly=True, index=True)
-    device_id = fields.Char(string="Device", readonly=True)
+    device_id = fields.Char(readonly=True)
     active = fields.Boolean(default=True, readonly=True)
     name = fields.Char(compute="_compute_name")
 
     @api.depends("product_id", "description")
     def _compute_name(self):
         for material in self:
-            material.name = material.product_id.display_name or material.description
+            material.name = material.product_id.name or material.description
 
     def _fsm_day_quantity_text(self):
         """R2, R67: the quantity with a dot and no trailing zeros."""

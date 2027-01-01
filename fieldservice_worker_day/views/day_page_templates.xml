@@ -13,13 +13,13 @@
                     name="viewport"
                     content="width=device-width, initial-scale=1, viewport-fit=cover"
                 />
-                <title>My day</title>
+                <title t-out="title" />
                 <link rel="manifest" t-att-href="manifest_url" />
                 <t t-call="fieldservice_worker_day.day_page_assets" />
             </head>
             <body class="o_fsm_day">
                 <main id="fsm_day_root" t-att-data-app-path="app_path">
-                    <p class="o_fsm_day_loading">Loading…</p>
+                    <p class="o_fsm_day_loading" t-out="loading" />
                 </main>
             </body>
         </html>

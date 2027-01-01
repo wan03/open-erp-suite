@@ -16,6 +16,9 @@ class TestDay(DayCase):
         """C2 with an order OS-0201 of ANA at 16:00 UTC (test 24)."""
         c2 = make_company(self.env, "Otra Empresa Ejemplo SRL")
         self.user_ana.company_ids = [(4, c2.id)]
+        team = self.env["fsm.team"].create(
+            {"name": "Equipo Norte", "company_id": c2.id}
+        )
         location = (
             self.env["fsm.location"]
             .with_company(c2)
@@ -28,18 +31,15 @@ class TestDay(DayCase):
                 }
             )
         )
-        order = (
-            self.env["fsm.order"]
-            .with_company(c2)
-            .create(
-                {
-                    "name": "OS-0201",
-                    "company_id": c2.id,
-                    "location_id": location.id,
-                    "person_id": self.p_ana.id,
-                    "scheduled_date_start": datetime(2027, 3, 15, 16, 0),
-                }
-            )
+        order = self.env["fsm.order"].create(
+            {
+                "name": "OS-0201",
+                "company_id": c2.id,
+                "team_id": team.id,
+                "location_id": location.id,
+                "person_id": self.p_ana.id,
+                "scheduled_date_start": datetime(2027, 3, 15, 16, 0),
+            }
         )
         return c2, order
 
@@ -53,7 +53,11 @@ class TestDay(DayCase):
         self.assertEqual(day["server_time"], "2027-03-15T12:00:00Z")
         self.assertEqual(
             day["user"],
-            {"id": self.user_ana.id, "name": "Ana Rosario", "tz": "America/Santo_Domingo"},
+            {
+                "id": self.user_ana.id,
+                "name": "Ana Rosario",
+                "tz": "America/Santo_Domingo",
+            },
         )
         sections = {}
         for order in day["orders"]:
@@ -108,7 +112,9 @@ class TestDay(DayCase):
         q3 = self.q(3)
         self.answer_all(q3="Dañado")
         o1 = self.order_of(self.day(), self.o1)
-        self.assertEqual(o1["worksheet"]["template"], "Mantenimiento de aire acondicionado")
+        self.assertEqual(
+            o1["worksheet"]["template"], "Mantenimiento de aire acondicionado"
+        )
         lines = {line["label"]: line for line in o1["worksheet"]["lines"]}
         self.assertEqual(
             [line["kind"] for line in o1["worksheet"]["lines"]],

@@ -44,7 +44,9 @@ class TestOffice(DayCase):
 
     def test_r32_settings(self):
         """R32: the settings form writes L2 and L3 through the company."""
-        form = Form(self.env["res.config.settings"].with_user(self.user_jefe).sudo())
+        # Community lets only administrators save settings.
+        self.user_jefe.group_ids = [(4, self.env.ref("base.group_system").id)]
+        form = Form(self.env["res.config.settings"].with_user(self.user_jefe))
         self.assertEqual(form.fsm_day_location_mode, "events")
         form.fsm_day_location_mode = "none"
         form.fsm_day_directions_app = "geo"
@@ -63,6 +65,8 @@ class TestOffice(DayCase):
             .new_value,
             "none",
         )
+        arch = self.env["res.config.settings"].get_view(view_type="form")["arch"]
+        self.assertIn("fsm_day_signer_id_mode", arch)
 
     def test_gc_changes(self):
         """Section "Data": applied changes older than 90 days and resolved
@@ -89,7 +93,11 @@ class TestOffice(DayCase):
     def test_r102_views(self):
         """R102, R103: the order form, with the office's tabs, and the
         search filters load for a dispatcher."""
-        arch = self.env["fsm.order"].with_user(self.user_marta).get_view(view_type="form")["arch"]
+        arch = (
+            self.env["fsm.order"]
+            .with_user(self.user_marta)
+            .get_view(view_type="form")["arch"]
+        )
         for page in (
             "fsm_day_time_page",
             "fsm_day_material_page",

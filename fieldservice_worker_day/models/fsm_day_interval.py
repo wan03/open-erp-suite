@@ -34,7 +34,7 @@ class FsmDayInterval(models.Model):
         "res.users", string="Technician", required=True, index=True, readonly=True
     )
     employee_id = fields.Many2one("hr.employee", readonly=True)
-    device_id = fields.Char(string="Device", readonly=True)
+    device_id = fields.Char(readonly=True)
     start = fields.Datetime(required=True)
     stop = fields.Datetime()
     start_device = fields.Datetime(string="Start (phone time)", readonly=True)

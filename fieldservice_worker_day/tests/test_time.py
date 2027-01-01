@@ -77,7 +77,9 @@ class TestTime(DayCase):
     def test_29_small_offset_used_as_sent(self):
         """Test 29 (R60): 90 seconds behind is within tolerance."""
         self.timer("timer_start", self.o1, "2027-03-15T11:58:30Z")
-        self.assertEqual(self.intervals(self.o1).start, datetime(2027, 3, 15, 11, 58, 30))
+        self.assertEqual(
+            self.intervals(self.o1).start, datetime(2027, 3, 15, 11, 58, 30)
+        )
 
     def test_29_phone_clock_hours_ahead(self):
         """R60: a phone three hours ahead; a time after the moment the
@@ -116,20 +118,28 @@ class TestTime(DayCase):
         )
         self.assertFalse(self.o3.timesheet_ids)
         # 13 hours on O1.
-        self.timer("timer_start", self.o1, "2027-03-14T23:00:00Z", sent="2027-03-15T12:00:00Z")
+        self.timer(
+            "timer_start", self.o1, "2027-03-14T23:00:00Z", sent="2027-03-15T12:00:00Z"
+        )
         self.timer("timer_stop", self.o1, "2027-03-15T12:00:00Z")
         long = self.intervals(self.o1)
         self.assertEqual(long.state, "to_review")
         self.assertEqual(long.review_reason, "Intervalo de más de 12 horas.")
         # 40 seconds.
-        self.timer("timer_start", self.o1, "2027-03-15T11:59:00Z", sent="2027-03-15T12:00:00Z")
-        self.timer("timer_stop", self.o1, "2027-03-15T11:59:40Z", sent="2027-03-15T12:00:00Z")
+        self.timer(
+            "timer_start", self.o1, "2027-03-15T11:59:00Z", sent="2027-03-15T12:00:00Z"
+        )
+        self.timer(
+            "timer_stop", self.o1, "2027-03-15T11:59:40Z", sent="2027-03-15T12:00:00Z"
+        )
         short = self.intervals(self.o1) - long
         self.assertEqual(short.state, "too_short")
         self.assertFalse(self.o1.timesheet_ids)
         # O2 without a project.
         self.o2.project_id = False
-        self.timer("timer_start", self.o2, "2027-03-15T11:00:00Z", sent="2027-03-15T12:00:00Z")
+        self.timer(
+            "timer_start", self.o2, "2027-03-15T11:00:00Z", sent="2027-03-15T12:00:00Z"
+        )
         self.timer("timer_stop", self.o2, "2027-03-15T12:00:00Z")
         self.assertEqual(
             self.intervals(self.o2).review_reason, "La orden no tiene proyecto."
@@ -159,10 +169,18 @@ class TestTime(DayCase):
         with freeze_time("2027-03-15 12:45:00"):
             answer = self.sync(
                 [
-                    self.change("timer_start", self.o1, device_time="2027-03-15T12:00:00Z"),
-                    self.change("timer_start", self.o2, device_time="2027-03-15T12:20:00Z"),
-                    self.change("timer_stop", self.o2, device_time="2027-03-15T12:30:00Z"),
-                    self.change("timer_start", self.o2, device_time="2027-03-15T12:40:00Z"),
+                    self.change(
+                        "timer_start", self.o1, device_time="2027-03-15T12:00:00Z"
+                    ),
+                    self.change(
+                        "timer_start", self.o2, device_time="2027-03-15T12:20:00Z"
+                    ),
+                    self.change(
+                        "timer_stop", self.o2, device_time="2027-03-15T12:30:00Z"
+                    ),
+                    self.change(
+                        "timer_start", self.o2, device_time="2027-03-15T12:40:00Z"
+                    ),
                 ],
                 device_time="2027-03-15T12:45:00Z",
             )

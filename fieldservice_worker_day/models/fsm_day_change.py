@@ -36,7 +36,7 @@ class FsmDayChange(models.Model):
     user_id = fields.Many2one(
         "res.users", string="Technician", required=True, index=True, readonly=True
     )
-    device_id = fields.Char(string="Device", readonly=True)
+    device_id = fields.Char(readonly=True)
     client_id = fields.Char(string="Change", required=True, readonly=True)
     device_seq = fields.Integer(string="Device Sequence", readonly=True)
     order_id = fields.Many2one(

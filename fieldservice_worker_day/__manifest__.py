@@ -33,6 +33,9 @@
     ],
     "assets": {
         "web.assets_tests": [
+            # sign_oca 19.0.1.1.0.2 still ships a pre-17 tour that requires
+            # the removed "web_tour.tour" module; it breaks every tour.
+            ("remove", "sign_oca/static/src/tests/sign_tour.esm.js"),
             "fieldservice_worker_day/static/src/js/tours/"
             "fieldservice_worker_day_office_tour.esm.js",
         ],
