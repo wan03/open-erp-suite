@@ -1,0 +1,947 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* l10n_do_payroll_profit_sharing
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2027-01-01 05:22+0000\n"
+"PO-Revision-Date: 2027-01-01 05:22+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+
+#. module: l10n_do_payroll_profit_sharing
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll_profit_sharing.report_profit_sharing
+msgid "(RNC"
+msgstr "(RNC"
+
+#. module: l10n_do_payroll_profit_sharing
+#: model:l10n_do.payroll.decision,condition:l10n_do_payroll_profit_sharing.decision_dp4
+msgid ""
+"A payslip pays both profit sharing (DO_BONIF) and incentives and bonuses "
+"(DO_INC). Once answered, the answer applies to every payslip with DO_INC."
+msgstr ""
+"Una nómina paga a la vez participación en los beneficios (DO_BONIF) e "
+"incentivos y bonos (DO_INC). Una vez respondida, la respuesta se aplica a "
+"toda nómina con DO_INC."
+
+#. module: l10n_do_payroll_profit_sharing
+#: model:l10n_do.payroll.decision,condition:l10n_do_payroll_profit_sharing.decision_dp1
+msgid ""
+"A run has a worker employed the whole fiscal year under indefinite versions "
+"with one year or more of service."
+msgstr ""
+"Un cálculo tiene un trabajador que trabajó todo el ejercicio por tiempo "
+"indefinido y con un año o más de servicio."
+
+#. module: l10n_do_payroll_profit_sharing
+#: model:ir.model.fields,field_description:l10n_do_payroll_profit_sharing.field_l10n_do_payroll_profit_sharing__message_needaction
+msgid "Action Needed"
+msgstr "Acción necesaria"
+
+#. module: l10n_do_payroll_profit_sharing
+#: model:ir.model.fields,field_description:l10n_do_payroll_profit_sharing.field_l10n_do_payroll_profit_sharing_decision__adviser
+msgid "Advised by"
+msgstr "Asesorado por"
+
+#. module: l10n_do_payroll_profit_sharing
+#: model:ir.model.fields,field_description:l10n_do_payroll_profit_sharing.field_l10n_do_payroll_profit_sharing__amount_to_share
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll_profit_sharing.report_profit_sharing
+msgid "Amount to share"
+msgstr "Monto a repartir"
+
+#. module: l10n_do_payroll_profit_sharing
+#: model:ir.model.fields,field_description:l10n_do_payroll_profit_sharing.field_l10n_do_payroll_profit_sharing_decision__answer_id
+msgid "Answer"
+msgstr "Respuesta"
+
+#. module: l10n_do_payroll_profit_sharing
+#: model:ir.model.fields,field_description:l10n_do_payroll_profit_sharing.field_l10n_do_payroll_profit_sharing_decision__date_from
+msgid "Applies from"
+msgstr "Se aplica desde"
+
+#. module: l10n_do_payroll_profit_sharing
+#: model:l10n_do.payroll.decision.option,name:l10n_do_payroll_profit_sharing.decision_dp2_cierre
+msgid "At the close of the fiscal year (or on leaving)"
+msgstr "Al cierre del ejercicio (o a la salida)"
+
+#. module: l10n_do_payroll_profit_sharing
+#: model:ir.model.fields,field_description:l10n_do_payroll_profit_sharing.field_l10n_do_payroll_profit_sharing__message_attachment_count
+msgid "Attachment Count"
+msgstr "Número de adjuntos"
+
+#. module: l10n_do_payroll_profit_sharing
+#. odoo-python
+#: code:addons/l10n_do_payroll_profit_sharing/models/profit_sharing.py:0
+msgid ""
+"Because of rounding, what is shared differs from the amount to share by "
+"%(difference)s."
+msgstr ""
+"Por redondeo, lo repartido difiere del monto a repartir en %(difference)s."
+
+#. module: l10n_do_payroll_profit_sharing
+#: model:ir.model.fields,field_description:l10n_do_payroll_profit_sharing.field_l10n_do_payroll_profit_sharing__report_attachment_id
+msgid "Calculation"
+msgstr "Cálculo"
+
+#. module: l10n_do_payroll_profit_sharing
+#: model:ir.model.fields,field_description:l10n_do_payroll_profit_sharing.field_l10n_do_payroll_profit_sharing_line__cap
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll_profit_sharing.report_profit_sharing
+msgid "Cap"
+msgstr "Tope"
+
+#. module: l10n_do_payroll_profit_sharing
+#: model:ir.model,name:l10n_do_payroll_profit_sharing.model_l10n_do_payroll_profit_sharing_check
+msgid "Check of a profit sharing calculation"
+msgstr "Comprobación de un cálculo de participación en los beneficios"
+
+#. module: l10n_do_payroll_profit_sharing
+#: model:ir.model.fields,field_description:l10n_do_payroll_profit_sharing.field_l10n_do_payroll_profit_sharing__check_ids
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll_profit_sharing.profit_sharing_view_form
+msgid "Checks"
+msgstr "Comprobaciones"
+
+#. module: l10n_do_payroll_profit_sharing
+#: model:ir.model.fields,field_description:l10n_do_payroll_profit_sharing.field_l10n_do_payroll_profit_sharing_check__code
+#: model:ir.model.fields,field_description:l10n_do_payroll_profit_sharing.field_l10n_do_payroll_profit_sharing_decision__code
+msgid "Code"
+msgstr "Código"
+
+#. module: l10n_do_payroll_profit_sharing
+#: model:ir.model.fields,field_description:l10n_do_payroll_profit_sharing.field_l10n_do_payroll_profit_sharing__company_id
+#: model:ir.model.fields,field_description:l10n_do_payroll_profit_sharing.field_l10n_do_payroll_profit_sharing_check__company_id
+#: model:ir.model.fields,field_description:l10n_do_payroll_profit_sharing.field_l10n_do_payroll_profit_sharing_decision__company_id
+#: model:ir.model.fields,field_description:l10n_do_payroll_profit_sharing.field_l10n_do_payroll_profit_sharing_line__company_id
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll_profit_sharing.report_profit_sharing
+msgid "Company"
+msgstr "Empresa"
+
+#. module: l10n_do_payroll_profit_sharing
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll_profit_sharing.profit_sharing_view_form
+msgid "Compute"
+msgstr "Calcular"
+
+#. module: l10n_do_payroll_profit_sharing
+#. odoo-python
+#: code:addons/l10n_do_payroll_profit_sharing/models/profit_sharing.py:0
+msgid "Compute the profit sharing before confirming it."
+msgstr "Calcule la participación en los beneficios antes de confirmarla."
+
+#. module: l10n_do_payroll_profit_sharing
+#: model:ir.model.fields.selection,name:l10n_do_payroll_profit_sharing.selection__l10n_do_payroll_profit_sharing__state__computed
+msgid "Computed"
+msgstr "Calculado"
+
+#. module: l10n_do_payroll_profit_sharing
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll_profit_sharing.profit_sharing_view_form
+msgid "Confirm"
+msgstr "Confirmar"
+
+#. module: l10n_do_payroll_profit_sharing
+#: model:ir.model.fields.selection,name:l10n_do_payroll_profit_sharing.selection__l10n_do_payroll_profit_sharing__state__confirmed
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll_profit_sharing.profit_sharing_view_search
+msgid "Confirmed"
+msgstr "Confirmado"
+
+#. module: l10n_do_payroll_profit_sharing
+#: model:ir.model.fields,field_description:l10n_do_payroll_profit_sharing.field_l10n_do_payroll_profit_sharing__confirmed_by_id
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll_profit_sharing.report_profit_sharing
+msgid "Confirmed by"
+msgstr "Confirmado por"
+
+#. module: l10n_do_payroll_profit_sharing
+#: model:ir.model.fields,field_description:l10n_do_payroll_profit_sharing.field_l10n_do_payroll_profit_sharing__confirmed_at
+msgid "Confirmed on"
+msgstr "Confirmado el"
+
+#. module: l10n_do_payroll_profit_sharing
+#: model:ir.model,name:l10n_do_payroll_profit_sharing.model_hr_contract_type
+msgid "Contract Type"
+msgstr "Tipo de contrato"
+
+#. module: l10n_do_payroll_profit_sharing
+#: model:ir.actions.act_window,name:l10n_do_payroll_profit_sharing.action_contract_types
+#: model:ir.ui.menu,name:l10n_do_payroll_profit_sharing.menu_contract_types
+msgid "Contract types"
+msgstr "Tipos de contrato"
+
+#. module: l10n_do_payroll_profit_sharing
+#: model:ir.model.fields,field_description:l10n_do_payroll_profit_sharing.field_l10n_do_payroll_profit_sharing__correction_ids
+msgid "Corrections"
+msgstr "Correcciones"
+
+#. module: l10n_do_payroll_profit_sharing
+#: model:ir.model.fields,field_description:l10n_do_payroll_profit_sharing.field_l10n_do_payroll_profit_sharing__corrects_id
+msgid "Corrects"
+msgstr "Corrige a"
+
+#. module: l10n_do_payroll_profit_sharing
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll_profit_sharing.profit_sharing_view_form
+msgid "Create correction"
+msgstr "Crear corrección"
+
+#. module: l10n_do_payroll_profit_sharing
+#: model:ir.model.fields,field_description:l10n_do_payroll_profit_sharing.field_l10n_do_payroll_profit_sharing__create_uid
+#: model:ir.model.fields,field_description:l10n_do_payroll_profit_sharing.field_l10n_do_payroll_profit_sharing_check__create_uid
+#: model:ir.model.fields,field_description:l10n_do_payroll_profit_sharing.field_l10n_do_payroll_profit_sharing_decision__create_uid
+#: model:ir.model.fields,field_description:l10n_do_payroll_profit_sharing.field_l10n_do_payroll_profit_sharing_line__create_uid
+msgid "Created by"
+msgstr "Creado por"
+
+#. module: l10n_do_payroll_profit_sharing
+#: model:ir.model.fields,field_description:l10n_do_payroll_profit_sharing.field_l10n_do_payroll_profit_sharing__create_date
+#: model:ir.model.fields,field_description:l10n_do_payroll_profit_sharing.field_l10n_do_payroll_profit_sharing_check__create_date
+#: model:ir.model.fields,field_description:l10n_do_payroll_profit_sharing.field_l10n_do_payroll_profit_sharing_decision__create_date
+#: model:ir.model.fields,field_description:l10n_do_payroll_profit_sharing.field_l10n_do_payroll_profit_sharing_line__create_date
+msgid "Created on"
+msgstr "Creado el"
+
+#. module: l10n_do_payroll_profit_sharing
+#: model:ir.model.fields,field_description:l10n_do_payroll_profit_sharing.field_l10n_do_payroll_profit_sharing__currency_id
+msgid "Currency"
+msgstr "Moneda"
+
+#. module: l10n_do_payroll_profit_sharing
+#: model:ir.model.fields,field_description:l10n_do_payroll_profit_sharing.field_l10n_do_payroll_profit_sharing_line__daily_salary
+msgid "Daily Salary"
+msgstr "Salario diario"
+
+#. module: l10n_do_payroll_profit_sharing
+#: model:ir.model.fields,field_description:l10n_do_payroll_profit_sharing.field_l10n_do_payroll_profit_sharing__divisor
+msgid "Daily divisor"
+msgstr "Divisor diario"
+
+#. module: l10n_do_payroll_profit_sharing
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll_profit_sharing.report_profit_sharing
+msgid "Daily salary"
+msgstr "Salario diario"
+
+#. module: l10n_do_payroll_profit_sharing
+#: model:ir.model.fields,field_description:l10n_do_payroll_profit_sharing.field_l10n_do_payroll_profit_sharing_line__days
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll_profit_sharing.report_profit_sharing
+msgid "Days"
+msgstr "Días"
+
+#. module: l10n_do_payroll_profit_sharing
+#: model:ir.model,name:l10n_do_payroll_profit_sharing.model_l10n_do_payroll_profit_sharing_decision
+msgid "Decision used by a profit sharing calculation"
+msgstr "Decisión usada por un cálculo de participación en los beneficios"
+
+#. module: l10n_do_payroll_profit_sharing
+#: model:ir.model.fields,field_description:l10n_do_payroll_profit_sharing.field_l10n_do_payroll_profit_sharing__decision_ids
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll_profit_sharing.profit_sharing_view_form
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll_profit_sharing.report_profit_sharing
+msgid "Decisions used"
+msgstr "Decisiones usadas"
+
+#. module: l10n_do_payroll_profit_sharing
+#: model:ir.model.fields,field_description:l10n_do_payroll_profit_sharing.field_base_time_parameter__display_name
+#: model:ir.model.fields,field_description:l10n_do_payroll_profit_sharing.field_hr_contract_type__display_name
+#: model:ir.model.fields,field_description:l10n_do_payroll_profit_sharing.field_l10n_do_payroll_profit_sharing__display_name
+#: model:ir.model.fields,field_description:l10n_do_payroll_profit_sharing.field_l10n_do_payroll_profit_sharing_check__display_name
+#: model:ir.model.fields,field_description:l10n_do_payroll_profit_sharing.field_l10n_do_payroll_profit_sharing_decision__display_name
+#: model:ir.model.fields,field_description:l10n_do_payroll_profit_sharing.field_l10n_do_payroll_profit_sharing_line__display_name
+#: model:ir.model.fields,field_description:l10n_do_payroll_profit_sharing.field_l10n_do_payroll_profit_sharing_part__display_name
+msgid "Display Name"
+msgstr "Nombre para mostrar"
+
+#. module: l10n_do_payroll_profit_sharing
+#: model:ir.model.fields,field_description:l10n_do_payroll_profit_sharing.field_l10n_do_payroll_profit_sharing__profit_attachment_ids
+msgid "Documents of the profit"
+msgstr "Documentos del beneficio"
+
+#. module: l10n_do_payroll_profit_sharing
+#: model:ir.model.fields.selection,name:l10n_do_payroll_profit_sharing.selection__l10n_do_payroll_profit_sharing__state__draft
+msgid "Draft"
+msgstr "Borrador"
+
+#. module: l10n_do_payroll_profit_sharing
+#: model:ir.model.fields,field_description:l10n_do_payroll_profit_sharing.field_l10n_do_payroll_profit_sharing_line__employee_id
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll_profit_sharing.profit_sharing_view_search
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll_profit_sharing.report_profit_sharing
+msgid "Employee"
+msgstr "Empleado"
+
+#. module: l10n_do_payroll_profit_sharing
+#: model:ir.model.fields,field_description:l10n_do_payroll_profit_sharing.field_l10n_do_payroll_profit_sharing_line__employee_name
+msgid "Employee Name"
+msgstr "Nombre del empleado"
+
+#. module: l10n_do_payroll_profit_sharing
+#: model:ir.model.fields.selection,name:l10n_do_payroll_profit_sharing.selection__l10n_do_payroll_profit_sharing_check__severity__error
+msgid "Error"
+msgstr "Error"
+
+#. module: l10n_do_payroll_profit_sharing
+#: model:l10n_do.payroll.decision,condition:l10n_do_payroll_profit_sharing.decision_dp2
+#: model:l10n_do.payroll.decision,condition:l10n_do_payroll_profit_sharing.decision_dp3
+msgid "Every profit sharing run."
+msgstr "Todo cálculo de participación en los beneficios."
+
+#. module: l10n_do_payroll_profit_sharing
+#: model:ir.model.fields,field_description:l10n_do_payroll_profit_sharing.field_l10n_do_payroll_profit_sharing__name
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll_profit_sharing.report_profit_sharing
+msgid "Fiscal year"
+msgstr "Ejercicio"
+
+#. module: l10n_do_payroll_profit_sharing
+#: model:ir.model.fields,field_description:l10n_do_payroll_profit_sharing.field_l10n_do_payroll_profit_sharing__date_to
+msgid "Fiscal year end"
+msgstr "Fin del ejercicio"
+
+#. module: l10n_do_payroll_profit_sharing
+#: model:ir.model.fields,field_description:l10n_do_payroll_profit_sharing.field_l10n_do_payroll_profit_sharing__date_from
+msgid "Fiscal year start"
+msgstr "Inicio del ejercicio"
+
+#. module: l10n_do_payroll_profit_sharing
+#: model:ir.model.fields,field_description:l10n_do_payroll_profit_sharing.field_l10n_do_payroll_profit_sharing__message_follower_ids
+msgid "Followers"
+msgstr "Seguidores"
+
+#. module: l10n_do_payroll_profit_sharing
+#: model:ir.model.fields,field_description:l10n_do_payroll_profit_sharing.field_l10n_do_payroll_profit_sharing__message_partner_ids
+msgid "Followers (Partners)"
+msgstr "Seguidores (contactos)"
+
+#. module: l10n_do_payroll_profit_sharing
+#: model:l10n_do.payroll.decision,question:l10n_do_payroll_profit_sharing.decision_dp1
+msgid ""
+"For a worker employed the whole fiscal year with one year or more of "
+"service, which daily salary sets the cap of their profit sharing?"
+msgstr ""
+"Para quien trabajó todo el ejercicio y tiene un año o más de servicio, ¿qué "
+"salario diario fija el tope de la participación?"
+
+#. module: l10n_do_payroll_profit_sharing
+#: model:ir.model.fields,field_description:l10n_do_payroll_profit_sharing.field_hr_contract_type__l10n_do_indefinite
+msgid "For an indefinite time (CT art. 223)"
+msgstr "Por tiempo indefinido (CT art. 223)"
+
+#. module: l10n_do_payroll_profit_sharing
+#. odoo-python
+#: code:addons/l10n_do_payroll_profit_sharing/models/profit_sharing.py:0
+msgid "Give the source of the net profit, for example the IR-2 return."
+msgstr ""
+"Indique la fuente del beneficio neto, por ejemplo la declaración IR-2."
+
+#. module: l10n_do_payroll_profit_sharing
+#: model:ir.model.fields,field_description:l10n_do_payroll_profit_sharing.field_l10n_do_payroll_profit_sharing__has_message
+msgid "Has Message"
+msgstr "Tiene mensaje"
+
+#. module: l10n_do_payroll_profit_sharing
+#: model:ir.model.fields,field_description:l10n_do_payroll_profit_sharing.field_base_time_parameter__id
+#: model:ir.model.fields,field_description:l10n_do_payroll_profit_sharing.field_hr_contract_type__id
+#: model:ir.model.fields,field_description:l10n_do_payroll_profit_sharing.field_l10n_do_payroll_profit_sharing__id
+#: model:ir.model.fields,field_description:l10n_do_payroll_profit_sharing.field_l10n_do_payroll_profit_sharing_check__id
+#: model:ir.model.fields,field_description:l10n_do_payroll_profit_sharing.field_l10n_do_payroll_profit_sharing_decision__id
+#: model:ir.model.fields,field_description:l10n_do_payroll_profit_sharing.field_l10n_do_payroll_profit_sharing_line__id
+#: model:ir.model.fields,field_description:l10n_do_payroll_profit_sharing.field_l10n_do_payroll_profit_sharing_part__id
+msgid "ID"
+msgstr "ID"
+
+#. module: l10n_do_payroll_profit_sharing
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll_profit_sharing.report_profit_sharing
+msgid "INFOTEP 0.5 %"
+msgstr "INFOTEP 0.5 %"
+
+#. module: l10n_do_payroll_profit_sharing
+#: model:ir.model.fields,field_description:l10n_do_payroll_profit_sharing.field_l10n_do_payroll_profit_sharing_line__infotep
+msgid "INFOTEP withholding 0.5 %"
+msgstr "Retención INFOTEP 0.5 %"
+
+#. module: l10n_do_payroll_profit_sharing
+#: model:ir.model.fields,help:l10n_do_payroll_profit_sharing.field_l10n_do_payroll_profit_sharing__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr "Si está marcado, hay mensajes nuevos que requieren su atención."
+
+#. module: l10n_do_payroll_profit_sharing
+#: model:ir.model.fields,help:l10n_do_payroll_profit_sharing.field_l10n_do_payroll_profit_sharing__message_has_error
+#: model:ir.model.fields,help:l10n_do_payroll_profit_sharing.field_l10n_do_payroll_profit_sharing__message_has_sms_error
+msgid "If checked, some messages have a delivery error."
+msgstr "Si está marcado, algunos mensajes tienen un error de entrega."
+
+#. module: l10n_do_payroll_profit_sharing
+#: model:ir.model.fields,field_description:l10n_do_payroll_profit_sharing.field_l10n_do_payroll_profit_sharing__info_count
+#: model:ir.model.fields.selection,name:l10n_do_payroll_profit_sharing.selection__l10n_do_payroll_profit_sharing_check__severity__info
+msgid "Information"
+msgstr "Información"
+
+#. module: l10n_do_payroll_profit_sharing
+#: model:ir.model.fields,field_description:l10n_do_payroll_profit_sharing.field_l10n_do_payroll_profit_sharing__message_is_follower
+msgid "Is Follower"
+msgstr "Es seguidor"
+
+#. module: l10n_do_payroll_profit_sharing
+#: model:l10n_do.payroll.decision,question:l10n_do_payroll_profit_sharing.decision_dp3
+msgid "Is the company exempt from profit sharing (Labour Code art. 226)?"
+msgstr ""
+"¿Está la empresa exceptuada de la participación en los beneficios (CT art. "
+"226)?"
+
+#. module: l10n_do_payroll_profit_sharing
+#: model:l10n_do.payroll.decision.option,basis:l10n_do_payroll_profit_sharing.decision_dp4_solo_participacion
+msgid ""
+"Labour Code Title VIII, profit sharing; TSS's BO file and FAQ 27 speak of "
+"bonuses for INFOTEP."
+msgstr ""
+"Código de Trabajo, título VIII, participación en los beneficios; el archivo "
+"BO de la TSS y su pregunta frecuente 27 hablan de bonificaciones para el "
+"INFOTEP."
+
+#. module: l10n_do_payroll_profit_sharing
+#: model:l10n_do.payroll.decision.option,basis:l10n_do_payroll_profit_sharing.decision_dp2_cierre
+msgid ""
+"Labour Code art. 223 and Regulation 258-93 art. 38 measure service against "
+"the fiscal year."
+msgstr ""
+"El Código de Trabajo, art. 223, y el Reglamento 258-93, art. 38, miden la "
+"antigüedad respecto del ejercicio."
+
+#. module: l10n_do_payroll_profit_sharing
+#: model:l10n_do.payroll.decision.option,basis:l10n_do_payroll_profit_sharing.decision_dp2_pago
+msgid ""
+"Labour Code art. 224: the profit sharing becomes payable 90 to 120 days "
+"after the close."
+msgstr ""
+"Código de Trabajo, art. 224: la participación se paga entre 90 y 120 días "
+"después del cierre."
+
+#. module: l10n_do_payroll_profit_sharing
+#: model:l10n_do.payroll.decision.option,basis:l10n_do_payroll_profit_sharing.decision_dp3_agricola_industrial_3_anios
+msgid "Labour Code art. 226, unless agreed otherwise."
+msgstr "Código de Trabajo, art. 226, salvo pacto en contrario."
+
+#. module: l10n_do_payroll_profit_sharing
+#: model:l10n_do.payroll.decision.option,basis:l10n_do_payroll_profit_sharing.decision_dp3_agricola_capital
+#: model:l10n_do.payroll.decision.option,basis:l10n_do_payroll_profit_sharing.decision_dp3_no
+#: model:l10n_do.payroll.decision.option,basis:l10n_do_payroll_profit_sharing.decision_dp3_zona_franca
+msgid "Labour Code art. 226."
+msgstr "Código de Trabajo, art. 226."
+
+#. module: l10n_do_payroll_profit_sharing
+#: model:ir.model.fields,field_description:l10n_do_payroll_profit_sharing.field_l10n_do_payroll_profit_sharing__write_uid
+#: model:ir.model.fields,field_description:l10n_do_payroll_profit_sharing.field_l10n_do_payroll_profit_sharing_check__write_uid
+#: model:ir.model.fields,field_description:l10n_do_payroll_profit_sharing.field_l10n_do_payroll_profit_sharing_decision__write_uid
+#: model:ir.model.fields,field_description:l10n_do_payroll_profit_sharing.field_l10n_do_payroll_profit_sharing_line__write_uid
+msgid "Last Updated by"
+msgstr "Última actualización por"
+
+#. module: l10n_do_payroll_profit_sharing
+#: model:ir.model.fields,field_description:l10n_do_payroll_profit_sharing.field_l10n_do_payroll_profit_sharing__write_date
+#: model:ir.model.fields,field_description:l10n_do_payroll_profit_sharing.field_l10n_do_payroll_profit_sharing_check__write_date
+#: model:ir.model.fields,field_description:l10n_do_payroll_profit_sharing.field_l10n_do_payroll_profit_sharing_decision__write_date
+#: model:ir.model.fields,field_description:l10n_do_payroll_profit_sharing.field_l10n_do_payroll_profit_sharing_line__write_date
+msgid "Last Updated on"
+msgstr "Última actualización el"
+
+#. module: l10n_do_payroll_profit_sharing
+#: model:ir.model.fields,field_description:l10n_do_payroll_profit_sharing.field_l10n_do_payroll_profit_sharing_line__version_id
+msgid "Last indefinite version"
+msgstr "Última versión por tiempo indefinido"
+
+#. module: l10n_do_payroll_profit_sharing
+#: model:l10n_do.payroll.decision.option,basis:l10n_do_payroll_profit_sharing.decision_dp4_participacion_e_incentivos
+msgid "Law 116-80 art. 24 b, as quoted by the TSS: profits and bonuses."
+msgstr ""
+"Ley 116-80, art. 24 b, según la cita la TSS: utilidades y bonificaciones."
+
+#. module: l10n_do_payroll_profit_sharing
+#: model:ir.model,name:l10n_do_payroll_profit_sharing.model_l10n_do_payroll_profit_sharing_line
+msgid "Line of a profit sharing calculation"
+msgstr "Línea de un cálculo de participación en los beneficios"
+
+#. module: l10n_do_payroll_profit_sharing
+#: model:ir.model.fields,field_description:l10n_do_payroll_profit_sharing.field_l10n_do_payroll_profit_sharing__line_ids
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll_profit_sharing.profit_sharing_view_form
+msgid "Lines"
+msgstr "Líneas"
+
+#. module: l10n_do_payroll_profit_sharing
+#: model:ir.model.fields,field_description:l10n_do_payroll_profit_sharing.field_l10n_do_payroll_profit_sharing_check__message
+msgid "Message"
+msgstr "Mensaje"
+
+#. module: l10n_do_payroll_profit_sharing
+#: model:ir.model.fields,field_description:l10n_do_payroll_profit_sharing.field_l10n_do_payroll_profit_sharing__message_has_error
+msgid "Message Delivery error"
+msgstr "Error de entrega del mensaje"
+
+#. module: l10n_do_payroll_profit_sharing
+#: model:ir.model.fields,field_description:l10n_do_payroll_profit_sharing.field_l10n_do_payroll_profit_sharing__message_ids
+msgid "Messages"
+msgstr "Mensajes"
+
+#. module: l10n_do_payroll_profit_sharing
+#: model:l10n_do.payroll.decision.option,name:l10n_do_payroll_profit_sharing.decision_dp1_salario_vigente
+msgid "Monthly wage in force at the close divided by 23.83"
+msgstr "Salario mensual vigente al cierre entre 23.83"
+
+#. module: l10n_do_payroll_profit_sharing
+#: model:ir.model.fields,field_description:l10n_do_payroll_profit_sharing.field_l10n_do_payroll_profit_sharing__profit
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll_profit_sharing.report_profit_sharing
+msgid "Net profit before ISR"
+msgstr "Beneficio neto antes del ISR"
+
+#. module: l10n_do_payroll_profit_sharing
+#: model:l10n_do.payroll.decision.option,name:l10n_do_payroll_profit_sharing.decision_dp3_no
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll_profit_sharing.report_profit_sharing
+msgid "No"
+msgstr "No"
+
+#. module: l10n_do_payroll_profit_sharing
+#. odoo-python
+#: code:addons/l10n_do_payroll_profit_sharing/models/profit_sharing.py:0
+msgid ""
+"No contract type is marked «For an indefinite time (CT art. 223)». Mark them"
+" in the configuration of contract types."
+msgstr ""
+"Ningún tipo de contrato está marcado «Por tiempo indefinido (CT art. 223)». "
+"Márquelos en la configuración de tipos de contrato."
+
+#. module: l10n_do_payroll_profit_sharing
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll_profit_sharing.profit_sharing_view_search
+msgid "Not confirmed"
+msgstr "Sin confirmar"
+
+#. module: l10n_do_payroll_profit_sharing
+#: model:ir.model.fields,field_description:l10n_do_payroll_profit_sharing.field_l10n_do_payroll_profit_sharing__message_needaction_counter
+msgid "Number of Actions"
+msgstr "Número de acciones"
+
+#. module: l10n_do_payroll_profit_sharing
+#: model:ir.model.fields,field_description:l10n_do_payroll_profit_sharing.field_l10n_do_payroll_profit_sharing__message_has_error_counter
+msgid "Number of errors"
+msgstr "Número de errores"
+
+#. module: l10n_do_payroll_profit_sharing
+#: model:ir.model.fields,help:l10n_do_payroll_profit_sharing.field_l10n_do_payroll_profit_sharing__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr "Número de mensajes que requieren una acción"
+
+#. module: l10n_do_payroll_profit_sharing
+#: model:ir.model.fields,help:l10n_do_payroll_profit_sharing.field_l10n_do_payroll_profit_sharing__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr "Número de mensajes con error de entrega"
+
+#. module: l10n_do_payroll_profit_sharing
+#: model:l10n_do.payroll.decision.option,name:l10n_do_payroll_profit_sharing.decision_dp2_pago
+msgid "On the payment date"
+msgstr "En la fecha de pago"
+
+#. module: l10n_do_payroll_profit_sharing
+#: model:l10n_do.payroll.decision,question:l10n_do_payroll_profit_sharing.decision_dp2
+msgid "On which date is continuous service counted for the 45 or 60 days?"
+msgstr "¿En qué fecha se cuenta la antigüedad para los 45 o 60 días?"
+
+#. module: l10n_do_payroll_profit_sharing
+#. odoo-python
+#: code:addons/l10n_do_payroll_profit_sharing/models/profit_sharing.py:0
+msgid "Only a confirmed calculation can be corrected."
+msgstr "Solo se puede corregir un cálculo confirmado."
+
+#. module: l10n_do_payroll_profit_sharing
+#. odoo-python
+#: code:addons/l10n_do_payroll_profit_sharing/models/profit_sharing.py:0
+msgid "Only payroll managers can do this with a profit sharing calculation."
+msgstr ""
+"Solo los administradores de nómina pueden hacer esto con un cálculo de "
+"participación en los beneficios."
+
+#. module: l10n_do_payroll_profit_sharing
+#. odoo-python
+#: code:addons/l10n_do_payroll_profit_sharing/models/hr_contract_type.py:0
+msgid "Only payroll managers mark contract types as for an indefinite time."
+msgstr ""
+"Solo los administradores de nómina marcan los tipos de contrato por tiempo "
+"indefinido."
+
+#. module: l10n_do_payroll_profit_sharing
+#: model:ir.model.fields,field_description:l10n_do_payroll_profit_sharing.field_l10n_do_payroll_profit_sharing_decision__option_code
+msgid "Option"
+msgstr "Opción"
+
+#. module: l10n_do_payroll_profit_sharing
+#: model:ir.model.fields,field_description:l10n_do_payroll_profit_sharing.field_l10n_do_payroll_profit_sharing_decision__option_name
+msgid "Option name"
+msgstr "Nombre de la opción"
+
+#. module: l10n_do_payroll_profit_sharing
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll_profit_sharing.report_profit_sharing
+msgid "Ordinary salary"
+msgstr "Salario ordinario"
+
+#. module: l10n_do_payroll_profit_sharing
+#: model:l10n_do.payroll.decision.option,name:l10n_do_payroll_profit_sharing.decision_dp1_promedio_ejercicio
+msgid "Ordinary salary of the fiscal year divided by 12 and by 23.83"
+msgstr "Salario ordinario del ejercicio entre 12 y entre 23.83"
+
+#. module: l10n_do_payroll_profit_sharing
+#: model:ir.model.fields,field_description:l10n_do_payroll_profit_sharing.field_l10n_do_payroll_profit_sharing_line__ordinary_salary
+msgid "Ordinary salary of the year"
+msgstr "Salario ordinario del ejercicio"
+
+#. module: l10n_do_payroll_profit_sharing
+#: model:ir.model.fields.selection,name:l10n_do_payroll_profit_sharing.selection__l10n_do_payroll_profit_sharing__state__paid
+msgid "Paid"
+msgstr "Pagado"
+
+#. module: l10n_do_payroll_profit_sharing
+#: model:ir.model,name:l10n_do_payroll_profit_sharing.model_l10n_do_payroll_profit_sharing_part
+msgid "Part of a profit sharing calculation"
+msgstr "Parte de un cálculo de participación en los beneficios"
+
+#. module: l10n_do_payroll_profit_sharing
+#: model:ir.model.fields,field_description:l10n_do_payroll_profit_sharing.field_l10n_do_payroll_profit_sharing__payment_date
+msgid "Payment Date"
+msgstr "Fecha de pago"
+
+#. module: l10n_do_payroll_profit_sharing
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll_profit_sharing.report_profit_sharing
+msgid "Payment date"
+msgstr "Fecha de pago"
+
+#. module: l10n_do_payroll_profit_sharing
+#: model:ir.model.fields,field_description:l10n_do_payroll_profit_sharing.field_l10n_do_payroll_profit_sharing__percentage
+msgid "Percentage of the profit"
+msgstr "Porcentaje del beneficio"
+
+#. module: l10n_do_payroll_profit_sharing
+#: model:ir.actions.act_window,name:l10n_do_payroll_profit_sharing.action_profit_sharing
+#: model:ir.ui.menu,name:l10n_do_payroll_profit_sharing.menu_profit_sharing
+msgid "Profit sharing"
+msgstr "Participación en los beneficios"
+
+#. module: l10n_do_payroll_profit_sharing
+#. odoo-python
+#: code:addons/l10n_do_payroll_profit_sharing/models/profit_sharing.py:0
+msgid "Profit sharing %(year)s"
+msgstr "Participación en los beneficios %(year)s"
+
+#. module: l10n_do_payroll_profit_sharing
+#: model:l10n_do.payroll.decision.option,name:l10n_do_payroll_profit_sharing.decision_dp4_participacion_e_incentivos
+msgid "Profit sharing and incentives and bonuses"
+msgstr "A la participación y a los incentivos y bonos"
+
+#. module: l10n_do_payroll_profit_sharing
+#: model:ir.actions.report,name:l10n_do_payroll_profit_sharing.action_report_profit_sharing
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll_profit_sharing.report_profit_sharing
+msgid "Profit sharing calculation"
+msgstr "Cálculo de la participación en los beneficios"
+
+#. module: l10n_do_payroll_profit_sharing
+#. odoo-python
+#: code:addons/l10n_do_payroll_profit_sharing/models/profit_sharing.py:0
+msgid "Profit sharing calculation %(year)s.pdf"
+msgstr "Cálculo de la participación en los beneficios %(year)s.pdf"
+
+#. module: l10n_do_payroll_profit_sharing
+#. odoo-python
+#: code:addons/l10n_do_payroll_profit_sharing/models/profit_sharing.py:0
+msgid "Profit sharing confirmed."
+msgstr "Participación en los beneficios confirmada."
+
+#. module: l10n_do_payroll_profit_sharing
+#: model:ir.model.fields,help:l10n_do_payroll_profit_sharing.field_l10n_do_payroll_profit_sharing__payment_date
+msgid ""
+"Profit sharing is paid between 90 and 120 days after the close of the fiscal"
+" year (CT art. 224)."
+msgstr ""
+"La participación en los beneficios se paga entre 90 y 120 días después del "
+"cierre del ejercicio (CT art. 224)."
+
+#. module: l10n_do_payroll_profit_sharing
+#: model:l10n_do.payroll.decision.option,name:l10n_do_payroll_profit_sharing.decision_dp4_solo_participacion
+msgid "Profit sharing only"
+msgstr "Solo a la participación en los beneficios"
+
+#. module: l10n_do_payroll_profit_sharing
+#: model:ir.model,name:l10n_do_payroll_profit_sharing.model_l10n_do_payroll_profit_sharing
+msgid "Profit sharing run"
+msgstr "Cálculo de participación en los beneficios"
+
+#. module: l10n_do_payroll_profit_sharing
+#: model:ir.model.fields,field_description:l10n_do_payroll_profit_sharing.field_l10n_do_payroll_profit_sharing_decision__user_id
+msgid "Recorded by"
+msgstr "Registrado por"
+
+#. module: l10n_do_payroll_profit_sharing
+#: model:l10n_do.payroll.decision.option,basis:l10n_do_payroll_profit_sharing.decision_dp1_salario_vigente
+msgid ""
+"Regulation 258-93 art. 32 d: the daily salary is the month's salary divided "
+"by 23.83."
+msgstr ""
+"Reglamento 258-93, art. 32 d: el salario diario es el salario del mes entre "
+"23.83."
+
+#. module: l10n_do_payroll_profit_sharing
+#: model:l10n_do.payroll.decision.option,basis:l10n_do_payroll_profit_sharing.decision_dp1_promedio_ejercicio
+msgid ""
+"Regulation 258-93 art. 38 b and c speak of the average daily salary; art. 38"
+" a and d average the year this way."
+msgstr ""
+"El Reglamento 258-93, art. 38 b y c, habla del salario diario promedio; el "
+"art. 38 a y d promedia así el año."
+
+#. module: l10n_do_payroll_profit_sharing
+#: model:ir.model.fields,field_description:l10n_do_payroll_profit_sharing.field_l10n_do_payroll_profit_sharing_check__run_id
+#: model:ir.model.fields,field_description:l10n_do_payroll_profit_sharing.field_l10n_do_payroll_profit_sharing_decision__run_id
+#: model:ir.model.fields,field_description:l10n_do_payroll_profit_sharing.field_l10n_do_payroll_profit_sharing_line__run_id
+msgid "Run"
+msgstr "Cálculo"
+
+#. module: l10n_do_payroll_profit_sharing
+#: model:ir.model.fields,field_description:l10n_do_payroll_profit_sharing.field_l10n_do_payroll_profit_sharing__message_has_sms_error
+msgid "SMS Delivery error"
+msgstr "Error de entrega del SMS"
+
+#. module: l10n_do_payroll_profit_sharing
+#: model:ir.model.fields,field_description:l10n_do_payroll_profit_sharing.field_l10n_do_payroll_profit_sharing_line__service_start
+msgid "Service Start"
+msgstr "Inicio del servicio"
+
+#. module: l10n_do_payroll_profit_sharing
+#: model:ir.model.fields,field_description:l10n_do_payroll_profit_sharing.field_l10n_do_payroll_profit_sharing_line__service_date
+msgid "Service counted to"
+msgstr "Antigüedad contada hasta"
+
+#. module: l10n_do_payroll_profit_sharing
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll_profit_sharing.report_profit_sharing
+msgid "Service start"
+msgstr "Inicio del servicio"
+
+#. module: l10n_do_payroll_profit_sharing
+#: model:ir.model.fields,field_description:l10n_do_payroll_profit_sharing.field_l10n_do_payroll_profit_sharing_check__severity
+msgid "Severity"
+msgstr "Gravedad"
+
+#. module: l10n_do_payroll_profit_sharing
+#: model:ir.model.fields,field_description:l10n_do_payroll_profit_sharing.field_l10n_do_payroll_profit_sharing_line__share
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll_profit_sharing.report_profit_sharing
+msgid "Share"
+msgstr "Participación"
+
+#. module: l10n_do_payroll_profit_sharing
+#: model:ir.model.fields,field_description:l10n_do_payroll_profit_sharing.field_l10n_do_payroll_profit_sharing__profit_source
+msgid "Source of the profit"
+msgstr "Fuente del beneficio"
+
+#. module: l10n_do_payroll_profit_sharing
+#: model:ir.model.fields,field_description:l10n_do_payroll_profit_sharing.field_l10n_do_payroll_profit_sharing__state
+msgid "State"
+msgstr "Estado"
+
+#. module: l10n_do_payroll_profit_sharing
+#. odoo-python
+#: code:addons/l10n_do_payroll_profit_sharing/models/profit_sharing.py:0
+msgid ""
+"The company is exempt from profit sharing (%(reason)s, since %(date)s)."
+msgstr ""
+"La empresa está exceptuada de la participación en los beneficios "
+"(%(reason)s, desde el %(date)s)."
+
+#. module: l10n_do_payroll_profit_sharing
+#: model:ir.model.fields,help:l10n_do_payroll_profit_sharing.field_l10n_do_payroll_profit_sharing__profit
+msgid ""
+"The company's net profit of the fiscal year, before income tax and before "
+"bonuses to board members, directors, administrators and managers (CT art. "
+"223)."
+msgstr ""
+"El beneficio neto del ejercicio de la empresa, antes del impuesto sobre la "
+"renta y de las bonificaciones a consejeros, directores, administradores y "
+"gerentes (CT art. 223)."
+
+#. module: l10n_do_payroll_profit_sharing
+#. odoo-python
+#: code:addons/l10n_do_payroll_profit_sharing/models/profit_sharing.py:0
+msgid "The fiscal year must end after it starts."
+msgstr "El ejercicio debe terminar después de su inicio."
+
+#. module: l10n_do_payroll_profit_sharing
+#. odoo-python
+#: code:addons/l10n_do_payroll_profit_sharing/models/profit_sharing.py:0
+msgid ""
+"The net profit is zero or negative: there is no profit sharing to share."
+msgstr ""
+"El beneficio neto es cero o negativo: no hay participación que repartir."
+
+#. module: l10n_do_payroll_profit_sharing
+#. odoo-python
+#: code:addons/l10n_do_payroll_profit_sharing/models/profit_sharing.py:0
+msgid ""
+"The payment date %(date)s is past the time of 120 days after the close of "
+"the fiscal year (%(limit)s), CT art. 224."
+msgstr ""
+"La fecha de pago %(date)s pasa el plazo de 120 días después del cierre del "
+"ejercicio (%(limit)s), CT art. 224."
+
+#. module: l10n_do_payroll_profit_sharing
+#. odoo-python
+#: code:addons/l10n_do_payroll_profit_sharing/models/profit_sharing.py:0
+msgid ""
+"This calculation is confirmed and cannot be changed. To correct it, use "
+"«Create correction»."
+msgstr ""
+"Este cálculo está confirmado y no se puede cambiar. Para corregirlo, use "
+"«Crear corrección»."
+
+#. module: l10n_do_payroll_profit_sharing
+#. odoo-python
+#: code:addons/l10n_do_payroll_profit_sharing/models/profit_sharing.py:0
+msgid ""
+"This calculation needs decisions the company has not made yet: "
+"%(decisions)s. A payroll manager must record them, with their adviser, in "
+"Payroll › Configuration › Legal decisions."
+msgstr ""
+"Este cálculo necesita decisiones que la empresa aún no ha tomado: "
+"%(decisions)s. Un administrador de nómina debe registrarlas, con su asesor, "
+"en Nómina › Configuración › Decisiones legales."
+
+#. module: l10n_do_payroll_profit_sharing
+#. odoo-python
+#: code:addons/l10n_do_payroll_profit_sharing/models/profit_sharing.py:0
+msgid "This is changed only through the calculation's buttons."
+msgstr "Esto solo se cambia con los botones del cálculo."
+
+#. module: l10n_do_payroll_profit_sharing
+#: model:ir.model,name:l10n_do_payroll_profit_sharing.model_base_time_parameter
+msgid "Time Parameter"
+msgstr "Parámetro con fecha"
+
+#. module: l10n_do_payroll_profit_sharing
+#: model:l10n_do.payroll.decision,question:l10n_do_payroll_profit_sharing.decision_dp4
+msgid "To which payments does the INFOTEP 0.5 % withholding apply?"
+msgstr "¿A qué pagos se aplica la retención del 0.5 % del INFOTEP?"
+
+#. module: l10n_do_payroll_profit_sharing
+#: model:ir.model.fields,field_description:l10n_do_payroll_profit_sharing.field_l10n_do_payroll_profit_sharing__total_infotep
+msgid "Total INFOTEP 0.5 %"
+msgstr "Total INFOTEP 0.5 %"
+
+#. module: l10n_do_payroll_profit_sharing
+#: model:ir.model.fields,field_description:l10n_do_payroll_profit_sharing.field_l10n_do_payroll_profit_sharing__total_cap
+msgid "Total of the caps"
+msgstr "Total de los topes"
+
+#. module: l10n_do_payroll_profit_sharing
+#: model:ir.model.fields,field_description:l10n_do_payroll_profit_sharing.field_l10n_do_payroll_profit_sharing__total_share
+msgid "Total shared"
+msgstr "Total repartido"
+
+#. module: l10n_do_payroll_profit_sharing
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll_profit_sharing.report_profit_sharing
+msgid "Totals"
+msgstr "Totales"
+
+#. module: l10n_do_payroll_profit_sharing
+#: model:ir.model.fields.selection,name:l10n_do_payroll_profit_sharing.selection__l10n_do_payroll_profit_sharing_check__severity__warning
+msgid "Warning"
+msgstr "Advertencia"
+
+#. module: l10n_do_payroll_profit_sharing
+#: model:ir.model.fields,field_description:l10n_do_payroll_profit_sharing.field_l10n_do_payroll_profit_sharing__warning_count
+msgid "Warnings"
+msgstr "Advertencias"
+
+#. module: l10n_do_payroll_profit_sharing
+#: model:ir.model.fields,field_description:l10n_do_payroll_profit_sharing.field_l10n_do_payroll_profit_sharing__website_message_ids
+msgid "Website Messages"
+msgstr "Mensajes del sitio web"
+
+#. module: l10n_do_payroll_profit_sharing
+#: model:ir.model.fields,help:l10n_do_payroll_profit_sharing.field_l10n_do_payroll_profit_sharing__website_message_ids
+msgid "Website communication history"
+msgstr "Historial de comunicaciones del sitio web"
+
+#. module: l10n_do_payroll_profit_sharing
+#: model:ir.model.fields,help:l10n_do_payroll_profit_sharing.field_l10n_do_payroll_profit_sharing__profit_source
+msgid "Where the profit comes from, for example the IR-2 return of the year."
+msgstr "De dónde sale el beneficio, por ejemplo la declaración IR-2 del año."
+
+#. module: l10n_do_payroll_profit_sharing
+#: model:ir.model.fields,field_description:l10n_do_payroll_profit_sharing.field_l10n_do_payroll_profit_sharing_line__whole_year
+msgid "Whole fiscal year"
+msgstr "Todo el ejercicio"
+
+#. module: l10n_do_payroll_profit_sharing
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll_profit_sharing.report_profit_sharing
+msgid "Whole year"
+msgstr "Todo el año"
+
+#. module: l10n_do_payroll_profit_sharing
+#: model:ir.model.fields,field_description:l10n_do_payroll_profit_sharing.field_l10n_do_payroll_profit_sharing__no_sharing
+msgid "Without profit sharing"
+msgstr "Sin participación"
+
+#. module: l10n_do_payroll_profit_sharing
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll_profit_sharing.report_profit_sharing
+msgid "Without profit sharing."
+msgstr "Sin participación."
+
+#. module: l10n_do_payroll_profit_sharing
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll_profit_sharing.profit_sharing_view_form
+msgid "Without profit sharing: the net profit is zero or negative."
+msgstr "Sin participación: el beneficio neto es cero o negativo."
+
+#. module: l10n_do_payroll_profit_sharing
+#: model:ir.model.fields,help:l10n_do_payroll_profit_sharing.field_hr_contract_type__l10n_do_indefinite
+msgid ""
+"Workers on versions of this contract type share in the company's yearly "
+"profit. Nothing is flagged when the module is installed: the company decides"
+" which of its contract types are indefinite."
+msgstr ""
+"Los trabajadores con versiones de este tipo de contrato participan en los "
+"beneficios anuales de la empresa. Al instalar el módulo no se marca ninguno:"
+" la empresa decide cuáles de sus tipos de contrato son por tiempo "
+"indefinido."
+
+#. module: l10n_do_payroll_profit_sharing
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll_profit_sharing.report_profit_sharing
+msgid "Years"
+msgstr "Años"
+
+#. module: l10n_do_payroll_profit_sharing
+#: model:ir.model.fields,field_description:l10n_do_payroll_profit_sharing.field_l10n_do_payroll_profit_sharing_line__service_years
+msgid "Years of service"
+msgstr "Años de servicio"
+
+#. module: l10n_do_payroll_profit_sharing
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll_profit_sharing.report_profit_sharing
+msgid "Yes"
+msgstr "Sí"
+
+#. module: l10n_do_payroll_profit_sharing
+#: model:l10n_do.payroll.decision.option,name:l10n_do_payroll_profit_sharing.decision_dp3_agricola_capital
+msgid "Yes: agricultural company with a capital of up to RD$1,000,000"
+msgstr "Sí: empresa agrícola con capital de hasta RD$1,000,000"
+
+#. module: l10n_do_payroll_profit_sharing
+#: model:l10n_do.payroll.decision.option,name:l10n_do_payroll_profit_sharing.decision_dp3_agricola_industrial_3_anios
+msgid ""
+"Yes: agricultural, agro-industrial, industrial, forestry or mining company "
+"in its first three years"
+msgstr ""
+"Sí: empresa agrícola, agroindustrial, industrial, forestal o minera en sus "
+"tres primeros años"
+
+#. module: l10n_do_payroll_profit_sharing
+#: model:l10n_do.payroll.decision.option,name:l10n_do_payroll_profit_sharing.decision_dp3_zona_franca
+msgid "Yes: free-zone company"
+msgstr "Sí: empresa de zona franca"
+
+#. module: l10n_do_payroll_profit_sharing
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll_profit_sharing.report_profit_sharing
+msgid "on"
+msgstr "el"
+
+#. module: l10n_do_payroll_profit_sharing
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll_profit_sharing.profit_sharing_view_form
+msgid "warnings: see the tab «Checks»."
+msgstr "advertencias: vea la pestaña «Comprobaciones»."

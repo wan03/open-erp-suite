@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2027 open-erp-suite contributors
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<!-- R60 of specs/l10n_do_payroll_filings.md: the decisions of profit sharing. -->
+<odoo>
+    <record id="decision_dp1" model="l10n_do.payroll.decision">
+        <field name="code">DP1</field>
+        <field name="sequence">31</field>
+        <field name="question">For a worker employed the whole fiscal year with one year or more of service, which daily salary sets the cap of their profit sharing?</field>
+        <field name="condition">A run has a worker employed the whole fiscal year under indefinite versions with one year or more of service.</field>
+    </record>
+    <record id="decision_dp1_salario_vigente" model="l10n_do.payroll.decision.option">
+        <field name="decision_id" ref="decision_dp1" />
+        <field name="code">salario_vigente</field>
+        <field name="sequence">1</field>
+        <field name="name">Monthly wage in force at the close divided by 23.83</field>
+        <field name="basis">Regulation 258-93 art. 32 d: the daily salary is the month's salary divided by 23.83.</field>
+    </record>
+    <record id="decision_dp1_promedio_ejercicio" model="l10n_do.payroll.decision.option">
+        <field name="decision_id" ref="decision_dp1" />
+        <field name="code">promedio_ejercicio</field>
+        <field name="sequence">2</field>
+        <field name="name">Ordinary salary of the fiscal year divided by 12 and by 23.83</field>
+        <field name="basis">Regulation 258-93 art. 38 b and c speak of the average daily salary; art. 38 a and d average the year this way.</field>
+    </record>
+    <record id="decision_dp2" model="l10n_do.payroll.decision">
+        <field name="code">DP2</field>
+        <field name="sequence">32</field>
+        <field name="question">On which date is continuous service counted for the 45 or 60 days?</field>
+        <field name="condition">Every profit sharing run.</field>
+    </record>
+    <record id="decision_dp2_cierre" model="l10n_do.payroll.decision.option">
+        <field name="decision_id" ref="decision_dp2" />
+        <field name="code">cierre</field>
+        <field name="sequence">1</field>
+        <field name="name">At the close of the fiscal year (or on leaving)</field>
+        <field name="basis">Labour Code art. 223 and Regulation 258-93 art. 38 measure service against the fiscal year.</field>
+    </record>
+    <record id="decision_dp2_pago" model="l10n_do.payroll.decision.option">
+        <field name="decision_id" ref="decision_dp2" />
+        <field name="code">pago</field>
+        <field name="sequence">2</field>
+        <field name="name">On the payment date</field>
+        <field name="basis">Labour Code art. 224: the profit sharing becomes payable 90 to 120 days after the close.</field>
+    </record>
+    <record id="decision_dp3" model="l10n_do.payroll.decision">
+        <field name="code">DP3</field>
+        <field name="sequence">33</field>
+        <field name="question">Is the company exempt from profit sharing (Labour Code art. 226)?</field>
+        <field name="condition">Every profit sharing run.</field>
+    </record>
+    <record id="decision_dp3_no" model="l10n_do.payroll.decision.option">
+        <field name="decision_id" ref="decision_dp3" />
+        <field name="code">no</field>
+        <field name="sequence">1</field>
+        <field name="name">No</field>
+        <field name="basis">Labour Code art. 226.</field>
+    </record>
+    <record id="decision_dp3_agricola_industrial_3_anios" model="l10n_do.payroll.decision.option">
+        <field name="decision_id" ref="decision_dp3" />
+        <field name="code">agricola_industrial_3_anios</field>
+        <field name="sequence">2</field>
+        <field name="name">Yes: agricultural, agro-industrial, industrial, forestry or mining company in its first three years</field>
+        <field name="basis">Labour Code art. 226, unless agreed otherwise.</field>
+    </record>
+    <record id="decision_dp3_agricola_capital" model="l10n_do.payroll.decision.option">
+        <field name="decision_id" ref="decision_dp3" />
+        <field name="code">agricola_capital</field>
+        <field name="sequence">3</field>
+        <field name="name">Yes: agricultural company with a capital of up to RD$1,000,000</field>
+        <field name="basis">Labour Code art. 226.</field>
+    </record>
+    <record id="decision_dp3_zona_franca" model="l10n_do.payroll.decision.option">
+        <field name="decision_id" ref="decision_dp3" />
+        <field name="code">zona_franca</field>
+        <field name="sequence">4</field>
+        <field name="name">Yes: free-zone company</field>
+        <field name="basis">Labour Code art. 226.</field>
+    </record>
+    <record id="decision_dp4" model="l10n_do.payroll.decision">
+        <field name="code">DP4</field>
+        <field name="sequence">34</field>
+        <field name="question">To which payments does the INFOTEP 0.5 % withholding apply?</field>
+        <field name="condition">A payslip pays both profit sharing (DO_BONIF) and incentives and bonuses (DO_INC). Once answered, the answer applies to every payslip with DO_INC.</field>
+    </record>
+    <record id="decision_dp4_solo_participacion" model="l10n_do.payroll.decision.option">
+        <field name="decision_id" ref="decision_dp4" />
+        <field name="code">solo_participacion</field>
+        <field name="sequence">1</field>
+        <field name="name">Profit sharing only</field>
+        <field name="basis">Labour Code Title VIII, profit sharing; TSS's BO file and FAQ 27 speak of bonuses for INFOTEP.</field>
+    </record>
+    <record id="decision_dp4_participacion_e_incentivos" model="l10n_do.payroll.decision.option">
+        <field name="decision_id" ref="decision_dp4" />
+        <field name="code">participacion_e_incentivos</field>
+        <field name="sequence">2</field>
+        <field name="name">Profit sharing and incentives and bonuses</field>
+        <field name="basis">Law 116-80 art. 24 b, as quoted by the TSS: profits and bonuses.</field>
+    </record>
+</odoo>

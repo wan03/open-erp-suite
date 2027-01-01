@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2027 open-erp-suite contributors
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<!-- R65: the calculation of a confirmed run, attached to it as a PDF. -->
+<odoo>
+    <record id="action_report_profit_sharing" model="ir.actions.report">
+        <field name="name">Profit sharing calculation</field>
+        <field name="model">l10n_do.payroll.profit.sharing</field>
+        <field name="report_type">qweb-pdf</field>
+        <field
+            name="report_name"
+        >l10n_do_payroll_profit_sharing.report_profit_sharing</field>
+        <field
+            name="report_file"
+        >l10n_do_payroll_profit_sharing.report_profit_sharing</field>
+        <field name="binding_model_id" ref="model_l10n_do_payroll_profit_sharing" />
+        <field name="binding_type">report</field>
+        <field
+            name="group_ids"
+            eval="[Command.link(ref('payroll.group_payroll_user'))]"
+        />
+    </record>
+
+    <template id="report_profit_sharing">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="run">
+                <t t-call="web.external_layout">
+                    <t t-set="company" t-value="run.company_id" />
+                    <div class="page">
+                        <h2>Profit sharing calculation</h2>
+                        <table class="table table-sm table-borderless">
+                            <tr>
+                                <th>Company</th>
+                                <td><span t-field="run.company_id.name" /> (RNC <span
+                                        t-field="run.company_id.vat"
+                                    />)</td>
+                            </tr>
+                            <tr>
+                                <th>Fiscal year</th>
+                                <td><span
+                                        t-out="run.date_from.strftime('%d/%m/%Y')"
+                                    /> – <span
+                                        t-out="run.date_to.strftime('%d/%m/%Y')"
+                                    /></td>
+                            </tr>
+                            <tr>
+                                <th>Net profit before ISR</th>
+                                <td><span
+                                        t-out="'{:,.2f}'.format(run.profit)"
+                                    /> (<span t-field="run.profit_source" />)</td>
+                            </tr>
+                            <tr>
+                                <th>Amount to share</th>
+                                <td><span t-out="'{:,.2f}'.format(run.amount_to_share)" /> (<span
+                                        t-out="'{:g}'.format(run.percentage)"
+                                    /> %)</td>
+                            </tr>
+                            <tr>
+                                <th>Payment date</th>
+                                <td><span
+                                        t-out="run.payment_date.strftime('%d/%m/%Y')"
+                                    /></td>
+                            </tr>
+                        </table>
+                        <p t-if="run.no_sharing">Without profit sharing.</p>
+                        <table t-if="run.line_ids" class="table table-sm">
+                            <thead>
+                                <tr>
+                                    <th>Employee</th>
+                                    <th>Service start</th>
+                                    <th class="text-end">Years</th>
+                                    <th class="text-end">Days</th>
+                                    <th>Whole year</th>
+                                    <th class="text-end">Ordinary salary</th>
+                                    <th class="text-end">Daily salary</th>
+                                    <th class="text-end">Cap</th>
+                                    <th class="text-end">Share</th>
+                                    <th class="text-end">INFOTEP 0.5 %</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr t-foreach="run.line_ids" t-as="line">
+                                    <td><span t-field="line.employee_id.name" /></td>
+                                    <td><span
+                                            t-out="line.service_start and line.service_start.strftime('%d/%m/%Y')"
+                                        /></td>
+                                    <td class="text-end"><span
+                                            t-out="line.service_years"
+                                        /></td>
+                                    <td class="text-end"><span t-out="line.days" /></td>
+                                    <td>
+                                        <span t-if="line.whole_year">Yes</span>
+                                        <span t-else="">No</span>
+                                    </td>
+                                    <td class="text-end"><span
+                                            t-out="'{:,.2f}'.format(line.ordinary_salary)"
+                                        /></td>
+                                    <td class="text-end"><span
+                                            t-out="'{:,.6f}'.format(line.daily_salary)"
+                                        /></td>
+                                    <td class="text-end"><span
+                                            t-out="'{:,.2f}'.format(line.cap)"
+                                        /></td>
+                                    <td class="text-end"><span
+                                            t-out="'{:,.2f}'.format(line.share)"
+                                        /></td>
+                                    <td class="text-end"><span
+                                            t-out="'{:,.2f}'.format(line.infotep)"
+                                        /></td>
+                                </tr>
+                            </tbody>
+                            <tfoot>
+                                <tr>
+                                    <th colspan="7">Totals</th>
+                                    <th class="text-end"><span
+                                            t-out="'{:,.2f}'.format(run.total_cap)"
+                                        /></th>
+                                    <th class="text-end"><span
+                                            t-out="'{:,.2f}'.format(run.total_share)"
+                                        /></th>
+                                    <th class="text-end"><span
+                                            t-out="'{:,.2f}'.format(run.total_infotep)"
+                                        /></th>
+                                </tr>
+                            </tfoot>
+                        </table>
+                        <h4>Decisions used</h4>
+                        <ul>
+                            <li t-foreach="run.decision_ids" t-as="decision">
+                                <span t-out="decision.code" />: <span
+                                    t-out="decision.option_name"
+                                /> (<span t-out="decision.adviser" />)
+                            </li>
+                        </ul>
+                        <p t-foreach="run.check_ids" t-as="check">
+                            <span t-out="check.code" />: <span t-out="check.message" />
+                        </p>
+                        <p>Confirmed by <span t-field="run.confirmed_by_id.name" /> on <span
+                                t-field="run.confirmed_at"
+                            />.</p>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>
