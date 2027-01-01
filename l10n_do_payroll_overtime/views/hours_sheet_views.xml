@@ -107,6 +107,20 @@
                         <field name="quarter_warning" />
                     </div>
                     <div
+                        class="alert alert-danger"
+                        role="alert"
+                        invisible="not figure_errors"
+                    >
+                        <field name="figure_errors" />
+                    </div>
+                    <div
+                        class="alert alert-warning"
+                        role="alert"
+                        invisible="not correction_warning"
+                    >
+                        <field name="correction_warning" />
+                    </div>
+                    <div
                         class="alert alert-warning"
                         role="alert"
                         invisible="not pending_decisions"
@@ -137,14 +151,25 @@
                             />
                             <field name="approved_on" invisible="not approved_on" />
                             <field name="payslip_ids" widget="many2many_tags" />
+                            <field name="tz_name" />
+                            <field name="tz_offset" invisible="1" />
+                            <field name="tz_reference" invisible="1" />
                         </group>
                     </group>
+                    <field
+                        name="tz_mismatch_note"
+                        widget="l10n_do_tz_mismatch"
+                        nolabel="1"
+                        options="{'offset_field': 'tz_offset', 'reference_field': 'tz_reference'}"
+                    />
                     <notebook>
                         <page name="lines" string="Worked intervals">
                             <field name="line_ids" readonly="state != 'borrador'">
                                 <list editable="bottom">
                                     <field name="start" />
                                     <field name="end" />
+                                    <field name="start_local" />
+                                    <field name="end_local" />
                                     <field name="date" />
                                     <field name="duration" widget="float_time" />
                                     <field name="source" />
@@ -178,6 +203,25 @@
                                 </list>
                             </field>
                         </page>
+                        <page
+                            name="corrections"
+                            string="Changes after payment"
+                            invisible="not correction_ids"
+                        >
+                            <field name="correction_ids" nolabel="1">
+                                <list>
+                                    <field name="date" />
+                                    <field name="before_text" />
+                                    <field name="before_hours" />
+                                    <field name="after_text" />
+                                    <field name="after_hours" />
+                                    <field name="paid_payslip_id" />
+                                    <field name="reported_payslip_id" />
+                                    <field name="create_uid" string="Recorded by" />
+                                    <field name="create_date" string="Recorded on" />
+                                </list>
+                            </field>
+                        </page>
                     </notebook>
                 </sheet>
                 <chatter />
@@ -199,7 +243,7 @@
                 <page
                     name="l10n_do_hours"
                     string="Hours"
-                    invisible="not l10n_do_hours_detail_ids"
+                    invisible="not l10n_do_hours_detail_ids and not l10n_do_hours_correction_ids"
                 >
                     <field name="l10n_do_hours_detail_ids" nolabel="1">
                         <list>
@@ -209,6 +253,20 @@
                             <field name="hourly_rate" />
                             <field name="factor" />
                             <field name="amount" sum="Total" />
+                        </list>
+                    </field>
+                    <field
+                        name="l10n_do_hours_correction_ids"
+                        nolabel="1"
+                        invisible="not l10n_do_hours_correction_ids"
+                    >
+                        <list>
+                            <field name="sheet_id" />
+                            <field name="date" />
+                            <field name="before_text" />
+                            <field name="before_hours" />
+                            <field name="after_text" />
+                            <field name="after_hours" />
                         </list>
                     </field>
                 </page>

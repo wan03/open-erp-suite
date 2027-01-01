@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2027 open-erp-suite contributors
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<!-- R39, R44 of specs/l10n_do_payroll_statutory_pay.md: the company's shift gap,
+     which is not a number of the law. -->
+<odoo>
+    <record id="setup_view_form" model="ir.ui.view">
+        <field name="name">l10n_do.payroll.setup.form.l10n_do_payroll_overtime</field>
+        <field name="model">l10n_do.payroll.setup</field>
+        <field name="inherit_id" ref="l10n_do_payroll.setup_view_form" />
+        <field name="arch" type="xml">
+            <xpath expr="//sheet" position="inside">
+                <group>
+                    <group string="Hours sheets" name="l10n_do_hours">
+                        <field name="shift_gap_hours" widget="float_time" />
+                    </group>
+                </group>
+                <div class="text-muted">
+                    The longest break within a shift is the company's own rule, not a number of the law: two intervals of the same day separated by less are one shift for the night increase. The numbers of the law for overtime and night work are legal figures, in Payroll › Configuration › Legal figures.
+                </div>
+            </xpath>
+        </field>
+    </record>
+</odoo>

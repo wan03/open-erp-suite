@@ -53,15 +53,31 @@ class TestSpanish(DoOvertimeCase):
         arch = sheet.get_view(es.ref(f"{MODULE}.hours_sheet_view_form").id)["arch"]
         self.assertIn('string="Aprobar"', arch)
         self.assertIn('string="Cargar asistencias"', arch)
+        # Issue #347: the changes after payment and the company's shift gap.
+        self.assertIn('string="Cambios después del pago"', arch)
+        setup = es["l10n_do.payroll.setup"]
+        self.assertEqual(
+            setup._fields["shift_gap_hours"].get_description(es)["string"],
+            "Pausa máxima dentro de una jornada (horas)",
+        )
+        self.assertEqual(
+            line._fields["start_local"].get_description(es)["string"],
+            "Inicio (local)",
+        )
+        self.assertEqual(
+            line._fields["end_local"].get_description(es)["string"], "Fin (local)"
+        )
 
     def test_r91_decision_questions(self):
-        """The questions of D14 to D17 are those of Appendix A."""
+        """The questions of D14 to D17 and D26 are those of Appendix A."""
         questions = {
             "D14": "¿Qué horas son extraordinarias?",
             "D15": "¿Qué horas reciben el aumento por trabajo nocturno?",
             "D16": "¿Cuánto se paga por hora trabajada en un día feriado?",
             "D17": "¿Cuánto se paga por hora trabajada en el descanso semanal, "
             "cuando el trabajador elige el pago?",
+            "D26": "¿Las horas nocturnas trabajadas en un día feriado o en el "
+            "descanso semanal reciben también el aumento por trabajo nocturno?",
         }
         Decision = self.es["l10n_do.payroll.decision"]
         for code, question in questions.items():

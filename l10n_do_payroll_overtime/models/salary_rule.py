@@ -1,9 +1,11 @@
 # Copyright 2027 open-erp-suite contributors
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
 """The accounts of the pay items of the hours sheets (R12 and Appendix B of
-specs/l10n_do_payroll_statutory_pay.md)."""
+specs/l10n_do_payroll_statutory_pay.md), and the company's shift gap (R39,
+R44)."""
 
-from odoo import models
+from odoo import api, fields, models
+from odoo.exceptions import ValidationError
 
 # Appendix B: xml id of the rule -> (debit code, credit code) of the l10n_do
 # chart.
@@ -20,6 +22,23 @@ MODULE = "l10n_do_payroll_overtime"
 
 class ResCompany(models.Model):
     _inherit = "res.company"
+
+    l10n_do_shift_gap_hours = fields.Float(
+        string="Longest break within a shift (hours)",
+        default=2.0,
+        digits=(16, 2),
+        help="Two worked intervals of the same day separated by less than this "
+        "are one shift for the night increase. This is the company's own rule, "
+        "not a number of the law.",
+    )
+
+    @api.constrains("l10n_do_shift_gap_hours")
+    def _check_l10n_do_shift_gap_hours(self):
+        for company in self:
+            if company.l10n_do_shift_gap_hours < 0:
+                raise ValidationError(
+                    self.env._("The longest break within a shift cannot be negative.")
+                )
 
     def _l10n_do_payroll_map_accounts(self):
         """Appendix B: the hours items debit 61011300 "Horas Extras" of the

@@ -15,6 +15,7 @@ from odoo.addons.l10n_do_payroll.models.figure import format_day
 from odoo.addons.l10n_do_payroll.models.lookup import Collector
 
 from . import hours as engine
+from .figure import WEEK_FIGURES
 
 STATES = [("borrador", "Draft"), ("aprobada", "Approved"), ("pagada", "Paid")]
 KINDS = [
@@ -35,6 +36,8 @@ REST_CHOICES = [("pago", "Pay"), ("descanso_compensatorio", "Compensatory rest")
 # that is no longer a draft (the payslip that used them).
 SYSTEM = "l10n_do_overtime_system"
 DEFAULT_TZ = "America/Santo_Domingo"
+# How a moment reads in the company's time zone (R40), as dates in messages.
+LOCAL_FORMAT = "%d/%m/%Y %H:%M"
 
 
 def week_monday(day):
@@ -105,8 +108,43 @@ class HoursSheet(models.Model):
     quarter_warning = fields.Text(
         string="Quarterly limit",
         compute="_compute_quarter_warning",
-        help="Warning H-W1: more than 80 overtime hours in a calendar quarter, with "
-        "this sheet (CT art. 155). It does not block anything.",
+        help="Warning H-W1: more overtime hours in a calendar quarter than the law "
+        "allows, with this sheet (CT art. 155). It does not block anything.",
+    )
+    figure_errors = fields.Text(
+        string="Missing figures",
+        readonly=True,
+        help="Legal figures the week needs that have no version in force: the "
+        "sheet classifies no hours and cannot be approved until a payroll "
+        "manager adds them.",
+    )
+    tz_name = fields.Char(
+        string="Time zone of the hours",
+        compute="_compute_tz",
+        help="The company's time zone: the week, the days and the text times of "
+        "the intervals are read in it.",
+    )
+    tz_offset = fields.Integer(
+        string="Offset of the time zone (minutes)",
+        compute="_compute_tz",
+        help="Minutes from UTC of the company's time zone at noon on the week's "
+        "Monday.",
+    )
+    tz_reference = fields.Datetime(
+        string="Reference moment of the time zone",
+        compute="_compute_tz",
+        help="Noon on the week's Monday in the company's time zone: the browser "
+        "compares its own offset with the company's at this moment.",
+    )
+    tz_mismatch_note = fields.Text(string="Time zone notice", compute="_compute_tz")
+    correction_ids = fields.One2many(
+        "l10n_do.payroll.hours.correction",
+        "sheet_id",
+        string="Changes after payment",
+        readonly=True,
+    )
+    correction_warning = fields.Text(
+        string="Attendance changed after payment", compute="_compute_correction"
     )
 
     _employee_week_unique = models.Constraint(
@@ -144,6 +182,37 @@ class HoursSheet(models.Model):
         for sheet in self:
             if sheet.week_start.weekday() != 0:
                 raise ValidationError(self.env._("A week starts on a Monday (R40)."))
+
+    @api.depends("company_id", "employee_id", "week_start")
+    @api.depends_context("lang")
+    def _compute_tz(self):
+        for sheet in self:
+            if not sheet.week_start or not sheet.company_id:
+                sheet.tz_name = sheet.tz_mismatch_note = False
+                sheet.tz_offset = 0
+                sheet.tz_reference = False
+                continue
+            zone = sheet._l10n_do_tz()
+            noon = zone.localize(datetime.combine(sheet.week_start, time(12)))
+            sheet.tz_name = zone.zone
+            sheet.tz_offset = round(noon.utcoffset().total_seconds() / 60)
+            sheet.tz_reference = noon.astimezone(utc).replace(tzinfo=None)
+            sheet.tz_mismatch_note = self.env._(
+                "Your browser is in another time zone than the company "
+                "(%(zone)s): the Start and End columns of the intervals show the "
+                "browser's time. The hours of this sheet are those of the "
+                "company's time zone, as the Start (local) and End (local) "
+                "columns show them.",
+                zone=zone.zone,
+            )
+
+    @api.depends("correction_ids")
+    @api.depends_context("lang")
+    def _compute_correction(self):
+        for sheet in self:
+            sheet.correction_warning = (
+                "\n".join(sheet.correction_ids.mapped("message")) or False
+            )
 
     @api.onchange("week_start")
     def _onchange_week_start(self):
@@ -236,9 +305,30 @@ class HoursSheet(models.Model):
                 found.add(day)
         return found
 
-    def _l10n_do_week(self):
-        """The engine's view of this week."""
+    def _l10n_do_rules(self, collector):
+        """The numbers of R39 in force on the week's Monday, and the company's
+        shift gap; None when a figure is missing (recorded in ``collector``)."""
         self.ensure_one()
+        Parameter = self.env["base.time.parameter"]
+        values = {
+            name: Parameter.l10n_do_get_figure(
+                code, self.week_start, self.company_id, collector=collector
+            )
+            for name, code in WEEK_FIGURES.items()
+        }
+        if any(value is None for value in values.values()):
+            return None
+        return engine.Rules(
+            shift_gap=self.company_id.l10n_do_shift_gap_hours, **values
+        )
+
+    def _l10n_do_week(self, collector):
+        """The engine's view of this week, or None when a figure of R39 is
+        missing (recorded in ``collector``)."""
+        self.ensure_one()
+        rules = self._l10n_do_rules(collector)
+        if rules is None:
+            return None
         intervals = [
             (
                 line.id,
@@ -252,18 +342,31 @@ class HoursSheet(models.Model):
             intervals,
             self._l10n_do_schedule(),
             self._l10n_do_holidays(),
+            rules,
+        )
+
+    def _l10n_do_compensated(self):
+        """The intervals whose weekly-rest hours the worker takes as rest: they
+        pay nothing (R46)."""
+        self.ensure_one()
+        return set(
+            self.line_ids.filtered(
+                lambda line: line.rest_choice == "descanso_compensatorio"
+            ).ids
         )
 
     def _l10n_do_options(self, week, day, collector):
-        """The options of D14 and D15 in force on ``day``, asked only when the
-        week needs them (R42, R44)."""
+        """The options of D14, D15 and D26 in force on ``day``, asked only when
+        the week needs them (R42, R44)."""
         Decision = self.env["l10n_do.payroll.decision"]
-        d14 = d15 = None
+        d14 = d15 = d26 = None
         if week.needs_d14:
             d14 = Decision.l10n_do_get_decision("D14", day, self.company_id, collector)
         if week.needs_d15:
             d15 = Decision.l10n_do_get_decision("D15", day, self.company_id, collector)
-        return d14, d15
+        if week.needs_d26(d15, self._l10n_do_compensated()):
+            d26 = Decision.l10n_do_get_decision("D26", day, self.company_id, collector)
+        return d14, d15, d26
 
     # Notes -------------------------------------------------------------------------
 
@@ -333,16 +436,30 @@ class HoursSheet(models.Model):
         return round(sum(results.mapped("hours")), 2)
 
     @api.model
-    def _l10n_do_quarter_message(self, employee, total):
-        """H-W1, or None when the total is within the limit (R48)."""
-        if total <= engine.QUARTER_LIMIT:
+    def _l10n_do_quarter_message(self, employee, total, day, company, collector=None):
+        """H-W1, or None when the total is within the limit of the figure
+        ``DO_HEX_TOPE_TRIMESTRE`` in force on ``day`` (R39, R48). Without a
+        collector, a missing figure is returned as the message itself."""
+        Parameter = self.env["base.time.parameter"]
+        if collector is None:
+            lookup = Parameter.l10n_do_lookup("DO_HEX_TOPE_TRIMESTRE", day, company)
+            if lookup["errors"]:
+                return "\n".join(lookup["errors"])
+            limit = lookup["value"]
+        else:
+            limit = Parameter.l10n_do_get_figure(
+                "DO_HEX_TOPE_TRIMESTRE", day, company, collector=collector
+            )
+            if limit is None:
+                return None
+        if total <= limit:
             return None
         return self.env._(
             "%(employee)s has %(hours)s overtime hours in the quarter; the limit "
             "is %(limit)s (CT art. 155).",
             employee=employee.name,
             hours=engine.format_hours(total),
-            limit=engine.QUARTER_LIMIT,
+            limit=engine.format_hours(limit),
         )
 
     @api.depends("result_ids", "employee_id", "week_start")
@@ -357,14 +474,17 @@ class HoursSheet(models.Model):
                     engine.quarter(sheet.week_end),
                 }
                 for first, last in sorted(quarters):
+                    day = min(last, sheet.week_end)
                     total = self._l10n_do_quarter_overtime(
                         sheet.employee_id,
                         sheet.company_id,
                         first,
-                        min(last, sheet.week_end),
+                        day,
                         extra=sheet,
                     )
-                    message = self._l10n_do_quarter_message(sheet.employee_id, total)
+                    message = self._l10n_do_quarter_message(
+                        sheet.employee_id, total, day, sheet.company_id
+                    )
                     if message:
                         messages.append(message)
             sheet.quarter_warning = "\n".join(messages) or False
@@ -376,11 +496,34 @@ class HoursSheet(models.Model):
         week's Monday."""
         Result = self.env["l10n_do.payroll.hours.result"].sudo()
         for sheet in self:
-            week = sheet._l10n_do_week()
-            collector = Collector()
-            d14, d15 = sheet._l10n_do_options(week, sheet.week_start, collector)
-            rows = week.rows(d14, d15)
+            figures = Collector()
+            week = sheet._l10n_do_week(figures)
             sheet.result_ids.sudo().unlink()
+            if week is None:
+                # R39: without its figures the week is not classified.
+                sheet.sudo().write(
+                    dict(
+                        dict.fromkeys(
+                            (
+                                "worked_hours",
+                                "working_week_hours",
+                                "scheduled_hours",
+                                "overtime_35_hours",
+                                "overtime_100_hours",
+                                "night_hours",
+                                "holiday_hours",
+                                "rest_hours",
+                            ),
+                            0.0,
+                        ),
+                        pending_decisions=False,
+                        figure_errors="\n".join(figures.errors),
+                    )
+                )
+                continue
+            collector = Collector()
+            d14, d15, d26 = sheet._l10n_do_options(week, sheet.week_start, collector)
+            rows = week.rows(d14, d15, d26)
             Result.create(
                 [
                     {
@@ -412,6 +555,7 @@ class HoursSheet(models.Model):
                     "rest_hours": float(engine.hours(totals[engine.DESCANSO])),
                     "pending_decisions": ", ".join(collector.missing_decisions)
                     or False,
+                    "figure_errors": False,
                 }
             )
 
@@ -479,6 +623,8 @@ class HoursSheet(models.Model):
         self._l10n_do_check_draft()
         for sheet in self:
             sheet._l10n_do_refresh()
+            if sheet.figure_errors:
+                raise UserError(sheet.figure_errors)
             missing = sheet._l10n_do_missing_rest_choices()
             if missing:
                 raise UserError(
@@ -503,7 +649,7 @@ class HoursSheet(models.Model):
         """R40: an approved sheet goes back to draft while no confirmed payslip
         used it."""
         for sheet in self:
-            done = sheet.line_ids.payslip_id.filtered(lambda p: p.state == "done")
+            done = sheet._l10n_do_paid_payslips()
             if done:
                 raise UserError(
                     self.env._(
@@ -515,6 +661,11 @@ class HoursSheet(models.Model):
                 )
         self.write({"state": "borrador", "approved_by_id": False, "approved_on": False})
         return True
+
+    def _l10n_do_paid_payslips(self):
+        """The confirmed payslips that used the sheet's intervals: once there
+        is one, the sheet no longer changes (R40, R49)."""
+        return self.line_ids.payslip_id.filtered(lambda p: p.state == "done")
 
     def _l10n_do_update_paid(self):
         """R40: a sheet is paid when every one of its lines is on a confirmed
@@ -572,6 +723,16 @@ class HoursLine(models.Model):
         "hours count for that day.",
     )
     duration = fields.Float(string="Hours", compute="_compute_date", store=True)
+    start_local = fields.Char(
+        string="Start (local)",
+        compute="_compute_local",
+        help="The start in the company's time zone, as the sheet reads it.",
+    )
+    end_local = fields.Char(
+        string="End (local)",
+        compute="_compute_local",
+        help="The end in the company's time zone, as the sheet reads it.",
+    )
     source = fields.Selection(
         [("attendance", "Attendance"), ("typed", "Typed")],
         required=True,
@@ -603,6 +764,23 @@ class HoursLine(models.Model):
                 (line.end - line.start).total_seconds() / 3600
                 if line.start and line.end
                 else 0.0
+            )
+
+    @api.depends("start", "end", "sheet_id.company_id", "sheet_id.employee_id")
+    def _compute_local(self):
+        """R40: the times as text in the company's time zone, whatever the
+        browser's."""
+        for line in self:
+            sheet = line.sheet_id
+            line.start_local = (
+                sheet._l10n_do_local(line.start).strftime(LOCAL_FORMAT)
+                if line.start and sheet
+                else False
+            )
+            line.end_local = (
+                sheet._l10n_do_local(line.end).strftime(LOCAL_FORMAT)
+                if line.end and sheet
+                else False
             )
 
     def _compute_rest_hours(self):
@@ -654,7 +832,7 @@ class HoursLine(models.Model):
         if set(vals) - {"payslip_id"}:
             self._l10n_do_guard()
         res = super().write(vals)
-        if {"start", "end"} & set(vals):
+        if {"start", "end", "rest_choice"} & set(vals):
             self.sheet_id._l10n_do_refresh()
         return res
 

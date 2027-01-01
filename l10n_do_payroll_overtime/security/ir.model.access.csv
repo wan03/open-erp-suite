@@ -4,3 +4,4 @@ access_hours_line_user,hours line user,model_l10n_do_payroll_hours_line,payroll.
 access_hours_result_user,hours result user,model_l10n_do_payroll_hours_result,payroll.group_payroll_user,1,0,0,0
 access_hours_detail_user,hours detail user,model_l10n_do_payroll_hours_detail,payroll.group_payroll_user,1,1,1,1
 access_dgt2_user,dgt2 user,model_l10n_do_payroll_dgt2,payroll.group_payroll_user,1,1,1,1
+access_hours_correction_user,hours correction user,model_l10n_do_payroll_hours_correction,payroll.group_payroll_user,1,0,0,0

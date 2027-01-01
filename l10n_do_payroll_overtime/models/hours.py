@@ -11,14 +11,15 @@ midnight is the shift of the day it started). The kind of time of R41 is read
 on the clock: the part of such a shift after midnight is holiday time when the
 new day is a public holiday.
 
-The result says which hours are overtime in each tier, which get the night
-increase, which are holiday or weekly-rest time, and whether decisions D14 and
-D15 change anything in this week; the caller looks them up only then (R42,
-R44).
+The numbers of the law (night time, the length of the weekly rest, the hours
+from which the higher overtime tier applies, the night hours of a night shift)
+are dated figures that the caller looks up and passes as ``Rules`` (R39); so is
+the company's shift gap, which is not a legal number.
 
-TODO(#336 questions 2, 3 and 5): the day of a shift across midnight, the night
-increase on holiday and rest hours, and the built-in numbers below are
-readings waiting for the maintainer."""
+The result says which hours are overtime in each tier, which get the night
+increase, which are holiday or weekly-rest time, and whether decisions D14, D15
+and D26 change anything in this week; the caller looks them up only then (R42,
+R44)."""
 
 from collections import defaultdict
 from datetime import date, datetime, time, timedelta
@@ -27,19 +28,6 @@ from decimal import Decimal
 HOUR = 3600
 DAY = 24 * HOUR
 WEEK = 7 * DAY
-# CT art. 149: night time runs from 21:00 to 07:00 (R44).
-NIGHT_FROM = 21 * HOUR
-NIGHT_TO = 7 * HOUR
-# R44: a night shift has at least three night hours; intervals of one day less
-# than two hours apart are one shift.
-NIGHT_SHIFT = 3 * HOUR
-SHIFT_GAP = 2 * HOUR
-# CT art. 163: the weekly rest lasts 36 uninterrupted hours (R41).
-WEEKLY_REST = 36 * HOUR
-# CT art. 203: the hours worked beyond 68 a week are paid +100 % (R43).
-TIER_100_FROM = 68 * HOUR
-# CT art. 155: at most 80 overtime hours in a quarter (R48).
-QUARTER_LIMIT = 80
 
 WORK = "work"
 HOLIDAY = "holiday"
@@ -68,6 +56,52 @@ def quarter(day):
         else date(first.year, first.month + 3, 1)
     )
     return first, following - timedelta(days=1)
+
+
+def seconds_of(hours_value):
+    """A number of hours (a figure or a setting) in whole seconds."""
+    return round(Decimal(str(hours_value)) * HOUR)
+
+
+class Rules:
+    """The numbers one week is classified with (R39), in seconds:
+    ``night_from`` and ``night_to`` as the time of day night time starts and
+    ends (CT art. 149), ``night_shift`` the night hours that make a shift a
+    night shift (D15), ``weekly_rest`` the length of the weekly rest (CT art.
+    163), ``high_tier_from`` the weekly hours beyond which overtime takes the
+    higher tier (CT art. 203); and ``shift_gap``, the company's own setting
+    under which two intervals of a day are one shift (not a legal number)."""
+
+    __slots__ = (
+        "night_from",
+        "night_to",
+        "night_shift",
+        "weekly_rest",
+        "high_tier_from",
+        "shift_gap",
+    )
+
+    def __init__(
+        self,
+        night_from,
+        night_to,
+        night_shift,
+        weekly_rest,
+        high_tier_from,
+        shift_gap,
+    ):
+        self.night_from = seconds_of(night_from) % DAY
+        self.night_to = seconds_of(night_to) % DAY
+        self.night_shift = seconds_of(night_shift)
+        self.weekly_rest = seconds_of(weekly_rest)
+        self.high_tier_from = seconds_of(high_tier_from)
+        self.shift_gap = seconds_of(shift_gap)
+
+    def is_night(self, moment):
+        """Whether a time of day (seconds from midnight) is night time."""
+        if self.night_from > self.night_to:
+            return moment >= self.night_from or moment < self.night_to
+        return self.night_from <= moment < self.night_to
 
 
 def format_hours(value):
@@ -146,10 +180,11 @@ class Week:
     ``(key, start, end)`` with naive local datetimes, already inside the week;
     ``schedule`` maps a weekday (0 for Monday) to the ``(hour_from, hour_to)``
     of its scheduled attendances; ``holidays`` is the set of the public
-    holidays of the schedule."""
+    holidays of the schedule; ``rules`` the numbers of R39."""
 
-    def __init__(self, monday, intervals, schedule, holidays):
+    def __init__(self, monday, intervals, schedule, holidays, rules):
         self.monday = monday
+        self.rules = rules
         self.origin = datetime.combine(monday, time.min)
         self.holidays = set(holidays)
         self.intervals = sorted(
@@ -173,7 +208,9 @@ class Week:
                 0 if self.date(weekday) in self.holidays else day_hours
             )
         self.rest = (
-            (rest_from, rest_from + WEEKLY_REST) if rest_from is not None else None
+            (rest_from, rest_from + rules.weekly_rest)
+            if rest_from is not None
+            else None
         )
         self.pieces = self._pieces()
         self._classify_overtime()
@@ -195,7 +232,13 @@ class Week:
     def _boundaries(self):
         cuts = set()
         for day in range(8):
-            cuts.update((day * DAY, day * DAY + NIGHT_TO, day * DAY + NIGHT_FROM))
+            cuts.update(
+                (
+                    day * DAY,
+                    day * DAY + self.rules.night_to,
+                    day * DAY + self.rules.night_from,
+                )
+            )
         if self.rest:
             cuts.update(self.rest)
         return sorted(cuts)
@@ -208,10 +251,8 @@ class Week:
             return HOLIDAY
         return WORK
 
-    @staticmethod
-    def _night(start):
-        moment = start % DAY
-        return moment >= NIGHT_FROM or moment < NIGHT_TO
+    def _night(self, start):
+        return self.rules.is_night(start % DAY)
 
     def _pieces(self):
         cuts = self._boundaries()
@@ -281,7 +322,7 @@ class Week:
         else:
             more, rest = take_latest(rest, count - self.daily_excess)
             overtime = candidates + more
-        above = min(max(self.work_seconds() - TIER_100_FROM, 0), count)
+        above = min(max(self.work_seconds() - self.rules.high_tier_from, 0), count)
         top, lower = take_latest(overtime, above)
         for piece in top:
             piece.tier = HEX100
@@ -295,13 +336,13 @@ class Week:
 
     def shifts(self):
         """Lists of interval keys: one attendance interval, or intervals of the
-        same day less than two hours apart (R44)."""
+        same day less than the company's shift gap apart (R44)."""
         groups = []
         last = {}
         for key, start, end in self.intervals:
             day = start // DAY
             previous = last.get(day)
-            if previous and start - previous[1] < SHIFT_GAP:
+            if previous and start - previous[1] < self.rules.shift_gap:
                 previous[0].append(key)
                 last[day] = (previous[0], max(previous[1], end))
             else:
@@ -329,7 +370,7 @@ class Week:
         """Whether the options of D15 give different hours for a shift."""
         for _keys, total, night in self._shift_seconds():
             by_hour = night
-            by_shift = total if night >= NIGHT_SHIFT else 0
+            by_shift = total if night >= self.rules.night_shift else 0
             if by_hour != by_shift:
                 return True
         return False
@@ -338,7 +379,7 @@ class Week:
         night_shifts = set()
         if d15 == "por_jornada":
             for keys, _total, night in self._shift_seconds():
-                if night >= NIGHT_SHIFT:
+                if night >= self.rules.night_shift:
                     night_shifts.update(keys)
         for piece in self.pieces:
             if d15 == "por_jornada":
@@ -346,19 +387,41 @@ class Week:
             else:
                 piece.surcharge = piece.night
 
+    # Night on holiday and weekly-rest hours (D26) -------------------------------
+
+    def needs_d26(self, d15=None, compensated=()):
+        """Whether holiday hours, or weekly-rest hours not compensated by rest
+        (their interval keys in ``compensated``), get the night increase by
+        D15 (R44)."""
+        self._mark_night(d15)
+        return any(
+            piece.surcharge
+            and (
+                piece.kind == HOLIDAY
+                or (piece.kind == REST and piece.key not in compensated)
+            )
+            for piece in self.pieces
+        )
+
     # Result ------------------------------------------------------------------
 
-    def classify(self, d14=None, d15=None):
+    def classify(self, d14=None, d15=None, d26=None):
         """The pieces with their tiers and night increase, for the options
-        given (either may be None when the week does not need it)."""
+        given (any may be None when the week does not need it). Holiday and
+        weekly-rest hours keep the night increase only with D26
+        ``con_aumento``."""
         self._mark_overtime(d14)
         self._mark_night(d15)
+        if d26 != "con_aumento":
+            for piece in self.pieces:
+                if piece.kind in (HOLIDAY, REST):
+                    piece.surcharge = False
         return self.pieces
 
-    def rows(self, d14=None, d15=None):
+    def rows(self, d14=None, d15=None, d26=None):
         """``{(day, key, kind, code): seconds}`` of every paid kind of hours."""
         rows = defaultdict(int)
-        for piece in self.classify(d14, d15):
+        for piece in self.classify(d14, d15, d26):
             for code in (piece.code(), piece.night_code()):
                 if code:
                     rows[(piece.day, piece.key, piece.kind, code)] += piece.seconds

@@ -157,6 +157,53 @@ class DoOvertimeData(DoPayrollData):
     def checks(self, slip, code):
         return slip.l10n_do_check_ids.filtered(lambda c: c.code == code)
 
+    def offcycle(self, employee, pay_date, period=None, kind=None, inputs=None):
+        """An off-cycle payslip of ``employee`` paid on ``pay_date`` (P2), for
+        ``period`` (the pay date alone by default), computed."""
+        date_from, date_to = period or (pay_date, pay_date)
+        version = employee.l10n_do_version_on(date_to)
+        values = {
+            "employee_id": employee.id,
+            "company_id": self.company.id,
+            "date_from": date_from,
+            "date_to": date_to,
+            "contract_id": version.id,
+            "struct_id": self.company.l10n_do_payroll_structure("offcycle").id,
+            "journal_id": self.journal.id,
+            "l10n_do_pay_date": pay_date,
+        }
+        if kind:
+            values["l10n_do_payslip_kind"] = kind
+        slip = self.env["hr.payslip"].create(values)
+        for code, amount in (inputs or {}).items():
+            slip.input_line_ids.create(
+                {
+                    "payslip_id": slip.id,
+                    "code": code,
+                    "name": code,
+                    "contract_id": version.id,
+                    "amount": amount,
+                }
+            )
+        slip.with_context(lang="es_DO").compute_sheet()
+        return slip
+
+    def paid_week(self, employee, monday, intervals):
+        """R49: a week loaded from ``employee``'s attendances, approved and
+        paid by the confirmed payslip of its month: (sheet, payslip,
+        attendances in the order of ``intervals``)."""
+        attendances = self.env["hr.attendance"]
+        for offset, start, end in intervals:
+            attendances |= self.attend(
+                employee, monday + timedelta(days=offset), start, end
+            )
+        sheet = self.Sheet.create({"employee_id": employee.id, "week_start": monday})
+        sheet.action_load_attendances()
+        sheet.action_approve()
+        slip = self.payslip(employee, monday.year, monday.month)
+        slip.action_payslip_done()
+        return sheet, slip, attendances
+
     def detail(self, slip, code):
         """(hours, hourly rate, amount) of each line of ``code``."""
         return [

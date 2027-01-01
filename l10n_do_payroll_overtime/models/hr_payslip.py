@@ -1,15 +1,17 @@
 # Copyright 2027 open-erp-suite contributors
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
 """Hours sheets on Dominican payslips (R47 of
-specs/l10n_do_payroll_statutory_pay.md): the regular payslip reads the approved
-sheets' hours of the days of its period and pays them at the hourly rate of the
-day they were worked (R6), one line per rate."""
+specs/l10n_do_payroll_statutory_pay.md): the regular payslip and the settlement
+read the approved sheets' hours of the days of their period and pay them at the
+hourly rate of the day they were worked (R6), one line per rate; other
+off-cycle payslips never read the sheets. The increases are dated figures
+(R39), and attendance changed after payment is shown, never paid (R49)."""
 
 from collections import defaultdict
 from datetime import timedelta
 from decimal import Decimal
 
-from odoo import fields, models
+from odoo import Command, fields, models
 
 from odoo.addons.l10n_do_payroll.models.engine import ZERO, dec, money
 from odoo.addons.l10n_do_payroll.models.figure import format_day
@@ -19,14 +21,16 @@ from .hours_sheet import SYSTEM
 from .salary_rule import ACCOUNTS, MODULE
 
 STASH = "l10n_do_payroll_overtime_pay"
-# R43, R44: the factor of the hourly value each item pays. Holiday and
-# weekly-rest work take theirs from D16 and D17 (R45, R46).
-FACTORS = {
-    engine.HEX35: Decimal("1.35"),
-    engine.HEX100: Decimal("2"),
-    engine.NOCT: Decimal("0.15"),
-    engine.NOCT_HEX: Decimal("0.15"),
+# R39, R43, R44: the figure (a percentage) of the increase each item pays, and
+# whether the item pays the hour itself too. Holiday and weekly-rest work take
+# their factor from D16 and D17 (R45, R46).
+INCREASES = {
+    engine.HEX35: ("DO_HEX_RECARGO", True),
+    engine.HEX100: ("DO_HEX_RECARGO_ALTO", True),
+    engine.NOCT: ("DO_NOCT_RECARGO", False),
+    engine.NOCT_HEX: ("DO_NOCT_RECARGO", False),
 }
+HUNDRED = Decimal(100)
 DOUBLE_OR_INCREASE = {"doble": Decimal("2"), "recargo": Decimal("1")}
 DECISION_OF = {engine.FERIADO: "D16", engine.DESCANSO: "D17"}
 
@@ -43,6 +47,8 @@ class HoursPay:
         self._parts = None
         # sheet lines of the days of the period, to link to the payslip
         self.lines = self.env["l10n_do.payroll.hours.line"]
+        # attendance changed after payment, shown on the payslip (R49)
+        self.corrections = self.env["l10n_do.payroll.hours.correction"]
 
     # Called from the salary rules --------------------------------------------------
 
@@ -63,11 +69,21 @@ class HoursPay:
 
     # Computation ---------------------------------------------------------------
 
+    def reads_sheets(self):
+        """R47: a regular payslip and a settlement read the hours sheets; any
+        other off-cycle payslip never does."""
+        slip = self.slip
+        return (
+            not slip._l10n_do_offcycle()
+            or slip.l10n_do_payslip_kind == "settlement"
+        )
+
     def _sheets(self, states):
         """The employee's sheets of the given states whose week touches the
-        payslip's dates.
-        TODO(#336 question 8): off-cycle payslips (P2) should not read them."""
+        payslip's dates."""
         slip = self.slip
+        if not self.reads_sheets():
+            return self.env["l10n_do.payroll.hours.sheet"]
         return (
             self.env["l10n_do.payroll.hours.sheet"]
             .sudo()
@@ -87,9 +103,8 @@ class HoursPay:
         return self.slip.date_from <= day <= self.slip.date_to
 
     def _typed(self):
-        """Hours typed as payslip inputs of the items' codes (R47).
-        TODO(#336 question 1): the inputs are hours (test C11), priced at the
-        rate of the payslip's last day."""
+        """Hours typed as payslip inputs of the items' codes (R47): hours (test
+        C11), priced at the rate of the payslip's last day."""
         typed = defaultdict(Decimal)
         for line in self.slip.input_line_ids:
             if line.code in engine.CODES and line.amount:
@@ -135,21 +150,41 @@ class HoursPay:
             )
             for code, amount in typed.items():
                 hours[(code, slip.date_to)] += amount
-        self._check_quarter()
+        if self.reads_sheets():
+            self._check_quarter()
+            self._check_corrections()
         return self._price(hours)
 
     def _check_quarter(self):
-        """R48, H-W1: more than 80 overtime hours in the quarter of the
-        payslip's last day, up to that day."""
+        """R48, H-W1: more overtime hours in the quarter of the payslip's last
+        day, up to that day, than the figure of that day allows."""
         slip = self.slip
         Sheet = self.env["l10n_do.payroll.hours.sheet"]
         first, _last = engine.quarter(slip.date_to)
         total = Sheet._l10n_do_quarter_overtime(
             slip.employee_id, slip.company_id, first, slip.date_to
         )
-        message = Sheet._l10n_do_quarter_message(slip.employee_id, total)
+        message = Sheet._l10n_do_quarter_message(
+            slip.employee_id,
+            total,
+            slip.date_to,
+            slip.company_id,
+            collector=self.collector,
+        )
         if message:
             self.collector.warning("H-W1", message)
+
+    def _check_corrections(self):
+        """R49, H-W4: the employee's attendance changed after a payment, until
+        a confirmed payslip has shown it. Nothing is paid or deducted."""
+        slip = self.slip
+        self.corrections = (
+            self.env["l10n_do.payroll.hours.correction"]
+            ._l10n_do_open(slip.employee_id, slip.company_id)
+            .with_env(self.env)
+        )
+        for correction in self.corrections:
+            self.collector.warning("H-W4", correction.message)
 
     def _read_sheet(self, sheet, hours):
         """Add the hours of the sheet's days inside the period (R47)."""
@@ -165,10 +200,13 @@ class HoursPay:
         )
         if not lines:
             return
+        week = sheet._l10n_do_week(self.collector)
+        if week is None:
+            # R39: a missing figure stops the computation (in the collector).
+            return
         self.lines |= lines
-        week = sheet._l10n_do_week()
-        d14, d15 = sheet._l10n_do_options(week, self.do.day, self.collector)
-        rows = week.rows(d14, d15)
+        d14, d15, d26 = sheet._l10n_do_options(week, self.do.day, self.collector)
+        rows = week.rows(d14, d15, d26)
         keys = set(lines.ids)
         choices = {line.id: line.rest_choice for line in lines}
         compensated = set()
@@ -202,28 +240,41 @@ class HoursPay:
             return ZERO
         return dec(version.wage) / dec(divisor) / day_hours
 
-    def _factor(self, code):
-        if code in FACTORS:
-            return FACTORS[code]
+    def _factor(self, code, day):
+        """The factor of the hourly value that ``code`` pays for hours worked
+        on ``day``: 1 + the increase for overtime, the increase alone for night
+        work, from the figures in force that day (R39, R43, R44); D16 or D17
+        for holiday and weekly-rest work (R45, R46)."""
+        if code in INCREASES:
+            figure, with_hour = INCREASES[code]
+            increase = self.env["base.time.parameter"].l10n_do_get_figure(
+                figure, day, self.slip.company_id, collector=self.collector
+            )
+            if increase is None:
+                return ZERO
+            factor = dec(increase) / HUNDRED
+            return factor + 1 if with_hour else factor
         option = self.do.decide(DECISION_OF[code])
         return DOUBLE_OR_INCREASE.get(option, ZERO)
 
     def _price(self, hours):
-        """One part per item and hourly rate; a raise applies to the hours of
-        the days on or after the new version's start (R47)."""
+        """One part per item, hourly rate and factor; a raise, or a new version
+        of a figure, applies to the hours of the days on or after its start
+        (R39, R47)."""
         employee = self.slip.employee_id.sudo()
         grouped = defaultdict(Decimal)
         for (code, day), amount in sorted(hours.items()):
             if not amount:
                 continue
             version = employee._get_version(day)
-            grouped[(code, version, self._rate(version, day))] += amount
+            key = (code, version, self._rate(version, day), self._factor(code, day))
+            grouped[key] += amount
         parts = []
         order = {code: index for index, code in enumerate(engine.CODES)}
-        for (code, version, rate), amount in sorted(
-            grouped.items(), key=lambda item: (order[item[0][0]], item[0][1].id)
+        for (code, version, rate, factor), amount in sorted(
+            grouped.items(),
+            key=lambda item: (order[item[0][0]], item[0][1].id, item[0][3]),
         ):
-            factor = self._factor(code)
             parts.append(
                 {
                     "code": code,
@@ -251,6 +302,14 @@ class HrPayslip(models.Model):
         "payslip_id",
         string="Worked intervals paid",
         readonly=True,
+    )
+    l10n_do_hours_correction_ids = fields.Many2many(
+        "l10n_do.payroll.hours.correction",
+        string="Attendance changed after payment",
+        readonly=True,
+        copy=False,
+        help="Changes of attendance after a payment that this payslip shows "
+        "(warning H-W4). Nothing of them is paid or deducted by itself.",
     )
 
     def _get_salary_rules(self):
@@ -349,7 +408,14 @@ class HrPayslip(models.Model):
             )
             for part in pay.parts()
         ]
-        self.sudo().write({"l10n_do_hours_detail_ids": details})
+        self.sudo().write(
+            {
+                "l10n_do_hours_detail_ids": details,
+                "l10n_do_hours_correction_ids": [
+                    Command.set(pay.corrections.ids)
+                ],
+            }
+        )
         Line = (
             self.env["l10n_do.payroll.hours.line"].sudo().with_context(**{SYSTEM: True})
         )
@@ -361,6 +427,11 @@ class HrPayslip(models.Model):
     def action_payslip_done(self):
         res = super().action_payslip_done()
         self.sudo().l10n_do_hours_line_ids.sheet_id._l10n_do_update_paid()
+        for payslip in self.sudo().filtered(lambda p: p.state == "done"):
+            # R49: a confirmed payslip that showed a change closes it.
+            payslip.l10n_do_hours_correction_ids.filtered(
+                lambda c: c.reported_payslip_id.state != "done"
+            ).write({"reported_payslip_id": payslip.id})
         return res
 
     def action_payslip_cancel(self):
