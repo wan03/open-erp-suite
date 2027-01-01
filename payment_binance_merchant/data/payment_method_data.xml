@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 open-erp-suite contributors
+     License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl). -->
+<odoo noupdate="1">
+    <!-- R1: the payment method, with our own image (ATTRIBUTION.md). -->
+    <record id="payment_method_binance_merchant" model="payment.method">
+        <field name="name">Binance Pay</field>
+        <field name="code">binance_merchant</field>
+        <field name="sequence">500</field>
+        <field name="active">False</field>
+        <field
+            name="image"
+            type="base64"
+            file="payment_binance_merchant/static/img/binance_merchant.png"
+        />
+        <field name="support_tokenization">False</field>
+        <field name="support_express_checkout">False</field>
+        <field name="support_manual_capture">none</field>
+        <field name="support_refund">partial</field>
+    </record>
+</odoo>

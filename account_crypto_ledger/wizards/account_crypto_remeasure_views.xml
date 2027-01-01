@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 open-erp-suite contributors
+     License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl). -->
+<odoo>
+    <record id="account_crypto_remeasure_wizard_form" model="ir.ui.view">
+        <field name="model">account.crypto.remeasure.wizard</field>
+        <field name="arch" type="xml">
+            <form>
+                <group>
+                    <group>
+                        <field name="company_id" groups="base.group_multi_company" />
+                        <field name="date" />
+                        <field name="currency_id" invisible="1" />
+                    </group>
+                </group>
+                <field name="price_line_ids">
+                    <list editable="bottom">
+                        <field name="coin_id" />
+                        <field name="price_text" />
+                        <field name="currency_id" />
+                    </list>
+                </field>
+                <field name="summary_html" nolabel="1" />
+                <footer>
+                    <button
+                        name="action_post"
+                        type="object"
+                        string="Post"
+                        class="btn-primary"
+                    />
+                    <button string="Discard" special="cancel" class="btn-secondary" />
+                </footer>
+            </form>
+        </field>
+    </record>
+    <record id="account_crypto_remeasure_action" model="ir.actions.act_window">
+        <field name="name">Period-end remeasurement</field>
+        <field name="res_model">account.crypto.remeasure.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+</odoo>

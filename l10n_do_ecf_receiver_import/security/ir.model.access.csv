@@ -1,0 +1,5 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_import_batch_user,e-CF import user,model_l10n_do_ecf_import_batch,account.group_account_invoice,1,0,0,0
+access_import_line_user,e-CF import line user,model_l10n_do_ecf_import_line,account.group_account_invoice,1,0,0,0
+access_import_setting_log_manager,e-CF import setting history manager,model_l10n_do_ecf_import_setting_log,account.group_account_manager,1,0,0,0
+access_import_settings_user,e-CF import settings user,model_l10n_do_ecf_import_settings,account.group_account_invoice,1,1,1,0

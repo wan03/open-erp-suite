@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 open-erp-suite contributors
+     License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl). -->
+<odoo>
+    <record id="account_crypto_conversion_view_list" model="ir.ui.view">
+        <field name="model">account.crypto.conversion</field>
+        <field name="arch" type="xml">
+            <list create="0" delete="0">
+                <field name="name" />
+                <field name="create_date" />
+                <field name="exchange_account_id" />
+                <field name="quantity_display" />
+                <field name="target_code" />
+                <field name="state" />
+                <field name="filled_display" />
+                <field name="gross" />
+                <field name="movement_id" optional="hide" />
+                <field name="company_id" groups="base.group_multi_company" />
+            </list>
+        </field>
+    </record>
+    <record id="account_crypto_conversion_view_form" model="ir.ui.view">
+        <field name="model">account.crypto.conversion</field>
+        <field name="arch" type="xml">
+            <form create="0" delete="0" edit="0">
+                <header>
+                    <button
+                        name="action_cancel"
+                        type="object"
+                        string="Cancel"
+                        invisible="closed"
+                        groups="account_crypto_ledger.group_crypto_manager"
+                        confirm="Cancel this conversion?"
+                    />
+                    <field
+                        name="state"
+                        widget="statusbar"
+                        statusbar_visible="draft,quoted,submitted,filled"
+                    />
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button
+                            name="action_open_movement"
+                            type="object"
+                            class="oe_stat_button"
+                            icon="fa-book"
+                            invisible="not movement_id"
+                            string="Movement"
+                        />
+                        <button
+                            name="action_open_log"
+                            type="object"
+                            class="oe_stat_button"
+                            icon="fa-list"
+                            string="Log"
+                        />
+                    </div>
+                    <div class="alert alert-warning" role="alert" invisible="not error">
+                        <field name="error" readonly="1" />
+                    </div>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" />
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="rule_id" />
+                            <field name="exchange_account_id" />
+                            <field name="place_id" />
+                            <field name="coin_id" />
+                            <field name="target_code" />
+                            <field name="quantity_display" />
+                            <field name="client_ref" />
+                            <field name="order_ref" />
+                            <field name="attempts" />
+                            <field name="closed" />
+                        </group>
+                        <group>
+                            <field name="reference_price" />
+                            <field name="quote_price" />
+                            <field name="quote_gross" />
+                            <field name="quote_fee" />
+                            <field name="quote_expires_at" />
+                            <field name="submitted_at" />
+                            <field name="filled_display" />
+                            <field name="average_price" />
+                            <field name="gross" />
+                            <field name="fee_total" />
+                            <field name="closed_time" />
+                            <field name="currency_id" invisible="1" />
+                            <field name="limit_value" />
+                            <field name="movement_id" />
+                        </group>
+                    </group>
+                    <field name="fill_ids">
+                        <list>
+                            <field name="ref" />
+                            <field name="time" />
+                            <field name="quantity_display" />
+                            <field name="price" />
+                            <field name="fee" />
+                            <field name="fee_asset" />
+                        </list>
+                    </field>
+                </sheet>
+                <chatter />
+            </form>
+        </field>
+    </record>
+    <record id="account_crypto_conversion_view_search" model="ir.ui.view">
+        <field name="model">account.crypto.conversion</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name" />
+                <field name="client_ref" />
+                <field name="order_ref" />
+                <field name="coin_id" />
+                <filter
+                    name="open"
+                    string="In progress"
+                    domain="[('closed', '=', False)]"
+                />
+                <filter
+                    name="filled"
+                    string="Filled"
+                    domain="[('state', '=', 'filled')]"
+                />
+                <filter
+                    name="simulated"
+                    string="Simulated"
+                    domain="[('state', '=', 'simulated')]"
+                />
+                <filter
+                    name="failed"
+                    string="Failed"
+                    domain="[('state', '=', 'failed')]"
+                />
+            </search>
+        </field>
+    </record>
+    <record id="account_crypto_conversion_action" model="ir.actions.act_window">
+        <field name="name">Conversions</field>
+        <field name="res_model">account.crypto.conversion</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>
