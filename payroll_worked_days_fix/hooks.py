@@ -46,7 +46,7 @@ def report_foreign_refunds(env):
     server log and left as they are: their number, entry and portal page were
     made in that company, and only people who know why can correct them
     (readme/USAGE.md). Returns them."""
-    Payslip = env["hr.payslip"].sudo().with_context(active_test=False)
+    Payslip = env["hr.payslip"].sudo()
     refunded = Payslip.search(
         [("refunded_id", "!=", False), ("company_id", "!=", False)], order="id"
     )
