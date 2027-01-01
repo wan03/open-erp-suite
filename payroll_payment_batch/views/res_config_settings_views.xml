@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 open-erp-suite contributors
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <record id="res_config_settings_view_form" model="ir.ui.view">
+        <field name="name">res.config.settings.form.payroll.payment</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="payroll.res_config_settings_view_form" />
+        <field name="arch" type="xml">
+            <xpath expr="//app[@name='payroll']" position="inside">
+                <block title="Payroll payments" id="payroll_payment_batch">
+                    <setting
+                        id="payroll_approver_distinct"
+                        help="The person who confirmed a payroll order cannot approve it."
+                    >
+                        <field name="payroll_approver_distinct" />
+                    </setting>
+                    <setting
+                        id="payroll_total_threshold"
+                        help="Below this number of employees, only payroll users see the total of a payroll order."
+                    >
+                        <field name="payroll_total_threshold" />
+                    </setting>
+                    <setting id="payroll_payment_confidentiality">
+                        <div class="text-muted">
+                            Anyone with access to accounting sees each employee's net pay in the journal entries. For someone to handle payments without seeing salaries, give them only “Payment and Debit Orders: Manage” and, if they approve, “Approve payroll payments”, with no accounting rights.
+                        </div>
+                    </setting>
+                </block>
+            </xpath>
+        </field>
+    </record>
+</odoo>

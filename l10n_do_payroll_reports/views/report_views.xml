@@ -1,0 +1,264 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2027 open-erp-suite contributors
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <!-- Section C: Payroll › Reports, for payroll officers and managers (R80). -->
+    <record id="payroll_report_view_form" model="ir.ui.view">
+        <field name="name">l10n_do.payroll.report.form</field>
+        <field name="model">l10n_do.payroll.report</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button
+                        name="action_show"
+                        type="object"
+                        string="Show"
+                        class="btn-primary"
+                    />
+                    <button
+                        name="action_pdf"
+                        type="object"
+                        string="Download PDF"
+                        invisible="report_type == 'ir3' and not shown"
+                    />
+                    <button
+                        name="action_xlsx"
+                        type="object"
+                        string="Download XLSX"
+                        invisible="report_type == 'ir3' and not shown"
+                    />
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="report_type" readonly="1" />
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field
+                                name="company_id"
+                                groups="base.group_multi_company"
+                            />
+                            <field
+                                name="register_scope"
+                                widget="radio"
+                                invisible="report_type != 'register'"
+                            />
+                            <field
+                                name="run_id"
+                                invisible="report_type != 'register' or register_scope != 'run'"
+                                options="{'no_create': True}"
+                            />
+                            <label
+                                for="month_from"
+                                string="From"
+                                invisible="report_type != 'cost'"
+                            />
+                            <div class="o_row" invisible="report_type != 'cost'">
+                                <field name="month_from" />
+                                <field
+                                    name="year_from"
+                                    options="{'enable_formatting': false}"
+                                />
+                            </div>
+                            <label
+                                for="month"
+                                string="Up to"
+                                invisible="report_type not in ('cost', 'ytd')"
+                            />
+                            <label
+                                for="month"
+                                string="Month"
+                                invisible="report_type not in ('ir3', 'register') or (report_type == 'register' and register_scope == 'run')"
+                            />
+                            <div
+                                class="o_row"
+                                invisible="report_type in ('headcount', 'ir13') or (report_type == 'register' and register_scope == 'run')"
+                            >
+                                <field name="month" />
+                                <field
+                                    name="year"
+                                    options="{'enable_formatting': false}"
+                                />
+                            </div>
+                            <field
+                                name="year"
+                                invisible="report_type != 'ir13'"
+                                options="{'enable_formatting': false}"
+                            />
+                            <field name="date" invisible="report_type != 'headcount'" />
+                            <field
+                                name="employee_ids"
+                                widget="many2many_tags"
+                                invisible="report_type != 'ytd'"
+                                options="{'no_create': True}"
+                            />
+                        </group>
+                        <group invisible="report_type != 'ir3' or not shown">
+                            <field name="isr_withheld_total" />
+                        </group>
+                    </group>
+                    <field name="shown" invisible="1" />
+                    <field
+                        name="html"
+                        nolabel="1"
+                        invisible="report_type == 'ir3' or not shown"
+                    />
+                    <field
+                        name="ir3_line_ids"
+                        nolabel="1"
+                        invisible="report_type != 'ir3' or not shown"
+                    >
+                        <list
+                            editable="bottom"
+                            create="0"
+                            delete="0"
+                            decoration-danger="status == 'difference'"
+                            decoration-warning="status in ('no_file', 'credit_ir18')"
+                            decoration-muted="status == 'no_ir4'"
+                            decoration-success="status == 'matches'"
+                        >
+                            <field name="employee_id" readonly="1" />
+                            <field name="month" column_invisible="1" />
+                            <field name="has_file" column_invisible="1" />
+                            <field name="payroll_income" sum="1" />
+                            <field
+                                name="file_income"
+                                sum="1"
+                                invisible="not has_file"
+                            />
+                            <field name="isr_withheld" sum="1" />
+                            <field name="credit_ir18" sum="1" optional="show" />
+                            <field name="ir4_amount" sum="1" />
+                            <field name="ir4_difference" optional="show" />
+                            <field name="status" />
+                            <field name="note" optional="show" />
+                            <field name="document" optional="hide" />
+                        </list>
+                    </field>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_register" model="ir.actions.act_window">
+        <field name="name">Payroll register</field>
+        <field name="res_model">l10n_do.payroll.report</field>
+        <field name="view_mode">form</field>
+        <field name="target">current</field>
+        <field name="context">{'default_report_type': 'register'}</field>
+    </record>
+    <record id="action_ytd" model="ir.actions.act_window">
+        <field name="name">Year to date by employee</field>
+        <field name="res_model">l10n_do.payroll.report</field>
+        <field name="view_mode">form</field>
+        <field name="target">current</field>
+        <field name="context">{'default_report_type': 'ytd'}</field>
+    </record>
+    <record id="action_cost" model="ir.actions.act_window">
+        <field name="name">Employer cost by department</field>
+        <field name="res_model">l10n_do.payroll.report</field>
+        <field name="view_mode">form</field>
+        <field name="target">current</field>
+        <field name="context">{'default_report_type': 'cost'}</field>
+    </record>
+    <record id="action_headcount" model="ir.actions.act_window">
+        <field name="name">Headcount</field>
+        <field name="res_model">l10n_do.payroll.report</field>
+        <field name="view_mode">form</field>
+        <field name="target">current</field>
+        <field name="context">{'default_report_type': 'headcount'}</field>
+    </record>
+    <record id="action_ir3" model="ir.actions.act_window">
+        <field name="name">ISR check (IR-3)</field>
+        <field name="res_model">l10n_do.payroll.report</field>
+        <field name="view_mode">form</field>
+        <field name="target">current</field>
+        <field name="context">{'default_report_type': 'ir3'}</field>
+    </record>
+    <record id="action_ir13" model="ir.actions.act_window">
+        <field name="name">Yearly check (IR-13)</field>
+        <field name="res_model">l10n_do.payroll.report</field>
+        <field name="view_mode">form</field>
+        <field name="target">current</field>
+        <field name="context">{'default_report_type': 'ir13'}</field>
+    </record>
+
+    <menuitem
+        id="menu_register"
+        name="Payroll register"
+        parent="l10n_do_payroll.menu_reports"
+        action="action_register"
+        sequence="20"
+    />
+    <menuitem
+        id="menu_ytd"
+        name="Year to date by employee"
+        parent="l10n_do_payroll.menu_reports"
+        action="action_ytd"
+        sequence="21"
+    />
+    <menuitem
+        id="menu_cost"
+        name="Employer cost by department"
+        parent="l10n_do_payroll.menu_reports"
+        action="action_cost"
+        sequence="22"
+    />
+    <menuitem
+        id="menu_headcount"
+        name="Headcount"
+        parent="l10n_do_payroll.menu_reports"
+        action="action_headcount"
+        sequence="23"
+    />
+    <menuitem
+        id="menu_ir3"
+        name="ISR check (IR-3)"
+        parent="l10n_do_payroll.menu_reports"
+        action="action_ir3"
+        sequence="24"
+    />
+    <menuitem
+        id="menu_ir13"
+        name="Yearly check (IR-13)"
+        parent="l10n_do_payroll.menu_reports"
+        action="action_ir13"
+        sequence="25"
+    />
+
+    <record id="ir4_view_list" model="ir.ui.view">
+        <field name="name">l10n_do.payroll.ir4.list</field>
+        <field name="model">l10n_do.payroll.ir4</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="month" />
+                <field name="employee_id" />
+                <field name="amount" />
+                <field name="typed_by_id" />
+                <field name="typed_at" />
+                <field name="company_id" groups="base.group_multi_company" />
+            </list>
+        </field>
+    </record>
+    <record id="ir4_view_form" model="ir.ui.view">
+        <field name="name">l10n_do.payroll.ir4.form</field>
+        <field name="model">l10n_do.payroll.ir4</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="month" />
+                        <field name="employee_id" />
+                        <field name="amount" />
+                        <field name="typed_by_id" />
+                        <field name="typed_at" />
+                        <field name="company_id" groups="base.group_multi_company" />
+                    </group>
+                </sheet>
+                <chatter />
+            </form>
+        </field>
+    </record>
+</odoo>

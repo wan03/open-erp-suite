@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2027 open-erp-suite contributors
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<!-- R13: profit sharing calculations follow the company's rules. -->
+<odoo noupdate="1">
+    <record id="rule_profit_sharing_company" model="ir.rule">
+        <field name="name">Profit sharing: multi-company</field>
+        <field name="model_id" ref="model_l10n_do_payroll_profit_sharing" />
+        <field name="global" eval="True" />
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_profit_sharing_line_company" model="ir.rule">
+        <field name="name">Lines of profit sharing: multi-company</field>
+        <field name="model_id" ref="model_l10n_do_payroll_profit_sharing_line" />
+        <field name="global" eval="True" />
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_profit_sharing_check_company" model="ir.rule">
+        <field name="name">Checks of profit sharing: multi-company</field>
+        <field name="model_id" ref="model_l10n_do_payroll_profit_sharing_check" />
+        <field name="global" eval="True" />
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_profit_sharing_decision_company" model="ir.rule">
+        <field name="name">Decisions of profit sharing: multi-company</field>
+        <field name="model_id" ref="model_l10n_do_payroll_profit_sharing_decision" />
+        <field name="global" eval="True" />
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+</odoo>

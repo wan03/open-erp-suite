@@ -1,0 +1,853 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* l10n_do_payroll_reports
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2027-01-01 06:05+0000\n"
+"PO-Revision-Date: 2027-01-01 06:05+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+
+#. module: l10n_do_payroll_reports
+#: model:ir.model.fields.selection,name:l10n_do_payroll_reports.selection__l10n_do_payroll_report__register_scope__period
+msgid "A month"
+msgstr "Un mes"
+
+#. module: l10n_do_payroll_reports
+#. odoo-python
+#: code:addons/l10n_do_payroll_reports/wizards/payroll_report.py:0
+msgid ""
+"A month with payslips and no TSS document is «%(status)s»; only TSS files "
+"correct what DGII receives."
+msgstr ""
+"Un mes con nóminas y sin documento de la TSS queda «%(status)s»; solo los "
+"archivos de la TSS corrigen lo que recibe la DGII."
+
+#. module: l10n_do_payroll_reports
+#: model:ir.model.fields.selection,name:l10n_do_payroll_reports.selection__l10n_do_payroll_report__register_scope__run
+msgid "A pay run"
+msgstr "Un lote de nóminas"
+
+#. module: l10n_do_payroll_reports
+#. odoo-python
+#: code:addons/l10n_do_payroll_reports/wizards/payroll_report.py:0
+msgid "AFP"
+msgstr "AFP"
+
+#. module: l10n_do_payroll_reports
+#. odoo-python
+#: code:addons/l10n_do_payroll_reports/wizards/payroll_report.py:0
+msgid "AFP (employer)"
+msgstr "AFP del empleador"
+
+#. module: l10n_do_payroll_reports
+#: model:ir.model.fields,field_description:l10n_do_payroll_reports.field_l10n_do_payroll_ir4__message_needaction
+msgid "Action Needed"
+msgstr "Acción requerida"
+
+#. module: l10n_do_payroll_reports
+#: model:ir.model.fields.selection,name:l10n_do_payroll_reports.selection__l10n_do_payroll_report__month__4
+#: model:ir.model.fields.selection,name:l10n_do_payroll_reports.selection__l10n_do_payroll_report__month_from__4
+msgid "April"
+msgstr "Abril"
+
+#. module: l10n_do_payroll_reports
+#: model:ir.model.fields,field_description:l10n_do_payroll_reports.field_l10n_do_payroll_ir4__message_attachment_count
+msgid "Attachment Count"
+msgstr "Número de archivos adjuntos"
+
+#. module: l10n_do_payroll_reports
+#: model:ir.model.fields.selection,name:l10n_do_payroll_reports.selection__l10n_do_payroll_report__month__8
+#: model:ir.model.fields.selection,name:l10n_do_payroll_reports.selection__l10n_do_payroll_report__month_from__8
+msgid "August"
+msgstr "Agosto"
+
+#. module: l10n_do_payroll_reports
+#: model:ir.model.fields,field_description:l10n_do_payroll_reports.field_l10n_do_payroll_ir4__company_id
+#: model:ir.model.fields,field_description:l10n_do_payroll_reports.field_l10n_do_payroll_report__company_id
+msgid "Company"
+msgstr "Compañía"
+
+#. module: l10n_do_payroll_reports
+#: model:ir.model.fields,field_description:l10n_do_payroll_reports.field_l10n_do_payroll_ir4__create_uid
+#: model:ir.model.fields,field_description:l10n_do_payroll_reports.field_l10n_do_payroll_report__create_uid
+#: model:ir.model.fields,field_description:l10n_do_payroll_reports.field_l10n_do_payroll_report_ir3_line__create_uid
+msgid "Created by"
+msgstr "Creado por"
+
+#. module: l10n_do_payroll_reports
+#: model:ir.model.fields,field_description:l10n_do_payroll_reports.field_l10n_do_payroll_ir4__create_date
+#: model:ir.model.fields,field_description:l10n_do_payroll_reports.field_l10n_do_payroll_report__create_date
+#: model:ir.model.fields,field_description:l10n_do_payroll_reports.field_l10n_do_payroll_report_ir3_line__create_date
+msgid "Created on"
+msgstr "Creado el"
+
+#. module: l10n_do_payroll_reports
+#. odoo-python
+#: code:addons/l10n_do_payroll_reports/wizards/payroll_report.py:0
+msgid "DGII's figure will be higher by the credit"
+msgstr "la cifra de la DGII será mayor en el monto del crédito"
+
+#. module: l10n_do_payroll_reports
+#. odoo-python
+#: code:addons/l10n_do_payroll_reports/wizards/payroll_report.py:0
+#: model:ir.model.fields,field_description:l10n_do_payroll_reports.field_l10n_do_payroll_report__date
+msgid "Date"
+msgstr "Fecha"
+
+#. module: l10n_do_payroll_reports
+#: model:ir.model.fields.selection,name:l10n_do_payroll_reports.selection__l10n_do_payroll_report__month__12
+#: model:ir.model.fields.selection,name:l10n_do_payroll_reports.selection__l10n_do_payroll_report__month_from__12
+msgid "December"
+msgstr "Diciembre"
+
+#. module: l10n_do_payroll_reports
+#. odoo-python
+#: code:addons/l10n_do_payroll_reports/wizards/payroll_report.py:0
+msgid "Deductions"
+msgstr "Descuentos"
+
+#. module: l10n_do_payroll_reports
+#. odoo-python
+#: code:addons/l10n_do_payroll_reports/wizards/payroll_report.py:0
+msgid "Department"
+msgstr "Departamento"
+
+#. module: l10n_do_payroll_reports
+#. odoo-python
+#: code:addons/l10n_do_payroll_reports/wizards/payroll_report.py:0
+msgid "Dependants' charge"
+msgstr "Cargo por dependientes"
+
+#. module: l10n_do_payroll_reports
+#: model:ir.model.fields.selection,name:l10n_do_payroll_reports.selection__l10n_do_payroll_report_ir3_line__status__difference
+msgid "Difference"
+msgstr "Diferencia"
+
+#. module: l10n_do_payroll_reports
+#: model:ir.model.fields,field_description:l10n_do_payroll_reports.field_l10n_do_payroll_ir4__display_name
+#: model:ir.model.fields,field_description:l10n_do_payroll_reports.field_l10n_do_payroll_report__display_name
+#: model:ir.model.fields,field_description:l10n_do_payroll_reports.field_l10n_do_payroll_report_ir3_line__display_name
+msgid "Display Name"
+msgstr "Nombre a mostrar"
+
+#. module: l10n_do_payroll_reports
+#. odoo-python
+#: code:addons/l10n_do_payroll_reports/wizards/payroll_report.py:0
+msgid "Document"
+msgstr "Documento"
+
+#. module: l10n_do_payroll_reports
+#: model:ir.model,name:l10n_do_payroll_reports.model_l10n_do_payroll_report
+msgid "Dominican payroll report"
+msgstr "Informe de nómina dominicana"
+
+#. module: l10n_do_payroll_reports
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll_reports.payroll_report_view_form
+msgid "Download PDF"
+msgstr "Descargar PDF"
+
+#. module: l10n_do_payroll_reports
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll_reports.payroll_report_view_form
+msgid "Download XLSX"
+msgstr "Descargar XLSX"
+
+#. module: l10n_do_payroll_reports
+#: model:ir.model.constraint,message:l10n_do_payroll_reports.constraint_l10n_do_payroll_ir4_month_employee_unique
+msgid "Each employee has one IR-4 amount per company and month."
+msgstr "Cada empleado tiene un solo monto del IR-4 por empresa y mes."
+
+#. module: l10n_do_payroll_reports
+#. odoo-python
+#: code:addons/l10n_do_payroll_reports/wizards/payroll_report.py:0
+msgid "Earnings"
+msgstr "Devengado"
+
+#. module: l10n_do_payroll_reports
+#. odoo-python
+#: code:addons/l10n_do_payroll_reports/wizards/payroll_report.py:0
+#: model:ir.model.fields,field_description:l10n_do_payroll_reports.field_l10n_do_payroll_ir4__employee_id
+#: model:ir.model.fields,field_description:l10n_do_payroll_reports.field_l10n_do_payroll_report_ir3_line__employee_id
+msgid "Employee"
+msgstr "Empleado"
+
+#. module: l10n_do_payroll_reports
+#: model:ir.model.fields,field_description:l10n_do_payroll_reports.field_l10n_do_payroll_report_ir3_line__employee_name
+msgid "Employee name"
+msgstr "Nombre del empleado"
+
+#. module: l10n_do_payroll_reports
+#. odoo-python
+#: code:addons/l10n_do_payroll_reports/wizards/payroll_report.py:0
+#: model:ir.model.fields,field_description:l10n_do_payroll_reports.field_l10n_do_payroll_report__employee_ids
+msgid "Employees"
+msgstr "Empleados"
+
+#. module: l10n_do_payroll_reports
+#: model:ir.model.fields,field_description:l10n_do_payroll_reports.field_l10n_do_payroll_report__ir3_line_ids
+msgid "Employees of the month"
+msgstr "Empleados del mes"
+
+#. module: l10n_do_payroll_reports
+#. odoo-python
+#: code:addons/l10n_do_payroll_reports/wizards/payroll_report.py:0
+msgid "Employer contributions"
+msgstr "Aportes del empleador"
+
+#. module: l10n_do_payroll_reports
+#. odoo-python
+#: code:addons/l10n_do_payroll_reports/wizards/payroll_report.py:0
+msgid "Employer cost"
+msgstr "Costo patronal"
+
+#. module: l10n_do_payroll_reports
+#: model:ir.actions.act_window,name:l10n_do_payroll_reports.action_cost
+#: model:ir.model.fields.selection,name:l10n_do_payroll_reports.selection__l10n_do_payroll_report__report_type__cost
+#: model:ir.ui.menu,name:l10n_do_payroll_reports.menu_cost
+msgid "Employer cost by department"
+msgstr "Costo patronal por departamento"
+
+#. module: l10n_do_payroll_reports
+#. odoo-python
+#: code:addons/l10n_do_payroll_reports/wizards/payroll_report.py:0
+msgid "Employer cost by department, %(start)s to %(end)s"
+msgstr "Costo patronal por departamento, de %(start)s a %(end)s"
+
+#. module: l10n_do_payroll_reports
+#: model:ir.model.fields,help:l10n_do_payroll_reports.field_l10n_do_payroll_report__employee_ids
+msgid "Empty means every employee with payslips in the year."
+msgstr "Vacío significa todos los empleados con nóminas en el año."
+
+#. module: l10n_do_payroll_reports
+#. odoo-python
+#: code:addons/l10n_do_payroll_reports/wizards/payroll_report.py:0
+msgid "Exempt income"
+msgstr "Ingresos exentos"
+
+#. module: l10n_do_payroll_reports
+#. odoo-python
+#: code:addons/l10n_do_payroll_reports/wizards/payroll_report.py:0
+msgid "Exit"
+msgstr "Salida"
+
+#. module: l10n_do_payroll_reports
+#: model:ir.model.fields.selection,name:l10n_do_payroll_reports.selection__l10n_do_payroll_report__month__2
+#: model:ir.model.fields.selection,name:l10n_do_payroll_reports.selection__l10n_do_payroll_report__month_from__2
+msgid "February"
+msgstr "Febrero"
+
+#. module: l10n_do_payroll_reports
+#. odoo-python
+#: code:addons/l10n_do_payroll_reports/wizards/payroll_report.py:0
+msgid "Fill in: %(fields)s."
+msgstr "Complete: %(fields)s."
+
+#. module: l10n_do_payroll_reports
+#: model:ir.model.fields,field_description:l10n_do_payroll_reports.field_l10n_do_payroll_ir4__message_follower_ids
+msgid "Followers"
+msgstr "Seguidores"
+
+#. module: l10n_do_payroll_reports
+#: model:ir.model.fields,field_description:l10n_do_payroll_reports.field_l10n_do_payroll_ir4__message_partner_ids
+msgid "Followers (Partners)"
+msgstr "Seguidores (Contactos)"
+
+#. module: l10n_do_payroll_reports
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll_reports.payroll_report_view_form
+msgid "From"
+msgstr "Desde"
+
+#. module: l10n_do_payroll_reports
+#: model:ir.model.fields,field_description:l10n_do_payroll_reports.field_l10n_do_payroll_report__month_from
+msgid "From month"
+msgstr "Desde el mes"
+
+#. module: l10n_do_payroll_reports
+#: model:ir.model.fields,field_description:l10n_do_payroll_reports.field_l10n_do_payroll_report__year_from
+msgid "From year"
+msgstr "Desde el año"
+
+#. module: l10n_do_payroll_reports
+#. odoo-python
+#: code:addons/l10n_do_payroll_reports/wizards/payroll_report.py:0
+msgid "Gross pay"
+msgstr "Salario bruto"
+
+#. module: l10n_do_payroll_reports
+#: model:ir.model.fields,field_description:l10n_do_payroll_reports.field_l10n_do_payroll_report_ir3_line__has_file
+msgid "Has File"
+msgstr "Tiene archivo"
+
+#. module: l10n_do_payroll_reports
+#: model:ir.model.fields,field_description:l10n_do_payroll_reports.field_l10n_do_payroll_ir4__has_message
+msgid "Has Message"
+msgstr "Tiene un mensaje"
+
+#. module: l10n_do_payroll_reports
+#: model:ir.actions.act_window,name:l10n_do_payroll_reports.action_headcount
+#: model:ir.model.fields.selection,name:l10n_do_payroll_reports.selection__l10n_do_payroll_report__report_type__headcount
+#: model:ir.ui.menu,name:l10n_do_payroll_reports.menu_headcount
+msgid "Headcount"
+msgstr "Plantilla de personal"
+
+#. module: l10n_do_payroll_reports
+#. odoo-python
+#: code:addons/l10n_do_payroll_reports/wizards/payroll_report.py:0
+msgid "Headcount on %(date)s"
+msgstr "Plantilla de personal al %(date)s"
+
+#. module: l10n_do_payroll_reports
+#. odoo-python
+#: code:addons/l10n_do_payroll_reports/wizards/payroll_report.py:0
+msgid "Hire"
+msgstr "Ingreso"
+
+#. module: l10n_do_payroll_reports
+#. odoo-python
+#: code:addons/l10n_do_payroll_reports/wizards/payroll_report.py:0
+msgid "Hires and exits of %(month)s"
+msgstr "Ingresos y salidas de %(month)s"
+
+#. module: l10n_do_payroll_reports
+#. odoo-python
+#: code:addons/l10n_do_payroll_reports/wizards/payroll_report.py:0
+msgid "Hires: %(hires)s. Exits: %(exits)s."
+msgstr "Ingresos: %(hires)s. Salidas: %(exits)s."
+
+#. module: l10n_do_payroll_reports
+#: model:ir.model.fields,field_description:l10n_do_payroll_reports.field_l10n_do_payroll_ir4__id
+#: model:ir.model.fields,field_description:l10n_do_payroll_reports.field_l10n_do_payroll_report__id
+#: model:ir.model.fields,field_description:l10n_do_payroll_reports.field_l10n_do_payroll_report_ir3_line__id
+msgid "ID"
+msgstr "ID"
+
+#. module: l10n_do_payroll_reports
+#. odoo-python
+#: code:addons/l10n_do_payroll_reports/wizards/payroll_report.py:0
+msgid "INFOTEP"
+msgstr "INFOTEP"
+
+#. module: l10n_do_payroll_reports
+#. odoo-python
+#: code:addons/l10n_do_payroll_reports/wizards/payroll_report.py:0
+msgid "INFOTEP base"
+msgstr "Base INFOTEP"
+
+#. module: l10n_do_payroll_reports
+#. odoo-python
+#: code:addons/l10n_do_payroll_reports/wizards/payroll_report.py:0
+msgid "IR-13 credit"
+msgstr "Crédito IR-13"
+
+#. module: l10n_do_payroll_reports
+#. odoo-python
+#: code:addons/l10n_do_payroll_reports/wizards/payroll_report.py:0
+#: model:ir.model.fields.selection,name:l10n_do_payroll_reports.selection__l10n_do_payroll_report_ir3_line__status__credit_ir18
+msgid "IR-18 credit"
+msgstr "Crédito IR-18"
+
+#. module: l10n_do_payroll_reports
+#. odoo-python
+#: code:addons/l10n_do_payroll_reports/wizards/payroll_report.py:0
+#: model:ir.model.fields,field_description:l10n_do_payroll_reports.field_l10n_do_payroll_report_ir3_line__credit_ir18
+msgid "IR-18 credit applied"
+msgstr "Crédito IR-18 aplicado"
+
+#. module: l10n_do_payroll_reports
+#. odoo-python
+#: code:addons/l10n_do_payroll_reports/models/ir4.py:0
+msgid "IR-4 amount changed from %(old)s to %(new)s."
+msgstr "Monto del IR-4 cambiado de %(old)s a %(new)s."
+
+#. module: l10n_do_payroll_reports
+#. odoo-python
+#: code:addons/l10n_do_payroll_reports/wizards/payroll_report.py:0
+#: model:ir.model.fields,field_description:l10n_do_payroll_reports.field_l10n_do_payroll_report_ir3_line__ir4_difference
+msgid "IR-4 difference"
+msgstr "Diferencia con el IR-4"
+
+#. module: l10n_do_payroll_reports
+#. odoo-python
+#: code:addons/l10n_do_payroll_reports/wizards/payroll_report.py:0
+msgid "ISR base"
+msgstr "Base del ISR"
+
+#. module: l10n_do_payroll_reports
+#. odoo-python
+#: code:addons/l10n_do_payroll_reports/wizards/payroll_report.py:0
+msgid "ISR before credits"
+msgstr "ISR antes de créditos"
+
+#. module: l10n_do_payroll_reports
+#: model:ir.actions.act_window,name:l10n_do_payroll_reports.action_ir3
+#: model:ir.model.fields.selection,name:l10n_do_payroll_reports.selection__l10n_do_payroll_report__report_type__ir3
+#: model:ir.ui.menu,name:l10n_do_payroll_reports.menu_ir3
+msgid "ISR check (IR-3)"
+msgstr "Verificación del ISR (IR-3)"
+
+#. module: l10n_do_payroll_reports
+#. odoo-python
+#: code:addons/l10n_do_payroll_reports/wizards/payroll_report.py:0
+msgid "ISR check (IR-3) %(month)s"
+msgstr "Verificación del ISR (IR-3) %(month)s"
+
+#. module: l10n_do_payroll_reports
+#: model:ir.model,name:l10n_do_payroll_reports.model_l10n_do_payroll_ir4
+msgid "ISR of DGII's IR-4 sheet"
+msgstr "ISR de la hoja IR-4 de la DGII"
+
+#. module: l10n_do_payroll_reports
+#. odoo-python
+#: code:addons/l10n_do_payroll_reports/wizards/payroll_report.py:0
+#: model:ir.model.fields,field_description:l10n_do_payroll_reports.field_l10n_do_payroll_ir4__amount
+#: model:ir.model.fields,field_description:l10n_do_payroll_reports.field_l10n_do_payroll_report_ir3_line__ir4_amount
+msgid "ISR per IR-4 (DGII)"
+msgstr "ISR según IR-4 (DGII)"
+
+#. module: l10n_do_payroll_reports
+#. odoo-python
+#: code:addons/l10n_do_payroll_reports/wizards/payroll_report.py:0
+#: model:ir.model.fields,field_description:l10n_do_payroll_reports.field_l10n_do_payroll_report_ir3_line__isr_withheld
+msgid "ISR withheld"
+msgstr "ISR retenido"
+
+#. module: l10n_do_payroll_reports
+#: model:ir.model.fields,field_description:l10n_do_payroll_reports.field_l10n_do_payroll_report__isr_withheld_total
+msgid "ISR withheld in the month"
+msgstr "ISR retenido en el mes"
+
+#. module: l10n_do_payroll_reports
+#. odoo-python
+#: code:addons/l10n_do_payroll_reports/wizards/payroll_report.py:0
+msgid ""
+"ISR withheld in the month: %(amount)s, to compare with the total of DGII's "
+"IR-3."
+msgstr ""
+"ISR retenido en el mes: %(amount)s, para comparar con el total del IR-3 de "
+"la DGII."
+
+#. module: l10n_do_payroll_reports
+#: model:ir.model.fields,help:l10n_do_payroll_reports.field_l10n_do_payroll_ir4__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr "Si está marcada, hay nuevos mensajes que requieren su atención."
+
+#. module: l10n_do_payroll_reports
+#: model:ir.model.fields,help:l10n_do_payroll_reports.field_l10n_do_payroll_ir4__message_has_error
+#: model:ir.model.fields,help:l10n_do_payroll_reports.field_l10n_do_payroll_ir4__message_has_sms_error
+msgid "If checked, some messages have a delivery error."
+msgstr "Si está marcada, algunos mensajes tienen error de envío."
+
+#. module: l10n_do_payroll_reports
+#: model:ir.model.fields,field_description:l10n_do_payroll_reports.field_l10n_do_payroll_ir4__message_is_follower
+msgid "Is Follower"
+msgstr "Es un seguidor"
+
+#. module: l10n_do_payroll_reports
+#: model:ir.model.fields.selection,name:l10n_do_payroll_reports.selection__l10n_do_payroll_report__month__1
+#: model:ir.model.fields.selection,name:l10n_do_payroll_reports.selection__l10n_do_payroll_report__month_from__1
+msgid "January"
+msgstr "Enero"
+
+#. module: l10n_do_payroll_reports
+#: model:ir.model.fields.selection,name:l10n_do_payroll_reports.selection__l10n_do_payroll_report__month__7
+#: model:ir.model.fields.selection,name:l10n_do_payroll_reports.selection__l10n_do_payroll_report__month_from__7
+msgid "July"
+msgstr "Julio"
+
+#. module: l10n_do_payroll_reports
+#: model:ir.model.fields.selection,name:l10n_do_payroll_reports.selection__l10n_do_payroll_report__month__6
+#: model:ir.model.fields.selection,name:l10n_do_payroll_reports.selection__l10n_do_payroll_report__month_from__6
+msgid "June"
+msgstr "Junio"
+
+#. module: l10n_do_payroll_reports
+#: model:ir.model.fields,field_description:l10n_do_payroll_reports.field_l10n_do_payroll_ir4__write_uid
+#: model:ir.model.fields,field_description:l10n_do_payroll_reports.field_l10n_do_payroll_report__write_uid
+#: model:ir.model.fields,field_description:l10n_do_payroll_reports.field_l10n_do_payroll_report_ir3_line__write_uid
+msgid "Last Updated by"
+msgstr "Última actualización por"
+
+#. module: l10n_do_payroll_reports
+#: model:ir.model.fields,field_description:l10n_do_payroll_reports.field_l10n_do_payroll_ir4__write_date
+#: model:ir.model.fields,field_description:l10n_do_payroll_reports.field_l10n_do_payroll_report__write_date
+#: model:ir.model.fields,field_description:l10n_do_payroll_reports.field_l10n_do_payroll_report_ir3_line__write_date
+msgid "Last Updated on"
+msgstr "Última actualización el"
+
+#. module: l10n_do_payroll_reports
+#: model:ir.model.fields.selection,name:l10n_do_payroll_reports.selection__l10n_do_payroll_report__month__3
+#: model:ir.model.fields.selection,name:l10n_do_payroll_reports.selection__l10n_do_payroll_report__month_from__3
+msgid "March"
+msgstr "Marzo"
+
+#. module: l10n_do_payroll_reports
+#: model:ir.model.fields.selection,name:l10n_do_payroll_reports.selection__l10n_do_payroll_report_ir3_line__status__matches
+msgid "Matches"
+msgstr "Cuadra"
+
+#. module: l10n_do_payroll_reports
+#: model:ir.model.fields.selection,name:l10n_do_payroll_reports.selection__l10n_do_payroll_report__month__5
+#: model:ir.model.fields.selection,name:l10n_do_payroll_reports.selection__l10n_do_payroll_report__month_from__5
+msgid "May"
+msgstr "Mayo"
+
+#. module: l10n_do_payroll_reports
+#: model:ir.model.fields,field_description:l10n_do_payroll_reports.field_l10n_do_payroll_ir4__message_has_error
+msgid "Message Delivery error"
+msgstr "Error de envío de mensaje"
+
+#. module: l10n_do_payroll_reports
+#: model:ir.model.fields,field_description:l10n_do_payroll_reports.field_l10n_do_payroll_ir4__message_ids
+msgid "Messages"
+msgstr "Mensajes"
+
+#. module: l10n_do_payroll_reports
+#. odoo-python
+#: code:addons/l10n_do_payroll_reports/wizards/payroll_report.py:0
+#: model:ir.model.fields,field_description:l10n_do_payroll_reports.field_l10n_do_payroll_ir4__month
+#: model:ir.model.fields,field_description:l10n_do_payroll_reports.field_l10n_do_payroll_report__month
+#: model:ir.model.fields,field_description:l10n_do_payroll_reports.field_l10n_do_payroll_report_ir3_line__month
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll_reports.payroll_report_view_form
+msgid "Month"
+msgstr "Mes"
+
+#. module: l10n_do_payroll_reports
+#. odoo-python
+#: code:addons/l10n_do_payroll_reports/wizards/payroll_report.py:0
+msgid "Movement"
+msgstr "Movimiento"
+
+#. module: l10n_do_payroll_reports
+#. odoo-python
+#: code:addons/l10n_do_payroll_reports/wizards/payroll_report.py:0
+msgid "Net pay"
+msgstr "Neto a pagar"
+
+#. module: l10n_do_payroll_reports
+#: model:ir.model.fields.selection,name:l10n_do_payroll_reports.selection__l10n_do_payroll_report_ir3_line__status__no_ir4
+msgid "No IR-4"
+msgstr "Sin IR-4"
+
+#. module: l10n_do_payroll_reports
+#. odoo-python
+#: code:addons/l10n_do_payroll_reports/wizards/payroll_report.py:0
+msgid "No contract type"
+msgstr "Sin tipo de contrato"
+
+#. module: l10n_do_payroll_reports
+#. odoo-python
+#: code:addons/l10n_do_payroll_reports/wizards/payroll_report.py:0
+msgid "No department"
+msgstr "Sin departamento"
+
+#. module: l10n_do_payroll_reports
+#: model:ir.model.fields.selection,name:l10n_do_payroll_reports.selection__l10n_do_payroll_report_ir3_line__status__no_file
+msgid "No file"
+msgstr "Sin archivo"
+
+#. module: l10n_do_payroll_reports
+#. odoo-python
+#: code:addons/l10n_do_payroll_reports/wizards/payroll_report.py:0
+#: model:ir.model.fields,field_description:l10n_do_payroll_reports.field_l10n_do_payroll_report_ir3_line__note
+msgid "Note"
+msgstr "Nota"
+
+#. module: l10n_do_payroll_reports
+#. odoo-python
+#: code:addons/l10n_do_payroll_reports/wizards/payroll_report.py:0
+msgid "Nothing to show for these dates."
+msgstr "No hay nada que mostrar para estas fechas."
+
+#. module: l10n_do_payroll_reports
+#: model:ir.model.fields.selection,name:l10n_do_payroll_reports.selection__l10n_do_payroll_report__month__11
+#: model:ir.model.fields.selection,name:l10n_do_payroll_reports.selection__l10n_do_payroll_report__month_from__11
+msgid "November"
+msgstr "Noviembre"
+
+#. module: l10n_do_payroll_reports
+#: model:ir.model.fields,field_description:l10n_do_payroll_reports.field_l10n_do_payroll_ir4__message_needaction_counter
+msgid "Number of Actions"
+msgstr "Número de acciones"
+
+#. module: l10n_do_payroll_reports
+#: model:ir.model.fields,field_description:l10n_do_payroll_reports.field_l10n_do_payroll_ir4__message_has_error_counter
+msgid "Number of errors"
+msgstr "Número de errores"
+
+#. module: l10n_do_payroll_reports
+#: model:ir.model.fields,help:l10n_do_payroll_reports.field_l10n_do_payroll_ir4__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr "Número de mensajes que requieren una acción"
+
+#. module: l10n_do_payroll_reports
+#: model:ir.model.fields,help:l10n_do_payroll_reports.field_l10n_do_payroll_ir4__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr "Número de mensajes con error de envío"
+
+#. module: l10n_do_payroll_reports
+#: model:ir.model.fields.selection,name:l10n_do_payroll_reports.selection__l10n_do_payroll_report__month__10
+#: model:ir.model.fields.selection,name:l10n_do_payroll_reports.selection__l10n_do_payroll_report__month_from__10
+msgid "October"
+msgstr "Octubre"
+
+#. module: l10n_do_payroll_reports
+#. odoo-python
+#: code:addons/l10n_do_payroll_reports/wizards/payroll_report.py:0
+msgid "Other or not given"
+msgstr "Otro o sin indicar"
+
+#. module: l10n_do_payroll_reports
+#. odoo-python
+#: code:addons/l10n_do_payroll_reports/wizards/payroll_report.py:0
+msgid "Other pay"
+msgstr "Otras remuneraciones"
+
+#. module: l10n_do_payroll_reports
+#: model:ir.model.fields,field_description:l10n_do_payroll_reports.field_l10n_do_payroll_report__run_id
+msgid "Pay run"
+msgstr "Lote de nóminas"
+
+#. module: l10n_do_payroll_reports
+#: model:ir.actions.act_window,name:l10n_do_payroll_reports.action_register
+#: model:ir.model.fields.selection,name:l10n_do_payroll_reports.selection__l10n_do_payroll_report__report_type__register
+#: model:ir.ui.menu,name:l10n_do_payroll_reports.menu_register
+msgid "Payroll register"
+msgstr "Registro de nómina"
+
+#. module: l10n_do_payroll_reports
+#. odoo-python
+#: code:addons/l10n_do_payroll_reports/wizards/payroll_report.py:0
+msgid "Payroll register %(what)s"
+msgstr "Registro de nómina %(what)s"
+
+#. module: l10n_do_payroll_reports
+#: model:ir.actions.report,name:l10n_do_payroll_reports.action_report_payroll_report
+msgid "Payroll report"
+msgstr "Informe de nómina"
+
+#. module: l10n_do_payroll_reports
+#: model:ir.model.fields,field_description:l10n_do_payroll_reports.field_l10n_do_payroll_report_ir3_line__document
+msgid "Reference TSS document"
+msgstr "Documento de la TSS de referencia"
+
+#. module: l10n_do_payroll_reports
+#. odoo-python
+#: code:addons/l10n_do_payroll_reports/wizards/payroll_report.py:0
+msgid "Reference TSS document: %(name)s."
+msgstr "Documento de la TSS de referencia: %(name)s."
+
+#. module: l10n_do_payroll_reports
+#: model:ir.model.fields,field_description:l10n_do_payroll_reports.field_l10n_do_payroll_report__register_scope
+msgid "Register of"
+msgstr "Registro de"
+
+#. module: l10n_do_payroll_reports
+#. odoo-python
+#: code:addons/l10n_do_payroll_reports/wizards/payroll_report.py:0
+#: model:ir.model.fields,field_description:l10n_do_payroll_reports.field_l10n_do_payroll_report__html
+#: model:ir.model.fields,field_description:l10n_do_payroll_reports.field_l10n_do_payroll_report_ir3_line__report_id
+msgid "Report"
+msgstr "Informe"
+
+#. module: l10n_do_payroll_reports
+#: model:ir.model.fields,field_description:l10n_do_payroll_reports.field_l10n_do_payroll_report__report_type
+msgid "Report Type"
+msgstr "Tipo de informe"
+
+#. module: l10n_do_payroll_reports
+#: model:ir.model,name:l10n_do_payroll_reports.model_l10n_do_payroll_report_ir3_line
+msgid "Row of the ISR check (IR-3)"
+msgstr "Fila de la verificación del ISR (IR-3)"
+
+#. module: l10n_do_payroll_reports
+#. odoo-python
+#: code:addons/l10n_do_payroll_reports/wizards/payroll_report.py:0
+msgid "SFS"
+msgstr "SFS"
+
+#. module: l10n_do_payroll_reports
+#. odoo-python
+#: code:addons/l10n_do_payroll_reports/wizards/payroll_report.py:0
+msgid "SFS (employer)"
+msgstr "SFS del empleador"
+
+#. module: l10n_do_payroll_reports
+#: model:ir.model.fields,field_description:l10n_do_payroll_reports.field_l10n_do_payroll_ir4__message_has_sms_error
+msgid "SMS Delivery error"
+msgstr "Error de entrega del SMS"
+
+#. module: l10n_do_payroll_reports
+#. odoo-python
+#: code:addons/l10n_do_payroll_reports/wizards/payroll_report.py:0
+msgid "SRL"
+msgstr "SRL"
+
+#. module: l10n_do_payroll_reports
+#: model:ir.model.fields.selection,name:l10n_do_payroll_reports.selection__l10n_do_payroll_report__month__9
+#: model:ir.model.fields.selection,name:l10n_do_payroll_reports.selection__l10n_do_payroll_report__month_from__9
+msgid "September"
+msgstr "Septiembre"
+
+#. module: l10n_do_payroll_reports
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll_reports.payroll_report_view_form
+msgid "Show"
+msgstr "Mostrar"
+
+#. module: l10n_do_payroll_reports
+#: model:ir.model.fields,field_description:l10n_do_payroll_reports.field_l10n_do_payroll_report__shown
+msgid "Shown"
+msgstr "Mostrado"
+
+#. module: l10n_do_payroll_reports
+#. odoo-python
+#: code:addons/l10n_do_payroll_reports/wizards/payroll_report.py:0
+#: model:ir.model.fields,field_description:l10n_do_payroll_reports.field_l10n_do_payroll_report_ir3_line__status
+msgid "Status"
+msgstr "Estado"
+
+#. module: l10n_do_payroll_reports
+#. odoo-python
+#: code:addons/l10n_do_payroll_reports/wizards/payroll_report.py:0
+msgid "TSS base"
+msgstr "Base TSS"
+
+#. module: l10n_do_payroll_reports
+#. odoo-python
+#: code:addons/l10n_do_payroll_reports/wizards/payroll_report.py:0
+#: model:ir.model.fields,field_description:l10n_do_payroll_reports.field_l10n_do_payroll_report_ir3_line__file_income
+msgid "Taxable income per file"
+msgstr "Ingreso gravado según archivo"
+
+#. module: l10n_do_payroll_reports
+#. odoo-python
+#: code:addons/l10n_do_payroll_reports/wizards/payroll_report.py:0
+msgid "Taxable income per files"
+msgstr "Ingreso gravado según archivos"
+
+#. module: l10n_do_payroll_reports
+#. odoo-python
+#: code:addons/l10n_do_payroll_reports/wizards/payroll_report.py:0
+#: model:ir.model.fields,field_description:l10n_do_payroll_reports.field_l10n_do_payroll_report_ir3_line__payroll_income
+msgid "Taxable income per payroll"
+msgstr "Ingreso gravado según nómina"
+
+#. module: l10n_do_payroll_reports
+#: model:ir.model.fields,help:l10n_do_payroll_reports.field_l10n_do_payroll_ir4__month
+msgid "The first day of the month."
+msgstr "El primer día del mes."
+
+#. module: l10n_do_payroll_reports
+#. odoo-python
+#: code:addons/l10n_do_payroll_reports/wizards/payroll_report.py:0
+msgid "The last month is before the first one."
+msgstr "El último mes es anterior al primero."
+
+#. module: l10n_do_payroll_reports
+#: model:ir.model.fields,help:l10n_do_payroll_reports.field_l10n_do_payroll_report__isr_withheld_total
+msgid "To compare with the total of DGII's IR-3."
+msgstr "Para comparar con el total del IR-3 de la DGII."
+
+#. module: l10n_do_payroll_reports
+#. odoo-python
+#: code:addons/l10n_do_payroll_reports/wizards/payroll_report.py:0
+msgid "Total"
+msgstr "Total"
+
+#. module: l10n_do_payroll_reports
+#. odoo-python
+#: code:addons/l10n_do_payroll_reports/wizards/payroll_report.py:0
+msgid "Total (%(count)s payslips)"
+msgstr "Total (%(count)s nóminas)"
+
+#. module: l10n_do_payroll_reports
+#. odoo-python
+#: code:addons/l10n_do_payroll_reports/wizards/payroll_report.py:0
+msgid "Total cost"
+msgstr "Costo total"
+
+#. module: l10n_do_payroll_reports
+#. odoo-python
+#: code:addons/l10n_do_payroll_reports/wizards/payroll_report.py:0
+msgid "Total earnings"
+msgstr "Total devengado"
+
+#. module: l10n_do_payroll_reports
+#: model:ir.model.fields,field_description:l10n_do_payroll_reports.field_l10n_do_payroll_ir4__typed_by_id
+msgid "Typed by"
+msgstr "Digitado por"
+
+#. module: l10n_do_payroll_reports
+#: model:ir.model.fields,field_description:l10n_do_payroll_reports.field_l10n_do_payroll_ir4__typed_at
+msgid "Typed on"
+msgstr "Digitado el"
+
+#. module: l10n_do_payroll_reports
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll_reports.payroll_report_view_form
+msgid "Up to"
+msgstr "Hasta"
+
+#. module: l10n_do_payroll_reports
+#: model:ir.model.fields,field_description:l10n_do_payroll_reports.field_l10n_do_payroll_ir4__website_message_ids
+msgid "Website Messages"
+msgstr "Mensajes del sitio web"
+
+#. module: l10n_do_payroll_reports
+#: model:ir.model.fields,help:l10n_do_payroll_reports.field_l10n_do_payroll_ir4__website_message_ids
+msgid "Website communication history"
+msgstr "Historial de comunicación del sitio web"
+
+#. module: l10n_do_payroll_reports
+#: model:ir.model.fields,field_description:l10n_do_payroll_reports.field_l10n_do_payroll_report__year
+msgid "Year"
+msgstr "Año"
+
+#. module: l10n_do_payroll_reports
+#. odoo-python
+#: code:addons/l10n_do_payroll_reports/wizards/payroll_report.py:0
+msgid "Year to date"
+msgstr "Acumulado del año"
+
+#. module: l10n_do_payroll_reports
+#. odoo-python
+#: code:addons/l10n_do_payroll_reports/wizards/payroll_report.py:0
+msgid "Year to date %(year)s: %(employee)s"
+msgstr "Acumulado %(year)s: %(employee)s"
+
+#. module: l10n_do_payroll_reports
+#: model:ir.actions.act_window,name:l10n_do_payroll_reports.action_ytd
+#: model:ir.model.fields.selection,name:l10n_do_payroll_reports.selection__l10n_do_payroll_report__report_type__ytd
+#: model:ir.ui.menu,name:l10n_do_payroll_reports.menu_ytd
+msgid "Year to date by employee"
+msgstr "Acumulado anual por empleado"
+
+#. module: l10n_do_payroll_reports
+#: model:ir.actions.act_window,name:l10n_do_payroll_reports.action_ir13
+#: model:ir.model.fields.selection,name:l10n_do_payroll_reports.selection__l10n_do_payroll_report__report_type__ir13
+#: model:ir.ui.menu,name:l10n_do_payroll_reports.menu_ir13
+msgid "Yearly check (IR-13)"
+msgstr "Verificación anual (IR-13)"
+
+#. module: l10n_do_payroll_reports
+#. odoo-python
+#: code:addons/l10n_do_payroll_reports/wizards/payroll_report.py:0
+msgid "Yearly check (IR-13) %(year)s"
+msgstr "Verificación anual (IR-13) %(year)s"
+
+#. module: l10n_do_payroll_reports
+#. odoo-python
+#: code:addons/l10n_do_payroll_reports/wizards/payroll_report.py:0
+msgid "correct it with an AR or an RT"
+msgstr "corrija con un AR o una RT"
+
+#. module: l10n_do_payroll_reports
+#: model:ir.actions.report,print_report_name:l10n_do_payroll_reports.action_report_payroll_report
+msgid "object._l10n_do_file_name('pdf')"
+msgstr "object._l10n_do_file_name('pdf')"

@@ -1,0 +1,12 @@
+// Copyright 2026 open-erp-suite contributors
+// License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
+// R33: the document stays visible but cannot be filled before consent and code.
+.o_sign_workflow_locked {
+    pointer-events: none;
+    opacity: 0.6;
+}
+
+.o_sign_workflow_consent_text {
+    max-height: 40vh;
+    overflow-y: auto;
+}

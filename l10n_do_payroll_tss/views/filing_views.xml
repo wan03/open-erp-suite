@@ -1,0 +1,366 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2027 open-erp-suite contributors
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <!-- Section 2.B: filed documents; section A: the TSS files. -->
+    <record id="filing_view_list" model="ir.ui.view">
+        <field name="name">l10n_do.payroll.filing.list</field>
+        <field name="model">l10n_do.payroll.filing</field>
+        <field name="arch" type="xml">
+            <list
+                decoration-muted="state == 'discarded'"
+                decoration-success="state == 'presented'"
+                decoration-info="state == 'draft'"
+            >
+                <field name="name" />
+                <field name="kind" />
+                <field name="period_code" />
+                <field name="company_id" groups="base.group_multi_company" />
+                <field name="generated_at" />
+                <field name="presented_date" />
+                <field name="state" widget="badge" />
+            </list>
+        </field>
+    </record>
+
+    <record id="filing_view_search" model="ir.ui.view">
+        <field name="name">l10n_do.payroll.filing.search</field>
+        <field name="model">l10n_do.payroll.filing</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name" />
+                <field name="kind" />
+                <field name="period_code" />
+                <filter
+                    name="draft"
+                    string="Draft"
+                    domain="[('state', '=', 'draft')]"
+                />
+                <filter
+                    name="generated"
+                    string="Generated"
+                    domain="[('state', '=', 'generated')]"
+                />
+                <filter
+                    name="presented"
+                    string="Presented"
+                    domain="[('state', '=', 'presented')]"
+                />
+                <filter
+                    name="not_discarded"
+                    string="Not discarded"
+                    domain="[('state', '!=', 'discarded')]"
+                />
+                <group>
+                    <filter
+                        name="by_kind"
+                        string="Kind"
+                        context="{'group_by': 'kind'}"
+                    />
+                    <filter
+                        name="by_period"
+                        string="Period"
+                        context="{'group_by': 'date_from:month'}"
+                    />
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="filing_view_form" model="ir.ui.view">
+        <field name="name">l10n_do.payroll.filing.form</field>
+        <field name="model">l10n_do.payroll.filing</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button
+                        name="action_compute"
+                        type="object"
+                        string="Compute"
+                        invisible="state != 'draft'"
+                    />
+                    <button
+                        name="action_check"
+                        type="object"
+                        string="Check"
+                        invisible="state != 'draft'"
+                    />
+                    <button
+                        name="action_generate"
+                        type="object"
+                        string="Generate file"
+                        class="btn-primary"
+                        invisible="state != 'draft'"
+                    />
+                    <button
+                        name="action_download"
+                        type="object"
+                        string="Download"
+                        class="btn-primary"
+                        invisible="state == 'draft'"
+                    />
+                    <button
+                        name="action_mark_presented"
+                        type="object"
+                        string="Mark as presented"
+                        invisible="state != 'generated'"
+                        groups="payroll.group_payroll_manager"
+                    />
+                    <button
+                        name="action_discard"
+                        type="object"
+                        string="Discard"
+                        invisible="state != 'generated'"
+                        groups="payroll.group_payroll_manager"
+                    />
+                    <button
+                        name="action_create_correction"
+                        type="object"
+                        string="Create correction"
+                        invisible="state not in ('generated', 'presented')"
+                        groups="payroll.group_payroll_manager"
+                    />
+                    <field
+                        name="state"
+                        widget="statusbar"
+                        statusbar_visible="draft,generated,presented"
+                    />
+                </header>
+                <sheet>
+                    <div
+                        class="alert alert-danger"
+                        role="alert"
+                        invisible="not error_count"
+                    >
+                        <field
+                        name="error_count"
+                        class="oe_inline"
+                    /> errors stop the file: see the tab «Checks».
+                    </div>
+                    <div
+                        class="alert alert-warning"
+                        role="alert"
+                        invisible="not warning_count or error_count"
+                    >
+                        <field
+                        name="warning_count"
+                        class="oe_inline"
+                    /> warnings: see the tab «Checks».
+                    </div>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" readonly="1" />
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="kind" readonly="state != 'draft'" />
+                            <field
+                                name="period_month"
+                                required="1"
+                                readonly="state != 'draft'"
+                            />
+                            <field name="period_year" readonly="state != 'draft'" />
+                            <field
+                                name="company_id"
+                                readonly="state != 'draft'"
+                                groups="base.group_multi_company"
+                            />
+                            <field
+                                name="rt_payment_confirmed"
+                                invisible="kind != 'RT'"
+                                readonly="state != 'draft'"
+                            />
+                            <field
+                                name="rt_payment_confirmed_by_id"
+                                invisible="kind != 'RT' or not rt_payment_confirmed_by_id"
+                            />
+                            <field
+                                name="rt_payment_confirmed_at"
+                                invisible="kind != 'RT' or not rt_payment_confirmed_at"
+                            />
+                            <field name="corrects_id" invisible="not corrects_id" />
+                        </group>
+                        <group invisible="state == 'draft'">
+                            <field name="file_name" />
+                            <field name="file_sha256" />
+                            <field name="generated_by_id" />
+                            <field name="generated_at" />
+                            <field
+                                name="presented_date"
+                                invisible="state != 'presented'"
+                            />
+                            <field
+                                name="presented_reference"
+                                invisible="state != 'presented'"
+                            />
+                            <field
+                                name="presented_by_id"
+                                invisible="state != 'presented'"
+                            />
+                            <field
+                                name="discard_reason"
+                                invisible="state != 'discarded'"
+                            />
+                            <field
+                                name="discarded_by_id"
+                                invisible="state != 'discarded'"
+                            />
+                        </group>
+                    </group>
+                    <notebook>
+                        <page name="lines" string="Lines" invisible="kind == 'NV'">
+                            <field name="line_ids" readonly="1">
+                                <list>
+                                    <field name="sequence" column_invisible="1" />
+                                    <field name="employee_id" />
+                                    <field name="payroll_key" />
+                                    <field name="id_type" />
+                                    <field name="id_number" />
+                                    <field name="salary_ss" sum="1" />
+                                    <field name="salary_isr" sum="1" />
+                                    <field name="other_pay" sum="1" />
+                                    <field name="agent_rnc" optional="hide" />
+                                    <field name="other_employers_pay" optional="hide" />
+                                    <field name="balance_applied" optional="hide" />
+                                    <field name="balance_available" optional="hide" />
+                                    <field name="credit_ir18" optional="hide" />
+                                    <field name="salary_infotep" sum="1" />
+                                    <field name="income_type" />
+                                    <field name="exempt_summary" />
+                                    <field name="no_version" optional="hide" />
+                                </list>
+                            </field>
+                        </page>
+                        <!-- R35-R39: the changes of an NV; a payroll officer
+                             excludes, adds or changes lines while it is a draft. -->
+                        <page name="changes" string="Changes" invisible="kind != 'NV'">
+                            <field name="change_line_ids" readonly="state != 'draft'">
+                                <list
+                                    editable="bottom"
+                                    decoration-muted="excluded"
+                                    decoration-warning="projected"
+                                >
+                                    <field name="sequence" column_invisible="1" />
+                                    <field name="excluded" widget="boolean_toggle" />
+                                    <field name="employee_id" required="1" />
+                                    <field name="change_type" required="1" />
+                                    <field name="date_start" required="1" />
+                                    <field name="date_end" />
+                                    <field name="id_type" readonly="1" />
+                                    <field name="id_number" readonly="1" />
+                                    <field name="salary_ss" sum="1" />
+                                    <field name="salary_isr" sum="1" />
+                                    <field name="other_pay" optional="hide" />
+                                    <field name="other_employers_pay" optional="hide" />
+                                    <field name="balance_applied" optional="hide" />
+                                    <field name="balance_available" optional="hide" />
+                                    <field name="salary_infotep" sum="1" />
+                                    <field name="projected" />
+                                    <field name="changed_by_id" optional="show" />
+                                    <field name="proposal_summary" optional="show" />
+                                </list>
+                            </field>
+                        </page>
+                        <page name="checks" string="Checks">
+                            <field name="check_ids">
+                                <list
+                                    decoration-danger="severity == 'error'"
+                                    decoration-warning="severity == 'warning'"
+                                >
+                                    <field name="severity" />
+                                    <field name="code" />
+                                    <field name="message" />
+                                    <field name="employee_id" optional="hide" />
+                                </list>
+                            </field>
+                        </page>
+                        <page name="decisions" string="Decisions used">
+                            <field name="decision_ids">
+                                <list>
+                                    <field name="code" />
+                                    <field name="option_code" />
+                                    <field name="option_name" />
+                                    <field name="date_from" />
+                                    <field name="user_id" />
+                                    <field name="adviser" />
+                                </list>
+                            </field>
+                        </page>
+                        <page name="files" string="Files" invisible="state == 'draft'">
+                            <field name="output_ids">
+                                <list>
+                                    <field name="name" />
+                                    <field name="size" />
+                                    <field name="sha256" />
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter />
+            </form>
+        </field>
+    </record>
+
+    <record id="action_tss_files" model="ir.actions.act_window">
+        <field name="name">TSS files</field>
+        <field name="res_model">l10n_do.payroll.filing</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('kind', 'in', ('AM', 'AR', 'NV', 'RT'))]</field>
+        <field name="context">{'search_default_not_discarded': 1}</field>
+    </record>
+
+    <menuitem
+        id="menu_tss_files"
+        name="TSS files"
+        parent="menu_filings"
+        action="action_tss_files"
+        sequence="10"
+    />
+
+    <record id="filing_present_view_form" model="ir.ui.view">
+        <field name="name">l10n_do.payroll.filing.present.form</field>
+        <field name="model">l10n_do.payroll.filing.present</field>
+        <field name="arch" type="xml">
+            <form>
+                <group>
+                    <field name="filing_id" />
+                    <field name="date" />
+                    <field name="reference" />
+                </group>
+                <footer>
+                    <button
+                        name="action_confirm"
+                        type="object"
+                        string="Mark as presented"
+                        class="btn-primary"
+                    />
+                    <button special="cancel" string="Cancel" />
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="filing_discard_view_form" model="ir.ui.view">
+        <field name="name">l10n_do.payroll.filing.discard.form</field>
+        <field name="model">l10n_do.payroll.filing.discard</field>
+        <field name="arch" type="xml">
+            <form>
+                <group>
+                    <field name="filing_id" />
+                    <field name="reason" />
+                </group>
+                <footer>
+                    <button
+                        name="action_confirm"
+                        type="object"
+                        string="Discard"
+                        class="btn-primary"
+                    />
+                    <button special="cancel" string="Cancel" />
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

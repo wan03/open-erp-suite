@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 open-erp-suite contributors
+     License GPL-3.0 or later (https://www.gnu.org/licenses/gpl). -->
+<odoo>
+    <record id="payment_provider_form" model="ir.ui.view">
+        <field name="name">payment.provider.form.crypto.btcpay</field>
+        <field name="model">payment.provider</field>
+        <field name="inherit_id" ref="payment_crypto_receipt.payment_provider_form" />
+        <field name="arch" type="xml">
+            <field name="crypto_place_ids" position="after">
+                <group
+                    name="crypto_btcpay"
+                    string="Reading BTCPay"
+                    invisible="code != 'btcpayserver'"
+                    groups="base.group_system"
+                >
+                    <div colspan="2" class="text-muted">
+                        Reading what BTCPay reports needs only the permissions btcpay.store.canviewinvoices and btcpay.store.canviewwallet. Use a key without any other permission; when this field is empty, the provider's API key is used.
+                    </div>
+                    <field name="btcpay_crypto_api_key" password="True" />
+                </group>
+            </field>
+        </field>
+    </record>
+</odoo>

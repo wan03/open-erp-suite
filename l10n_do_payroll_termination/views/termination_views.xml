@@ -1,0 +1,389 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2027 open-erp-suite contributors
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<!-- R70-R72, R77, R79, R81: the termination record. The reason is a list with
+     nothing selected, in the order of the Labour Code, next to what each reason
+     pays (table R72). -->
+<odoo>
+    <record id="termination_view_list" model="ir.ui.view">
+        <field name="name">l10n_do.payroll.termination.list</field>
+        <field name="model">l10n_do.payroll.termination</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="employee_id" />
+                <field name="date_communicated" />
+                <field name="date_end" />
+                <field name="company_id" groups="base.group_multi_company" />
+                <field
+                    name="state"
+                    widget="badge"
+                    decoration-info="state == 'borrador'"
+                    decoration-success="state in ('confirmada', 'liquidada', 'pagada')"
+                />
+            </list>
+        </field>
+    </record>
+
+    <record id="termination_view_search" model="ir.ui.view">
+        <field name="name">l10n_do.payroll.termination.search</field>
+        <field name="model">l10n_do.payroll.termination</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="employee_id" />
+                <filter
+                    name="draft"
+                    string="Draft"
+                    domain="[('state', '=', 'borrador')]"
+                />
+                <filter
+                    name="confirmed"
+                    string="Confirmed"
+                    domain="[('state', '!=', 'borrador')]"
+                />
+                <separator />
+                <filter name="date_end" date="date_end" />
+                <group>
+                    <filter
+                        name="group_state"
+                        string="Status"
+                        context="{'group_by': 'state'}"
+                    />
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="termination_view_form" model="ir.ui.view">
+        <field name="name">l10n_do.payroll.termination.form</field>
+        <field name="model">l10n_do.payroll.termination</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button
+                        name="action_confirm"
+                        type="object"
+                        string="Confirm"
+                        class="btn-primary"
+                        invisible="state != 'borrador'"
+                    />
+                    <button
+                        name="action_create_settlement"
+                        type="object"
+                        string="Create settlement"
+                        class="btn-primary"
+                        invisible="state != 'confirmada' or settlement_id"
+                    />
+                    <button
+                        name="action_create_late_complement"
+                        type="object"
+                        string="Create late-payment complement"
+                        class="btn-primary"
+                        invisible="not late_days_further"
+                    />
+                    <button
+                        name="action_print_settlement"
+                        type="object"
+                        string="Settlement of employment benefits"
+                        invisible="not settlement_id"
+                    />
+                    <button
+                        name="action_print_certificate"
+                        type="object"
+                        string="Work certificate"
+                        invisible="state == 'borrador'"
+                    />
+                    <button
+                        name="action_print_christmas_statement"
+                        type="object"
+                        string="Christmas salary statement"
+                        invisible="state == 'borrador'"
+                    />
+                    <field
+                        name="state"
+                        widget="statusbar"
+                        statusbar_visible="borrador,confirmada,liquidada,pagada"
+                    />
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button
+                            name="action_open_settlement"
+                            type="object"
+                            class="oe_stat_button o_l10n_do_open_settlement"
+                            icon="fa-money"
+                            invisible="not settlement_id"
+                        >
+                            <div class="o_stat_info">
+                                <span class="o_stat_text">Settlement</span>
+                                <field name="settlement_net" class="o_stat_value" />
+                            </div>
+                        </button>
+                    </div>
+                    <div
+                        class="alert alert-warning o_l10n_do_termination_warnings"
+                        role="alert"
+                        invisible="not warning_text"
+                    >
+                        <field name="warning_text" nolabel="1" />
+                    </div>
+                    <div
+                        class="alert alert-info o_l10n_do_termination_information"
+                        role="status"
+                        invisible="not information_text"
+                    >
+                        <field name="information_text" nolabel="1" />
+                    </div>
+                    <div class="oe_title">
+                        <h1>
+                            <field
+                                name="employee_id"
+                                placeholder="Employee"
+                                readonly="state != 'borrador'"
+                                options="{'no_create': True}"
+                            />
+                        </h1>
+                    </div>
+                    <group>
+                        <group name="dates">
+                            <field
+                                name="date_communicated"
+                                readonly="state != 'borrador'"
+                            />
+                            <field name="date_end" readonly="state != 'borrador'" />
+                            <field name="notice_days_given" />
+                            <field name="date_ministry" />
+                        </group>
+                        <group name="documents">
+                            <field name="document_reference" />
+                            <field name="resolution_reference" />
+                            <field name="company_id" invisible="1" />
+                        </group>
+                    </group>
+                    <group name="choice" string="Reason">
+                        <group>
+                            <field
+                                name="reason"
+                                widget="radio"
+                                readonly="state != 'borrador'"
+                                required="state != 'borrador'"
+                            />
+                            <field
+                                name="art82_ordinal"
+                                widget="radio"
+                                invisible="reason != 'art82'"
+                                readonly="state != 'borrador'"
+                            />
+                            <field
+                                name="contributory_pension"
+                                widget="radio"
+                                options="{'horizontal': true}"
+                                invisible="reason != 'jubilacion'"
+                                readonly="state != 'borrador'"
+                            />
+                            <field
+                                name="reason_user_id"
+                                invisible="not reason_user_id"
+                            />
+                            <field name="reason_date" invisible="not reason_date" />
+                        </group>
+                        <group name="what_each_reason_pays">
+                            <div class="o_l10n_do_reason_table" colspan="2">
+                                <p class="fw-bold">What each reason pays</p>
+                                <p class="text-muted">
+                                    Every reason pays the base: the salary owed up to the termination date, the proportional Christmas salary and the unused vacation. The amounts are computed with the settlement.
+                                </p>
+                                <table class="table table-sm table-bordered">
+                                    <thead>
+                                        <tr>
+                                            <th>Reason</th>
+                                            <th>Notice</th>
+                                            <th>Severance</th>
+                                            <th>Economic assistance</th>
+                                            <th>Other</th>
+                                            <th>Sources</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>Mutual consent</td>
+                                            <td>—</td>
+                                            <td>—</td>
+                                            <td>—</td>
+                                            <td>Base; agreed amounts typed</td>
+                                            <td>CT arts. 68, 71</td>
+                                        </tr>
+                                        <tr>
+                                            <td
+                                            >End of a contract for a fixed time or for a work</td>
+                                            <td>—</td>
+                                            <td>—</td>
+                                            <td>—</td>
+                                            <td>Base</td>
+                                            <td>CT arts. 72, 73</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Fortuitous event or force majeure</td>
+                                            <td>—</td>
+                                            <td>—</td>
+                                            <td>—</td>
+                                            <td
+                                            >Base; an indemnity paid by an insurance is typed, at most the severance amount</td>
+                                            <td>CT art. 74</td>
+                                        </tr>
+                                        <tr>
+                                            <td
+                                            >Termination with notice by the employer</td>
+                                            <td>Yes, for the notice days not given</td>
+                                            <td>Yes</td>
+                                            <td>—</td>
+                                            <td>Base</td>
+                                            <td>CT arts. 75–81, 85, 86</td>
+                                        </tr>
+                                        <tr>
+                                            <td
+                                            >Termination with notice by the worker (resignation)</td>
+                                            <td>—</td>
+                                            <td>—</td>
+                                            <td>—</td>
+                                            <td
+                                            >Base; notice the worker did not give: decision D25</td>
+                                            <td>CT arts. 75–79</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Termination of art. 82</td>
+                                            <td>—</td>
+                                            <td>—</td>
+                                            <td>Yes</td>
+                                            <td
+                                            >Base; ordinal 2: payees; ordinal 5: approval reference required</td>
+                                            <td>CT art. 82; Reg. art. 12</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Retirement</td>
+                                            <td>—</td>
+                                            <td>—</td>
+                                            <td>—</td>
+                                            <td
+                                            >Base; with a contributory pension nothing more (Ley 87-01 art. 58); without one, the amounts of art. 83 are typed</td>
+                                            <td>CT art. 83; Ley 87-01 art. 58</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Dismissal (art. 88)</td>
+                                            <td>—</td>
+                                            <td>—</td>
+                                            <td>—</td>
+                                            <td
+                                            >Base; warning when the Ministry of Labour was not told within 48 hours</td>
+                                            <td>CT arts. 87–93</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Dismissal declared unjustified</td>
+                                            <td>Yes, all the notice days</td>
+                                            <td>Yes</td>
+                                            <td>—</td>
+                                            <td
+                                            >Base; the salaries of art. 95 ordinal 3 are typed, at most 6 months; judgment or agreement reference required</td>
+                                            <td>CT art. 95</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Resignation for cause</td>
+                                            <td>—</td>
+                                            <td>—</td>
+                                            <td>—</td>
+                                            <td>Base</td>
+                                            <td>CT arts. 96–100</td>
+                                        </tr>
+                                        <tr>
+                                            <td
+                                            >Resignation for cause declared justified</td>
+                                            <td>Yes, all the notice days</td>
+                                            <td>Yes</td>
+                                            <td>—</td>
+                                            <td>As a dismissal declared unjustified</td>
+                                            <td>CT art. 101</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page
+                            name="settlement"
+                            string="Settlement"
+                            invisible="state == 'borrador'"
+                        >
+                            <group>
+                                <group>
+                                    <field name="settlement_id" />
+                                    <field name="pay_deadline" />
+                                    <field name="date_paid" />
+                                    <field
+                                        name="late_days_further"
+                                        invisible="not late_days_further"
+                                    />
+                                </group>
+                                <group>
+                                    <field
+                                        name="late_complement_ids"
+                                        widget="many2many_tags"
+                                        invisible="not late_complement_ids"
+                                    />
+                                    <field
+                                        name="tss_change_ids"
+                                        invisible="not tss_change_ids"
+                                    >
+                                        <list>
+                                            <field name="code" />
+                                            <field name="date" />
+                                        </list>
+                                    </field>
+                                </group>
+                            </group>
+                        </page>
+                        <page
+                            name="payees"
+                            string="Payees"
+                            invisible="not (reason == 'art82' and art82_ordinal == '2') and not payee_ids"
+                        >
+                            <field name="payee_ids" readonly="state != 'borrador'">
+                                <list editable="bottom">
+                                    <field name="sequence" widget="handle" />
+                                    <field name="partner_id" />
+                                    <field name="identification" />
+                                    <field name="basis" />
+                                    <field name="share" />
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter />
+            </form>
+        </field>
+    </record>
+
+    <record id="termination_action" model="ir.actions.act_window">
+        <field name="name">Terminations</field>
+        <field name="res_model">l10n_do.payroll.termination</field>
+        <field name="path">l10n-do-terminations</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Record the end of an employment contract
+            </p>
+            <p>
+                Each termination keeps the reason a person chose, who chose it and when.
+            </p>
+        </field>
+    </record>
+
+    <menuitem
+        id="menu_terminations"
+        name="Terminations"
+        action="termination_action"
+        parent="payroll.payroll_menu_root"
+        groups="payroll.group_payroll_user"
+        sequence="40"
+    />
+</odoo>

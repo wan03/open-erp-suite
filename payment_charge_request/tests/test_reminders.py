@@ -121,6 +121,26 @@ class TestReminders(ChargeCommon):
         )
         self.assertFalse(receipts)
 
+    def test_76_activity_from_public_payment(self):
+        """R76: the activity of a charge paid by a signed-out customer (the
+        payment is processed as Community's public user) can be read by the
+        salesperson, who is not in the public user's company."""
+        self.set_policy("manual")
+        charge = self.create_charge()
+        tx = self.start_payment(charge, self.p_tarjeta)
+        public = self.env.ref("base.public_user").sudo()
+        self.assertNotIn(public.company_id, self.rosa.company_ids)
+        tx.sudo()._set_done()
+        tx.with_user(public).sudo()._post_process()
+        activity = self.activities(charge, self.rosa).filtered(
+            lambda a: "dar seguimiento" in a.summary
+        )
+        self.assertEqual(len(activity), 1)
+        self.assertFalse(activity.create_uid.share)
+        # What the chatter reads: the activity and the user who made it.
+        activity.with_user(self.rosa).create_uid.check_access("read")
+        activity.with_user(self.rosa).create_uid.read(["name"])
+
     def test_52b_other_messages(self):
         """R71: in progress, received with pending, not completed."""
         charge = self.create_charge(

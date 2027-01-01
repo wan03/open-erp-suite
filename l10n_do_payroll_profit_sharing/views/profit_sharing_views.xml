@@ -1,0 +1,246 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2027 open-erp-suite contributors
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <!-- Section B.2: the profit sharing run. -->
+    <record id="profit_sharing_view_list" model="ir.ui.view">
+        <field name="name">l10n_do.payroll.profit.sharing.list</field>
+        <field name="model">l10n_do.payroll.profit.sharing</field>
+        <field name="arch" type="xml">
+            <list
+                decoration-info="state in ('draft', 'computed')"
+                decoration-success="state == 'paid'"
+            >
+                <field name="name" />
+                <field name="company_id" groups="base.group_multi_company" />
+                <field name="profit" />
+                <field name="amount_to_share" />
+                <field name="payment_date" />
+                <field name="corrects_id" optional="hide" />
+                <field name="state" widget="badge" />
+                <field name="currency_id" column_invisible="1" />
+            </list>
+        </field>
+    </record>
+
+    <record id="profit_sharing_view_search" model="ir.ui.view">
+        <field name="name">l10n_do.payroll.profit.sharing.search</field>
+        <field name="model">l10n_do.payroll.profit.sharing</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name" />
+                <field
+                    name="line_ids"
+                    string="Employee"
+                    filter_domain="[('line_ids.employee_id', 'ilike', self)]"
+                />
+                <filter
+                    name="not_confirmed"
+                    string="Not confirmed"
+                    domain="[('state', 'in', ('draft', 'computed'))]"
+                />
+                <filter
+                    name="confirmed"
+                    string="Confirmed"
+                    domain="[('state', 'in', ('confirmed', 'paid'))]"
+                />
+            </search>
+        </field>
+    </record>
+
+    <record id="profit_sharing_view_form" model="ir.ui.view">
+        <field name="name">l10n_do.payroll.profit.sharing.form</field>
+        <field name="model">l10n_do.payroll.profit.sharing</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button
+                        name="action_compute"
+                        type="object"
+                        string="Compute"
+                        class="btn-primary"
+                        invisible="state not in ('draft', 'computed')"
+                    />
+                    <button
+                        name="action_confirm"
+                        type="object"
+                        string="Confirm"
+                        class="btn-primary"
+                        invisible="state != 'computed'"
+                        groups="payroll.group_payroll_manager"
+                    />
+                    <button
+                        name="action_create_payments"
+                        type="object"
+                        string="Create payments"
+                        class="btn-primary"
+                        invisible="state != 'confirmed' or no_sharing"
+                        groups="payroll.group_payroll_manager"
+                    />
+                    <button
+                        name="action_create_correction"
+                        type="object"
+                        string="Create correction"
+                        invisible="state not in ('confirmed', 'paid')"
+                        groups="payroll.group_payroll_manager"
+                    />
+                    <field
+                        name="state"
+                        widget="statusbar"
+                        statusbar_visible="draft,computed,confirmed,paid"
+                    />
+                </header>
+                <sheet>
+                    <div
+                        class="alert alert-warning"
+                        role="alert"
+                        invisible="not warning_count"
+                    >
+                        <field
+                        name="warning_count"
+                        class="oe_inline"
+                    /> warnings: see the tab «Checks».
+                    </div>
+                    <div
+                        class="alert alert-info"
+                        role="alert"
+                        invisible="not no_sharing"
+                    >
+                        Without profit sharing: the net profit is zero or negative.
+                    </div>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="display_name" readonly="1" />
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field
+                                name="company_id"
+                                groups="base.group_multi_company"
+                                readonly="state not in ('draft', 'computed')"
+                            />
+                            <field
+                                name="date_from"
+                                readonly="state not in ('draft', 'computed')"
+                            />
+                            <field
+                                name="date_to"
+                                readonly="state not in ('draft', 'computed')"
+                            />
+                            <field
+                                name="payment_date"
+                                readonly="state not in ('draft', 'computed')"
+                            />
+                            <field name="corrects_id" invisible="not corrects_id" />
+                        </group>
+                        <group>
+                            <field name="currency_id" invisible="1" />
+                            <field
+                                name="profit"
+                                readonly="state not in ('draft', 'computed')"
+                            />
+                            <field
+                                name="profit_source"
+                                readonly="state not in ('draft', 'computed')"
+                            />
+                            <field
+                                name="profit_attachment_ids"
+                                widget="many2many_binary"
+                                readonly="state not in ('draft', 'computed')"
+                            />
+                            <field
+                                name="amount_to_share"
+                                invisible="state == 'draft'"
+                            />
+                            <field
+                                name="confirmed_by_id"
+                                invisible="not confirmed_by_id"
+                            />
+                            <field name="confirmed_at" invisible="not confirmed_at" />
+                            <field
+                                name="report_attachment_id"
+                                invisible="not report_attachment_id"
+                            />
+                        </group>
+                    </group>
+                    <notebook>
+                        <page name="lines" string="Lines">
+                            <field name="line_ids" readonly="1">
+                                <list>
+                                    <field name="employee_id" />
+                                    <field name="service_start" />
+                                    <field name="service_years" />
+                                    <field name="days" />
+                                    <field name="whole_year" />
+                                    <field name="ordinary_salary" sum="1" />
+                                    <field name="daily_salary" optional="show" />
+                                    <field name="cap" sum="1" />
+                                    <field name="share" sum="1" />
+                                    <field name="infotep" sum="1" />
+                                    <field name="service_date" optional="hide" />
+                                    <field name="payslip_id" optional="show" />
+                                </list>
+                            </field>
+                        </page>
+                        <page name="checks" string="Checks">
+                            <field name="check_ids">
+                                <list
+                                    decoration-warning="severity == 'warning'"
+                                    decoration-info="severity == 'info'"
+                                >
+                                    <field name="severity" />
+                                    <field name="code" />
+                                    <field name="message" />
+                                </list>
+                            </field>
+                        </page>
+                        <page name="decisions" string="Decisions used">
+                            <field name="decision_ids">
+                                <list>
+                                    <field name="code" />
+                                    <field name="option_code" />
+                                    <field name="option_name" />
+                                    <field name="date_from" />
+                                    <field name="user_id" />
+                                    <field name="adviser" />
+                                </list>
+                            </field>
+                        </page>
+                        <page
+                            name="payslips"
+                            string="Payslips"
+                            invisible="not payslip_ids"
+                        >
+                            <field name="payslip_ids">
+                                <list>
+                                    <field name="number" />
+                                    <field name="employee_id" />
+                                    <field name="date_from" />
+                                    <field name="date_to" />
+                                    <field name="struct_id" />
+                                    <field name="state" />
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter />
+            </form>
+        </field>
+    </record>
+
+    <record id="action_profit_sharing" model="ir.actions.act_window">
+        <field name="name">Profit sharing</field>
+        <field name="res_model">l10n_do.payroll.profit.sharing</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem
+        id="menu_profit_sharing"
+        name="Profit sharing"
+        parent="l10n_do_payroll_tss.menu_filings"
+        action="action_profit_sharing"
+        sequence="20"
+    />
+</odoo>

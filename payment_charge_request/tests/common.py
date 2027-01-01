@@ -14,14 +14,16 @@ while `es_419` writes "RD$ 5.900,00". The module's `es.po` serves both.
 
 import json
 import re
+from contextlib import contextmanager
 from unittest.mock import patch
 
 from freezegun import freeze_time
 
-from odoo import Command, fields
+from odoo import Command, api, fields
 from odoo.tests import HttpCase, new_test_user
 from odoo.tools import html2plaintext
 
+from odoo.addons.account.models.account_move import AccountMove
 from odoo.addons.account.tests.common import AccountTestInvoicingCommon
 from odoo.addons.mail.tests.common import MockEmail
 from odoo.addons.payment.models.payment_provider import PaymentProvider
@@ -191,7 +193,7 @@ class ChargeCommon(AccountTestInvoicingCommon, MockEmail, HttpCase):
         cls.brisa = partners.create(
             {
                 "name": "Hotel Brisa SRL",
-                "vat": "199000080",
+                "vat": "199000082",
                 "email": "pagos@brisa.test",
                 "phone": "+1 809 555 0101",
                 "country_id": do.id,
@@ -434,6 +436,45 @@ class ChargeCommon(AccountTestInvoicingCommon, MockEmail, HttpCase):
             tx._set_error("Rechazado por el banco")
         tx._post_process()
         return tx
+
+    def pay_unattended(self, charge, provider=None, amount=None):
+        """ "Pay with P" as a provider's notification or Community's
+        scheduled action does it: as superuser, in a context with no
+        language at all."""
+        tx = self.start_payment(charge, provider or self.p_tarjeta, amount)
+        tx = tx.sudo()
+        tx = tx.with_env(tx.env(context={}))
+        self.assertFalse(tx.env.context.get("lang"))
+        tx._set_done()
+        tx._post_process()
+        return tx
+
+    @contextmanager
+    def invoice_languages(self):
+        """Record the language in which customer invoices are created and
+        posted: what Community and localisations write on the invoice
+        (product names, down-payment labels, fiscal items) is read in it."""
+        languages = {"created": [], "posted": []}
+        original_create = AccountMove.create
+        original_post = AccountMove._post
+
+        @api.model_create_multi
+        def recording_create(model, vals_list):
+            moves = original_create(model, vals_list)
+            if moves.filtered(lambda move: move.move_type == "out_invoice"):
+                languages["created"].append(model.env.lang)
+            return moves
+
+        def recording_post(moves, soft=True):
+            if moves.filtered(lambda move: move.move_type == "out_invoice"):
+                languages["posted"].append(moves.env.lang)
+            return original_post(moves, soft=soft)
+
+        with (
+            patch.object(AccountMove, "create", recording_create),
+            patch.object(AccountMove, "_post", recording_post),
+        ):
+            yield languages
 
     def seen(self, charge, agent=None):
         headers = {"User-Agent": agent} if agent else {}

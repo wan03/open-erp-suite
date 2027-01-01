@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2027 open-erp-suite contributors
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<!-- R10 and Appendix A of specs/l10n_do_payroll_statutory_pay.md: the decisions of
+     the termination module. Options in the order of the spec; none is chosen. -->
+<odoo>
+    <record id="decision_d21" model="l10n_do.payroll.decision">
+        <field name="code">D21</field>
+        <field name="sequence">21</field>
+        <field
+            name="question"
+        >At the exact limits of service (6 months, 1 year, 5 years), which range applies?</field>
+        <field
+            name="condition"
+        >The service, or the fraction of a year beyond the completed years, falls exactly on a limit where two ranges overlap.</field>
+    </record>
+    <record id="decision_d21_mayor" model="l10n_do.payroll.decision.option">
+        <field name="decision_id" ref="decision_d21" />
+        <field name="code">mayor</field>
+        <field name="sequence">1</field>
+        <field name="name">The range that pays more</field>
+        <field
+            name="basis"
+        >A doubt is resolved in favour of the worker (Labour Code, Principle VIII).</field>
+    </record>
+    <record id="decision_d21_menor" model="l10n_do.payroll.decision.option">
+        <field name="decision_id" ref="decision_d21" />
+        <field name="code">menor</field>
+        <field name="sequence">2</field>
+        <field name="name">The range whose upper limit includes the service</field>
+        <field
+            name="basis"
+        >The words "not more than" of Labour Code arts. 76, 80 and 82 include the limit in the lower range.</field>
+    </record>
+    <record id="decision_d23" model="l10n_do.payroll.decision">
+        <field name="code">D23</field>
+        <field name="sequence">23</field>
+        <field
+            name="question"
+        >Is the fraction of a year paid in the economic assistance?</field>
+        <field
+            name="condition"
+        >Economic assistance with service of at least one year and more than three months beyond the completed years.</field>
+    </record>
+    <record
+        id="decision_d23_solo_anios_completos"
+        model="l10n_do.payroll.decision.option"
+    >
+        <field name="decision_id" ref="decision_d23" />
+        <field name="code">solo_anios_completos</field>
+        <field name="sequence">1</field>
+        <field name="name">Only completed years</field>
+        <field
+            name="basis"
+        >Labour Code art. 82 pays per completed year and, unlike art. 80, says nothing of a fraction.</field>
+    </record>
+    <record
+        id="decision_d23_fraccion_por_analogia"
+        model="l10n_do.payroll.decision.option"
+    >
+        <field name="decision_id" ref="decision_d23" />
+        <field name="code">fraccion_por_analogia</field>
+        <field name="sequence">2</field>
+        <field
+            name="name"
+        >The fraction too: 5 days over 3 months, 10 days over 6 months</field>
+        <field
+            name="basis"
+        >Art. 82's own amounts for a short service, applied to the fraction as the last paragraphs of Labour Code art. 80 do for severance.</field>
+    </record>
+    <record id="decision_d24" model="l10n_do.payroll.decision">
+        <field name="code">D24</field>
+        <field name="sequence">24</field>
+        <field
+            name="question"
+        >How is severance computed for service before 29 May 1992?</field>
+        <field name="condition">The service started before 29 May 1992.</field>
+    </record>
+    <record id="decision_d24_quince_dias" model="l10n_do.payroll.decision.option">
+        <field name="decision_id" ref="decision_d24" />
+        <field name="code">quince_dias</field>
+        <field name="sequence">1</field>
+        <field
+            name="name"
+        >15 days for each year completed before that date; the rest of the service as art. 80 says, the rate set by the whole service</field>
+        <field name="basis">Labour Code art. 80, last paragraph.</field>
+    </record>
+    <record id="decision_d24_monto_manual" model="l10n_do.payroll.decision.option">
+        <field name="decision_id" ref="decision_d24" />
+        <field name="code">monto_manual</field>
+        <field name="sequence">2</field>
+        <field name="name">The company types the amount, with its adviser's note</field>
+        <field
+            name="basis"
+        >No regulation says how to compute a service that spans both periods.</field>
+    </record>
+    <record id="decision_d25" model="l10n_do.payroll.decision">
+        <field name="code">D25</field>
+        <field name="sequence">25</field>
+        <field
+            name="question"
+        >When the worker did not give notice, is it deducted from the settlement?</field>
+        <field
+            name="condition"
+        >A termination with notice by the worker who gave fewer notice days than required.</field>
+    </record>
+    <record id="decision_d25_no_descontar" model="l10n_do.payroll.decision.option">
+        <field name="decision_id" ref="decision_d25" />
+        <field name="code">no_descontar</field>
+        <field name="sequence">1</field>
+        <field name="name">Do not deduct it: it is only shown</field>
+        <field
+            name="basis"
+        >Wages and the worker's credits are reduced only by the deductions the law allows (Labour Code arts. 200 and 201), and none names this indemnity.</field>
+    </record>
+    <record id="decision_d25_descontar" model="l10n_do.payroll.decision.option">
+        <field name="decision_id" ref="decision_d25" />
+        <field name="code">descontar</field>
+        <field name="sequence">2</field>
+        <field
+            name="name"
+        >Deduct it, at most the net pay without the Christmas salary</field>
+        <field
+            name="basis"
+        >The party that does not give notice owes the other the pay of the notice (Labour Code art. 79).</field>
+    </record>
+</odoo>

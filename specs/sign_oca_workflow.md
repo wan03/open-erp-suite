@@ -590,9 +590,11 @@ and its points are not repeated in full.
   - after 5 failed attempts on one code, it becomes `locked`; the page shows «Demasiados
     intentos. Pida un código nuevo.»;
   - a new code may be sent 60 seconds after the previous one at the earliest: «Espere
-    %(segundos)s segundos para pedir otro código.»;
-  - at most 5 codes per signer in any 60 minutes: «Ha pedido demasiados códigos.
-    Inténtelo de nuevo a las %(hora)s.»;
+    %(segundos)s segundos para pedir otro código.» A code whose delivery failed (R47,
+    R140) does not start this wait, so the signer can ask again at once, for example by
+    e-mail (R141) (#311);
+  - at most 5 codes per signer in any 60 minutes, failed ones included: «Ha pedido
+    demasiados códigos. Inténtelo de nuevo a las %(hora)s.»;
   - the signer's `otp_failures` counts consecutive failed attempts over **all** their
     codes. Sending a new code does not reset it; a successful verification and the
     responsible's unblocking do. At 15, the signer is `otp_blocked`: no code can be sent
@@ -620,7 +622,9 @@ and its points are not repeated in full.
   Section N implements `whatsapp` this way.
 - **R50. Channel availability at sending.** `action_send` refuses a signer whose channel
   is not available (for e-mail: no e-mail address; for WhatsApp: R136): «No se puede
-  enviar el código a %(nombre)s por %(canal)s: %(motivo)s.»
+  enviar el código a %(nombre)s por %(canal)s: %(motivo)s.» `%(canal)s` is the channel's
+  short name («correo electrónico», «WhatsApp»), not the label of the field («Por correo
+  electrónico», «Por WhatsApp»), which stays as it is in lists and forms (#311).
 
 ### G. Signing, fingerprints and document integrity
 
@@ -773,7 +777,9 @@ and its points are not repeated in full.
 - **R78. Real addresses.** The IP address is the one `sign_oca` uses
   (`request.httprequest.access_route[-1]`, which relies on Odoo's proxy mode for the
   real client address), or `""` outside an HTTP request. The user agent is the request's
-  `User-Agent` header.
+  `User-Agent` header. An event written while handling a webhook (R140) has both empty:
+  the address and browser are the provider's, not the signer's, and must not read as
+  evidence about the signer (#311).
 - **R79. Evidence report.** «Registro de evidencias» (QWeb PDF, Spanish): the request's
   header data and every event in order, with all fields of R74, at any state. Internal
   users only.
@@ -1113,7 +1119,11 @@ Quotations (`sale_sign_oca_workflow`, I6):
   order's `validity_date` when set (R20 otherwise). Document name: «Presupuesto
   %(nombre)s».
 - **R123. Watched fields:** `order_line`, `partner_id`, `pricelist_id`,
-  `payment_term_id`, `currency_id`, `note`, `validity_date`.
+  `payment_term_id`, `currency_id`, `note`, `validity_date`, and what else the signer
+  agreed to (#311): `client_order_ref` (the customer's reference), `date_order`,
+  `partner_invoice_id`, `partner_shipping_id` and `fiscal_position_id`. The salesperson
+  (`user_id`) is not watched. The order date that Community writes when it confirms the
+  order (for example after a payment, R127) does not count as a change.
 - **R124. Community's own signature.** While a request of the order is `0_sent`,
   `_has_to_be_signed()` returns `False`, so the portal does not offer Community's
   signature at the same time.
@@ -1141,7 +1151,9 @@ Contracts (`contract_sign_oca_workflow`, I7):
   default, our design: contracts usually bind both parties). Document name: «Contrato
   %(nombre)s».
 - **R130. Watched fields:** `partner_id`, `invoice_partner_id`, `contract_line_ids`,
-  `payment_term_id`, `fiscal_position_id`, `currency_id`, `note`, `date_end`.
+  `payment_term_id`, `fiscal_position_id`, `currency_id`, `note`, `date_end`, and (#311)
+  the contract's `name`, its reference (`code`) and its `date`. The contract's
+  responsible (`user_id`) is not watched.
 - **R131. On completion:** the contract gets `signed_on` («Firmado el», datetime of the
   last signature) and `sign_request_id` (the completed request), and a chatter message
   «Contrato firmado electrónicamente (%(referencia)s).» with the final document and the
@@ -1152,7 +1164,8 @@ Contracts (`contract_sign_oca_workflow`, I7):
 
 ### N. One-time code by WhatsApp (`sign_oca_workflow_whatsapp`, I5)
 
-- **R133. Channel.** Adds `whatsapp` («Por WhatsApp») to `otp_channel` through R49.
+- **R133. Channel.** Adds `whatsapp` («Por WhatsApp») to `otp_channel` through R49. In
+  sentences (R50) the channel is called «WhatsApp».
 - **R134. Settings.** Company settings «Código por WhatsApp»: the gateway (a
   `mail.gateway` of type `whatsapp` of the company, or without company) and the template
   (a `mail.whatsapp.template` of that gateway, category `authentication`, state
@@ -1207,8 +1220,9 @@ Contracts (`contract_sign_oca_workflow`, I7):
 - **R140. Status webhooks.** When a status webhook (handled by
   `mail_gateway_whatsapp_document`) reports `failed` for a wamid stored on a code
   record, the code becomes `failed` and an `otp_delivery_failed` event is written with
-  Meta's error code; `delivered` and `read` set the code's delivery status (no event,
-  our design). Other wamids are left to the WhatsApp module as before.
+  Meta's error code and an empty address and browser (R78); `delivered` and `read` set
+  the code's delivery status (no event, our design). Other wamids are left to the
+  WhatsApp module as before.
 - **R141. Fallback.** With the company setting «Permitir pedir el código por correo si
   WhatsApp falla» (default off), the page offers «Enviar el código por correo» after a
   WhatsApp failure; using it writes `otp_channel_changed` (from `whatsapp` to `email`,

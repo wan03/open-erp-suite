@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 open-erp-suite contributors
+     License GPL-3.0 or later (https://www.gnu.org/licenses/gpl). -->
+<odoo>
+    <!-- R41: the order confirmation page of the shop tells the customer, in our
+         words, where a crypto payment stands, instead of the provider's static
+         messages. -->
+    <template
+        id="payment_confirmation_status"
+        inherit_id="website_sale.payment_confirmation_status"
+    >
+        <xpath
+            expr="//div[@name='order_confirmation']/div[@t-if='tx_sudo']/div[not(@*)]"
+            position="attributes"
+        >
+            <attribute name="t-if">tx_sudo.provider_code != 'btcpayserver'</attribute>
+        </xpath>
+        <xpath
+            expr="//div[@name='order_confirmation']/div[@t-if='tx_sudo']/div[@t-if]"
+            position="after"
+        >
+            <div
+                t-if="tx_sudo.provider_code == 'btcpayserver'"
+                class="o_btcpay_shop_status pb-3"
+                t-out="tx_sudo._btcpay_customer_message()"
+            />
+        </xpath>
+    </template>
+</odoo>

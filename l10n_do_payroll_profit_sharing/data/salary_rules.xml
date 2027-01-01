@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2027 open-erp-suite contributors
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<!-- R67, R68 of specs/l10n_do_payroll_filings.md: the pay item of profit sharing,
+     the INFOTEP 0.5 % withheld on it, and the structure that pays it to people who
+     no longer work for the company. Every Dominican payslip computes DO_BONIF and
+     DO_INFOTEP_BONIF (hr.payslip._get_salary_rules in models/hr_payslip.py); the
+     payroll's structures keep their own rules. -->
+<odoo>
+    <record id="rule_do_bonif" model="hr.salary.rule">
+        <field name="name">Profit sharing</field>
+        <field name="code">DO_BONIF</field>
+        <field name="sequence">165</field>
+        <field name="category_id" ref="l10n_do_payroll.category_earnings" />
+        <field name="company_id" eval="False" />
+        <field name="amount_select">code</field>
+        <field name="condition_select">python</field>
+        <field name="condition_python">result = do.has_input("DO_BONIF")</field>
+        <field name="amount_python_compute">result = do.input("DO_BONIF")</field>
+        <field name="l10n_do_tss_base">no</field>
+        <field name="l10n_do_infotep_base">no</field>
+        <field name="l10n_do_isr">taxable</field>
+        <field name="l10n_do_irregular">yes</field>
+        <field name="l10n_do_ordinary">no</field>
+        <field name="l10n_do_tss_field">other</field>
+        <field name="l10n_do_partner">none</field>
+    </record>
+    <record id="rule_do_infotep_bonif" model="hr.salary.rule">
+        <field name="name">INFOTEP withholding 0.5 %</field>
+        <field name="code">DO_INFOTEP_BONIF</field>
+        <field name="sequence">450</field>
+        <field name="category_id" ref="l10n_do_payroll.category_deductions" />
+        <field name="company_id" eval="False" />
+        <field name="amount_select">code</field>
+        <field name="condition_select">python</field>
+        <field name="condition_python">result = do_bonif.amount() != 0</field>
+        <field name="amount_python_compute">result = do_bonif.amount()</field>
+        <field name="l10n_do_partner">tss</field>
+    </record>
+    <record id="input_do_bonif" model="hr.rule.input">
+        <field name="name">Profit sharing</field>
+        <field name="code">DO_BONIF</field>
+        <field name="input_id" ref="rule_do_bonif" />
+    </record>
+    <record id="structure_bonus" model="hr.payroll.structure">
+        <field name="name">Pago de participación RD</field>
+        <field name="code">DO_PARTICIPACION</field>
+        <field name="company_id" ref="base.main_company" />
+        <field name="l10n_do_kind">bonus</field>
+        <field
+            name="rule_ids"
+            eval="[Command.set([ref('rule_do_bonif'), ref('l10n_do_payroll.rule_do_bruto'), ref('l10n_do_payroll.rule_do_base_isr'), ref('l10n_do_payroll.rule_do_isr_bruto'), ref('l10n_do_payroll.rule_do_cred_ir13'), ref('l10n_do_payroll.rule_do_cred_ir18'), ref('l10n_do_payroll.rule_do_isr'), ref('rule_do_infotep_bonif'), ref('l10n_do_payroll.rule_do_total_desc'), ref('l10n_do_payroll.rule_do_neto')])]"
+        />
+    </record>
+</odoo>

@@ -1,0 +1,3 @@
+CNOMINA MARZO 2026             PN1234567890  31/03/2026DOP000009016070000000002
+DBANA FICTICIA PEREZ            001234500011        S            00000529673599900000011    NOMINA 2026 03                ana@prueba.example                                8095550111      
+DADARIO MUESTRA PENA            0712300044          S101010708   00000371933599900000045    NOMINA 2026 03                                                                                  

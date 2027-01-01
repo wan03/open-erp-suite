@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2027 open-erp-suite contributors
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<!-- R55, R60: "Pagar vacaciones", the payment and the warnings of a vacation. -->
+<odoo>
+    <record id="hr_leave_view_form" model="ir.ui.view">
+        <field name="name">hr.leave.form.l10n_do_vacation</field>
+        <field name="model">hr.leave</field>
+        <field name="inherit_id" ref="hr_holidays.hr_leave_view_form" />
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <field name="l10n_do_vacation_payable" invisible="1" />
+                <button
+                    name="action_l10n_do_pay_vacation"
+                    string="Pay vacation"
+                    type="object"
+                    class="oe_highlight"
+                    groups="payroll.group_payroll_user"
+                    invisible="not l10n_do_vacation_payable"
+                />
+            </xpath>
+            <xpath expr="//sheet" position="inside">
+                <div
+                    class="alert alert-warning mt-2"
+                    role="alert"
+                    invisible="not l10n_do_vacation_warnings"
+                >
+                    <field
+                        name="l10n_do_vacation_warnings"
+                        nolabel="1"
+                        style="white-space: pre-wrap;"
+                    />
+                </div>
+                <group
+                    name="l10n_do_vacation_payment"
+                    string="Vacation pay"
+                    invisible="not l10n_do_vacation_payslip_id"
+                    groups="payroll.group_payroll_user"
+                >
+                    <field name="l10n_do_vacation_payslip_id" readonly="1" />
+                    <field name="l10n_do_vacation_pay_date" />
+                    <field name="l10n_do_vacation_paid" />
+                    <field name="l10n_do_vacation_days_paid" />
+                    <field name="l10n_do_vacation_days_credit" />
+                    <field name="l10n_do_vacation_daily_rate" />
+                    <field name="l10n_do_vacation_amount" />
+                </group>
+            </xpath>
+        </field>
+    </record>
+</odoo>

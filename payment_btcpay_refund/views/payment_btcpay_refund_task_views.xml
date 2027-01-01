@@ -1,0 +1,188 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 open-erp-suite contributors
+     License GPL-3.0 or later (https://www.gnu.org/licenses/gpl). -->
+<odoo>
+    <record id="payment_btcpay_refund_task_list" model="ir.ui.view">
+        <field name="name">payment.btcpay.refund.task.list</field>
+        <field name="model">payment.btcpay.refund.task</field>
+        <field name="arch" type="xml">
+            <list
+                create="0"
+                delete="0"
+                decoration-info="state == 'ready'"
+                decoration-muted="state == 'cancelled'"
+            >
+                <field name="name" />
+                <field name="create_date" string="Date" />
+                <field name="partner_id" />
+                <field name="payment_method_id" />
+                <field name="network" />
+                <field name="amount" />
+                <field name="currency_id" column_invisible="1" />
+                <field name="state" widget="badge" />
+                <field name="company_id" groups="base.group_multi_company" />
+            </list>
+        </field>
+    </record>
+
+    <record id="payment_btcpay_refund_task_form" model="ir.ui.view">
+        <field name="name">payment.btcpay.refund.task.form</field>
+        <field name="model">payment.btcpay.refund.task</field>
+        <field name="arch" type="xml">
+            <form create="0" delete="0">
+                <header>
+                    <button
+                        name="action_open_record_send"
+                        type="object"
+                        string="Record the transfer"
+                        class="btn-primary"
+                        invisible="state != 'ready'"
+                        groups="account.group_account_manager"
+                    />
+                    <button
+                        name="action_cancel"
+                        type="object"
+                        string="Cancel the refund"
+                        invisible="state not in ('waiting_address', 'ready')"
+                        groups="account.group_account_manager"
+                    />
+                    <field
+                        name="state"
+                        widget="statusbar"
+                        statusbar_visible="waiting_address,ready,done"
+                    />
+                </header>
+                <sheet>
+                    <div
+                        class="alert alert-info o_btcpay_refund_monero_help"
+                        role="alert"
+                        invisible="not is_monero or state in ('done', 'cancelled')"
+                    >
+                        BTCPay only has a read-only wallet. Send the refund from your Monero wallet, the one that holds the spend key.
+                    </div>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" readonly="1" />
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="partner_id" />
+                            <field name="payment_method_id" />
+                            <field name="network" />
+                            <field name="source_transaction_id" />
+                            <field
+                                name="refund_transaction_id"
+                                invisible="not refund_transaction_id"
+                            />
+                            <field name="review_id" invisible="not review_id" />
+                            <field
+                                name="company_id"
+                                groups="base.group_multi_company"
+                            />
+                        </group>
+                        <group>
+                            <field name="currency_id" invisible="1" />
+                            <field name="is_monero" invisible="1" />
+                            <field name="amount" />
+                            <field name="basis" invisible="crypto_amount_fixed" />
+                            <field
+                                name="crypto_amount_fixed"
+                                invisible="not crypto_amount_fixed"
+                            />
+                            <field
+                                name="suggested_crypto_amount"
+                                invisible="crypto_amount_fixed"
+                            />
+                            <field
+                                name="suggested_rate"
+                                invisible="crypto_amount_fixed or not suggested_rate"
+                            />
+                            <field
+                                name="suggested_rate_time"
+                                invisible="crypto_amount_fixed or not suggested_rate_time"
+                            />
+                            <field name="crypto_code" />
+                        </group>
+                    </group>
+                    <group string="Customer's address">
+                        <field
+                            name="address"
+                            readonly="state not in ('waiting_address', 'ready')"
+                        />
+                        <field name="address_unchecked" invisible="1" />
+                        <div
+                            class="alert alert-warning o_btcpay_refund_unchecked"
+                            role="alert"
+                            colspan="2"
+                            invisible="not address_unchecked"
+                        >
+                            We cannot check this address; confirm it with the customer.
+                        </div>
+                        <field name="address_user_id" invisible="not address_user_id" />
+                        <field name="address_date" invisible="not address_date" />
+                    </group>
+                    <group string="Transfer" invisible="state != 'done'">
+                        <field name="crypto_amount_sent" />
+                        <field name="network_txid" />
+                        <field name="monero_tx_key" invisible="not monero_tx_key" />
+                        <field
+                            name="proof"
+                            filename="proof_filename"
+                            invisible="not proof"
+                        />
+                        <field name="proof_filename" invisible="1" />
+                        <field name="sent_by_id" />
+                        <field name="sent_date" />
+                    </group>
+                    <field
+                        name="note"
+                        placeholder="Note (required to cancel)"
+                        readonly="state not in ('waiting_address', 'ready')"
+                    />
+                </sheet>
+                <chatter />
+            </form>
+        </field>
+    </record>
+
+    <record id="payment_btcpay_refund_task_search" model="ir.ui.view">
+        <field name="name">payment.btcpay.refund.task.search</field>
+        <field name="model">payment.btcpay.refund.task</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name" />
+                <field name="partner_id" />
+                <field name="network_txid" />
+                <filter
+                    name="open"
+                    string="To do"
+                    domain="[('state', 'in', ('waiting_address', 'ready'))]"
+                />
+                <filter
+                    name="ready"
+                    string="Ready to send"
+                    domain="[('state', '=', 'ready')]"
+                />
+                <separator />
+                <filter
+                    name="group_coin"
+                    string="Coin"
+                    context="{'group_by': 'payment_method_id'}"
+                />
+                <filter
+                    name="group_state"
+                    string="Status"
+                    context="{'group_by': 'state'}"
+                />
+            </search>
+        </field>
+    </record>
+
+    <record id="action_payment_btcpay_refund_task" model="ir.actions.act_window">
+        <field name="name">Crypto refunds</field>
+        <field name="res_model">payment.btcpay.refund.task</field>
+        <field name="view_mode">list,form</field>
+        <field name="context">{'search_default_open': 1}</field>
+    </record>
+</odoo>

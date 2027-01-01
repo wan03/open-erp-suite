@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 open-erp-suite contributors
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <record id="sign_oca_workflow_expiry_form_view" model="ir.ui.view">
+        <field name="name">sign.oca.workflow.expiry.form</field>
+        <field name="model">sign.oca.workflow.expiry</field>
+        <field name="arch" type="xml">
+            <form string="Change the expiry date">
+                <field name="request_id" invisible="1" />
+                <group>
+                    <field name="current_expiry_date" />
+                    <field name="expiry_date" />
+                    <field name="reason" />
+                </group>
+                <footer>
+                    <button
+                        name="action_apply"
+                        type="object"
+                        string="Change"
+                        class="btn-primary"
+                    />
+                    <button special="cancel" string="Discard" />
+                </footer>
+            </form>
+        </field>
+    </record>
+    <record id="sign_oca_workflow_replace_form_view" model="ir.ui.view">
+        <field name="name">sign.oca.workflow.replace.form</field>
+        <field name="model">sign.oca.workflow.replace</field>
+        <field name="arch" type="xml">
+            <form string="Replace the signer">
+                <field name="signer_id" invisible="1" />
+                <group>
+                    <field name="role_id" />
+                    <field name="partner_id" />
+                    <field name="otp_channel" />
+                    <field name="reason" />
+                </group>
+                <footer>
+                    <button
+                        name="action_apply"
+                        type="object"
+                        string="Replace"
+                        class="btn-primary"
+                    />
+                    <button special="cancel" string="Discard" />
+                </footer>
+            </form>
+        </field>
+    </record>
+    <record id="sign_oca_workflow_cancel_form_view" model="ir.ui.view">
+        <field name="name">sign.oca.workflow.cancel.form</field>
+        <field name="model">sign.oca.workflow.cancel</field>
+        <field name="arch" type="xml">
+            <form string="Cancel the request">
+                <field name="request_id" invisible="1" />
+                <group>
+                    <field name="reason" />
+                    <field name="include_reason" />
+                </group>
+                <footer>
+                    <button
+                        name="action_apply"
+                        type="object"
+                        string="Cancel the request"
+                        class="btn-primary"
+                    />
+                    <button special="cancel" string="Discard" />
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

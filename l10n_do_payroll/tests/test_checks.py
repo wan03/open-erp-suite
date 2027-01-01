@@ -43,7 +43,9 @@ class TestChecks(DoChecksCase):
 
     def test_30_identity(self):
         """Test 30 (R70): no identity document stops the confirmation (D-C1); a
-        wrong cédula too (D-C2); a cédula without NSS is a warning (D-C3)."""
+        cédula whose check digit fails is a warning naming the employee (D-C10,
+        issue #333) and the payslip is confirmed; a cédula without NSS is a
+        warning (D-C3)."""
         employee = self._employee("Eva Sinpapeles Cruz", 60000.0)
         slip = self.payslip(employee, 2026, 3)
         self.assertEqual(self.codes(slip, "error"), ["D-C1"])
@@ -55,17 +57,52 @@ class TestChecks(DoChecksCase):
         self.assertIn("Eva Sinpapeles Cruz", self.confirm_error(slip))
         employee.identification_id = "99900000012"
         slip.compute_sheet()
-        self.assertEqual(self.codes(slip, "error"), ["D-C2"])
-        self.assertIn(
-            "La cédula 99900000012 de Eva Sinpapeles Cruz no es válida.",
-            (self.confirm_error(slip)),
-        )
-        employee.identification_id = "99900000078"
-        slip.compute_sheet()
         self.assertFalse(self.codes(slip, "error"))
-        self.assertEqual(self.codes(slip, "warning"), ["D-C3"])
+        self.assertEqual(sorted(self.codes(slip, "warning")), ["D-C10", "D-C3"])
+        self.assertEqual(
+            self.message(slip.with_context(lang="es_DO"), "D-C10"),
+            "El dígito verificador de la cédula 99900000012 de Eva Sinpapeles Cruz "
+            "no es el esperado. Compare el número con el documento de identidad.",
+        )
         slip.action_payslip_done()
         self.assertEqual(slip.state, "done")
+        self.assertEqual(slip.l10n_do_id_number, "99900000012")
+        employee.identification_id = "99900000078"
+        second = self.payslip(employee, 2026, 4)
+        self.assertFalse(self.codes(second, "error"))
+        self.assertEqual(self.codes(second, "warning"), ["D-C3"])
+        second.action_payslip_done()
+        self.assertEqual(second.state, "done")
+
+    def test_30_cedula_wrong_digit_with_nss(self):
+        """R70 (issue #333): with an NSS, a cédula whose check digit fails gives
+        only the warning D-C10 and is computed as with a valid one (test 1)."""
+        employee = self._employee(
+            "Eva Sinpapeles Cruz", 60000.0, "99900000012", "199000021"
+        )
+        slip = self.payslip(employee, 2026, 3)
+        self.assertFalse(self.codes(slip, "error"))
+        self.assertEqual(self.codes(slip, "warning"), ["D-C10"])
+        self.assertAmounts(slip, EXAMPLE_A)
+        slip.action_payslip_done()
+        self.assertEqual(slip.state, "done")
+
+    def test_30_cedula_format_errors(self):
+        """R70 (issue #333): a cédula that is not 11 digits, or has letters, still
+        stops the confirmation with D-C2; a check-digit warning is not added."""
+        employee = self._employee("Eva Sinpapeles Cruz", 60000.0, nss="199000021")
+        slip = self.payslip(employee, 2026, 3, compute=False)
+        for cedula in ("9990000001", "999000000111", "9990000AB01", "ABC-1234567"):
+            with self.subTest(cedula=cedula):
+                employee.identification_id = cedula
+                slip.compute_sheet()
+                self.assertEqual(self.codes(slip, "error"), ["D-C2"])
+                self.assertNotIn("D-C10", self.codes(slip, "warning"))
+                message = self.confirm_error(slip)
+                self.assertIn(
+                    f"La cédula {cedula} de Eva Sinpapeles Cruz no es válida.",
+                    message,
+                )
 
     def test_30_passport_only(self):
         """R70: only a passport and "cotiza" = yes is a warning (D-C4); a worker

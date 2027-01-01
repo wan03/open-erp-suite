@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2027 open-erp-suite contributors
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<!-- R70-R72 of specs/l10n_do_payroll_filings.md: the BO file among the TSS
+     files, with its own line columns. -->
+<odoo>
+    <record id="filing_view_form" model="ir.ui.view">
+        <field name="name">l10n_do.payroll.filing.form.bo</field>
+        <field name="model">l10n_do.payroll.filing</field>
+        <field name="inherit_id" ref="l10n_do_payroll_tss.filing_view_form" />
+        <field name="arch" type="xml">
+            <xpath
+                expr="//field[@name='line_ids']/list/field[@name='id_number']"
+                position="after"
+            >
+                <field
+                    name="bonus_amount"
+                    sum="1"
+                    column_invisible="parent.kind != 'BO'"
+                />
+            </xpath>
+            <xpath
+                expr="//field[@name='line_ids']/list/field[@name='payroll_key']"
+                position="attributes"
+            >
+                <attribute name="column_invisible">parent.kind == 'BO'</attribute>
+            </xpath>
+            <xpath
+                expr="//field[@name='line_ids']/list/field[@name='salary_ss']"
+                position="attributes"
+            >
+                <attribute name="column_invisible">parent.kind == 'BO'</attribute>
+            </xpath>
+            <xpath
+                expr="//field[@name='line_ids']/list/field[@name='salary_isr']"
+                position="attributes"
+            >
+                <attribute name="column_invisible">parent.kind == 'BO'</attribute>
+            </xpath>
+            <xpath
+                expr="//field[@name='line_ids']/list/field[@name='other_pay']"
+                position="attributes"
+            >
+                <attribute name="column_invisible">parent.kind == 'BO'</attribute>
+            </xpath>
+            <xpath
+                expr="//field[@name='line_ids']/list/field[@name='salary_infotep']"
+                position="attributes"
+            >
+                <attribute name="column_invisible">parent.kind == 'BO'</attribute>
+            </xpath>
+            <xpath
+                expr="//field[@name='line_ids']/list/field[@name='income_type']"
+                position="attributes"
+            >
+                <attribute name="column_invisible">parent.kind == 'BO'</attribute>
+            </xpath>
+            <xpath
+                expr="//field[@name='line_ids']/list/field[@name='exempt_summary']"
+                position="attributes"
+            >
+                <attribute name="column_invisible">parent.kind == 'BO'</attribute>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="l10n_do_payroll_tss.action_tss_files" model="ir.actions.act_window">
+        <field name="domain">[('kind', 'in', ('AM', 'AR', 'NV', 'RT', 'BO'))]</field>
+    </record>
+</odoo>

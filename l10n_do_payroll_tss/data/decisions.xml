@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2027 open-erp-suite contributors
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<!-- R19 of specs/l10n_do_payroll_filings.md: the decisions of the TSS files. -->
+<odoo>
+    <record id="decision_dt1" model="l10n_do.payroll.decision">
+        <field name="code">DT1</field>
+        <field name="sequence">21</field>
+        <field
+            name="question"
+        >Which list of income-type codes does the company use in TSS files?</field>
+        <field
+            name="condition"
+        >A line's income type is neither 0001 nor 0006, the two codes to which both lists give the same meaning.</field>
+    </record>
+    <record id="decision_dt1_instructivo" model="l10n_do.payroll.decision.option">
+        <field name="decision_id" ref="decision_dt1" />
+        <field name="code">instructivo</field>
+        <field name="sequence">1</field>
+        <field
+            name="name"
+        >List of the TSS instructions, version 6.0 (0001 to 0008)</field>
+        <field
+            name="basis"
+        >TSS instructions for the self-declaration files, version 6.0, pages 15 and 22.</field>
+    </record>
+    <record id="decision_dt1_plantilla" model="l10n_do.payroll.decision.option">
+        <field name="decision_id" ref="decision_dt1" />
+        <field name="code">plantilla</field>
+        <field name="sequence">2</field>
+        <field
+            name="name"
+        >List of TSS's Excel templates (0001, 0006, 0009, 0010 and 0011)</field>
+        <field
+            name="basis"
+        >Codes written by TSS's Excel templates AM v5.5 and NV v5.3.</field>
+    </record>
+    <record id="decision_dt2" model="l10n_do.payroll.decision">
+        <field name="code">DT2</field>
+        <field name="sequence">22</field>
+        <field
+            name="question"
+        >When the ISR salary equals the Social Security salary, what goes in the field «Salario ISR»?</field>
+        <field
+            name="condition"
+        >A line of an AM, AR or NV has an ISR salary above zero equal to its Social Security salary.</field>
+    </record>
+    <record id="decision_dt2_ceros" model="l10n_do.payroll.decision.option">
+        <field name="decision_id" ref="decision_dt2" />
+        <field name="code">ceros</field>
+        <field name="sequence">1</field>
+        <field name="name">Zeros</field>
+        <field
+            name="basis"
+        >TSS instructions v6.0, pages 13 and 20: it is reported only when it differs from the Social Security salary.</field>
+    </record>
+    <record id="decision_dt2_monto" model="l10n_do.payroll.decision.option">
+        <field name="decision_id" ref="decision_dt2" />
+        <field name="code">monto</field>
+        <field name="sequence">2</field>
+        <field name="name">The amount</field>
+        <field
+            name="basis"
+        >TSS frequently asked questions define the ISR salary with no condition, and TSS's NV template refuses a line whose ISR fields are all zero.</field>
+    </record>
+    <record id="decision_dt3" model="l10n_do.payroll.decision">
+        <field name="code">DT3</field>
+        <field name="sequence">23</field>
+        <field
+            name="question"
+        >Which amount is reported as the balance in favour of the period?</field>
+        <field
+            name="condition"
+        >An employee of the document has an IR-13 balance in favour, or used one in the period.</field>
+    </record>
+    <record id="decision_dt3_aplicado" model="l10n_do.payroll.decision.option">
+        <field name="decision_id" ref="decision_dt3" />
+        <field name="code">aplicado</field>
+        <field name="sequence">1</field>
+        <field name="name">The one the payroll applied in the period</field>
+        <field
+            name="basis"
+        >The payroll reduces the month's ISR by the IR-13 balance; TSS frequently asked questions: the field applies after an IR-13 filing.</field>
+    </record>
+    <record id="decision_dt3_disponible" model="l10n_do.payroll.decision.option">
+        <field name="decision_id" ref="decision_dt3" />
+        <field name="code">disponible</field>
+        <field name="sequence">2</field>
+        <field name="name">The one available at the start of the period</field>
+        <field
+            name="basis"
+        >TSS instructions v6.0, pages 14, 22 and 29: the balance in favour available to the worker in the period.</field>
+    </record>
+    <record id="decision_dt4" model="l10n_do.payroll.decision">
+        <field name="code">DT4</field>
+        <field name="sequence">24</field>
+        <field
+            name="question"
+        >How is the salary of a worker who does not contribute to Social Security reported?</field>
+        <field
+            name="condition"
+        >A line is for an employee who does not contribute to Social Security.</field>
+    </record>
+    <record id="decision_dt4_ss_cero" model="l10n_do.payroll.decision.option">
+        <field name="decision_id" ref="decision_dt4" />
+        <field name="code">ss_cero</field>
+        <field name="sequence">1</field>
+        <field name="name">Social Security salary at zero</field>
+        <field
+            name="basis"
+        >TSS frequently asked questions, question 22: such a worker is registered and contributes only to the DGII and INFOTEP.</field>
+    </record>
+    <record id="decision_dt4_ss_reportado" model="l10n_do.payroll.decision.option">
+        <field name="decision_id" ref="decision_dt4" />
+        <field name="code">ss_reportado</field>
+        <field name="sequence">2</field>
+        <field name="name">Social Security salary as for any worker</field>
+        <field
+            name="basis"
+        >The TSS leaves the worker out of contributions through the registration (question 22), and the instructions have an income type for workers exempt by law (0007).</field>
+    </record>
+    <record id="decision_dt5" model="l10n_do.payroll.decision">
+        <field name="code">DT5</field>
+        <field name="sequence">25</field>
+        <field
+            name="question"
+        >Are payments to people who no longer work for the company included in the self-declaration?</field>
+        <field
+            name="condition"
+        >A payslip in force in the period belongs to an employee with no version in force in it.</field>
+    </record>
+    <record id="decision_dt5_incluir" model="l10n_do.payroll.decision.option">
+        <field name="decision_id" ref="decision_dt5" />
+        <field name="code">incluir</field>
+        <field name="sequence">1</field>
+        <field name="name">Yes, with the Social Security salary at zero</field>
+        <field
+            name="basis"
+        >The DGII builds the IR-3 only from the TSS file, so the ISR withheld on those payments reaches the DGII only this way (DGII's IR-3 guide).</field>
+    </record>
+    <record id="decision_dt5_excluir" model="l10n_do.payroll.decision.option">
+        <field name="decision_id" ref="decision_dt5" />
+        <field name="code">excluir</field>
+        <field name="sequence">2</field>
+        <field name="name">No</field>
+        <field
+            name="basis"
+        >The self-declaration is for the workers registered in the payroll, and it can change a worker's registration (TSS frequently asked questions 23 and 24).</field>
+    </record>
+</odoo>
