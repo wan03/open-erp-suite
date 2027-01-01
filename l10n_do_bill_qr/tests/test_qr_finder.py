@@ -113,6 +113,20 @@ class TestQrFinder(FixtureCase):
         # Page 1's QR code is not DGII's, so the drawn codes would be searched.
         self.assertCodes(result, [(1, QR_EVIL_URL)], ["qr_drawn_not_searched"])
 
+    def test_r31_1_image_inside_a_form(self):
+        """R31.1: an image drawn through a form XObject is found too."""
+        from pypdf import PdfReader
+
+        data = self.fixture("qr-in-form.pdf")
+        resources = PdfReader(io.BytesIO(data)).pages[0]["/Resources"]["/XObject"]
+        kinds = {
+            str(xobject.get_object()["/Subtype"]) for xobject in resources.values()
+        }
+        self.assertEqual(kinds, {"/Form"})
+        with mock.patch.object(qr, "_renderer", side_effect=AssertionError):
+            result = qr.find_in_pdf(data)
+        self.assertCodes(result, [(1, E31_QR_URL)])
+
     def test_r31_1_small_images_ignored(self):
         """R31.1: an image under 100 x 100 pixels is not decoded, even though it
         holds a readable QR code."""

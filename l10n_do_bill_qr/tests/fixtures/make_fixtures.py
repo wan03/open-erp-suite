@@ -110,6 +110,24 @@ def text_pdf(pages, pagesize=A4):
     return buffer.getvalue()
 
 
+def form_pdf(lines, text):
+    """A PDF whose raster QR code sits inside a form XObject (R31.1: images are
+    also taken from forms)."""
+    buffer = io.BytesIO()
+    pdf = canvas.Canvas(buffer, pagesize=A4, invariant=1)
+    _write_lines(pdf, lines)
+    pdf.beginForm("qrblock")
+    pdf.drawImage(ImageReader(qr_image(text)), 0, 0, 25 * mm, 25 * mm)
+    pdf.endForm()
+    pdf.saveState()
+    pdf.translate(20 * mm, 20 * mm)
+    pdf.doForm("qrblock")
+    pdf.restoreState()
+    pdf.showPage()
+    pdf.save()
+    return buffer.getvalue()
+
+
 def photo_e32():
     """PHOTO-E32: 1,200 x 1,600 PNG, light grey, a QR of about 400 x 400 pixels
     rotated by 7 degrees."""
@@ -209,6 +227,7 @@ def build():
         "photo-e32.png": photo,
         # Ours: the finder's rules
         "e31-text.pdf": text_pdf([(E31_LINES, None, None, 300)]),
+        "qr-in-form.pdf": form_pdf(E31_LINES, E31_QR_URL),
         "small-qr.pdf": text_pdf([(E31_LINES, PHOTO_E32_URL, None, 90)]),
         "two-pages.pdf": text_pdf(
             [(E31_LINES, QR_EVIL_URL, None, 300), (E31_LINES, E31_QR_URL, None, 300)]
