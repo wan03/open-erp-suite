@@ -49,19 +49,11 @@ class TestTranslations(TransactionCase):
         self.assertEqual(description["user_field_id"]["string"], "Campo de usuario")
 
     def test_folder_name_fields_in_spanish(self):
-        """Issue #328: the fields that remember the name a folder was given
-        from its record read in Spanish."""
+        """Issue #328: the field that remembers the name a folder was given
+        from its record reads in Spanish."""
         env = self.env(context=dict(self.env.context, lang="es_DO"))
         description = env["dms.directory"].fields_get(
-            ["dms_field_name", "dms_field_record_name"], ["string", "help"]
-        )
-        self.assertEqual(
-            description["dms_field_name"]["string"],
-            "Nombre dado a partir del registro",
-        )
-        self.assertEqual(
-            description["dms_field_record_name"]["string"],
-            "Nombre del registro de origen",
-        )
-        for field in description.values():
-            self.assertIn("carpeta", field["help"])
+            ["dms_field_name"], ["string", "help"]
+        )["dms_field_name"]
+        self.assertEqual(description["string"], "Nombre dado a partir del registro")
+        self.assertIn("la carpeta sigue el nombre del registro", description["help"])

@@ -58,13 +58,14 @@
     second draft invoice (all are named "Draft Invoice"), a bill whose reference holds a
     "/", two contacts of the same name.
 - Changed by issue #328 (a folder follows the name of its record):
-  - a folder made for a record remembers the name it was given and the record name it
-    came from (`dms.directory` fields `dms_field_name` and `dms_field_record_name`).
-    When the record is written and the name the template's format gives it changed, the
-    folder is renamed, with the rules of #323, among the folders next to it now, as long
-    as it still has the name it was given: a name a person typed is never changed. The
-    renaming runs as superuser, so whoever renames the record need not see the folder.
-    The template's own folder follows the template's name;
+  - a folder made for a record remembers the name it was given (`dms.directory` field
+    `dms_field_name`). When a write on the record changes the name the template's format
+    gives it, in the language of whoever writes (a translated name changed in one
+    language is not undone by a write in another), the folder takes the new name, with
+    the rules of #323, among the folders next to it now, as long as it still has the
+    name it was given: a name a person typed is never changed. The renaming runs as
+    superuser, so whoever renames the record need not see the folder. The template's own
+    folder follows the template's name;
   - `dms.field.mixin._dms_field_folder_name_records` lets a model say which records have
     their final name (all by default; invoices once posted, so that a draft's folder, or
     an invoice reset to draft, is not renamed);

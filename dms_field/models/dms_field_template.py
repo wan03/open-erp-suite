@@ -89,7 +89,6 @@ class DmsFieldTemplate(models.Model):
                     "is_root_directory": True,
                     "name": record.display_name,
                     "dms_field_name": record.display_name,
-                    "dms_field_record_name": record.display_name,
                     "group_ids": record.group_ids.ids,
                 }
             )
@@ -206,7 +205,6 @@ class DmsFieldTemplate(models.Model):
             # The folder follows the record's name while it keeps this one
             # (issue #328).
             "dms_field_name": directory_name,
-            "dms_field_record_name": record_name,
             "group_ids": [(4, group.id) for group in groups],
         }
         if not self.parent_directory_id:
@@ -257,23 +255,15 @@ class DmsFieldTemplate(models.Model):
         return unique_name(name, names)
 
     @api.model
-    def _rename_record_folders(self, records):
-        """Give the folders of `records` the records' current names (issue
-        #328).
-
-        A folder follows its record's name while it still has the name it
-        was given from the record (`dms_field_name`): a name a person typed
-        is never changed. It is renamed when the name the template's format
-        gives the record is no longer the one its name was made from
-        (`dms_field_record_name`), with the rules of #323, among the folders
-        next to it now (a person may have moved it). A record whose name
-        makes no valid folder name leaves its folder as it is. Runs as
-        superuser: whoever renames a record may not see its folder, and the
-        folder is renamed all the same.
-        """
+    def _record_folder_names(self, records):
+        """The folders of `records` that still have the name they were given
+        from their record, each with the name the template's format gives
+        its record now (issue #328): `{folder: name}`, the folders as
+        superuser. A person's folder name is never changed, so folders a
+        person renamed are left out."""
         directories = self.env["dms.directory"].sudo()
         if not records:
-            return directories
+            return {}
         folders = directories.search(
             [
                 ("res_model", "=", records._name),
@@ -283,42 +273,62 @@ class DmsFieldTemplate(models.Model):
             ]
         ).filtered(lambda folder: folder.name == folder.dms_field_name)
         if not folders:
-            return directories
+            return {}
         records = records.sudo().browse(list(set(folders.mapped("res_id"))))
         # `display_name` may not depend on every field it shows (an
         # invoice's reference): read it afresh.
         records.invalidate_recordset(["display_name"])
         if records._name == self._name:
-            template = self.sudo().browse()
-            record_names = {record.id: record.display_name for record in records}
+            names = {record.id: record.display_name for record in records}
         else:
             template = self._get_template_from_model(records._name).sudo()
             if not template:
-                return directories
-            record_names = template._render_record_directory_names(records)
-        renamed = directories
-        for folder in folders:
-            record_name = record_names.get(folder.res_id)
-            if (
-                record_name == folder.dms_field_record_name
-                or not self._clean_record_directory_name(record_name)
-            ):
+                return {}
+            names = template._render_record_directory_names(records)
+        return {folder: names.get(folder.res_id) for folder in folders}
+
+    @api.model
+    def _rename_record_folders(self, records, previous_names):
+        """Give the folders of `records` the records' new names (issue
+        #328). `previous_names` is what `_record_folder_names` gave before
+        the records were written.
+
+        A folder is renamed when the name the template's format gives its
+        record changed, in the language of whoever changed it (a record's
+        name may be translated: a write in another language changes
+        nothing), and the folder still has the name it was given from the
+        record (`dms_field_name`): a name a person typed is never changed.
+        The rules of #323 apply among the folders next to it now, as a
+        person may have moved it. A record whose name makes no valid folder
+        name leaves its folder as it is. Runs as superuser: whoever renames
+        a record may not see its folder, and the folder is renamed all the
+        same.
+        """
+        if not previous_names or not records:
+            return self.env["dms.directory"].sudo()
+        template = self.sudo().browse()
+        if records._name != self._name:
+            template = self._get_template_from_model(records._name).sudo()
+        renamed = self.env["dms.directory"].sudo()
+        new_names = self._record_folder_names(records)
+        for folder, record_name in new_names.items():
+            if folder not in previous_names or record_name == previous_names[folder]:
+                continue
+            if not self._clean_record_directory_name(record_name):
                 continue
             if folder.is_root_directory:
                 siblings = folder.storage_id.root_directory_ids
             else:
                 siblings = folder.parent_id.child_directory_ids
             name = template._get_record_directory_name(
-                record_name, records.browse(folder.res_id), folder, siblings - folder
+                record_name,
+                records.browse(folder.res_id),
+                folder,
+                siblings - folder,
             )
-            folder.write(
-                {
-                    "name": name,
-                    "dms_field_name": name,
-                    "dms_field_record_name": record_name,
-                }
-            )
-            renamed |= folder
+            if name != folder.name:
+                folder.write({"name": name, "dms_field_name": name})
+                renamed |= folder
         return renamed
 
     @api.constrains("model_id")

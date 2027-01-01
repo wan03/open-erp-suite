@@ -333,11 +333,6 @@ msgstr ""
 "almacenamiento"
 
 #. module: dms_field
-#: model:ir.model.fields,field_description:dms_field.field_dms_directory__dms_field_record_name
-msgid "Source record name"
-msgstr "Nombre del registro de origen"
-
-#. module: dms_field
 #: model:ir.model,name:dms_field.model_dms_storage
 #: model:ir.model.fields,field_description:dms_field.field_dms_field_template__storage_id
 msgid "Storage"
@@ -357,12 +352,6 @@ msgid ""
 msgstr ""
 "El usuario actual puede abrir el registro para el que se creó este grupo, o "
 "el grupo no se creó para ningún registro."
-
-#. module: dms_field
-#: model:ir.model.fields,help:dms_field.field_dms_directory__dms_field_record_name
-msgid "The name of the record this folder's name was made from."
-msgstr ""
-"El nombre del registro a partir del cual se formó el nombre de esta carpeta."
 
 #. module: dms_field
 #: model:ir.model.fields,help:dms_field.field_dms_directory__dms_field_name

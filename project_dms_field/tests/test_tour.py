@@ -49,7 +49,10 @@ class TestProjectFolderTour(HttpCase, ProjectFolderCase):
             "project_dms_field_renamed_folder_list_tour",
             login="ana_obras",
         )
-        self.assertEqual(self.obra.name, "Obra Ficticia Norte")
+        # Ana writes in Spanish: the Spanish name is the one she changed.
+        self.assertEqual(
+            self.obra.with_context(lang="es_DO").name, "Obra Ficticia Norte"
+        )
         self.assertEqual(self.folder.name, "Obra Ficticia Norte")
 
     def test_project_but_not_files(self):

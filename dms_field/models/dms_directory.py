@@ -22,12 +22,6 @@ class DmsDirectory(models.Model):
         "folder keeps it, the folder follows the record's name; once someone "
         "renames the folder, it keeps the name they gave it.",
     )
-    dms_field_record_name = fields.Char(
-        string="Source record name",
-        copy=False,
-        readonly=True,
-        help="The name of the record this folder's name was made from.",
-    )
 
     @api.model
     def _default_parent(self):

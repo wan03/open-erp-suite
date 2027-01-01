@@ -42,3 +42,14 @@ class TestProjectFolderName(ProjectFolderCase):
         self.folder.with_user(self.ana).name = "Expediente de obra"
         self.obra.name = "Obra Ficticia Terminada"
         self.assertEqual(self.folder.name, "Expediente de obra")
+
+    def test_name_in_another_language(self):
+        """#328: a project's name is translated. Renamed in Spanish, its
+        folder takes the Spanish name; a later write in English that does
+        not rename the project leaves the folder as it is."""
+        self.env["res.lang"]._activate_lang("es_DO")
+        self.obra.with_context(lang="es_DO").name = "Obra Ficticia Norte"
+        self.assertEqual(self.obra.with_context(lang="en_US").name, "Obra Ficticia")
+        self.assertEqual(self.folder.name, "Obra Ficticia Norte")
+        self.obra.with_context(lang="en_US").write({"description": "<p>Notas</p>"})
+        self.assertEqual(self.folder.name, "Obra Ficticia Norte")

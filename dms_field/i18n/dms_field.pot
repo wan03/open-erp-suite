@@ -328,11 +328,6 @@ msgid "Some directories are inconsistent with the storage models"
 msgstr ""
 
 #. module: dms_field
-#: model:ir.model.fields,field_description:dms_field.field_dms_directory__dms_field_record_name
-msgid "Source record name"
-msgstr ""
-
-#. module: dms_field
 #: model:ir.model,name:dms_field.model_dms_storage
 #: model:ir.model.fields,field_description:dms_field.field_dms_field_template__storage_id
 msgid "Storage"
@@ -349,11 +344,6 @@ msgstr ""
 msgid ""
 "The current user may open the record this group was made for, or the group "
 "was made for no record."
-msgstr ""
-
-#. module: dms_field
-#: model:ir.model.fields,help:dms_field.field_dms_directory__dms_field_record_name
-msgid "The name of the record this folder's name was made from."
 msgstr ""
 
 #. module: dms_field

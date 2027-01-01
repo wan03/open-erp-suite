@@ -203,16 +203,17 @@ registry.category("web_tour.tours").add("account_dms_field_post_tour", {
     ],
 });
 
-// Issue #328: the posted invoice's folder, in the folders list, carries its number.
+// Issue #328: the posted invoice's folder, among the subfolders of the folder that
+// holds the invoices' folders, carries the invoice's number.
 registry.category("web_tour.tours").add("account_dms_field_posted_folder_list_tour", {
     steps: () => [
         {
-            content: "The folders list is shown",
-            trigger: ".o_list_view .o_data_row td[name='name']",
+            content: "The folder's subfolders are shown",
+            trigger: ".o_form_view .o_data_row td[name='name']",
         },
         {
             content: "The invoice's folder is listed under the invoice's number",
-            trigger: ".o_list_view .o_data_row td[name='name']",
+            trigger: ".o_form_view .o_data_row td[name='name']",
             run() {
                 const names = [
                     ...document.querySelectorAll(".o_data_row td[name='name']"),
