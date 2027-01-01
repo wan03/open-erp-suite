@@ -92,29 +92,6 @@ class TestBankFile(DoPaymentCase):
                 "allow_out_payment": True,
             }
         )
-        expense = self._account("61010100")
-        bill = self.env["account.move"].create(
-            {
-                "move_type": "in_invoice",
-                "partner_id": supplier.id,
-                "invoice_date": "2026-03-01",
-                "invoice_date_due": "2026-03-31",
-                "payment_reference": "FACT-3001",
-                "partner_bank_id": account.id,
-                "invoice_line_ids": [
-                    Command.create(
-                        {
-                            "name": "Suministros",
-                            "quantity": 1.0,
-                            "price_unit": 1000.0,
-                            "account_id": expense.id,
-                            "tax_ids": [Command.clear()],
-                        }
-                    )
-                ],
-            }
-        )
-        bill.action_post()
         self.env.user.group_ids = [
             Command.link(
                 self.env.ref("account_payment_batch_oca.group_account_payment").id
@@ -128,9 +105,19 @@ class TestBankFile(DoPaymentCase):
             }
         )
         order.write({"date_prefered": "fixed", "date_scheduled": "2026-03-31"})
-        bill.line_ids.filtered(
-            lambda line: line.account_id.account_type == "liability_payable"
-        ).create_payment_line_from_move_line(order)
+        # A line typed by hand: no vendor bill, so that the test does not depend
+        # on what other Dominican modules require to post one.
+        self.env["account.payment.line"].create(
+            {
+                "order_id": order.id,
+                "partner_id": supplier.id,
+                "partner_bank_id": account.id,
+                "currency_id": self.dop.id,
+                "amount_currency": 1000.0,
+                "communication": "FACT-3001",
+                "communication_type": "free",
+            }
+        )
         self.assertFalse(order.payroll_order)
         order.draft2open()
         order.open2generated()
