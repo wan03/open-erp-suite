@@ -25,7 +25,9 @@ function openConfiguration(menu, content) {
     ];
 }
 
-/* Odoo 19 shows a date with a value as a button; focusing it shows the input. */
+/* Odoo 19 shows a date with a value as a button; focusing it shows the input.
+ * Enter hands the typed date over while the input is still there; Escape only
+ * closes the calendar. */
 function editDate(field, value, content) {
     return [
         {
@@ -36,7 +38,7 @@ function editDate(field, value, content) {
         {
             content,
             trigger: `${field} input`,
-            run: `edit ${value} && press Escape`,
+            run: `edit ${value} && press Enter`,
         },
     ];
 }

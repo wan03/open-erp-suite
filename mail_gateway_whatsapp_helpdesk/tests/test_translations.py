@@ -50,7 +50,19 @@ class TestTranslations(WhatsAppHelpdeskCommon):
             if module == "mail_gateway_whatsapp_helpdesk" and source
         }
         self.assertTrue(terms)
-        missing = sorted(term for term in terms if not catalogue.get(term))
+        # Models of this module also get fields and labels from other installed
+        # modules: only the terms of its own template count.
+        template = {
+            entry.msgid
+            for entry in polib.pofile(
+                file_path(
+                    "mail_gateway_whatsapp_helpdesk/i18n/"
+                    "mail_gateway_whatsapp_helpdesk.pot"
+                )
+            )
+        }
+        self.assertGreater(len(terms & template), len(template) * 0.9)
+        missing = sorted(term for term in template if term and not catalogue.get(term))
         self.assertFalse(missing, "terms without Spanish translation")
 
     def label(self, model, name):
