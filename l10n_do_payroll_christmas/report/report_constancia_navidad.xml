@@ -52,8 +52,8 @@
                                     <span t-out="s['employee'].name" />
                                     <t t-if="s['employee'].identification_id">
                                         (cédula <span
-                                            t-out="s['employee'].identification_id"
-                                        />)
+                                        t-out="s['employee'].identification_id"
+                                    />)
                                     </t>
                                 </td>
                             </tr>
@@ -71,8 +71,8 @@
                                 </td>
                                 <td>
                                     <span t-out="s['date_from']" /> to <span
-                                        t-out="s['date_to']"
-                                    />
+                                    t-out="s['date_to']"
+                                />
                                 </td>
                             </tr>
                         </table>

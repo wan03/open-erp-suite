@@ -57,7 +57,8 @@ registry.category("web_tour.tours").add("l10n_do_payroll_christmas_d11_tour", {
         },
         {
             content: "Responder D11",
-            trigger: ".o_list_view .o_data_row:contains(D11) button[name=action_answer]",
+            trigger:
+                ".o_list_view .o_data_row:contains(D11) button[name=action_answer]",
             run: "click",
         },
         {
@@ -167,37 +168,34 @@ registry.category("web_tour.tours").add("l10n_do_payroll_christmas_run_tour", {
 
 /* R30: the payroll officer reads Ana's difference after December and creates
  * the complement. */
-registry.category("web_tour.tours").add(
-    "l10n_do_payroll_christmas_differences_tour",
-    {
-        steps: () => [
-            ...stepUtils.goToAppSteps("payroll.payroll_menu_root", "Abrir Nómina"),
-            ...openMenu(
-                "l10n_do_payroll_christmas.menu_christmas",
-                "l10n_do_payroll_christmas.menu_christmas_differences",
-                "Abrir Diferencias"
-            ),
-            {
-                content: "La diferencia de Ana, con la advertencia",
-                trigger:
-                    ".o_list_view .o_data_row:contains(Ana Ficticia Pérez):contains(500.00):contains(con la nómina de diciembre resulta 60,500.00)",
-            },
-            {
-                content: "Crear complemento",
-                trigger:
-                    ".o_list_view .o_data_row:contains(Ana Ficticia Pérez) button[name=action_create_complement]:contains(Crear complemento)",
-                run: "click",
-            },
-            {
-                content: "La pestaña del salario de Navidad",
-                trigger: ".o_notebook .nav-link:contains(Salario de Navidad)",
-                run: "click",
-            },
-            {
-                content: "Es un complemento de 500.00",
-                trigger:
-                    ".o_form_view .o_field_widget[name=l10n_do_christmas_amount]:contains(500.00)",
-            },
-        ],
-    }
-);
+registry.category("web_tour.tours").add("l10n_do_payroll_christmas_differences_tour", {
+    steps: () => [
+        ...stepUtils.goToAppSteps("payroll.payroll_menu_root", "Abrir Nómina"),
+        ...openMenu(
+            "l10n_do_payroll_christmas.menu_christmas",
+            "l10n_do_payroll_christmas.menu_christmas_differences",
+            "Abrir Diferencias"
+        ),
+        {
+            content: "La diferencia de Ana, con la advertencia",
+            trigger:
+                ".o_list_view .o_data_row:contains(Ana Ficticia Pérez):contains(500.00):contains(con la nómina de diciembre resulta 60,500.00)",
+        },
+        {
+            content: "Crear complemento",
+            trigger:
+                ".o_list_view .o_data_row:contains(Ana Ficticia Pérez) button[name=action_create_complement]:contains(Crear complemento)",
+            run: "click",
+        },
+        {
+            content: "La pestaña del salario de Navidad",
+            trigger: ".o_notebook .nav-link:contains(Salario de Navidad)",
+            run: "click",
+        },
+        {
+            content: "Es un complemento de 500.00",
+            trigger:
+                ".o_form_view .o_field_widget[name=l10n_do_christmas_amount]:contains(500.00)",
+        },
+    ],
+});

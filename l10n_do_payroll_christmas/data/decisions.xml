@@ -65,7 +65,10 @@
         >Exempt: the whole Christmas salary is exempt, even above five minimum wages</field>
         <field name="basis">Labour Code art. 222, paragraph (Law 204-97).</field>
     </record>
-    <record id="decision_d12_exento_hasta_doceava" model="l10n_do.payroll.decision.option">
+    <record
+        id="decision_d12_exento_hasta_doceava"
+        model="l10n_do.payroll.decision.option"
+    >
         <field name="decision_id" ref="decision_d12" />
         <field name="code">exento_hasta_doceava</field>
         <field name="sequence">2</field>

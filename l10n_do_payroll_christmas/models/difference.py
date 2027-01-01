@@ -87,9 +87,7 @@ class ChristmasDifference(models.Model):
         the difference with what the Christmas payslips paid (R30). When the
         recomputation cannot be made (a month without ordinary salary, a
         decision without answer), nothing is listed."""
-        existing = self.search(
-            [("employee_id", "=", employee.id), ("year", "=", year)]
-        )
+        existing = self.search([("employee_id", "=", employee.id), ("year", "=", year)])
         christmas = employee._l10n_do_christmas_payslips(year).filtered(
             lambda p: p._l10n_do_is_christmas()
         )
@@ -132,8 +130,7 @@ class ChristmasDifference(models.Model):
         if self.difference <= 0:
             raise UserError(
                 self.env._(
-                    "A negative difference is not deducted from the employee's "
-                    "pay."
+                    "A negative difference is not deducted from the employee's pay."
                 )
             )
         if self.complement_id and self.complement_id.state != "cancel":

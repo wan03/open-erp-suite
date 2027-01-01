@@ -134,8 +134,7 @@ class ChristmasComputation(DoComputation):
             collector.info(
                 "N-I3",
                 self.env._(
-                    "Exempt Christmas salary: %(exempt)s. Taxable part: "
-                    "%(taxable)s.",
+                    "Exempt Christmas salary: %(exempt)s. Taxable part: %(taxable)s.",
                     exempt=format_amount(legal + extra - taxable),
                     taxable=format_amount(taxable),
                 ),

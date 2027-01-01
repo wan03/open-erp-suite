@@ -213,7 +213,11 @@
                     string="To pay"
                     domain="[('difference', '&gt;', 0), ('complement_id', '=', False)]"
                 />
-                <filter name="group_year" string="Year" context="{'group_by': 'year'}" />
+                <filter
+                    name="group_year"
+                    string="Year"
+                    context="{'group_by': 'year'}"
+                />
             </search>
         </field>
     </record>

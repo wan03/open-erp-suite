@@ -55,9 +55,7 @@ class HrPayslip(models.Model):
     l10n_do_christmas_ordinary = fields.Float(
         string="Ordinary salary of the year", digits="Payroll", readonly=True
     )
-    l10n_do_christmas_projected = fields.Char(
-        string="Projected months", readonly=True
-    )
+    l10n_do_christmas_projected = fields.Char(string="Projected months", readonly=True)
     l10n_do_christmas_twelfth = fields.Float(
         string="One twelfth", digits="Payroll", readonly=True
     )
@@ -103,8 +101,7 @@ class HrPayslip(models.Model):
         Christmas line (a settlement); None without one."""
         self.ensure_one()
         if self.credit_note or not any(
-            line.code in CHRISTMAS_CODES and money(line.total)
-            for line in self.line_ids
+            line.code in CHRISTMAS_CODES and money(line.total) for line in self.line_ids
         ):
             return None
         return self.l10n_do_christmas_year or self.date_to.year

@@ -150,9 +150,7 @@ class HrPayslipRun(models.Model):
         )
         ready.with_context(without_compute_sheet=True).action_payslip_done()
         self._l10n_do_post()
-        for payslip in pending.filtered(
-            lambda p: p not in ready and p not in failed
-        ):
+        for payslip in pending.filtered(lambda p: p not in ready and p not in failed):
             failed[payslip] = "\n".join(
                 f"{check.code}: {check.message}"
                 for check in payslip.l10n_do_check_ids
