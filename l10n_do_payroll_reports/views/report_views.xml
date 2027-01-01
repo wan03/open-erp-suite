@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2027 open-erp-suite contributors
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <!-- Section C: Payroll › Reports, for payroll officers and managers (R80). -->
+    <record id="payroll_report_view_form" model="ir.ui.view">
+        <field name="name">l10n_do.payroll.report.form</field>
+        <field name="model">l10n_do.payroll.report</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button
+                        name="action_show"
+                        type="object"
+                        string="Show"
+                        class="btn-primary"
+                    />
+                    <button name="action_pdf" type="object" string="Download PDF" />
+                    <button name="action_xlsx" type="object" string="Download XLSX" />
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="report_type" readonly="1" />
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field
+                                name="company_id"
+                                groups="base.group_multi_company"
+                            />
+                            <field
+                                name="register_scope"
+                                widget="radio"
+                                invisible="report_type != 'register'"
+                            />
+                            <field
+                                name="run_id"
+                                invisible="report_type != 'register' or register_scope != 'run'"
+                                options="{'no_create': True}"
+                            />
+                            <label
+                                for="month_from"
+                                string="From"
+                                invisible="report_type != 'cost'"
+                            />
+                            <div class="o_row" invisible="report_type != 'cost'">
+                                <field name="month_from" />
+                                <field
+                                    name="year_from"
+                                    options="{'enable_formatting': false}"
+                                />
+                            </div>
+                            <label
+                                for="month"
+                                string="Up to"
+                                invisible="report_type not in ('cost', 'ytd')"
+                            />
+                            <label
+                                for="month"
+                                string="Month"
+                                invisible="report_type != 'register' or (report_type == 'register' and register_scope == 'run')"
+                            />
+                            <div
+                                class="o_row"
+                                invisible="report_type == 'headcount' or (report_type == 'register' and register_scope == 'run')"
+                            >
+                                <field name="month" />
+                                <field
+                                    name="year"
+                                    options="{'enable_formatting': false}"
+                                />
+                            </div>
+                            <field name="date" invisible="report_type != 'headcount'" />
+                            <field
+                                name="employee_ids"
+                                widget="many2many_tags"
+                                invisible="report_type != 'ytd'"
+                                options="{'no_create': True}"
+                            />
+                        </group>
+                    </group>
+                    <field name="shown" invisible="1" />
+                    <field name="html" nolabel="1" invisible="not shown" />
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_register" model="ir.actions.act_window">
+        <field name="name">Payroll register</field>
+        <field name="res_model">l10n_do.payroll.report</field>
+        <field name="view_mode">form</field>
+        <field name="target">current</field>
+        <field name="context">{'default_report_type': 'register'}</field>
+    </record>
+    <record id="action_ytd" model="ir.actions.act_window">
+        <field name="name">Year to date by employee</field>
+        <field name="res_model">l10n_do.payroll.report</field>
+        <field name="view_mode">form</field>
+        <field name="target">current</field>
+        <field name="context">{'default_report_type': 'ytd'}</field>
+    </record>
+    <record id="action_cost" model="ir.actions.act_window">
+        <field name="name">Employer cost by department</field>
+        <field name="res_model">l10n_do.payroll.report</field>
+        <field name="view_mode">form</field>
+        <field name="target">current</field>
+        <field name="context">{'default_report_type': 'cost'}</field>
+    </record>
+    <record id="action_headcount" model="ir.actions.act_window">
+        <field name="name">Headcount</field>
+        <field name="res_model">l10n_do.payroll.report</field>
+        <field name="view_mode">form</field>
+        <field name="target">current</field>
+        <field name="context">{'default_report_type': 'headcount'}</field>
+    </record>
+
+    <menuitem
+        id="menu_register"
+        name="Payroll register"
+        parent="l10n_do_payroll.menu_reports"
+        action="action_register"
+        sequence="20"
+    />
+    <menuitem
+        id="menu_ytd"
+        name="Year to date by employee"
+        parent="l10n_do_payroll.menu_reports"
+        action="action_ytd"
+        sequence="21"
+    />
+    <menuitem
+        id="menu_cost"
+        name="Employer cost by department"
+        parent="l10n_do_payroll.menu_reports"
+        action="action_cost"
+        sequence="22"
+    />
+    <menuitem
+        id="menu_headcount"
+        name="Headcount"
+        parent="l10n_do_payroll.menu_reports"
+        action="action_headcount"
+        sequence="23"
+    />
+</odoo>

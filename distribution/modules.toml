@@ -1148,7 +1148,7 @@ covers = "Yearly Dominican profit sharing: pool, caps and split, payment through
 [module.l10n_do_payroll_reports]
 source = "suite"
 licence = "AGPL-3"
-covers = "Dominican payroll reports: register, year to date, employer cost, headcount, IR-3 and IR-13 checks (skeleton for now)"
+covers = "Dominican payroll reports: register, year to date, employer cost, headcount, IR-3 and IR-13 checks"
 
 [module.l10n_do_payroll_labour_forms]
 source = "suite"
