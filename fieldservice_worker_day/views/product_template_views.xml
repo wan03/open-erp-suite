@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 open-erp-suite contributors
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <!-- R65 -->
+    <record id="product_template_form_view" model="ir.ui.view">
+        <field name="name">product.template.form.worker.day</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="product.product_template_form_view" />
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='options']" position="inside">
+                <span
+                    name="fsm_day_material_option"
+                    class="d-inline-flex"
+                    invisible="type != 'consu'"
+                >
+                    <field name="fsm_day_material_ok" />
+                    <label for="fsm_day_material_ok" />
+                </span>
+            </xpath>
+        </field>
+    </record>
+</odoo>

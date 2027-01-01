@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 open-erp-suite contributors
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <record id="res_config_settings_view_form" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.fsm.worker.day</field>
+        <field name="model">res.config.settings</field>
+        <field
+            name="inherit_id"
+            ref="fieldservice_worksheet.res_config_settings_view_form"
+        />
+        <field name="arch" type="xml">
+            <!-- R32, R104, R106: legal choices L2 and L3. -->
+            <xpath
+                expr="//setting[@id='fsm_worksheet_retention_setting']"
+                position="after"
+            >
+                <setting
+                    id="fsm_day_location_mode_setting"
+                    string="Technician location"
+                    help="Whether the technician's location is kept when an order is started and completed."
+                >
+                    <field name="fsm_day_location_mode" widget="radio" />
+                    <div class="text-muted small mt-2">
+                        <p>
+                            <strong
+                            >Do not keep the technician's location.</strong> The phone never asks for it, and the server discards any position it receives. Sources: Law 172-13, art. 5, item 8: only data that are adequate, relevant and not excessive.
+                        </p>
+                        <p>
+                            <strong
+                            >Keep the location when each order is started and completed, if the phone gives it.</strong> The phone asks for its position only at those two moments and tells the technician so the first time; the work is never blocked without it. Sources: Law 172-13, art. 27, item 4: no consent is needed for data of an employment or contractual relationship that are necessary for it; art. 5, item 3: duty to inform.
+                        </p>
+                        <p>
+                            Choose with your legal adviser's judgement. The application does not decide for you and keeps who chose and when.
+                        </p>
+                    </div>
+                </setting>
+                <setting
+                    id="fsm_day_signer_id_mode_setting"
+                    string="Data of the on-site signer"
+                    help="What is asked of the person who signs on the technician's phone."
+                >
+                    <field name="fsm_day_signer_id_mode" widget="radio" />
+                    <div class="text-muted small mt-2">
+                        <p>
+                            <strong
+                            >Name only.</strong> The signer gives their name; any number sent is discarded. Sources: Law 172-13, art. 5, item 8: only data that are adequate, relevant and not excessive.
+                        </p>
+                        <p>
+                            <strong
+                            >Name and identity card or passport number.</strong> The signer also gives a number of 5 to 20 letters, digits or dashes. Sources: Law 172-13, art. 5, item 2, letter a: data adequate and relevant to the purpose; art. 27, item 4: data of a commercial or contractual relationship necessary for it.
+                        </p>
+                        <p>
+                            Choose with your legal adviser's judgement. The application does not decide for you and keeps who chose and when.
+                        </p>
+                    </div>
+                </setting>
+            </xpath>
+            <xpath expr="//block[@name='fsm_legal_decisions']" position="after">
+                <block
+                    title="Technician's day"
+                    name="fsm_day_settings"
+                    groups="fieldservice.group_fsm_manager"
+                >
+                    <setting
+                        id="fsm_day_directions_app_setting"
+                        string="Directions app"
+                        help="The application the technician's phone opens for directions to a location."
+                    >
+                        <field name="fsm_day_directions_app" widget="radio" />
+                    </setting>
+                    <setting
+                        id="fsm_day_signature_statement_setting"
+                        string="Text with the signature"
+                        help="Shown to the customer above the signature pad. Empty: the standard text."
+                    >
+                        <field name="fsm_day_signature_statement" />
+                    </setting>
+                </block>
+            </xpath>
+        </field>
+    </record>
+</odoo>
