@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2027 open-erp-suite contributors
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <!-- R82-R85: the Ministry of Labour's lists as filed documents. -->
+    <record id="filing_view_form" model="ir.ui.view">
+        <field name="name">l10n_do.payroll.filing.form.dgt</field>
+        <field name="model">l10n_do.payroll.filing</field>
+        <field name="inherit_id" ref="l10n_do_payroll_tss.filing_view_form" />
+        <field name="arch" type="xml">
+            <field name="period_month" position="attributes">
+                <attribute name="required">kind != 'DGT3'</attribute>
+                <attribute name="invisible">kind == 'DGT3'</attribute>
+            </field>
+            <field name="period_year" position="after">
+                <field
+                    name="dgt_reference_date"
+                    invisible="kind != 'DGT3'"
+                    required="kind == 'DGT3'"
+                    readonly="state != 'draft'"
+                />
+                <field
+                    name="l10n_do_due_date"
+                    invisible="kind not in ('DGT3', 'DGT4', 'DGT5')"
+                />
+            </field>
+            <page name="lines" position="attributes">
+                <attribute
+                    name="invisible"
+                >kind in ('NV', 'DGT3', 'DGT4', 'DGT5')</attribute>
+            </page>
+            <page name="lines" position="after">
+                <!-- R85: rows left out, added or edited while a draft. -->
+                <page
+                    name="dgt_rows"
+                    string="Rows"
+                    invisible="kind not in ('DGT3', 'DGT4', 'DGT5')"
+                >
+                    <field name="dgt_line_ids" readonly="state != 'draft'">
+                        <list editable="bottom" decoration-muted="excluded">
+                            <field name="sequence" widget="handle" />
+                            <field name="kind" column_invisible="1" />
+                            <field name="excluded" widget="boolean_toggle" />
+                            <field name="employee_id" />
+                            <field
+                                name="change_type"
+                                column_invisible="parent.kind != 'DGT4'"
+                            />
+                            <field
+                                name="date_move"
+                                column_invisible="parent.kind != 'DGT4'"
+                            />
+                            <field
+                                name="changed_item"
+                                column_invisible="parent.kind != 'DGT4'"
+                            />
+                            <field
+                                name="old_value"
+                                column_invisible="parent.kind != 'DGT4'"
+                            />
+                            <field
+                                name="new_value"
+                                column_invisible="parent.kind != 'DGT4'"
+                            />
+                            <field name="id_type" />
+                            <field name="id_number" />
+                            <field name="nationality" optional="hide" />
+                            <field name="sex" optional="hide" />
+                            <field
+                                name="education"
+                                optional="hide"
+                                column_invisible="parent.kind == 'DGT5'"
+                            />
+                            <field
+                                name="disability"
+                                optional="hide"
+                                column_invisible="parent.kind == 'DGT5'"
+                            />
+                            <field name="wage" />
+                            <field
+                                name="service_start"
+                                column_invisible="parent.kind == 'DGT5'"
+                            />
+                            <field name="occupation_code" />
+                            <field name="occupation_name" optional="show" />
+                            <field
+                                name="vacation_from"
+                                optional="show"
+                                column_invisible="parent.kind == 'DGT5'"
+                            />
+                            <field
+                                name="vacation_to"
+                                optional="show"
+                                column_invisible="parent.kind == 'DGT5'"
+                            />
+                            <field
+                                name="shift_code"
+                                optional="show"
+                                column_invisible="parent.kind == 'DGT5'"
+                            />
+                            <field name="establishment_code" optional="show" />
+                            <field
+                                name="date_from"
+                                column_invisible="parent.kind != 'DGT5'"
+                            />
+                            <field
+                                name="date_to"
+                                column_invisible="parent.kind != 'DGT5'"
+                            />
+                            <field name="changed_by_id" optional="show" />
+                        </list>
+                    </field>
+                </page>
+            </page>
+            <!-- R85: a list keeps two files; each is downloaded on its own. -->
+            <xpath expr="//field[@name='output_ids']/list" position="inside">
+                <button
+                    name="action_download"
+                    type="object"
+                    string="Download"
+                    icon="fa-download"
+                />
+            </xpath>
+        </field>
+    </record>
+
+    <record id="action_dgt_lists" model="ir.actions.act_window">
+        <field name="name">Ministry of Labour forms</field>
+        <field name="res_model">l10n_do.payroll.filing</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('kind', 'in', ('DGT3', 'DGT4', 'DGT5'))]</field>
+        <field
+            name="context"
+        >{'search_default_not_discarded': 1, 'default_kind': 'DGT4'}</field>
+    </record>
+
+    <menuitem
+        id="menu_dgt_lists"
+        name="Ministry of Labour forms"
+        parent="l10n_do_payroll_tss.menu_filings"
+        action="action_dgt_lists"
+        sequence="30"
+    />
+</odoo>

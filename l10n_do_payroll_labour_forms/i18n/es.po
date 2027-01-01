@@ -1,0 +1,630 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* l10n_do_payroll_labour_forms
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2027-01-01 06:09+0000\n"
+"PO-Revision-Date: 2027-01-01 06:09+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+
+#. module: l10n_do_payroll_labour_forms
+#. odoo-python
+#: code:addons/l10n_do_payroll_labour_forms/models/filing.py:0
+msgid "%(company)s, RNC %(rnc)s"
+msgstr "%(company)s, RNC %(rnc)s"
+
+#. module: l10n_do_payroll_labour_forms
+#. odoo-python
+#: code:addons/l10n_do_payroll_labour_forms/models/filing.py:0
+msgid ""
+"%(employee)s has more than one vacation period in the year; only the first "
+"is listed."
+msgstr ""
+"%(employee)s tiene más de un período de vacaciones en el año; solo se lista "
+"el primero."
+
+#. module: l10n_do_payroll_labour_forms
+#. odoo-python
+#: code:addons/l10n_do_payroll_labour_forms/models/filing.py:0
+msgid "%(employee)s has no cédula, NSS or passport."
+msgstr "%(employee)s no tiene cédula, NSS ni pasaporte."
+
+#. module: l10n_do_payroll_labour_forms
+#: model:ir.model.fields,help:l10n_do_payroll_labour_forms.field_l10n_do_payroll_dgt_line__excluded
+msgid "A row left out is in neither the PDF nor the XLSX."
+msgstr "Una fila excluida no sale ni en el PDF ni en el XLSX."
+
+#. module: l10n_do_payroll_labour_forms
+#: model:ir.model.fields,help:l10n_do_payroll_labour_forms.field_hr_employee__l10n_do_disability
+msgid "As the Ministry of Labour's lists ask for it; empty means none."
+msgstr ""
+"Como la piden las planillas del Ministerio de Trabajo; vacío significa "
+"ninguna."
+
+#. module: l10n_do_payroll_labour_forms
+#: model:ir.model.fields.selection,name:l10n_do_payroll_labour_forms.selection__l10n_do_payroll_dgt_line__change_type__modificacion
+msgid "Change"
+msgstr "Modificación"
+
+#. module: l10n_do_payroll_labour_forms
+#: model:ir.model.fields,field_description:l10n_do_payroll_labour_forms.field_l10n_do_payroll_dgt_line__changed_by_id
+msgid "Changed by"
+msgstr "Cambiado por"
+
+#. module: l10n_do_payroll_labour_forms
+#: model:ir.model.fields,field_description:l10n_do_payroll_labour_forms.field_l10n_do_payroll_dgt_line__changed_at
+msgid "Changed on"
+msgstr "Cambiado el"
+
+#. module: l10n_do_payroll_labour_forms
+#: model:ir.model,name:l10n_do_payroll_labour_forms.model_res_company
+msgid "Companies"
+msgstr "Empresas"
+
+#. module: l10n_do_payroll_labour_forms
+#: model:ir.model.fields,field_description:l10n_do_payroll_labour_forms.field_l10n_do_payroll_dgt_line__company_id
+msgid "Company"
+msgstr "Empresa"
+
+#. module: l10n_do_payroll_labour_forms
+#: model:ir.model,name:l10n_do_payroll_labour_forms.model_hr_contract_type
+msgid "Contract Type"
+msgstr "Tipo de contrato"
+
+#. module: l10n_do_payroll_labour_forms
+#: model:ir.model.fields,field_description:l10n_do_payroll_labour_forms.field_l10n_do_payroll_dgt_line__create_uid
+msgid "Created by"
+msgstr "Creado por"
+
+#. module: l10n_do_payroll_labour_forms
+#: model:ir.model.fields,field_description:l10n_do_payroll_labour_forms.field_l10n_do_payroll_dgt_line__create_date
+msgid "Created on"
+msgstr "Creado el"
+
+#. module: l10n_do_payroll_labour_forms
+#: model:ir.model.fields.selection,name:l10n_do_payroll_labour_forms.selection__l10n_do_payroll_dgt_line__id_type__c
+msgid "Cédula"
+msgstr "Cédula"
+
+#. module: l10n_do_payroll_labour_forms
+#: model:ir.model.fields,field_description:l10n_do_payroll_labour_forms.field_hr_contract_type__l10n_do_dgt_class
+msgid "DGT form class"
+msgstr "Clase para formularios DGT"
+
+#. module: l10n_do_payroll_labour_forms
+#: model:ir.model.fields.selection,name:l10n_do_payroll_labour_forms.selection__l10n_do_payroll_filing__kind__dgt3
+msgid "DGT-3: permanent staff list"
+msgstr "DGT-3: planilla de personal fijo"
+
+#. module: l10n_do_payroll_labour_forms
+#: model:ir.model.fields.selection,name:l10n_do_payroll_labour_forms.selection__l10n_do_payroll_filing__kind__dgt4
+msgid "DGT-4: changes in the permanent staff list"
+msgstr "DGT-4: cambios en la planilla de personal fijo"
+
+#. module: l10n_do_payroll_labour_forms
+#: model:ir.model.fields.selection,name:l10n_do_payroll_labour_forms.selection__l10n_do_payroll_filing__kind__dgt5
+msgid "DGT-5: mobile or occasional staff"
+msgstr "DGT-5: relación de personal móvil u ocasional"
+
+#. module: l10n_do_payroll_labour_forms
+#. odoo-python
+#: code:addons/l10n_do_payroll_labour_forms/models/dgt_format.py:0
+#: model:ir.model.fields,field_description:l10n_do_payroll_labour_forms.field_l10n_do_payroll_dgt_line__date_move
+msgid "Date of the change"
+msgstr "Fecha del movimiento"
+
+#. module: l10n_do_payroll_labour_forms
+#. odoo-python
+#: code:addons/l10n_do_payroll_labour_forms/models/dgt_format.py:0
+#: model:ir.model.fields,field_description:l10n_do_payroll_labour_forms.field_hr_employee__l10n_do_disability
+#: model:ir.model.fields,field_description:l10n_do_payroll_labour_forms.field_l10n_do_payroll_dgt_line__disability
+msgid "Disability"
+msgstr "Discapacidad"
+
+#. module: l10n_do_payroll_labour_forms
+#: model:ir.model.fields,field_description:l10n_do_payroll_labour_forms.field_hr_contract_type__display_name
+#: model:ir.model.fields,field_description:l10n_do_payroll_labour_forms.field_hr_employee__display_name
+#: model:ir.model.fields,field_description:l10n_do_payroll_labour_forms.field_hr_job__display_name
+#: model:ir.model.fields,field_description:l10n_do_payroll_labour_forms.field_hr_work_location__display_name
+#: model:ir.model.fields,field_description:l10n_do_payroll_labour_forms.field_l10n_do_payroll_dgt_line__display_name
+#: model:ir.model.fields,field_description:l10n_do_payroll_labour_forms.field_l10n_do_payroll_filing__display_name
+#: model:ir.model.fields,field_description:l10n_do_payroll_labour_forms.field_l10n_do_payroll_setup__display_name
+#: model:ir.model.fields,field_description:l10n_do_payroll_labour_forms.field_res_company__display_name
+#: model:ir.model.fields,field_description:l10n_do_payroll_labour_forms.field_resource_calendar__display_name
+msgid "Display Name"
+msgstr "Nombre mostrado"
+
+#. module: l10n_do_payroll_labour_forms
+#. odoo-python
+#: code:addons/l10n_do_payroll_labour_forms/models/dgt_format.py:0
+#: model:ir.model.fields,field_description:l10n_do_payroll_labour_forms.field_l10n_do_payroll_dgt_line__id_number
+msgid "Document number"
+msgstr "Número de documento"
+
+#. module: l10n_do_payroll_labour_forms
+#. odoo-python
+#: code:addons/l10n_do_payroll_labour_forms/models/dgt_format.py:0
+#: model:ir.model.fields,field_description:l10n_do_payroll_labour_forms.field_l10n_do_payroll_dgt_line__id_type
+msgid "Document type"
+msgstr "Tipo de documento"
+
+#. module: l10n_do_payroll_labour_forms
+#: model:ir.model,name:l10n_do_payroll_labour_forms.model_l10n_do_payroll_setup
+msgid "Dominican payroll settings"
+msgstr "Ajustes de nómina dominicana"
+
+#. module: l10n_do_payroll_labour_forms
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll_labour_forms.filing_view_form
+msgid "Download"
+msgstr "Descargar"
+
+#. module: l10n_do_payroll_labour_forms
+#: model:ir.model.fields,field_description:l10n_do_payroll_labour_forms.field_l10n_do_payroll_filing__l10n_do_due_date
+msgid "Due date"
+msgstr "Fecha límite"
+
+#. module: l10n_do_payroll_labour_forms
+#. odoo-python
+#: code:addons/l10n_do_payroll_labour_forms/models/filing.py:0
+msgid "Due date: %(date)s"
+msgstr "Fecha límite: %(date)s"
+
+#. module: l10n_do_payroll_labour_forms
+#. odoo-python
+#: code:addons/l10n_do_payroll_labour_forms/models/dgt_format.py:0
+#: model:ir.model.fields,field_description:l10n_do_payroll_labour_forms.field_l10n_do_payroll_dgt_line__education
+msgid "Education level"
+msgstr "Nivel educativo"
+
+#. module: l10n_do_payroll_labour_forms
+#: model:ir.model,name:l10n_do_payroll_labour_forms.model_hr_employee
+#: model:ir.model.fields,field_description:l10n_do_payroll_labour_forms.field_l10n_do_payroll_dgt_line__employee_id
+msgid "Employee"
+msgstr "Empleado"
+
+#. module: l10n_do_payroll_labour_forms
+#. odoo-python
+#: code:addons/l10n_do_payroll_labour_forms/models/dgt_format.py:0
+#: model:ir.model.fields,field_description:l10n_do_payroll_labour_forms.field_l10n_do_payroll_dgt_line__establishment_code
+msgid "Establishment ID"
+msgstr "ID del establecimiento"
+
+#. module: l10n_do_payroll_labour_forms
+#: model:ir.model.fields,field_description:l10n_do_payroll_labour_forms.field_hr_work_location__l10n_do_establishment_id
+msgid "Establishment ID (RNL)"
+msgstr "ID del establecimiento (RNL)"
+
+#. module: l10n_do_payroll_labour_forms
+#: model:ir.model.fields.selection,name:l10n_do_payroll_labour_forms.selection__l10n_do_payroll_dgt_line__change_type__salida
+msgid "Exit"
+msgstr "Salida"
+
+#. module: l10n_do_payroll_labour_forms
+#: model:ir.model,name:l10n_do_payroll_labour_forms.model_l10n_do_payroll_filing
+msgid "Filed document"
+msgstr "Documento de presentación"
+
+#. module: l10n_do_payroll_labour_forms
+#: model:ir.model.fields,field_description:l10n_do_payroll_labour_forms.field_l10n_do_payroll_dgt_line__filing_id
+msgid "Filing"
+msgstr "Documento de presentación"
+
+#. module: l10n_do_payroll_labour_forms
+#. odoo-python
+#: code:addons/l10n_do_payroll_labour_forms/models/dgt_format.py:0
+#: model:ir.model.fields,field_description:l10n_do_payroll_labour_forms.field_l10n_do_payroll_dgt_line__date_from
+msgid "From"
+msgstr "Desde"
+
+#. module: l10n_do_payroll_labour_forms
+#: model:ir.model.fields.selection,name:l10n_do_payroll_labour_forms.selection__l10n_do_payroll_dgt_line__change_type__ingreso
+msgid "Hire"
+msgstr "Ingreso"
+
+#. module: l10n_do_payroll_labour_forms
+#: model:ir.model.fields,field_description:l10n_do_payroll_labour_forms.field_hr_contract_type__id
+#: model:ir.model.fields,field_description:l10n_do_payroll_labour_forms.field_hr_employee__id
+#: model:ir.model.fields,field_description:l10n_do_payroll_labour_forms.field_hr_job__id
+#: model:ir.model.fields,field_description:l10n_do_payroll_labour_forms.field_hr_work_location__id
+#: model:ir.model.fields,field_description:l10n_do_payroll_labour_forms.field_l10n_do_payroll_dgt_line__id
+#: model:ir.model.fields,field_description:l10n_do_payroll_labour_forms.field_l10n_do_payroll_filing__id
+#: model:ir.model.fields,field_description:l10n_do_payroll_labour_forms.field_l10n_do_payroll_setup__id
+#: model:ir.model.fields,field_description:l10n_do_payroll_labour_forms.field_res_company__id
+#: model:ir.model.fields,field_description:l10n_do_payroll_labour_forms.field_resource_calendar__id
+msgid "ID"
+msgstr "ID"
+
+#. module: l10n_do_payroll_labour_forms
+#. odoo-python
+#: code:addons/l10n_do_payroll_labour_forms/models/dgt_format.py:0
+#: model:ir.model.fields,field_description:l10n_do_payroll_labour_forms.field_l10n_do_payroll_dgt_line__changed_item
+msgid "Item that changes"
+msgstr "Dato que cambia"
+
+#. module: l10n_do_payroll_labour_forms
+#: model:ir.model,name:l10n_do_payroll_labour_forms.model_hr_job
+msgid "Job Position"
+msgstr "Puesto de trabajo"
+
+#. module: l10n_do_payroll_labour_forms
+#: model:ir.model.fields,field_description:l10n_do_payroll_labour_forms.field_l10n_do_payroll_dgt_line__job_id
+msgid "Job position"
+msgstr "Puesto de trabajo"
+
+#. module: l10n_do_payroll_labour_forms
+#: model:ir.model.fields,field_description:l10n_do_payroll_labour_forms.field_l10n_do_payroll_dgt_line__kind
+#: model:ir.model.fields,field_description:l10n_do_payroll_labour_forms.field_l10n_do_payroll_filing__kind
+msgid "Kind"
+msgstr "Tipo"
+
+#. module: l10n_do_payroll_labour_forms
+#: model:ir.model.fields,field_description:l10n_do_payroll_labour_forms.field_l10n_do_payroll_dgt_line__write_uid
+msgid "Last Updated by"
+msgstr "Última actualización por"
+
+#. module: l10n_do_payroll_labour_forms
+#: model:ir.model.fields,field_description:l10n_do_payroll_labour_forms.field_l10n_do_payroll_dgt_line__write_date
+msgid "Last Updated on"
+msgstr "Última actualización el"
+
+#. module: l10n_do_payroll_labour_forms
+#: model:ir.model.fields,field_description:l10n_do_payroll_labour_forms.field_l10n_do_payroll_dgt_line__excluded
+msgid "Left out"
+msgstr "Excluida"
+
+#. module: l10n_do_payroll_labour_forms
+#: model:ir.actions.act_window,name:l10n_do_payroll_labour_forms.action_dgt_lists
+#: model:ir.ui.menu,name:l10n_do_payroll_labour_forms.menu_dgt_lists
+msgid "Ministry of Labour forms"
+msgstr "Formularios del Ministerio de Trabajo"
+
+#. module: l10n_do_payroll_labour_forms
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll_labour_forms.setup_view_form
+msgid "Ministry of Labour lists"
+msgstr "Planillas del Ministerio de Trabajo"
+
+#. module: l10n_do_payroll_labour_forms
+#: model:ir.model.fields.selection,name:l10n_do_payroll_labour_forms.selection__hr_contract_type__l10n_do_dgt_class__movil_ocasional
+msgid "Mobile or occasional"
+msgstr "Móvil u ocasional"
+
+#. module: l10n_do_payroll_labour_forms
+#. odoo-python
+#: code:addons/l10n_do_payroll_labour_forms/models/filing.py:0
+msgid "Month %(period)s"
+msgstr "Mes %(period)s"
+
+#. module: l10n_do_payroll_labour_forms
+#: model:ir.model.fields.selection,name:l10n_do_payroll_labour_forms.selection__l10n_do_payroll_dgt_line__id_type__n
+msgid "NSS"
+msgstr "NSS"
+
+#. module: l10n_do_payroll_labour_forms
+#. odoo-python
+#: code:addons/l10n_do_payroll_labour_forms/models/dgt_format.py:0
+#: model:ir.model.fields,field_description:l10n_do_payroll_labour_forms.field_l10n_do_payroll_dgt_line__worker_name
+msgid "Name"
+msgstr "Nombre"
+
+#. module: l10n_do_payroll_labour_forms
+#. odoo-python
+#: code:addons/l10n_do_payroll_labour_forms/models/dgt_format.py:0
+#: model:ir.model.fields,field_description:l10n_do_payroll_labour_forms.field_l10n_do_payroll_dgt_line__nationality
+msgid "Nationality"
+msgstr "Nacionalidad"
+
+#. module: l10n_do_payroll_labour_forms
+#: model:ir.model.fields,field_description:l10n_do_payroll_labour_forms.field_l10n_do_payroll_dgt_line__new_value
+msgid "New Value"
+msgstr "Valor nuevo"
+
+#. module: l10n_do_payroll_labour_forms
+#. odoo-python
+#: code:addons/l10n_do_payroll_labour_forms/models/dgt_format.py:0
+msgid "New value"
+msgstr "Valor nuevo"
+
+#. module: l10n_do_payroll_labour_forms
+#. odoo-python
+#: code:addons/l10n_do_payroll_labour_forms/models/dgt_line.py:0
+msgid "None"
+msgstr "Ninguna"
+
+#. module: l10n_do_payroll_labour_forms
+#. odoo-python
+#: code:addons/l10n_do_payroll_labour_forms/models/dgt_format.py:0
+msgid "Occupation"
+msgstr "Ocupación"
+
+#. module: l10n_do_payroll_labour_forms
+#: model:ir.model.fields,field_description:l10n_do_payroll_labour_forms.field_l10n_do_payroll_dgt_line__occupation_code
+msgid "Occupation Code"
+msgstr "Código de ocupación"
+
+#. module: l10n_do_payroll_labour_forms
+#: model:ir.model.fields.selection,name:l10n_do_payroll_labour_forms.selection__l10n_do_payroll_dgt_line__changed_item__ocupacion
+msgid "Occupation and position"
+msgstr "Ocupación y cargo"
+
+#. module: l10n_do_payroll_labour_forms
+#: model:ir.model.fields,field_description:l10n_do_payroll_labour_forms.field_hr_job__l10n_do_occupation_code
+msgid "Occupation code (Ministry of Labour)"
+msgstr "Código de ocupación (Ministerio de Trabajo)"
+
+#. module: l10n_do_payroll_labour_forms
+#. odoo-python
+#: code:addons/l10n_do_payroll_labour_forms/models/dgt_format.py:0
+#: model:ir.model.fields,field_description:l10n_do_payroll_labour_forms.field_l10n_do_payroll_dgt_line__occupation_name
+msgid "Occupation description"
+msgstr "Descripción de la ocupación"
+
+#. module: l10n_do_payroll_labour_forms
+#: model:ir.model.fields,field_description:l10n_do_payroll_labour_forms.field_l10n_do_payroll_dgt_line__old_value
+msgid "Old Value"
+msgstr "Valor anterior"
+
+#. module: l10n_do_payroll_labour_forms
+#. odoo-python
+#: code:addons/l10n_do_payroll_labour_forms/models/dgt_format.py:0
+msgid "Old value"
+msgstr "Valor anterior"
+
+#. module: l10n_do_payroll_labour_forms
+#: model:ir.model.fields.selection,name:l10n_do_payroll_labour_forms.selection__l10n_do_payroll_dgt_line__id_type__p
+msgid "Passport"
+msgstr "Pasaporte"
+
+#. module: l10n_do_payroll_labour_forms
+#: model:ir.model.fields.selection,name:l10n_do_payroll_labour_forms.selection__hr_contract_type__l10n_do_dgt_class__fijo
+msgid "Permanent (indefinite, or for a given work or service)"
+msgstr "Fijo (por tiempo indefinido, o para una obra o servicio determinados)"
+
+#. module: l10n_do_payroll_labour_forms
+#: model:ir.model.fields,field_description:l10n_do_payroll_labour_forms.field_l10n_do_payroll_dgt_line__proposed_values
+msgid "Proposed Values"
+msgstr "Valores propuestos"
+
+#. module: l10n_do_payroll_labour_forms
+#: model:ir.model.fields,field_description:l10n_do_payroll_labour_forms.field_l10n_do_payroll_filing__dgt_reference_date
+msgid "Reference date"
+msgstr "Fecha de referencia"
+
+#. module: l10n_do_payroll_labour_forms
+#: model:ir.model,name:l10n_do_payroll_labour_forms.model_resource_calendar
+msgid "Resource Working Time"
+msgstr "Horario de trabajo"
+
+#. module: l10n_do_payroll_labour_forms
+#: model:ir.model,name:l10n_do_payroll_labour_forms.model_l10n_do_payroll_dgt_line
+msgid "Row of a Ministry of Labour list"
+msgstr "Fila de una planilla del Ministerio de Trabajo"
+
+#. module: l10n_do_payroll_labour_forms
+#: model:ir.model.fields,field_description:l10n_do_payroll_labour_forms.field_l10n_do_payroll_filing__dgt_line_ids
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll_labour_forms.filing_view_form
+msgid "Rows"
+msgstr "Filas"
+
+#. module: l10n_do_payroll_labour_forms
+#. odoo-python
+#: code:addons/l10n_do_payroll_labour_forms/models/dgt_format.py:0
+#: model:ir.model.fields,field_description:l10n_do_payroll_labour_forms.field_l10n_do_payroll_dgt_line__wage
+#: model:ir.model.fields.selection,name:l10n_do_payroll_labour_forms.selection__l10n_do_payroll_dgt_line__changed_item__salario
+msgid "Salary"
+msgstr "Salario"
+
+#. module: l10n_do_payroll_labour_forms
+#: model:ir.model.fields.selection,name:l10n_do_payroll_labour_forms.selection__hr_contract_type__l10n_do_dgt_class__estacional
+msgid "Seasonal"
+msgstr "Estacional"
+
+#. module: l10n_do_payroll_labour_forms
+#: model:ir.model.fields,field_description:l10n_do_payroll_labour_forms.field_l10n_do_payroll_dgt_line__sequence
+msgid "Sequence"
+msgstr "Secuencia"
+
+#. module: l10n_do_payroll_labour_forms
+#. odoo-python
+#: code:addons/l10n_do_payroll_labour_forms/models/dgt_format.py:0
+#: model:ir.model.fields,field_description:l10n_do_payroll_labour_forms.field_l10n_do_payroll_dgt_line__sex
+msgid "Sex"
+msgstr "Sexo"
+
+#. module: l10n_do_payroll_labour_forms
+#: model:ir.model.fields.selection,name:l10n_do_payroll_labour_forms.selection__l10n_do_payroll_dgt_line__changed_item__turno
+msgid "Shift"
+msgstr "Turno"
+
+#. module: l10n_do_payroll_labour_forms
+#. odoo-python
+#: code:addons/l10n_do_payroll_labour_forms/models/dgt_format.py:0
+#: model:ir.model.fields,field_description:l10n_do_payroll_labour_forms.field_l10n_do_payroll_dgt_line__shift_code
+msgid "Shift ID"
+msgstr "ID del turno"
+
+#. module: l10n_do_payroll_labour_forms
+#: model:ir.model.fields,field_description:l10n_do_payroll_labour_forms.field_resource_calendar__l10n_do_shift_id
+msgid "Shift ID (OVI)"
+msgstr "ID de turno (OVI)"
+
+#. module: l10n_do_payroll_labour_forms
+#. odoo-python
+#: code:addons/l10n_do_payroll_labour_forms/models/dgt_format.py:0
+#: model:ir.model.fields,field_description:l10n_do_payroll_labour_forms.field_l10n_do_payroll_dgt_line__service_start
+msgid "Start date"
+msgstr "Fecha de ingreso"
+
+#. module: l10n_do_payroll_labour_forms
+#: model:ir.model.fields,help:l10n_do_payroll_labour_forms.field_l10n_do_payroll_filing__dgt_reference_date
+msgid "The DGT-3 lists the permanent staff under contract on this date."
+msgstr "La DGT-3 lista el personal fijo con contrato en esta fecha."
+
+#. module: l10n_do_payroll_labour_forms
+#: model:ir.model.fields,help:l10n_do_payroll_labour_forms.field_resource_calendar__l10n_do_shift_id
+msgid "The ID the Ministry of Labour's online office gave this schedule."
+msgstr ""
+"El ID que la oficina virtual del Ministerio de Trabajo dio a este horario."
+
+#. module: l10n_do_payroll_labour_forms
+#: model:ir.model.fields,help:l10n_do_payroll_labour_forms.field_hr_job__l10n_do_occupation_code
+msgid "The code of the job in the Ministry of Labour's occupation catalogue."
+msgstr ""
+"El código del puesto en el catálogo de ocupaciones del Ministerio de "
+"Trabajo."
+
+#. module: l10n_do_payroll_labour_forms
+#. odoo-python
+#: code:addons/l10n_do_payroll_labour_forms/models/filing.py:0
+msgid "The establishment ID of %(location)s must have 4 digits."
+msgstr "El ID del establecimiento de %(location)s debe tener 4 dígitos."
+
+#. module: l10n_do_payroll_labour_forms
+#. odoo-python
+#: code:addons/l10n_do_payroll_labour_forms/models/filing.py:0
+msgid ""
+"The job position %(job)s of %(employee)s has no Ministry of Labour "
+"occupation code."
+msgstr ""
+"El puesto %(job)s de %(employee)s no tiene código de ocupación del "
+"Ministerio de Trabajo."
+
+#. module: l10n_do_payroll_labour_forms
+#: model:ir.model.fields,help:l10n_do_payroll_labour_forms.field_hr_work_location__l10n_do_establishment_id
+msgid ""
+"The last four digits of the establishment's number in the Ministry of "
+"Labour's register."
+msgstr ""
+"Los cuatro últimos dígitos del número del establecimiento en el registro del"
+" Ministerio de Trabajo."
+
+#. module: l10n_do_payroll_labour_forms
+#. odoo-python
+#: code:addons/l10n_do_payroll_labour_forms/models/filing.py:0
+msgid ""
+"The salary of %(employee)s has cents; the portal asks for the salary without"
+" points or commas."
+msgstr ""
+"El salario de %(employee)s tiene centavos; el portal pide el salario sin "
+"puntos ni comas."
+
+#. module: l10n_do_payroll_labour_forms
+#. odoo-python
+#: code:addons/l10n_do_payroll_labour_forms/models/filing.py:0
+msgid "The salary of %(employee)s must be greater than zero."
+msgstr "El salario de %(employee)s debe ser mayor que cero."
+
+#. module: l10n_do_payroll_labour_forms
+#. odoo-python
+#: code:addons/l10n_do_payroll_labour_forms/models/filing.py:0
+msgid "The schedule %(schedule)s has no shift ID of the Ministry's portal."
+msgstr ""
+"El horario %(schedule)s no tiene ID de turno del portal del Ministerio."
+
+#. module: l10n_do_payroll_labour_forms
+#: model:ir.model.fields,help:l10n_do_payroll_labour_forms.field_l10n_do_payroll_setup__dgt_vacation_leave_type_ids
+#: model:ir.model.fields,help:l10n_do_payroll_labour_forms.field_res_company__l10n_do_dgt_vacation_leave_type_ids
+msgid ""
+"The validated time off of these types gives the vacation dates of the "
+"Ministry of Labour's lists."
+msgstr ""
+"Las ausencias validadas de estos tipos dan las fechas de vacaciones de las "
+"planillas del Ministerio de Trabajo."
+
+#. module: l10n_do_payroll_labour_forms
+#. odoo-python
+#: code:addons/l10n_do_payroll_labour_forms/models/dgt_format.py:0
+#: model:ir.model.fields,field_description:l10n_do_payroll_labour_forms.field_l10n_do_payroll_dgt_line__date_to
+msgid "To"
+msgstr "Hasta"
+
+#. module: l10n_do_payroll_labour_forms
+#: model:ir.model.fields.selection,name:l10n_do_payroll_labour_forms.selection__l10n_do_payroll_dgt_line__changed_item__traslado
+msgid "Transfer"
+msgstr "Traslado"
+
+#. module: l10n_do_payroll_labour_forms
+#. odoo-python
+#: code:addons/l10n_do_payroll_labour_forms/models/dgt_format.py:0
+#: model:ir.model.fields,field_description:l10n_do_payroll_labour_forms.field_l10n_do_payroll_dgt_line__change_type
+msgid "Type of change"
+msgstr "Tipo de cambio"
+
+#. module: l10n_do_payroll_labour_forms
+#. odoo-python
+#: code:addons/l10n_do_payroll_labour_forms/models/dgt_format.py:0
+msgid "Type of novelty"
+msgstr "Tipo de novedad"
+
+#. module: l10n_do_payroll_labour_forms
+#: model:ir.model.fields,field_description:l10n_do_payroll_labour_forms.field_l10n_do_payroll_dgt_line__vacation_from
+msgid "Vacation From"
+msgstr "Vacaciones desde"
+
+#. module: l10n_do_payroll_labour_forms
+#: model:ir.model.fields,field_description:l10n_do_payroll_labour_forms.field_l10n_do_payroll_dgt_line__vacation_to
+msgid "Vacation To"
+msgstr "Vacaciones hasta"
+
+#. module: l10n_do_payroll_labour_forms
+#. odoo-python
+#: code:addons/l10n_do_payroll_labour_forms/models/dgt_format.py:0
+msgid "Vacation from"
+msgstr "Vacaciones desde"
+
+#. module: l10n_do_payroll_labour_forms
+#: model:ir.model.fields,field_description:l10n_do_payroll_labour_forms.field_l10n_do_payroll_setup__dgt_vacation_leave_type_ids
+#: model:ir.model.fields,field_description:l10n_do_payroll_labour_forms.field_res_company__l10n_do_dgt_vacation_leave_type_ids
+msgid "Vacation leave types"
+msgstr "Tipos de ausencia de vacaciones"
+
+#. module: l10n_do_payroll_labour_forms
+#: model:ir.model.fields,field_description:l10n_do_payroll_labour_forms.field_l10n_do_payroll_dgt_line__vacation_count
+msgid "Vacation periods in the year"
+msgstr "Períodos de vacaciones en el año"
+
+#. module: l10n_do_payroll_labour_forms
+#. odoo-python
+#: code:addons/l10n_do_payroll_labour_forms/models/dgt_format.py:0
+msgid "Vacation to"
+msgstr "Vacaciones hasta"
+
+#. module: l10n_do_payroll_labour_forms
+#: model:ir.model.fields,field_description:l10n_do_payroll_labour_forms.field_l10n_do_payroll_dgt_line__version_id
+msgid "Version"
+msgstr "Versión"
+
+#. module: l10n_do_payroll_labour_forms
+#: model:ir.model.fields,help:l10n_do_payroll_labour_forms.field_hr_contract_type__l10n_do_dgt_class
+msgid ""
+"Which Ministry of Labour list the workers on this contract type go in: DGT-3"
+" and DGT-4 for permanent staff, DGT-5 for mobile or occasional staff."
+msgstr ""
+"En qué planilla del Ministerio de Trabajo van los trabajadores con este tipo"
+" de contrato: DGT-3 y DGT-4 para el personal fijo, DGT-5 para el personal "
+"móvil u ocasional."
+
+#. module: l10n_do_payroll_labour_forms
+#: model:ir.model,name:l10n_do_payroll_labour_forms.model_hr_work_location
+#: model:ir.model.fields,field_description:l10n_do_payroll_labour_forms.field_l10n_do_payroll_dgt_line__work_location_id
+msgid "Work Location"
+msgstr "Lugar de trabajo"
+
+#. module: l10n_do_payroll_labour_forms
+#: model:ir.model.fields,field_description:l10n_do_payroll_labour_forms.field_l10n_do_payroll_dgt_line__calendar_id
+msgid "Working schedule"
+msgstr "Horario de trabajo"
+
+#. module: l10n_do_payroll_labour_forms
+#. odoo-python
+#: code:addons/l10n_do_payroll_labour_forms/models/filing.py:0
+msgid "Year %(year)s; staff on %(date)s"
+msgstr "Año %(year)s; personal al %(date)s"

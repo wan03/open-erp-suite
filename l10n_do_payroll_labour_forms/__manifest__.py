@@ -13,6 +13,11 @@
     "depends": [
         "l10n_do_payroll_tss",
     ],
-    "data": [],
+    "data": [
+        "security/ir.model.access.csv",
+        "security/security.xml",
+        "views/setup_views.xml",
+        "views/filing_views.xml",
+    ],
     "installable": True,
 }

@@ -1153,7 +1153,7 @@ covers = "Dominican payroll reports: register, year to date, employer cost, head
 [module.l10n_do_payroll_labour_forms]
 source = "suite"
 licence = "AGPL-3"
-covers = "Dominican Ministry of Labour staff lists DGT-3, DGT-4 and DGT-5 (skeleton for now)"
+covers = "Dominican Ministry of Labour staff lists DGT-3, DGT-4 and DGT-5, printable and as spreadsheets"
 
 # Language models the business chooses (specs/crm_lead_suggestion.md, step 1). In no
 # profile.
