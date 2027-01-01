@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo noupdate="1">
+    <!-- R9, R12.3, R71: queued readings, e-mails whose readings are done, and
+         the 90-day purge. It never posts a bill (R13). -->
+    <record id="ir_cron_read" model="ir.cron">
+        <field name="name">Vendor bill reading: queued documents and purge</field>
+        <field name="model_id" ref="model_l10n_do_bill_reading" />
+        <field name="state">code</field>
+        <field name="code">model._cron_process()</field>
+        <field name="interval_number">15</field>
+        <field name="interval_type">minutes</field>
+        <field name="active" eval="True" />
+    </record>
+</odoo>

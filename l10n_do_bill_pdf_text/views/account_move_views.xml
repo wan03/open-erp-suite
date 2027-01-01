@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="view_move_form_l10n_do_bill_pdf_text" model="ir.ui.view">
+        <field name="name">account.move.form.l10n_do_bill_pdf_text</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_move_form" />
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <field name="l10n_do_bill_is_read" invisible="1" />
+                <field name="l10n_do_bill_reading_state" invisible="1" />
+                <field name="l10n_do_bill_xml_missing" invisible="1" />
+                <field name="l10n_do_bill_lines_changed" invisible="1" />
+                <!-- R46.2 -->
+                <button
+                    name="action_l10n_do_bill_confirm_values"
+                    string="Confirm values"
+                    type="object"
+                    class="btn-secondary"
+                    groups="account.group_account_invoice"
+                    invisible="not l10n_do_bill_is_read or l10n_do_bill_reading_state != 'to_review' or state != 'draft'"
+                />
+                <!-- R37, R49 -->
+                <button
+                    name="action_l10n_do_bill_dgii_check"
+                    string="Check on DGII's page"
+                    type="object"
+                    groups="account.group_account_invoice"
+                    invisible="not l10n_do_bill_is_read"
+                />
+                <!-- R38 -->
+                <button
+                    name="action_l10n_do_bill_request_xml"
+                    string="Ask the supplier for the XML"
+                    type="object"
+                    groups="account.group_account_invoice"
+                    invisible="not l10n_do_bill_xml_missing"
+                />
+                <!-- R40 -->
+                <button
+                    name="action_l10n_do_bill_create_supplier"
+                    string="Create supplier from document"
+                    type="object"
+                    groups="account.group_account_invoice"
+                    invisible="not l10n_do_bill_is_read or partner_id or state != 'draft'"
+                />
+            </xpath>
+            <!-- R36, R45: the banner -->
+            <xpath expr="//sheet" position="before">
+                <div
+                    class="alert alert-warning mb-0"
+                    role="status"
+                    name="l10n_do_bill_banner"
+                    invisible="not l10n_do_bill_banner or state != 'draft'"
+                >
+                    <field name="l10n_do_bill_banner" class="d-block" />
+                </div>
+            </xpath>
+            <!-- R45: the tab "Document reading" -->
+            <xpath expr="//page[@id='other_tab']" position="before">
+                <page
+                    id="l10n_do_bill_reading_tab"
+                    name="l10n_do_bill_reading_tab"
+                    string="Document reading"
+                    invisible="not l10n_do_bill_is_read"
+                >
+                    <button
+                        name="action_l10n_do_bill_rebuild_lines"
+                        string="Rebuild lines from values"
+                        type="object"
+                        class="btn-link"
+                        icon="fa-refresh"
+                        confirm="The bill's lines will be replaced by lines built from the values. Continue?"
+                        invisible="not l10n_do_bill_lines_changed or state != 'draft'"
+                    />
+                    <field
+                        name="l10n_do_bill_value_ids"
+                        readonly="state != 'draft' or l10n_do_bill_reading_state not in ('to_review', 'confirmed')"
+                    >
+                        <list editable="bottom" create="0" delete="0">
+                            <field name="label" readonly="1" />
+                            <field name="edit_value" />
+                            <field name="source" readonly="1" />
+                            <field name="detail" readonly="1" />
+                            <field
+                                name="confidence"
+                                widget="badge"
+                                readonly="1"
+                                decoration-success="confidence == 'high'"
+                                decoration-warning="confidence == 'medium'"
+                                decoration-danger="confidence == 'low'"
+                            />
+                            <field name="state" readonly="1" />
+                            <field
+                                name="alternatives_text"
+                                readonly="1"
+                                optional="show"
+                            />
+                            <field name="value" column_invisible="1" />
+                            <button
+                                name="action_confirm"
+                                string="Confirm"
+                                type="object"
+                                icon="fa-check"
+                                invisible="not value or state != 'suggested'"
+                            />
+                        </list>
+                    </field>
+                    <separator string="Checks" />
+                    <field name="l10n_do_bill_check_ids" readonly="1">
+                        <list create="0" delete="0" decoration-muted="not is_open">
+                            <field
+                                name="severity"
+                                widget="badge"
+                                decoration-danger="severity == 'error'"
+                                decoration-warning="severity == 'warning'"
+                                decoration-info="severity == 'info'"
+                            />
+                            <field name="message" />
+                            <field name="is_open" />
+                            <field name="closed_by_id" optional="hide" />
+                        </list>
+                    </field>
+                    <separator string="DGII checks" />
+                    <field name="l10n_do_bill_dgii_check_ids" readonly="1">
+                        <list create="0" delete="0">
+                            <field name="checked_at" />
+                            <field name="result" />
+                            <field name="user_id" />
+                            <field name="note" />
+                        </list>
+                    </field>
+                    <separator string="Text read" groups="account.group_account_user" />
+                    <field
+                        name="l10n_do_bill_text"
+                        class="font-monospace"
+                        readonly="1"
+                        groups="account.group_account_user"
+                    />
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

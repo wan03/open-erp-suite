@@ -116,6 +116,7 @@ odoo-addon-website_sale_wishlist_keep==19.0.*
 ./delivery_easypost_oca
 ./l10n_do_bank_payment_file
 ./l10n_do_bank_statement_import
+./l10n_do_bill_pdf_text
 ./l10n_do_bill_qr
 ./l10n_do_dgii_formats
 ./l10n_do_dgii_returns

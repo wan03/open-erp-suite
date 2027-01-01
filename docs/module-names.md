@@ -51,6 +51,7 @@ Every module of this repository, with a one-line purpose (see `standards/naming.
 | `rental_pricelist`                             | Rental prices by hour, day, week and month with bulk prices; the rented product on order lines (OCA, ported, AGPL-3).              |
 | `website_sale_resource_booking`                | OCA's shop booking step, ported here: visitors pick a time for each bookable product before paying (AGPL-3, survey P14).           |
 | `l10n_do_ecf_receiver_import`                  | Import suppliers' e-CF XML files (upload, ZIP, e-mail) into draft bills with the receiver's checks; never answers the supplier.    |
+| `l10n_do_bill_pdf_text`                        | Read Dominican vendor bills from a PDF's text layer into draft bills a person reviews and confirms; never posts.                   |
 | `website_sale_resource_booking_payment_hold`   | Shop bookings stay held while their online payment is confirmed; staff are told when a payment comes after the release.            |
 | `account_crypto_ledger`                        | Crypto assets held by place: exact quantities, lots, cost, policies, remeasurement, gains, entries and reports.                    |
 | `account_crypto_conversion`                    | Sells received crypto assets on an exchange by rules, with limits, safety switches, two-person approval and a simulator.           |
