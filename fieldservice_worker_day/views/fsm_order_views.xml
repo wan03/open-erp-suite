@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 open-erp-suite contributors
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <!-- R63, R67, R88, R102: what the office sees of the phone. -->
+    <record id="fsm_order_form" model="ir.ui.view">
+        <field name="name">fsm.order.form.worker.day</field>
+        <field name="model">fsm.order</field>
+        <field name="inherit_id" ref="fieldservice.fsm_order_form" />
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside">
+                <page
+                    string="Technician Time"
+                    name="fsm_day_time_page"
+                    groups="fieldservice.group_fsm_dispatcher"
+                    invisible="not fsm_day_interval_ids"
+                >
+                    <field name="fsm_day_interval_ids" nolabel="1">
+                        <list
+                            editable="bottom"
+                            create="0"
+                            delete="0"
+                            decoration-warning="state == 'to_review'"
+                            decoration-muted="state == 'too_short'"
+                        >
+                            <field name="user_id" readonly="1" />
+                            <field name="start" readonly="state != 'to_review'" />
+                            <field name="stop" readonly="state != 'to_review'" />
+                            <field name="minutes" />
+                            <field name="state" />
+                            <field name="review_reason" />
+                            <field name="timesheet_id" optional="hide" />
+                            <button
+                                name="action_fsm_day_log"
+                                type="object"
+                                string="Log in timesheets"
+                                class="btn-link"
+                                invisible="state != 'to_review'"
+                            />
+                        </list>
+                    </field>
+                </page>
+                <page
+                    string="Materials Used"
+                    name="fsm_day_material_page"
+                    groups="fieldservice.group_fsm_dispatcher"
+                    invisible="not fsm_day_material_ids"
+                >
+                    <field name="fsm_day_material_ids" nolabel="1" readonly="1">
+                        <list create="0" delete="0">
+                            <field name="name" />
+                            <field name="product_id" optional="hide" />
+                            <field name="quantity" />
+                            <field name="uom_id" />
+                            <field name="user_id" />
+                        </list>
+                    </field>
+                </page>
+                <page
+                    string="On-site Signatures"
+                    name="fsm_day_signature_page"
+                    groups="fieldservice.group_fsm_dispatcher"
+                    invisible="not fsm_day_signature_ids"
+                >
+                    <field name="fsm_day_signature_ids" nolabel="1" readonly="1">
+                        <list create="0" delete="0">
+                            <field name="state" />
+                            <field name="signer_name" />
+                            <field name="signer_id_number" optional="hide" />
+                            <field name="captured_at" />
+                            <field name="superseded_reason" />
+                            <field name="summary_sha256" />
+                            <field name="summary_filename" column_invisible="True" />
+                            <field
+                                name="summary_file"
+                                widget="binary"
+                                filename="summary_filename"
+                            />
+                        </list>
+                    </field>
+                </page>
+                <page
+                    string="Phone Changes Not Applied"
+                    name="fsm_day_change_page"
+                    groups="fieldservice.group_fsm_dispatcher"
+                    invisible="not fsm_day_unapplied_change_ids"
+                >
+                    <field name="fsm_day_unapplied_change_ids" nolabel="1" readonly="1">
+                        <list create="0" delete="0">
+                            <field name="user_id" />
+                            <field name="received_at" />
+                            <field name="kind" />
+                            <field name="value_text" />
+                            <field name="message" />
+                            <button
+                                name="action_fsm_day_resolve"
+                                type="object"
+                                string="Mark as resolved"
+                                class="btn-link"
+                            />
+                        </list>
+                    </field>
+                </page>
+                <page
+                    string="Location at Start and Completion"
+                    name="fsm_day_checkpoint_page"
+                    groups="fieldservice.group_fsm_dispatcher"
+                    invisible="not fsm_day_show_checkpoints"
+                >
+                    <field name="fsm_day_checkpoint_ids" nolabel="1" readonly="1">
+                        <list create="0" delete="0">
+                            <field name="user_id" />
+                            <field name="event" />
+                            <field name="device_time" />
+                            <field name="available" />
+                            <field name="latitude" />
+                            <field name="longitude" />
+                            <field name="accuracy_m" />
+                        </list>
+                    </field>
+                </page>
+            </xpath>
+        </field>
+    </record>
+    <!-- R103 -->
+    <record id="fsm_order_search_view" model="ir.ui.view">
+        <field name="name">fsm.order.search.worker.day</field>
+        <field name="model">fsm.order</field>
+        <field name="inherit_id" ref="fieldservice.fsm_order_search_view" />
+        <field name="arch" type="xml">
+            <xpath expr="//filter[@name='todo']" position="after">
+                <filter
+                    string="With phone changes not applied"
+                    name="fsm_day_has_unapplied"
+                    domain="[('fsm_day_has_unapplied', '=', True)]"
+                />
+                <filter
+                    string="With time to review"
+                    name="fsm_day_has_review"
+                    domain="[('fsm_day_has_review', '=', True)]"
+                />
+            </xpath>
+        </field>
+    </record>
+</odoo>

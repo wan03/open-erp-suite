@@ -4,6 +4,7 @@ easypost==7.15.0
 numpy-financial<=1.0.0
 numpy>=1.15
 openpyxl
+pdfminer.six
 phonenumbers
 pypdf
 vobject

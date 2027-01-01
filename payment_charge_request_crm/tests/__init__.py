@@ -1,0 +1,5 @@
+# Copyright 2026 open-erp-suite contributors
+# License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl).
+from . import test_opportunity_charges
+from . import test_tours
+from . import test_translations

@@ -95,3 +95,172 @@ class TestTours(DoPayrollData, HttpCase):
         totals = {line.code: line.total for line in payslip.line_ids}
         self.assertAlmostEqual(totals["DO_DEP"], 1919.78, places=2)
         self.assertAlmostEqual(totals["DO_NETO"], 35273.57, places=2)
+
+    def test_minimum_wage_banner(self):
+        """R71: the payroll manager sees the warning on the version of an
+        employee paid below the minimum."""
+        self._setup_people()
+        employee = self._employee(
+            "Irma Mínimo Ruiz", 27000.0, "99900000086", start=D(2026, 3, 1)
+        )
+        self.start_tour(
+            f"/odoo/action-hr.open_view_employee_list_my/{employee.id}",
+            "l10n_do_payroll_minimum_tour",
+            login="nomina_admin",
+        )
+
+    def test_run_checks_and_confirmation(self):
+        """R75: the payroll manager confirms a prepared run with Ana and Carla,
+        Carla with an advance that makes her net negative."""
+        self._setup_people()
+        self._officer_manages_ventas()
+        self._answer("D2", "ninguno")
+        run = self.env["hr.payslip.run"].create(
+            {
+                "name": "Nómina marzo 2026",
+                "date_start": D(2026, 3, 1),
+                "date_end": D(2026, 3, 31),
+                "company_id": self.company.id,
+                "journal_id": self.journal.id,
+            }
+        )
+        ana = self.payslip(self.ana, 2026, 3)
+        carla = self.payslip(self.carla, 2026, 3, inputs={"DO_ANT": 30000.0})
+        (ana | carla).payslip_run_id = run
+        self.start_tour(
+            f"/odoo/action-payroll.hr_payslip_run_action/{run.id}",
+            "l10n_do_payroll_run_tour",
+            login="nomina_admin",
+        )
+        self.assertEqual((ana.state, carla.state), ("done", "verify"))
+
+    def test_44_run_by_the_officer(self):
+        """Test 44 (R75, R79, R92): the payroll officer creates the run of March
+        2026 with Ana and Carla in the browser, types Carla's advance of test
+        32, sees one payslip with errors and confirms the run: Ana's payslip is
+        confirmed and posted, Carla's stays with D-C7. The payroll manager
+        then reverses Ana's payslip and creates the corrected one."""
+        self._setup_people()
+        self._officer_manages_ventas()
+        self._answer("D2", "ninguno")
+        self.start_tour(
+            "/odoo/action-payroll.hr_payslip_run_action",
+            "l10n_do_payroll_officer_run_tour",
+            login="nomina_oficial",
+        )
+        run = self.env["hr.payslip.run"].search([("name", "=", "Nómina marzo 2026")])
+        self.assertEqual(run.create_uid, self.officer)
+        self.assertEqual(
+            (run.date_start, run.date_end), (D(2026, 3, 1), D(2026, 3, 31))
+        )
+        ana = run.slip_ids.filtered(lambda p: p.employee_id == self.ana)
+        carla = run.slip_ids.filtered(lambda p: p.employee_id == self.carla)
+        self.assertEqual((ana.state, carla.state), ("done", "verify"))
+        self.assertTrue(ana.move_id)
+        self.assertIn("D-C7", carla.l10n_do_check_ids.mapped("code"))
+        self.start_tour(
+            f"/odoo/action-payroll.hr_payslip_action/{ana.id}",
+            "l10n_do_payroll_reverse_tour",
+            login="nomina_admin",
+        )
+        self.assertTrue(ana.l10n_do_reversed)
+        self.assertEqual(ana.l10n_do_correction_ids.state, "verify")
+
+    def test_document_sent_by_the_officer(self):
+        """R94 (I9): the payroll officer sends Ana's pay stub by email from her
+        payslip; the email carries the document."""
+        self._setup_people()
+        self._officer_manages_ventas()
+        self.ana.work_email = "ana.ficticia@example.com"
+        self.ana.work_contact_id.lang = "es_DO"
+        slip = self.payslip(self.ana, 2026, 3)
+        slip.action_payslip_done()
+        self.start_tour(
+            f"/odoo/action-payroll.hr_payslip_action/{slip.id}",
+            "l10n_do_payroll_document_tour",
+            login="nomina_oficial",
+        )
+        message = slip.message_ids.filtered(
+            lambda m: m.message_type == "comment" and m.attachment_ids
+        )[:1]
+        self.assertIn("Volante de pago", message.subject)
+        self.assertIn(self.ana.work_contact_id, message.partner_ids)
+
+    def test_department_analytic_account(self):
+        """R84 (I8): the payroll manager sees the department's payroll
+        analytic account on its form, in Spanish, and sets it."""
+        self._setup_people()
+        self._analytic_departments()
+        self.ventas.l10n_do_analytic_account_id = False
+        self.start_tour(
+            f"/odoo/action-hr.hr_department_kanban_action/{self.ventas.id}",
+            "l10n_do_payroll_department_tour",
+            login="nomina_admin",
+        )
+        self.assertEqual(self.ventas.l10n_do_analytic_account_id, self.analytic_ventas)
+
+    def test_reverse_and_correct(self):
+        """R79 (test 44): the payroll manager reverses Ana's confirmed payslip
+        and creates the corrected one."""
+        self._setup_people()
+        slip = self.payslip(self.ana, 2026, 3)
+        slip.action_payslip_done()
+        self.start_tour(
+            f"/odoo/action-payroll.hr_payslip_action/{slip.id}",
+            "l10n_do_payroll_reverse_tour",
+            login="nomina_admin",
+        )
+        self.assertTrue(slip.l10n_do_reversed)
+        self.assertEqual(slip.l10n_do_reversal_reason, "Salario incorrecto")
+        corrected = slip.l10n_do_correction_ids
+        self.assertEqual(corrected.state, "verify")
+        self.assertAlmostEqual(
+            corrected.line_ids.filtered(lambda line: line.code == "DO_NETO").total,
+            52967.35,
+            places=2,
+        )
+
+    def test_second_fortnight(self):
+        """R56, R57, R60: the payroll officer computes Ana's second fortnight of
+        March 2026 in the browser, after her confirmed first one."""
+        self._setup_people()
+        self._officer_manages_ventas()
+        self._answer("D10", "proporcional")
+        self.ana.create_version(
+            {
+                "date_version": D(2026, 1, 1),
+                "struct_id": self.company.l10n_do_payroll_structure("fortnightly").id,
+                "schedule_pay": "bi-monthly",
+            }
+        )
+        first = self.payslip_for(self.ana, D(2026, 3, 1), D(2026, 3, 15))
+        first.action_payslip_done()
+        self.start_tour(
+            "/odoo/action-payroll.hr_payslip_action",
+            "l10n_do_payroll_fortnight_tour",
+            login="nomina_oficial",
+        )
+        second = self.env["hr.payslip"].search(
+            [("employee_id", "=", self.ana.id), ("date_from", "=", D(2026, 3, 16))]
+        )
+        self.assertEqual(second.state, "verify")
+        self.assertEqual(second.struct_id.l10n_do_kind, "fortnightly")
+        self.assertAlmostEqual(
+            second.line_ids.filtered(lambda line: line.code == "DO_NETO").total,
+            26483.68,
+            places=2,
+        )
+
+    def _answer(self, code, option):
+        decision = self.env["l10n_do.payroll.decision"].search([("code", "=", code)])
+        self.env["l10n_do.payroll.decision.answer"].create(
+            {
+                "decision_id": decision.id,
+                "option_id": decision.option_ids.filtered(
+                    lambda o: o.code == option
+                ).id,
+                "date_from": D(2026, 1, 1),
+                "adviser_name": "Contadora de prueba",
+                "company_id": self.company.id,
+            }
+        )

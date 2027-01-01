@@ -1,0 +1,4 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_account_crypto_kraken_market_accountant,account.crypto.kraken.market accountant,model_account_crypto_kraken_market,account_crypto_ledger.group_crypto_accountant,1,0,0,0
+access_account_crypto_kraken_market_manager,account.crypto.kraken.market manager,model_account_crypto_kraken_market,account_crypto_ledger.group_crypto_manager,1,0,0,0
+access_account_crypto_kraken_market_admin,account.crypto.kraken.market admin,model_account_crypto_kraken_market,account_crypto_conversion.group_crypto_admin,1,1,1,1

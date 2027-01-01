@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 open-erp-suite contributors
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <record id="res_config_settings_view_form" model="ir.ui.view">
+        <field name="name">res.config.settings.form (in sign_oca_workflow)</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="sign_oca.res_config_settings_view_form" />
+        <field name="arch" type="xml">
+            <xpath expr="//app[@name='sign_oca']" position="inside">
+                <block
+                    id="sign_workflow_legal"
+                    title="Electronic signature: legal choices"
+                >
+                    <setting
+                        id="sign_workflow_agreement_basis"
+                        string="Agreement of the parties to sign electronically"
+                        help="Choose following your legal adviser. The application does not decide for you and keeps who chose and when."
+                    >
+                        <field name="sign_workflow_agreement_basis" widget="radio" />
+                    </setting>
+                    <setting
+                        id="sign_workflow_technical_data"
+                        string="Technical data of the signer that are kept"
+                        help="Choose following your legal adviser. The application does not decide for you and keeps who chose and when."
+                    >
+                        <field name="sign_workflow_technical_data" widget="radio" />
+                    </setting>
+                    <setting
+                        id="sign_workflow_certificate_party_data"
+                        string="Data of the other signers in the certificate signers receive"
+                        help="Choose following your legal adviser. The application does not decide for you and keeps who chose and when."
+                    >
+                        <field
+                            name="sign_workflow_certificate_party_data"
+                            widget="radio"
+                        />
+                    </setting>
+                    <setting
+                        id="sign_workflow_retention"
+                        string="Minimum retention period"
+                        help="Choose following your legal adviser. The application does not decide for you and keeps who chose and when."
+                    >
+                        <field name="sign_workflow_retention" widget="radio" />
+                        <div invisible="sign_workflow_retention != 'custom'">
+                            <label for="sign_workflow_retention_years" />
+                            <field
+                                name="sign_workflow_retention_years"
+                                required="sign_workflow_retention == 'custom'"
+                            />
+                            <label for="sign_workflow_retention_rule" />
+                            <field
+                                name="sign_workflow_retention_rule"
+                                required="sign_workflow_retention == 'custom'"
+                            />
+                        </div>
+                    </setting>
+                    <setting
+                        id="sign_workflow_decision_note"
+                        string="Note on the decision"
+                        help="Kept with the change of a legal choice in the history of decisions."
+                    >
+                        <field name="sign_workflow_decision_note" />
+                    </setting>
+                    <setting id="sign_workflow_sources" string="Options and sources">
+                        <field name="sign_workflow_sources" readonly="1" />
+                    </setting>
+                    <setting id="sign_workflow_texts" string="Texts and history">
+                        <div class="d-flex flex-column">
+                            <button
+                                name="action_sign_workflow_consent_texts"
+                                type="object"
+                                string="Consent texts"
+                                class="btn-link"
+                                icon="oi-arrow-right"
+                            />
+                            <button
+                                name="action_sign_workflow_statements"
+                                type="object"
+                                string="Certificate statements"
+                                class="btn-link"
+                                icon="oi-arrow-right"
+                            />
+                            <button
+                                name="action_sign_workflow_decisions"
+                                type="object"
+                                string="History of decisions"
+                                class="btn-link"
+                                icon="oi-arrow-right"
+                            />
+                        </div>
+                    </setting>
+                </block>
+                <block
+                    id="sign_workflow_defaults"
+                    title="Electronic signature: defaults"
+                >
+                    <setting
+                        id="sign_workflow_validity_days"
+                        string="Default validity (days)"
+                    >
+                        <field name="sign_workflow_validity_days" />
+                    </setting>
+                    <setting id="sign_workflow_reminders" string="Reminders">
+                        <label for="sign_workflow_reminder_interval" />
+                        <field name="sign_workflow_reminder_interval" />
+                        <label for="sign_workflow_reminder_limit" />
+                        <field name="sign_workflow_reminder_limit" />
+                    </setting>
+                    <setting
+                        id="sign_workflow_otp_channel"
+                        string="Default verification code"
+                    >
+                        <field name="sign_workflow_otp_channel" />
+                    </setting>
+                    <setting id="sign_workflow_stamp_pages" string="Stamp the pages">
+                        <field name="sign_workflow_stamp_pages" />
+                    </setting>
+                    <setting
+                        id="sign_workflow_download_days"
+                        string="Download days after completion"
+                    >
+                        <field name="sign_workflow_download_days" />
+                    </setting>
+                </block>
+            </xpath>
+            <xpath
+                expr="//field[@name='sign_oca_send_sign_request_copy']/.."
+                position="attributes"
+            >
+                <attribute
+                    name="string"
+                >Send the signed document and the certificate to the signers</attribute>
+            </xpath>
+        </field>
+    </record>
+</odoo>

@@ -34,7 +34,7 @@ class HrSalaryRuleCategory(models.Model):
 
 
 class HrSalaryRule(models.Model):
-    _inherit = "hr.salary.rule"
+    _inherit = "hr.salary.rule"  # pylint: disable=consider-merging-classes-inherited
 
     l10n_do_tss_base = fields.Selection(
         YES_NO + [("d7", "As decision D7 says")],

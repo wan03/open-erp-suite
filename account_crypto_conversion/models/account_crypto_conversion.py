@@ -20,7 +20,7 @@ from odoo.addons.account_crypto_ledger.models.crypto_tools import (
 )
 
 from .account_crypto_conversion_rule import IN_FLIGHT, PRE_SEND
-from .errors import CryptoConnectorError
+from .errors import KEY_REFUSALS, ORDER_REFUSALS, CryptoConnectorError
 
 _logger = logging.getLogger(__name__)
 
@@ -70,6 +70,13 @@ class AccountCryptoConversion(models.Model):
     )
     target_code = fields.Char(string="Target", readonly=True)
     market = fields.Char(readonly=True)
+    market_data = fields.Json(
+        string="Market when prepared",
+        readonly=True,
+        copy=False,
+        help="The market as the connector described it when the conversion was "
+        "prepared; a refused order holds its queue until it changes.",
+    )
     quantity_atomic = fields.Char(
         string="Quantity requested (atomic units)", default="0", readonly=True
     )
@@ -198,6 +205,16 @@ class AccountCryptoConversion(models.Model):
         if message is not None:
             values["error"] = message
         self.write(values)
+
+    def _crypto_after_refusal(self, code, message):
+        """Issue #292: what follows a final refusal of the exchange. A
+        refused key or permission stops the exchange account; a refused
+        order (``min_size``, ``invalid``) holds the rule's queue."""
+        self.ensure_one()
+        if code in KEY_REFUSALS:
+            self.exchange_account_id._crypto_key_refused(code, message)
+        elif code in ORDER_REFUSALS and self.rule_id:
+            self.rule_id._crypto_hold_refused(self, code, message)
 
     def _crypto_step(self, func):
         rule = self.env["account.crypto.conversion.rule"]
@@ -334,6 +351,14 @@ class AccountCryptoConversion(models.Model):
                 message = self._crypto_scrub(error.message)
                 self._crypto_finish("failed", message)
                 self._crypto_log("error", message, {"code": error.code})
+                if not error.retryable:
+                    self._crypto_after_refusal(error.code, message)
+                return
+            if not result.get("accepted"):
+                message = detail or self.env._("The exchange did not accept the order.")
+                self._crypto_finish("failed", message)
+                self._crypto_log("error", message)
+                self._crypto_after_refusal("invalid", message)
                 return
         self._crypto_finish("simulated", False)
         self._crypto_log(
@@ -443,6 +468,7 @@ class AccountCryptoConversion(models.Model):
                 )
                 return
             self._crypto_finish("failed", message, limit_value=0.0)
+            self._crypto_after_refusal(error.code, message)
             return
         except Exception as error:
             # a crash or an unclear answer: the order may exist; never resend
@@ -458,9 +484,12 @@ class AccountCryptoConversion(models.Model):
             )
             return
         if not result.get("accepted"):
-            message = self._crypto_scrub(result.get("detail") or "")
+            message = self._crypto_scrub(result.get("detail") or "") or self.env._(
+                "The exchange did not accept the order."
+            )
             self._crypto_finish("failed", message, limit_value=0.0)
             self._crypto_log("error", message)
+            self._crypto_after_refusal("invalid", message)
             return
         self.write({"order_ref": result.get("order_ref") or False, "error": False})
         self._crypto_log(

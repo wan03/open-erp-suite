@@ -14,7 +14,7 @@ import requests
 from cryptography.hazmat.primitives import hashes, serialization
 from cryptography.hazmat.primitives.asymmetric import padding, rsa
 
-from odoo import fields
+from odoo import Command, fields
 from odoo.tools.misc import mute_logger
 
 from odoo.addons.payment.tests.common import PaymentCommon
@@ -478,6 +478,10 @@ class BinanceCommon(PaymentCommon):
         cls.env["ir.module.module"]._load_module_terms(
             ["base", "payment", "payment_binance_merchant"], ["es_DO"], overwrite=True
         )
+        # With a website, its own languages decide the language of its pages.
+        if "website" in cls.env:
+            spanish = cls.env["res.lang"]._get_data(code="es_DO").id
+            cls.env["website"].search([]).language_ids = [Command.link(spanish)]
 
     @classmethod
     def set_store(cls, new=None, old=None, refreshed_ago=None):

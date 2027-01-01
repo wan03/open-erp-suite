@@ -1,0 +1,245 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 open-erp-suite contributors
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <!-- R88-R90: the completion certificate. With the context key
+         sign_workflow_viewer it is the version sent to that signer (R109). -->
+    <record id="action_report_certificate" model="ir.actions.report">
+        <field name="name">Completion certificate</field>
+        <field name="model">sign.oca.request</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">sign_oca_workflow.report_certificate</field>
+        <field name="report_file">sign_oca_workflow.report_certificate</field>
+        <field
+            name="print_report_name"
+        >'Certificado %s' % (object.workflow_ref or object.name)</field>
+        <field name="group_ids" eval="[(4, ref('sign_oca.sign_oca_group_user'))]" />
+        <field name="binding_model_id" ref="sign_oca.model_sign_oca_request" />
+        <field name="binding_type">report</field>
+    </record>
+
+    <template id="report_certificate_document">
+        <t t-set="company" t-value="o.company_id" />
+        <t t-call="web.external_layout">
+            <t t-set="summary" t-value="o._sign_workflow_certificate_summary()" />
+            <div class="page o_sign_workflow_certificate" style="font-size: 10px;">
+                <h2>Completion certificate</h2>
+                <h4>Document</h4>
+                <table class="table table-sm">
+                    <tr>
+                        <th>Document</th>
+                        <td t-out="o.name" />
+                    </tr>
+                    <tr>
+                        <th>Reference</th>
+                        <td t-out="o.workflow_ref" />
+                    </tr>
+                    <tr>
+                        <th>Original file</th>
+                        <td t-out="o.original_filename" />
+                    </tr>
+                    <tr>
+                        <th>Pages</th>
+                        <td t-out="summary['pages']" />
+                    </tr>
+                    <tr>
+                        <th>Verification code</th>
+                        <td t-out="o.verification_code" />
+                    </tr>
+                    <tr>
+                        <th>Original document fingerprint (SHA-256)</th>
+                        <td style="word-break: break-all;" t-out="o.original_sha256" />
+                    </tr>
+                    <tr>
+                        <th>Signed document fingerprint (SHA-256)</th>
+                        <td style="word-break: break-all;" t-out="o.final_sha256" />
+                    </tr>
+                </table>
+                <h4>Request</h4>
+                <table class="table table-sm">
+                    <tr>
+                        <th>Company</th>
+                        <td>
+                            <span t-out="o.company_id.name" />
+                            <t t-if="o.company_id.vat">
+                                (<span t-out="o.company_id.vat" />)
+                            </t>
+                        </td>
+                    </tr>
+                    <tr>
+                        <th>Responsible</th>
+                        <td t-out="o.user_id.name" />
+                    </tr>
+                    <tr>
+                        <th>Sent on</th>
+                        <td t-out="summary['sent']" />
+                    </tr>
+                    <tr>
+                        <th>Completed on</th>
+                        <td t-out="summary['completed']" />
+                    </tr>
+                    <tr>
+                        <th>Deadline</th>
+                        <td t-out="o._sign_workflow_format_date(o.expiry_date)" />
+                    </tr>
+                </table>
+                <h4>Signers</h4>
+                <table
+                    class="table table-sm table-bordered"
+                    t-foreach="o._sign_workflow_certificate_signers()"
+                    t-as="row"
+                >
+                    <tr>
+                        <th style="width: 30%;">Name</th>
+                        <td t-out="row['name']" />
+                    </tr>
+                    <tr>
+                        <th>E-mail</th>
+                        <td t-out="row['email']" />
+                    </tr>
+                    <tr>
+                        <th>Role and step</th>
+                        <td>
+                            <span t-out="row['role']" /> ·
+                            <span t-out="row['step']" />
+                        </td>
+                    </tr>
+                    <tr>
+                        <th>Invited on</th>
+                        <td t-out="row['invited']" />
+                    </tr>
+                    <tr>
+                        <th>First viewed on</th>
+                        <td t-out="row['viewed']" />
+                    </tr>
+                    <tr>
+                        <th>Consent</th>
+                        <td style="word-break: break-all;">
+                            <t t-if="row['consent_version']">
+                                v<span t-out="row['consent_version']" /> ·
+                                <span t-out="row['consent_accepted']" /> ·
+                                <span t-out="row['consent_sha256']" />
+                            </t>
+                        </td>
+                    </tr>
+                    <tr>
+                        <th>Verification code</th>
+                        <td>
+                            <t t-if="row['code_channel'] == 'none'">No code</t>
+                            <t t-else="">
+                                <span t-out="row['code_destination']" /> ·
+                                <span t-out="row['code_verified']" />
+                            </t>
+                        </td>
+                    </tr>
+                    <tr>
+                        <th>Signed on</th>
+                        <td>
+                            <span t-out="row['signed_utc']" /> (UTC) ·
+                            <span t-out="row['signed_local']" />
+                        </td>
+                    </tr>
+                    <tr>
+                        <th>IP address</th>
+                        <td t-out="row['ip']" />
+                    </tr>
+                    <tr t-if="row['user_agent']">
+                        <th>Browser</th>
+                        <td style="word-break: break-all;" t-out="row['user_agent']" />
+                    </tr>
+                    <tr t-if="row['location']">
+                        <th>Location</th>
+                        <td t-out="row['location']" />
+                    </tr>
+                    <tr>
+                        <th>Fingerprint after signing (SHA-256)</th>
+                        <td
+                            style="word-break: break-all;"
+                            t-out="row['sha256_after']"
+                        />
+                    </tr>
+                </table>
+                <h4>Evidence record</h4>
+                <table class="table table-sm">
+                    <tr>
+                        <th>Events</th>
+                        <td t-out="summary['events']" />
+                    </tr>
+                    <tr>
+                        <th>Last hash of the record</th>
+                        <td
+                            style="word-break: break-all;"
+                            t-out="summary['chain_head']"
+                        />
+                    </tr>
+                    <tr>
+                        <th>Evidence package fingerprint (SHA-256)</th>
+                        <td style="word-break: break-all;" t-out="o.package_sha256" />
+                    </tr>
+                </table>
+                <div t-if="o.statement_id" class="mt-3">
+                    <div t-out="o.statement_id.body" />
+                    <p>
+                        Statement version <span t-out="o.statement_id.version" />
+                    </p>
+                </div>
+                <div style="page-break-before: always;" />
+                <h3>How to check this document</h3>
+                <ol>
+                    <li>
+                        Compute the SHA-256 fingerprint of the signed PDF you were given
+                        and compare it with "Signed document fingerprint" on this
+                        certificate. Tools: sha256sum (Linux), shasum -a 256 (macOS),
+                        certutil -hashfile &lt;file&gt; SHA256 (Windows). You can also
+                        enter the verification code or the fingerprint at
+                        <span t-out="o.get_base_url()" />/verificar-firma.
+                    </li>
+                    <li>
+                        Ask <span t-out="o.company_id.name" /> for the evidence package
+                        and check it with the script verificar_evidencia.py, or
+                        recompute its hashes with any SHA-256 tool following the
+                        published rules of the record.
+                    </li>
+                    <li>
+                        Compare the last hash of the record in the package with the one
+                        printed on a copy of this certificate that the signers received
+                        by e-mail.
+                    </li>
+                </ol>
+                <h3>What this certificate proves and what it does not</h3>
+                <ul>
+                    <li>
+                        The fingerprints show whether a file is or is not the one that
+                        was recorded.
+                    </li>
+                    <li>
+                        The chain of events shows that the record did not change after
+                        this certificate was sent, as long as someone outside the
+                        company keeps a copy of it: the last hash of the record is
+                        printed here.
+                    </li>
+                    <li>
+                        The times come from the company's own server clock. No
+                        time-stamping authority certifies them.
+                    </li>
+                    <li>
+                        A verification code shows that someone could read that e-mail
+                        box or phone number at that time. It does not show who the
+                        person is.
+                    </li>
+                </ul>
+            </div>
+        </t>
+    </template>
+
+    <template id="report_certificate">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t
+                    t-call="sign_oca_workflow.report_certificate_document"
+                    t-lang="o._sign_workflow_lang()"
+                />
+            </t>
+        </t>
+    </template>
+</odoo>

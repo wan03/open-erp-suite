@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 12:00+0000\n"
-"PO-Revision-Date: 2026-11-30 12:00+0000\n"
+"POT-Creation-Date: 2026-12-31 20:29+0000\n"
+"PO-Revision-Date: 2026-12-31 20:29+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -214,6 +214,11 @@ msgid "Customer message (keyword)"
 msgstr ""
 
 #. module: mail_gateway_whatsapp_document
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_document.field_mail_whatsapp_identity_lock__date
+msgid "Date"
+msgstr ""
+
+#. module: mail_gateway_whatsapp_document
 #: model:ir.model.fields.selection,name:mail_gateway_whatsapp_document.selection__mail_whatsapp_consent__source__delivery_error
 msgid "Delivery error"
 msgstr ""
@@ -232,6 +237,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:mail_gateway_whatsapp_document.field_mail_thread__display_name
 #: model:ir.model.fields,field_description:mail_gateway_whatsapp_document.field_mail_whatsapp_consent__display_name
 #: model:ir.model.fields,field_description:mail_gateway_whatsapp_document.field_mail_whatsapp_document_mixin__display_name
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_document.field_mail_whatsapp_identity_lock__display_name
 #: model:ir.model.fields,field_description:mail_gateway_whatsapp_document.field_mail_whatsapp_template__display_name
 #: model:ir.model.fields,field_description:mail_gateway_whatsapp_document.field_mail_whatsapp_template_variable__display_name
 #: model:ir.model.fields,field_description:mail_gateway_whatsapp_document.field_res_partner__display_name
@@ -301,6 +307,7 @@ msgid "Free messages allowed until %(date)s"
 msgstr ""
 
 #. module: mail_gateway_whatsapp_document
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_document.field_mail_whatsapp_identity_lock__gateway_id
 #: model:ir.model.fields,field_description:mail_gateway_whatsapp_document.field_whatsapp_composer__gateway_id
 msgid "Gateway"
 msgstr ""
@@ -324,6 +331,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:mail_gateway_whatsapp_document.field_mail_thread__id
 #: model:ir.model.fields,field_description:mail_gateway_whatsapp_document.field_mail_whatsapp_consent__id
 #: model:ir.model.fields,field_description:mail_gateway_whatsapp_document.field_mail_whatsapp_document_mixin__id
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_document.field_mail_whatsapp_identity_lock__id
 #: model:ir.model.fields,field_description:mail_gateway_whatsapp_document.field_mail_whatsapp_template__id
 #: model:ir.model.fields,field_description:mail_gateway_whatsapp_document.field_mail_whatsapp_template_variable__id
 #: model:ir.model.fields,field_description:mail_gateway_whatsapp_document.field_res_partner__id
@@ -334,13 +342,17 @@ msgid "ID"
 msgstr ""
 
 #. module: mail_gateway_whatsapp_document
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_document.field_mail_whatsapp_identity_lock__identity
+msgid "Identity"
+msgstr ""
+
+#. module: mail_gateway_whatsapp_document
 #: model:ir.model.fields,help:mail_gateway_whatsapp_document.field_mail_whatsapp_consent__message_needaction
 msgid "If checked, new messages require your attention."
 msgstr ""
 
 #. module: mail_gateway_whatsapp_document
 #: model:ir.model.fields,help:mail_gateway_whatsapp_document.field_mail_whatsapp_consent__message_has_error
-#: model:ir.model.fields,help:mail_gateway_whatsapp_document.field_mail_whatsapp_consent__message_has_sms_error
 msgid "If checked, some messages have a delivery error."
 msgstr ""
 
@@ -430,6 +442,11 @@ msgid "Messages"
 msgstr ""
 
 #. module: mail_gateway_whatsapp_document
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_document.field_mail_gateway__whatsapp_route
+msgid "New messages without a document"
+msgstr ""
+
+#. module: mail_gateway_whatsapp_document
 #. odoo-python
 #: code:addons/mail_gateway_whatsapp_document/wizards/whatsapp_composer.py:0
 msgid "No WhatsApp gateway is available."
@@ -490,6 +507,17 @@ msgid "Number of messages with delivery error"
 msgstr ""
 
 #. module: mail_gateway_whatsapp_document
+#: model:ir.model.constraint,message:mail_gateway_whatsapp_document.constraint_mail_whatsapp_identity_lock_identity_unique
+msgid "One lock row per gateway and identity."
+msgstr ""
+
+#. module: mail_gateway_whatsapp_document
+#: model:ir.model.fields,help:mail_gateway_whatsapp_document.field_mail_gateway__whatsapp_route
+msgid ""
+"One number serves sales or support, never both. For both, use two numbers."
+msgstr ""
+
+#. module: mail_gateway_whatsapp_document
 #. odoo-python
 #: code:addons/mail_gateway_whatsapp_document/models/mail_notification.py:0
 msgid "Only WhatsApp agents can retry messages."
@@ -508,6 +536,11 @@ msgstr ""
 msgid ""
 "Only an approved template can be sent: the customer has not written in the "
 "last 24 hours."
+msgstr ""
+
+#. module: mail_gateway_whatsapp_document
+#: model:ir.model.fields.selection,name:mail_gateway_whatsapp_document.selection__mail_gateway__whatsapp_route__none
+msgid "Only in the conversation"
 msgstr ""
 
 #. module: mail_gateway_whatsapp_document
@@ -576,6 +609,11 @@ msgid "Opted out on %(date)s"
 msgstr ""
 
 #. module: mail_gateway_whatsapp_document
+#: model:ir.model,name:mail_gateway_whatsapp_document.model_mail_whatsapp_identity_lock
+msgid "Order of WhatsApp messages of one identity"
+msgstr ""
+
+#. module: mail_gateway_whatsapp_document
 #: model:ir.model.fields.selection,name:mail_gateway_whatsapp_document.selection__mail_whatsapp_consent__source__other
 #: model:ir.model.fields.selection,name:mail_gateway_whatsapp_document.selection__whatsapp_consent_record__source__other
 msgid "Other"
@@ -633,11 +671,6 @@ msgstr ""
 #. odoo-python
 #: code:addons/mail_gateway_whatsapp_document/models/mail_gateway_whatsapp.py:0
 msgid "Retrying (attempt %(attempt)s of %(total)s) at %(time)s"
-msgstr ""
-
-#. module: mail_gateway_whatsapp_document
-#: model:ir.model.fields,field_description:mail_gateway_whatsapp_document.field_mail_whatsapp_consent__message_has_sms_error
-msgid "SMS Delivery error"
 msgstr ""
 
 #. module: mail_gateway_whatsapp_document
@@ -745,6 +778,12 @@ msgstr ""
 msgid ""
 "This Graph API version stops working on %(date)s; update it in Meta and "
 "here."
+msgstr ""
+
+#. module: mail_gateway_whatsapp_document
+#. odoo-python
+#: code:addons/mail_gateway_whatsapp_document/models/discuss_channel.py:0
+msgid "This command works only in WhatsApp conversations."
 msgstr ""
 
 #. module: mail_gateway_whatsapp_document

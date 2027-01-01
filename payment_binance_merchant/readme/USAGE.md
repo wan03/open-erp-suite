@@ -12,10 +12,16 @@
    - "Convert here to a crypto currency": the amount is converted with this database's
      rate for the chosen crypto currency, which needs that currency and its rates.
 5. Optionally, list the coins the customer may pay with ("Allowed Payment Coins").
-6. Read the Eligibility tab. If your company's country is on Binance's list, the tab
+6. Choose the "Payment Screen": "Binance's page" sends the customer to Binance's
+   checkout; "Own page with QR code" keeps them on this website, on a page with a QR
+   code, a button to open the Binance app and a link to Binance's web checkout. The
+   page checks every 5 seconds whether the payment is in, and counts down to the end of
+   the Binance order (1 hour). When the time is up it offers a link back to the
+   document.
+7. Read the Eligibility tab. If your company's country is on Binance's list, the tab
    says so. "Exclude the listed countries" removes those countries from the provider's
    countries (you can edit the result).
-7. Press "Confirm Binance's requirements" and choose the option, then set the state to
+8. Press "Confirm Binance's requirements" and choose the option, then set the state to
    Enabled. In test state, no confirmation is needed, but payments are real.
 
 **Payments**

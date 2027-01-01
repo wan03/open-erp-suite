@@ -1,0 +1,46 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* sale_payment_btcpay
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-31 21:00+0000\n"
+"PO-Revision-Date: 2026-12-31 21:00+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: sale_payment_btcpay
+#. odoo-python
+#: code:addons/sale_payment_btcpay/tests/test_quotation.py:0
+msgid "No seat is left for this event."
+msgstr "No queda ninguna plaza para este evento."
+
+#. module: sale_payment_btcpay
+#. odoo-python
+#: code:addons/sale_payment_btcpay/models/payment_transaction.py:0
+msgid "The order could not be confirmed: %(reason)s"
+msgstr "No se pudo confirmar el pedido: %(reason)s"
+
+#. module: sale_payment_btcpay
+#. odoo-python
+#: code:addons/sale_payment_btcpay/models/sale_order.py:0
+msgid "This order has a crypto payment being confirmed (%(reference)s). If it is confirmed, a review will be created to refund or apply it."
+msgstr "Este pedido tiene un pago en cripto en confirmación (%(reference)s). Si se confirma, se creará una revisión para devolverlo o aplicarlo."
+
+#. module: sale_payment_btcpay
+#. odoo-python
+#: code:addons/sale_payment_btcpay/models/payment_transaction.py:0
+msgid "This order has a crypto payment being confirmed."
+msgstr "Este pedido tiene un pago en cripto en confirmación."
+
+#. module: sale_payment_btcpay
+#: model_terms:ir.ui.view,arch_db:sale_payment_btcpay.sale_order_portal_template
+msgid "We already received a crypto payment for this order and the network is confirming it. You do not need to pay again."
+msgstr "Ya recibimos un pago en cripto para este pedido y la red lo está confirmando. No necesita pagar de nuevo."
