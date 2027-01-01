@@ -63,7 +63,7 @@ and the monthly structure. These parts of it are used by name:
 | H3 piece (built)                                                                                                                                                              | Used for                                                           |
 | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------ |
 | Figure lookup `base.time.parameter.l10n_do_get_figure(code, date, company, collector)` (R11, R104)                                                                            | minimum wages and the SMN for the Christmas cap; the 23.83 divisor |
-| Decision lookup `l10n_do.payroll.decision.l10n_do_get_decision(code, date, company, collector)` and answers with adviser, user and moment (R19–R27)                           | decisions D11 to D25 of this spec                                  |
+| Decision lookup `l10n_do.payroll.decision.l10n_do_get_decision(code, date, company, collector)` and answers with adviser, user and moment (R19–R27)                           | decisions D11 to D26 of this spec                                  |
 | Rule flags (R37), including `l10n_do_ordinary`, and the reserved codes `DO_NAV`, `DO_PREAV`, `DO_CES`, `DO_VAC`, `DO_HEX35`, `DO_HEX100`, `DO_NOCT`, `DO_FERIADO` (R38, R101) | what each new pay item counts for                                  |
 | `hr.payslip.l10n_do_ordinary_salary(employee, date_from, date_to)` (R99)                                                                                                      | the start of the ordinary-salary helper of R1                      |
 | `hr.version.l10n_do_daily_rate(day)`, `l10n_do_hourly_rate(day)`, `l10n_do_working_day_hours()`, `l10n_do_service_start()` (R100)                                             | daily and hourly rates, service                                    |
@@ -177,7 +177,7 @@ prefix, no Enterprise app name; none exists in OCA [checked in the survey's OCA 
   period pays its salary as usual and adds the line `DO_SAL_ADEL` "Salario pagado por
   adelantado" with the opposite amount, carrying the same flags as `DO_SAL` (our
   design).
-- **R10. New decisions.** The modules ship decisions D11 to D25 of Appendix A through
+- **R10. New decisions.** The modules ship decisions D11 to D26 of Appendix A through
   H3's mechanism (H3 R19–R27, R104): options in the order shown, each with its source or
   basis, none pre-selected, answered by a payroll manager with a start date and an
   adviser, the user and moment recorded, never applied silently. A payslip that needs an
@@ -272,6 +272,32 @@ prefix, no Enterprise app name; none exists in OCA [checked in the survey's OCA 
 
 ### C. Overtime, night, rest-day and holiday work (`l10n_do_payroll_overtime`)
 
+- **R39. Figures and the shift setting** (issue #347). The numbers of the law that this
+  section uses are dated figures of H3 (H3 section B: each version with a start date, a
+  value and its source, looked up by H3's figure lookup, editable by a payroll manager),
+  so that a change in the law is a new version of a figure and not a new program.
+  Shipped with a version from 2025-01-01, as H3's other legal constants:
+
+  | Code                        | Name (es)                                              | Value | Source                 | Read on                      |
+  | --------------------------- | ------------------------------------------------------ | ----- | ---------------------- | ---------------------------- |
+  | `DO_HEX_RECARGO`            | Aumento por horas extraordinarias (%)                  | 35    | CT art. 203, ordinal 1 | the day the hours were worked |
+  | `DO_HEX_RECARGO_ALTO`       | Aumento por horas extraordinarias sobre el umbral (%)  | 100   | CT art. 203, ordinal 2 | the day the hours were worked |
+  | `DO_HEX_UMBRAL_ALTO`        | Horas semanales desde las que rige el aumento mayor    | 68    | CT art. 203, ordinal 2 | the week's Monday            |
+  | `DO_NOCT_RECARGO`           | Aumento por trabajo nocturno (%)                       | 15    | CT art. 204            | the day the hours were worked |
+  | `DO_NOCHE_INICIO`           | Inicio del período nocturno (hora del día)             | 21    | CT art. 149            | the week's Monday            |
+  | `DO_NOCHE_FIN`              | Fin del período nocturno (hora del día)                | 7     | CT art. 149            | the week's Monday            |
+  | `DO_NOCT_JORNADA_HORAS`     | Horas nocturnas que hacen nocturna una jornada (D15)   | 3     | CT art. 149            | the week's Monday            |
+  | `DO_DESCANSO_SEMANAL_HORAS` | Duración del descanso semanal (horas)                  | 36    | CT arts. 163, 164      | the week's Monday            |
+  | `DO_HEX_TOPE_TRIMESTRE`     | Tope de horas extraordinarias por trimestre            | 80    | CT art. 155            | the last day counted (R48)   |
+
+  A missing figure stops the payslip that needs it with H3's message (H3 R11, R13). A
+  sheet whose week lacks one shows the message and classifies nothing until a payroll
+  manager adds it; it cannot be approved. The 3 night hours of `DO_NOCT_JORNADA_HORAS`
+  are the number of D15's option `por_jornada` (CT art. 149), made a figure with the
+  others (our design). **Not a legal number**: the gap under which two intervals of
+  one day are one shift (R44) is a company setting, "Pausa máxima dentro de una
+  jornada (horas)", 2 hours unless changed, on the payroll settings page; the page
+  says that it is the company's rule and not a figure of the law (our design).
 - **R40. Hours sheet.** Per employee and week, a **hoja de horas** lists each day's
   worked intervals (start and end in the company's time zone), taken from the employee's
   closed Community attendances (`hr.attendance` with check-out) or typed by the officer,
@@ -281,15 +307,21 @@ prefix, no Enterprise app name; none exists in OCA [checked in the survey's OCA 
   lines; an approved sheet changes only by going back to draft, which a payroll officer
   can do while no confirmed payslip used it (our design). The module does not read
   Community's overtime rules or overtime lines: their rules cannot express the Dominican
-  weekly tiers, night period and holiday rules (S8) (our design).
+  weekly tiers, night period and holiday rules (S8) (our design). **Time zone** (issue
+  #347): the web client shows date and time columns in the browser's time zone, so each
+  interval also shows its start and end as text in the company's time zone
+  (`dd/mm/aaaa hh:mm`), and the sheet names that zone. When the browser's zone gives the
+  week another offset from UTC than the company's, the sheet says so above the
+  intervals, and says that the text columns are the ones the classification uses (our
+  design).
 - **R41. Kinds of time.** Each worked interval is split into:
   1. **holiday time**: on a date that is a public holiday of the employee's schedule (H3
      R5) (CT arts. 165, 205) [official, S1];
-  2. **weekly-rest time**: inside the 36 hours that start when the week's last scheduled
-     attendance ends (Saturday 12:00 on "Jornada RD 44 horas") (CT arts. 163, 164: 36
-     uninterrupted hours, from Saturday noon unless agreed) [official, S1]; a holiday
-     inside the rest is weekly-rest time (CT art. 165: holidays on the rest day are not
-     extra rest) [inferred];
+  2. **weekly-rest time**: inside the `DO_DESCANSO_SEMANAL_HORAS` hours (36) that start
+     when the week's last scheduled attendance ends (Saturday 12:00 on "Jornada RD 44
+     horas") (CT arts. 163, 164: 36 uninterrupted hours, from Saturday noon unless
+     agreed) [official, S1]; a holiday inside the rest is weekly-rest time (CT art. 165:
+     holidays on the rest day are not extra rest) [inferred];
   3. **working-week time**: everything else.
 
   Holiday and weekly-rest time do not count in the week's total for overtime (CT art.
@@ -305,19 +337,28 @@ prefix, no Enterprise app name; none exists in OCA [checked in the survey's OCA 
   latest of them in the week when fewer are counted; then, if more are counted, the
   latest remaining working-week hours of the week (our design).
 - **R43. Tiers** (CT art. 203) [official, S1]. Of the week's overtime hours, as many as
-  the working-week time exceeds 68 hours are `DO_HEX100` (+100 %), taken as the latest
-  overtime hours of the week; the others are `DO_HEX35` (+35 %) (our design for which
-  hours). Amounts: hours × hourly rate (R6) × 1.35 or × 2.00. Example D of the survey:
-  50 hours in a week → 6 × 250.00 × 1.35 = 2,025.00; 72 hours → 24 × 337.50 + 4 × 500.00
-  = 10,100.00.
-- **R44. Night work** (CT arts. 149, 204) [official, S1]. Night time is 21:00 to 07:00.
-  Decision **D15** decides which hours get the +15 % surcharge: `por_hora` (every hour
-  worked in night time) or `por_jornada` (a shift with 3 or more night hours is a night
+  the working-week time exceeds `DO_HEX_UMBRAL_ALTO` (68 hours) are `DO_HEX100`, taken
+  as the latest overtime hours of the week; the others are `DO_HEX35` (our design for
+  which hours). Amounts: hours × hourly rate (R6) × (1 + `DO_HEX_RECARGO` ÷ 100) for
+  `DO_HEX35` and × (1 + `DO_HEX_RECARGO_ALTO` ÷ 100) for `DO_HEX100`, that is × 1.35 and
+  × 2.00 with the shipped figures. Example D of the survey: 50 hours in a week → 6 ×
+  250.00 × 1.35 = 2,025.00; 72 hours → 24 × 337.50 + 4 × 500.00 = 10,100.00. The item
+  codes keep their names when the figures change.
+- **R44. Night work** (CT arts. 149, 204) [official, S1]. Night time runs from
+  `DO_NOCHE_INICIO` to `DO_NOCHE_FIN` (21:00 to 07:00). Decision **D15** decides which
+  hours get the surcharge: `por_hora` (every hour worked in night time) or
+  `por_jornada` (a shift with `DO_NOCT_JORNADA_HORAS` (3) or more night hours is a night
   shift and all its hours get it; a shift with fewer gets none). A shift is one
-  attendance interval, or intervals of the same day separated by less than 2 hours (our
-  design). D15 is needed only when a week has a shift for which the options give
-  different hours. Night surcharge = hours × hourly rate × 0.15, on hours that are not
-  overtime as `DO_NOCT` and on overtime hours as `DO_NOCT_HEX` (R11).
+  attendance interval, or intervals of the same day separated by less than the
+  company's shift gap of R39 (2 hours; our design, not a legal number). D15 is needed
+  only when a week has a shift for which the options give different hours. Night
+  surcharge = hours × hourly rate × `DO_NOCT_RECARGO` ÷ 100 (0.15), on hours that are
+  not overtime as `DO_NOCT` and on overtime hours as `DO_NOCT_HEX` (R11). Whether the
+  surcharge is also paid on holiday hours (R45) and on weekly-rest hours paid by the
+  worker's choice (R46) is decision **D26** (issue #347): `con_aumento` pays it on them
+  as on any other hour; `sin_aumento` pays none on them. D26 is needed only when a
+  week has holiday hours, or weekly-rest hours not compensated by rest, that get the
+  surcharge by D15; with `sin_aumento` they get none.
 - **R45. Holiday work** (CT arts. 165, 205) [official, S1]. Holiday hours are
   `DO_FERIADO`. Decision **D16** decides the amount: `doble`, hours × hourly rate × 2
   (the monthly salary already pays the holiday as paid rest; the work adds the day's pay
@@ -329,22 +370,38 @@ prefix, no Enterprise app name; none exists in OCA [checked in the survey's OCA 
   choice cannot be approved (H-E2). With `pago`, the hours are `DO_DESCANSO` and
   decision **D17** gives the amount with the same options as D16; with
   `descanso_compensatorio` nothing is paid and the payslip shows information H-I1.
-- **R47. To the payslip.** A regular payslip reads the approved sheets' lines whose days
-  fall in its period: hours per pay item and, when the hourly rate changed in the
-  period, one line per rate (a raise applies to the hours of the days on or after the
-  new version's start). A week that crosses two periods gives each period the hours of
-  its own days (our design). Typed inputs of the same codes replace the sheet for that
-  payslip, with warning H-W2 (our design). A draft sheet with days in the period gives
-  warning H-W3 and is not used. The pay items are ISR-taxable, irregular (H3 D6) and
-  outside the TSS and INFOTEP bases, except `DO_NOCT` (R11; Appendix B) [official: TSS
-  field list puts overtime in "other pay", S4].
+- **R47. To the payslip.** A regular payslip and a settlement read the approved sheets'
+  lines whose days fall in their period: hours per pay item and, when the hourly rate
+  or a figure of R39 changed in the period, one line per rate (a raise applies to the
+  hours of the days on or after the new version's start). A week that crosses two
+  periods gives each period the hours of its own days (our design). Any other
+  off-cycle payslip (R8: vacation pay, Christmas salary, complement) never reads the
+  sheets: it pays no sheet hours, links no interval, and gives none of the warnings
+  H-W1, H-W3 and H-W4; hours typed on it as inputs of the same codes are paid as typed
+  (issue #347). Typed inputs of the same codes replace the sheet for that payslip, with
+  warning H-W2 (our design). A draft sheet with days in the period gives warning H-W3
+  and is not used. The pay items are ISR-taxable, irregular (H3 D6) and outside the TSS
+  and INFOTEP bases, except `DO_NOCT` (R11; Appendix B) [official: TSS field list puts
+  overtime in "other pay", S4].
 - **R48. Limits and DGT-2.** When an employee's overtime hours (`DO_HEX35` +
-  `DO_HEX100`) in a calendar quarter exceed 80, the sheet and the payslip get warning
-  H-W1 (CT art. 155) [official, S1]; nothing is blocked (art. 153 allows exceptional
-  extensions). **Nómina › Informes › Horas extraordinarias (DGT-2)** lists, for a month,
-  each employee with cédula, position and overtime hours per day and kind, as a
-  printable report and a spreadsheet (our design: the ministry publishes no layout,
-  survey §3.3).
+  `DO_HEX100`) in a calendar quarter exceed `DO_HEX_TOPE_TRIMESTRE` (80), the sheet and
+  the payslip get warning H-W1 (CT art. 155) [official, S1]; nothing is blocked (art.
+  153 allows exceptional extensions). The figure is read on the last day counted: the
+  sheet's Sunday, or the payslip's last day. **Nómina › Informes › Horas
+  extraordinarias (DGT-2)** lists, for a month, each employee with cédula, position and
+  overtime hours per day and kind, as a printable report and a spreadsheet (our design:
+  the ministry publishes no layout, survey §3.3).
+- **R49. Attendance corrected after payment** (issue #347). When an attendance is
+  created, changed or deleted and its time falls in the week of a sheet that a confirmed
+  payslip used, the sheet is left as paid, and the module records the change: the
+  employee, the day, the interval and its hours in the sheet before, and the interval
+  and hours of the attendance after (cut at the week's limits; none when deleted or
+  without check-out), with the user and moment. The sheet lists these changes and shows
+  warning H-W4 for each. The employee's next regular payslip or settlement computed
+  after the change shows the same warning H-W4, and so does every one computed until a
+  payslip that shows it is confirmed. Nothing is paid or deducted by itself: the
+  payroll officer decides whether an adjustment is due and types it as an input (our
+  design).
 
 ### D. Vacation (`l10n_do_payroll_vacation`)
 
@@ -547,7 +604,10 @@ In our own terms (the implementation chooses model names under each module's pre
 - **Hours sheet**: employee, week start, state, approver and moment; **lines**: date,
   start, end, source (attendance or typed), kind of time (R41), overtime hours by tier,
   night hours, holiday hours, rest hours, worker's choice for rest (R46), hourly rate,
-  version, payslip that used it (R40–R47).
+  version, payslip that used it (R40–R47). **Changes after payment**: sheet, employee,
+  attendance, day, interval and hours before, interval and hours after, the confirmed
+  payslip that had used the sheet, the payslip that reported the change, user and moment
+  (R49). **Company setting**: the gap that joins intervals into one shift (R39, R44).
 - **Vacation**: on allocations of "Vacaciones": service year, rule (14, 18, opening
   balance), note; on leaves: paid flag, payslip that paid it, pay date (R50–R62).
 - **Termination record**: employee, reason and its ordinal or pension answer, who chose
@@ -555,7 +615,7 @@ In our own terms (the implementation chooses model names under each module's pre
   reference, judgment or approval reference, payees with share, settlement payslip,
   late-payment complement, state (R70–R82).
 - **TSS exit change**: employee, code `SA`, date, termination record (R82).
-- **Decisions D11–D25**: records of H3's decision model, shipped by the module that owns
+- **Decisions D11–D26**: records of H3's decision model, shipped by the module that owns
   each (Appendix A).
 
 ## Acceptance tests
@@ -729,6 +789,37 @@ is named by its Monday. Sheets are approved unless stated.
     attendances.
 13. (R48) The DGT-2 list for March 2026 shows Eva (cédula `99900000078`) with the hours
     of tests C1, C3 and C5 by day and kind, as PDF and as a spreadsheet.
+14. (R47) Test C1's week, approved. An off-cycle complement paid on 2026-03-10 pays no
+    `DO_HEX35`, links no interval and has no H-W1, H-W3 or H-W4; with a typed `DO_HEX35`
+    input of 2 hours it pays 2 × 250.00 × 1.35 = 675.00 without H-W2. A settlement of Eva
+    with T 2026-03-04 pays the overtime of 2 to 4 March: 6 hours = 2,025.00. The regular
+    March payslip pays 2,025.00 as in C1.
+15. (R39, R43) A version of `DO_HEX_RECARGO` at 50 from 2026-07-01: the week of test C8
+    gives June 4 × 250.00 × 1.35 = 1,350.00 and July 6 × 250.00 × 1.50 = 2,250.00. When
+    the version of `DO_HEX_UMBRAL_ALTO` in force ends on 2026-02-28, test C1's sheet
+    names the missing figure, has no classified hours and cannot be approved, and the
+    March payslip stops naming `DO_HEX_UMBRAL_ALTO`.
+16. (R39, R44, D15) Nico, Thursday 2026-03-12 18:00–21:30 and 23:00–02:00, D15
+    `por_jornada`. With the shift gap of 2 hours the two intervals are one shift with 3.5
+    night hours: its 6.5 hours get the increase, `DO_NOCT` 243.75. With the setting at 1
+    hour they are two shifts and only the second (3 night hours) gets it: `DO_NOCT`
+    112.50.
+17. (R49) Test C1's week loaded from Eva's attendances; the March payslip is confirmed
+    with `DO_HEX35` 2,025.00. Wednesday's attendance 13:00–19:00 becomes 13:00–20:00:
+    the sheet stays paid with its intervals and lists the change with H-W4, 6 hours
+    before (13:00–19:00) and 7 after (13:00–20:00); the March payslip is unchanged. Eva's
+    April payslip shows the same H-W4 and pays no `DO_HEX35`; once it is confirmed, her
+    May payslip has no H-W4. Deleting Friday's 13:00–17:00 attendance gives 4 hours
+    before and 0 after ("ninguno"). An off-cycle payslip in April shows no H-W4.
+18. (R40) An interval typed from 2026-03-09 08:00 to 12:00 reads "09/03/2026 08:00" and
+    "09/03/2026 12:00", and the sheet names "America/Santo_Domingo".
+19. (R44, R45, R46, D26) Eva, week 2026-06-01: Wednesday 2026-06-03 22:00 to Thursday
+    (a holiday) 06:00, D16 `doble`: `DO_FERIADO` 6 × 250.00 × 2 = 3,000.00; the 8 night
+    hours are one night shift (D15 not needed); the June payslip stops naming D26.
+    `con_aumento`: `DO_NOCT` 8 × 250.00 × 0.15 = 300.00; `sin_aumento`: `DO_NOCT` 2 ×
+    250.00 × 0.15 = 75.00. Sunday 2026-03-15 22:00–24:00 on the weekly rest, choice
+    `pago`, D17 `doble`: `DO_DESCANSO` 1,000.00; `con_aumento` adds `DO_NOCT` 75.00,
+    `sin_aumento` nothing; with `descanso_compensatorio` D26 is not needed.
 
 ### D. Vacation
 
@@ -885,6 +976,11 @@ taken all vacation allocations except as stated.
 3. (R70, R71, R80; tour) The payroll officer opens "Nómina › Terminaciones", creates
    Ana's record, reads the table of what each reason pays, chooses "Desahucio ejercido
    por el empleador", confirms, and opens the draft settlement with net 507,530.72.
+4. (R40, R49; tour) With the browser in UTC, the payroll officer opens Eva's paid sheet
+   of the week of 2026-03-02 (test C17): the sheet says that the browser is in another
+   time zone, the intervals read 08:00 in the text columns, and the change of
+   Wednesday's attendance is listed with 6 hours before and 7 after. With the company on
+   UTC the sheet says nothing about the time zone. Also on a phone-sized screen.
 
 ## Integrations
 
@@ -906,6 +1002,7 @@ different modules or files and can run at the same time.
 | N1   | `l10n_do_payroll_christmas`   | Structure, amount, projection, cap (D11), extra, tax limit (D12), run, leavers (D13), complement                             | R20–R31                              | B1–B12, A7            | P1, P2                                        | V2, T1, O2   |
 | V2   | `l10n_do_payroll_vacation`    | Vacation pay, "Pagar vacaciones", salary before the vacation, removal from regular pay, D19, payout                          | R54–R59, R62                         | D2–D6                 | P1, P2, V1                                    | N1, T1, O2   |
 | O2   | `l10n_do_payroll_overtime`    | Quarterly limit, DGT-2 list                                                                                                  | R48                                  | C10, C13              | O1                                            | N1, V2, T1   |
+| O3   | `l10n_do_payroll_overtime`    | Figures and shift setting, off-cycle payslips, attendance corrected after payment, time zone text, D26 (issue #347)          | R39, R40, R44, R47, R49, R10 (D26)   | C14–C19, F4           | O2, P2                                        | —            |
 | T1   | `l10n_do_payroll_termination` | Termination record, reasons, the no-default choice, checks, payees, documents without amounts                                | R70–R72, R77, R79, R81 (certificate) | E12, E15              | P1                                            | N1, V2, O2   |
 | T2   | `l10n_do_payroll_termination` | Settlement: notice, severance, assistance, D21, D23–D25, late days, vacation payout, Christmas, TSS `SA`, settlement PDF     | R73–R76, R78, R80–R82                | E1–E11, E13, E14, E16 | N1, V2, T1                                    | —            |
 | F1   | all four                      | Accounting mapping (Appendix B), access rights, Spanish translations, browser tours, readmes, `docs/module-names.md` entries | R31, R83, R90–R92                    | A8, B13, E17, F1–F3   | T2, O2; H3 I8, I9                             | —            |
@@ -939,7 +1036,7 @@ also in `.fleet/questions.md`.
   P1, P2), so that H10 can use it too. _Default: yes; the alternative is a small module
   `l10n_do_payroll_base_pay` that the four modules depend on._
 - **Q2. Professional review.** Will a Dominican labour lawyer and an accountant review
-  decisions D11–D25 and table R11 before the modules leave "Alpha"? _Default: the
+  decisions D11–D26 and table R11 before the modules leave "Alpha"? _Default: the
   modules stay "Alpha" and their readmes say each company answers the decisions with its
   own adviser._
 - **Q3. Commissions as ordinary salary.** H3 flags `DO_COM` as ordinary salary, so
@@ -970,7 +1067,7 @@ also in `.fleet/questions.md`.
   of art. 32 does not list it. _Default: CT art. 85 (a law prevails over a decree),
   listed in R11._
 
-## Appendix A. Decisions D11 to D25
+## Appendix A. Decisions D11 to D26
 
 Each follows H3's mechanism (R10). "Needed when" is the condition under which a payslip
 stops without an answer. The question in Spanish is the one the UI shows.
@@ -992,6 +1089,11 @@ stops without an answer. The question in Spanish is the one the UI shows.
 | D23  | termination | ¿Se paga la fracción de año en la asistencia económica?                                             | **solo_anios_completos**: art. 82 pays per completed year and, unlike art. 80, has no fraction rule [S1]. **fraccion_por_analogia**: a fraction over 3 months pays 5 days, over 6 months 10 days, art. 82's own amounts for short service, applied to the fraction by analogy with the last paragraphs of CT art. 80 [S1].                                                                                                              | assistance with service of at least 1 year plus more than 3 months           |
 | D24  | termination | ¿Cómo se calcula la cesantía por servicio anterior al 29 de mayo de 1992?                           | **quince_dias**: completed years before that date at 15 days each; the rest of the service by art. 80 ordinals 3–4 and the fraction rule, the rate set by total service (CT art. 80 last paragraph) [S1]. **monto_manual**: the company enters the amount with its adviser's note; no regulation sets the computation for mixed periods [S1].                                                                                           | service starting before 1992-05-29                                           |
 | D25  | termination | Cuando el trabajador no dio el preaviso, ¿se descuenta de la liquidación?                           | **no_descontar**: wages and the worker's credits may be reduced only by deductions the law authorises (CT arts. 200, 201); none names this indemnity [S1]. **descontar**: the party that omits notice owes the other an indemnity equal to the notice pay (CT art. 79) [S1].                                                                                                                                                            | `desahucio_trabajador` with fewer notice days given than required            |
+| D26  | overtime    | ¿Las horas nocturnas trabajadas en un día feriado o en el descanso semanal reciben también el aumento por trabajo nocturno? | **con_aumento**: the increase of art. 204 is paid on every night hour, holiday and weekly-rest hours included, as R11 reads each surcharge on the normal hourly value and adds them up (CT arts. 164, 204, 205). **sin_aumento**: the pay that arts. 205 and 164 set for work on a holiday or on the weekly rest is read as the whole pay of those hours, and the increase of art. 204 is not added to it (CT arts. 164, 204, 205). | a week with holiday hours, or weekly-rest hours paid by the worker's choice, that get the night increase by D15 |
+
+D26 was added by the implementation session of issue #347, which has no web access:
+its two options are built only from the articles this spec already cites for R44–R46,
+no source was read for it, and the professional review of Q2 covers it.
 
 ## Appendix B. Pay items, flags and accounts
 
@@ -1048,6 +1150,11 @@ Messages (placeholders in `{}`); H3's D-E4 is used for unanswered decisions.
 - **H-W3** "La hoja de horas de {empleado} de la semana del {fecha} no está aprobada y
   no se pagó."
 - **H-I1** "Descanso compensatorio elegido por el trabajador por el {fecha}."
+- **H-W4** "La asistencia de {empleado} del {fecha} cambió después de que la nómina
+  {nómina} pagó la hoja de la semana del {semana}: antes {antes} horas ({intervalo
+  anterior}), ahora {después} horas ({intervalo nuevo}). No se pagó ni se descontó
+  nada: decida si corresponde un ajuste." An interval reads "13:00–19:00", with the date
+  of its end when it ends on another day; none reads "ninguno".
 - **V-W1** "Las vacaciones de {empleado} empiezan el {fecha}; se pagan a más tardar el
   día anterior (CT art. 181)."
 - **V-W2** "{empleado} tiene {días} días de vacaciones adquiridos el {fecha} sin
@@ -1079,7 +1186,8 @@ Messages (placeholders in `{}`); H3's D-E4 is used for unanswered decisions.
 
 Menus, documents and labels: "Nómina › Navidad › Nómina de Navidad", "Diferencias",
 "Crear complemento", "Pagar la doceava parte sin tope", "Constancia de salario de
-Navidad"; "Nómina › Horas › Hojas de horas", "Aprobar", "Pago", "Descanso
+Navidad"; "Nómina › Horas › Hojas de horas", "Cambios después del pago", "Pausa máxima dentro de
+una jornada (horas)", "Aprobar", "Pago", "Descanso
 compensatorio", "Nómina › Informes › Horas extraordinarias (DGT-2)"; "Vacaciones",
 "Saldo inicial", "Pagar vacaciones", "Pago de vacaciones", "Nómina › Vacaciones ›
 Vacaciones pendientes", "Plan anual de vacaciones"; "Nómina › Terminaciones", "Motivo",
