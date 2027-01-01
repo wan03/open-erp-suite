@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <!-- Copyright 2027 open-erp-suite contributors
      License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
-<!-- R60, R90: payroll officers read every employee's vacations and their
-     allocations, to list the pending ones. -->
+<!-- R55, R60, R90: payroll officers read every employee's vacations and their
+     allocations, to pay them and to list the pending ones. -->
 <odoo>
     <record id="rule_vacation_leave_payroll" model="ir.rule">
         <field name="name">Vacations: payroll officers</field>

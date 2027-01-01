@@ -32,4 +32,73 @@
             name="basis"
         >The Saturday morning is a working day (Labour Code arts. 147 and 177, "working days").</field>
     </record>
+    <record id="decision_d19" model="l10n_do.payroll.decision">
+        <field name="code">D19</field>
+        <field name="sequence">19</field>
+        <field
+            name="question"
+        >With variable ordinary pay, which daily salary pays the vacation?</field>
+        <field
+            name="condition"
+        >The employee had ordinary pay other than the wage in the 12 months before the vacation.</field>
+    </record>
+    <record id="decision_d19_salario_fijo" model="l10n_do.payroll.decision.option">
+        <field name="decision_id" ref="decision_d19" />
+        <field name="code">salario_fijo</field>
+        <field name="sequence">1</field>
+        <field name="name">The agreed monthly wage ÷ 23.83</field>
+        <field name="basis">Regulation 258-93 art. 32 d.</field>
+    </record>
+    <record id="decision_d19_ultimo_mes" model="l10n_do.payroll.decision.option">
+        <field name="decision_id" ref="decision_d19" />
+        <field name="code">ultimo_mes</field>
+        <field name="sequence">2</field>
+        <field
+            name="name"
+        >The ordinary salary of the last full month before the vacation ÷ 23.83</field>
+        <field
+            name="basis"
+        >Regulation 258-93 art. 32 d, the salaries earned in the month.</field>
+    </record>
+    <record id="decision_d19_promedio" model="l10n_do.payroll.decision.option">
+        <field name="decision_id" ref="decision_d19" />
+        <field name="code">promedio_12_meses</field>
+        <field name="sequence">3</field>
+        <field
+            name="name"
+        >The ordinary salary of the last 12 full months ÷ 12 ÷ 23.83</field>
+        <field
+            name="basis"
+        >By analogy with Labour Code art. 183 and Regulation 258-93 art. 14.</field>
+    </record>
+    <record id="decision_d20" model="l10n_do.payroll.decision">
+        <field name="code">D20</field>
+        <field name="sequence">20</field>
+        <field
+            name="question"
+        >When is proportional vacation paid for an incomplete year of service?</field>
+        <field
+            name="condition"
+        >A settlement with more than 5 months since the last anniversary or the start.</field>
+    </record>
+    <record id="decision_d20_siempre" model="l10n_do.payroll.decision.option">
+        <field name="decision_id" ref="decision_d20" />
+        <field name="code">escala_180_siempre</field>
+        <field name="sequence">1</field>
+        <field
+            name="name"
+        >For the incomplete year in progress at the end, whatever the years served</field>
+        <field name="basis">Labour Code arts. 179, 180 and 184.</field>
+    </record>
+    <record id="decision_d20_primer_anio" model="l10n_do.payroll.decision.option">
+        <field name="decision_id" ref="decision_d20" />
+        <field name="code">escala_180_primer_anio</field>
+        <field name="sequence">2</field>
+        <field
+            name="name"
+        >Only when the first year was not completed; later, only completed years</field>
+        <field
+            name="basis"
+        >Labour Code art. 178: the right is acquired for each completed year.</field>
+    </record>
 </odoo>

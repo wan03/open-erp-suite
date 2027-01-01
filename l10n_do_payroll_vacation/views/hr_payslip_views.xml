@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2027 open-erp-suite contributors
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<!-- R54, R55: the vacations a payslip pays, with their days and daily rate. -->
+<odoo>
+    <record id="hr_payslip_view_form" model="ir.ui.view">
+        <field name="name">hr.payslip.form.l10n_do_vacation</field>
+        <field name="model">hr.payslip</field>
+        <field name="inherit_id" ref="payroll.hr_payslip_view_form" />
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside">
+                <page
+                    name="l10n_do_vacations"
+                    string="Vacations paid"
+                    invisible="not l10n_do_vacation_leave_ids"
+                >
+                    <field name="l10n_do_vacation_leave_ids" readonly="1">
+                        <list>
+                            <field name="request_date_from" string="From" />
+                            <field name="request_date_to" string="To" />
+                            <field name="number_of_days" string="Days" />
+                            <field name="l10n_do_vacation_days_credit" />
+                            <field name="l10n_do_vacation_days_paid" />
+                            <field name="l10n_do_vacation_daily_rate" />
+                            <field name="l10n_do_vacation_amount" sum="Total" />
+                        </list>
+                    </field>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

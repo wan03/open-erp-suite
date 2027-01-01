@@ -1,8 +1,14 @@
 # Copyright 2027 open-erp-suite contributors
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
 """Vacation leaves (section D of specs/l10n_do_payroll_statutory_pay.md): their
-days counted in working days with decision D18 (R53) and their warnings
-(R60)."""
+days counted in working days with decision D18 (R53), their payment (R55), the
+days they take from the regular payslips (R57) and their warnings (R60).
+
+A paid vacation can still be shortened, refused or cancelled: the days paid and
+not taken are kept as days paid in advance, and the next vacation the employee
+is paid uses them first, so that no vacation day is paid twice (issue #344).
+Days that a confirmed regular payslip already took out of the pay, or paid,
+cannot change: that payslip is reversed first."""
 
 from datetime import datetime, time, timedelta
 
@@ -10,6 +16,7 @@ from dateutil.relativedelta import relativedelta
 from pytz import timezone, utc
 
 from odoo import api, fields, models
+from odoo.exceptions import UserError
 
 from odoo.addons.l10n_do_payroll.models.engine import ZERO, dec
 from odoo.addons.l10n_do_payroll.models.paid_time import Schedule
@@ -23,6 +30,16 @@ SATURDAY = 5
 WEEK = 7
 # R60 (c): minors take their vacation in one piece.
 ADULT_AGE = 18
+# The fields whose change moves the days a vacation takes from the pay (R57).
+DAY_FIELDS = {
+    "request_date_from",
+    "request_date_to",
+    "date_from",
+    "date_to",
+    "state",
+    "employee_id",
+    "holiday_status_id",
+}
 ACTIVE_STATES = ("confirm", "validate1", "validate")
 
 
@@ -132,9 +149,101 @@ class HrLeave(models.Model):
     l10n_do_vacation = fields.Boolean(
         related="holiday_status_id.l10n_do_vacation", string="Dominican vacation"
     )
+    l10n_do_vacation_payslip_id = fields.Many2one(
+        "hr.payslip",
+        string="Paid by",
+        readonly=True,
+        copy=False,
+        index=True,
+        ondelete="set null",
+        help="The payslip that pays this vacation.",
+    )
+    l10n_do_vacation_pay_date = fields.Date(
+        string="Vacation pay date", readonly=True, copy=False
+    )
+    l10n_do_vacation_paid = fields.Boolean(
+        string="Vacation paid",
+        compute="_compute_l10n_do_vacation_paid",
+        help="The payslip that pays the vacation is confirmed and not reversed.",
+    )
+    l10n_do_vacation_payable = fields.Boolean(
+        string="Vacation to pay", compute="_compute_l10n_do_vacation_paid"
+    )
+    l10n_do_vacation_days_paid = fields.Float(
+        string="Days paid",
+        digits=(16, 2),
+        readonly=True,
+        copy=False,
+        help="The days of this vacation its payslip pays.",
+    )
+    l10n_do_vacation_days_credit = fields.Float(
+        string="Days paid before",
+        digits=(16, 2),
+        readonly=True,
+        copy=False,
+        help="Days of this vacation that an earlier vacation pay already paid, "
+        "because that vacation was shortened or cancelled after it was paid.",
+    )
+    l10n_do_vacation_daily_rate = fields.Float(
+        string="Daily rate of the vacation", digits=(16, 6), readonly=True, copy=False
+    )
+    l10n_do_vacation_amount = fields.Float(
+        string="Vacation pay", digits="Payroll", readonly=True, copy=False
+    )
     l10n_do_vacation_warnings = fields.Text(
         string="Vacation warnings", compute="_compute_l10n_do_vacation_warnings"
     )
+    l10n_do_vacation_approved_from = fields.Date(
+        string="Approved from",
+        readonly=True,
+        copy=False,
+        help="First day of the vacation when it was last approved.",
+    )
+    l10n_do_vacation_approved_to = fields.Date(
+        string="Approved until",
+        readonly=True,
+        copy=False,
+        help="Last day of the vacation when it was last approved.",
+    )
+
+    # Payment ----------------------------------------------------------------------
+
+    def _l10n_do_payment_counts(self):
+        """Whether the payslip linked to the vacation pays it: it is not
+        cancelled, reversed or a refund."""
+        self.ensure_one()
+        slip = self.sudo().l10n_do_vacation_payslip_id
+        return bool(
+            slip
+            and slip.state != "cancel"
+            and not slip.credit_note
+            and not slip.l10n_do_reversed
+        )
+
+    @api.depends(
+        "state",
+        "holiday_status_id",
+        "l10n_do_vacation_payslip_id.state",
+        "l10n_do_vacation_payslip_id.l10n_do_reversed",
+    )
+    def _compute_l10n_do_vacation_paid(self):
+        for leave in self:
+            counts = leave._l10n_do_payment_counts()
+            leave.l10n_do_vacation_paid = (
+                counts and leave.sudo().l10n_do_vacation_payslip_id.state == "done"
+            )
+            leave.l10n_do_vacation_payable = (
+                leave.holiday_status_id.l10n_do_vacation
+                and leave.state == "validate"
+                and not counts
+            )
+
+    def _l10n_do_taken(self):
+        """Whether the vacation still takes its days (not refused or
+        cancelled)."""
+        self.ensure_one()
+        return self.state in ACTIVE_STATES
+
     # R53: days ----------------------------------------------------------------------
 
     def _l10n_do_vacation_calendar(self):
@@ -192,7 +301,7 @@ class HrLeave(models.Model):
         return self._l10n_do_vacation_counter().count(start, end, d18)
 
     def l10n_do_vacation_days_by_month(self):
-        """R53: the vacation days of each calendar month the leave touches, as
+        """R57: the vacation days of each calendar month the leave touches, as
         {first day of the month: days}."""
         self.ensure_one()
         result = {}
@@ -237,6 +346,177 @@ class HrLeave(models.Model):
             if leave.holiday_status_id.l10n_do_vacation and leave.employee_id:
                 leave._l10n_do_d18()
 
+    def _l10n_do_days_kept(self, date_from, date_to):
+        """R53, R57: a vacation takes no public holiday from the pay: the
+        monthly salary pays it as paid rest."""
+        kept = super()._l10n_do_days_kept(date_from, date_to)
+        if self.holiday_status_id.l10n_do_vacation:
+            start = max(date_from, self.request_date_from)
+            end = min(date_to, self.request_date_to)
+            kept |= public_holidays(self._l10n_do_vacation_calendar(), start, end)
+        return kept
+
+    # R57: days that confirmed regular payslips settled ----------------------------
+
+    def _l10n_do_pay_days(self):
+        """The days this vacation takes from the regular pay now."""
+        self.ensure_one()
+        if not (
+            self.holiday_status_id.l10n_do_vacation
+            and self.state == "validate"
+            and self.request_date_from
+            and self.request_date_to
+        ):
+            return set()
+        kept = self._l10n_do_days_kept(self.request_date_from, self.request_date_to)
+        return set(days_between(self.request_date_from, self.request_date_to)) - kept
+
+    def _l10n_do_settled_payslips(self, days):
+        """The employee's confirmed regular Dominican payslips, not reversed,
+        whose period holds one of ``days``."""
+        self.ensure_one()
+        if not days:
+            return self.env["hr.payslip"]
+        return (
+            self.env["hr.payslip"]
+            .sudo()
+            .search(
+                [
+                    ("employee_id", "=", self.employee_id.id),
+                    ("state", "=", "done"),
+                    ("credit_note", "=", False),
+                    ("l10n_do_reversed", "=", False),
+                    ("l10n_do_payslip_kind", "=", "regular"),
+                    ("date_from", "<=", max(days)),
+                    ("date_to", ">=", min(days)),
+                ]
+            )
+            .filtered(
+                lambda slip: any(slip.date_from <= day <= slip.date_to for day in days)
+            )
+        )
+
+    def _l10n_do_approved_days(self):
+        """The days the vacation took from the regular pay when it was last
+        approved."""
+        self.ensure_one()
+        if not self.l10n_do_vacation_approved_from:
+            return self._l10n_do_pay_days()
+        start = self.l10n_do_vacation_approved_from
+        end = self.l10n_do_vacation_approved_to
+        return set(days_between(start, end)) - self._l10n_do_days_kept(start, end)
+
+    def write(self, vals):
+        """Days that a confirmed regular payslip already took out of the pay
+        cannot move. A vacation is changed in Community by sending it back to
+        approval, editing it and approving it again, so the check compares the
+        days of the last approval with the days when the vacation is approved,
+        refused or cancelled again."""
+        if not DAY_FIELDS & set(vals) or self.env.context.get("l10n_do_vacation_sync"):
+            return super().write(vals)
+        vacations = self.filtered(
+            lambda leave: leave.holiday_status_id.l10n_do_vacation
+        )
+        before = {
+            leave.id: leave._l10n_do_approved_days()
+            for leave in vacations
+            if leave.l10n_do_vacation_approved_from or leave.state == "validate"
+        }
+        res = super().write(vals)
+        for leave in vacations | self.filtered(
+            lambda leave: leave.holiday_status_id.l10n_do_vacation
+        ):
+            if leave.state in ("confirm", "validate1"):
+                continue
+            changed = before.get(leave.id, set()) ^ leave._l10n_do_pay_days()
+            settled = leave._l10n_do_settled_payslips(changed)
+            if settled:
+                raise UserError(
+                    self.env._(
+                        "The vacation of %(employee)s changes days of periods "
+                        "whose regular payslip is confirmed: %(payslips)s. "
+                        "Reverse those payslips first.",
+                        employee=leave.employee_id.name,
+                        payslips=", ".join(
+                            settled.mapped(lambda slip: slip._l10n_do_label())
+                        ),
+                    )
+                )
+            approved = leave.state == "validate"
+            leave.with_context(l10n_do_vacation_sync=True).write(
+                {
+                    "l10n_do_vacation_approved_from": approved
+                    and leave.request_date_from,
+                    "l10n_do_vacation_approved_to": approved and leave.request_date_to,
+                }
+            )
+        return res
+
+    @api.ondelete(at_uninstall=False)
+    def _unlink_except_l10n_do_paid(self):
+        for leave in self:
+            if leave._l10n_do_payment_counts():
+                raise UserError(
+                    self.env._(
+                        "The vacation of %(employee)s is paid by %(payslip)s: refuse "
+                        "or cancel it instead of deleting it.",
+                        employee=leave.employee_id.name,
+                        payslip=leave.l10n_do_vacation_payslip_id._l10n_do_label(),
+                    )
+                )
+
+    # R55: "Pagar vacaciones" --------------------------------------------------------
+
+    def action_l10n_do_pay_vacation(self):
+        """R55: the form that pays the vacation."""
+        self.ensure_one()
+        self._l10n_do_check_payable()
+        return {
+            "type": "ir.actions.act_window",
+            "name": self.env._("Pay vacation"),
+            "res_model": "l10n_do.payroll.vacation.pay",
+            "view_mode": "form",
+            "views": [(False, "form")],
+            "target": "new",
+            "context": {"default_leave_id": self.id},
+        }
+
+    def _l10n_do_check_payable(self):
+        """R55: an approved vacation, paid once."""
+        self.ensure_one()
+        if not self.holiday_status_id.l10n_do_vacation:
+            raise UserError(self.env._("Only a vacation can be paid as a vacation."))
+        if self.state != "validate":
+            raise UserError(
+                self.env._(
+                    "The vacation of %(employee)s is not approved yet.",
+                    employee=self.employee_id.name,
+                )
+            )
+        if self._l10n_do_payment_counts():
+            raise UserError(
+                self.env._(
+                    "The vacation of %(employee)s from %(date)s is already paid by "
+                    "%(payslip)s.",
+                    employee=self.employee_id.name,
+                    date=self.request_date_from.strftime("%d/%m/%Y"),
+                    payslip=self.sudo().l10n_do_vacation_payslip_id._l10n_do_label(),
+                )
+            )
+
+    def _l10n_do_late_message(self, pay_date):
+        """V-W1 when ``pay_date`` is after the day before the vacation (CT art.
+        181), else None."""
+        self.ensure_one()
+        if pay_date and pay_date < self.request_date_from:
+            return None
+        return self.env._(
+            "The vacation of %(employee)s starts on %(date)s; it is paid at the "
+            "latest the day before (Labour Code art. 181).",
+            employee=self.employee_id.name,
+            date=self.request_date_from.strftime("%d/%m/%Y"),
+        )
+
     # R60 (b), (c): warnings ---------------------------------------------------------
 
     @api.depends(
@@ -275,7 +555,8 @@ class HrLeave(models.Model):
         return first, start + relativedelta(years=years + 1) - ONE_DAY
 
     def _l10n_do_warnings(self):
-        """(code, message) of the warnings of R60 (b) and (c)."""
+        """(code, message) of the warnings of R60 (b) and (c) and, for an
+        approved vacation that has started unpaid, V-W1."""
         self.ensure_one()
         warnings = []
         employee = self.employee_id.sudo()
@@ -318,6 +599,12 @@ class HrLeave(models.Model):
                         ),
                     )
                 )
+        if (
+            self.state == "validate"
+            and not self._l10n_do_payment_counts()
+            and fields.Date.context_today(self) >= start
+        ):
+            warnings.append(("V-W1", self._l10n_do_late_message(None)))
         return warnings
 
     def _l10n_do_period_label(self):

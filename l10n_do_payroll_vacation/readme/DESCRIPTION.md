@@ -14,6 +14,20 @@ It covers:
 - warnings for vacations acquired more than six months ago and not taken, for a first
   vacation of the service year shorter than a week, and for a minor who splits their
   vacation; warnings never block;
-- the yearly vacation plan per company, as PDF or spreadsheet.
+- the yearly vacation plan per company, as PDF or spreadsheet;
+- "Pagar vacaciones": an approved vacation is paid once, before it starts, on an
+  off-cycle payslip "Pago de vacaciones" (which also pays the salary of the period up to
+  the day before the vacation) or on a regular payslip; the regular payslips then take
+  the vacation days out of the paid time, period by period;
+- the daily rate: the ordinary monthly salary ÷ 23.83, and, when the employee had
+  commissions or other variable ordinary pay, the rule the company chose (decision
+  D19);
+- days paid and then not taken, because the vacation was shortened or cancelled, are
+  used first by the next vacation pay;
+- unused vacation on termination, with the proportional part of the year in progress
+  as the company decides (decision D20), as the pay item `DO_VAC_NOD` a settlement
+  payslip uses.
 
-Vacation pay comes in the next step of the module.
+It adds two small hooks to `l10n_do_payroll`: the leave types whose days come out of the
+paid time, and the days of a leave that stay paid (the public holidays inside a
+vacation).

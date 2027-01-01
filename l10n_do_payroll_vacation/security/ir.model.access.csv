@@ -1,3 +1,4 @@
 id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_vacation_pay_user,vacation pay user,model_l10n_do_payroll_vacation_pay,payroll.group_payroll_user,1,1,1,1
 access_vacation_opening_manager,vacation opening manager,model_l10n_do_payroll_vacation_opening,payroll.group_payroll_manager,1,1,1,1
 access_vacation_plan_user,vacation plan user,model_l10n_do_payroll_vacation_plan,payroll.group_payroll_user,1,1,1,1

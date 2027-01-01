@@ -2,7 +2,7 @@
 <!-- Copyright 2027 open-erp-suite contributors
      License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
 <!-- R50: the leave type "Vacaciones", in days, with allocations, TSS change code
-     VC. -->
+     VC. Its days come out of the paid time of the regular payslips (R57). -->
 <odoo noupdate="1">
     <record id="leave_type_vacation" model="hr.leave.type">
         <field name="name">Vacation</field>

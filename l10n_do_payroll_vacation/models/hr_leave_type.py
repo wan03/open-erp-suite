@@ -4,6 +4,9 @@
 
 from odoo import api, fields, models
 
+VACATION_CODE = "DO_VC"
+
+
 class HrLeaveType(models.Model):
     _inherit = "hr.leave.type"
 
@@ -12,6 +15,12 @@ class HrLeaveType(models.Model):
         help="The paid yearly vacation of the Labour Code: earned on each "
         "anniversary, counted in working days and paid before it starts.",
     )
+
+    @api.model
+    def _l10n_do_paid_time_codes(self):
+        """R57: the days of a vacation come out of the paid time of the regular
+        payslips, as any leave."""
+        return super()._l10n_do_paid_time_codes() + [VACATION_CODE]
 
     @api.model
     def _l10n_do_vacation_type(self):

@@ -3,5 +3,7 @@ from . import test_days
 from . import test_checks
 from . import test_plan
 from . import test_opening
+from . import test_pay
+from . import test_paid_once
 from . import test_spanish
 from . import test_tours

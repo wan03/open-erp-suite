@@ -1,7 +1,7 @@
 # Copyright 2027 open-erp-suite contributors
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
 """Browser journeys of the vacation screens, in Spanish: the opening balance
-and the pending vacations (R52, R60)."""
+and the pending vacations (R52, R60), and "Pagar vacaciones" (R55)."""
 
 from odoo import Command
 from odoo.tests import HttpCase, tagged
@@ -57,3 +57,48 @@ class TestVacationTours(DoPayrollData, HttpCase):
         self.start_tour(
             "/odoo", "l10n_do_vacation_pending_tour", login="nomina_oficial"
         )
+
+    def test_pay_vacation(self):
+        """R55, R54: the payroll officer opens Lucía's approved vacation of 2
+        to 6 March 2026, pays it with "Pagar vacaciones" on an off-cycle
+        payslip dated the day before, and the payslip pays 5 days ×
+        2,517.834662. Lucía has no department, so OCA's record rules let the
+        officer pay her (H3 R92)."""
+        # The spec's common answers (statutory pay spec, section 7).
+        for code, option in (
+            ("D1", "horas"),
+            ("D2", "ninguno"),
+            ("D6", "anualizar_todo"),
+            ("D7", "si"),
+        ):
+            self.answer(code, option, D(2025, 1, 1))
+        lucia = self._employee("Lucía Prueba Mota", 60000.0)
+        self.env["hr.employee"].l10n_do_create_vacation_allocations(
+            D(2026, 1, 1), employees=lucia
+        )
+        leave = (
+            self.env["hr.leave"]
+            .with_context(leave_fast_create=True)
+            .create(
+                {
+                    "name": "Vacaciones de prueba",
+                    "employee_id": lucia.id,
+                    "holiday_status_id": self.vacation_type.id,
+                    "request_date_from": D(2026, 3, 2),
+                    "request_date_to": D(2026, 3, 6),
+                }
+            )
+        )
+        leave.action_approve()
+        self.start_tour(
+            f"/odoo/hr.leave/{leave.id}",
+            "l10n_do_vacation_pay_tour",
+            login="nomina_oficial",
+        )
+        slip = leave.l10n_do_vacation_payslip_id
+        self.assertEqual(
+            (slip.l10n_do_payslip_kind, slip.l10n_do_pay_date, slip.state),
+            ("vacation", D(2026, 3, 1), "verify"),
+        )
+        vacation = slip.line_ids.filtered(lambda line: line.code == "DO_VAC")
+        self.assertAlmostEqual(vacation.total, 12589.17, places=2)

@@ -30,6 +30,9 @@
   R70, test 30 and Appendix D changes to the spec that the issue asked for, from the
   issue and `specs/l10n_do_payroll_filings.md` R48 and Q2 only, without reading any
   source)
+- Implementation session of issue #344: 1f2b10b2-f774-4a3d-856f-2c765f2c1bcf,
+  2027-01-01 (two hooks for `l10n_do_payroll_vacation`, statutory pay V2 R57: the leave
+  types whose days leave the paid time, and the days of a leave that stay paid)
 - Reused code: none copied. The module inherits OCA `payroll` and `payroll_account` 19.0
   (LGPL-3, read from their released wheels; the entry of a payslip is built with
   `payroll_account`'s own line helpers), this repository's `base_time_parameter`,

@@ -11,6 +11,10 @@ from .common import MODULE, DoVacationCase
 
 QUESTIONS = {
     "D18": "¿Cómo cuenta un sábado de media jornada en los días de vacaciones?",
+    "D19": "Con pagos ordinarios variables, ¿qué salario diario se usa para las "
+    "vacaciones?",
+    "D20": "¿Cuándo se pagan vacaciones proporcionales por un año de servicio "
+    "incompleto?",
 }
 
 
@@ -29,8 +33,8 @@ class TestSpanish(DoVacationCase):
         )
 
     def test_decisions(self):
-        """Appendix A: the question of D18, in Spanish, with its options in
-        the spec's order."""
+        """Appendix A: the questions of D18 to D20, in Spanish, with their
+        options in the spec's order."""
         Decision = self.es(self.env["l10n_do.payroll.decision"])
         for code, question in QUESTIONS.items():
             with self.subTest(code=code):
@@ -40,6 +44,14 @@ class TestSpanish(DoVacationCase):
         self.assertEqual(
             Decision.search([("code", "=", "D18")]).option_ids.mapped("code"),
             ["medio_dia", "dia_completo"],
+        )
+        self.assertEqual(
+            Decision.search([("code", "=", "D19")]).option_ids.mapped("code"),
+            ["salario_fijo", "ultimo_mes", "promedio_12_meses"],
+        )
+        self.assertEqual(
+            Decision.search([("code", "=", "D20")]).option_ids.mapped("code"),
+            ["escala_180_siempre", "escala_180_primer_anio"],
         )
 
     def test_menus_and_labels(self):

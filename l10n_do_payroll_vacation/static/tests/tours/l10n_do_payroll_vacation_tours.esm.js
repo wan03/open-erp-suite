@@ -87,3 +87,36 @@ registry.category("web_tour.tours").add("l10n_do_vacation_pending_tour", {
         },
     ],
 });
+
+/* R55: the payroll officer pays an approved vacation with an off-cycle payslip. */
+registry.category("web_tour.tours").add("l10n_do_vacation_pay_tour", {
+    steps: () => [
+        {
+            content: "Pagar vacaciones",
+            trigger: ".o_form_view button[name=action_l10n_do_pay_vacation]:contains(Pagar vacaciones)",
+            run: "click",
+        },
+        {
+            content: "El formulario de pago está en español",
+            trigger: ".modal label:contains(Pagar con)",
+        },
+        {
+            content: "La fecha de pago propuesta es el día antes de las vacaciones",
+            trigger: ".modal .o_field_widget[name=pay_date] .o_input:contains(1 mar de 2026)",
+        },
+        {
+            content: "Pagar",
+            trigger: ".modal button[name=action_pay]",
+            run: "click",
+        },
+        {
+            content: "La nómina complementaria muestra las vacaciones pagadas",
+            trigger: ".o_form_view .o_notebook a:contains(Vacaciones pagadas)",
+            run: "click",
+        },
+        {
+            content: "Las vacaciones están en la nómina",
+            trigger: ".o_form_view .o_field_widget[name=l10n_do_vacation_leave_ids] .o_data_row:contains(12,589.17)",
+        },
+    ],
+});
