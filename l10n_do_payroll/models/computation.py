@@ -678,7 +678,7 @@ class DoComputation:
         return {"reported": reported, "added": added}
 
     def _check_identity(self):
-        """R70: the employee's identity documents (D-C1 to D-C4)."""
+        """R70: the employee's identity documents (D-C1 to D-C4, D-C10)."""
         employee = self.employee
         cedula, nss = employee.identification_id, employee.ssnid
         passport = employee.passport_id
@@ -690,7 +690,8 @@ class DoComputation:
                     employee=employee.name,
                 ),
             )
-        elif cedula and not employee.l10n_do_cedula_is_valid():
+            return
+        if cedula and not employee.l10n_do_cedula_is_well_formed():
             self.collector.check_error(
                 "D-C2",
                 self.env._(
@@ -699,7 +700,20 @@ class DoComputation:
                     employee=employee.name,
                 ),
             )
-        elif cedula and not nss:
+            return
+        if cedula and not employee.l10n_do_cedula_is_valid():
+            # Issue #333: TSS does not check the digit and real cédulas fail it.
+            self.collector.warning(
+                "D-C10",
+                self.env._(
+                    "The check digit of the cédula %(cedula)s of %(employee)s is "
+                    "not the expected one. Compare the number with the identity "
+                    "document.",
+                    cedula=cedula,
+                    employee=employee.name,
+                ),
+            )
+        if cedula and not nss:
             self.collector.warning(
                 "D-C3",
                 self.env._(

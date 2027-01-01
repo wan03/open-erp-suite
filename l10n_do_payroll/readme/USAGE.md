@@ -7,7 +7,9 @@
    it, with its start date, state and source.
 4. On each employee, fill in the cédula and NSS, and in the tab **Nómina dominicana**
    the additional dependants, the ISR withholding agent and any ISR credit notified by
-   the DGII.
+   the DGII. A cédula must have 11 digits; one whose check digit does not match only
+   gives a warning on the payslip, because some real cédulas fail it: compare the number
+   with the employee's identity document.
 5. Give the employee's version a monthly pay schedule and the structure "Nómina mensual
    RD", then create and compute the month's payslip. A payslip that lacks a figure or a
    decision stops and names every missing item; warnings and notes are in its tab

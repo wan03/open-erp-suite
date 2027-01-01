@@ -2383,6 +2383,14 @@ msgstr ""
 
 #. module: l10n_do_payroll
 #. odoo-python
+#: code:addons/l10n_do_payroll/models/computation.py:0
+msgid ""
+"The check digit of the cédula %(cedula)s of %(employee)s is not the expected "
+"one. Compare the number with the identity document."
+msgstr ""
+
+#. module: l10n_do_payroll
+#. odoo-python
 #: code:addons/l10n_do_payroll/models/payslip_control.py:0
 msgid "The content of this payslip changed after it was confirmed."
 msgstr ""
