@@ -79,8 +79,10 @@ class TestSelfAssessmentPrivate(AppraisalPeopleMixin, TransactionCase):
             return False
 
     def _stored(self, record=None):
+        """The text as stored, read as the system."""
         self.env.invalidate_all()
-        return str((record or self.appraisal).employee_feedback or "")
+        record = (record or self.appraisal).with_env(self.env)
+        return str(record.employee_feedback or "")
 
     def test_r327_draft_hidden_by_direct_calls(self):
         """#327: the draft is read by the employee and an appraisal HR officer
