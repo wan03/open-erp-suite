@@ -6,9 +6,9 @@
  * server API of I2 run once both halves of the module are joined.
  */
 
-import { registry } from "@web/core/registry";
+import {registry} from "@web/core/registry";
 
-import { dayNetwork } from "./day_network";
+import {dayNetwork} from "./day_network";
 
 const tours = registry.category("web_tour.tours");
 
@@ -82,8 +82,12 @@ function openOrder(name) {
 
 function backToDay() {
     return [
-        { content: "Back to the day", trigger: ".o_fsm_day_order .o_fsm_day_back", run: "click" },
-        { content: "The day list", trigger: ".o_fsm_day_list" },
+        {
+            content: "Back to the day",
+            trigger: ".o_fsm_day_order .o_fsm_day_back",
+            run: "click",
+        },
+        {content: "The day list", trigger: ".o_fsm_day_list"},
     ];
 }
 
@@ -117,7 +121,7 @@ function chooseOption(lineSelector, label) {
 
 function typeIn(selector, text) {
     return [
-        { content: `Type «${text}»`, trigger: selector, run: `edit ${text}` },
+        {content: `Type «${text}»`, trigger: selector, run: `edit ${text}`},
         {
             content: "Leave the field",
             trigger: selector,
@@ -131,7 +135,13 @@ function typeIn(selector, text) {
 /** Draws a stroke on the signature pad with pointer events, as a finger does. */
 async function drawSignature(canvas) {
     const box = canvas.getBoundingClientRect();
-    const common = { bubbles: true, cancelable: true, isPrimary: true, pointerId: 1, pointerType: "touch" };
+    const common = {
+        bubbles: true,
+        cancelable: true,
+        isPrimary: true,
+        pointerId: 1,
+        pointerType: "touch",
+    };
     const at = (x, y, buttons) => ({
         ...common,
         buttons,
@@ -165,7 +175,11 @@ function sign(name) {
             content: "The statement is shown",
             trigger: ".o_fsm_day_signature_statement",
         },
-        { content: "Name of the signer", trigger: ".o_fsm_day_signer_name", run: `edit ${name}` },
+        {
+            content: "Name of the signer",
+            trigger: ".o_fsm_day_signer_name",
+            run: `edit ${name}`,
+        },
         {
             content: "The customer signs",
             trigger: ".o_fsm_day_pad_canvas",
@@ -228,15 +242,15 @@ async function testPhoto() {
     context.fillStyle = "#333";
     context.fillRect(600, 450, 1200, 900);
     const blob = await new Promise((resolve) => canvas.toBlob(resolve, "image/png"));
-    return new File([blob], "filtro.png", { type: "image/png" });
+    return new File([blob], "filtro.png", {type: "image/png"});
 }
 
 /** Signs out and in through Community's session endpoints, inside the tour. */
 async function rpc(url, params) {
     const response = await fetch(url, {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ jsonrpc: "2.0", method: "call", params }),
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({jsonrpc: "2.0", method: "call", params}),
     });
     const body = await response.json();
     if (body.error) {
@@ -246,8 +260,8 @@ async function rpc(url, params) {
 }
 
 async function signInAs(login) {
-    const { db } = await rpc("/web/session/get_session_info", {});
-    await rpc("/web/session/authenticate", { db, login, password: login });
+    const {db} = await rpc("/web/session/get_session_info", {});
+    await rpc("/web/session/authenticate", {db, login, password: login});
 }
 
 // --- Tours -------------------------------------------------------------------
@@ -255,7 +269,7 @@ async function signInAs(login) {
 // Runs without the server API: the first opening on a phone with no signal.
 tours.add("fsm_day_first_open_offline", {
     steps: () => [
-        { content: "The page is there", trigger: ".o_fsm_day" },
+        {content: "The page is there", trigger: ".o_fsm_day"},
         block(),
         reload(),
         {
@@ -284,20 +298,32 @@ tours.add("fsm_day_50_normal_day", {
             trigger: `.o_fsm_day_section_late h2:contains("Atrasadas") ~ ${card("OS-0104")}`,
         },
         ...openOrder("OS-0101"),
-        { content: "Tap «Iniciar»", trigger: ".o_fsm_day_timer_action:contains(Iniciar)", run: "click" },
+        {
+            content: "Tap «Iniciar»",
+            trigger: ".o_fsm_day_timer_action:contains(Iniciar)",
+            run: "click",
+        },
         understoodLocation(),
-        { content: "The time runs", trigger: ".o_fsm_day_timer_action:contains(Pausar)" },
+        {content: "The time runs", trigger: ".o_fsm_day_timer_action:contains(Pausar)"},
         ...tapYes(Q1),
         ...typeIn(`${Q2} input`, "245.5"),
         ...chooseOption(Q3, "Limpio"),
-        { content: "Search a material", trigger: ".o_fsm_day_material_search", run: "edit Filtro" },
+        {
+            content: "Search a material",
+            trigger: ".o_fsm_day_material_search",
+            run: "edit Filtro",
+        },
         {
             content: "Choose «Filtro de aire 20x25»",
             trigger: '.o_fsm_day_product:contains("Filtro de aire 20x25")',
             run: "click",
         },
-        { content: "Quantity 1", trigger: ".o_fsm_day_material_qty_input", run: "edit 1" },
-        { content: "Add it", trigger: ".o_fsm_day_add_material:enabled", run: "click" },
+        {
+            content: "Quantity 1",
+            trigger: ".o_fsm_day_material_qty_input",
+            run: "edit 1",
+        },
+        {content: "Add it", trigger: ".o_fsm_day_add_material:enabled", run: "click"},
         {
             content: "The material is listed",
             trigger: '.o_fsm_day_material:contains("Filtro de aire 20x25")',
@@ -306,7 +332,7 @@ tours.add("fsm_day_50_normal_day", {
         ...completeOrder(),
         status("Todo enviado"),
         ...backToDay(),
-        { content: "«Completadas hoy»", trigger: ".o_fsm_day_done_toggle", run: "click" },
+        {content: "«Completadas hoy»", trigger: ".o_fsm_day_done_toggle", run: "click"},
         {
             content: "OS-0101 is completed today",
             trigger: `.o_fsm_day_section_done ${card("OS-0101")}`,
@@ -322,15 +348,24 @@ tours.add("fsm_day_51_signal_lost", {
         ...tapYes(Q1),
         ...typeIn(`${Q5} textarea`, "Compresor con ruido"),
         status("Sin conexión — 2 por enviar"),
-        { content: "Q1 not sent", trigger: `${Q1} .o_fsm_day_unsent:contains("Sin enviar")` },
-        { content: "Q5 not sent", trigger: `${Q5} .o_fsm_day_unsent:contains("Sin enviar")` },
+        {
+            content: "Q1 not sent",
+            trigger: `${Q1} .o_fsm_day_unsent:contains("Sin enviar")`,
+        },
+        {
+            content: "Q5 not sent",
+            trigger: `${Q5} .o_fsm_day_unsent:contains("Sin enviar")`,
+        },
         reload(),
         {
             content: "Still offline, with the date of the data",
             trigger:
                 '.o_fsm_day_offline:contains("Sin conexión. Datos del 15/03/2027 a las 08:00.")',
         },
-        { content: "Q1 is still «Sí»", trigger: `${Q1} .o_fsm_day_yes_no button.active:contains("Sí")` },
+        {
+            content: "Q1 is still «Sí»",
+            trigger: `${Q1} .o_fsm_day_yes_no button.active:contains("Sí")`,
+        },
         {
             content: "Q5 is still there",
             trigger: `${Q5} textarea`,
@@ -356,7 +391,10 @@ tours.add("fsm_day_52_photo_cut_off", {
     steps: () => [
         ...openOrder("OS-0101"),
         ...chooseOption(Q3, "Dañado"),
-        { content: "The photo question appears", trigger: `${Q4} .o_fsm_day_photo_notice` },
+        {
+            content: "The photo question appears",
+            trigger: `${Q4} .o_fsm_day_photo_notice`,
+        },
         status("Todo enviado"),
         {
             content: "The answer to the next request will be lost",
@@ -373,12 +411,12 @@ tours.add("fsm_day_52_photo_cut_off", {
                 const transfer = new DataTransfer();
                 transfer.items.add(await testPhoto());
                 input.files = transfer.files;
-                input.dispatchEvent(new Event("change", { bubbles: true }));
+                input.dispatchEvent(new Event("change", {bubbles: true}));
             },
         },
-        { content: "The photo is shown", trigger: `${Q4} .o_fsm_day_photo` },
+        {content: "The photo is shown", trigger: `${Q4} .o_fsm_day_photo`},
         status("Todo enviado"),
-        { content: "Sent", trigger: `${Q4}:not(:has(.o_fsm_day_unsent))` },
+        {content: "Sent", trigger: `${Q4}:not(:has(.o_fsm_day_unsent))`},
     ],
 });
 
@@ -399,7 +437,10 @@ tours.add("fsm_day_53_signature_offline", {
             content: "Still completed, to be sent",
             trigger: '.o_fsm_day_completion_queued:contains("Completada — por enviar")',
         },
-        { content: "Still signed", trigger: '.o_fsm_day_signed:contains("Pedro Almonte")' },
+        {
+            content: "Still signed",
+            trigger: '.o_fsm_day_signed:contains("Pedro Almonte")',
+        },
         ...backToDay(),
         {
             content: "The card says it too",
@@ -407,7 +448,7 @@ tours.add("fsm_day_53_signature_offline", {
         },
         unblock(),
         status("Todo enviado"),
-        { content: "«Completadas hoy»", trigger: ".o_fsm_day_done_toggle", run: "click" },
+        {content: "«Completadas hoy»", trigger: ".o_fsm_day_done_toggle", run: "click"},
         {
             content: "OS-0101 is completed today",
             trigger: `.o_fsm_day_section_done ${card("OS-0101")}`,
@@ -441,28 +482,34 @@ tours.add("fsm_day_55_order_taken_away", {
         ...openOrder("OS-0102"),
         block(),
         ...tapYes(Q1),
-        { content: "Not sent", trigger: `${Q1} .o_fsm_day_unsent` },
+        {content: "Not sent", trigger: `${Q1} .o_fsm_day_unsent`},
         {
             content: "The office gives OS-0102 to Luis",
             trigger: ".o_fsm_day",
             async run() {
                 await signInAs("marta.despacho");
-                const [order] = await rpc("/web/dataset/call_kw/fsm.order/search_read", {
-                    model: "fsm.order",
-                    method: "search_read",
-                    args: [[["name", "=", "OS-0102"]], ["id"]],
-                    kwargs: {},
-                });
-                const [luis] = await rpc("/web/dataset/call_kw/fsm.person/search_read", {
-                    model: "fsm.person",
-                    method: "search_read",
-                    args: [[["name", "=", "Luis Batista"]], ["id"]],
-                    kwargs: {},
-                });
+                const [order] = await rpc(
+                    "/web/dataset/call_kw/fsm.order/search_read",
+                    {
+                        model: "fsm.order",
+                        method: "search_read",
+                        args: [[["name", "=", "OS-0102"]], ["id"]],
+                        kwargs: {},
+                    }
+                );
+                const [luis] = await rpc(
+                    "/web/dataset/call_kw/fsm.person/search_read",
+                    {
+                        model: "fsm.person",
+                        method: "search_read",
+                        args: [[["name", "=", "Luis Batista"]], ["id"]],
+                        kwargs: {},
+                    }
+                );
                 await rpc("/web/dataset/call_kw/fsm.order/write", {
                     model: "fsm.order",
                     method: "write",
-                    args: [[order.id], { person_id: luis.id }],
+                    args: [[order.id], {person_id: luis.id}],
                     kwargs: {},
                 });
                 await signInAs("ana.tecnico");
@@ -485,8 +532,11 @@ tours.add("fsm_day_55_order_taken_away", {
             trigger: ".o_fsm_day_rejected_entry button:contains(Entendido)",
             run: "click",
         },
-        { content: "Nothing left to review", trigger: ".o_fsm_day_rejected:not(:has(.o_fsm_day_rejected_entry))" },
-        { content: "Back", trigger: ".o_fsm_day_rejected .o_fsm_day_back", run: "click" },
+        {
+            content: "Nothing left to review",
+            trigger: ".o_fsm_day_rejected:not(:has(.o_fsm_day_rejected_entry))",
+        },
+        {content: "Back", trigger: ".o_fsm_day_rejected .o_fsm_day_back", run: "click"},
         {
             content: "OS-0102 is no longer today",
             trigger: `.o_fsm_day_section_today:has(${card("OS-0101")}):not(:has(${card("OS-0102")}))`,
@@ -497,15 +547,15 @@ tours.add("fsm_day_55_order_taken_away", {
 // 56: only her own orders (run as Luis).
 tours.add("fsm_day_56_only_mine", {
     steps: () => [
-        { content: "OS-0103", trigger: `.o_fsm_day_list ${card("OS-0103")}` },
-        { content: "OS-0105", trigger: `.o_fsm_day_list ${card("OS-0105")}` },
+        {content: "OS-0103", trigger: `.o_fsm_day_list ${card("OS-0103")}`},
+        {content: "OS-0105", trigger: `.o_fsm_day_list ${card("OS-0105")}`},
         {
             content: "Nothing else",
             trigger: ".o_fsm_day_list",
             run() {
-                const names = [...document.querySelectorAll(".o_fsm_day_card_title")].map(
-                    (title) => title.textContent.trim().split(" ").pop()
-                );
+                const names = [
+                    ...document.querySelectorAll(".o_fsm_day_card_title"),
+                ].map((title) => title.textContent.trim().split(" ").pop());
                 if (names.sort().join(",") !== "OS-0103,OS-0105") {
                     throw new Error(`Luis sees ${names.join(", ")}`);
                 }
@@ -521,7 +571,8 @@ tours.add("fsm_day_56_only_mine", {
         },
         {
             content: "R39: not his order",
-            trigger: '.o_fsm_day_not_own:contains("Esta orden no está asignada a usted.")',
+            trigger:
+                '.o_fsm_day_not_own:contains("Esta orden no está asignada a usted.")',
         },
     ],
 });
@@ -533,7 +584,7 @@ tours.add("fsm_day_57_session_ended", {
         block(),
         ...tapYes(Q1),
         ...chooseOption(Q3, "Sucio"),
-        { content: "Two not sent", trigger: `${Q3} .o_fsm_day_unsent` },
+        {content: "Two not sent", trigger: `${Q3} .o_fsm_day_unsent`},
         {
             content: "Her session ends on the server",
             trigger: ".o_fsm_day",
@@ -555,15 +606,15 @@ tours.add("fsm_day_57_session_ended", {
             run: "click",
             expectUnloadPage: true,
         },
-        { content: "Login", trigger: "input#login", run: "edit ana.tecnico" },
-        { content: "Password", trigger: "input#password", run: "edit ana.tecnico" },
+        {content: "Login", trigger: "input#login", run: "edit ana.tecnico"},
+        {content: "Password", trigger: "input#password", run: "edit ana.tecnico"},
         {
             content: "Sign in",
             trigger: ".oe_login_form button[type=submit]",
             run: "click",
             expectUnloadPage: true,
         },
-        { content: "Back on the day screen", trigger: ".o_fsm_day" },
+        {content: "Back on the day screen", trigger: ".o_fsm_day"},
         status("Todo enviado"),
     ],
 });

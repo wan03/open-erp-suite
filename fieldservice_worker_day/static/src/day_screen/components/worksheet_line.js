@@ -4,11 +4,11 @@
  * with its counter, large options, photos with the company's notice.
  */
 
-import { Component, useState } from "@odoo/owl";
-import { _t } from "@web/core/l10n/translation";
-import { sprintf } from "@web/core/utils/strings";
+import {Component, useState} from "@odoo/owl";
+import {_t} from "@web/core/l10n/translation";
+import {sprintf} from "@web/core/utils/strings";
 
-import { answerValue, linePhotos } from "../model";
+import {answerValue, linePhotos} from "../model";
 
 export class WorksheetLine extends Component {
     static template = "fieldservice_worker_day.WorksheetLine";
@@ -20,7 +20,11 @@ export class WorksheetLine extends Component {
         const draft = this.ctl.draft(this.props.order.id, this.props.line.id);
         const value = answerValue(this.props.line);
         this.local = useState({
-            value: draft ? String(draft.raw ?? "") : value === null ? "" : String(value),
+            value: draft
+                ? String(draft.raw ?? "")
+                : value === null
+                  ? ""
+                  : String(value),
         });
     }
 
@@ -33,7 +37,11 @@ export class WorksheetLine extends Component {
     }
 
     isChosen(option) {
-        return this.value !== null && this.value !== undefined && Number(this.value) === option.id;
+        return (
+            this.value !== null &&
+            this.value !== undefined &&
+            Number(this.value) === option.id
+        );
     }
 
     get value() {
@@ -113,6 +121,10 @@ export class WorksheetLine extends Component {
     }
 
     removePhoto(photo) {
-        this.ctl.removePhoto(this.props.order.id, this.line.id, photo.client_id && photo.local ? photo.client_id : photo.id);
+        this.ctl.removePhoto(
+            this.props.order.id,
+            this.line.id,
+            photo.client_id && photo.local ? photo.client_id : photo.id
+        );
     }
 }

@@ -122,7 +122,9 @@ class TestDayScreenPage(HttpCase):
     def test_page_styles_compile(self):
         """The page's own bundle compiles: no style error shown on the phone."""
         response = self.url_open("/mi-dia/sw.js")
-        css = [url for url in self._sw_config(response)["cache"] if url.endswith(".css")]
+        css = [
+            url for url in self._sw_config(response)["cache"] if url.endswith(".css")
+        ]
         self.assertTrue(css)
         for url in css:
             text = self.url_open(url).text

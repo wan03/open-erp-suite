@@ -5,7 +5,7 @@
  * failure, 2, 4, 8, 16, 32 and then every 60 seconds later.
  */
 
-import { BATCH_TIMEOUT, BLOB_TIMEOUT } from "./transport";
+import {BATCH_TIMEOUT, BLOB_TIMEOUT} from "./transport";
 
 export const RETRY_DELAYS = [2000, 4000, 8000, 16000, 32000];
 export const RETRY_MAX_DELAY = 60000;
@@ -73,7 +73,7 @@ export class Sender {
     }
 
     /** Sends in `delay` ms (keeps an earlier planned sending). */
-    schedule(delay, { force = false } = {}) {
+    schedule(delay, {force = false} = {}) {
         if (this.stopped) {
             return;
         }
@@ -91,7 +91,7 @@ export class Sender {
             const forced = this.timerForce;
             this.timer = null;
             this.timerAt = null;
-            this.run({ force: forced });
+            this.run({force: forced});
         }, delay);
     }
 
@@ -100,13 +100,18 @@ export class Sender {
      * retry delay (R84); with it (retry timer, «Enviar ahora», back online), it
      * goes at once.
      */
-    run({ force = false } = {}) {
-        return this.ctl._track(this._run({ force }));
+    run({force = false} = {}) {
+        return this.ctl._track(this._run({force}));
     }
 
-    async _run({ force }) {
+    async _run({force}) {
         const ctl = this.ctl;
-        if (this.stopped || ctl.state.sessionExpired || ctl.state.phase === "gate" || ctl.state.storeError) {
+        if (
+            this.stopped ||
+            ctl.state.sessionExpired ||
+            ctl.state.phase === "gate" ||
+            ctl.state.storeError
+        ) {
             return;
         }
         if (this.running) {
@@ -115,12 +120,14 @@ export class Sender {
         }
         const now = this.platform.now();
         if (!force && now < this.nextAllowedAt) {
-            this.schedule(this.nextAllowedAt - now, { force: true });
+            this.schedule(this.nextAllowedAt - now, {force: true});
             return;
         }
         this.running = true;
         try {
-            await this.platform.withLock(`fsm_day_send:${ctl.storeName}`, () => this._sendAll());
+            await this.platform.withLock(`fsm_day_send:${ctl.storeName}`, () =>
+                this._sendAll()
+            );
         } finally {
             this.running = false;
             ctl.state.sending = false;
@@ -129,7 +136,7 @@ export class Sender {
         if (this.again && !this.stopped) {
             this.again = false;
             if (ctl.data.outbox.length && this.platform.now() >= this.nextAllowedAt) {
-                await this._run({ force: true });
+                await this._run({force: true});
             }
         }
         ctl.afterSending();
@@ -138,7 +145,11 @@ export class Sender {
     async _sendAll() {
         const ctl = this.ctl;
         for (;;) {
-            if (this.stopped || ctl.state.sessionExpired || ctl.state.phase === "gate") {
+            if (
+                this.stopped ||
+                ctl.state.sessionExpired ||
+                ctl.state.phase === "gate"
+            ) {
                 return;
             }
             const pending = await ctl.readOutbox();
@@ -160,7 +171,7 @@ export class Sender {
             } catch (error) {
                 if (!error || !error.kind) {
                     // The device store failed (R81): try again in a while.
-                    this.schedule(5000, { force: true });
+                    this.schedule(5000, {force: true});
                     return;
                 }
                 if (error.kind === "session") {
@@ -190,13 +201,15 @@ export class Sender {
     _failed(batch, error) {
         this.retryIds = batch.map((change) => change.id);
         const delay =
-            this.failures < RETRY_DELAYS.length ? RETRY_DELAYS[this.failures] : RETRY_MAX_DELAY;
+            this.failures < RETRY_DELAYS.length
+                ? RETRY_DELAYS[this.failures]
+                : RETRY_MAX_DELAY;
         this.failures++;
         this.nextAllowedAt = this.platform.now() + delay;
         if (error.kind === "network" || error.kind === "timeout") {
             this.ctl.onUnreachable();
         }
-        this.schedule(delay, { force: true });
+        this.schedule(delay, {force: true});
     }
 
     _nextBatch(pending) {
@@ -221,8 +234,13 @@ export class Sender {
             if (BLOB_KINDS.has(change.kind) || change.awaiting_location) {
                 break;
             }
-            const size = new TextEncoder().encode(JSON.stringify(wireChange(change))).length;
-            if (batch.length >= MAX_BATCH_CHANGES || (batch.length && bytes + size > MAX_BATCH_BYTES)) {
+            const size = new TextEncoder().encode(
+                JSON.stringify(wireChange(change))
+            ).length;
+            if (
+                batch.length >= MAX_BATCH_CHANGES ||
+                (batch.length && bytes + size > MAX_BATCH_BYTES)
+            ) {
                 break;
             }
             batch.push(change);
@@ -238,7 +256,11 @@ export class Sender {
             const blob = await ctl.store.get("blobs", change.id);
             if (!blob) {
                 // Nothing left to send (removed on this phone): drop the change.
-                await ctl.applyResults([change], [{ id: change.id, state: "applied", data: {} }], null);
+                await ctl.applyResults(
+                    [change],
+                    [{id: change.id, state: "applied", data: {}}],
+                    null
+                );
                 return {};
             }
             const fields = {
@@ -275,7 +297,7 @@ export class Sender {
                 pending: pendingReport(pending),
                 changes: batch.map(wireChange),
             },
-            { timeout: BATCH_TIMEOUT }
+            {timeout: BATCH_TIMEOUT}
         );
         return ctl.applyResults(batch, response.results || [], response.server_time);
     }

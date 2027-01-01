@@ -5,8 +5,8 @@
  * R23, R46, R54, R75). Pure functions: no storage, no network.
  */
 
-import { _t } from "@web/core/l10n/translation";
-import { sprintf } from "@web/core/utils/strings";
+import {_t} from "@web/core/l10n/translation";
+import {sprintf} from "@web/core/utils/strings";
 
 /** Fills %(name)s placeholders of a translated text. */
 function fmt(template, values) {
@@ -63,7 +63,7 @@ export function formatDuration(minutes) {
 
 /** R3: the singular text when the count is 1, else the plural with %(n)s. */
 export function plural(count, singular, pluralText) {
-    return count === 1 ? String(singular) : fmt(pluralText, { n: count });
+    return count === 1 ? String(singular) : fmt(pluralText, {n: count});
 }
 
 /** A number as the messages write it: a dot for decimals, no trailing zeros. */
@@ -96,20 +96,26 @@ function numberError(line, value) {
     const unit = line.unit || "";
     if (hasMin && hasMax && (value < line.min || value > line.max)) {
         return fmt(
-            unit ? _t("The value must be between %(min)s and %(max)s %(unit)s.") : _t("The value must be between %(min)s and %(max)s."),
-            { min: formatPlainNumber(line.min), max: formatPlainNumber(line.max), unit }
+            unit
+                ? _t("The value must be between %(min)s and %(max)s %(unit)s.")
+                : _t("The value must be between %(min)s and %(max)s."),
+            {min: formatPlainNumber(line.min), max: formatPlainNumber(line.max), unit}
         );
     }
     if (hasMin && !hasMax && value < line.min) {
         return fmt(
-            unit ? _t("The value must be at least %(min)s %(unit)s.") : _t("The value must be at least %(min)s."),
-            { min: formatPlainNumber(line.min), unit }
+            unit
+                ? _t("The value must be at least %(min)s %(unit)s.")
+                : _t("The value must be at least %(min)s."),
+            {min: formatPlainNumber(line.min), unit}
         );
     }
     if (hasMax && !hasMin && value > line.max) {
         return fmt(
-            unit ? _t("The value must be at most %(max)s %(unit)s.") : _t("The value must be at most %(max)s."),
-            { max: formatPlainNumber(line.max), unit }
+            unit
+                ? _t("The value must be at most %(max)s %(unit)s.")
+                : _t("The value must be at most %(max)s."),
+            {max: formatPlainNumber(line.max), unit}
         );
     }
     return null;
@@ -121,55 +127,74 @@ function numberError(line, value) {
  */
 export function validateAnswer(line, raw) {
     if (raw === null || raw === undefined) {
-        return { value: null, error: null };
+        return {value: null, error: null};
     }
     switch (line.kind) {
         case "yes_no":
             if (raw === "yes" || raw === "no") {
-                return { value: raw, error: null };
+                return {value: raw, error: null};
             }
-            return { value: null, error: String(_t("The chosen option does not belong to this question.")) };
+            return {
+                value: null,
+                error: String(
+                    _t("The chosen option does not belong to this question.")
+                ),
+            };
         case "number": {
             const text = String(raw).trim();
             if (!text) {
-                return { value: null, error: null };
+                return {value: null, error: null};
             }
             if (!/^[-+]?(\d+\.?\d*|\.\d+)$/.test(text)) {
-                return { value: null, error: String(_t("Enter a number; use a dot for decimals.")) };
+                return {
+                    value: null,
+                    error: String(_t("Enter a number; use a dot for decimals.")),
+                };
             }
             const value = roundHalfUp(Number(text), line.digits || 0);
             if (!Number.isFinite(value)) {
-                return { value: null, error: String(_t("Enter a number; use a dot for decimals.")) };
+                return {
+                    value: null,
+                    error: String(_t("Enter a number; use a dot for decimals.")),
+                };
             }
-            return { value, error: numberError(line, value) };
+            return {value, error: numberError(line, value)};
         }
         case "text": {
             const value = String(raw).trim();
             if (!value) {
-                return { value: null, error: null };
+                return {value: null, error: null};
             }
             const length = Array.from(value).length;
             const max = line.max_length || 500;
             if (length > max) {
                 return {
                     value,
-                    error: fmt(_t("The text has %(n)s characters; the maximum is %(max)s."), {
-                        n: length,
-                        max,
-                    }),
+                    error: fmt(
+                        _t("The text has %(n)s characters; the maximum is %(max)s."),
+                        {
+                            n: length,
+                            max,
+                        }
+                    ),
                 };
             }
-            return { value, error: null };
+            return {value, error: null};
         }
         case "choice": {
             const id = Number(raw);
             if ((line.options || []).some((option) => option.id === id)) {
-                return { value: id, error: null };
+                return {value: id, error: null};
             }
-            return { value: null, error: String(_t("The chosen option does not belong to this question.")) };
+            return {
+                value: null,
+                error: String(
+                    _t("The chosen option does not belong to this question.")
+                ),
+            };
         }
         default:
-            return { value: null, error: null };
+            return {value: null, error: null};
     }
 }
 
@@ -185,7 +210,11 @@ export function answerValue(line) {
         return answer;
     }
     for (const key of ["yes_no", "number", "text", "option_id"]) {
-        if (answer[key] !== undefined && answer[key] !== null && answer[key] !== false) {
+        if (
+            answer[key] !== undefined &&
+            answer[key] !== null &&
+            answer[key] !== false
+        ) {
             return answer[key];
         }
     }
@@ -207,7 +236,9 @@ export function isAnswered(line) {
 export function lineVisibility(lines) {
     const visible = new Map();
     const byId = new Map(lines.map((line) => [line.id, line]));
-    for (const line of [...lines].sort((a, b) => (a.sequence ?? 0) - (b.sequence ?? 0))) {
+    for (const line of [...lines].sort(
+        (a, b) => (a.sequence ?? 0) - (b.sequence ?? 0)
+    )) {
         const condition = line.condition;
         if (!condition) {
             visible.set(line.id, true);
@@ -222,7 +253,10 @@ export function lineVisibility(lines) {
         if (condition.yes_no) {
             visible.set(line.id, value === condition.yes_no);
         } else {
-            visible.set(line.id, value !== null && Number(value) === Number(condition.option_id));
+            visible.set(
+                line.id,
+                value !== null && Number(value) === Number(condition.option_id)
+            );
         }
     }
     return visible;
@@ -238,10 +272,18 @@ export function visibleLines(order) {
 
 // --- Blockers, progress and status (R23, R46, R53, R75, R76) ---------------
 
-const PHONE_CODES = new Set(["worksheet_missing", "worksheet_photos", "signature_missing"]);
+const PHONE_CODES = new Set([
+    "worksheet_missing",
+    "worksheet_photos",
+    "signature_missing",
+]);
 
 export function hasValidSignature(order) {
-    return Boolean(order.signature && order.signature.state !== "superseded" && !order.signatureSuperseded);
+    return Boolean(
+        order.signature &&
+            order.signature.state !== "superseded" &&
+            !order.signatureSuperseded
+    );
 }
 
 export function orderBlockers(order) {
@@ -256,22 +298,30 @@ export function orderBlockers(order) {
             if (count < min) {
                 blockers.push({
                     code: "worksheet_photos",
-                    message: fmt(_t("%(question)s: has %(n)s of %(min)s required photos."), {
-                        question: line.label,
-                        n: count,
-                        min,
-                    }),
+                    message: fmt(
+                        _t("%(question)s: has %(n)s of %(min)s required photos."),
+                        {
+                            question: line.label,
+                            n: count,
+                            min,
+                        }
+                    ),
                 });
             }
         } else if (!isAnswered(line)) {
             blockers.push({
                 code: "worksheet_missing",
-                message: fmt(_t("Missing answer: %(question)s"), { question: line.label }),
+                message: fmt(_t("Missing answer: %(question)s"), {
+                    question: line.label,
+                }),
             });
         }
     }
     if (order.signature_required && !hasValidSignature(order)) {
-        blockers.push({ code: "signature_missing", message: String(_t("The customer's signature is missing.")) });
+        blockers.push({
+            code: "signature_missing",
+            message: String(_t("The customer's signature is missing.")),
+        });
     }
     for (const blocker of order.blockers || []) {
         if (!PHONE_CODES.has(blocker.code)) {
@@ -289,10 +339,13 @@ export function orderProgress(order) {
             continue;
         }
         total++;
-        const done = line.kind === "photo" ? linePhotos(line).length >= (line.photo_min || 1) : isAnswered(line);
+        const done =
+            line.kind === "photo"
+                ? linePhotos(line).length >= (line.photo_min || 1)
+                : isAnswered(line);
         answered += done ? 1 : 0;
     }
-    return { answered, total };
+    return {answered, total};
 }
 
 export function runningInterval(order) {
@@ -300,7 +353,11 @@ export function runningInterval(order) {
 }
 
 export function isDone(order) {
-    return order.section === "done" || order.section === "completed" || Boolean(order.completed);
+    return (
+        order.section === "done" ||
+        order.section === "completed" ||
+        Boolean(order.completed)
+    );
 }
 
 export function orderStatus(order) {
@@ -340,11 +397,13 @@ function answerFor(line, value) {
     if (value === null || value === undefined) {
         return null;
     }
-    const key = { yes_no: "yes_no", number: "number", text: "text", choice: "option_id" }[line.kind];
-    return key ? { [key]: value } : null;
+    const key = {yes_no: "yes_no", number: "number", text: "text", choice: "option_id"}[
+        line.kind
+    ];
+    return key ? {[key]: value} : null;
 }
 
-function applyChange(order, change, { unsent, products }) {
+function applyChange(order, change, {unsent, products}) {
     const lines = order.worksheet?.lines || [];
     const payload = change.payload || {};
     const findLine = (id) => lines.find((line) => line.id === id);
@@ -360,9 +419,11 @@ function applyChange(order, change, { unsent, products }) {
         case "photo": {
             const line = findLine(payload.line_id);
             if (line) {
-                const photos = linePhotos(line).filter((photo) => photo.client_id !== change.id);
-                photos.push({ id: change.id, client_id: change.id, local: true, unsent });
-                line.answer = { photos };
+                const photos = linePhotos(line).filter(
+                    (photo) => photo.client_id !== change.id
+                );
+                photos.push({id: change.id, client_id: change.id, local: true, unsent});
+                line.answer = {photos};
                 line.unsent = line.unsent || unsent;
             }
             break;
@@ -371,9 +432,10 @@ function applyChange(order, change, { unsent, products }) {
             const line = findLine(payload.line_id);
             if (line) {
                 const photos = linePhotos(line).filter(
-                    (photo) => photo.id !== payload.photo && photo.client_id !== payload.photo
+                    (photo) =>
+                        photo.id !== payload.photo && photo.client_id !== payload.photo
                 );
-                line.answer = { photos };
+                line.answer = {photos};
                 line.unsent = line.unsent || unsent;
             }
             break;
@@ -384,7 +446,9 @@ function applyChange(order, change, { unsent, products }) {
             break;
         case "material_add": {
             const product = products.find((p) => p.id === payload.product_id);
-            order.materials = (order.materials || []).filter((m) => m.id !== payload.material);
+            order.materials = (order.materials || []).filter(
+                (m) => m.id !== payload.material
+            );
             order.materials.push({
                 id: payload.material,
                 product_id: payload.product_id || false,
@@ -397,7 +461,9 @@ function applyChange(order, change, { unsent, products }) {
             break;
         }
         case "material_remove":
-            order.materials = (order.materials || []).filter((m) => m.id !== payload.material);
+            order.materials = (order.materials || []).filter(
+                (m) => m.id !== payload.material
+            );
             break;
         case "timer_start":
             for (const interval of order.intervals || []) {
@@ -405,7 +471,10 @@ function applyChange(order, change, { unsent, products }) {
                     interval.stop = change.device_time;
                 }
             }
-            order.intervals = [...(order.intervals || []), { start: change.device_time, stop: null, unsent }];
+            order.intervals = [
+                ...(order.intervals || []),
+                {start: change.device_time, stop: null, unsent},
+            ];
             break;
         case "timer_stop":
             for (const interval of order.intervals || []) {
@@ -442,7 +511,9 @@ function applyChange(order, change, { unsent, products }) {
 
 function sectionSort(a, b) {
     return (
-        String(a.scheduled_start || "").localeCompare(String(b.scheduled_start || "")) ||
+        String(a.scheduled_start || "").localeCompare(
+            String(b.scheduled_start || "")
+        ) ||
         (a.sequence ?? 0) - (b.sequence ?? 0) ||
         String(a.name).localeCompare(String(b.name))
     );
@@ -477,15 +548,21 @@ export function buildDay({
     for (const [change, unsent] of replay) {
         const order = byId.get(change.order_id);
         if (order) {
-            applyChange(order, change, { unsent, products });
+            applyChange(order, change, {unsent, products});
         }
     }
     for (const order of orders) {
         order.rejectedEntries = rejected.filter((entry) => entry.order_id === order.id);
-        order.pendingCount = outbox.filter((change) => change.order_id === order.id).length;
+        order.pendingCount = outbox.filter(
+            (change) => change.order_id === order.id
+        ).length;
     }
-    const today = orders.filter((o) => o.section === "today" && !isDone(o)).sort(sectionSort);
-    const late = orders.filter((o) => o.section === "late" && !isDone(o)).sort(sectionSort);
+    const today = orders
+        .filter((o) => o.section === "today" && !isDone(o))
+        .sort(sectionSort);
+    const late = orders
+        .filter((o) => o.section === "late" && !isDone(o))
+        .sort(sectionSort);
     const done = orders.filter((o) => isDone(o)).sort(sectionSort);
     return {
         orders,
@@ -529,7 +606,10 @@ export function answerText(line) {
         return formatNumber(value, line.digits, line.unit);
     }
     if (line.kind === "choice") {
-        return (line.options || []).find((option) => option.id === Number(value))?.label || "";
+        return (
+            (line.options || []).find((option) => option.id === Number(value))?.label ||
+            ""
+        );
     }
     return String(value);
 }
@@ -544,7 +624,10 @@ export function intervalMinutes(order, nowIso) {
 }
 
 /** What the customer sees before signing, and what the hash covers (R69). */
-export function signatureSummary(order, { tz, nowIso, statement, signerName, signerIdNumber }) {
+export function signatureSummary(
+    order,
+    {tz, nowIso, statement, signerName, signerIdNumber}
+) {
     const summary = {
         order: order.name,
         date: formatDate(nowIso, tz),
@@ -553,7 +636,7 @@ export function signatureSummary(order, { tz, nowIso, statement, signerName, sig
             .join(", "),
         lines: visibleLines(order)
             .filter((line) => line.kind !== "section" && isAnswered(line))
-            .map((line) => ({ question: line.label, answer: answerText(line) })),
+            .map((line) => ({question: line.label, answer: answerText(line)})),
         materials: (order.materials || []).map((m) => ({
             name: m.name,
             quantity: m.quantity,

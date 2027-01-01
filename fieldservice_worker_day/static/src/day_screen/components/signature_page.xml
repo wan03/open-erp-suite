@@ -3,44 +3,92 @@
 
     <t t-name="fieldservice_worker_day.SignaturePage">
         <div class="o_fsm_day_signature_page" t-att-data-order-id="order.id">
-            <button type="button" class="btn btn-light o_fsm_day_back" t-on-click="() => props.go('#/orden/' + order.id)">Back to the order</button>
+            <button
+                type="button"
+                class="btn btn-light o_fsm_day_back"
+                t-on-click="() => props.go('#/orden/' + order.id)"
+            >Back to the order</button>
             <h2>Customer signature</h2>
 
             <section class="o_fsm_day_block o_fsm_day_summary">
-                <h3 t-esc="summary.order"/>
-                <p><t t-esc="summary.date"/> · <t t-esc="summary.location"/></p>
+                <h3 t-esc="summary.order" />
+                <p><t t-esc="summary.date" /> · <t t-esc="summary.location" /></p>
                 <dl class="o_fsm_day_summary_lines">
                     <t t-foreach="lines" t-as="line" t-key="line.id">
-                        <dt t-esc="line.label"/>
-                        <dd t-esc="answer(line)"/>
+                        <dt t-esc="line.label" />
+                        <dd t-esc="answer(line)" />
                     </t>
                 </dl>
                 <t t-if="summary.materials.length">
                     <h4>Materials</h4>
                     <ul>
-                        <li t-foreach="summary.materials" t-as="material" t-key="material_index">
-                            <t t-esc="material.name"/>: <t t-esc="material.quantity"/> <t t-esc="material.uom"/>
+                        <li
+                            t-foreach="summary.materials"
+                            t-as="material"
+                            t-key="material_index"
+                        >
+                            <t t-esc="material.name" />: <t
+                            t-esc="material.quantity"
+                        /> <t t-esc="material.uom" />
                         </li>
                     </ul>
                 </t>
-                <p class="o_fsm_day_summary_time"><span>Total time</span>: <t t-esc="totalTime"/></p>
-                <p class="o_fsm_day_signature_statement" t-esc="summary.statement"/>
+                <p class="o_fsm_day_summary_time"><span>Total time</span>: <t
+                    t-esc="totalTime"
+                /></p>
+                <p class="o_fsm_day_signature_statement" t-esc="summary.statement" />
             </section>
 
-            <label class="form-label" for="o_fsm_day_signer_name">Name of the person signing</label>
-            <input id="o_fsm_day_signer_name" class="form-control o_fsm_day_signer_name" maxlength="100" autocomplete="off" t-model="local.name"/>
+            <label
+                class="form-label"
+                for="o_fsm_day_signer_name"
+            >Name of the person signing</label>
+            <input
+                id="o_fsm_day_signer_name"
+                class="form-control o_fsm_day_signer_name"
+                maxlength="100"
+                autocomplete="off"
+                t-model="local.name"
+            />
             <t t-if="askId">
-                <label class="form-label" for="o_fsm_day_signer_id">Identity card or passport</label>
-                <input id="o_fsm_day_signer_id" class="form-control o_fsm_day_signer_id" maxlength="20" autocomplete="off" t-model="local.idNumber"/>
+                <label
+                    class="form-label"
+                    for="o_fsm_day_signer_id"
+                >Identity card or passport</label>
+                <input
+                    id="o_fsm_day_signer_id"
+                    class="form-control o_fsm_day_signer_id"
+                    maxlength="20"
+                    autocomplete="off"
+                    t-model="local.idNumber"
+                />
             </t>
 
             <div class="o_fsm_day_pad">
-                <canvas t-ref="canvas" class="o_fsm_day_pad_canvas" aria-label="Signature area"/>
+                <canvas
+                    t-ref="canvas"
+                    class="o_fsm_day_pad_canvas"
+                    aria-label="Signature area"
+                />
             </div>
-            <p t-if="cs.signatureError" class="o_fsm_day_error" role="alert" t-esc="cs.signatureError"/>
+            <p
+                t-if="cs.signatureError"
+                class="o_fsm_day_error"
+                role="alert"
+                t-esc="cs.signatureError"
+            />
             <div class="o_fsm_day_pad_buttons">
-                <button type="button" class="btn btn-light o_fsm_day_pad_clear" t-on-click="clearPad">Clear</button>
-                <button type="button" class="btn btn-primary o_fsm_day_accept_signature" t-att-disabled="!local.hasStroke or local.busy" t-on-click="accept">Accept signature</button>
+                <button
+                    type="button"
+                    class="btn btn-light o_fsm_day_pad_clear"
+                    t-on-click="clearPad"
+                >Clear</button>
+                <button
+                    type="button"
+                    class="btn btn-primary o_fsm_day_accept_signature"
+                    t-att-disabled="!local.hasStroke or local.busy"
+                    t-on-click="accept"
+                >Accept signature</button>
             </div>
         </div>
     </t>

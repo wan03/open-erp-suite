@@ -27,7 +27,12 @@ from odoo.addons.fieldservice_worksheet.tests.common import (
 # xml id; this is the one asked for in the pull request of I3.
 TECHNICIAN_GROUP = "fieldservice_worker_day.group_fsm_day_technician"
 # Models of I2 (spec "Data") the tours read back.
-I2_MODELS = ("fsm.day.change", "fsm.day.signature", "fsm.day.material", "fsm.day.interval")
+I2_MODELS = (
+    "fsm.day.change",
+    "fsm.day.signature",
+    "fsm.day.material",
+    "fsm.day.interval",
+)
 
 
 def setup_spanish(env):
@@ -133,11 +138,11 @@ class TestDayScreenTours(PhoneTourCase):
     # --- 53 -----------------------------------------------------------------
 
     def test_53_signature_offline(self):
-        self.start_tour(
-            "/mi-dia", "fsm_day_53_signature_offline", login="ana.tecnico"
-        )
+        self.start_tour("/mi-dia", "fsm_day_53_signature_offline", login="ana.tecnico")
         self.assertEqual(self.o1.stage_id, self.stage_completed)
-        signatures = self.env["fsm.day.signature"].search([("order_id", "=", self.o1.id)])
+        signatures = self.env["fsm.day.signature"].search(
+            [("order_id", "=", self.o1.id)]
+        )
         self.assertEqual(signatures.mapped("state"), ["valid"])
 
     # --- 54 -----------------------------------------------------------------
@@ -151,9 +156,7 @@ class TestDayScreenTours(PhoneTourCase):
     # --- 55 -----------------------------------------------------------------
 
     def test_55_order_taken_away(self):
-        self.start_tour(
-            "/mi-dia", "fsm_day_55_order_taken_away", login="ana.tecnico"
-        )
+        self.start_tour("/mi-dia", "fsm_day_55_order_taken_away", login="ana.tecnico")
         self.assertEqual(self.o2.person_id, self.p_luis)
         rejected = self.env["fsm.day.change"].search(
             [("order_id", "=", self.o2.id), ("state", "=", "rejected")]
@@ -171,9 +174,7 @@ class TestDayScreenTours(PhoneTourCase):
     # --- 57 -----------------------------------------------------------------
 
     def test_57_session_ended(self):
-        self.start_tour(
-            "/mi-dia", "fsm_day_57_session_ended", login="ana.tecnico"
-        )
+        self.start_tour("/mi-dia", "fsm_day_57_session_ended", login="ana.tecnico")
         self.assertEqual(self.line(self.o2, "¿El equipo enciende?").value_yes_no, "yes")
         q3 = self.line(self.o2, "Estado del filtro")
         self.assertEqual(q3.value_option_id.label, "Sucio")

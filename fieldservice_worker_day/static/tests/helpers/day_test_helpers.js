@@ -5,7 +5,7 @@
  * helper. No network: fetch goes to the fake server of fake_day_server.js.
  */
 
-import { tick } from "@odoo/hoot-mock";
+import {tick} from "@odoo/hoot-mock";
 
 export const FROZEN_TIME = Date.parse("2027-03-15T12:00:00Z");
 
@@ -25,7 +25,7 @@ export class ManualClock {
 
     setTimeout(fn, ms = 0) {
         const id = this.nextId++;
-        this.timers.set(id, { at: this.time + Math.max(0, ms), fn, id });
+        this.timers.set(id, {at: this.time + Math.max(0, ms), fn, id});
         return id;
     }
 
@@ -35,7 +35,9 @@ export class ManualClock {
 
     /** Milliseconds until each pending timer, sorted. */
     pendingDelays() {
-        return [...this.timers.values()].map((t) => t.at - this.time).sort((a, b) => a - b);
+        return [...this.timers.values()]
+            .map((t) => t.at - this.time)
+            .sort((a, b) => a - b);
     }
 
     async advance(ms) {
@@ -43,7 +45,12 @@ export class ManualClock {
         for (;;) {
             let next = null;
             for (const timer of this.timers.values()) {
-                if (timer.at <= target && (!next || timer.at < next.at || (timer.at === next.at && timer.id < next.id))) {
+                if (
+                    timer.at <= target &&
+                    (!next ||
+                        timer.at < next.at ||
+                        (timer.at === next.at && timer.id < next.id))
+                ) {
                     next = timer;
                 }
             }
@@ -68,7 +75,10 @@ export async function settle(rounds = 5) {
 }
 
 /** Waits (in real time) until `predicate()` is true. */
-export async function waitUntilTrue(predicate, { timeout = 3000, message = "condition" } = {}) {
+export async function waitUntilTrue(
+    predicate,
+    {timeout = 3000, message = "condition"} = {}
+) {
     const start = performance.now();
     for (;;) {
         if (await predicate()) {
@@ -88,14 +98,14 @@ let dbCounter = 0;
  * clock, the real IndexedDB of the test browser (Hoot deletes the databases a
  * test opened) and deterministic ids.
  */
-export function makeTestPlatform({ server, clock = new ManualClock(), dbName } = {}) {
+export function makeTestPlatform({server, clock = new ManualClock(), dbName} = {}) {
     let uuid = 0;
     const platform = {
         clock,
         server,
         dbName: dbName || `hoot_${Date.now()}_${++dbCounter}`,
         online: true,
-        storage: { quota: 10_000 * 2 ** 20, usage: 0 },
+        storage: {quota: 10_000 * 2 ** 20, usage: 0},
         persistCalls: 0,
         positions: [],
         positionCalls: 0,
@@ -112,7 +122,7 @@ export function makeTestPlatform({ server, clock = new ManualClock(), dbName } =
         },
         digest: async (bytes) => sha256Hex(bytes),
         isOnline: () => platform.online,
-        storageEstimate: async () => ({ ...platform.storage }),
+        storageEstimate: async () => ({...platform.storage}),
         persistStorage: async () => {
             platform.persistCalls++;
             return true;
@@ -131,7 +141,7 @@ export function makeTestPlatform({ server, clock = new ManualClock(), dbName } =
         /** Web Locks: run `fn` only if nobody holds `name` (ifAvailable). */
         withLock: async (name, fn) => {
             if (platform.locks.get(name)) {
-                return { skipped: true };
+                return {skipped: true};
             }
             platform.locks.set(name, true);
             try {
@@ -143,7 +153,7 @@ export function makeTestPlatform({ server, clock = new ManualClock(), dbName } =
         resizePhoto: async (file) => {
             // The real resize draws on a canvas (R96); the test image is already small.
             const bytes = new Uint8Array(await file.arrayBuffer());
-            return { bytes: bytes.buffer, type: "image/jpeg", width: 800, height: 600 };
+            return {bytes: bytes.buffer, type: "image/jpeg", width: 800, height: 600};
         },
         confirm: async () => true,
         navigate: (url) => {
@@ -185,8 +195,8 @@ export function sha256Hex(input) {
     view.setUint32(padded.length - 8, Math.floor(bitLength / 2 ** 32));
     view.setUint32(padded.length - 4, bitLength >>> 0);
     const h = [
-        0x6a09e667, 0xbb67ae85, 0x3c6ef372, 0xa54ff53a, 0x510e527f, 0x9b05688c, 0x1f83d9ab,
-        0x5be0cd19,
+        0x6a09e667, 0xbb67ae85, 0x3c6ef372, 0xa54ff53a, 0x510e527f, 0x9b05688c,
+        0x1f83d9ab, 0x5be0cd19,
     ];
     const w = new Uint32Array(64);
     const rotr = (x, n) => (x >>> n) | (x << (32 - n));

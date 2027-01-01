@@ -25,12 +25,13 @@ export class TransportError extends Error {
 function isSessionError(error) {
     return (
         error &&
-        (error.code === 100 || String(error.data?.name || "").endsWith("SessionExpiredException"))
+        (error.code === 100 ||
+            String(error.data?.name || "").endsWith("SessionExpiredException"))
     );
 }
 
 export class Transport {
-    constructor(platform, { getCsrfToken = () => "" } = {}) {
+    constructor(platform, {getCsrfToken = () => ""} = {}) {
         this.platform = platform;
         this.getCsrfToken = getCsrfToken;
         this.requestId = 0;
@@ -44,7 +45,7 @@ export class Transport {
             controller.abort();
         }, timeout);
         try {
-            return await this.platform.fetch(url, { ...init, signal: controller.signal });
+            return await this.platform.fetch(url, {...init, signal: controller.signal});
         } catch (error) {
             if (timedOut) {
                 throw new TransportError("timeout", "timeout");
@@ -56,15 +57,20 @@ export class Transport {
     }
 
     /** A JSON-RPC call; returns its result or throws a TransportError. */
-    async call(route, params = {}, { timeout = BATCH_TIMEOUT } = {}) {
+    async call(route, params = {}, {timeout = BATCH_TIMEOUT} = {}) {
         const response = await this._fetch(
             route,
             {
                 method: "POST",
                 credentials: "same-origin",
                 cache: "no-store",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({ jsonrpc: "2.0", method: "call", id: ++this.requestId, params }),
+                headers: {"Content-Type": "application/json"},
+                body: JSON.stringify({
+                    jsonrpc: "2.0",
+                    method: "call",
+                    id: ++this.requestId,
+                    params,
+                }),
             },
             timeout
         );
@@ -72,7 +78,9 @@ export class Transport {
             throw new TransportError("session", "session");
         }
         if (!response.ok) {
-            throw new TransportError("server", `HTTP ${response.status}`, { status: response.status });
+            throw new TransportError("server", `HTTP ${response.status}`, {
+                status: response.status,
+            });
         }
         let body;
         try {
@@ -84,7 +92,10 @@ export class Transport {
             if (isSessionError(body.error)) {
                 throw new TransportError("session", body.error.message);
             }
-            throw new TransportError("server", body.error.data?.message || body.error.message);
+            throw new TransportError(
+                "server",
+                body.error.data?.message || body.error.message
+            );
         }
         const result = body.result;
         if (result && result.error && result.error.code) {
@@ -97,15 +108,22 @@ export class Transport {
     }
 
     /** The multipart upload of one photo or signature (/mi-dia/api/blob). */
-    async postBlob(fields, bytes, type, { timeout = BLOB_TIMEOUT } = {}) {
+    async postBlob(fields, bytes, type, {timeout = BLOB_TIMEOUT} = {}) {
         const form = new FormData();
         for (const [key, value] of Object.entries(fields)) {
             if (value !== undefined && value !== null) {
-                form.append(key, typeof value === "object" ? JSON.stringify(value) : String(value));
+                form.append(
+                    key,
+                    typeof value === "object" ? JSON.stringify(value) : String(value)
+                );
             }
         }
         form.append("csrf_token", this.getCsrfToken());
-        form.append("file", new Blob([bytes], { type }), fields.kind === "photo" ? "foto.jpg" : "firma.png");
+        form.append(
+            "file",
+            new Blob([bytes], {type}),
+            fields.kind === "photo" ? "foto.jpg" : "firma.png"
+        );
         const response = await this._fetch(
             "/mi-dia/api/blob",
             {
@@ -139,7 +157,9 @@ export class Transport {
             };
         }
         if (!response.ok) {
-            throw new TransportError("server", `HTTP ${response.status}`, { status: response.status });
+            throw new TransportError("server", `HTTP ${response.status}`, {
+                status: response.status,
+            });
         }
         let body;
         try {

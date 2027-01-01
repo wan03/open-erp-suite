@@ -6,8 +6,8 @@
  * differ. Do not edit by hand.
  */
 
-import { beforeEach } from "@odoo/hoot";
-import { patchTranslations } from "@web/../tests/web_test_helpers";
+import {beforeEach} from "@odoo/hoot";
+import {patchTranslations} from "@web/../tests/web_test_helpers";
 
 // prettier-ignore
 export const DAY_SCREEN_ES = {
@@ -121,6 +121,6 @@ export const DAY_SCREEN_ES = {
 /** Show the day screen in Spanish in the tests of this file. */
 export function useDayScreenSpanish() {
     beforeEach(() => {
-        patchTranslations({ fieldservice_worker_day: DAY_SCREEN_ES });
+        patchTranslations({fieldservice_worker_day: DAY_SCREEN_ES});
     });
 }

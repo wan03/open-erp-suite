@@ -4,13 +4,17 @@
  * then reloaded by the new version.
  */
 
-export function registerServiceWorker(controller, boot, container = navigator.serviceWorker) {
+export function registerServiceWorker(
+    controller,
+    boot,
+    container = navigator.serviceWorker
+) {
     if (!container || !boot.service_worker) {
         return;
     }
     const check = () => controller.updates.tryActivate();
     container
-        .register(boot.service_worker, { scope: boot.scope })
+        .register(boot.service_worker, {scope: boot.scope})
         .then((registration) => {
             controller.updates.registration = registration;
             registration.addEventListener("updatefound", () => {

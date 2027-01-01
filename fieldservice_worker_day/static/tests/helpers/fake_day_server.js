@@ -6,10 +6,10 @@
  * again with `duplicate` (R85). It never opens a network connection.
  */
 
-import { sha256Hex } from "./day_test_helpers";
+import {sha256Hex} from "./day_test_helpers";
 
-export const ANA = { id: 7, name: "Ana Rosario", tz: "America/Santo_Domingo" };
-export const LUIS = { id: 8, name: "Luis Batista", tz: "America/Santo_Domingo" };
+export const ANA = {id: 7, name: "Ana Rosario", tz: "America/Santo_Domingo"};
+export const LUIS = {id: 8, name: "Luis Batista", tz: "America/Santo_Domingo"};
 export const DB = "hoot_db";
 
 // Line ids of the worksheet WT copied on O1 (101), O2 (102) and O5 (105).
@@ -38,7 +38,7 @@ export function wtLines(orderId) {
     });
     return [
         line(1, "section", "Inspección"),
-        line(2, "yes_no", "¿El equipo enciende?", { required: true }),
+        line(2, "yes_no", "¿El equipo enciende?", {required: true}),
         line(3, "number", "Presión de refrigerante", {
             required: true,
             min: 0,
@@ -49,18 +49,18 @@ export function wtLines(orderId) {
         line(4, "choice", "Estado del filtro", {
             required: true,
             options: [
-                { id: opt(1), label: "Limpio" },
-                { id: opt(2), label: "Sucio" },
-                { id: opt(3), label: "Dañado" },
+                {id: opt(1), label: "Limpio"},
+                {id: opt(2), label: "Sucio"},
+                {id: opt(3), label: "Dañado"},
             ],
         }),
         line(5, "photo", "Foto del filtro dañado", {
             required: true,
             photo_min: 1,
             photo_max: 3,
-            condition: { line_id: base + 4, option_id: opt(3) },
+            condition: {line_id: base + 4, option_id: opt(3)},
         }),
-        line(6, "text", "Observaciones", { max_length: 500 }),
+        line(6, "text", "Observaciones", {max_length: 500}),
     ];
 }
 
@@ -88,12 +88,16 @@ function order(id, name, extra = {}) {
             name: "Farmacia Los Pinos",
             street: "Calle Duarte 25",
             city: "Santiago de los Caballeros",
-            directions_url: "https://www.google.com/maps/dir/?api=1&destination=19.4517,-70.697",
+            directions_url:
+                "https://www.google.com/maps/dir/?api=1&destination=19.4517,-70.697",
             call_url: "tel:8095550101",
         },
         instructions: "Llevar escalera\nLlamar antes",
         notes: "",
-        worksheet: { template: "Mantenimiento de aire acondicionado", lines: wtLines(id) },
+        worksheet: {
+            template: "Mantenimiento de aire acondicionado",
+            lines: wtLines(id),
+        },
         materials: [],
         intervals: [],
         signature_capture: true,
@@ -119,7 +123,10 @@ export function anaOrders() {
                 call_url: null,
             },
         }),
-        order(105, "OS-0105", { scheduled_start: "2027-03-15T17:00:00Z", role: "support" }),
+        order(105, "OS-0105", {
+            scheduled_start: "2027-03-15T17:00:00Z",
+            role: "support",
+        }),
         order(104, "OS-0104", {
             section: "late",
             scheduled_start: "2027-03-14T14:00:00Z",
@@ -149,7 +156,7 @@ function jsonResponse(body, status = 200) {
 }
 
 export class FakeDayServer {
-    constructor({ user = ANA, db = DB, orders = anaOrders(), clock } = {}) {
+    constructor({user = ANA, db = DB, orders = anaOrders(), clock} = {}) {
         this.user = user;
         this.db = db;
         this.orders = orders;
@@ -159,11 +166,12 @@ export class FakeDayServer {
             signer_id_mode: "name",
             photo_notice:
                 "Fotografíe solo el equipo y el trabajo realizado. Evite que aparezcan personas o documentos personales.",
-            signature_statement: "Con mi firma confirmo que se realizó el servicio descrito arriba.",
+            signature_statement:
+                "Con mi firma confirmo que se realizó el servicio descrito arriba.",
         };
         this.products = [
-            { id: 1, name: "Filtro de aire 20x25", code: "FIL-2025", uom: "Unidades" },
-            { id: 2, name: "Gas refrigerante R-410A", code: "GAS-410", uom: "kg" },
+            {id: 1, name: "Filtro de aire 20x25", code: "FIL-2025", uom: "Unidades"},
+            {id: 2, name: "Gas refrigerante R-410A", code: "GAS-410", uom: "kg"},
         ];
         /** Every request, in order: {route, params|fields, at}. */
         this.requests = [];
@@ -198,7 +206,9 @@ export class FakeDayServer {
     }
 
     async fetch(url, init = {}) {
-        const route = String(url).replace(/^https?:\/\/[^/]+/, "").split("?")[0];
+        const route = String(url)
+            .replace(/^https?:\/\/[^/]+/, "")
+            .split("?")[0];
         let params = null;
         let fields = null;
         if (init.body instanceof FormData) {
@@ -209,14 +219,14 @@ export class FakeDayServer {
         } else if (init.body) {
             params = JSON.parse(init.body).params;
         }
-        const request = { route, params, fields, at: this.now() };
+        const request = {route, params, fields, at: this.now()};
         this.requests.push(request);
         const failure = this.failures.shift();
         if (failure === "network") {
             throw new TypeError("Failed to fetch");
         }
         if (failure === "500") {
-            return jsonResponse({ message: "Internal Server Error" }, 500);
+            return jsonResponse({message: "Internal Server Error"}, 500);
         }
         if (failure === "timeout" || this.hang) {
             return new Promise((resolve, reject) => {
@@ -227,7 +237,12 @@ export class FakeDayServer {
         }
         if (this.sessionExpired) {
             if (fields) {
-                return { ok: false, status: 0, type: "opaqueredirect", redirected: false };
+                return {
+                    ok: false,
+                    status: 0,
+                    type: "opaqueredirect",
+                    redirected: false,
+                };
             }
             return jsonResponse({
                 jsonrpc: "2.0",
@@ -235,7 +250,10 @@ export class FakeDayServer {
                 error: {
                     code: 100,
                     message: "Odoo Session Expired",
-                    data: { name: "odoo.http.SessionExpiredException", message: "Session expired" },
+                    data: {
+                        name: "odoo.http.SessionExpiredException",
+                        message: "Session expired",
+                    },
                 },
             });
         }
@@ -243,15 +261,15 @@ export class FakeDayServer {
             return jsonResponse(await this.blob(fields));
         }
         const result = await this.jsonRoute(route, params);
-        return jsonResponse({ jsonrpc: "2.0", id: 1, result });
+        return jsonResponse({jsonrpc: "2.0", id: 1, result});
     }
 
     async jsonRoute(route, params) {
         if (route === "/mi-dia/session") {
-            return { db: this.db, uid: this.user.id, csrf_token: "csrf-of-the-test" };
+            return {db: this.db, uid: this.user.id, csrf_token: "csrf-of-the-test"};
         }
         if (this.callError && route.startsWith("/mi-dia/api/")) {
-            return { error: this.callError };
+            return {error: this.callError};
         }
         if (route === "/mi-dia/api/day") {
             return {
@@ -268,7 +286,9 @@ export class FakeDayServer {
             const results = params.changes.map((change) => this.applyChange(change));
             return {
                 server_time: this.serverTime(),
-                offset_seconds: Math.round((this.now() - Date.parse(params.device_time)) / 1000),
+                offset_seconds: Math.round(
+                    (this.now() - Date.parse(params.device_time)) / 1000
+                ),
                 results,
             };
         }
@@ -284,7 +304,7 @@ export class FakeDayServer {
     }
 
     remember(change, result) {
-        this.received.set(`${this.user.id}:${change.id}`, { change, result });
+        this.received.set(`${this.user.id}:${change.id}`, {change, result});
         if (result.state === "applied") {
             this.applied.push(change);
         }
@@ -294,11 +314,17 @@ export class FakeDayServer {
     applyChange(change) {
         const key = `${this.user.id}:${change.id}`;
         if (this.received.has(key)) {
-            return { ...this.received.get(key).result, state: "duplicate" };
+            return {...this.received.get(key).result, state: "duplicate"};
         }
         const order = this.findOrder(change.order_id);
         const reject = (code, message) =>
-            this.remember(change, { id: change.id, state: "rejected", code, message, data: {} });
+            this.remember(change, {
+                id: change.id,
+                state: "rejected",
+                code,
+                message,
+                data: {},
+            });
         if (!order) {
             return reject("not_own_order", "Esta orden no está asignada a usted.");
         }
@@ -311,16 +337,23 @@ export class FakeDayServer {
                 );
             }
             const value = change.payload.value;
-            if (line.kind === "number" && value !== null && (value < line.min || value > line.max)) {
+            if (
+                line.kind === "number" &&
+                value !== null &&
+                (value < line.min || value > line.max)
+            ) {
                 return reject(
                     "invalid_value",
                     `El valor debe estar entre ${line.min} y ${line.max} ${line.unit}.`
                 );
             }
-            const keyName = { yes_no: "yes_no", number: "number", text: "text", choice: "option_id" }[
-                line.kind
-            ];
-            line.answer = value === null ? null : { [keyName]: value };
+            const keyName = {
+                yes_no: "yes_no",
+                number: "number",
+                text: "text",
+                choice: "option_id",
+            }[line.kind];
+            line.answer = value === null ? null : {[keyName]: value};
             line.version++;
         } else if (change.kind === "notes") {
             order.notes = change.payload.text;
@@ -329,15 +362,23 @@ export class FakeDayServer {
                 id: change.payload.material,
                 product_id: change.payload.product_id || false,
                 name:
-                    this.products.find((p) => p.id === change.payload.product_id)?.name ||
-                    change.payload.description,
+                    this.products.find((p) => p.id === change.payload.product_id)
+                        ?.name || change.payload.description,
                 quantity: change.payload.quantity,
-                uom: this.products.find((p) => p.id === change.payload.product_id)?.uom || "Unidades",
+                uom:
+                    this.products.find((p) => p.id === change.payload.product_id)
+                        ?.uom || "Unidades",
             });
         } else if (change.kind === "material_remove") {
-            order.materials = order.materials.filter((m) => m.id !== change.payload.material);
+            order.materials = order.materials.filter(
+                (m) => m.id !== change.payload.material
+            );
         } else if (change.kind === "timer_start") {
-            order.intervals.push({ start: change.device_time, stop: null, state: "running" });
+            order.intervals.push({
+                start: change.device_time,
+                stop: null,
+                state: "running",
+            });
         } else if (change.kind === "timer_stop") {
             const running = order.intervals.find((i) => !i.stop);
             if (running) {
@@ -348,7 +389,9 @@ export class FakeDayServer {
             const line = this.findLine(order, change.payload.line_id);
             if (line?.answer?.photos) {
                 line.answer.photos = line.answer.photos.filter(
-                    (p) => p.id !== change.payload.photo && p.client_id !== change.payload.photo
+                    (p) =>
+                        p.id !== change.payload.photo &&
+                        p.client_id !== change.payload.photo
                 );
             }
         } else if (change.kind === "complete") {
@@ -358,13 +401,19 @@ export class FakeDayServer {
             order.section = "done";
             order.completed = true;
         }
-        return this.remember(change, { id: change.id, state: "applied", code: false, message: "", data: {} });
+        return this.remember(change, {
+            id: change.id,
+            state: "applied",
+            code: false,
+            message: "",
+            data: {},
+        });
     }
 
     async blob(fields) {
         const key = `${this.user.id}:${fields.id}`;
         if (this.received.has(key)) {
-            return { ...this.received.get(key).result, state: "duplicate" };
+            return {...this.received.get(key).result, state: "duplicate"};
         }
         const bytes = await fields.file.arrayBuffer();
         let hash = sha256Hex(bytes);
@@ -402,7 +451,7 @@ export class FakeDayServer {
         const attachmentId = ++this.attachmentSeq;
         if (fields.kind === "photo") {
             const line = this.findLine(order, Number(fields.line_id));
-            line.answer = line.answer || { photos: [] };
+            line.answer = line.answer || {photos: []};
             line.answer.photos.push({
                 id: attachmentId,
                 client_id: fields.id,
@@ -420,7 +469,7 @@ export class FakeDayServer {
             state: "applied",
             code: false,
             message: "",
-            data: { attachment_id: attachmentId },
+            data: {attachment_id: attachmentId},
         });
     }
 }

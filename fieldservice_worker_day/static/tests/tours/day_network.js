@@ -9,7 +9,7 @@
  * sessionStorage so that it survives a reload of the page.
  */
 
-import { networkHooks } from "@fieldservice_worker_day/day_screen/platform";
+import {networkHooks} from "@fieldservice_worker_day/day_screen/platform";
 
 const KEY = "fsm_day_tour_network";
 
@@ -27,15 +27,15 @@ function write(state) {
 
 export const dayNetwork = {
     block() {
-        write({ ...read(), blocked: true });
+        write({...read(), blocked: true});
     },
     unblock() {
-        write({ ...read(), blocked: false });
+        write({...read(), blocked: false});
         // The screen tries again when the browser says it is back online.
         window.dispatchEvent(new Event("online"));
     },
     dropNextResponse() {
-        write({ ...read(), dropNext: true });
+        write({...read(), dropNext: true});
     },
     get blocked() {
         return Boolean(read().blocked);
@@ -56,7 +56,7 @@ networkHooks.intercept = async (url, init, fetch) => {
         throw new TypeError("Failed to fetch (blocked by the tour)");
     }
     if (state.dropNext) {
-        write({ ...state, dropNext: false });
+        write({...state, dropNext: false});
         await fetch(url, init);
         throw new TypeError("Failed to fetch (answer dropped by the tour)");
     }

@@ -3,125 +3,278 @@
 
     <t t-name="fieldservice_worker_day.OrderPage">
         <div class="o_fsm_day_order" t-att-data-order-id="order.id">
-            <button type="button" class="btn btn-light o_fsm_day_back" t-on-click="() => props.go('#/')">Back to my day</button>
+            <button
+                type="button"
+                class="btn btn-light o_fsm_day_back"
+                t-on-click="() => props.go('#/')"
+            >Back to my day</button>
 
             <header class="o_fsm_day_order_header">
-                <h2 class="o_fsm_day_order_title"><t t-esc="time"/> <t t-esc="order.name"/></h2>
+                <h2 class="o_fsm_day_order_title">
+                    <t t-esc="time" />
+                    <t t-esc="order.name" />
+                </h2>
                 <p t-if="order.role === 'support'" class="o_fsm_day_role">Support</p>
                 <p class="o_fsm_day_place">
-                    <strong t-esc="order.location.name"/><br/>
-                    <t t-esc="address"/>
+                    <strong t-esc="order.location.name" />
+                    <br />
+                    <t t-esc="address" />
                 </p>
-                <p class="o_fsm_day_order_status" t-esc="status"/>
+                <p class="o_fsm_day_order_status" t-esc="status" />
                 <div class="o_fsm_day_card_actions">
-                    <a t-if="order.location.directions_url" class="btn btn-light o_fsm_day_directions" t-att-href="order.location.directions_url" target="_blank" rel="noopener noreferrer">Directions</a>
-                    <a t-if="order.location.call_url" class="btn btn-light o_fsm_day_call" t-att-href="order.location.call_url">Call</a>
+                    <a
+                        t-if="order.location.directions_url"
+                        class="btn btn-light o_fsm_day_directions"
+                        t-att-href="order.location.directions_url"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >Directions</a>
+                    <a
+                        t-if="order.location.call_url"
+                        class="btn btn-light o_fsm_day_call"
+                        t-att-href="order.location.call_url"
+                    >Call</a>
                 </div>
             </header>
 
-            <section t-if="order.instructions" class="o_fsm_day_block o_fsm_day_instructions">
+            <section
+                t-if="order.instructions"
+                class="o_fsm_day_block o_fsm_day_instructions"
+            >
                 <h3>Instructions</h3>
-                <p class="o_fsm_day_pre" t-esc="order.instructions"/>
+                <p class="o_fsm_day_pre" t-esc="order.instructions" />
             </section>
 
             <section class="o_fsm_day_block o_fsm_day_time">
                 <h3>Time</h3>
-                <p class="o_fsm_day_total_time" t-esc="totalTime"/>
+                <p class="o_fsm_day_total_time" t-esc="totalTime" />
                 <ul class="list-unstyled">
-                    <li t-foreach="order.intervals || []" t-as="interval" t-key="interval_index">
-                        <t t-esc="intervalText(interval)"/>
-                        <span t-if="interval.unsent" class="o_fsm_day_unsent">Not sent</span>
+                    <li
+                        t-foreach="order.intervals || []"
+                        t-as="interval"
+                        t-key="interval_index"
+                    >
+                        <t t-esc="intervalText(interval)" />
+                        <span
+                            t-if="interval.unsent"
+                            class="o_fsm_day_unsent"
+                        >Not sent</span>
                     </li>
                 </ul>
             </section>
 
-            <section t-if="order.worksheet and order.worksheet.lines.length" class="o_fsm_day_block o_fsm_day_worksheet">
+            <section
+                t-if="order.worksheet and order.worksheet.lines.length"
+                class="o_fsm_day_block o_fsm_day_worksheet"
+            >
                 <h3>Worksheet</h3>
-                <p class="o_fsm_day_worksheet_name" t-esc="order.worksheet.template"/>
-                <p class="o_fsm_day_worksheet_progress" t-esc="progressText"/>
+                <p class="o_fsm_day_worksheet_name" t-esc="order.worksheet.template" />
+                <p class="o_fsm_day_worksheet_progress" t-esc="progressText" />
                 <t t-foreach="lines" t-as="line" t-key="line.id">
-                    <WorksheetLine controller="ctl" order="order" line="line" readonly="readonly" revision="props.revision"/>
+                    <WorksheetLine
+                        controller="ctl"
+                        order="order"
+                        line="line"
+                        readonly="readonly"
+                        revision="props.revision"
+                    />
                 </t>
             </section>
 
             <section class="o_fsm_day_block o_fsm_day_materials">
                 <h3>Materials</h3>
                 <ul class="list-unstyled o_fsm_day_material_list">
-                    <li t-foreach="order.materials || []" t-as="material" t-key="material.id" class="o_fsm_day_material">
-                        <span class="o_fsm_day_material_name" t-esc="material.name"/>
-                        <span class="o_fsm_day_material_qty"><t t-esc="material.quantity"/> <t t-esc="material.uom"/></span>
-                        <span t-if="material.unsent" class="o_fsm_day_unsent">Not sent</span>
-                        <button t-if="!readonly and material.mine" type="button" class="btn btn-light o_fsm_day_remove" t-on-click="() => ctl.removeMaterial(order.id, material.id)">Remove</button>
+                    <li
+                        t-foreach="order.materials || []"
+                        t-as="material"
+                        t-key="material.id"
+                        class="o_fsm_day_material"
+                    >
+                        <span class="o_fsm_day_material_name" t-esc="material.name" />
+                        <span class="o_fsm_day_material_qty">
+                            <t t-esc="material.quantity" />
+                            <t t-esc="material.uom" />
+                        </span>
+                        <span
+                            t-if="material.unsent"
+                            class="o_fsm_day_unsent"
+                        >Not sent</span>
+                        <button
+                            t-if="!readonly and material.mine"
+                            type="button"
+                            class="btn btn-light o_fsm_day_remove"
+                            t-on-click="() => ctl.removeMaterial(order.id, material.id)"
+                        >Remove</button>
                     </li>
                 </ul>
                 <div t-if="!readonly" class="o_fsm_day_material_form">
                     <div class="form-check">
-                        <input class="form-check-input" type="checkbox" t-att-id="'o_fsm_day_other_' + order.id" t-model="local.other"/>
-                        <label class="form-check-label" t-att-for="'o_fsm_day_other_' + order.id">Other material</label>
+                        <input
+                            class="form-check-input"
+                            type="checkbox"
+                            t-att-id="'o_fsm_day_other_' + order.id"
+                            t-model="local.other"
+                        />
+                        <label
+                            class="form-check-label"
+                            t-att-for="'o_fsm_day_other_' + order.id"
+                        >Other material</label>
                     </div>
                     <t t-if="local.other">
-                        <label class="form-label" t-att-for="'o_fsm_day_desc_' + order.id">Description</label>
-                        <input class="form-control o_fsm_day_material_description" t-att-id="'o_fsm_day_desc_' + order.id" maxlength="200" t-model="local.description"/>
+                        <label
+                            class="form-label"
+                            t-att-for="'o_fsm_day_desc_' + order.id"
+                        >Description</label>
+                        <input
+                            class="form-control o_fsm_day_material_description"
+                            t-att-id="'o_fsm_day_desc_' + order.id"
+                            maxlength="200"
+                            t-model="local.description"
+                        />
                     </t>
                     <t t-else="">
-                        <label class="form-label" t-att-for="'o_fsm_day_search_' + order.id">Search product</label>
-                        <input class="form-control o_fsm_day_material_search" type="search" t-att-id="'o_fsm_day_search_' + order.id" t-model="local.search" t-on-input="() => local.productId = null"/>
-                        <ul t-if="local.search and !local.productId" class="list-unstyled o_fsm_day_product_results">
-                            <li t-foreach="productResults" t-as="product" t-key="product.id">
-                                <button type="button" class="btn btn-light w-100 text-start o_fsm_day_product" t-on-click="() => this.chooseProduct(product)">
-                                    <t t-esc="product.name"/> <small t-if="product.code" t-esc="'[' + product.code + ']'"/>
+                        <label
+                            class="form-label"
+                            t-att-for="'o_fsm_day_search_' + order.id"
+                        >Search product</label>
+                        <input
+                            class="form-control o_fsm_day_material_search"
+                            type="search"
+                            t-att-id="'o_fsm_day_search_' + order.id"
+                            t-model="local.search"
+                            t-on-input="() => local.productId = null"
+                        />
+                        <ul
+                            t-if="local.search and !local.productId"
+                            class="list-unstyled o_fsm_day_product_results"
+                        >
+                            <li
+                                t-foreach="productResults"
+                                t-as="product"
+                                t-key="product.id"
+                            >
+                                <button
+                                    type="button"
+                                    class="btn btn-light w-100 text-start o_fsm_day_product"
+                                    t-on-click="() => this.chooseProduct(product)"
+                                >
+                                    <t t-esc="product.name" />
+                                    <small
+                                        t-if="product.code"
+                                        t-esc="'[' + product.code + ']'"
+                                    />
                                 </button>
                             </li>
                         </ul>
                     </t>
-                    <label class="form-label" t-att-for="'o_fsm_day_qty_' + order.id">Quantity</label>
+                    <label
+                        class="form-label"
+                        t-att-for="'o_fsm_day_qty_' + order.id"
+                    >Quantity</label>
                     <div class="o_fsm_day_number">
-                        <input class="form-control o_fsm_day_material_qty_input" inputmode="decimal" t-att-id="'o_fsm_day_qty_' + order.id" t-model="local.quantity"/>
+                        <input
+                            class="form-control o_fsm_day_material_qty_input"
+                            inputmode="decimal"
+                            t-att-id="'o_fsm_day_qty_' + order.id"
+                            t-model="local.quantity"
+                        />
                         <span t-if="local.other">Units</span>
-                        <span t-elif="chosenProduct" t-esc="chosenProduct.uom"/>
+                        <span t-elif="chosenProduct" t-esc="chosenProduct.uom" />
                     </div>
-                    <p t-if="cs.materialError" class="o_fsm_day_error" t-esc="cs.materialError"/>
-                    <button type="button" class="btn btn-secondary w-100 o_fsm_day_add_material" t-att-disabled="!local.other and !local.productId" t-on-click="addMaterial">Add material</button>
+                    <p
+                        t-if="cs.materialError"
+                        class="o_fsm_day_error"
+                        t-esc="cs.materialError"
+                    />
+                    <button
+                        type="button"
+                        class="btn btn-secondary w-100 o_fsm_day_add_material"
+                        t-att-disabled="!local.other and !local.productId"
+                        t-on-click="addMaterial"
+                    >Add material</button>
                 </div>
             </section>
 
             <section class="o_fsm_day_block o_fsm_day_notes">
                 <h3>Closing notes</h3>
                 <t t-if="readonly">
-                    <p class="o_fsm_day_pre" t-esc="order.notes"/>
+                    <p class="o_fsm_day_pre" t-esc="order.notes" />
                 </t>
                 <t t-else="">
-                    <textarea class="form-control o_fsm_day_notes_input" rows="4" t-att-value="local.notes" t-on-input="onNotesInput" t-on-blur="() => ctl.flushTyping()" aria-label="Closing notes"/>
-                    <p class="o_fsm_day_counter"><t t-esc="[...local.notes].length"/>/5000</p>
-                    <span t-if="order.notesUnsent" class="o_fsm_day_unsent">Not sent</span>
+                    <textarea
+                        class="form-control o_fsm_day_notes_input"
+                        rows="4"
+                        t-att-value="local.notes"
+                        t-on-input="onNotesInput"
+                        t-on-blur="() => ctl.flushTyping()"
+                        aria-label="Closing notes"
+                    />
+                    <p class="o_fsm_day_counter"><t
+                        t-esc="[...local.notes].length"
+                    />/5000</p>
+                    <span
+                        t-if="order.notesUnsent"
+                        class="o_fsm_day_unsent"
+                    >Not sent</span>
                 </t>
             </section>
 
-            <section t-if="order.signature_capture" class="o_fsm_day_block o_fsm_day_signature">
+            <section
+                t-if="order.signature_capture"
+                class="o_fsm_day_block o_fsm_day_signature"
+            >
                 <h3>Customer signature</h3>
                 <p t-if="signatureValid" class="o_fsm_day_signed">
-                    <span t-esc="signedText"/>
-                    <span t-if="order.signature.unsent" class="o_fsm_day_unsent">Not sent</span>
+                    <span t-esc="signedText" />
+                    <span
+                        t-if="order.signature.unsent"
+                        class="o_fsm_day_unsent"
+                    >Not sent</span>
                 </p>
-                <p t-if="signatureSuperseded" class="alert alert-warning o_fsm_day_signature_outdated">The signature no longer matches because there were changes after signing. Ask the customer to sign again.</p>
-                <button t-if="!readonly" type="button" class="btn btn-secondary w-100 o_fsm_day_open_signature" t-on-click="() => props.go('#/orden/' + order.id + '/firma')">Customer signature</button>
+                <p
+                    t-if="signatureSuperseded"
+                    class="alert alert-warning o_fsm_day_signature_outdated"
+                >The signature no longer matches because there were changes after signing. Ask the customer to sign again.</p>
+                <button
+                    t-if="!readonly"
+                    type="button"
+                    class="btn btn-secondary w-100 o_fsm_day_open_signature"
+                    t-on-click="() => props.go('#/orden/' + order.id + '/firma')"
+                >Customer signature</button>
             </section>
 
             <section t-if="!readonly" class="o_fsm_day_block o_fsm_day_complete">
                 <h3>Complete</h3>
-                <p t-if="order.completionQueued" class="o_fsm_day_completion_queued">Completed — to be sent</p>
+                <p
+                    t-if="order.completionQueued"
+                    class="o_fsm_day_completion_queued"
+                >Completed — to be sent</p>
                 <ul t-if="blockers.length" class="o_fsm_day_blockers">
-                    <li t-foreach="blockers" t-as="blocker" t-key="blocker_index" t-esc="blocker.message"/>
+                    <li
+                        t-foreach="blockers"
+                        t-as="blocker"
+                        t-key="blocker_index"
+                        t-esc="blocker.message"
+                    />
                 </ul>
             </section>
 
             <nav t-if="!readonly" class="o_fsm_day_bottom_bar">
-                <button type="button" class="btn btn-primary o_fsm_day_timer_action" t-on-click="onTimer">
+                <button
+                    type="button"
+                    class="btn btn-primary o_fsm_day_timer_action"
+                    t-on-click="onTimer"
+                >
                     <t t-if="timerAction === 'pause'">Pause</t>
                     <t t-elif="timerAction === 'resume'">Resume</t>
                     <t t-else="">Start</t>
                 </button>
-                <button type="button" class="btn btn-success o_fsm_day_complete_button" t-att-disabled="blockers.length or order.completionQueued" t-on-click="complete">Complete order</button>
+                <button
+                    type="button"
+                    class="btn btn-success o_fsm_day_complete_button"
+                    t-att-disabled="blockers.length or order.completionQueued"
+                    t-on-click="complete"
+                >Complete order</button>
             </nav>
         </div>
     </t>

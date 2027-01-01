@@ -4,24 +4,24 @@
  * signature page and the list of changes not applied.
  */
 
-import { Component, onMounted, onWillUnmount, useState } from "@odoo/owl";
-import { _t } from "@web/core/l10n/translation";
-import { sprintf } from "@web/core/utils/strings";
+import {Component, onMounted, onWillUnmount, useState} from "@odoo/owl";
+import {_t} from "@web/core/l10n/translation";
+import {sprintf} from "@web/core/utils/strings";
 
-import { addressText, formatTime, orderProgress, orderStatus } from "../model";
-import { OrderPage } from "./order_page";
-import { SignaturePage } from "./signature_page";
+import {addressText, formatTime, orderProgress, orderStatus} from "../model";
+import {OrderPage} from "./order_page";
+import {SignaturePage} from "./signature_page";
 
 /** `#/orden/101`, `#/orden/101/firma`, `#/no-aplicados`, or the list. */
 export function parseRoute(hash) {
     const match = /^#\/orden\/(\d+)(\/firma)?$/.exec(hash || "");
     if (match) {
-        return { name: match[2] ? "signature" : "order", orderId: Number(match[1]) };
+        return {name: match[2] ? "signature" : "order", orderId: Number(match[1])};
     }
     if (hash === "#/no-aplicados") {
-        return { name: "rejected" };
+        return {name: "rejected"};
     }
-    return { name: "list" };
+    return {name: "list"};
 }
 
 export class DayCard extends Component {
@@ -37,7 +37,7 @@ export class DayCard extends Component {
     }
 
     get progress() {
-        const { answered, total } = orderProgress(this.props.order);
+        const {answered, total} = orderProgress(this.props.order);
         return `${answered}/${total}`;
     }
 
@@ -48,15 +48,20 @@ export class DayCard extends Component {
 
 export class DayScreen extends Component {
     static template = "fieldservice_worker_day.DayScreen";
-    static components = { DayCard, OrderPage, SignaturePage };
+    static components = {DayCard, OrderPage, SignaturePage};
     static props = ["controller"];
 
     setup() {
         this.ctl = this.props.controller;
         this.cs = useState(this.ctl.state);
-        this.route = useState({ ...parseRoute(window.location.hash) });
-        this.ui = useState({ showDone: false });
-        const onHash = () => Object.assign(this.route, { orderId: null }, parseRoute(window.location.hash));
+        this.route = useState({...parseRoute(window.location.hash)});
+        this.ui = useState({showDone: false});
+        const onHash = () =>
+            Object.assign(
+                this.route,
+                {orderId: null},
+                parseRoute(window.location.hash)
+            );
         onMounted(() => {
             window.addEventListener("hashchange", onHash);
             if (this.cs.phase === "loading" && !this.ctl.started) {
@@ -74,7 +79,7 @@ export class DayScreen extends Component {
 
     go(hash) {
         window.location.hash = hash;
-        Object.assign(this.route, { orderId: null }, parseRoute(hash));
+        Object.assign(this.route, {orderId: null}, parseRoute(hash));
     }
 
     get statusText() {
@@ -82,7 +87,7 @@ export class DayScreen extends Component {
     }
 
     get rejectedLinkText() {
-        return sprintf(String(_t("Not applied (%(n)s)")), { n: this.cs.rejected.length });
+        return sprintf(String(_t("Not applied (%(n)s)")), {n: this.cs.rejected.length});
     }
 
     get showCompany() {

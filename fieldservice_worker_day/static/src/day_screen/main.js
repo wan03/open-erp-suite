@@ -5,26 +5,26 @@
  * offline (R93).
  */
 
-import { whenReady } from "@odoo/owl";
-import { localization } from "@web/core/l10n/localization";
+import {whenReady} from "@odoo/owl";
+import {localization} from "@web/core/l10n/localization";
 import {
     translatedTerms,
     translatedTermsGlobal,
     translationIsReady,
     translationLoaded,
 } from "@web/core/l10n/translation";
-import { registry } from "@web/core/registry";
-import { mountComponent } from "@web/env";
+import {registry} from "@web/core/registry";
+import {mountComponent} from "@web/env";
 
-import { DayScreen } from "./components/day_screen";
-import { DayController } from "./controller";
-import { makeBrowserPlatform } from "./platform";
-import { registerServiceWorker } from "./service_worker_client";
+import {DayScreen} from "./components/day_screen";
+import {DayController} from "./controller";
+import {makeBrowserPlatform} from "./platform";
+import {registerServiceWorker} from "./service_worker_client";
 
 function dayScreenLocalization(catalogue) {
     return {
         start() {
-            translatedTerms.fieldservice_worker_day = { ...catalogue };
+            translatedTerms.fieldservice_worker_day = {...catalogue};
             Object.assign(translatedTermsGlobal, catalogue);
             translatedTerms[translationLoaded] = true;
             translationIsReady.resolve(true);
@@ -49,12 +49,14 @@ export async function startDayScreen(boot) {
     await whenReady();
     registry
         .category("services")
-        .add("localization", dayScreenLocalization(boot.catalogue || {}), { force: true });
-    const controller = new DayController({ platform: makeBrowserPlatform(), boot });
+        .add("localization", dayScreenLocalization(boot.catalogue || {}), {
+            force: true,
+        });
+    const controller = new DayController({platform: makeBrowserPlatform(), boot});
     const target = document.createElement("div");
     target.className = "o_fsm_day_root";
     document.body.appendChild(target);
-    await mountComponent(DayScreen, target, { props: { controller } });
+    await mountComponent(DayScreen, target, {props: {controller}});
     registerServiceWorker(controller, boot);
     return controller;
 }

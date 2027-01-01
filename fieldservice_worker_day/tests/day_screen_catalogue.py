@@ -61,6 +61,5 @@ def source_terms():
     return terms
 
 
-
 if __name__ == "__main__":
     write_catalogue_fixture()

@@ -10,7 +10,6 @@
  *   empty and no field has focus (message FSM_DAY_ACTIVATE).
  */
 /* eslint-env serviceworker */
-/* eslint-disable no-restricted-globals */
 
 const CONFIG = /* FSM_DAY_SW_CONFIG */ {};
 const CACHE_PREFIX = "fsm-day-";
@@ -18,7 +17,9 @@ const CACHE_NAME = `${CACHE_PREFIX}${CONFIG.version}`;
 const NEVER_CACHED = ["/mi-dia/api/", "/mi-dia/session", "/mi-dia/sw.js"];
 
 function neverCached(pathname) {
-    return NEVER_CACHED.some((prefix) => pathname === prefix || pathname.startsWith(prefix));
+    return NEVER_CACHED.some(
+        (prefix) => pathname === prefix || pathname.startsWith(prefix)
+    );
 }
 
 async function fetchForCache(url) {
@@ -30,7 +31,10 @@ async function fetchForCache(url) {
     if (!response.ok || response.type !== "basic") {
         throw new Error(`Cannot keep ${url} (${response.status})`);
     }
-    if (url === CONFIG.page && response.headers.get(CONFIG.shell_header) !== CONFIG.version) {
+    if (
+        url === CONFIG.page &&
+        response.headers.get(CONFIG.shell_header) !== CONFIG.version
+    ) {
         throw new Error("The page shell does not match this version.");
     }
     return response;
@@ -69,7 +73,11 @@ self.addEventListener("message", (event) => {
 self.addEventListener("fetch", (event) => {
     const request = event.request;
     const url = new URL(request.url);
-    if (request.method !== "GET" || url.origin !== self.location.origin || neverCached(url.pathname)) {
+    if (
+        request.method !== "GET" ||
+        url.origin !== self.location.origin ||
+        neverCached(url.pathname)
+    ) {
         return;
     }
     if (request.mode === "navigate" && url.pathname === CONFIG.page) {

@@ -6,9 +6,9 @@
  * actions below.
  */
 
-import { reactive } from "@odoo/owl";
-import { _t } from "@web/core/l10n/translation";
-import { sprintf } from "@web/core/utils/strings";
+import {reactive} from "@odoo/owl";
+import {_t} from "@web/core/l10n/translation";
+import {sprintf} from "@web/core/utils/strings";
 
 import {
     buildDay,
@@ -21,9 +21,14 @@ import {
     signatureSummary,
     validateAnswer,
 } from "./model";
-import { deleteDeviceStore, DeviceStore, deviceStoreName, otherUsersPending } from "./store";
-import { Sender } from "./sync";
-import { Transport, TransportError } from "./transport";
+import {
+    deleteDeviceStore,
+    DeviceStore,
+    deviceStoreName,
+    otherUsersPending,
+} from "./store";
+import {Sender} from "./sync";
+import {Transport, TransportError} from "./transport";
 
 export const PAGE_PATH = "/mi-dia";
 export const TYPING_DELAY = 300;
@@ -36,7 +41,7 @@ export const MAX_PHOTO_BYTES = 3 * 1024 * 1024;
 export const MAX_CORRUPT_RESENDS = 3;
 export const NOTES_MAX = 5000;
 const LAST_IDENTITY_KEY = "fsm_day:last_identity";
-const POSITION_OPTIONS = { enableHighAccuracy: false, timeout: 10000, maximumAge: 60000 };
+const POSITION_OPTIONS = {enableHighAccuracy: false, timeout: 10000, maximumAge: 60000};
 /** Kinds that cancel a queued completion of their order (R78). */
 const CANCELS_COMPLETION = new Set([
     "answer",
@@ -64,7 +69,9 @@ export function isFieldFocused(doc = globalThis.document) {
         return false;
     }
     return Boolean(
-        element.matches?.("input, textarea, select, [contenteditable=''], [contenteditable='true']")
+        element.matches?.(
+            "input, textarea, select, [contenteditable=''], [contenteditable='true']"
+        )
     );
 }
 
@@ -82,14 +89,18 @@ export class UpdateWatcher {
             return false;
         }
         const ctl = this.ctl;
-        if (ctl.data.outbox.length || Object.keys(ctl.typing).length || ctl.keepQueue.length) {
+        if (
+            ctl.data.outbox.length ||
+            Object.keys(ctl.typing).length ||
+            ctl.keepQueue.length
+        ) {
             return false;
         }
         if (isFieldFocused()) {
             return false;
         }
         this.activated = true;
-        waiting.postMessage({ type: "FSM_DAY_ACTIVATE" });
+        waiting.postMessage({type: "FSM_DAY_ACTIVATE"});
         return true;
     }
 }
@@ -100,10 +111,10 @@ export class DayController {
      * @param {object} params.platform browser APIs (platform.js, or a test one)
      * @param {object} params.boot what the page shell carries (app version)
      */
-    constructor({ platform, boot = {} }) {
+    constructor({platform, boot = {}}) {
         this.platform = platform;
         this.appVersion = boot.app_version || "";
-        this.transport = new Transport(platform, { getCsrfToken: () => this.csrfToken });
+        this.transport = new Transport(platform, {getCsrfToken: () => this.csrfToken});
         this.sender = new Sender(this);
         this.updates = new UpdateWatcher(this);
         this.tracked = new Set();
@@ -228,7 +239,7 @@ export class DayController {
             online = true;
             this.platform.setItem?.(
                 LAST_IDENTITY_KEY,
-                JSON.stringify({ db: identity.db, uid: identity.uid })
+                JSON.stringify({db: identity.db, uid: identity.uid})
             );
         } catch (error) {
             if (error instanceof TransportError && error.kind === "session") {
@@ -237,7 +248,9 @@ export class DayController {
                 this.state.offline = true;
             }
             try {
-                identity = JSON.parse(this.platform.getItem?.(LAST_IDENTITY_KEY) || "null");
+                identity = JSON.parse(
+                    this.platform.getItem?.(LAST_IDENTITY_KEY) || "null"
+                );
             } catch {
                 identity = null;
             }
@@ -273,7 +286,7 @@ export class DayController {
         await this.checkSpace();
         await this._askPersistOnce();
         if (online) {
-            await this.refreshSnapshot({ withProducts: true });
+            await this.refreshSnapshot({withProducts: true});
         }
         if (this.state.phase === "loading") {
             this.state.phase = this.data.snapshot ? "ready" : "first_offline";
@@ -320,24 +333,26 @@ export class DayController {
             if (doc.visibilityState === "hidden") {
                 this.flushTyping();
             } else {
-                this.sender.run({ force: true });
+                this.sender.run({force: true});
             }
         });
         // R83: sending starts when the browser is back online and when the page is shown.
         on(win, "online", () => {
             this.state.offline = false;
-            this.sender.run({ force: true });
+            this.sender.run({force: true});
             this.refreshSnapshot();
         });
         on(win, "offline", () => {
             this.state.offline = true;
         });
-        on(win, "pageshow", () => this.sender.run({ force: true }));
-        on(doc, "focusout", () => this.platform.setTimeout(() => this.updates.tryActivate(), 0));
+        on(win, "pageshow", () => this.sender.run({force: true}));
+        on(doc, "focusout", () =>
+            this.platform.setTimeout(() => this.updates.tryActivate(), 0)
+        );
     }
 
     _every(ms, fn) {
-        const timer = { id: null };
+        const timer = {id: null};
         const tickFn = () => {
             if (this.stopped) {
                 return;
@@ -375,13 +390,18 @@ export class DayController {
      */
     keep(operation) {
         return new Promise((resolve, reject) => {
-            this.keepQueue.push({ operation, resolve, reject });
+            this.keepQueue.push({operation, resolve, reject});
             this._pumpKeep();
         });
     }
 
     _pumpKeep() {
-        if (this.keepBusy || this.keepWaiting || !this.keepQueue.length || this.stopped) {
+        if (
+            this.keepBusy ||
+            this.keepWaiting ||
+            !this.keepQueue.length ||
+            this.stopped
+        ) {
             return;
         }
         const item = this.keepQueue[0];
@@ -402,7 +422,7 @@ export class DayController {
                     for (const signal of this._keepWaitSignals.splice(0)) {
                         signal();
                     }
-                    const timer = { id: null };
+                    const timer = {id: null};
                     timer.id = this.platform.setTimeout(() => {
                         this.timers = this.timers.filter((t) => t !== timer);
                         this.keepWaiting = false;
@@ -420,13 +440,26 @@ export class DayController {
     async _loadFromStore() {
         await this.keep(async () => {
             await this.store.transaction(
-                ["meta", "snapshot", "products", "outbox", "applied", "drafts", "rejected"],
+                [
+                    "meta",
+                    "snapshot",
+                    "products",
+                    "outbox",
+                    "applied",
+                    "drafts",
+                    "rejected",
+                ],
                 "readonly",
                 async (tx) => {
-                    this.deviceId = (await tx.get("meta", "device_id")) || this.deviceId;
-                    this.data.acknowledged = (await tx.get("meta", "acknowledged")) || [];
-                    this.data.signatureSeqs = (await tx.get("meta", "signature_seqs")) || {};
-                    this.data.locationNoticeSeen = Boolean(await tx.get("meta", "location_notice_seen"));
+                    this.deviceId =
+                        (await tx.get("meta", "device_id")) || this.deviceId;
+                    this.data.acknowledged =
+                        (await tx.get("meta", "acknowledged")) || [];
+                    this.data.signatureSeqs =
+                        (await tx.get("meta", "signature_seqs")) || {};
+                    this.data.locationNoticeSeen = Boolean(
+                        await tx.get("meta", "location_notice_seen")
+                    );
                     this.data.snapshot = (await tx.get("snapshot", "day")) || null;
                     this.data.products = (await tx.get("products", "list")) || [];
                     this.data.outbox = await tx.getAll("outbox");
@@ -449,12 +482,17 @@ export class DayController {
             return;
         }
         try {
-            await this.store.transaction(["outbox", "applied", "rejected", "meta"], "readonly", async (tx) => {
-                this.data.outbox = await tx.getAll("outbox");
-                this.data.applied = await tx.getAll("applied");
-                this.data.rejected = await tx.getAll("rejected");
-                this.data.signatureSeqs = (await tx.get("meta", "signature_seqs")) || {};
-            });
+            await this.store.transaction(
+                ["outbox", "applied", "rejected", "meta"],
+                "readonly",
+                async (tx) => {
+                    this.data.outbox = await tx.getAll("outbox");
+                    this.data.applied = await tx.getAll("applied");
+                    this.data.rejected = await tx.getAll("rejected");
+                    this.data.signatureSeqs =
+                        (await tx.get("meta", "signature_seqs")) || {};
+                }
+            );
         } catch {
             // Shown by the next write; the queues in memory stay as they were.
         }
@@ -479,7 +517,12 @@ export class DayController {
             for (const entry of order.rejected || []) {
                 const id = entry.id ?? entry.client_id;
                 if (!acknowledged.has(id) && !rejected.some((r) => r.id === id)) {
-                    rejected.push({ ...entry, id, order_id: order.id, order_name: order.name });
+                    rejected.push({
+                        ...entry,
+                        id,
+                        order_id: order.id,
+                        order_name: order.name,
+                    });
                 }
             }
         }
@@ -500,18 +543,20 @@ export class DayController {
     // Snapshot (R92, R98)
     // ------------------------------------------------------------------
 
-    refreshSnapshot({ withProducts = false } = {}) {
-        return this._track(this._refreshSnapshot({ withProducts }));
+    refreshSnapshot({withProducts = false} = {}) {
+        return this._track(this._refreshSnapshot({withProducts}));
     }
 
-    async _refreshSnapshot({ withProducts }) {
+    async _refreshSnapshot({withProducts}) {
         if (this.stopped || this.state.sessionExpired) {
             return;
         }
         let day;
         let products = null;
         try {
-            day = await this.transport.call("/mi-dia/api/day", { device_id: this.deviceId });
+            day = await this.transport.call("/mi-dia/api/day", {
+                device_id: this.deviceId,
+            });
             if (withProducts || !this.data.products.length) {
                 products = await this.transport.call("/mi-dia/api/products", {});
             }
@@ -534,38 +579,45 @@ export class DayController {
             this.state.gateMessage = "";
         }
         await this.keep(() =>
-            this.store.transaction(["snapshot", "products", "applied", "blobs"], "readwrite", async (tx) => {
-                await tx.put("snapshot", day, "day");
-                if (products) {
-                    await tx.put("products", products.slice(0, 2000), "list");
-                }
-                // The confirmed changes are in this snapshot: stop replaying them.
-                for (const change of await tx.getAll("applied")) {
-                    if (change.confirmed_at && change.confirmed_at <= day.server_time) {
-                        await tx.delete("applied", change.id);
+            this.store.transaction(
+                ["snapshot", "products", "applied", "blobs"],
+                "readwrite",
+                async (tx) => {
+                    await tx.put("snapshot", day, "day");
+                    if (products) {
+                        await tx.put("products", products.slice(0, 2000), "list");
                     }
-                }
-                // R98: a photo or signature leaves the phone once a snapshot has it.
-                const listed = new Set();
-                for (const order of day.orders || []) {
-                    for (const line of order.worksheet?.lines || []) {
-                        for (const photo of linePhotos(line)) {
-                            listed.add(photo.id);
+                    // The confirmed changes are in this snapshot: stop replaying them.
+                    for (const change of await tx.getAll("applied")) {
+                        if (
+                            change.confirmed_at &&
+                            change.confirmed_at <= day.server_time
+                        ) {
+                            await tx.delete("applied", change.id);
+                        }
+                    }
+                    // R98: a photo or signature leaves the phone once a snapshot has it.
+                    const listed = new Set();
+                    for (const order of day.orders || []) {
+                        for (const line of order.worksheet?.lines || []) {
+                            for (const photo of linePhotos(line)) {
+                                listed.add(photo.id);
+                            }
+                        }
+                    }
+                    for (const blob of await tx.getAll("blobs")) {
+                        if (!blob.confirmed) {
+                            continue;
+                        }
+                        const inSnapshot = blob.attachment_id
+                            ? listed.has(blob.attachment_id)
+                            : blob.confirmed_at && blob.confirmed_at <= day.server_time;
+                        if (inSnapshot) {
+                            await tx.delete("blobs", blob.id);
                         }
                     }
                 }
-                for (const blob of await tx.getAll("blobs")) {
-                    if (!blob.confirmed) {
-                        continue;
-                    }
-                    const inSnapshot = blob.attachment_id
-                        ? listed.has(blob.attachment_id)
-                        : blob.confirmed_at && blob.confirmed_at <= day.server_time;
-                    if (inSnapshot) {
-                        await tx.delete("blobs", blob.id);
-                    }
-                }
-            })
+            )
         );
         this.data.snapshot = day;
         if (products) {
@@ -612,7 +664,11 @@ export class DayController {
 
     afterSending() {
         this.updates.tryActivate();
-        if (this.data.outbox.length && !this.sender.timer && !this.state.sessionExpired) {
+        if (
+            this.data.outbox.length &&
+            !this.sender.timer &&
+            !this.state.sessionExpired
+        ) {
             // Another page of the same user may be sending: look again later.
             this.sender.schedule(PERIODIC_SEND);
         }
@@ -665,7 +721,8 @@ export class DayController {
                 if (other.sent || other.order_id !== change.order_id || other.deleted) {
                     continue;
                 }
-                const sameAnswer = change.merge_key && other.merge_key === change.merge_key;
+                const sameAnswer =
+                    change.merge_key && other.merge_key === change.merge_key;
                 const cancelledCompletion =
                     other.kind === "complete" && CANCELS_COMPLETION.has(change.kind);
                 if (sameAnswer || cancelledCompletion) {
@@ -686,18 +743,22 @@ export class DayController {
         this.sender.schedule(SEND_DELAY);
     }
 
-    async _queue(changes, { drafts = [], clearDrafts = [] } = {}) {
+    async _queue(changes, {drafts = [], clearDrafts = []} = {}) {
         const result = await this.keep(() =>
-            this.store.transaction(["outbox", "applied", "meta", "drafts"], "readwrite", async (tx) => {
-                const queued = await this._queueInTx(tx, changes);
-                for (const draft of drafts) {
-                    await tx.put("drafts", draft);
+            this.store.transaction(
+                ["outbox", "applied", "meta", "drafts"],
+                "readwrite",
+                async (tx) => {
+                    const queued = await this._queueInTx(tx, changes);
+                    for (const draft of drafts) {
+                        await tx.put("drafts", draft);
+                    }
+                    for (const key of clearDrafts) {
+                        await tx.delete("drafts", key);
+                    }
+                    return queued;
                 }
-                for (const key of clearDrafts) {
-                    await tx.delete("drafts", key);
-                }
-                return queued;
-            })
+            )
         );
         for (const change of changes) {
             this.data.outbox = this.data.outbox.filter(
@@ -706,7 +767,8 @@ export class DayController {
                         !c.sent &&
                         c.order_id === change.order_id &&
                         ((change.merge_key && c.merge_key === change.merge_key) ||
-                            (c.kind === "complete" && CANCELS_COMPLETION.has(change.kind)))
+                            (c.kind === "complete" &&
+                                CANCELS_COMPLETION.has(change.kind)))
                     )
             );
             this.data.outbox.push(change);
@@ -749,7 +811,9 @@ export class DayController {
         const confirmedAt = serverTime || this.nowIso();
         let progress = false;
         let refresh = false;
-        const orderNames = new Map((this.data.snapshot?.orders || []).map((o) => [o.id, o.name]));
+        const orderNames = new Map(
+            (this.data.snapshot?.orders || []).map((o) => [o.id, o.name])
+        );
         await this.keep(() =>
             this.store.transaction(
                 ["outbox", "applied", "blobs", "rejected", "drafts"],
@@ -761,7 +825,10 @@ export class DayController {
                             continue;
                         }
                         const stored = (await tx.get("outbox", change.id)) || change;
-                        if (result.state === "applied" || result.state === "duplicate") {
+                        if (
+                            result.state === "applied" ||
+                            result.state === "duplicate"
+                        ) {
                             await tx.delete("outbox", change.id);
                             await tx.put("applied", {
                                 ...stored,
@@ -793,7 +860,7 @@ export class DayController {
                                     order_name: orderNames.get(change.order_id) || "",
                                     kind: change.kind,
                                     code: "damaged",
-                                    message: this.damagedText({ kind: change.kind }),
+                                    message: this.damagedText({kind: change.kind}),
                                     payload: stored.payload,
                                     at: confirmedAt,
                                 });
@@ -824,7 +891,10 @@ export class DayController {
         await this.reloadQueues();
         for (const key of Object.keys(this.data.drafts)) {
             const draft = this.data.drafts[key];
-            if (draft.change_id && !this.data.outbox.some((c) => c.id === draft.change_id)) {
+            if (
+                draft.change_id &&
+                !this.data.outbox.some((c) => c.id === draft.change_id)
+            ) {
                 delete this.data.drafts[key];
             }
         }
@@ -832,7 +902,7 @@ export class DayController {
         if (refresh) {
             this.refreshSnapshot();
         }
-        return { resendNow: progress };
+        return {resendNow: progress};
     }
 
     async _clearDraftOf(tx, change) {
@@ -856,16 +926,22 @@ export class DayController {
     // ------------------------------------------------------------------
 
     order(orderId) {
-        return this.state.day?.orders.find((order) => order.id === Number(orderId)) || null;
+        return (
+            this.state.day?.orders.find((order) => order.id === Number(orderId)) || null
+        );
     }
 
     line(orderId, lineId) {
-        return this.order(orderId)?.worksheet?.lines.find((line) => line.id === Number(lineId)) || null;
+        return (
+            this.order(orderId)?.worksheet?.lines.find(
+                (line) => line.id === Number(lineId)
+            ) || null
+        );
     }
 
     draft(orderId, key) {
         const draft = this.data.drafts[`${orderId}:${key}`];
-        return draft ? { raw: draft.raw, error: draft.error || null } : null;
+        return draft ? {raw: draft.raw, error: draft.error || null} : null;
     }
 
     /** A thumbnail for a photo still kept on the phone, once it is read. */
@@ -881,7 +957,9 @@ export class DayController {
                     if (blob && globalThis.URL?.createObjectURL) {
                         this.photoUrls.set(
                             id,
-                            URL.createObjectURL(new Blob([blob.bytes], { type: blob.type }))
+                            URL.createObjectURL(
+                                new Blob([blob.bytes], {type: blob.type})
+                            )
                         );
                         this._recompute();
                     }
@@ -910,7 +988,7 @@ export class DayController {
             return;
         }
         const key = `${orderId}:${lineId}`;
-        const { value, error } = validateAnswer(line, raw);
+        const {value, error} = validateAnswer(line, raw);
         if (error) {
             this.state.lineErrors[key] = error;
             return;
@@ -921,12 +999,12 @@ export class DayController {
         const change = this._newChange(
             "answer",
             Number(orderId),
-            { line_id: Number(lineId), value },
-            { base_version: line.version ?? 0 }
+            {line_id: Number(lineId), value},
+            {base_version: line.version ?? 0}
         );
         const clear = this.data.drafts[key] ? [key] : [];
         try {
-            await this._queue([change], { clearDrafts: clear });
+            await this._queue([change], {clearDrafts: clear});
         } finally {
             delete this.state.saving[key];
         }
@@ -935,11 +1013,19 @@ export class DayController {
 
     /** Typed text or number: kept 300 ms after the last key (R80). */
     typeAnswer(orderId, lineId, raw) {
-        this._type(`${orderId}:${lineId}`, { orderId: Number(orderId), lineId: Number(lineId), raw });
+        this._type(`${orderId}:${lineId}`, {
+            orderId: Number(orderId),
+            lineId: Number(lineId),
+            raw,
+        });
     }
 
     typeNotes(orderId, text) {
-        this._type(`${orderId}:notes`, { orderId: Number(orderId), notes: true, raw: text });
+        this._type(`${orderId}:notes`, {
+            orderId: Number(orderId),
+            notes: true,
+            raw: text,
+        });
     }
 
     _type(key, entry) {
@@ -976,27 +1062,30 @@ export class DayController {
             const length = Array.from(text).length;
             error =
                 length > NOTES_MAX
-                    ? fmt(_t("The text has %(n)s characters; the maximum is %(max)s."), {
-                          n: length,
-                          max: NOTES_MAX,
-                      })
+                    ? fmt(
+                          _t("The text has %(n)s characters; the maximum is %(max)s."),
+                          {
+                              n: length,
+                              max: NOTES_MAX,
+                          }
+                      )
                     : null;
             value = text;
             if (!error) {
-                change = this._newChange("notes", entry.orderId, { text });
+                change = this._newChange("notes", entry.orderId, {text});
             }
         } else {
             const line = this.line(entry.orderId, entry.lineId);
             if (!line) {
                 return;
             }
-            ({ value, error } = validateAnswer(line, entry.raw));
+            ({value, error} = validateAnswer(line, entry.raw));
             if (!error) {
                 change = this._newChange(
                     "answer",
                     entry.orderId,
-                    { line_id: entry.lineId, value },
-                    { base_version: line.version ?? 0 }
+                    {line_id: entry.lineId, value},
+                    {base_version: line.version ?? 0}
                 );
             }
         }
@@ -1010,7 +1099,7 @@ export class DayController {
         };
         try {
             if (change) {
-                await this._queue([change], { drafts: [draft] });
+                await this._queue([change], {drafts: [draft]});
             } else {
                 // R54: an invalid value is kept as a draft and not sent.
                 await this.keep(() => this.store.put("drafts", draft));
@@ -1037,16 +1126,21 @@ export class DayController {
         }
         await this.checkSpace();
         if (linePhotos(line).length >= (line.photo_max || 3)) {
-            this.state.lineErrors[key] = fmt(_t("This question accepts at most %(max)s photos."), {
-                max: line.photo_max || 3,
-            });
+            this.state.lineErrors[key] = fmt(
+                _t("This question accepts at most %(max)s photos."),
+                {
+                    max: line.photo_max || 3,
+                }
+            );
             return null;
         }
         let image;
         try {
             image = await this.platform.resizePhoto(file);
         } catch {
-            this.state.lineErrors[key] = String(_t("Only JPEG, PNG or WebP photos are accepted."));
+            this.state.lineErrors[key] = String(
+                _t("Only JPEG, PNG or WebP photos are accepted.")
+            );
             return null;
         }
         if (image.bytes.byteLength > MAX_PHOTO_BYTES) {
@@ -1055,23 +1149,27 @@ export class DayController {
         }
         delete this.state.lineErrors[key];
         const sha256 = await this.platform.digest(image.bytes);
-        const change = this._newChange("photo", orderId, { line_id: lineId });
+        const change = this._newChange("photo", orderId, {line_id: lineId});
         this.state.saving[key] = true;
         try {
             await this.keep(() =>
-                this.store.transaction(["outbox", "applied", "meta", "blobs"], "readwrite", async (tx) => {
-                    await tx.put("blobs", {
-                        id: change.id,
-                        kind: "photo",
-                        order_id: orderId,
-                        line_id: lineId,
-                        bytes: image.bytes,
-                        type: image.type,
-                        sha256,
-                        confirmed: false,
-                    });
-                    await this._queueInTx(tx, [change]);
-                })
+                this.store.transaction(
+                    ["outbox", "applied", "meta", "blobs"],
+                    "readwrite",
+                    async (tx) => {
+                        await tx.put("blobs", {
+                            id: change.id,
+                            kind: "photo",
+                            order_id: orderId,
+                            line_id: lineId,
+                            bytes: image.bytes,
+                            type: image.type,
+                            sha256,
+                            confirmed: false,
+                        });
+                        await this._queueInTx(tx, [change]);
+                    }
+                )
             );
         } finally {
             delete this.state.saving[key];
@@ -1101,18 +1199,24 @@ export class DayController {
             this._recompute();
             return;
         }
-        await this._queue([this._newChange("photo_remove", orderId, { line_id: lineId, photo: photoId })]);
+        await this._queue([
+            this._newChange("photo_remove", orderId, {line_id: lineId, photo: photoId}),
+        ]);
     }
 
     /** R66: a product or «Otro material», with a quantity above zero. */
-    addMaterial(orderId, { product_id = null, description = "", quantity }) {
-        return this._track(this._addMaterial(Number(orderId), { product_id, description, quantity }));
+    addMaterial(orderId, {product_id = null, description = "", quantity}) {
+        return this._track(
+            this._addMaterial(Number(orderId), {product_id, description, quantity})
+        );
     }
 
-    async _addMaterial(orderId, { product_id, description, quantity }) {
+    async _addMaterial(orderId, {product_id, description, quantity}) {
         const qty = Number(String(quantity).trim());
         if (!Number.isFinite(qty) || qty <= 0) {
-            this.state.materialError = String(_t("The quantity must be greater than zero."));
+            this.state.materialError = String(
+                _t("The quantity must be greater than zero.")
+            );
             return null;
         }
         const text = String(description || "").trim();
@@ -1123,7 +1227,7 @@ export class DayController {
             return null;
         }
         this.state.materialError = "";
-        const payload = { material: this.platform.randomUUID(), quantity: qty };
+        const payload = {material: this.platform.randomUUID(), quantity: qty};
         if (product_id) {
             payload.product_id = Number(product_id);
         } else {
@@ -1140,7 +1244,10 @@ export class DayController {
 
     async _removeMaterial(orderId, materialId) {
         const unsentAdd = this.data.outbox.find(
-            (c) => c.kind === "material_add" && c.payload.material === materialId && !c.sent
+            (c) =>
+                c.kind === "material_add" &&
+                c.payload.material === materialId &&
+                !c.sent
         );
         if (unsentAdd) {
             await this.keep(() => this.store.delete("outbox", unsentAdd.id));
@@ -1148,25 +1255,29 @@ export class DayController {
             this._recompute();
             return;
         }
-        await this._queue([this._newChange("material_remove", orderId, { material: materialId })]);
+        await this._queue([
+            this._newChange("material_remove", orderId, {material: materialId}),
+        ]);
     }
 
     // --- Time (R57-R59) and location (R105) -------------------------------
 
     startTimer(orderId) {
-        return this._track(this._startTimer(Number(orderId), { withLocation: true }));
+        return this._track(this._startTimer(Number(orderId), {withLocation: true}));
     }
 
     resumeTimer(orderId) {
-        return this._track(this._startTimer(Number(orderId), { withLocation: false }));
+        return this._track(this._startTimer(Number(orderId), {withLocation: false}));
     }
 
-    async _startTimer(orderId, { withLocation }) {
+    async _startTimer(orderId, {withLocation}) {
         const running = this.runningOrder();
         const changes = [];
         if (running && running.id !== orderId) {
             const ok = await this.confirm(
-                fmt(_t("The time of %(order)s will stop. Continue?"), { order: running.name })
+                fmt(_t("The time of %(order)s will stop. Continue?"), {
+                    order: running.name,
+                })
             );
             if (!ok) {
                 return;
@@ -1190,7 +1301,9 @@ export class DayController {
     }
 
     pauseTimer(orderId) {
-        return this._track(this._queue([this._newChange("timer_stop", Number(orderId), {})]));
+        return this._track(
+            this._queue([this._newChange("timer_stop", Number(orderId), {})])
+        );
     }
 
     async _addLocation(change) {
@@ -1207,7 +1320,7 @@ export class DayController {
                 accuracy: position.accuracy,
             };
         } catch {
-            location = { available: false };
+            location = {available: false};
         }
         await this._setLocation(change.id, location);
     }
@@ -1217,7 +1330,7 @@ export class DayController {
             this.store.transaction(["outbox"], "readwrite", async (tx) => {
                 const stored = await tx.get("outbox", changeId);
                 if (stored && !stored.sent) {
-                    stored.payload = { ...stored.payload, location };
+                    stored.payload = {...stored.payload, location};
                     stored.awaiting_location = false;
                     await tx.put("outbox", stored);
                 }
@@ -1225,7 +1338,7 @@ export class DayController {
         );
         const inMemory = this.data.outbox.find((c) => c.id === changeId);
         if (inMemory) {
-            inMemory.payload = { ...inMemory.payload, location };
+            inMemory.payload = {...inMemory.payload, location};
             inMemory.awaiting_location = false;
         }
         this._afterQueue();
@@ -1238,43 +1351,53 @@ export class DayController {
         for (const resolve of this._noticeWaiters.splice(0)) {
             resolve();
         }
-        return this._track(this.keep(() => this.store.put("meta", true, "location_notice_seen")));
+        return this._track(
+            this.keep(() => this.store.put("meta", true, "location_notice_seen"))
+        );
     }
 
     async _releaseStaleLocations() {
         // The moment of the position passed while the page was closed.
         for (const change of this.data.outbox.filter((c) => c.awaiting_location)) {
-            await this._setLocation(change.id, { available: false });
+            await this._setLocation(change.id, {available: false});
         }
     }
 
     // --- Signature (R69-R73) and completion (R76-R78) -------------------
 
-    validateSigner({ signerName, signerIdNumber }) {
+    validateSigner({signerName, signerIdNumber}) {
         const name = String(signerName || "").trim();
         const length = Array.from(name).length;
         if (length < 2 || length > 100) {
-            return String(_t("Write the name of the person who signs (2 to 100 characters)."));
+            return String(
+                _t("Write the name of the person who signs (2 to 100 characters).")
+            );
         }
         if (this.state.settings.signer_id_mode === "name_id") {
             const number = String(signerIdNumber || "").trim();
             if (!/^[A-Za-z0-9-]{5,20}$/.test(number)) {
                 return String(
-                    _t("Write the identity card or passport number (5 to 20 letters, digits or dashes).")
+                    _t(
+                        "Write the identity card or passport number (5 to 20 letters, digits or dashes)."
+                    )
                 );
             }
         }
         return null;
     }
 
-    signatureSummaryFor(orderId, { signerName, signerIdNumber }) {
+    signatureSummaryFor(orderId, {signerName, signerIdNumber}) {
         const order = this.order(orderId);
         return signatureSummary(order, {
             tz: this.state.tz,
             nowIso: this.nowIso(),
             statement:
                 this.state.settings.signature_statement ||
-                String(_t("With my signature I confirm that the service described above was done.")),
+                String(
+                    _t(
+                        "With my signature I confirm that the service described above was done."
+                    )
+                ),
             signerName: String(signerName || "").trim(),
             signerIdNumber:
                 this.state.settings.signer_id_mode === "name_id"
@@ -1288,15 +1411,19 @@ export class DayController {
         return this._track(this._acceptSignature(Number(orderId), params));
     }
 
-    async _acceptSignature(orderId, { signerName, signerIdNumber, png }) {
-        const error = this.validateSigner({ signerName, signerIdNumber });
+    async _acceptSignature(orderId, {signerName, signerIdNumber, png}) {
+        const error = this.validateSigner({signerName, signerIdNumber});
         if (error) {
             this.state.signatureError = error;
             return null;
         }
         this.state.signatureError = "";
-        const summaryText = canonicalJson(this.signatureSummaryFor(orderId, { signerName, signerIdNumber }));
-        const summarySha = await this.platform.digest(new TextEncoder().encode(summaryText));
+        const summaryText = canonicalJson(
+            this.signatureSummaryFor(orderId, {signerName, signerIdNumber})
+        );
+        const summarySha = await this.platform.digest(
+            new TextEncoder().encode(summaryText)
+        );
         const imageSha = await this.platform.digest(png);
         const payload = {
             signer_name: String(signerName).trim(),
@@ -1308,22 +1435,26 @@ export class DayController {
         }
         const change = this._newChange("signature", orderId, payload);
         await this.keep(() =>
-            this.store.transaction(["outbox", "applied", "meta", "blobs"], "readwrite", async (tx) => {
-                await tx.put("blobs", {
-                    id: change.id,
-                    kind: "signature",
-                    order_id: orderId,
-                    bytes: png,
-                    type: "image/png",
-                    sha256: imageSha,
-                    confirmed: false,
-                });
-                const [queued] = await this._queueInTx(tx, [change]);
-                const seqs = (await tx.get("meta", "signature_seqs")) || {};
-                seqs[orderId] = queued.seq;
-                await tx.put("meta", seqs, "signature_seqs");
-                this.data.signatureSeqs = seqs;
-            })
+            this.store.transaction(
+                ["outbox", "applied", "meta", "blobs"],
+                "readwrite",
+                async (tx) => {
+                    await tx.put("blobs", {
+                        id: change.id,
+                        kind: "signature",
+                        order_id: orderId,
+                        bytes: png,
+                        type: "image/png",
+                        sha256: imageSha,
+                        confirmed: false,
+                    });
+                    const [queued] = await this._queueInTx(tx, [change]);
+                    const seqs = (await tx.get("meta", "signature_seqs")) || {};
+                    seqs[orderId] = queued.seq;
+                    await tx.put("meta", seqs, "signature_seqs");
+                    this.data.signatureSeqs = seqs;
+                }
+            )
         );
         this.data.outbox.push(change);
         this._afterQueue();
@@ -1370,13 +1501,15 @@ export class DayController {
             })
         );
         this.data.acknowledged = acknowledged;
-        this.data.rejected = this.data.rejected.filter((entry) => entry.id !== rejectedId);
+        this.data.rejected = this.data.rejected.filter(
+            (entry) => entry.id !== rejectedId
+        );
         this._recompute();
     }
 
     /** «Enviar ahora». */
     sendNow() {
-        return this.sender.run({ force: true });
+        return this.sender.run({force: true});
     }
 
     // --- Confirmation dialog -----------------------------------------------
@@ -1421,8 +1554,12 @@ export class DayController {
         const ok = await this.confirm(
             plural(
                 pending,
-                _t("You have 1 unsent change. It will stay on this phone until you sign in again. Sign out?"),
-                _t("You have %(n)s unsent changes. They will stay on this phone until you sign in again. Sign out?")
+                _t(
+                    "You have 1 unsent change. It will stay on this phone until you sign in again. Sign out?"
+                ),
+                _t(
+                    "You have %(n)s unsent changes. They will stay on this phone until you sign in again. Sign out?"
+                )
             )
         );
         if (ok) {
@@ -1437,7 +1574,10 @@ export class DayController {
                 this.state.lowSpaceMb = null;
                 return;
             }
-            const freeMb = Math.max(0, Math.floor((estimate.quota - (estimate.usage || 0)) / 2 ** 20));
+            const freeMb = Math.max(
+                0,
+                Math.floor((estimate.quota - (estimate.usage || 0)) / 2 ** 20)
+            );
             this.state.lowSpaceMb = freeMb < LOW_SPACE_MB ? freeMb : null;
         } catch {
             this.state.lowSpaceMb = null;
@@ -1466,9 +1606,9 @@ export class DayController {
         } else if (!n) {
             text = String(_t("All sent"));
         } else if (state.offline) {
-            text = fmt(_t("No connection — %(n)s to send"), { n });
+            text = fmt(_t("No connection — %(n)s to send"), {n});
         } else {
-            text = fmt(_t("%(n)s to send"), { n });
+            text = fmt(_t("%(n)s to send"), {n});
         }
         const rejected = state.rejected.length;
         if (rejected) {
@@ -1478,7 +1618,11 @@ export class DayController {
     }
 
     storeErrorText() {
-        return String(_t("Could not save on the phone. Do not close this screen and free up space."));
+        return String(
+            _t(
+                "Could not save on the phone. Do not close this screen and free up space."
+            )
+        );
     }
 
     sessionText(state = this.state) {
@@ -1508,7 +1652,9 @@ export class DayController {
     }
 
     firstOfflineText() {
-        return String(_t("You need a connection the first time you open your day on this phone."));
+        return String(
+            _t("You need a connection the first time you open your day on this phone.")
+        );
     }
 
     offlineText(state = this.state) {
@@ -1521,7 +1667,9 @@ export class DayController {
 
     damagedText(blob) {
         return blob.kind === "signature"
-            ? String(_t("Signature damaged on the phone; ask the customer to sign again."))
+            ? String(
+                  _t("Signature damaged on the phone; ask the customer to sign again.")
+              )
             : String(_t("Photo damaged on the phone; take it again."));
     }
 }

@@ -99,7 +99,6 @@ SPEC_TEXTS = [
 ]
 
 
-
 @tagged("post_install", "-at_install")
 class TestDayScreenTranslations(TransactionCase):
     """R3, section 1: the day screen's strings have their Spanish text."""
@@ -139,6 +138,5 @@ class TestDayScreenTranslations(TransactionCase):
         self.assertEqual(
             FIXTURE_PATH.read_text(encoding="utf-8"),
             fixture_source(javascript_catalogue()),
-            "Run: python fieldservice_worker_day/tests/"
-            "test_day_screen_translations.py",
+            "Run: python fieldservice_worker_day/tests/test_day_screen_translations.py",
         )

@@ -9,8 +9,8 @@
   a8e62425f407b7f743743d0d9ee28299f8902fa8 (not read by the implementation session, as
   `standards/role-impl.md` requires)
 - Spec session: 5df6da10-25ab-4075-bcdb-7962da07aa6d, 2026-12-31
-- Implementation session(s): f22f5945-0393-469b-9b88-51ff2c2833b4, 2027-01-01 (I3,
-  issue #325)
+- Implementation session(s): f22f5945-0393-469b-9b88-51ff2c2833b4, 2027-01-01 (I3, issue
+  #325)
 - Reused code: none copied. The phone screen uses Odoo Community (LGPL-3) through its
   public JavaScript modules: OWL, `@web/env` (`mountComponent`), the translation and
   localization modules, the asset bundles, the scoped web app manifest route, and the

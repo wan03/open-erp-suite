@@ -48,7 +48,7 @@ function openDatabase(factory, name, version, onUpgrade) {
 function createMissingStores(db) {
     for (const [storeName, keyPath] of Object.entries(STORES)) {
         if (!db.objectStoreNames.contains(storeName)) {
-            db.createObjectStore(storeName, keyPath ? { keyPath } : undefined);
+            db.createObjectStore(storeName, keyPath ? {keyPath} : undefined);
         }
     }
 }
@@ -74,7 +74,9 @@ export class DeviceStore {
     async _connect() {
         const factory = this.platform.indexedDB;
         let db = await openDatabase(factory, this.name);
-        const missing = Object.keys(STORES).filter((s) => !db.objectStoreNames.contains(s));
+        const missing = Object.keys(STORES).filter(
+            (s) => !db.objectStoreNames.contains(s)
+        );
         if (missing.length) {
             const version = db.version + 1;
             db.close();
@@ -118,7 +120,8 @@ export class DeviceStore {
                             ? tx.objectStore(store).put(value)
                             : tx.objectStore(store).put(value, key)
                     ),
-                delete: (store, key) => requestPromise(tx.objectStore(store).delete(key)),
+                delete: (store, key) =>
+                    requestPromise(tx.objectStore(store).delete(key)),
                 count: (store) => requestPromise(tx.objectStore(store).count()),
             };
             let result;
@@ -153,7 +156,10 @@ export class DeviceStore {
             tx.onabort = () => {
                 if (!failed) {
                     failed = true;
-                    reject(tx.error || new DOMException("Transaction aborted", "AbortError"));
+                    reject(
+                        tx.error ||
+                            new DOMException("Transaction aborted", "AbortError")
+                    );
                 }
             };
         });
@@ -168,7 +174,9 @@ export class DeviceStore {
     }
 
     put(store, value, key) {
-        return this.transaction([store], "readwrite", (tx) => tx.put(store, value, key));
+        return this.transaction([store], "readwrite", (tx) =>
+            tx.put(store, value, key)
+        );
     }
 
     delete(store, key) {

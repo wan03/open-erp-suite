@@ -2,9 +2,9 @@
  * One order on the phone (spec R51-R56, R57-R59, R65-R68, R73, R76, R78).
  */
 
-import { Component, useState } from "@odoo/owl";
-import { _t } from "@web/core/l10n/translation";
-import { sprintf } from "@web/core/utils/strings";
+import {Component, useState} from "@odoo/owl";
+import {_t} from "@web/core/l10n/translation";
+import {sprintf} from "@web/core/utils/strings";
 
 import {
     addressText,
@@ -21,11 +21,11 @@ import {
     searchProducts,
     visibleLines,
 } from "../model";
-import { WorksheetLine } from "./worksheet_line";
+import {WorksheetLine} from "./worksheet_line";
 
 export class OrderPage extends Component {
     static template = "fieldservice_worker_day.OrderPage";
-    static components = { WorksheetLine };
+    static components = {WorksheetLine};
     static props = ["controller", "order", "revision?", "go"];
 
     setup() {
@@ -67,8 +67,11 @@ export class OrderPage extends Component {
     }
 
     get progressText() {
-        const { answered, total } = this.progress;
-        return sprintf(String(_t("%(r)s of %(t)s required answered")), { r: answered, t: total });
+        const {answered, total} = this.progress;
+        return sprintf(String(_t("%(r)s of %(t)s required answered")), {
+            r: answered,
+            t: total,
+        });
     }
 
     get signedText() {
@@ -124,7 +127,9 @@ export class OrderPage extends Component {
     }
 
     get chosenProduct() {
-        return this.ctl.data.products.find((p) => p.id === this.local.productId) || null;
+        return (
+            this.ctl.data.products.find((p) => p.id === this.local.productId) || null
+        );
     }
 
     onTimer() {
@@ -155,7 +160,12 @@ export class OrderPage extends Component {
             quantity: this.local.quantity,
         });
         if (change) {
-            Object.assign(this.local, { search: "", productId: null, quantity: "1", description: "" });
+            Object.assign(this.local, {
+                search: "",
+                productId: null,
+                quantity: "1",
+                description: "",
+            });
         }
     }
 

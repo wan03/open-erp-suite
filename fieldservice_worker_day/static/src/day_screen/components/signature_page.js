@@ -6,9 +6,15 @@
  * the phone before anything is sent.
  */
 
-import { Component, onMounted, onWillUnmount, useRef, useState } from "@odoo/owl";
+import {Component, onMounted, onWillUnmount, useRef, useState} from "@odoo/owl";
 
-import { answerText, formatDuration, intervalMinutes, isAnswered, visibleLines } from "../model";
+import {
+    answerText,
+    formatDuration,
+    intervalMinutes,
+    isAnswered,
+    visibleLines,
+} from "../model";
 
 export class SignaturePage extends Component {
     static template = "fieldservice_worker_day.SignaturePage";
@@ -17,7 +23,7 @@ export class SignaturePage extends Component {
     setup() {
         this.ctl = this.props.controller;
         this.cs = useState(this.ctl.state);
-        this.local = useState({ name: "", idNumber: "", hasStroke: false, busy: false });
+        this.local = useState({name: "", idNumber: "", hasStroke: false, busy: false});
         this.canvasRef = useRef("canvas");
         onMounted(() => this.setupPad());
         onWillUnmount(() => this.pad?.off?.());
@@ -55,7 +61,9 @@ export class SignaturePage extends Component {
     }
 
     get lines() {
-        return visibleLines(this.order).filter((line) => line.kind !== "section" && isAnswered(line));
+        return visibleLines(this.order).filter(
+            (line) => line.kind !== "section" && isAnswered(line)
+        );
     }
 
     answer(line) {
@@ -80,7 +88,9 @@ export class SignaturePage extends Component {
 
     async canvasPng() {
         const canvas = this.canvasRef.el;
-        const blob = await new Promise((resolve) => canvas.toBlob(resolve, "image/png"));
+        const blob = await new Promise((resolve) =>
+            canvas.toBlob(resolve, "image/png")
+        );
         return blob.arrayBuffer();
     }
 

@@ -15,7 +15,9 @@ export const PHOTO_QUALITY = 0.8;
 const PHOTO_TYPES = ["image/jpeg", "image/png", "image/webp"];
 
 function toHex(buffer) {
-    return [...new Uint8Array(buffer)].map((b) => b.toString(16).padStart(2, "0")).join("");
+    return [...new Uint8Array(buffer)]
+        .map((b) => b.toString(16).padStart(2, "0"))
+        .join("");
 }
 
 /**
@@ -27,7 +29,7 @@ export async function resizePhoto(file) {
     if (file.type && !PHOTO_TYPES.includes(file.type)) {
         throw new Error("not a photo");
     }
-    const bitmap = await createImageBitmap(file, { imageOrientation: "from-image" });
+    const bitmap = await createImageBitmap(file, {imageOrientation: "from-image"});
     const scale = Math.min(1, MAX_PHOTO_SIDE / Math.max(bitmap.width, bitmap.height));
     const width = Math.max(1, Math.round(bitmap.width * scale));
     const height = Math.max(1, Math.round(bitmap.height * scale));
@@ -41,12 +43,13 @@ export async function resizePhoto(file) {
     bitmap.close?.();
     const blob = await new Promise((resolve, reject) =>
         canvas.toBlob(
-            (result) => (result ? resolve(result) : reject(new Error("encoding failed"))),
+            (result) =>
+                result ? resolve(result) : reject(new Error("encoding failed")),
             "image/jpeg",
             PHOTO_QUALITY
         )
     );
-    return { bytes: await blob.arrayBuffer(), type: "image/jpeg", width, height };
+    return {bytes: await blob.arrayBuffer(), type: "image/jpeg", width, height};
 }
 
 export function makeBrowserPlatform() {
@@ -64,9 +67,13 @@ export function makeBrowserPlatform() {
         digest: async (bytes) => toHex(await crypto.subtle.digest("SHA-256", bytes)),
         isOnline: () => navigator.onLine !== false,
         storageEstimate: () =>
-            navigator.storage?.estimate ? navigator.storage.estimate() : Promise.resolve(null),
+            navigator.storage?.estimate
+                ? navigator.storage.estimate()
+                : Promise.resolve(null),
         persistStorage: () =>
-            navigator.storage?.persist ? navigator.storage.persist() : Promise.resolve(false),
+            navigator.storage?.persist
+                ? navigator.storage.persist()
+                : Promise.resolve(false),
         getPosition: (options) =>
             new Promise((resolve, reject) => {
                 if (!navigator.geolocation) {
@@ -100,8 +107,8 @@ export function makeBrowserPlatform() {
         },
         withLock: (name, fn) =>
             navigator.locks?.request
-                ? navigator.locks.request(name, { ifAvailable: true }, (lock) =>
-                      lock ? fn() : { skipped: true }
+                ? navigator.locks.request(name, {ifAvailable: true}, (lock) =>
+                      lock ? fn() : {skipped: true}
                   )
                 : fn(),
         resizePhoto,
