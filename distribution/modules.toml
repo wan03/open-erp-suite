@@ -1133,6 +1133,13 @@ source = "suite"
 licence = "AGPL-3"
 covers = "Dominican payroll: dated legal figures, legal decisions, employee TSS and ISR data, monthly and fortnightly payslips with TSS, INFOTEP and ISR, part months and leave, locked payslips with reversal and correction, entries on the l10n_do chart, payroll-only access, the pay stub"
 
+# Survey H5 (issue #343, spec l10n_do_payroll_statutory_pay step N1): the Christmas
+# salary, AGPL-3; in no profile yet.
+[module.l10n_do_payroll_christmas]
+source = "suite"
+licence = "AGPL-3"
+covers = "Dominican Christmas salary: December run with the month still to pay projected, the cap of five minimum wages, the tax limit, leavers paid once, the written statement, differences after December and complements"
+
 # Language models the business chooses (specs/crm_lead_suggestion.md, step 1). In no
 # profile.
 [module.language_model_provider]
