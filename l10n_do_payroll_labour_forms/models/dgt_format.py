@@ -11,13 +11,19 @@ from reportlab.lib import colors
 from reportlab.lib.pagesizes import A4, landscape
 from reportlab.lib.styles import getSampleStyleSheet
 from reportlab.lib.units import mm
+from reportlab.pdfbase.pdfmetrics import stringWidth
 from reportlab.platypus import Paragraph, SimpleDocTemplate, Spacer, Table, TableStyle
 
 from odoo.addons.l10n_do_payroll_tss.models import tss_format as fmt
 
 DGT_KINDS = ("DGT3", "DGT4", "DGT5")
-# R83: the order of the rows of a day.
+# R83: the order of the rows of a day, and of the items of a change.
 CHANGE_ORDER = ("ingreso", "modificacion", "salida")
+CHANGED_ITEM_ORDER = ("salario", "ocupacion", "turno", "traslado")
+# The printed table: its font size, and the space a cell adds around its text
+# (reportlab's default padding, 6 points on each side, and the grid).
+FONT_SIZE = 5.5
+CELL_PADDING = 13
 
 
 def e1_columns(env):
@@ -112,6 +118,27 @@ def xlsx_bytes(title, heading, headers, rows):
     return buffer.getvalue()
 
 
+def column_widths(total, headers, rows, size):
+    """Widths in proportion to the longest word of each column, measured in
+    the fonts of the table, so that no header and no value is split when the
+    page is wide enough."""
+
+    def widest(texts, font):
+        words = [word for text in texts for word in (text or "").split()]
+        return max((stringWidth(word, font, size) for word in words), default=0)
+
+    needs = [
+        max(
+            widest([header], "Helvetica-Bold"),
+            widest([values[index] for values in rows], "Helvetica"),
+        )
+        + CELL_PADDING
+        for index, header in enumerate(headers)
+    ]
+    scale = total / sum(needs)
+    return [need * scale for need in needs]
+
+
 def pdf_bytes(title, heading, headers, rows):
     """The list as a printable PDF, landscape A4. ``invariant`` keeps the
     bytes the same for the same list."""
@@ -127,7 +154,9 @@ def pdf_bytes(title, heading, headers, rows):
         invariant=1,
     )
     styles = getSampleStyleSheet()
-    cell = styles["BodyText"].clone("dgt_cell", fontSize=5.5, leading=6.5)
+    cell = styles["BodyText"].clone(
+        "dgt_cell", fontSize=FONT_SIZE, leading=FONT_SIZE + 1
+    )
     head = cell.clone("dgt_head", fontName="Helvetica-Bold")
 
     def paragraph(value, style):
@@ -139,8 +168,8 @@ def pdf_bytes(title, heading, headers, rows):
     story.append(Spacer(1, 4 * mm))
     data = [[paragraph(header, head) for header in headers]]
     data += [[paragraph(value, cell) for value in values] for values in rows]
-    width = document.width / len(headers)
-    table = Table(data, colWidths=[width] * len(headers), repeatRows=1)
+    widths = column_widths(document.width, headers, rows, FONT_SIZE)
+    table = Table(data, colWidths=widths, repeatRows=1)
     table.setStyle(
         TableStyle(
             [

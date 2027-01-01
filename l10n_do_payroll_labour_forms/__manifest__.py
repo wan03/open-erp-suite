@@ -19,5 +19,10 @@
         "views/setup_views.xml",
         "views/filing_views.xml",
     ],
+    "assets": {
+        "web.assets_tests": [
+            "l10n_do_payroll_labour_forms/static/tests/tours/*.esm.js",
+        ],
+    },
     "installable": True,
 }

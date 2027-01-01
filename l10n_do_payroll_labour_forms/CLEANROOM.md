@@ -9,7 +9,7 @@
 - Spec session: a0e0b41e-7b57-4603-86ba-6eea65ddca9a, 2027-01-01 (issue #313)
 - Implementation session(s): 03a9303f-ce1b-4388-ab80-99878f430e69, 2027-01-01 (issue
   #332: F1, the skeleton); 411bf493-705e-444b-811d-d3f4c7fbb1e6, 2027-01-01 (issue #350:
-  F11 the setup fields, DGT-3 and the checks)
+  F11 the setup fields, DGT-3 and the checks; F12 DGT-4 and DGT-5)
 - Test data: made up for the tests (fictional companies, employees and amounts).
 - Reused code: none copied. The module builds on this repository's `l10n_do_payroll`
   (AGPL-3), OCA `payroll` 19.0 (LGPL-3) and Odoo Community 19.0 (LGPL-3).

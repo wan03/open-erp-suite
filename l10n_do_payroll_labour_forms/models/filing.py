@@ -162,12 +162,150 @@ class PayrollFiling(models.Model):
         )
 
     def _l10n_do_dgt4_rows(self):
-        """R83 (step F12)."""
-        return []
+        """R83: the hires (a permanent employee's service start in the month),
+        the exits (the end of employment in the month) and, for a new version
+        in the month, one Modificación row per item it changes."""
+        start, end = self.date_from, self.date_to
+        versions = self._l10n_do_dgt_versions().filtered("date_start")
+        rows = []
+        for employee in versions.employee_id:
+            own = versions.filtered(
+                lambda v, employee=employee: v.employee_id == employee
+            ).sorted(lambda v: (v.date_start, v.id))
+            for version in own:
+                if not start <= version.date_start <= end:
+                    continue
+                if self._l10n_do_dgt_class(version) != "fijo":
+                    continue
+                if version.l10n_do_service_start() == version.date_start:
+                    rows.append(
+                        self._l10n_do_dgt4_row(version, "ingreso", version.date_start)
+                    )
+                    continue
+                previous = own.filtered(
+                    lambda v, version=version: v.date_end
+                    and v.date_end + timedelta(days=1) == version.date_start
+                )[-1:]
+                if previous:
+                    rows += [
+                        self._l10n_do_dgt4_row(
+                            version, "modificacion", version.date_start, *change
+                        )
+                        for change in self._l10n_do_dgt_changes(previous, version)
+                    ]
+            last = own[-1:]
+            exit_day = self._l10n_do_exit_day(
+                employee, own, set(own.mapped("date_start"))
+            )
+            if (
+                exit_day
+                and start <= exit_day <= end
+                and self._l10n_do_dgt_class(last) == "fijo"
+            ):
+                rows.append(self._l10n_do_dgt4_row(last, "salida", exit_day))
+        return sorted(
+            rows,
+            key=lambda row: (
+                row["date_move"],
+                dfmt.CHANGE_ORDER.index(row["change_type"]),
+                row["worker_name"] or "",
+                dfmt.CHANGED_ITEM_ORDER.index(row.get("changed_item") or "salario"),
+            ),
+        )
+
+    def _l10n_do_dgt4_row(self, version, change_type, day, item=False, old="", new=""):
+        values = self._l10n_do_dgt_row_values(version)
+        values.update(
+            change_type=change_type,
+            date_move=day,
+            changed_item=item,
+            old_value=old or False,
+            new_value=new or False,
+        )
+        values["proposed_values"].update(
+            change_type=change_type,
+            date_move=fields.Date.to_string(day),
+            changed_item=item,
+            old_value=old or False,
+            new_value=new or False,
+        )
+        return values
+
+    @api.model
+    def _l10n_do_dgt_changes(self, old, new):
+        """R83: (item, old value, new value) of each item a new version
+        changes: wage, job position, working schedule, work location."""
+        changes = []
+        if fmt.money(old.wage) != fmt.money(new.wage):
+            changes.append(("salario", dfmt.salary(old.wage), dfmt.salary(new.wage)))
+        if old.job_id != new.job_id:
+            changes.append(
+                ("ocupacion", self._l10n_do_job(old), self._l10n_do_job(new))
+            )
+        if old.resource_calendar_id != new.resource_calendar_id:
+            changes.append(
+                (
+                    "turno",
+                    self._l10n_do_shift(old.resource_calendar_id),
+                    self._l10n_do_shift(new.resource_calendar_id),
+                )
+            )
+        if old.work_location_id != new.work_location_id:
+            changes.append(
+                (
+                    "traslado",
+                    self._l10n_do_place(old.work_location_id),
+                    self._l10n_do_place(new.work_location_id),
+                )
+            )
+        return changes
+
+    @staticmethod
+    def _l10n_do_job(version):
+        """The occupation code and the job position (a new version may keep
+        the previous job title)."""
+        job = version.job_id
+        parts = (job.l10n_do_occupation_code, job.name or version.job_title)
+        return " ".join(part for part in parts if part)
+
+    @staticmethod
+    def _l10n_do_shift(calendar):
+        return calendar.l10n_do_shift_id or calendar.name or ""
+
+    @staticmethod
+    def _l10n_do_place(location):
+        """E.2: for a transfer, the establishment ID."""
+        return location.l10n_do_establishment_id or location.name or ""
 
     def _l10n_do_dgt5_rows(self):
-        """R84 (step F12)."""
-        return []
+        """R84: one row per employee with a version of class
+        ``movil_ocasional`` overlapping the month, with the days of the month
+        the worker was employed."""
+        start, end = self.date_from, self.date_to
+        versions = self._l10n_do_dgt_versions().filtered(
+            lambda v: self._l10n_do_dgt_class(v) == "movil_ocasional"
+            and v.contract_date_start <= end
+            and (not v.contract_date_end or v.contract_date_end >= start)
+            and v.date_version <= end
+        )
+        rows = []
+        for employee in versions.employee_id:
+            own = versions.filtered(
+                lambda v, employee=employee: v.employee_id == employee
+            ).sorted(lambda v: (v.date_version, v.id))
+            first = max(min(own.mapped("contract_date_start")), start)
+            ends = own.mapped("contract_date_end")
+            last = end if not all(ends) else min(max(ends), end)
+            values = self._l10n_do_dgt_row_values(own[-1])
+            values.update(date_from=first, date_to=last)
+            values["proposed_values"].update(
+                date_from=fields.Date.to_string(first),
+                date_to=fields.Date.to_string(last),
+            )
+            rows.append(values)
+        return sorted(
+            rows, key=lambda row: (row["worker_name"] or "", row["id_number"])
+        )
 
     def _l10n_do_dgt_person_values(self, employee):
         """R85: the values of a row added by hand: the employee's version in
