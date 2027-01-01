@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2027 open-erp-suite contributors
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<!-- R39 of specs/l10n_do_payroll_statutory_pay.md: the numbers of the law the
+     hours sheets use, as dated figures with their source. -->
+<odoo>
+    <function model="base.time.parameter" name="_l10n_do_load_overtime_figures" />
+</odoo>
