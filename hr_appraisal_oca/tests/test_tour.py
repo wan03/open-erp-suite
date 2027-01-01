@@ -23,22 +23,18 @@ class TestAppraisalTours(AppraisalPeopleMixin, HttpCase):
 
     def test_r2_r3_manager_screen(self):
         """R2, R3: on screen, the manager sees the cards of their own people
-        only, writes and shares the feedback, publishes the employee's
-        feedback after confirming the dialog, closes the appraisal and sends
-        a request by email for another one."""
+        only, writes and shares the feedback, closes the appraisal and sends
+        a request by email for another one. #327: the manager has no button
+        to publish the employee's draft, and closing leaves it unpublished."""
         self.start_tour(
             APPRAISALS, "hr_appraisal_oca_manager_tour", login="gerente_inv"
         )
         self.env.invalidate_all()
         self.assertEqual(self.appraisal.state, "3_done")
-        self.assertTrue(self.appraisal.employee_feedback_published)
+        self.assertFalse(self.appraisal.employee_feedback_published)
         self.assertTrue(self.appraisal.manager_feedback_published)
         shared = self.appraisal.with_user(self.employee_user).manager_feedback
         self.assertIn("Comentario del gerente en el recorrido", str(shared))
-        self.assertIn(
-            "decided, as Appraisal Officer",
-            " ".join(str(b) for b in self.appraisal.message_ids.mapped("body")),
-        )
         request = self.colleague_appraisal.message_ids.filtered(
             lambda m: self.colleague.work_contact_id in m.partner_ids
             or "colega_inv@example.com" in (m.partner_ids.mapped("email") or [])

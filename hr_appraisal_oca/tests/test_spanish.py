@@ -69,3 +69,25 @@ class TestSpanish(AppraisalPeopleMixin, TransactionCase):
             self.appraisal.id
         ]
         self.assertIn("Valoración confirmada", subject)
+
+    def test_es_self_assessment(self):
+        """#327: who can read a draft, on the employee's screen, and the
+        refusals a manager meets, read in Spanish."""
+        Appraisal = self.env["hr.appraisal"].with_context(lang="es_DO")
+        arch = Appraisal.get_views([(False, "form")])["views"]["form"]["arch"]
+        self.assertIn(
+            "Solo usted y los oficiales de Recursos Humanos de valoraciones "
+            "pueden leer este borrador",
+            arch,
+        )
+        self.appraisal.with_user(self.manager_user).action_confirm()
+        as_manager = self.appraisal.with_user(self.manager_user).with_context(
+            lang="es_DO"
+        )
+        with self.assertRaisesRegex(AccessError, "pueden publicar esta autoevalu"):
+            as_manager.action_publish_employee_feedback()
+        with self.assertRaisesRegex(AccessError, "pueden cambiar esta autoevalu"):
+            as_manager.write({"employee_feedback": "<p>Reescrito</p>"})
+        self.appraisal.with_user(self.employee_user).action_publish_employee_feedback()
+        with self.assertRaisesRegex(AccessError, "retirar una autoevaluación"):
+            as_manager.action_publish_employee_feedback()

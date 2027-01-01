@@ -45,8 +45,8 @@ const SHARE_MANAGER = `${FORM} button[name=action_publish_manager_feedback]`;
 const SHARE_EMPLOYEE = `${FORM} button[name=action_publish_employee_feedback]`;
 
 /* R2, R3: a manager sees their people's appraisals only, writes feedback,
- * shares it, publishes the employee's feedback, closes the appraisal and asks
- * another employee for an appraisal by email. */
+ * shares it, closes the appraisal and asks another employee for an appraisal
+ * by email. #327: the manager cannot publish the employee's draft. */
 registry.category("web_tour.tours").add("hr_appraisal_oca_manager_tour", {
     steps: () => [
         seesCard("Elena Empleada"),
@@ -74,18 +74,9 @@ registry.category("web_tour.tours").add("hr_appraisal_oca_manager_tour", {
             trigger: `${SHARE_MANAGER}:has(.fa-check-circle)`,
         },
         {
-            content: "Publish the employee's feedback",
-            trigger: `${SHARE_EMPLOYEE}:has(.fa-circle-o)`,
-            run: "click",
-        },
-        {
-            content: "Confirm it in the dialog",
-            trigger: ".modal button[name=ok_button]",
-            run: "click",
-        },
-        {
-            content: "The dialog is closed",
-            trigger: "body:not(:has(.modal))",
+            // #327: the employee's draft is theirs to publish
+            content: "No button publishes the employee's feedback",
+            trigger: `${FORM}:not(:has(button[name=action_publish_employee_feedback]))`,
         },
         {
             content: "Mark the appraisal as done",

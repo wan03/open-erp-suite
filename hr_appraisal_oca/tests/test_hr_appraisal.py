@@ -105,7 +105,8 @@ class TestHrAppraisalEmployee(BaseCommon):
         appraisal.action_confirm()
         appraisal.action_done()
         self.assertEqual(appraisal.state, "3_done")
-        self.assertTrue(appraisal.employee_feedback_published)
+        # #327: closing does not publish the employee's draft
+        self.assertFalse(appraisal.employee_feedback_published)
         self.assertTrue(appraisal.manager_feedback_published)
 
     def test_action_done_visibility_manager(self):
@@ -114,14 +115,23 @@ class TestHrAppraisalEmployee(BaseCommon):
         appraisal.action_confirm()
         appraisal.action_done()
         self.assertEqual(appraisal.state, "3_done")
-        self.assertTrue(appraisal.employee_feedback_published)
+        # #327: closing does not publish the employee's draft
+        self.assertFalse(appraisal.employee_feedback_published)
         self.assertTrue(appraisal.manager_feedback_published)
 
     def test_publish_employee_feedback_toggle(self):
-        appraisal = self.appraisal.with_user(self.user_manager)
+        # #327: the employee publishes and withdraws their feedback; their
+        # manager can do neither (upstream let the manager toggle it).
+        appraisal = self.appraisal.with_user(self.employee_user)
         published = appraisal.employee_feedback_published
         appraisal.action_publish_employee_feedback()
         self.assertNotEqual(appraisal.employee_feedback_published, published)
+        with self.assertRaises(AccessError):
+            self.appraisal.with_user(
+                self.user_manager
+            ).action_publish_employee_feedback()
+        appraisal.action_publish_employee_feedback()
+        self.assertEqual(appraisal.employee_feedback_published, published)
 
     def test_publish_manager_feedback_toggle(self):
         appraisal = self.appraisal.with_user(self.user_manager)
