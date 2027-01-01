@@ -338,6 +338,18 @@ class L10nDoPayrollTermination(models.Model):
                     "refunded and a new termination created."
                 )
             )
+        new_state = vals.get("state")
+        if new_state == "borrador" and any(r.state != "borrador" for r in self):
+            # R71: a confirmed record keeps its reason; it never returns to
+            # draft, where the reason could change.
+            raise UserError(
+                self.env._("A confirmed termination cannot return to draft.")
+            )
+        leaving_draft = (
+            self.filtered(lambda r: r.state == "borrador")
+            if new_state and new_state != "borrador"
+            else self.browse()
+        )
         changed = [
             name
             for name in CHOICE_FIELDS
@@ -345,17 +357,32 @@ class L10nDoPayrollTermination(models.Model):
             and any(record._l10n_do_differs(name, vals[name]) for record in self)
         ]
         if not changed:
-            return super().write(vals)
-        # Who chose is kept per record: write the records whose choice changes
-        # on their own.
-        result = True
-        for record in self:
-            record_changed = any(
-                record._l10n_do_differs(name, vals[name]) for name in changed
-            )
-            record_vals = record._l10n_do_choice_values(vals, record_changed)
-            result = super(L10nDoPayrollTermination, record).write(record_vals)
+            result = super().write(vals)
+        else:
+            # Who chose is kept per record: write the records whose choice
+            # changes on their own.
+            result = True
+            for record in self:
+                record_changed = any(
+                    record._l10n_do_differs(name, vals[name]) for name in changed
+                )
+                record_vals = record._l10n_do_choice_values(vals, record_changed)
+                result = super(L10nDoPayrollTermination, record).write(record_vals)
+        # R79: whatever confirms a record (the button or a direct write of its
+        # state) passes the checks.
+        for record in leaving_draft:
+            record._l10n_do_raise_errors()
         return result
+
+    def _l10n_do_raise_errors(self):
+        self.ensure_one()
+        errors = [
+            check["message"]
+            for check in self._l10n_do_checks()
+            if check["severity"] == "error"
+        ]
+        if errors:
+            raise UserError("\n".join(errors))
 
     def _l10n_do_differs(self, name, value):
         self.ensure_one()
@@ -632,16 +659,8 @@ class L10nDoPayrollTermination(models.Model):
 
     def action_confirm(self):
         """R79: confirm after the checks; errors stop it, warnings do not."""
-        for record in self:
-            if record.state != "borrador":
-                continue
-            errors = [
-                check["message"]
-                for check in record._l10n_do_checks()
-                if check["severity"] == "error"
-            ]
-            if errors:
-                raise UserError("\n".join(errors))
+        for record in self.filtered(lambda r: r.state == "borrador"):
+            record._l10n_do_raise_errors()
             record.state = "confirmada"
         return True
 

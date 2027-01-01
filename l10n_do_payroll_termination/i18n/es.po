@@ -3,8 +3,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2027-01-01 04:30+0000\n"
-"PO-Revision-Date: 2027-01-01 04:30+0000\n"
+"POT-Creation-Date: 2027-01-01 04:34+0000\n"
+"PO-Revision-Date: 2027-01-01 04:34+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "Language: es\n"
@@ -97,6 +97,12 @@ msgstr ""
 "Una terminación confirmada no cambia de empleado, fechas ni motivo. Para "
 "usar otro motivo hay que reversar la liquidación y crear una terminación "
 "nueva."
+
+#. module: l10n_do_payroll_termination
+#. odoo-python
+#: code:addons/l10n_do_payroll_termination/models/termination.py:0
+msgid "A confirmed termination cannot return to draft."
+msgstr "Una terminación confirmada no vuelve a borrador."
 
 #. module: l10n_do_payroll_termination
 #. odoo-python

@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2027-01-01 04:30+0000\n"
-"PO-Revision-Date: 2027-01-01 04:30+0000\n"
+"POT-Creation-Date: 2027-01-01 04:34+0000\n"
+"PO-Revision-Date: 2027-01-01 04:34+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -91,6 +91,12 @@ msgid ""
 "A confirmed termination cannot change its employee, dates or reason. To use "
 "another reason, the settlement must be refunded and a new termination "
 "created."
+msgstr ""
+
+#. module: l10n_do_payroll_termination
+#. odoo-python
+#: code:addons/l10n_do_payroll_termination/models/termination.py:0
+msgid "A confirmed termination cannot return to draft."
 msgstr ""
 
 #. module: l10n_do_payroll_termination

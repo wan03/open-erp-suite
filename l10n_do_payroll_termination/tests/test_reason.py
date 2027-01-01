@@ -248,9 +248,10 @@ class TestReasonInTheForm(DoTerminationCase):
             self.spanish(record.with_user(self.officer)).action_confirm()
         self.assertIn(T_E1, str(error.exception))
         self.assertEqual(record.state, "borrador")
-        with self.assertRaises(ValidationError) as error:
+        with self.assertRaises(UserError) as error:
             self.spanish(record).write({"state": "confirmada"})
         self.assertIn(T_E1, str(error.exception))
+        self.assertEqual(record.state, "borrador")
 
     def test_e15_reason_locked_after_confirmation(self):
         """E15, R71: after confirmation writing the reason fails, in the form
@@ -275,6 +276,12 @@ class TestReasonInTheForm(DoTerminationCase):
                     record.with_user(user).write({"reason": False})
         with self.assertRaises(UserError):
             record.with_user(self.manager).write({"date_end": D(2026, 10, 31)})
+        # It does not go back to draft, where the reason could change.
+        for user in (self.officer, self.manager):
+            with self.subTest(user=user.login):
+                with self.assertRaises(UserError):
+                    record.with_user(user).write({"state": "borrador"})
+        self.assertEqual(record.state, "confirmada")
         self.assertEqual(record.reason, "desahucio_empleador")
 
 

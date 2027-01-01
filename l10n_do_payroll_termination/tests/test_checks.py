@@ -137,6 +137,16 @@ class TestChecks(DoChecksMixin, DoTerminationCase):
         record.with_user(self.officer).action_confirm()
         self.assertEqual(record.state, "confirmada")
 
+    def test_r79_checks_whatever_confirms(self):
+        """R79: a direct write of the state passes the same checks as the
+        button."""
+        record = self.termination(self.ana, D(2026, 9, 30))
+        self.choose(record, "art82", art82_ordinal="5")
+        with self.assertRaises(UserError) as error:
+            self.spanish(record.with_user(self.officer)).write({"state": "confirmada"})
+        self.assertEqual(str(error.exception), T_E4)
+        self.assertEqual(record.state, "borrador")
+
     def test_r72_art82_needs_the_ordinal(self):
         """R72: art. 82 needs its ordinal, chosen by the person."""
         record = self.termination(self.ana, D(2026, 9, 30))
