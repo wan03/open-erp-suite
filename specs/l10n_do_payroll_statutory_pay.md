@@ -910,10 +910,11 @@ different modules or files and can run at the same time.
 | T2   | `l10n_do_payroll_termination` | Settlement: notice, severance, assistance, D21, D23–D25, late days, vacation payout, Christmas, TSS `SA`, settlement PDF     | R73–R76, R78, R80–R82                | E1–E11, E13, E14, E16 | N1, V2, T1                                    | —            |
 | F1   | all four                      | Accounting mapping (Appendix B), access rights, Spanish translations, browser tours, readmes, `docs/module-names.md` entries | R31, R83, R90–R92                    | A8, B13, E17, F1–F3   | T2, O2; H3 I8, I9                             | —            |
 
-P1, P2, O1 and V1 can start together. After P1 and P2, N1 and V2 (after V1) and T1 can
-run in parallel with O2. T2 waits for N1, V2 and T1. F1 is last. H3's pending items I5
-and I7 are prerequisites of P2 (a partial-month salary and fortnights) and should be
-scheduled first; I8 and I9 are needed only by F1.
+P1, P2, O1 and V1 can run at the same time. P1 and O1 need only what H3 has built and
+can start now; P2 and V1 start when H3's I5 is merged (a partial-month salary and the
+leave types), and P2's fortnightly cases need I7, so I5 and I7 should be scheduled
+first. After P1 and P2, N1 and V2 (after V1) and T1 can run in parallel with O2. T2
+waits for N1, V2 and T1. F1 is last; H3's I8 and I9 are needed only by F1.
 
 ## Out of scope
 
