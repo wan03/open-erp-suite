@@ -298,7 +298,7 @@
         <field name="sequence">2</field>
         <field
             name="name"
-        >Net of TSS: the employee's SFS and AFP on that amount, at the rates and caps in force, are deducted first</field>
+        >Net of TSS: the employee's SFS and AFP on that amount, at the rates and caps in force, are deducted first; the caps apply to the other employers' pay alone</field>
         <field name="basis">DGII IR-3 guide: the base excludes AFP and SFS.</field>
     </record>
     <record id="decision_d10" model="l10n_do.payroll.decision">

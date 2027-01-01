@@ -783,6 +783,12 @@ source = "suite"
 licence = "AGPL-3"
 covers = "WhatsApp on leads, quotations and invoices"
 
+# Support tickets from WhatsApp (survey V1, issue #274). In no profile.
+[module.mail_gateway_whatsapp_helpdesk]
+source = "suite"
+licence = "AGPL-3"
+covers = "Support tickets from WhatsApp conversations"
+
 [module.website_seo_structured_data]
 source = "suite"
 licence = "LGPL-3"
@@ -802,6 +808,13 @@ dependency_only = true
 [module.mail_gateway_whatsapp]
 source = "oca"
 repo = "OCA/social"
+licence = "AGPL-3"
+dependency_only = true
+
+# Tickets for mail_gateway_whatsapp_helpdesk (specs/mail_gateway_whatsapp_helpdesk.md 1.1)
+[module.helpdesk_mgmt]
+source = "oca"
+repo = "OCA/helpdesk"
 licence = "AGPL-3"
 dependency_only = true
 
@@ -987,11 +1000,29 @@ source = "suite"
 licence = "AGPL-3"
 covers = "Rental returns: due moments, overdue list and reminders, damage, loss, charges and their invoices"
 
+# Rentals: security deposits, step 3 (spec issue #220, issue #269). In no profile.
+[module.rental_deposit]
+source = "suite"
+licence = "AGPL-3"
+covers = "Security deposits on rentals: request, collection, blocks, receipts, settlement and refund"
+
+[module.rental_deposit_demo_test]
+source = "suite"
+licence = "AGPL-3"
+
 # Rentals: late fees, step 2 (spec issue #220, issue #267). In no profile.
 [module.rental_late_fee]
 source = "suite"
 licence = "AGPL-3"
 covers = "Late-return fee policies by company, category and product, fees computed at each return, estimates and waivers"
+
+# Rentals: Dominican e-CF for charges and deposits, step 4 (spec issue #220, issue
+# #285). Installs itself with l10n_do_ecf, rental_late_fee and rental_deposit. In no
+# profile.
+[module.l10n_do_ecf_rental]
+source = "suite"
+licence = "AGPL-3"
+covers = "Dominican e-CF for rental charge and deposit invoices, and deposit credit notes after 30 days"
 
 [module.sale_start_end_dates]
 source = "oca"
@@ -1012,12 +1043,26 @@ source = "suite"
 licence = "LGPL-3"
 covers = "Crypto assets held by place: lots, cost, remeasurement, gains and their journal entries"
 
+# Crypto treasury, step 2c (issue #281, specs/payment_crypto_treasury.md M5). In no
+# profile.
+[module.account_crypto_reconcile]
+source = "suite"
+licence = "LGPL-3"
+covers = "Statements of crypto sources matched against crypto movements, with differences and balance checks"
+
 # Crypto treasury, step 2b (issue #273, specs/payment_crypto_treasury.md M3). In no
 # profile.
 [module.account_crypto_conversion]
 source = "suite"
 licence = "LGPL-3"
 covers = "Sales of received crypto assets on an exchange: rules, limits, safety switches, approvals, simulator"
+
+# Crypto treasury, step 3a (issue #283, specs/payment_crypto_treasury.md M4). In no
+# profile.
+[module.account_crypto_conversion_kraken]
+source = "suite"
+licence = "LGPL-3"
+covers = "Kraken connector for crypto asset conversions: markets, limit sell orders, fills, ledger"
 
 # Crypto treasury, step 2a (issue #272, specs/payment_crypto_treasury.md M2). In no
 # profile.
@@ -1032,6 +1077,21 @@ covers = "Customer payments received in crypto assets through a payment provider
 source = "suite"
 licence = "LGPL-3"
 covers = "Binance Pay for businesses with a Binance merchant account: orders, webhooks, states, refunds"
+
+# Test-only: holds the payment_binance_merchant tests at every place that takes online
+# payments (spec #218, issue #264: step S4). It is in no profile and must not be
+# installed on a database in use. It is listed only because every installable addon at
+# the repository root needs a catalogue entry (R20).
+[module.payment_binance_merchant_places_test]
+source = "suite"
+licence = "AGPL-3"
+
+# Dominican setup for Binance Pay (spec #218, issue #264: step S5). Installed
+# automatically with payment_binance_merchant and l10n_do_dgii_formats. In no profile.
+[module.l10n_do_payment_binance_merchant]
+source = "suite"
+licence = "LGPL-3"
+covers = "Binance Pay in the Dominican Republic: how the provider's journal is reported to DGII, and a notice on crypto assets"
 
 # Payroll foundation (specs/hr-payroll-survey.md §5.2 and §6 H1, H2; issue #239). In no
 # profile yet: the survey's do-payroll profile is a separate issue (survey R3).
@@ -1071,7 +1131,7 @@ covers = "Payslips in months with public holidays, payslip emails that reach the
 [module.l10n_do_payroll]
 source = "suite"
 licence = "AGPL-3"
-covers = "Dominican payroll: dated legal figures, legal decisions, employee TSS and ISR data, monthly payslips with TSS, INFOTEP and ISR"
+covers = "Dominican payroll: dated legal figures, legal decisions, employee TSS and ISR data, monthly and fortnightly payslips with TSS, INFOTEP and ISR, part months and leave, locked payslips with reversal and correction, entries on the l10n_do chart, payroll-only access, the pay stub"
 
 # Language models the business chooses (specs/crm_lead_suggestion.md, step 1). In no
 # profile.
@@ -1116,3 +1176,21 @@ covers = "Payments in cryptocurrencies through a BTCPay Server store, with refun
 [module.payment_btcpayserver_flow_test]
 source = "suite"
 licence = "GPL-3"
+
+# H3
+[module.website_helpdesk_mgmt]
+source = "suite"
+licence = "AGPL-3"
+covers = "Helpdesk tickets from a public website form, without signing in"
+
+# H6
+[module.helpdesk_mgmt_assign_method]
+source = "suite"
+licence = "AGPL-3"
+covers = "Automatic assignment of new tickets to available team members"
+
+# H6
+[module.helpdesk_mgmt_assign_method_hr_holidays]
+source = "suite"
+licence = "AGPL-3"
+covers = "Automatic ticket assignment skips team members on leave"

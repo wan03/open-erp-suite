@@ -27,6 +27,9 @@ ENDPOINT_CERTIFICATES_OLD = "/binancepay/openapi/certificates"
 
 RETURN_ROUTE = "/payment/binance_merchant/return"
 WEBHOOK_ROUTE = "/payment/binance_merchant/webhook"
+PAY_ROUTE = "/payment/binance_merchant/pay"  # R80 (S3)
+STATE_ROUTE = "/payment/binance_merchant/state"  # R80 (S3)
+QR_SIZE = 240  # pixels
 
 REQUEST_TIMEOUT = 10  # seconds
 
@@ -66,6 +69,9 @@ GOODS_CATEGORIES = [
     ("F000", "Industry and science"),
     ("Z000", "Other"),
 ]
+
+# Payment transaction states after which the payment page has nothing to show.
+FINAL_STATES = {"authorized", "done", "cancel", "error"}
 
 # R60: Binance statuses, by the transaction state they lead to.
 STATUS_PAID = {"PAY_SUCCESS", "PAID", "REFUNDING", "REFUNDED", "FULL_REFUNDED"}

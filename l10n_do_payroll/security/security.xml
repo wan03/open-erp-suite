@@ -32,4 +32,14 @@
         <field name="global" eval="True" />
         <field name="domain_force">[('company_id', 'in', company_ids)]</field>
     </record>
+    <!-- R92, R93: payroll officers open pay runs (OCA payroll opens them to
+         managers only); a run belongs to its company. -->
+    <record id="rule_payslip_run_company" model="ir.rule">
+        <field name="name">Pay runs: multi-company</field>
+        <field name="model_id" ref="payroll.model_hr_payslip_run" />
+        <field name="global" eval="True" />
+        <field
+            name="domain_force"
+        >['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+    </record>
 </odoo>

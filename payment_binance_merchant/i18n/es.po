@@ -1,10 +1,13 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* payment_binance_merchant
 #
 msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-31 16:27+0000\n"
-"PO-Revision-Date: 2026-12-31 16:27+0000\n"
+"POT-Creation-Date: 2026-12-31 17:50+0000\n"
+"PO-Revision-Date: 2026-12-31 17:50+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "Language: es\n"
@@ -104,6 +107,11 @@ msgstr "Monedas de pago permitidas"
 #: model:ir.model.fields,field_description:payment_binance_merchant.field_payment_transaction__binance_deeplink
 msgid "App Link"
 msgstr "Enlace a la app"
+
+#. module: payment_binance_merchant
+#: model_terms:ir.ui.view,arch_db:payment_binance_merchant.pay_page
+msgid "Back to the document"
+msgstr "Volver al documento"
 
 #. module: payment_binance_merchant
 #: model:ir.model.fields.selection,name:payment_binance_merchant.selection__payment_provider__binance_goods_category__a000
@@ -332,6 +340,22 @@ msgid ""
 msgstr ""
 "La lista de países prohibidos de Binance cambió. Vuelva a confirmar los "
 "requisitos de Binance."
+
+#. module: payment_binance_merchant
+#: model:ir.model.fields.selection,name:payment_binance_merchant.selection__payment_provider__binance_checkout_page__binance
+msgid "Binance's page"
+msgstr "Página de Binance"
+
+#. module: payment_binance_merchant
+#: model:ir.model.fields,help:payment_binance_merchant.field_payment_provider__binance_checkout_page
+msgid ""
+"Binance's page sends the customer to Binance's checkout. The own page stays "
+"on this website and shows a QR code, a button to open the Binance app and a "
+"link to Binance's web checkout."
+msgstr ""
+"La página de Binance lleva al cliente al pago en Binance. La página propia "
+"se queda en este sitio web y muestra un código QR, un botón para abrir la "
+"app de Binance y un enlace al pago en la web de Binance."
 
 #. module: payment_binance_merchant
 #. odoo-python
@@ -730,6 +754,11 @@ msgid "Only administrators make setup decisions."
 msgstr "Solo los administradores toman decisiones de configuración."
 
 #. module: payment_binance_merchant
+#: model_terms:ir.ui.view,arch_db:payment_binance_merchant.pay_page
+msgid "Open the Binance app"
+msgstr "Abrir la app de Binance"
+
+#. module: payment_binance_merchant
 #: model:ir.model.fields,field_description:payment_binance_merchant.field_payment_provider_decision__option
 #: model:ir.model.fields,field_description:payment_binance_merchant.field_payment_provider_decision_wizard_line__label
 msgid "Option"
@@ -766,6 +795,11 @@ msgid "Other"
 msgstr "Otros"
 
 #. module: payment_binance_merchant
+#: model:ir.model.fields.selection,name:payment_binance_merchant.selection__payment_provider__binance_checkout_page__own
+msgid "Own page with QR code"
+msgstr "Página propia con código QR"
+
+#. module: payment_binance_merchant
 #: model:ir.model.fields,field_description:payment_binance_merchant.field_payment_transaction__binance_transact_time
 msgid "Paid On (Binance)"
 msgstr "Pagado el (Binance)"
@@ -781,6 +815,16 @@ msgid "Paid With (coins)"
 msgstr "Pagado con (monedas)"
 
 #. module: payment_binance_merchant
+#: model_terms:ir.ui.view,arch_db:payment_binance_merchant.pay_page
+msgid "Pay on Binance's website"
+msgstr "Pagar en la web de Binance"
+
+#. module: payment_binance_merchant
+#: model_terms:ir.ui.view,arch_db:payment_binance_merchant.pay_page
+msgid "Pay with Binance Pay"
+msgstr "Pagar con Binance Pay"
+
+#. module: payment_binance_merchant
 #: model:ir.model,name:payment_binance_merchant.model_payment_provider
 msgid "Payment Provider"
 msgstr "Proveedor de pago"
@@ -789,6 +833,11 @@ msgstr "Proveedor de pago"
 #: model:ir.model,name:payment_binance_merchant.model_payment_provider_decision
 msgid "Payment Provider Setup Decision"
 msgstr "Decisión de configuración del proveedor de pago"
+
+#. module: payment_binance_merchant
+#: model:ir.model.fields,field_description:payment_binance_merchant.field_payment_provider__binance_checkout_page
+msgid "Payment Screen"
+msgstr "Pantalla de pago"
 
 #. module: payment_binance_merchant
 #: model:ir.model,name:payment_binance_merchant.model_payment_transaction
@@ -832,6 +881,11 @@ msgid "QR Image Link"
 msgstr "Enlace a la imagen QR"
 
 #. module: payment_binance_merchant
+#: model_terms:ir.ui.view,arch_db:payment_binance_merchant.pay_page
+msgid "QR code to pay with Binance"
+msgstr "Código QR para pagar con Binance"
+
+#. module: payment_binance_merchant
 #: model_terms:ir.ui.view,arch_db:payment_binance_merchant.payment_transaction_form
 msgid "Query Binance"
 msgstr "Consultar en Binance"
@@ -864,6 +918,11 @@ msgstr ""
 "se añade un registro nuevo."
 
 #. module: payment_binance_merchant
+#: model_terms:ir.ui.view,arch_db:payment_binance_merchant.pay_page
+msgid "Reference:"
+msgstr "Referencia:"
+
+#. module: payment_binance_merchant
 #: model:ir.actions.server,name:payment_binance_merchant.cron_binance_refresh_certificates_ir_actions_server
 msgid "Refresh Binance certificates"
 msgstr "Actualizar certificados de Binance"
@@ -892,6 +951,11 @@ msgstr "Reemplazada por"
 #: model:ir.model.fields,field_description:payment_binance_merchant.field_payment_provider__binance_eligibility_confirmed
 msgid "Requirements Confirmed"
 msgstr "Requisitos confirmados"
+
+#. module: payment_binance_merchant
+#: model_terms:ir.ui.view,arch_db:payment_binance_merchant.pay_page
+msgid "Scan the code with the Binance app."
+msgstr "Escanee el código con la app de Binance."
 
 #. module: payment_binance_merchant
 #: model:ir.model.fields,field_description:payment_binance_merchant.field_payment_provider__binance_secret_key
@@ -1135,6 +1199,14 @@ msgid "The technical code of this payment provider."
 msgstr "El código técnico de este proveedor de pago."
 
 #. module: payment_binance_merchant
+#: model_terms:ir.ui.view,arch_db:payment_binance_merchant.pay_page
+msgid ""
+"The time to pay this order has ended. Go back to the document to try again."
+msgstr ""
+"Se acabó el tiempo para pagar este pedido. Vuelva al documento para "
+"intentarlo de nuevo."
+
+#. module: payment_binance_merchant
 #. odoo-python
 #: code:addons/payment_binance_merchant/models/payment_provider.py:0
 msgid "The transaction does not exist or is not valid."
@@ -1170,6 +1242,11 @@ msgstr "Este pedido ya no admite más reembolsos en Binance."
 #: code:addons/payment_binance_merchant/models/payment_provider_decision.py:0
 msgid "This setup decision is not known."
 msgstr "Esta decisión de configuración no existe."
+
+#. module: payment_binance_merchant
+#: model_terms:ir.ui.view,arch_db:payment_binance_merchant.pay_page
+msgid "Time left to pay: <strong name=\"binance_countdown\"/>"
+msgstr "Tiempo restante para pagar: <strong name=\"binance_countdown\"/>"
 
 #. module: payment_binance_merchant
 #. odoo-python

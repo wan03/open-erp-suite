@@ -2,10 +2,14 @@
 <!-- Copyright 2026 open-erp-suite contributors
      License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
 <odoo>
-    <!-- R5 -->
+    <!-- R5; a manager reviews the whole team's charges, so they see every
+         salesperson's orders (maintainer's answer on #269) -->
     <record id="group_rental_charge_manager" model="res.groups">
         <field name="name">Rental: charges and deposits manager</field>
-        <field name="implied_ids" eval="[(4, ref('sales_team.group_sale_salesman'))]" />
+        <field
+            name="implied_ids"
+            eval="[(4, ref('sales_team.group_sale_salesman')), (4, ref('sales_team.group_sale_salesman_all_leads'))]"
+        />
         <field name="user_ids" eval="[(4, ref('base.user_admin'))]" />
     </record>
 

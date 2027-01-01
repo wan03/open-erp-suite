@@ -21,7 +21,7 @@ from odoo.addons.account_crypto_ledger.models.crypto_tools import (
 )
 
 from .account_crypto_change_request import ADMIN_GROUP, MASK
-from .errors import CryptoConnectorError
+from .errors import KEY_REFUSALS, CryptoConnectorError
 
 _logger = logging.getLogger(__name__)
 
@@ -188,6 +188,16 @@ class AccountCryptoExchangeAccount(models.Model):
     )
     access_detail = fields.Text(readonly=True, copy=False)
     access_warning = fields.Char(compute="_compute_access_warning")
+    key_refused_at = fields.Datetime(
+        string="Key refused on",
+        readonly=True,
+        copy=False,
+        help="The exchange refused the key or one of its permissions; the account "
+        "went back to dry run and sends nothing until an access check passes.",
+    )
+    key_refused_reason = fields.Text(
+        string="Refusal by the exchange", readonly=True, copy=False
+    )
     withdraw_attested = fields.Boolean(
         string="I confirm that this key has no withdrawal permission",
         copy=False,
@@ -409,6 +419,16 @@ class AccountCryptoExchangeAccount(models.Model):
                     "Set every limit before leaving dry run:\n%s", "\n".join(missing)
                 )
             )
+        if self.key_refused_at:
+            # issue #292: only a passed access check lifts a refusal
+            raise UserError(
+                self.env._(
+                    "The exchange refused this key on %(date)s: %(reason)s. Check "
+                    "its permissions before leaving dry run.",
+                    date=format_datetime(self.env, self.key_refused_at),
+                    reason=(self.key_refused_reason or "").rstrip(". "),
+                )
+            )
         if not self.access_checked_at:
             raise UserError(
                 self.env._("Check the key's permissions before leaving dry run.")
@@ -436,8 +456,30 @@ class AccountCryptoExchangeAccount(models.Model):
     def action_check_access(self):
         self._crypto_check_admin()
         for account in self:
-            account._crypto_run_access_check()
+            if account._crypto_run_access_check() and account.key_refused_at:
+                account._crypto_lift_refusal()
         return True
+
+    def _crypto_lift_refusal(self):
+        """Issue #292: a check a person ran has passed after a refusal. The
+        engine may simulate again; the account stays in dry run until a
+        person turns it off (R62 when the two-person rule is on)."""
+        self.ensure_one()
+        self.sudo().with_context(crypto_change_apply=True).write(
+            {"key_refused_at": False, "key_refused_reason": False}
+        )
+        self.env["account.crypto.log"]._crypto_log(
+            "access_check",
+            self.env._(
+                "%(user)s checked the permissions of %(account)s after the "
+                "exchange refused the key: passed. The account stays in dry run "
+                "until a person turns it off.",
+                user=self.env.user.name,
+                account=self.name,
+            ),
+            record=self,
+            company=self.company_id,
+        )
 
     def _crypto_run_access_check(self):
         """Run ``_crypto_check_access`` and store the result; returns whether
@@ -546,6 +588,53 @@ class AccountCryptoExchangeAccount(models.Model):
         self._crypto_alert_admins(
             self.env._("Exchange account back in dry run"), reason
         )
+
+    def _crypto_key_refused(self, code, message):
+        """Issue #292: after a final ``auth`` or ``permission`` error, the
+        account goes back to dry run and out of real sales, the
+        administrators get an activity that says why and the log records
+        it. Done once: while the refusal stands, the engine leaves the
+        account's rules alone (``_crypto_blocker``). Returns whether the
+        account was stopped now."""
+        self.ensure_one()
+        if code not in KEY_REFUSALS or self.key_refused_at:
+            return False
+        message = self._crypto_scrub(message or "")
+        self.sudo().with_context(crypto_change_apply=True).write(
+            {
+                "dry_run": True,
+                "access_passed": False,
+                "key_refused_at": fields.Datetime.now(),
+                "key_refused_reason": message,
+            }
+        )
+        reason = self.env._(
+            "the exchange refused the key or one of its permissions (%(code)s): "
+            "%(message)s. Check the key and its permissions with “Check "
+            "permissions”; then a person can turn off dry run.",
+            code=code,
+            message=message.rstrip(". "),
+        )
+        self.env["account.crypto.log"]._crypto_log(
+            "refusal",
+            self.env._(
+                "%(account)s goes back to dry run: %(reason)s",
+                account=self.name,
+                reason=reason,
+            ),
+            record=self,
+            company=self.company_id,
+            details={"code": code, "message": message},
+        )
+        self._crypto_alert_admins(
+            self.env._("The exchange refused the key"),
+            self.env._(
+                "%(account)s goes back to dry run: %(reason)s",
+                account=self.name,
+                reason=reason,
+            ),
+        )
+        return True
 
     def _crypto_admin_users(self):
         self.ensure_one()

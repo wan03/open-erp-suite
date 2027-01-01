@@ -22,7 +22,7 @@ SEVERITIES = [
 
 
 class HrPayslip(models.Model):
-    _inherit = "hr.payslip"
+    _inherit = "hr.payslip"  # pylint: disable=consider-merging-classes-inherited
 
     l10n_do_figure_ids = fields.One2many(
         "l10n_do.payroll.payslip.figure",
@@ -135,12 +135,26 @@ class HrPayslip(models.Model):
                 )
 
     def _l10n_do_check_period(self):
-        """R56: the monthly structure pays monthly versions for a calendar
-        month."""
+        """R56: the monthly structure pays monthly versions for a calendar month;
+        the fortnightly one pays versions paid twice a month, from the 1st to
+        the 15th or from the 16th to the last day of a month (D-E5)."""
         self.ensure_one()
         start, end = self.date_from, self.date_to
         last = calendar.monthrange(start.year, start.month)[1]
-        if start.day != 1 or end != start.replace(day=last):
+        fortnightly = self.struct_id._l10n_do_kind() == "fortnightly"
+        if fortnightly:
+            periods = (
+                (start.replace(day=1), start.replace(day=15)),
+                (start.replace(day=16), start.replace(day=last)),
+            )
+            if (start, end) not in periods:
+                raise UserError(
+                    self.env._(
+                        "Fortnightly payslips run from the 1st to the 15th and from "
+                        "the 16th to the last day of the month."
+                    )
+                )
+        elif start.day != 1 or end != start.replace(day=last):
             raise UserError(
                 self.env._(
                     "A monthly payslip covers one calendar month, from its first "
@@ -148,16 +162,65 @@ class HrPayslip(models.Model):
                 )
             )
         version = self.contract_id or self._get_employee_contracts()[:1]
-        if version.schedule_pay != "monthly":
+        expected = "bi-monthly" if fortnightly else "monthly"
+        if version.schedule_pay != expected:
             schedules = dict(
                 version._fields["schedule_pay"]._description_selection(self.env)
             )
-            raise UserError(
-                self.env._(
+            schedule = schedules.get(version.schedule_pay, "")
+            if fortnightly:
+                message = self.env._(
+                    "The fortnightly structure pays versions paid twice a month; "
+                    "that of %(employee)s is «%(schedule)s».",
+                    employee=self.employee_id.name,
+                    schedule=schedule,
+                )
+            else:
+                message = self.env._(
                     "The monthly structure pays versions with a monthly pay "
                     "schedule; that of %(employee)s is «%(schedule)s».",
                     employee=self.employee_id.name,
-                    schedule=schedules.get(version.schedule_pay, ""),
+                    schedule=schedule,
+                )
+            raise UserError(message)
+
+    def _l10n_do_first_fortnight(self):
+        """For a second fortnight: the payslips of the employee's first fortnight
+        of the same month that count, i.e. not cancelled, not refunds and not
+        reversed (R60)."""
+        self.ensure_one()
+        Payslip = self.env["hr.payslip"].sudo()
+        if self.struct_id._l10n_do_kind() != "fortnightly" or self.date_from.day != 16:
+            return Payslip
+        start = self.date_from.replace(day=1)
+        return Payslip.search(
+            [
+                ("id", "not in", self.ids),
+                ("employee_id", "=", self.employee_id.id),
+                ("company_id", "=", self.company_id.id),
+                ("date_from", "=", start),
+                ("date_to", "=", start.replace(day=15)),
+                ("state", "!=", "cancel"),
+                ("credit_note", "=", False),
+                ("l10n_do_reversed", "=", False),
+            ],
+            order="id",
+        ).filtered(lambda p: p.struct_id._l10n_do_kind() == "fortnightly")
+
+    def _l10n_do_check_first_fortnight(self):
+        """R60: the second fortnight subtracts what the first paid and withheld
+        (R57), so the first must be confirmed before the second is computed.
+        TODO(#282 question 1): we read R60's "in draft" as "not yet confirmed"."""
+        self.ensure_one()
+        pending = self._l10n_do_first_fortnight().filtered(lambda p: p.state != "done")
+        if pending:
+            raise UserError(
+                self.env._(
+                    "The first fortnight of %(employee)s for this month, "
+                    "%(payslip)s, is still a draft: confirm it before computing "
+                    "the second.",
+                    employee=self.employee_id.name,
+                    payslip=pending[0]._l10n_do_label(),
                 )
             )
 
@@ -189,7 +252,9 @@ class HrPayslip(models.Model):
         dominican._l10n_do_check_company()
         for payslip in dominican:
             payslip._l10n_do_check_period()
+            payslip._l10n_do_check_first_fortnight()
             payslip._l10n_do_check_inputs()
+        dominican._l10n_do_number()
         stash = self.env.cr.cache.setdefault(STASH, {})
         try:
             res = super().compute_sheet()
@@ -199,6 +264,16 @@ class HrPayslip(models.Model):
             for payslip in dominican:
                 stash.pop(payslip.id, None)
         return res
+
+    def _l10n_do_number(self):
+        """OCA payroll numbers a payslip with the sequence of the current
+        company; a Dominican payslip takes its own company's, made when the
+        company's payroll is set up."""
+        Sequence = self.env["ir.sequence"].sudo()
+        for payslip in self.filtered(lambda p: not p.number):
+            company = payslip.company_id
+            company._l10n_do_payroll_ensure_sequence()
+            payslip.number = Sequence.with_company(company).next_by_code("salary.slip")
 
     def _get_baselocaldict(self, contracts):
         localdict = super()._get_baselocaldict(contracts)
@@ -226,7 +301,122 @@ class HrPayslip(models.Model):
             computation = stash.get(payslip.id)
             if computation is not None:
                 computation.finish()
+                payslip._l10n_do_split_salary(lines, computation.salary_parts())
         return lines
+
+    def _l10n_do_split_salary(self, lines, parts):
+        """R62: one ``DO_SAL`` line per version of the month."""
+        self.ensure_one()
+        if len(parts) < 2:
+            return
+        key = next(
+            (
+                key
+                for key, line in lines.items()
+                if line["code"] == "DO_SAL"
+                and line["employee_id"] == self.employee_id.id
+            ),
+            None,
+        )
+        if key is None:
+            return
+        line = lines.pop(key)
+        for version, amount in parts:
+            lines[f"DO_SAL-{version.id}"] = dict(
+                line,
+                contract_id=version.id,
+                amount=float(amount),
+                quantity=1.0,
+                rate=100.0,
+                total=float(amount),
+            )
+
+    def _get_employee_contracts(self):
+        """A Dominican payslip runs its rules once, on one version: the
+        computation reads every version of the period itself (R62)."""
+        contracts = self.env["hr.version"]
+        for payslip in self:
+            found = super(HrPayslip, payslip)._get_employee_contracts()
+            if not found and payslip._l10n_do_second_fortnight():
+                # R59: after an exit in the first fortnight, the second still
+                # settles the month, on the month's last version.
+                found = payslip._l10n_do_month_versions(payslip.contract_id)
+            if found and payslip._l10n_do_applies():
+                found = (payslip.contract_id & found) or found.sorted("date_version")[
+                    -1:
+                ]
+            contracts |= found
+        return contracts
+
+    def _l10n_do_second_fortnight(self):
+        self.ensure_one()
+        return (
+            self._l10n_do_applies()
+            and self.struct_id._l10n_do_kind() == "fortnightly"
+            and self.date_from.day == 16
+        )
+
+    def _l10n_do_month_versions(self, preferred=None):
+        """The employee's latest version during the month up to the payslip's
+        end, or ``preferred`` when it is one of them."""
+        self.ensure_one()
+        start = self.date_from.replace(day=1)
+        versions = self.employee_id._get_contracts(
+            date_start=start, date_end=self.date_to
+        ).get(self.employee_id.id, self.env["hr.version"])
+        if preferred and preferred in versions:
+            return preferred
+        return versions.sorted("date_version")[-1:]
+
+    @api.model
+    def get_payslip_vals(
+        self, date_from, date_to, employee_id=False, contract_id=False, struct_id=False
+    ):
+        res = super().get_payslip_vals(
+            date_from, date_to, employee_id, contract_id, struct_id
+        )
+        date_from = fields.Date.to_date(date_from) if date_from else date_from
+        if res["value"].get("contract_id") or not (employee_id and date_to):
+            return res
+        if not date_from or date_from.day != 16:
+            return res
+        # R59: an employee who left in the first fortnight still has a second
+        # fortnight that settles the month.
+        employee = self.env["hr.employee"].browse(employee_id)
+        versions = (
+            employee._get_contracts(
+                date_start=date_from.replace(day=1), date_end=date_to
+            )
+            .get(employee.id, self.env["hr.version"])
+            .filtered(
+                lambda v: v.struct_id and v.struct_id._l10n_do_kind() == "fortnightly"
+            )
+        )
+        if not versions:
+            return res
+        return super(HrPayslip, self.with_context(contract=True)).get_payslip_vals(
+            date_from,
+            date_to,
+            employee_id,
+            versions.sorted("date_version")[-1].id,
+            struct_id,
+        )
+
+    def _compute_leave_days(self, contract, day_from, day_to):
+        """R64: the leave types of the Dominican structures carry their own code
+        in the worked days."""
+        leaves = list(super()._compute_leave_days(contract, day_from, day_to))
+        codes = {
+            leave_type.name: leave_type.l10n_do_work_entry_code
+            for leave_type in self.env["hr.leave.type"]
+            .sudo()
+            .with_context(active_test=False)
+            .search([("l10n_do_work_entry_code", "!=", False)])
+        }
+        for leave in leaves:
+            if leave.get("name") in codes:
+                leave["code"] = codes[leave["name"]]
+        return leaves
 
     def _l10n_do_store(self, computation):
         """Keep what the computation used and found (R18, R22, R74, R98)."""
@@ -234,6 +424,11 @@ class HrPayslip(models.Model):
         collector = computation.collector
         checks = [
             (5, 0, 0),
+            *(
+                (0, 0, {"severity": "error", "code": code, "message": message})
+                for code, message in collector.check_errors
+                + self._l10n_do_payslip_checks()
+            ),
             *(
                 (0, 0, {"severity": "warning", "code": code, "message": message})
                 for code, message in collector.warnings

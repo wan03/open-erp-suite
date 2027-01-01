@@ -1,0 +1,117 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* l10n_do_ecf_rental
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-31 21:00+0000\n"
+"PO-Revision-Date: 2026-12-31 21:00+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: l10n_do_ecf_rental
+#: model:ir.model.fields,field_description:l10n_do_ecf_rental.field_rental_deposit_settle_wizard__l10n_do_ecf_late_message
+msgid "Deposit invoice older than 30 days"
+msgstr "Factura del depósito con más de 30 días"
+
+#. module: l10n_do_ecf_rental
+#. odoo-python
+#: code:addons/l10n_do_ecf_rental/models/res_company.py:0
+msgid ""
+"Dominican Republic: as a refundable guarantee, receiving, applying and "
+"returning the deposit make no invoice, so no e-CF and no 607 row; the "
+"deposit receipt is not a fiscal document. As a collection backed by a fiscal"
+" document, the deposit invoice is an e-CF (type 31 or 32) and its settlement"
+" a credit note (e-CF 34); a credit note dated more than 30 days after the "
+"deposit invoice does not return the ITBIS, and the company bears the "
+"difference. Sources: Reglamento 293-11, arts. 7, 8 and 28, as cited by DGII."
+msgstr ""
+"República Dominicana: como garantía reembolsable, cobrar, aplicar y devolver"
+" el depósito no generan ninguna factura, por lo que no hay e-CF ni fila en "
+"el 607; el recibo de depósito no es un comprobante fiscal. Como cobro "
+"respaldado por un comprobante fiscal, la factura del depósito es un e-CF "
+"(tipo 31 o 32) y su liquidación una nota de crédito (e-CF 34); una nota de "
+"crédito con fecha de más de 30 días después de la factura del depósito no "
+"devuelve el ITBIS, y la diferencia queda a cargo de la empresa. Fuentes: "
+"Reglamento 293-11, arts. 7, 8 y 28, según los cita la DGII."
+
+#. module: l10n_do_ecf_rental
+#. odoo-python
+#: code:addons/l10n_do_ecf_rental/models/res_company.py:0
+msgid ""
+"Dominican Republic: as a sale of the item, the e-CF line is a good with the "
+"item's own ITBIS (Ley 11-92, title III). As compensation, the e-CF line is a"
+" service on the loss charge product with the tax for compensation, and a "
+"line without ITBIS is written as exempt (Código Civil, %(check)s)."
+msgstr ""
+"República Dominicana: como venta del artículo, la línea del e-CF es un bien "
+"con el ITBIS propio del artículo (Ley 11-92, título III). Como "
+"indemnización, la línea del e-CF es un servicio sobre el producto de cargos "
+"por pérdida con el impuesto para indemnizaciones, y una línea sin ITBIS se "
+"escribe como exenta (Código Civil, %(check)s)."
+
+#. module: l10n_do_ecf_rental
+#. odoo-python
+#: code:addons/l10n_do_ecf_rental/models/res_company.py:0
+msgid ""
+"Dominican Republic: as a service, the e-CF line carries the taxes of the "
+"damage charge product (Ley 11-92, title III). As compensation, the line "
+"carries the tax for compensation, and a line without ITBIS is written as "
+"exempt in the e-CF (Código Civil, %(check)s)."
+msgstr ""
+"República Dominicana: como servicio, la línea del e-CF lleva los impuestos "
+"del producto de cargos por daños (Ley 11-92, título III). Como "
+"indemnización, la línea lleva el impuesto para indemnizaciones, y una línea "
+"sin ITBIS se escribe como exenta en el e-CF (Código Civil, %(check)s)."
+
+#. module: l10n_do_ecf_rental
+#. odoo-python
+#: code:addons/l10n_do_ecf_rental/models/res_company.py:0
+msgid ""
+"Dominican Republic: as additional rent, the e-CF line carries the ITBIS of "
+"the rental service (Ley 11-92, title III; Reglamento 293-11, art. 7). As "
+"compensation, the line carries the tax for compensation, and a line without "
+"ITBIS is written as exempt in the e-CF (Código Civil, arts. 1226 and 1229, "
+"%(check)s)."
+msgstr ""
+"República Dominicana: como alquiler adicional, la línea del e-CF lleva el "
+"ITBIS del servicio de alquiler (Ley 11-92, título III; Reglamento 293-11, "
+"art. 7). Como indemnización, la línea lleva el impuesto para "
+"indemnizaciones, y una línea sin ITBIS se escribe como exenta en el e-CF "
+"(Código Civil, arts. 1226 y 1229, %(check)s)."
+
+#. module: l10n_do_ecf_rental
+#. odoo-python
+#: code:addons/l10n_do_ecf_rental/models/res_company.py:0
+msgid ""
+"Dominican Republic: with no tax, a compensation line is written as exempt in"
+" the e-CF; with an ITBIS tax, it is written as taxed at that rate."
+msgstr ""
+"República Dominicana: sin impuesto, una línea de indemnización se escribe "
+"como exenta en el e-CF; con un impuesto de ITBIS, se escribe como gravada a "
+"esa tasa."
+
+#. module: l10n_do_ecf_rental
+#. odoo-python
+#: code:addons/l10n_do_ecf_rental/models/rental_deposit.py:0
+msgid ""
+"The deposit invoice %(ncf)s is more than 30 days old: the credit note does "
+"not return the ITBIS (%(itbis)s). The difference is borne by the company "
+"(Reglamento 293-11, arts. 8 and 28)."
+msgstr ""
+"La factura del depósito %(ncf)s tiene más de 30 días: la nota de crédito no "
+"devuelve el ITBIS (%(itbis)s). La diferencia queda a cargo de la empresa "
+"(Reglamento 293-11, arts. 8 y 28)."
+
+#. module: l10n_do_ecf_rental
+#. odoo-python
+#: code:addons/l10n_do_ecf_rental/models/res_company.py:0
+msgid "to be checked"
+msgstr "por verificar"

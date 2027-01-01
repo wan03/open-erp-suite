@@ -36,6 +36,7 @@ odoo-addon-contract_sale==19.0.*
 odoo-addon-contract_termination==19.0.*
 odoo-addon-currency_rate_update==19.0.*
 odoo-addon-date_range==19.0.*
+odoo-addon-helpdesk_mgmt==19.0.*
 odoo-addon-mail_gateway==19.0.*
 odoo-addon-mail_gateway_whatsapp==19.0.*
 odoo-addon-mass_mailing_partner==19.0.*
@@ -97,7 +98,9 @@ odoo-addon-website_sale_wishlist_keep==19.0.*
 ./account_bill_receipt_match
 ./account_bill_receipt_match_payment_batch
 ./account_crypto_conversion
+./account_crypto_conversion_kraken
 ./account_crypto_ledger
+./account_crypto_reconcile
 ./account_cutoff_start_end_dates
 ./account_loan
 ./automation_oca_ab_test
@@ -114,6 +117,8 @@ odoo-addon-website_sale_wishlist_keep==19.0.*
 ./crm_lead_suggestion
 ./currency_rate_update_bcrd
 ./delivery_easypost_oca
+./helpdesk_mgmt_assign_method
+./helpdesk_mgmt_assign_method_hr_holidays
 ./l10n_do_bank_payment_file
 ./l10n_do_bank_statement_import
 ./l10n_do_dgii_formats
@@ -121,8 +126,10 @@ odoo-addon-website_sale_wishlist_keep==19.0.*
 ./l10n_do_ecf
 ./l10n_do_ecf_receiver
 ./l10n_do_ecf_receiver_import
+./l10n_do_ecf_rental
 ./l10n_do_ecf_website_sale
 ./l10n_do_mis_reports
+./l10n_do_payment_binance_merchant
 ./l10n_do_payroll
 ./l10n_do_rnc_registry
 ./l10n_do_rnc_registry_dgii_formats
@@ -131,8 +138,10 @@ odoo-addon-website_sale_wishlist_keep==19.0.*
 ./language_model_provider_openai
 ./mail_gateway_whatsapp_crm
 ./mail_gateway_whatsapp_document
+./mail_gateway_whatsapp_helpdesk
 ./mrp_multi_level_schedule
 ./payment_binance_merchant
+./payment_binance_merchant_places_test
 ./payment_btcpayserver
 ./payment_btcpayserver_flow_test
 ./payment_charge_request
@@ -141,6 +150,8 @@ odoo-addon-website_sale_wishlist_keep==19.0.*
 ./payroll_rule_time_parameter
 ./payroll_worked_days_fix
 ./rental_base
+./rental_deposit
+./rental_deposit_demo_test
 ./rental_late_fee
 ./rental_pricelist
 ./rental_return
@@ -154,6 +165,7 @@ odoo-addon-website_sale_wishlist_keep==19.0.*
 ./voip_oca_call_log
 ./voip_oca_crm
 ./website_crm_lead_capture
+./website_helpdesk_mgmt
 ./website_resource_booking
 ./website_sale_contract
 ./website_sale_contract_demo_test

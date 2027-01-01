@@ -40,6 +40,55 @@ class BinanceMerchantController(http.Controller):
         return request.redirect("/payment/status")
 
     @http.route(
+        f"{const.PAY_ROUTE}/<string:trade_no>",
+        type="http",
+        auth="public",
+        methods=["GET"],
+        website=True,
+        sitemap=False,
+    )
+    def binance_merchant_pay(self, trade_no, access_token=None, **kwargs):
+        """R80, R81: our own payment page. Without the transaction's token the
+        answer is a plain 404 that says nothing about the order."""
+        tx_sudo = (
+            request.env["payment.transaction"]
+            .sudo()
+            ._binance_find_for_page(trade_no, access_token)
+        )
+        if not tx_sudo:
+            raise request.not_found()
+        if tx_sudo.state != "pending":
+            return request.redirect("/payment/status")
+        return request.render(
+            "payment_binance_merchant.pay_page", tx_sudo._binance_pay_page_values()
+        )
+
+    @http.route(
+        f"{const.STATE_ROUTE}/<string:trade_no>",
+        type="http",
+        auth="public",
+        methods=["GET"],
+        sitemap=False,
+        readonly=True,
+    )
+    def binance_merchant_state(self, trade_no, access_token=None, **kwargs):
+        """R80: the payment page polls this; it answers only the state."""
+        tx_sudo = (
+            request.env["payment.transaction"]
+            .sudo()
+            ._binance_find_for_page(trade_no, access_token)
+        )
+        if not tx_sudo:
+            raise request.not_found()
+        return request.make_response(
+            json.dumps({"state": tx_sudo.state}),
+            headers=[
+                ("Content-Type", "application/json"),
+                ("Cache-Control", "no-store"),
+            ],
+        )
+
+    @http.route(
         const.WEBHOOK_ROUTE,
         type="http",
         auth="public",

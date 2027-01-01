@@ -334,6 +334,10 @@ class TestEligibility(BinanceCommon):
         confirms; then one decision records topic, option, user and time. A new
         list date asks again, shows M3 and the old record is marked replaced.
         Nothing is blocked in test state."""
+        # Spec test 24 uses a company in the US. A Dominican company would also
+        # need the DGII choice of l10n_do_payment_binance_merchant (R111), which
+        # CI installs with every module.
+        self.company_do.country_id = self.env.ref("base.us")
         provider = self.binance.with_user(self.admin)
         with self.assertRaisesRegex(UserError, "Confirm Binance's requirements"):
             provider.state = "enabled"

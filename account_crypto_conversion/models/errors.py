@@ -16,6 +16,12 @@ CODES = (
     "unknown",
 )
 RETRYABLE = {"nonce", "rate_limit", "unavailable", "unknown"}
+# issue #292: final refusals after which the engine stops by itself. The
+# key or one of its permissions: the exchange account goes back to dry run.
+KEY_REFUSALS = {"auth", "permission"}
+# The order itself: the same queue is not sent again until something
+# changes or a person retries.
+ORDER_REFUSALS = {"min_size", "invalid"}
 
 
 class CryptoConnectorError(UserError):
