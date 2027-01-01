@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 open-erp-suite contributors
+     License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl). -->
+<odoo>
+    <record id="res_groups_privilege_language_model" model="res.groups.privilege">
+        <field name="name">Language models</field>
+        <field name="sequence">90</field>
+        <field name="category_id" ref="base.module_category_administration" />
+    </record>
+
+    <!-- R55 -->
+    <record id="group_language_model_manager" model="res.groups">
+        <field name="name">Language models: manager</field>
+        <field
+            name="comment"
+        >Reads the request log of every user and the history of legal choices of their companies.</field>
+        <field name="privilege_id" ref="res_groups_privilege_language_model" />
+        <field name="implied_ids" eval="[Command.link(ref('base.group_user'))]" />
+        <field name="implied_by_ids" eval="[Command.link(ref('base.group_system'))]" />
+    </record>
+
+    <data noupdate="1">
+        <!-- R5: providers of the user's companies, or of every company -->
+        <record id="language_model_provider_company_rule" model="ir.rule">
+            <field name="name">Language model providers: companies of the user</field>
+            <field name="model_id" ref="model_language_model_provider" />
+            <field name="global" eval="True" />
+            <field
+                name="domain_force"
+            >['|', ('company_ids', '=', False), ('company_ids', 'in', company_ids)]</field>
+        </record>
+
+        <!-- R55: multi-company rule, then own rows or all rows -->
+        <record id="language_model_request_company_rule" model="ir.rule">
+            <field name="name">Language model requests: companies of the user</field>
+            <field name="model_id" ref="model_language_model_request" />
+            <field name="global" eval="True" />
+            <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+        </record>
+        <record id="language_model_request_own_rule" model="ir.rule">
+            <field name="name">Language model requests: own rows</field>
+            <field name="model_id" ref="model_language_model_request" />
+            <field name="domain_force">[('user_id', '=', user.id)]</field>
+            <field name="groups" eval="[Command.link(ref('base.group_user'))]" />
+        </record>
+        <record id="language_model_request_manager_rule" model="ir.rule">
+            <field name="name">Language model requests: all rows</field>
+            <field name="model_id" ref="model_language_model_request" />
+            <field name="domain_force">[(1, '=', 1)]</field>
+            <field
+                name="groups"
+                eval="[Command.link(ref('group_language_model_manager'))]"
+            />
+        </record>
+
+        <record id="language_model_legal_choice_company_rule" model="ir.rule">
+            <field
+                name="name"
+            >Language model legal choices: companies of the user</field>
+            <field name="model_id" ref="model_language_model_legal_choice" />
+            <field name="global" eval="True" />
+            <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+        </record>
+    </data>
+</odoo>

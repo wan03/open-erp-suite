@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 open-erp-suite contributors
+     License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl). -->
+<odoo>
+    <record id="res_partner_view_form_charge" model="ir.ui.view">
+        <field name="name">res.partner.form.charge</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form" />
+        <field name="arch" type="xml">
+            <!-- R1.1: "Charge" on any contact. -->
+            <xpath expr="//form/sheet" position="before">
+                <header name="charge_header">
+                    <button
+                        name="action_open_charge_wizard"
+                        type="object"
+                        string="Request payment"
+                        icon="fa-money"
+                        groups="sales_team.group_sale_salesman,account.group_account_invoice"
+                    />
+                </header>
+            </xpath>
+            <div name="button_box" position="inside">
+                <button
+                    name="action_view_charge_requests"
+                    type="object"
+                    class="oe_stat_button"
+                    icon="fa-qrcode"
+                    invisible="not charge_request_count"
+                    groups="sales_team.group_sale_salesman,account.group_account_invoice"
+                >
+                    <field
+                        name="charge_request_count"
+                        widget="statinfo"
+                        string="Charges"
+                    />
+                </button>
+            </div>
+        </field>
+    </record>
+</odoo>

@@ -11,16 +11,14 @@ _logger = logging.getLogger(__name__)
 class MailGatewayWhatsappService(models.AbstractModel):
     _inherit = "mail.gateway.whatsapp"
 
-    def _whatsapp_incoming_document(
+    def _whatsapp_incoming_document_sales(
         self, gateway, channel, author, phone, bsuid, contact
     ):
-        """R61: the contact's open lead, or a new lead, when the gateway names a
-        sales team."""
+        """R61, S1-R2: the contact's open lead, or a new lead, on a gateway
+        whose route is ``sales``."""
         team = gateway.whatsapp_lead_team_id
         if not team:
-            return super()._whatsapp_incoming_document(
-                gateway, channel, author, phone, bsuid, contact
-            )
+            return None
         try:
             with self.env.cr.savepoint():
                 lead = self._whatsapp_lead_for(
@@ -37,23 +35,34 @@ class MailGatewayWhatsappService(models.AbstractModel):
             return None
         return lead.sudo()
 
+    def _whatsapp_open_lead(self, partner, company, team=None):
+        """R61 step 1: the contact's latest lead that is not won; S1-R4 also
+        asks for the lead team."""
+        domain = [
+            ("partner_id", "=", partner.id),
+            ("type", "in", ("lead", "opportunity")),
+            ("won_status", "!=", "won"),
+            ("company_id", "in", [company.id, False]),
+        ]
+        if team:
+            domain.append(("team_id", "=", team.id))
+        return self.env["crm.lead"].search(
+            domain, order="create_date desc, id desc", limit=1
+        )
+
     def _whatsapp_lead_for(self, gateway, team, author, phone, bsuid, contact):
-        Lead = self.env["crm.lead"]
         partner = author if author and author._name == "res.partner" else False
         company = team.company_id or gateway.company_id
         if partner:
-            lead = Lead.search(
-                [
-                    ("partner_id", "=", partner.id),
-                    ("type", "in", ("lead", "opportunity")),
-                    ("won_status", "!=", "won"),
-                    ("company_id", "in", [company.id, False]),
-                ],
-                order="create_date desc, id desc",
-                limit=1,
-            )
+            lead = self._whatsapp_open_lead(partner, company)
             if lead:
                 return lead
+        return self.env["crm.lead"].create(
+            self._whatsapp_lead_values(team, company, partner, phone, bsuid, contact)
+        )
+
+    def _whatsapp_lead_values(self, team, company, partner, phone, bsuid, contact):
+        """R61 step 2: values of a lead from a WhatsApp conversation."""
         profile = contact.get("profile") or {}
         name = profile.get("name") or profile.get("username")
         number = f"+{phone}" if phone else False
@@ -71,4 +80,4 @@ class MailGatewayWhatsappService(models.AbstractModel):
         else:
             values["contact_name"] = name or False
             values["phone"] = number
-        return Lead.create(values)
+        return values

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!-- Copyright 2026 open-erp-suite contributors
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <menuitem
+        id="menu_rental_late_fee_policies"
+        name="Late-fee policies"
+        parent="rental_return.menu_rental_returns"
+        action="rental_late_fee_policy_action"
+        sequence="25"
+        groups="rental_return.group_rental_charge_manager"
+    />
+</odoo>

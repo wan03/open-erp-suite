@@ -134,6 +134,16 @@ msgid "Cannot sell the rental %(name)s because it has not been delivered"
 msgstr "No se puede vender el alquiler %(name)s porque no se ha entregado"
 
 #. module: sale_rental
+#. odoo-python
+#: code:addons/sale_rental/models/sale_order.py:0
+msgid ""
+"Cannot sell the rental %(name)s because none of its items is still out: they"
+" have all been returned, sold or scrapped."
+msgstr ""
+"No se puede vender el alquiler %(name)s porque ninguno de sus artículos "
+"sigue fuera: todos se han devuelto, vendido o desechado."
+
+#. module: sale_rental
 #: model:ir.model.fields,field_description:sale_rental.field_sale_rental__company_id
 msgid "Company"
 msgstr "Compañía"
@@ -190,10 +200,30 @@ msgid "Default Code"
 msgstr "Referencia interna"
 
 #. module: sale_rental
+#: model:ir.model.fields,field_description:sale_rental.field_sale_rental__qty_delivered
+msgid "Delivered"
+msgstr "Entregado"
+
+#. module: sale_rental
+#: model:ir.model.fields,help:sale_rental.field_sale_rental__qty_with_customer
+msgid "Delivered items not yet returned, sold or scrapped."
+msgstr ""
+"Artículos entregados que aún no se han devuelto, vendido ni desechado."
+
+#. module: sale_rental
+#: model:ir.model.fields,field_description:sale_rental.field_sale_rental__out_picking_ids
+msgid "Deliveries"
+msgstr "Entregas"
+
+#. module: sale_rental
 #: model_terms:ir.ui.view,arch_db:sale_rental.sale_rental_form
-#: model_terms:ir.ui.view,arch_db:sale_rental.sale_rental_tree
 msgid "Delivery"
 msgstr "Entrega"
+
+#. module: sale_rental
+#: model:ir.model.fields,field_description:sale_rental.field_sale_rental__out_move_ids
+msgid "Delivery Moves"
+msgstr "Movimientos de entrega"
 
 #. module: sale_rental
 #: model:ir.model.fields,field_description:sale_rental.field_sale_rental__out_picking_id
@@ -261,6 +291,21 @@ msgid "Indicate the number of items that will be rented."
 msgstr "Indique el número de artículos que se alquilarán."
 
 #. module: sale_rental
+#: model:ir.model.fields,help:sale_rental.field_sale_rental__qty_delivered
+msgid "Items of the rental delivered to the customer."
+msgstr "Artículos del alquiler entregados al cliente."
+
+#. module: sale_rental
+#: model:ir.model.fields,help:sale_rental.field_sale_rental__qty_to_deliver
+msgid "Items of the rental not delivered yet."
+msgstr "Artículos del alquiler aún sin entregar."
+
+#. module: sale_rental
+#: model:ir.model.fields,help:sale_rental.field_sale_rental__qty_returned
+msgid "Items the customer brought back."
+msgstr "Artículos que el cliente ha devuelto."
+
+#. module: sale_rental
 #: model:ir.model.fields,field_description:sale_rental.field_create_rental_product__write_uid
 #: model:ir.model.fields,field_description:sale_rental.field_sale_rental__write_uid
 msgid "Last Updated by"
@@ -302,18 +347,6 @@ msgid ""
 msgstr ""
 "En la línea de pedido de venta de 'alquiler nuevo' con el producto "
 "'%(name)s' debería haber un producto de servicio de alquiler."
-
-#. module: sale_rental
-#. odoo-python
-#: code:addons/sale_rental/models/sale_order.py:0
-msgid ""
-"On the sale order line with product %(name)s you are trying to sell a rented"
-" product with a quantity (%(uom_qty)s) that is different from the rented "
-"quantity (%(rental_qty)s). This is not supported."
-msgstr ""
-"En la línea de pedido de venta con el producto %(name)s intenta vender un "
-"producto alquilado con una cantidad (%(uom_qty)s) distinta de la cantidad "
-"alquilada (%(rental_qty)s). Esto no se admite."
 
 #. module: sale_rental
 #. odoo-python
@@ -565,10 +598,40 @@ msgid "Rented Product"
 msgstr "Producto alquilado"
 
 #. module: sale_rental
+#: model:ir.model.fields,help:sale_rental.field_sale_rental__qty_scrapped
+msgid "Rented items scrapped from a delivery or return of the rental."
+msgstr ""
+"Artículos alquilados desechados desde una entrega o devolución del alquiler."
+
+#. module: sale_rental
+#: model:ir.model.fields,help:sale_rental.field_sale_rental__qty_sold
+msgid "Rented items sold to the customer and delivered as sold."
+msgstr "Artículos alquilados vendidos al cliente y entregados como venta."
+
+#. module: sale_rental
 #: model_terms:ir.ui.view,arch_db:sale_rental.sale_rental_form
-#: model_terms:ir.ui.view,arch_db:sale_rental.sale_rental_tree
 msgid "Return"
 msgstr "Devolución"
+
+#. module: sale_rental
+#: model:ir.model.fields,field_description:sale_rental.field_sale_rental__in_move_ids
+msgid "Return Moves"
+msgstr "Movimientos de devolución"
+
+#. module: sale_rental
+#: model:ir.model.fields,field_description:sale_rental.field_sale_rental__qty_returned
+msgid "Returned"
+msgstr "Devuelto"
+
+#. module: sale_rental
+#: model:ir.model.fields,field_description:sale_rental.field_sale_rental__in_picking_ids
+msgid "Returns"
+msgstr "Devoluciones"
+
+#. module: sale_rental
+#: model:ir.model.fields,field_description:sale_rental.field_sale_rental__sell_picking_ids
+msgid "Sale Deliveries"
+msgstr "Entregas de la venta"
 
 #. module: sale_rental
 #: model_terms:ir.ui.view,arch_db:sale_rental.res_config_settings_view_form_sale_rental
@@ -589,6 +652,11 @@ msgstr "Línea de pedido de venta"
 #: model_terms:ir.ui.view,arch_db:sale_rental.sale_rental_form
 msgid "Sales Rentals"
 msgstr "Alquileres de ventas"
+
+#. module: sale_rental
+#: model:ir.model.fields,field_description:sale_rental.field_sale_rental__qty_scrapped
+msgid "Scrapped"
+msgstr "Desechado"
 
 #. module: sale_rental
 #: model_terms:ir.ui.view,arch_db:sale_rental.sale_rental_search
@@ -631,6 +699,11 @@ msgid "Selling Move"
 msgstr "Movimiento de venta"
 
 #. module: sale_rental
+#: model:ir.model.fields,field_description:sale_rental.field_sale_rental__sell_move_ids
+msgid "Selling Moves"
+msgstr "Movimientos de venta"
+
+#. module: sale_rental
 #: model_terms:ir.ui.view,arch_db:sale_rental.sale_rental_form
 msgid "Selling Order Line"
 msgstr "Línea del pedido de venta"
@@ -649,6 +722,7 @@ msgstr ""
 "devolución de su alquiler."
 
 #. module: sale_rental
+#: model:ir.model.fields,field_description:sale_rental.field_sale_rental__qty_sold
 #: model:ir.model.fields.selection,name:sale_rental.selection__sale_rental__state__sold
 #: model_terms:ir.ui.view,arch_db:sale_rental.sale_rental_search
 msgid "Sold"
@@ -725,6 +799,11 @@ msgid "The unit of measure of the rental product '%s' must be 'Day'."
 msgstr "La unidad de medida del producto de alquiler '%s' debe ser 'Día'."
 
 #. module: sale_rental
+#: model:ir.model.fields,field_description:sale_rental.field_sale_rental__qty_to_deliver
+msgid "To Deliver"
+msgstr "Por entregar"
+
+#. module: sale_rental
 #: model_terms:ir.ui.view,arch_db:sale_rental.sale_rental_form
 msgid "Total"
 msgstr "Total"
@@ -738,6 +817,11 @@ msgstr "Unidad de medida"
 #: model:ir.model,name:sale_rental.model_stock_warehouse
 msgid "Warehouse"
 msgstr "Almacén"
+
+#. module: sale_rental
+#: model:ir.model.fields,field_description:sale_rental.field_sale_rental__qty_with_customer
+msgid "With the Customer"
+msgstr "En manos del cliente"
 
 #. module: sale_rental
 #. odoo-python
@@ -758,3 +842,15 @@ msgstr ""
 "%(available_qty).2f %(uom_name)s disponibles ahora en la ubicación de "
 "existencias '%(rental_name)s'. Asegúrese de recuperar algunas unidades "
 "mientras tanto o de reabastecer la ubicación '%(rental_name)s'."
+
+#. module: sale_rental
+#. odoo-python
+#: code:addons/sale_rental/models/sale_order.py:0
+msgid ""
+"The sale order line with product %(product)s sells %(qty)s %(uom)s of the "
+"rental %(rental)s, but %(left)s %(uom)s are still with the customer or still"
+" to be delivered. Sell exactly that quantity."
+msgstr ""
+"La línea del pedido de venta con el producto %(product)s vende %(qty)s "
+"%(uom)s del alquiler %(rental)s, pero %(left)s %(uom)s siguen en manos del "
+"cliente o por entregar. Venda exactamente esa cantidad."

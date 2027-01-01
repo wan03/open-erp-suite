@@ -1,0 +1,226 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 open-erp-suite contributors
+     License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl). -->
+<odoo>
+    <record id="account_crypto_exchange_account_view_list" model="ir.ui.view">
+        <field name="model">account.crypto.exchange.account</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name" />
+                <field name="connector" />
+                <field name="enabled" />
+                <field name="dry_run" />
+                <field name="access_checked_at" />
+                <field name="access_passed" />
+                <field name="company_id" groups="base.group_multi_company" />
+            </list>
+        </field>
+    </record>
+    <record id="account_crypto_exchange_account_view_form" model="ir.ui.view">
+        <field name="model">account.crypto.exchange.account</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button
+                        name="action_check_access"
+                        type="object"
+                        string="Check permissions"
+                        class="btn-primary"
+                        groups="account_crypto_conversion.group_crypto_admin"
+                    />
+                    <button
+                        name="action_unknown_orders_reviewed"
+                        type="object"
+                        string="Mark unknown orders as reviewed"
+                        invisible="not unknown_orders_text"
+                        groups="account_crypto_conversion.group_crypto_admin"
+                    />
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button
+                            name="action_open_change_requests"
+                            type="object"
+                            class="oe_stat_button"
+                            icon="fa-user-plus"
+                            invisible="not pending_request_count"
+                        >
+                            <field
+                                name="pending_request_count"
+                                widget="statinfo"
+                                string="Pending requests"
+                            />
+                        </button>
+                        <button
+                            name="action_open_conversions"
+                            type="object"
+                            class="oe_stat_button"
+                            icon="fa-exchange"
+                        >
+                            <field
+                                name="conversion_count"
+                                widget="statinfo"
+                                string="Conversions"
+                            />
+                        </button>
+                        <button
+                            name="action_open_log"
+                            type="object"
+                            class="oe_stat_button"
+                            icon="fa-list"
+                            string="Log"
+                        />
+                    </div>
+                    <div
+                        class="alert alert-info o_crypto_pending_request"
+                        role="alert"
+                        invisible="not pending_request_count"
+                    >
+                        <span
+                        >A change of a protected setting waits for the approval of another administrator.</span>
+                    </div>
+                    <div
+                        class="alert alert-danger o_crypto_key_refused"
+                        role="alert"
+                        invisible="not key_refused_at"
+                    >
+                        <strong>The exchange refused the key</strong>
+                        <field name="key_refused_at" readonly="1" />
+                        <field name="key_refused_reason" readonly="1" />
+                        <span
+                        >The account is back in dry run. Check the key's permissions; once the check passes, a person can turn off dry run.</span>
+                    </div>
+                    <div
+                        class="alert alert-danger o_crypto_access_warning"
+                        role="alert"
+                        invisible="not access_warning"
+                    >
+                        <field name="access_warning" readonly="1" />
+                    </div>
+                    <div
+                        class="alert alert-warning o_crypto_unknown_orders"
+                        role="alert"
+                        invisible="not unknown_orders_text"
+                    >
+                        <strong>Unknown order on the exchange</strong>
+                        <field name="unknown_orders_text" readonly="1" />
+                    </div>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" placeholder="Exchange account" />
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="connector" />
+                            <field name="environment" />
+                            <field name="enabled" />
+                            <field name="dry_run" />
+                            <field
+                                name="company_id"
+                                groups="base.group_multi_company"
+                            />
+                        </group>
+                        <group
+                            string="API key"
+                            groups="account_crypto_conversion.group_crypto_admin"
+                        >
+                            <field name="key_status" />
+                            <field name="api_key_input" password="True" />
+                            <field name="api_secret_input" password="True" />
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Places and journals" name="places">
+                            <group>
+                                <field
+                                    name="place_ids"
+                                    widget="many2many_tags"
+                                    domain="[('kind', 'in', ('exchange', 'swap')), ('company_id', '=', company_id)]"
+                                />
+                                <field name="journal_ids" widget="many2many_tags" />
+                            </group>
+                        </page>
+                        <page string="Limits" name="limits">
+                            <group>
+                                <group>
+                                    <field name="currency_id" invisible="1" />
+                                    <field name="limit_max_conversion" />
+                                    <field name="limit_max_day" />
+                                    <field name="limit_min_conversion" />
+                                </group>
+                                <group>
+                                    <field name="max_deviation_pct" />
+                                    <field name="quote_validity" />
+                                    <field name="max_attempts" />
+                                </group>
+                            </group>
+                        </page>
+                        <page string="Access check" name="access">
+                            <group>
+                                <group>
+                                    <field name="access_checked_at" />
+                                    <field name="access_passed" />
+                                    <field name="access_can_read" />
+                                    <field name="access_can_trade" />
+                                    <field name="access_can_withdraw" />
+                                </group>
+                                <group>
+                                    <field
+                                        name="withdraw_attested"
+                                        invisible="access_can_withdraw != 'unknown'"
+                                    />
+                                    <field
+                                        name="withdraw_attested_by_id"
+                                        invisible="not withdraw_attested"
+                                    />
+                                    <field
+                                        name="withdraw_attested_at"
+                                        invisible="not withdraw_attested"
+                                    />
+                                </group>
+                            </group>
+                            <field name="access_detail" />
+                        </page>
+                        <page
+                            string="Simulator"
+                            name="simulator"
+                            invisible="connector != 'simulator'"
+                        >
+                            <p
+                                class="text-muted"
+                            >The simulator never connects to an exchange. Outside automated tests it always works in dry run.</p>
+                            <group>
+                                <group>
+                                    <field name="sim_price" />
+                                    <field name="sim_fee_pct" />
+                                    <field name="sim_withdraw" />
+                                    <field name="sim_can_trade" />
+                                </group>
+                                <group>
+                                    <field name="sim_price_move_pct" />
+                                    <field name="sim_partial_pct" />
+                                    <field name="sim_timeout_next" />
+                                    <field name="sim_insufficient_funds" />
+                                    <field name="sim_auth_error" />
+                                </group>
+                            </group>
+                            <field name="sim_balance_ids" readonly="1">
+                                <list>
+                                    <field name="asset" />
+                                    <field name="amount_text" />
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter />
+            </form>
+        </field>
+    </record>
+    <record id="account_crypto_exchange_account_action" model="ir.actions.act_window">
+        <field name="name">Exchange accounts</field>
+        <field name="res_model">account.crypto.exchange.account</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

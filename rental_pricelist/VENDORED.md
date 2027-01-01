@@ -39,3 +39,9 @@
     field names).
 - Dependency: `rental_base` (this repository). The rental service wizard of
   `sale_rental` was changed for this port: its product category became optional.
+
+## Changes after the port
+
+- 19.0.1.0.1, issue #279: a sale of rented items is checked by `sale_rental`'s rule (the
+  items still with the customer or still to be delivered) instead of the whole rental
+  quantity, which refused a sale of what is left after a partial return.

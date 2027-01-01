@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!-- Copyright 2026 open-erp-suite contributors
+     License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl). -->
+<templates xml:space="preserve">
+    <t t-name="dms_file_search.UnreadNotice">
+        <div
+            t-if="state.count"
+            class="alert alert-warning rounded-0 mb-0 py-1 px-3 o_dms_file_search_unread"
+            role="status"
+            t-esc="message"
+        />
+    </t>
+
+    <t t-inherit="dms.ListRenderer" t-inherit-mode="extension">
+        <xpath expr="//div[hasclass('o_list_renderer')]" position="before">
+            <DmsUnreadNotice list="props.list" />
+        </xpath>
+    </t>
+
+    <t t-inherit="dms.KanbanRenderer" t-inherit-mode="extension">
+        <xpath expr="//div[hasclass('o_kanban_renderer')]" position="before">
+            <DmsUnreadNotice list="props.list" />
+        </xpath>
+    </t>
+</templates>

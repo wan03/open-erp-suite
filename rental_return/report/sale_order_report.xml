@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!-- Copyright 2026 open-erp-suite contributors
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <!-- R34: the terms of rental orders on the printed quotation and order -->
+    <template
+        id="report_saleorder_document_rental_terms"
+        inherit_id="sale.report_saleorder_document"
+    >
+        <xpath expr="//div[@name='so_total_summary']" position="after">
+            <div
+                t-if="doc.is_rental_order and doc._rental_terms_text()"
+                class="mt-4"
+                name="rental_return_terms"
+            >
+                <strong>Return, late-return and deposit terms</strong>
+                <p t-out="doc._rental_terms_text()" style="white-space: pre-line;" />
+            </div>
+        </xpath>
+    </template>
+</odoo>

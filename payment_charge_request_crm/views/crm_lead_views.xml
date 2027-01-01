@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 open-erp-suite contributors
+     License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl). -->
+<odoo>
+    <record id="crm_lead_view_form_charge" model="ir.ui.view">
+        <field name="name">crm.lead.form.charge</field>
+        <field name="model">crm.lead</field>
+        <field name="inherit_id" ref="crm.crm_lead_view_form" />
+        <field name="arch" type="xml">
+            <!-- R1.4: "Cobrar" on active opportunities not won or lost. -->
+            <xpath expr="//header/field[@name='stage_id']" position="before">
+                <field name="can_charge" invisible="1" />
+                <button
+                    name="action_open_charge_wizard"
+                    type="object"
+                    string="Request payment"
+                    icon="fa-money"
+                    invisible="not can_charge"
+                    groups="sales_team.group_sale_salesman"
+                />
+            </xpath>
+            <!-- R90.1: the charges, their count and the collected amount. -->
+            <div name="button_box" position="inside">
+                <button
+                    name="action_view_charge_requests"
+                    type="object"
+                    class="oe_stat_button"
+                    icon="fa-qrcode"
+                    invisible="not charge_count"
+                    groups="sales_team.group_sale_salesman"
+                >
+                    <div class="o_field_widget o_stat_info">
+                        <span class="o_stat_value">
+                            <field name="charge_count" /> ·
+                            <field
+                            name="charge_amount_collected"
+                            widget="monetary"
+                            options="{'currency_field': 'company_currency'}"
+                        />
+                        </span>
+                        <span class="o_stat_text">Charges</span>
+                    </div>
+                </button>
+            </div>
+            <!-- R90.2: "Cobrado" under the expected revenue. -->
+            <xpath expr="//h2/div[.//field[@name='expected_revenue']]" position="after">
+                <div
+                    class="col-auto pb-2 pb-md-0 w-100 w-sm-auto o_charge_collected"
+                    invisible="type == 'lead' or not charge_amount_collected"
+                >
+                    <label for="charge_amount_collected" />
+                    <div>
+                        <field
+                            name="charge_amount_collected"
+                            widget="monetary"
+                            options="{'currency_field': 'company_currency'}"
+                        />
+                    </div>
+                </div>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- R90.3: "Cobrado <amount>" on the kanban card. -->
+    <record id="crm_lead_view_kanban_charge" model="ir.ui.view">
+        <field name="name">crm.lead.kanban.charge</field>
+        <field name="model">crm.lead</field>
+        <field name="inherit_id" ref="crm.crm_case_kanban_view_leads" />
+        <field name="arch" type="xml">
+            <xpath
+                expr="//t[@t-name='card']//div[hasclass('o_kanban_card_crm_lead_revenue')]"
+                position="after"
+            >
+                <div
+                    class="small text-success o_charge_collected"
+                    t-if="record.charge_amount_collected.raw_value"
+                >
+                    <span>Collected</span>
+                    <field
+                        name="charge_amount_collected"
+                        widget="monetary"
+                        options="{'currency_field': 'company_currency'}"
+                    />
+                </div>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- R90: optional column "Cobrado". -->
+    <record id="crm_lead_view_list_charge" model="ir.ui.view">
+        <field name="name">crm.lead.list.charge</field>
+        <field name="model">crm.lead</field>
+        <field name="inherit_id" ref="crm.crm_case_tree_view_oppor" />
+        <field name="arch" type="xml">
+            <field name="expected_revenue" position="after">
+                <field
+                    name="charge_amount_collected"
+                    sum="Collected"
+                    optional="hide"
+                    widget="monetary"
+                    options="{'currency_field': 'company_currency'}"
+                />
+            </field>
+        </field>
+    </record>
+
+    <!-- R90: filter "Con cobros abiertos". -->
+    <record id="crm_lead_view_search_charge" model="ir.ui.view">
+        <field name="name">crm.lead.search.charge</field>
+        <field name="model">crm.lead</field>
+        <field name="inherit_id" ref="crm.view_crm_case_opportunities_filter" />
+        <field name="arch" type="xml">
+            <xpath expr="//search/separator[1]" position="before">
+                <filter
+                    name="with_open_charges"
+                    string="With open charges"
+                    domain="[('charge_request_ids.state', 'in', ('issued', 'sent', 'opened', 'partial'))]"
+                />
+            </xpath>
+        </field>
+    </record>
+</odoo>

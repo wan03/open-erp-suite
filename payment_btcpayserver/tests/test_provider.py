@@ -15,8 +15,14 @@ from .common import API_KEY, FAKE_HOST, STORE_ID, BTCPayCommon
 _PROVIDER_LOGGER = "odoo.addons.payment_btcpayserver.models.payment_provider"
 
 
-@tagged("post_install", "-at_install")
-class TestBTCPayProvider(BTCPayCommon):
+@tagged("at_install", "-post_install")
+class TestBTCPayProviderOwnDefaults(BTCPayCommon):
+    """This module's own default payment method, which a module built on it
+    may replace on purpose (payment_btcpay_coins links its coins instead,
+    its spec's R7). These tests run at install, which Odoo does right after
+    loading this module and before any module that depends on it: they check
+    this module's behaviour whatever else is installed (#295)."""
+
     def test_feature_support_and_default_method(self):
         """#222 (3): full and partial refunds are offered; enabling the provider
         enables its payment method."""
@@ -27,6 +33,42 @@ class TestBTCPayProvider(BTCPayCommon):
         )
         self.assertTrue(self.btcpay.payment_method_ids.active)
 
+    def test_connection_block_for_administrators_only(self):
+        """#222 (6), #310: the BTCPay connection block of the provider form
+        (address, store, key, webhook) is shown to Settings administrators
+        only, as its key is readable by them only. This module defines the
+        block, so it restricts it: users of other modules who may open the
+        form (point of sale managers) then get no access rights warning."""
+        # A module may let other users read providers, as Community's
+        # pos_online_payment does for point of sale managers.
+        readers = self.env["res.groups"].create({"name": "Lectores de proveedores"})
+        self.env["ir.model.access"].create(
+            {
+                "name": "payment.provider readers",
+                "model_id": self.env["ir.model"]._get_id("payment.provider"),
+                "group_id": readers.id,
+                "perm_read": True,
+            }
+        )
+        clerk = self._create_new_internal_user(login="btcpay_clerk")
+        clerk.group_ids += readers
+        self.assertFalse(clerk.has_group("base.group_system"))
+        Provider = self.env["payment.provider"]
+        arch = Provider.with_user(clerk).get_views([(False, "form")])["views"]["form"][
+            "arch"
+        ]
+        self.assertNotIn("btcpay_provider_config", arch)
+        self.assertNotIn('name="btcpay_api_key"', arch)
+        self.assertNotIn('name="btcpay_location"', arch)
+        arch = Provider.with_user(self.admin_user).get_views([(False, "form")])[
+            "views"
+        ]["form"]["arch"]
+        self.assertIn("btcpay_provider_config", arch)
+        self.assertIn('name="btcpay_location"', arch)
+
+
+@tagged("post_install", "-at_install")
+class TestBTCPayProvider(BTCPayCommon):
     def test_credentials_register_the_webhook(self):
         """#222 (3): saving the credentials registers one webhook on the store,
         for our endpoint and the invoice and payout events, and keeps its

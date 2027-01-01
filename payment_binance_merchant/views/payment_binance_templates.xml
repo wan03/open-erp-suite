@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 open-erp-suite contributors
+     License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl). -->
+<odoo>
+    <!-- R34: a GET form drops the query string of its action, so each parameter
+         of the checkout URL travels as a hidden input. -->
+    <template id="redirect_form">
+        <form t-att-action="binance_action_url" method="get">
+            <t t-foreach="binance_params or []" t-as="param">
+                <input type="hidden" t-att-name="param[0]" t-att-value="param[1]" />
+            </t>
+        </form>
+    </template>
+
+    <!-- R80, R81: our own payment page. On a phone the app button comes first and
+         the QR code second; on a wider screen the QR code comes first. The order is
+         set by Bootstrap's order classes, by screen width. -->
+    <template id="pay_page" name="Binance Pay: payment page">
+        <t t-call="portal.frontend_layout">
+            <t t-set="page_title">Pay with Binance Pay</t>
+            <t t-set="additional_title">
+                <t t-out="page_title" />
+            </t>
+            <t t-set="no_breadcrumbs" t-value="True" />
+            <div class="wrap">
+                <div class="container my-4">
+                    <div class="row justify-content-center">
+                        <div class="col-lg-8">
+                            <div
+                                class="card"
+                                data-binance-pay-page="1"
+                                t-att-data-state-url="state_url"
+                                t-att-data-expire="expire_ms"
+                            >
+                                <div class="card-body">
+                                    <h1 class="h4 mb-3">Pay with Binance Pay</h1>
+                                    <p class="fs-5 mb-1" name="binance_amounts">
+                                        <span
+                                        t-out="tx.amount"
+                                        t-options="{'widget': 'monetary', 'display_currency': tx.currency_id}"
+                                    /> — <span t-out="order_amount" />
+                                    </p>
+                                    <p class="text-muted mb-4">
+                                        Reference: <span t-out="tx.reference" />
+                                    </p>
+                                    <div
+                                        name="binance_pay_options"
+                                        class="row g-4 align-items-center"
+                                    >
+                                        <div
+                                            t-if="qr_src"
+                                            name="binance_qr_block"
+                                            class="col-12 col-md-6 order-2 order-md-1 text-center"
+                                        >
+                                            <img
+                                                name="binance_qr"
+                                                t-att-src="qr_src"
+                                                class="img-fluid border rounded"
+                                                width="240"
+                                                height="240"
+                                                alt="QR code to pay with Binance"
+                                            />
+                                            <p
+                                                class="small text-muted mt-2 mb-0"
+                                            >Scan the code with the Binance app.</p>
+                                        </div>
+                                        <div
+                                            name="binance_app_block"
+                                            class="col-12 col-md-6 order-1 order-md-2 d-grid gap-2"
+                                        >
+                                            <a
+                                                t-if="app_url"
+                                                name="binance_app"
+                                                t-att-href="app_url"
+                                                class="btn btn-primary btn-lg"
+                                                rel="noopener noreferrer"
+                                            >Open the Binance app</a>
+                                            <a
+                                                t-if="web_url"
+                                                name="binance_web"
+                                                t-att-href="web_url"
+                                                class="btn btn-link"
+                                                rel="noopener noreferrer"
+                                            >Pay on Binance's website</a>
+                                        </div>
+                                    </div>
+                                    <p name="binance_countdown_block" class="mt-4 mb-0">
+                                        Time left to pay: <strong
+                                        name="binance_countdown"
+                                    />
+                                    </p>
+                                    <div
+                                        name="binance_expired"
+                                        class="alert alert-warning mt-4 mb-0 d-none"
+                                        role="alert"
+                                    >
+                                        <p
+                                        >The time to pay this order has ended. Go back to the document to try again.</p>
+                                        <a
+                                            name="binance_back"
+                                            t-att-href="back_url"
+                                            class="alert-link"
+                                        >Back to the document</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </t>
+    </template>
+</odoo>
