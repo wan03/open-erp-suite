@@ -10,3 +10,6 @@ To give projects a folder:
 
 From then on each new project gets its folder. On a project created before the template,
 open the _Documents_ tab and click the button that creates the folder.
+
+The folder is named after the project, and takes the project's new name when the project
+is renamed, unless someone renamed the folder.

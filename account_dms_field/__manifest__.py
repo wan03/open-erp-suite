@@ -4,7 +4,7 @@
     "name": "Invoice Document Folders",
     "summary": "A tab with the invoice's folder of the document management system, "
     "on customer and vendor invoices, credit notes and receipts",
-    "version": "19.0.1.0.0",
+    "version": "19.0.1.1.0",
     "category": "Accounting",
     "website": "https://github.com/wan03/open-erp-suite",
     "author": "open-erp-suite contributors",

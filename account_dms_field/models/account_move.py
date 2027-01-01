@@ -14,3 +14,11 @@ class AccountMove(models.Model):
         implementer's choice): the tab is for invoices, and a folder and an
         access group per entry would fill the storage."""
         return self.filtered(lambda move: move.is_invoice(include_receipts=True))
+
+    def _dms_field_folder_name_records(self):
+        """A folder takes the invoice's number when the invoice is posted,
+        and its later names while it stays posted (issue #328). A draft's
+        name ("Draft Invoice", then "Draft Invoice INV/...") is no real
+        name: a draft's folder keeps its name, and resetting an invoice to
+        draft does not rename its folder back."""
+        return self.filtered(lambda move: move.state == "posted")

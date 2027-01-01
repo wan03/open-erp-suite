@@ -9,3 +9,12 @@ files, anywhere. When the record is deleted its folder and files stay, visible o
 DMS managers in the folder's groups. The access group made for a record, which carries
 the record's name, is shown to the same users as the record's folder. When two contacts
 are merged, the folders of the merged contact go to the contact that stays.
+
+A record's folder is named from the template's _Directory format name_ (the record's
+name by default), with a "-" for each "/"; when a folder next to it already has that
+name, the record's number in the database is added ("Juan Pérez #57"). When the record
+is renamed, its folder takes the new name, wherever someone moved it, as long as it
+still has the name it was given from the record. A folder someone renamed keeps the name
+they gave it. Only folders made from this version on follow their record's name. Models
+may say when a record's name is final: an invoice's folder takes its name when the
+invoice is posted (module `account_dms_field`).

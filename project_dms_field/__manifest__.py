@@ -4,7 +4,7 @@
     "name": "Project Document Folders",
     "summary": "A tab with the project's folder of the document management system "
     "on the project form",
-    "version": "19.0.1.0.0",
+    "version": "19.0.1.0.1",
     "category": "Services/Project",
     "website": "https://github.com/wan03/open-erp-suite",
     "author": "open-erp-suite contributors",

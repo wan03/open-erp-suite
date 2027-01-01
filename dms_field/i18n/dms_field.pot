@@ -265,6 +265,11 @@ msgid "Name"
 msgstr ""
 
 #. module: dms_field
+#: model:ir.model.fields,field_description:dms_field.field_dms_directory__dms_field_name
+msgid "Name given from the record"
+msgstr ""
+
+#. module: dms_field
 #. odoo-javascript
 #: code:addons/dms_field/static/src/views/dms_list/dms_list_renderer.esm.js:0
 #: code:addons/dms_field/static/src/views/dms_list/dms_list_renderer.xml:0
@@ -323,6 +328,11 @@ msgid "Some directories are inconsistent with the storage models"
 msgstr ""
 
 #. module: dms_field
+#: model:ir.model.fields,field_description:dms_field.field_dms_directory__dms_field_record_name
+msgid "Source record name"
+msgstr ""
+
+#. module: dms_field
 #: model:ir.model,name:dms_field.model_dms_storage
 #: model:ir.model.fields,field_description:dms_field.field_dms_field_template__storage_id
 msgid "Storage"
@@ -339,6 +349,19 @@ msgstr ""
 msgid ""
 "The current user may open the record this group was made for, or the group "
 "was made for no record."
+msgstr ""
+
+#. module: dms_field
+#: model:ir.model.fields,help:dms_field.field_dms_directory__dms_field_record_name
+msgid "The name of the record this folder's name was made from."
+msgstr ""
+
+#. module: dms_field
+#: model:ir.model.fields,help:dms_field.field_dms_directory__dms_field_name
+msgid ""
+"The name this folder got from the name of its record. While the folder keeps"
+" it, the folder follows the record's name; once someone renames the folder, "
+"it keeps the name they gave it."
 msgstr ""
 
 #. module: dms_field

@@ -11,7 +11,8 @@
   `standards/role-impl.md` requires)
 - Spec session: 8c10dfbe-81b6-4f77-b6f3-4aaac4e199c7, 2026-12-31 (the survey)
 - Implementation session(s): a288bc4e-61e9-42b5-8143-5db869e25de4, 2027-01-01 (issue
-  #323)
+  #323); 54a49e58-ab19-496e-8a65-e2da2d5a4c02, 2027-01-01 (issue #328: the folder
+  follows the record's name)
 - Reused code: none. The module adds `dms_field`'s mixin to the projects model and its
   folder field to the form, as `dms_field` does for contacts, by inheritance. It was
   written from `dms_field` in this repository and Odoo Community 19.0's
