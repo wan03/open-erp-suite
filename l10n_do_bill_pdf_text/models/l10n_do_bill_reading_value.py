@@ -147,7 +147,9 @@ class L10nDoBillReadingValue(models.Model):
         """R46: confirm one value."""
         self._l10n_do_bill_check_editable()
         for reading in self.reading_id:
-            reading._l10n_do_bill_check_can_confirm()
+            reading._l10n_do_bill_check_can_confirm(
+                keys=[record.key for record in self if record.reading_id == reading]
+            )
         self.sudo().filtered(lambda r: r.value and r.state == "suggested").write(
             {
                 "state": "confirmed",

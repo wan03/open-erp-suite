@@ -64,6 +64,12 @@ class L10nDoBillSettings(models.TransientModel):
     )
 
     @api.model
+    def _l10n_do_bill_fields(self):
+        """{form field: company field} of the values the form saves; the QR
+        module adds its switch (R2.2)."""
+        return dict(FIELDS)
+
+    @api.model
     def _default_company(self):
         return self.env.company
 
@@ -73,14 +79,14 @@ class L10nDoBillSettings(models.TransientModel):
         company = self.env["res.company"].browse(
             values.get("company_id") or self.env.company.id
         )
-        for name, field in FIELDS.items():
+        for name, field in self._l10n_do_bill_fields().items():
             if name in fields_list:
                 values[name] = company[field]
         return values
 
     @api.onchange("company_id")
     def _onchange_company_id(self):
-        for name, field in FIELDS.items():
+        for name, field in self._l10n_do_bill_fields().items():
             self[name] = self.company_id[field]
 
     def _l10n_do_bill_options(self):
@@ -254,7 +260,7 @@ class L10nDoBillSettings(models.TransientModel):
         company = self.company_id
         values = {
             field: self[name]
-            for name, field in FIELDS.items()
+            for name, field in self._l10n_do_bill_fields().items()
             if self[name] != company[field]
         }
         if values:

@@ -186,6 +186,11 @@ class ResCompany(models.Model):
         for reading in readings:
             reading._l10n_do_bill_setting_chosen(keys)
 
+    def _l10n_do_bill_manager_fields(self):
+        """R4: the fields accounting managers change; the QR module adds its
+        switch (R2.2)."""
+        return MANAGER_FIELDS
+
     def _l10n_do_bill_set(self, vals):
         """R4: accounting managers change the switch and the settings (the
         company form needs Settings rights, which they may lack)."""
@@ -196,7 +201,7 @@ class ResCompany(models.Model):
             )
         if self not in self.env.user.company_ids:
             raise AccessError(self.env._("You have no access to this company."))
-        unknown = set(vals) - set(MANAGER_FIELDS)
+        unknown = set(vals) - set(self._l10n_do_bill_manager_fields())
         if unknown:
             raise AccessError(
                 self.env._("These fields cannot be changed here: %s", sorted(unknown))

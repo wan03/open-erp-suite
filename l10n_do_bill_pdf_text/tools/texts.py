@@ -196,6 +196,19 @@ def xml_fields(env, rows):
     )
 
 
+def qr_fields(env, rows):
+    """qr_text_mismatch: each field with the QR's and the text's values."""
+    return "; ".join(
+        env._(
+            "%(field)s (QR %(qr)s; text %(text)s)",
+            field=value_label(env, key),
+            qr=shown_value(key, qr),
+            text=shown_value(key, text),
+        )
+        for key, qr, text in rows
+    )
+
+
 def shown_value(key, value):
     """A canonical value as messages show it (dates dd/mm/yyyy, amounts with
     two decimals)."""
@@ -350,6 +363,27 @@ def check_text(env, code, params=None):
             "Several bills already have %(number)s of this supplier: %(bills)s",
             number=get("number", ""),
             bills=bill_names(env, get("bill_ids")),
+        ),
+        "several_qr": lambda: env._(
+            "The file has QR codes for different e-NCF: %(numbers)s.",
+            numbers=", ".join(get("numbers") or []),
+        ),
+        "qr_not_dgii": lambda: env._(
+            "A QR code was found, but it is not a DGII verification code; it was "
+            "ignored."
+        ),
+        "qr_text_mismatch": lambda: env._(
+            "The QR code and the printed text disagree: %(fields)s",
+            fields=qr_fields(env, get("fields") or []),
+        ),
+        "qr_test_environment": lambda: env._(
+            "The QR code belongs to a DGII test environment (%(env)s); this is not a "
+            "fiscal document.",
+            env=get("env", ""),
+        ),
+        "qr_drawn_not_searched": lambda: env._(
+            "QR codes drawn as vector graphics were not searched (renderer not "
+            "installed)."
         ),
         "pdf_differs_from_xml": lambda: env._(
             "The PDF and the received XML differ: %(fields)s. The XML's data are used.",

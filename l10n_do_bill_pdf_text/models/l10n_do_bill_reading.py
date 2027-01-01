@@ -208,16 +208,25 @@ class L10nDoBillReading(models.Model):
         limit = self._l10n_do_bill_param("max_file_mib") * MIB
         for attachment in candidates:
             raw = attachment.raw or b""
-            if not is_pdf(raw):
+            kind = self._l10n_do_bill_file_kind(company, raw)
+            if not kind:
                 continue
             # R15: a file over the limit is taken and never opened, not even
             # to look for embedded files.
-            if len(raw) <= limit and self._l10n_do_bill_embedded_xml(
-                attachment.name or "", raw
+            if (
+                kind == "pdf"
+                and len(raw) <= limit
+                and self._l10n_do_bill_embedded_xml(attachment.name or "", raw)
             ):
                 continue
             taken |= attachment
         return taken
+
+    @api.model
+    def _l10n_do_bill_file_kind(self, company, raw):
+        """R6: `pdf` for a file this module reads, else None. The QR module
+        adds `image` (R6.4)."""
+        return "pdf" if is_pdf(raw) else None
 
     @api.model
     def _l10n_do_bill_check_upload(self, journal):
@@ -246,7 +255,8 @@ class L10nDoBillReading(models.Model):
                     "entry_ref": entry_ref,
                     "size": len(raw),
                     "sha256": hashlib.sha256(raw).hexdigest(),
-                    "kind": "pdf",
+                    "kind": self._l10n_do_bill_file_kind(journal.company_id, raw)
+                    or "pdf",
                     "state": "queued",
                     **entry,
                 }
@@ -351,7 +361,9 @@ class L10nDoBillReading(models.Model):
         max_chars = self._l10n_do_bill_param("max_text_chars")
         answer = self._l10n_do_bill_run_child(raw, max_pages, max_chars)
         if answer.get("error"):
-            self._l10n_do_bill_fail(answer["error"])
+            self._l10n_do_bill_fail(
+                answer["error"], **self._l10n_do_bill_fail_params(answer)
+            )
             return
         if answer.get("encrypted"):
             self._l10n_do_bill_nothing_read("encrypted")
@@ -362,18 +374,37 @@ class L10nDoBillReading(models.Model):
             info.append(["pages_cut", {"pages": max_pages}])
         if answer.get("text_cut"):
             info.append(["text_cut", {"chars": max_chars}])
+        notes = self._l10n_do_bill_answer_notes(answer)
+        notes["info"] = info + notes.get("info", [])
         self.sudo().write(
             {
                 "page_count": answer["page_count"],
                 "pages_read": len(pages),
                 "text": "\n\n".join("\n".join(lines) for lines in pages),
-                "read_notes": {"info": info},
+                "read_notes": notes,
             }
         )
-        if normalise.meaningful_chars(pages) < MIN_TEXT_CHARS:
+        if (
+            normalise.meaningful_chars(pages) < MIN_TEXT_CHARS
+            and not self._l10n_do_bill_has_other_values()
+        ):
             self._l10n_do_bill_nothing_read("no_text")
             return
         self._l10n_do_bill_after_text(pages)
+
+    def _l10n_do_bill_fail_params(self, answer):
+        """The parameters of a failure the child reported (R15)."""
+        return {}
+
+    def _l10n_do_bill_answer_notes(self, answer):
+        """What the reading keeps of the child's answer besides the text, as
+        `read_notes` (the QR module adds its codes, R31)."""
+        return {}
+
+    def _l10n_do_bill_has_other_values(self):
+        """R16, R35: a file without a text layer is still read when another
+        source gives values (the QR module: a recognised QR code)."""
+        return False
 
     def _l10n_do_bill_run_child(self, raw, max_pages, max_chars):
         """R14: the child process with the company's limits."""
@@ -709,7 +740,8 @@ class L10nDoBillReading(models.Model):
                 {
                     "name": self.name,
                     "raw": self.attachment_id.raw or b"",
-                    "mimetype": "application/pdf",
+                    # R35: a photo is attached like a PDF, with its own type.
+                    "mimetype": self.attachment_id.mimetype or "application/pdf",
                     "res_model": "account.move",
                     "res_id": move.id,
                     "company_id": move.company_id.id,

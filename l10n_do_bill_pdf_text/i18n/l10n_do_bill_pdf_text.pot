@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2027-01-01 03:00+0000\n"
-"PO-Revision-Date: 2027-01-01 03:00+0000\n"
+"POT-Creation-Date: 2027-01-01 03:17+0000\n"
+"PO-Revision-Date: 2027-01-01 03:17+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -19,6 +19,12 @@ msgstr ""
 #. odoo-python
 #: code:addons/l10n_do_bill_pdf_text/tools/texts.py:0
 msgid "%(field)s (PDF %(pdf)s; XML %(xml)s)"
+msgstr ""
+
+#. module: l10n_do_bill_pdf_text
+#. odoo-python
+#: code:addons/l10n_do_bill_pdf_text/tools/texts.py:0
+msgid "%(field)s (QR %(qr)s; text %(text)s)"
 msgstr ""
 
 #. module: l10n_do_bill_pdf_text
@@ -92,6 +98,13 @@ msgstr ""
 #. module: l10n_do_bill_pdf_text
 #: model:ir.model.fields.selection,name:l10n_do_bill_pdf_text.selection__l10n_do_bill_itbis_rate__indicator__4
 msgid "4 - Exempt"
+msgstr ""
+
+#. module: l10n_do_bill_pdf_text
+#. odoo-python
+#: code:addons/l10n_do_bill_pdf_text/tools/texts.py:0
+msgid ""
+"A QR code was found, but it is not a DGII verification code; it was ignored."
 msgstr ""
 
 #. module: l10n_do_bill_pdf_text
@@ -1614,6 +1627,14 @@ msgid "QR code on page %(page)s"
 msgstr ""
 
 #. module: l10n_do_bill_pdf_text
+#. odoo-python
+#: code:addons/l10n_do_bill_pdf_text/tools/texts.py:0
+msgid ""
+"QR codes drawn as vector graphics were not searched (renderer not "
+"installed)."
+msgstr ""
+
+#. module: l10n_do_bill_pdf_text
 #: model:ir.model.fields.selection,name:l10n_do_bill_pdf_text.selection__l10n_do_bill_reading__state__queued
 #: model_terms:ir.ui.view,arch_db:l10n_do_bill_pdf_text.view_l10n_do_bill_reading_search
 msgid "Queued"
@@ -2135,6 +2156,20 @@ msgstr ""
 #. module: l10n_do_bill_pdf_text
 #. odoo-python
 #: code:addons/l10n_do_bill_pdf_text/tools/texts.py:0
+msgid "The QR code and the printed text disagree: %(fields)s"
+msgstr ""
+
+#. module: l10n_do_bill_pdf_text
+#. odoo-python
+#: code:addons/l10n_do_bill_pdf_text/tools/texts.py:0
+msgid ""
+"The QR code belongs to a DGII test environment (%(env)s); this is not a "
+"fiscal document."
+msgstr ""
+
+#. module: l10n_do_bill_pdf_text
+#. odoo-python
+#: code:addons/l10n_do_bill_pdf_text/tools/texts.py:0
 msgid "The RNC or cédula %(rnc)s has a wrong check digit."
 msgstr ""
 
@@ -2310,6 +2345,12 @@ msgstr ""
 #. odoo-python
 #: code:addons/l10n_do_bill_pdf_text/tools/texts.py:0
 msgid "The file could not be read."
+msgstr ""
+
+#. module: l10n_do_bill_pdf_text
+#. odoo-python
+#: code:addons/l10n_do_bill_pdf_text/tools/texts.py:0
+msgid "The file has QR codes for different e-NCF: %(numbers)s."
 msgstr ""
 
 #. module: l10n_do_bill_pdf_text

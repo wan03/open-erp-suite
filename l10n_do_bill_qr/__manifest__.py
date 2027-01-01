@@ -11,11 +11,13 @@
     "license": "LGPL-3",
     "development_status": "Alpha",
     "countries": ["do"],
-    # Step I5 of specs/l10n_do_bill_pdf_text.md: the finder and the parser only.
-    # Step I6 replaces "base" with "l10n_do_bill_pdf_text" (spec section 1).
-    "depends": ["base"],
+    "depends": ["l10n_do_bill_pdf_text"],
     # R1: zxing-cpp decodes; pypdf takes the images out of PDF pages (R31.1).
     # pypdfium2 is optional (Q2) and imported only when present (R31.3).
     "external_dependencies": {"python": ["pypdf", "zxing-cpp"]},
+    "data": [
+        "views/l10n_do_bill_reading_views.xml",
+        "views/l10n_do_bill_settings_views.xml",
+    ],
     "installable": True,
 }

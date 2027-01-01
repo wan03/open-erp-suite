@@ -3,8 +3,19 @@ suppliers' PDF files and in photos, and tells whether it is DGII's own verificat
 code. Everything runs on the company's own server: no file, code or address is sent
 anywhere, and a QR code is never opened.
 
-This first step ships the search and the check as functions (`tools/qr.py`), with no
-screen yet:
+It adds to the reading of vendor bills (`l10n_do_bill_pdf_text`) a second switch, "Read
+the QR code of printed e-CF". With it on:
+
+- photos of printed e-CF are read like PDF files, from their QR code only;
+- DGII's code gives the supplier and buyer RNC, the e-NCF, the issue date, the total,
+  the security code and the signature time, with high confidence, ahead of the printed
+  text; a printed value that disagrees is kept beside it and raises an error until a
+  person confirms the value;
+- QR codes for different e-NCF in one file, and codes that are not DGII's, are
+  reported; a code of DGII's test environments refuses the file: it is not a fiscal
+  document.
+
+How the code is searched:
 
 - **In a PDF**: every embedded image of at least 100 × 100 pixels on the pages read is
   decoded, in page order. When none of them is DGII's code and the optional renderer
@@ -21,6 +32,5 @@ screen yet:
 - **Untrusted files**: a photo larger than the pixel limit is refused before its pixels
   are decoded; embedded images larger than the limit are skipped; truncated and
   malformed files are reported as unreadable.
-
-The reading of vendor bills (`l10n_do_bill_pdf_text`) will call these functions when the
-next step connects them.
+- The search runs in the reading's child process, with its limits, and opens no file
+  and no socket.

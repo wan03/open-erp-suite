@@ -34,7 +34,7 @@ def valid_answer(answer):
     if not isinstance(answer, dict):
         return False
     if "error" in answer:
-        return answer["error"] in ("too_complex", "unreadable_file")
+        return answer["error"] in ("too_complex", "unreadable_file", "too_large")
     pages = answer.get("pages")
     if not isinstance(pages, list) or not isinstance(answer.get("page_count"), int):
         return False

@@ -42,3 +42,13 @@ class L10nDoBillReadingCheck(models.Model):
     def _compute_message(self):
         for check in self:
             check.message = texts.check_text(self.env, check.code, check.params or {})
+
+    def _l10n_do_bill_closed_by(self):
+        """R44: the value keys whose confirmation by a person closes this
+        error (its "closes when" column); none for most checks."""
+        self.ensure_one()
+        if self.code == "several_qr":
+            return ["fiscal_number"]
+        if self.code == "qr_text_mismatch":
+            return [row[0] for row in (self.params or {}).get("fields") or []]
+        return []

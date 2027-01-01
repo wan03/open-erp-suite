@@ -1,17 +1,13 @@
-Nothing to do on screen yet: this step adds the functions that the bill reading will
-use. From code:
+1. Upload a supplier's PDF or a photo of a printed e-CF (JPEG, PNG or WebP) on a
+   purchase journal, e-mail it to the journal's alias, or post it on an empty draft
+   bill.
+2. On the draft, the tab of the read document shows the values of the QR code, with
+   "QR code on page 1" (or "in the photo") as their source, and the printed values
+   beside them.
+3. When the QR code and the printed text disagree, check the printout and confirm the
+   value, or correct it.
+4. "Check on DGII's page" opens a link rebuilt from the values, never the QR text
+   itself.
 
-```python
-from odoo.addons.l10n_do_bill_qr.tools import qr
-
-result = qr.find_in_pdf(pdf_bytes, max_pages=20, max_megapixels=40)
-for code in result["codes"]:
-    values = qr.parse_dgii_qr(code["text"])
-    if values is None:
-        listed = qr.shown_text(code["text"])  # not DGII's: list it, never use it
-    elif values.is_test_environment:
-        ...  # a document of DGII's test environments is not a fiscal one
-```
-
-`qr.find_in_image(image_bytes, max_megapixels=40)` does the same for a JPEG, PNG or WebP
-photo. Both raise `qr.TooLarge` or `qr.Unreadable` for files they cannot search.
+A photo has no text: enter the missing amounts and the date on the tab; the bill's
+lines follow.

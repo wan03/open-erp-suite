@@ -5,9 +5,10 @@ Spanish translation."""
 
 import ast
 import importlib
-import os
 import sys
 from unittest import mock
+
+import polib
 
 from odoo.modules.module import get_manifest
 from odoo.tests import TransactionCase, tagged
@@ -59,27 +60,40 @@ class TestDependencies(NoNetworkCase):
 @tagged("post_install", "-at_install")
 class TestSpanish(TransactionCase):
     def test_every_term_has_spanish(self):
-        """Every user-visible term of the module (code messages, fields, views)
-        has a Spanish translation in i18n/es.po. Step I5 adds pure functions that
-        return codes only, so today the module exports no term; this test holds
-        the rule for the terms step I6 adds."""
-        terms = sorted(
-            {
-                source
-                for module, _type, _name, _res_id, source, _value, _comments in (
-                    TranslationModuleReader(self.env.cr, modules=[MODULE])
-                )
-                if module == MODULE and source.strip()
-            }
-        )
-        spanish = {}
-        try:
-            path = file_path(f"{MODULE}/i18n/es.po")
-        except FileNotFoundError:
-            path = None
-        if path and os.path.exists(path):
-            import polib
+        """Every term of the module's own template (i18n/*.pot) is translated in
+        es.po, and the template lists every term the module exports. The export
+        is compared with the template, not with everything Odoo exports: other
+        installed modules add fields to the models this module inherits."""
+        po = polib.pofile(file_path(f"{MODULE}/i18n/es.po"))
+        spanish = {entry.msgid: entry.msgstr for entry in po}
+        template = polib.pofile(file_path(f"{MODULE}/i18n/{MODULE}.pot"))
+        ours = {entry.msgid for entry in template}
+        missing = sorted(source for source in ours if not spanish.get(source))
+        self.assertEqual(missing, [], "template terms without a Spanish translation")
+        foreign = {
+            field.string
+            for model in self.env.registry.values()
+            for field in model._fields.values()
+            if field._modules and MODULE not in field._modules
+        }
+        exported = {
+            source
+            for module, _type, _name, _res_id, source, _value, _comments in (
+                TranslationModuleReader(self.env.cr, modules=[MODULE])
+            )
+            if module == MODULE and source.strip()
+        }
+        unlisted = sorted(exported - ours - foreign)
+        self.assertEqual(unlisted, [], "terms missing from the template")
 
-            spanish = {entry.msgid: entry.msgstr for entry in polib.pofile(path)}
-        missing = [term for term in terms if not spanish.get(term)]
-        self.assertEqual(missing, [], "terms without a Spanish translation")
+    def test_switch_in_spanish(self):
+        """Texts, switch 2 (R2)."""
+        self.env["res.lang"]._activate_lang("es_DO")
+        self.env["ir.module.module"]._load_module_terms(
+            [MODULE], ["es_DO"], overwrite=True
+        )
+        env = self.env(context={"lang": "es_DO"})
+        field = env["res.company"]._fields["l10n_do_bill_qr_enabled"]
+        self.assertEqual(
+            field._description_string(env), "Leer el código QR de los e-CF impresos"
+        )

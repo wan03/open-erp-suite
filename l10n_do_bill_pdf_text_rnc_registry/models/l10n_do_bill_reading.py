@@ -14,7 +14,11 @@ class L10nDoBillReading(models.Model):
         """R30.1: a listed entry for the supplier RNC gives `supplier_name`
         its legal name, source `registry`, `medium`, with the list date. The
         RNC is the one the merge will choose: the first source that gives
-        one (R17)."""
+        one (R17).
+
+        TODO(.fleet/questions.md, question 3): by R17's order the printed
+        name (`text`) stays current and the registry's is an alternative;
+        test 33 reads as if the registry's were current."""
         rnc = next(
             (
                 item["value"]

@@ -739,8 +739,13 @@ class L10nDoBillReading(models.Model):
         readings._l10n_do_bill_sync_checks()
         readings._l10n_do_bill_update_state()
 
-    def _l10n_do_bill_check_can_confirm(self):
-        """R46.1: refused while an error is open; the message lists them."""
+    def _l10n_do_bill_check_can_confirm(self, keys=None):
+        """R46.1: refused while an error is open; the message lists them.
+
+        With `keys` (one value confirmed on the tab), an error that closes
+        when a person confirms one of these values does not refuse it (R44
+        several_qr, qr_text_mismatch: their only way to close is that
+        confirmation)."""
         self.ensure_one()
         self.check_access("read")
         if not self.env.user.has_group("account.group_account_invoice"):
@@ -748,6 +753,10 @@ class L10nDoBillReading(models.Model):
         if self.state not in ("to_review", "confirmed"):
             raise UserError(self.env._("There are no values to confirm."))
         errors = self._l10n_do_bill_open_checks("error")
+        if keys:
+            errors = errors.filtered(
+                lambda check: not set(keys) & set(check._l10n_do_bill_closed_by())
+            )
         if errors:
             raise UserError(
                 self.env._(
