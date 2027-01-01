@@ -1073,6 +1073,13 @@ source = "suite"
 licence = "AGPL-3"
 covers = "Dominican payroll: dated legal figures, legal decisions, employee TSS and ISR data, monthly payslips with TSS, INFOTEP and ISR"
 
+# Survey H13 (issue #315): OCA's appraisals, ported here from its 18.0 release;
+# AGPL-3; in no profile. See hr_appraisal_oca/VENDORED.md.
+[module.hr_appraisal_oca]
+source = "suite"
+licence = "AGPL-3"
+covers = "Employee appraisals: templates, self-assessment and manager feedback shared when the manager decides"
+
 # Language models the business chooses (specs/crm_lead_suggestion.md, step 1). In no
 # profile.
 [module.language_model_provider]

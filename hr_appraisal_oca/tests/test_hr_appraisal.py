@@ -163,7 +163,10 @@ class TestHrAppraisalEmployee(BaseCommon):
         ]
         with self.assertRaisesRegex(
             AccessError,
-            'You do not have enough rights to access the fields "appraisal_count,appraisal_ids,last_appraisal_state,ongoing_appraisal_count,allowed_user_ids" on Employee',  # noqa: E501
+            # 19.0 words the refusal differently
+            "The fields “appraisal_count,appraisal_ids,last_appraisal_state,"
+            "ongoing_appraisal_count,allowed_user_ids”, which you are trying to "
+            "read, are not available for employee public profiles",
         ):
             self.assertTrue(employee.read(field_names))
         # user with the hr.group_hr_user permission can access the fields

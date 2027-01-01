@@ -26,7 +26,9 @@ class TestAppraisalTours(AppraisalPeopleMixin, HttpCase):
         only, writes and shares the feedback, publishes the employee's
         feedback after confirming the dialog, closes the appraisal and sends
         a request by email for another one."""
-        self.start_tour(APPRAISALS, "hr_appraisal_oca_manager_tour", login="gerente_inv")
+        self.start_tour(
+            APPRAISALS, "hr_appraisal_oca_manager_tour", login="gerente_inv"
+        )
         self.env.invalidate_all()
         self.assertEqual(self.appraisal.state, "3_done")
         self.assertTrue(self.appraisal.employee_feedback_published)
@@ -42,6 +44,11 @@ class TestAppraisalTours(AppraisalPeopleMixin, HttpCase):
             or "colega_inv@example.com" in (m.partner_ids.mapped("email") or [])
         )
         self.assertTrue(request)
+        new = self.env["hr.appraisal"].search(
+            [("employee_id", "=", self.colleague.id), ("date_close", "=", "2027-07-31")]
+        )
+        self.assertEqual(new.manager_ids, self.manager)
+        self.assertEqual(new.state, "1_new")
 
     def test_r1_r3_employee_screen(self):
         """R1, R3: on screen, the employee sees their own appraisal only; the
@@ -54,7 +61,9 @@ class TestAppraisalTours(AppraisalPeopleMixin, HttpCase):
             APPRAISALS, "hr_appraisal_oca_employee_hidden_tour", login="empleada_inv"
         )
         self.env.invalidate_all()
-        self.assertIn("Mi autoevaluación del recorrido", str(self.appraisal.employee_feedback))
+        self.assertIn(
+            "Mi autoevaluación del recorrido", str(self.appraisal.employee_feedback)
+        )
         self.assertIn("Texto privado", str(self.appraisal.manager_feedback))
         self.appraisal.with_user(self.manager_user).action_publish_manager_feedback()
         self.start_tour(
@@ -63,19 +72,26 @@ class TestAppraisalTours(AppraisalPeopleMixin, HttpCase):
 
     def test_config_screens(self):
         """The HR officer adds a template and a tag from the configuration
-        menu; an administrator makes a template the default one."""
-        self.start_tour(APPRAISALS, "hr_appraisal_oca_config_tour", login="recursos_inv")
+        menu."""
+        self.start_tour(
+            APPRAISALS, "hr_appraisal_oca_config_tour", login="recursos_inv"
+        )
         template = self.env["hr.appraisal.template"].search(
             [("description", "=", "Evaluación semestral del recorrido")]
         )
         self.assertIn(
-            "¿Qué logró en el semestre?", str(template.appraisal_manager_feedback_template)
+            "¿Qué logró en el semestre?",
+            str(template.appraisal_manager_feedback_template),
         )
         self.assertTrue(
             self.env["hr.appraisal.tag"].search(
                 [("name", "=", "Plan de mejora del recorrido")]
             )
         )
+
+    def test_settings_screen(self):
+        """Bug fixed: the administrator, not made an appraisal officer by hand,
+        saw no appraisal settings. They make a template the default one."""
         self.start_tour(
             "/odoo/action-hr_appraisal_oca.action_hr_appraisal_config_settings",
             "hr_appraisal_oca_settings_tour",

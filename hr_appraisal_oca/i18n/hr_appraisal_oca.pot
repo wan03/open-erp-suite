@@ -4,14 +4,24 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Odoo Server 18.0\n"
+"Project-Id-Version: Odoo Server 19.0\n"
 "Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2027-01-01 00:30+0000\n"
+"PO-Revision-Date: 2027-01-01 00:30+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: \n"
+
+#. module: hr_appraisal_oca
+#. odoo-python
+#: code:addons/hr_appraisal_oca/wizards/hr_appraisal_wizard.py:0
+msgid ""
+"%(user_name)s decided, as Appraisal Officer, to publish the employee's "
+"feedback"
+msgstr ""
 
 #. module: hr_appraisal_oca
 #: model:mail.template,body_html:hr_appraisal_oca.mail_template_appraisal_confirmation
@@ -190,7 +200,7 @@ msgstr ""
 
 #. module: hr_appraisal_oca
 #. odoo-python
-#: code:addons/hr_appraisal_oca/wizard/send_mail_with_template_wizard.py:0
+#: code:addons/hr_appraisal_oca/wizards/send_mail_with_template_wizard.py:0
 #: model:ir.model.fields,field_description:hr_appraisal_oca.field_hr_appraisal_request_wizard__appraisal_id
 #: model:ir.model.fields,field_description:hr_appraisal_oca.field_hr_employee__appraisal_ids
 #: model_terms:ir.ui.view,arch_db:hr_appraisal_oca.hr_appraisal_form_view
@@ -267,10 +277,10 @@ msgstr ""
 
 #. module: hr_appraisal_oca
 #: model:ir.actions.act_window,name:hr_appraisal_oca.hr_appraisal_action_form
-#: model:ir.module.category,name:hr_appraisal_oca.module_category_hr_appraisal
 #: model:ir.ui.menu,name:hr_appraisal_oca.menu_hr_appraisal
 #: model:ir.ui.menu,name:hr_appraisal_oca.menu_hr_appraisal_root
 #: model:mail.activity.type,summary:hr_appraisal_oca.mail_act_hr_appraisal_cfr
+#: model:res.groups.privilege,name:hr_appraisal_oca.res_groups_privilege_appraisal
 msgid "Appraisals"
 msgstr ""
 
@@ -284,11 +294,6 @@ msgstr ""
 #: model:ir.model.fields,field_description:hr_appraisal_oca.field_hr_appraisal__message_attachment_count
 #: model:ir.model.fields,field_description:hr_appraisal_oca.field_hr_appraisal_wizard__message_attachment_count
 msgid "Attachment Count"
-msgstr ""
-
-#. module: hr_appraisal_oca
-#: model:ir.model,name:hr_appraisal_oca.model_hr_employee_base
-msgid "Basic Employee"
 msgstr ""
 
 #. module: hr_appraisal_oca
@@ -308,7 +313,6 @@ msgstr ""
 
 #. module: hr_appraisal_oca
 #: model:ir.model.fields,field_description:hr_appraisal_oca.field_hr_employee__can_open_last_appraisal
-#: model:ir.model.fields,field_description:hr_appraisal_oca.field_hr_employee_base__can_open_last_appraisal
 #: model:ir.model.fields,field_description:hr_appraisal_oca.field_hr_employee_public__can_open_last_appraisal
 msgid "Can Open Last Appraisal"
 msgstr ""
@@ -446,6 +450,9 @@ msgstr ""
 #: model:ir.model.fields,field_description:hr_appraisal_oca.field_hr_appraisal_tag__display_name
 #: model:ir.model.fields,field_description:hr_appraisal_oca.field_hr_appraisal_template__display_name
 #: model:ir.model.fields,field_description:hr_appraisal_oca.field_hr_appraisal_wizard__display_name
+#: model:ir.model.fields,field_description:hr_appraisal_oca.field_hr_employee__display_name
+#: model:ir.model.fields,field_description:hr_appraisal_oca.field_hr_employee_public__display_name
+#: model:ir.model.fields,field_description:hr_appraisal_oca.field_res_config_settings__display_name
 #: model:ir.model.fields,field_description:hr_appraisal_oca.field_send_email_with_template__display_name
 msgid "Display Name"
 msgstr ""
@@ -529,11 +536,6 @@ msgid "Font awesome icon e.g. fa-tasks"
 msgstr ""
 
 #. module: hr_appraisal_oca
-#: model_terms:ir.ui.view,arch_db:hr_appraisal_oca.hr_appraisal_search_view
-msgid "Group By"
-msgstr ""
-
-#. module: hr_appraisal_oca
 #: model:ir.model.fields,field_description:hr_appraisal_oca.field_hr_appraisal_wizard__res_model
 msgid "HR Appraisal"
 msgstr ""
@@ -575,16 +577,14 @@ msgid "Has Message"
 msgstr ""
 
 #. module: hr_appraisal_oca
-#: model:ir.module.category,description:hr_appraisal_oca.module_category_hr_appraisal
-msgid "Helps to evaluate employees..."
-msgstr ""
-
-#. module: hr_appraisal_oca
 #: model:ir.model.fields,field_description:hr_appraisal_oca.field_hr_appraisal__id
 #: model:ir.model.fields,field_description:hr_appraisal_oca.field_hr_appraisal_request_wizard__id
 #: model:ir.model.fields,field_description:hr_appraisal_oca.field_hr_appraisal_tag__id
 #: model:ir.model.fields,field_description:hr_appraisal_oca.field_hr_appraisal_template__id
 #: model:ir.model.fields,field_description:hr_appraisal_oca.field_hr_appraisal_wizard__id
+#: model:ir.model.fields,field_description:hr_appraisal_oca.field_hr_employee__id
+#: model:ir.model.fields,field_description:hr_appraisal_oca.field_hr_employee_public__id
+#: model:ir.model.fields,field_description:hr_appraisal_oca.field_res_config_settings__id
 #: model:ir.model.fields,field_description:hr_appraisal_oca.field_send_email_with_template__id
 msgid "ID"
 msgstr ""
@@ -607,7 +607,9 @@ msgstr ""
 
 #. module: hr_appraisal_oca
 #: model:ir.model.fields,help:hr_appraisal_oca.field_hr_appraisal__message_has_error
+#: model:ir.model.fields,help:hr_appraisal_oca.field_hr_appraisal__message_has_sms_error
 #: model:ir.model.fields,help:hr_appraisal_oca.field_hr_appraisal_wizard__message_has_error
+#: model:ir.model.fields,help:hr_appraisal_oca.field_hr_appraisal_wizard__message_has_sms_error
 msgid "If checked, some messages have a delivery error."
 msgstr ""
 
@@ -656,7 +658,6 @@ msgstr ""
 
 #. module: hr_appraisal_oca
 #: model:ir.model.fields,field_description:hr_appraisal_oca.field_hr_employee__last_appraisal_id
-#: model:ir.model.fields,field_description:hr_appraisal_oca.field_hr_employee_base__last_appraisal_id
 #: model:ir.model.fields,field_description:hr_appraisal_oca.field_hr_employee_public__last_appraisal_id
 msgid "Last Appraisal"
 msgstr ""
@@ -811,12 +812,18 @@ msgid "Ongoing Appraisal Count"
 msgstr ""
 
 #. module: hr_appraisal_oca
+#. odoo-python
+#: code:addons/hr_appraisal_oca/models/hr_appraisal.py:0
+msgid "Only the managers of the appraisal of %(employee)s can do this."
+msgstr ""
+
+#. module: hr_appraisal_oca
 #: model:ir.model.fields,help:hr_appraisal_oca.field_hr_appraisal_request_wizard__lang
 msgid ""
 "Optional translation language (ISO code) to select when sending out an "
-"email. If not set, the english version will be used. This should usually be "
-"a placeholder expression that provides the appropriate language, e.g. {{ "
-"object.partner_id.lang }}."
+"email. If not set, the main partner's language will be used. This should "
+"usually be a placeholder expression that provides the appropriate language, "
+"e.g. {{ object.partner_id.lang }}."
 msgstr ""
 
 #. module: hr_appraisal_oca
@@ -837,6 +844,11 @@ msgid "Private note (only accessible to people set as managers)"
 msgstr ""
 
 #. module: hr_appraisal_oca
+#: model:ir.model,name:hr_appraisal_oca.model_hr_employee_public
+msgid "Public Employee"
+msgstr ""
+
+#. module: hr_appraisal_oca
 #: model:ir.model.fields,field_description:hr_appraisal_oca.field_hr_appraisal_request_wizard__recipient_ids
 msgid "Recipients"
 msgstr ""
@@ -844,6 +856,11 @@ msgstr ""
 #. module: hr_appraisal_oca
 #: model:ir.model.fields,field_description:hr_appraisal_oca.field_hr_appraisal_request_wizard__recipient_users
 msgid "Recipients Users"
+msgstr ""
+
+#. module: hr_appraisal_oca
+#: model:ir.model.fields,help:hr_appraisal_oca.field_hr_appraisal__employee_user_id
+msgid "Related user name for the resource to manage its access."
 msgstr ""
 
 #. module: hr_appraisal_oca
@@ -869,6 +886,12 @@ msgstr ""
 #. module: hr_appraisal_oca
 #: model:ir.model.fields,field_description:hr_appraisal_oca.field_hr_appraisal__activity_user_id
 msgid "Responsible User"
+msgstr ""
+
+#. module: hr_appraisal_oca
+#: model:ir.model.fields,field_description:hr_appraisal_oca.field_hr_appraisal__message_has_sms_error
+#: model:ir.model.fields,field_description:hr_appraisal_oca.field_hr_appraisal_wizard__message_has_sms_error
+msgid "SMS Delivery error"
 msgstr ""
 
 #. module: hr_appraisal_oca
@@ -941,6 +964,16 @@ msgid ""
 msgstr ""
 
 #. module: hr_appraisal_oca
+#: model:ir.model.fields,field_description:hr_appraisal_oca.field_hr_appraisal__manager_feedback_stored
+msgid "Stored Manager Feedback"
+msgstr ""
+
+#. module: hr_appraisal_oca
+#: model:ir.model.fields,field_description:hr_appraisal_oca.field_hr_appraisal__note_stored
+msgid "Stored Private Note"
+msgstr ""
+
+#. module: hr_appraisal_oca
 #: model:ir.model.fields,field_description:hr_appraisal_oca.field_hr_appraisal_request_wizard__subject
 msgid "Subject"
 msgstr ""
@@ -963,8 +996,8 @@ msgstr ""
 
 #. module: hr_appraisal_oca
 #. odoo-python
-#: code:addons/hr_appraisal_oca/wizard/send_mail_with_template_wizard.py:0
-msgid "Template with XML ID {template_xml_id} not found."
+#: code:addons/hr_appraisal_oca/wizards/send_mail_with_template_wizard.py:0
+msgid "Template with XML ID %(template_xml_id)s not found."
 msgstr ""
 
 #. module: hr_appraisal_oca
@@ -1064,14 +1097,6 @@ msgstr ""
 #. module: hr_appraisal_oca
 #: model_terms:ir.ui.view,arch_db:hr_appraisal_oca.hr_appraisal_form_view
 msgid "once published"
-msgstr ""
-
-#. module: hr_appraisal_oca
-#. odoo-python
-#: code:addons/hr_appraisal_oca/wizard/hr_appraisal_wizard.py:0
-msgid ""
-"{user_name} decided, as Appraisal Officer, to publish the employee's "
-"feedback"
 msgstr ""
 
 #. module: hr_appraisal_oca

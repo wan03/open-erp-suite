@@ -18,9 +18,7 @@ def _compute_can_open_last_appraisal(self):
             self.env["hr.employee"].sudo().browse(employee.id).allowed_user_ids
         )
         allowed = is_hr_officer or user in allowed_users or is_self
-        employee.can_open_last_appraisal = bool(
-            allowed and employee.last_appraisal_id
-        )
+        employee.can_open_last_appraisal = bool(allowed and employee.last_appraisal_id)
 
 
 class HrEmployee(models.Model):
@@ -84,7 +82,6 @@ class HrEmployee(models.Model):
     appraisal_ids = fields.One2many(
         "hr.appraisal",
         "employee_id",
-        string="Appraisal",
         groups="hr.group_hr_user",
     )
     last_appraisal_state = fields.Selection(

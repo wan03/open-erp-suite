@@ -60,7 +60,7 @@ registry.category("web_tour.tours").add("hr_appraisal_oca_manager_tour", {
         },
         {
             content: "Write the manager's feedback",
-            trigger: `${FORM} .o_field_html[name=manager_feedback] .odoo-editor-editable p`,
+            trigger: `${FORM} .o_field_html[name=manager_feedback] .odoo-editor-editable > :first-child`,
             run: "editor Comentario del gerente en el recorrido",
         },
         ...stepUtils.saveForm(),
@@ -105,7 +105,8 @@ registry.category("web_tour.tours").add("hr_appraisal_oca_manager_tour", {
         },
         {
             content: "The employee is the recipient",
-            trigger: ".modal .o_field_widget[name=recipient_ids]:contains(Carlos Colega)",
+            trigger:
+                ".modal .o_field_widget[name=recipient_ids]:contains(Carlos Colega)",
         },
         {
             content: "Send",
@@ -116,6 +117,32 @@ registry.category("web_tour.tours").add("hr_appraisal_oca_manager_tour", {
             content: "The dialog is closed",
             trigger: "body:not(:has(.modal))",
         },
+        backToKanban(),
+        {
+            content: "Start a new appraisal",
+            trigger: ".o_control_panel .o-kanban-button-new",
+            run: "click",
+        },
+        {
+            content: "For a report",
+            trigger: `${FORM} .o_field_widget[name=employee_id] input`,
+            run: "edit Carlos",
+        },
+        {
+            content: "Pick him",
+            trigger: ".o-autocomplete--dropdown-item:contains(Carlos Colega)",
+            run: "click",
+        },
+        {
+            content: "The manager is proposed",
+            trigger: `${FORM} .o_field_widget[name=manager_ids]:contains(Mario Gerente)`,
+        },
+        {
+            content: "Set the date",
+            trigger: `${FORM} .o_field_widget[name=date_close] input`,
+            run: "edit 07/31/2027",
+        },
+        ...stepUtils.saveForm(),
     ],
 });
 
@@ -146,7 +173,7 @@ registry.category("web_tour.tours").add("hr_appraisal_oca_employee_hidden_tour",
         },
         {
             content: "The employee writes their own feedback",
-            trigger: `${FORM} .o_field_html[name=employee_feedback] .odoo-editor-editable p`,
+            trigger: `${FORM} .o_field_html[name=employee_feedback] .odoo-editor-editable > :first-child`,
             run: "editor Mi autoevaluación del recorrido",
         },
         ...stepUtils.saveForm(),
@@ -199,7 +226,7 @@ registry.category("web_tour.tours").add("hr_appraisal_oca_config_tour", {
         },
         {
             content: "Type in it",
-            trigger: `${FORM} .o_field_html[name=appraisal_manager_feedback_template] .odoo-editor-editable p`,
+            trigger: `${FORM} .o_field_html[name=appraisal_manager_feedback_template] .odoo-editor-editable > :first-child`,
             run: "editor ¿Qué logró en el semestre?",
         },
         ...stepUtils.saveForm(),
@@ -230,7 +257,8 @@ registry.category("web_tour.tours").add("hr_appraisal_oca_config_tour", {
         },
         {
             content: "The tag is listed",
-            trigger: ".o_list_view .o_data_row:contains(Plan de mejora del recorrido):not(.o_selected_row)",
+            trigger:
+                ".o_list_view .o_data_row:contains(Plan de mejora del recorrido):not(.o_selected_row)",
         },
     ],
 });
@@ -245,7 +273,8 @@ registry.category("web_tour.tours").add("hr_appraisal_oca_settings_tour", {
         },
         {
             content: "Pick it",
-            trigger: ".o-autocomplete--dropdown-item:contains(Evaluación anual inventada)",
+            trigger:
+                ".o-autocomplete--dropdown-item:contains(Evaluación anual inventada)",
             run: "click",
         },
         {

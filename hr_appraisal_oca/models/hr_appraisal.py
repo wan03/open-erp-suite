@@ -3,19 +3,30 @@
 
 import datetime
 
-from odoo import api, fields, models
+from odoo import api, fields, models, tools
+from odoo.exceptions import AccessError
+
+
+def _same_html(value, other):
+    """True if two HTML values hold the same sanitized content."""
+    if tools.is_html_empty(value) and tools.is_html_empty(other):
+        return True
+    return tools.html_sanitize(str(value or "")) == tools.html_sanitize(
+        str(other or "")
+    )
 
 
 class HrAppraisal(models.Model):
     _name = "hr.appraisal"
-    _inherit = ["mail.thread", "mail.activity.mixin"]
+    # hr.mixin: since 19.0, linking employees needs read access to hr.employee,
+    # which employees and managers without an HR group do not have.
+    _inherit = ["mail.thread", "mail.activity.mixin", "hr.mixin"]
     _rec_name = "employee_id"
     _description = "Employee Appraisal"
     _order = "state desc, date_close, id desc"
 
     employee_id = fields.Many2one(
         "hr.employee",
-        string="Employee",
         required=True,
         default=lambda self: self._default_employee_id(),
         readonly=True,
@@ -24,6 +35,8 @@ class HrAppraisal(models.Model):
     employee_domain_ids = fields.Many2many(
         "hr.employee",
         compute="_compute_employee_domain_ids",
+        # 19.0: assigning employees needs read access to hr.employee
+        compute_sudo=True,
     )
     manager_ids = fields.Many2many(
         "hr.employee",
@@ -49,13 +62,11 @@ class HrAppraisal(models.Model):
     )
     company_id = fields.Many2one(
         "res.company",
-        string="Company",
         related="employee_id.company_id",
         store=True,
     )
     appraisal_template_id = fields.Many2one(
         "hr.appraisal.template",
-        string="Appraisal Template",
         check_company=True,
     )
     state = fields.Selection(
@@ -67,9 +78,21 @@ class HrAppraisal(models.Model):
         tracking=True,
     )
     employee_feedback = fields.Html(readonly=False, copy=False)
-    manager_feedback = fields.Html(readonly=False, copy=False)
+    # What the managers write is kept in fields only the system reads directly;
+    # the fields of the screen show it to the employee once it is shared (the
+    # feedback) or never (the note). Upstream hid them in the form view only.
+    manager_feedback = fields.Html(
+        compute="_compute_manager_feedback",
+        inverse="_inverse_manager_feedback",
+        copy=False,
+    )
+    manager_feedback_stored = fields.Html(
+        string="Stored Manager Feedback", copy=False, groups="base.group_system"
+    )
     employee_feedback_published = fields.Boolean(default=True, tracking=True)
-    manager_feedback_published = fields.Boolean(default=True, tracking=True)
+    # Upstream started shared: what a manager wrote before confirming was open
+    # to the employee.
+    manager_feedback_published = fields.Boolean(default=False, tracking=True)
     can_see_employee_publish = fields.Boolean(
         default=False,
         compute="_compute_can_see_employee_manager_publish",
@@ -98,6 +121,11 @@ class HrAppraisal(models.Model):
     note = fields.Html(
         string="Private Note",
         help="The content of this note is not visible by the Employee.",
+        compute="_compute_note",
+        inverse="_inverse_note",
+    )
+    note_stored = fields.Html(
+        string="Stored Private Note", copy=False, groups="base.group_system"
     )
     tag_ids = fields.Many2many("hr.appraisal.tag", string="Tags")
     active = fields.Boolean(default=True)
@@ -118,6 +146,90 @@ class HrAppraisal(models.Model):
     def _is_visible_to_employee(self):
         self.ensure_one()
         return self.visibility == "all"
+
+    def _is_reviewer(self, user=None):
+        """True if `user` (the current user by default) reviews this appraisal:
+        an appraisal HR officer, a manager above the employee or a manager
+        named on it; never the appraised employee themselves."""
+        self.ensure_one()
+        user = user or self.env.user
+        record = self.sudo()
+        if record.employee_id.user_id == user:
+            return False
+        if user.has_group("hr_appraisal_oca.group_appraisal_hr_officer"):
+            return True
+        return (
+            user in record.employee_id.allowed_user_ids
+            or user in record.manager_ids.user_id
+        )
+
+    def _check_reviewer(self):
+        """Refuse the current user unless they review every appraisal."""
+        if self.env.su:
+            return
+        for record in self:
+            if not record._is_reviewer():
+                raise AccessError(
+                    self.env._(
+                        "Only the managers of the appraisal of %(employee)s can "
+                        "do this.",
+                        employee=record.sudo().employee_id.name,
+                    )
+                )
+
+    @api.depends_context("uid")
+    @api.depends("manager_feedback_stored", "manager_feedback_published")
+    def _compute_manager_feedback(self):
+        for record in self:
+            stored = record.sudo().manager_feedback_stored
+            if (
+                self.env.su
+                or record.manager_feedback_published
+                or not record.employee_id
+                or record._is_reviewer()
+            ):
+                record.manager_feedback = stored
+            else:
+                record.manager_feedback = False
+
+    def _inverse_manager_feedback(self):
+        for record in self:
+            value = record.manager_feedback
+            stored = record.sudo().manager_feedback_stored
+            if not (self.env.su or record._is_reviewer()):
+                template = record.sudo().appraisal_template_id
+                template_text = template.appraisal_manager_feedback_template
+                # The form sends the template's text when the employee starts
+                # their own appraisal; anything else is the managers' to write.
+                if not (
+                    _same_html(value, stored)
+                    or (record.state == "1_new" and _same_html(value, template_text))
+                ):
+                    record._check_reviewer()
+                if _same_html(value, stored):
+                    continue
+            record.sudo().manager_feedback_stored = value
+        # Read it again through the compute: what was just written may not be
+        # the writer's to see (an employee starting their own appraisal).
+        self.invalidate_recordset(["manager_feedback"])
+
+    @api.depends_context("uid")
+    @api.depends("note_stored")
+    def _compute_note(self):
+        for record in self:
+            if self.env.su or not record.employee_id or record._is_reviewer():
+                record.note = record.sudo().note_stored
+            else:
+                record.note = False
+
+    def _inverse_note(self):
+        for record in self:
+            stored = record.sudo().note_stored
+            if _same_html(record.note, stored):
+                continue
+            record._check_reviewer()
+            record.sudo().note_stored = record.note
+        self.invalidate_recordset(["note"])
 
     @api.model
     def default_get(self, fields_list):
@@ -204,7 +316,7 @@ class HrAppraisal(models.Model):
         Employee = self.env["hr.employee"]
         user = self.env.user
         if user.has_group("hr_appraisal_oca.group_appraisal_hr_officer"):
-            allowed = Employee.search([])
+            allowed = Employee.search([("company_id", "in", self.env.companies.ids)])
         else:
             employee, subordinates = self._get_current_employee_and_subordinates()
             if employee:
@@ -219,7 +331,8 @@ class HrAppraisal(models.Model):
 
     @api.depends("employee_id", "manager_ids")
     def _compute_manager_user(self):
-        self.manager_user_ids = [(6, 0, self.manager_ids.user_id.ids)]
+        for record in self:
+            record.manager_user_ids = record.manager_ids.user_id
 
     @api.depends("employee_id")
     def _compute_manager_ids(self):
@@ -232,7 +345,23 @@ class HrAppraisal(models.Model):
     def _inverse_manager_ids(self):
         pass
 
+    @api.ondelete(at_uninstall=False)
+    def _unlink_only_by_reviewers(self):
+        """An employee cannot delete their appraisal, and with it what the
+        managers wrote (upstream let them)."""
+        self._check_reviewer()
+
     def write(self, vals):
+        if not self.env.su and (
+            "manager_ids" in vals
+            or vals.get("manager_feedback_published")
+            or "state" in vals
+            and (
+                vals["state"] == "3_done"
+                or any(record.state == "3_done" for record in self)
+            )
+        ):
+            self._check_reviewer()
         close_appraisal = vals.get("state") == "3_done"
         appraisal_activity_ref = None
         if close_appraisal:
@@ -262,23 +391,15 @@ class HrAppraisal(models.Model):
             rec.manager_feedback = tmpl.appraisal_manager_feedback_template or ""
 
     @api.depends_context("uid")
-    @api.depends("state", "employee_id")
+    @api.depends("state", "employee_id", "manager_ids")
     def _compute_is_manager(self):
-        """Compute if the current user is a manager for this record."""
-        user = self.env.user
-        is_hr_officer = user.has_group("hr_appraisal_oca.group_appraisal_hr_officer")
-        employee = user.employee_ids[:1]
-        is_manager_user = False
-        if employee:
-            is_manager_user = bool(
-                self.env["hr.employee"].search_count([("parent_id", "=", employee.id)])
-            )
+        """Compute if the current user is a manager for this record.
+
+        Upstream counted anyone with a subordinate as a manager of every
+        appraisal; only the reviewers of this one are.
+        """
         for record in self:
-            record.is_manager = (
-                False
-                if record.employee_user_id.id == user.id
-                else is_hr_officer or is_manager_user
-            )
+            record.is_manager = bool(record.employee_id) and record._is_reviewer()
 
     def _visibility_role(self, rec, user_emp, uid):
         if user_emp and rec.employee_id == user_emp:
@@ -328,25 +449,29 @@ class HrAppraisal(models.Model):
         - If the appraisal is only visible to managers, the employee
             is not notified and no employee activity is created.
         """
-        self.state = "2_pending"
-        self.employee_feedback_published = False
-        self.manager_feedback_published = False
         template = "hr_appraisal_oca.mail_template_appraisal_confirmation"
-        if self._is_visible_to_employee():
-            if self.employee_id.work_email:
-                self._send_email(
-                    self.employee_id.user_id, template, self.employee_id.work_email
-                )
-            if self.employee_user_id.id:
-                user_id = int(self.employee_user_id.id)
-                self._create_activity_cfr(user_id)
         for record in self:
+            record.write(
+                {
+                    "state": "2_pending",
+                    "employee_feedback_published": False,
+                    "manager_feedback_published": False,
+                }
+            )
+            if record._is_visible_to_employee():
+                if record.employee_id.work_email:
+                    record._send_email(
+                        record.employee_id.user_id,
+                        template,
+                        record.employee_id.work_email,
+                    )
+                if record.employee_user_id:
+                    record._create_activity_cfr(record.employee_user_id.id)
             for manager in record.manager_ids:
                 if manager.work_email:
-                    self._send_email(manager.user_id, template, manager.work_email)
-                if manager.user_id.id:
-                    user_id = int(manager.user_id.id)
-                    self._create_activity_cfr(user_id)
+                    record._send_email(manager.user_id, template, manager.work_email)
+                if manager.user_id:
+                    record._create_activity_cfr(manager.user_id.id)
 
     def action_done(self):
         """
@@ -356,20 +481,26 @@ class HrAppraisal(models.Model):
         - Sends completion email to employee only if visible.
         - Managers are always notified.
         """
-        self.state = "3_done"
-        self.employee_feedback_published = True
-        self.manager_feedback_published = True
+        self._check_reviewer()
         template = "hr_appraisal_oca.mail_template_appraisal_completed"
-        if self._is_visible_to_employee() and self.employee_id.work_email:
-            self._send_email(
-                self.employee_id.user_id, template, self.employee_id.work_email
-            )
         for record in self:
+            record.write(
+                {
+                    "state": "3_done",
+                    "employee_feedback_published": True,
+                    "manager_feedback_published": True,
+                }
+            )
+            if record._is_visible_to_employee() and record.employee_id.work_email:
+                record._send_email(
+                    record.employee_id.user_id, template, record.employee_id.work_email
+                )
             for manager in record.manager_ids:
                 if manager.work_email:
-                    self._send_email(manager.user_id, template, manager.work_email)
+                    record._send_email(manager.user_id, template, manager.work_email)
 
     def action_back(self):
+        self._check_reviewer()
         self.state = "1_new"
 
     def _send_email(self, recipient_users, template, email):
@@ -425,7 +556,6 @@ class HrAppraisal(models.Model):
             view_item = [(view_id, "form")]
             return {
                 "name": self.env._("Confirmation"),
-                "view_type": "form",
                 "view_mode": "form",
                 "view_id": view_id,
                 "res_model": "hr.appraisal.wizard",
@@ -441,6 +571,7 @@ class HrAppraisal(models.Model):
             self.employee_feedback_published = not self.employee_feedback_published
 
     def action_publish_manager_feedback(self):
+        self._check_reviewer()
         self.manager_feedback_published = not self.manager_feedback_published
 
     def action_send_appraisal_request(self):

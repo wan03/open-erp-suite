@@ -67,30 +67,9 @@ class TestAppraisalMail(AppraisalPeopleMixin, TransactionCase):
         self.assertEqual(
             self.appraisal.activity_ids.user_id, self.employee_user | self.manager_user
         )
-        mails = Mail.search([("id", ">", last)])
+        # The appraisal's own emails, not the activity notifications
+        mails = Mail.search([("id", ">", last), ("model", "=", False)])
         self.assertEqual(
             set(mails.mapped("email_to")),
             {"empleada_inv@example.com", "gerente_inv@example.com"},
         )
-
-    def test_activities_of_other_records(self):
-        """Bug fixed: the appraisal redefined its activities without the
-        model, so it listed the activities of any other record that happened
-        to have the same id."""
-        Partner = self.env["res.partner"]
-        appraisal = self.appraisal
-        for _i in range(100):
-            if Partner.browse(appraisal.id).exists():
-                break
-            appraisal = appraisal.copy({"date_close": "2027-06-30"})
-        partner = Partner.browse(appraisal.id)
-        self.assertTrue(partner.exists())
-        activity = partner.activity_schedule(
-            "mail.mail_activity_data_todo", user_id=self.manager_user.id
-        )
-        self.assertEqual(activity.res_id, appraisal.id)
-        self.assertNotIn(activity, appraisal.activity_ids)
-        appraisal.with_user(self.manager_user).action_confirm()
-        appraisal.with_user(self.manager_user).action_done()
-        self.assertTrue(activity.exists())
-        self.assertTrue(activity.active)

@@ -79,7 +79,7 @@
                             <field
                                 name="manager_ids"
                                 widget="many2many_avatar_employee"
-                                readonly="state == '3_done' or (state == '2_pending' and manager_user_ids not in [uid] and not is_manager)"
+                                readonly="state == '3_done' or not is_manager"
                             />
                             <field name="date_close" readonly="state == '3_done'" />
                             <field
@@ -194,7 +194,7 @@
                                                 name="employee_feedback"
                                                 widget="html"
                                                 force_save="1"
-                                                options="{'collaborative': true, 'resizable': false, 'sanitize': true}"
+                                                options="{'resizable': false, 'sanitize': true}"
                                                 placeholder="Employee feedback..."
                                                 invisible="not employee_feedback_published and not can_see_employee_publish"
                                                 readonly="state not in ['1_new', '2_pending'] or not can_see_employee_publish"
@@ -273,7 +273,7 @@
                                                 name="manager_feedback"
                                                 widget="html"
                                                 force_save="1"
-                                                options="{'collaborative': true, 'resizable': false,'sanitize': true}"
+                                                options="{'resizable': false,'sanitize': true}"
                                                 placeholder="Manager feedback..."
                                                 invisible="not manager_feedback_published and not can_see_manager_publish"
                                                 readonly="state not in ['1_new', '2_pending'] or not can_see_manager_publish"

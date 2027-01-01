@@ -25,7 +25,9 @@ class TestSpanish(AppraisalPeopleMixin, TransactionCase):
         """Every term of the module's own template has a Spanish translation,
         none fuzzy, and es.po has no term the template lacks."""
         po = PoFileReader(file_path("hr_appraisal_oca/i18n/es.po")).pofile
-        pot = PoFileReader(file_path("hr_appraisal_oca/i18n/hr_appraisal_oca.pot")).pofile
+        pot = PoFileReader(
+            file_path("hr_appraisal_oca/i18n/hr_appraisal_oca.pot")
+        ).pofile
         self.assertFalse([entry.msgid for entry in po.untranslated_entries()])
         self.assertFalse([entry.msgid for entry in po.fuzzy_entries()])
         self.assertEqual(
@@ -40,15 +42,17 @@ class TestSpanish(AppraisalPeopleMixin, TransactionCase):
             ["manager_feedback", "note", "state", "visibility"],
             ["string", "selection"],
         )
-        self.assertEqual(fields["manager_feedback"]["string"], "Opinión del gerente")
-        self.assertEqual(fields["note"]["string"], "Nota privada")
-        self.assertIn(("2_pending", "Confirmada"), fields["state"]["selection"])
+        self.assertEqual(
+            fields["manager_feedback"]["string"], "Comentarios del gerente"
+        )
+        self.assertEqual(fields["note"]["string"], "Notas exclusivas del gerente")
+        self.assertIn(("2_pending", "Confirmado"), fields["state"]["selection"])
         self.assertIn(
-            ("manager", "Visible solo para los gerentes"),
+            ("manager", "Visible para gerentes"),
             fields["visibility"]["selection"],
         )
         arch = Appraisal.get_views([(False, "form")])["views"]["form"]["arch"]
-        self.assertIn("Marcar como hecha", arch)
+        self.assertIn("Marcar como Hecho", arch)
         self.assertIn("No visible para el empleado", arch)
 
     def test_es_errors_and_mail(self):
@@ -64,4 +68,4 @@ class TestSpanish(AppraisalPeopleMixin, TransactionCase):
         subject = template._render_field("subject", self.appraisal.ids)[
             self.appraisal.id
         ]
-        self.assertIn("evaluación confirmada", subject)
+        self.assertIn("Valoración confirmada", subject)

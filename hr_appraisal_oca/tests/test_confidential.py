@@ -21,6 +21,8 @@ class TestManagerFeedbackConfidential(AppraisalPeopleMixin, TransactionCase):
     def setUpClass(cls):
         super().setUpClass()
         cls._setup_people()
+        # Exporting is a way to read too, where the company allows it.
+        cls.employee_user.group_ids |= cls.env.ref("base.group_allow_export")
         cls.as_manager = cls.appraisal.with_user(cls.manager_user)
         cls.as_employee = cls.appraisal.with_user(cls.employee_user)
 
@@ -46,7 +48,9 @@ class TestManagerFeedbackConfidential(AppraisalPeopleMixin, TransactionCase):
         Appraisal = self.env["hr.appraisal"].with_user(self.employee_user)
         try:
             return bool(
-                Appraisal.search([("id", "=", self.appraisal.id), (fname, "ilike", text)])
+                Appraisal.search(
+                    [("id", "=", self.appraisal.id), (fname, "ilike", text)]
+                )
             )
         except (AccessError, ValueError):
             return False
@@ -119,6 +123,20 @@ class TestManagerFeedbackConfidential(AppraisalPeopleMixin, TransactionCase):
         self.assertFalse(self.appraisal.manager_feedback_published)
         self.assertEqual(self.appraisal.state, "2_pending")
         self.assertIn("Texto privado", str(self.appraisal.manager_feedback))
+
+    def test_r3_employee_cannot_add_readers(self):
+        """R3, bug fixed: the employee could name a colleague as a manager of
+        their appraisal, and the colleague then read what the managers wrote.
+        Only the reviewers change the managers now."""
+        self._write_as_manager()
+        with self.assertRaises(AccessError):
+            self.as_employee.write({"manager_ids": [(4, self.colleague.id)]})
+        self.env.invalidate_all()
+        self.assertEqual(self.appraisal.manager_ids, self.manager)
+        with self.assertRaises(AccessError):
+            self.appraisal.with_user(self.colleague_user).read(["note"])
+        self.as_manager.write({"manager_ids": [(4, self.boss.id)]})
+        self.assertEqual(self.appraisal.manager_ids, self.manager | self.boss)
 
     def test_r3_employee_writes_own_feedback(self):
         """R3: the employee still writes and shares their own feedback."""

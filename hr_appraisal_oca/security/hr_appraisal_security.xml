@@ -19,6 +19,12 @@
             name="implied_ids"
             eval="[(4, ref('hr_appraisal_oca.group_appraisal_user'))]"
         />
+        <!-- The administrator sees the appraisal settings (upstream hid them
+             from anyone not made an officer by hand). -->
+        <field
+            name="user_ids"
+            eval="[(4, ref('base.user_root')), (4, ref('base.user_admin'))]"
+        />
     </record>
 
     <!-- Multi - Company Rules -->
@@ -45,10 +51,10 @@
                         ('manager_ids.user_id', 'in', [user.id])
             ]
         </field>
-        <field
-            name="groups"
-            eval="[(4, ref('hr_appraisal_oca.group_appraisal_user'))]"
-        />
+        <!-- Every internal user: upstream named the appraisal User group only,
+             so an employee without it was under no rule and read every
+             appraisal. -->
+        <field name="groups" eval="[(4, ref('base.group_user'))]" />
     </record>
 
     <record id="hr_appraisal_hr_officer_rule" model="ir.rule">

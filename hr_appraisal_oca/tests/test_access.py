@@ -49,8 +49,8 @@ class TestAppraisalAccess(AppraisalPeopleMixin, TransactionCase):
         Appraisal = self.env["hr.appraisal"].with_user(self.plain_user)
         with self.assertRaises(AccessError):
             Appraisal.browse(self.appraisal.id).read(["employee_id"])
-        groups = Appraisal.read_group(
-            [("id", "in", self.all_appraisals.ids)], ["employee_id"], ["employee_id"]
+        groups = Appraisal.formatted_read_group(
+            [("id", "in", self.all_appraisals.ids)], ["employee_id"], ["__count"]
         )
         self.assertEqual([g["employee_id"][0] for g in groups], [self.plain.id])
 
@@ -121,3 +121,15 @@ class TestAppraisalAccess(AppraisalPeopleMixin, TransactionCase):
         tag = self.env["hr.appraisal.tag"].create({"name": "Etiqueta inventada"})
         with self.assertRaises(AccessError):
             tag.with_user(self.plain_user).unlink()
+
+    def test_manager_users_per_appraisal(self):
+        """Bug fixed: the managers' users were computed as one union for all
+        the appraisals read together, so each showed the others' managers."""
+        both = (self.appraisal | self.stranger_appraisal).with_user(self.officer_user)
+        self.assertEqual(
+            {a.id: a.manager_user_ids for a in both},
+            {
+                self.appraisal.id: self.manager_user,
+                self.stranger_appraisal.id: self.other_user,
+            },
+        )
