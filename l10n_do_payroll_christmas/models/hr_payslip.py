@@ -279,6 +279,24 @@ class HrPayslip(models.Model):
         for payslip in self.sorted("id"):
             year = payslip._l10n_do_christmas_year_paid()
             if not year:
+                if (
+                    payslip.l10n_do_christmas_complement
+                    and not payslip.credit_note
+                    and payslip.l10n_do_christmas_year
+                ):
+                    # R30: a complement left with nothing to pay (computed
+                    # again after the difference was paid) is refused as a
+                    # second payment, whether or not something computed it
+                    # again when it was confirmed.
+                    year = payslip.l10n_do_christmas_year
+                    raise UserError(
+                        payslip._l10n_do_christmas_duplicate_message(
+                            year,
+                            payslip.employee_id._l10n_do_christmas_payslips(
+                                year, exclude=self
+                            ),
+                        )
+                    )
                 continue
             key = (payslip.employee_id, year)
             if payslip.l10n_do_christmas_complement:
