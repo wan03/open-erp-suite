@@ -119,6 +119,16 @@ class TestDayScreenPage(HttpCase):
         for url in bundle:
             self.assertIn(url, page.text)
 
+    def test_page_styles_compile(self):
+        """The page's own bundle compiles: no style error shown on the phone."""
+        response = self.url_open("/mi-dia/sw.js")
+        css = [url for url in self._sw_config(response)["cache"] if url.endswith(".css")]
+        self.assertTrue(css)
+        for url in css:
+            text = self.url_open(url).text
+            self.assertNotIn("A css error occured", text)
+            self.assertIn(".o_fsm_day_bottom_bar", text)
+
     def test_session(self):
         """R79, R89: the page learns who is signed in, and a closed session
         answers as one."""
