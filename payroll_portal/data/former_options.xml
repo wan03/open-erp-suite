@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2027 open-erp-suite contributors
+     License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl).
+
+     R66, R67: the options for former employees, with their basis (Q8: data the
+     business may edit). None of them is chosen for any company. -->
+<odoo noupdate="1">
+    <record id="former_option_al_terminar" model="payroll.portal.former.option">
+        <field name="code">al_terminar</field>
+        <field name="sequence">10</field>
+        <field name="name">Ends when leaving the company</field>
+        <field name="has_end" eval="True" />
+        <field
+            name="basis"
+        >Less exposure of salary data: whoever keeps personal data must prevent access by people not entitled to it (Ley 172-13, arts. 5.5 and 13). The former employee may ask for copies, which must be given within five working days (art. 10).</field>
+    </record>
+    <record id="former_option_plazo" model="payroll.portal.former.option">
+        <field name="code">plazo</field>
+        <field name="sequence">20</field>
+        <field name="name">Continues for a period</field>
+        <field name="has_end" eval="True" />
+        <field name="needs_days" eval="True" />
+        <field
+            name="basis"
+        >Covers the time in which the former employee may still make a claim: labour claims prescribe between one and three months after the contract ends and do not reach rights born more than a year before (Código de Trabajo, arts. 701 to 704).</field>
+    </record>
+    <record id="former_option_sin_limite" model="payroll.portal.former.option">
+        <field name="code">sin_limite</field>
+        <field name="sequence">30</field>
+        <field name="name">No limit</field>
+        <field
+            name="basis"
+        >Everyone may access the data kept about them, and it must be kept so that they can (Ley 172-13, arts. 5.2 d and 10).</field>
+    </record>
+</odoo>

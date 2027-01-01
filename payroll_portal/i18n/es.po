@@ -1,0 +1,612 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* payroll_portal
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: payroll_portal
+#: model:mail.template,body_html:payroll_portal.mail_template_payslip_published
+msgid ""
+"<div>\n"
+"    <t t-set=\"start\" t-value=\"format_date(object.date_from, 'dd/MM/yyyy') or ''\"/>\n"
+"    <t t-set=\"end\" t-value=\"format_date(object.date_to, 'dd/MM/yyyy') or ''\"/>\n"
+"    <t t-set=\"url\" t-value=\"object.get_base_url() + '/my/payslips/%s' % object.id\"/>\n"
+"    <p>\n"
+"        <t t-out=\"object.company_id.name or ''\">Company</t> published your payslip for\n"
+"        the period <t t-out=\"start\">01/03/2026</t> – <t t-out=\"end\">31/03/2026</t>.\n"
+"        You can see it here: <a t-att-href=\"url\" t-out=\"url\">/my/payslips</a>\n"
+"    </p>\n"
+"</div>\n"
+"        "
+msgstr ""
+"<div>\n"
+"    <t t-set=\"start\" t-value=\"format_date(object.date_from, 'dd/MM/yyyy') or ''\"/>\n"
+"    <t t-set=\"end\" t-value=\"format_date(object.date_to, 'dd/MM/yyyy') or ''\"/>\n"
+"    <t t-set=\"url\" t-value=\"object.get_base_url() + '/my/payslips/%s' % object.id\"/>\n"
+"    <p>\n"
+"        <t t-out=\"object.company_id.name or ''\">Empresa</t> publicó tu volante de pago del\n"
+"        período <t t-out=\"start\">01/03/2026</t> – <t t-out=\"end\">31/03/2026</t>.\n"
+"        Puedes verlo aquí: <a t-att-href=\"url\" t-out=\"url\">/my/payslips</a>\n"
+"    </p>\n"
+"</div>\n"
+"        "
+
+#. module: payroll_portal
+#: model_terms:ir.ui.view,arch_db:payroll_portal.portal_my_payslip
+msgid "<i class=\"fa fa-download me-1\"/>Download"
+msgstr "<i class=\"fa fa-download me-1\"/>Descargar"
+
+#. module: payroll_portal
+#: model_terms:ir.ui.view,arch_db:payroll_portal.portal_my_payslips
+msgid "<span class=\"small me-1 navbar-text\">Year:</span>"
+msgstr "<span class=\"small me-1 navbar-text\">Año:</span>"
+
+#. module: payroll_portal
+#: model:ir.model.constraint,message:payroll_portal.constraint_payroll_portal_payslip_view_payslip_unique
+msgid "A payslip has only one first view."
+msgstr "Un volante tiene una sola primera vista."
+
+#. module: payroll_portal
+#: model:ir.model.fields,help:payroll_portal.field_payroll_portal_former_option__has_end
+msgid "Access ends on the end date, plus the days of the choice."
+msgstr "El acceso termina en la fecha de salida, más los días de la decisión."
+
+#. module: payroll_portal
+#: model:ir.model.fields,field_description:payroll_portal.field_payroll_portal_former_policy__option_id
+#: model:ir.model.fields,field_description:payroll_portal.field_payroll_portal_settings__policy_in_force
+msgid "Access of former employees"
+msgstr "Acceso de ex empleados"
+
+#. module: payroll_portal
+#: model:ir.model.fields,field_description:payroll_portal.field_payroll_portal_former_policy__adviser
+msgid "Adviser (name and role)"
+msgstr "Asesor (nombre y cargo)"
+
+#. module: payroll_portal
+#: model_terms:ir.ui.view,arch_db:payroll_portal.portal_my_payslips
+msgid "All"
+msgstr "Todos"
+
+#. module: payroll_portal
+#: model:ir.model.fields,field_description:payroll_portal.field_hr_employee__payroll_portal_archive_date
+msgid "Archived on"
+msgstr "Archivado el"
+
+#. module: payroll_portal
+#: model:ir.model.fields,field_description:payroll_portal.field_payroll_portal_former_policy__attachment
+msgid "Attachment"
+msgstr "Adjunto"
+
+#. module: payroll_portal
+#: model:ir.model.fields,field_description:payroll_portal.field_payroll_portal_former_policy__attachment_name
+msgid "Attachment Name"
+msgstr "Nombre del adjunto"
+
+#. module: payroll_portal
+#: model:ir.model.fields,field_description:payroll_portal.field_payroll_portal_former_option__basis
+#: model:ir.model.fields,field_description:payroll_portal.field_payroll_portal_former_policy__basis
+msgid "Basis"
+msgstr "Base"
+
+#. module: payroll_portal
+#. odoo-python
+#: code:addons/payroll_portal/wizards/portal_settings.py:0
+#: model_terms:ir.ui.view,arch_db:payroll_portal.former_policy_view_form
+msgid "Choice for former employees"
+msgstr "Decisión sobre ex empleados"
+
+#. module: payroll_portal
+#: model:ir.model,name:payroll_portal.model_payroll_portal_former_policy
+msgid "Choice for former employees' payslips in the portal"
+msgstr "Decisión sobre los volantes de ex empleados en el portal"
+
+#. module: payroll_portal
+#. odoo-python
+#: code:addons/payroll_portal/models/former_policy.py:0
+msgid ""
+"Choices about former employees are kept as history and cannot be deleted."
+msgstr ""
+"Las decisiones sobre ex empleados se guardan como historial y no se pueden "
+"borrar."
+
+#. module: payroll_portal
+#. odoo-python
+#: code:addons/payroll_portal/models/former_policy.py:0
+msgid ""
+"Choices about former employees are not edited. Record a new choice from the "
+"date it applies."
+msgstr ""
+"Las decisiones sobre ex empleados no se modifican. Registre una nueva "
+"decisión desde la fecha en que aplica."
+
+#. module: payroll_portal
+#: model:ir.model.fields,field_description:payroll_portal.field_payroll_portal_former_policy__user_id
+msgid "Chosen by"
+msgstr "Decidido por"
+
+#. module: payroll_portal
+#: model:ir.model.fields,field_description:payroll_portal.field_payroll_portal_former_policy__decided_at
+msgid "Chosen on"
+msgstr "Decidido el"
+
+#. module: payroll_portal
+#: model:ir.model.fields,field_description:payroll_portal.field_payroll_portal_former_option__code
+#: model:ir.model.fields,field_description:payroll_portal.field_payroll_portal_former_policy__option_code
+msgid "Code"
+msgstr "Código"
+
+#. module: payroll_portal
+#: model:ir.model,name:payroll_portal.model_res_company
+msgid "Companies"
+msgstr "Empresas"
+
+#. module: payroll_portal
+#: model:ir.model.fields,field_description:payroll_portal.field_payroll_portal_former_policy__company_id
+#: model:ir.model.fields,field_description:payroll_portal.field_payroll_portal_settings__company_id
+#: model_terms:ir.ui.view,arch_db:payroll_portal.portal_my_payslip
+#: model_terms:ir.ui.view,arch_db:payroll_portal.portal_my_payslips
+msgid "Company"
+msgstr "Empresa"
+
+#. module: payroll_portal
+#: model:payroll.portal.former.option,name:payroll_portal.former_option_plazo
+msgid "Continues for a period"
+msgstr "Sigue durante un plazo"
+
+#. module: payroll_portal
+#: model:payroll.portal.former.option,basis:payroll_portal.former_option_plazo
+msgid ""
+"Covers the time in which the former employee may still make a claim: labour "
+"claims prescribe between one and three months after the contract ends and do"
+" not reach rights born more than a year before (Código de Trabajo, arts. 701"
+" to 704)."
+msgstr ""
+"Cubre el tiempo en que aún puede reclamar: las acciones laborales prescriben"
+" entre uno y tres meses después del fin del contrato y no alcanzan derechos "
+"nacidos más de un año antes (Código de Trabajo, arts. 701 a 704)."
+
+#. module: payroll_portal
+#: model:ir.model.fields,field_description:payroll_portal.field_payroll_portal_former_option__create_uid
+#: model:ir.model.fields,field_description:payroll_portal.field_payroll_portal_former_policy__create_uid
+#: model:ir.model.fields,field_description:payroll_portal.field_payroll_portal_payslip_view__create_uid
+#: model:ir.model.fields,field_description:payroll_portal.field_payroll_portal_settings__create_uid
+msgid "Created by"
+msgstr "Creado por"
+
+#. module: payroll_portal
+#: model:ir.model.fields,field_description:payroll_portal.field_payroll_portal_former_option__create_date
+#: model:ir.model.fields,field_description:payroll_portal.field_payroll_portal_former_policy__create_date
+#: model:ir.model.fields,field_description:payroll_portal.field_payroll_portal_payslip_view__create_date
+#: model:ir.model.fields,field_description:payroll_portal.field_payroll_portal_settings__create_date
+msgid "Created on"
+msgstr "Creado el"
+
+#. module: payroll_portal
+#: model:ir.model.fields,field_description:payroll_portal.field_payroll_portal_former_policy__days
+msgid "Days after leaving"
+msgstr "Días después de la salida"
+
+#. module: payroll_portal
+#: model:ir.model.fields,field_description:payroll_portal.field_hr_employee__display_name
+#: model:ir.model.fields,field_description:payroll_portal.field_hr_payslip__display_name
+#: model:ir.model.fields,field_description:payroll_portal.field_payroll_portal_former_option__display_name
+#: model:ir.model.fields,field_description:payroll_portal.field_payroll_portal_former_policy__display_name
+#: model:ir.model.fields,field_description:payroll_portal.field_payroll_portal_payslip_view__display_name
+#: model:ir.model.fields,field_description:payroll_portal.field_payroll_portal_settings__display_name
+#: model:ir.model.fields,field_description:payroll_portal.field_res_company__display_name
+msgid "Display Name"
+msgstr "Nombre mostrado"
+
+#. module: payroll_portal
+#: model:ir.model.constraint,message:payroll_portal.constraint_payroll_portal_former_option_code_unique
+msgid "Each option has its own code."
+msgstr "Cada opción tiene su propio código."
+
+#. module: payroll_portal
+#: model:ir.model,name:payroll_portal.model_hr_employee
+msgid "Employee"
+msgstr "Empleado"
+
+#. module: payroll_portal
+#: model:ir.model.fields,field_description:payroll_portal.field_payroll_portal_former_option__has_end
+msgid "Ends"
+msgstr "Termina"
+
+#. module: payroll_portal
+#: model:payroll.portal.former.option,name:payroll_portal.former_option_al_terminar
+msgid "Ends when leaving the company"
+msgstr "Termina al salir de la empresa"
+
+#. module: payroll_portal
+#: model:payroll.portal.former.option,basis:payroll_portal.former_option_sin_limite
+msgid ""
+"Everyone may access the data kept about them, and it must be kept so that "
+"they can (Ley 172-13, arts. 5.2 d and 10)."
+msgstr ""
+"Toda persona puede acceder a los datos que se guardan sobre ella, y deben "
+"guardarse de modo que pueda hacerlo (Ley 172-13, arts. 5.2 d y 10)."
+
+#. module: payroll_portal
+#: model:ir.model,name:payroll_portal.model_payroll_portal_payslip_view
+msgid "First view of a payslip in the portal"
+msgstr "Primera vista de un volante en el portal"
+
+#. module: payroll_portal
+#: model_terms:ir.ui.view,arch_db:payroll_portal.portal_settings_view_form
+msgid "Former employees"
+msgstr "Ex empleados"
+
+#. module: payroll_portal
+#: model:ir.model.fields,field_description:payroll_portal.field_payroll_portal_settings__former_count
+msgid "Former employees with portal access"
+msgstr "Ex empleados con acceso al portal"
+
+#. module: payroll_portal
+#: model:ir.model.fields,field_description:payroll_portal.field_payroll_portal_former_policy__date_from
+msgid "From"
+msgstr "Desde"
+
+#. module: payroll_portal
+#: model:ir.model.fields,field_description:payroll_portal.field_payroll_portal_settings__policy_ids
+#: model_terms:ir.ui.view,arch_db:payroll_portal.portal_settings_view_form
+msgid "History"
+msgstr "Historial"
+
+#. module: payroll_portal
+#: model:ir.model.fields,help:payroll_portal.field_payroll_portal_former_policy__days
+msgid "How many days after the end date access lasts."
+msgstr "Cuántos días después de la fecha de salida dura el acceso."
+
+#. module: payroll_portal
+#: model:ir.model.fields,field_description:payroll_portal.field_hr_employee__id
+#: model:ir.model.fields,field_description:payroll_portal.field_hr_payslip__id
+#: model:ir.model.fields,field_description:payroll_portal.field_payroll_portal_former_option__id
+#: model:ir.model.fields,field_description:payroll_portal.field_payroll_portal_former_policy__id
+#: model:ir.model.fields,field_description:payroll_portal.field_payroll_portal_payslip_view__id
+#: model:ir.model.fields,field_description:payroll_portal.field_payroll_portal_settings__id
+#: model:ir.model.fields,field_description:payroll_portal.field_res_company__id
+msgid "ID"
+msgstr "ID"
+
+#. module: payroll_portal
+#. odoo-python
+#: code:addons/payroll_portal/wizards/portal_settings.py:0
+msgid ""
+"It has not been decided yet whether former employees can see their payslips."
+" Until then they do not. Former employees with portal access: %(count)s."
+msgstr ""
+"Aún no se ha decidido si los ex empleados pueden ver sus volantes. Mientras "
+"tanto no los ven. Ex empleados con acceso al portal: %(count)s."
+
+#. module: payroll_portal
+#: model:ir.model.fields,field_description:payroll_portal.field_payroll_portal_former_option__write_uid
+#: model:ir.model.fields,field_description:payroll_portal.field_payroll_portal_former_policy__write_uid
+#: model:ir.model.fields,field_description:payroll_portal.field_payroll_portal_payslip_view__write_uid
+#: model:ir.model.fields,field_description:payroll_portal.field_payroll_portal_settings__write_uid
+msgid "Last Updated by"
+msgstr "Última actualización por"
+
+#. module: payroll_portal
+#: model:ir.model.fields,field_description:payroll_portal.field_payroll_portal_former_option__write_date
+#: model:ir.model.fields,field_description:payroll_portal.field_payroll_portal_former_policy__write_date
+#: model:ir.model.fields,field_description:payroll_portal.field_payroll_portal_payslip_view__write_date
+#: model:ir.model.fields,field_description:payroll_portal.field_payroll_portal_settings__write_date
+msgid "Last Updated on"
+msgstr "Última actualización el"
+
+#. module: payroll_portal
+#: model:payroll.portal.former.option,basis:payroll_portal.former_option_al_terminar
+msgid ""
+"Less exposure of salary data: whoever keeps personal data must prevent "
+"access by people not entitled to it (Ley 172-13, arts. 5.5 and 13). The "
+"former employee may ask for copies, which must be given within five working "
+"days (art. 10)."
+msgstr ""
+"Menos exposición de datos de salario: quien guarda datos personales debe "
+"impedir accesos no autorizados (Ley 172-13, arts. 5.5 y 13). El ex empleado "
+"puede pedir copias, que deben darse en cinco días hábiles (art. 10)."
+
+#. module: payroll_portal
+#: model:ir.model.fields,field_description:payroll_portal.field_payroll_portal_former_option__name
+msgid "Name"
+msgstr "Nombre"
+
+#. module: payroll_portal
+#: model:ir.model.fields,field_description:payroll_portal.field_payroll_portal_former_option__needs_days
+#: model:ir.model.fields,field_description:payroll_portal.field_payroll_portal_former_policy__needs_days
+msgid "Needs Days"
+msgstr "Necesita días"
+
+#. module: payroll_portal
+#: model:mail.template,subject:payroll_portal.mail_template_payslip_published
+msgid "New payslip available"
+msgstr "Nuevo volante de pago disponible"
+
+#. module: payroll_portal
+#: model:payroll.portal.former.option,name:payroll_portal.former_option_sin_limite
+msgid "No limit"
+msgstr "Sin límite"
+
+#. module: payroll_portal
+#: model:ir.model.fields,field_description:payroll_portal.field_payroll_portal_former_policy__note
+msgid "Note"
+msgstr "Nota"
+
+#. module: payroll_portal
+#: model:ir.model.fields,field_description:payroll_portal.field_payroll_portal_settings__notify
+#: model:ir.model.fields,field_description:payroll_portal.field_res_company__payroll_portal_notify
+msgid "Notify by email"
+msgstr "Avisar por correo"
+
+#. module: payroll_portal
+#: model_terms:ir.ui.view,arch_db:payroll_portal.portal_my_payslip
+#: model_terms:ir.ui.view,arch_db:payroll_portal.portal_my_payslips
+msgid "Number"
+msgstr "Número"
+
+#. module: payroll_portal
+#: model:ir.model,name:payroll_portal.model_payroll_portal_former_option
+msgid "Option for former employees' payslips in the portal"
+msgstr "Opción para los volantes de ex empleados en el portal"
+
+#. module: payroll_portal
+#: model_terms:ir.ui.view,arch_db:payroll_portal.portal_my_payslip
+#: model_terms:ir.ui.view,arch_db:payroll_portal.portal_my_payslips
+msgid "Paid"
+msgstr "Pagado"
+
+#. module: payroll_portal
+#: model_terms:ir.ui.view,arch_db:payroll_portal.portal_my_payslip
+#: model_terms:ir.ui.view,arch_db:payroll_portal.portal_my_payslips
+msgid "Payment"
+msgstr "Pago"
+
+#. module: payroll_portal
+#. odoo-python
+#: code:addons/payroll_portal/controllers/portal.py:0
+#: model:ir.model,name:payroll_portal.model_hr_payslip
+#: model:ir.model.fields,field_description:payroll_portal.field_payroll_portal_payslip_view__payslip_id
+msgid "Payslip"
+msgstr "Volante"
+
+#. module: payroll_portal
+#. odoo-python
+#: code:addons/payroll_portal/controllers/portal.py:0
+msgid "Payslip %(number)s.pdf"
+msgstr "Volante %(number)s.pdf"
+
+#. module: payroll_portal
+#: model:ir.model.fields,field_description:payroll_portal.field_payroll_portal_settings__report_id
+#: model:ir.model.fields,field_description:payroll_portal.field_res_company__payroll_portal_report_id
+msgid "Payslip format in the portal"
+msgstr "Formato del volante en el portal"
+
+#. module: payroll_portal
+#: model:mail.template,name:payroll_portal.mail_template_payslip_published
+msgid "Payslip published in the portal"
+msgstr "Volante publicado en el portal"
+
+#. module: payroll_portal
+#: model_terms:ir.ui.view,arch_db:payroll_portal.portal_breadcrumbs
+#: model_terms:ir.ui.view,arch_db:payroll_portal.portal_my_home_payslips
+#: model_terms:ir.ui.view,arch_db:payroll_portal.portal_my_payslips
+msgid "Payslips"
+msgstr "Volantes de pago"
+
+#. module: payroll_portal
+#. odoo-python
+#: code:addons/payroll_portal/wizards/portal_settings.py:0
+#: model:ir.actions.act_window,name:payroll_portal.action_portal_settings
+#: model:ir.ui.menu,name:payroll_portal.menu_portal_settings
+#: model_terms:ir.ui.view,arch_db:payroll_portal.portal_settings_view_form
+msgid "Payslips in the portal"
+msgstr "Volantes en el portal"
+
+#. module: payroll_portal
+#: model:ir.model,name:payroll_portal.model_payroll_portal_settings
+msgid "Payslips in the portal: settings"
+msgstr "Volantes en el portal: ajustes"
+
+#. module: payroll_portal
+#: model_terms:ir.ui.view,arch_db:payroll_portal.portal_my_payslip
+#: model_terms:ir.ui.view,arch_db:payroll_portal.portal_my_payslips
+msgid "Pending"
+msgstr "Pendiente"
+
+#. module: payroll_portal
+#: model_terms:ir.ui.view,arch_db:payroll_portal.portal_my_payslip
+#: model_terms:ir.ui.view,arch_db:payroll_portal.portal_my_payslips
+msgid "Period"
+msgstr "Período"
+
+#. module: payroll_portal
+#: model:ir.model.fields,field_description:payroll_portal.field_payroll_portal_settings__policy_warning
+msgid "Policy Warning"
+msgstr "Aviso de la decisión"
+
+#. module: payroll_portal
+#: model:ir.model.fields,field_description:payroll_portal.field_payroll_portal_settings__publish
+#: model:ir.model.fields,field_description:payroll_portal.field_res_company__payroll_portal_publish
+msgid "Publish the payslip"
+msgstr "Publicar el volante"
+
+#. module: payroll_portal
+#: model_terms:ir.ui.view,arch_db:payroll_portal.portal_settings_view_form
+msgid "Record a choice"
+msgstr "Registrar una decisión"
+
+#. module: payroll_portal
+#. odoo-python
+#: code:addons/payroll_portal/controllers/portal.py:0
+msgid "Refund"
+msgstr "Reverso"
+
+#. module: payroll_portal
+#: model_terms:ir.ui.view,arch_db:payroll_portal.portal_my_payslip
+msgid "Refund of"
+msgstr "Reverso de"
+
+#. module: payroll_portal
+#: model_terms:ir.ui.view,arch_db:payroll_portal.portal_my_payslip
+msgid "Refunded by"
+msgstr "Reversado por"
+
+#. module: payroll_portal
+#: model_terms:ir.ui.view,arch_db:payroll_portal.portal_settings_view_form
+msgid "Save"
+msgstr "Guardar"
+
+#. module: payroll_portal
+#: model:ir.model.fields,field_description:payroll_portal.field_hr_payslip__payroll_portal_viewed_at
+#: model:ir.model.fields,field_description:payroll_portal.field_payroll_portal_payslip_view__viewed_at
+msgid "Seen by the employee on"
+msgstr "Visto por el empleado el"
+
+#. module: payroll_portal
+#: model:ir.model.fields,help:payroll_portal.field_payroll_portal_settings__notify
+#: model:ir.model.fields,help:payroll_portal.field_res_company__payroll_portal_notify
+msgid ""
+"Send an email to the employee each time a payslip becomes visible in the "
+"portal. It carries no amount and no attachment."
+msgstr ""
+"Envía un correo al empleado cada vez que un volante pasa a verse en el "
+"portal. No lleva montos ni adjuntos."
+
+#. module: payroll_portal
+#: model:ir.model.fields,field_description:payroll_portal.field_payroll_portal_former_option__sequence
+msgid "Sequence"
+msgstr "Secuencia"
+
+#. module: payroll_portal
+#: model:ir.model.fields,help:payroll_portal.field_payroll_portal_settings__report_id
+msgid "The PDF report employees get in the portal."
+msgstr "El informe PDF que los empleados reciben en el portal."
+
+#. module: payroll_portal
+#: model:ir.model.fields,help:payroll_portal.field_res_company__payroll_portal_report_id
+msgid ""
+"The PDF report employees get in the portal. Empty: the payslip report of the"
+" payroll application."
+msgstr ""
+"El informe PDF que los empleados reciben en el portal. Vacío: el volante de "
+"la aplicación de nómina."
+
+#. module: payroll_portal
+#: model:ir.model.fields,help:payroll_portal.field_payroll_portal_former_option__needs_days
+#: model:ir.model.fields,help:payroll_portal.field_payroll_portal_former_policy__needs_days
+msgid "The choice sets how many days after leaving access lasts."
+msgstr "La decisión fija cuántos días después de la salida dura el acceso."
+
+#. module: payroll_portal
+#: model:ir.model.fields,help:payroll_portal.field_hr_employee__payroll_portal_archive_date
+msgid ""
+"The day this employee record was archived; the end date of a former employee"
+" who has no departure date."
+msgstr ""
+"El día en que se archivó esta ficha de empleado; es la fecha de salida de un"
+" ex empleado que no tiene fecha de salida."
+
+#. module: payroll_portal
+#. odoo-python
+#: code:addons/payroll_portal/models/former_policy.py:0
+msgid "The days after leaving must be between 1 and %(max)s."
+msgstr "Los días después de la salida deben estar entre 1 y %(max)s."
+
+#. module: payroll_portal
+#. odoo-python
+#: code:addons/payroll_portal/models/res_company.py:0
+msgid "The payslip format in the portal must be a PDF report of payslips."
+msgstr ""
+"El formato del volante en el portal debe ser un informe PDF de nóminas."
+
+#. module: payroll_portal
+#: model_terms:ir.ui.view,arch_db:payroll_portal.portal_my_payslip
+#: model_terms:ir.ui.view,arch_db:payroll_portal.portal_my_payslips
+msgid "Type"
+msgstr "Tipo"
+
+#. module: payroll_portal
+#. odoo-python
+#: code:addons/payroll_portal/wizards/portal_settings.py:0
+msgid "Undecided"
+msgstr "Sin decidir"
+
+#. module: payroll_portal
+#: model:ir.model.fields.selection,name:payroll_portal.selection__payroll_portal_settings__publish__confirm
+#: model:ir.model.fields.selection,name:payroll_portal.selection__res_company__payroll_portal_publish__confirm
+msgid "When confirmed"
+msgstr "Al confirmarlo"
+
+#. module: payroll_portal
+#: model:ir.model.fields,help:payroll_portal.field_payroll_portal_settings__publish
+#: model:ir.model.fields,help:payroll_portal.field_res_company__payroll_portal_publish
+msgid ""
+"When employees can see a payslip in the portal: once it is confirmed, or "
+"only once it is paid."
+msgstr ""
+"Cuándo ven los empleados un volante en el portal: al confirmarse, o solo "
+"cuando está pagado."
+
+#. module: payroll_portal
+#: model:ir.model.fields.selection,name:payroll_portal.selection__payroll_portal_settings__publish__paid
+#: model:ir.model.fields.selection,name:payroll_portal.selection__res_company__payroll_portal_publish__paid
+msgid "When paid"
+msgstr "Al pagarlo"
+
+#. module: payroll_portal
+#: model:ir.model.fields,help:payroll_portal.field_hr_payslip__payroll_portal_viewed_at
+msgid "When the employee first opened the PDF of this payslip in the portal."
+msgstr ""
+"Cuándo abrió el empleado por primera vez el PDF de este volante en el "
+"portal."
+
+#. module: payroll_portal
+#: model:ir.model.fields,help:payroll_portal.field_payroll_portal_former_policy__adviser
+msgid "Who advised this choice, and in what role."
+msgstr "Quién asesoró esta decisión, y con qué cargo."
+
+#. module: payroll_portal
+#. odoo-python
+#: code:addons/payroll_portal/models/former_policy.py:0
+msgid "Write the name and role of who advised this choice."
+msgstr "Indique el nombre y el cargo de quien asesoró esta decisión."
+
+#. module: payroll_portal
+#: model_terms:ir.ui.view,arch_db:payroll_portal.portal_my_payslips
+msgid "You have no published payslips yet."
+msgstr "Todavía no tienes volantes de pago publicados."
+
+#. module: payroll_portal
+#. odoo-python
+#: code:addons/payroll_portal/models/hr_employee.py:0
+msgid ""
+"Your access to the payslips of %(company)s ended on %(date)s. You may ask "
+"Human Resources for copies."
+msgstr ""
+"Tu acceso a los volantes de pago de %(company)s terminó el %(date)s. Puedes "
+"pedir copias a Recursos Humanos."
+
+#. module: payroll_portal
+#: model_terms:ir.ui.view,arch_db:payroll_portal.portal_my_home_payslips
+msgid "Your confirmed payslips, to see and download"
+msgstr "Tus volantes de pago confirmados, para ver y descargar"
+
+#. module: payroll_portal
+#. odoo-python
+#: code:addons/payroll_portal/models/hr_employee.py:0
+msgid ""
+"Your payslips are not available at the moment. Ask Human Resources of "
+"%(company)s."
+msgstr ""
+"Tus volantes de pago no están disponibles en este momento. Consulta con "
+"Recursos Humanos de %(company)s."

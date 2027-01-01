@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2027 open-erp-suite contributors
+     License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl). -->
+<odoo>
+    <record id="portal_settings_view_form" model="ir.ui.view">
+        <field name="name">payroll.portal.settings.form</field>
+        <field name="model">payroll.portal.settings</field>
+        <field name="arch" type="xml">
+            <form
+                string="Payslips in the portal"
+                class="o_payroll_portal_settings"
+                create="0"
+            >
+                <header>
+                    <button
+                        name="action_save"
+                        type="object"
+                        string="Save"
+                        class="btn-primary"
+                    />
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1>Payslips in the portal</h1>
+                    </div>
+                    <group name="publication">
+                        <field name="company_id" groups="base.group_multi_company" />
+                        <field name="publish" widget="radio" />
+                        <field
+                            name="report_id"
+                            options="{'no_create': True, 'no_open': True}"
+                        />
+                        <field name="notify" />
+                    </group>
+                    <separator string="Former employees" />
+                    <div
+                        class="alert alert-warning"
+                        role="alert"
+                        invisible="not policy_warning"
+                    >
+                        <field name="policy_warning" />
+                    </div>
+                    <group name="former">
+                        <field name="policy_in_force" />
+                        <field name="former_count" />
+                    </group>
+                    <button
+                        name="action_choose_policy"
+                        type="object"
+                        string="Record a choice"
+                        class="btn-secondary"
+                    />
+                    <separator string="History" />
+                    <field
+                        name="policy_ids"
+                        readonly="1"
+                        context="{'list_view_ref': 'payroll_portal.former_policy_view_list', 'form_view_ref': 'payroll_portal.former_policy_view_form'}"
+                    />
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_portal_settings" model="ir.actions.act_window">
+        <field name="name">Payslips in the portal</field>
+        <field name="res_model">payroll.portal.settings</field>
+        <field name="view_mode">form</field>
+        <field name="target">current</field>
+        <field name="view_id" ref="portal_settings_view_form" />
+    </record>
+
+    <menuitem
+        id="menu_portal_settings"
+        name="Payslips in the portal"
+        parent="payroll.payroll_menu_configuration"
+        action="action_portal_settings"
+        sequence="90"
+        groups="payroll.group_payroll_manager"
+    />
+</odoo>
