@@ -2,9 +2,9 @@
 
 - Spec: specs/l10n_do_payroll_statutory_pay.md @
   a5a1b42a595832365973cd5f7e7daeb654b94f4e: steps V1 (R50-R53, R60, R61; tests D1,
-  D7-D9) and V2 (R54-R59, R62; tests D2-D6), with decisions D18, D19 and D20 of
-  Appendix A and the messages V-W1 to V-W4 and V-I1, as assigned by issue #344. The
-  spec's open questions take their defaults.
+  D7-D9) and V2 (R54-R59, R62; tests D2-D6), with decisions D18, D19 and D20 of Appendix
+  A and the messages V-W1 to V-W4 and V-I1, as assigned by issue #344. The spec's open
+  questions take their defaults.
 - Spec sources: specs/\_sources/l10n_do_payroll_statutory_pay.md @
   5e8e67c0d7ecfae6cec96c8dd25a3bfdad91292e (not read by the implementation session, as
   `standards/role-impl.md` requires)

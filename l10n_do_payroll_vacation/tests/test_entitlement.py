@@ -134,8 +134,8 @@ class TestEntitlement(DoVacationCase):
             self.Employee._cron_l10n_do_vacation_entitlement()
         self.assertEqual(self.allocations(self.ana).number_of_days, 18.0)
         self.assertEqual(
-            self.env["ir.config_parameter"].sudo().get_param(
-                "l10n_do_payroll_vacation.entitlement_last_day"
-            ),
+            self.env["ir.config_parameter"]
+            .sudo()
+            .get_param("l10n_do_payroll_vacation.entitlement_last_day"),
             "2026-01-05",
         )

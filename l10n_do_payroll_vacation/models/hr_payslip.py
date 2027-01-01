@@ -267,4 +267,3 @@ class HrPayslip(models.Model):
         if journal:
             values["journal_id"] = journal.id
         return values
-

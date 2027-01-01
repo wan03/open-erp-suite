@@ -65,7 +65,8 @@ registry.category("web_tour.tours").add("l10n_do_vacation_opening_tour", {
         },
         {
             content: "La asignación muestra el saldo inicial",
-            trigger: ".o_form_view .o_field_widget[name=l10n_do_vacation_rule]:contains(Saldo inicial)",
+            trigger:
+                ".o_form_view .o_field_widget[name=l10n_do_vacation_rule]:contains(Saldo inicial)",
         },
     ],
 });
@@ -79,11 +80,13 @@ registry.category("web_tour.tours").add("l10n_do_vacation_pending_tour", {
         ),
         {
             content: "Ana está en la lista con V-W2",
-            trigger: ".o_list_view .o_data_row:contains(Ana Ficticia Pérez):contains(V-W2)",
+            trigger:
+                ".o_list_view .o_data_row:contains(Ana Ficticia Pérez):contains(V-W2)",
         },
         {
             content: "El aviso está en español",
-            trigger: ".o_list_view .o_data_row:contains(sin disfrutar después de seis meses)",
+            trigger:
+                ".o_list_view .o_data_row:contains(sin disfrutar después de seis meses)",
         },
     ],
 });
@@ -93,7 +96,8 @@ registry.category("web_tour.tours").add("l10n_do_vacation_pay_tour", {
     steps: () => [
         {
             content: "Pagar vacaciones",
-            trigger: ".o_form_view button[name=action_l10n_do_pay_vacation]:contains(Pagar vacaciones)",
+            trigger:
+                ".o_form_view button[name=action_l10n_do_pay_vacation]:contains(Pagar vacaciones)",
             run: "click",
         },
         {
@@ -102,7 +106,8 @@ registry.category("web_tour.tours").add("l10n_do_vacation_pay_tour", {
         },
         {
             content: "La fecha de pago propuesta es el día antes de las vacaciones",
-            trigger: ".modal .o_field_widget[name=pay_date] .o_input:contains(1 mar de 2026)",
+            trigger:
+                ".modal .o_field_widget[name=pay_date] .o_input:contains(1 mar de 2026)",
         },
         {
             content: "Pagar",
@@ -116,7 +121,8 @@ registry.category("web_tour.tours").add("l10n_do_vacation_pay_tour", {
         },
         {
             content: "Las vacaciones están en la nómina",
-            trigger: ".o_form_view .o_field_widget[name=l10n_do_vacation_leave_ids] .o_data_row:contains(12,589.17)",
+            trigger:
+                ".o_form_view .o_field_widget[name=l10n_do_vacation_leave_ids] .o_data_row:contains(12,589.17)",
         },
     ],
 });

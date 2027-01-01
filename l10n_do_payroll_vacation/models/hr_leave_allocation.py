@@ -78,9 +78,7 @@ class HrLeaveAllocation(models.Model):
         return super().create(vals_list)
 
     def write(self, vals):
-        if (
-            "l10n_do_vacation_rule" in vals or "l10n_do_vacation_note" in vals
-        ) and (
+        if ("l10n_do_vacation_rule" in vals or "l10n_do_vacation_note" in vals) and (
             vals.get("l10n_do_vacation_rule") == "opening"
             or self.filtered(lambda a: a.l10n_do_vacation_rule == "opening")
         ):

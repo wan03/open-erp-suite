@@ -17,9 +17,7 @@
                 <t t-call="web.external_layout">
                     <t t-set="company" t-value="o.company_id" />
                     <div class="page">
-                        <h2>Yearly vacation plan <span
-                                t-out="str(o.year)"
-                            /></h2>
+                        <h2>Yearly vacation plan <span t-out="str(o.year)" /></h2>
                         <p t-out="o.company_id.name" />
                         <table class="table table-sm">
                             <thead>
