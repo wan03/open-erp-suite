@@ -83,6 +83,15 @@ class AccountMove(models.Model):
                 items,
             )
 
+    @api.depends("l10n_do_bill_reading_id")
+    def _compute_l10n_latam_use_documents(self):
+        # EXTENDS l10n_latam_invoice_document (R45): the supplier issued the
+        # document read, so the bill carries none of the company's own document
+        # types, as the receiver does for the bill of a received e-CF.
+        res = super()._compute_l10n_latam_use_documents()
+        self.filtered("l10n_do_bill_reading_id").l10n_latam_use_documents = False
+        return res
+
     @api.depends("l10n_do_bill_reading_id.state")
     def _compute_l10n_do_bill_is_read(self):
         """Terms, "Read bill": linked to a reading to review or confirmed."""
@@ -293,11 +302,13 @@ class AccountMove(models.Model):
 
     def write(self, vals):
         # EXTENDS account (R46.3): the bill's fields that are values.
-        if self.env.context.get("l10n_do_bill_building") or not (
-            set(vals) & set(EDITED_FIELDS)
-        ):
+        if self.env.context.get("l10n_do_bill_building"):
             return super().write(vals)
-        moves = self.filtered(lambda m: m.l10n_do_bill_is_read and m.state == "draft")
+        moves = self.browse()
+        if set(vals) & set(EDITED_FIELDS):
+            moves = self.filtered(
+                lambda m: m.l10n_do_bill_is_read and m.state == "draft"
+            )
         before = {
             move.id: {name: move[name] for name in EDITED_FIELDS} for move in moves
         }
@@ -307,6 +318,11 @@ class AccountMove(models.Model):
             # read RNC closes supplier_ambiguous (R40).
             changes = move._l10n_do_bill_edited_values(vals, before[move.id])
             move.l10n_do_bill_reading_id._l10n_do_bill_bill_edited(changes)
+        if "l10n_do_bill_value_ids" in vals:
+            # Values edited on the bill form: the bill syncs its tax lines only
+            # when its write ends, so the checks that compare the bill with the
+            # values run again now.
+            self.l10n_do_bill_reading_id._l10n_do_bill_refresh()
         return res
 
     def _l10n_do_bill_edited_values(self, vals, before):

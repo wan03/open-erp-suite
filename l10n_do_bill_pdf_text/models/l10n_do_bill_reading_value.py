@@ -27,7 +27,7 @@ class L10nDoBillReadingValue(models.Model):
     sequence = fields.Integer(readonly=True)
     key = fields.Char(required=True, readonly=True)
     label = fields.Char(string="Field", compute="_compute_label")
-    value = fields.Char(readonly=True)
+    value = fields.Char(string="Stored value", readonly=True)
     display_value = fields.Char(string="Current value", compute="_compute_display")
     source = fields.Selection(SOURCES, readonly=True)
     detail_code = fields.Char(readonly=True)

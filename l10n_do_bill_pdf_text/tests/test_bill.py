@@ -5,7 +5,7 @@ from datetime import date
 
 from odoo import Command
 from odoo.exceptions import UserError
-from odoo.tests import tagged
+from odoo.tests import Form, tagged
 
 from .common import (
     ODD_RNC,
@@ -113,6 +113,19 @@ class TestBill(BillCommon):
         self.assertEqual(self.journal_moves(), bill)
         # Services (the company default) have no product.
         self.assertFalse(bill.invoice_line_ids.product_id)
+
+    def test_r45_no_own_document_type(self):
+        """R45, R46.3: the draft a person reviews can be saved on the form.
+        The supplier issued the document, so the bill uses none of the
+        company's own document types (like a received e-CF's bill), and
+        the form does not ask for one."""
+        self.assertTrue(self.bills_journal.l10n_latam_use_documents)
+        _reading, bill = self.upload("B01")
+        self.assertFalse(bill.l10n_latam_use_documents)
+        self.assertFalse(bill.l10n_latam_document_type_id)
+        with Form(self.as_user(bill)) as form:
+            form.invoice_date_due = date(2027, 2, 14)
+        self.assertEqual(bill.invoice_date_due, date(2027, 2, 14))
 
     def test_r41_goods_and_due_date(self):
         """R41: goods lines get the receiver's goods product; R40: a read due

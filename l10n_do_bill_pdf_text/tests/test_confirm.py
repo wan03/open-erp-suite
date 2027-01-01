@@ -175,6 +175,27 @@ class TestConfirm(BillCommon):
             "Los montos suman 3,950.00, pero el total del documento es 3,905.00.",
         )
 
+    def test_r46_edits_saved_from_the_form(self):
+        """R46.3, R46.5: the bill form saves value edits through the bill;
+        two amounts edited in one save rebuild the lines and close both
+        errors of test 4."""
+        reading, bill = self.upload("B01-ITBIS")
+        values = self.values(reading)
+        self.as_user(bill).write(
+            {
+                "l10n_do_bill_value_ids": [
+                    Command.update(values["itbis_18"].id, {"edit_value": "450.00"}),
+                    Command.update(values["total"].id, {"edit_value": "3,950.00"}),
+                ]
+            }
+        )
+        checks = self.open_checks(reading)
+        self.assertNotIn("itbis_mismatch", checks)
+        self.assertNotIn("bill_differs", checks)
+        self.assertEqual(bill.amount_tax, 450.0)
+        self.assertEqual(bill.amount_total, 3950.0)
+        self.assertFalse(bill.l10n_do_bill_lines_changed)
+
     def test_08_expired_sequence(self):
         """Test 8."""
         reading, bill = self.upload("B01-EXPIRED")

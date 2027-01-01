@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2027-01-01 01:33+0000\n"
-"PO-Revision-Date: 2027-01-01 01:33+0000\n"
+"POT-Creation-Date: 2027-01-01 02:05+0000\n"
+"PO-Revision-Date: 2027-01-01 02:05+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "Language: es\n"
@@ -445,9 +445,13 @@ msgstr "Confirmar valores"
 
 #. module: l10n_do_bill_pdf_text
 #: model:ir.model.fields.selection,name:l10n_do_bill_pdf_text.selection__l10n_do_bill_reading__state__confirmed
-#: model:ir.model.fields.selection,name:l10n_do_bill_pdf_text.selection__l10n_do_bill_reading_value__state__confirmed
 msgid "Confirmed"
 msgstr "Confirmada"
+
+#. module: l10n_do_bill_pdf_text
+#: model:ir.model.fields.selection,name:l10n_do_bill_pdf_text.selection__l10n_do_bill_reading_value__state__confirmed
+msgid "Confirmed value"
+msgstr "Confirmado"
 
 #. module: l10n_do_bill_pdf_text
 #: model:ir.model.fields.selection,name:l10n_do_bill_pdf_text.selection__l10n_do_bill_reading__reason_code__consumer_refused
@@ -1928,6 +1932,11 @@ msgid "Stored file"
 msgstr "Archivo guardado"
 
 #. module: l10n_do_bill_pdf_text
+#: model:ir.model.fields,field_description:l10n_do_bill_pdf_text.field_l10n_do_bill_reading_value__value
+msgid "Stored value"
+msgstr "Valor guardado"
+
+#. module: l10n_do_bill_pdf_text
 #: model:ir.model.fields,field_description:l10n_do_bill_pdf_text.field_l10n_do_bill_reading__subject
 msgid "Subject"
 msgstr "Asunto"
@@ -2479,7 +2488,6 @@ msgstr "Válido"
 #: code:addons/l10n_do_bill_pdf_text/wizards/l10n_do_bill_layout_test.py:0
 #: model:ir.model.fields,field_description:l10n_do_bill_pdf_text.field_l10n_do_bill_layout_rule__key
 #: model:ir.model.fields,field_description:l10n_do_bill_pdf_text.field_l10n_do_bill_reading_value__edit_value
-#: model:ir.model.fields,field_description:l10n_do_bill_pdf_text.field_l10n_do_bill_reading_value__value
 msgid "Value"
 msgstr "Valor"
 

@@ -84,7 +84,9 @@ CONFIDENCES = [("high", "High"), ("medium", "Medium"), ("low", "Low")]
 # R45
 VALUE_STATES = [
     ("suggested", "Suggested"),
-    ("confirmed", "Confirmed"),
+    # "Confirmed value", not "Confirmed": a reading's state has that label, and
+    # Spanish needs "Confirmada" for a reading and "Confirmado" for a value.
+    ("confirmed", "Confirmed value"),
     ("edited", "Edited"),
     ("replaced_by_xml", "Replaced by the XML"),
 ]

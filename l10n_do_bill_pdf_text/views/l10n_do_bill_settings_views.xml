@@ -51,7 +51,7 @@
                     />
                     <!-- R50-R54 -->
                     <separator string="Legal settings" />
-                    <div class="alert alert-info" role="note">
+                    <div class="alert alert-info" role="status">
                         These choices are the company's. Each option shows the rule it relies on; the system does not choose for you.
                     </div>
                     <separator string="e-CF printouts whose XML has not arrived" />

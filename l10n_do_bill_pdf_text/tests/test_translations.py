@@ -40,3 +40,18 @@ class TestSpanish(BillReadingCommon):
         }
         unlisted = sorted(exported - ours - foreign)
         self.assertEqual(unlisted, [], "terms missing from the template")
+
+    def test_states_in_spanish(self):
+        """Texts, states: a reading is «Confirmada», a value «Confirmado»."""
+        env = self.env(context={"lang": "es_DO"})
+        reading_states = dict(
+            env["l10n_do_bill.reading"]._fields["state"]._description_selection(env)
+        )
+        value_states = dict(
+            env["l10n_do_bill.reading.value"]
+            ._fields["state"]
+            ._description_selection(env)
+        )
+        self.assertEqual(reading_states["confirmed"], "Confirmada")
+        self.assertEqual(value_states["confirmed"], "Confirmado")
+        self.assertEqual(value_states["suggested"], "Sugerido")

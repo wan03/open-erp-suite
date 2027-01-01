@@ -24,5 +24,10 @@
         "views/menus.xml",
     ],
     "post_init_hook": "_post_init_hook",
+    "assets": {
+        "web.assets_tests": [
+            "l10n_do_bill_pdf_text/static/tests/tours/*.js",
+        ],
+    },
     "installable": True,
 }

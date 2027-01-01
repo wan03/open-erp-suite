@@ -7,3 +7,4 @@ from . import test_bill
 from . import test_confirm
 from . import test_settings
 from . import test_dgii
+from . import test_tours
