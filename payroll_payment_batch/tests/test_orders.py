@@ -10,7 +10,7 @@ from freezegun import freeze_time
 
 from odoo import Command
 from odoo.exceptions import AccessError, UserError
-from odoo.tests import tagged
+from odoo.tests import Form, tagged
 
 from .common import D, PayrollPaymentCommon
 
@@ -135,6 +135,22 @@ class TestOrders(PayrollPaymentCommon):
         self.assertEqual(order.payment_lot_count, 1)
         self.assertEqual(order.payment_count, 5)
         self.assertEqual(order.payroll_confirm_uid, self.manager)
+
+    def test_02_wizard_method_for_payroll_user(self):
+        """R11, R15: a payroll manager with no accounting group gets the
+        usable payment methods listed, and the only one proposed."""
+        self.assertFalse(self.manager.has_group("account.group_account_invoice"))
+        wizard = Form(
+            self.env["payroll.pay.bank"]
+            .with_user(self.manager)
+            .with_context(active_model="hr.payslip.run", active_id=self.run_mar.id)
+        )
+        self.assertEqual(wizard.payment_method_line_id, self.method_line)
+        wizard.date = D(2026, 3, 31)
+        saved = wizard.save()
+        self.assertEqual(saved.allowed_method_line_ids, self.method_line)
+        result = saved._payroll_pay()
+        self.assertEqual(len(result["order"].payment_line_ids), 5)
 
     def test_02_wizard_action(self):
         """R11: the wizard's button shows the summary and opens the order."""

@@ -16,3 +16,7 @@
    bank**.
 7. To correct a paid payslip, refund it and confirm the corrected one; **Pay by bank**
    on the corrected payslip pays the difference as a payroll adjustment.
+8. In the payroll settings, choose whether the approver must differ from who confirms,
+   and from how many employees a payroll order's total is shown to approvers and
+   payment handlers. To let someone handle payments without seeing salaries, give them
+   OCA's payment group (and, to approve, the approver group) and no accounting group.

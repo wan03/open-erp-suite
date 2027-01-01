@@ -15,6 +15,17 @@
                     >
                         <field name="payroll_approver_distinct" />
                     </setting>
+                    <setting
+                        id="payroll_total_threshold"
+                        help="Below this number of employees, only payroll users see the total of a payroll order."
+                    >
+                        <field name="payroll_total_threshold" />
+                    </setting>
+                    <setting id="payroll_payment_confidentiality">
+                        <div class="text-muted">
+                            Anyone with access to accounting sees each employee's net pay in the journal entries. For someone to handle payments without seeing salaries, give them only “Payment and Debit Orders: Manage” and, if they approve, “Approve payroll payments”, with no accounting rights.
+                        </div>
+                    </setting>
                 </block>
             </xpath>
         </field>

@@ -16,6 +16,12 @@ class ResCompany(models.Model):
         default=True,
         help="The person who confirmed a payroll order cannot approve it.",
     )
+    payroll_total_threshold = fields.Integer(
+        string="Minimum employees to show the total",
+        default=5,
+        help="Below this number of employees, users without a payroll group do not "
+        "see the total of a payroll order: it would reveal their pay.",
+    )
 
     def _payroll_date_warning(self, day):
         """R17, P-W1: a Sunday, or a global time-off day of the company's working

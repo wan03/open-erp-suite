@@ -29,3 +29,11 @@ company can show later that it was paid.
   last paid to, and ticks that they reviewed them. Any later change of an account or
   line voids the approval; the file can be generated and the order marked uploaded
   only while it is approved.
+- Only payroll users see what each employee is paid. Approvers and payment handlers
+  (OCA's payment group) see a summary of payroll orders from the **Payroll payments**
+  menu, without lines, payments or the file, and the total only from a number of
+  employees set per company; approvers also see the changed-account list. Handlers mark
+  generated orders as uploaded. Payments of payroll orders are hidden from everyone
+  without a payroll group; journal entries stay as accounting rights allow, which the
+  settings page explains.
+- Payroll orders never send OCA's payment notifications.

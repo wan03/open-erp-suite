@@ -25,6 +25,7 @@
                 <field name="date_scheduled" />
                 <field name="payroll_employee_count" />
                 <field name="payment_count" optional="show" />
+                <field name="payroll_total_display" optional="show" />
                 <field
                     name="payroll_approval_state"
                     widget="badge"
@@ -180,12 +181,13 @@
                         <group name="summary_right">
                             <field name="payroll_employee_count" />
                             <field name="payment_count" />
-                            <field
-                                name="total_company_currency"
-                                groups="payroll.group_payroll_user"
-                            />
+                            <field name="payroll_total_display" />
                             <field name="payroll_confirm_uid" />
                             <field name="payroll_confirm_date" />
+                            <field
+                                name="payroll_generate_uid"
+                                invisible="not payroll_generate_uid"
+                            />
                             <field
                                 name="payroll_approval_state"
                                 widget="badge"
@@ -209,6 +211,7 @@
                         name="rejection"
                         string="Rejection"
                         invisible="payroll_approval_state != 'rejected'"
+                        groups="payroll.group_payroll_user,payroll_payment_batch.group_payroll_payment_approver"
                     >
                         <field name="payroll_reject_reason" />
                         <field name="payroll_reject_uid" />
@@ -218,6 +221,7 @@
                         name="cancellation"
                         string="Cancellation"
                         invisible="not payroll_cancel_answer"
+                        groups="payroll.group_payroll_user"
                     >
                         <field name="payroll_cancel_answer" />
                         <field name="payroll_cancel_note" />
@@ -229,6 +233,7 @@
                             name="account_changes"
                             string="Account changes"
                             invisible="not payroll_change_ids"
+                            groups="payroll.group_payroll_user,payroll_payment_batch.group_payroll_payment_approver"
                         >
                             <field name="payroll_change_ids" readonly="1">
                                 <list>
@@ -370,7 +375,7 @@
         id="menu_payroll_payment_root"
         name="Payroll payments"
         sequence="46"
-        groups="payroll.group_payroll_user,payroll_payment_batch.group_payroll_payment_approver"
+        groups="payroll.group_payroll_user,payroll_payment_batch.group_payroll_payment_approver,account_payment_batch_oca.group_account_payment"
     />
     <record id="payroll_payment_hold_view_list" model="ir.ui.view">
         <field name="name">payroll.payment.hold.list</field>
@@ -444,5 +449,6 @@
         parent="menu_payroll_payment_root"
         action="action_payroll_payment_order"
         sequence="10"
+        groups="payroll.group_payroll_user,payroll_payment_batch.group_payroll_payment_approver,account_payment_batch_oca.group_account_payment"
     />
 </odoo>

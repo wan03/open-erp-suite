@@ -17,12 +17,16 @@ class PayrollPayBank(models.TransientModel):
     company_id = fields.Many2one(
         "res.company", required=True, default=lambda self: self.env.company
     )
+    allowed_method_line_ids = fields.Many2many(
+        "account.payment.method.line",
+        string="Usable payment methods",
+        compute="_compute_allowed_method_line_ids",
+        compute_sudo=True,
+    )
     payment_method_line_id = fields.Many2one(
         "account.payment.method.line",
         string="Payment method",
-        domain="[('payment_type', '=', 'outbound'), ('payment_order_ok', '=', True), "
-        "('journal_id.type', '=', 'bank'), ('company_id', '=', company_id), "
-        "('payment_account_id', '!=', False)]",
+        domain="[('id', 'in', allowed_method_line_ids)]",
     )
     journal_id = fields.Many2one(
         related="payment_method_line_id.journal_id", string="Bank journal"
@@ -46,6 +50,36 @@ class PayrollPayBank(models.TransientModel):
     )
     result_added = fields.Integer(string="Payslips added", readonly=True)
     result_skipped = fields.Text(string="Payslips skipped", readonly=True)
+
+    @api.depends("company_id")
+    def _compute_allowed_method_line_ids(self):
+        """R11: outbound, usable in payment orders, of a bank journal of the
+        company, with an outstanding payments account (R19). Payroll users need
+        not read journals to choose one."""
+        for wizard in self:
+            wizard.allowed_method_line_ids = wizard._payroll_method_lines()
+
+    def _payroll_method_lines(self):
+        self.ensure_one()
+        return (
+            self.env["account.payment.method.line"]
+            .sudo()
+            .search(
+                [
+                    ("payment_type", "=", "outbound"),
+                    ("payment_order_ok", "=", True),
+                    ("journal_id.type", "=", "bank"),
+                    ("company_id", "=", self.company_id.id),
+                    ("payment_account_id", "!=", False),
+                ]
+            )
+        )
+
+    @api.onchange("company_id")
+    def _onchange_company_id_method(self):
+        lines = self._payroll_method_lines()
+        if self.payment_method_line_id not in lines:
+            self.payment_method_line_id = lines if len(lines) == 1 else False
 
     @api.depends("date", "company_id")
     def _compute_date_warning(self):
@@ -96,7 +130,11 @@ class PayrollPayBank(models.TransientModel):
         """Checks before anything is computed; localisations add theirs."""
         if not (self.env.su or self.env.user.has_group(PAYROLL_GROUPS)):
             raise AccessError(self.env._("Only payroll users can pay salaries."))
-        if not self.payment_method_line_id or not self.date:
+        if (
+            not self.payment_method_line_id
+            or not self.date
+            or self.payment_method_line_id not in self._payroll_method_lines()
+        ):
             raise UserError(
                 self.env._("Choose the payment method and the execution date.")
             )

@@ -9,3 +9,6 @@ class ResConfigSettings(models.TransientModel):
     payroll_approver_distinct = fields.Boolean(
         related="company_id.payroll_approver_distinct", readonly=False
     )
+    payroll_total_threshold = fields.Integer(
+        related="company_id.payroll_total_threshold", readonly=False
+    )

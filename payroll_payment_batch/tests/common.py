@@ -22,6 +22,9 @@ class PayrollPaymentCommon(AccountTestInvoicingCommon):
     February and March 2026 and the users of the fixtures."""
 
     freeze_date = "2026-03-30"
+    # Browser tests let the clock run from the frozen date: the test browser's
+    # shutdown waits on the clock.
+    freeze_tick = False
 
     @classmethod
     @AccountTestInvoicingCommon.setup_country("do")
@@ -29,7 +32,7 @@ class PayrollPaymentCommon(AccountTestInvoicingCommon):
     def setUpClass(cls):
         super().setUpClass()
         if cls.freeze_date:
-            cls.startClassPatcher(freeze_time(cls.freeze_date))
+            cls.startClassPatcher(freeze_time(cls.freeze_date, tick=cls.freeze_tick))
         cls._spanish()
         # The web client sends the user's language; every user here reads Spanish.
         cls.env = cls.env(

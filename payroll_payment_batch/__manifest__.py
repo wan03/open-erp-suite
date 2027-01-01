@@ -24,5 +24,10 @@
         "views/payment_order_views.xml",
         "views/res_config_settings_views.xml",
     ],
+    "assets": {
+        "web.assets_tests": [
+            "payroll_payment_batch/static/tests/tours/*.js",
+        ],
+    },
     "installable": True,
 }

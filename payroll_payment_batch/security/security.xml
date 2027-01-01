@@ -3,11 +3,31 @@
      License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
 <odoo>
     <!--
-    Record rules of the groups that reach payment orders, their lines, lots and
-    payments. Rules of different groups add up, so each group with access to these
-    models gets its own rule: payroll users reach payroll orders only (R15), an
-    officer only the lines of the payslips OCA's officer rule lets them read (R42).
+    Who reaches payroll orders, their lines, lots and payments (R15, R37, R42, R44).
+
+    Global rules apply to everyone: without a payroll group, a user never reaches the
+    lines, lots or payments of payroll orders, and reaches payroll orders themselves
+    only as an approver or as a payment handler (then only their summary, see
+    account_payment_order.py). They hold whatever other module gives access to these
+    models.
+
+    Group rules add up for a user in several groups, so each group with access gets
+    one that keeps to its part: payroll users reach payroll orders, an officer only
+    the lines of the payslips OCA's officer rule lets them read; the other groups
+    reach supplier orders.
     -->
+
+    <!-- Payment orders -->
+    <record id="rule_order_global" model="ir.rule">
+        <field name="name">Payroll orders: payroll users, approvers and payment handlers</field>
+        <field name="model_id" ref="account_payment_batch_oca.model_account_payment_order" />
+        <field name="global" eval="True" />
+        <field name="domain_force">[(1, '=', 1)] if (
+            user.has_group('payroll.group_payroll_user')
+            or user.has_group('payroll_payment_batch.group_payroll_payment_approver')
+            or user.has_group('account_payment_batch_oca.group_account_payment')
+        ) else [('payroll_order', '=', False)]</field>
+    </record>
     <record id="rule_order_payroll_user" model="ir.rule">
         <field name="name">Payroll orders: payroll users</field>
         <field name="model_id" ref="account_payment_batch_oca.model_account_payment_order" />
@@ -15,24 +35,43 @@
         <field name="groups" eval="[(4, ref('payroll.group_payroll_user'))]" />
     </record>
     <record id="rule_order_approver" model="ir.rule">
-        <field name="name">Payroll orders: approvers</field>
+        <field name="name">Payroll orders: approvers read them</field>
         <field name="model_id" ref="account_payment_batch_oca.model_account_payment_order" />
         <field name="domain_force">[('payroll_order', '=', True)]</field>
         <field name="groups" eval="[(4, ref('group_payroll_payment_approver'))]" />
+        <field name="perm_write" eval="False" />
+        <field name="perm_create" eval="False" />
+        <field name="perm_unlink" eval="False" />
     </record>
-    <record id="rule_order_payment_manager" model="ir.rule">
-        <field name="name">Payment orders: OCA payment group</field>
+    <record id="rule_order_payment_manager_read" model="ir.rule">
+        <field name="name">Payment orders: OCA payment group reads all</field>
         <field name="model_id" ref="account_payment_batch_oca.model_account_payment_order" />
         <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="groups" eval="[(4, ref('account_payment_batch_oca.group_account_payment'))]" />
+        <field name="perm_write" eval="False" />
+        <field name="perm_create" eval="False" />
+        <field name="perm_unlink" eval="False" />
+    </record>
+    <record id="rule_order_payment_manager" model="ir.rule">
+        <field name="name">Payment orders: OCA payment group changes supplier orders</field>
+        <field name="model_id" ref="account_payment_batch_oca.model_account_payment_order" />
+        <field name="domain_force">[('payroll_order', '=', False)]</field>
         <field name="groups" eval="[(4, ref('account_payment_batch_oca.group_account_payment'))]" />
     </record>
     <record id="rule_order_account_readonly" model="ir.rule">
         <field name="name">Payment orders: accounting</field>
         <field name="model_id" ref="account_payment_batch_oca.model_account_payment_order" />
-        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="domain_force">[('payroll_order', '=', False)]</field>
         <field name="groups" eval="[(4, ref('account.group_account_readonly'))]" />
     </record>
 
+    <!-- Payment lines -->
+    <record id="rule_line_global" model="ir.rule">
+        <field name="name">Payroll order lines: payroll users only</field>
+        <field name="model_id" ref="account_payment_batch_oca.model_account_payment_line" />
+        <field name="global" eval="True" />
+        <field name="domain_force">[(1, '=', 1)] if user.has_group('payroll.group_payroll_user') else [('payroll_order', '=', False)]</field>
+    </record>
     <record id="rule_line_payroll_officer" model="ir.rule">
         <field name="name">Payroll order lines: payroll officer</field>
         <field name="model_id" ref="account_payment_batch_oca.model_account_payment_line" />
@@ -54,16 +93,23 @@
     <record id="rule_line_payment_manager" model="ir.rule">
         <field name="name">Payment lines: OCA payment group</field>
         <field name="model_id" ref="account_payment_batch_oca.model_account_payment_line" />
-        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="domain_force">[('payroll_order', '=', False)]</field>
         <field name="groups" eval="[(4, ref('account_payment_batch_oca.group_account_payment'))]" />
     </record>
     <record id="rule_line_account_readonly" model="ir.rule">
         <field name="name">Payment lines: accounting</field>
         <field name="model_id" ref="account_payment_batch_oca.model_account_payment_line" />
-        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="domain_force">[('payroll_order', '=', False)]</field>
         <field name="groups" eval="[(4, ref('account.group_account_readonly'))]" />
     </record>
 
+    <!-- Payment lots -->
+    <record id="rule_lot_global" model="ir.rule">
+        <field name="name">Payroll order lots: payroll users only</field>
+        <field name="model_id" ref="account_payment_batch_oca.model_account_payment_lot" />
+        <field name="global" eval="True" />
+        <field name="domain_force">[(1, '=', 1)] if user.has_group('payroll.group_payroll_user') else [('order_id.payroll_order', '=', False)]</field>
+    </record>
     <record id="rule_lot_payroll_user" model="ir.rule">
         <field name="name">Payroll order lots: payroll users</field>
         <field name="model_id" ref="account_payment_batch_oca.model_account_payment_lot" />
@@ -73,16 +119,28 @@
     <record id="rule_lot_payment_manager" model="ir.rule">
         <field name="name">Payment lots: OCA payment group</field>
         <field name="model_id" ref="account_payment_batch_oca.model_account_payment_lot" />
-        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="domain_force">[('order_id.payroll_order', '=', False)]</field>
         <field name="groups" eval="[(4, ref('account_payment_batch_oca.group_account_payment'))]" />
     </record>
     <record id="rule_lot_account_readonly" model="ir.rule">
         <field name="name">Payment lots: accounting</field>
         <field name="model_id" ref="account_payment_batch_oca.model_account_payment_lot" />
-        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="domain_force">[('order_id.payroll_order', '=', False)]</field>
         <field name="groups" eval="[(4, ref('account.group_account_readonly'))]" />
     </record>
 
+    <!-- Payments (R44): journal entries stay readable as accounting allows (R40). -->
+    <record id="rule_payment_global" model="ir.rule">
+        <field name="name">Payments of payroll orders: payroll users only</field>
+        <field name="model_id" ref="account.model_account_payment" />
+        <field name="global" eval="True" />
+        <field name="domain_force">[(1, '=', 1)] if user.has_group('payroll.group_payroll_user') else [
+            ('payroll_hold_id', '=', False),
+            '|',
+            ('payment_order_id', '=', False),
+            ('payment_order_id.payroll_order', '=', False),
+        ]</field>
+    </record>
     <record id="rule_payment_payroll_officer" model="ir.rule">
         <field name="name">Payments of payroll orders: payroll officer</field>
         <field name="model_id" ref="account.model_account_payment" />
@@ -116,7 +174,12 @@
     <record id="rule_payment_others" model="ir.rule">
         <field name="name">Payments: accounting and OCA payment group</field>
         <field name="model_id" ref="account.model_account_payment" />
-        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="domain_force">[
+            ('payroll_hold_id', '=', False),
+            '|',
+            ('payment_order_id', '=', False),
+            ('payment_order_id.payroll_order', '=', False),
+        ]</field>
         <field
             name="groups"
             eval="[(4, ref('account.group_account_invoice')), (4, ref('account.group_account_readonly')), (4, ref('account_payment_batch_oca.group_account_payment'))]"
