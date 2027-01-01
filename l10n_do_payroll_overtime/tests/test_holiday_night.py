@@ -50,9 +50,7 @@ class TestHolidayNight(DoOvertimeCase):
         sheet.action_draft()
         sheet.action_approve()
         self.assertFalse(sheet.pending_decisions)
-        self.assertEqual(
-            self.hours_by_code(sheet), {"DO_FERIADO": 6.0, "DO_NOCT": 2.0}
-        )
+        self.assertEqual(self.hours_by_code(sheet), {"DO_FERIADO": 6.0, "DO_NOCT": 2.0})
 
     def test_c19_rest_night_needs_d26(self):
         """C19 (R44, R46, D26): Sunday 2026-03-15 21:00-24:00 on the weekly

@@ -47,9 +47,7 @@ class TestCorrections(DoOvertimeCase):
         self.assertAmounts(self.march, {"DO_HEX35": 2025.00})
         self.assertEqual(self.week.state, "pagada")
         intervals = sorted((line.start, line.end) for line in self.week.line_ids)
-        self.attendances[WEDNESDAY_AFTERNOON].check_out = utc_of(
-            D(2026, 3, 4), "20:00"
-        )
+        self.attendances[WEDNESDAY_AFTERNOON].check_out = utc_of(D(2026, 3, 4), "20:00")
         self.assertEqual(self.week.state, "pagada")
         self.assertEqual(
             sorted((line.start, line.end) for line in self.week.line_ids), intervals
@@ -64,9 +62,7 @@ class TestCorrections(DoOvertimeCase):
         self.assertEqual(
             correction.attendance_id, self.attendances[WEDNESDAY_AFTERNOON]
         )
-        message = expected(
-            self.march, "04/03/2026", 6, "13:00–19:00", 7, "13:00–20:00"
-        )
+        message = expected(self.march, "04/03/2026", 6, "13:00–19:00", 7, "13:00–20:00")
         self.assertEqual(self.messages(correction), [message])
         self.assertEqual(
             self.week.with_context(lang="es_DO").correction_warning, message
@@ -87,9 +83,7 @@ class TestCorrections(DoOvertimeCase):
     def test_r49_shown_until_a_confirmed_payslip_shows_it(self):
         """R49: a draft payslip that showed the change and was cancelled does
         not close it: the next payslip shows it again."""
-        self.attendances[WEDNESDAY_AFTERNOON].check_out = utc_of(
-            D(2026, 3, 4), "20:00"
-        )
+        self.attendances[WEDNESDAY_AFTERNOON].check_out = utc_of(D(2026, 3, 4), "20:00")
         april = self.payslip(self.eva, 2026, 4)
         self.assertTrue(self.checks(april, "H-W4"))
         april.action_payslip_cancel()
@@ -145,9 +139,7 @@ class TestCorrections(DoOvertimeCase):
     def test_c17_offcycle_shows_no_change(self):
         """C17 (R47, R49): an off-cycle payslip in April does not show the
         change; a settlement does."""
-        self.attendances[WEDNESDAY_AFTERNOON].check_out = utc_of(
-            D(2026, 3, 4), "20:00"
-        )
+        self.attendances[WEDNESDAY_AFTERNOON].check_out = utc_of(D(2026, 3, 4), "20:00")
         off = self.offcycle(self.eva, D(2026, 4, 10), inputs={"DO_COM": 1000.0})
         self.assertFalse(self.checks(off, "H-W4"))
         self.assertFalse(off.l10n_do_hours_correction_ids)

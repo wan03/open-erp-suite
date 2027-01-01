@@ -73,10 +73,7 @@ class HoursPay:
         """R47: a regular payslip and a settlement read the hours sheets; any
         other off-cycle payslip never does."""
         slip = self.slip
-        return (
-            not slip._l10n_do_offcycle()
-            or slip.l10n_do_payslip_kind == "settlement"
-        )
+        return not slip._l10n_do_offcycle() or slip.l10n_do_payslip_kind == "settlement"
 
     def _sheets(self, states):
         """The employee's sheets of the given states whose week touches the
@@ -411,9 +408,7 @@ class HrPayslip(models.Model):
         self.sudo().write(
             {
                 "l10n_do_hours_detail_ids": details,
-                "l10n_do_hours_correction_ids": [
-                    Command.set(pay.corrections.ids)
-                ],
+                "l10n_do_hours_correction_ids": [Command.set(pay.corrections.ids)],
             }
         )
         Line = (

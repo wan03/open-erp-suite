@@ -88,11 +88,14 @@ class HrAttendance(models.Model):
                 if old == new:
                     continue
                 moment = (old or new)[0]
-                paid = sheet.line_ids.filtered(
-                    lambda line, attendance=attendance: line.attendance_id
-                    == attendance
-                    and line.payslip_id.state == "done"
-                ).payslip_id or sheet._l10n_do_paid_payslips()
+                paid = (
+                    sheet.line_ids.filtered(
+                        lambda line, attendance=attendance: line.attendance_id
+                        == attendance
+                        and line.payslip_id.state == "done"
+                    ).payslip_id
+                    or sheet._l10n_do_paid_payslips()
+                )
                 values.append(
                     {
                         "sheet_id": sheet.id,

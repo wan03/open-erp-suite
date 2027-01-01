@@ -27,9 +27,9 @@
   #333: a failing cédula check digit becomes warning D-C10; this session also wrote the
   R28, R70, test 30 and Appendix D changes to the spec that the issue asked for, from
   the issue and `specs/l10n_do_payroll_filings.md` R48 and Q2 only, without reading any
-  source), and acb5389e-ae64-4b75-b0b7-9b17b354f4f1, 2027-01-01 (issue #347: the test
-  of R42 uses a code no module defines; this session also added that sentence to R42
-  of the spec, from the issue only)
+  source), and acb5389e-ae64-4b75-b0b7-9b17b354f4f1, 2027-01-01 (issue #347: the test of
+  R42 uses a code no module defines; this session also added that sentence to R42 of the
+  spec, from the issue only)
 - Reused code: none copied. The module inherits OCA `payroll` and `payroll_account` 19.0
   (LGPL-3, read from their released wheels; the entry of a payslip is built with
   `payroll_account`'s own line helpers), this repository's `base_time_parameter`,

@@ -278,26 +278,27 @@ prefix, no Enterprise app name; none exists in OCA [checked in the survey's OCA 
   so that a change in the law is a new version of a figure and not a new program.
   Shipped with a version from 2025-01-01, as H3's other legal constants:
 
-  | Code                        | Name (es)                                              | Value | Source                 | Read on                      |
-  | --------------------------- | ------------------------------------------------------ | ----- | ---------------------- | ---------------------------- |
-  | `DO_HEX_RECARGO`            | Aumento por horas extraordinarias (%)                  | 35    | CT art. 203, ordinal 1 | the day the hours were worked |
-  | `DO_HEX_RECARGO_ALTO`       | Aumento por horas extraordinarias sobre el umbral (%)  | 100   | CT art. 203, ordinal 2 | the day the hours were worked |
-  | `DO_HEX_UMBRAL_ALTO`        | Horas semanales desde las que rige el aumento mayor    | 68    | CT art. 203, ordinal 2 | the week's Monday            |
-  | `DO_NOCT_RECARGO`           | Aumento por trabajo nocturno (%)                       | 15    | CT art. 204            | the day the hours were worked |
-  | `DO_NOCHE_INICIO`           | Inicio del período nocturno (hora del día)             | 21    | CT art. 149            | the week's Monday            |
-  | `DO_NOCHE_FIN`              | Fin del período nocturno (hora del día)                | 7     | CT art. 149            | the week's Monday            |
-  | `DO_NOCT_JORNADA_HORAS`     | Horas nocturnas que hacen nocturna una jornada (D15)   | 3     | CT art. 149            | the week's Monday            |
-  | `DO_DESCANSO_SEMANAL_HORAS` | Duración del descanso semanal (horas)                  | 36    | CT arts. 163, 164      | the week's Monday            |
-  | `DO_HEX_TOPE_TRIMESTRE`     | Tope de horas extraordinarias por trimestre            | 80    | CT art. 155            | the last day counted (R48)   |
+  | Code                        | Name (es)                                             | Value | Source                 | Read on                       |
+  | --------------------------- | ----------------------------------------------------- | ----- | ---------------------- | ----------------------------- |
+  | `DO_HEX_RECARGO`            | Aumento por horas extraordinarias (%)                 | 35    | CT art. 203, ordinal 1 | the day the hours were worked |
+  | `DO_HEX_RECARGO_ALTO`       | Aumento por horas extraordinarias sobre el umbral (%) | 100   | CT art. 203, ordinal 2 | the day the hours were worked |
+  | `DO_HEX_UMBRAL_ALTO`        | Horas semanales desde las que rige el aumento mayor   | 68    | CT art. 203, ordinal 2 | the week's Monday             |
+  | `DO_NOCT_RECARGO`           | Aumento por trabajo nocturno (%)                      | 15    | CT art. 204            | the day the hours were worked |
+  | `DO_NOCHE_INICIO`           | Inicio del período nocturno (hora del día)            | 21    | CT art. 149            | the week's Monday             |
+  | `DO_NOCHE_FIN`              | Fin del período nocturno (hora del día)               | 7     | CT art. 149            | the week's Monday             |
+  | `DO_NOCT_JORNADA_HORAS`     | Horas nocturnas que hacen nocturna una jornada (D15)  | 3     | CT art. 149            | the week's Monday             |
+  | `DO_DESCANSO_SEMANAL_HORAS` | Duración del descanso semanal (horas)                 | 36    | CT arts. 163, 164      | the week's Monday             |
+  | `DO_HEX_TOPE_TRIMESTRE`     | Tope de horas extraordinarias por trimestre           | 80    | CT art. 155            | the last day counted (R48)    |
 
   A missing figure stops the payslip that needs it with H3's message (H3 R11, R13). A
   sheet whose week lacks one shows the message and classifies nothing until a payroll
   manager adds it; it cannot be approved. The 3 night hours of `DO_NOCT_JORNADA_HORAS`
   are the number of D15's option `por_jornada` (CT art. 149), made a figure with the
-  others (our design). **Not a legal number**: the gap under which two intervals of
-  one day are one shift (R44) is a company setting, "Pausa máxima dentro de una
-  jornada (horas)", 2 hours unless changed, on the payroll settings page; the page
-  says that it is the company's rule and not a figure of the law (our design).
+  others (our design). **Not a legal number**: the gap under which two intervals of one
+  day are one shift (R44) is a company setting, "Pausa máxima dentro de una jornada
+  (horas)", 2 hours unless changed, on the payroll settings page; the page says that it
+  is the company's rule and not a figure of the law (our design).
+
 - **R40. Hours sheet.** Per employee and week, a **hoja de horas** lists each day's
   worked intervals (start and end in the company's time zone), taken from the employee's
   closed Community attendances (`hr.attendance` with check-out) or typed by the officer,
@@ -346,19 +347,19 @@ prefix, no Enterprise app name; none exists in OCA [checked in the survey's OCA 
   codes keep their names when the figures change.
 - **R44. Night work** (CT arts. 149, 204) [official, S1]. Night time runs from
   `DO_NOCHE_INICIO` to `DO_NOCHE_FIN` (21:00 to 07:00). Decision **D15** decides which
-  hours get the surcharge: `por_hora` (every hour worked in night time) or
-  `por_jornada` (a shift with `DO_NOCT_JORNADA_HORAS` (3) or more night hours is a night
-  shift and all its hours get it; a shift with fewer gets none). A shift is one
-  attendance interval, or intervals of the same day separated by less than the
-  company's shift gap of R39 (2 hours; our design, not a legal number). D15 is needed
-  only when a week has a shift for which the options give different hours. Night
-  surcharge = hours × hourly rate × `DO_NOCT_RECARGO` ÷ 100 (0.15), on hours that are
-  not overtime as `DO_NOCT` and on overtime hours as `DO_NOCT_HEX` (R11). Whether the
-  surcharge is also paid on holiday hours (R45) and on weekly-rest hours paid by the
-  worker's choice (R46) is decision **D26** (issue #347): `con_aumento` pays it on them
-  as on any other hour; `sin_aumento` pays none on them. D26 is needed only when a
-  week has holiday hours, or weekly-rest hours not compensated by rest, that get the
-  surcharge by D15; with `sin_aumento` they get none.
+  hours get the surcharge: `por_hora` (every hour worked in night time) or `por_jornada`
+  (a shift with `DO_NOCT_JORNADA_HORAS` (3) or more night hours is a night shift and all
+  its hours get it; a shift with fewer gets none). A shift is one attendance interval,
+  or intervals of the same day separated by less than the company's shift gap of R39 (2
+  hours; our design, not a legal number). D15 is needed only when a week has a shift for
+  which the options give different hours. Night surcharge = hours × hourly rate ×
+  `DO_NOCT_RECARGO` ÷ 100 (0.15), on hours that are not overtime as `DO_NOCT` and on
+  overtime hours as `DO_NOCT_HEX` (R11). Whether the surcharge is also paid on holiday
+  hours (R45) and on weekly-rest hours paid by the worker's choice (R46) is decision
+  **D26** (issue #347): `con_aumento` pays it on them as on any other hour;
+  `sin_aumento` pays none on them. D26 is needed only when a week has holiday hours, or
+  weekly-rest hours not compensated by rest, that get the surcharge by D15; with
+  `sin_aumento` they get none.
 - **R45. Holiday work** (CT arts. 165, 205) [official, S1]. Holiday hours are
   `DO_FERIADO`. Decision **D16** decides the amount: `doble`, hours × hourly rate × 2
   (the monthly salary already pays the holiday as paid rest; the work adds the day's pay
@@ -371,26 +372,26 @@ prefix, no Enterprise app name; none exists in OCA [checked in the survey's OCA 
   decision **D17** gives the amount with the same options as D16; with
   `descanso_compensatorio` nothing is paid and the payslip shows information H-I1.
 - **R47. To the payslip.** A regular payslip and a settlement read the approved sheets'
-  lines whose days fall in their period: hours per pay item and, when the hourly rate
-  or a figure of R39 changed in the period, one line per rate (a raise applies to the
-  hours of the days on or after the new version's start). A week that crosses two
-  periods gives each period the hours of its own days (our design). Any other
-  off-cycle payslip (R8: vacation pay, Christmas salary, complement) never reads the
-  sheets: it pays no sheet hours, links no interval, and gives none of the warnings
-  H-W1, H-W3 and H-W4; hours typed on it as inputs of the same codes are paid as typed
-  (issue #347). Typed inputs of the same codes replace the sheet for that payslip, with
-  warning H-W2 (our design). A draft sheet with days in the period gives warning H-W3
-  and is not used. The pay items are ISR-taxable, irregular (H3 D6) and outside the TSS
-  and INFOTEP bases, except `DO_NOCT` (R11; Appendix B) [official: TSS field list puts
-  overtime in "other pay", S4].
+  lines whose days fall in their period: hours per pay item and, when the hourly rate or
+  a figure of R39 changed in the period, one line per rate (a raise applies to the hours
+  of the days on or after the new version's start). A week that crosses two periods
+  gives each period the hours of its own days (our design). Any other off-cycle payslip
+  (R8: vacation pay, Christmas salary, complement) never reads the sheets: it pays no
+  sheet hours, links no interval, and gives none of the warnings H-W1, H-W3 and H-W4;
+  hours typed on it as inputs of the same codes are paid as typed (issue #347). Typed
+  inputs of the same codes replace the sheet for that payslip, with warning H-W2 (our
+  design). A draft sheet with days in the period gives warning H-W3 and is not used. The
+  pay items are ISR-taxable, irregular (H3 D6) and outside the TSS and INFOTEP bases,
+  except `DO_NOCT` (R11; Appendix B) [official: TSS field list puts overtime in "other
+  pay", S4].
 - **R48. Limits and DGT-2.** When an employee's overtime hours (`DO_HEX35` +
   `DO_HEX100`) in a calendar quarter exceed `DO_HEX_TOPE_TRIMESTRE` (80), the sheet and
   the payslip get warning H-W1 (CT art. 155) [official, S1]; nothing is blocked (art.
   153 allows exceptional extensions). The figure is read on the last day counted: the
-  sheet's Sunday, or the payslip's last day. **Nómina › Informes › Horas
-  extraordinarias (DGT-2)** lists, for a month, each employee with cédula, position and
-  overtime hours per day and kind, as a printable report and a spreadsheet (our design:
-  the ministry publishes no layout, survey §3.3).
+  sheet's Sunday, or the payslip's last day. **Nómina › Informes › Horas extraordinarias
+  (DGT-2)** lists, for a month, each employee with cédula, position and overtime hours
+  per day and kind, as a printable report and a spreadsheet (our design: the ministry
+  publishes no layout, survey §3.3).
 - **R49. Attendance corrected after payment** (issue #347). When an attendance is
   created, changed or deleted and its time falls in the week of a sheet that a confirmed
   payslip used, the sheet is left as paid, and the module records the change: the
@@ -399,9 +400,8 @@ prefix, no Enterprise app name; none exists in OCA [checked in the survey's OCA 
   without check-out), with the user and moment. The sheet lists these changes and shows
   warning H-W4 for each. The employee's next regular payslip or settlement computed
   after the change shows the same warning H-W4, and so does every one computed until a
-  payslip that shows it is confirmed. Nothing is paid or deducted by itself: the
-  payroll officer decides whether an adjustment is due and types it as an input (our
-  design).
+  payslip that shows it is confirmed. Nothing is paid or deducted by itself: the payroll
+  officer decides whether an adjustment is due and types it as an input (our design).
 
 ### D. Vacation (`l10n_do_payroll_vacation`)
 
@@ -791,35 +791,36 @@ is named by its Monday. Sheets are approved unless stated.
     of tests C1, C3 and C5 by day and kind, as PDF and as a spreadsheet.
 14. (R47) Test C1's week, approved. An off-cycle complement paid on 2026-03-10 pays no
     `DO_HEX35`, links no interval and has no H-W1, H-W3 or H-W4; with a typed `DO_HEX35`
-    input of 2 hours it pays 2 × 250.00 × 1.35 = 675.00 without H-W2. A settlement of Eva
-    with T 2026-03-04 pays the overtime of 2 to 4 March: 6 hours = 2,025.00. The regular
-    March payslip pays 2,025.00 as in C1.
+    input of 2 hours it pays 2 × 250.00 × 1.35 = 675.00 without H-W2. A settlement of
+    Eva with T 2026-03-04 pays the overtime of 2 to 4 March: 6 hours = 2,025.00. The
+    regular March payslip pays 2,025.00 as in C1.
 15. (R39, R43) A version of `DO_HEX_RECARGO` at 50 from 2026-07-01: the week of test C8
     gives June 4 × 250.00 × 1.35 = 1,350.00 and July 6 × 250.00 × 1.50 = 2,250.00. When
     the version of `DO_HEX_UMBRAL_ALTO` in force ends on 2026-02-28, test C1's sheet
     names the missing figure, has no classified hours and cannot be approved, and the
     March payslip stops naming `DO_HEX_UMBRAL_ALTO`.
 16. (R39, R44, D15) Nico, Thursday 2026-03-12 18:00–21:30 and 23:00–02:00, D15
-    `por_jornada`. With the shift gap of 2 hours the two intervals are one shift with 3.5
-    night hours: its 6.5 hours get the increase, `DO_NOCT` 243.75. With the setting at 1
-    hour they are two shifts and only the second (3 night hours) gets it: `DO_NOCT`
+    `por_jornada`. With the shift gap of 2 hours the two intervals are one shift with
+    3.5 night hours: its 6.5 hours get the increase, `DO_NOCT` 243.75. With the setting
+    at 1 hour they are two shifts and only the second (3 night hours) gets it: `DO_NOCT`
     112.50.
 17. (R49) Test C1's week loaded from Eva's attendances; the March payslip is confirmed
     with `DO_HEX35` 2,025.00. Wednesday's attendance 13:00–19:00 becomes 13:00–20:00:
     the sheet stays paid with its intervals and lists the change with H-W4, 6 hours
-    before (13:00–19:00) and 7 after (13:00–20:00); the March payslip is unchanged. Eva's
-    April payslip shows the same H-W4 and pays no `DO_HEX35`; once it is confirmed, her
-    May payslip has no H-W4. Deleting Friday's 13:00–17:00 attendance gives 4 hours
-    before and 0 after ("ninguno"). An off-cycle payslip in April shows no H-W4.
+    before (13:00–19:00) and 7 after (13:00–20:00); the March payslip is unchanged.
+    Eva's April payslip shows the same H-W4 and pays no `DO_HEX35`; once it is
+    confirmed, her May payslip has no H-W4. Deleting Friday's 13:00–17:00 attendance
+    gives 4 hours before and 0 after ("ninguno"). An off-cycle payslip in April shows no
+    H-W4.
 18. (R40) An interval typed from 2026-03-09 08:00 to 12:00 reads "09/03/2026 08:00" and
     "09/03/2026 12:00", and the sheet names "America/Santo_Domingo".
-19. (R44, R45, R46, D26) Eva, week 2026-06-01: Wednesday 2026-06-03 22:00 to Thursday
-    (a holiday) 06:00, D16 `doble`: `DO_FERIADO` 6 × 250.00 × 2 = 3,000.00; the 8 night
+19. (R44, R45, R46, D26) Eva, week 2026-06-01: Wednesday 2026-06-03 22:00 to Thursday (a
+    holiday) 06:00, D16 `doble`: `DO_FERIADO` 6 × 250.00 × 2 = 3,000.00; the 8 night
     hours are one night shift (D15 not needed); the June payslip stops naming D26.
     `con_aumento`: `DO_NOCT` 8 × 250.00 × 0.15 = 300.00; `sin_aumento`: `DO_NOCT` 2 ×
     250.00 × 0.15 = 75.00. Sunday 2026-03-15 21:00–24:00 on the weekly rest (3 night
-    hours, one night shift: D15 not needed), choice `pago`, D17 `doble`: `DO_DESCANSO`
-    3 × 250.00 × 2 = 1,500.00; `con_aumento` adds `DO_NOCT` 3 × 250.00 × 0.15 = 112.50,
+    hours, one night shift: D15 not needed), choice `pago`, D17 `doble`: `DO_DESCANSO` 3
+    × 250.00 × 2 = 1,500.00; `con_aumento` adds `DO_NOCT` 3 × 250.00 × 0.15 = 112.50,
     `sin_aumento` nothing; with `descanso_compensatorio` D26 is not needed.
 
 ### D. Vacation
@@ -1073,28 +1074,28 @@ also in `.fleet/questions.md`.
 Each follows H3's mechanism (R10). "Needed when" is the condition under which a payslip
 stops without an answer. The question in Spanish is the one the UI shows.
 
-| Code | Module      | Question (es)                                                                                       | Options, each with its source or basis                                                                                                                                                                                                                                                                                                                                                                                                  | Needed when                                                                  |
-| ---- | ----------- | --------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
-| D11  | christmas   | ¿Qué salario mínimo limita el salario de Navidad a cinco salarios mínimos?                          | **minimo_empresa**: the minimum wage of the company's size tier or sector (H3 R30), the one that applies to the worker (CT art. 219; CNS-01-2025) [S1, S6]. **smn**: the national minimum wage for contributions published by TSS, the average of the private minimums (Ley 87-01 art. 18) [S5]. **minimo_micro**: the lowest private non-sectorised minimum, the smallest amount "legally established" (CNS-01-2025, micro tier) [S6]. | the year's ordinary salary ÷ 12 exceeds the smallest of the three caps       |
-| D12  | christmas   | ¿La parte del salario de Navidad que supera la doceava parte del salario anual está exenta del ISR? | **exento**: CT art. 222 paragraph (Ley 204-97): exempt even above five minimum wages [S1]. **exento_hasta_doceava**: Reg. 139-98 art. 48: exempt up to one twelfth of the annual salary; the rest is taxable [S2].                                                                                                                                                                                                                      | the year's Christmas amounts exceed the year's ordinary salary ÷ 12          |
-| D13  | christmas   | ¿Cuándo se paga el salario de Navidad de quien sale de la empresa?                                  | **con_liquidacion**: in the settlement (CT art. 220 sets 20 December as the latest date) [S1]. **en_diciembre**: in the December payroll; at termination the employer gives the written statement (CT arts. 220, 221) [S1].                                                                                                                                                                                                             | a settlement of an employee with ordinary salary in the year                 |
-| D14  | overtime    | ¿Qué horas son extraordinarias?                                                                     | **semanal**: hours beyond the week's scheduled hours; the tiers of art. 203 are weekly (CT arts. 147, 203) [S1]. **diaria_y_semanal**: hours beyond the scheduled day or the scheduled week, whichever gives more; the normal day has its own limit (CT arts. 147, 203: "en exceso de la jornada") [S1].                                                                                                                                | a week whose daily excess is larger than its weekly excess                   |
-| D15  | overtime    | ¿Qué horas reciben el aumento por trabajo nocturno?                                                 | **por_hora**: every hour worked between 21:00 and 07:00 (CT arts. 149, 204) [S1]. **por_jornada**: every hour of a shift with 3 or more night hours, none of a mixed shift with fewer (CT art. 149 defines night and mixed shifts; art. 204 pays "horas de la jornada nocturna") [S1].                                                                                                                                                  | a week with a shift for which the options differ                             |
-| D16  | overtime    | ¿Cuánto se paga por hora trabajada en un día feriado?                                               | **doble**: twice the hourly value on top of the monthly salary, which already pays the holiday as paid rest (CT arts. 165, 205) [S1]. **recargo**: the hourly value once more, the 100 % increase of art. 205 on a day the salary already pays [S1].                                                                                                                                                                                    | a sheet with holiday hours                                                   |
-| D17  | overtime    | ¿Cuánto se paga por hora trabajada en el descanso semanal, cuando el trabajador elige el pago?      | **doble**: twice the hourly value ("salario ordinario aumentado en un ciento por ciento" for time not covered by the salary, CT art. 164) [S1]. **recargo**: the hourly value once more (the 100 % increase only) [S1].                                                                                                                                                                                                                 | a sheet with rest hours whose worker chose pay                               |
-| D18  | vacation    | ¿Cómo cuenta un sábado de media jornada en los días de vacaciones?                                  | **medio_dia**: as half a day; the 23.83 divisor assumes 5.5 working days a week (Reg. art. 32 d) [S1, inferred]. **dia_completo**: as a whole day; the Saturday morning is a working day (CT arts. 147, 177 "días laborables") [S1].                                                                                                                                                                                                    | a vacation leave that includes a shorter Saturday                            |
-| D19  | vacation    | Con pagos ordinarios variables, ¿qué salario diario se usa para las vacaciones?                     | **salario_fijo**: the agreed monthly wage ÷ 23.83 (Reg. art. 32 d) [S1]. **ultimo_mes**: the ordinary salary earned in the last full month ÷ 23.83 (Reg. art. 32 d, "devengados en el mes") [S1]. **promedio_12_meses**: the ordinary salary of the last 12 months ÷ 12 ÷ 23.83 (by analogy with CT art. 183 and Reg. art. 14) [S1].                                                                                                    | ordinary pay other than the wage in the 12 months before                     |
-| D20  | vacation    | ¿Cuándo se pagan vacaciones proporcionales por un año de servicio incompleto?                       | **escala_180_siempre**: for the incomplete service year at termination, whatever the years served (CT arts. 179, 180, 184) [S1]. **escala_180_primer_anio**: only when the worker had not completed a first year; later, only completed years (CT art. 178: the right is acquired per completed year) [S1].                                                                                                                             | a settlement with more than 5 months since the last anniversary or the start |
-| D21  | termination | En los límites exactos de antigüedad (6 meses, 1 año, 5 años), ¿qué tramo se aplica?                | **mayor**: the larger amount; doubt is resolved for the worker (CT Principle VIII) [S1]. **menor**: the range whose text "ni mayor de" includes the limit (CT arts. 76, 80, 82) [S1].                                                                                                                                                                                                                                                   | service, or a fraction, falls exactly on a limit where two ranges overlap    |
-| D22  | shared      | ¿Cómo cuentan los meses con licencia sin sueldo en el salario diario promedio?                      | **meses_calendario**: every month of the window counts; suspensions are service (CT art. 84; Reg. art. 14 paragraph: the last year ends on the termination date) [S1]. **meses_con_salario**: months count only for their paid days; the divisor is the months worked (Reg. art. 14 e, "número de meses trabajados") [S1].                                                                                                              | the window has unpaid leave                                                  |
-| D23  | termination | ¿Se paga la fracción de año en la asistencia económica?                                             | **solo_anios_completos**: art. 82 pays per completed year and, unlike art. 80, has no fraction rule [S1]. **fraccion_por_analogia**: a fraction over 3 months pays 5 days, over 6 months 10 days, art. 82's own amounts for short service, applied to the fraction by analogy with the last paragraphs of CT art. 80 [S1].                                                                                                              | assistance with service of at least 1 year plus more than 3 months           |
-| D24  | termination | ¿Cómo se calcula la cesantía por servicio anterior al 29 de mayo de 1992?                           | **quince_dias**: completed years before that date at 15 days each; the rest of the service by art. 80 ordinals 3–4 and the fraction rule, the rate set by total service (CT art. 80 last paragraph) [S1]. **monto_manual**: the company enters the amount with its adviser's note; no regulation sets the computation for mixed periods [S1].                                                                                           | service starting before 1992-05-29                                           |
-| D25  | termination | Cuando el trabajador no dio el preaviso, ¿se descuenta de la liquidación?                           | **no_descontar**: wages and the worker's credits may be reduced only by deductions the law authorises (CT arts. 200, 201); none names this indemnity [S1]. **descontar**: the party that omits notice owes the other an indemnity equal to the notice pay (CT art. 79) [S1].                                                                                                                                                            | `desahucio_trabajador` with fewer notice days given than required            |
-| D26  | overtime    | ¿Las horas nocturnas trabajadas en un día feriado o en el descanso semanal reciben también el aumento por trabajo nocturno? | **con_aumento**: the increase of art. 204 is paid on every night hour, holiday and weekly-rest hours included, as R11 reads each surcharge on the normal hourly value and adds them up (CT arts. 164, 204, 205). **sin_aumento**: the pay that arts. 205 and 164 set for work on a holiday or on the weekly rest is read as the whole pay of those hours, and the increase of art. 204 is not added to it (CT arts. 164, 204, 205). | a week with holiday hours, or weekly-rest hours paid by the worker's choice, that get the night increase by D15 |
+| Code | Module      | Question (es)                                                                                                               | Options, each with its source or basis                                                                                                                                                                                                                                                                                                                                                                                                  | Needed when                                                                                                     |
+| ---- | ----------- | --------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------- |
+| D11  | christmas   | ¿Qué salario mínimo limita el salario de Navidad a cinco salarios mínimos?                                                  | **minimo_empresa**: the minimum wage of the company's size tier or sector (H3 R30), the one that applies to the worker (CT art. 219; CNS-01-2025) [S1, S6]. **smn**: the national minimum wage for contributions published by TSS, the average of the private minimums (Ley 87-01 art. 18) [S5]. **minimo_micro**: the lowest private non-sectorised minimum, the smallest amount "legally established" (CNS-01-2025, micro tier) [S6]. | the year's ordinary salary ÷ 12 exceeds the smallest of the three caps                                          |
+| D12  | christmas   | ¿La parte del salario de Navidad que supera la doceava parte del salario anual está exenta del ISR?                         | **exento**: CT art. 222 paragraph (Ley 204-97): exempt even above five minimum wages [S1]. **exento_hasta_doceava**: Reg. 139-98 art. 48: exempt up to one twelfth of the annual salary; the rest is taxable [S2].                                                                                                                                                                                                                      | the year's Christmas amounts exceed the year's ordinary salary ÷ 12                                             |
+| D13  | christmas   | ¿Cuándo se paga el salario de Navidad de quien sale de la empresa?                                                          | **con_liquidacion**: in the settlement (CT art. 220 sets 20 December as the latest date) [S1]. **en_diciembre**: in the December payroll; at termination the employer gives the written statement (CT arts. 220, 221) [S1].                                                                                                                                                                                                             | a settlement of an employee with ordinary salary in the year                                                    |
+| D14  | overtime    | ¿Qué horas son extraordinarias?                                                                                             | **semanal**: hours beyond the week's scheduled hours; the tiers of art. 203 are weekly (CT arts. 147, 203) [S1]. **diaria_y_semanal**: hours beyond the scheduled day or the scheduled week, whichever gives more; the normal day has its own limit (CT arts. 147, 203: "en exceso de la jornada") [S1].                                                                                                                                | a week whose daily excess is larger than its weekly excess                                                      |
+| D15  | overtime    | ¿Qué horas reciben el aumento por trabajo nocturno?                                                                         | **por_hora**: every hour worked between 21:00 and 07:00 (CT arts. 149, 204) [S1]. **por_jornada**: every hour of a shift with 3 or more night hours, none of a mixed shift with fewer (CT art. 149 defines night and mixed shifts; art. 204 pays "horas de la jornada nocturna") [S1].                                                                                                                                                  | a week with a shift for which the options differ                                                                |
+| D16  | overtime    | ¿Cuánto se paga por hora trabajada en un día feriado?                                                                       | **doble**: twice the hourly value on top of the monthly salary, which already pays the holiday as paid rest (CT arts. 165, 205) [S1]. **recargo**: the hourly value once more, the 100 % increase of art. 205 on a day the salary already pays [S1].                                                                                                                                                                                    | a sheet with holiday hours                                                                                      |
+| D17  | overtime    | ¿Cuánto se paga por hora trabajada en el descanso semanal, cuando el trabajador elige el pago?                              | **doble**: twice the hourly value ("salario ordinario aumentado en un ciento por ciento" for time not covered by the salary, CT art. 164) [S1]. **recargo**: the hourly value once more (the 100 % increase only) [S1].                                                                                                                                                                                                                 | a sheet with rest hours whose worker chose pay                                                                  |
+| D18  | vacation    | ¿Cómo cuenta un sábado de media jornada en los días de vacaciones?                                                          | **medio_dia**: as half a day; the 23.83 divisor assumes 5.5 working days a week (Reg. art. 32 d) [S1, inferred]. **dia_completo**: as a whole day; the Saturday morning is a working day (CT arts. 147, 177 "días laborables") [S1].                                                                                                                                                                                                    | a vacation leave that includes a shorter Saturday                                                               |
+| D19  | vacation    | Con pagos ordinarios variables, ¿qué salario diario se usa para las vacaciones?                                             | **salario_fijo**: the agreed monthly wage ÷ 23.83 (Reg. art. 32 d) [S1]. **ultimo_mes**: the ordinary salary earned in the last full month ÷ 23.83 (Reg. art. 32 d, "devengados en el mes") [S1]. **promedio_12_meses**: the ordinary salary of the last 12 months ÷ 12 ÷ 23.83 (by analogy with CT art. 183 and Reg. art. 14) [S1].                                                                                                    | ordinary pay other than the wage in the 12 months before                                                        |
+| D20  | vacation    | ¿Cuándo se pagan vacaciones proporcionales por un año de servicio incompleto?                                               | **escala_180_siempre**: for the incomplete service year at termination, whatever the years served (CT arts. 179, 180, 184) [S1]. **escala_180_primer_anio**: only when the worker had not completed a first year; later, only completed years (CT art. 178: the right is acquired per completed year) [S1].                                                                                                                             | a settlement with more than 5 months since the last anniversary or the start                                    |
+| D21  | termination | En los límites exactos de antigüedad (6 meses, 1 año, 5 años), ¿qué tramo se aplica?                                        | **mayor**: the larger amount; doubt is resolved for the worker (CT Principle VIII) [S1]. **menor**: the range whose text "ni mayor de" includes the limit (CT arts. 76, 80, 82) [S1].                                                                                                                                                                                                                                                   | service, or a fraction, falls exactly on a limit where two ranges overlap                                       |
+| D22  | shared      | ¿Cómo cuentan los meses con licencia sin sueldo en el salario diario promedio?                                              | **meses_calendario**: every month of the window counts; suspensions are service (CT art. 84; Reg. art. 14 paragraph: the last year ends on the termination date) [S1]. **meses_con_salario**: months count only for their paid days; the divisor is the months worked (Reg. art. 14 e, "número de meses trabajados") [S1].                                                                                                              | the window has unpaid leave                                                                                     |
+| D23  | termination | ¿Se paga la fracción de año en la asistencia económica?                                                                     | **solo_anios_completos**: art. 82 pays per completed year and, unlike art. 80, has no fraction rule [S1]. **fraccion_por_analogia**: a fraction over 3 months pays 5 days, over 6 months 10 days, art. 82's own amounts for short service, applied to the fraction by analogy with the last paragraphs of CT art. 80 [S1].                                                                                                              | assistance with service of at least 1 year plus more than 3 months                                              |
+| D24  | termination | ¿Cómo se calcula la cesantía por servicio anterior al 29 de mayo de 1992?                                                   | **quince_dias**: completed years before that date at 15 days each; the rest of the service by art. 80 ordinals 3–4 and the fraction rule, the rate set by total service (CT art. 80 last paragraph) [S1]. **monto_manual**: the company enters the amount with its adviser's note; no regulation sets the computation for mixed periods [S1].                                                                                           | service starting before 1992-05-29                                                                              |
+| D25  | termination | Cuando el trabajador no dio el preaviso, ¿se descuenta de la liquidación?                                                   | **no_descontar**: wages and the worker's credits may be reduced only by deductions the law authorises (CT arts. 200, 201); none names this indemnity [S1]. **descontar**: the party that omits notice owes the other an indemnity equal to the notice pay (CT art. 79) [S1].                                                                                                                                                            | `desahucio_trabajador` with fewer notice days given than required                                               |
+| D26  | overtime    | ¿Las horas nocturnas trabajadas en un día feriado o en el descanso semanal reciben también el aumento por trabajo nocturno? | **con_aumento**: the increase of art. 204 is paid on every night hour, holiday and weekly-rest hours included, as R11 reads each surcharge on the normal hourly value and adds them up (CT arts. 164, 204, 205). **sin_aumento**: the pay that arts. 205 and 164 set for work on a holiday or on the weekly rest is read as the whole pay of those hours, and the increase of art. 204 is not added to it (CT arts. 164, 204, 205).     | a week with holiday hours, or weekly-rest hours paid by the worker's choice, that get the night increase by D15 |
 
-D26 was added by the implementation session of issue #347, which has no web access:
-its two options are built only from the articles this spec already cites for R44–R46,
-no source was read for it, and the professional review of Q2 covers it.
+D26 was added by the implementation session of issue #347, which has no web access: its
+two options are built only from the articles this spec already cites for R44–R46, no
+source was read for it, and the professional review of Q2 covers it.
 
 ## Appendix B. Pay items, flags and accounts
 
@@ -1153,9 +1154,9 @@ Messages (placeholders in `{}`); H3's D-E4 is used for unanswered decisions.
 - **H-I1** "Descanso compensatorio elegido por el trabajador por el {fecha}."
 - **H-W4** "La asistencia de {empleado} del {fecha} cambió después de que la nómina
   {nómina} pagó la hoja de la semana del {semana}: antes {antes} horas ({intervalo
-  anterior}), ahora {después} horas ({intervalo nuevo}). No se pagó ni se descontó
-  nada: decida si corresponde un ajuste." An interval reads "13:00–19:00", with the date
-  of its end when it ends on another day; none reads "ninguno".
+  anterior}), ahora {después} horas ({intervalo nuevo}). No se pagó ni se descontó nada:
+  decida si corresponde un ajuste." An interval reads "13:00–19:00", with the date of
+  its end when it ends on another day; none reads "ninguno".
 - **V-W1** "Las vacaciones de {empleado} empiezan el {fecha}; se pagan a más tardar el
   día anterior (CT art. 181)."
 - **V-W2** "{empleado} tiene {días} días de vacaciones adquiridos el {fecha} sin
@@ -1187,18 +1188,18 @@ Messages (placeholders in `{}`); H3's D-E4 is used for unanswered decisions.
 
 Menus, documents and labels: "Nómina › Navidad › Nómina de Navidad", "Diferencias",
 "Crear complemento", "Pagar la doceava parte sin tope", "Constancia de salario de
-Navidad"; "Nómina › Horas › Hojas de horas", "Cambios después del pago", "Pausa máxima dentro de
-una jornada (horas)", "Aprobar", "Pago", "Descanso
-compensatorio", "Nómina › Informes › Horas extraordinarias (DGT-2)"; "Vacaciones",
-"Saldo inicial", "Pagar vacaciones", "Pago de vacaciones", "Nómina › Vacaciones ›
-Vacaciones pendientes", "Plan anual de vacaciones"; "Nómina › Terminaciones", "Motivo",
-"Fecha de comunicación", "Fecha de terminación", "Días de preaviso dados", "Comunicación
-al Ministerio de Trabajo", "Liquidación RD", "Liquidación de prestaciones laborales",
-"Certificado de trabajo", "Crear complemento por atraso", "Beneficiarios"; "Nómina ›
-Configuración › Historial de salario ordinario". State names: "Borrador", "Aprobada",
-"Pagada", "Confirmada", "Liquidada". Reason names are those of table R72. Decision
-questions are those of Appendix A; option labels are written by the implementer in plain
-Spanish from the option text and reviewed in the PR.
+Navidad"; "Nómina › Horas › Hojas de horas", "Cambios después del pago", "Pausa máxima
+dentro de una jornada (horas)", "Aprobar", "Pago", "Descanso compensatorio", "Nómina ›
+Informes › Horas extraordinarias (DGT-2)"; "Vacaciones", "Saldo inicial", "Pagar
+vacaciones", "Pago de vacaciones", "Nómina › Vacaciones › Vacaciones pendientes", "Plan
+anual de vacaciones"; "Nómina › Terminaciones", "Motivo", "Fecha de comunicación",
+"Fecha de terminación", "Días de preaviso dados", "Comunicación al Ministerio de
+Trabajo", "Liquidación RD", "Liquidación de prestaciones laborales", "Certificado de
+trabajo", "Crear complemento por atraso", "Beneficiarios"; "Nómina › Configuración ›
+Historial de salario ordinario". State names: "Borrador", "Aprobada", "Pagada",
+"Confirmada", "Liquidada". Reason names are those of table R72. Decision questions are
+those of Appendix A; option labels are written by the implementer in plain Spanish from
+the option text and reviewed in the PR.
 
 ## Appendix D. Worked arithmetic
 

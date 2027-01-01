@@ -28,9 +28,7 @@ class HoursCorrection(models.Model):
     employee_id = fields.Many2one(
         related="sheet_id.employee_id", store=True, index=True
     )
-    attendance_id = fields.Many2one(
-        "hr.attendance", readonly=True, ondelete="set null"
-    )
+    attendance_id = fields.Many2one("hr.attendance", readonly=True, ondelete="set null")
     date = fields.Date(
         readonly=True, help="The day of the interval, in the company's time zone."
     )

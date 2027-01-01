@@ -18,7 +18,8 @@ const OPEN_SHEET = [
         /* The Python side checks that the sheet is paid: on a phone the status
          * bar is not shown the same way. */
         content: "La hoja de Eva",
-        trigger: ".o_form_view .o_field_widget[name=employee_id]:contains(Eva Turnos Rosario)",
+        trigger:
+            ".o_form_view .o_field_widget[name=employee_id]:contains(Eva Turnos Rosario)",
     },
 ];
 
@@ -47,7 +48,8 @@ registry.category("web_tour.tours").add("l10n_do_payroll_overtime_zone_tour", {
         },
         {
             content: "Abrir los cambios después del pago",
-            trigger: ".o_notebook .nav-link[name=corrections]:contains(Cambios después del pago)",
+            trigger:
+                ".o_notebook .nav-link[name=corrections]:contains(Cambios después del pago)",
             run: "click",
         },
         {

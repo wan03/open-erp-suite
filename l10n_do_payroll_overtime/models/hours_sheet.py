@@ -318,9 +318,7 @@ class HoursSheet(models.Model):
         }
         if any(value is None for value in values.values()):
             return None
-        return engine.Rules(
-            shift_gap=self.company_id.l10n_do_shift_gap_hours, **values
-        )
+        return engine.Rules(shift_gap=self.company_id.l10n_do_shift_gap_hours, **values)
 
     def _l10n_do_week(self, collector):
         """The engine's view of this week, or None when a figure of R39 is
