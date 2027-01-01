@@ -13,3 +13,6 @@
    and the amount of each line. A draft sheet of the period is not paid and the payslip
    warns about it; hours typed as payslip inputs of the same codes replace the sheets
    for that payslip.
+5. For the Ministry of Labour, open **Nómina › Informes › Horas extraordinarias
+   (DGT-2)**, choose the month and use **Imprimir** or **Hoja de cálculo**. The list
+   takes the approved and paid sheets only.

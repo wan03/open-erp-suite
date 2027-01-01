@@ -20,7 +20,10 @@
         "data/decisions.xml",
         "data/salary_rules.xml",
         "views/hours_sheet_views.xml",
+        "report/dgt2_report.xml",
+        "views/dgt2_views.xml",
     ],
+    "external_dependencies": {"python": ["openpyxl"]},
     "assets": {
         "web.assets_tests": [
             "l10n_do_payroll_overtime/static/tests/tours/*.esm.js",

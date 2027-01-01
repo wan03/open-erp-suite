@@ -14,10 +14,14 @@ new day is a public holiday.
 The result says which hours are overtime in each tier, which get the night
 increase, which are holiday or weekly-rest time, and whether decisions D14 and
 D15 change anything in this week; the caller looks them up only then (R42,
-R44)."""
+R44).
+
+TODO(#336 questions 2, 3 and 5): the day of a shift across midnight, the night
+increase on holiday and rest hours, and the built-in numbers below are
+readings waiting for the maintainer."""
 
 from collections import defaultdict
-from datetime import datetime, time, timedelta
+from datetime import date, datetime, time, timedelta
 from decimal import Decimal
 
 HOUR = 3600
@@ -34,6 +38,8 @@ SHIFT_GAP = 2 * HOUR
 WEEKLY_REST = 36 * HOUR
 # CT art. 203: the hours worked beyond 68 a week are paid +100 % (R43).
 TIER_100_FROM = 68 * HOUR
+# CT art. 155: at most 80 overtime hours in a quarter (R48).
+QUARTER_LIMIT = 80
 
 WORK = "work"
 HOLIDAY = "holiday"
@@ -51,6 +57,22 @@ CODES = (HEX35, HEX100, NOCT, NOCT_HEX, FERIADO, DESCANSO)
 def hours(seconds):
     """Seconds as a Decimal number of hours, unrounded."""
     return Decimal(seconds) / Decimal(HOUR)
+
+
+def quarter(day):
+    """The first and last days of the calendar quarter of ``day``."""
+    first = date(day.year, 3 * ((day.month - 1) // 3) + 1, 1)
+    following = (
+        date(first.year + 1, 1, 1)
+        if first.month == 10
+        else date(first.year, first.month + 3, 1)
+    )
+    return first, following - timedelta(days=1)
+
+
+def format_hours(value):
+    """Hours in a message: 81, or 80.5 (two decimals at most)."""
+    return f"{value:.2f}".rstrip("0").rstrip(".")
 
 
 class Piece:

@@ -20,3 +20,8 @@ holidays and work on the weekly rest, on top of the Dominican payroll
 
 The module stays in Alpha until a Dominican labour lawyer and an accountant review the
 decisions: each company answers them with its own adviser.
+
+The sheet and the payslip warn when an employee's overtime hours exceed 80 in a calendar
+quarter; nothing is blocked. **Nómina › Informes › Horas extraordinarias (DGT-2)**
+lists, for a month, each employee with cédula, position and overtime hours per day and
+tier, as a printable report and as a spreadsheet.

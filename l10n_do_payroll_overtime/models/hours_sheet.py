@@ -102,6 +102,12 @@ class HoursSheet(models.Model):
         string="Attendances without check-out", compute="_compute_notes"
     )
     payslip_ids = fields.Many2many("hr.payslip", compute="_compute_payslip_ids")
+    quarter_warning = fields.Text(
+        string="Quarterly limit",
+        compute="_compute_quarter_warning",
+        help="Warning H-W1: more than 80 overtime hours in a calendar quarter, with "
+        "this sheet (CT art. 155). It does not block anything.",
+    )
 
     _employee_week_unique = models.Constraint(
         "unique (employee_id, week_start)",
@@ -298,6 +304,70 @@ class HoursSheet(models.Model):
                 for attendance in sheet._l10n_do_open_attendances()
             ]
             sheet.open_attendance_note = "\n".join(notes) or False
+
+    # Quarterly limit (R48) ---------------------------------------------------------
+
+    @api.model
+    def _l10n_do_quarter_overtime(
+        self, employee, company, day_from, day_to, extra=None
+    ):
+        """The overtime hours (DO_HEX35 and DO_HEX100) of the employee's
+        approved or paid sheets, and of the sheets ``extra``, on the days from
+        ``day_from`` to ``day_to``."""
+        results = (
+            self.env["l10n_do.payroll.hours.result"]
+            .sudo()
+            .search(
+                [
+                    ("sheet_id.employee_id", "=", employee.id),
+                    ("sheet_id.company_id", "=", company.id),
+                    ("date", ">=", day_from),
+                    ("date", "<=", day_to),
+                    ("code", "in", (engine.HEX35, engine.HEX100)),
+                    "|",
+                    ("sheet_id.state", "in", ("aprobada", "pagada")),
+                    ("sheet_id", "in", (extra or self.browse()).ids),
+                ]
+            )
+        )
+        return round(sum(results.mapped("hours")), 2)
+
+    @api.model
+    def _l10n_do_quarter_message(self, employee, total):
+        """H-W1, or None when the total is within the limit (R48)."""
+        if total <= engine.QUARTER_LIMIT:
+            return None
+        return self.env._(
+            "%(employee)s has %(hours)s overtime hours in the quarter; the limit "
+            "is %(limit)s (CT art. 155).",
+            employee=employee.name,
+            hours=engine.format_hours(total),
+            limit=engine.QUARTER_LIMIT,
+        )
+
+    @api.depends("result_ids", "employee_id", "week_start")
+    @api.depends_context("lang")
+    def _compute_quarter_warning(self):
+        """R48: each quarter the week touches, counted up to the week's end."""
+        for sheet in self:
+            messages = []
+            if sheet.employee_id and sheet.week_start and sheet.id:
+                quarters = {
+                    engine.quarter(sheet.week_start),
+                    engine.quarter(sheet.week_end),
+                }
+                for first, last in sorted(quarters):
+                    total = self._l10n_do_quarter_overtime(
+                        sheet.employee_id,
+                        sheet.company_id,
+                        first,
+                        min(last, sheet.week_end),
+                        extra=sheet,
+                    )
+                    message = self._l10n_do_quarter_message(sheet.employee_id, total)
+                    if message:
+                        messages.append(message)
+            sheet.quarter_warning = "\n".join(messages) or False
 
     # Classification (R41-R46) -------------------------------------------------------
 

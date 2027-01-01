@@ -43,6 +43,13 @@ class TestSpanish(DoOvertimeCase):
             choices,
             {"pago": "Pago", "descanso_compensatorio": "Descanso compensatorio"},
         )
+        self.assertEqual(
+            es.ref(f"{MODULE}.menu_dgt2").name, "Horas extraordinarias (DGT-2)"
+        )
+        self.assertEqual(
+            es.ref(f"{MODULE}.menu_dgt2").parent_id,
+            es.ref("l10n_do_payroll.menu_reports"),
+        )
         arch = sheet.get_view(es.ref(f"{MODULE}.hours_sheet_view_form").id)["arch"]
         self.assertIn('string="Aprobar"', arch)
         self.assertIn('string="Cargar asistencias"', arch)

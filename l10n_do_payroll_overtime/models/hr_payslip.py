@@ -63,6 +63,9 @@ class HoursPay:
     # Computation ---------------------------------------------------------------
 
     def _sheets(self, states):
+        """The employee's sheets of the given states whose week touches the
+        payslip's dates.
+        TODO(#336 question 8): off-cycle payslips (P2) should not read them."""
         slip = self.slip
         return (
             self.env["l10n_do.payroll.hours.sheet"]
@@ -83,7 +86,9 @@ class HoursPay:
         return self.slip.date_from <= day <= self.slip.date_to
 
     def _typed(self):
-        """Hours typed as payslip inputs of the items' codes (R47)."""
+        """Hours typed as payslip inputs of the items' codes (R47).
+        TODO(#336 question 1): the inputs are hours (test C11), priced at the
+        rate of the payslip's last day."""
         typed = defaultdict(Decimal)
         for line in self.slip.input_line_ids:
             if line.code in engine.CODES and line.amount:
@@ -129,7 +134,21 @@ class HoursPay:
             )
             for code, amount in typed.items():
                 hours[(code, slip.date_to)] += amount
+        self._check_quarter()
         return self._price(hours)
+
+    def _check_quarter(self):
+        """R48, H-W1: more than 80 overtime hours in the quarter of the
+        payslip's last day, up to that day."""
+        slip = self.slip
+        Sheet = self.env["l10n_do.payroll.hours.sheet"]
+        first, _last = engine.quarter(slip.date_to)
+        total = Sheet._l10n_do_quarter_overtime(
+            slip.employee_id, slip.company_id, first, slip.date_to
+        )
+        message = Sheet._l10n_do_quarter_message(slip.employee_id, total)
+        if message:
+            self.collector.warning("H-W1", message)
 
     def _read_sheet(self, sheet, hours):
         """Add the hours of the sheet's days inside the period (R47)."""
