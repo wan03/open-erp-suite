@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2027 open-erp-suite contributors
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<!-- R2 of specs/l10n_do_payroll_statutory_pay.md: the ordinary salary earned
+     before the suite was used, entered by payroll managers. -->
+<odoo>
+    <record id="salary_history_view_list" model="ir.ui.view">
+        <field name="name">l10n_do.payroll.salary.history.list</field>
+        <field name="model">l10n_do.payroll.salary.history</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="employee_id" />
+                <field name="month" />
+                <field name="amount" />
+                <field name="note" />
+                <field name="user_id" optional="hide" />
+                <field name="create_date" optional="hide" />
+                <field name="company_id" groups="base.group_multi_company" />
+            </list>
+        </field>
+    </record>
+    <record id="salary_history_view_form" model="ir.ui.view">
+        <field name="name">l10n_do.payroll.salary.history.form</field>
+        <field name="model">l10n_do.payroll.salary.history</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="employee_id" />
+                            <field name="month" />
+                            <field name="amount" />
+                        </group>
+                        <group>
+                            <field name="user_id" />
+                            <field name="create_date" />
+                            <field
+                                name="company_id"
+                                groups="base.group_multi_company"
+                            />
+                        </group>
+                    </group>
+                    <field name="note" placeholder="Source of the amount" />
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="salary_history_view_search" model="ir.ui.view">
+        <field name="name">l10n_do.payroll.salary.history.search</field>
+        <field name="model">l10n_do.payroll.salary.history</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="employee_id" />
+                <field name="month" />
+                <group>
+                    <filter
+                        name="group_employee"
+                        string="Employee"
+                        context="{'group_by': 'employee_id'}"
+                    />
+                </group>
+            </search>
+        </field>
+    </record>
+    <record id="action_salary_history" model="ir.actions.act_window">
+        <field name="name">Ordinary salary history</field>
+        <field name="res_model">l10n_do.payroll.salary.history</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Record the ordinary salary earned before this payroll was used
+            </p>
+            <p>
+                The Christmas salary, the average daily wage and other amounts add up the ordinary salary of past months. A month without a confirmed payslip takes its amount from here.
+            </p>
+        </field>
+    </record>
+    <menuitem
+        id="menu_salary_history"
+        name="Ordinary salary history"
+        parent="payroll.payroll_menu_configuration"
+        action="action_salary_history"
+        sequence="43"
+        groups="payroll.group_payroll_user"
+    />
+</odoo>
