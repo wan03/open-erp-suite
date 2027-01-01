@@ -16,7 +16,7 @@
   such pull request: the session that made the fix has no access to GitHub. Offer the
   fix to OCA/hr; once OCA releases a version that has it, drop this copy, give the
   catalogue entry `source = "oca"` and re-run `scripts/lock`.
-- Version: 19.0.1.4.5, above OCA's release, so that a database that has OCA's 19.0.1.4.3
+- Version: 19.0.1.4.6, above OCA's release, so that a database that has OCA's 19.0.1.4.3
   is updated to this copy. The fixes change no data and need no migration.
 
 ## The failure
@@ -74,9 +74,9 @@ creation date; `hr_holidays` alone loads its demo data on every date tried:
   the demo data's dates on ten creation dates; seen failing before the fix.
 - `i18n/es.po`: the 12 untranslated strings are translated; `tests/test_translations.py`
   (new) checks that every term of the module's `.pot` has a Spanish translation.
-- `__manifest__.py`: version 19.0.1.4.4 (19.0.1.4.5 since #339), `development_status`
-  Beta, "open-erp-suite contributors" added to the authors, `website` points to this
-  repository.
+- `__manifest__.py`: version 19.0.1.4.4 (19.0.1.4.5 since #339, 19.0.1.4.6 since
+  #341), `development_status` Beta, "open-erp-suite contributors" added to the authors,
+  `website` points to this repository.
 - `readme/USAGE.md`: a paragraph on the first and last planning lines;
   `readme/CONTRIBUTORS.md`; `pyproject.toml`, `CLEANROOM.md` and `VENDORED.md` (new).
 
@@ -142,3 +142,66 @@ Changes:
   the copy has its own version and calendar and that the first employee's working time
   lines and public holidays are the same records as before.
 - `__manifest__.py`: version 19.0.1.4.5; the tour in `web.assets_tests`.
+
+## Changing a planning line whose calendar has public holidays (issue #341)
+
+Changing or removing a planning line regenerates the employee's generated calendar, and
+with it the calendar's public holidays: the module deletes the copies that no longer
+apply and creates the new ones. Community's record rules on `resource.calendar.leaves`
+(`resource/security/resource_security.xml`) let an internal user write only time off of
+a resource; public holidays (no resource) need `base.group_erp_manager`, or
+`hr_holidays.group_hr_holidays_user` when `hr_holidays` is installed
+(`hr_holidays/security/hr_holidays_security.xml`). Creating a line already regenerated
+the calendar with `sudo()`; changing and removing one did it as the user.
+
+Reproduced in this container with Odoo Community 19.0, the module and its dependencies
+only, on an employee planned on two calendars that have public holidays:
+
+| User                                 | Change a line | Remove a line | Replace a line | Without public holidays |
+| ------------------------------------ | ------------- | ------------- | -------------- | ----------------------- |
+| HR manager (`hr.group_hr_manager`)   | AccessError   | AccessError   | AccessError    | works                   |
+| HR officer (`hr.group_hr_user`)      | AccessError   | AccessError   | AccessError    | works                   |
+| Employee (`base.group_user`), own    | AccessError   | AccessError   | AccessError    | AccessError             |
+| HR manager of another company        | AccessError   | works (1)     |                |                         |
+
+The `AccessError` of the managers and officers is on `resource.calendar.leaves`; the
+employee's is on `hr.employee.calendar` (change, remove) or `hr.employee` (replace, made
+through the employee), as their access rights say. Removing a line only fails when it
+changes the public holidays. (1) An HR manager could remove the only planning line of
+an employee of a company they have no access to: planning lines have no company rule,
+and with no line left the calendar is not regenerated.
+
+Changes:
+
+- `models/hr_employee.py`: `hr.employee.calendar.write()` and `unlink()` call
+  `hr.employee._regenerate_calendar_after_planning_change()`, which first checks that
+  the user may write the employees (`check_access("write")`: access rights and record
+  rules, the company rule among them), then regenerates as superuser.
+  `_regenerate_calendar()` and `copy_global_leaves()` now write only the calendar
+  generated for the employee: the calendar of the version the form works on, when it is
+  marked `auto_generate` (`_get_generated_calendar()`). Before, the check was on the
+  resource's calendar and the writes went to the version's. Community keeps the two
+  equal for the current version (the inverses of `hr.version.resource_calendar_id` and
+  `resource.resource.calendar_id`), but the employee form can work on another version
+  (`version_id` in the context): with a hand-made calendar on that version, its working
+  time was rewritten (seen in a test run with the old choice of calendar and `sudo()`).
+  Now that version gets a new generated calendar, as the current version did already,
+  and the public holidays go to the calendar that was regenerated.
+- Unchanged: creating a line (already with `sudo()`), the regeneration that follows a
+  change to a hand-made calendar's working time or public holidays
+  (`resource.calendar.write()`, still as the user), and the employee form, which still
+  has no Duplicate action, as in Community.
+- `tests/test_planning_change_rights.py` (new): as an HR manager, with calendars that
+  have public holidays, changing a line (directly and through the employee, calendar and
+  dates), removing one (directly and through the employee), replacing one in a single
+  save, and planning a period with the wizard; calendars made by hand are never
+  rewritten (the employee's, and another version's); an employee still gets the same
+  access errors and nothing changes; an HR officer changes, removes and replaces lines,
+  with and without public holidays; an HR manager of another company cannot change or
+  remove the lines; a tour
+  (`static/tests/tours/hr_employee_calendar_planning_remove_tour.esm.js`) removes a line
+  on the employee form.
+- `tests/test_employee_copy.py`: the tour of #339 uses calendars with public holidays
+  and checks the copy's holidays.
+- `readme/USAGE.md`: a paragraph on who may change a planning; `__manifest__.py`:
+  version 19.0.1.4.6.

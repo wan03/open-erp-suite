@@ -108,16 +108,21 @@ class TestEmployeeCopyTour(HttpCase, EmployeeCopyCommon):
     def test_duplicate_and_change_the_copy_on_screen(self):
         """#339: the web client's duplicate call (the one its Duplicate action
         makes) gives a copy with its own calendar; changing the copy's planning on
-        its form leaves the first employee's calendar alone."""
-        # Calendars without public holidays: only time off officers and access
-        # rights administrators may write those (Community's record rules).
+        its form leaves the first employee's calendar alone. #341: both calendars
+        have public holidays, which an HR manager may not write."""
         first = self.env["hr.employee"].create(
             {
                 "name": "Empleado Ficticio de Mañana",
-                "calendar_ids": [(0, 0, {"calendar_id": self.calendar_morning.id})],
+                "calendar_ids": [(0, 0, {"calendar_id": self.calendar1.id})],
             }
         )
-        self.calendar_afternoon.name = "Horario Ficticio de Tarde"
+        self.calendar2.name = "Horario Ficticio de Tarde"
+        self.assertTrue(self.calendar1.global_leave_ids)
+        self.assertTrue(self.calendar2.global_leave_ids)
+        self.assertEqual(
+            set(first.resource_calendar_id.global_leave_ids.mapped("name")),
+            {"Global Leave 1", "Global Leave 2"},
+        )
         first_lines = self.lines(first)
         self.authenticate(self.hr_manager.login, self.hr_manager.login)
         second_ids = self.make_jsonrpc_request(
@@ -138,21 +143,23 @@ class TestEmployeeCopyTour(HttpCase, EmployeeCopyCommon):
         )
         second = self.env["hr.employee"].browse(second_ids)
         self.assertEqual(len(second), 1)
-        self.assertCopyIsIndependent(
-            first, second, first_lines, planned=self.calendar_morning
-        )
+        self.assertCopyIsIndependent(first, second, first_lines)
         self.start_tour(
             f"/odoo/action-hr.open_view_employee_list_my/{second.id}",
             "hr_employee_calendar_planning_copy_tour",
             login=self.hr_manager.login,
         )
-        self.assertEqual(second.calendar_ids.calendar_id, self.calendar_afternoon)
+        self.assertEqual(second.calendar_ids.calendar_id, self.calendar2)
         self.assertEqual(
             working_hours(second.resource_calendar_id),
-            working_hours(self.calendar_afternoon),
+            working_hours(self.calendar2),
+        )
+        self.assertEqual(
+            set(second.resource_calendar_id.global_leave_ids.mapped("name")),
+            {"Global Leave 3"},
         )
         self.assertEqual(self.lines(first), first_lines)
         self.assertEqual(
             working_hours(first.resource_calendar_id),
-            working_hours(self.calendar_morning),
+            working_hours(self.calendar1),
         )
