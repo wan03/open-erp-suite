@@ -1,13 +1,15 @@
 # Copyright 2027 open-erp-suite contributors
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
-"""Browser journeys of step T1 (acceptance test F3 up to the confirmation;
-R77 with test E9's payee), in Spanish."""
+"""Browser journeys of steps T1 and T2 (acceptance test F3; R77 with test E9's
+payee), in Spanish."""
 
 from odoo import Command
 from odoo.tests import HttpCase, tagged
 from odoo.tools import mute_logger
 
-from .common import TERMINATION, DoTerminationData
+from .common import TERMINATION, D, DoTerminationData
+
+T = D(2026, 9, 30)
 
 
 @tagged("post_install", "-at_install")
@@ -31,9 +33,10 @@ class TestTours(DoTerminationData, HttpCase):
             cls.officer.group_ids = [Command.link(readonly.id)]
 
     def test_f3_officer_records_a_termination(self):
-        """F3 (R70, R71): the officer creates Ana's record, reads what each
-        reason pays, chooses "Desahucio ejercido por el empleador" and
-        confirms; the record keeps the officer as the one who chose."""
+        """F3 (R70, R71, R80): the officer creates Ana's record, reads what
+        each reason pays, chooses "Desahucio ejercido por el empleador",
+        confirms, and opens the draft settlement with net 507,530.72; the
+        record keeps the officer as the one who chose."""
         self.start_tour(
             "/odoo", "l10n_do_payroll_termination_tour", login="nomina_oficial"
         )
@@ -44,6 +47,8 @@ class TestTours(DoTerminationData, HttpCase):
         )
         self.assertEqual(record.notice_days_given, 0)
         self.assertTrue(record.reason_date)
+        self.assertEqual(record.settlement_id.state, "verify")
+        self.assertEqual(record.settlement_id.date_to, T)
 
     def test_r77_officer_enters_the_payee(self):
         """R77, E9: the officer records Tomás's death, is stopped by T-E5, adds

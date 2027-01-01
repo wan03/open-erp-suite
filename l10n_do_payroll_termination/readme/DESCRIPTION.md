@@ -1,5 +1,6 @@
-The termination record of a Dominican employment contract, on top of `l10n_do_payroll`.
-This first part covers:
+The termination of a Dominican employment contract and its settlement, on top of
+`l10n_do_payroll`, `l10n_do_payroll_christmas` and `l10n_do_payroll_vacation`. It
+covers:
 
 - one record per contract end under **Nómina › Terminaciones**: employee, the date the
   decision was communicated, the termination date, the notice days given, the date the
@@ -21,10 +22,31 @@ This first part covers:
   exit date, the kind of work and the salary;
 - access for payroll officers and managers only, as the payslips of `l10n_do_payroll`:
   other HR users, accountants and employees see no termination, and activities,
-  followers and messages of a termination go only to people who may read it.
-
-The settlement (notice, severance, economic assistance, late payment, the settlement
-payslip and its document) comes in a later version of this module.
+  followers and messages of a termination go only to people who may read it;
+- the settlement, a payslip "Liquidación RD" made and computed when the record is
+  confirmed, and confirmed later by the payroll officer: the salary of the last period
+  not paid yet, the notice not given, the severance, the economic assistance of art. 82,
+  the Christmas salary of the year less what was already paid of it, the vacation not
+  taken (with the days paid in advance and not taken deducted), the days of salary for a
+  payment planned after the legal deadline of ten days, and typed agreed amounts, with
+  TSS, AFP and ISR as on any payslip. The amounts come only from the reason chosen, the
+  dates and the salaries: each line keeps its days, daily value and article for the
+  document;
+- nothing paid twice: a settlement does not pay again the salary of a confirmed payslip
+  or of a vacation pay, the vacation days already paid, a Christmas salary already paid
+  or, with `l10n_do_payroll_overtime`, the hours of a sheet already paid; a second
+  settlement of the same employee and end is refused, and a regular payslip of the
+  period it replaces is refused while it is not confirmed. A settlement reversed can be
+  made again, and the record can then take another reason;
+- the TSS exit (change `SA`) recorded on the termination date when the settlement is
+  confirmed, with the end of the employee's contract; both are undone if the settlement
+  is reversed;
+- the record follows its settlement: "Liquidada" once it is confirmed, "Pagada" once its
+  net pay is reconciled with a payment, with the payment date. Paid after the deadline,
+  the record counts the late days and makes their complement;
+- the net pay owed to the payees of a worker's death, in their shares;
+- the settlement document "Liquidación de prestaciones laborales" and, on request, the
+  Christmas salary statement of `l10n_do_payroll_christmas`.
 
 The module stays "Alpha" until the decisions and readings it relies on are reviewed by a
 Dominican labour lawyer and an accountant; each company answers the legal decisions with

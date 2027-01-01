@@ -163,7 +163,7 @@ class HrPayslip(models.Model):
     def _l10n_do_unpaid_vacation_warnings(self, collector):
         """R55, R57: a regular payslip takes the days of the vacations of its
         period out of the pay; one of them that no payslip pays adds V-W1."""
-        # TODO: question 4 on the issue: V-W1 on the regular payslip too.
+        # Issue #344, question 4 (as built): V-W1 on the regular payslip too.
         self.ensure_one()
         if self._l10n_do_offcycle():
             return
@@ -242,7 +242,7 @@ class HrPayslip(models.Model):
             "date_from": pay_date,
             "date_to": pay_date,
         }
-        # TODO: question 3 on the issue: paid before the period starts, the
+        # Issue #344, question 3 (as built): paid before the period starts, the
         # payslip advances no salary.
         if period_start <= eve and pay_date >= period_start:
             values.update(

@@ -1,7 +1,7 @@
 /* Copyright 2027 open-erp-suite contributors
  * License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
  *
- * Browser journeys of specs/l10n_do_payroll_statutory_pay.md, step T1, in
+ * Browser journeys of specs/l10n_do_payroll_statutory_pay.md, steps T1 and T2, in
  * Spanish. The Python side (tests/test_tours.py) prepares the data and checks
  * what the journeys saved.
  */
@@ -89,8 +89,8 @@ function chooseRadio(field, label, content) {
 
 /* Acceptance test F3, the part of step T1 (R70, R71): the payroll officer
  * opens Nómina › Terminaciones, creates Ana's record, reads the table of what
- * each reason pays, chooses "Desahucio ejercido por el empleador" and
- * confirms. */
+ * each reason pays, chooses "Desahucio ejercido por el empleador",
+ * confirms, and opens the draft settlement with net 507,530.72 (step T2). */
 registry.category("web_tour.tours").add("l10n_do_payroll_termination_tour", {
     steps: () => [
         ...openTerminations(),
@@ -153,6 +153,26 @@ registry.category("web_tour.tours").add("l10n_do_payroll_termination_tour", {
             trigger:
                 ".o_form_view .o_form_statusbar button[name=action_print_certificate]:contains(Certificado de trabajo)",
         },
+        {
+            content: "La liquidación en borrador, con su neto",
+            trigger: ".o_form_view .o_l10n_do_open_settlement:contains(507,530.72)",
+            run: "click",
+        },
+        {
+            content: "La nómina de liquidación está calculada, sin confirmar",
+            trigger:
+                ".o_form_view .o_statusbar_status .o_arrow_button_current[data-value=verify]",
+        },
+        {
+            content: "Abrir el cálculo",
+            trigger: ".o_form_view .o_notebook_headers a[name=computation]",
+            run: "click",
+        },
+        {
+            content: "El neto de la liquidación",
+            trigger:
+                ".o_form_view .o_field_widget[name=dynamic_filtered_payslip_lines] tr:contains(DO_NETO):contains(507,530.72)",
+        },
     ],
 });
 
@@ -168,6 +188,11 @@ registry.category("web_tour.tours").add("l10n_do_payroll_termination_payee_tour"
             content: "Ningún ordinal está elegido",
             trigger:
                 ".o_form_view .o_field_widget[name=art82_ordinal]:not(:has(input:checked))",
+        },
+        {
+            content: "Los ordinales se muestran solo con su número",
+            trigger:
+                ".o_form_view .o_field_widget[name=art82_ordinal]:has(label:contains(Ordinal 5)):not(:has(label:contains(cierre)))",
         },
         ...chooseRadio(
             ".o_form_view .o_field_widget[name=art82_ordinal]",

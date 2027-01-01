@@ -26,7 +26,9 @@ It covers:
   used first by the next vacation pay;
 - unused vacation on termination, with the proportional part of the year in progress
   as the company decides (decision D20), as the pay item `DO_VAC_NOD` a settlement
-  payslip uses.
+  payslip uses, posted to account 61010400 as the vacation pay. The days of a vacation
+  approved for after the termination date and not paid are paid out; the days paid in
+  advance are not paid again.
 
 It adds two small hooks to `l10n_do_payroll`: the leave types whose days come out of the
 paid time, and the days of a leave that stay paid (the public holidays inside a

@@ -412,7 +412,7 @@ class HrLeave(models.Model):
         approval, editing it and approving it again, so the check compares the
         days of the last approval with the days when the vacation is approved,
         refused or cancelled again."""
-        # TODO: question 2 on the issue: the change is refused rather than
+        # Issue #344, question 2 (as built): the change is refused rather than
         # corrected on a later payslip.
         if not DAY_FIELDS & set(vals) or self.env.context.get("l10n_do_vacation_sync"):
             return super().write(vals)
@@ -546,7 +546,7 @@ class HrLeave(models.Model):
     def _l10n_do_service_year_of(self, day):
         """The service year in progress on ``day``: (start, end) between two
         anniversaries of the service start (R3), or None."""
-        # TODO: question 6 on the issue: this reading of the service year.
+        # Issue #344, question 6 (as built): this reading of the service year.
         self.ensure_one()
         employee = self.employee_id.sudo()
         version = employee.l10n_do_version_on(day)
@@ -602,7 +602,7 @@ class HrLeave(models.Model):
                         ),
                     )
                 )
-        # TODO: question 4 on the issue: V-W1 on the leave form too.
+        # Issue #344, question 4 (as built): V-W1 on the leave form too.
         if (
             self.state == "validate"
             and not self._l10n_do_payment_counts()

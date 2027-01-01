@@ -10,7 +10,7 @@
   `standards/role-impl.md` requires)
 - Spec session: 644a9bb7-26d8-47af-ac9b-d9db23cf2bd2, 2027-01-01 (issue #312)
 - Implementation session(s): 1f2b10b2-f774-4a3d-856f-2c765f2c1bcf, 2027-01-01 (issue
-  #344)
+  #344); e9b9e8ac-9105-4627-af27-63ccd58bf13e, 2027-01-01 (issue #351: the vacation payout after T (R62), the account of `DO_VAC_NOD` (R83) and, for this module, step F1 (R90-R92), from the spec @ 9a133ca420b008e6ea27765644c82e30d4b1f2d4)
 - Reused code: none copied. The module inherits this repository's `l10n_do_payroll`
   (AGPL-3), OCA `payroll` 19.0 (LGPL-3) and Odoo Community 19.0 `hr_holidays` (LGPL-3).
   The vacation plan spreadsheet uses `xlsxwriter`, already required by Odoo Community.

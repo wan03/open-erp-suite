@@ -62,7 +62,7 @@ class PayrollVacationPay(models.TransientModel):
 
     @api.model_create_multi
     def create(self, vals_list):
-        # TODO: question 7 on the issue: OCA's record rules still limit which
+        # Issue #344, question 7 (as built): OCA's record rules still limit which
         # employees' payslips an officer may create.
         if not self.env.su and not self.env.user.has_group(PAYROLL_USER):
             raise AccessError(self.env._("Only payroll officers pay vacations."))

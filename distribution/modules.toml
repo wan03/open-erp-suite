@@ -1133,12 +1133,13 @@ source = "suite"
 licence = "AGPL-3"
 covers = "Dominican payroll: dated legal figures, legal decisions, employee TSS and ISR data, monthly and fortnightly payslips with TSS, INFOTEP and ISR, part months and leave, locked payslips with reversal and correction, entries on the l10n_do chart, payroll-only access, the pay stub"
 
-# Survey H8, step T1 of specs/l10n_do_payroll_statutory_pay.md (issue #345):
-# termination records, AGPL-3; in no profile yet.
+# Survey H8, steps T1 (issue #345) and T2 (issue #351) of
+# specs/l10n_do_payroll_statutory_pay.md: termination records and the settlement,
+# AGPL-3; in no profile yet.
 [module.l10n_do_payroll_termination]
 source = "suite"
 licence = "AGPL-3"
-covers = "Dominican termination records: the reason a person chooses and who chose it, checks before confirming, payees of a worker's death, the work certificate, payroll-only access"
+covers = "Dominican termination: the reason a person chooses and who chose it, checks before confirming, payees of a worker's death, the settlement with notice, severance, assistance, vacation and Christmas salary paid once, late days, the TSS exit, the settlement document and the work certificate, payroll-only access"
 
 # Statutory pay V1 and V2 (issue #344): Dominican vacation, AGPL-3; in no profile yet.
 [module.l10n_do_payroll_vacation]
