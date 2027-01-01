@@ -172,7 +172,7 @@ prefix, no Enterprise app name; none exists in OCA [checked in the survey's OCA 
   the last payslip of its month. Sums over a month equal, line by line, a single monthly
   payslip with the same items (test A6).
 - **R9. Salary paid in advance.** When an off-cycle payslip pays salary for days of a
-  regular period (the salary earned before a vacation, R49), the regular payslip of that
+  regular period (the salary earned before a vacation, R56), the regular payslip of that
   period pays its salary as usual and adds the line `DO_SAL_ADEL` "Salario pagado por
   adelantado" with the opposite amount, carrying the same flags as `DO_SAL` (our
   design).
@@ -618,16 +618,22 @@ The cédulas have valid check digits (as H3's fixtures, S10) and belong to no on
    (commission case) line by line.
 7. (R10) A fresh company with no decision answered: Ana's Christmas payslip of test B1
    computes (it needs no decision); test B3's stops naming D11.
+8. (R90) A user with only `hr.group_hr_user` gets an access error reading Ana's
+   Christmas payslip of test B1, Eva's hours sheet of test C1 or Ana's termination
+   record of test E1. A payroll officer (`group_payroll_user`) can read and confirm
+   them, but answering D11, entering a salary history month (R2) or creating a "Saldo
+   inicial" allocation (R52) gives an access error; a payroll manager can do all three.
+   (Needs H3 I9.)
 
 ### B. Christmas salary
 
 Ana, Eva and Tomás have history for January to November 2026 at their wage unless
 stated; the Christmas payslips have pay date 2026-12-18.
 
-1. (R21, R22, R26) A run "Navidad 2026" with Ana: her payslip shows the year's ordinary
-   salary 720,000.00 (11 months of history and December projected at 60,000.00, N-I2), ÷
-   12 = `DO_NAV` 60,000.00; no SFS, AFP, ISR or INFOTEP line; net 60,000.00 (survey
-   Example E).
+1. (R20, R21, R22, R26) A run "Navidad 2026" with Ana: her payslip shows the year's
+   ordinary salary 720,000.00 (11 months of history and December projected at 60,000.00,
+   N-I2), ÷ 12 = `DO_NAV` 60,000.00; no SFS, AFP, ISR or INFOTEP line; net 60,000.00
+   (survey Example E).
 2. (R21, R27) A leaver on 2026-07-31 with 60,000.00 a month from January: 420,000.00 ÷
    12 = 35,000.00 (survey Example E); the "Constancia de salario de Navidad" printed at
    termination shows 35,000.00.
@@ -676,9 +682,10 @@ stated; the Christmas payslips have pay date 2026-12-18.
 Eva unless stated, hourly rate 47,660.00 ÷ 23.83 ÷ 8 = 250.00. Times are local. A week
 is named by its Monday. Sheets are approved unless stated.
 
-1. (R42, R43) Week 2026-03-02: Monday to Wednesday 08:00–12:00 and 13:00–19:00, Thursday
-   and Friday 08:00–12:00 and 13:00–17:00, Saturday 08:00–12:00 (50 hours). W = 6, D =
-   6: 6 hours `DO_HEX35` = 2,025.00, with either D14 option and without needing D14.
+1. (R6, R42, R43) Week 2026-03-02: Monday to Wednesday 08:00–12:00 and 13:00–19:00,
+   Thursday and Friday 08:00–12:00 and 13:00–17:00, Saturday 08:00–12:00 (50 hours). W =
+   6, D = 6: 6 hours `DO_HEX35` = 2,025.00, with either D14 option and without needing
+   D14.
 2. (R42, D14) Week 2026-03-09: Monday 08:00–12:00 and 13:00–21:00 (12 h), Tuesday
    08:00–12:00 (4 h), Wednesday to Friday 8 h, Saturday 4 h (44 hours). D = 4 > W = 0:
    computing the March payslip stops naming D14. `semanal`: no overtime;
@@ -728,21 +735,21 @@ is named by its Monday. Sheets are approved unless stated.
    (service year 2025); for 2026-01-04, Ana 18 days (5 years). Tomás with unpaid leave
    on 9–13 March 2026 still gets 14 days on 2027-01-01. Running the job twice creates
    nothing more.
-2. (R54) Vacation pay: Tomás 14 days 35,249.69 (60,000.00 ÷ 23.83 = 2,517.834662 × 14);
-   Ana 18 days 45,321.02; 8 days 20,142.68 (survey Example F).
+2. (R5, R54) Vacation pay: Tomás 14 days 35,249.69 (60,000.00 ÷ 23.83 = 2,517.834662 ×
+   14); Ana 18 days 45,321.02; 8 days 20,142.68 (survey Example F).
 3. (R54) Raise: Rosa's vacation of 14 days from 2026-08-03, wage 66,000.00 since
    2026-07-01: 38,774.65.
-4. (R53, R55–R57, D18) A leave that crosses two periods: Tomás, 14 days from Monday
-   2026-07-20. With D18 `medio_dia` it ends Wednesday 2026-08-05 (10.5 days in July, 3.5
-   in August); with `dia_completo`, Tuesday 2026-08-04 (11 and 3). "Pagar vacaciones"
-   with an off-cycle payslip dated 2026-07-17: salary 1–19 July 34,800.00 (116 of 200
-   scheduled hours) + `DO_VAC` 35,249.69; SFS 2,129.51; AFP 2,010.43; ISR 5,377.80; net
-   60,531.95. July's regular payslip: `DO_SAL` 34,800.00 and `DO_SAL_ADEL` −34,800.00,
-   no withholding, net 0.00. August's regular payslip with `medio_dia`: salary 51,063.83
-   (160 of 188 hours); SFS 1,552.34; AFP 1,465.53; ISR 2,004.14; net 46,041.82; with
-   `dia_completo`: salary 53,617.02 (168 of 188 hours); SFS 1,629.96; AFP 1,538.81; ISR
-   2,364.49; net 48,083.76. With D7 `no` the off-cycle payslip has SFS 1,057.92, AFP
-   998.76, ISR 5,794.45, net 62,198.56.
+4. (R9, R53, R55–R57, R59, D18) A leave that crosses two periods: Tomás, 14 days from
+   Monday 2026-07-20. With D18 `medio_dia` it ends Wednesday 2026-08-05 (10.5 days in
+   July, 3.5 in August); with `dia_completo`, Tuesday 2026-08-04 (11 and 3). "Pagar
+   vacaciones" with an off-cycle payslip dated 2026-07-17: salary 1–19 July 34,800.00
+   (116 of 200 scheduled hours) + `DO_VAC` 35,249.69; SFS 2,129.51; AFP 2,010.43; ISR
+   5,377.80; net 60,531.95. July's regular payslip: `DO_SAL` 34,800.00 and `DO_SAL_ADEL`
+   −34,800.00, no withholding, net 0.00. August's regular payslip with `medio_dia`:
+   salary 51,063.83 (160 of 188 hours); SFS 1,552.34; AFP 1,465.53; ISR 2,004.14; net
+   46,041.82; with `dia_completo`: salary 53,617.02 (168 of 188 hours); SFS 1,629.96;
+   AFP 1,538.81; ISR 2,364.49; net 48,083.76. With D7 `no` the off-cycle payslip has SFS
+   1,057.92, AFP 998.76, ISR 5,794.45, net 62,198.56.
 5. (R55) The same vacation paid on Tomás's June regular payslip instead: June SFS
    2,895.59, AFP 2,733.67, ISR 10,988.05, net 78,632.38; July's regular payslip pays
    salary 34,800.00, SFS 1,057.92, AFP 998.76, ISR 0.00, net 32,743.32; no V-W1. Paying
@@ -757,6 +764,10 @@ is named by its Monday. Sheets are approved unless stated.
    V-W4.
 8. (R61, R50) The 2027 plan lists Tomás with cédula, position and his planned leave; the
    "Vacaciones" leave type has TSS code `VC`.
+9. (R52) A payroll manager creates for Bruno a "Saldo inicial" allocation of 5 days with
+   the note "Saldo al 31/12/2025 del registro anterior": the allocation is of type
+   "Vacaciones" with 5.00 days remaining. Saving it without a note fails; a second
+   "Saldo inicial" allocation for Bruno is refused.
 
 ### E. Termination
 
@@ -764,11 +775,11 @@ Unless stated, the termination record is confirmed by the payroll officer, notic
 given are 0, and each employee has history at the wage for every month needed and has
 taken all vacation allocations except as stated.
 
-1. (R71, R72, R80, R82; survey Example H) Ana, `desahucio_empleador` communicated and
-   effective 2026-09-30 (service 5 years, 8 months, 27 days), her 18 days of 2026 all
-   taken. Settlement: salary 60,000.00; notice 28 days 70,499.37; severance 5 × 23 + 13
-   = 128 days 322,282.84; Christmas salary 540,000.00 ÷ 12 = 45,000.00; vacation payout
-   9 days (8 months and 27 days since the last anniversary: "more than 8 months")
+1. (R62, R71, R72, R80, R82; survey Example H) Ana, `desahucio_empleador` communicated
+   and effective 2026-09-30 (service 5 years, 8 months, 27 days), her 18 days of 2026
+   all taken. Settlement: salary 60,000.00; notice 28 days 70,499.37; severance 5 × 23 +
+   13 = 128 days 322,282.84; Christmas salary 540,000.00 ÷ 12 = 45,000.00; vacation
+   payout 9 days (8 months and 27 days since the last anniversary: "more than 8 months")
    22,660.51; SFS 2,512.88; AFP 2,372.36; ISR 8,026.76; net 507,530.72. Exempt income:
    code 01 45,000.00, code 02 392,782.21. Ana's version ends on 2026-09-30 and a TSS
    change `SA` dated 2026-09-30 exists. With D7 `no`: SFS 1,824.00; AFP 1,722.00; ISR
@@ -808,10 +819,11 @@ taken all vacation allocations except as stated.
    `dias_calendario`: salary 20,000.00 (10 of 15 days); notice 70,562.54; severance
    85,683.09; Christmas 11,666.67; ISR 1,173.50; net 209,247.11. A draft regular payslip
    for 1–15 March is refused (T-E6).
-7. (R74, D21; exact limits) Sofía, `desahucio_empleador` effective 2026-06-30 (exactly 6
-   months): notice 7 days 11,749.90; severance with `mayor` 13 days 21,821.23, with
-   `menor` 6 days 10,071.34; Christmas 20,000.00; vacation 6 days 10,071.34; SFS
-   1,522.17; AFP 1,437.05; ISR 1,864.07; net 98,819.18 (`mayor`) or 87,069.29 (`menor`).
+7. (R7, R74, D21; exact limits) Sofía, `desahucio_empleador` effective 2026-06-30
+   (exactly 6 months): notice 7 days 11,749.90; severance with `mayor` 13 days
+   21,821.23, with `menor` 6 days 10,071.34; Christmas 20,000.00; vacation 6 days
+   10,071.34; SFS 1,522.17; AFP 1,437.05; ISR 1,864.07; net 98,819.18 (`mayor`) or
+   87,069.29 (`menor`).
 8. (R75, D23) Marta, `art82` ordinal 5 (closure approved, reference "Resolución de
    prueba 001"), effective 2026-09-30 (2 years, 7 months): no notice or severance;
    assistance `fraccion_por_analogia` 2 × 15 + 10 = 40 days 83,927.82, or
@@ -851,15 +863,20 @@ taken all vacation allocations except as stated.
     without one fails with T-E1; attaching a dismissal letter or filling other fields
     does not set a reason; the record shows the user and moment of the choice, and after
     confirmation writing the reason fails.
-16. (R81) Ana's "Certificado de trabajo" contains "04/01/2021", "30/09/2026", her
+16. (R13, R81) Ana's "Certificado de trabajo" contains "04/01/2021", "30/09/2026", her
     position and "60,000.00", and does not contain the reason or the severance amount.
     The settlement PDF contains "2,517.834662", "70,499.37", "CT art. 80" and the name
     of the user who chose the reason.
+17. (R83, R12) Ana's test E1 settlement posts debit 61011100 392,782.21 (notice and
+    severance), 61010200 45,000.00 and 61010400 22,660.51, with the salary of 60,000.00
+    and the withholdings of 12,912.00 posted as H3 posts them, and credit 21010600
+    507,530.72 (partner Ana). Test E2's complement posts debit 61010700 7,553.50 and
+    credit 21010600 7,553.50. (Needs H3 I8.)
 
 ### F. Browser tours
 
-1. (R26, R23; tour) The payroll manager answers D11 with `minimo_empresa`; the payroll
-   officer creates "Navidad 2026" for 2026-12-18, sees Ana 60,000.00 and Gerardo
+1. (R23, R26, R91; tour) The payroll manager answers D11 with `minimo_empresa`; the
+   payroll officer creates "Navidad 2026" for 2026-12-18, sees Ana 60,000.00 and Gerardo
    137,448.00, and confirms the run; all texts in Spanish.
 2. (R40, R46; tour) The payroll officer opens Eva's sheet for the week of 2026-03-09,
    records "Pago" for the Sunday row, approves it, and sees the hours on her March
@@ -884,13 +901,13 @@ different modules or files and can run at the same time.
 | P1   | `l10n_do_payroll`             | Ordinary salary with proration, salary history, service, average daily wage (D22), daily rate, proportional tables           | R1–R7, R10 (D22), R13                | A1–A5                 | H3 I4 (built)                                 | P2, O1, V1   |
 | P2   | `l10n_do_payroll`             | Off-cycle payslips, the month so far, `DO_SAL_ADEL`, settlement as last payslip                                              | R8, R9                               | A6                    | H3 I5 (part of a month); H3 I7 for fortnights | P1, O1, V1   |
 | O1   | `l10n_do_payroll_overtime`    | Hours sheets, kinds of time, overtime tiers, night, holiday, rest, D14–D17, payslip inputs                                   | R40–R47, R12                         | C1–C9, C11, C12       | H3 I4 (built)                                 | P1, P2, V1   |
-| V1   | `l10n_do_payroll_vacation`    | Leave type, anniversaries and allocations, opening balance, day counting (D18), checks, plan                                 | R50–R53, R60, R61                    | D1, D7, D8            | H3 I4, I5 (leave types)                       | P1, P2, O1   |
+| V1   | `l10n_do_payroll_vacation`    | Leave type, anniversaries and allocations, opening balance, day counting (D18), checks, plan                                 | R50–R53, R60, R61                    | D1, D7–D9             | H3 I4, I5 (leave types)                       | P1, P2, O1   |
 | N1   | `l10n_do_payroll_christmas`   | Structure, amount, projection, cap (D11), extra, tax limit (D12), run, leavers (D13), complement                             | R20–R31                              | B1–B12, A7            | P1, P2                                        | V2, T1, O2   |
 | V2   | `l10n_do_payroll_vacation`    | Vacation pay, "Pagar vacaciones", salary before the vacation, removal from regular pay, D19, payout                          | R54–R59, R62                         | D2–D6                 | P1, P2, V1                                    | N1, T1, O2   |
 | O2   | `l10n_do_payroll_overtime`    | Quarterly limit, DGT-2 list                                                                                                  | R48                                  | C10, C13              | O1                                            | N1, V2, T1   |
 | T1   | `l10n_do_payroll_termination` | Termination record, reasons, the no-default choice, checks, payees, documents without amounts                                | R70–R72, R77, R79, R81 (certificate) | E12, E15              | P1                                            | N1, V2, O2   |
 | T2   | `l10n_do_payroll_termination` | Settlement: notice, severance, assistance, D21, D23–D25, late days, vacation payout, Christmas, TSS `SA`, settlement PDF     | R73–R76, R78, R80–R82                | E1–E11, E13, E14, E16 | N1, V2, T1                                    | —            |
-| F1   | all four                      | Accounting mapping (Appendix B), access rights, Spanish translations, browser tours, readmes, `docs/module-names.md` entries | R31, R83, R90–R92                    | B13, F1–F3            | T2, O2; H3 I8, I9                             | —            |
+| F1   | all four                      | Accounting mapping (Appendix B), access rights, Spanish translations, browser tours, readmes, `docs/module-names.md` entries | R31, R83, R90–R92                    | A8, B13, E17, F1–F3   | T2, O2; H3 I8, I9                             | —            |
 
 P1, P2, O1 and V1 can start together. After P1 and P2, N1 and V2 (after V1) and T1 can
 run in parallel with O2. T2 waits for N1, V2 and T1. F1 is last. H3's pending items I5
