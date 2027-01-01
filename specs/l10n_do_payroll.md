@@ -224,10 +224,13 @@ H-items.
 
 - **R28.** Identity of an employee, using Community fields: **cédula**
   (`identification_id`), **NSS** (`ssnid`) and **pasaporte** (`passport_id`). A cédula
-  is 11 digits, stored without dashes, with a valid check digit (the check of
-  `stdnum.do.cedula`; `python-stdnum` is already a requirement of Community) [S27]. The
-  NSS is kept as digits; H3 does not check its length (our design; H4 checks it against
-  the TSS layout).
+  is 11 digits, stored without dashes. Its check digit is the check of
+  `stdnum.do.cedula` (`python-stdnum` is already a requirement of Community) [S27]; a
+  cédula that fails it is still used, with a warning (R70): TSS's own templates do not
+  check the digit, keep a list of real cédulas that fail it, and accept TSS's
+  identifiers for foreigners as cédulas (`l10n_do_payroll_filings` R48 and Q2; issue
+  #333). The NSS is kept as digits; H3 does not check its length (our design; H4 checks
+  it against the TSS layout).
 - **R29.** **Tamaño de la empresa (CNS)**: the company's size tier as a dated company
   figure (`DO_COMPANY_SIZE`, values `grande`, `mediana`, `pequena`, `micro`). The setup
   page explains the CNS-01-2025 criteria (workers or gross annual sales; the higher tier
@@ -424,8 +427,11 @@ the payslip and, summed up, on the pay run.
 - **R69.** Missing figure or decision: the computation stops (R11, R21); no payslip is
   left half computed.
 - **R70.** **Identity**: an employee with none of cédula, NSS or passport → error D-C1.
-  A cédula with a wrong check digit or not 11 digits → error D-C2. A cédula but no NSS →
-  warning D-C3 (TSS can identify the worker by cédula, survey §3.1). Only a passport and
+  A cédula that is not 11 digits, or has anything but digits once dashes and spaces are
+  taken out (R28) → error D-C2. An 11-digit cédula whose check digit fails → warning
+  D-C10, which names the employee and asks to compare the number with the identity
+  document; the payslip can be confirmed (issue #333). A cédula but no NSS → warning
+  D-C3 (TSS can identify the worker by cédula, survey §3.1). Only a passport and
   "cotiza" = yes → warning D-C4 (a foreign worker with legal residence has an NSS, TSS
   FAQ q.21) [S1].
 - **R71.** **Minimum wage**: for a version with 30 or more weekly hours (its working
@@ -775,7 +781,9 @@ Ana, monthly, March 2026 (192 scheduled hours, no holiday) unless stated.
 ### Checks
 
 30. (R70) An employee with no cédula, NSS or passport: confirming fails with D-C1. With
-    cédula `99900000012`: D-C2. With a valid cédula and no NSS: warning D-C3, confirm
+    cédula `99900000012` (wrong check digit) and no NSS: warnings D-C10 and D-C3,
+    confirm succeeds. With cédula `9990000001`, `999000000111` or `999000000AB`:
+    confirming fails with D-C2. With a valid cédula and no NSS: warning D-C3, confirm
     succeeds.
 31. (R71, survey example I) A version from 2026-03-01 with wage 27,000.00 at the medium
     company: saving shows the banner; the March 2026 payslip has error D-C5 naming
@@ -1092,6 +1100,8 @@ Messages (placeholders in `{}`):
   descuentos."
 - **D-C8** "{empleado} ya tiene una nómina confirmada para este período: {número}."
 - **D-C9** "El contenido de esta nómina cambió después de confirmarla."
+- **D-C10** "El dígito verificador de la cédula {cédula} de {empleado} no es el
+  esperado. Compare el número con el documento de identidad."
 - **D-W1** "Se usó una cifra provisional: «{nombre}» desde el {fecha} ({fuente}).
   Confirme si ya se publicó la cifra definitiva."
 - **D-W2** "La cifra «{nombre}» no se ha revisado desde el {fecha}. Confirme que sigue

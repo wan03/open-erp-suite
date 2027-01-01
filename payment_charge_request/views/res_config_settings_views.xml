@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 open-erp-suite contributors
+     License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl). -->
+<odoo>
+    <!-- R55, R56, R60, R100: the "Charges" group of the Invoicing settings. -->
+    <record id="res_config_settings_view_form_charge" model="ir.ui.view">
+        <field name="name">res.config.settings.form.charge</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="account.res_config_settings_view_form" />
+        <field name="arch" type="xml">
+            <block id="pay_invoice_online_setting_container" position="after">
+                <block title="Charges" id="payment_charge_request_settings">
+                    <setting
+                        id="charge_invoice_policy_setting"
+                        string="Charge invoice policy"
+                        help="What fiscal document follows a payment that no invoice covers."
+                    >
+                        <field name="charge_invoice_policy" widget="radio" />
+                        <div class="text-muted small mt-2 o_charge_policy_sources">
+                            <div>
+                                <strong>Invoice and post:</strong>
+                                DGII, official answer to a question of May 2026 (Reglamento 293-11, art. 7): a partial or full collection makes the ITBIS due.
+                            </div>
+                            <div>
+                                <strong>Draft invoice:</strong>
+                                Our design: like the previous one, with a review before issuing.
+                            </div>
+                            <div>
+                                <strong>Invoice later:</strong>
+                                DGII, answer to a question of February 2025: the advance is invoiced when the service is performed. Standard Community behaviour.
+                            </div>
+                        </div>
+                        <div
+                            class="alert alert-warning mt-2 mb-0 o_charge_policy_advice"
+                            role="alert"
+                        >
+                            Ask your accountant. Only a formal consultation with DGII gives a binding answer.
+                        </div>
+                        <div class="mt-2" invisible="not charge_policy_chosen_text">
+                            <field
+                                name="charge_policy_chosen_text"
+                                class="o_charge_policy_chosen"
+                            />
+                            <button
+                                name="action_charge_policy_history"
+                                type="object"
+                                string="History"
+                                class="btn-link"
+                                icon="fa-history"
+                            />
+                        </div>
+                    </setting>
+                    <setting
+                        id="charge_product_setting"
+                        string="Product of charges without order"
+                        help="The product of the invoices of charges without order."
+                    >
+                        <field name="charge_product_id" />
+                        <div class="mt-1">
+                            <span class="text-muted">Taxes: </span>
+                            <field
+                                name="charge_product_tax_ids"
+                                widget="many2many_tags"
+                            />
+                        </div>
+                        <field name="charge_product_without_tax" invisible="1" />
+                        <div
+                            class="alert alert-warning mt-2 mb-0 o_charge_product_no_tax"
+                            role="alert"
+                            invisible="not charge_product_without_tax"
+                        >
+                            This product has no tax: the invoices of charges without order will carry no tax.
+                        </div>
+                    </setting>
+                    <setting
+                        id="charge_accounting_user_setting"
+                        string="Accounting contact for charges"
+                        help="Receives the accounting tasks of charges; empty: the charge's salesperson."
+                    >
+                        <field name="charge_accounting_user_id" />
+                    </setting>
+                    <setting
+                        id="charge_validity_setting"
+                        string="Default validity (days)"
+                        help="0: no expiry."
+                    >
+                        <field name="charge_default_validity_days" />
+                    </setting>
+                    <setting id="charge_reminder_setting" string="Automatic reminders">
+                        <field name="charge_reminder_auto" />
+                        <div class="mt-2" invisible="not charge_reminder_auto">
+                            <div>
+                                <label
+                                    for="charge_reminder_days"
+                                    class="o_light_label me-2"
+                                />
+                                <field name="charge_reminder_days" class="w-auto" />
+                            </div>
+                            <div>
+                                <label
+                                    for="charge_reminder_before_expiry_days"
+                                    class="o_light_label me-2"
+                                />
+                                <field
+                                    name="charge_reminder_before_expiry_days"
+                                    class="w-auto"
+                                />
+                            </div>
+                        </div>
+                    </setting>
+                    <setting
+                        id="charge_receipt_setting"
+                        string="Send a receipt to the customer"
+                    >
+                        <field name="charge_customer_receipt" />
+                    </setting>
+                    <setting
+                        id="charge_paid_activity_setting"
+                        string="Activity on payment"
+                    >
+                        <field name="charge_paid_activity" />
+                    </setting>
+                    <setting
+                        id="charge_expired_activity_setting"
+                        string="Activity on expiry"
+                    >
+                        <field name="charge_expired_activity" />
+                    </setting>
+                </block>
+            </block>
+        </field>
+    </record>
+</odoo>

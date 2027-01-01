@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 open-erp-suite contributors
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<!-- R78: the daily integrity check of the payslips of the last 13 months. -->
+<odoo noupdate="1">
+    <record id="cron_verify_integrity" model="ir.cron">
+        <field name="name">Dominican payroll: verify the integrity of payslips</field>
+        <field name="model_id" ref="payroll.model_hr_payslip" />
+        <field name="state">code</field>
+        <field name="code">model._cron_l10n_do_verify_integrity()</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
+    </record>
+</odoo>

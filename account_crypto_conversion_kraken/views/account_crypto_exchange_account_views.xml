@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 open-erp-suite contributors
+     License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl). -->
+<odoo>
+    <record id="account_crypto_exchange_account_view_form" model="ir.ui.view">
+        <field name="model">account.crypto.exchange.account</field>
+        <field
+            name="inherit_id"
+            ref="account_crypto_conversion.account_crypto_exchange_account_view_form"
+        />
+        <field name="arch" type="xml">
+            <button name="action_check_access" position="after">
+                <button
+                    name="action_kraken_refresh_markets"
+                    type="object"
+                    string="Update markets"
+                    invisible="connector != 'kraken'"
+                    groups="account_crypto_conversion.group_crypto_admin"
+                />
+            </button>
+            <page name="access" position="after">
+                <page
+                    string="Kraken markets"
+                    name="kraken_markets"
+                    invisible="connector != 'kraken'"
+                >
+                    <p class="text-muted">
+                        Kraken serves the United States except Maine and New York, and does not offer XMR in the European Economic Area, the United Kingdom, Canada, Australia or the United Arab Emirates (as published on 2026-12-31). Check that the business is eligible.
+                    </p>
+                    <group>
+                        <field name="kraken_markets_at" />
+                    </group>
+                    <field name="kraken_market_ids">
+                        <list
+                            decoration-success="status == 'online'"
+                            decoration-danger="status == 'offline'"
+                        >
+                            <field name="place_id" />
+                            <field name="kraken_asset" />
+                            <field name="target" />
+                            <field name="market" />
+                            <field name="min_quantity" />
+                            <field name="cost_min" />
+                            <field name="status" />
+                        </list>
+                    </field>
+                </page>
+            </page>
+        </field>
+    </record>
+    <record id="account_crypto_place_view_form" model="ir.ui.view">
+        <field name="model">account.crypto.place</field>
+        <field
+            name="inherit_id"
+            ref="account_crypto_ledger.account_crypto_place_view_form"
+        />
+        <field name="arch" type="xml">
+            <field name="network" position="after">
+                <field name="kraken_asset" invisible="not kraken_asset" />
+            </field>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 open-erp-suite contributors
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <record id="res_config_settings_view_form" model="ir.ui.view">
+        <field
+            name="name"
+        >res.config.settings.form (in sign_oca_workflow_whatsapp)</field>
+        <field name="model">res.config.settings</field>
+        <field
+            name="inherit_id"
+            ref="sign_oca_workflow.res_config_settings_view_form"
+        />
+        <field name="arch" type="xml">
+            <xpath expr="//block[@id='sign_workflow_defaults']" position="after">
+                <block id="sign_workflow_whatsapp" title="Code by WhatsApp">
+                    <setting
+                        id="sign_workflow_whatsapp_account"
+                        string="WhatsApp account and template"
+                        help="The account sends the codes with an approved authentication template of the kind that copies the code. Signers need a phone number and must have accepted WhatsApp messages from the company."
+                    >
+                        <div class="row">
+                            <label
+                                for="sign_workflow_whatsapp_gateway_id"
+                                class="col-lg-4 o_light_label"
+                            />
+                            <field
+                                name="sign_workflow_whatsapp_gateway_id"
+                                domain="[('gateway_type', '=', 'whatsapp'), ('company_id', 'in', [company_id, False])]"
+                                options="{'no_create': True}"
+                            />
+                        </div>
+                        <div class="row">
+                            <label
+                                for="sign_workflow_whatsapp_template_id"
+                                class="col-lg-4 o_light_label"
+                            />
+                            <field
+                                name="sign_workflow_whatsapp_template_id"
+                                domain="[('gateway_id', '=', sign_workflow_whatsapp_gateway_id), ('category', '=', 'authentication'), ('state', '=', 'approved')]"
+                                options="{'no_create': True}"
+                            />
+                        </div>
+                    </setting>
+                    <setting
+                        id="sign_workflow_whatsapp_email_fallback"
+                        help="When WhatsApp cannot deliver the code, the signer page offers to send it by e-mail. Without it, the page asks the signer to contact the company."
+                    >
+                        <field name="sign_workflow_whatsapp_email_fallback" />
+                    </setting>
+                </block>
+            </xpath>
+        </field>
+    </record>
+</odoo>

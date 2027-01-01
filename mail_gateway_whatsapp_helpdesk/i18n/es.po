@@ -1,0 +1,991 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* mail_gateway_whatsapp_helpdesk
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+
+#. module: mail_gateway_whatsapp_helpdesk
+#: model_terms:ir.ui.view,arch_db:mail_gateway_whatsapp_helpdesk.ticket_view_form
+msgid "<i class=\"fa fa-whatsapp me-1\" title=\"WhatsApp\"/>"
+msgstr "<i class=\"fa fa-whatsapp me-1\" title=\"WhatsApp\"/>"
+
+#. module: mail_gateway_whatsapp_helpdesk
+#: model:ir.model.fields,help:mail_gateway_whatsapp_helpdesk.field_mail_gateway__whatsapp_reopen_days
+msgid ""
+"A customer message reopens the contact's last ticket closed within this many"
+" days. 0 never reopens."
+msgstr ""
+"Un mensaje del cliente reabre el último ticket del contacto cerrado dentro "
+"de estos días. 0 no reabre nunca."
+
+#. module: mail_gateway_whatsapp_helpdesk
+#: model_terms:ir.ui.view,arch_db:mail_gateway_whatsapp_helpdesk.helpdesk_ticket_view_search
+msgid "By WhatsApp"
+msgstr "Por WhatsApp"
+
+#. module: mail_gateway_whatsapp_helpdesk
+#. odoo-python
+#: code:addons/mail_gateway_whatsapp_helpdesk/models/mail_gateway.py:0
+msgid "Choose the support team that receives the tickets of this number."
+msgstr "Elija el equipo de soporte que recibe los tickets de este número."
+
+#. module: mail_gateway_whatsapp_helpdesk
+#: model:ir.model,name:mail_gateway_whatsapp_helpdesk.model_whatsapp_composer
+msgid "Compose a whatsapp message"
+msgstr "Redactar un mensaje de WhatsApp"
+
+#. module: mail_gateway_whatsapp_helpdesk
+#: model:ir.model,name:mail_gateway_whatsapp_helpdesk.model_res_partner
+msgid "Contact"
+msgstr "Contacto"
+
+#. module: mail_gateway_whatsapp_helpdesk
+#. odoo-python
+#: code:addons/mail_gateway_whatsapp_helpdesk/models/mail_gateway_whatsapp.py:0
+msgid "Continues from ticket %(ticket)s."
+msgstr "Continúa del ticket %(ticket)s."
+
+#. module: mail_gateway_whatsapp_helpdesk
+#. odoo-python
+#: code:addons/mail_gateway_whatsapp_helpdesk/models/discuss_channel.py:0
+msgid "Conversation linked to ticket %(ticket)s."
+msgstr "Conversación enlazada al ticket %(ticket)s."
+
+#. module: mail_gateway_whatsapp_helpdesk
+#: model:ir.model.fields.selection,name:mail_gateway_whatsapp_helpdesk.selection__mail_gateway__whatsapp_route__support
+msgid "Create or continue a ticket"
+msgstr "Crear o continuar un ticket"
+
+#. module: mail_gateway_whatsapp_helpdesk
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_helpdesk.field_res_partner__whatsapp_auto_created
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_helpdesk.field_res_users__whatsapp_auto_created
+#: model_terms:ir.ui.view,arch_db:mail_gateway_whatsapp_helpdesk.view_res_partner_filter
+msgid "Created by WhatsApp"
+msgstr "Creado por WhatsApp"
+
+#. module: mail_gateway_whatsapp_helpdesk
+#: model:ir.model.fields,help:mail_gateway_whatsapp_helpdesk.field_res_partner__whatsapp_auto_created
+#: model:ir.model.fields,help:mail_gateway_whatsapp_helpdesk.field_res_users__whatsapp_auto_created
+msgid "Created when an unknown number wrote to a support number."
+msgstr "Creado cuando un número desconocido escribió a un número de soporte."
+
+#. module: mail_gateway_whatsapp_helpdesk
+#: model:ir.model,name:mail_gateway_whatsapp_helpdesk.model_discuss_channel
+msgid "Discussion Channel"
+msgstr "Canal de conversación"
+
+#. module: mail_gateway_whatsapp_helpdesk
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_helpdesk.field_discuss_channel__display_name
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_helpdesk.field_helpdesk_ticket__display_name
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_helpdesk.field_mail_gateway__display_name
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_helpdesk.field_mail_gateway_legal_choice__display_name
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_helpdesk.field_mail_gateway_whatsapp__display_name
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_helpdesk.field_mail_whatsapp_consent__display_name
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_helpdesk.field_mail_whatsapp_template_variable__display_name
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_helpdesk.field_res_partner__display_name
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_helpdesk.field_res_users__display_name
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_helpdesk.field_whatsapp_composer__display_name
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_helpdesk.field_whatsapp_support_block__display_name
+msgid "Display Name"
+msgstr "Nombre mostrado"
+
+#. module: mail_gateway_whatsapp_helpdesk
+#: model:ir.model.fields,help:mail_gateway_whatsapp_helpdesk.field_mail_gateway__whatsapp_reopen_stage_id
+msgid "Empty: the first open stage of the support team."
+msgstr "Vacío: la primera etapa abierta del equipo de soporte."
+
+#. module: mail_gateway_whatsapp_helpdesk
+#. odoo-python
+#: code:addons/mail_gateway_whatsapp_helpdesk/models/helpdesk_ticket.py:0
+msgid "Free messages until %(date)s"
+msgstr "Mensajes libres hasta %(date)s"
+
+#. module: mail_gateway_whatsapp_helpdesk
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_helpdesk.field_helpdesk_ticket__whatsapp_from_channel
+msgid "From WhatsApp"
+msgstr "Desde WhatsApp"
+
+#. module: mail_gateway_whatsapp_helpdesk
+#: model:ir.model,name:mail_gateway_whatsapp_helpdesk.model_helpdesk_ticket
+msgid "Helpdesk Ticket"
+msgstr "Ticket de soporte"
+
+#. module: mail_gateway_whatsapp_helpdesk
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_helpdesk.field_discuss_channel__id
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_helpdesk.field_helpdesk_ticket__id
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_helpdesk.field_mail_gateway__id
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_helpdesk.field_mail_gateway_legal_choice__id
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_helpdesk.field_mail_gateway_whatsapp__id
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_helpdesk.field_mail_whatsapp_consent__id
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_helpdesk.field_mail_whatsapp_template_variable__id
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_helpdesk.field_res_partner__id
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_helpdesk.field_res_users__id
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_helpdesk.field_whatsapp_composer__id
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_helpdesk.field_whatsapp_support_block__id
+msgid "ID"
+msgstr "ID"
+
+#. module: mail_gateway_whatsapp_helpdesk
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_helpdesk.field_helpdesk_ticket__whatsapp_last_message_date
+msgid "Last WhatsApp"
+msgstr "Último WhatsApp"
+
+#. module: mail_gateway_whatsapp_helpdesk
+#. odoo-javascript
+#: code:addons/mail_gateway_whatsapp_helpdesk/static/src/js/channel_commands.esm.js:0
+msgid ""
+"Link this conversation to a ticket (/soporte, or /soporte and a ticket "
+"number)"
+msgstr ""
+"Enlazar esta conversación a un ticket (/soporte, o /soporte y el número del "
+"ticket)"
+
+#. module: mail_gateway_whatsapp_helpdesk
+#: model:ir.model,name:mail_gateway_whatsapp_helpdesk.model_mail_gateway
+msgid "Mail Gateway"
+msgstr "Pasarela de correo"
+
+#. module: mail_gateway_whatsapp_helpdesk
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_helpdesk.field_mail_gateway__whatsapp_route
+msgid "New messages without a document"
+msgstr "Mensajes nuevos sin documento"
+
+#. module: mail_gateway_whatsapp_helpdesk
+#. odoo-python
+#: code:addons/mail_gateway_whatsapp_helpdesk/models/discuss_channel.py:0
+msgid "No ticket %(text)s was found."
+msgstr "No se encontró el ticket %(text)s."
+
+#. module: mail_gateway_whatsapp_helpdesk
+#: model:ir.model.fields,help:mail_gateway_whatsapp_helpdesk.field_mail_gateway__whatsapp_route
+msgid ""
+"One number serves sales or support, never both. For both, use two numbers."
+msgstr ""
+"Un número atiende ventas o soporte, nunca ambos. Para ambos use dos números."
+
+#. module: mail_gateway_whatsapp_helpdesk
+#. odoo-python
+#: code:addons/mail_gateway_whatsapp_helpdesk/models/discuss_channel.py:0
+msgid "Only WhatsApp agents who work on tickets can use this command."
+msgstr ""
+"Solo los agentes de WhatsApp que atienden tickets pueden usar este comando."
+
+#. module: mail_gateway_whatsapp_helpdesk
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_helpdesk.field_helpdesk_ticket__whatsapp_created_by_route
+msgid "Opened by a WhatsApp message"
+msgstr "Abierto por un mensaje de WhatsApp"
+
+#. module: mail_gateway_whatsapp_helpdesk
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_helpdesk.field_mail_gateway__whatsapp_reopen_days
+msgid "Reopen tickets closed less than (days) ago"
+msgstr "Reabrir tickets cerrados hace menos de (días)"
+
+#. module: mail_gateway_whatsapp_helpdesk
+#. odoo-python
+#: code:addons/mail_gateway_whatsapp_helpdesk/models/mail_gateway_whatsapp.py:0
+msgid "Reopened by a WhatsApp message from the customer."
+msgstr "Reabierto por un mensaje de WhatsApp del cliente."
+
+#. module: mail_gateway_whatsapp_helpdesk
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_helpdesk.field_helpdesk_ticket__whatsapp_window_end
+msgid "Service window end"
+msgstr "Fin de la ventana de servicio"
+
+#. module: mail_gateway_whatsapp_helpdesk
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_helpdesk.field_mail_gateway__whatsapp_reopen_stage_id
+msgid "Stage when reopened"
+msgstr "Etapa al reabrir"
+
+#. module: mail_gateway_whatsapp_helpdesk
+#: model_terms:ir.ui.view,arch_db:mail_gateway_whatsapp_helpdesk.mail_gateway_form_view
+#: model_terms:ir.ui.view,arch_db:mail_gateway_whatsapp_helpdesk.mail_whatsapp_consent_view_form
+msgid "Support"
+msgstr "Soporte"
+
+#. module: mail_gateway_whatsapp_helpdesk
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_helpdesk.field_mail_gateway__whatsapp_ticket_team_id
+msgid "Support team"
+msgstr "Equipo de soporte"
+
+#. module: mail_gateway_whatsapp_helpdesk
+#. odoo-python
+#: code:addons/mail_gateway_whatsapp_helpdesk/models/helpdesk_ticket.py:0
+msgid "Templates only (24-hour window closed)"
+msgstr "Solo plantillas (ventana de 24 horas cerrada)"
+
+#. module: mail_gateway_whatsapp_helpdesk
+#. odoo-python
+#: code:addons/mail_gateway_whatsapp_helpdesk/models/discuss_channel.py:0
+msgid "The WhatsApp conversation moved to ticket %(ticket)s."
+msgstr "La conversación de WhatsApp pasó al ticket %(ticket)s."
+
+#. module: mail_gateway_whatsapp_helpdesk
+#. odoo-python
+#: code:addons/mail_gateway_whatsapp_helpdesk/models/mail_gateway_whatsapp.py:0
+msgid "The customer wrote again on WhatsApp; ticket %(ticket)s was opened."
+msgstr ""
+"El cliente volvió a escribir por WhatsApp; se abrió el ticket %(ticket)s."
+
+#. module: mail_gateway_whatsapp_helpdesk
+#. odoo-python
+#: code:addons/mail_gateway_whatsapp_helpdesk/models/mail_gateway.py:0
+msgid "The number of days to reopen cannot be negative."
+msgstr "Los días para reabrir no pueden ser negativos."
+
+#. module: mail_gateway_whatsapp_helpdesk
+#. odoo-python
+#: code:addons/mail_gateway_whatsapp_helpdesk/models/mail_gateway.py:0
+msgid "The stage of reopened tickets must be an open stage."
+msgstr "La etapa de los tickets reabiertos debe ser una etapa abierta."
+
+#. module: mail_gateway_whatsapp_helpdesk
+#. odoo-python
+#: code:addons/mail_gateway_whatsapp_helpdesk/models/mail_gateway.py:0
+msgid ""
+"The support team must belong to the same company as the WhatsApp number."
+msgstr ""
+"El equipo de soporte debe ser de la misma empresa que el número de WhatsApp."
+
+#. module: mail_gateway_whatsapp_helpdesk
+#. odoo-python
+#: code:addons/mail_gateway_whatsapp_helpdesk/models/discuss_channel.py:0
+msgid "This number has no support team for hand-overs."
+msgstr "Este número no tiene un equipo de soporte para traspasos."
+
+#. module: mail_gateway_whatsapp_helpdesk
+#: model:ir.model,name:mail_gateway_whatsapp_helpdesk.model_res_users
+msgid "User"
+msgstr "Usuario"
+
+#. module: mail_gateway_whatsapp_helpdesk
+#: model:helpdesk.ticket.channel,name:mail_gateway_whatsapp_helpdesk.helpdesk_ticket_channel_whatsapp
+#: model_terms:ir.ui.view,arch_db:mail_gateway_whatsapp_helpdesk.ticket_view_form
+#: model_terms:ir.ui.view,arch_db:mail_gateway_whatsapp_helpdesk.view_helpdesk_ticket_kanban
+msgid "WhatsApp"
+msgstr "WhatsApp"
+
+#. module: mail_gateway_whatsapp_helpdesk
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_helpdesk.field_helpdesk_ticket__whatsapp_channel_id
+#: model_terms:ir.ui.view,arch_db:mail_gateway_whatsapp_helpdesk.ticket_view_form
+msgid "WhatsApp conversation"
+msgstr "Conversación de WhatsApp"
+
+#. module: mail_gateway_whatsapp_helpdesk
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_helpdesk.field_helpdesk_ticket__whatsapp_gateway_id
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_helpdesk.field_mail_gateway_legal_choice__gateway_id
+msgid "WhatsApp number"
+msgstr "Número de WhatsApp"
+
+#. module: mail_gateway_whatsapp_helpdesk
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_helpdesk.field_helpdesk_ticket__whatsapp_window_summary
+msgid "WhatsApp window"
+msgstr "Ventana de WhatsApp"
+
+#. module: mail_gateway_whatsapp_helpdesk
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_helpdesk.field_helpdesk_ticket__whatsapp_available
+msgid "Whatsapp Available"
+msgstr "WhatsApp disponible"
+
+#. module: mail_gateway_whatsapp_helpdesk
+#: model:ir.model,name:mail_gateway_whatsapp_helpdesk.model_mail_gateway_whatsapp
+msgid "Whatsapp Gateway services"
+msgstr "Servicios de la pasarela de WhatsApp"
+
+#. module: mail_gateway_whatsapp_helpdesk
+#: model:ir.model.fields,help:mail_gateway_whatsapp_helpdesk.field_mail_gateway__whatsapp_ticket_team_id
+msgid ""
+"With the route that creates tickets, a message that reaches no document goes"
+" to its contact's open ticket in this team, reopens a recently closed one or"
+" creates a ticket. With another route it only serves the /soporte command."
+msgstr ""
+"Con la ruta que crea tickets, un mensaje que no llega a ningún documento va "
+"al ticket abierto de su contacto en este equipo, reabre uno cerrado hace "
+"poco o crea un ticket. Con otra ruta solo sirve para el comando /soporte."
+
+#. module: mail_gateway_whatsapp_helpdesk
+#: model:ir.model.fields,help:mail_gateway_whatsapp_helpdesk.field_mail_gateway__whatsapp_complaint_text
+msgid "Added after the acknowledgement. Placeholder: {dias} days."
+msgstr "Se añade después del acuse de recibo. Marcador: {dias} días."
+
+#. module: mail_gateway_whatsapp_helpdesk
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_helpdesk.field_mail_gateway__whatsapp_update_consent_basis_chosen
+msgid "Basis choice"
+msgstr "Elección de la base"
+
+#. module: mail_gateway_whatsapp_helpdesk
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_helpdesk.field_mail_gateway__whatsapp_update_consent_basis_by
+msgid "Basis chosen by"
+msgstr "Base elegida por"
+
+#. module: mail_gateway_whatsapp_helpdesk
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_helpdesk.field_mail_gateway__whatsapp_update_consent_basis_date
+msgid "Basis chosen on"
+msgstr "Base elegida el"
+
+#. module: mail_gateway_whatsapp_helpdesk
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_helpdesk.field_mail_gateway__whatsapp_update_consent_basis
+#: model:ir.model.fields.selection,name:mail_gateway_whatsapp_helpdesk.selection__mail_gateway_legal_choice__setting__update_consent_basis
+msgid "Basis for ticket notices"
+msgstr "Base para enviar avisos de tickets"
+
+#. module: mail_gateway_whatsapp_helpdesk
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_helpdesk.field_mail_gateway__whatsapp_update_consent_basis_sources
+msgid "Basis sources"
+msgstr "Fuentes de la base"
+
+#. module: mail_gateway_whatsapp_helpdesk
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_helpdesk.field_mail_gateway_legal_choice__value_label
+msgid "Choice"
+msgstr "Opción"
+
+#. module: mail_gateway_whatsapp_helpdesk
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_helpdesk.field_mail_gateway_legal_choice__user_id
+msgid "Chosen by"
+msgstr "Elegido por"
+
+#. module: mail_gateway_whatsapp_helpdesk
+#. odoo-python
+#: code:addons/mail_gateway_whatsapp_helpdesk/models/mail_gateway.py:0
+msgid "Chosen by %(user)s on %(date)s"
+msgstr "Elegido por %(user)s el %(date)s"
+
+#. module: mail_gateway_whatsapp_helpdesk
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_helpdesk.field_mail_gateway_legal_choice__date
+msgid "Chosen on"
+msgstr "Elegido el"
+
+#. module: mail_gateway_whatsapp_helpdesk
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_helpdesk.field_mail_gateway_legal_choice__company_id
+msgid "Company"
+msgstr "Empresa"
+
+#. module: mail_gateway_whatsapp_helpdesk
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_helpdesk.field_mail_gateway__whatsapp_complaint_notice_mode
+#: model:ir.model.fields.selection,name:mail_gateway_whatsapp_helpdesk.selection__mail_gateway_legal_choice__setting__complaint_notice_mode
+msgid "Complaint period"
+msgstr "Plazo de reclamación"
+
+#. module: mail_gateway_whatsapp_helpdesk
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_helpdesk.field_mail_gateway__whatsapp_complaint_notice_mode_chosen
+msgid "Complaint period choice"
+msgstr "Elección del plazo de reclamación"
+
+#. module: mail_gateway_whatsapp_helpdesk
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_helpdesk.field_mail_gateway__whatsapp_complaint_notice_mode_by
+msgid "Complaint period chosen by"
+msgstr "Plazo de reclamación elegido por"
+
+#. module: mail_gateway_whatsapp_helpdesk
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_helpdesk.field_mail_gateway__whatsapp_complaint_notice_mode_date
+msgid "Complaint period chosen on"
+msgstr "Plazo de reclamación elegido el"
+
+#. module: mail_gateway_whatsapp_helpdesk
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_helpdesk.field_mail_gateway__whatsapp_complaint_notice_mode_sources
+msgid "Complaint period sources"
+msgstr "Fuentes del plazo de reclamación"
+
+#. module: mail_gateway_whatsapp_helpdesk
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_helpdesk.field_mail_gateway__whatsapp_complaint_text
+msgid "Complaint period text"
+msgstr "Texto del plazo de reclamación"
+
+#. module: mail_gateway_whatsapp_helpdesk
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_helpdesk.field_mail_gateway_legal_choice__create_uid
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_helpdesk.field_whatsapp_support_block__create_uid
+msgid "Created by"
+msgstr "Creado por"
+
+#. module: mail_gateway_whatsapp_helpdesk
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_helpdesk.field_mail_gateway_legal_choice__create_date
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_helpdesk.field_whatsapp_support_block__create_date
+msgid "Created on"
+msgstr "Creado el"
+
+#. module: mail_gateway_whatsapp_helpdesk
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_helpdesk.field_mail_gateway__whatsapp_complaint_days
+msgid "Days to complain"
+msgstr "Días para reclamar"
+
+#. module: mail_gateway_whatsapp_helpdesk
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_helpdesk.field_mail_gateway_legal_choice__setting
+msgid "Decision"
+msgstr "Decisión"
+
+#. module: mail_gateway_whatsapp_helpdesk
+#: model:ir.model.fields.selection,name:mail_gateway_whatsapp_helpdesk.selection__mail_gateway__whatsapp_privacy_notice_mode__elsewhere
+msgid "Do not send: the notice is given another way"
+msgstr "No enviar: el aviso se da por otro medio"
+
+#. module: mail_gateway_whatsapp_helpdesk
+#: model:ir.model.fields.selection,name:mail_gateway_whatsapp_helpdesk.selection__mail_gateway__whatsapp_complaint_notice_mode__not_in_ack
+msgid "Do not state it on WhatsApp"
+msgstr "No indicarlo en WhatsApp"
+
+#. module: mail_gateway_whatsapp_helpdesk
+#: model:ir.model.fields,help:mail_gateway_whatsapp_helpdesk.field_mail_gateway__whatsapp_update_consent_basis
+msgid ""
+"Does a customer who writes to the support number about a problem agree, by "
+"doing so, to receive notices about that problem?"
+msgstr ""
+"¿Acepta un cliente que escribe al número de soporte por un problema, por el "
+"hecho de escribir, recibir avisos sobre ese problema?"
+
+#. module: mail_gateway_whatsapp_helpdesk
+#. odoo-python
+#: code:addons/mail_gateway_whatsapp_helpdesk/models/mail_gateway.py:0
+msgid "Give the number of days customers have to complain."
+msgstr "Indique los días que tienen los clientes para reclamar."
+
+#. module: mail_gateway_whatsapp_helpdesk
+#: model_terms:ir.ui.view,arch_db:mail_gateway_whatsapp_helpdesk.mail_gateway_form_view
+msgid "History"
+msgstr "Historial"
+
+#. module: mail_gateway_whatsapp_helpdesk
+#: model:ir.model.fields,help:mail_gateway_whatsapp_helpdesk.field_mail_gateway__whatsapp_privacy_notice_mode
+msgid ""
+"Is a WhatsApp support conversation a collection of data that needs the "
+"notice of the data protection law, or is it covered by an exception or by a "
+"notice the business gives elsewhere?"
+msgstr ""
+"¿Es una conversación de soporte por WhatsApp una recogida de datos que exige"
+" el aviso de la ley de protección de datos, o la cubre una excepción o un "
+"aviso que la empresa da por otro medio?"
+
+#. module: mail_gateway_whatsapp_helpdesk
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_helpdesk.field_mail_gateway_legal_choice__write_uid
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_helpdesk.field_whatsapp_support_block__write_uid
+msgid "Last Updated by"
+msgstr "Última actualización por"
+
+#. module: mail_gateway_whatsapp_helpdesk
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_helpdesk.field_mail_gateway_legal_choice__write_date
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_helpdesk.field_whatsapp_support_block__write_date
+msgid "Last Updated on"
+msgstr "Última actualización el"
+
+#. module: mail_gateway_whatsapp_helpdesk
+#. odoo-python
+#: code:addons/mail_gateway_whatsapp_helpdesk/models/mail_gateway.py:0
+msgid ""
+"Law 172-13, art. 27, numeral 4 (data of a commercial or contractual "
+"relationship, needed to fulfil it); Meta's policy: the opt-in may be general"
+" if it complies with local law."
+msgstr ""
+"Ley 172-13, art. 27, numeral 4 (datos de una relación comercial o "
+"contractual, necesarios para cumplirla); política de Meta: la aceptación "
+"puede ser general si cumple la ley local."
+
+#. module: mail_gateway_whatsapp_helpdesk
+#. odoo-python
+#: code:addons/mail_gateway_whatsapp_helpdesk/models/mail_gateway.py:0
+msgid "Law 172-13, art. 27, numeral 4; the company's own notice."
+msgstr "Ley 172-13, art. 27, numeral 4; aviso propio de la empresa."
+
+#. module: mail_gateway_whatsapp_helpdesk
+#. odoo-python
+#: code:addons/mail_gateway_whatsapp_helpdesk/models/mail_gateway.py:0
+msgid "Law 172-13, art. 5, numeral 3."
+msgstr "Ley 172-13, art. 5, numeral 3."
+
+#. module: mail_gateway_whatsapp_helpdesk
+#. odoo-python
+#: code:addons/mail_gateway_whatsapp_helpdesk/models/mail_gateway.py:0
+msgid ""
+"Law 172-13, art. 5, numeral 4 (express consent); Meta's policy on prior opt-"
+"in."
+msgstr ""
+"Ley 172-13, art. 5, numeral 4 (consentimiento expreso); política de Meta "
+"sobre aceptación previa."
+
+#. module: mail_gateway_whatsapp_helpdesk
+#. odoo-python
+#: code:addons/mail_gateway_whatsapp_helpdesk/models/mail_gateway.py:0
+msgid ""
+"Law 358-05, art. 62 (distance sales; the period may be given in another "
+"document of the sale)."
+msgstr ""
+"Ley 358-05, art. 62 (ventas a distancia; el plazo puede informarse en otro "
+"documento de la venta)."
+
+#. module: mail_gateway_whatsapp_helpdesk
+#. odoo-python
+#: code:addons/mail_gateway_whatsapp_helpdesk/models/mail_gateway.py:0
+msgid "Law 358-05, art. 62, literal d)."
+msgstr "Ley 358-05, art. 62, literal d)."
+
+#. module: mail_gateway_whatsapp_helpdesk
+#: model:ir.model,name:mail_gateway_whatsapp_helpdesk.model_mail_gateway_legal_choice
+msgid "Legal choice of a WhatsApp number"
+msgstr "Decisión legal de un número de WhatsApp"
+
+#. module: mail_gateway_whatsapp_helpdesk
+#. odoo-python
+#: code:addons/mail_gateway_whatsapp_helpdesk/models/mail_gateway.py:0
+#: model_terms:ir.ui.view,arch_db:mail_gateway_whatsapp_helpdesk.mail_gateway_form_view
+msgid "Legal choices"
+msgstr "Decisiones legales"
+
+#. module: mail_gateway_whatsapp_helpdesk
+#: model_terms:ir.ui.view,arch_db:mail_gateway_whatsapp_helpdesk.mail_gateway_form_view
+msgid ""
+"Legal choices are missing: this number will send no notices until they are "
+"made."
+msgstr ""
+"Faltan decisiones legales: este número no enviará avisos hasta que se "
+"elijan."
+
+#. module: mail_gateway_whatsapp_helpdesk
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_helpdesk.field_mail_gateway__whatsapp_legal_missing
+msgid "Legal choices missing"
+msgstr "Faltan decisiones legales"
+
+#. module: mail_gateway_whatsapp_helpdesk
+#. odoo-python
+#: code:addons/mail_gateway_whatsapp_helpdesk/models/mail_gateway.py:0
+msgid "Make the legal choices before this number serves support: %(choices)s."
+msgstr ""
+"Elija las decisiones legales antes de que este número atienda soporte: "
+"%(choices)s."
+
+#. module: mail_gateway_whatsapp_helpdesk
+#: model:ir.model.fields.selection,name:mail_gateway_whatsapp_helpdesk.selection__mail_gateway__whatsapp_update_consent_basis__recorded_opt_in
+msgid "Only with a recorded opt-in"
+msgstr "Solo con aceptación registrada"
+
+#. module: mail_gateway_whatsapp_helpdesk
+#: model:ir.model.fields,help:mail_gateway_whatsapp_helpdesk.field_mail_gateway__whatsapp_privacy_notice_text
+msgid "Placeholders: {empresa} company, {direccion} company address."
+msgstr "Marcadores: {empresa} empresa, {direccion} dirección de la empresa."
+
+#. module: mail_gateway_whatsapp_helpdesk
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_helpdesk.field_mail_gateway__whatsapp_privacy_notice_mode
+#: model:ir.model.fields.selection,name:mail_gateway_whatsapp_helpdesk.selection__mail_gateway_legal_choice__setting__privacy_notice_mode
+msgid "Privacy notice"
+msgstr "Aviso de privacidad"
+
+#. module: mail_gateway_whatsapp_helpdesk
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_helpdesk.field_mail_gateway__whatsapp_privacy_notice_mode_chosen
+msgid "Privacy notice choice"
+msgstr "Elección del aviso de privacidad"
+
+#. module: mail_gateway_whatsapp_helpdesk
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_helpdesk.field_mail_gateway__whatsapp_privacy_notice_mode_by
+msgid "Privacy notice chosen by"
+msgstr "Aviso de privacidad elegido por"
+
+#. module: mail_gateway_whatsapp_helpdesk
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_helpdesk.field_mail_gateway__whatsapp_privacy_notice_mode_date
+msgid "Privacy notice chosen on"
+msgstr "Aviso de privacidad elegido el"
+
+#. module: mail_gateway_whatsapp_helpdesk
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_helpdesk.field_mail_whatsapp_consent__privacy_notice_date
+msgid "Privacy notice sent"
+msgstr "Aviso de privacidad enviado"
+
+#. module: mail_gateway_whatsapp_helpdesk
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_helpdesk.field_mail_gateway__whatsapp_privacy_notice_mode_sources
+msgid "Privacy notice sources"
+msgstr "Fuentes del aviso de privacidad"
+
+#. module: mail_gateway_whatsapp_helpdesk
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_helpdesk.field_mail_gateway__whatsapp_privacy_notice_text
+msgid "Privacy notice text"
+msgstr "Texto del aviso de privacidad"
+
+#. module: mail_gateway_whatsapp_helpdesk
+#: model:ir.model.fields.selection,name:mail_gateway_whatsapp_helpdesk.selection__mail_gateway__whatsapp_privacy_notice_mode__first_contact
+msgid "Send a notice with the first message"
+msgstr "Enviar aviso al primer mensaje"
+
+#. module: mail_gateway_whatsapp_helpdesk
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_helpdesk.field_mail_gateway_legal_choice__source
+msgid "Source"
+msgstr "Fuente"
+
+#. module: mail_gateway_whatsapp_helpdesk
+#: model:ir.model.fields.selection,name:mail_gateway_whatsapp_helpdesk.selection__mail_gateway__whatsapp_complaint_notice_mode__in_ack
+msgid "State the period in the acknowledgement"
+msgstr "Indicar el plazo en el acuse de recibo"
+
+#. module: mail_gateway_whatsapp_helpdesk
+#: model:ir.model.fields.selection,name:mail_gateway_whatsapp_helpdesk.selection__mail_gateway__whatsapp_update_consent_basis__service_relationship
+msgid "The customer wrote about this case"
+msgstr "El cliente escribió sobre este caso"
+
+#. module: mail_gateway_whatsapp_helpdesk
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_helpdesk.field_mail_gateway_legal_choice__value
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_helpdesk.field_mail_whatsapp_template_variable__value_kind
+msgid "Value"
+msgstr "Valor"
+
+#. module: mail_gateway_whatsapp_helpdesk
+#: model:ir.model,name:mail_gateway_whatsapp_helpdesk.model_mail_whatsapp_consent
+msgid "WhatsApp consent"
+msgstr "Consentimiento de WhatsApp"
+
+#. module: mail_gateway_whatsapp_helpdesk
+#: model:ir.model.fields,help:mail_gateway_whatsapp_helpdesk.field_mail_gateway__whatsapp_complaint_notice_mode
+msgid ""
+"When support is given by WhatsApp for something sold at a distance, must the"
+" business state the period for complaints there?"
+msgstr ""
+"Cuando se da soporte por WhatsApp de algo vendido a distancia, ¿debe la "
+"empresa indicar allí el plazo para reclamar?"
+
+#. module: mail_gateway_whatsapp_helpdesk
+#. odoo-python
+#: code:addons/mail_gateway_whatsapp_helpdesk/models/mail_gateway.py:0
+msgid ""
+"A notice to customers must use a ticket template of this WhatsApp number."
+msgstr ""
+"Un aviso al cliente debe usar una plantilla de tickets de este número de "
+"WhatsApp."
+
+#. module: mail_gateway_whatsapp_helpdesk
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_helpdesk.field_mail_gateway__whatsapp_ack_text
+msgid "Acknowledgement"
+msgstr "Acuse de recibo"
+
+#. module: mail_gateway_whatsapp_helpdesk
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_helpdesk.field_mail_gateway__whatsapp_update_assigned_template_id
+msgid "Assignment notice"
+msgstr "Aviso de asignación"
+
+#. module: mail_gateway_whatsapp_helpdesk
+#: model_terms:ir.ui.view,arch_db:mail_gateway_whatsapp_helpdesk.mail_gateway_form_view
+msgid "Customer notices"
+msgstr "Avisos al cliente"
+
+#. module: mail_gateway_whatsapp_helpdesk
+#: model:ir.model.fields,help:mail_gateway_whatsapp_helpdesk.field_mail_whatsapp_template_variable__value_kind
+msgid ""
+"Document link: the address of the document on the customer portal, with its "
+"access token."
+msgstr ""
+"Enlace al documento: la dirección del documento en el portal del cliente, "
+"con su token de acceso."
+
+#. module: mail_gateway_whatsapp_helpdesk
+#: model:ir.model.fields,help:mail_gateway_whatsapp_helpdesk.field_mail_gateway__whatsapp_solved_stage_ids
+msgid "Empty: every closed stage."
+msgstr "Vacío: todas las etapas cerradas."
+
+#. module: mail_gateway_whatsapp_helpdesk
+#: model:ir.model.fields.selection,name:mail_gateway_whatsapp_helpdesk.selection__mail_whatsapp_template_variable__value_kind__rating_link
+msgid "Rating link"
+msgstr "Enlace de valoración"
+
+#. module: mail_gateway_whatsapp_helpdesk
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_helpdesk.field_mail_gateway__whatsapp_update_rating_template_id
+msgid "Rating request"
+msgstr "Solicitud de valoración"
+
+#. module: mail_gateway_whatsapp_helpdesk
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_helpdesk.field_mail_gateway__whatsapp_update_reopened_template_id
+msgid "Reopening notice"
+msgstr "Aviso de reapertura"
+
+#. module: mail_gateway_whatsapp_helpdesk
+#: model:ir.model.fields,help:mail_gateway_whatsapp_helpdesk.field_mail_gateway__whatsapp_ack_text
+msgid ""
+"Sent once, as free text, when a customer's message opens a ticket. Empty "
+"sends nothing. Placeholders: {numero} ticket number, {empresa} company, "
+"{direccion} company address, {apertura} next opening time."
+msgstr ""
+"Se envía una vez, como texto libre, cuando un mensaje del cliente abre un "
+"ticket. Vacío no envía nada. Marcadores: {numero} número del ticket, "
+"{empresa} empresa, {direccion} dirección de la empresa, {apertura} próxima "
+"hora de apertura."
+
+#. module: mail_gateway_whatsapp_helpdesk
+#: model:ir.model.fields,help:mail_gateway_whatsapp_helpdesk.field_mail_gateway__whatsapp_update_rating_template_id
+msgid "Sent right after a WhatsApp ticket is solved."
+msgstr "Se envía justo después de resolver un ticket de WhatsApp."
+
+#. module: mail_gateway_whatsapp_helpdesk
+#: model:ir.model.fields,help:mail_gateway_whatsapp_helpdesk.field_mail_gateway__whatsapp_update_assigned_template_id
+msgid "Sent when a WhatsApp ticket is assigned to someone."
+msgstr "Se envía cuando un ticket de WhatsApp se asigna a alguien."
+
+#. module: mail_gateway_whatsapp_helpdesk
+#: model:ir.model.fields,help:mail_gateway_whatsapp_helpdesk.field_mail_gateway__whatsapp_update_reopened_template_id
+msgid ""
+"Sent when a WhatsApp ticket moves from a closed stage to an open one, by "
+"hand or by a customer's message."
+msgstr ""
+"Se envía cuando un ticket de WhatsApp pasa de una etapa cerrada a una "
+"abierta, a mano o por un mensaje del cliente."
+
+#. module: mail_gateway_whatsapp_helpdesk
+#: model:ir.model.fields,help:mail_gateway_whatsapp_helpdesk.field_mail_gateway__whatsapp_update_solved_template_id
+msgid ""
+"Sent when a WhatsApp ticket moves from an open stage to one of the solved "
+"stages."
+msgstr ""
+"Se envía cuando un ticket de WhatsApp pasa de una etapa abierta a una de las"
+" etapas de resolución."
+
+#. module: mail_gateway_whatsapp_helpdesk
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_helpdesk.field_mail_gateway__whatsapp_update_solved_template_id
+msgid "Solved notice"
+msgstr "Aviso de resolución"
+
+#. module: mail_gateway_whatsapp_helpdesk
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_helpdesk.field_mail_gateway__whatsapp_solved_stage_ids
+msgid "Solved stages"
+msgstr "Etapas de resolución"
+
+#. module: mail_gateway_whatsapp_helpdesk
+#. odoo-python
+#: code:addons/mail_gateway_whatsapp_helpdesk/models/mail_gateway.py:0
+msgid "Solved stages must be closed stages."
+msgstr "Las etapas de resolución deben ser etapas cerradas."
+
+#. module: mail_gateway_whatsapp_helpdesk
+#: model:ir.model,name:mail_gateway_whatsapp_helpdesk.model_mail_whatsapp_template_variable
+msgid "WhatsApp Template Variable"
+msgstr "Variable de plantilla de WhatsApp"
+
+#. module: mail_gateway_whatsapp_helpdesk
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_helpdesk.field_helpdesk_ticket__whatsapp_update_log
+msgid "WhatsApp notices sent"
+msgstr "Avisos de WhatsApp enviados"
+
+#. module: mail_gateway_whatsapp_helpdesk
+#. odoo-python
+#: code:addons/mail_gateway_whatsapp_helpdesk/models/mail_whatsapp_consent.py:0
+msgid ""
+"A number is blocked from its ticket and unblocked by a helpdesk manager."
+msgstr ""
+"Un número se bloquea desde su ticket y lo desbloquea un responsable de "
+"soporte."
+
+#. module: mail_gateway_whatsapp_helpdesk
+#: model:ir.model,name:mail_gateway_whatsapp_helpdesk.model_whatsapp_support_block
+msgid "Block a WhatsApp number for support"
+msgstr "Bloquear un número de WhatsApp para soporte"
+
+#. module: mail_gateway_whatsapp_helpdesk
+#. odoo-python
+#: code:addons/mail_gateway_whatsapp_helpdesk/models/helpdesk_ticket.py:0
+#: model:ir.actions.server,name:mail_gateway_whatsapp_helpdesk.helpdesk_ticket_action_whatsapp_block
+#: model_terms:ir.ui.view,arch_db:mail_gateway_whatsapp_helpdesk.whatsapp_support_block_view_form
+msgid "Block number"
+msgstr "Bloquear número"
+
+#. module: mail_gateway_whatsapp_helpdesk
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_helpdesk.field_mail_whatsapp_consent__support_block_user_id
+msgid "Blocked by"
+msgstr "Bloqueado por"
+
+#. module: mail_gateway_whatsapp_helpdesk
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_helpdesk.field_mail_whatsapp_consent__support_blocked
+#: model_terms:ir.ui.view,arch_db:mail_gateway_whatsapp_helpdesk.mail_whatsapp_consent_view_search
+msgid "Blocked for support"
+msgstr "Bloqueado para soporte"
+
+#. module: mail_gateway_whatsapp_helpdesk
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_helpdesk.field_mail_whatsapp_consent__support_block_date
+msgid "Blocked on"
+msgstr "Bloqueado el"
+
+#. module: mail_gateway_whatsapp_helpdesk
+#: model_terms:ir.ui.view,arch_db:mail_gateway_whatsapp_helpdesk.whatsapp_support_block_view_form
+msgid "Cancel"
+msgstr "Cancelar"
+
+#. module: mail_gateway_whatsapp_helpdesk
+#: model:ir.model.fields,help:mail_gateway_whatsapp_helpdesk.field_mail_gateway__whatsapp_unknown_limit_per_hour
+msgid ""
+"Contacts that messages of unknown numbers may create in one hour; over it, "
+"new numbers stay in their conversation and the server log says so. 0: no "
+"limit."
+msgstr ""
+"Contactos que pueden crear en una hora los mensajes de números desconocidos;"
+" por encima, los números nuevos se quedan en su conversación y el registro "
+"del servidor lo indica. 0: sin límite."
+
+#. module: mail_gateway_whatsapp_helpdesk
+#: model:ir.model.fields.selection,name:mail_gateway_whatsapp_helpdesk.selection__mail_gateway__whatsapp_unknown_policy__conversation_only
+msgid "Conversation only; an agent decides"
+msgstr "Solo conversación; un agente decide"
+
+#. module: mail_gateway_whatsapp_helpdesk
+#: model:ir.model.fields.selection,name:mail_gateway_whatsapp_helpdesk.selection__mail_gateway__whatsapp_unknown_policy__create_contact
+msgid "Create a contact and a ticket"
+msgstr "Crear contacto y ticket"
+
+#. module: mail_gateway_whatsapp_helpdesk
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_helpdesk.field_res_partner__whatsapp_auto_created_date
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_helpdesk.field_res_users__whatsapp_auto_created_date
+msgid "Created by WhatsApp on"
+msgstr "Creado por WhatsApp el"
+
+#. module: mail_gateway_whatsapp_helpdesk
+#. odoo-python
+#: code:addons/mail_gateway_whatsapp_helpdesk/models/mail_gateway.py:0
+msgid "Limits cannot be negative."
+msgstr "Los límites no pueden ser negativos."
+
+#. module: mail_gateway_whatsapp_helpdesk
+#: model_terms:ir.ui.view,arch_db:mail_gateway_whatsapp_helpdesk.mail_whatsapp_consent_view_form
+msgid "Messages of this number will open and join tickets again."
+msgstr ""
+"Los mensajes de este número volverán a abrir tickets y a unirse a ellos."
+
+#. module: mail_gateway_whatsapp_helpdesk
+#: model_terms:ir.ui.view,arch_db:mail_gateway_whatsapp_helpdesk.whatsapp_support_block_view_form
+msgid ""
+"Messages of this number will stay in its conversation: no ticket, no copy "
+"and no automatic message. Only a helpdesk manager can unblock it."
+msgstr ""
+"Los mensajes de este número se quedarán en su conversación: sin ticket, sin "
+"copia y sin mensajes automáticos. Solo un responsable de soporte puede "
+"desbloquearlo."
+
+#. module: mail_gateway_whatsapp_helpdesk
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_helpdesk.field_mail_gateway__whatsapp_unknown_limit_per_hour
+msgid "New contacts per hour"
+msgstr "Contactos nuevos por hora"
+
+#. module: mail_gateway_whatsapp_helpdesk
+#. odoo-python
+#: code:addons/mail_gateway_whatsapp_helpdesk/models/mail_gateway_whatsapp.py:0
+msgid ""
+"No ticket was created: this number already opened %(count)s tickets in 24 "
+"hours."
+msgstr ""
+"No se creó un ticket: este número ya abrió %(count)s tickets en 24 horas."
+
+#. module: mail_gateway_whatsapp_helpdesk
+#. odoo-python
+#: code:addons/mail_gateway_whatsapp_helpdesk/models/helpdesk_ticket.py:0
+#: code:addons/mail_gateway_whatsapp_helpdesk/wizards/whatsapp_support_block.py:0
+msgid "Only WhatsApp agents can block a WhatsApp number."
+msgstr "Solo los agentes de WhatsApp pueden bloquear un número de WhatsApp."
+
+#. module: mail_gateway_whatsapp_helpdesk
+#. odoo-python
+#: code:addons/mail_gateway_whatsapp_helpdesk/models/mail_whatsapp_consent.py:0
+msgid "Only helpdesk managers can unblock a number."
+msgstr "Solo los responsables de soporte pueden desbloquear un número."
+
+#. module: mail_gateway_whatsapp_helpdesk
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_helpdesk.field_helpdesk_ticket__whatsapp_route_date
+msgid "Opened by WhatsApp on"
+msgstr "Abierto por WhatsApp el"
+
+#. module: mail_gateway_whatsapp_helpdesk
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_helpdesk.field_mail_whatsapp_consent__support_block_reason
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_helpdesk.field_whatsapp_support_block__reason
+msgid "Reason"
+msgstr "Motivo"
+
+#. module: mail_gateway_whatsapp_helpdesk
+#. odoo-python
+#: code:addons/mail_gateway_whatsapp_helpdesk/wizards/whatsapp_support_block.py:0
+msgid "This ticket has no WhatsApp conversation."
+msgstr "Este ticket no tiene conversación de WhatsApp."
+
+#. module: mail_gateway_whatsapp_helpdesk
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_helpdesk.field_whatsapp_support_block__ticket_id
+msgid "Ticket"
+msgstr "Ticket"
+
+#. module: mail_gateway_whatsapp_helpdesk
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_helpdesk.field_mail_gateway__whatsapp_ticket_limit_per_day
+msgid "Tickets per number in 24 hours"
+msgstr "Tickets por número en 24 horas"
+
+#. module: mail_gateway_whatsapp_helpdesk
+#: model:ir.model.fields,help:mail_gateway_whatsapp_helpdesk.field_mail_gateway__whatsapp_ticket_limit_per_day
+msgid ""
+"Tickets that messages of one contact may open in 24 hours; over it, messages"
+" stay in the conversation. 0: no limit."
+msgstr ""
+"Tickets que pueden abrir en 24 horas los mensajes de un contacto; por "
+"encima, los mensajes se quedan en la conversación. 0: sin límite."
+
+#. module: mail_gateway_whatsapp_helpdesk
+#: model_terms:ir.ui.view,arch_db:mail_gateway_whatsapp_helpdesk.mail_whatsapp_consent_view_form
+msgid "Unblock number"
+msgstr "Desbloquear número"
+
+#. module: mail_gateway_whatsapp_helpdesk
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_helpdesk.field_mail_gateway__whatsapp_unknown_policy
+msgid "Unknown numbers"
+msgstr "Números desconocidos"
+
+#. module: mail_gateway_whatsapp_helpdesk
+#: model:ir.model.fields,help:mail_gateway_whatsapp_helpdesk.field_mail_gateway__whatsapp_unknown_policy
+msgid ""
+"What a message from a number of no contact makes. With conversation only, an"
+" agent uses /soporte when it deserves a ticket."
+msgstr ""
+"Qué produce un mensaje de un número sin contacto. Con solo conversación, un "
+"agente usa /soporte cuando merece un ticket."
+
+#. module: mail_gateway_whatsapp_helpdesk
+#: model_terms:ir.ui.view,arch_db:mail_gateway_whatsapp_helpdesk.whatsapp_support_block_view_form
+msgid "Why is this number blocked?"
+msgstr "¿Por qué se bloquea este número?"
+
+#. module: mail_gateway_whatsapp_helpdesk
+#: model_terms:ir.ui.view,arch_db:mail_gateway_whatsapp_helpdesk.mail_gateway_form_view
+msgid "Hours"
+msgstr "Horario"
+
+#. module: mail_gateway_whatsapp_helpdesk
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_helpdesk.field_mail_gateway__whatsapp_support_calendar_id
+msgid "Opening hours"
+msgstr "Horario de atención"
+
+#. module: mail_gateway_whatsapp_helpdesk
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_helpdesk.field_mail_gateway__whatsapp_closed_hours_text
+msgid "Out-of-hours reply"
+msgstr "Respuesta fuera de horario"
+
+#. module: mail_gateway_whatsapp_helpdesk
+#: model:ir.model.fields,field_description:mail_gateway_whatsapp_helpdesk.field_discuss_channel__whatsapp_closed_reply_until
+msgid "Out-of-hours reply sent until"
+msgstr "Respuesta fuera de horario enviada hasta"
+
+#. module: mail_gateway_whatsapp_helpdesk
+#: model:ir.model.fields,help:mail_gateway_whatsapp_helpdesk.field_mail_gateway__whatsapp_closed_hours_text
+msgid ""
+"Sent once to a message received out of hours, until the next opening time. "
+"Empty sends nothing. Placeholder: {apertura} next opening time."
+msgstr ""
+"Se envía una vez a un mensaje recibido fuera de horario, hasta la próxima "
+"apertura. Vacío no envía nada. Marcador: {apertura} próxima apertura."
+
+#. module: mail_gateway_whatsapp_helpdesk
+#. odoo-python
+#: code:addons/mail_gateway_whatsapp_helpdesk/models/mail_gateway.py:0
+msgid ""
+"The opening hours must belong to the same company as the WhatsApp number."
+msgstr ""
+"El horario de atención debe ser de la misma empresa que el número de "
+"WhatsApp."
+
+#. module: mail_gateway_whatsapp_helpdesk
+#: model:ir.model.fields,help:mail_gateway_whatsapp_helpdesk.field_mail_gateway__whatsapp_support_calendar_id
+msgid ""
+"Working hours of the support team, with the calendar's time off as holidays."
+" Empty: always open."
+msgstr ""
+"Horas de trabajo del equipo de soporte; las ausencias del calendario cuentan"
+" como feriados. Vacío: siempre abierto."

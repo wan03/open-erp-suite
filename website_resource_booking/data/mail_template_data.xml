@@ -2,7 +2,9 @@
 <!-- Copyright 2026 open-erp-suite contributors
      License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
 <!-- R56-R64: emails to the people who book. `booking_mail` is given by
-     resource.booking._booking_mail_values(). -->
+     resource.booking._booking_mail_values(): by _booking_send_email(), or by
+     mail.template._render_field() when the caller gives none (issue #242).
+     A booking may have no time yet: `when` is then empty. -->
 <odoo>
     <record id="mail_template_booking_confirmation" model="mail.template">
         <field name="name">Booking: confirmation</field>
@@ -30,7 +32,7 @@
                         <td style="padding: 4px 16px 4px 0; color: #555555;">What</td>
                         <td style="padding: 4px 0;" t-out="booking_mail['type_name']" />
                     </tr>
-                    <tr>
+                    <tr t-if="when">
                         <td style="padding: 4px 16px 4px 0; color: #555555;">When</td>
                         <td style="padding: 4px 0;">
                         <t t-out="when['weekday']" />, <t t-out="when['date']" />,
@@ -145,7 +147,7 @@
                         <td style="padding: 4px 16px 4px 0; color: #555555;">What</td>
                         <td style="padding: 4px 0;" t-out="booking_mail['type_name']" />
                     </tr>
-                    <tr>
+                    <tr t-if="when">
                         <td style="padding: 4px 16px 4px 0; color: #555555;">When</td>
                         <td style="padding: 4px 0;">
                         <t t-out="when['weekday']" />, <t t-out="when['date']" />,
@@ -229,7 +231,7 @@
                         <td style="padding: 4px 16px 4px 0; color: #555555;">What</td>
                         <td style="padding: 4px 0;" t-out="booking_mail['type_name']" />
                     </tr>
-                    <tr>
+                    <tr t-if="when">
                         <td style="padding: 4px 16px 4px 0; color: #555555;">When</td>
                         <td style="padding: 4px 0;">
                         <t t-out="when['weekday']" />, <t t-out="when['date']" />,
@@ -304,7 +306,7 @@
                         <td style="padding: 4px 16px 4px 0; color: #555555;">What</td>
                         <td style="padding: 4px 0;" t-out="booking_mail['type_name']" />
                     </tr>
-                    <tr>
+                    <tr t-if="when">
                         <td style="padding: 4px 16px 4px 0; color: #555555;">When</td>
                         <td style="padding: 4px 0;">
                         <t t-out="when['weekday']" />, <t t-out="when['date']" />,

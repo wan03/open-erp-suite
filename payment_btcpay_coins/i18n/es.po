@@ -1,0 +1,1570 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-31 18:05+0000\n"
+"PO-Revision-Date: 2026-12-31 18:05+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: payment_btcpay_coins
+#. odoo-python
+#: code:addons/payment_btcpay_coins/models/payment_btcpay_audit.py:0
+msgid "(changed)"
+msgstr "(cambiado)"
+
+#. module: payment_btcpay_coins
+#: model:mail.template,body_html:payment_btcpay_coins.mail_template_review_customer
+msgid ""
+"<div>\n"
+"                <p>Hello <t t-out=\"object.partner_id.name or ''\"/>,</p>\n"
+"                <p t-out=\"object.customer_message or ''\"/>\n"
+"                <p t-if=\"object.document_names\">Paid: <t t-out=\"object.document_names or ''\"/></p>\n"
+"            </div>\n"
+"        "
+msgstr ""
+"<div>\n"
+"                <p>Hola <t t-out=\"object.partner_id.name or ''\"/>,</p>\n"
+"                <p t-out=\"object.customer_message or ''\"/>\n"
+"                <p t-if=\"object.document_names\">Pagado: <t t-out=\"object.document_names or ''\"/></p>\n"
+"            </div>\n"
+"        "
+
+#. module: payment_btcpay_coins
+#: model:mail.template,body_html:payment_btcpay_coins.mail_template_payment_confirmed
+msgid ""
+"<div>\n"
+"                <p>Hello <t t-out=\"object.partner_name or object.partner_id.name or ''\"/>,</p>\n"
+"                <p>The network confirmed your payment.</p>\n"
+"                <ul>\n"
+"                    <li>Paid: <t t-out=\"object.btcpay_document_names or ''\"/></li>\n"
+"                    <li>Amount: <t t-out=\"format_amount(object.amount, object.currency_id) if object.currency_id else ''\"/></li>\n"
+"                    <li t-if=\"object.payment_method_id\">Coin: <t t-out=\"object.payment_method_id.name or ''\"/></li>\n"
+"                </ul>\n"
+"                <p t-if=\"object.btcpay_portal_url\">\n"
+"                    <a t-att-href=\"object.btcpay_portal_url\">See the document</a>\n"
+"                </p>\n"
+"                <p>Thank you!</p>\n"
+"            </div>\n"
+"        "
+msgstr ""
+"<div>\n"
+"                <p>Hola <t t-out=\"object.partner_name or object.partner_id.name or ''\"/>,</p>\n"
+"                <p>La red confirmó su pago.</p>\n"
+"                <ul>\n"
+"                    <li>Pagado: <t t-out=\"object.btcpay_document_names or ''\"/></li>\n"
+"                    <li>Monto: <t t-out=\"format_amount(object.amount, object.currency_id) if object.currency_id else ''\"/></li>\n"
+"                    <li t-if=\"object.payment_method_id\">Moneda: <t t-out=\"object.payment_method_id.name or ''\"/></li>\n"
+"                </ul>\n"
+"                <p t-if=\"object.btcpay_portal_url\">\n"
+"                    <a t-att-href=\"object.btcpay_portal_url\">Ver el documento</a>\n"
+"                </p>\n"
+"                <p>¡Gracias!</p>\n"
+"            </div>\n"
+"        "
+
+#. module: payment_btcpay_coins
+#: model:ir.model.constraint,message:payment_btcpay_coins.constraint_payment_btcpay_coin_availability_provider_coin_unique
+msgid "A coin has one availability row per provider."
+msgstr "Una moneda tiene una sola fila de disponibilidad por proveedor."
+
+#. module: payment_btcpay_coins
+#: model:ir.model.constraint,message:payment_btcpay_coins.constraint_payment_btcpay_delivery_provider_delivery_unique
+msgid "A delivery is logged once per provider."
+msgstr "Cada entrega se registra una sola vez por proveedor."
+
+#. module: payment_btcpay_coins
+#: model:ir.model.fields,field_description:payment_btcpay_coins.field_payment_provider__btcpay_api_key_hint
+msgid "API key hint"
+msgstr "Pista de la clave de API"
+
+#. module: payment_btcpay_coins
+#: model_terms:ir.ui.view,arch_db:payment_btcpay_coins.payment_btcpay_review_form
+msgid "Accept"
+msgstr "Aceptar"
+
+#. module: payment_btcpay_coins
+#: model:ir.model.fields.selection,name:payment_btcpay_coins.selection__payment_provider__btcpay_late_payment__credit
+msgid "Accept them automatically (the business bears the change of rate)"
+msgstr ""
+"Aceptarlos automáticamente (el negocio asume la variación del tipo de "
+"cambio)"
+
+#. module: payment_btcpay_coins
+#. odoo-python
+#: code:addons/payment_btcpay_coins/models/payment_method.py:0
+msgid "Accepted coins: %(coins)s."
+msgstr "Monedas aceptadas: %(coins)s."
+
+#. module: payment_btcpay_coins
+#: model:ir.model.fields,field_description:payment_btcpay_coins.field_payment_btcpay_review__message_needaction
+msgid "Action Needed"
+msgstr "Acción requerida"
+
+#. module: payment_btcpay_coins
+#: model:ir.model.fields,field_description:payment_btcpay_coins.field_payment_btcpay_coin_availability__active
+msgid "Active"
+msgstr "Activo"
+
+#. module: payment_btcpay_coins
+#: model:ir.model.fields,field_description:payment_btcpay_coins.field_payment_btcpay_coin_availability__is_active_in_store
+msgid "Active in BTCPay"
+msgstr "Activa en BTCPay"
+
+#. module: payment_btcpay_coins
+#: model:ir.model.fields,field_description:payment_btcpay_coins.field_payment_btcpay_review__activity_ids
+msgid "Activities"
+msgstr "Actividades"
+
+#. module: payment_btcpay_coins
+#: model:ir.model.fields,field_description:payment_btcpay_coins.field_payment_btcpay_review__activity_exception_decoration
+msgid "Activity Exception Decoration"
+msgstr "Decoración de Actividad de Excepción"
+
+#. module: payment_btcpay_coins
+#: model:ir.model.fields,field_description:payment_btcpay_coins.field_payment_btcpay_review__activity_state
+msgid "Activity State"
+msgstr "Estado de la actividad"
+
+#. module: payment_btcpay_coins
+#: model:ir.model.fields,field_description:payment_btcpay_coins.field_payment_btcpay_review__activity_type_icon
+msgid "Activity Type Icon"
+msgstr "Icono de tipo de actividad"
+
+#. module: payment_btcpay_coins
+#: model:ir.model.fields,field_description:payment_btcpay_coins.field_payment_method__btcpay_address_rule
+msgid "Address rule"
+msgstr "Regla de dirección"
+
+#. module: payment_btcpay_coins
+#: model:ir.model.fields,field_description:payment_btcpay_coins.field_payment_btcpay_review__message_attachment_count
+msgid "Attachment Count"
+msgstr "Número de archivos adjuntos"
+
+#. module: payment_btcpay_coins
+#: model_terms:ir.ui.view,arch_db:payment_btcpay_coins.payment_transaction_form
+msgid "BTCPay"
+msgstr "BTCPay"
+
+#. module: payment_btcpay_coins
+#: model:ir.model.fields.selection,name:payment_btcpay_coins.selection__payment_method__btcpay_refund_route__btcpay
+#: model:ir.model.fields.selection,name:payment_btcpay_coins.selection__payment_transaction__btcpay_refund_route__btcpay
+msgid "BTCPay (the customer claims with a link)"
+msgstr "BTCPay (el cliente reclama con un enlace)"
+
+#. module: payment_btcpay_coins
+#: model:ir.model.fields,field_description:payment_btcpay_coins.field_payment_transaction__btcpay_additional_status
+msgid "BTCPay additional status"
+msgstr "Estado adicional en BTCPay"
+
+#. module: payment_btcpay_coins
+#: model:ir.model,name:payment_btcpay_coins.model_payment_btcpay_audit
+msgid "BTCPay change log"
+msgstr "Registro de cambios de BTCPay"
+
+#. module: payment_btcpay_coins
+#. odoo-python
+#: code:addons/payment_btcpay_coins/models/payment_transaction.py:0
+msgid ""
+"BTCPay changed this invoice to %(status)s after the payment was confirmed."
+msgstr ""
+"BTCPay cambió esta factura a %(status)s después de confirmarse el pago."
+
+#. module: payment_btcpay_coins
+#: model:ir.model.fields,field_description:payment_btcpay_coins.field_payment_method__is_btcpay_coin
+msgid "BTCPay coin"
+msgstr "Moneda de BTCPay"
+
+#. module: payment_btcpay_coins
+#. odoo-python
+#: code:addons/payment_btcpay_coins/models/payment_provider.py:0
+msgid ""
+"BTCPay has no exchange rate for %(pair)s. Check the store's rate rules in "
+"BTCPay."
+msgstr ""
+"BTCPay no tiene tipo de cambio para %(pair)s. Revise las reglas de cambio de"
+" la tienda en BTCPay."
+
+#. module: payment_btcpay_coins
+#: model:ir.model.fields,field_description:payment_btcpay_coins.field_payment_btcpay_delivery__btcpay_invoice_id
+#: model:ir.model.fields,field_description:payment_btcpay_coins.field_payment_btcpay_review__btcpay_invoice_id
+msgid "BTCPay invoice"
+msgstr "Factura de BTCPay"
+
+#. module: payment_btcpay_coins
+#: model:ir.model.fields,field_description:payment_btcpay_coins.field_payment_transaction__btcpay_method_code
+msgid "BTCPay method"
+msgstr "Método de BTCPay"
+
+#. module: payment_btcpay_coins
+#: model:ir.model.fields,field_description:payment_btcpay_coins.field_payment_method__btcpay_method_codes
+msgid "BTCPay method ids"
+msgstr "Identificadores de método en BTCPay"
+
+#. module: payment_btcpay_coins
+#: model:ir.model,name:payment_btcpay_coins.model_payment_btcpay_rate_cache
+msgid "BTCPay rate answer"
+msgstr "Respuesta de tipo de cambio de BTCPay"
+
+#. module: payment_btcpay_coins
+#. odoo-python
+#: code:addons/payment_btcpay_coins/models/payment_transaction.py:0
+msgid "BTCPay settled the invoice, but only %(paid)s was paid of %(total)s."
+msgstr "BTCPay liquidó la factura, pero solo se pagó %(paid)s de %(total)s."
+
+#. module: payment_btcpay_coins
+#: model:ir.model.fields,field_description:payment_btcpay_coins.field_payment_transaction__btcpay_invoice_status
+msgid "BTCPay status"
+msgstr "Estado en BTCPay"
+
+#. module: payment_btcpay_coins
+#: model:ir.actions.act_window,name:payment_btcpay_coins.action_payment_btcpay_delivery
+#: model:ir.ui.menu,name:payment_btcpay_coins.menu_payment_btcpay_delivery
+msgid "BTCPay webhook deliveries"
+msgstr "Entregas del webhook de BTCPay"
+
+#. module: payment_btcpay_coins
+#: model:ir.model,name:payment_btcpay_coins.model_payment_btcpay_delivery
+msgid "BTCPay webhook delivery"
+msgstr "Entrega del webhook de BTCPay"
+
+#. module: payment_btcpay_coins
+#. odoo-python
+#: code:addons/payment_btcpay_coins/models/payment_transaction.py:0
+msgid "BTCPay: Received payment data with missing reference."
+msgstr "BTCPay: se recibieron datos de pago sin referencia."
+
+#. module: payment_btcpay_coins
+#: model:ir.actions.server,name:payment_btcpay_coins.cron_btcpay_stuck_pending_ir_actions_server
+msgid "BTCPay: crypto payments still pending"
+msgstr "BTCPay: pagos en cripto todavía pendientes"
+
+#. module: payment_btcpay_coins
+#: model:ir.actions.server,name:payment_btcpay_coins.cron_btcpay_delivery_cleanup_ir_actions_server
+msgid "BTCPay: delete old webhook deliveries"
+msgstr "BTCPay: borrar entregas antiguas del webhook"
+
+#. module: payment_btcpay_coins
+#: model:ir.actions.server,name:payment_btcpay_coins.cron_btcpay_store_methods_ir_actions_server
+msgid "BTCPay: read the coins enabled in each store"
+msgstr "BTCPay: leer las monedas activas en cada tienda"
+
+#. module: payment_btcpay_coins
+#: model:ir.model.fields.selection,name:payment_btcpay_coins.selection__payment_btcpay_review__state__refunding
+msgid "Being refunded"
+msgstr "En devolución"
+
+#. module: payment_btcpay_coins
+#: model:ir.model.fields.selection,name:payment_btcpay_coins.selection__payment_method__btcpay_wait_kind__bitcoin
+#: model:payment.method,name:payment_btcpay_coins.payment_method_btcpay_btc
+msgid "Bitcoin"
+msgstr "Bitcoin"
+
+#. module: payment_btcpay_coins
+#: model:payment.method,name:payment_btcpay_coins.payment_method_btcpay_btc_ln
+msgid "Bitcoin Lightning"
+msgstr "Bitcoin Lightning"
+
+#. module: payment_btcpay_coins
+#. odoo-python
+#: code:addons/payment_btcpay_coins/models/payment_provider.py:0
+msgid ""
+"Bitcoin: 1 confirmation · USDT: 6 blocks · USDT (Liquid): 1 confirmation · "
+"Monero: according to the store setting in BTCPay · Lightning: instant"
+msgstr ""
+"Bitcoin: 1 confirmación · USDT: 6 bloques · USDT (Liquid): 1 confirmación · "
+"Monero: según el ajuste de la tienda en BTCPay · Lightning: al instante"
+
+#. module: payment_btcpay_coins
+#. odoo-python
+#: code:addons/payment_btcpay_coins/models/payment_provider.py:0
+msgid ""
+"Bitcoin: 2 confirmations · USDT: 12 blocks · USDT (Liquid): 2 confirmations "
+"· Monero: according to the store setting in BTCPay · Lightning: instant"
+msgstr ""
+"Bitcoin: 2 confirmaciones · USDT: 12 bloques · USDT (Liquid): 2 "
+"confirmaciones · Monero: según el ajuste de la tienda en BTCPay · Lightning:"
+" al instante"
+
+#. module: payment_btcpay_coins
+#. odoo-python
+#: code:addons/payment_btcpay_coins/models/payment_provider.py:0
+msgid ""
+"Bitcoin: 6 confirmations · USDT: 20 blocks · USDT (Liquid): 6 confirmations "
+"· Monero: according to the store setting in BTCPay · Lightning: instant"
+msgstr ""
+"Bitcoin: 6 confirmaciones · USDT: 20 bloques · USDT (Liquid): 6 "
+"confirmaciones · Monero: según el ajuste de la tienda en BTCPay · Lightning:"
+" al instante"
+
+#. module: payment_btcpay_coins
+#: model:ir.model.fields.selection,name:payment_btcpay_coins.selection__payment_method__btcpay_refund_route__manual
+#: model:ir.model.fields.selection,name:payment_btcpay_coins.selection__payment_transaction__btcpay_refund_route__manual
+msgid "By hand from the business's wallet"
+msgstr "A mano desde la billetera del negocio"
+
+#. module: payment_btcpay_coins
+#: model:ir.model.fields,field_description:payment_btcpay_coins.field_payment_provider__btcpay_audit_ids
+#: model_terms:ir.ui.view,arch_db:payment_btcpay_coins.payment_provider_form
+msgid "Change log"
+msgstr "Registro de cambios"
+
+#. module: payment_btcpay_coins
+#: model:ir.model.fields.selection,name:payment_btcpay_coins.selection__payment_btcpay_review__kind__reversed
+msgid "Changed after confirmation"
+msgstr "Cambiada después de confirmarse"
+
+#. module: payment_btcpay_coins
+#: model:ir.model.fields,field_description:payment_btcpay_coins.field_payment_btcpay_audit__changed_at
+msgid "Changed on"
+msgstr "Cambiado el"
+
+#. module: payment_btcpay_coins
+#: model_terms:ir.ui.view,arch_db:payment_btcpay_coins.payment_btcpay_review_form
+msgid "Close without action"
+msgstr "Cerrar sin acción"
+
+#. module: payment_btcpay_coins
+#: model:ir.model.fields.selection,name:payment_btcpay_coins.selection__payment_btcpay_review__state__closed
+msgid "Closed"
+msgstr "Cerrado"
+
+#. module: payment_btcpay_coins
+#: model:ir.model.fields,field_description:payment_btcpay_coins.field_payment_btcpay_place__code
+msgid "Code"
+msgstr "Código"
+
+#. module: payment_btcpay_coins
+#: model:ir.model.fields,field_description:payment_btcpay_coins.field_payment_btcpay_audit__coin_id
+#: model:ir.model.fields,field_description:payment_btcpay_coins.field_payment_btcpay_coin_availability__payment_method_id
+#: model:ir.model.fields,field_description:payment_btcpay_coins.field_payment_btcpay_review__payment_method_id
+msgid "Coin"
+msgstr "Moneda"
+
+#. module: payment_btcpay_coins
+#: model:ir.model.fields,field_description:payment_btcpay_coins.field_payment_btcpay_coin_availability__payment_method_sequence
+msgid "Coin sequence"
+msgstr "Secuencia de la moneda"
+
+#. module: payment_btcpay_coins
+#: model:ir.model.fields,field_description:payment_btcpay_coins.field_payment_provider__btcpay_availability_ids
+#: model_terms:ir.ui.view,arch_db:payment_btcpay_coins.payment_provider_form
+msgid "Coins"
+msgstr "Monedas"
+
+#. module: payment_btcpay_coins
+#: model:ir.model.fields,help:payment_btcpay_coins.field_payment_method__btcpay_method_codes
+msgid "Comma-separated ids of the ways of paying in BTCPay (R1)."
+msgstr ""
+"Identificadores de las formas de pago en BTCPay, separados por comas (R1)."
+
+#. module: payment_btcpay_coins
+#: model:ir.model.fields,field_description:payment_btcpay_coins.field_payment_btcpay_coin_availability__company_id
+#: model:ir.model.fields,field_description:payment_btcpay_coins.field_payment_btcpay_review__company_id
+msgid "Company"
+msgstr "Compañía"
+
+#. module: payment_btcpay_coins
+#: model:ir.model.fields,field_description:payment_btcpay_coins.field_payment_method__btcpay_wait_kind
+msgid "Confirmation speed"
+msgstr "Velocidad de confirmación"
+
+#. module: payment_btcpay_coins
+#. odoo-python
+#: code:addons/payment_btcpay_coins/models/payment_method.py:0
+msgid ""
+"Confirmed on the Bitcoin network (usually between 10 and 60 minutes). The "
+"rate is held for %(minutes)s minutes."
+msgstr ""
+"Se confirma en la red de Bitcoin (normalmente entre 10 y 60 minutos). El "
+"tipo de cambio se mantiene %(minutes)s minutos."
+
+#. module: payment_btcpay_coins
+#. odoo-python
+#: code:addons/payment_btcpay_coins/models/payment_method.py:0
+msgid ""
+"Confirmed on the Monero network (usually between 2 and 20 minutes). The rate"
+" is held for %(minutes)s minutes."
+msgstr ""
+"Se confirma en la red de Monero (normalmente entre 2 y 20 minutos). El tipo "
+"de cambio se mantiene %(minutes)s minutos."
+
+#. module: payment_btcpay_coins
+#: model:payment.btcpay.place,name:payment_btcpay_coins.place_contract
+msgid "Contract invoices"
+msgstr "Facturas de contratos"
+
+#. module: payment_btcpay_coins
+#: model:ir.model.fields,field_description:payment_btcpay_coins.field_payment_btcpay_audit__create_uid
+#: model:ir.model.fields,field_description:payment_btcpay_coins.field_payment_btcpay_coin_availability__create_uid
+#: model:ir.model.fields,field_description:payment_btcpay_coins.field_payment_btcpay_delivery__create_uid
+#: model:ir.model.fields,field_description:payment_btcpay_coins.field_payment_btcpay_place__create_uid
+#: model:ir.model.fields,field_description:payment_btcpay_coins.field_payment_btcpay_rate_cache__create_uid
+#: model:ir.model.fields,field_description:payment_btcpay_coins.field_payment_btcpay_review__create_uid
+msgid "Created by"
+msgstr "Creado por"
+
+#. module: payment_btcpay_coins
+#: model:ir.model.fields,field_description:payment_btcpay_coins.field_payment_btcpay_audit__create_date
+#: model:ir.model.fields,field_description:payment_btcpay_coins.field_payment_btcpay_coin_availability__create_date
+#: model:ir.model.fields,field_description:payment_btcpay_coins.field_payment_btcpay_delivery__create_date
+#: model:ir.model.fields,field_description:payment_btcpay_coins.field_payment_btcpay_place__create_date
+#: model:ir.model.fields,field_description:payment_btcpay_coins.field_payment_btcpay_rate_cache__create_date
+#: model:ir.model.fields,field_description:payment_btcpay_coins.field_payment_btcpay_review__create_date
+msgid "Created on"
+msgstr "Creado el"
+
+#. module: payment_btcpay_coins
+#: model_terms:ir.ui.view,arch_db:payment_btcpay_coins.payment_btcpay_review_form
+msgid "Credit what was received"
+msgstr "Acreditar lo recibido"
+
+#. module: payment_btcpay_coins
+#: model:ir.model.fields.selection,name:payment_btcpay_coins.selection__payment_btcpay_review__state__credited
+msgid "Credited"
+msgstr "Acreditado"
+
+#. module: payment_btcpay_coins
+#. odoo-python
+#: code:addons/payment_btcpay_coins/models/payment_btcpay_review.py:0
+msgid "Credited automatically according to the provider's settings."
+msgstr "Acreditado automáticamente según la configuración del proveedor."
+
+#. module: payment_btcpay_coins
+#: model:ir.model.fields,field_description:payment_btcpay_coins.field_payment_transaction__btcpay_credited_review_id
+msgid "Credited from review"
+msgstr "Acreditada desde la revisión"
+
+#. module: payment_btcpay_coins
+#: model:ir.model.fields,field_description:payment_btcpay_coins.field_payment_btcpay_review__credited_transaction_id
+msgid "Credited transaction"
+msgstr "Transacción acreditada"
+
+#. module: payment_btcpay_coins
+#: model:ir.model.fields,field_description:payment_btcpay_coins.field_payment_btcpay_review__crypto_code
+#: model:ir.model.fields,field_description:payment_btcpay_coins.field_payment_transaction__btcpay_crypto_code
+msgid "Crypto"
+msgstr "Cripto"
+
+#. module: payment_btcpay_coins
+#: model:ir.model.fields,field_description:payment_btcpay_coins.field_payment_method__btcpay_crypto_code
+msgid "Crypto code for rates"
+msgstr "Código cripto para tipos de cambio"
+
+#. module: payment_btcpay_coins
+#: model:ir.model,name:payment_btcpay_coins.model_payment_btcpay_coin_availability
+msgid "Crypto coin availability"
+msgstr "Disponibilidad de monedas cripto"
+
+#. module: payment_btcpay_coins
+#: model:ir.model.fields,field_description:payment_btcpay_coins.field_payment_btcpay_review__crypto_due
+#: model:ir.model.fields,field_description:payment_btcpay_coins.field_payment_transaction__btcpay_crypto_due
+msgid "Crypto due"
+msgstr "Cripto a pagar"
+
+#. module: payment_btcpay_coins
+#: model:ir.model.fields,field_description:payment_btcpay_coins.field_payment_btcpay_review__crypto_paid
+#: model:ir.model.fields,field_description:payment_btcpay_coins.field_payment_transaction__btcpay_crypto_paid
+msgid "Crypto paid"
+msgstr "Cripto pagada"
+
+#. module: payment_btcpay_coins
+#: model:ir.model,name:payment_btcpay_coins.model_payment_btcpay_place
+msgid "Crypto payment place"
+msgstr "Lugar de pago en cripto"
+
+#. module: payment_btcpay_coins
+#: model:ir.model,name:payment_btcpay_coins.model_payment_btcpay_review
+msgid "Crypto payment review"
+msgstr "Revisión de pago en cripto"
+
+#. module: payment_btcpay_coins
+#: model:ir.actions.act_window,name:payment_btcpay_coins.action_payment_btcpay_review
+#: model:ir.model.fields,field_description:payment_btcpay_coins.field_payment_transaction__btcpay_review_ids
+#: model:ir.ui.menu,name:payment_btcpay_coins.menu_payment_btcpay_review
+msgid "Crypto payment reviews"
+msgstr "Revisiones de pagos en cripto"
+
+#. module: payment_btcpay_coins
+#. odoo-python
+#: code:addons/payment_btcpay_coins/models/payment_btcpay_review.py:0
+msgid "Crypto payment reviews cannot be deleted."
+msgstr "Las revisiones de pagos en cripto no se pueden borrar."
+
+#. module: payment_btcpay_coins
+#: model:mail.template,name:payment_btcpay_coins.mail_template_payment_confirmed
+msgid "Crypto payment: confirmed"
+msgstr "Pago en cripto: confirmado"
+
+#. module: payment_btcpay_coins
+#: model:mail.template,name:payment_btcpay_coins.mail_template_review_customer
+msgid "Crypto payment: under review"
+msgstr "Pago en cripto: en revisión"
+
+#. module: payment_btcpay_coins
+#: model_terms:ir.ui.view,arch_db:payment_btcpay_coins.payment_provider_form
+msgid "Crypto payments"
+msgstr "Pagos en cripto"
+
+#. module: payment_btcpay_coins
+#: model:ir.model.fields,field_description:payment_btcpay_coins.field_payment_btcpay_coin_availability__currency_id
+#: model:ir.model.fields,field_description:payment_btcpay_coins.field_payment_btcpay_review__currency_id
+msgid "Currency"
+msgstr "Moneda"
+
+#. module: payment_btcpay_coins
+#: model:ir.model.fields,field_description:payment_btcpay_coins.field_payment_btcpay_rate_cache__pair
+msgid "Currency pair"
+msgstr "Par de monedas"
+
+#. module: payment_btcpay_coins
+#: model:ir.model.fields,field_description:payment_btcpay_coins.field_payment_btcpay_review__partner_id
+msgid "Customer"
+msgstr "Cliente"
+
+#. module: payment_btcpay_coins
+#: model_terms:ir.ui.view,arch_db:payment_btcpay_coins.payment_btcpay_review_list
+msgid "Date"
+msgstr "Fecha"
+
+#. module: payment_btcpay_coins
+#: model:ir.model.fields,field_description:payment_btcpay_coins.field_payment_btcpay_review__decided_by_id
+msgid "Decided by"
+msgstr "Decidido por"
+
+#. module: payment_btcpay_coins
+#: model:ir.model.fields,field_description:payment_btcpay_coins.field_payment_btcpay_review__decided_at
+msgid "Decided on"
+msgstr "Decidido el"
+
+#. module: payment_btcpay_coins
+#: model:ir.model.fields,field_description:payment_btcpay_coins.field_payment_btcpay_review__amount_difference
+msgid "Difference"
+msgstr "Diferencia"
+
+#. module: payment_btcpay_coins
+#: model:ir.model.fields,field_description:payment_btcpay_coins.field_payment_btcpay_audit__display_name
+#: model:ir.model.fields,field_description:payment_btcpay_coins.field_payment_btcpay_coin_availability__display_name
+#: model:ir.model.fields,field_description:payment_btcpay_coins.field_payment_btcpay_delivery__display_name
+#: model:ir.model.fields,field_description:payment_btcpay_coins.field_payment_btcpay_place__display_name
+#: model:ir.model.fields,field_description:payment_btcpay_coins.field_payment_btcpay_rate_cache__display_name
+#: model:ir.model.fields,field_description:payment_btcpay_coins.field_payment_btcpay_review__display_name
+#: model:ir.model.fields,field_description:payment_btcpay_coins.field_payment_method__display_name
+#: model:ir.model.fields,field_description:payment_btcpay_coins.field_payment_provider__display_name
+#: model:ir.model.fields,field_description:payment_btcpay_coins.field_payment_transaction__display_name
+msgid "Display Name"
+msgstr "Nombre a mostrar"
+
+#. module: payment_btcpay_coins
+#: model:ir.model.fields.selection,name:payment_btcpay_coins.selection__payment_btcpay_review__kind__document_closed
+msgid "Document closed or already paid"
+msgstr "Documento cerrado o ya pagado"
+
+#. module: payment_btcpay_coins
+#: model:ir.model.fields,field_description:payment_btcpay_coins.field_payment_transaction__btcpay_portal_url
+msgid "Document in the portal"
+msgstr "Documento en el portal"
+
+#. module: payment_btcpay_coins
+#: model:ir.model.fields,field_description:payment_btcpay_coins.field_payment_btcpay_review__document_names
+msgid "Documents"
+msgstr "Documentos"
+
+#. module: payment_btcpay_coins
+#: model:ir.model.fields,field_description:payment_btcpay_coins.field_payment_transaction__btcpay_document_names
+msgid "Documents paid"
+msgstr "Documentos pagados"
+
+#. module: payment_btcpay_coins
+#: model:payment.btcpay.place,name:payment_btcpay_coins.place_donation
+msgid "Donations"
+msgstr "Donaciones"
+
+#. module: payment_btcpay_coins
+#: model:ir.model.constraint,message:payment_btcpay_coins.constraint_payment_btcpay_place_code_unique
+msgid "Each place code is unique."
+msgstr "Cada código de lugar es único."
+
+#. module: payment_btcpay_coins
+#. odoo-python
+#: code:addons/payment_btcpay_coins/models/payment_provider.py:0
+msgid "Ends in …%(end)s"
+msgstr "Termina en …%(end)s"
+
+#. module: payment_btcpay_coins
+#: model:ir.model.fields,field_description:payment_btcpay_coins.field_payment_btcpay_rate_cache__error
+msgid "Error"
+msgstr "Error"
+
+#. module: payment_btcpay_coins
+#: model:ir.model.fields.selection,name:payment_btcpay_coins.selection__payment_method__btcpay_address_rule__evm
+msgid "Ethereum-compatible"
+msgstr "Compatible con Ethereum"
+
+#. module: payment_btcpay_coins
+#: model:ir.model.fields,field_description:payment_btcpay_coins.field_payment_btcpay_delivery__event_type
+msgid "Event"
+msgstr "Evento"
+
+#. module: payment_btcpay_coins
+#: model:ir.model.fields,field_description:payment_btcpay_coins.field_payment_btcpay_coin_availability__rate
+msgid "Exchange rate"
+msgstr "Tipo de cambio"
+
+#. module: payment_btcpay_coins
+#: model:ir.model.fields,field_description:payment_btcpay_coins.field_payment_btcpay_review__amount_expected
+msgid "Expected"
+msgstr "Esperado"
+
+#. module: payment_btcpay_coins
+#: model:ir.model.fields.selection,name:payment_btcpay_coins.selection__payment_transaction__btcpay_invoice_status__expired
+msgid "Expired"
+msgstr "Vencida"
+
+#. module: payment_btcpay_coins
+#: model:ir.model.fields,field_description:payment_btcpay_coins.field_payment_btcpay_audit__field_id
+msgid "Field"
+msgstr "Campo"
+
+#. module: payment_btcpay_coins
+#: model:ir.model.fields,field_description:payment_btcpay_coins.field_payment_btcpay_review__message_follower_ids
+msgid "Followers"
+msgstr "Seguidores"
+
+#. module: payment_btcpay_coins
+#: model:ir.model.fields,field_description:payment_btcpay_coins.field_payment_btcpay_review__message_partner_ids
+msgid "Followers (Partners)"
+msgstr "Seguidores (Contactos)"
+
+#. module: payment_btcpay_coins
+#: model:ir.model.fields,help:payment_btcpay_coins.field_payment_btcpay_review__activity_type_icon
+msgid "Font awesome icon e.g. fa-tasks"
+msgstr "Icono de Font Awesome p. ej. fa-tasks"
+
+#. module: payment_btcpay_coins
+#: model:ir.model.fields,field_description:payment_btcpay_coins.field_payment_provider__btcpay_late_payment
+msgid "Full payments that arrive late"
+msgstr "Pagos completos que llegan tarde"
+
+#. module: payment_btcpay_coins
+#: model:ir.model.fields,help:payment_btcpay_coins.field_payment_provider__btcpay_review_user_id
+msgid "Gets a to-do for every crypto payment that needs a decision."
+msgstr "Recibe una tarea por cada pago en cripto que necesita una decisión."
+
+#. module: payment_btcpay_coins
+#: model:ir.model.fields,field_description:payment_btcpay_coins.field_payment_btcpay_review__has_message
+msgid "Has Message"
+msgstr "Tiene un mensaje"
+
+#. module: payment_btcpay_coins
+#: model:ir.model.fields,field_description:payment_btcpay_coins.field_payment_btcpay_audit__id
+#: model:ir.model.fields,field_description:payment_btcpay_coins.field_payment_btcpay_coin_availability__id
+#: model:ir.model.fields,field_description:payment_btcpay_coins.field_payment_btcpay_delivery__id
+#: model:ir.model.fields,field_description:payment_btcpay_coins.field_payment_btcpay_place__id
+#: model:ir.model.fields,field_description:payment_btcpay_coins.field_payment_btcpay_rate_cache__id
+#: model:ir.model.fields,field_description:payment_btcpay_coins.field_payment_btcpay_review__id
+#: model:ir.model.fields,field_description:payment_btcpay_coins.field_payment_method__id
+#: model:ir.model.fields,field_description:payment_btcpay_coins.field_payment_provider__id
+#: model:ir.model.fields,field_description:payment_btcpay_coins.field_payment_transaction__id
+msgid "ID"
+msgstr "ID"
+
+#. module: payment_btcpay_coins
+#: model:ir.model.fields,field_description:payment_btcpay_coins.field_payment_btcpay_review__activity_exception_icon
+msgid "Icon"
+msgstr "Icono"
+
+#. module: payment_btcpay_coins
+#: model:ir.model.fields,help:payment_btcpay_coins.field_payment_btcpay_review__activity_exception_icon
+msgid "Icon to indicate an exception activity."
+msgstr "Icono para indicar una actividad de excepción."
+
+#. module: payment_btcpay_coins
+#: model:ir.model.fields,help:payment_btcpay_coins.field_payment_btcpay_review__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr "Si está marcada, hay nuevos mensajes que requieren su atención."
+
+#. module: payment_btcpay_coins
+#: model:ir.model.fields,help:payment_btcpay_coins.field_payment_btcpay_review__message_has_error
+#: model:ir.model.fields,help:payment_btcpay_coins.field_payment_btcpay_review__message_has_sms_error
+msgid "If checked, some messages have a delivery error."
+msgstr "Si está marcada, algunos mensajes tienen error de envío."
+
+#. module: payment_btcpay_coins
+#: model:ir.model.fields,help:payment_btcpay_coins.field_payment_btcpay_coin_availability__maximum_amount
+msgid "In the company currency. Empty means no maximum."
+msgstr "En la moneda de la empresa. Vacío significa sin máximo."
+
+#. module: payment_btcpay_coins
+#: model:ir.model.fields,help:payment_btcpay_coins.field_payment_btcpay_coin_availability__minimum_amount
+msgid "In the company currency. Empty means no minimum."
+msgstr "En la moneda de la empresa. Vacío significa sin mínimo."
+
+#. module: payment_btcpay_coins
+#: model:ir.model.fields.selection,name:payment_btcpay_coins.selection__payment_btcpay_review__kind__underpaid
+#: model:ir.model.fields.selection,name:payment_btcpay_coins.selection__payment_transaction__btcpay_additional_status__paidpartial
+msgid "Incomplete payment"
+msgstr "Pago incompleto"
+
+#. module: payment_btcpay_coins
+#. odoo-python
+#: code:addons/payment_btcpay_coins/models/payment_transaction.py:0
+msgid "Incomplete payment: received %(received)s of %(total)s."
+msgstr "Pago incompleto: se recibió %(received)s de %(total)s."
+
+#. module: payment_btcpay_coins
+#. odoo-python
+#: code:addons/payment_btcpay_coins/models/payment_method.py:0
+msgid ""
+"Instant payment with a Lightning wallet. The rate is held for %(minutes)s "
+"minutes."
+msgstr ""
+"Pago instantáneo con una billetera Lightning. El tipo de cambio se mantiene "
+"%(minutes)s minutos."
+
+#. module: payment_btcpay_coins
+#: model:ir.model.fields.selection,name:payment_btcpay_coins.selection__payment_transaction__btcpay_additional_status__invalid
+#: model:ir.model.fields.selection,name:payment_btcpay_coins.selection__payment_transaction__btcpay_invoice_status__invalid
+msgid "Invalid"
+msgstr "Inválida"
+
+#. module: payment_btcpay_coins
+#: model:ir.model.fields,field_description:payment_btcpay_coins.field_payment_btcpay_review__invoice_ids
+msgid "Invoices"
+msgstr "Facturas"
+
+#. module: payment_btcpay_coins
+#: model:payment.btcpay.place,name:payment_btcpay_coins.place_invoice
+msgid "Invoices in the portal"
+msgstr "Facturas en el portal"
+
+#. module: payment_btcpay_coins
+#: model:ir.model.fields,field_description:payment_btcpay_coins.field_payment_btcpay_review__message_is_follower
+msgid "Is Follower"
+msgstr "Es un seguidor"
+
+#. module: payment_btcpay_coins
+#: model:ir.model.fields,field_description:payment_btcpay_coins.field_payment_btcpay_review__kind
+#: model_terms:ir.ui.view,arch_db:payment_btcpay_coins.payment_btcpay_review_search
+msgid "Kind"
+msgstr "Tipo"
+
+#. module: payment_btcpay_coins
+#: model:ir.model.fields,field_description:payment_btcpay_coins.field_payment_btcpay_audit__write_uid
+#: model:ir.model.fields,field_description:payment_btcpay_coins.field_payment_btcpay_coin_availability__write_uid
+#: model:ir.model.fields,field_description:payment_btcpay_coins.field_payment_btcpay_delivery__write_uid
+#: model:ir.model.fields,field_description:payment_btcpay_coins.field_payment_btcpay_place__write_uid
+#: model:ir.model.fields,field_description:payment_btcpay_coins.field_payment_btcpay_rate_cache__write_uid
+#: model:ir.model.fields,field_description:payment_btcpay_coins.field_payment_btcpay_review__write_uid
+msgid "Last Updated by"
+msgstr "Última actualización por"
+
+#. module: payment_btcpay_coins
+#: model:ir.model.fields,field_description:payment_btcpay_coins.field_payment_btcpay_audit__write_date
+#: model:ir.model.fields,field_description:payment_btcpay_coins.field_payment_btcpay_coin_availability__write_date
+#: model:ir.model.fields,field_description:payment_btcpay_coins.field_payment_btcpay_delivery__write_date
+#: model:ir.model.fields,field_description:payment_btcpay_coins.field_payment_btcpay_place__write_date
+#: model:ir.model.fields,field_description:payment_btcpay_coins.field_payment_btcpay_rate_cache__write_date
+#: model:ir.model.fields,field_description:payment_btcpay_coins.field_payment_btcpay_review__write_date
+msgid "Last Updated on"
+msgstr "Última actualización el"
+
+#. module: payment_btcpay_coins
+#: model:ir.model.fields,field_description:payment_btcpay_coins.field_payment_btcpay_delivery__delivery_id
+msgid "Last delivery"
+msgstr "Última entrega"
+
+#. module: payment_btcpay_coins
+#: model:ir.model.fields.selection,name:payment_btcpay_coins.selection__payment_btcpay_review__kind__late
+#: model:ir.model.fields.selection,name:payment_btcpay_coins.selection__payment_transaction__btcpay_additional_status__paidlate
+msgid "Late payment"
+msgstr "Pago tardío"
+
+#. module: payment_btcpay_coins
+#. odoo-python
+#: code:addons/payment_btcpay_coins/models/payment_provider.py:0
+msgid "Late payments can be watched for between 1 and 168 hours."
+msgstr "Los pagos tardíos se pueden vigilar entre 1 y 168 horas."
+
+#. module: payment_btcpay_coins
+#: model:ir.model.fields.selection,name:payment_btcpay_coins.selection__payment_method__btcpay_wait_kind__lightning
+msgid "Lightning"
+msgstr "Lightning"
+
+#. module: payment_btcpay_coins
+#: model:ir.model.fields.selection,name:payment_btcpay_coins.selection__payment_method__btcpay_address_rule__liquid
+msgid "Liquid"
+msgstr "Liquid"
+
+#. module: payment_btcpay_coins
+#. odoo-python
+#: code:addons/payment_btcpay_coins/models/payment_transaction.py:0
+msgid "Marked as settled by hand in BTCPay; waiting for a review."
+msgstr "Marcada como liquidada a mano en BTCPay; pendiente de revisión."
+
+#. module: payment_btcpay_coins
+#: model:ir.model.fields.selection,name:payment_btcpay_coins.selection__payment_transaction__btcpay_additional_status__marked
+msgid "Marked by hand"
+msgstr "Marcada a mano"
+
+#. module: payment_btcpay_coins
+#: model:ir.model.fields.selection,name:payment_btcpay_coins.selection__payment_btcpay_review__kind__marked
+msgid "Marked by hand in BTCPay"
+msgstr "Marcada a mano en BTCPay"
+
+#. module: payment_btcpay_coins
+#: model:ir.model.fields,field_description:payment_btcpay_coins.field_payment_btcpay_coin_availability__maximum_amount
+msgid "Maximum"
+msgstr "Máximo"
+
+#. module: payment_btcpay_coins
+#: model:ir.model.fields,field_description:payment_btcpay_coins.field_payment_btcpay_review__message_has_error
+msgid "Message Delivery error"
+msgstr "Error de envío de mensaje"
+
+#. module: payment_btcpay_coins
+#: model:ir.model.fields,field_description:payment_btcpay_coins.field_payment_btcpay_review__customer_message
+msgid "Message to the customer"
+msgstr "Mensaje al cliente"
+
+#. module: payment_btcpay_coins
+#: model:ir.model.fields,field_description:payment_btcpay_coins.field_payment_btcpay_review__message_ids
+msgid "Messages"
+msgstr "Mensajes"
+
+#. module: payment_btcpay_coins
+#: model:ir.model.fields,field_description:payment_btcpay_coins.field_payment_provider__btcpay_store_method_codes
+msgid "Methods enabled in the BTCPay store"
+msgstr "Métodos activos en la tienda de BTCPay"
+
+#. module: payment_btcpay_coins
+#: model:ir.model.fields,field_description:payment_btcpay_coins.field_payment_transaction__btcpay_sent_method_codes
+msgid "Methods offered by the BTCPay invoice"
+msgstr "Métodos ofrecidos por la factura de BTCPay"
+
+#. module: payment_btcpay_coins
+#: model:ir.model.fields,field_description:payment_btcpay_coins.field_payment_btcpay_coin_availability__minimum_amount
+msgid "Minimum"
+msgstr "Mínimo"
+
+#. module: payment_btcpay_coins
+#: model:ir.model.fields.selection,name:payment_btcpay_coins.selection__payment_method__btcpay_address_rule__monero
+#: model:ir.model.fields.selection,name:payment_btcpay_coins.selection__payment_method__btcpay_wait_kind__monero
+#: model:payment.method,name:payment_btcpay_coins.payment_method_btcpay_xmr
+msgid "Monero"
+msgstr "Monero"
+
+#. module: payment_btcpay_coins
+#. odoo-python
+#: code:addons/payment_btcpay_coins/models/payment_transaction.py:0
+msgid "Money arrived through %(methods)s, which this payment did not offer."
+msgstr "Llegó dinero por %(methods)s, que este pago no ofrecía."
+
+#. module: payment_btcpay_coins
+#: model:ir.model.fields,field_description:payment_btcpay_coins.field_payment_btcpay_review__is_unregistered_money
+#: model_terms:ir.ui.view,arch_db:payment_btcpay_coins.payment_btcpay_review_search
+msgid "Money received but not booked"
+msgstr "Dinero recibido sin registrar"
+
+#. module: payment_btcpay_coins
+#: model:ir.model.fields,field_description:payment_btcpay_coins.field_payment_transaction__btcpay_monitoring_expiration
+msgid "Monitoring ends"
+msgstr "Fin de la vigilancia"
+
+#. module: payment_btcpay_coins
+#: model:ir.model.fields,field_description:payment_btcpay_coins.field_payment_btcpay_review__my_activity_date_deadline
+msgid "My Activity Deadline"
+msgstr "Fecha límite de mi actividad"
+
+#. module: payment_btcpay_coins
+#: model_terms:ir.ui.view,arch_db:payment_btcpay_coins.checkout_refused
+msgid "My account"
+msgstr "Mi cuenta"
+
+#. module: payment_btcpay_coins
+#: model:ir.model.fields,field_description:payment_btcpay_coins.field_payment_btcpay_place__name
+msgid "Name"
+msgstr "Nombre"
+
+#. module: payment_btcpay_coins
+#: model:ir.model.fields,field_description:payment_btcpay_coins.field_payment_method__btcpay_network
+msgid "Network"
+msgstr "Red"
+
+#. module: payment_btcpay_coins
+#: model:ir.model.fields,field_description:payment_btcpay_coins.field_payment_transaction__btcpay_network_fee
+msgid "Network fee"
+msgstr "Comisión de red"
+
+#. module: payment_btcpay_coins
+#: model:ir.model.fields.selection,name:payment_btcpay_coins.selection__payment_transaction__btcpay_invoice_status__new
+msgid "New"
+msgstr "Nueva"
+
+#. module: payment_btcpay_coins
+#: model:ir.model.fields,help:payment_btcpay_coins.field_payment_method__btcpay_at_counter
+msgid ""
+"New availability rows of this coin include the point of sale and self-order "
+"places (R12)."
+msgstr ""
+"Las nuevas filas de disponibilidad de esta moneda incluyen los lugares de "
+"punto de venta y autopedido (R12)."
+
+#. module: payment_btcpay_coins
+#: model:ir.model.fields,field_description:payment_btcpay_coins.field_payment_btcpay_audit__new_value
+msgid "New value"
+msgstr "Valor nuevo"
+
+#. module: payment_btcpay_coins
+#: model:ir.model.fields,field_description:payment_btcpay_coins.field_payment_btcpay_audit__stored_new_value
+msgid "New value (stored)"
+msgstr "Valor nuevo (guardado)"
+
+#. module: payment_btcpay_coins
+#: model:ir.model.fields,field_description:payment_btcpay_coins.field_payment_btcpay_review__activity_date_deadline
+msgid "Next Activity Deadline"
+msgstr "Fecha límite de la siguiente actividad"
+
+#. module: payment_btcpay_coins
+#: model:ir.model.fields,field_description:payment_btcpay_coins.field_payment_btcpay_review__activity_summary
+msgid "Next Activity Summary"
+msgstr "Resumen de la siguiente actividad"
+
+#. module: payment_btcpay_coins
+#: model:ir.model.fields,field_description:payment_btcpay_coins.field_payment_btcpay_review__activity_type_id
+msgid "Next Activity Type"
+msgstr "Tipo de la siguiente actividad"
+
+#. module: payment_btcpay_coins
+#. odoo-python
+#: code:addons/payment_btcpay_coins/models/payment_provider.py:0
+msgid "No"
+msgstr "No"
+
+#. module: payment_btcpay_coins
+#: model:ir.model.fields.selection,name:payment_btcpay_coins.selection__payment_transaction__btcpay_additional_status__none
+msgid "None"
+msgstr "Ninguno"
+
+#. module: payment_btcpay_coins
+#: model:ir.model.fields.selection,name:payment_btcpay_coins.selection__payment_provider__btcpay_speed_policy__mediumspeed
+msgid "Normal"
+msgstr "Normal"
+
+#. module: payment_btcpay_coins
+#: model:ir.model.fields,field_description:payment_btcpay_coins.field_payment_btcpay_review__note
+msgid "Note"
+msgstr "Nota"
+
+#. module: payment_btcpay_coins
+#: model_terms:ir.ui.view,arch_db:payment_btcpay_coins.payment_btcpay_review_form
+msgid "Note on the decision"
+msgstr "Nota sobre la decisión"
+
+#. module: payment_btcpay_coins
+#: model:ir.model.fields,field_description:payment_btcpay_coins.field_payment_btcpay_review__name
+msgid "Number"
+msgstr "Número"
+
+#. module: payment_btcpay_coins
+#: model:ir.model.fields,field_description:payment_btcpay_coins.field_payment_btcpay_review__message_needaction_counter
+msgid "Number of Actions"
+msgstr "Número de acciones"
+
+#. module: payment_btcpay_coins
+#: model:ir.model.fields,field_description:payment_btcpay_coins.field_payment_btcpay_review__message_has_error_counter
+msgid "Number of errors"
+msgstr "Número de errores"
+
+#. module: payment_btcpay_coins
+#: model:ir.model.fields,help:payment_btcpay_coins.field_payment_btcpay_review__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr "Número de mensajes que requieren una acción"
+
+#. module: payment_btcpay_coins
+#: model:ir.model.fields,help:payment_btcpay_coins.field_payment_btcpay_review__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr "Número de mensajes con error de envío"
+
+#. module: payment_btcpay_coins
+#: model:ir.model.fields,field_description:payment_btcpay_coins.field_payment_method__btcpay_at_counter
+msgid "Offered at the counter by default"
+msgstr "Ofrecida en el mostrador por defecto"
+
+#. module: payment_btcpay_coins
+#: model:ir.model.fields,field_description:payment_btcpay_coins.field_payment_btcpay_audit__old_value
+msgid "Old value"
+msgstr "Valor anterior"
+
+#. module: payment_btcpay_coins
+#: model:ir.model.fields,field_description:payment_btcpay_coins.field_payment_btcpay_audit__stored_old_value
+msgid "Old value (stored)"
+msgstr "Valor anterior (guardado)"
+
+#. module: payment_btcpay_coins
+#: model:ir.model.constraint,message:payment_btcpay_coins.constraint_payment_btcpay_rate_cache_provider_pair_unique
+msgid "One answer per provider and currency pair."
+msgstr "Una respuesta por proveedor y par de monedas."
+
+#. module: payment_btcpay_coins
+#: model:payment.btcpay.place,name:payment_btcpay_coins.place_shop
+msgid "Online shop"
+msgstr "Tienda en línea"
+
+#. module: payment_btcpay_coins
+#. odoo-python
+#: code:addons/payment_btcpay_coins/models/payment_btcpay_review.py:0
+msgid "Only billing administrators can decide crypto payment reviews."
+msgstr ""
+"Solo los administradores de facturación pueden decidir las revisiones de "
+"pagos en cripto."
+
+#. module: payment_btcpay_coins
+#: model:ir.model.fields,field_description:payment_btcpay_coins.field_payment_btcpay_delivery__original_delivery_id
+msgid "Original delivery"
+msgstr "Entrega original"
+
+#. module: payment_btcpay_coins
+#: model:ir.model.fields,field_description:payment_btcpay_coins.field_payment_transaction__btcpay_other_methods
+msgid "Other methods paid"
+msgstr "Otros métodos pagados"
+
+#. module: payment_btcpay_coins
+#: model:ir.model.fields.selection,name:payment_btcpay_coins.selection__payment_btcpay_review__kind__overpaid
+#: model:ir.model.fields.selection,name:payment_btcpay_coins.selection__payment_transaction__btcpay_additional_status__paidover
+msgid "Overpayment"
+msgstr "Pago en exceso"
+
+#. module: payment_btcpay_coins
+#: model:ir.model.fields.selection,name:payment_btcpay_coins.selection__payment_transaction__btcpay_invoice_status__processing
+msgid "Paid, confirming"
+msgstr "Pagada, confirmando"
+
+#. module: payment_btcpay_coins
+#. odoo-python
+#: code:addons/payment_btcpay_coins/models/payment_transaction.py:0
+msgid "Payment"
+msgstr "Pago"
+
+#. module: payment_btcpay_coins
+#: model:ir.model,name:payment_btcpay_coins.model_payment_method
+msgid "Payment Method"
+msgstr "Método de pago"
+
+#. module: payment_btcpay_coins
+#: model:ir.model,name:payment_btcpay_coins.model_payment_provider
+msgid "Payment Provider"
+msgstr "Proveedor de pago"
+
+#. module: payment_btcpay_coins
+#: model:ir.model,name:payment_btcpay_coins.model_payment_transaction
+msgid "Payment Transaction"
+msgstr "Transacción de pago"
+
+#. module: payment_btcpay_coins
+#. odoo-python
+#: code:addons/payment_btcpay_coins/models/payment_transaction.py:0
+msgid "Payment confirmed. Thank you!"
+msgstr "Pago confirmado. ¡Gracias!"
+
+#. module: payment_btcpay_coins
+#. odoo-python
+#: code:addons/payment_btcpay_coins/models/payment_btcpay_review.py:0
+#: code:addons/payment_btcpay_coins/models/payment_transaction.py:0
+msgid ""
+"Payment confirmed. We received %(excess)s more than was due; we will contact"
+" you to return it."
+msgstr ""
+"Pago confirmado. Recibimos %(excess)s más de lo debido; le contactaremos "
+"para devolvérselo."
+
+#. module: payment_btcpay_coins
+#: model:mail.template,subject:payment_btcpay_coins.mail_template_payment_confirmed
+msgid ""
+"Payment confirmed: {{ object.btcpay_document_names or object.reference or ''"
+" }}"
+msgstr ""
+"Pago confirmado: {{ object.btcpay_document_names or object.reference or '' "
+"}}"
+
+#. module: payment_btcpay_coins
+#: model:payment.btcpay.place,name:payment_btcpay_coins.place_link
+msgid "Payment links"
+msgstr "Enlaces de pago"
+
+#. module: payment_btcpay_coins
+#: model:ir.model.fields.selection,name:payment_btcpay_coins.selection__payment_btcpay_review__kind__unconfirmed
+msgid "Payment not confirmed"
+msgstr "Pago no confirmado"
+
+#. module: payment_btcpay_coins
+#. odoo-python
+#: code:addons/payment_btcpay_coins/models/payment_transaction.py:0
+msgid "Payment received in %(coin)s. Waiting for network confirmations."
+msgstr "Pago recibido en %(coin)s. Esperando confirmaciones de la red."
+
+#. module: payment_btcpay_coins
+#: model:ir.model.fields,field_description:payment_btcpay_coins.field_payment_transaction__btcpay_expiration_time
+msgid "Payment window ends"
+msgstr "Fin del tiempo para pagar"
+
+#. module: payment_btcpay_coins
+#: model:ir.model.fields.selection,name:payment_btcpay_coins.selection__payment_btcpay_review__kind__orphan
+msgid "Payment without an open order"
+msgstr "Pago sin pedido abierto"
+
+#. module: payment_btcpay_coins
+#: model:ir.model.fields,field_description:payment_btcpay_coins.field_payment_transaction__btcpay_payments
+msgid "Payments"
+msgstr "Pagos"
+
+#. module: payment_btcpay_coins
+#: model:ir.model.fields,field_description:payment_btcpay_coins.field_payment_transaction__btcpay_place_id
+msgid "Place"
+msgstr "Lugar"
+
+#. module: payment_btcpay_coins
+#: model:ir.model.fields,field_description:payment_btcpay_coins.field_payment_btcpay_coin_availability__place_ids
+msgid "Places"
+msgstr "Lugares"
+
+#. module: payment_btcpay_coins
+#: model:payment.btcpay.place,name:payment_btcpay_coins.place_pos
+msgid "Point of sale: online payment"
+msgstr "Punto de venta: pago en línea"
+
+#. module: payment_btcpay_coins
+#: model:ir.model.fields.selection,name:payment_btcpay_coins.selection__payment_btcpay_delivery__result__processed
+msgid "Processed"
+msgstr "Procesada"
+
+#. module: payment_btcpay_coins
+#: model:ir.model.fields,field_description:payment_btcpay_coins.field_payment_btcpay_audit__provider_id
+#: model:ir.model.fields,field_description:payment_btcpay_coins.field_payment_btcpay_coin_availability__provider_id
+#: model:ir.model.fields,field_description:payment_btcpay_coins.field_payment_btcpay_delivery__provider_id
+#: model:ir.model.fields,field_description:payment_btcpay_coins.field_payment_btcpay_rate_cache__provider_id
+#: model:ir.model.fields,field_description:payment_btcpay_coins.field_payment_btcpay_review__provider_id
+msgid "Provider"
+msgstr "Proveedor"
+
+#. module: payment_btcpay_coins
+#: model:payment.btcpay.place,name:payment_btcpay_coins.place_quotation
+msgid "Quotations and orders in the portal"
+msgstr "Cotizaciones y pedidos en el portal"
+
+#. module: payment_btcpay_coins
+#: model:ir.model.fields,field_description:payment_btcpay_coins.field_payment_btcpay_rate_cache__rate
+#: model:ir.model.fields,field_description:payment_btcpay_coins.field_payment_btcpay_review__rate
+#: model:ir.model.fields,field_description:payment_btcpay_coins.field_payment_transaction__btcpay_rate
+msgid "Rate"
+msgstr "Tipo de cambio"
+
+#. module: payment_btcpay_coins
+#: model:ir.model.fields,field_description:payment_btcpay_coins.field_payment_provider__btcpay_rate_warning
+msgid "Rates warning"
+msgstr "Aviso de tipos de cambio"
+
+#. module: payment_btcpay_coins
+#: model:ir.model.fields,field_description:payment_btcpay_coins.field_payment_btcpay_rate_cache__read_at
+msgid "Read on"
+msgstr "Leído el"
+
+#. module: payment_btcpay_coins
+#: model:ir.model.fields,field_description:payment_btcpay_coins.field_payment_btcpay_delivery__received_at
+msgid "Received on"
+msgstr "Recibida el"
+
+#. module: payment_btcpay_coins
+#: model:ir.model.fields,field_description:payment_btcpay_coins.field_payment_btcpay_review__amount_received
+#: model:ir.model.fields,field_description:payment_btcpay_coins.field_payment_transaction__btcpay_paid_amount
+msgid "Received value"
+msgstr "Valor recibido"
+
+#. module: payment_btcpay_coins
+#: model:ir.model.fields,field_description:payment_btcpay_coins.field_payment_btcpay_coin_availability__refund_route
+#: model:ir.model.fields,field_description:payment_btcpay_coins.field_payment_method__btcpay_refund_route
+#: model:ir.model.fields,field_description:payment_btcpay_coins.field_payment_transaction__btcpay_refund_route
+msgid "Refund route"
+msgstr "Vía de reembolso"
+
+#. module: payment_btcpay_coins
+#: model_terms:ir.ui.view,arch_db:payment_btcpay_coins.payment_btcpay_review_form
+msgid "Reject"
+msgstr "Rechazar"
+
+#. module: payment_btcpay_coins
+#: model:ir.model.fields,field_description:payment_btcpay_coins.field_payment_provider__btcpay_speed_policy
+msgid "Required confirmations"
+msgstr "Confirmaciones requeridas"
+
+#. module: payment_btcpay_coins
+#: model:ir.model.fields,field_description:payment_btcpay_coins.field_payment_btcpay_review__activity_user_id
+msgid "Responsible User"
+msgstr "Usuario responsable"
+
+#. module: payment_btcpay_coins
+#: model:ir.model.fields,field_description:payment_btcpay_coins.field_payment_btcpay_delivery__result
+msgid "Result"
+msgstr "Resultado"
+
+#. module: payment_btcpay_coins
+#. odoo-python
+#: code:addons/payment_btcpay_coins/models/payment_btcpay_review.py:0
+msgid "Review crypto payment"
+msgstr "Revisar pago en cripto"
+
+#. module: payment_btcpay_coins
+#: model:ir.model.fields,field_description:payment_btcpay_coins.field_payment_provider__btcpay_review_user_id
+msgid "Review responsible"
+msgstr "Responsable de revisiones"
+
+#. module: payment_btcpay_coins
+#: model:ir.model.fields.selection,name:payment_btcpay_coins.selection__payment_provider__btcpay_late_payment__review
+msgid "Review them before accepting them"
+msgstr "Revisarlos antes de aceptarlos"
+
+#. module: payment_btcpay_coins
+#: model:ir.model.fields,field_description:payment_btcpay_coins.field_payment_btcpay_review__message_has_sms_error
+msgid "SMS Delivery error"
+msgstr "Error de envío del SMS"
+
+#. module: payment_btcpay_coins
+#: model:ir.model.fields.selection,name:payment_btcpay_coins.selection__payment_provider__btcpay_speed_policy__lowmediumspeed
+msgid "Safer"
+msgstr "Más seguro"
+
+#. module: payment_btcpay_coins
+#: model:ir.model.fields.selection,name:payment_btcpay_coins.selection__payment_provider__btcpay_speed_policy__lowspeed
+msgid "Safest"
+msgstr "Máxima seguridad"
+
+#. module: payment_btcpay_coins
+#: model:ir.model.fields,field_description:payment_btcpay_coins.field_payment_btcpay_audit__is_secret
+msgid "Secret"
+msgstr "Secreto"
+
+#. module: payment_btcpay_coins
+#: model:ir.model.fields,field_description:payment_btcpay_coins.field_payment_btcpay_review__btcpay_invoice_url
+#: model:ir.model.fields,field_description:payment_btcpay_coins.field_payment_transaction__btcpay_invoice_url
+msgid "See in BTCPay"
+msgstr "Ver en BTCPay"
+
+#. module: payment_btcpay_coins
+#: model:payment.btcpay.place,name:payment_btcpay_coins.place_self_order
+msgid "Self-order: online payment"
+msgstr "Autopedido: pago en línea"
+
+#. module: payment_btcpay_coins
+#: model:ir.model.fields,field_description:payment_btcpay_coins.field_payment_provider__btcpay_send_buyer_data
+msgid "Send the customer's name and email to BTCPay"
+msgstr "Enviar nombre y correo del cliente a BTCPay"
+
+#. module: payment_btcpay_coins
+#: model:ir.model.fields,field_description:payment_btcpay_coins.field_payment_btcpay_coin_availability__sequence
+#: model:ir.model.fields,field_description:payment_btcpay_coins.field_payment_btcpay_place__sequence
+msgid "Sequence"
+msgstr "Secuencia"
+
+#. module: payment_btcpay_coins
+#: model:ir.model.fields,field_description:payment_btcpay_coins.field_payment_btcpay_audit__field_label
+msgid "Setting"
+msgstr "Ajuste"
+
+#. module: payment_btcpay_coins
+#: model:ir.model.fields.selection,name:payment_btcpay_coins.selection__payment_transaction__btcpay_invoice_status__settled
+msgid "Settled"
+msgstr "Liquidada"
+
+#. module: payment_btcpay_coins
+#: model:ir.model.fields,field_description:payment_btcpay_coins.field_payment_btcpay_review__state
+msgid "State"
+msgstr "Estado"
+
+#. module: payment_btcpay_coins
+#: model_terms:ir.ui.view,arch_db:payment_btcpay_coins.payment_btcpay_review_search
+msgid "Status"
+msgstr "Estado"
+
+#. module: payment_btcpay_coins
+#: model:ir.model.fields,help:payment_btcpay_coins.field_payment_btcpay_review__activity_state
+msgid ""
+"Status based on activities\n"
+"Overdue: Due date is already passed\n"
+"Today: Activity date is today\n"
+"Planned: Future activities."
+msgstr ""
+"Estado según las actividades\n"
+"Vencida: la fecha límite ya ha pasado\n"
+"Hoy: la fecha límite es hoy\n"
+"Planificada: actividades futuras."
+
+#. module: payment_btcpay_coins
+#: model:ir.model.fields,field_description:payment_btcpay_coins.field_payment_provider__btcpay_snapshot_warning
+msgid "Store coins warning"
+msgstr "Aviso de monedas de la tienda"
+
+#. module: payment_btcpay_coins
+#: model:ir.model.fields,field_description:payment_btcpay_coins.field_payment_provider__btcpay_store_methods_read_at
+msgid "Store methods read on"
+msgstr "Métodos de la tienda leídos el"
+
+#. module: payment_btcpay_coins
+#. odoo-python
+#: code:addons/payment_btcpay_coins/models/payment_provider.py:0
+msgid "The list of coins enabled in BTCPay has not been read yet."
+msgstr "La lista de monedas activas en BTCPay no se ha leído todavía."
+
+#. module: payment_btcpay_coins
+#. odoo-python
+#: code:addons/payment_btcpay_coins/models/payment_provider.py:0
+msgid ""
+"The list of coins enabled in BTCPay has not been updated since %(date)s."
+msgstr ""
+"La lista de monedas activas en BTCPay no se ha actualizado desde %(date)s."
+
+#. module: payment_btcpay_coins
+#. odoo-python
+#: code:addons/payment_btcpay_coins/models/payment_transaction.py:0
+msgid "The payment arrived after the time to pay."
+msgstr "El pago llegó después del tiempo para pagar."
+
+#. module: payment_btcpay_coins
+#. odoo-python
+#: code:addons/payment_btcpay_coins/models/payment_btcpay_review.py:0
+#: code:addons/payment_btcpay_coins/models/payment_transaction.py:0
+msgid ""
+"The payment could not be confirmed. If you sent money, we will contact you."
+msgstr "El pago no se pudo confirmar. Si envió dinero, le contactaremos."
+
+#. module: payment_btcpay_coins
+#. odoo-python
+#: code:addons/payment_btcpay_coins/models/payment_transaction.py:0
+msgid "The payment was not confirmed on the network."
+msgstr "El pago no se confirmó en la red."
+
+#. module: payment_btcpay_coins
+#. odoo-python
+#: code:addons/payment_btcpay_coins/models/payment_transaction.py:0
+msgid "The time to pay ended and we received no payment. You can try again."
+msgstr ""
+"El tiempo para pagar terminó y no recibimos ningún pago. Puede intentarlo de"
+" nuevo."
+
+#. module: payment_btcpay_coins
+#. odoo-python
+#: code:addons/payment_btcpay_coins/models/payment_provider.py:0
+msgid "The time to pay must be between 5 and 120 minutes."
+msgstr "El tiempo para pagar debe estar entre 5 y 120 minutos."
+
+#. module: payment_btcpay_coins
+#. odoo-python
+#: code:addons/payment_btcpay_coins/models/payment_transaction.py:0
+msgid ""
+"This coin is no longer available for this payment. Go back and choose "
+"another way of paying."
+msgstr ""
+"Esta moneda ya no está disponible para este pago. Vuelva atrás y elija otra "
+"forma de pago."
+
+#. module: payment_btcpay_coins
+#. odoo-python
+#: code:addons/payment_btcpay_coins/models/payment_transaction.py:0
+msgid "This coin is not available for this payment."
+msgstr "Esta moneda no está disponible para este pago."
+
+#. module: payment_btcpay_coins
+#. odoo-python
+#: code:addons/payment_btcpay_coins/models/payment_transaction.py:0
+msgid "This payment attempt has expired. Go back to the payment page."
+msgstr "Este intento de pago venció. Vuelva a la página de pago."
+
+#. module: payment_btcpay_coins
+#. odoo-python
+#: code:addons/payment_btcpay_coins/models/payment_method.py:0
+#: code:addons/payment_btcpay_coins/models/payment_provider.py:0
+msgid "This provider only accepts BTCPay coins."
+msgstr "Este proveedor solo acepta monedas de BTCPay."
+
+#. module: payment_btcpay_coins
+#. odoo-python
+#: code:addons/payment_btcpay_coins/models/payment_btcpay_review.py:0
+msgid "This review cannot take this decision."
+msgstr "Esta revisión no admite esta decisión."
+
+#. module: payment_btcpay_coins
+#: model:ir.model.fields,field_description:payment_btcpay_coins.field_payment_provider__btcpay_payment_window
+msgid "Time to pay (minutes)"
+msgstr "Tiempo para pagar (minutos)"
+
+#. module: payment_btcpay_coins
+#: model:ir.model.fields.selection,name:payment_btcpay_coins.selection__payment_btcpay_review__state__open
+#: model_terms:ir.ui.view,arch_db:payment_btcpay_coins.payment_btcpay_review_search
+msgid "To review"
+msgstr "Por revisar"
+
+#. module: payment_btcpay_coins
+#: model:ir.model.fields,field_description:payment_btcpay_coins.field_payment_btcpay_review__transaction_id
+msgid "Transaction"
+msgstr "Transacción"
+
+#. module: payment_btcpay_coins
+#: model:ir.model.fields.selection,name:payment_btcpay_coins.selection__payment_method__btcpay_address_rule__tron
+msgid "Tron"
+msgstr "Tron"
+
+#. module: payment_btcpay_coins
+#: model:ir.model.fields,help:payment_btcpay_coins.field_payment_btcpay_review__activity_exception_decoration
+msgid "Type of the exception activity on record."
+msgstr "Tipo de actividad de excepción en el registro."
+
+#. module: payment_btcpay_coins
+#: model:ir.model.fields.selection,name:payment_btcpay_coins.selection__payment_method__btcpay_wait_kind__usdt
+msgid "USDT"
+msgstr "USDT"
+
+#. module: payment_btcpay_coins
+#: model:payment.method,name:payment_btcpay_coins.payment_method_btcpay_usdt_bsc
+msgid "USDT (BNB Smart Chain)"
+msgstr "USDT (BNB Smart Chain)"
+
+#. module: payment_btcpay_coins
+#: model:payment.method,name:payment_btcpay_coins.payment_method_btcpay_usdt_eth
+msgid "USDT (Ethereum)"
+msgstr "USDT (Ethereum)"
+
+#. module: payment_btcpay_coins
+#: model:payment.method,name:payment_btcpay_coins.payment_method_btcpay_usdt_liquid
+msgid "USDT (Liquid)"
+msgstr "USDT (Liquid)"
+
+#. module: payment_btcpay_coins
+#: model:payment.method,name:payment_btcpay_coins.payment_method_btcpay_usdt_polygon
+msgid "USDT (Polygon)"
+msgstr "USDT (Polygon)"
+
+#. module: payment_btcpay_coins
+#: model:payment.method,name:payment_btcpay_coins.payment_method_btcpay_usdt_tron
+msgid "USDT (Tron)"
+msgstr "USDT (Tron)"
+
+#. module: payment_btcpay_coins
+#. odoo-python
+#: code:addons/payment_btcpay_coins/models/payment_method.py:0
+msgid ""
+"USDT on the %(network)s network. Send only from that network. Confirmed in a"
+" few minutes. The rate is held for %(minutes)s minutes."
+msgstr ""
+"USDT en la red %(network)s. Envíe solo desde esa red. Se confirma en pocos "
+"minutos. El tipo de cambio se mantiene %(minutes)s minutos."
+
+#. module: payment_btcpay_coins
+#. odoo-python
+#: code:addons/payment_btcpay_coins/models/payment_transaction.py:0
+msgid "Unknown BTCPay status: %(status)s."
+msgstr "Estado de BTCPay desconocido: %(status)s."
+
+#. module: payment_btcpay_coins
+#: model:ir.model.fields,field_description:payment_btcpay_coins.field_payment_btcpay_audit__user_id
+msgid "User"
+msgstr "Usuario"
+
+#. module: payment_btcpay_coins
+#: model:ir.model.fields,field_description:payment_btcpay_coins.field_payment_provider__btcpay_monitoring_hours
+msgid "Watch for late payments for (hours)"
+msgstr "Vigilar pagos tardíos durante (horas)"
+
+#. module: payment_btcpay_coins
+#: model:mail.template,subject:payment_btcpay_coins.mail_template_review_customer
+msgid ""
+"We are reviewing your payment {{ object.transaction_id.reference or '' }}"
+msgstr "Estamos revisando su pago {{ object.transaction_id.reference or '' }}"
+
+#. module: payment_btcpay_coins
+#. odoo-python
+#: code:addons/payment_btcpay_coins/models/payment_btcpay_review.py:0
+#: code:addons/payment_btcpay_coins/models/payment_transaction.py:0
+msgid ""
+"We received an incomplete payment (%(received)s of %(total)s). Your order "
+"was not confirmed. We will contact you to complete the payment or return "
+"your money."
+msgstr ""
+"Recibimos un pago incompleto (%(received)s de %(total)s). No se confirmó su "
+"pedido. Le contactaremos para completar el pago o devolverle el dinero."
+
+#. module: payment_btcpay_coins
+#. odoo-python
+#: code:addons/payment_btcpay_coins/models/payment_transaction.py:0
+msgid ""
+"We received your payment in %(coin)s. The network is confirming it; this can"
+" take %(wait)s. We will send you an email when it is confirmed."
+msgstr ""
+"Recibimos su pago en %(coin)s. La red lo está confirmando; esto puede tardar"
+" %(wait)s. Le enviaremos un correo cuando se confirme."
+
+#. module: payment_btcpay_coins
+#: model:ir.model.fields,field_description:payment_btcpay_coins.field_payment_provider__btcpay_webhook_secret_hint
+msgid "Webhook secret hint"
+msgstr "Pista del secreto del webhook"
+
+#. module: payment_btcpay_coins
+#: model:ir.model.fields,field_description:payment_btcpay_coins.field_payment_btcpay_review__website_message_ids
+msgid "Website Messages"
+msgstr "Mensajes del sitio web"
+
+#. module: payment_btcpay_coins
+#: model:ir.model.fields,help:payment_btcpay_coins.field_payment_btcpay_review__website_message_ids
+msgid "Website communication history"
+msgstr "Historial de comunicación del sitio web"
+
+#. module: payment_btcpay_coins
+#: model:ir.model.fields,field_description:payment_btcpay_coins.field_payment_provider__btcpay_speed_summary
+msgid "What each coin waits for"
+msgstr "Lo que espera cada moneda"
+
+#. module: payment_btcpay_coins
+#. odoo-python
+#: code:addons/payment_btcpay_coins/models/payment_btcpay_review.py:0
+msgid "Write a note before closing the review."
+msgstr "Escriba una nota antes de cerrar la revisión."
+
+#. module: payment_btcpay_coins
+#. odoo-python
+#: code:addons/payment_btcpay_coins/models/payment_provider.py:0
+msgid "Yes"
+msgstr "Sí"
+
+#. module: payment_btcpay_coins
+#. odoo-python
+#: code:addons/payment_btcpay_coins/models/payment_btcpay_review.py:0
+#: code:addons/payment_btcpay_coins/models/payment_transaction.py:0
+msgid ""
+"Your payment arrived after the time to pay. We are reviewing it and will "
+"contact you."
+msgstr ""
+"Su pago llegó después del tiempo para pagar. Lo estamos revisando y le "
+"contactaremos."
+
+#. module: payment_btcpay_coins
+#. odoo-python
+#: code:addons/payment_btcpay_coins/models/payment_method.py:0
+msgid "a few minutes"
+msgstr "unos minutos"
+
+#. module: payment_btcpay_coins
+#. odoo-python
+#: code:addons/payment_btcpay_coins/models/payment_method.py:0
+msgid "up to 20 minutes"
+msgstr "hasta 20 minutos"
+
+#. module: payment_btcpay_coins
+#. odoo-python
+#: code:addons/payment_btcpay_coins/models/payment_method.py:0
+#: code:addons/payment_btcpay_coins/models/payment_transaction.py:0
+msgid "up to an hour"
+msgstr "hasta una hora"

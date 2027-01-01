@@ -13,7 +13,10 @@
   two maintainer decisions on R40/R43 that the spec does not yet state);
   b383a006-f7f7-4cd3-b2ea-39bfe958c342, 2026-11-30 (issue #145: Spanish translations in
   `i18n/es.po`, written from the module's own strings and the DGII terms its spec cites;
-  no Odoo translation or documentation was copied)
+  no Odoo translation or documentation was copied);
+  26f43643-a0f1-4c32-9dae-9bca463952ee, 2026-12-31 (issue #256: a system administrator
+  without accounting rights can save the settings; the R23 limits stay closed to them.
+  Written from Community's `res.config.settings` in `base`, no spec change)
 - Reused code: none copied. Signing, XML-DSig verification, XML parsing, DGII
   authentication and tokens, the directory lookup, the inbound authentication and
   approval services and the XSDs are called from this repository's `l10n_do_ecf`

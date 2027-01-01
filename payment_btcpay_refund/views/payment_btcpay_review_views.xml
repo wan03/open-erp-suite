@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 open-erp-suite contributors
+     License GPL-3.0 or later (https://www.gnu.org/licenses/gpl). -->
+<odoo>
+    <!-- R88: return money that was not accepted, from the review. -->
+    <record id="payment_btcpay_review_form" model="ir.ui.view">
+        <field name="name">payment.btcpay.review.form.refund</field>
+        <field name="model">payment.btcpay.review</field>
+        <field
+            name="inherit_id"
+            ref="payment_btcpay_coins.payment_btcpay_review_form"
+        />
+        <field name="arch" type="xml">
+            <xpath expr="//button[@name='action_close']" position="before">
+                <button
+                    name="action_btcpay_refund"
+                    type="object"
+                    string="Return what was received"
+                    invisible="state != 'open' or kind not in ('underpaid', 'late', 'unconfirmed', 'orphan') or credited_transaction_id or amount_received &lt;= 0"
+                    groups="account.group_account_manager"
+                    confirm="The money goes back to the customer in the coin they used. Continue?"
+                />
+                <button
+                    name="action_btcpay_refund"
+                    type="object"
+                    string="Return the excess"
+                    invisible="state != 'open' or kind != 'overpaid'"
+                    groups="account.group_account_manager"
+                    confirm="The excess goes back to the customer in the coin they used. Continue?"
+                />
+                <!-- Issue #288, question 3: a claim link nobody uses. -->
+                <button
+                    name="action_btcpay_close_refund"
+                    type="object"
+                    string="Close by hand"
+                    invisible="state != 'refunding' or not btcpay_refund_pull_payment_id or btcpay_payout_in_progress"
+                    groups="account.group_account_manager"
+                    confirm="The customer's claim link is still valid in BTCPay and may still pay this refund. If it must not be paid, cancel it in BTCPay as well. Close the review?"
+                />
+            </xpath>
+            <xpath expr="//sheet" position="before">
+                <div
+                    class="alert alert-info mb-0 o_btcpay_payout_in_progress"
+                    role="status"
+                    invisible="state != 'refunding' or not btcpay_payout_in_progress"
+                >BTCPay reports a payout of this refund in progress.</div>
+            </xpath>
+            <xpath expr="//field[@name='note']" position="attributes">
+                <attribute
+                    name="readonly"
+                >state not in ('open', 'refunding')</attribute>
+            </xpath>
+            <xpath expr="//field[@name='credited_transaction_id']" position="after">
+                <field name="btcpay_refund_route" />
+                <field name="btcpay_refund_pull_payment_id" invisible="1" />
+                <field name="btcpay_payout_in_progress" invisible="1" />
+                <field
+                    name="btcpay_refund_link"
+                    widget="url"
+                    invisible="not btcpay_refund_link"
+                />
+            </xpath>
+            <xpath expr="//field[@name='note']" position="before">
+                <field
+                    name="btcpay_refund_task_ids"
+                    invisible="not btcpay_refund_task_ids"
+                    readonly="1"
+                >
+                    <list>
+                        <field name="name" />
+                        <field name="state" />
+                        <field name="crypto_amount_fixed" />
+                        <field name="crypto_code" />
+                    </list>
+                </field>
+            </xpath>
+        </field>
+    </record>
+</odoo>

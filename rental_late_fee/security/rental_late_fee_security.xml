@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!-- Copyright 2026 open-erp-suite contributors
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <!-- R4: policies of the user's allowed companies -->
+    <record id="rental_late_fee_policy_company_rule" model="ir.rule">
+        <field name="name">Late-fee policies: allowed companies</field>
+        <field name="model_id" ref="model_rental_late_fee_policy" />
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+</odoo>

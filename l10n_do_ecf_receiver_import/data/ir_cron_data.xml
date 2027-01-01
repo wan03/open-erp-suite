@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo noupdate="1">
+    <!-- R14, R30, R36.4, R51: queued and waiting lines, e-mail drafts, purge. -->
+    <record id="ir_cron_import" model="ir.cron">
+        <field name="name">e-CF imports: queued files, e-mail drafts, purge</field>
+        <field name="model_id" ref="model_l10n_do_ecf_import_batch" />
+        <field name="state">code</field>
+        <field name="code">model._cron_process()</field>
+        <field name="interval_number">5</field>
+        <field name="interval_type">minutes</field>
+        <field name="active" eval="True" />
+    </record>
+</odoo>

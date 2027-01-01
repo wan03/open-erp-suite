@@ -1,0 +1,564 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* payment_crypto_receipt
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-31 18:15+0000\n"
+"PO-Revision-Date: 2026-12-31 18:15+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: payment_crypto_receipt
+#: model_terms:ir.ui.view,arch_db:payment_crypto_receipt.view_account_payment_form
+msgid "<span class=\"o_stat_text\">Crypto movements</span>"
+msgstr ""
+
+#. module: payment_crypto_receipt
+#: model_terms:ir.ui.view,arch_db:payment_crypto_receipt.payment_transaction_form
+msgid "<strong>Crypto receipt pending</strong>"
+msgstr ""
+
+#. module: payment_crypto_receipt
+#: model:ir.model.constraint,message:payment_crypto_receipt.constraint_payment_provider_crypto_place_provider_key_unique
+msgid "A provider has one place per crypto asset and network."
+msgstr ""
+
+#. module: payment_crypto_receipt
+#: model:ir.model.fields,field_description:payment_crypto_receipt.field_payment_transaction__message_needaction
+msgid "Action Needed"
+msgstr ""
+
+#. module: payment_crypto_receipt
+#: model:ir.model.fields,field_description:payment_crypto_receipt.field_payment_transaction__activity_ids
+msgid "Activities"
+msgstr ""
+
+#. module: payment_crypto_receipt
+#: model:ir.model.fields,field_description:payment_crypto_receipt.field_payment_transaction__activity_exception_decoration
+msgid "Activity Exception Decoration"
+msgstr ""
+
+#. module: payment_crypto_receipt
+#: model:ir.model.fields,field_description:payment_crypto_receipt.field_payment_transaction__activity_state
+msgid "Activity State"
+msgstr ""
+
+#. module: payment_crypto_receipt
+#: model:ir.model.fields,field_description:payment_crypto_receipt.field_payment_transaction__activity_type_icon
+msgid "Activity Type Icon"
+msgstr ""
+
+#. module: payment_crypto_receipt
+#. odoo-python
+#: code:addons/payment_crypto_receipt/models/payment_transaction.py:0
+msgid "An account of the crypto policy is missing for this movement."
+msgstr ""
+
+#. module: payment_crypto_receipt
+#. odoo-python
+#: code:addons/payment_crypto_receipt/models/payment_transaction.py:0
+msgid ""
+"Assign a place for %(coin)s on the %(network)s network on provider "
+"%(provider)s."
+msgstr ""
+
+#. module: payment_crypto_receipt
+#: model:ir.model.fields,field_description:payment_crypto_receipt.field_payment_transaction__message_attachment_count
+msgid "Attachment Count"
+msgstr ""
+
+#. module: payment_crypto_receipt
+#: model:ir.model.fields.selection,name:payment_crypto_receipt.selection__payment_provider_crypto_place__network__bsc
+msgid "BNB Smart Chain"
+msgstr ""
+
+#. module: payment_crypto_receipt
+#: model:ir.model.fields.selection,name:payment_crypto_receipt.selection__payment_provider_crypto_place__network__bitcoin
+msgid "Bitcoin"
+msgstr ""
+
+#. module: payment_crypto_receipt
+#: model:ir.model.fields,field_description:payment_crypto_receipt.field_payment_provider_crypto_place__company_id
+msgid "Company"
+msgstr ""
+
+#. module: payment_crypto_receipt
+#: model:ir.model.fields,field_description:payment_crypto_receipt.field_payment_provider_crypto_place__create_uid
+msgid "Created by"
+msgstr ""
+
+#. module: payment_crypto_receipt
+#: model:ir.model.fields,field_description:payment_crypto_receipt.field_payment_provider_crypto_place__create_date
+msgid "Created on"
+msgstr ""
+
+#. module: payment_crypto_receipt
+#: model:ir.model.fields,field_description:payment_crypto_receipt.field_payment_provider_crypto_place__coin_id
+msgid "Crypto asset"
+msgstr ""
+
+#. module: payment_crypto_receipt
+#: model:ir.model,name:payment_crypto_receipt.model_payment_provider_crypto_place
+msgid "Crypto asset place of a payment provider"
+msgstr ""
+
+#. module: payment_crypto_receipt
+#: model:ir.model.fields,field_description:payment_crypto_receipt.field_payment_provider__crypto_place_ids
+#: model_terms:ir.ui.view,arch_db:payment_crypto_receipt.payment_provider_form
+#: model_terms:ir.ui.view,arch_db:payment_crypto_receipt.payment_transaction_form
+msgid "Crypto assets"
+msgstr ""
+
+#. module: payment_crypto_receipt
+#: model:ir.actions.server,name:payment_crypto_receipt.ir_cron_crypto_retry_receipts_ir_actions_server
+msgid "Crypto assets: retry pending receipts"
+msgstr ""
+
+#. module: payment_crypto_receipt
+#: model:ir.model,name:payment_crypto_receipt.model_account_crypto_movement
+msgid "Crypto movement"
+msgstr ""
+
+#. module: payment_crypto_receipt
+#: model:ir.model.fields,field_description:payment_crypto_receipt.field_account_payment__crypto_movement_count
+#: model:ir.model.fields,field_description:payment_crypto_receipt.field_payment_transaction__crypto_movement_ids
+msgid "Crypto movements"
+msgstr ""
+
+#. module: payment_crypto_receipt
+#. odoo-python
+#: code:addons/payment_crypto_receipt/models/payment_transaction.py:0
+msgid "Crypto receipt of %(tx)s pending: %(reason)s"
+msgstr ""
+
+#. module: payment_crypto_receipt
+#. odoo-python
+#: code:addons/payment_crypto_receipt/models/payment_transaction.py:0
+#: model:ir.model.fields,field_description:payment_crypto_receipt.field_payment_transaction__crypto_pending
+#: model:mail.activity.type,name:payment_crypto_receipt.mail_activity_type_crypto_receipt
+#: model_terms:ir.ui.view,arch_db:payment_crypto_receipt.payment_transaction_search
+msgid "Crypto receipt pending"
+msgstr ""
+
+#. module: payment_crypto_receipt
+#: model:ir.model.fields,field_description:payment_crypto_receipt.field_account_crypto_movement__display_name
+#: model:ir.model.fields,field_description:payment_crypto_receipt.field_account_payment__display_name
+#: model:ir.model.fields,field_description:payment_crypto_receipt.field_payment_provider__display_name
+#: model:ir.model.fields,field_description:payment_crypto_receipt.field_payment_provider_crypto_place__display_name
+#: model:ir.model.fields,field_description:payment_crypto_receipt.field_payment_transaction__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: payment_crypto_receipt
+#: model:ir.model.fields.selection,name:payment_crypto_receipt.selection__payment_provider_crypto_place__network__ethereum
+msgid "Ethereum"
+msgstr ""
+
+#. module: payment_crypto_receipt
+#: model:ir.model.fields,field_description:payment_crypto_receipt.field_payment_transaction__message_follower_ids
+msgid "Followers"
+msgstr ""
+
+#. module: payment_crypto_receipt
+#: model:ir.model.fields,field_description:payment_crypto_receipt.field_payment_transaction__message_partner_ids
+msgid "Followers (Partners)"
+msgstr ""
+
+#. module: payment_crypto_receipt
+#: model:ir.model.fields,help:payment_crypto_receipt.field_payment_transaction__activity_type_icon
+msgid "Font awesome icon e.g. fa-tasks"
+msgstr ""
+
+#. module: payment_crypto_receipt
+#: model:ir.model.fields,field_description:payment_crypto_receipt.field_payment_transaction__has_message
+msgid "Has Message"
+msgstr ""
+
+#. module: payment_crypto_receipt
+#: model:ir.model.fields,field_description:payment_crypto_receipt.field_account_crypto_movement__id
+#: model:ir.model.fields,field_description:payment_crypto_receipt.field_account_payment__id
+#: model:ir.model.fields,field_description:payment_crypto_receipt.field_payment_provider__id
+#: model:ir.model.fields,field_description:payment_crypto_receipt.field_payment_provider_crypto_place__id
+#: model:ir.model.fields,field_description:payment_crypto_receipt.field_payment_transaction__id
+msgid "ID"
+msgstr ""
+
+#. module: payment_crypto_receipt
+#: model:ir.model.fields,field_description:payment_crypto_receipt.field_payment_transaction__activity_exception_icon
+msgid "Icon"
+msgstr ""
+
+#. module: payment_crypto_receipt
+#: model:ir.model.fields,help:payment_crypto_receipt.field_payment_transaction__activity_exception_icon
+msgid "Icon to indicate an exception activity."
+msgstr ""
+
+#. module: payment_crypto_receipt
+#: model:ir.model.fields,help:payment_crypto_receipt.field_payment_transaction__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr ""
+
+#. module: payment_crypto_receipt
+#: model:ir.model.fields,help:payment_crypto_receipt.field_payment_transaction__message_has_error
+#: model:ir.model.fields,help:payment_crypto_receipt.field_payment_transaction__message_has_sms_error
+msgid "If checked, some messages have a delivery error."
+msgstr ""
+
+#. module: payment_crypto_receipt
+#: model:ir.model.fields.selection,name:payment_crypto_receipt.selection__payment_provider_crypto_place__network__internal
+msgid "Internal (within the provider)"
+msgstr ""
+
+#. module: payment_crypto_receipt
+#: model:ir.model.fields,field_description:payment_crypto_receipt.field_payment_transaction__message_is_follower
+msgid "Is Follower"
+msgstr ""
+
+#. module: payment_crypto_receipt
+#: model:ir.model.fields,field_description:payment_crypto_receipt.field_payment_provider_crypto_place__place_key
+msgid "Key"
+msgstr ""
+
+#. module: payment_crypto_receipt
+#: model:ir.model.fields,field_description:payment_crypto_receipt.field_payment_provider_crypto_place__write_uid
+msgid "Last Updated by"
+msgstr ""
+
+#. module: payment_crypto_receipt
+#: model:ir.model.fields,field_description:payment_crypto_receipt.field_payment_provider_crypto_place__write_date
+msgid "Last Updated on"
+msgstr ""
+
+#. module: payment_crypto_receipt
+#: model:ir.model.fields.selection,name:payment_crypto_receipt.selection__payment_provider_crypto_place__network__lightning
+msgid "Lightning"
+msgstr ""
+
+#. module: payment_crypto_receipt
+#: model:ir.model.fields.selection,name:payment_crypto_receipt.selection__payment_provider_crypto_place__network__liquid
+msgid "Liquid"
+msgstr ""
+
+#. module: payment_crypto_receipt
+#: model:ir.model.fields,field_description:payment_crypto_receipt.field_payment_transaction__message_has_error
+msgid "Message Delivery error"
+msgstr ""
+
+#. module: payment_crypto_receipt
+#: model:ir.model.fields,field_description:payment_crypto_receipt.field_payment_transaction__message_ids
+msgid "Messages"
+msgstr ""
+
+#. module: payment_crypto_receipt
+#: model:ir.model.fields.selection,name:payment_crypto_receipt.selection__payment_provider_crypto_place__network__monero
+msgid "Monero"
+msgstr ""
+
+#. module: payment_crypto_receipt
+#: model:ir.model.fields,field_description:payment_crypto_receipt.field_payment_transaction__my_activity_date_deadline
+msgid "My Activity Deadline"
+msgstr ""
+
+#. module: payment_crypto_receipt
+#: model:ir.model.fields,field_description:payment_crypto_receipt.field_payment_provider_crypto_place__network
+msgid "Network"
+msgstr ""
+
+#. module: payment_crypto_receipt
+#. odoo-python
+#: code:addons/payment_crypto_receipt/models/payment_transaction.py:0
+msgid "Network-cost surcharge"
+msgstr ""
+
+#. module: payment_crypto_receipt
+#: model:ir.model.fields,field_description:payment_crypto_receipt.field_payment_transaction__activity_date_deadline
+msgid "Next Activity Deadline"
+msgstr ""
+
+#. module: payment_crypto_receipt
+#: model:ir.model.fields,field_description:payment_crypto_receipt.field_payment_transaction__activity_summary
+msgid "Next Activity Summary"
+msgstr ""
+
+#. module: payment_crypto_receipt
+#: model:ir.model.fields,field_description:payment_crypto_receipt.field_payment_transaction__activity_type_id
+msgid "Next Activity Type"
+msgstr ""
+
+#. module: payment_crypto_receipt
+#: model:ir.model.fields,field_description:payment_crypto_receipt.field_payment_transaction__message_needaction_counter
+msgid "Number of Actions"
+msgstr ""
+
+#. module: payment_crypto_receipt
+#: model:ir.model.fields,field_description:payment_crypto_receipt.field_payment_transaction__message_has_error_counter
+msgid "Number of errors"
+msgstr ""
+
+#. module: payment_crypto_receipt
+#: model:ir.model.fields,help:payment_crypto_receipt.field_payment_transaction__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr ""
+
+#. module: payment_crypto_receipt
+#: model:ir.model.fields,help:payment_crypto_receipt.field_payment_transaction__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr ""
+
+#. module: payment_crypto_receipt
+#. odoo-python
+#: code:addons/payment_crypto_receipt/models/payment_transaction.py:0
+msgid "Only crypto treasury managers can retry a crypto receipt."
+msgstr ""
+
+#. module: payment_crypto_receipt
+#. odoo-python
+#: code:addons/payment_crypto_receipt/models/payment_transaction.py:0
+msgid "Paid in excess in crypto assets"
+msgstr ""
+
+#. module: payment_crypto_receipt
+#. odoo-python
+#: code:addons/payment_crypto_receipt/models/payment_transaction.py:0
+msgid ""
+"Payment %(ref)s of provider %(provider)s is already recorded in another "
+"receipt."
+msgstr ""
+
+#. module: payment_crypto_receipt
+#: model:ir.model,name:payment_crypto_receipt.model_payment_provider
+msgid "Payment Provider"
+msgstr ""
+
+#. module: payment_crypto_receipt
+#: model:ir.model,name:payment_crypto_receipt.model_payment_transaction
+msgid "Payment Transaction"
+msgstr ""
+
+#. module: payment_crypto_receipt
+#: model:ir.model.fields,field_description:payment_crypto_receipt.field_account_crypto_movement__crypto_provider_id
+msgid "Payment provider"
+msgstr ""
+
+#. module: payment_crypto_receipt
+#. odoo-python
+#: code:addons/payment_crypto_receipt/models/account_crypto_movement.py:0
+#: model:ir.model.fields,field_description:payment_crypto_receipt.field_account_crypto_movement__payment_transaction_id
+msgid "Payment transaction"
+msgstr ""
+
+#. module: payment_crypto_receipt
+#: model:ir.model,name:payment_crypto_receipt.model_account_payment
+msgid "Payments"
+msgstr ""
+
+#. module: payment_crypto_receipt
+#: model:ir.model.fields,field_description:payment_crypto_receipt.field_payment_provider_crypto_place__place_id
+msgid "Place"
+msgstr ""
+
+#. module: payment_crypto_receipt
+#: model:ir.model.fields.selection,name:payment_crypto_receipt.selection__payment_provider_crypto_place__network__polygon
+msgid "Polygon"
+msgstr ""
+
+#. module: payment_crypto_receipt
+#. odoo-python
+#: code:addons/payment_crypto_receipt/models/payment_transaction.py:0
+msgid "Processor fee"
+msgstr ""
+
+#. module: payment_crypto_receipt
+#: model:ir.model.fields,field_description:payment_crypto_receipt.field_payment_provider_crypto_place__provider_id
+msgid "Provider"
+msgstr ""
+
+#. module: payment_crypto_receipt
+#: model:ir.model.fields,field_description:payment_crypto_receipt.field_account_crypto_movement__crypto_payment_ref
+msgid "Provider payment reference"
+msgstr ""
+
+#. module: payment_crypto_receipt
+#: model:ir.model.fields,field_description:payment_crypto_receipt.field_payment_transaction__crypto_error
+msgid "Reason"
+msgstr ""
+
+#. module: payment_crypto_receipt
+#. odoo-python
+#: code:addons/payment_crypto_receipt/models/payment_transaction.py:0
+msgid "Receipt from a payment provider"
+msgstr ""
+
+#. module: payment_crypto_receipt
+#: model:mail.activity.type,summary:payment_crypto_receipt.mail_activity_type_crypto_receipt
+msgid "Record the crypto assets received"
+msgstr ""
+
+#. module: payment_crypto_receipt
+#: model:ir.model.fields,field_description:payment_crypto_receipt.field_payment_transaction__activity_user_id
+msgid "Responsible User"
+msgstr ""
+
+#. module: payment_crypto_receipt
+#: model_terms:ir.ui.view,arch_db:payment_crypto_receipt.payment_transaction_form
+msgid "Retry"
+msgstr ""
+
+#. module: payment_crypto_receipt
+#. odoo-python
+#: code:addons/payment_crypto_receipt/models/payment_transaction.py:0
+msgid "Rounding of the crypto receipt"
+msgstr ""
+
+#. module: payment_crypto_receipt
+#: model:ir.model.fields,field_description:payment_crypto_receipt.field_payment_transaction__message_has_sms_error
+msgid "SMS Delivery error"
+msgstr ""
+
+#. module: payment_crypto_receipt
+#: model:ir.model.fields.selection,name:payment_crypto_receipt.selection__payment_provider_crypto_place__network__solana
+msgid "Solana"
+msgstr ""
+
+#. module: payment_crypto_receipt
+#: model:ir.model.fields,help:payment_crypto_receipt.field_payment_transaction__activity_state
+msgid ""
+"Status based on activities\n"
+"Overdue: Due date is already passed\n"
+"Today: Activity date is today\n"
+"Planned: Future activities."
+msgstr ""
+
+#. module: payment_crypto_receipt
+#. odoo-python
+#: code:addons/payment_crypto_receipt/models/payment_transaction.py:0
+msgid "The crypto asset %s is not registered."
+msgstr ""
+
+#. module: payment_crypto_receipt
+#. odoo-python
+#: code:addons/payment_crypto_receipt/models/payment_transaction.py:0
+msgid "The crypto receipt could not be recorded: %s"
+msgstr ""
+
+#. module: payment_crypto_receipt
+#. odoo-python
+#: code:addons/payment_crypto_receipt/models/payment_transaction.py:0
+msgid ""
+"The crypto receipt is dated %(date)s, in a locked period (%(locks)s). Open "
+"the period or add a lock exception, then retry."
+msgstr ""
+
+#. module: payment_crypto_receipt
+#. odoo-python
+#: code:addons/payment_crypto_receipt/models/payment_transaction.py:0
+msgid "The crypto receipt was recorded."
+msgstr ""
+
+#. module: payment_crypto_receipt
+#: model:ir.model.fields,help:payment_crypto_receipt.field_payment_provider_crypto_place__place_key
+msgid ""
+"The key a provider module gives with each payment: the crypto asset's code "
+"and the network, as in BTC:lightning."
+msgstr ""
+
+#. module: payment_crypto_receipt
+#. odoo-python
+#: code:addons/payment_crypto_receipt/models/payment_transaction.py:0
+msgid "The network %(network)s reported for %(coin)s is not known."
+msgstr ""
+
+#. module: payment_crypto_receipt
+#. odoo-python
+#: code:addons/payment_crypto_receipt/models/payment_transaction.py:0
+msgid "The payment %s has no outstanding line that can be reconciled."
+msgstr ""
+
+#. module: payment_crypto_receipt
+#: model:ir.model.fields,help:payment_crypto_receipt.field_payment_transaction__crypto_pending
+msgid ""
+"The payment was recorded, but not the crypto assets received: see the "
+"reason, fix it and retry. A job retries every hour."
+msgstr ""
+
+#. module: payment_crypto_receipt
+#. odoo-python
+#: code:addons/payment_crypto_receipt/models/payment_provider_crypto_place.py:0
+msgid "The place must hold the row's crypto asset."
+msgstr ""
+
+#. module: payment_crypto_receipt
+#. odoo-python
+#: code:addons/payment_crypto_receipt/models/payment_transaction.py:0
+msgid "The provider reported no valid price for %s."
+msgstr ""
+
+#. module: payment_crypto_receipt
+#: model:ir.model.fields,help:payment_crypto_receipt.field_account_crypto_movement__crypto_payment_ref
+msgid ""
+"The provider's reference of the payment this movement records; a provider "
+"payment is recorded only once."
+msgstr ""
+
+#. module: payment_crypto_receipt
+#. odoo-python
+#: code:addons/payment_crypto_receipt/models/payment_transaction.py:0
+msgid "The quantities the provider reported for %s do not add up."
+msgstr ""
+
+#. module: payment_crypto_receipt
+#. odoo-python
+#: code:addons/payment_crypto_receipt/models/payment_transaction.py:0
+msgid "The refund in %s is not final yet."
+msgstr ""
+
+#. module: payment_crypto_receipt
+#. odoo-python
+#: code:addons/payment_crypto_receipt/models/payment_transaction.py:0
+msgid "The value received in %s does not cover the recorded payment."
+msgstr ""
+
+#. module: payment_crypto_receipt
+#: model:ir.model.constraint,message:payment_crypto_receipt.constraint_account_crypto_movement_crypto_payment_unique
+msgid "This provider payment is already recorded."
+msgstr ""
+
+#. module: payment_crypto_receipt
+#: model:ir.model.fields.selection,name:payment_crypto_receipt.selection__payment_provider_crypto_place__network__tron
+msgid "Tron"
+msgstr ""
+
+#. module: payment_crypto_receipt
+#: model:ir.model.fields,help:payment_crypto_receipt.field_payment_transaction__activity_exception_decoration
+msgid "Type of the exception activity on record."
+msgstr ""
+
+#. module: payment_crypto_receipt
+#: model:ir.model.fields,field_description:payment_crypto_receipt.field_payment_transaction__website_message_ids
+msgid "Website Messages"
+msgstr ""
+
+#. module: payment_crypto_receipt
+#: model:ir.model.fields,help:payment_crypto_receipt.field_payment_transaction__website_message_ids
+msgid "Website communication history"
+msgstr ""
+
+#. module: payment_crypto_receipt
+#: model:ir.model.fields,help:payment_crypto_receipt.field_payment_provider__crypto_place_ids
+#: model_terms:ir.ui.view,arch_db:payment_crypto_receipt.payment_provider_form
+msgid ""
+"Where the crypto assets received through this provider are held, per crypto "
+"asset and network."
+msgstr ""
+
+#. module: payment_crypto_receipt
+#: model:ir.model.fields,help:payment_crypto_receipt.field_payment_transaction__crypto_error
+msgid "Why the receipt is pending."
+msgstr ""

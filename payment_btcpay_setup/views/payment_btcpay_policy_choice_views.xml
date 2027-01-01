@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 open-erp-suite contributors
+     License GPL-3.0 or later (https://www.gnu.org/licenses/gpl). -->
+<odoo>
+    <!-- R76: the choices made, current first; old rows stay. -->
+    <record id="payment_btcpay_policy_choice_list" model="ir.ui.view">
+        <field name="name">payment.btcpay.policy.choice.list</field>
+        <field name="model">payment.btcpay.policy.choice</field>
+        <field name="arch" type="xml">
+            <list create="0" delete="0" decoration-muted="not is_current">
+                <header>
+                    <button
+                        name="%(action_payment_btcpay_policy_choice_wizard)d"
+                        type="action"
+                        string="Make a choice"
+                        class="btn-primary"
+                        display="always"
+                    />
+                </header>
+                <field name="is_current" />
+                <field name="policy" />
+                <field name="option" />
+                <field name="threshold_amount" optional="show" />
+                <field name="currency_id" column_invisible="1" />
+                <field name="user_id" />
+                <field name="chosen_at" />
+                <field
+                    name="company_id"
+                    groups="base.group_multi_company"
+                    optional="show"
+                />
+                <field name="note" optional="hide" />
+            </list>
+        </field>
+    </record>
+
+    <record id="payment_btcpay_policy_choice_form" model="ir.ui.view">
+        <field name="name">payment.btcpay.policy.choice.form</field>
+        <field name="model">payment.btcpay.policy.choice</field>
+        <field name="arch" type="xml">
+            <form create="0" delete="0">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="policy" />
+                            <field name="option" />
+                            <field
+                                name="threshold_amount"
+                                invisible="option != 'threshold'"
+                            />
+                            <field name="currency_id" invisible="1" />
+                        </group>
+                        <group>
+                            <field name="is_current" />
+                            <field name="user_id" />
+                            <field name="chosen_at" />
+                            <field
+                                name="company_id"
+                                groups="base.group_multi_company"
+                            />
+                        </group>
+                    </group>
+                    <group>
+                        <field name="sources" />
+                        <field name="note" />
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="payment_btcpay_policy_choice_search" model="ir.ui.view">
+        <field name="name">payment.btcpay.policy.choice.search</field>
+        <field name="model">payment.btcpay.policy.choice</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="policy" />
+                <field name="user_id" />
+                <filter
+                    name="current"
+                    string="Current choices"
+                    domain="[('is_current', '=', True)]"
+                />
+                <filter
+                    name="group_policy"
+                    string="Decision"
+                    context="{'group_by': 'policy'}"
+                />
+            </search>
+        </field>
+    </record>
+
+    <record id="action_payment_btcpay_policy_choice" model="ir.actions.act_window">
+        <field name="name">Legal and tax choices</field>
+        <field name="res_model">payment.btcpay.policy.choice</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Make the four legal and tax choices before enabling crypto payments
+            </p>
+            <p>
+                Each choice shows its options with their sources. A new choice is added to the list; the old ones are kept, with who made them and when.
+            </p>
+        </field>
+    </record>
+</odoo>
