@@ -1,0 +1,252 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!-- Copyright 2026 open-erp-suite contributors
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <record id="rental_deposit_view_form" model="ir.ui.view">
+        <field name="name">rental.deposit.form</field>
+        <field name="model">rental.deposit</field>
+        <field name="arch" type="xml">
+            <form create="false" edit="false">
+                <header>
+                    <button
+                        name="action_register"
+                        type="object"
+                        string="Register deposit"
+                        class="btn-primary"
+                        invisible="state not in ('requested', 'partial', 'paid')"
+                        groups="account.group_account_invoice"
+                    />
+                    <button
+                        name="action_payment_link"
+                        type="object"
+                        string="Payment link"
+                        invisible="state not in ('requested', 'partial') or amount_outstanding &lt;= 0"
+                        groups="account.group_account_invoice"
+                    />
+                    <button
+                        name="action_settle"
+                        type="object"
+                        string="Settle deposit"
+                        class="btn-primary"
+                        invisible="state not in ('partial', 'paid') or amount_held &lt;= 0"
+                        groups="rental_return.group_rental_charge_manager"
+                    />
+                    <button
+                        name="action_print_request"
+                        type="object"
+                        string="Print request"
+                        invisible="state == 'draft'"
+                    />
+                    <field
+                        name="state"
+                        widget="statusbar"
+                        statusbar_visible="requested,partial,paid,settled"
+                    />
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button
+                            name="action_view_order"
+                            type="object"
+                            class="oe_stat_button"
+                            icon="fa-file-text-o"
+                        >
+                            <field name="order_id" widget="statinfo" string="Order" />
+                        </button>
+                        <button
+                            name="action_view_receipts"
+                            type="object"
+                            class="oe_stat_button"
+                            icon="fa-money"
+                            invisible="not receipt_count"
+                        >
+                            <field
+                                name="receipt_count"
+                                widget="statinfo"
+                                string="Receipts"
+                            />
+                        </button>
+                        <button
+                            name="action_view_documents"
+                            type="object"
+                            class="oe_stat_button"
+                            icon="fa-pencil-square-o"
+                            invisible="not invoice_count"
+                            groups="account.group_account_invoice"
+                        >
+                            <field
+                                name="invoice_count"
+                                widget="statinfo"
+                                string="Documents"
+                            />
+                        </button>
+                    </div>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" />
+                        </h1>
+                    </div>
+                    <group>
+                        <group name="deposit">
+                            <field name="partner_id" />
+                            <field name="order_id" />
+                            <field name="user_id" widget="many2one_avatar_user" />
+                            <field name="tax_treatment" />
+                            <field
+                                name="company_id"
+                                groups="base.group_multi_company"
+                            />
+                            <field name="currency_id" invisible="1" />
+                        </group>
+                        <group name="amounts">
+                            <field name="amount_required" />
+                            <field name="amount_received" />
+                            <field name="amount_outstanding" />
+                            <field name="amount_applied" />
+                            <field name="amount_refunded" />
+                            <field name="amount_held" />
+                            <field
+                                name="amount_difference"
+                                invisible="not amount_difference"
+                            />
+                        </group>
+                    </group>
+                    <group>
+                        <group>
+                            <field name="requested_at" />
+                            <field name="settle_date" invisible="not settle_date" />
+                            <field name="settled_at" invisible="not settled_at" />
+                        </group>
+                        <group>
+                            <field
+                                name="payment_url"
+                                widget="CopyClipboardChar"
+                                invisible="not payment_url"
+                                groups="account.group_account_invoice"
+                            />
+                            <field
+                                name="settlement_attachment_id"
+                                invisible="not settlement_attachment_id"
+                            />
+                        </group>
+                    </group>
+                    <notebook>
+                        <page name="payments" string="Payments">
+                            <field name="payment_ids">
+                                <list>
+                                    <field name="rental_deposit_receipt_number" />
+                                    <field name="date" />
+                                    <field name="payment_type" />
+                                    <field name="journal_id" />
+                                    <field name="payment_method_line_id" />
+                                    <field name="amount" />
+                                    <field name="currency_id" column_invisible="1" />
+                                    <field name="state" widget="badge" />
+                                </list>
+                            </field>
+                        </page>
+                        <page name="applications" string="Applied to">
+                            <field name="application_ids">
+                                <list>
+                                    <field name="move_id" />
+                                    <field name="date" />
+                                    <field name="amount" />
+                                    <field name="currency_id" column_invisible="1" />
+                                    <field name="entry_id" />
+                                </list>
+                            </field>
+                        </page>
+                        <page name="note" string="Settlement note">
+                            <field name="settle_note" />
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter />
+            </form>
+        </field>
+    </record>
+
+    <record id="rental_deposit_view_list" model="ir.ui.view">
+        <field name="name">rental.deposit.list</field>
+        <field name="model">rental.deposit</field>
+        <field name="arch" type="xml">
+            <list create="false">
+                <field name="name" />
+                <field name="partner_id" />
+                <field name="order_id" />
+                <field name="user_id" widget="many2one_avatar_user" optional="show" />
+                <field name="amount_required" sum="Total" />
+                <field name="amount_received" sum="Total" />
+                <field name="amount_held" sum="Total" />
+                <field name="amount_outstanding" optional="show" />
+                <field name="currency_id" column_invisible="1" />
+                <field name="tax_treatment" optional="hide" />
+                <field
+                    name="company_id"
+                    groups="base.group_multi_company"
+                    optional="hide"
+                />
+                <field name="state" widget="badge" />
+            </list>
+        </field>
+    </record>
+
+    <!-- R110 -->
+    <record id="rental_deposit_view_search" model="ir.ui.view">
+        <field name="name">rental.deposit.search</field>
+        <field name="model">rental.deposit</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name" />
+                <field name="partner_id" />
+                <field name="order_id" />
+                <filter
+                    name="to_collect"
+                    string="To collect"
+                    domain="[('state', 'in', ('requested', 'partial'))]"
+                />
+                <filter
+                    name="held"
+                    string="Held"
+                    domain="[('state', 'in', ('partial', 'paid')), ('amount_held', '&gt;', 0)]"
+                />
+                <filter
+                    name="to_settle"
+                    string="To settle"
+                    domain="[('state', 'in', ('partial', 'paid')), ('amount_held', '&gt;', 0), ('order_id.rental_has_pending_items', '=', False)]"
+                />
+                <filter
+                    name="settled"
+                    string="Settled"
+                    domain="[('state', '=', 'settled')]"
+                />
+                <separator />
+                <filter
+                    name="group_partner"
+                    string="Customer"
+                    context="{'group_by': 'partner_id'}"
+                />
+                <filter
+                    name="group_state"
+                    string="Status"
+                    context="{'group_by': 'state'}"
+                />
+            </search>
+        </field>
+    </record>
+
+    <record id="rental_deposit_action" model="ir.actions.act_window">
+        <field name="name">Deposits</field>
+        <field name="res_model">rental.deposit</field>
+        <field name="path">rental_deposits</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="rental_deposit_view_search" />
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No security deposit yet</p>
+            <p>
+                Deposits are created when a rental order that needs one is
+                confirmed.
+            </p>
+        </field>
+    </record>
+</odoo>

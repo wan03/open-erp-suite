@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!-- Copyright 2026 open-erp-suite contributors
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <!-- R4 -->
+    <record id="rental_deposit_company_rule" model="ir.rule">
+        <field name="name">Security deposits: allowed companies</field>
+        <field name="model_id" ref="model_rental_deposit" />
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rental_deposit_application_company_rule" model="ir.rule">
+        <field name="name">Deposit applications: allowed companies</field>
+        <field name="model_id" ref="model_rental_deposit_application" />
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <!-- R5: customers see their own deposits -->
+    <record id="rental_deposit_portal_rule" model="ir.rule">
+        <field name="name">Security deposits: the customer's own</field>
+        <field name="model_id" ref="model_rental_deposit" />
+        <field
+            name="domain_force"
+        >[('partner_id', '=', user.partner_id.commercial_partner_id.id)]</field>
+        <field name="groups" eval="[(4, ref('base.group_portal'))]" />
+    </record>
+</odoo>

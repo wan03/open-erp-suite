@@ -783,6 +783,12 @@ source = "suite"
 licence = "AGPL-3"
 covers = "WhatsApp on leads, quotations and invoices"
 
+# Support tickets from WhatsApp (survey V1, issue #274). In no profile.
+[module.mail_gateway_whatsapp_helpdesk]
+source = "suite"
+licence = "AGPL-3"
+covers = "Support tickets from WhatsApp conversations"
+
 [module.website_seo_structured_data]
 source = "suite"
 licence = "LGPL-3"
@@ -802,6 +808,13 @@ dependency_only = true
 [module.mail_gateway_whatsapp]
 source = "oca"
 repo = "OCA/social"
+licence = "AGPL-3"
+dependency_only = true
+
+# Tickets for mail_gateway_whatsapp_helpdesk (specs/mail_gateway_whatsapp_helpdesk.md 1.1)
+[module.helpdesk_mgmt]
+source = "oca"
+repo = "OCA/helpdesk"
 licence = "AGPL-3"
 dependency_only = true
 
@@ -987,11 +1000,29 @@ source = "suite"
 licence = "AGPL-3"
 covers = "Rental returns: due moments, overdue list and reminders, damage, loss, charges and their invoices"
 
+# Rentals: security deposits, step 3 (spec issue #220, issue #269). In no profile.
+[module.rental_deposit]
+source = "suite"
+licence = "AGPL-3"
+covers = "Security deposits on rentals: request, collection, blocks, receipts, settlement and refund"
+
+[module.rental_deposit_demo_test]
+source = "suite"
+licence = "AGPL-3"
+
 # Rentals: late fees, step 2 (spec issue #220, issue #267). In no profile.
 [module.rental_late_fee]
 source = "suite"
 licence = "AGPL-3"
 covers = "Late-return fee policies by company, category and product, fees computed at each return, estimates and waivers"
+
+# Rentals: Dominican e-CF for charges and deposits, step 4 (spec issue #220, issue
+# #285). Installs itself with l10n_do_ecf, rental_late_fee and rental_deposit. In no
+# profile.
+[module.l10n_do_ecf_rental]
+source = "suite"
+licence = "AGPL-3"
+covers = "Dominican e-CF for rental charge and deposit invoices, and deposit credit notes after 30 days"
 
 [module.sale_start_end_dates]
 source = "oca"
@@ -1012,12 +1043,26 @@ source = "suite"
 licence = "LGPL-3"
 covers = "Crypto assets held by place: lots, cost, remeasurement, gains and their journal entries"
 
+# Crypto treasury, step 2c (issue #281, specs/payment_crypto_treasury.md M5). In no
+# profile.
+[module.account_crypto_reconcile]
+source = "suite"
+licence = "LGPL-3"
+covers = "Statements of crypto sources matched against crypto movements, with differences and balance checks"
+
 # Crypto treasury, step 2b (issue #273, specs/payment_crypto_treasury.md M3). In no
 # profile.
 [module.account_crypto_conversion]
 source = "suite"
 licence = "LGPL-3"
 covers = "Sales of received crypto assets on an exchange: rules, limits, safety switches, approvals, simulator"
+
+# Crypto treasury, step 3a (issue #283, specs/payment_crypto_treasury.md M4). In no
+# profile.
+[module.account_crypto_conversion_kraken]
+source = "suite"
+licence = "LGPL-3"
+covers = "Kraken connector for crypto asset conversions: markets, limit sell orders, fills, ledger"
 
 # Crypto treasury, step 2a (issue #272, specs/payment_crypto_treasury.md M2). In no
 # profile.

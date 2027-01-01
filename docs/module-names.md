@@ -57,6 +57,16 @@ Every module of this repository, with a one-line purpose (see `standards/naming.
 | `website_sale_resource_booking_payment_hold`   | Shop bookings stay held while their online payment is confirmed; staff are told when a payment comes after the release.            |
 | `account_crypto_ledger`                        | Crypto assets held by place: exact quantities, lots, cost, policies, remeasurement, gains, entries and reports.                    |
 | `account_crypto_conversion`                    | Sells received crypto assets on an exchange by rules, with limits, safety switches, two-person approval and a simulator.           |
+| `account_crypto_conversion_kraken`             | Kraken connector for crypto conversions: markets, limit sell orders, fills, errors that never resend, the ledger.                  |
+| `account_crypto_reconcile`                     | Statements from BTCPay, Binance Pay, exchanges or CSV files matched against crypto movements, with differences and balances.       |
+| `mail_gateway_whatsapp_helpdesk`               | Support tickets from WhatsApp: a number per support team, replies kept on the ticket, the `/soporte` command.                      |
+| `rental_return`                                | Rental returns: due moments, overdue list and reminders, damaged and lost items, charges and their invoices, legal settings.       |
+| `rental_deposit`                               | Security deposits on rentals: how much, collecting, blocks, receipts, settlement against charges, refunds.                         |
+| `rental_deposit_demo_test`                     | Test-only: the online payment and refund tests of `rental_deposit`, with the demo provider.                                        |
+| `rental_late_fee`                              | Late-return fee policies by company, category and product; fees at each return, estimates, waivers.                                |
+| `l10n_do_ecf_rental`                           | Dominican e-CF for rental charge and deposit invoices; deposit credit notes after 30 days without ITBIS.                           |
+| `payment_btcpayserver`                         | Payment provider for a BTCPay Server store: crypto checkout, signed webhook, refunds (BTCPay team, ported, GPL-3).                 |
+| `payment_btcpayserver_flow_test`               | Test-only: `payment_btcpayserver` paid in the shop, on a quotation, on a portal invoice and by payment link.                       |
 | `payment_crypto_receipt`                       | Crypto paid through a payment provider becomes receipts of the crypto sub-ledger, with a retry when it cannot be booked.           |
 | `payment_charge_request`                       | Charges from contacts and invoices: a payment link and QR code, a public page for any provider, tracking and reminders.            |
 | `payment_charge_request_whatsapp`              | Send a charge's payment link and reminders by WhatsApp, under the WhatsApp module's window, consent and template rules.            |
@@ -64,10 +74,6 @@ Every module of this repository, with a one-line purpose (see `standards/naming.
 | `payment_charge_request_crm`                   | Charges from opportunities: contact from the lead, amount collected, chatter, activity and stage on payment.                       |
 | `payment_charge_request_demo_test`             | Test-only: browser tours where a customer pays a charge with the demo and custom providers.                                        |
 | `payment_charge_request_ecf_test`              | Test-only: invoices made by charges are valid Dominican e-CF.                                                                      |
-| `rental_return`                                | Rental returns: due moments, overdue list and reminders, damaged and lost items, charges and their invoices, legal settings.       |
-| `rental_late_fee`                              | Late-return fee policies by company, category and product; fees at each return, estimates, waivers.                                |
-| `payment_btcpayserver`                         | Payment provider for a BTCPay Server store: crypto checkout, signed webhook, refunds (BTCPay team, ported, GPL-3).                 |
-| `payment_btcpayserver_flow_test`               | Test-only: `payment_btcpayserver` paid in the shop, on a quotation, on a portal invoice and by payment link.                       |
 | `base_time_parameter`                          | Figures that change on dates, per company, read by date from any model (OCA, ported from 18.0, LGPL-3, survey H2).                 |
 | `payroll_rule_time_parameter`                  | Dated figures for OCA payroll's salary rules, valid on the payslip's start date (OCA, ported from 18.0, LGPL-3, survey H2).        |
 | `payroll_worked_days_fix`                      | Fixes OCA payroll's worked days (public holidays, employment dates) and payslip email until OCA releases them (LGPL-3, survey H1). |

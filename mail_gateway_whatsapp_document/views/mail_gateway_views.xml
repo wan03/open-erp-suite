@@ -22,6 +22,9 @@
                     string="WhatsApp"
                     invisible="gateway_type != 'whatsapp'"
                 >
+                    <group name="whatsapp_route">
+                        <field name="whatsapp_route" />
+                    </group>
                     <group name="whatsapp_consent" string="Consent">
                         <field name="whatsapp_consent_policy" />
                         <field name="whatsapp_optout_keywords" />

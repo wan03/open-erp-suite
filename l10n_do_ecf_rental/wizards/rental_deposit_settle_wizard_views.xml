@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!-- Copyright 2026 open-erp-suite contributors
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <record id="rental_deposit_settle_wizard_view_form" model="ir.ui.view">
+        <field
+            name="name"
+        >rental.deposit.settle.wizard.form (l10n_do_ecf_rental)</field>
+        <field name="model">rental.deposit.settle.wizard</field>
+        <field
+            name="inherit_id"
+            ref="rental_deposit.rental_deposit_settle_wizard_view_form"
+        />
+        <field name="arch" type="xml">
+            <div name="difference_message" position="before">
+                <div
+                    class="alert alert-warning"
+                    role="alert"
+                    name="l10n_do_ecf_late_message"
+                    invisible="not l10n_do_ecf_late_message"
+                >
+                    <field name="l10n_do_ecf_late_message" readonly="1" />
+                </div>
+            </div>
+        </field>
+    </record>
+</odoo>
