@@ -571,6 +571,18 @@ class PaymentChargeRequest(models.Model):
     def _in_internal_lang(self):
         return self.with_context(lang=self._internal_lang())
 
+    def _invoice_lang(self, partner=None):
+        """The language in which the charge's invoices are made and posted:
+        the customer's, as Community writes an invoice made by hand, else
+        the company's. Whoever processes the payment (a salesperson, a
+        provider's notification, a scheduled action) does not change it.
+        The charge's own messages and tasks use `_internal_lang`."""
+        self.ensure_one()
+        partner = (partner or self.partner_id).sudo()
+        return (
+            partner.lang or self.company_id.partner_id.lang or self._internal_lang()
+        )
+
     def _write_internal(self, vals):
         """Write fields that users may not change themselves (R11)."""
         return self.sudo().with_context(charge_internal_write=True).write(vals)
@@ -1166,11 +1178,9 @@ class PaymentChargeRequest(models.Model):
                 pending=charge._format_amount(self.amount_payable),
             )
             self._post_event(text, "received", note_on_source=True)
-        # Section E, in the language of the charge's users: the invoice is a
-        # fiscal document, whoever processes the payment (a provider's
-        # notification or Community's scheduled action, in any language).
-        lang = self._internal_lang()
-        self.with_context(lang=lang)._apply_invoice_policy(tx.with_context(lang=lang))
+        # Section E: its invoices are in the customer's language
+        # (`_invoice_lang`), its messages in the salesperson's.
+        self._apply_invoice_policy(tx)
         # R74.
         if self.company_id.charge_customer_receipt and self._charge_send_receipt():
             self._send_receipt(tx)
@@ -1355,7 +1365,9 @@ class PaymentChargeRequest(models.Model):
         if post:
             try:
                 with self.env.cr.savepoint():
-                    invoice.with_context(charge_skip_reconcile=True).action_post()
+                    invoice.with_context(
+                        lang=self._invoice_lang(), charge_skip_reconcile=True
+                    ).action_post()
                     if transaction and transaction.payment_id:
                         self._reconcile_invoice_payments(
                             invoice, transaction.payment_id
@@ -1383,7 +1395,12 @@ class PaymentChargeRequest(models.Model):
         partner = self.partner_id
         payment = transaction.payment_id if transaction else None
         date = (payment and payment.date) or fields.Date.context_today(self)
-        move_model = self.env["account.move"].sudo().with_company(company)
+        move_model = (
+            self.env["account.move"]
+            .sudo()
+            .with_company(company)
+            .with_context(lang=self._invoice_lang())
+        )
         fiscal_position = (
             self.env["account.fiscal.position"]
             .sudo()
