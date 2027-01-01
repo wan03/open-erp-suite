@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 open-erp-suite contributors
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <record id="hr_salary_rule_view_form" model="ir.ui.view">
+        <field name="name">hr.salary.rule.form.net.pay</field>
+        <field name="model">hr.salary.rule</field>
+        <field name="inherit_id" ref="payroll.hr_salary_rule_view_form" />
+        <field name="arch" type="xml">
+            <xpath expr="//sheet" position="before">
+                <div
+                    class="alert alert-warning"
+                    role="alert"
+                    name="net_pay_warning"
+                    invisible="not net_pay_warning"
+                >
+                    <field name="net_pay_warning" />
+                </div>
+            </xpath>
+            <field name="appears_on_payslip" position="after">
+                <field name="is_net_pay" widget="boolean_toggle" />
+            </field>
+        </field>
+    </record>
+
+    <record id="hr_payslip_view_form" model="ir.ui.view">
+        <field name="name">hr.payslip.form.net.pay</field>
+        <field name="model">hr.payslip</field>
+        <field name="inherit_id" ref="payroll.hr_payslip_view_form" />
+        <field name="arch" type="xml">
+            <!-- R9: OCA's "Made Payment Order?" reads "Paid": it is set by the
+                 reconciliations of the net-pay item. -->
+            <field name="paid" position="attributes">
+                <attribute name="string">Paid</attribute>
+            </field>
+            <field name="paid" position="before">
+                <field name="net_pay_currency_id" invisible="1" />
+                <field name="net_pay_pending" invisible="state != 'done'" />
+                <field name="net_pay_held" invisible="state != 'done'" />
+            </field>
+        </field>
+    </record>
+
+    <record id="hr_payslip_run_view_form" model="ir.ui.view">
+        <field name="name">hr.payslip.run.form.pay.bank</field>
+        <field name="model">hr.payslip.run</field>
+        <field name="inherit_id" ref="payroll.hr_payslip_run_view_form" />
+        <field name="arch" type="xml">
+            <xpath expr="//header/field[@name='state']" position="before">
+                <button
+                    name="%(action_payroll_pay_bank_run)d"
+                    type="action"
+                    string="Pay by bank"
+                    class="oe_highlight"
+                    invisible="state != 'close'"
+                    groups="payroll.group_payroll_user"
+                />
+            </xpath>
+            <xpath expr="//field[@name='slip_ids']" position="after">
+                <separator
+                    string="Payment"
+                    name="payment_summary"
+                    invisible="state != 'close'"
+                    groups="payroll.group_payroll_user"
+                />
+                <group
+                    name="payment_summary_numbers"
+                    invisible="state != 'close'"
+                    groups="payroll.group_payroll_user"
+                >
+                    <field name="payment_currency_id" invisible="1" />
+                    <group>
+                        <field name="payment_paid_count" />
+                        <field name="payment_partial_count" />
+                        <field name="payment_in_order_count" />
+                        <field name="payment_held_count" />
+                        <field name="payment_unpaid_count" />
+                    </group>
+                    <group>
+                        <field name="payment_paid_total" />
+                        <field name="payment_partial_total" />
+                        <field name="payment_in_order_total" />
+                        <field name="payment_held_total" />
+                        <field name="payment_unpaid_total" />
+                    </group>
+                </group>
+            </xpath>
+        </field>
+    </record>
+</odoo>
