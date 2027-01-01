@@ -246,6 +246,10 @@ class TestImageCache(WebsiteSaleSeoCase):
         With ``unique``, Community alone would mark the response public for a year.
         """
         self.p1.is_published = False
+        # The self-order screens of the point of sale show their products'
+        # images to everyone: this product is not on them.
+        if "self_order_available" in self.p1._fields:
+            self.p1.self_order_available = False
         placeholder = self.url_open(self.image_url(self.p1, "image_512")).content
         for url in (
             self.token_url(self.p1, "image_512"),
