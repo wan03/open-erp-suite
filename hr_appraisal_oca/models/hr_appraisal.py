@@ -229,8 +229,7 @@ class HrAppraisal(models.Model):
             if not record._is_appraised_user():
                 raise AccessError(
                     self.env._(
-                        "Only %(employee)s can withdraw a published "
-                        "self-assessment.",
+                        "Only %(employee)s can withdraw a published self-assessment.",
                         employee=record.sudo().employee_id.name,
                     )
                 )

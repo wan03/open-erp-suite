@@ -12,7 +12,7 @@ const KANBAN = ".o_kanban_view";
 const FORM = ".o_form_view";
 const DRAFT = "Borrador del recorrido";
 const SELF = `${FORM} .o_field_html[name=employee_feedback]`;
-// bare, for use inside :has(), which looks below the form
+// Bare, for use inside :has(), which looks below the form
 const PUBLISH_BUTTON = "button[name=action_publish_employee_feedback]";
 const PUBLISH = `${FORM} ${PUBLISH_BUTTON}`;
 const READERS = `${FORM} .o_appraisal_draft_readers`;

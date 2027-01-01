@@ -50,8 +50,7 @@ class TestMigration(AppraisalPeopleMixin, TransactionCase):
             "RENAME COLUMN employee_feedback_stored TO employee_feedback"
         )
         cr.execute(
-            "UPDATE hr_appraisal SET employee_feedback_published = TRUE "
-            "WHERE id = %s",
+            "UPDATE hr_appraisal SET employee_feedback_published = TRUE WHERE id = %s",
             [new.id],
         )
         _pre_migration().migrate(cr, "19.0.1.0.0")
