@@ -137,3 +137,38 @@ registry.category("web_tour.tours").add("dms_field_files_list_tour", {
         },
     ],
 });
+
+// Issue #328: a contact renamed on screen gives its folder the new name.
+registry.category("web_tour.tours").add("dms_field_rename_tour", {
+    steps: () => [
+        {
+            content: "The contact form is open",
+            trigger: ".o_form_view .o_notebook",
+        },
+        {
+            content: "Type the contact's new name",
+            trigger: ".o_form_view .o_field_widget[name='name'] :is(textarea, input)",
+            run: "edit Cliente Renombrado SRL",
+        },
+        {
+            content: "Save the contact",
+            trigger: ".o_form_view .o_form_button_save",
+            run: "click",
+        },
+        {
+            content: "The contact is saved",
+            trigger: ".o_form_saved",
+        },
+        ...openDocumentsTab,
+        {
+            content: "The contact's folder carries the new name",
+            trigger:
+                ".dms_tree > ul > li:first-child > .jstree-anchor:contains(Cliente Renombrado SRL)",
+        },
+        {
+            content: "and still holds the contact's file",
+            trigger: ".dms_tree .jstree-anchor:contains(contrato.pdf)",
+        },
+        treeLacks("Cliente Ficticio SRL"),
+    ],
+});

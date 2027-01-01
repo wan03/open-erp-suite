@@ -181,3 +181,35 @@ registry.category("web_tour.tours").add("account_dms_field_no_rights_groups_tour
         },
     ],
 });
+
+// Issue #328: posting the invoice on screen renames its folder.
+registry.category("web_tour.tours").add("account_dms_field_post_tour", {
+    steps: () => [
+        {
+            content: "The draft invoice's form is open",
+            trigger: ".o_form_view .o_notebook",
+        },
+        {
+            content: "Confirm the invoice",
+            trigger: ".o_form_view .o_statusbar_buttons button[name='action_post']",
+            run: "click",
+        },
+        {
+            content: "The invoice is posted",
+            trigger: ".o_form_view .o_statusbar_buttons button[name='button_draft']",
+        },
+        ...openDocumentsTab,
+        ...invoiceFiles,
+        {
+            content: "The invoice's folder carries the invoice's number",
+            trigger: ".dms_tree > ul > li:first-child > .jstree-anchor:contains(INV-)",
+            run() {
+                const name = treeNames()[0];
+                if (!/^INV-\d{4}-\d+$/.test(name)) {
+                    throw new Error(`The invoice's folder is named ${name}`);
+                }
+            },
+        },
+        treeLacks("Draft Invoice"),
+    ],
+});

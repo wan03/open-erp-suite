@@ -34,6 +34,18 @@ class TestProjectFolderTour(HttpCase, ProjectFolderCase):
         acta = self.File.sudo().search([("name", "=", "acta.txt")])
         self.assertEqual(acta.directory_id, self.folder)
 
+    def test_rename_on_screen(self):
+        """#328: Ana, made project manager, renames the project on its form;
+        the documents tab then shows its folder under the new name."""
+        self.ana.group_ids += self.env.ref("project.group_project_manager")
+        self.start_tour(
+            f"/odoo/project.project/{self.obra.id}",
+            "project_dms_field_rename_tour",
+            login="ana_obras",
+        )
+        self.assertEqual(self.obra.name, "Obra Ficticia Norte")
+        self.assertEqual(self.folder.name, "Obra Ficticia Norte")
+
     def test_project_but_not_files(self):
         """#323: Bruno opens the project but is in no access group: the tab
         shows none of its files."""

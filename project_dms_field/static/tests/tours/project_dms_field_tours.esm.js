@@ -146,3 +146,37 @@ registry.category("web_tour.tours").add("project_dms_field_groups_tour", {
         },
     ],
 });
+
+// Issue #328: a project renamed on screen gives its folder the new name.
+registry.category("web_tour.tours").add("project_dms_field_rename_tour", {
+    steps: () => [
+        {
+            content: "The project form is open",
+            trigger: ".o_form_view .o_notebook",
+        },
+        {
+            content: "Type the project's new name",
+            trigger: ".o_form_view .o_field_widget[name='name'] :is(textarea, input)",
+            run: "edit Obra Ficticia Norte",
+        },
+        {
+            content: "Save the project",
+            trigger: ".o_form_view .o_form_button_save",
+            run: "click",
+        },
+        {
+            content: "The project is saved",
+            trigger: ".o_form_saved",
+        },
+        ...openDocumentsTab,
+        {
+            content: "The project's folder carries the new name",
+            trigger:
+                ".dms_tree > ul > li:first-child > .jstree-anchor:contains(Obra Ficticia Norte)",
+        },
+        {
+            content: "and still holds the project's file",
+            trigger: ".dms_tree .jstree-anchor:contains(contrato.pdf)",
+        },
+    ],
+});
