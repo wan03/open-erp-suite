@@ -1,7 +1,8 @@
 # Copyright 2026 open-erp-suite contributors
 # License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl).
 """Worked days of OCA payroll, corrected by inheritance (OCA/payroll issue #344 with
-PR #345, and PR #330). See readme/DESCRIPTION.md for when to remove it."""
+PR #345, and PR #330), and the company of its refunds (issue #340). See
+readme/DESCRIPTION.md for when to remove it."""
 
 from datetime import datetime, time
 
@@ -66,3 +67,38 @@ class HrPayslip(models.Model):
                 "contract_id": contract.id,
             }
         return super()._compute_worked_days(contract, *window)
+
+    # The company of a refund (issue #340) -------------------------------------
+
+    def copy(self, default=None):
+        """Payroll refunds a payslip by copying it, and does not copy its
+        company: a refund always belongs to the company of the payslip it
+        refunds."""
+        default = dict(default or {})
+        if (
+            default.get("credit_note")
+            and "company_id" not in default
+            and len(self.company_id) == 1
+            and not self.env.context.get(OFF)
+        ):
+            default["company_id"] = self.company_id.id
+        return super().copy(default)
+
+    def refund_sheet(self):
+        """Refund the payslips of each company in that company, whichever
+        company the user is working in: the refund's number comes from its
+        company's sequence, and its entry reads its company's accounts."""
+        if self.env.context.get(OFF) or self.company_id <= self.env.company:
+            return super().refund_sheet()
+        res = {}
+        refunds = self.browse()
+        for company in self.company_id:
+            payslips = self.filtered(lambda p, company=company: p.company_id == company)
+            res = super(HrPayslip, payslips.with_company(company)).refund_sheet()
+            refunds |= payslips.refunded_id
+        without_company = self.filtered(lambda p: not p.company_id)
+        if without_company:
+            res = super(HrPayslip, without_company).refund_sheet()
+            refunds |= without_company.refunded_id
+        res["domain"] = [("id", "in", refunds.ids)]
+        return res

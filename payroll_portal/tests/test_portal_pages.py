@@ -274,7 +274,9 @@ class TestPortalPages(PayrollPortalData, PortalPageMixin, HttpCase):
         self.assertEqual(self._get(f"/my/payslips/{refund.id}").status_code, 200)
         pdf = self._get(f"/my/payslips/{refund.id}/pdf")
         self.assertEqual(pdf.status_code, 200)
-        self.assertEqual(self._filename(pdf), f"Volante {refund.number.replace('/', '-')}.pdf")
+        self.assertEqual(
+            self._filename(pdf), f"Volante {refund.number.replace('/', '-')}.pdf"
+        )
 
     def test_34_published_when_paid(self):
         """Test 34 (R56): with "Al pagarlo", SLIP/101 is hidden until it is

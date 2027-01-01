@@ -91,7 +91,9 @@ class TestRefundCompany(DoCorrectionsCase):
         self.assertEqual(refund.struct_id, slip.struct_id)
         self.assertFalse(refund.payslip_run_id)
         self.assertEqual(
-            sorted((x.account_id.code, x.debit, x.credit) for x in slip.move_id.line_ids),
+            sorted(
+                (x.account_id.code, x.debit, x.credit) for x in slip.move_id.line_ids
+            ),
             sorted(
                 (x.account_id.code, x.credit, x.debit) for x in refund.move_id.line_ids
             ),

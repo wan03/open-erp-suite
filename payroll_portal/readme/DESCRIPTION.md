@@ -18,5 +18,9 @@ with a recorded choice, how long a former employee keeps that access.
 - The first time the employee opens a payslip's PDF is recorded and shown to payroll
   users.
 
-The module works for a company of any country and depends only on OCA `payroll` and
-Community `portal`.
+- A refund is shown with the company of the payslip it refunds, and follows that
+  company's settings, even when the payroll user who made it was working in another
+  company (this comes from `payroll_worked_days_fix`).
+
+The module works for a company of any country and depends only on OCA `payroll`, this
+repository's `payroll_worked_days_fix` and Community `portal`.

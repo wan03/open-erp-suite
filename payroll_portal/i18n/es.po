@@ -34,9 +34,9 @@ msgstr ""
 "    <t t-set=\"end\" t-value=\"format_date(object.date_to, 'dd/MM/yyyy') or ''\"/>\n"
 "    <t t-set=\"url\" t-value=\"object.get_base_url() + '/my/payslips/%s' % object.id\"/>\n"
 "    <p>\n"
-"        <t t-out=\"object.company_id.name or ''\">Empresa</t> publicó tu volante de pago del\n"
+"        <t t-out=\"object.company_id.name or ''\">Empresa</t> publicó su volante de pago del\n"
 "        período <t t-out=\"start\">01/03/2026</t> – <t t-out=\"end\">31/03/2026</t>.\n"
-"        Puedes verlo aquí: <a t-att-href=\"url\" t-out=\"url\">/my/payslips</a>\n"
+"        Puede verlo aquí: <a t-att-href=\"url\" t-out=\"url\">/my/payslips</a>\n"
 "    </p>\n"
 "</div>\n"
 "        "
@@ -584,7 +584,7 @@ msgstr "Indique el nombre y el cargo de quien asesoró esta decisión."
 #. module: payroll_portal
 #: model_terms:ir.ui.view,arch_db:payroll_portal.portal_my_payslips
 msgid "You have no published payslips yet."
-msgstr "Todavía no tienes volantes de pago publicados."
+msgstr "Todavía no tiene volantes de pago publicados."
 
 #. module: payroll_portal
 #. odoo-python
@@ -593,13 +593,13 @@ msgid ""
 "Your access to the payslips of %(company)s ended on %(date)s. You may ask "
 "Human Resources for copies."
 msgstr ""
-"Tu acceso a los volantes de pago de %(company)s terminó el %(date)s. Puedes "
+"Su acceso a los volantes de pago de %(company)s terminó el %(date)s. Puede "
 "pedir copias a Recursos Humanos."
 
 #. module: payroll_portal
 #: model_terms:ir.ui.view,arch_db:payroll_portal.portal_my_home_payslips
 msgid "Your confirmed payslips, to see and download"
-msgstr "Tus volantes de pago confirmados, para ver y descargar"
+msgstr "Sus volantes de pago confirmados, para ver y descargar"
 
 #. module: payroll_portal
 #. odoo-python
@@ -608,5 +608,5 @@ msgid ""
 "Your payslips are not available at the moment. Ask Human Resources of "
 "%(company)s."
 msgstr ""
-"Tus volantes de pago no están disponibles en este momento. Consulta con "
+"Sus volantes de pago no están disponibles en este momento. Consulte con "
 "Recursos Humanos de %(company)s."

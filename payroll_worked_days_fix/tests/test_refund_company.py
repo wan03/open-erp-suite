@@ -147,9 +147,7 @@ class TestRefundCompany(PayrollFixCase):
             }
         )
         rule = cls.structure.rule_ids.with_company(cls.company)
-        rule.write(
-            {"account_debit": cls.expense.id, "account_credit": cls.payable.id}
-        )
+        rule.write({"account_debit": cls.expense.id, "account_credit": cls.payable.id})
 
     def _refund_in_other_company(self, **context):
         """The manager, working in both companies with the other one active,
@@ -212,10 +210,18 @@ class TestRefundCompany(PayrollFixCase):
         """Who can see the refund: a manager of the payslip's company, and not
         a manager of the other company only."""
         refund = self._refund_in_other_company()
-        Payslip = self.env["hr.payslip"]
         domain = [("id", "=", refund.id)]
-        self.assertEqual(Payslip.with_user(self.manager_here).search(domain), refund)
-        self.assertFalse(Payslip.with_user(self.manager_there).search(domain))
+
+        def search_as(user):
+            return (
+                self.env["hr.payslip"]
+                .with_user(user)
+                .with_context(allowed_company_ids=user.company_ids.ids)
+                .search(domain)
+            )
+
+        self.assertEqual(search_as(self.manager_here), refund)
+        self.assertFalse(search_as(self.manager_there))
 
     def test_refunds_of_several_companies(self):
         """Payslips of two companies refunded together: each refund belongs
@@ -239,15 +245,15 @@ class TestRefundCompany(PayrollFixCase):
         }
         if self.has_accounting:
             values["journal_id"] = self.other_journal.id
-        other_payslip = (
-            self.env["hr.payslip"].with_company(self.other).create(values)
-        )
+        other_payslip = self.env["hr.payslip"].with_company(self.other).create(values)
         other_payslip.with_company(self.other).compute_sheet()
         other_payslip.with_company(self.other).action_payslip_done()
         both = self.payslip | other_payslip
-        action = both.with_user(self.manager).with_context(
-            allowed_company_ids=[self.company.id, self.other.id]
-        ).refund_sheet()
+        action = (
+            both.with_user(self.manager)
+            .with_context(allowed_company_ids=[self.company.id, self.other.id])
+            .refund_sheet()
+        )
         self.assertEqual(self.payslip.refunded_id.company_id, self.company)
         self.assertEqual(other_payslip.refunded_id.company_id, self.other)
         self.assertTrue(self.payslip.refunded_id.number.startswith("NOMA/"))

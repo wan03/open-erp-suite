@@ -1121,11 +1121,12 @@ licence = "LGPL-3"
 covers = "Dated figures for salary rules: a rule reads the value valid on the payslip's start date"
 
 # E4, E10 (survey H1): our corrections of released payroll until OCA releases PRs #345,
-# #336 and #330; see payroll_worked_days_fix/readme/DESCRIPTION.md for when to remove it.
+# #336 and #330, and refunds in their payslip's company (issue #340); see
+# payroll_worked_days_fix/readme/DESCRIPTION.md for when to remove it.
 [module.payroll_worked_days_fix]
 source = "suite"
 licence = "LGPL-3"
-covers = "Payslips in months with public holidays, payslip emails that reach the employee, worked days within the employment dates"
+covers = "Payslips in months with public holidays, payslip emails that reach the employee, worked days within the employment dates, refunds in the company of the payslip they refund"
 
 # Survey H3 (issue #253): Dominican payroll, AGPL-3; in no profile yet.
 [module.l10n_do_payroll]

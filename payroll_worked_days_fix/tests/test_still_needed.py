@@ -5,7 +5,7 @@
 Each test runs released payroll's own code, with this module's corrections switched
 off, and asserts that the defect is still there. When OCA releases payroll with the
 fix, the test of that fix fails: remove the correction (and the test). When all
-three fail, uninstall the module and delete it."""
+four fail, uninstall the module and delete it."""
 
 from datetime import date
 

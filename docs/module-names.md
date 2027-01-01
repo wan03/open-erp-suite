@@ -79,7 +79,7 @@ Every module of this repository, with a one-line purpose (see `standards/naming.
 | `payment_charge_request_ecf_test`              | Test-only: invoices made by charges are valid Dominican e-CF.                                                                      |
 | `base_time_parameter`                          | Figures that change on dates, per company, read by date from any model (OCA, ported from 18.0, LGPL-3, survey H2).                 |
 | `payroll_rule_time_parameter`                  | Dated figures for OCA payroll's salary rules, valid on the payslip's start date (OCA, ported from 18.0, LGPL-3, survey H2).        |
-| `payroll_worked_days_fix`                      | Fixes OCA payroll's worked days (public holidays, employment dates) and payslip email until OCA releases them (LGPL-3, survey H1). |
+| `payroll_worked_days_fix`                      | Fixes OCA payroll's worked days (holidays, employment dates), payslip email and refunds' company (LGPL-3, survey H1).              |
 | `l10n_do_payroll`                              | Dominican payroll on OCA payroll: figures, decisions, TSS, ISR, entries, pay stub; monthly or fortnightly (AGPL-3, survey H3).     |
 | `language_model_provider`                      | Language models the business chooses: providers, legal choices, consent, masking, a request log without content, limits.           |
 | `crm_lead_suggestion`                          | A next step, a summary and a draft reply on opportunities, from a language model; a person sends.                                  |
