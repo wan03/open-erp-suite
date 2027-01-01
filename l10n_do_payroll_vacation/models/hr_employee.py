@@ -173,6 +173,8 @@ class HrEmployee(models.Model):
         whose pay is confirmed, the days paid less the days the vacation still
         takes (none once refused or cancelled), less the days that vacations
         still being paid take from these. Never below zero."""
+        # TODO: question 1 on the issue: the days are used by the next vacation
+        # pay and the payout, not deducted from the salary.
         self.ensure_one()
         leaves = (
             self.env["hr.leave"]
@@ -202,6 +204,7 @@ class HrEmployee(models.Model):
         """R58: whether the employee had ordinary pay other than the wage from
         ``date_from`` to ``date_to``: an ordinary line other than the salary on
         a confirmed payslip, or a month of salary history above the wage."""
+        # TODO: question 5 on the issue: this test of variable pay is ours.
         self.ensure_one()
         Payslip = self.env["hr.payslip"]
         slips = Payslip._l10n_do_confirmed_payslips(self, date_from, date_to)
