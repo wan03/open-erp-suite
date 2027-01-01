@@ -49,18 +49,20 @@ function isDayScreenRequest(url) {
 
 // Read by the day screen's platform.js; a registry, so that this file also
 // loads in the back office, where the day screen is not.
-registry.category("fieldservice_worker_day.network").add("intercept", async (url, init, fetch) => {
-    if (!isDayScreenRequest(url)) {
+registry
+    .category("fieldservice_worker_day.network")
+    .add("intercept", async (url, init, fetch) => {
+        if (!isDayScreenRequest(url)) {
+            return fetch(url, init);
+        }
+        const state = read();
+        if (state.blocked) {
+            throw new TypeError("Failed to fetch (blocked by the tour)");
+        }
+        if (state.dropNext) {
+            write({...state, dropNext: false});
+            await fetch(url, init);
+            throw new TypeError("Failed to fetch (answer dropped by the tour)");
+        }
         return fetch(url, init);
-    }
-    const state = read();
-    if (state.blocked) {
-        throw new TypeError("Failed to fetch (blocked by the tour)");
-    }
-    if (state.dropNext) {
-        write({...state, dropNext: false});
-        await fetch(url, init);
-        throw new TypeError("Failed to fetch (answer dropped by the tour)");
-    }
-    return fetch(url, init);
-});
+    });

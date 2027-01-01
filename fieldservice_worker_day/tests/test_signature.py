@@ -245,9 +245,7 @@ class TestSignatureAndMaterials(DayCase):
             )
             self.assertEqual(other["state"], "applied", kind)
             self.assertEqual(signature.state, "superseded", kind)
-            self.assertEqual(
-                signature.superseded_reason, "Cambios después de la firma"
-            )
+            self.assertEqual(signature.superseded_reason, "Cambios después de la firma")
         for kind, payload in (
             (
                 "material_add",

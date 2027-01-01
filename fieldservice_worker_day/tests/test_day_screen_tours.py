@@ -168,9 +168,7 @@ class TestDayScreenTours(PhoneTourCase):
 
     def test_57_session_ended(self):
         self.start_tour("/mi-dia", "fsm_day_57_session_ended", login="ana.tecnico")
-        self.assertEqual(
-            self.line(self.o2, "¿El equipo enciende?").value_yes_no, "yes"
-        )
+        self.assertEqual(self.line(self.o2, "¿El equipo enciende?").value_yes_no, "yes")
         q3 = self.line(self.o2, "Estado del filtro")
         self.assertEqual(q3.value_option_id.label, "Sucio")
 
@@ -240,4 +238,3 @@ class TestDayScreenTours(PhoneTourCase):
 
     def line(self, order, label):
         return order.worksheet_id.line_ids.filtered(lambda line: line.label == label)
-

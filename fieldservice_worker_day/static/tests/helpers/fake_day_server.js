@@ -484,7 +484,10 @@ export class FakeDayServer {
             const attachmentId = ++this.attachmentSeq;
             const line = this.findLine(order, Number(fields.line_id));
             line.answer = line.answer || {photos: []};
-            line.answer.photos.push({id: attachmentId, url: `/web/image/${attachmentId}`});
+            line.answer.photos.push({
+                id: attachmentId,
+                url: `/web/image/${attachmentId}`,
+            });
             line.version++;
             this.photoAttachments.set(fields.id, attachmentId);
             data = {

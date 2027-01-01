@@ -240,7 +240,9 @@
         <article class="o_fsm_day_card" t-att-data-order-id="props.order.id">
             <a class="o_fsm_day_card_open" t-att-href="'#/orden/' + props.order.id">
                 <h3 class="o_fsm_day_card_title">
-                    <t t-esc="time ? time + ' ' + props.order.name : props.order.name" />
+                    <t
+                        t-esc="time ? time + ' ' + props.order.name : props.order.name"
+                    />
                 </h3>
                 <p
                     t-if="props.order.role === 'support'"

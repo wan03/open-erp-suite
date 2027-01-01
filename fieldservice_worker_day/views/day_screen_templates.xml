@@ -43,11 +43,7 @@ odoo.define(
         </head>
         <body class="o_fsm_day_body">
             <!-- Shown until the screen is mounted, then removed (main.js). -->
-            <p
-                id="fsm_day_shell_loading"
-                class="o_fsm_day_loading"
-                t-out="loading"
-            />
+            <p id="fsm_day_shell_loading" class="o_fsm_day_loading" t-out="loading" />
         </body>
     </html>
     </template>
