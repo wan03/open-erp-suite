@@ -1147,6 +1147,23 @@ source = "suite"
 licence = "AGPL-3"
 covers = "Net pay of confirmed payslips paid through OCA payment orders, never twice: corrections, held amounts, files made again, rejected payments, approval of changed salary accounts, payroll confidentiality for payment handlers"
 
+# Dominican glue of payroll payments by bank (specs/payroll_payment_batch.md, step 6;
+# issue #342). Installs itself with payroll_payment_batch, l10n_do_payroll and
+# l10n_do_bank_payment_file. AGPL-3; in no profile.
+[module.l10n_do_payroll_payment]
+source = "suite"
+licence = "AGPL-3"
+covers = "Dominican salaries paid by Banesco payroll file: DO_NETO as net pay, the payslip's identity document in the file, decision DP1 on payment by transfer, employees' contact data in the file"
+
+# Test-only: holds acceptance test 43 of specs/payroll_payment_batch.md, the
+# Dominican pay stub downloaded from the portal, which needs both payroll_portal and
+# l10n_do_payroll. It is in no profile and must not be installed on a database in
+# use. It is listed only because every installable addon at the repository root needs
+# a catalogue entry (R20).
+[module.l10n_do_payroll_portal_test]
+source = "suite"
+licence = "AGPL-3"
+
 # Language models the business chooses (specs/crm_lead_suggestion.md, step 1). In no
 # profile.
 [module.language_model_provider]

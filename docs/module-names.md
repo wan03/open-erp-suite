@@ -87,3 +87,5 @@ Every module of this repository, with a one-line purpose (see `standards/naming.
 | `language_model_provider_ollama`               | Provider kind for language models on the business's own server, through Ollama's HTTP API.                                         |
 | `language_model_provider_openai`               | Provider kind for paid hosted language models through the OpenAI-compatible API, own key.                                          |
 | `payroll_portal`                               | Employees' own confirmed payslips in the portal, PDF and email; how long former employees keep access.                             |
+| `l10n_do_payroll_payment`                      | Dominican salaries paid by Banesco payroll file: net pay, the payslip's cédula, decision DP1 (AGPL-3, survey H9).                  |
+| `l10n_do_payroll_portal_test`                  | Test-only: the Dominican pay stub of `l10n_do_payroll` downloaded from the portal of `payroll_portal`.                             |
