@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 open-erp-suite contributors
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <record id="payroll_pay_bank_view_form" model="ir.ui.view">
+        <field name="name">payroll.pay.bank.form</field>
+        <field name="model">payroll.pay.bank</field>
+        <field name="arch" type="xml">
+            <form>
+                <field name="state" invisible="1" />
+                <field name="company_id" invisible="1" />
+                <field name="journal_id" invisible="1" />
+                <div
+                    class="alert alert-warning"
+                    role="alert"
+                    name="date_warning"
+                    invisible="not date_warning or state != 'form'"
+                >
+                    <field name="date_warning" />
+                </div>
+                <group invisible="state != 'form'" name="form">
+                    <field name="run_id" invisible="not run_id" />
+                    <field
+                        name="payslip_ids"
+                        widget="many2many_tags"
+                        invisible="run_id"
+                    />
+                    <field
+                        name="payment_method_line_id"
+                        required="state == 'form'"
+                        options="{'no_create': True}"
+                    />
+                    <field name="date" required="state == 'form'" />
+                    <field name="description" />
+                    <field name="order_id" options="{'no_create': True}" />
+                </group>
+                <group invisible="state != 'done'" name="result">
+                    <field name="result_order_id" />
+                    <field name="result_added" />
+                    <field name="result_skipped" invisible="not result_skipped" />
+                </group>
+                <footer>
+                    <button
+                        name="action_pay"
+                        type="object"
+                        string="Pay by bank"
+                        class="btn-primary"
+                        invisible="state != 'form'"
+                    />
+                    <button
+                        name="action_open_order"
+                        type="object"
+                        string="Open the order"
+                        class="btn-primary"
+                        invisible="state != 'done'"
+                    />
+                    <button special="cancel" string="Close" />
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_payroll_pay_bank_run" model="ir.actions.act_window">
+        <field name="name">Pay by bank</field>
+        <field name="res_model">payroll.pay.bank</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="group_ids" eval="[(4, ref('payroll.group_payroll_user'))]" />
+    </record>
+
+    <record id="action_payroll_pay_bank_payslips" model="ir.actions.act_window">
+        <field name="name">Pay by bank</field>
+        <field name="res_model">payroll.pay.bank</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="binding_model_id" ref="payroll.model_hr_payslip" />
+        <field name="binding_view_types">list</field>
+        <field name="group_ids" eval="[(4, ref('payroll.group_payroll_user'))]" />
+    </record>
+</odoo>

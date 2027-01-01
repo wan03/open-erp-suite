@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 open-erp-suite contributors
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <!--
+    Record rules of the groups that reach payment orders, their lines, lots and
+    payments. Rules of different groups add up, so each group with access to these
+    models gets its own rule: payroll users reach payroll orders only (R15), an
+    officer only the lines of the payslips OCA's officer rule lets them read (R42).
+    -->
+    <record id="rule_order_payroll_user" model="ir.rule">
+        <field name="name">Payroll orders: payroll users</field>
+        <field name="model_id" ref="account_payment_batch_oca.model_account_payment_order" />
+        <field name="domain_force">[('payroll_order', '=', True)]</field>
+        <field name="groups" eval="[(4, ref('payroll.group_payroll_user'))]" />
+    </record>
+    <record id="rule_order_payment_manager" model="ir.rule">
+        <field name="name">Payment orders: OCA payment group</field>
+        <field name="model_id" ref="account_payment_batch_oca.model_account_payment_order" />
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="groups" eval="[(4, ref('account_payment_batch_oca.group_account_payment'))]" />
+    </record>
+    <record id="rule_order_account_readonly" model="ir.rule">
+        <field name="name">Payment orders: accounting</field>
+        <field name="model_id" ref="account_payment_batch_oca.model_account_payment_order" />
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="groups" eval="[(4, ref('account.group_account_readonly'))]" />
+    </record>
+
+    <record id="rule_line_payroll_officer" model="ir.rule">
+        <field name="name">Payroll order lines: payroll officer</field>
+        <field name="model_id" ref="account_payment_batch_oca.model_account_payment_line" />
+        <field name="domain_force">[
+            ('order_id.payroll_order', '=', True),
+            '|', '|',
+            ('payroll_payslip_id.employee_id.user_id', '=', user.id),
+            ('payroll_payslip_id.employee_id.department_id', '=', False),
+            ('payroll_payslip_id.employee_id.department_id.manager_id.user_id', '=', user.id),
+        ]</field>
+        <field name="groups" eval="[(4, ref('payroll.group_payroll_user'))]" />
+    </record>
+    <record id="rule_line_payroll_manager" model="ir.rule">
+        <field name="name">Payroll order lines: payroll manager</field>
+        <field name="model_id" ref="account_payment_batch_oca.model_account_payment_line" />
+        <field name="domain_force">[('order_id.payroll_order', '=', True)]</field>
+        <field name="groups" eval="[(4, ref('payroll.group_payroll_manager'))]" />
+    </record>
+    <record id="rule_line_payment_manager" model="ir.rule">
+        <field name="name">Payment lines: OCA payment group</field>
+        <field name="model_id" ref="account_payment_batch_oca.model_account_payment_line" />
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="groups" eval="[(4, ref('account_payment_batch_oca.group_account_payment'))]" />
+    </record>
+    <record id="rule_line_account_readonly" model="ir.rule">
+        <field name="name">Payment lines: accounting</field>
+        <field name="model_id" ref="account_payment_batch_oca.model_account_payment_line" />
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="groups" eval="[(4, ref('account.group_account_readonly'))]" />
+    </record>
+
+    <record id="rule_lot_payroll_user" model="ir.rule">
+        <field name="name">Payroll order lots: payroll users</field>
+        <field name="model_id" ref="account_payment_batch_oca.model_account_payment_lot" />
+        <field name="domain_force">[('order_id.payroll_order', '=', True)]</field>
+        <field name="groups" eval="[(4, ref('payroll.group_payroll_user'))]" />
+    </record>
+    <record id="rule_lot_payment_manager" model="ir.rule">
+        <field name="name">Payment lots: OCA payment group</field>
+        <field name="model_id" ref="account_payment_batch_oca.model_account_payment_lot" />
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="groups" eval="[(4, ref('account_payment_batch_oca.group_account_payment'))]" />
+    </record>
+    <record id="rule_lot_account_readonly" model="ir.rule">
+        <field name="name">Payment lots: accounting</field>
+        <field name="model_id" ref="account_payment_batch_oca.model_account_payment_lot" />
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="groups" eval="[(4, ref('account.group_account_readonly'))]" />
+    </record>
+
+    <record id="rule_payment_payroll_officer" model="ir.rule">
+        <field name="name">Payments of payroll orders: payroll officer</field>
+        <field name="model_id" ref="account.model_account_payment" />
+        <field name="domain_force">[
+            ('payment_order_id.payroll_order', '=', True),
+            '|', '|',
+            ('payment_line_ids.payroll_payslip_id.employee_id.user_id', '=', user.id),
+            ('payment_line_ids.payroll_payslip_id.employee_id.department_id', '=', False),
+            ('payment_line_ids.payroll_payslip_id.employee_id.department_id.manager_id.user_id', '=', user.id),
+        ]</field>
+        <field name="groups" eval="[(4, ref('payroll.group_payroll_user'))]" />
+    </record>
+    <record id="rule_payment_payroll_manager" model="ir.rule">
+        <field name="name">Payments of payroll orders: payroll manager</field>
+        <field name="model_id" ref="account.model_account_payment" />
+        <field name="domain_force">[('payment_order_id.payroll_order', '=', True)]</field>
+        <field name="groups" eval="[(4, ref('payroll.group_payroll_manager'))]" />
+    </record>
+    <record id="rule_payment_others" model="ir.rule">
+        <field name="name">Payments: accounting and OCA payment group</field>
+        <field name="model_id" ref="account.model_account_payment" />
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field
+            name="groups"
+            eval="[(4, ref('account.group_account_invoice')), (4, ref('account.group_account_readonly')), (4, ref('account_payment_batch_oca.group_account_payment'))]"
+        />
+    </record>
+</odoo>

@@ -1,0 +1,735 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* payroll_payment_batch
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2027-01-01 00:00+0000\n"
+"PO-Revision-Date: 2027-01-01 00:00+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+
+#. module: payroll_payment_batch
+#. odoo-python
+#: code:addons/payroll_payment_batch/models/hr_payslip.py:0
+msgid ""
+"%(amount)s is held by order %(order)s: the file may have reached the bank."
+msgstr ""
+"%(amount)s está retenido por la orden %(order)s: el archivo pudo llegar al "
+"banco."
+
+#. module: payroll_payment_batch
+#. odoo-python
+#: code:addons/payroll_payment_batch/models/hr_payslip.py:0
+msgid "%(start)s to %(end)s"
+msgstr "%(start)s a %(end)s"
+
+#. module: payroll_payment_batch
+#. odoo-python
+#: code:addons/payroll_payment_batch/models/account_payment_line.py:0
+msgid ""
+"A payroll order pays only net-pay items of payslips; lines cannot be typed "
+"by hand."
+msgstr ""
+"Una orden de nómina solo paga netos de nóminas; no se pueden escribir líneas"
+" a mano."
+
+#. module: payroll_payment_batch
+#. odoo-python
+#: code:addons/payroll_payment_batch/models/account_payment_line.py:0
+msgid ""
+"A supplier payment order cannot include net pay of payslips. Use “Pay by "
+"bank” from the payroll."
+msgstr ""
+"Una orden de pago a proveedores no puede incluir netos de nómina. Use «Pagar"
+" por banco» desde la nómina."
+
+#. module: payroll_payment_batch
+#: model:ir.model.fields,field_description:payroll_payment_batch.field_payroll_pay_bank__order_id
+msgid "Add to order"
+msgstr "Agregar a la orden"
+
+#. module: payroll_payment_batch
+#: model_terms:ir.ui.view,arch_db:payroll_payment_batch.payroll_payment_order_view_form
+msgid "Back to draft"
+msgstr "Volver a borrador"
+
+#. module: payroll_payment_batch
+#: model:ir.model.fields,field_description:payroll_payment_batch.field_payroll_pay_bank__journal_id
+msgid "Bank journal"
+msgstr "Diario de banco"
+
+#. module: payroll_payment_batch
+#: model:ir.model.fields,field_description:payroll_payment_batch.field_hr_payslip__payroll_payment_line_ids
+msgid "Bank payment lines"
+msgstr "Líneas de pago por banco"
+
+#. module: payroll_payment_batch
+#: model_terms:ir.ui.view,arch_db:payroll_payment_batch.payroll_payment_order_view_form
+msgid "Cancel"
+msgstr "Cancelar"
+
+#. module: payroll_payment_batch
+#. odoo-python
+#: code:addons/payroll_payment_batch/wizards/payroll_pay_bank.py:0
+msgid "Choose the payment method and the execution date."
+msgstr "Elija el método de pago y la fecha de ejecución."
+
+#. module: payroll_payment_batch
+#: model_terms:ir.ui.view,arch_db:payroll_payment_batch.payroll_pay_bank_view_form
+msgid "Close"
+msgstr "Cerrar"
+
+#. module: payroll_payment_batch
+#: model:ir.model,name:payroll_payment_batch.model_res_company
+msgid "Companies"
+msgstr "Empresas"
+
+#. module: payroll_payment_batch
+#: model:ir.model.fields,field_description:payroll_payment_batch.field_payroll_pay_bank__company_id
+msgid "Company"
+msgstr "Empresa"
+
+#. module: payroll_payment_batch
+#: model_terms:ir.ui.view,arch_db:payroll_payment_batch.payroll_payment_order_view_form
+msgid "Confirm"
+msgstr "Confirmar"
+
+#. module: payroll_payment_batch
+#: model_terms:ir.ui.view,arch_db:payroll_payment_batch.payroll_payment_order_view_search
+msgid "Confirmed"
+msgstr "Confirmada"
+
+#. module: payroll_payment_batch
+#: model:ir.model.fields,field_description:payroll_payment_batch.field_account_payment_order__payroll_confirm_uid
+msgid "Confirmed by"
+msgstr "Confirmada por"
+
+#. module: payroll_payment_batch
+#: model:ir.model.fields,field_description:payroll_payment_batch.field_account_payment_order__payroll_confirm_date
+msgid "Confirmed on"
+msgstr "Confirmada el"
+
+#. module: payroll_payment_batch
+#: model:ir.model.fields,field_description:payroll_payment_batch.field_payroll_pay_bank__create_uid
+msgid "Created by"
+msgstr "Creado por"
+
+#. module: payroll_payment_batch
+#: model:ir.model.fields,help:payroll_payment_batch.field_account_payment_line__payroll_order
+#: model:ir.model.fields,help:payroll_payment_batch.field_account_payment_order__payroll_order
+msgid ""
+"Created by “Pay by bank” to pay the net pay of payslips. Set when the order "
+"is created and never changed."
+msgstr ""
+"Creada por «Pagar por banco» para pagar el neto de nóminas. Se fija al crear"
+" la orden y no cambia."
+
+#. module: payroll_payment_batch
+#: model:ir.model.fields,field_description:payroll_payment_batch.field_payroll_pay_bank__create_date
+msgid "Created on"
+msgstr "Creado el"
+
+#. module: payroll_payment_batch
+#: model:ir.model.fields,field_description:payroll_payment_batch.field_payroll_pay_bank__date_warning
+msgid "Date Warning"
+msgstr "Aviso de fecha"
+
+#. module: payroll_payment_batch
+#: model:ir.model.fields,field_description:payroll_payment_batch.field_payroll_pay_bank__description
+msgid "Description"
+msgstr "Descripción"
+
+#. module: payroll_payment_batch
+#: model:ir.model.fields,field_description:payroll_payment_batch.field_account_move_line__display_name
+#: model:ir.model.fields,field_description:payroll_payment_batch.field_account_partial_reconcile__display_name
+#: model:ir.model.fields,field_description:payroll_payment_batch.field_account_payment_line__display_name
+#: model:ir.model.fields,field_description:payroll_payment_batch.field_account_payment_line_create__display_name
+#: model:ir.model.fields,field_description:payroll_payment_batch.field_account_payment_order__display_name
+#: model:ir.model.fields,field_description:payroll_payment_batch.field_account_payment_register__display_name
+#: model:ir.model.fields,field_description:payroll_payment_batch.field_hr_payslip__display_name
+#: model:ir.model.fields,field_description:payroll_payment_batch.field_hr_payslip_run__display_name
+#: model:ir.model.fields,field_description:payroll_payment_batch.field_hr_salary_rule__display_name
+#: model:ir.model.fields,field_description:payroll_payment_batch.field_payroll_pay_bank__display_name
+#: model:ir.model.fields,field_description:payroll_payment_batch.field_res_company__display_name
+msgid "Display Name"
+msgstr "Nombre mostrado"
+
+#. module: payroll_payment_batch
+#: model:ir.model.fields.selection,name:payroll_payment_batch.selection__payroll_pay_bank__state__done
+msgid "Done"
+msgstr "Hecho"
+
+#. module: payroll_payment_batch
+#: model_terms:ir.ui.view,arch_db:payroll_payment_batch.payroll_payment_order_view_search
+msgid "Draft"
+msgstr "Borrador"
+
+#. module: payroll_payment_batch
+#: model:ir.model.fields,field_description:payroll_payment_batch.field_payroll_pay_bank__date
+#: model_terms:ir.ui.view,arch_db:payroll_payment_batch.payroll_payment_order_view_form
+msgid "Execution date"
+msgstr "Fecha de ejecución"
+
+#. module: payroll_payment_batch
+#: model:ir.model.fields,field_description:payroll_payment_batch.field_account_payment_order__payroll_date_warning
+msgid "Execution date warning"
+msgstr "Aviso de fecha de ejecución"
+
+#. module: payroll_payment_batch
+#: model_terms:ir.ui.view,arch_db:payroll_payment_batch.payroll_payment_order_view_search
+msgid "File Generated"
+msgstr "Archivo generado"
+
+#. module: payroll_payment_batch
+#: model_terms:ir.ui.view,arch_db:payroll_payment_batch.payroll_payment_order_view_search
+msgid "File Uploaded"
+msgstr "Archivo cargado"
+
+#. module: payroll_payment_batch
+#: model:ir.model.fields.selection,name:payroll_payment_batch.selection__payroll_pay_bank__state__form
+msgid "Form"
+msgstr "Formulario"
+
+#. module: payroll_payment_batch
+#: model_terms:ir.ui.view,arch_db:payroll_payment_batch.payroll_payment_order_view_form
+msgid "Generate the file"
+msgstr "Generar el archivo"
+
+#. module: payroll_payment_batch
+#: model:ir.model.fields,field_description:payroll_payment_batch.field_hr_payslip__net_pay_held
+msgid "Held"
+msgstr "Retenido"
+
+#. module: payroll_payment_batch
+#: model:ir.model.fields,field_description:payroll_payment_batch.field_hr_payslip_run__payment_held_count
+msgid "Held payslips"
+msgstr "Retenidas"
+
+#. module: payroll_payment_batch
+#: model:ir.model.fields,field_description:payroll_payment_batch.field_hr_payslip_run__payment_held_total
+msgid "Held payslips amount"
+msgstr "Total retenidas"
+
+#. module: payroll_payment_batch
+#: model:ir.model.fields,field_description:payroll_payment_batch.field_account_move_line__id
+#: model:ir.model.fields,field_description:payroll_payment_batch.field_account_partial_reconcile__id
+#: model:ir.model.fields,field_description:payroll_payment_batch.field_account_payment_line__id
+#: model:ir.model.fields,field_description:payroll_payment_batch.field_account_payment_line_create__id
+#: model:ir.model.fields,field_description:payroll_payment_batch.field_account_payment_order__id
+#: model:ir.model.fields,field_description:payroll_payment_batch.field_account_payment_register__id
+#: model:ir.model.fields,field_description:payroll_payment_batch.field_hr_payslip__id
+#: model:ir.model.fields,field_description:payroll_payment_batch.field_hr_payslip_run__id
+#: model:ir.model.fields,field_description:payroll_payment_batch.field_hr_salary_rule__id
+#: model:ir.model.fields,field_description:payroll_payment_batch.field_payroll_pay_bank__id
+#: model:ir.model.fields,field_description:payroll_payment_batch.field_res_company__id
+msgid "ID"
+msgstr "ID"
+
+#. module: payroll_payment_batch
+#: model:ir.model,name:payroll_payment_batch.model_account_move_line
+msgid "Journal Item"
+msgstr "Apunte contable"
+
+#. module: payroll_payment_batch
+#: model:ir.model.fields,field_description:payroll_payment_batch.field_payroll_pay_bank__write_uid
+msgid "Last Updated by"
+msgstr "Última actualización por"
+
+#. module: payroll_payment_batch
+#: model:ir.model.fields,field_description:payroll_payment_batch.field_payroll_pay_bank__write_date
+msgid "Last Updated on"
+msgstr "Última actualización el"
+
+#. module: payroll_payment_batch
+#: model_terms:ir.ui.view,arch_db:payroll_payment_batch.payroll_payment_order_view_form
+msgid "Lines"
+msgstr "Líneas"
+
+#. module: payroll_payment_batch
+#: model_terms:ir.ui.view,arch_db:payroll_payment_batch.payroll_payment_order_view_form
+msgid "Mark as uploaded"
+msgstr "Marcar como cargada"
+
+#. module: payroll_payment_batch
+#: model:ir.model.fields,field_description:payroll_payment_batch.field_hr_payslip_line__net_pay_warning
+#: model:ir.model.fields,field_description:payroll_payment_batch.field_hr_salary_rule__net_pay_warning
+msgid "Net Pay Warning"
+msgstr "Aviso de neto"
+
+#. module: payroll_payment_batch
+#: model:ir.model.fields,field_description:payroll_payment_batch.field_hr_payslip__net_pay_currency_id
+msgid "Net pay currency"
+msgstr "Moneda del neto"
+
+#. module: payroll_payment_batch
+#: model:ir.model.fields,field_description:payroll_payment_batch.field_hr_payslip_line__is_net_pay
+#: model:ir.model.fields,field_description:payroll_payment_batch.field_hr_salary_rule__is_net_pay
+msgid "Net pay to the employee"
+msgstr "Neto a pagar al empleado"
+
+#. module: payroll_payment_batch
+#: model:ir.model.fields,field_description:payroll_payment_batch.field_hr_payslip__net_pay_item_ids
+msgid "Net-pay items"
+msgstr "Partidas de neto a pagar"
+
+#. module: payroll_payment_batch
+#. odoo-python
+#: code:addons/payroll_payment_batch/wizards/payroll_pay_bank.py:0
+msgid "No payslip was added to the order:"
+msgstr "No se agregó ninguna nómina a la orden:"
+
+#. module: payroll_payment_batch
+#: model:ir.model.fields,field_description:payroll_payment_batch.field_account_payment_order__payroll_employee_count
+msgid "Number of employees"
+msgstr "Número de empleados"
+
+#. module: payroll_payment_batch
+#. odoo-python
+#: code:addons/payroll_payment_batch/models/account_payment_line.py:0
+msgid ""
+"On a draft payroll order you can only change a line's amount, choose another"
+" salary account of the same employee or remove the line."
+msgstr ""
+"En una orden de nómina en borrador solo puede cambiar el monto de una línea,"
+" elegir otra cuenta de salario del mismo empleado o quitar la línea."
+
+#. module: payroll_payment_batch
+#. odoo-python
+#: code:addons/payroll_payment_batch/models/account_payment_line.py:0
+msgid "Only payroll users can change payroll orders."
+msgstr "Solo los usuarios de nómina pueden cambiar órdenes de nómina."
+
+#. module: payroll_payment_batch
+#. odoo-python
+#: code:addons/payroll_payment_batch/models/account_payment_order.py:0
+msgid "Only payroll users can create payroll orders."
+msgstr "Solo los usuarios de nómina pueden crear órdenes de nómina."
+
+#. module: payroll_payment_batch
+#. odoo-python
+#: code:addons/payroll_payment_batch/wizards/payroll_pay_bank.py:0
+msgid "Only payroll users can pay salaries."
+msgstr "Solo los usuarios de nómina pueden pagar salarios."
+
+#. module: payroll_payment_batch
+#: model_terms:ir.ui.view,arch_db:payroll_payment_batch.payroll_pay_bank_view_form
+msgid "Open the order"
+msgstr "Abrir la orden"
+
+#. module: payroll_payment_batch
+#: model:ir.model.fields,help:payroll_payment_batch.field_payroll_pay_bank__order_id
+msgid ""
+"Optionally, a draft payroll order of the same journal to add the payslips "
+"to."
+msgstr ""
+"Opcional: una orden de nómina en borrador del mismo diario a la que agregar "
+"las nóminas."
+
+#. module: payroll_payment_batch
+#: model:ir.model.fields,field_description:payroll_payment_batch.field_payroll_pay_bank__result_order_id
+msgid "Order"
+msgstr "Orden"
+
+#. module: payroll_payment_batch
+#: model_terms:ir.ui.view,arch_db:payroll_payment_batch.hr_payslip_view_form
+msgid "Paid"
+msgstr "Pagado"
+
+#. module: payroll_payment_batch
+#: model:ir.model.fields,field_description:payroll_payment_batch.field_hr_payslip_run__payment_paid_count
+msgid "Paid payslips"
+msgstr "Pagadas"
+
+#. module: payroll_payment_batch
+#: model:ir.model.fields,field_description:payroll_payment_batch.field_hr_payslip_run__payment_paid_total
+msgid "Paid payslips amount"
+msgstr "Total pagadas"
+
+#. module: payroll_payment_batch
+#: model:ir.model,name:payroll_payment_batch.model_account_partial_reconcile
+msgid "Partial Reconcile"
+msgstr "Conciliación parcial"
+
+#. module: payroll_payment_batch
+#: model:ir.model.fields,field_description:payroll_payment_batch.field_hr_payslip_run__payment_partial_count
+msgid "Partly paid payslips"
+msgstr "Pagadas en parte"
+
+#. module: payroll_payment_batch
+#: model:ir.model.fields,field_description:payroll_payment_batch.field_hr_payslip_run__payment_partial_total
+msgid "Partly paid payslips amount"
+msgstr "Total pagadas en parte"
+
+#. module: payroll_payment_batch
+#: model:ir.model,name:payroll_payment_batch.model_account_payment_register
+msgid "Pay"
+msgstr "Pago"
+
+#. module: payroll_payment_batch
+#. odoo-python
+#: code:addons/payroll_payment_batch/wizards/payroll_pay_bank.py:0
+#: model:ir.actions.act_window,name:payroll_payment_batch.action_payroll_pay_bank_payslips
+#: model:ir.actions.act_window,name:payroll_payment_batch.action_payroll_pay_bank_run
+#: model_terms:ir.ui.view,arch_db:payroll_payment_batch.hr_payslip_run_view_form
+#: model_terms:ir.ui.view,arch_db:payroll_payment_batch.payroll_pay_bank_view_form
+msgid "Pay by bank"
+msgstr "Pagar por banco"
+
+#. module: payroll_payment_batch
+#: model:ir.model.fields,field_description:payroll_payment_batch.field_payroll_pay_bank__run_id
+msgid "Pay run"
+msgstr "Lote de nómina"
+
+#. module: payroll_payment_batch
+#: model:ir.model,name:payroll_payment_batch.model_payroll_pay_bank
+msgid "Pay salaries by bank"
+msgstr "Pagar salarios por banco"
+
+#. module: payroll_payment_batch
+#: model_terms:ir.ui.view,arch_db:payroll_payment_batch.hr_payslip_run_view_form
+msgid "Payment"
+msgstr "Pago"
+
+#. module: payroll_payment_batch
+#: model:ir.model,name:payroll_payment_batch.model_account_payment_line
+msgid "Payment Lines"
+msgstr "Líneas de pago"
+
+#. module: payroll_payment_batch
+#: model:ir.model.fields,field_description:payroll_payment_batch.field_hr_payslip_run__payment_currency_id
+msgid "Payment currency"
+msgstr "Moneda de pago"
+
+#. module: payroll_payment_batch
+#: model:ir.model.fields,field_description:payroll_payment_batch.field_payroll_pay_bank__payment_method_line_id
+msgid "Payment method"
+msgstr "Método de pago"
+
+#. module: payroll_payment_batch
+#: model:ir.model,name:payroll_payment_batch.model_account_payment_order
+msgid "Payment/Debit Order"
+msgstr "Orden de pago o de débito"
+
+#. module: payroll_payment_batch
+#: model_terms:ir.ui.view,arch_db:payroll_payment_batch.payroll_payment_order_view_form
+msgid "Payments"
+msgstr "Pagos"
+
+#. module: payroll_payment_batch
+#. odoo-python
+#: code:addons/payroll_payment_batch/models/hr_payslip.py:0
+#: code:addons/payroll_payment_batch/wizards/payroll_pay_bank.py:0
+msgid "Payroll %(period)s"
+msgstr "Nómina %(period)s"
+
+#. module: payroll_payment_batch
+#: model:ir.model.fields,field_description:payroll_payment_batch.field_account_payment_line__payroll_order
+#: model:ir.model.fields,field_description:payroll_payment_batch.field_account_payment_order__payroll_order
+msgid "Payroll Order"
+msgstr "Orden de nómina"
+
+#. module: payroll_payment_batch
+#. odoo-python
+#: code:addons/payroll_payment_batch/models/hr_payslip.py:0
+msgid "Payroll adjustment %(period)s"
+msgstr "Ajuste nómina %(period)s"
+
+#. module: payroll_payment_batch
+#: model:ir.actions.act_window,name:payroll_payment_batch.action_payroll_payment_order
+#: model:ir.ui.menu,name:payroll_payment_batch.menu_payroll_payment_orders
+#: model:ir.ui.menu,name:payroll_payment_batch.menu_payroll_payment_root
+msgid "Payroll payments"
+msgstr "Pagos de nómina"
+
+#. module: payroll_payment_batch
+#: model:ir.model,name:payroll_payment_batch.model_hr_payslip
+#: model:ir.model.fields,field_description:payroll_payment_batch.field_account_payment_line__payroll_payslip_id
+msgid "Payslip"
+msgstr "Nómina"
+
+#. module: payroll_payment_batch
+#. odoo-python
+#: code:addons/payroll_payment_batch/models/hr_payslip.py:0
+msgid ""
+"Payslip %(number)s is in payment order %(order)s. Remove it from the order "
+"or cancel the order before refunding or cancelling the payslip."
+msgstr ""
+"La nómina %(number)s está en la orden de pago %(order)s. Quítela de la orden"
+" o cancele la orden antes de reversar o cancelar la nómina."
+
+#. module: payroll_payment_batch
+#: model:ir.model,name:payroll_payment_batch.model_hr_payslip_run
+msgid "Payslip Batches"
+msgstr "Lotes de nómina"
+
+#. module: payroll_payment_batch
+#: model:ir.model.fields,field_description:payroll_payment_batch.field_account_move_line__payroll_payslip_id
+msgid "Payslip of the net pay"
+msgstr "Nómina del neto"
+
+#. module: payroll_payment_batch
+#: model:ir.model.fields,field_description:payroll_payment_batch.field_payroll_pay_bank__payslip_ids
+msgid "Payslips"
+msgstr "Nóminas"
+
+#. module: payroll_payment_batch
+#: model:ir.model.fields,field_description:payroll_payment_batch.field_payroll_pay_bank__result_added
+msgid "Payslips added"
+msgstr "Nóminas agregadas"
+
+#. module: payroll_payment_batch
+#. odoo-python
+#: code:addons/payroll_payment_batch/wizards/payroll_pay_bank.py:0
+msgid ""
+"Payslips can be added only to a draft payroll order of the same journal."
+msgstr ""
+"Solo se pueden agregar nóminas a una orden de nómina en borrador del mismo "
+"diario."
+
+#. module: payroll_payment_batch
+#: model:ir.model.fields,field_description:payroll_payment_batch.field_hr_payslip_run__payment_in_order_count
+msgid "Payslips in orders"
+msgstr "En órdenes"
+
+#. module: payroll_payment_batch
+#: model:ir.model.fields,field_description:payroll_payment_batch.field_hr_payslip_run__payment_in_order_total
+msgid "Payslips in orders amount"
+msgstr "Total en órdenes"
+
+#. module: payroll_payment_batch
+#: model:ir.model.fields,field_description:payroll_payment_batch.field_payroll_pay_bank__result_skipped
+msgid "Payslips skipped"
+msgstr "Nóminas omitidas"
+
+#. module: payroll_payment_batch
+#: model:ir.model.fields,field_description:payroll_payment_batch.field_hr_payslip__net_pay_pending
+msgid "Pending payment"
+msgstr "Pendiente de pago"
+
+#. module: payroll_payment_batch
+#: model:ir.model,name:payroll_payment_batch.model_hr_salary_rule
+msgid "Salary Rule"
+msgstr "Regla salarial"
+
+#. module: payroll_payment_batch
+#: model:ir.model.fields,help:payroll_payment_batch.field_account_move_line__payroll_payslip_id
+msgid ""
+"Set on the journal item that holds the net pay of this payslip: the amount "
+"owed to the employee."
+msgstr ""
+"Se marca en el apunte que registra el neto de esta nómina: lo que se debe al"
+" empleado."
+
+#. module: payroll_payment_batch
+#: model:ir.model.fields,field_description:payroll_payment_batch.field_payroll_pay_bank__state
+msgid "State"
+msgstr "Estado"
+
+#. module: payroll_payment_batch
+#. odoo-python
+#: code:addons/payroll_payment_batch/models/account_payment_line.py:0
+msgid ""
+"The account of a payroll line must be one of the salary accounts of "
+"%(employee)s."
+msgstr ""
+"La cuenta de una línea de nómina debe ser una de las cuentas de salario de "
+"%(employee)s."
+
+#. module: payroll_payment_batch
+#. odoo-python
+#: code:addons/payroll_payment_batch/models/account_payment_line.py:0
+msgid "The amount of a payroll line must be above zero."
+msgstr "El monto de una línea de nómina debe ser mayor que cero."
+
+#. module: payroll_payment_batch
+#. odoo-python
+#: code:addons/payroll_payment_batch/models/hr_salary_rule.py:0
+msgid ""
+"The credit account %(account)s does not allow reconciliation: payslips of "
+"this rule cannot be paid by bank."
+msgstr ""
+"La cuenta de crédito %(account)s no admite conciliación: las nóminas de esta"
+" regla no se pueden pagar por banco."
+
+#. module: payroll_payment_batch
+#. odoo-python
+#: code:addons/payroll_payment_batch/models/hr_payslip.py:0
+msgid ""
+"The employee %(employee)s has no work contact; the module cannot record to "
+"whom their net pay is owed."
+msgstr ""
+"El empleado %(employee)s no tiene contacto de trabajo; no se puede registrar"
+" a quién se debe su neto."
+
+#. module: payroll_payment_batch
+#. odoo-python
+#: code:addons/payroll_payment_batch/models/res_company.py:0
+msgid ""
+"The execution date %(date)s is not a working day (Sunday or holiday). The "
+"Labour Code (art. 196) asks for salary to be paid on a working day."
+msgstr ""
+"La fecha de ejecución %(date)s no es día laborable (domingo o feriado). El "
+"Código de Trabajo (art. 196) pide pagar el salario en día de trabajo."
+
+#. module: payroll_payment_batch
+#. odoo-python
+#: code:addons/payroll_payment_batch/models/account_move_line.py:0
+msgid ""
+"The net pay of payslip %(number)s of %(employee)s is already committed: "
+"%(available)s remain to be paid and the orders %(orders)s already include "
+"%(in_orders)s."
+msgstr ""
+"El neto de la nómina %(number)s de %(employee)s ya está comprometido: quedan"
+" %(available)s por pagar y las órdenes %(orders)s ya incluyen %(in_orders)s."
+
+#. module: payroll_payment_batch
+#. odoo-python
+#: code:addons/payroll_payment_batch/models/account_payment_line.py:0
+msgid ""
+"The partner of a payroll line is the employee's work contact, %(contact)s."
+msgstr ""
+"El contacto de una línea de nómina es el contacto de trabajo del empleado, "
+"%(contact)s."
+
+#. module: payroll_payment_batch
+#. odoo-python
+#: code:addons/payroll_payment_batch/models/account_payment_order.py:0
+msgid ""
+"The payment method %(method)s has no outstanding payments account. A payroll"
+" payment must be posted when its order is uploaded, so that the net pay it "
+"settles cannot be paid again."
+msgstr ""
+"El método de pago %(method)s no tiene cuenta de pagos pendientes. Un pago de"
+" nómina debe asentarse cuando se carga su orden, para que el neto que salda "
+"no pueda pagarse otra vez."
+
+#. module: payroll_payment_batch
+#: model:ir.model.fields,help:payroll_payment_batch.field_hr_payslip_line__is_net_pay
+#: model:ir.model.fields,help:payroll_payment_batch.field_hr_salary_rule__is_net_pay
+msgid ""
+"The result of this rule is what the employee receives. A payslip can be paid"
+" by bank only when exactly one of its lines with an amount comes from a rule"
+" with this flag."
+msgstr ""
+"El resultado de esta regla es lo que recibe el empleado. Una nómina se puede"
+" pagar por banco solo si exactamente una de sus líneas con monto viene de "
+"una regla con esta marca."
+
+#. module: payroll_payment_batch
+#. odoo-python
+#: code:addons/payroll_payment_batch/wizards/account_payment_register.py:0
+msgid ""
+"This net pay is in payroll payment order %(order)s. Pay it from that order "
+"or remove it from the order before registering another payment."
+msgstr ""
+"Este neto está en la orden de pago de nómina %(order)s. Páguelo desde esa "
+"orden o quítelo de ella antes de registrar otro pago."
+
+#. module: payroll_payment_batch
+#: model:ir.model.fields,field_description:payroll_payment_batch.field_hr_payslip_run__payment_unpaid_count
+msgid "Unpaid payslips"
+msgstr "Sin pagar"
+
+#. module: payroll_payment_batch
+#: model:ir.model.fields,field_description:payroll_payment_batch.field_hr_payslip_run__payment_unpaid_total
+msgid "Unpaid payslips amount"
+msgstr "Total sin pagar"
+
+#. module: payroll_payment_batch
+#. odoo-python
+#: code:addons/payroll_payment_batch/models/account_payment_order.py:0
+msgid "Whether an order pays salaries is set when it is created."
+msgstr "Si una orden paga salarios se fija al crearla."
+
+#. module: payroll_payment_batch
+#: model:ir.model,name:payroll_payment_batch.model_account_payment_line_create
+msgid "Wizard to create payment lines"
+msgstr "Asistente para crear líneas de pago"
+
+#. module: payroll_payment_batch
+#. odoo-python
+#: code:addons/payroll_payment_batch/models/account_payment_order.py:0
+msgid "You are not allowed to do this on a payroll order."
+msgstr "No tiene permiso para hacer esto en una orden de nómina."
+
+#. module: payroll_payment_batch
+#. odoo-python
+#: code:addons/payroll_payment_batch/models/hr_payslip.py:0
+msgid "account %(account)s does not belong to the employee's work contact."
+msgstr "la cuenta %(account)s no es del contacto de trabajo del empleado."
+
+#. module: payroll_payment_batch
+#. odoo-python
+#: code:addons/payroll_payment_batch/models/hr_payslip.py:0
+msgid "account %(account)s is not trusted to send money."
+msgstr ""
+"la cuenta %(account)s no está marcada como de confianza para enviar dinero."
+
+#. module: payroll_payment_batch
+#. odoo-python
+#: code:addons/payroll_payment_batch/models/hr_payslip.py:0
+msgid "belongs to another company or currency than the journal."
+msgstr "es de otra empresa o de otra moneda que el diario."
+
+#. module: payroll_payment_batch
+#. odoo-python
+#: code:addons/payroll_payment_batch/models/hr_payslip.py:0
+msgid "has no linked net-pay item."
+msgstr "no tiene partida de neto a pagar enlazada."
+
+#. module: payroll_payment_batch
+#. odoo-python
+#: code:addons/payroll_payment_batch/models/hr_payslip.py:0
+msgid "is already in order %(order)s."
+msgstr "ya está en la orden %(order)s."
+
+#. module: payroll_payment_batch
+#. odoo-python
+#: code:addons/payroll_payment_batch/models/hr_payslip.py:0
+msgid "is already paid."
+msgstr "ya está pagada."
+
+#. module: payroll_payment_batch
+#. odoo-python
+#: code:addons/payroll_payment_batch/models/hr_payslip.py:0
+msgid ""
+"is not a confirmed payslip that can be paid (draft, cancelled or refund)."
+msgstr ""
+"no es una nómina confirmada que se pueda pagar (borrador, cancelada o "
+"reverso)."
+
+#. module: payroll_payment_batch
+#. odoo-python
+#: code:addons/payroll_payment_batch/models/hr_payslip.py:0
+msgid "its structure has %(count)s rules flagged as net pay."
+msgstr "su estructura tiene %(count)s reglas marcadas como neto a pagar."
+
+#. module: payroll_payment_batch
+#. odoo-python
+#: code:addons/payroll_payment_batch/models/hr_payslip.py:0
+msgid ""
+"owes %(amount)s for the correction of %(original)s; it is neither paid nor "
+"deducted automatically."
+msgstr ""
+"debe %(amount)s por la corrección de %(original)s; no se paga ni se "
+"descuenta automáticamente."
+
+#. module: payroll_payment_batch
+#. odoo-python
+#: code:addons/payroll_payment_batch/models/hr_payslip.py:0
+msgid "the employee has no bank account for the salary."
+msgstr "el empleado no tiene cuenta bancaria para el salario."
+
+#. module: payroll_payment_batch
+#. odoo-python
+#: code:addons/payroll_payment_batch/models/hr_payslip.py:0
+msgid "the net-pay account %(account)s is not reconcilable."
+msgstr "la cuenta de neto %(account)s no es conciliable."

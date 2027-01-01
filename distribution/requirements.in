@@ -147,6 +147,7 @@ odoo-addon-website_sale_wishlist_keep==19.0.*
 ./payment_charge_request
 ./payment_charge_request_whatsapp
 ./payment_crypto_receipt
+./payroll_payment_batch
 ./payroll_rule_time_parameter
 ./payroll_worked_days_fix
 ./rental_base
