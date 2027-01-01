@@ -1,0 +1,315 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!-- Copyright 2026 open-erp-suite contributors
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <!-- The order's rented items, shared by the three documents -->
+    <template id="report_rental_deposit_items">
+        <table class="table table-sm o_rental_deposit_items">
+            <thead>
+                <tr>
+                    <th>Item</th>
+                    <th class="text-end">Quantity</th>
+                    <th>From</th>
+                    <th>To</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr t-foreach="deposit.order_id._rental_deposit_lines()" t-as="line">
+                    <td>
+                        <span
+                            t-out="line.product_id.rented_product_id.display_name or line.name"
+                        />
+                    </td>
+                    <td class="text-end">
+                        <span t-out="'%g' % (line.rental_qty or 0.0)" />
+                    </td>
+                    <td>
+                        <span t-out="line.start_date" t-options="{'widget': 'date'}" />
+                    </td>
+                    <td>
+                        <span t-out="line.end_date" t-options="{'widget': 'date'}" />
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </template>
+
+    <template id="report_rental_deposit_terms">
+        <div
+            class="mt-4 o_rental_deposit_terms"
+            t-if="deposit.order_id._rental_terms_text()"
+        >
+            <strong>Conditions of return</strong>
+            <p t-out="deposit.order_id._rental_terms_text()" />
+        </div>
+        <p
+            class="mt-3 fw-bold o_rental_deposit_not_fiscal"
+            t-if="deposit.tax_treatment == 'guarantee'"
+        >This receipt is not a fiscal document.</p>
+    </template>
+
+    <!-- R90 -->
+    <template id="report_rental_deposit_request_document">
+        <t t-call="web.external_layout">
+            <t t-set="deposit" t-value="doc" />
+            <t t-set="address">
+                <div
+                    t-field="deposit.partner_id"
+                    t-options="{'widget': 'contact', 'fields': ['address', 'name'], 'no_marker': True}"
+                />
+            </t>
+            <div class="page">
+                <h2>
+                    <span>Security deposit request</span>
+                    <span t-field="deposit.name" />
+                </h2>
+                <p>
+                    <span>Order</span>:
+                    <span t-field="deposit.order_id.name" />
+                </p>
+                <t t-call="rental_deposit.report_rental_deposit_items" />
+                <p>
+                    <span>Security deposit</span>:
+                    <strong
+                    t-out="deposit.amount_required"
+                    t-options="{'widget': 'monetary', 'display_currency': deposit.currency_id}"
+                />
+                </p>
+                <p t-if="deposit.order_id.rental_deposit_due">
+                    <span>To be paid</span>:
+                    <span t-field="deposit.order_id.rental_deposit_due" />
+                </p>
+                <p t-if="deposit.payment_url">
+                    <span>Pay online</span>:
+                    <a t-att-href="deposit.payment_url" t-out="deposit.payment_url" />
+                </p>
+                <div class="mt-4" t-if="deposit.order_id._rental_terms_text()">
+                    <strong>Conditions of return</strong>
+                    <p t-out="deposit.order_id._rental_terms_text()" />
+                </div>
+            </div>
+        </t>
+    </template>
+
+    <template id="report_rental_deposit_request">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <t
+                    t-call="rental_deposit.report_rental_deposit_request_document"
+                    t-lang="doc.partner_id.lang"
+                />
+            </t>
+        </t>
+    </template>
+
+    <!-- R98 -->
+    <template id="report_rental_deposit_receipt_document">
+        <t t-call="web.external_layout">
+            <t t-set="payment" t-value="doc" />
+            <t t-set="deposit" t-value="doc.rental_deposit_id" />
+            <t t-set="address">
+                <div
+                    t-field="deposit.partner_id"
+                    t-options="{'widget': 'contact', 'fields': ['address', 'name'], 'no_marker': True}"
+                />
+            </t>
+            <div class="page">
+                <h2>
+                    <span>Security deposit receipt</span>
+                    <span t-out="payment.rental_deposit_receipt_number or ''" />
+                </h2>
+                <div class="row mt-3 mb-3">
+                    <div class="col-6">
+                        <div>
+                            <strong>Order</strong>:
+                            <span t-out="deposit.order_id.name or ''" />
+                        </div>
+                        <div>
+                            <strong>Customer</strong>:
+                            <span t-out="deposit.partner_id.display_name or ''" />
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div>
+                            <strong>Date</strong>:
+                            <span t-out="payment.date" t-options="{'widget': 'date'}" />
+                        </div>
+                        <div>
+                            <strong>Method</strong>:
+                            <span
+                            t-out="payment._rental_deposit_receipt_method() or ''"
+                        />
+                        </div>
+                    </div>
+                </div>
+                <t t-call="rental_deposit.report_rental_deposit_items" />
+                <p>
+                    <span>Amount received</span>:
+                    <strong
+                    t-out="payment.amount"
+                    t-options="{'widget': 'monetary', 'display_currency': payment.currency_id}"
+                />
+                </p>
+                <p>
+                    <span>Total deposit held</span>:
+                    <strong
+                    t-out="deposit.amount_held"
+                    t-options="{'widget': 'monetary', 'display_currency': deposit.currency_id}"
+                />
+                </p>
+                <t t-call="rental_deposit.report_rental_deposit_terms" />
+            </div>
+        </t>
+    </template>
+
+    <template id="report_rental_deposit_receipt">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <t
+                    t-call="rental_deposit.report_rental_deposit_receipt_document"
+                    t-lang="doc.rental_deposit_id.partner_id.lang"
+                />
+            </t>
+        </t>
+    </template>
+
+    <!-- R105 -->
+    <template id="report_rental_deposit_settlement_document">
+        <t t-call="web.external_layout">
+            <t t-set="deposit" t-value="doc" />
+            <t t-set="address">
+                <div
+                    t-field="deposit.partner_id"
+                    t-options="{'widget': 'contact', 'fields': ['address', 'name'], 'no_marker': True}"
+                />
+            </t>
+            <div class="page">
+                <h2>
+                    <span>Deposit settlement</span>
+                    <span t-field="deposit.name" />
+                </h2>
+                <p>
+                    <span>Order</span>:
+                    <span t-field="deposit.order_id.name" />
+                </p>
+                <h5 class="mt-3">Deposit received</h5>
+                <table class="table table-sm o_rental_deposit_received">
+                    <tbody>
+                        <tr t-foreach="deposit.receipt_payment_ids" t-as="receipt">
+                            <td>
+                                <span
+                                    t-out="receipt.rental_deposit_receipt_number or ''"
+                                />
+                            </td>
+                            <td>
+                                <span
+                                    t-out="receipt.date"
+                                    t-options="{'widget': 'date'}"
+                                />
+                            </td>
+                            <td class="text-end">
+                                <span
+                                    t-out="receipt.amount"
+                                    t-options="{'widget': 'monetary', 'display_currency': receipt.currency_id}"
+                                />
+                            </td>
+                        </tr>
+                        <tr>
+                            <td colspan="2">
+                                <strong>Total received</strong>
+                            </td>
+                            <td class="text-end">
+                                <strong
+                                    t-out="deposit.amount_received"
+                                    t-options="{'widget': 'monetary', 'display_currency': deposit.currency_id}"
+                                />
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+                <h5 class="mt-3">Applied to</h5>
+                <table class="table table-sm o_rental_deposit_applied">
+                    <tbody>
+                        <tr t-foreach="deposit.application_ids" t-as="application">
+                            <td>
+                                <span t-out="application.move_id.name or ''" />
+                            </td>
+                            <td>
+                                <span
+                                    t-if="application.is_charge_invoice"
+                                >Charge invoice</span>
+                                <span t-else="">Order invoice</span>
+                            </td>
+                            <td class="text-end">
+                                <span
+                                    t-out="application.amount"
+                                    t-options="{'widget': 'monetary', 'display_currency': deposit.currency_id}"
+                                />
+                            </td>
+                        </tr>
+                        <tr t-if="not deposit.application_ids">
+                            <td colspan="3">Nothing applied.</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <h5 class="mt-3">Returned</h5>
+                <table class="table table-sm o_rental_deposit_refunds">
+                    <tbody>
+                        <tr
+                            t-foreach="deposit.payment_ids.filtered(lambda p: p.payment_type == 'outbound' and p.state in ('in_process', 'paid'))"
+                            t-as="refund"
+                        >
+                            <td>
+                                <span
+                                    t-out="refund._rental_deposit_receipt_method() or ''"
+                                />
+                            </td>
+                            <td>
+                                <span
+                                    t-out="refund.date"
+                                    t-options="{'widget': 'date'}"
+                                />
+                            </td>
+                            <td class="text-end">
+                                <span
+                                    t-out="refund.amount"
+                                    t-options="{'widget': 'monetary', 'display_currency': refund.currency_id}"
+                                />
+                            </td>
+                        </tr>
+                        <tr>
+                            <td colspan="2">
+                                <strong>Total returned</strong>
+                            </td>
+                            <td class="text-end">
+                                <strong
+                                    t-out="deposit.amount_refunded"
+                                    t-options="{'widget': 'monetary', 'display_currency': deposit.currency_id}"
+                                />
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+                <p t-if="deposit.amount_difference" class="o_rental_deposit_difference">
+                    <span>Difference borne by the company</span>:
+                    <span
+                    t-out="deposit.amount_difference"
+                    t-options="{'widget': 'monetary', 'display_currency': deposit.currency_id}"
+                />
+                </p>
+                <p t-if="deposit.settle_note" t-out="deposit.settle_note" />
+            </div>
+        </t>
+    </template>
+
+    <template id="report_rental_deposit_settlement">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <t
+                    t-call="rental_deposit.report_rental_deposit_settlement_document"
+                    t-lang="doc.partner_id.lang"
+                />
+            </t>
+        </t>
+    </template>
+</odoo>

@@ -16,6 +16,12 @@ msgstr ""
 #. module: account_crypto_conversion
 #. odoo-python
 #: code:addons/account_crypto_conversion/models/account_crypto_exchange_account.py:0
+msgid "%(account)s goes back to dry run: %(reason)s"
+msgstr "%(account)s vuelve a la simulación: %(reason)s"
+
+#. module: account_crypto_conversion
+#. odoo-python
+#: code:addons/account_crypto_conversion/models/account_crypto_exchange_account.py:0
 msgid "%(account)s is back in dry run: %(reason)s"
 msgstr "%(account)s volvió a simulación: %(reason)s"
 
@@ -69,9 +75,26 @@ msgstr "%(user)s cambió %(record)s: %(changes)s"
 
 #. module: account_crypto_conversion
 #. odoo-python
+#: code:addons/account_crypto_conversion/models/account_crypto_exchange_account.py:0
+msgid ""
+"%(user)s checked the permissions of %(account)s after the exchange refused "
+"the key: passed. The account stays in dry run until a person turns it off."
+msgstr ""
+"%(user)s verificó los permisos de %(account)s después de que el exchange "
+"rechazara la clave: verificación aprobada. La cuenta sigue en simulación "
+"hasta que una persona la desactive."
+
+#. module: account_crypto_conversion
+#. odoo-python
 #: code:addons/account_crypto_conversion/models/account_crypto_change_request.py:0
 msgid "%(user)s requested a change of %(record)s: %(changes)s"
 msgstr "%(user)s solicitó un cambio de %(record)s: %(changes)s"
+
+#. module: account_crypto_conversion
+#. odoo-python
+#: code:addons/account_crypto_conversion/models/account_crypto_conversion_rule.py:0
+msgid "%(user)s retried the queue the exchange refused in %(name)s."
+msgstr "%(user)s reintentó la cola que el exchange rechazó en %(name)s."
 
 #. module: account_crypto_conversion
 #. odoo-python
@@ -104,6 +127,16 @@ msgstr ""
 "administrador.</span>"
 
 #. module: account_crypto_conversion
+#: model_terms:ir.ui.view,arch_db:account_crypto_conversion.account_crypto_exchange_account_view_form
+msgid ""
+"<span>The account is back in dry run. Check the key's permissions; once the "
+"check passes, a person can turn off dry run.</span>"
+msgstr ""
+"<span>La cuenta volvió a la simulación. Verifique los permisos de la clave; "
+"cuando la verificación pase, una persona puede desactivar la "
+"simulación.</span>"
+
+#. module: account_crypto_conversion
 #: model_terms:ir.ui.view,arch_db:account_crypto_conversion.account_crypto_conversion_settings_view_form
 msgid ""
 "<span>This company has two or more crypto treasury administrators: requiring"
@@ -112,6 +145,11 @@ msgstr ""
 "<span>Esta empresa tiene dos o más administradores de tesorería en "
 "criptoactivos: se recomienda exigir la aprobación de una segunda "
 "persona.</span>"
+
+#. module: account_crypto_conversion
+#: model_terms:ir.ui.view,arch_db:account_crypto_conversion.account_crypto_exchange_account_view_form
+msgid "<strong>The exchange refused the key</strong>"
+msgstr "<strong>El exchange rechazó la clave</strong>"
 
 #. module: account_crypto_conversion
 #: model_terms:ir.ui.view,arch_db:account_crypto_conversion.account_crypto_exchange_account_view_form
@@ -551,6 +589,11 @@ msgstr "Ejecución de una conversión"
 #: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_conversion_rule__queue_display
 msgid "Conversion queue"
 msgstr "Cola de conversión"
+
+#. module: account_crypto_conversion
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_conversion_rule__refused_conversion_id
+msgid "Conversion refused by the exchange"
+msgstr "Conversión rechazada por el exchange"
 
 #. module: account_crypto_conversion
 #: model:ir.model,name:account_crypto_conversion.model_account_crypto_conversion_rule
@@ -1029,6 +1072,11 @@ msgid "Key refused by the exchange: %s"
 msgstr "Clave rechazada por el exchange: %s"
 
 #. module: account_crypto_conversion
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_exchange_account__key_refused_at
+msgid "Key refused on"
+msgstr "Clave rechazada el"
+
+#. module: account_crypto_conversion
 #: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_exchange_account__key_saved_by_id
 msgid "Key saved by"
 msgstr "Clave guardada por"
@@ -1113,6 +1161,11 @@ msgstr "Marcar órdenes desconocidas como revisadas"
 #: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_conversion__market
 msgid "Market"
 msgstr "Mercado"
+
+#. module: account_crypto_conversion
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_conversion__market_data
+msgid "Market when prepared"
+msgstr "Mercado al preparar"
 
 #. module: account_crypto_conversion
 #: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_exchange_account__max_attempts
@@ -1444,6 +1497,14 @@ msgstr ""
 "solicitudes de cambio."
 
 #. module: account_crypto_conversion
+#. odoo-python
+#: code:addons/account_crypto_conversion/models/account_crypto_conversion_rule.py:0
+msgid "Only crypto treasury managers retry a refused queue."
+msgstr ""
+"Solo los gestores de tesorería en criptoactivos reintentan una cola "
+"rechazada."
+
+#. module: account_crypto_conversion
 #: model:ir.model.fields.selection,name:account_crypto_conversion.selection__account_crypto_simulator_order__state__open
 msgid "Open"
 msgstr "Abierta"
@@ -1725,6 +1786,17 @@ msgid "Reference Price"
 msgstr "Precio de referencia"
 
 #. module: account_crypto_conversion
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_exchange_account__key_refused_reason
+#: model:ir.model.fields.selection,name:account_crypto_conversion.selection__account_crypto_log__kind__refusal
+msgid "Refusal by the exchange"
+msgstr "Rechazo del exchange"
+
+#. module: account_crypto_conversion
+#: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_conversion_rule__refused_fingerprint
+msgid "Refused Fingerprint"
+msgstr "Huella de la cola rechazada"
+
+#. module: account_crypto_conversion
 #: model_terms:ir.ui.view,arch_db:account_crypto_conversion.account_crypto_change_request_view_form
 msgid "Reject"
 msgstr "Rechazar"
@@ -1756,6 +1828,16 @@ msgstr "Exigir aprobación de una segunda persona"
 #: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_exchange_account__activity_user_id
 msgid "Responsible User"
 msgstr "Usuario responsable"
+
+#. module: account_crypto_conversion
+#: model_terms:ir.ui.view,arch_db:account_crypto_conversion.account_crypto_conversion_rule_view_form
+msgid "Retry"
+msgstr "Reintentar"
+
+#. module: account_crypto_conversion
+#: model:ir.model.fields.selection,name:account_crypto_conversion.selection__account_crypto_log__kind__retry
+msgid "Retry by a person"
+msgstr "Reintento por una persona"
 
 #. module: account_crypto_conversion
 #: model:ir.model.fields,field_description:account_crypto_conversion.field_account_crypto_conversion__rule_id
@@ -1995,6 +2077,12 @@ msgstr "La cuenta de exchange no está activa"
 
 #. module: account_crypto_conversion
 #. odoo-python
+#: code:addons/account_crypto_conversion/models/account_crypto_conversion.py:0
+msgid "The exchange did not accept the order."
+msgstr "El exchange no aceptó la orden."
+
+#. module: account_crypto_conversion
+#. odoo-python
 #: code:addons/account_crypto_conversion/models/account_crypto_exchange_account.py:0
 #: code:addons/account_crypto_conversion/models/account_crypto_simulator.py:0
 msgid "The exchange did not answer in time."
@@ -2034,9 +2122,70 @@ msgstr ""
 
 #. module: account_crypto_conversion
 #. odoo-python
+#: code:addons/account_crypto_conversion/models/account_crypto_conversion_rule.py:0
+msgid ""
+"The exchange refused %(name)s: %(reason)s. The same queue is not sent again "
+"until the queue, the rule or the market changes, or a person retries."
+msgstr ""
+"El exchange rechazó %(name)s: %(reason)s. La misma cola no se vuelve a "
+"enviar hasta que cambie la cola, la regla o el mercado, o hasta que una "
+"persona la reintente."
+
+#. module: account_crypto_conversion
+#. odoo-python
+#: code:addons/account_crypto_conversion/models/account_crypto_exchange_account.py:0
+msgid "The exchange refused the key"
+msgstr "El exchange rechazó la clave"
+
+#. module: account_crypto_conversion
+#. odoo-python
+#: code:addons/account_crypto_conversion/models/account_crypto_conversion_rule.py:0
+msgid "The exchange refused the key of %s: check its permissions."
+msgstr "El exchange rechazó la clave de %s: verifique sus permisos."
+
+#. module: account_crypto_conversion
+#: model:ir.model.fields,help:account_crypto_conversion.field_account_crypto_exchange_account__key_refused_at
+msgid ""
+"The exchange refused the key or one of its permissions; the account went "
+"back to dry run and sends nothing until an access check passes."
+msgstr ""
+"El exchange rechazó la clave o uno de sus permisos; la cuenta volvió a la "
+"simulación y no envía nada hasta que pase una verificación de permisos."
+
+#. module: account_crypto_conversion
+#: model:ir.model.fields,help:account_crypto_conversion.field_account_crypto_conversion_rule__refused_conversion_id
+msgid ""
+"The exchange refused this conversion's order; the same queue is not sent "
+"again until the queue, the rule or the market changes, or a person retries."
+msgstr ""
+"El exchange rechazó la orden de esta conversión; la misma cola no se vuelve "
+"a enviar hasta que cambie la cola, la regla o el mercado, o hasta que una "
+"persona la reintente."
+
+#. module: account_crypto_conversion
+#. odoo-python
+#: code:addons/account_crypto_conversion/models/account_crypto_exchange_account.py:0
+msgid ""
+"The exchange refused this key on %(date)s: %(reason)s. Check its permissions"
+" before leaving dry run."
+msgstr ""
+"El exchange rechazó esta clave el %(date)s: %(reason)s. Verifique sus "
+"permisos antes de salir de la simulación."
+
+#. module: account_crypto_conversion
+#. odoo-python
 #: code:addons/account_crypto_conversion/models/account_crypto_conversion.py:0
 msgid "The exchange rejected the order."
 msgstr "El exchange rechazó la orden."
+
+#. module: account_crypto_conversion
+#: model:ir.model.fields,help:account_crypto_conversion.field_account_crypto_conversion__market_data
+msgid ""
+"The market as the connector described it when the conversion was prepared; a"
+" refused order holds its queue until it changes."
+msgstr ""
+"El mercado tal como lo describió el conector al preparar la conversión; una "
+"orden rechazada retiene su cola hasta que cambie."
 
 #. module: account_crypto_conversion
 #: model:ir.model.fields,help:account_crypto_conversion.field_account_crypto_exchange_account__sim_timeout_next
@@ -2386,3 +2535,15 @@ msgstr "rechazada"
 #: code:addons/account_crypto_conversion/models/account_crypto_conversion_rule.py:0
 msgid "the daily access check did not pass."
 msgstr "la verificación diaria de permisos no se superó."
+
+#. module: account_crypto_conversion
+#. odoo-python
+#: code:addons/account_crypto_conversion/models/account_crypto_exchange_account.py:0
+msgid ""
+"the exchange refused the key or one of its permissions (%(code)s): "
+"%(message)s. Check the key and its permissions with “Check permissions”; "
+"then a person can turn off dry run."
+msgstr ""
+"el exchange rechazó la clave o uno de sus permisos (%(code)s): %(message)s. "
+"Revise la clave y sus permisos con «Verificar permisos»; después, una "
+"persona puede desactivar la simulación."

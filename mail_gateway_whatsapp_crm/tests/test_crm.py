@@ -99,12 +99,14 @@ class TestCrm(WhatsAppCrmCommon):
         self.assertEqual(len(self.comments(self.s1)), order_count)
 
     def test_34_leads_from_new_conversations(self):
-        """Test 34 (R61): a gateway with a lead team creates leads for new
-        conversations, or uses the contact's open lead."""
+        """Test 34 (R61): a gateway with a lead team and the route "sales"
+        creates leads for new conversations, or uses the contact's open lead."""
         team = self.env["crm.team"].create(
             {"name": "WhatsApp", "company_id": self.c1.id}
         )
-        self.g1.whatsapp_lead_team_id = team
+        # S1-R2 (specs/mail_gateway_whatsapp_helpdesk.md): leads need the
+        # route "sales" as well as the team
+        self.g1.write({"whatsapp_lead_team_id": team.id, "whatsapp_route": "sales"})
         Lead = self.env["crm.lead"].with_context(active_test=False)
         other = "DO.1000000000000000099"
         self.post_webhook(
@@ -160,8 +162,8 @@ class TestCrm(WhatsAppCrmCommon):
         )
         self.assertEqual(len(new_lead), 1)
         self.assertEqual(text_of(self.comments(new_lead)[-1]), "Otra cosa")
-        # no lead team, no lead
-        self.g1.whatsapp_lead_team_id = False
+        # no lead team (so no route "sales", S1-R2), no lead
+        self.g1.write({"whatsapp_lead_team_id": False, "whatsapp_route": "none"})
         count = Lead.search_count([])
         self.post_webhook(
             self.M(

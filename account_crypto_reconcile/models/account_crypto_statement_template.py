@@ -167,10 +167,9 @@ class AccountCryptoStatementTemplate(models.Model):
         """A row of the file as the dict that statements take (see
         ``account.crypto.statement._crypto_add_rows``). Raises RowError."""
         self.ensure_one()
-        _ = self.env._
         if len(values) < len(header):
             raise RowError(
-                _(
+                self.env._(
                     "the row has %(found)s columns and the header %(expected)s.",
                     found=len(values),
                     expected=len(header),
@@ -185,7 +184,7 @@ class AccountCryptoStatementTemplate(models.Model):
 
         amount_text = cell("amount")
         if not amount_text:
-            raise RowError(_("the column «%s» is empty.", columns["amount"]))
+            raise RowError(self.env._("the column «%s» is empty.", columns["amount"]))
         quantity = self._crypto_number(amount_text)
         fee_text = cell("fee")
         fee = self._crypto_number(fee_text) if fee_text else "0"
@@ -221,14 +220,13 @@ class AccountCryptoStatementTemplate(models.Model):
 
     def _crypto_time(self, text, column):
         """A naive UTC datetime from the time column."""
-        _ = self.env._
         if not text:
-            raise RowError(_("the column «%s» is empty.", column))
+            raise RowError(self.env._("the column «%s» is empty.", column))
         try:
             value = datetime.strptime(text, self.date_format)
         except ValueError as error:
             raise RowError(
-                _(
+                self.env._(
                     "the time «%(value)s» does not follow the format %(format)s.",
                     value=text,
                     format=self.date_format,
@@ -240,7 +238,7 @@ class AccountCryptoStatementTemplate(models.Model):
             local = pytz.timezone(self.tz).localize(value, is_dst=None)
         except (pytz.AmbiguousTimeError, pytz.NonExistentTimeError) as error:
             raise RowError(
-                _(
+                self.env._(
                     "the time «%(value)s» does not exist or happens twice in the "
                     "time zone %(tz)s (change of daylight-saving time).",
                     value=text,

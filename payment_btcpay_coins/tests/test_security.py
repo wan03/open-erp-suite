@@ -116,6 +116,29 @@ class TestSecurity(BTCPayCoinsHttpCommon):
         self.assertEqual(len(self.deliveries()), 1)
 
     @mute_logger(*_LOGGERS)
+    def test_41_refused_delivery_is_processed_when_delivered_again(self):
+        """Test 41 (R62), #295: a delivery the base refuses without processing
+        it (here its invoice is not bound to the transaction yet, as when the
+        webhook overtakes the commit of the checkout) is answered 200 but not
+        logged as processed; delivered again once the invoice is bound, it is
+        processed."""
+        self.tx.btcpay_invoiceId = False
+        response = self.post_webhook(self.webhook_body("InvoiceSettled", "INV1", "D1"))
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(self.tx.state, "draft")
+        self.assertFalse(self.deliveries())
+        self.tx.btcpay_invoiceId = "INV1"
+        redelivery = self.webhook_body("InvoiceSettled", "INV1", "D2", original="D1")
+        self.assertEqual(self.post_webhook(redelivery).status_code, 200)
+        self.assertEqual(self.tx.state, "done")
+        log = self.deliveries()
+        self.assertEqual(len(log), 1)
+        self.assertEqual(
+            (log.original_delivery_id, log.delivery_id, log.result),
+            ("D1", "D2", "processed"),
+        )
+
+    @mute_logger(*_LOGGERS)
     def test_42_replay(self):
         """Test 42 (R63, R64): an old body sent again re-applies the current
         state only; status data in the body is ignored."""
@@ -153,6 +176,28 @@ class TestSecurity(BTCPayCoinsHttpCommon):
         text = "\n".join(handler.lines)
         self.assertNotIn(API_KEY, text)
         self.assertNotIn(WEBHOOK_SECRET, text)
+
+    def test_44_no_secret_in_logs_through_a_payment(self):
+        """Test 44 (R67), #295: with this module installed, the API key and
+        the webhook secret stay out of the logs of every addon, not only the
+        base's, through the reading of the store's coins (R4), a checkout, the
+        webhooks of the payment, a duplicate and a refused delivery, and a
+        change of credentials that BTCPay refuses."""
+        new_key, new_secret = "TEST-API-KEY-0002", "test-webhook-secret-0002"
+        with self.assertLogs("odoo.addons", "DEBUG") as logs:
+            self.b1._btcpay_try_refresh_store_methods()
+            tx = self.pay(self.f4, self.coin_btc)
+            self.processing(tx)
+            self.settle(tx)
+            self.assertEqual(tx.state, "done")
+            self.W("InvoiceSettled", tx.btcpay_invoiceId, delivery="D2")
+            self.W("InvoiceSettled", "INV404", delivery="D9")
+            self.b1.with_context(btcpay_skip_webhook_sync=True).write(
+                {"btcpay_api_key": new_key, "btcpay_webhook_secret": new_secret}
+            )
+        output = "\n".join(logs.output)
+        for secret in (API_KEY, WEBHOOK_SECRET, new_key, new_secret):
+            self.assertNotIn(secret, output)
 
     def test_62_cleanup(self):
         """R62: delivery-log rows older than 90 days are deleted daily."""

@@ -2,7 +2,12 @@
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
 from datetime import timedelta
 
+import pytz
+from markupsafe import Markup
+
 from odoo import api, fields, models
+from odoo.exceptions import UserError
+from odoo.tools import html2plaintext
 
 WINDOW = timedelta(hours=24)
 
@@ -93,3 +98,108 @@ class DiscussChannel(models.Model):
         if not record or ("active" in record._fields and not record.active):
             return None
         return record
+
+    # ------------------------------------------------------------------
+    # Hand-over commands (S1-R4 and R26-R27 of
+    # specs/mail_gateway_whatsapp_helpdesk.md)
+    # ------------------------------------------------------------------
+    @api.model
+    def _whatsapp_command_argument(self, body, command):
+        """The text after ``/<command>`` in a command's body, stripped."""
+        text = (body or "").strip()
+        prefix = f"/{command}"
+        if text.startswith(prefix):
+            text = text[len(prefix) :]
+        return text.strip()
+
+    def _whatsapp_check_command(self):
+        """A hand-over command runs only in a WhatsApp conversation the user
+        can read."""
+        self.ensure_one()
+        self.check_access("read")
+        channel = self.sudo()
+        if channel.channel_type != "gateway" or channel.gateway_id.gateway_type != (
+            "whatsapp"
+        ):
+            raise UserError(
+                self.env._("This command works only in WhatsApp conversations.")
+            )
+        return channel.gateway_id
+
+    def _whatsapp_transcript(self, limit=20):
+        """R27: the last messages of the conversation that are not internal
+        notes, oldest first, one HTML paragraph each, dates in the user's
+        timezone."""
+        self.ensure_one()
+        note = self.env.ref("mail.mt_note")
+        messages = (
+            self.env["mail.message"]
+            .sudo()
+            .search(
+                [
+                    ("model", "=", "discuss.channel"),
+                    ("res_id", "=", self.id),
+                    ("message_type", "=", "comment"),
+                    ("subtype_id", "!=", note.id),
+                ],
+                order="date desc, id desc",
+                limit=limit,
+            )
+        )
+        timezone = pytz.timezone(self.env.user.tz or "UTC")
+        lines = []
+        for message in reversed(messages):
+            when = (
+                pytz.utc.localize(message.date)
+                .astimezone(timezone)
+                .strftime("%d/%m/%Y %H:%M")
+            )
+            author = (
+                message.author_id.name
+                or message.author_guest_id.name
+                or message.email_from
+                or ""
+            )
+            text = html2plaintext(message.body or "").strip()
+            names = ", ".join(message.attachment_ids.mapped("name"))
+            if names:
+                text = f"{text} ({names})" if text else f"({names})"
+            lines.append(Markup("<p><b>%s %s:</b> %s</p>") % (when, author, text))
+        return Markup("").join(lines)
+
+    def _whatsapp_hand_over(self, record, channel_note, previous_note):
+        """S1-R4, R26: move the document link of the conversation to
+        ``record`` and leave internal notes, without any call to Meta: one in
+        the conversation and one on the previously linked document, if any
+        and if it is another record."""
+        self.ensure_one()
+        channel = self.sudo()
+        previous = None
+        if (
+            channel.whatsapp_document_model
+            and channel.whatsapp_document_id
+            and channel.whatsapp_document_model in self.env
+        ):
+            previous = (
+                self.env[channel.whatsapp_document_model]
+                .sudo()
+                .browse(channel.whatsapp_document_id)
+                .exists()
+            )
+        self._whatsapp_set_document(record)
+        author = self.env.user.partner_id
+        channel.with_context(no_gateway_notification=True).message_post(
+            body=channel_note,
+            author_id=author.id,
+            message_type="notification",
+            subtype_xmlid="mail.mt_note",
+        )
+        if previous and previous != record and hasattr(previous, "message_post"):
+            # sudo: the note tells the previous document's followers where
+            # the conversation went; the agent may not post there.
+            previous.sudo().message_post(
+                body=previous_note,
+                author_id=author.id,
+                message_type="comment",
+                subtype_xmlid="mail.mt_note",
+            )

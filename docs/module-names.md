@@ -57,24 +57,42 @@ Every module of this repository, with a one-line purpose (see `standards/naming.
 | `payment_btcpayserver_flow_test`               | Test-only: `payment_btcpayserver` paid in the shop, on a quotation, on a portal invoice and by payment link.                       |
 | `payment_btcpayserver_crypto_receipt`          | BTCPay payments to receipts of the crypto sub-ledger, and BTCPay rows for its reconciliation (GPL-3).                              |
 | `payment_binance_merchant_crypto_receipt`      | Binance Pay orders to receipts of the crypto sub-ledger, and Binance Pay rows for its reconciliation.                              |
+| `pos_online_payment_btcpay`                    | BTCPay coins at the point of sale and self-order: waiting screens, payments without an open order, coins fit for a counter.        |
+| `pos_online_payment_btcpay_self_order_test`    | Test-only: `pos_online_payment_btcpay` with self-order online payments (kiosk and phone orders).                                   |
+| `pos_online_payment_btcpay_setup_test`         | Test-only: `pos_online_payment_btcpay` with `payment_btcpay_setup` (the crypto notice on the pay page).                            |
+| `payment_btcpay_refund`                        | Crypto refunds per coin: BTCPay claim links, refunds sent by hand with the customer's address and proof, no double refund.         |
+| `payment_btcpay_refund_setup_test`             | Test-only: `payment_btcpay_refund` with `payment_btcpay_setup` (refund basis and refunds agree).                                   |
+| `payment_btcpay_setup`                         | BTCPay setup: connection test with a diagnosis per check, checklist, guide, legal and tax choices, gate before going live.         |
+| `sale_payment_btcpay`                          | Crypto payments of online quotations and down payments: no second payment while one confirms.                                      |
+| `website_sale_payment_btcpay`                  | Crypto payments in the web shop: coins of the shop place, the payment's status on the order page.                                  |
+| `website_helpdesk_mgmt`                        | Public website form that opens helpdesk tickets: public teams only, captcha, per-visitor limit (OCA, ported).                      |
+| `helpdesk_mgmt_assign_method`                  | Automatic assignment of new tickets to available team members: turns or balance (OCA, ported, AGPL-3).                             |
+| `helpdesk_mgmt_assign_method_hr_holidays`      | No automatic ticket assignment to team members on leave (OCA, ported, AGPL-3).                                                     |
+| `payment_binance_merchant_places_test`         | Test-only: Binance Pay at every place that takes online payments.                                                                  |
+| `l10n_do_payment_binance_merchant`             | Dominican setup for Binance Pay: DGII payment column choice and official notices.                                                  |
 | `contract_payment_link`                        | Contracts paid by a payment link emailed with each invoice: reminders, unpaid rule, portal Pay buttons.                            |
 | `website_sale_contract_payment_link`           | Contract products sold in the shop without a saved payment method when the contract is paid by link.                               |
 | `website_sale_contract_payment_link_demo_test` | Test-only: the payment tests of `website_sale_contract_payment_link`, with wire transfer and demo.                                 |
 | `l10n_do_ecf_receiver_import`                  | Import suppliers' e-CF XML files (upload, ZIP, e-mail) into draft bills with the receiver's checks; never answers the supplier.    |
 | `website_sale_resource_booking_payment_hold`   | Shop bookings stay held while their online payment is confirmed; staff are told when a payment comes after the release.            |
 | `account_crypto_conversion`                    | Sells received crypto assets on an exchange by rules, with limits, safety switches, two-person approval and a simulator.           |
+| `account_crypto_conversion_kraken`             | Kraken connector for crypto conversions: markets, limit sell orders, fills, errors that never resend, the ledger.                  |
+| `mail_gateway_whatsapp_helpdesk`               | Support tickets from WhatsApp: a number per support team, replies kept on the ticket, the `/soporte` command.                      |
+| `rental_return`                                | Rental returns: due moments, overdue list and reminders, damaged and lost items, charges and their invoices, legal settings.       |
+| `rental_deposit`                               | Security deposits on rentals: how much, collecting, blocks, receipts, settlement against charges, refunds.                         |
+| `rental_deposit_demo_test`                     | Test-only: the online payment and refund tests of `rental_deposit`, with the demo provider.                                        |
+| `rental_late_fee`                              | Late-return fee policies by company, category and product; fees at each return, estimates, waivers.                                |
+| `l10n_do_ecf_rental`                           | Dominican e-CF for rental charge and deposit invoices; deposit credit notes after 30 days without ITBIS.                           |
 | `payment_charge_request`                       | Charges from contacts and invoices: a payment link and QR code, a public page for any provider, tracking and reminders.            |
 | `payment_charge_request_whatsapp`              | Send a charge's payment link and reminders by WhatsApp, under the WhatsApp module's window, consent and template rules.            |
 | `payment_charge_request_sale`                  | Charges from quotations and orders: confirm on payment, advance invoices, assign a payment on account to an order.                 |
 | `payment_charge_request_crm`                   | Charges from opportunities: contact from the lead, amount collected, chatter, activity and stage on payment.                       |
 | `payment_charge_request_demo_test`             | Test-only: browser tours where a customer pays a charge with the demo and custom providers.                                        |
 | `payment_charge_request_ecf_test`              | Test-only: invoices made by charges are valid Dominican e-CF.                                                                      |
-| `rental_return`                                | Rental returns: due moments, overdue list and reminders, damaged and lost items, charges and their invoices, legal settings.       |
-| `rental_late_fee`                              | Late-return fee policies by company, category and product; fees at each return, estimates, waivers.                                |
 | `base_time_parameter`                          | Figures that change on dates, per company, read by date from any model (OCA, ported from 18.0, LGPL-3, survey H2).                 |
 | `payroll_rule_time_parameter`                  | Dated figures for OCA payroll's salary rules, valid on the payslip's start date (OCA, ported from 18.0, LGPL-3, survey H2).        |
 | `payroll_worked_days_fix`                      | Fixes OCA payroll's worked days (public holidays, employment dates) and payslip email until OCA releases them (LGPL-3, survey H1). |
-| `l10n_do_payroll`                              | Dominican payroll on OCA payroll: dated legal figures, legal decisions, TSS, ISR and monthly payslips (AGPL-3, survey H3).         |
+| `l10n_do_payroll`                              | Dominican payroll on OCA payroll: figures, decisions, TSS, ISR, entries, pay stub; monthly or fortnightly (AGPL-3, survey H3).     |
 | `language_model_provider`                      | Language models the business chooses: providers, legal choices, consent, masking, a request log without content, limits.           |
 | `crm_lead_suggestion`                          | A next step, a summary and a draft reply on opportunities, from a language model; a person sends.                                  |
 | `language_model_provider_ollama`               | Provider kind for language models on the business's own server, through Ollama's HTTP API.                                         |

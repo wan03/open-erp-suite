@@ -22,7 +22,7 @@ POSTING_MODES = [
 
 
 class ResCompany(models.Model):
-    _inherit = "res.company"
+    _inherit = "res.company"  # pylint: disable=consider-merging-classes-inherited
 
     l10n_do_payroll_sector = fields.Selection(
         SECTORS,
@@ -47,7 +47,6 @@ class ResCompany(models.Model):
         """The company's Dominican structure of this kind (R6): the shipped one,
         or a copy of it for this company, made when missing. Structures belong to
         a company in OCA payroll."""
-        # TODO(question 4 of the PR): a copy per company, or a shared structure?
         self.ensure_one()
         Structure = self.env["hr.payroll.structure"].sudo()
         structure = Structure.search(
@@ -58,7 +57,11 @@ class ResCompany(models.Model):
         if structure:
             return structure
         template = self.env.ref(f"l10n_do_payroll.structure_{kind}").sudo()
-        return template.copy({"company_id": self.id, "code": template.code})
+        structure = template.copy({"company_id": self.id, "code": template.code})
+        # The company starts using the Dominican payroll: it numbers its
+        # payslips with its own sequence.
+        self._l10n_do_payroll_ensure_sequence()
+        return structure
 
     def l10n_do_min_wage(self, date, collector):
         """The company's minimum wage on ``date`` (R30): the minimum of its size

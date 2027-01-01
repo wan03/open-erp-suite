@@ -19,6 +19,8 @@ class AccountCryptoLog(models.Model):
             ("cancellation", "Cancellation"),
             ("simulated_order", "Simulated order"),
             ("unknown_order", "Unknown order on the exchange"),
+            ("refusal", "Refusal by the exchange"),
+            ("retry", "Retry by a person"),
         ],
         ondelete={
             "change_request": "cascade",
@@ -30,5 +32,7 @@ class AccountCryptoLog(models.Model):
             "cancellation": "cascade",
             "simulated_order": "cascade",
             "unknown_order": "cascade",
+            "refusal": "cascade",
+            "retry": "cascade",
         },
     )

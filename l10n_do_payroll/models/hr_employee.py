@@ -5,14 +5,25 @@ R32-R36) and the version helpers of R100."""
 
 import re
 from datetime import timedelta
+from decimal import Decimal
 
 from stdnum.do import cedula as stdnum_cedula
 
 from odoo import api, fields, models
 from odoo.exceptions import AccessError
 
+from .engine import dec, money
+from .figure import format_day
+from .lookup import Collector
+
 PAYROLL_USER = "payroll.group_payroll_user"
 PAYROLL_MANAGER = "payroll.group_payroll_manager"
+# R71: a version of fewer weekly hours is part time (at most 29 hours a week,
+# CNS-01-2025); its minimum is the hourly minimum (the monthly one ÷ the daily
+# divisor ÷ 8, the longest legal working day of CT art. 147) times its hours.
+FULL_TIME_HOURS = Decimal("30")
+LEGAL_DAY_HOURS = Decimal("8")
+WEEKS_PER_MONTH = Decimal("52") / Decimal("12")
 # A cédula or an NSS typed with dashes or spaces: only those are taken out.
 DIGITS_WITH_SEPARATORS = re.compile(r"^[\d\s.\-]+$")
 
@@ -111,6 +122,13 @@ class HrVersion(models.Model):
         help="Why this version may pay less than the minimum wage. Only payroll "
         "managers set it.",
     )
+    l10n_do_min_wage_warning = fields.Text(
+        string="Minimum wage warning",
+        compute="_compute_l10n_do_min_wage_warning",
+        groups="payroll.group_payroll_user,hr.group_hr_manager",
+        help="Shown when the wage is below the company's minimum wage in force on "
+        "the version's start date.",
+    )
     l10n_do_tss_income_type = fields.Selection(
         [],
         string="TSS income type",
@@ -135,6 +153,71 @@ class HrVersion(models.Model):
         ):
             self._l10n_do_check_exception_rights()
         return super().write(normalise_identity(vals))
+
+    @api.depends(
+        "wage",
+        "date_version",
+        "contract_date_start",
+        "resource_calendar_id",
+        "company_id",
+        "l10n_do_min_wage_exception",
+    )
+    def _compute_l10n_do_min_wage_warning(self):
+        """R71: the banner of a version whose wage is below the minimum in force
+        on its start date."""
+        for version in self:
+            version.l10n_do_min_wage_warning = (
+                version.sudo()._l10n_do_min_wage_message(
+                    version.sudo().date_start or version.date_version
+                )
+                if not version.sudo().l10n_do_min_wage_exception
+                else False
+            )
+
+    def l10n_do_minimum_wage(self, day, collector=None):
+        """The minimum wage that applies to this version on ``day`` (R71): the
+        company's monthly minimum (R30) for 30 or more weekly hours, its
+        part-time equivalent below. None when a figure is missing (recorded in
+        ``collector``)."""
+        self.ensure_one()
+        version = self.sudo()
+        collector = collector if collector is not None else Collector()
+        company = version.company_id
+        minimum = company.l10n_do_min_wage(day, collector)
+        if minimum is None:
+            return None
+        minimum = dec(minimum)
+        weekly = dec(version.l10n_do_weekly_hours())
+        if weekly < FULL_TIME_HOURS:
+            divisor = self.env["base.time.parameter"].l10n_do_get_figure(
+                "DO_DIVISOR_DIARIO", day, company, collector=collector
+            )
+            if not divisor:
+                return None
+            minimum = minimum / dec(divisor) / LEGAL_DAY_HOURS * weekly
+            minimum *= WEEKS_PER_MONTH
+        return money(minimum)
+
+    def _l10n_do_min_wage_message(self, day, collector=None):
+        """D-C5 for this version on ``day``, or False when the wage is not below
+        the minimum (or the company is not Dominican)."""
+        self.ensure_one()
+        version = self.sudo()
+        company = version.company_id
+        if not day or company.country_id.code != "DO" or not version.wage:
+            return False
+        minimum = version.l10n_do_minimum_wage(day, collector)
+        if minimum is None or money(version.wage) >= minimum:
+            return False
+        return self.env._(
+            "The salary of %(employee)s (%(salary)s) is below the minimum of "
+            "%(minimum)s in force on %(date)s for %(scope)s.",
+            employee=version.employee_id.name,
+            salary=f"{money(version.wage):,.2f}",
+            minimum=f"{minimum:,.2f}",
+            date=format_day(day),
+            scope=company.l10n_do_min_wage_label(day),
+        )
 
     @api.model
     def _l10n_do_check_exception_rights(self):
@@ -172,8 +255,8 @@ class HrVersion(models.Model):
 
     def l10n_do_working_day_hours(self):
         """The hours of the normal working day: the longest day of the version's
-        schedule (8 on the 44-hour schedule, whose Saturday is shorter)."""
-        # TODO(question 6 of the PR): longest day, or the schedule's average day?
+        schedule (8 on the 44-hour schedule, whose Saturday is shorter), as the
+        maintainer confirmed on issue #282."""
         self.ensure_one()
         calendar = self.resource_calendar_id
         hours = {}

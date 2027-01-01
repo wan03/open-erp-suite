@@ -1,0 +1,102 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* helpdesk_mgmt_assign_method
+#
+msgid ""
+msgstr ""
+"Language: es\n"
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-31 22:48+0000\n"
+"PO-Revision-Date: 2026-12-31 22:48+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: helpdesk_mgmt_assign_method
+#: model:ir.model.fields,field_description:helpdesk_mgmt_assign_method.field_helpdesk_ticket_team__assign_method
+msgid "Assignation Method"
+msgstr "Método de asignación"
+
+#. module: helpdesk_mgmt_assign_method
+#: model:ir.model.fields,help:helpdesk_mgmt_assign_method.field_helpdesk_ticket_team__assign_method
+msgid ""
+"Automatic assignation method for new tickets:\n"
+"Manually: manual\n"
+"Randomly: randomly but everyone gets the same amount\n"
+"Balanced: to the person with the least amount of open tickets\n"
+"Sequential: ensuring an even distribution among team members"
+msgstr ""
+"Método de asignación automática de los tickets nuevos:\n"
+"Manual: a mano\n"
+"Aleatorio: al azar, pero todos reciben la misma cantidad\n"
+"Equilibrado: a la persona con menos tickets abiertos\n"
+"Secuencial: por turnos, repartiendo por igual entre los miembros"
+
+#. module: helpdesk_mgmt_assign_method
+#: model:ir.model.fields.selection,name:helpdesk_mgmt_assign_method.selection__helpdesk_ticket_team__assign_method__balanced
+msgid "Balanced"
+msgstr "Equilibrado"
+
+#. module: helpdesk_mgmt_assign_method
+#: model:ir.model.fields,field_description:helpdesk_mgmt_assign_method.field_helpdesk_ticket__display_name
+#: model:ir.model.fields,field_description:helpdesk_mgmt_assign_method.field_helpdesk_ticket_team__display_name
+msgid "Display Name"
+msgstr "Nombre mostrado"
+
+#. module: helpdesk_mgmt_assign_method
+#: model:ir.model,name:helpdesk_mgmt_assign_method.model_helpdesk_ticket
+msgid "Helpdesk Ticket"
+msgstr "Ticket de soporte"
+
+#. module: helpdesk_mgmt_assign_method
+#: model:ir.model,name:helpdesk_mgmt_assign_method.model_helpdesk_ticket_team
+msgid "Helpdesk Ticket Team"
+msgstr "Equipo de soporte"
+
+#. module: helpdesk_mgmt_assign_method
+#: model:ir.model.fields,field_description:helpdesk_mgmt_assign_method.field_helpdesk_ticket__id
+#: model:ir.model.fields,field_description:helpdesk_mgmt_assign_method.field_helpdesk_ticket_team__id
+msgid "ID"
+msgstr "ID"
+
+#. module: helpdesk_mgmt_assign_method
+#: model:ir.model.fields.selection,name:helpdesk_mgmt_assign_method.selection__helpdesk_ticket_team__assign_method__manual
+msgid "Manually"
+msgstr "Manual"
+
+#. module: helpdesk_mgmt_assign_method
+#. odoo-python
+#: code:addons/helpdesk_mgmt_assign_method/models/helpdesk_ticket.py:0
+#: code:addons/helpdesk_mgmt_assign_method/tests/test_translations.py:0
+msgid "No team member available"
+msgstr "Ningún miembro del equipo disponible"
+
+#. module: helpdesk_mgmt_assign_method
+#. odoo-python
+#: code:addons/helpdesk_mgmt_assign_method/models/helpdesk_ticket.py:0
+msgid ""
+"Nobody of the team could receive this ticket automatically (on leave, "
+"archived or in another company). Assign it by hand."
+msgstr ""
+"Nadie del equipo pudo recibir este ticket automáticamente (de ausencia, "
+"archivado o en otra empresa). Asígnelo a mano."
+
+#. module: helpdesk_mgmt_assign_method
+#: model:ir.model.fields.selection,name:helpdesk_mgmt_assign_method.selection__helpdesk_ticket_team__assign_method__randomly
+msgid "Randomly"
+msgstr "Aleatorio"
+
+#. module: helpdesk_mgmt_assign_method
+#: model:ir.model.fields.selection,name:helpdesk_mgmt_assign_method.selection__helpdesk_ticket_team__assign_method__sequential
+msgid "Sequential"
+msgstr "Secuencial"
+
+#. module: helpdesk_mgmt_assign_method
+#. odoo-python
+#: code:addons/helpdesk_mgmt_assign_method/models/helpdesk_ticket_team.py:0
+msgid "You must have team members assigned to change the assignation method."
+msgstr "El equipo debe tener miembros para cambiar el método de asignación."

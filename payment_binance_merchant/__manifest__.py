@@ -3,8 +3,8 @@
 {
     "name": "Binance Pay for merchants",
     "summary": "Take online payments with a Binance Pay merchant account: orders, "
-    "signed webhooks, payment states and refunds",
-    "version": "19.0.1.0.0",
+    "signed webhooks, payment states, refunds and an optional QR code page",
+    "version": "19.0.1.1.0",
     "category": "Accounting/Payment Providers",
     "website": "https://github.com/wan03/open-erp-suite",
     "author": "open-erp-suite contributors",
@@ -22,6 +22,9 @@
         "data/ir_cron.xml",
     ],
     "assets": {
+        "web.assets_frontend": [
+            "payment_binance_merchant/static/src/interactions/*.js",
+        ],
         "web.assets_tests": [
             "payment_binance_merchant/static/tests/tours/*.js",
         ],

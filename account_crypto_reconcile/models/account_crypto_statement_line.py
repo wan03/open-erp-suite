@@ -363,7 +363,6 @@ class AccountCryptoStatementLine(models.Model):
                     "A movement is created only for a line missing in the books."
                 )
             )
-        _ = self.env._
         atomic = self._crypto_atomic()
         quantity = self._crypto_abs_quantity_text()
         if self.kind == "receipt":
@@ -372,7 +371,7 @@ class AccountCryptoStatementLine(models.Model):
             fee = atomic or -self.coin_id._crypto_parse(self.fee_text or "0")
             return self._crypto_wizard_action(
                 "account.crypto.exchange.fee.wizard",
-                _("Record exchange fee"),
+                self.env._("Record exchange fee"),
                 place_id=self.place_id.id,
                 quantity_text=self._crypto_abs_quantity_text(fee),
             )
@@ -380,7 +379,7 @@ class AccountCryptoStatementLine(models.Model):
             if atomic < 0:
                 return self._crypto_wizard_action(
                     "account.crypto.sale.wizard",
-                    _("Record manual sale"),
+                    self.env._("Record manual sale"),
                     place_id=self.place_id.id,
                     quantity_text=quantity,
                 )
@@ -388,7 +387,7 @@ class AccountCryptoStatementLine(models.Model):
         if self.kind == "other" and atomic < 0:
             return self._crypto_wizard_action(
                 "account.crypto.other.out.wizard",
-                _("Record other out"),
+                self.env._("Record other out"),
                 place_id=self.place_id.id,
                 quantity_text=quantity,
                 reason=self.reference,
@@ -398,13 +397,13 @@ class AccountCryptoStatementLine(models.Model):
         if atomic < 0:
             return self._crypto_wizard_action(
                 "account.crypto.transfer.wizard",
-                _("Record transfer"),
+                self.env._("Record transfer"),
                 place_id=self.place_id.id,
                 quantity_text=quantity,
             )
         return self._crypto_wizard_action(
             "account.crypto.transfer.wizard",
-            _("Record transfer"),
+            self.env._("Record transfer"),
             destination_id=self.place_id.id,
             quantity_text=quantity,
         )
@@ -533,7 +532,6 @@ class AccountCryptoStatementLine(models.Model):
         return action
 
     def _crypto_correct_action(self, movement):
-        _ = self.env._
         quantity = self._crypto_abs_quantity_text()
         counterpart = movement.move_id.line_ids.filtered(
             lambda aml: aml.crypto_movement_id != movement
@@ -553,7 +551,7 @@ class AccountCryptoStatementLine(models.Model):
             )
             return self._crypto_wizard_action(
                 "account.crypto.purchase.wizard",
-                _("Record purchase"),
+                self.env._("Record purchase"),
                 place_id=movement.place_id.id,
                 quantity_text=quantity,
                 journal_id=journal.id,
@@ -568,7 +566,7 @@ class AccountCryptoStatementLine(models.Model):
             incoming = outgoing.paired_movement_id
             return self._crypto_wizard_action(
                 "account.crypto.transfer.wizard",
-                _("Record transfer"),
+                self.env._("Record transfer"),
                 place_id=outgoing.place_id.id,
                 destination_id=incoming.place_id.id,
                 quantity_text=quantity,
@@ -582,7 +580,7 @@ class AccountCryptoStatementLine(models.Model):
             journal = self._crypto_money_journal(counterpart)
             return self._crypto_wizard_action(
                 "account.crypto.sale.wizard",
-                _("Record manual sale"),
+                self.env._("Record manual sale"),
                 place_id=movement.place_id.id,
                 quantity_text=quantity,
                 journal_id=journal.id,
@@ -590,7 +588,7 @@ class AccountCryptoStatementLine(models.Model):
         if movement.kind == "other_out":
             return self._crypto_wizard_action(
                 "account.crypto.other.out.wizard",
-                _("Record other out"),
+                self.env._("Record other out"),
                 place_id=movement.place_id.id,
                 quantity_text=quantity,
                 account_id=counterpart[:1].account_id.id,
@@ -599,7 +597,7 @@ class AccountCryptoStatementLine(models.Model):
             )
         return self._crypto_wizard_action(
             "account.crypto.exchange.fee.wizard",
-            _("Record exchange fee"),
+            self.env._("Record exchange fee"),
             place_id=movement.place_id.id,
             quantity_text=quantity,
             fee_kind=movement.kind,

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 open-erp-suite contributors
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo noupdate="1">
+    <!-- R24: the channel of tickets made from WhatsApp, for every company -->
+    <record id="helpdesk_ticket_channel_whatsapp" model="helpdesk.ticket.channel">
+        <field name="name">WhatsApp</field>
+        <field name="company_id" eval="False" />
+    </record>
+</odoo>
