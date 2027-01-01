@@ -61,7 +61,6 @@ odoo-addon-sale_order_type==19.0.1.6.2.1
 odoo-addon-sale_resource_booking==19.0.1.0.0.3
 # website_helpdesk_mgmt, helpdesk_mgmt_assign_method and its hr_holidays add-on (#298,
 # specs/services-survey.md V2, V3): OCA's helpdesk at the release the survey pins (§6.1).
-odoo-addon-helpdesk_mgmt==19.0.1.5.2
 easypost==7.15.0
 numpy-financial<=1.0.0
 numpy>=1.15
