@@ -57,7 +57,7 @@ def _category_codes(category):
 
 
 class ResCompany(models.Model):
-    _inherit = "res.company"
+    _inherit = "res.company"  # pylint: disable=consider-merging-classes-inherited
 
     def _l10n_do_payroll_prepare(self):
         """What a company needs to run the Dominican payroll, made when its
@@ -164,7 +164,7 @@ class HrDepartment(models.Model):
 
 
 class HrSalaryRule(models.Model):
-    _inherit = "hr.salary.rule"
+    _inherit = "hr.salary.rule"  # pylint: disable=consider-merging-classes-inherited
 
     l10n_do_partner = fields.Selection(
         [
@@ -244,7 +244,7 @@ class AccountMove(models.Model):
 
 
 class HrPayslip(models.Model):
-    _inherit = "hr.payslip"
+    _inherit = "hr.payslip"  # pylint: disable=consider-merging-classes-inherited
 
     def _l10n_do_line_values(self, line, values, account):
         if line.slip_id._l10n_do_applies():
@@ -398,7 +398,7 @@ class HrPayslip(models.Model):
 
 
 class HrPayslipRun(models.Model):
-    _inherit = "hr.payslip.run"
+    _inherit = "hr.payslip.run"  # pylint: disable=consider-merging-classes-inherited
 
     def _l10n_do_post(self):
         """R86: one entry for the run's confirmed payslips that have none yet,

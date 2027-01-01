@@ -36,7 +36,7 @@ def _in_category(line, code):
 
 
 class HrPayslip(models.Model):
-    _inherit = "hr.payslip"
+    _inherit = "hr.payslip"  # pylint: disable=consider-merging-classes-inherited
 
     def _l10n_do_reversed_payslip(self):
         """For a refund, the payslip it reverses."""

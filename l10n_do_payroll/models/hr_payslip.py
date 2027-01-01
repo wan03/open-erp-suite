@@ -22,7 +22,7 @@ SEVERITIES = [
 
 
 class HrPayslip(models.Model):
-    _inherit = "hr.payslip"
+    _inherit = "hr.payslip"  # pylint: disable=consider-merging-classes-inherited
 
     l10n_do_figure_ids = fields.One2many(
         "l10n_do.payroll.payslip.figure",
