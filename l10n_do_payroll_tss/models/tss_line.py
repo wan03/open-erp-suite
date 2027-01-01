@@ -16,6 +16,8 @@ AMOUNTS = (
     "balance",
     "salary_infotep",
 )
+# R43, R47 T-E12: the ISR fields, the amounts of an RT (Appendix A.3).
+RT_AMOUNTS = ("salary_isr", "other_pay", "other_employers_pay", "balance")
 
 
 class TssLine(models.Model):
@@ -211,7 +213,7 @@ class TssLine(models.Model):
                 ),
                 employee,
             )
-        if self._l10n_do_key() is None:
+        if self.filing_id.kind != "RT" and self._l10n_do_key() is None:
             checks.add(
                 "error",
                 "T-E21",
@@ -350,7 +352,7 @@ class TssLine(models.Model):
 
     def _l10n_do_fields(self):
         """The amount fields the file of this kind writes."""
-        return AMOUNTS
+        return RT_AMOUNTS if self.filing_id.kind == "RT" else AMOUNTS
 
     def _l10n_do_check_amounts(self, checks, name, employee, written):
         """T-E11 to T-E13."""
@@ -452,9 +454,11 @@ class TssLine(models.Model):
         )
 
     def _l10n_do_record(self, answers):
-        """The detail record of the line (Appendix A.1)."""
+        """The detail record of the line (Appendix A.1, or A.3 for an RT)."""
         self.ensure_one()
         written = self._l10n_do_written(answers)
+        if self.filing_id.kind == "RT":
+            return self._l10n_do_rt_record(written)
         key = self._l10n_do_key()
         return (
             "D"
@@ -470,5 +474,22 @@ class TssLine(models.Model):
             + fmt.amount(written["balance"])
             + fmt.amount(written["salary_infotep"])
             + fmt.left(self.income_type or fmt.DEFAULT_INCOME_TYPE, 4)
+            + self._l10n_do_blocks(written)
+        )
+
+    def _l10n_do_rt_record(self, written):
+        """The detail record of an RT (Appendix A.3): worker type P for a
+        pensioner before Ley 87-01 (income type 0006), N otherwise (R43);
+        Salario ISR always with its amount (R44)."""
+        return (
+            "D"
+            + ("P" if self.income_type == fmt.PENSIONER else "N")
+            + self._l10n_do_person()
+            + fmt.amount(written["salary_isr"])
+            + fmt.amount(written["other_pay"])
+            + fmt.right(fmt.digits(self.agent_rnc), 11)
+            + fmt.amount(written["other_employers_pay"])
+            + fmt.amount(0)
+            + fmt.amount(written["balance"])
             + self._l10n_do_blocks(written)
         )

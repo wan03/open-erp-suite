@@ -28,11 +28,12 @@ INTERNAL = "l10n_do_payroll_tss_internal"
 KINDS = [
     ("AM", "AM: monthly self-declaration"),
     ("AR", "AR: retroactive self-declaration"),
+    ("RT", "RT: ISR correction"),
 ]
-TSS_KINDS = ("AM", "AR")
+TSS_KINDS = ("AM", "AR", "RT")
 SELF_DECLARATIONS = ("AM", "AR")
-# R25, DT5: the files whose employees are those of R25.
-DT5_KINDS = ("AM", "AR")
+# R25, R43, DT5: the files whose employees are those of R25.
+DT5_KINDS = ("AM", "AR", "RT")
 STATES = [
     ("draft", "Draft"),
     ("generated", "Generated"),
@@ -70,6 +71,8 @@ PROTECTED = {
     "discard_reason",
     "discarded_by_id",
     "discarded_at",
+    "rt_payment_confirmed_by_id",
+    "rt_payment_confirmed_at",
 }
 # What may still change on a generated document: its chatter.
 FREE = {"message_main_attachment_id", "message_follower_ids", "activity_ids"}
@@ -204,6 +207,18 @@ class PayrollFiling(models.Model):
         index=True,
         check_company=True,
     )
+    rt_payment_confirmed = fields.Boolean(
+        string="The TSS payment notice of the period is paid",
+        tracking=True,
+        copy=False,
+        help="An RT is sent once the TSS payment notice of its period is paid.",
+    )
+    rt_payment_confirmed_by_id = fields.Many2one(
+        "res.users", string="Payment confirmed by", readonly=True, copy=False
+    )
+    rt_payment_confirmed_at = fields.Datetime(
+        string="Payment confirmed on", readonly=True, copy=False
+    )
     correction_ids = fields.One2many(
         "l10n_do.payroll.filing", "corrects_id", string="Corrections", readonly=True
     )
@@ -291,7 +306,11 @@ class PayrollFiling(models.Model):
             for vals in vals_list:
                 if set(vals) & PROTECTED:
                     raise self._buttons_error()
-        return super().create(vals_list)
+        filings = super().create(vals_list)
+        for filing, vals in zip(filings, vals_list, strict=True):
+            if "rt_payment_confirmed" in vals:
+                filing._l10n_do_log_payment_confirmation()
+        return filings
 
     def write(self, vals):
         if not is_internal(self.env) and set(vals) - FREE:
@@ -302,7 +321,19 @@ class PayrollFiling(models.Model):
                     raise generated_error(self.env)
             if set(vals) & PROTECTED:
                 raise self._buttons_error()
-        return super().write(vals)
+        result = super().write(vals)
+        if "rt_payment_confirmed" in vals:
+            self._l10n_do_log_payment_confirmation()
+        return result
+
+    def _l10n_do_log_payment_confirmation(self):
+        """R45: who ticked or unticked the payment confirmation, and when."""
+        self._l10n_do_write(
+            {
+                "rt_payment_confirmed_by_id": self.env.user.id,
+                "rt_payment_confirmed_at": fields.Datetime.now(),
+            }
+        )
 
     def _buttons_error(self):
         return UserError(
@@ -910,10 +941,21 @@ class PayrollFiling(models.Model):
                     ),
                 ),
             )
+        if self.kind == "RT" and not self.rt_payment_confirmed:
+            checks.add(
+                "error",
+                "T-E20",
+                self.env._(
+                    "Confirm that the TSS payment notice of this period is paid "
+                    "before generating the correction."
+                ),
+            )
         seen = {}
         for line in self.line_ids:
             line._l10n_do_checks(checks, answers)
-            key = (line.payroll_key, line.id_type, line.id_number)
+            # An RT has no payroll key (Appendix A.3).
+            payroll_key = line.payroll_key if self.kind != "RT" else False
+            key = (payroll_key, line.id_type, line.id_number)
             if line.id_type and key in seen:
                 checks.add(
                     "error",

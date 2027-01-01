@@ -166,6 +166,19 @@
                                 readonly="state != 'draft'"
                                 groups="base.group_multi_company"
                             />
+                            <field
+                                name="rt_payment_confirmed"
+                                invisible="kind != 'RT'"
+                                readonly="state != 'draft'"
+                            />
+                            <field
+                                name="rt_payment_confirmed_by_id"
+                                invisible="kind != 'RT' or not rt_payment_confirmed_by_id"
+                            />
+                            <field
+                                name="rt_payment_confirmed_at"
+                                invisible="kind != 'RT' or not rt_payment_confirmed_at"
+                            />
                             <field name="corrects_id" invisible="not corrects_id" />
                         </group>
                         <group invisible="state == 'draft'">

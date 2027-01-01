@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2027-01-01 03:15+0000\n"
-"PO-Revision-Date: 2027-01-01 03:15+0000\n"
+"POT-Creation-Date: 2027-01-01 03:54+0000\n"
+"PO-Revision-Date: 2027-01-01 03:54+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "Language: es\n"
@@ -218,6 +218,13 @@ msgid "After"
 msgstr "Después"
 
 #. module: l10n_do_payroll_tss
+#: model:ir.model.fields,help:l10n_do_payroll_tss.field_l10n_do_payroll_filing__rt_payment_confirmed
+msgid "An RT is sent once the TSS payment notice of its period is paid."
+msgstr ""
+"La rectificativa se envía una vez pagada la notificación de pago de la TSS "
+"de su período."
+
+#. module: l10n_do_payroll_tss
 #: model:l10n_do.payroll.decision,condition:l10n_do_payroll_tss.decision_dt3
 msgid ""
 "An employee of the document has an IR-13 balance in favour, or used one in "
@@ -371,6 +378,16 @@ msgstr "La de la empresa"
 #: model_terms:ir.ui.view,arch_db:l10n_do_payroll_tss.filing_view_form
 msgid "Compute"
 msgstr "Calcular"
+
+#. module: l10n_do_payroll_tss
+#. odoo-python
+#: code:addons/l10n_do_payroll_tss/models/filing.py:0
+msgid ""
+"Confirm that the TSS payment notice of this period is paid before generating"
+" the correction."
+msgstr ""
+"Confirme que la notificación de pago de la TSS de este período está pagada "
+"antes de generar la rectificativa."
 
 #. module: l10n_do_payroll_tss
 #: model:ir.model.fields,field_description:l10n_do_payroll_tss.field_l10n_do_payroll_tss_line__contributes
@@ -1071,6 +1088,16 @@ msgid "Part of a filed document"
 msgstr "Parte de un documento de presentación"
 
 #. module: l10n_do_payroll_tss
+#: model:ir.model.fields,field_description:l10n_do_payroll_tss.field_l10n_do_payroll_filing__rt_payment_confirmed_by_id
+msgid "Payment confirmed by"
+msgstr "Pago confirmado por"
+
+#. module: l10n_do_payroll_tss
+#: model:ir.model.fields,field_description:l10n_do_payroll_tss.field_l10n_do_payroll_filing__rt_payment_confirmed_at
+msgid "Payment confirmed on"
+msgstr "Pago confirmado el"
+
+#. module: l10n_do_payroll_tss
 #. odoo-python
 #: code:addons/l10n_do_payroll_tss/models/filing.py:0
 msgid ""
@@ -1122,6 +1149,11 @@ msgstr "Presentado"
 #: model:ir.model.fields,field_description:l10n_do_payroll_tss.field_l10n_do_payroll_tss_line__agent_rnc
 msgid "RNC of the withholding agent"
 msgstr "RNC del agente de retención"
+
+#. module: l10n_do_payroll_tss
+#: model:ir.model.fields.selection,name:l10n_do_payroll_tss.selection__l10n_do_payroll_filing__kind__rt
+msgid "RT: ISR correction"
+msgstr "RT: rectificativa del ISR"
 
 #. module: l10n_do_payroll_tss
 #: model:ir.model.fields,field_description:l10n_do_payroll_tss.field_l10n_do_payroll_filing_discard__reason
@@ -1350,6 +1382,11 @@ msgid ""
 msgstr ""
 "La TSS excluye al trabajador de los aportes por su registro (pregunta 22), y"
 " el instructivo tiene un tipo de ingreso para los exentos por ley (0007)."
+
+#. module: l10n_do_payroll_tss
+#: model:ir.model.fields,field_description:l10n_do_payroll_tss.field_l10n_do_payroll_filing__rt_payment_confirmed
+msgid "The TSS payment notice of the period is paid"
+msgstr "La notificación de pago de la TSS del período está pagada"
 
 #. module: l10n_do_payroll_tss
 #. odoo-python

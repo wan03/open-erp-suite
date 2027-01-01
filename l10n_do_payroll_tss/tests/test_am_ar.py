@@ -33,9 +33,14 @@ def records(content):
     return content[:-2].split(b"\r\n")
 
 
-def record_of(content, number):
-    """The detail record of the document number ``number``."""
-    return next(record for record in records(content) if record[5:30].strip() == number)
+def record_of(content, number, start=5):
+    """The detail record of the document number ``number``, which starts at
+    ``start`` (0-based: 5 in AM and AR, 3 in RT)."""
+    return next(
+        record
+        for record in records(content)
+        if record[start : start + 25].strip() == number
+    )
 
 
 class AmArCase(TssCase):
