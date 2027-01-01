@@ -22,6 +22,7 @@
         "report/profit_sharing_report.xml",
         "views/profit_sharing_views.xml",
         "views/hr_contract_type_views.xml",
+        "views/filing_views.xml",
     ],
     "installable": True,
 }

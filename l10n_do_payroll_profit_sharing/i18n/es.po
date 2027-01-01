@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2027-01-01 05:32+0000\n"
-"PO-Revision-Date: 2027-01-01 05:32+0000\n"
+"POT-Creation-Date: 2027-01-01 05:37+0000\n"
+"PO-Revision-Date: 2027-01-01 05:37+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "Language: es\n"
@@ -15,6 +15,16 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
+
+#. module: l10n_do_payroll_profit_sharing
+#. odoo-python
+#: code:addons/l10n_do_payroll_profit_sharing/models/filing.py:0
+msgid ""
+"%(employee)s appears more than once in the document (document %(type)s "
+"%(number)s, also on the line of %(other)s)."
+msgstr ""
+"%(employee)s aparece más de una vez en el documento (documento %(type)s "
+"%(number)s, también en la línea de %(other)s)."
 
 #. module: l10n_do_payroll_profit_sharing
 #: model_terms:ir.ui.view,arch_db:l10n_do_payroll_profit_sharing.report_profit_sharing
@@ -87,6 +97,11 @@ msgid "Attachment Count"
 msgstr "Número de adjuntos"
 
 #. module: l10n_do_payroll_profit_sharing
+#: model:ir.model.fields.selection,name:l10n_do_payroll_profit_sharing.selection__l10n_do_payroll_filing__kind__bo
+msgid "BO: INFOTEP bonus report"
+msgstr "BO: reporte de bonificaciones INFOTEP"
+
+#. module: l10n_do_payroll_profit_sharing
 #. odoo-python
 #: code:addons/l10n_do_payroll_profit_sharing/models/profit_sharing.py:0
 msgid ""
@@ -94,6 +109,11 @@ msgid ""
 "%(difference)s."
 msgstr ""
 "Por redondeo, lo repartido difiere del monto a repartir en %(difference)s."
+
+#. module: l10n_do_payroll_profit_sharing
+#: model:ir.model.fields,field_description:l10n_do_payroll_profit_sharing.field_l10n_do_payroll_tss_line__bonus_amount
+msgid "Bonus amount"
+msgstr "Monto de la bonificación"
 
 #. module: l10n_do_payroll_profit_sharing
 #: model:ir.model.fields,field_description:l10n_do_payroll_profit_sharing.field_l10n_do_payroll_profit_sharing__report_attachment_id
@@ -265,11 +285,13 @@ msgstr "Decisiones usadas"
 #: model:ir.model.fields,field_description:l10n_do_payroll_profit_sharing.field_hr_contract_type__display_name
 #: model:ir.model.fields,field_description:l10n_do_payroll_profit_sharing.field_hr_payroll_structure__display_name
 #: model:ir.model.fields,field_description:l10n_do_payroll_profit_sharing.field_hr_payslip__display_name
+#: model:ir.model.fields,field_description:l10n_do_payroll_profit_sharing.field_l10n_do_payroll_filing__display_name
 #: model:ir.model.fields,field_description:l10n_do_payroll_profit_sharing.field_l10n_do_payroll_profit_sharing__display_name
 #: model:ir.model.fields,field_description:l10n_do_payroll_profit_sharing.field_l10n_do_payroll_profit_sharing_check__display_name
 #: model:ir.model.fields,field_description:l10n_do_payroll_profit_sharing.field_l10n_do_payroll_profit_sharing_decision__display_name
 #: model:ir.model.fields,field_description:l10n_do_payroll_profit_sharing.field_l10n_do_payroll_profit_sharing_line__display_name
 #: model:ir.model.fields,field_description:l10n_do_payroll_profit_sharing.field_l10n_do_payroll_profit_sharing_part__display_name
+#: model:ir.model.fields,field_description:l10n_do_payroll_profit_sharing.field_l10n_do_payroll_tss_line__display_name
 #: model:ir.model.fields,field_description:l10n_do_payroll_profit_sharing.field_res_company__display_name
 msgid "Display Name"
 msgstr "Nombre para mostrar"
@@ -322,6 +344,11 @@ msgstr "Todas las nóminas de la participación están confirmadas."
 #: model:l10n_do.payroll.decision,condition:l10n_do_payroll_profit_sharing.decision_dp3
 msgid "Every profit sharing run."
 msgstr "Todo cálculo de participación en los beneficios."
+
+#. module: l10n_do_payroll_profit_sharing
+#: model:ir.model,name:l10n_do_payroll_profit_sharing.model_l10n_do_payroll_filing
+msgid "Filed document"
+msgstr "Documento de presentación"
 
 #. module: l10n_do_payroll_profit_sharing
 #: model:ir.model.fields,field_description:l10n_do_payroll_profit_sharing.field_l10n_do_payroll_profit_sharing__name
@@ -380,11 +407,13 @@ msgstr "Tiene mensaje"
 #: model:ir.model.fields,field_description:l10n_do_payroll_profit_sharing.field_hr_contract_type__id
 #: model:ir.model.fields,field_description:l10n_do_payroll_profit_sharing.field_hr_payroll_structure__id
 #: model:ir.model.fields,field_description:l10n_do_payroll_profit_sharing.field_hr_payslip__id
+#: model:ir.model.fields,field_description:l10n_do_payroll_profit_sharing.field_l10n_do_payroll_filing__id
 #: model:ir.model.fields,field_description:l10n_do_payroll_profit_sharing.field_l10n_do_payroll_profit_sharing__id
 #: model:ir.model.fields,field_description:l10n_do_payroll_profit_sharing.field_l10n_do_payroll_profit_sharing_check__id
 #: model:ir.model.fields,field_description:l10n_do_payroll_profit_sharing.field_l10n_do_payroll_profit_sharing_decision__id
 #: model:ir.model.fields,field_description:l10n_do_payroll_profit_sharing.field_l10n_do_payroll_profit_sharing_line__id
 #: model:ir.model.fields,field_description:l10n_do_payroll_profit_sharing.field_l10n_do_payroll_profit_sharing_part__id
+#: model:ir.model.fields,field_description:l10n_do_payroll_profit_sharing.field_l10n_do_payroll_tss_line__id
 #: model:ir.model.fields,field_description:l10n_do_payroll_profit_sharing.field_res_company__id
 msgid "ID"
 msgstr "ID"
@@ -428,6 +457,11 @@ msgid "Is the company exempt from profit sharing (Labour Code art. 226)?"
 msgstr ""
 "¿Está la empresa exceptuada de la participación en los beneficios (CT art. "
 "226)?"
+
+#. module: l10n_do_payroll_profit_sharing
+#: model:ir.model.fields,field_description:l10n_do_payroll_profit_sharing.field_l10n_do_payroll_filing__kind
+msgid "Kind"
+msgstr "Tipo"
 
 #. module: l10n_do_payroll_profit_sharing
 #: model:l10n_do.payroll.decision.option,basis:l10n_do_payroll_profit_sharing.decision_dp4_solo_participacion
@@ -495,6 +529,11 @@ msgstr "Última versión por tiempo indefinido"
 msgid "Law 116-80 art. 24 b, as quoted by the TSS: profits and bonuses."
 msgstr ""
 "Ley 116-80, art. 24 b, según la cita la TSS: utilidades y bonificaciones."
+
+#. module: l10n_do_payroll_profit_sharing
+#: model:ir.model,name:l10n_do_payroll_profit_sharing.model_l10n_do_payroll_tss_line
+msgid "Line of a TSS file"
+msgstr "Línea de un archivo TSS"
 
 #. module: l10n_do_payroll_profit_sharing
 #: model:ir.model,name:l10n_do_payroll_profit_sharing.model_l10n_do_payroll_profit_sharing_line
@@ -834,6 +873,16 @@ msgstr "Estado"
 
 #. module: l10n_do_payroll_profit_sharing
 #. odoo-python
+#: code:addons/l10n_do_payroll_profit_sharing/models/filing.py:0
+msgid ""
+"The RNC or cédula of the company must have 9 or 11 digits; it has "
+"«%(value)s»."
+msgstr ""
+"El RNC o la cédula de la empresa debe tener 9 u 11 dígitos; tiene "
+"«%(value)s»."
+
+#. module: l10n_do_payroll_profit_sharing
+#. odoo-python
 #: code:addons/l10n_do_payroll_profit_sharing/models/profit_sharing.py:0
 msgid ""
 "The company is exempt from profit sharing (%(reason)s, since %(date)s)."
@@ -851,6 +900,12 @@ msgstr ""
 "El beneficio neto del ejercicio de la empresa, antes del impuesto sobre la "
 "renta y de las bonificaciones a consejeros, directores, administradores y "
 "gerentes (CT art. 223)."
+
+#. module: l10n_do_payroll_profit_sharing
+#. odoo-python
+#: code:addons/l10n_do_payroll_profit_sharing/models/filing.py:0
+msgid "The document has no line."
+msgstr "El documento no tiene ninguna línea."
 
 #. module: l10n_do_payroll_profit_sharing
 #. odoo-python
