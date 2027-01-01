@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2027 open-erp-suite contributors
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<!-- R48: the DGT-2 list, printable. The ministry publishes no layout; the
+     columns are ours. -->
+<odoo>
+    <record id="action_report_dgt2" model="ir.actions.report">
+        <field name="name">Overtime list (DGT-2)</field>
+        <field name="model">l10n_do.payroll.dgt2</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">l10n_do_payroll_overtime.report_dgt2</field>
+        <field name="report_file">l10n_do_payroll_overtime.report_dgt2</field>
+        <field
+            name="print_report_name"
+        >'DGT-2 %s-%s' % (object.year, object.month)</field>
+        <field
+            name="group_ids"
+            eval="[Command.set([ref('payroll.group_payroll_user')])]"
+        />
+    </record>
+    <template id="report_dgt2">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <t t-set="company" t-value="doc.company_id" />
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <h2>Overtime (DGT-2)</h2>
+                        <p>
+                            <strong t-out="doc.company_id.name" />
+                            <span t-if="doc.company_id.vat">
+                                RNC <span t-out="doc.company_id.vat" />
+                            </span>
+                            <br />
+                            <span>Month:</span>
+                            <span t-out="doc._l10n_do_period()" />
+                        </p>
+                        <t t-set="rows" t-value="doc._l10n_do_rows()" />
+                        <p t-if="not rows">
+                            No approved overtime in this month.
+                        </p>
+                        <t t-foreach="rows" t-as="row">
+                            <h4 t-out="row['employee'].name" />
+                            <p>
+                                <span>Cédula:</span>
+                                <span t-out="row['cedula']" />
+                                <br />
+                                <span>Position:</span>
+                                <span t-out="row['position']" />
+                            </p>
+                            <table class="table table-sm o_main_table">
+                                <thead>
+                                    <tr>
+                                        <th>Date</th>
+                                        <th class="text-end">Hours at 35 %</th>
+                                        <th class="text-end">Hours at 100 %</th>
+                                        <th class="text-end">Total</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr t-foreach="row['days']" t-as="day">
+                                        <td t-out="doc._l10n_do_day(day[0])" />
+                                        <td class="text-end" t-out="'%.2f' % day[1]" />
+                                        <td class="text-end" t-out="'%.2f' % day[2]" />
+                                        <td class="text-end" t-out="'%.2f' % day[3]" />
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <strong>Total</strong>
+                                        </td>
+                                        <td
+                                            class="text-end"
+                                            t-out="'%.2f' % row['totals'][0]"
+                                        />
+                                        <td
+                                            class="text-end"
+                                            t-out="'%.2f' % row['totals'][1]"
+                                        />
+                                        <td
+                                            class="text-end"
+                                            t-out="'%.2f' % row['totals'][2]"
+                                        />
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </t>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

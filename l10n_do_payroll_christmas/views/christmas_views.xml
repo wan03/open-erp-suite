@@ -1,0 +1,268 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2027 open-erp-suite contributors
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<!-- Section B of specs/l10n_do_payroll_statutory_pay.md: the menus "Payroll ›
+     Christmas › Christmas payroll" (R26) and "Differences" (R30), the
+     Christmas run, the Christmas part of the payslip form, and the company
+     default of R24 on the payroll settings page. -->
+<odoo>
+    <record id="hr_payslip_view_form" model="ir.ui.view">
+        <field name="name">hr.payslip.form.l10n_do_payroll_christmas</field>
+        <field name="model">hr.payslip</field>
+        <field name="inherit_id" ref="l10n_do_payroll.hr_payslip_view_form" />
+        <field name="arch" type="xml">
+            <xpath expr="//page[@name='l10n_do_payroll']" position="before">
+                <page
+                    name="l10n_do_christmas"
+                    string="Christmas salary"
+                    invisible="l10n_do_payslip_kind != 'christmas'"
+                >
+                    <group>
+                        <group>
+                            <field
+                                name="l10n_do_christmas_year"
+                                readonly="state != 'draft'"
+                                options="{'enable_formatting': false}"
+                            />
+                            <field
+                                name="l10n_do_christmas_uncapped"
+                                readonly="state != 'draft'"
+                            />
+                            <field name="l10n_do_christmas_complement" />
+                            <field
+                                name="l10n_do_christmas_origin_id"
+                                invisible="not l10n_do_christmas_complement"
+                            />
+                        </group>
+                        <group>
+                            <field name="l10n_do_christmas_ordinary" />
+                            <field name="l10n_do_christmas_projected" />
+                            <field name="l10n_do_christmas_twelfth" />
+                            <field name="l10n_do_christmas_cap" />
+                            <field name="l10n_do_christmas_cap_option" />
+                            <field name="l10n_do_christmas_amount" />
+                            <field name="l10n_do_christmas_extra" />
+                            <field name="l10n_do_christmas_exempt" />
+                            <field name="l10n_do_christmas_taxable" />
+                        </group>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="christmas_run_view_list" model="ir.ui.view">
+        <field name="name">hr.payslip.run.list.l10n_do_christmas</field>
+        <field name="model">hr.payslip.run</field>
+        <field name="priority">100</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name" />
+                <field
+                    name="l10n_do_christmas_year"
+                    options="{'enable_formatting': false}"
+                />
+                <field name="l10n_do_pay_date" />
+                <field name="company_id" groups="base.group_multi_company" />
+                <field name="state" />
+            </list>
+        </field>
+    </record>
+
+    <record id="christmas_run_view_form" model="ir.ui.view">
+        <field name="name">hr.payslip.run.form.l10n_do_christmas</field>
+        <field name="model">hr.payslip.run</field>
+        <field name="priority">100</field>
+        <field name="arch" type="xml">
+            <form string="Christmas payroll">
+                <header>
+                    <button
+                        name="action_l10n_do_christmas_add"
+                        type="object"
+                        string="Add employees"
+                        class="oe_highlight"
+                        invisible="state != 'draft' or not id"
+                    />
+                    <button
+                        name="action_l10n_do_confirm"
+                        type="object"
+                        string="Confirm payslips"
+                        invisible="state != 'draft' or not slip_ids"
+                    />
+                    <field name="state" widget="statusbar" />
+                </header>
+                <sheet>
+                    <field name="l10n_do_christmas" invisible="1" />
+                    <div class="oe_title">
+                        <label for="name" />
+                        <h1>
+                            <field
+                                name="name"
+                                placeholder="Navidad 2026"
+                                readonly="state != 'draft'"
+                            />
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field
+                                name="l10n_do_christmas_year"
+                                required="1"
+                                readonly="slip_ids"
+                                options="{'enable_formatting': false}"
+                            />
+                            <field
+                                name="l10n_do_pay_date"
+                                required="1"
+                                readonly="slip_ids"
+                            />
+                            <field name="l10n_do_christmas_uncapped" />
+                        </group>
+                        <group>
+                            <field name="journal_id" readonly="state != 'draft'" />
+                            <field
+                                name="company_id"
+                                groups="base.group_multi_company"
+                            />
+                        </group>
+                    </group>
+                    <div class="text-muted">
+                        The Christmas salary is one twelfth of the ordinary salary the employee earned in the year, limited to five minimum wages; months from the pay date's month on that are not paid yet count at the wage in force. Employees who left are paid here only when the company pays leavers in December (decision D13).
+                    </div>
+                    <field name="slip_ids" nolabel="1">
+                        <list
+                            decoration-muted="state == 'cancel'"
+                            decoration-danger="l10n_do_error_count"
+                        >
+                            <field name="employee_id" />
+                            <field name="number" optional="hide" />
+                            <field name="l10n_do_christmas_ordinary" />
+                            <field name="l10n_do_christmas_projected" />
+                            <field name="l10n_do_christmas_twelfth" />
+                            <field name="l10n_do_christmas_cap" />
+                            <field name="l10n_do_christmas_amount" />
+                            <field name="l10n_do_christmas_extra" />
+                            <field name="l10n_do_error_count" optional="show" />
+                            <field name="l10n_do_warning_count" optional="show" />
+                            <field name="state" />
+                        </list>
+                    </field>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_christmas_runs" model="ir.actions.act_window">
+        <field name="name">Christmas payroll</field>
+        <field name="res_model">hr.payslip.run</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('l10n_do_christmas', '=', True)]</field>
+        <field name="context">{'default_l10n_do_christmas': True}</field>
+        <field
+            name="view_ids"
+            eval="[Command.clear(),
+                   Command.create({'view_mode': 'list', 'view_id': ref('christmas_run_view_list')}),
+                   Command.create({'view_mode': 'form', 'view_id': ref('christmas_run_view_form')})]"
+        />
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Create the Christmas payroll</p>
+            <p
+            >Choose the year and the pay date, then add the employees whose Christmas salary is due.</p>
+        </field>
+    </record>
+
+    <record id="christmas_difference_view_list" model="ir.ui.view">
+        <field name="name">l10n_do.payroll.christmas.difference.list</field>
+        <field name="model">l10n_do.payroll.christmas.difference</field>
+        <field name="arch" type="xml">
+            <list
+                create="false"
+                edit="false"
+                decoration-warning="difference &gt; 0"
+                decoration-muted="difference &lt; 0"
+            >
+                <field name="employee_id" />
+                <field name="year" options="{'enable_formatting': false}" />
+                <field name="payslip_id" />
+                <field name="paid" />
+                <field name="recomputed" />
+                <field name="difference" />
+                <field name="message" />
+                <field name="complement_id" />
+                <field name="company_id" groups="base.group_multi_company" />
+                <button
+                    name="action_create_complement"
+                    type="object"
+                    string="Create complement"
+                    class="btn-primary"
+                    invisible="difference &lt;= 0 or complement_id"
+                />
+            </list>
+        </field>
+    </record>
+
+    <record id="christmas_difference_view_search" model="ir.ui.view">
+        <field name="name">l10n_do.payroll.christmas.difference.search</field>
+        <field name="model">l10n_do.payroll.christmas.difference</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="employee_id" />
+                <field name="year" />
+                <filter
+                    name="to_pay"
+                    string="To pay"
+                    domain="[('difference', '&gt;', 0), ('complement_id', '=', False)]"
+                />
+                <filter
+                    name="group_year"
+                    string="Year"
+                    context="{'group_by': 'year'}"
+                />
+            </search>
+        </field>
+    </record>
+
+    <record id="action_christmas_differences" model="ir.actions.act_window">
+        <field name="name">Differences</field>
+        <field name="res_model">l10n_do.payroll.christmas.difference</field>
+        <field name="view_mode">list</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No difference to review</p>
+            <p
+            >When December's payslip is confirmed, each Christmas salary of the year is computed again with the salary actually paid; a difference appears here.</p>
+        </field>
+    </record>
+
+    <menuitem
+        id="menu_christmas"
+        name="Christmas"
+        parent="payroll.payroll_menu_root"
+        sequence="40"
+        groups="payroll.group_payroll_user"
+    />
+    <menuitem
+        id="menu_christmas_runs"
+        name="Christmas payroll"
+        parent="menu_christmas"
+        action="action_christmas_runs"
+        sequence="10"
+    />
+    <menuitem
+        id="menu_christmas_differences"
+        name="Differences"
+        parent="menu_christmas"
+        action="action_christmas_differences"
+        sequence="20"
+    />
+
+    <record id="setup_view_form" model="ir.ui.view">
+        <field name="name">l10n_do.payroll.setup.form.l10n_do_payroll_christmas</field>
+        <field name="model">l10n_do.payroll.setup</field>
+        <field name="inherit_id" ref="l10n_do_payroll.setup_view_form" />
+        <field name="arch" type="xml">
+            <field name="fortnight_answer_id" position="after">
+                <field name="christmas_uncapped" />
+            </field>
+        </field>
+    </record>
+</odoo>

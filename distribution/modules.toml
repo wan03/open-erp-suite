@@ -1139,6 +1139,20 @@ source = "suite"
 licence = "AGPL-3"
 covers = "Dominican vacation: yearly days by anniversary, opening balances, day counting with half Saturdays, pending and short vacation checks, the vacation plan, vacation pay before the leave paid once, unused vacation on termination"
 
+# Survey H5 (issue #343, spec l10n_do_payroll_statutory_pay step N1): the Christmas
+# salary, AGPL-3; in no profile yet.
+[module.l10n_do_payroll_christmas]
+source = "suite"
+licence = "AGPL-3"
+covers = "Dominican Christmas salary: December run with the month still to pay projected, the cap of five minimum wages, the tax limit, leavers paid once, the written statement, differences after December and complements"
+
+# Survey H6 (specs/l10n_do_payroll_statutory_pay.md, issue #336): Dominican overtime,
+# AGPL-3 as it depends on l10n_do_payroll; in no profile yet.
+[module.l10n_do_payroll_overtime]
+source = "suite"
+licence = "AGPL-3"
+covers = "Dominican overtime: weekly hours sheets from attendance or typed, overtime tiers, night, holiday and weekly-rest work on payslips, decisions D14 to D17"
+
 # Language models the business chooses (specs/crm_lead_suggestion.md, step 1). In no
 # profile.
 [module.language_model_provider]

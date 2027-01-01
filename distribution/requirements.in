@@ -131,6 +131,8 @@ odoo-addon-website_sale_wishlist_keep==19.0.*
 ./l10n_do_mis_reports
 ./l10n_do_payment_binance_merchant
 ./l10n_do_payroll
+./l10n_do_payroll_christmas
+./l10n_do_payroll_overtime
 ./l10n_do_payroll_vacation
 ./l10n_do_rnc_registry
 ./l10n_do_rnc_registry_dgii_formats

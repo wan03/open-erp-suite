@@ -136,10 +136,13 @@ class TestPublicForm(PublicFormCase):
         only, keeps no address in clear, and 0 turns it off."""
         self.env["ir.config_parameter"].sudo().set_param(LIMIT_PARAM, "1")
         Ticket = self.env["helpdesk.ticket"]
-        first = self._fake_request(address="198.51.100.7")
-        Ticket.website_form_input_filter(first, {"name": "x"})
+
+        def first():
+            return self._fake_request(address="198.51.100.7")
+
+        Ticket.website_form_input_filter(first(), {"name": "x"})
         with self.assertRaises(UserError):
-            Ticket.website_form_input_filter(first, {"name": "x"})
+            Ticket.website_form_input_filter(first(), {"name": "x"})
         Ticket.website_form_input_filter(
             self._fake_request(address="198.51.100.8"), {"name": "x"}
         )
@@ -148,10 +151,23 @@ class TestPublicForm(PublicFormCase):
         Submission.search([("visitor_key", "!=", False)]).write(
             {"submitted_at": fields.Datetime.now() - timedelta(minutes=61)}
         )
-        Ticket.website_form_input_filter(first, {"name": "x"})
+        Ticket.website_form_input_filter(first(), {"name": "x"})
         self.env["ir.config_parameter"].sudo().set_param(LIMIT_PARAM, "0")
         for _i in range(3):
-            Ticket.website_form_input_filter(first, {"name": "x"})
+            Ticket.website_form_input_filter(first(), {"name": "x"})
+
+    def test_10_form_prepared_twice_counts_once(self):
+        """website_crm prepares every form twice in one request: the visitor
+        sent one ticket, not two."""
+        self.env["ir.config_parameter"].sudo().set_param(LIMIT_PARAM, "1")
+        Ticket = self.env["helpdesk.ticket"]
+        request = self._fake_request(address="198.51.100.9")
+        Ticket.website_form_input_filter(request, {"name": "x"})
+        Ticket.website_form_input_filter(request, {"name": "x"})
+        with self.assertRaises(UserError):
+            Ticket.website_form_input_filter(
+                self._fake_request(address="198.51.100.9"), {"name": "x"}
+            )
 
     def test_09_old_submissions_removed(self):
         """Issue #298: the visitors' traces are kept one day."""

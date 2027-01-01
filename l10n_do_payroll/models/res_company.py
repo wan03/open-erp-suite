@@ -49,14 +49,21 @@ class ResCompany(models.Model):
         a company in OCA payroll."""
         self.ensure_one()
         Structure = self.env["hr.payroll.structure"].sudo()
+        template = self.env.ref(f"l10n_do_payroll.structure_{kind}").sudo()
+        # Several off-cycle structures can exist (the Christmas, vacation and
+        # termination modules add theirs): the kind of their payslips tells
+        # them apart.
         structure = Structure.search(
-            [("company_id", "=", self.id), ("l10n_do_kind", "=", kind)],
+            [
+                ("company_id", "=", self.id),
+                ("l10n_do_kind", "=", kind),
+                ("l10n_do_payslip_kind", "=", template.l10n_do_payslip_kind),
+            ],
             order="id",
             limit=1,
         )
         if structure:
             return structure
-        template = self.env.ref(f"l10n_do_payroll.structure_{kind}").sudo()
         structure = template.copy({"company_id": self.id, "code": template.code})
         # The company starts using the Dominican payroll: it numbers its
         # payslips with its own sequence.
