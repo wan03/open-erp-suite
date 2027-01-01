@@ -1,11 +1,30 @@
 # Copyright 2025 Fundacion Esment - Estefanía Bauzá
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
 
-from odoo import _, api, fields, models
+from odoo import api, fields, models
 
 
-class HrEmployeeBase(models.AbstractModel):
-    _inherit = "hr.employee.base"
+def _compute_can_open_last_appraisal(self):
+    """
+    Check if the employee has a last appraisal and if the user
+    is allowed to open it (HR Officer can see all).
+    """
+    user = self.env.user
+    is_hr_officer = user.has_group("hr_appraisal_oca.group_appraisal_hr_officer")
+    for employee in self:
+        is_self = employee.user_id and employee.user_id.id == user.id
+        # allowed_user_ids is only on hr.employee, not on hr.employee.public
+        allowed_users = (
+            self.env["hr.employee"].sudo().browse(employee.id).allowed_user_ids
+        )
+        allowed = is_hr_officer or user in allowed_users or is_self
+        employee.can_open_last_appraisal = bool(
+            allowed and employee.last_appraisal_id
+        )
+
+
+class HrEmployee(models.Model):
+    _inherit = "hr.employee"
 
     last_appraisal_id = fields.Many2one(
         "hr.appraisal",
@@ -24,7 +43,7 @@ class HrEmployeeBase(models.AbstractModel):
         if self.ongoing_appraisal_count > 1:
             action.update(
                 {
-                    "name": _("New and Pending Appraisals"),
+                    "name": self.env._("New and Pending Appraisals"),
                     "view_mode": "list,form",
                     "domain": [
                         ("employee_id", "=", self.id),
@@ -55,26 +74,7 @@ class HrEmployeeBase(models.AbstractModel):
             employee.last_appraisal_id = last_appraisal
 
     def _compute_can_open_last_appraisal(self):
-        """
-        Check if the employee has a last appraisal and if the user
-        is allowed to open it (HR Officer can see all).
-        """
-        user = self.env.user
-        is_hr_officer = user.has_group("hr_appraisal_oca.group_appraisal_hr_officer")
-        for employee in self:
-            is_self = employee.user_id and employee.user_id.id == user.id
-            # allowed_user_ids is only on hr.employee, not on hr.employee.public
-            allowed_users = (
-                self.env["hr.employee"].sudo().browse(employee.id).allowed_user_ids
-            )
-            allowed = is_hr_officer or user in allowed_users or is_self
-            employee.can_open_last_appraisal = bool(
-                allowed and employee.last_appraisal_id
-            )
-
-
-class HrEmployee(models.Model):
-    _inherit = "hr.employee"
+        _compute_can_open_last_appraisal(self)
 
     appraisal_count = fields.Integer(
         compute="_compute_appraisal_count",
@@ -135,3 +135,26 @@ class HrEmployee(models.Model):
                     lambda a: a.state in ["1_new", "2_pending"]
                 )
             )
+
+
+class HrEmployeePublic(models.Model):
+    _inherit = "hr.employee.public"
+
+    # 19.0 has no hr.employee.base: the public profile gets the two fields of the
+    # appraisal button itself, computed as on hr.employee.
+    last_appraisal_id = fields.Many2one(
+        "hr.appraisal",
+        compute="_compute_last_appraisal_id",
+    )
+    can_open_last_appraisal = fields.Boolean(compute="_compute_can_open_last_appraisal")
+
+    def _compute_last_appraisal_id(self):
+        for employee in self:
+            employee.last_appraisal_id = self.env["hr.appraisal"].search(
+                [("employee_id", "=", employee.id)],
+                order="create_date desc",
+                limit=1,
+            )
+
+    def _compute_can_open_last_appraisal(self):
+        _compute_can_open_last_appraisal(self)

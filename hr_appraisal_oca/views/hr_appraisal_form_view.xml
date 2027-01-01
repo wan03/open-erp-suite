@@ -389,7 +389,7 @@
                     date="date_close"
                 />
                 <separator />
-                <group expand="0" string="Group By">
+                <group>
                     <filter
                         string="Employee"
                         name="employee"

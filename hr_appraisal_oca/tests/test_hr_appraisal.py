@@ -1,4 +1,5 @@
 # Copyright 2025 Fundación Esment - Estefanía Bauzá Illán
+# Copyright 2027 open-erp-suite contributors
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
 
 from markupsafe import Markup

@@ -3,7 +3,7 @@
 
 import datetime
 
-from odoo import _, api, fields, models
+from odoo import api, fields, models
 
 
 class HrAppraisal(models.Model):
@@ -395,8 +395,8 @@ class HrAppraisal(models.Model):
             self.activity_schedule(
                 "hr_appraisal_oca.mail_act_hr_appraisal_cfr",
                 date_deadline=self.date_close,
-                summary=_("Appraisal Form to Fill"),
-                note=_(
+                summary=self.env._("Appraisal Form to Fill"),
+                note=self.env._(
                     "Fill appraisal for %(employee)s ", employee=self.employee_id.name
                 ),
                 user_id=user_id,
@@ -404,7 +404,7 @@ class HrAppraisal(models.Model):
 
     def action_open_employee_appraisals(self):
         return {
-            "name": _("Previous Appraisals"),
+            "name": self.env._("Previous Appraisals"),
             "type": "ir.actions.act_window",
             "view_mode": "list,form",
             "res_model": "hr.appraisal",
@@ -424,7 +424,7 @@ class HrAppraisal(models.Model):
             view_id = self.env.ref("hr_appraisal_oca.hr_appraisal_wizard_form_view").id
             view_item = [(view_id, "form")]
             return {
-                "name": _("Confirmation"),
+                "name": self.env._("Confirmation"),
                 "view_type": "form",
                 "view_mode": "form",
                 "view_id": view_id,
@@ -450,6 +450,6 @@ class HrAppraisal(models.Model):
                 "view_mode": "form",
                 "res_model": "hr.appraisal.request.wizard",
                 "target": "new",
-                "name": _("Appraisal Request"),
+                "name": self.env._("Appraisal Request"),
                 "context": {"default_appraisal_id": self.id},
             }
