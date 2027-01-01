@@ -5,7 +5,8 @@ in Spanish."""
 
 from odoo.tests import HttpCase, tagged
 
-from .common import B1_SHA256, TssCase, example
+from .common import B1_SHA256, D, TssCase, example
+from .test_am_ar import records
 
 
 @tagged("post_install", "-at_install")
@@ -62,3 +63,30 @@ class TestTours(TssCase, HttpCase):
             (filing.state, filing.presented_reference, filing.presented_by_id),
             ("presented", "SUIR-0001", self.manager),
         )
+
+    def test_nv_journey(self):
+        """R35-R40, step F4: the payroll officer computes the NV of April
+        2026, leaves Bruno's exit out by hand and generates the file; every
+        label in Spanish."""
+        elena = self._employee(
+            "Elena Nueva Ruiz",
+            45000.0,
+            "99900000078",
+            department=self.ventas,
+            start=D(2026, 4, 1),
+        )
+        self.ana.create_version({"date_version": D(2026, 4, 1), "wage": 66000.0})
+        self.bruno.version_id.contract_date_end = D(2026, 4, 30)
+        for employee in (self.ana, self.bruno, self.carla, self.frank, elena):
+            self.payslip(employee, 2026, 4).action_payslip_done()
+        self.answers()
+        self.start_tour("/odoo", "l10n_do_payroll_tss_nv_tour", login="nomina_oficial")
+        filing = self.Filing.search(
+            [("company_id", "=", self.company.id), ("kind", "=", "NV")]
+        )
+        self.assertEqual((filing.period_code, filing.state), ("042026", "generated"))
+        bruno = filing.line_ids.filtered(lambda line: line.employee_id == self.bruno)
+        self.assertEqual((bruno.excluded, bruno.changed_by_id), (True, self.officer))
+        content = filing.output_ids._l10n_do_bytes()
+        self.assertEqual(len(records(content)), 4)
+        self.assertNotIn(b"99900000029", content)

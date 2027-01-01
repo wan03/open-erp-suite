@@ -43,6 +43,33 @@ EXEMPT_CODES = ("01", "02", "03")
 # R47 T-E6: weights of TSS's NSS check digit.
 NSS_WEIGHTS = (4, 5, 2, 3, 7, 9, 2, 6)
 PENSIONER = "0006"
+# Appendix C.2: the change types of an NV.
+CHANGE_TYPES = [
+    ("IN", "IN: hire"),
+    ("SA", "SA: exit"),
+    ("VC", "VC: vacation"),
+    ("LV", "LV: voluntary leave"),
+    ("LM", "LM: maternity leave"),
+    ("LD", "LD: disability leave"),
+    ("AD", "AD: data or salary update"),
+]
+# R38: the change types of a time off, which have an end date.
+LEAVES = ("VC", "LV", "LM", "LD")
+# R37: the change types whose line writes the balance in favour.
+BALANCE_CHANGES = ("IN", "AD", "SA")
+# R35 (our design): on the same day, hires first and exits last.
+CHANGE_ORDER = ("IN", "AD", "VC", "LV", "LM", "LD", "SA")
+# R39: what a payroll officer may change on a line of a draft NV.
+NV_AMOUNTS = (
+    "salary_ss",
+    "salary_isr",
+    "other_pay",
+    "other_employers_pay",
+    "salary_infotep",
+    "balance_applied",
+    "balance_available",
+)
+NV_EDITABLE = ("change_type", "date_start", "date_end", *NV_AMOUNTS, "excluded")
 
 
 def money(value):

@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2027-01-01 03:54+0000\n"
-"PO-Revision-Date: 2027-01-01 03:54+0000\n"
+"POT-Creation-Date: 2027-01-01 05:20+0000\n"
+"PO-Revision-Date: 2027-01-01 05:20+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "Language: es\n"
@@ -182,6 +182,11 @@ msgstr ""
 "borrador."
 
 #. module: l10n_do_payroll_tss
+#: model:ir.model.fields.selection,name:l10n_do_payroll_tss.selection__l10n_do_payroll_tss_line__change_type__ad
+msgid "AD: data or salary update"
+msgstr "AD: actualización de datos o salario"
+
+#. module: l10n_do_payroll_tss
 #: model:ir.model.fields.selection,name:l10n_do_payroll_tss.selection__l10n_do_payroll_filing__kind__am
 msgid "AM: monthly self-declaration"
 msgstr "AM: autodeterminación mensual"
@@ -306,6 +311,12 @@ msgid "Cancel"
 msgstr "Cancelar"
 
 #. module: l10n_do_payroll_tss
+#. odoo-python
+#: code:addons/l10n_do_payroll_tss/models/tss_line.py:0
+msgid "Change %(type)s of %(employee)s: %(problem)s."
+msgstr "Novedad %(type)s de %(employee)s: %(problem)s."
+
+#. module: l10n_do_payroll_tss
 #: model:ir.model,name:l10n_do_payroll_tss.model_l10n_do_payroll_tss_setting_log
 msgid "Change to the settings of the TSS files"
 msgstr "Cambio en los ajustes de los archivos TSS"
@@ -316,9 +327,25 @@ msgid "Changed by"
 msgstr "Cambiado por"
 
 #. module: l10n_do_payroll_tss
+#: model:ir.model.fields,field_description:l10n_do_payroll_tss.field_l10n_do_payroll_tss_line__changed_by_id
+msgid "Changed by hand by"
+msgstr "Modificada a mano por"
+
+#. module: l10n_do_payroll_tss
+#: model:ir.model.fields,field_description:l10n_do_payroll_tss.field_l10n_do_payroll_tss_line__changed_at
+msgid "Changed by hand on"
+msgstr "Modificada a mano el"
+
+#. module: l10n_do_payroll_tss
 #: model:ir.model.fields,field_description:l10n_do_payroll_tss.field_l10n_do_payroll_tss_setting_log__date
 msgid "Changed on"
 msgstr "Cambiado el"
+
+#. module: l10n_do_payroll_tss
+#: model:ir.model.fields,field_description:l10n_do_payroll_tss.field_l10n_do_payroll_filing__change_line_ids
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll_tss.filing_view_form
+msgid "Changes"
+msgstr "Novedades"
 
 #. module: l10n_do_payroll_tss
 #: model:ir.model.fields,field_description:l10n_do_payroll_tss.field_l10n_do_payroll_setup__tss_log_ids
@@ -581,6 +608,11 @@ msgid "Encoding"
 msgstr "Codificación"
 
 #. module: l10n_do_payroll_tss
+#: model:ir.model.fields,field_description:l10n_do_payroll_tss.field_l10n_do_payroll_tss_line__date_end
+msgid "End date"
+msgstr "Fecha de fin"
+
+#. module: l10n_do_payroll_tss
 #: model:ir.model.fields.selection,name:l10n_do_payroll_tss.selection__l10n_do_payroll_filing_check__severity__error
 msgid "Error"
 msgstr "Error"
@@ -589,6 +621,11 @@ msgstr "Error"
 #: model:ir.model.fields,field_description:l10n_do_payroll_tss.field_l10n_do_payroll_filing__error_count
 msgid "Errors"
 msgstr "Errores"
+
+#. module: l10n_do_payroll_tss
+#: model:ir.model.fields,field_description:l10n_do_payroll_tss.field_l10n_do_payroll_tss_line__excluded
+msgid "Excluded"
+msgstr "Excluida"
 
 #. module: l10n_do_payroll_tss
 #: model:ir.model.fields,field_description:l10n_do_payroll_tss.field_l10n_do_payroll_tss_line__exempt_summary
@@ -765,6 +802,11 @@ msgid "ID"
 msgstr "ID"
 
 #. module: l10n_do_payroll_tss
+#: model:ir.model.fields.selection,name:l10n_do_payroll_tss.selection__l10n_do_payroll_tss_line__change_type__in
+msgid "IN: hire"
+msgstr "IN: ingreso"
+
+#. module: l10n_do_payroll_tss
 #: model:ir.model.fields,field_description:l10n_do_payroll_tss.field_l10n_do_payroll_tss_line__salary_infotep
 msgid "INFOTEP salary"
 msgstr "Salario cotizable INFOTEP"
@@ -833,10 +875,25 @@ msgid "Kind"
 msgstr "Tipo"
 
 #. module: l10n_do_payroll_tss
+#: model:ir.model.fields.selection,name:l10n_do_payroll_tss.selection__l10n_do_payroll_tss_line__change_type__ld
+msgid "LD: disability leave"
+msgstr "LD: licencia por discapacidad"
+
+#. module: l10n_do_payroll_tss
 #: model:ir.model.fields.selection,name:l10n_do_payroll_tss.selection__l10n_do_payroll_setup__tss_line_end__lf
 #: model:ir.model.fields.selection,name:l10n_do_payroll_tss.selection__res_company__l10n_do_tss_line_end__lf
 msgid "LF"
 msgstr "LF"
+
+#. module: l10n_do_payroll_tss
+#: model:ir.model.fields.selection,name:l10n_do_payroll_tss.selection__l10n_do_payroll_tss_line__change_type__lm
+msgid "LM: maternity leave"
+msgstr "LM: licencia por maternidad"
+
+#. module: l10n_do_payroll_tss
+#: model:ir.model.fields.selection,name:l10n_do_payroll_tss.selection__l10n_do_payroll_tss_line__change_type__lv
+msgid "LV: voluntary leave"
+msgstr "LV: licencia voluntaria"
 
 #. module: l10n_do_payroll_tss
 #: model:ir.model.fields,field_description:l10n_do_payroll_tss.field_l10n_do_payroll_filing__write_uid
@@ -863,6 +920,17 @@ msgstr "Última actualización por"
 #: model:ir.model.fields,field_description:l10n_do_payroll_tss.field_l10n_do_payroll_tss_setting_log__write_date
 msgid "Last Updated on"
 msgstr "Última actualización el"
+
+#. module: l10n_do_payroll_tss
+#: model:ir.model.fields,help:l10n_do_payroll_tss.field_l10n_do_payroll_tss_line__excluded
+msgid "Left out of the file by hand; the line stays in the document."
+msgstr "Excluida del archivo a mano; la línea queda en el documento."
+
+#. module: l10n_do_payroll_tss
+#. odoo-python
+#: code:addons/l10n_do_payroll_tss/models/tss_line.py:0
+msgid "Line changed by hand by %(user)s on %(date)s."
+msgstr "Línea modificada a mano por %(user)s el %(date)s."
 
 #. module: l10n_do_payroll_tss
 #: model:ir.model.fields,field_description:l10n_do_payroll_tss.field_l10n_do_payroll_setup__tss_line_end
@@ -957,6 +1025,11 @@ msgid "N: NSS"
 msgstr "N: NSS"
 
 #. module: l10n_do_payroll_tss
+#: model:ir.model.fields.selection,name:l10n_do_payroll_tss.selection__l10n_do_payroll_filing__kind__nv
+msgid "NV: changes"
+msgstr "NV: novedades"
+
+#. module: l10n_do_payroll_tss
 #: model:ir.model.fields,field_description:l10n_do_payroll_tss.field_l10n_do_payroll_filing__name
 #: model:ir.model.fields,field_description:l10n_do_payroll_tss.field_l10n_do_payroll_tss_payroll__name
 msgid "Name"
@@ -977,6 +1050,15 @@ msgstr "No"
 #: model:ir.model.fields,field_description:l10n_do_payroll_tss.field_l10n_do_payroll_tss_line__no_version
 msgid "No contract in force"
 msgstr "Sin contrato vigente"
+
+#. module: l10n_do_payroll_tss
+#: model:ir.model.fields,help:l10n_do_payroll_tss.field_l10n_do_payroll_tss_line__projected
+msgid ""
+"No payslip of the period was confirmed yet: the amounts come from the wage "
+"in force on the date of the change."
+msgstr ""
+"Aún no hay nómina confirmada del período: los montos salen del salario "
+"vigente en la fecha de la novedad."
 
 #. module: l10n_do_payroll_tss
 #: model_terms:ir.ui.view,arch_db:l10n_do_payroll_tss.filing_view_search
@@ -1063,6 +1145,11 @@ msgid "Option name"
 msgstr "Nombre de la opción"
 
 #. module: l10n_do_payroll_tss
+#: model:ir.model.fields,field_description:l10n_do_payroll_tss.field_l10n_do_payroll_tss_line__proposed_values
+msgid "Original proposal"
+msgstr "Propuesta original"
+
+#. module: l10n_do_payroll_tss
 #: model:ir.model.fields,field_description:l10n_do_payroll_tss.field_l10n_do_payroll_tss_line__other_employers_pay
 msgid "Other employers' pay"
 msgstr "Remuneraciones de otros empleadores"
@@ -1146,6 +1233,26 @@ msgid "Presented"
 msgstr "Presentado"
 
 #. module: l10n_do_payroll_tss
+#: model:ir.model.fields,field_description:l10n_do_payroll_tss.field_l10n_do_payroll_tss_line__projected
+msgid "Projected amounts"
+msgstr "Montos proyectados"
+
+#. module: l10n_do_payroll_tss
+#. odoo-python
+#: code:addons/l10n_do_payroll_tss/models/tss_line.py:0
+msgid ""
+"Projected amounts for %(employee)s: there is no confirmed payslip of this "
+"period yet."
+msgstr ""
+"Montos proyectados para %(employee)s: todavía no hay nómina confirmada de "
+"este período."
+
+#. module: l10n_do_payroll_tss
+#: model:ir.model.fields,field_description:l10n_do_payroll_tss.field_l10n_do_payroll_tss_line__proposal_summary
+msgid "Proposed"
+msgstr "Propuesto"
+
+#. module: l10n_do_payroll_tss
 #: model:ir.model.fields,field_description:l10n_do_payroll_tss.field_l10n_do_payroll_tss_line__agent_rnc
 msgid "RNC of the withholding agent"
 msgstr "RNC del agente de retención"
@@ -1170,6 +1277,11 @@ msgstr "Registrado por"
 #: model:ir.model.fields,field_description:l10n_do_payroll_tss.field_l10n_do_payroll_filing_present__reference
 msgid "Reference"
 msgstr "Referencia"
+
+#. module: l10n_do_payroll_tss
+#: model:ir.model.fields.selection,name:l10n_do_payroll_tss.selection__l10n_do_payroll_tss_line__change_type__sa
+msgid "SA: exit"
+msgstr "SA: salida"
 
 #. module: l10n_do_payroll_tss
 #: model:ir.model.fields,field_description:l10n_do_payroll_tss.field_l10n_do_payroll_filing__file_sha256
@@ -1232,6 +1344,11 @@ msgstr "Salario de la Seguridad Social como para cualquier trabajador"
 #: model:l10n_do.payroll.decision.option,name:l10n_do_payroll_tss.decision_dt4_ss_cero
 msgid "Social Security salary at zero"
 msgstr "Salario de la Seguridad Social en cero"
+
+#. module: l10n_do_payroll_tss
+#: model:ir.model.fields,field_description:l10n_do_payroll_tss.field_l10n_do_payroll_tss_line__date_start
+msgid "Start date"
+msgstr "Fecha de inicio"
 
 #. module: l10n_do_payroll_tss
 #: model:ir.model.fields,field_description:l10n_do_payroll_tss.field_l10n_do_payroll_filing__state
@@ -1439,6 +1556,16 @@ msgstr "La cédula %(number)s de %(employee)s debe tener 11 dígitos."
 
 #. module: l10n_do_payroll_tss
 #. odoo-python
+#: code:addons/l10n_do_payroll_tss/models/tss_line.py:0
+msgid ""
+"The date %(date)s of %(employee)s is after today; the TSS template does not "
+"accept future dates."
+msgstr ""
+"La fecha %(date)s de %(employee)s es posterior a hoy; la plantilla de la TSS"
+" no admite fechas futuras."
+
+#. module: l10n_do_payroll_tss
+#. odoo-python
 #: code:addons/l10n_do_payroll_tss/models/filing.py:0
 msgid "The date presented cannot be after today."
 msgstr "La fecha de presentación no puede ser posterior a hoy."
@@ -1616,9 +1743,24 @@ msgid "This is changed only through the document's buttons."
 msgstr "Esto solo se cambia con los botones del documento."
 
 #. module: l10n_do_payroll_tss
+#: model:ir.model.fields,field_description:l10n_do_payroll_tss.field_l10n_do_payroll_tss_line__leave_id
+msgid "Time off"
+msgstr "Ausencia"
+
+#. module: l10n_do_payroll_tss
 #: model:ir.model.fields,field_description:l10n_do_payroll_tss.field_l10n_do_payroll_filing_output__mimetype
 msgid "Type"
 msgstr "Tipo"
+
+#. module: l10n_do_payroll_tss
+#: model:ir.model.fields,field_description:l10n_do_payroll_tss.field_l10n_do_payroll_tss_line__change_type
+msgid "Type of change"
+msgstr "Tipo de novedad"
+
+#. module: l10n_do_payroll_tss
+#: model:ir.model.fields.selection,name:l10n_do_payroll_tss.selection__l10n_do_payroll_tss_line__change_type__vc
+msgid "VC: vacation"
+msgstr "VC: vacaciones"
 
 #. module: l10n_do_payroll_tss
 #: model:ir.model.fields,field_description:l10n_do_payroll_tss.field_l10n_do_payroll_tss_setting_log__new_value
@@ -1654,6 +1796,11 @@ msgstr "Mensajes del sitio web"
 #: model:ir.model.fields,help:l10n_do_payroll_tss.field_l10n_do_payroll_filing__website_message_ids
 msgid "Website communication history"
 msgstr "Historial de comunicación del sitio web"
+
+#. module: l10n_do_payroll_tss
+#: model:ir.model.fields,help:l10n_do_payroll_tss.field_l10n_do_payroll_tss_line__proposed_values
+msgid "What Compute proposed, before any change made by hand."
+msgstr "Lo que propuso «Calcular», antes de cualquier cambio a mano."
 
 #. module: l10n_do_payroll_tss
 #: model:ir.model.fields,help:l10n_do_payroll_tss.field_res_company__l10n_do_tss_line_end
@@ -1705,6 +1852,12 @@ msgstr "Ceros"
 #. module: l10n_do_payroll_tss
 #. odoo-python
 #: code:addons/l10n_do_payroll_tss/models/tss_line.py:0
+msgid "a change of type %(type)s has no end date"
+msgstr "una novedad de tipo %(type)s no lleva fecha de fin"
+
+#. module: l10n_do_payroll_tss
+#. odoo-python
+#: code:addons/l10n_do_payroll_tss/models/tss_line.py:0
 msgid "characters not accepted: %(chars)s"
 msgstr "caracteres no admitidos: %(chars)s"
 
@@ -1730,6 +1883,30 @@ msgstr "más de %(length)s caracteres"
 #: code:addons/l10n_do_payroll_tss/models/tss_line.py:0
 msgid "sex"
 msgstr "sexo"
+
+#. module: l10n_do_payroll_tss
+#. odoo-python
+#: code:addons/l10n_do_payroll_tss/models/tss_line.py:0
+msgid "the change type is missing"
+msgstr "falta el tipo de novedad"
+
+#. module: l10n_do_payroll_tss
+#. odoo-python
+#: code:addons/l10n_do_payroll_tss/models/tss_line.py:0
+msgid "the end date is before the start date"
+msgstr "la fecha de fin es anterior a la de inicio"
+
+#. module: l10n_do_payroll_tss
+#. odoo-python
+#: code:addons/l10n_do_payroll_tss/models/tss_line.py:0
+msgid "the end date is missing"
+msgstr "falta la fecha de fin"
+
+#. module: l10n_do_payroll_tss
+#. odoo-python
+#: code:addons/l10n_do_payroll_tss/models/tss_line.py:0
+msgid "the start date is missing"
+msgstr "falta la fecha de inicio"
 
 #. module: l10n_do_payroll_tss
 #: model_terms:ir.ui.view,arch_db:l10n_do_payroll_tss.filing_view_form

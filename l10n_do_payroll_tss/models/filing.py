@@ -28,10 +28,13 @@ INTERNAL = "l10n_do_payroll_tss_internal"
 KINDS = [
     ("AM", "AM: monthly self-declaration"),
     ("AR", "AR: retroactive self-declaration"),
+    ("NV", "NV: changes"),
     ("RT", "RT: ISR correction"),
 ]
-TSS_KINDS = ("AM", "AR", "RT")
+TSS_KINDS = ("AM", "AR", "NV", "RT")
 SELF_DECLARATIONS = ("AM", "AR")
+# R30, R31, R36: the files whose salary fields follow DT2 and DT4.
+SALARY_KINDS = ("AM", "AR", "NV")
 # R25, R43, DT5: the files whose employees are those of R25.
 DT5_KINDS = ("AM", "AR", "RT")
 STATES = [
@@ -157,6 +160,10 @@ class PayrollFiling(models.Model):
     )
     line_ids = fields.One2many(
         "l10n_do.payroll.tss.line", "filing_id", string="Lines", copy=False
+    )
+    # R39: the same lines, as the changes of an NV that an officer edits.
+    change_line_ids = fields.One2many(
+        "l10n_do.payroll.tss.line", "filing_id", string="Changes", copy=False
     )
     check_ids = fields.One2many(
         "l10n_do.payroll.filing.check",
@@ -383,12 +390,15 @@ class PayrollFiling(models.Model):
             # payslips OCA's rules do not show them; the lines link them as the
             # module.
             filing.check_access("write")
-            filing.sudo().write(
-                {
-                    "line_ids": [Command.clear()]
-                    + [Command.create(line) for line in values]
-                }
-            )
+            # The lines Calcular proposes are the module's own (R39: a line a
+            # user adds or changes afterwards is marked as changed by hand).
+            with internal(self.env):
+                filing.sudo().write(
+                    {
+                        "line_ids": [Command.clear()]
+                        + [Command.create(line) for line in values]
+                    }
+                )
             filing._l10n_do_run_checks()
         return True
 
@@ -439,6 +449,8 @@ class PayrollFiling(models.Model):
     def _l10n_do_compute_lines(self):
         """The values of the document's lines, by kind."""
         self.ensure_one()
+        if self.kind == "NV":
+            return self._l10n_do_nv_lines()
         if self.kind in TSS_KINDS:
             return self._l10n_do_tss_lines()
         return []
@@ -867,6 +879,219 @@ class PayrollFiling(models.Model):
             return "P", passport
         return False, False
 
+    # Changes (NV): the events of the period (R35-R42) ---------------------------
+
+    def _l10n_do_nv_lines(self):
+        """R35: one proposed line per event of the period, in date order; on
+        the same day hires first and exits last (our design)."""
+        self.ensure_one()
+        payslips = self._l10n_do_payslips_in_force()
+        values = [
+            self._l10n_do_nv_line_values(
+                employee, change_type, start, end, payslips, leave=leave
+            )
+            for employee, change_type, start, end, leave in self._l10n_do_nv_events()
+        ]
+        values.sort(
+            key=lambda v: (
+                v["payroll_key"] or "",
+                v["date_start"],
+                fmt.CHANGE_ORDER.index(v["change_type"]),
+                v["id_type"] or "",
+                v["id_number"] or "",
+            )
+        )
+        for sequence, line in enumerate(values, start=1):
+            line["sequence"] = sequence
+        return values
+
+    def _l10n_do_nv_events(self):
+        """R35, R41, R42: (employee, change type, start, end, time off) of
+        each hire, exit, data change and reported time off of the period."""
+        self.ensure_one()
+        start, end = self.date_from, self.date_to
+        versions = (
+            self.env["hr.version"]
+            .sudo()
+            .search(
+                [("company_id", "=", self.company_id.id), ("employee_id", "!=", False)]
+            )
+            .filtered("date_start")
+        )
+        events = []
+        for employee in versions.employee_id:
+            own = versions.filtered(
+                lambda v, employee=employee: v.employee_id == employee
+            ).sorted(lambda v: (v.date_start, v.id))
+            starts = set(own.mapped("date_start"))
+            for version in own:
+                if not start <= version.date_start <= end:
+                    continue
+                if version.l10n_do_service_start() == version.date_start:
+                    events.append((employee, "IN", version.date_start, False, False))
+                    continue
+                previous = own.filtered(
+                    lambda v, version=version: v.date_end
+                    and v.date_end + timedelta(days=1) == version.date_start
+                )[-1:]
+                if previous and fmt.money(previous.wage) != fmt.money(version.wage):
+                    events.append((employee, "AD", version.date_start, False, False))
+            exit_day = self._l10n_do_exit_day(employee, own, starts)
+            if exit_day and start <= exit_day <= end:
+                events.append((employee, "SA", exit_day, False, False))
+        events += self._l10n_do_nv_leave_events()
+        return events
+
+    @api.model
+    def _l10n_do_exit_day(self, employee, versions, starts):
+        """R35 SA: the end of the employee's last version when no version
+        starts the next day, or the employee's departure date if earlier."""
+        last = versions[-1:]
+        end = last.contract_date_end
+        if end and end + timedelta(days=1) in starts:
+            end = False
+        departure = employee.sudo().departure_date
+        if departure and (not end or departure < end):
+            return departure
+        return end
+
+    def _l10n_do_nv_leave_events(self):
+        """R35, R41: validated time off of the company's employees, of a
+        leave type with a TSS change code, starting in the period, that no
+        presented NV reported yet."""
+        self.ensure_one()
+        leaves = (
+            self.env["hr.leave"]
+            .sudo()
+            .search(
+                [
+                    ("employee_id.company_id", "=", self.company_id.id),
+                    ("state", "=", "validate"),
+                    ("holiday_status_id.l10n_do_tss_change_code", "in", fmt.LEAVES),
+                    ("request_date_from", ">=", self.date_from),
+                    ("request_date_from", "<=", self.date_to),
+                ],
+                order="request_date_from, id",
+            )
+        )
+        reported = {
+            (line.employee_id.id, line.change_type, line.date_start)
+            for line in self.env["l10n_do.payroll.tss.line"]
+            .sudo()
+            .search(
+                [
+                    ("filing_id.company_id", "=", self.company_id.id),
+                    ("filing_id.kind", "=", "NV"),
+                    ("filing_id.state", "=", "presented"),
+                    ("change_type", "in", fmt.LEAVES),
+                    ("excluded", "=", False),
+                ]
+            )
+        }
+        events = []
+        for leave in leaves:
+            code = leave.holiday_status_id.l10n_do_tss_change_code
+            key = (leave.employee_id.id, code, leave.request_date_from)
+            if key not in reported:
+                events.append(
+                    (
+                        leave.employee_id,
+                        code,
+                        leave.request_date_from,
+                        leave.request_date_to,
+                        leave,
+                    )
+                )
+        return events
+
+    def _l10n_do_nv_line_values(
+        self, employee, change_type, start, end, payslips=None, leave=False
+    ):
+        """R36: the employee's values for the period as on an AM line when
+        they have payslips in force in it; otherwise projected from the wage
+        of the version in force on the event date."""
+        self.ensure_one()
+        if payslips is None:
+            payslips = self._l10n_do_payslips_in_force()
+        own = payslips.filtered(lambda p: p.employee_id == employee)
+        if own:
+            values = self._l10n_do_tss_line_values(employee, own)
+            values.pop("no_version", None)
+        else:
+            values = self._l10n_do_projected_values(employee, start)
+        values.update(
+            change_type=change_type,
+            date_start=start,
+            date_end=end or False,
+            leave_id=leave.id if leave else False,
+        )
+        values["proposed_values"] = {
+            field: fields.Date.to_string(values[field])
+            if field in ("date_start", "date_end")
+            else values[field]
+            for field in fmt.NV_EDITABLE
+            if field != "excluded"
+        }
+        return values
+
+    def _l10n_do_projected_values(self, employee, day):
+        """R36: Salario_SS is the monthly wage of the version in force on the
+        day; Salario ISR and Salario INFOTEP start from it; nothing else."""
+        employee = employee.sudo()
+        version = employee._get_version(day) if day else employee.version_id
+        payroll = (
+            version.l10n_do_tss_payroll_id
+            or self.company_id._l10n_do_tss_default_payroll()
+        )
+        id_type, number = self._l10n_do_version_identity(version)
+        wage = float(fmt.money(version.wage))
+        agent = employee.l10n_do_withholding_agent(day or self.date_from)
+        values = {
+            "employee_id": employee.id,
+            "version_id": version.id,
+            "payslip_ids": [Command.clear()],
+            "payroll_key": payroll.key,
+            "id_type": id_type,
+            "id_number": number,
+            "contributes": employee.l10n_do_contributes,
+            "income_type": version.l10n_do_tss_income_type or fmt.DEFAULT_INCOME_TYPE,
+            "agent_rnc": agent.agent_rnc if agent.kind == "otro_agente" else False,
+            "salary_ss": wage,
+            "salary_isr": wage,
+            "other_pay": 0.0,
+            "other_employers_pay": 0.0,
+            "salary_infotep": wage,
+            "balance_applied": 0.0,
+            "balance_available": 0.0,
+            "credit_ir18": 0.0,
+            "exempt_income": False,
+            "projected": True,
+        }
+        if id_type == "P":
+            values.update(
+                first_names=employee.l10n_do_tss_first_names or False,
+                last_name1=employee.l10n_do_tss_last_name1 or False,
+                last_name2=employee.l10n_do_tss_last_name2 or False,
+                sex={"male": "M", "female": "F"}.get(version.sex, False),
+                birthday=employee.birthday,
+            )
+        return values
+
+    @api.model
+    def _l10n_do_version_identity(self, version):
+        """R24 for a worker without a payslip of the period: the cédula (C),
+        else the NSS padded to 9 digits (N), else the passport (P)."""
+        version = version.sudo()
+        cedula = fmt.digits(version.identification_id)
+        if cedula:
+            return "C", cedula
+        nss = fmt.digits(version.ssnid)
+        if nss:
+            return "N", nss.zfill(9)
+        if version.passport_id:
+            return "P", version.passport_id
+        return False, False
+
     # TSS files: checks (R47) -------------------------------------------------------
 
     def _l10n_do_company_rnc(self):
@@ -890,7 +1115,7 @@ class PayrollFiling(models.Model):
         lines = self.line_ids.filtered(
             lambda line: line._l10n_do_written(answers)["include"]
         )
-        if self.kind in SELF_DECLARATIONS and lines.filtered(
+        if self.kind in SALARY_KINDS and lines.filtered(
             lambda line: not line.contributes
         ):
             decide("DT4")
@@ -898,7 +1123,7 @@ class PayrollFiling(models.Model):
             decide("DT1")
         if lines.filtered(lambda line: line._l10n_do_needs_dt3()):
             decide("DT3")
-        if self.kind in SELF_DECLARATIONS and any(
+        if self.kind in SALARY_KINDS and any(
             line._l10n_do_needs_dt2(answers) for line in lines
         ):
             decide("DT2")
@@ -921,7 +1146,7 @@ class PayrollFiling(models.Model):
         unconfirmed = self._l10n_do_unconfirmed_payslips()
         if unconfirmed:
             checks.add("error", "T-E2", self._l10n_do_unconfirmed_message(unconfirmed))
-        if not self.line_ids:
+        if not self.line_ids.filtered(lambda line: not line.excluded):
             checks.add("error", "T-E3", self.env._("The document has no line."))
         answers = self._l10n_do_tss_decisions(collector)
         if collector.missing_decisions:
@@ -953,9 +1178,14 @@ class PayrollFiling(models.Model):
         seen = {}
         for line in self.line_ids:
             line._l10n_do_checks(checks, answers)
-            # An RT has no payroll key (Appendix A.3).
+            if not line._l10n_do_written(answers)["include"]:
+                continue
+            # An RT has no payroll key (Appendix A.3); in an NV the same person
+            # has one line per change and start date.
             payroll_key = line.payroll_key if self.kind != "RT" else False
             key = (payroll_key, line.id_type, line.id_number)
+            if self.kind == "NV":
+                key += (line.change_type, line.date_start)
             if line.id_type and key in seen:
                 checks.add(
                     "error",
@@ -1014,7 +1244,7 @@ class PayrollFiling(models.Model):
                 ),
                 line.employee_id,
             )
-        earlier = self._l10n_do_replaced_documents()
+        earlier = self.kind != "NV" and self._l10n_do_replaced_documents()
         if earlier:
             checks.add(
                 "warning",
@@ -1025,7 +1255,7 @@ class PayrollFiling(models.Model):
                     document=", ".join(earlier.mapped("name")),
                 ),
             )
-        left_out = self.line_ids - included
+        left_out = self.line_ids.filtered("no_version") - included
         if left_out:
             checks.add(
                 "warning",

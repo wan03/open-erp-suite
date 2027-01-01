@@ -19,7 +19,12 @@ Each month, by a payroll officer:
 3. **Compute** gathers one line per employee from the confirmed payslips; **Check**
    lists every error and warning; **Generate file** writes the file once, if there is
    no error; **Download** gives it back, byte for byte.
-4. After uploading it to SUIR, a payroll manager marks it presented, with the date and
+4. An NV proposes one line per hire, exit, salary change and reported time off of the
+   month (leave types with a TSS change code). While it is a draft, a payroll officer
+   can leave a line out, add one for any employee or change its dates and amounts; the
+   line keeps what was proposed and who changed it. Without a confirmed payslip of the
+   month, the amounts are projected from the wage and the month's AM replaces them.
+5. After uploading it to SUIR, a payroll manager marks it presented, with the date and
    the reference. A generated document never changes: to correct it, use **Create
    correction**, which makes a new draft; a document never presented can be discarded
    with a reason.

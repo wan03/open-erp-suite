@@ -7,6 +7,7 @@ on the line, and its record (Appendix A)."""
 from odoo import api, fields, models
 
 from . import tss_format as fmt
+from .filing import internal, is_internal
 
 AMOUNTS = (
     "salary_ss",
@@ -72,6 +73,32 @@ class TssLine(models.Model):
     exempt_summary = fields.Char(
         string="Exempt income", compute="_compute_exempt_summary"
     )
+    # Changes (NV): R35-R39.
+    change_type = fields.Selection(fmt.CHANGE_TYPES, string="Type of change")
+    date_start = fields.Date(string="Start date")
+    date_end = fields.Date(string="End date")
+    leave_id = fields.Many2one("hr.leave", string="Time off", ondelete="set null")
+    projected = fields.Boolean(
+        string="Projected amounts",
+        readonly=True,
+        help="No payslip of the period was confirmed yet: the amounts come from "
+        "the wage in force on the date of the change.",
+    )
+    excluded = fields.Boolean(
+        help="Left out of the file by hand; the line stays in the document."
+    )
+    proposed_values = fields.Json(
+        string="Original proposal",
+        readonly=True,
+        help="What Compute proposed, before any change made by hand.",
+    )
+    proposal_summary = fields.Char(
+        string="Proposed", compute="_compute_proposal_summary"
+    )
+    changed_by_id = fields.Many2one(
+        "res.users", string="Changed by hand by", readonly=True
+    )
+    changed_at = fields.Datetime(string="Changed by hand on", readonly=True)
 
     @api.depends("exempt_income")
     def _compute_exempt_summary(self):
@@ -80,6 +107,93 @@ class TssLine(models.Model):
                 f"{code}: {fmt.money(amount):,.2f}"
                 for code, amount in sorted((line.exempt_income or {}).items())
             )
+
+    @api.depends("proposed_values", "changed_by_id")
+    def _compute_proposal_summary(self):
+        """R39: what Compute proposed for each value changed by hand."""
+        for line in self:
+            proposal = line.proposed_values or {}
+            parts = []
+            for field, value in proposal.items():
+                if field in ("date_start", "date_end"):
+                    value = fields.Date.to_date(value)
+                    changed = value != (line[field] or None)
+                    shown = fmt.human_date(value) if value else ""
+                elif field == "change_type":
+                    changed, shown = value != line[field], value or ""
+                else:
+                    changed = fmt.money(value) != fmt.money(line[field])
+                    shown = f"{fmt.money(value):,.2f}"
+                if changed:
+                    parts.append(f"{line._l10n_do_label(field)}: {shown}")
+            line.proposal_summary = "; ".join(parts) or False
+
+    # Changes made by hand (R39) ---------------------------------------------------
+
+    @api.model_create_multi
+    def create(self, vals_list):
+        """R39: a line a payroll officer adds to a draft NV takes the
+        employee's identity and values for the period, unless typed; it is
+        marked as made by hand."""
+        if is_internal(self.env):
+            return super().create(vals_list)
+        self._l10n_do_check_own_fields(vals_list)
+        Filing = self.env["l10n_do.payroll.filing"]
+        links = []
+        for vals in vals_list:
+            filing = Filing.browse(vals.get("filing_id")).sudo()
+            employee = self.env["hr.employee"].sudo().browse(vals.get("employee_id"))
+            if filing.kind != "NV" or not employee:
+                links.append(False)
+                continue
+            filled = filing._l10n_do_nv_line_values(
+                employee,
+                vals.get("change_type") or "AD",
+                fields.Date.to_date(vals.get("date_start")) or filing.date_from,
+                fields.Date.to_date(vals.get("date_end")),
+            )
+            links.append(filled.pop("payslip_ids"))
+            del filled["proposed_values"]
+            # What the user typed wins; an empty value (a new row of the
+            # form sends every field) keeps what the period gives.
+            for field, value in vals.items():
+                if value or field not in filled:
+                    filled[field] = value
+            filled.update(
+                changed_by_id=self.env.user.id, changed_at=fields.Datetime.now()
+            )
+            vals.clear()
+            vals.update(filled)
+        lines = super().create(vals_list)
+        with internal(self.env):
+            for line, link in zip(lines, links, strict=True):
+                if link:
+                    line.sudo().write({"payslip_ids": link})
+        return lines
+
+    def write(self, vals):
+        """R39: changing a line of an NV by hand records who and when; the
+        original proposal stays on the line."""
+        if is_internal(self.env):
+            return super().write(vals)
+        self._l10n_do_check_own_fields([vals])
+        result = super().write(vals)
+        if set(vals) & set(fmt.NV_EDITABLE):
+            nv = self.filtered(lambda line: line.filing_id.kind == "NV")
+            with internal(self.env):
+                nv.write(
+                    {
+                        "changed_by_id": self.env.user.id,
+                        "changed_at": fields.Datetime.now(),
+                    }
+                )
+        return result
+
+    def _l10n_do_check_own_fields(self, vals_list):
+        """What Compute and the module set is never typed (R39)."""
+        own = {"proposed_values", "projected", "changed_by_id", "changed_at"}
+        if any(set(vals) & own for vals in vals_list):
+            raise self.env["l10n_do.payroll.filing"]._buttons_error()
 
     @api.depends("employee_id", "id_number")
     def _compute_display_name(self):
@@ -100,19 +214,19 @@ class TssLine(models.Model):
         (an unanswered decision leaves the amount as stored)."""
         self.ensure_one()
         kind = self.filing_id.kind
-        include = True
+        include = not self.excluded
         salary_ss = fmt.money(self.salary_ss)
         if self.no_version:
             # R25, DT5: a payee with no contract in force in the period.
             dt5 = answers.get("DT5")
-            include = dt5 != "excluir"
+            include = include and dt5 != "excluir"
             if dt5 == "incluir":
                 salary_ss = fmt.ZERO
         if not self.contributes and answers.get("DT4") == "ss_cero":
             salary_ss = fmt.ZERO
         salary_isr = fmt.money(self.salary_isr)
         if (
-            kind in ("AM", "AR")
+            kind in ("AM", "AR", "NV")
             and salary_isr > fmt.ZERO
             and salary_isr == salary_ss
             and answers.get("DT2") == "ceros"
@@ -137,7 +251,10 @@ class TssLine(models.Model):
 
     def _l10n_do_balance(self, answers):
         """R32, DT3: the balance in favour the payroll applied in the period,
-        or the one available at its start."""
+        or the one available at its start. R37: an NV writes it only on
+        hires, data changes and exits."""
+        if not self._l10n_do_writes_balance():
+            return fmt.ZERO
         if answers.get("DT3") == "disponible":
             return fmt.money(self.balance_available)
         return fmt.money(self.balance_applied)
@@ -156,21 +273,38 @@ class TssLine(models.Model):
         """DT3 is needed when the employee has an IR-13 balance available in
         the period or used one in it."""
         self.ensure_one()
-        return (
+        return self._l10n_do_writes_balance() and (
             fmt.money(self.balance_applied) > fmt.ZERO
             or fmt.money(self.balance_available) > fmt.ZERO
         )
+
+    def _l10n_do_writes_balance(self):
+        """R37: the line writes a balance in favour."""
+        return self.filing_id.kind != "NV" or self.change_type in fmt.BALANCE_CHANGES
 
     # Checks (R47) -----------------------------------------------------------------
 
     def _l10n_do_checks(self, checks, answers):
         """The checks of R47 on this line."""
         self.ensure_one()
+        name = self._l10n_do_name()
+        employee = self.employee_id
+        if self.changed_by_id:
+            checks.add(
+                "info",
+                "T-I1",
+                self.env._(
+                    "Line changed by hand by %(user)s on %(date)s.",
+                    user=self.changed_by_id.name,
+                    date=fmt.human_date(
+                        fields.Datetime.context_timestamp(self, self.changed_at)
+                    ),
+                ),
+                employee,
+            )
         written = self._l10n_do_written(answers)
         if not written["include"]:
             return
-        name = self._l10n_do_name()
-        employee = self.employee_id
         self._l10n_do_check_identity(checks, name, employee)
         self._l10n_do_check_names(checks, name, employee)
         self._l10n_do_check_amounts(checks, name, employee, written)
@@ -213,6 +347,8 @@ class TssLine(models.Model):
                 ),
                 employee,
             )
+        if self.filing_id.kind == "NV":
+            self._l10n_do_nv_checks(checks, name, employee)
         if self.filing_id.kind != "RT" and self._l10n_do_key() is None:
             checks.add(
                 "error",
@@ -224,6 +360,63 @@ class TssLine(models.Model):
                 ),
                 employee,
             )
+
+    def _l10n_do_nv_checks(self, checks, name, employee):
+        """T-E18, T-W3, T-W4 and T-I1 of an NV line (R36, R38, R39)."""
+        problems = []
+        leave = self.change_type in fmt.LEAVES
+        if not self.change_type:
+            problems.append(self.env._("the change type is missing"))
+        if not self.date_start:
+            problems.append(self.env._("the start date is missing"))
+        if leave and not self.date_end:
+            problems.append(self.env._("the end date is missing"))
+        if self.change_type and not leave and self.date_end:
+            problems.append(
+                self.env._(
+                    "a change of type %(type)s has no end date",
+                    type=self.change_type,
+                )
+            )
+        if self.date_start and self.date_end and self.date_end < self.date_start:
+            problems.append(self.env._("the end date is before the start date"))
+        for problem in problems:
+            checks.add(
+                "error",
+                "T-E18",
+                self.env._(
+                    "Change %(type)s of %(employee)s: %(problem)s.",
+                    type=self.change_type or "",
+                    employee=name,
+                    problem=problem,
+                ),
+                employee,
+            )
+        if self.projected:
+            checks.add(
+                "warning",
+                "T-W3",
+                self.env._(
+                    "Projected amounts for %(employee)s: there is no confirmed "
+                    "payslip of this period yet.",
+                    employee=name,
+                ),
+                employee,
+            )
+        today = self.filing_id._l10n_do_today()
+        for day in (self.date_start, self.date_end if leave else False):
+            if day and day > today:
+                checks.add(
+                    "warning",
+                    "T-W4",
+                    self.env._(
+                        "The date %(date)s of %(employee)s is after today; the "
+                        "TSS template does not accept future dates.",
+                        date=fmt.human_date(day),
+                        employee=name,
+                    ),
+                    employee,
+                )
 
     def _l10n_do_check_identity(self, checks, name, employee):
         """T-E4 to T-E8."""
@@ -460,9 +653,19 @@ class TssLine(models.Model):
         if self.filing_id.kind == "RT":
             return self._l10n_do_rt_record(written)
         key = self._l10n_do_key()
+        change = ""
+        if self.filing_id.kind == "NV":
+            # Appendix A.2: change type, start date and, for a time off, its
+            # end date, between the payroll key and the person.
+            change = (
+                fmt.left(self.change_type, 2)
+                + fmt.day(self.date_start)
+                + fmt.day(self.date_end if self.change_type in fmt.LEAVES else False)
+            )
         return (
             "D"
             + (f"{key:03d}" if key is not None else fmt.left(self.payroll_key, 3))
+            + change
             + self._l10n_do_person()
             + fmt.amount(written["salary_ss"])
             + fmt.amount(0)

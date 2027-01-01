@@ -1138,7 +1138,7 @@ covers = "Dominican payroll: dated legal figures, legal decisions, employee TSS 
 [module.l10n_do_payroll_tss]
 source = "suite"
 licence = "AGPL-3"
-covers = "TSS files of Dominican payroll: the monthly and retroactive self-declarations (AM, AR) and the ISR correction (RT), checked and kept as filed documents that never change once generated"
+covers = "TSS files of Dominican payroll: the monthly and retroactive self-declarations (AM, AR), the changes of the month (NV) and the ISR correction (RT), checked and kept as filed documents that never change once generated"
 
 [module.l10n_do_payroll_profit_sharing]
 source = "suite"

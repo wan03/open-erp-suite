@@ -137,3 +137,55 @@ registry.category("web_tour.tours").add("l10n_do_payroll_tss_present_tour", {
         },
     ],
 });
+
+/* R35-R40 (step F4): the payroll officer creates the NV of April 2026,
+ * computes it, leaves Bruno's exit out of the file and generates it. */
+registry.category("web_tour.tours").add("l10n_do_payroll_tss_nv_tour", {
+    steps: () => [
+        ...openTssFiles(),
+        {
+            content: "En la lista de archivos TSS",
+            trigger: ".o_breadcrumb:contains(Archivos TSS)",
+        },
+        {content: "Nuevo documento", trigger: ".o_list_button_add", run: "click"},
+        ...choose(".o_field_widget[name=kind]", "NV: novedades", "Tipo: NV"),
+        ...choose(".o_field_widget[name=period_month]", "Abril", "Mes: abril"),
+        {
+            content: "Año: 2026",
+            trigger: ".o_field_widget[name=period_year] input",
+            run: "edit 2026",
+        },
+        button("action_compute", "Calcular"),
+        {
+            content: "Pestaña Novedades",
+            trigger: ".o_notebook .nav-link:contains(Novedades)",
+            run: "click",
+        },
+        {
+            content: "Tres novedades propuestas",
+            trigger:
+                ".o_field_widget[name=change_line_ids] .o_data_row:nth-child(3):contains(Bruno Inventado Gómez)",
+        },
+        {
+            content: "Excluir la salida de Bruno",
+            trigger:
+                ".o_field_widget[name=change_line_ids] .o_data_row:contains(Bruno Inventado Gómez) .o_field_widget[name=excluded] input",
+            run: "click",
+        },
+        {
+            content: "Guardar",
+            trigger: ".o_form_button_save",
+            run: "click",
+        },
+        {
+            content: "Guardado",
+            trigger: ".o_form_saved",
+        },
+        button("action_generate", "Generar archivo"),
+        {
+            content: "El archivo está hecho",
+            trigger:
+                ".o_field_widget[name=file_name]:contains(NV_199000013_042026.txt)",
+        },
+    ],
+});

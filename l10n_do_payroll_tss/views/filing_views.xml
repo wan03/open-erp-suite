@@ -209,7 +209,7 @@
                         </group>
                     </group>
                     <notebook>
-                        <page name="lines" string="Lines">
+                        <page name="lines" string="Lines" invisible="kind == 'NV'">
                             <field name="line_ids" readonly="1">
                                 <list>
                                     <field name="sequence" column_invisible="1" />
@@ -229,6 +229,36 @@
                                     <field name="income_type" />
                                     <field name="exempt_summary" />
                                     <field name="no_version" optional="hide" />
+                                </list>
+                            </field>
+                        </page>
+                        <!-- R35-R39: the changes of an NV; a payroll officer
+                             excludes, adds or changes lines while it is a draft. -->
+                        <page name="changes" string="Changes" invisible="kind != 'NV'">
+                            <field name="change_line_ids" readonly="state != 'draft'">
+                                <list
+                                    editable="bottom"
+                                    decoration-muted="excluded"
+                                    decoration-warning="projected"
+                                >
+                                    <field name="sequence" column_invisible="1" />
+                                    <field name="excluded" widget="boolean_toggle" />
+                                    <field name="employee_id" required="1" />
+                                    <field name="change_type" required="1" />
+                                    <field name="date_start" required="1" />
+                                    <field name="date_end" />
+                                    <field name="id_type" readonly="1" />
+                                    <field name="id_number" readonly="1" />
+                                    <field name="salary_ss" sum="1" />
+                                    <field name="salary_isr" sum="1" />
+                                    <field name="other_pay" optional="hide" />
+                                    <field name="other_employers_pay" optional="hide" />
+                                    <field name="balance_applied" optional="hide" />
+                                    <field name="balance_available" optional="hide" />
+                                    <field name="salary_infotep" sum="1" />
+                                    <field name="projected" />
+                                    <field name="changed_by_id" optional="show" />
+                                    <field name="proposal_summary" optional="show" />
                                 </list>
                             </field>
                         </page>
