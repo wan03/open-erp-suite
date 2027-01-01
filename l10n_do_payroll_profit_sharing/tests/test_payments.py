@@ -36,7 +36,8 @@ class TestPayments(ProfitSharingCase):
 
     @staticmethod
     def input_of(slip, code):
-        return sum(slip.input_line_ids.filtered(lambda i: i.code == code).mapped("amount"))
+        lines = slip.input_line_ids.filtered(lambda i: i.code == code)
+        return sum(lines.mapped("amount"))
 
     def test_30_paid_with_the_month(self):
         """Test 30 (R65-R67): Crear pagos puts the share as input DO_BONIF on
@@ -256,7 +257,9 @@ class TestPayments(ProfitSharingCase):
         slip = self.payslip(self.ana, 2026, 3, compute=False)
         self.assertLess(bonus | withholding, slip._get_salary_rules())
         structure = self.company.l10n_do_payroll_structure("bonus")
-        self.assertEqual(structure.with_context(lang="es_DO").name, "Pago de participación RD")
+        self.assertEqual(
+            structure.with_context(lang="es_DO").name, "Pago de participación RD"
+        )
         self.assertEqual(
             structure.rule_ids.sorted("sequence").mapped("code"),
             [

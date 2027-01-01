@@ -905,7 +905,9 @@ class ProfitSharing(models.Model):
             if all(slip.state == "done" for slip in run.payslip_ids):
                 run._l10n_do_write({"state": "paid"})
                 run.message_post(
-                    body=self.env._("Every payslip of the profit sharing is confirmed."),
+                    body=self.env._(
+                        "Every payslip of the profit sharing is confirmed."
+                    ),
                     message_type="comment",
                     subtype_xmlid="mail.mt_note",
                 )

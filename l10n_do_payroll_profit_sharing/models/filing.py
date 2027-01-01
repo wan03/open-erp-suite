@@ -55,11 +55,7 @@ class PayrollFiling(models.Model):
         if dp4[:1].option_code == DP4_BOTH:
             codes.add(INCENTIVES)
         return sum(
-            (
-                fmt.money(line.total)
-                for line in payslip.line_ids
-                if line.code in codes
-            ),
+            (fmt.money(line.total) for line in payslip.line_ids if line.code in codes),
             fmt.ZERO,
         )
 
@@ -69,7 +65,9 @@ class PayrollFiling(models.Model):
         payslips = self._l10n_do_payslips_in_force()
         values = []
         for employee in payslips.employee_id:
-            own = payslips.filtered(lambda p, employee=employee: p.employee_id == employee)
+            own = payslips.filtered(
+                lambda p, employee=employee: p.employee_id == employee
+            )
             total = sum((self._l10n_do_bo_amount(p) for p in own), fmt.ZERO)
             if total <= fmt.ZERO:
                 continue
