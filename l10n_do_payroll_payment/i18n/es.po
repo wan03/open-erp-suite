@@ -1,0 +1,231 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* l10n_do_payroll_payment
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2027-01-01 04:26+0000\n"
+"PO-Revision-Date: 2027-01-01 04:26+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: l10n_do_payroll_payment
+#: model:l10n_do.payroll.decision.option,name:l10n_do_payroll_payment.decision_dp1_convenio_colectivo
+msgid ""
+"A collective agreement or an arbitral award provides payment by transfer; "
+"write down its reference."
+msgstr ""
+"Un contrato colectivo o un laudo arbitral dispone el pago por transferencia;"
+" anote su referencia."
+
+#. module: l10n_do_payroll_payment
+#: model:ir.model.fields,field_description:l10n_do_payroll_payment.field_hr_employee__l10n_do_transfer_document
+msgid "Acceptance document"
+msgstr "Documento de aceptación"
+
+#. module: l10n_do_payroll_payment
+#: model:ir.model.fields,field_description:l10n_do_payroll_payment.field_hr_employee__l10n_do_transfer_document_name
+msgid "Acceptance document name"
+msgstr "Nombre del documento de aceptación"
+
+#. module: l10n_do_payroll_payment
+#: model:ir.model.fields,field_description:l10n_do_payroll_payment.field_hr_employee__l10n_do_transfer_accepted_date
+msgid "Accepted payment by transfer on"
+msgstr "Aceptó el pago por transferencia el"
+
+#. module: l10n_do_payroll_payment
+#: model:ir.model,name:l10n_do_payroll_payment.model_l10n_do_payroll_decision_answer
+msgid "Answer to a payroll decision"
+msgstr "Respuesta a una decisión de nómina"
+
+#. module: l10n_do_payroll_payment
+#: model:ir.model,name:l10n_do_payroll_payment.model_res_company
+msgid "Companies"
+msgstr "Empresas"
+
+#. module: l10n_do_payroll_payment
+#: model:ir.model,name:l10n_do_payroll_payment.model_res_config_settings
+msgid "Config Settings"
+msgstr "Ajustes de configuración"
+
+#. module: l10n_do_payroll_payment
+#: model:ir.model.fields,field_description:l10n_do_payroll_payment.field_account_payment_order__display_name
+#: model:ir.model.fields,field_description:l10n_do_payroll_payment.field_hr_employee__display_name
+#: model:ir.model.fields,field_description:l10n_do_payroll_payment.field_hr_payslip__display_name
+#: model:ir.model.fields,field_description:l10n_do_payroll_payment.field_hr_payslip_run__display_name
+#: model:ir.model.fields,field_description:l10n_do_payroll_payment.field_l10n_do_payroll_decision_answer__display_name
+#: model:ir.model.fields,field_description:l10n_do_payroll_payment.field_payroll_pay_bank__display_name
+#: model:ir.model.fields,field_description:l10n_do_payroll_payment.field_res_company__display_name
+#: model:ir.model.fields,field_description:l10n_do_payroll_payment.field_res_config_settings__display_name
+msgid "Display Name"
+msgstr "Nombre mostrado"
+
+#. module: l10n_do_payroll_payment
+#: model:l10n_do.payroll.decision.option,name:l10n_do_payroll_payment.decision_dp1_aceptacion_individual
+msgid ""
+"Each employee accepts being paid by transfer; the date goes on their "
+"employee record."
+msgstr ""
+"Cada empleado acepta cobrar por transferencia; se anota la fecha en su "
+"ficha."
+
+#. module: l10n_do_payroll_payment
+#: model:ir.model,name:l10n_do_payroll_payment.model_hr_employee
+msgid "Employee"
+msgstr "Empleado"
+
+#. module: l10n_do_payroll_payment
+#: model:ir.model.fields,field_description:l10n_do_payroll_payment.field_res_company__l10n_do_payroll_bank_contact
+#: model:ir.model.fields,field_description:l10n_do_payroll_payment.field_res_config_settings__l10n_do_payroll_bank_contact
+msgid "Employee contact data in the bank file"
+msgstr "Datos de contacto del empleado en el archivo del banco"
+
+#. module: l10n_do_payroll_payment
+#. odoo-python
+#: code:addons/l10n_do_payroll_payment/models/decision.py:0
+msgid ""
+"Give the reference of the collective agreement or of the arbitral award in "
+"the notes."
+msgstr ""
+"Indique en las notas la referencia del contrato colectivo o del laudo "
+"arbitral."
+
+#. module: l10n_do_payroll_payment
+#: model:l10n_do.payroll.decision,question:l10n_do_payroll_payment.decision_dp1
+msgid "How is it on record that salary may be paid by bank transfer?"
+msgstr "¿Cómo consta que el salario puede pagarse por transferencia bancaria?"
+
+#. module: l10n_do_payroll_payment
+#: model:ir.model.fields,field_description:l10n_do_payroll_payment.field_account_payment_order__id
+#: model:ir.model.fields,field_description:l10n_do_payroll_payment.field_hr_employee__id
+#: model:ir.model.fields,field_description:l10n_do_payroll_payment.field_hr_payslip__id
+#: model:ir.model.fields,field_description:l10n_do_payroll_payment.field_hr_payslip_run__id
+#: model:ir.model.fields,field_description:l10n_do_payroll_payment.field_l10n_do_payroll_decision_answer__id
+#: model:ir.model.fields,field_description:l10n_do_payroll_payment.field_payroll_pay_bank__id
+#: model:ir.model.fields,field_description:l10n_do_payroll_payment.field_res_company__id
+#: model:ir.model.fields,field_description:l10n_do_payroll_payment.field_res_config_settings__id
+msgid "ID"
+msgstr "ID"
+
+#. module: l10n_do_payroll_payment
+#: model:l10n_do.payroll.decision.option,basis:l10n_do_payroll_payment.decision_dp1_aceptacion_individual
+msgid ""
+"ILO Convention 95, art. 5 (salary is paid directly to the worker unless the "
+"law, a collective agreement or an award provides otherwise, or the worker "
+"accepts another method); Labour Code, art. 196."
+msgstr ""
+"Convenio 95 de la OIT, art. 5 (el salario se paga directamente al "
+"trabajador, salvo que la ley, un contrato colectivo o un laudo dispongan "
+"otra cosa o que el trabajador acepte otro medio); Código de Trabajo, art. "
+"196."
+
+#. module: l10n_do_payroll_payment
+#: model:l10n_do.payroll.decision.option,basis:l10n_do_payroll_payment.decision_dp1_convenio_colectivo
+msgid "ILO Convention 95, art. 5."
+msgstr "Convenio 95 de la OIT, art. 5."
+
+#. module: l10n_do_payroll_payment
+#: model:ir.model.fields.selection,name:l10n_do_payroll_payment.selection__res_company__l10n_do_payroll_bank_contact__none
+msgid "None"
+msgstr "Ninguno"
+
+#. module: l10n_do_payroll_payment
+#: model:l10n_do.payroll.decision,condition:l10n_do_payroll_payment.decision_dp1
+msgid ""
+"Pay by bank for the payslips of a Dominican company, on the execution date."
+msgstr ""
+"«Pagar por banco» con nóminas de una empresa dominicana, en la fecha de "
+"ejecución."
+
+#. module: l10n_do_payroll_payment
+#: model:ir.model,name:l10n_do_payroll_payment.model_payroll_pay_bank
+msgid "Pay salaries by bank"
+msgstr "Pagar salarios por banco"
+
+#. module: l10n_do_payroll_payment
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll_payment.hr_employee_view_form
+msgid "Payment by transfer"
+msgstr "Pago por transferencia"
+
+#. module: l10n_do_payroll_payment
+#: model:ir.model,name:l10n_do_payroll_payment.model_account_payment_order
+msgid "Payment/Debit Order"
+msgstr "Orden de pago o de débito"
+
+#. module: l10n_do_payroll_payment
+#: model:ir.model,name:l10n_do_payroll_payment.model_hr_payslip
+msgid "Payslip"
+msgstr "Nómina"
+
+#. module: l10n_do_payroll_payment
+#: model:ir.model,name:l10n_do_payroll_payment.model_hr_payslip_run
+msgid "Payslip Batches"
+msgstr "Lotes de nómina"
+
+#. module: l10n_do_payroll_payment
+#. odoo-python
+#: code:addons/l10n_do_payroll_payment/models/res_company.py:0
+msgid ""
+"The Labour Code (art. 196) asks for salary to be paid on a working day."
+msgstr ""
+"El Código de Trabajo (art. 196) pide pagar el salario en día de trabajo."
+
+#. module: l10n_do_payroll_payment
+#: model:ir.model.fields,help:l10n_do_payroll_payment.field_hr_employee__l10n_do_transfer_accepted_date
+msgid ""
+"The day the employee accepted being paid by bank transfer. With decision DP1"
+" answered “each employee accepts”, an employee without a date on or before "
+"the execution date is not paid by bank."
+msgstr ""
+"El día en que el empleado aceptó cobrar por transferencia bancaria. Si la "
+"decisión DP1 se respondió «cada empleado acepta», un empleado sin fecha "
+"igual o anterior a la fecha de ejecución no se paga por banco."
+
+#. module: l10n_do_payroll_payment
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll_payment.res_config_settings_view_form
+msgid ""
+"What the Banesco file of a payroll order says about how to reach each "
+"employee."
+msgstr ""
+"Lo que el archivo de Banesco de una orden de nómina indica para contactar a "
+"cada empleado."
+
+#. module: l10n_do_payroll_payment
+#: model:ir.model.fields,help:l10n_do_payroll_payment.field_res_company__l10n_do_payroll_bank_contact
+#: model:ir.model.fields,help:l10n_do_payroll_payment.field_res_config_settings__l10n_do_payroll_bank_contact
+msgid ""
+"What the bank file of a payroll order says about how to reach each employee:"
+" nothing, or their work email and work mobile."
+msgstr ""
+"Lo que el archivo del banco de una orden de nómina indica para contactar a "
+"cada empleado: nada, o su correo y su móvil de trabajo."
+
+#. module: l10n_do_payroll_payment
+#: model:ir.model.fields.selection,name:l10n_do_payroll_payment.selection__res_company__l10n_do_payroll_bank_contact__work
+msgid "Work email and mobile"
+msgstr "Correo y móvil de trabajo"
+
+#. module: l10n_do_payroll_payment
+#. odoo-python
+#: code:addons/l10n_do_payroll_payment/models/hr_payslip.py:0
+msgid ""
+"account %(account)s has no Dominican account type (savings or current)."
+msgstr ""
+"la cuenta %(account)s no tiene tipo de cuenta dominicano (ahorro o "
+"corriente)."
+
+#. module: l10n_do_payroll_payment
+#. odoo-python
+#: code:addons/l10n_do_payroll_payment/models/hr_payslip.py:0
+msgid ""
+"there is no record that the employee accepted being paid by transfer "
+"(decision DP1)."
+msgstr ""
+"no consta que el empleado aceptara cobrar por transferencia (decisión DP1)."

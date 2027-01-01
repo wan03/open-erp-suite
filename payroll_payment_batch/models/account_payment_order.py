@@ -385,7 +385,8 @@ class AccountPaymentOrder(models.Model):
             if line.move_line_id.payroll_payslip_id:
                 raise UserError(line._payroll_supplier_message())
 
-    # TODO(question 3 on the issue): an outstanding payments account is required.
+    # Question 3 of issue #330, answered in #342: as built, the method needs an
+    # outstanding payments account.
     @api.model
     def _payroll_check_method(self, method_line):
         """R19: a payroll payment must post a journal entry when its order is
@@ -549,8 +550,8 @@ class AccountPaymentOrder(models.Model):
                 ):
                     continue
                 kind = "modified"
-                # TODO(question 11 on the issue): when trust is shown.
-                # R33: trust is shown when given after the last paid order.
+                # R33: trust is shown when given after the last paid order
+                # (question 11 of issue #330: its default, as built).
                 upload = previous.order_id.payroll_upload_date
                 show_trust = bool(
                     account.payroll_trust_date
@@ -823,7 +824,8 @@ class AccountPaymentOrder(models.Model):
         if not self.payroll_order:
             return super().generated2uploaded()
         self._payroll_require(PAYMENT_GROUPS_OR_PAYROLL)
-        # TODO(question 10 on the issue): uploading also needs a valid approval.
+        # Question 10 of issue #330, answered in #342: as built, uploading also
+        # needs a valid approval.
         # R39: only an approved order; an account changed since the file was
         # made voids the approval (R35).
         self.sudo()._payroll_check_approved()

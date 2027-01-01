@@ -694,13 +694,19 @@ class TestOrders(PayrollPaymentCommon):
                 warning = order.with_user(self.manager).payroll_date_warning
                 if warned:
                     self.assertIn("no es día laborable", warning)
-                    self.assertIn("art. 196", warning)
                     self.assertTrue(wizard.date_warning)
                 else:
                     self.assertFalse(warning)
                 self._confirm(order)
                 self.assertEqual(order.state, "open")
                 order.with_user(self.manager).action_cancel()
+        # Question 5 of issue #330: this module names no country's law; the
+        # Dominican Labour Code is cited by l10n_do_payroll_payment only.
+        self.company.country_id = self.env.ref("base.es")
+        company = self.env["res.company"].browse(self.company.id)
+        warning = company._payroll_date_warning(D(2026, 3, 29))
+        self.assertIn("no es día laborable", warning)
+        self.assertNotIn("196", warning)
 
     # Test 20
 

@@ -1305,9 +1305,7 @@ msgstr ""
 #. module: payroll_payment_batch
 #. odoo-python
 #: code:addons/payroll_payment_batch/models/res_company.py:0
-msgid ""
-"The execution date %(date)s is not a working day (Sunday or holiday). The "
-"Labour Code (art. 196) asks for salary to be paid on a working day."
+msgid "The execution date %(date)s is not a working day (Sunday or holiday)."
 msgstr ""
 
 #. module: payroll_payment_batch

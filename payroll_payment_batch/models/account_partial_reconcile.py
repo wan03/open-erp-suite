@@ -13,7 +13,8 @@ class AccountPartialReconcile(models.Model):
     @api.model_create_multi
     def create(self, vals_list):
         partials = super().create(vals_list)
-        # TODO(question 8 on the issue): R19 also checked on manual matches.
+        # Question 8 of issue #330, answered in #342: as built, R19 is also
+        # checked on manual matches.
         if not self.env.context.get("payroll_reconcile_checked"):
             # R19: a reconciliation made by hand (a payment registered from the
             # journal items, a manual match) must not lower the residual of a

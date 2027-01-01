@@ -23,10 +23,11 @@ class ResCompany(models.Model):
         "see the total of a payroll order: it would reveal their pay.",
     )
 
-    # TODO(question 5 on the issue): P-W1 names the Dominican labour code.
     def _payroll_date_warning(self, day):
         """R17, P-W1: a Sunday, or a global time-off day of the company's working
-        calendar."""
+        calendar. The module names no country's law (question 5 of issue #330,
+        answered in #342): l10n_do_payroll_payment adds the Dominican Labour
+        Code."""
         self.ensure_one()
         closed = day.weekday() == 6
         calendar = self.resource_calendar_id
@@ -55,7 +56,6 @@ class ResCompany(models.Model):
         if not closed:
             return False
         return self.env._(
-            "The execution date %(date)s is not a working day (Sunday or holiday). "
-            "The Labour Code (art. 196) asks for salary to be paid on a working day.",
+            "The execution date %(date)s is not a working day (Sunday or holiday).",
             date=format_date(self.env, day),
         )

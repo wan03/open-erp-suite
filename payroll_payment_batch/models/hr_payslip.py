@@ -143,7 +143,8 @@ class HrPayslip(models.Model):
             if not slip.employee_id.work_contact_id:
                 raise UserError(slip._payroll_no_contact_message())
         res = super().action_payslip_done()
-        # TODO(question 7 on the issue): R20 also runs here.
+        # Question 7 of issue #330, answered in #342: as built, R20 also runs
+        # here.
         # R20 as soon as a corrected payslip exists, so that an error later in
         # “Pay by bank” (P-E5) does not undo the offsets.
         self._payroll_apply_corrections()
@@ -482,8 +483,8 @@ class HrPayslip(models.Model):
                 continue
             (refund_item | original_item)._payroll_lock()
             currency = refund_item.company_id.currency_id
-            # TODO(question 6 on the issue): step 1 is skipped for an original
-            # that is held or in a live order.
+            # Question 6 of issue #330, answered in #342: as built, step 1 is
+            # skipped for an original that is held or in a live order.
             # Step 1 only while nothing else may pay the original. When a live
             # order includes it or an amount of it is held, the bank may still
             # pay it: the refund then goes straight to the corrected payslip, so

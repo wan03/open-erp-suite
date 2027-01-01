@@ -9,7 +9,9 @@
   `standards/role-impl.md` requires)
 - Spec session: aafb1fd5-730d-40ab-aec7-0149ef4ba83f, 2027-01-01 (issue #314)
 - Implementation session(s): 1a9f7e6d-a01f-4868-aee0-63c31a984ce4, 2027-01-01 (issue
-  #330: steps 1 to 4)
+  #330: steps 1 to 4); 29959c1d-3e2b-4115-88dc-5c89eb70f857, 2027-01-01 (issue #342: the
+  answers to #330's questions; P-W1 no longer names the Dominican Labour Code, which
+  `l10n_do_payroll_payment` adds)
 - Reused code: none copied. The module extends by inheritance OCA `payroll` and
   `payroll_account` 19.0 (LGPL-3; `hr.payslip._prepare_credit_line`,
   `action_payslip_done`, `refund_sheet`, `action_payslip_cancel`), OCA
